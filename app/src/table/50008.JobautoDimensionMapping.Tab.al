@@ -117,38 +117,37 @@ table 50008 "HISJob auto. Dimension Mapping"
 
     local procedure LookUpFieldNo()
     var
-        FieldLoc: Record "Field";
-        TableFieldListLoc: Page "Fields Lookup";
-    //TableFieldListLoc: Page "Table Field List";
+        Field: Record "Field";
+        FieldsLookUp: Page "Fields Lookup";
 
     begin
-        FieldLoc.FilterGroup := 2;
-        FieldLoc.SetRange(TableNo, Database::Job);
-        FieldLoc.SetFilter("No.", GetFieldNoFilter());
-        FieldLoc.FilterGroup := 0;
-        TableFieldListLoc.SetTableView(FieldLoc);
-        TableFieldListLoc.LookupMode(true);
-        if TableFieldListLoc.RunModal() = Action::LookupOK then begin
-            TableFieldListLoc.GetRecord(FieldLoc);
-            "Field No. Job" := FieldLoc."No."
+        Field.FilterGroup := 2;
+        Field.SetRange(TableNo, Database::Job);
+        Field.SetFilter("No.", GetFieldNoFilter());
+        Field.FilterGroup := 0;
+        FieldsLookUp.SetTableView(Field);
+        FieldsLookUp.LookupMode(true);
+        if FieldsLookUp.RunModal() = Action::LookupOK then begin
+            FieldsLookUp.GetRecord(Field);
+            "Field No. Job" := Field."No."
         end;
     end;
 
     local procedure GetFieldNoFilter(): Text
     var
-        JobLoc: Record Job;
-        CounterLoc: Integer;
-        FilterStrLoc: Text;
+        Job: Record Job;
+        Counter: Integer;
+        FilterString: Text;
     begin
-        AllowedFieldsArr[1] := JobLoc.FieldNo("KVSPSAJob Type");
-        AllowedFieldsArr[2] := JobLoc.FieldNo("Sell-to Country/Region Code");
+        AllowedFieldsArr[1] := Job.FieldNo("KVSPSAJob Type");
+        AllowedFieldsArr[2] := Job.FieldNo("Sell-to Country/Region Code");
 
-        CounterLoc := 1;
-        while AllowedFieldsArr[CounterLoc] <> 0 do begin
-            FilterStrLoc += Format(AllowedFieldsArr[CounterLoc]) + '|';
-            CounterLoc += 1;
+        Counter := 1;
+        while AllowedFieldsArr[Counter] <> 0 do begin
+            FilterString += Format(AllowedFieldsArr[Counter]) + '|';
+            Counter += 1;
         end;
-        FilterStrLoc := DelChr(FilterStrLoc, '>', '|');
-        exit(FilterStrLoc);
+        FilterString := DelChr(FilterString, '>', '|');
+        exit(FilterString);
     end;
 }

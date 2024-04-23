@@ -55,8 +55,6 @@ table 50043 "HISPosted Assembly Spare Part"
         {
             Caption = 'Unit of Measure';
             TableRelation = "Unit of Measure".Code;
-            //This property is currently not supported
-            //TestTableRelation = false;
             ValidateTableRelation = false;
         }
         field(12; Position; Integer)

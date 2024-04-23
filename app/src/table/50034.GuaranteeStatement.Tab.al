@@ -18,10 +18,10 @@ table 50034 "HISGuarantee Statement"
 
             trigger OnValidate()
             var
-                rJob: Record Job;
+                Job: Record Job;
             begin
-                if rJob.Get("Job No.") then
-                    Validate("Cust. Vend. No.", rJob."Sell-to Customer No.");
+                if Job.Get("Job No.") then
+                    Validate("Cust. Vend. No.", Job."Sell-to Customer No.");
             end;
         }
         field(3; "Cust. Vend. No."; Code[20])
@@ -33,18 +33,18 @@ table 50034 "HISGuarantee Statement"
 
             trigger OnValidate()
             var
-                rCust: Record Customer;
-                rVend: Record Vendor;
+                Customer: Record Customer;
+                Vendor: Record Vendor;
             begin
                 if "Cust. Vend. No." = '' then
                     "Cust. Vend. Name" := ''
                 else
                     if Type = Enum::HISPartnerType::Customer then begin
-                        rCust.Get("Cust. Vend. No.");
-                        "Cust. Vend. Name" := rCust.Name;
+                        Customer.Get("Cust. Vend. No.");
+                        "Cust. Vend. Name" := Customer.Name;
                     end else begin
-                        rVend.Get("Cust. Vend. No.");
-                        "Cust. Vend. Name" := rVend.Name;
+                        Vendor.Get("Cust. Vend. No.");
+                        "Cust. Vend. Name" := Vendor.Name;
                     end;
             end;
         }
@@ -184,8 +184,6 @@ table 50034 "HISGuarantee Statement"
             Caption = 'To-Do No.';
             TableRelation = "KVSPSA Job Budget Line"."To-Do No." where("Job No." = field("Job No."),
                                                                      "Work Package Code" = field("Work Package Code"));
-            //This property is currently not supported
-            //TestTableRelation = false;
             ValidateTableRelation = false;
         }
         field(60; Consumption; Decimal)
@@ -221,8 +219,6 @@ table 50034 "HISGuarantee Statement"
             DataClassification = EndUserIdentifiableInformation;
             Editable = false;
             TableRelation = User."User Name";
-            //This property is currently not supported
-            //TestTableRelation = false;
             ValidateTableRelation = false;
         }
         field(200; "No. Series"; Code[20])
@@ -252,36 +248,38 @@ table 50034 "HISGuarantee Statement"
 
     trigger OnInsert()
     begin
-        if "No." = '' then begin
-            GLSetup.Get();
-            GLSetup.TestField("HISGuarantee Statement Nos.");
-            NoSeriesMgt.InitSeries(GLSetup."HISGuarantee Statement Nos.", xRec."No. Series", 0D, "No.", "No. Series");
+        if Rec."No." = '' then begin
+            GeneralLedgerSetup.Get();
+            GeneralLedgerSetup.TestField("HISGuarantee Statement Nos.");
+            NoSeriesManagement.InitSeries(GeneralLedgerSetup."HISGuarantee Statement Nos.", xRec."No. Series", 0D, Rec."No.", Rec."No. Series");
         end;
     end;
 
-    var
-        GLSetup: Record "General Ledger Setup";
-        NoSeriesMgt: Codeunit NoSeriesManagement;
+
 
     internal procedure AssistEdit(OldGStatement: Record "HISGuarantee Statement"): Boolean
     var
-        GStatement: Record "HISGuarantee Statement";
+        GuaranteeStatement: Record "HISGuarantee Statement";
     begin
-        GStatement := Rec;
-        GLSetup.Get();
-        GLSetup.TestField("HISGuarantee Statement Nos.");
-        if NoSeriesMgt.SelectSeries(GLSetup."HISGuarantee Statement Nos.", OldGStatement."No. Series", GStatement."No. Series") then begin
-            GLSetup.Get();
-            GLSetup.TestField("HISGuarantee Statement Nos.");
-            NoSeriesMgt.SetSeries(GStatement."No.");
-            Rec := GStatement;
+        GuaranteeStatement := Rec;
+        GeneralLedgerSetup.Get();
+        GeneralLedgerSetup.TestField("HISGuarantee Statement Nos.");
+        if NoSeriesManagement.SelectSeries(GeneralLedgerSetup."HISGuarantee Statement Nos.", OldGStatement."No. Series", GuaranteeStatement."No. Series") then begin
+            GeneralLedgerSetup.Get();
+            GeneralLedgerSetup.TestField("HISGuarantee Statement Nos.");
+            NoSeriesManagement.SetSeries(GuaranteeStatement."No.");
+            Rec := GuaranteeStatement;
             exit(true);
         end;
     end;
 
     local procedure CalcPercentofOrderValue()
     begin
-        if ("Guarantee Value" <> 0) and ("Order Value" <> 0) then
-            "Percent of Order Value" := (1 / ("Order Value" / "Guarantee Value")) * 100;
+        if (Rec."Guarantee Value" <> 0) and (Rec."Order Value" <> 0) then
+            Rec."Percent of Order Value" := (1 / (Rec."Order Value" / Rec."Guarantee Value")) * 100;
     end;
+
+    var
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        NoSeriesManagement: Codeunit NoSeriesManagement;
 }

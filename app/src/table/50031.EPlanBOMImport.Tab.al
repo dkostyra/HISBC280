@@ -12,13 +12,11 @@ table 50031 "HISEPlan BOM Import"
         {
             Caption = 'Job No.';
             TableRelation = Job."No.";
-            //This property is currently not supported
-            //TestTableRelation = false;
             ValidateTableRelation = false;
 
             trigger OnValidate()
             begin
-                ePlanMgt.CheckBOMforLine(Rec);
+                EPlanManagement.CheckBOMforLine(Rec);
             end;
         }
         field(3; ExternalGroupName; Text[250])
@@ -27,7 +25,7 @@ table 50031 "HISEPlan BOM Import"
 
             trigger OnValidate()
             begin
-                ePlanMgt.CheckBOMforLine(Rec);
+                EPlanManagement.CheckBOMforLine(Rec);
             end;
         }
         field(4; PartNumber; Text[250])
@@ -38,13 +36,11 @@ table 50031 "HISEPlan BOM Import"
         {
             Caption = 'ERP Item No.';
             TableRelation = Item."No.";
-            //This property is currently not supported
-            //TestTableRelation = false;
             ValidateTableRelation = false;
 
             trigger OnValidate()
             begin
-                ePlanMgt.CheckBOMforLine(Rec);
+                EPlanManagement.CheckBOMforLine(Rec);
             end;
         }
         field(6; Amount; Decimal)
@@ -53,7 +49,7 @@ table 50031 "HISEPlan BOM Import"
 
             trigger OnValidate()
             begin
-                ePlanMgt.CheckBOMforLine(Rec);
+                EPlanManagement.CheckBOMforLine(Rec);
             end;
         }
         field(7; Length; Decimal)
@@ -88,8 +84,7 @@ table 50031 "HISEPlan BOM Import"
             begin
                 if "Group Amount" < 1 then
                     "Group Amount" := 1;
-                //"Take Over Qty." := (Amount * "Group Amount") - "Qty. Available";
-                ePlanMgt.CheckBOMforLine(Rec);
+                EPlanManagement.CheckBOMforLine(Rec);
             end;
         }
         field(14; "Function Group"; Text[250])
@@ -98,7 +93,7 @@ table 50031 "HISEPlan BOM Import"
 
             trigger OnValidate()
             begin
-                ePlanMgt.CheckBOMforLine(Rec);
+                EPlanManagement.CheckBOMforLine(Rec);
             end;
         }
         field(15; Discontinued; Integer)
@@ -109,7 +104,6 @@ table 50031 "HISEPlan BOM Import"
         {
             Caption = 'Work Package Code';
         }
-        //field(100; Direction; Option)
         field(100; Direction; Enum HISEplanDirections)
 
         {
@@ -163,7 +157,7 @@ table 50031 "HISEPlan BOM Import"
 
             trigger OnValidate()
             begin
-                ePlanMgt.CheckBOMforLine(Rec);
+                EPlanManagement.CheckBOMforLine(Rec);
             end;
         }
         field(50001; "Ship-to Vendor No."; Code[20])
@@ -174,7 +168,6 @@ table 50031 "HISEPlan BOM Import"
 
             trigger OnValidate()
             begin
-                // HIS135.dako++
                 "Ship-to Job Address" := false;
                 "Ship-to Customer No." := '';
                 "Ship-to Customer Address" := '';
@@ -182,30 +175,26 @@ table 50031 "HISEPlan BOM Import"
                     "Ship-to Vendor Address" := '';
                     Validate("Ship-to Job Address", true);
                 end;
-                // HIS135.dako--
-                ePlanMgt.CheckBOMforLine(Rec);
+                EPlanManagement.CheckBOMforLine(Rec);
             end;
         }
         field(50002; "Ship-to Vendor Address"; Code[10])
         {
             Caption = 'Ship-to Vendor Address';
-            Description = 'HIS135.DAKO';
             TableRelation = "Order Address".Code where("Vendor No." = field("Ship-to Vendor No."));
 
             trigger OnValidate()
             begin
-                ePlanMgt.CheckBOMforLine(Rec);
+                EPlanManagement.CheckBOMforLine(Rec);
             end;
         }
         field(50003; "Ship-to Customer No."; Code[20])
         {
             Caption = 'Ship-to Customer No.';
-            Description = 'HIS135.DAKO';
             TableRelation = Customer."No.";
 
             trigger OnValidate()
             begin
-                // HIS135.dako++
                 "Ship-to Job Address" := false;
                 "Ship-to Vendor No." := '';
                 "Ship-to Vendor Address" := '';
@@ -214,8 +203,7 @@ table 50031 "HISEPlan BOM Import"
                     Validate("Ship-to Job Address", true);
                 end;
 
-                // HIS135.dako--
-                ePlanMgt.CheckBOMforLine(Rec);
+                EPlanManagement.CheckBOMforLine(Rec);
             end;
         }
         field(50004; "Ship-to Customer Address"; Code[10])
@@ -227,7 +215,7 @@ table 50031 "HISEPlan BOM Import"
             trigger OnValidate()
             begin
                 "Ship-to Job Address" := false;
-                ePlanMgt.CheckBOMforLine(Rec);
+                EPlanManagement.CheckBOMforLine(Rec);
             end;
         }
         field(50005; "Ship-to Job Address"; Boolean)
@@ -237,13 +225,13 @@ table 50031 "HISEPlan BOM Import"
 
             trigger OnValidate()
             var
-                lrJob: Record Job;
+                Job: Record Job;
             begin
                 if "Ship-to Job Address" then begin
-                    lrJob.Get(ExternalMainName);
-                    "Ship-to Customer No." := lrJob."Sell-to Customer No.";
-                    if lrJob."Ship-to Code" <> '' then
-                        "Ship-to Customer Address" := lrJob."Ship-to Code"
+                    Job.Get(ExternalMainName);
+                    "Ship-to Customer No." := Job."Sell-to Customer No.";
+                    if Job."Ship-to Code" <> '' then
+                        "Ship-to Customer Address" := Job."Ship-to Code"
                     else
                         "Ship-to Customer Address" := '';
                     "Ship-to Vendor No." := '';
@@ -252,7 +240,7 @@ table 50031 "HISEPlan BOM Import"
                     "Ship-to Customer No." := '';
                     "Ship-to Customer Address" := '';
                 end;
-                ePlanMgt.CheckBOMforLine(Rec);
+                EPlanManagement.CheckBOMforLine(Rec);
             end;
         }
         field(50007; "Matching Budget Line found"; Boolean)
@@ -274,9 +262,7 @@ table 50031 "HISEPlan BOM Import"
             trigger OnValidate()
             begin
                 if "Take Over Qty." < 0 then
-                    Error(ErrTakeOverQty, FieldCaption("Take Over Qty."));
-                //Amount := "Qty. Available" + "Take Over Qty.";
-                //VALIDATE(Amount,"Qty. Available" + "Take Over Qty.");
+                    Error(ErrTakeOverQtyNegativeLabel, FieldCaption("Take Over Qty."));
             end;
         }
         field(50012; "Total Group Quantity"; Decimal)
@@ -316,21 +302,19 @@ table 50031 "HISEPlan BOM Import"
 
     trigger OnInsert()
     begin
-        // HIS336.DAKO++
-        JobSetup.Get();
-        if JobSetup."HISDefault Ship-to Job Address" then
+        JobsSetup.Get();
+        if JobsSetup."HISDefault Ship-to Job Address" then
             Validate("Ship-to Job Address", true);
-        if JobSetup."HISDefault Vendor Job Budget" <> '' then begin
-            Validate("Ship-to Vendor No.", JobSetup."HISDefault Vendor Job Budget");
+        if JobsSetup."HISDefault Vendor Job Budget" <> '' then begin
+            Validate("Ship-to Vendor No.", JobsSetup."HISDefault Vendor Job Budget");
             "Ship-to Job Address" := false;
         end;
-        // HIS336.DAKO--
         "Creation DateTime" := CurrentDateTime;
         "Creation UserID" := UserId;
     end;
 
     var
-        JobSetup: Record "Jobs Setup";
-        ePlanMgt: Codeunit "HISEPlan Mgt";
-        ErrTakeOverQty: Label '%1 must not be negative.';
+        JobsSetup: Record "Jobs Setup";
+        EPlanManagement: Codeunit "HISEPlan Mgt";
+        ErrTakeOverQtyNegativeLabel: Label '%1 must not be negative.';
 }

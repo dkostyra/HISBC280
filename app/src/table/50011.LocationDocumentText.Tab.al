@@ -1,11 +1,5 @@
 table 50011 "HISLocation Document Text"
 {
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS109  2020-08-12  DAKO    100057653    New Object.
 
     Caption = 'Location Document Text';
     DataClassification = CustomerContent;

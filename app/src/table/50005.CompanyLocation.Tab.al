@@ -1,24 +1,5 @@
 table 50005 "HISCompany Location"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-10  stw     906         Created
-    //                         910         Insert new fields
-    //                                       50 "Footer Logo" (BLOB)
-    //                                       100..136 for Footer Text (Text50)
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS057  2020-06-02  DAKO    HIS057       Footer Text Right Size 150
-    // 002 HIS092  2020-06-22  DAKO    HIS092       Footer Text Left 8/9  and right 8/9 added.
-    // 003 HIS     2023-11-07  DAKO                 New Field "VAT Registration No."
-
     Caption = 'Company Location';
     DataClassification = CustomerContent;
 
@@ -51,8 +32,6 @@ table 50005 "HISCompany Location"
             TableRelation = if ("Country/Region Code" = const('')) "Post Code".City
             else
             if ("Country/Region Code" = filter(<> '')) "Post Code".City where("Country/Region Code" = field("Country/Region Code"));
-            //This property is currently not supported
-            //TestTableRelation = false;
             ValidateTableRelation = false;
 
             trigger OnValidate()
@@ -75,8 +54,6 @@ table 50005 "HISCompany Location"
             TableRelation = if ("Country/Region Code" = const('')) "Post Code"
             else
             if ("Country/Region Code" = filter(<> '')) "Post Code" where("Country/Region Code" = field("Country/Region Code"));
-            //This property is currently not supported
-            //TestTableRelation = false;
             ValidateTableRelation = false;
 
             trigger OnValidate()

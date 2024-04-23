@@ -17,12 +17,9 @@ table 50045 "HISAudit To-Do"
             Caption = 'Audit Type Code';
             TableRelation = "HISAudit Type".Code;
         }
-        //field(4; "Audit Type"; Option)
         field(4; "Audit Type"; Enum HISAuditTypes)
         {
             Caption = 'Type';
-            // OptionCaption = ' ,Vendor,Customer,Job,Contact';
-            // OptionMembers = " ",Vendor,Customer,Job,Contact;
         }
         field(5; "Audit Reference"; Code[20])
         {
@@ -37,10 +34,10 @@ table 50045 "HISAudit To-Do"
 
             trigger OnValidate()
             var
-                rCont: Record Contact;
-                rCust: Record Customer;
-                rJob: Record Job;
-                rVend: Record Vendor;
+                Contact: Record Contact;
+                Customer: Record Customer;
+                Job: Record Job;
+                Vendor: Record Vendor;
             begin
 
                 if "Audit Reference" = '' then
@@ -49,35 +46,32 @@ table 50045 "HISAudit To-Do"
                     case "Audit Type" of
                         "Audit Type"::Customer:
                             begin
-                                rCust.Get("Audit Reference");
-                                "Reference Name" := rCust.Name;
+                                Customer.Get("Audit Reference");
+                                "Reference Name" := Customer.Name;
                             end;
                         "Audit Type"::Vendor:
                             begin
-                                rVend.Get("Audit Reference");
-                                "Reference Name" := rVend.Name;
+                                Vendor.Get("Audit Reference");
+                                "Reference Name" := Vendor.Name;
                             end;
                         "Audit Type"::Job:
                             begin
-                                rJob.Get("Audit Reference");
-                                "Reference Name" := rJob.Description;
-                                "Job Status" := rJob.Status;
-                                "Job No." := rJob."No.";
+                                Job.Get("Audit Reference");
+                                "Reference Name" := Job.Description;
+                                "Job Status" := Job.Status;
+                                "Job No." := Job."No.";
                             end;
                         "Audit Type"::Contact:
                             begin
-                                rCont.Get("Audit Reference");
-                                "Reference Name" := rCont.Name;
+                                Contact.Get("Audit Reference");
+                                "Reference Name" := Contact.Name;
                             end;
                     end; //CASE
             end;
         }
-        //field(6; "Document Type"; Option)
         field(6; "Document Type"; Enum HISAuditDocumentTypes)
         {
             Caption = 'Document Type';
-            // OptionCaption = ' ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice,Quote';
-            // OptionMembers = " ","Purchase Rcpt.","Purchase Invoice","Sales Shipment","Sales Invoice","Posted Purch. Invoice","Posted Sales Invoice",Quote;
         }
         field(7; "Document No."; Code[20])
         {
@@ -341,14 +335,14 @@ table 50045 "HISAudit To-Do"
         }
     }
 
-    procedure SetResponsible(pJobNo: Code[20])
+    procedure SetResponsible(JobNumber: Code[20])
     var
-        rJob: Record Job;
+        Job: Record Job;
     begin
-        if pJobNo = '' then
+        if JobNumber = '' then
             exit;
-        if rJob.Get(pJobNo) then begin
-            Validate("Responsible Resource No.", rJob."Person Responsible");
+        if Job.Get(JobNumber) then begin
+            Validate("Responsible Resource No.", Job."Person Responsible");
             Modify();
         end;
     end;

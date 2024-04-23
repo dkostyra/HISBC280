@@ -1,13 +1,6 @@
 page 50040 "HISCustomer References PSP"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 ?       ?           DAKO    ?            ?
-
     Caption = 'Customer Reference Numbers';
     PageType = List;
     SourceTable = "HISCustomer Reference";
@@ -41,12 +34,12 @@ page 50040 "HISCustomer References PSP"
 
     trigger OnNewRecord(BelowxRec: Boolean)
     var
-        rJob: Record Job;
+        Job: Record Job;
     begin
         Rec."Job No." := Rec.GetFilter("Job No.");
         if Rec."Job No." <> '' then begin
-            rJob.Get(Rec."Job No.");
-            Rec."Customer No." := rJob."Sell-to Customer No.";
+            Job.Get(Rec."Job No.");
+            Rec."Customer No." := Job."Sell-to Customer No.";
         end;
     end;
 }

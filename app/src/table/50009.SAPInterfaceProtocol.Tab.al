@@ -23,8 +23,6 @@ table 50009 "HISSAP Interface Protocol"
             Caption = 'User ID';
             DataClassification = EndUserIdentifiableInformation;
             TableRelation = User."User Name";
-            //This property is currently not supported
-            //TestTableRelation = false;
             ValidateTableRelation = false;
         }
         field(5; "Interface"; Code[20])

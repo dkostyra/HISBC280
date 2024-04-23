@@ -32,7 +32,7 @@ table 50025 "HISAudit Line"
                 AuditCode.Get("Audit Code", "Audit Type");
 
                 if (Rating < AuditCode."Min. Value") or (Rating > AuditCode."Max. Value") then
-                    Error(Text001, AuditCode."Min. Value", AuditCode."Max. Value");
+                    Error(ErrValueEnterLabel, AuditCode."Min. Value", AuditCode."Max. Value");
 
                 if not AuditCode."School Rating" then
                     Percent := (Rating / AuditCode."Max. Value") * 100
@@ -63,7 +63,7 @@ table 50025 "HISAudit Line"
                     msgPercent := Percent;
                     if "Max. Value" > 2 then
                         if GuiAllowed then
-                            if not Confirm(txtBadConf, false, Round(msgPercent, 0.01, '<'), Indicator) then
+                            if not Confirm(QuestBadRatingLabel, false, Round(msgPercent, 0.01, '<'), Indicator) then
                                 Error('');
                 end;
                 Validate(Percent);
@@ -184,6 +184,6 @@ table 50025 "HISAudit Line"
     }
 
     var
-        Text001: Label 'Please enter values between %1 and %2.';
-        txtBadConf: Label 'Are you sure to give only %1 Percent (Stars %2 from *****)?';
+        ErrValueEnterLabel: Label 'Please enter values between %1 and %2.';
+        QuestBadRatingLabel: Label 'Are you sure to give only %1 Percent (Stars %2 from *****)?';
 }

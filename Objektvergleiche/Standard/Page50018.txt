@@ -1,0 +1,89 @@
+OBJECT Page 50018 Dimension Mapping List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=DEU=Dimensionsmapping šbersicht;
+    SourceTable=Table50019;
+    PageType=List;
+    CardPageID=Dimension Mapping Card;
+  }
+  CONTROLS
+  {
+    { 60000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 60001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 60009;2  ;Field     ;
+                SourceExpr="Dimension Code";
+                ImplicitType=Code20 }
+
+    { 60010;2  ;Field     ;
+                SourceExpr="Dimension Value Code";
+                ImplicitType=Code20 }
+
+    { 60011;2  ;Field     ;
+                SourceExpr="Dimension Value Name";
+                Editable=false;
+                ImplicitType=Text50 }
+
+    { 60002;2  ;Field     ;
+                SourceExpr=Number;
+                ImplicitType=Code20 }
+
+    { 60003;2  ;Field     ;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 60006;2  ;Field     ;
+                SourceExpr="Job No.";
+                ImplicitType=Code20 }
+
+    { 60007;2  ;Field     ;
+                SourceExpr="Job Description";
+                Editable=false;
+                ImplicitType=Text100 }
+
+    { 60008;2  ;Field     ;
+                SourceExpr="Job Cost Center";
+                Editable=False;
+                ImplicitType=Code20 }
+
+    { 60004;2  ;Field     ;
+                SourceExpr="Responsible Type";
+                ImplicitType=Option }
+
+    { 60005;2  ;Field     ;
+                SourceExpr="Responsible Code";
+                ImplicitType=Code20 }
+
+    { 60012;2  ;Field     ;
+                SourceExpr="Responsible Name";
+                Editable=False;
+                ImplicitType=Text100 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2020-03-19  stw     1085         Import Customer Changes 001/002, Add Captions, Editable No
+    }
+    END.
+  }
+}
+

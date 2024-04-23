@@ -2,13 +2,6 @@ page 50020 "HISExcel Mapping Card"
 {
     ApplicationArea = All;
     Caption = 'Excel Mapping Card';
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS105  2020-07-01  DAKO                 New Object.
-
     PageType = Card;
     SourceTable = "HISExcel Mapping Header";
     UsageCategory = Administration;
@@ -25,7 +18,7 @@ page 50020 "HISExcel Mapping Card"
                 {
                     trigger OnValidate()
                     var
-                        ExMap: Record "HISExcel Mapping";
+                        ExcelMappingLine: Record "HISExcel Mapping";
                         RecRef: RecordRef;
                         FieldRef: FieldRef;
                         j: Integer;
@@ -88,53 +81,15 @@ page 50020 "HISExcel Mapping Card"
                         for j := 1 to KeyRef.FieldCount do begin
                             Clear(FieldRef);
                             FieldRef := KeyRef.FieldIndex(j);
-                            ExMap.Init();
-                            ExMap."Report No." := Rec."Nr.";
-                            ExMap.Position := j;
-                            ExMap.Validate("Source Table No.", Rec."Main Table No.");
-                            ExMap."View Formula" := ViewFormula;
-                            ExMap.Validate("Source Field No.", FieldRef.Number);
-                            ExMap.Insert(true);
-
-                            // if j = 1 then begin
-                            //     ExMap.Init();
-                            //     ExMap."Report No." := Rec."Nr.";
-                            //     ExMap.Position := j;
-                            //     ExMap.Validate("Source Table No.", Rec."Main Table No.");
-                            //     ExMap."View Formula" := ViewFormula;
-                            //     ExMap.Validate("Source Field No.", FieldRef.Number);
-                            //     ExMap.Insert(true);
-                            // end;
-                            // if j = 2 then begin
-                            //     ExMap.Init();
-                            //     ExMap."Report No." := Rec."Nr.";
-                            //     ExMap.Position := j;
-                            //     ExMap.Validate("Source Table No.", Rec."Main Table No.");
-                            //     ExMap."View Formula" := ViewFormula;
-                            //     ExMap.Validate("Source Field No.", FieldRef.Number);
-                            //     ExMap.Insert(true);
-                            // end;
-                            // if j = 3 then begin
-                            //     ExMap.Init();
-                            //     ExMap."Report No." := Rec."Nr.";
-                            //     ExMap.Position := j;
-                            //     ExMap.Validate("Source Table No.", Rec."Main Table No.");
-                            //     ExMap."View Formula" := ViewFormula;
-                            //     ExMap.Validate("Source Field No.", FieldRef.Number);
-                            //     ExMap.Insert(true);
-                            // end;
-                            // if j = 4 then begin
-                            //     ExMap.Init();
-                            //     ExMap."Report No." := Rec."Nr.";
-                            //     ExMap.Position := j;
-                            //     ExMap.Validate("Source Table No.", Rec."Main Table No.");
-                            //     ExMap."View Formula" := ViewFormula;
-                            //     ExMap.Validate("Source Field No.", FieldRef.Number);
-                            //     ExMap.Insert(true);
-                            // end;
+                            ExcelMappingLine.Init();
+                            ExcelMappingLine."Report No." := Rec."Nr.";
+                            ExcelMappingLine.Position := j;
+                            ExcelMappingLine.Validate("Source Table No.", Rec."Main Table No.");
+                            ExcelMappingLine."View Formula" := ViewFormula;
+                            ExcelMappingLine.Validate("Source Field No.", FieldRef.Number);
+                            ExcelMappingLine.Insert(true);
 
                         end;
-                        //CurrPage.Update();
                     end;
                 }
                 field("Main Table Description"; Rec."Main Table Description") { }
@@ -305,11 +260,11 @@ page 50020 "HISExcel Mapping Card"
 
                 trigger OnAction()
                 var
-                    rp50053: Report HISX2Excel;
+                    X2Excel: Report HISX2Excel;
                 begin
                     Rec.CalcFields("Parameter Field Name");
-                    rp50053.SetMainTable(Rec."Main Table No.", Rec."Main Field No.", Rec."Nr.", false, Rec."Parameter Field Value", Rec."Parameter Field Name");
-                    rp50053.RunModal();
+                    X2Excel.SetMainTable(Rec."Main Table No.", Rec."Main Field No.", Rec."Nr.", false, Rec."Parameter Field Value", Rec."Parameter Field Name");
+                    X2Excel.RunModal();
                 end;
             }
             action(Release)
@@ -349,11 +304,11 @@ page 50020 "HISExcel Mapping Card"
 
                 trigger OnAction()
                 var
-                    rp50053: Report HISX2Excel;
+                    X2Excel: Report HISX2Excel;
                 begin
                     Rec.CalcFields("Parameter Field Name");
-                    rp50053.SetMainTable(Rec."Main Table No.", Rec."Main Field No.", Rec."Nr.", true, Rec."Parameter Field Value", Rec."Parameter Field Name");
-                    rp50053.RunModal();
+                    X2Excel.SetMainTable(Rec."Main Table No.", Rec."Main Field No.", Rec."Nr.", true, Rec."Parameter Field Value", Rec."Parameter Field Name");
+                    X2Excel.RunModal();
                 end;
             }
             group(Edit)
@@ -367,42 +322,41 @@ page 50020 "HISExcel Mapping Card"
 
                     trigger OnAction()
                     var
-                        irObject: Record AllObjWithCaption;
-                        //irTable: Record "Table Information";
-                        irFields: Record "Field";
-                        ExMap: Record "HISExcel Mapping";
-                        ExMap2: Record "HISExcel Mapping";
+                        Objects: Record AllObjWithCaption;
+                        Fields: Record "Field";
+                        NewExcelMappingLine: Record "HISExcel Mapping";
+                        ExistingExcelMappingLine: Record "HISExcel Mapping";
                         pos: Integer;
                     begin
                         if Rec."Main Table No." <> 0 then begin
-                            ExMap.SetRange("Report No.", Rec."Nr.");
-                            if ExMap.FindLast() then
-                                pos := ExMap.Position
+                            NewExcelMappingLine.SetRange("Report No.", Rec."Nr.");
+                            if NewExcelMappingLine.FindLast() then
+                                pos := NewExcelMappingLine.Position
                             else
                                 pos := 0;
-                            irObject.SetRange("Object Type", irObject."Object Type"::Table);
-                            irObject.SetRange("Object ID", Rec."Main Table No.");
-                            if irObject.FindFirst() then begin
-                                irFields.SetRange(TableNo, irObject."Object ID");
-                                irFields.SetRange(Class, irFields.Class::Normal);
-                                if irFields.FindSet() then
+                            Objects.SetRange("Object Type", Objects."Object Type"::Table);
+                            Objects.SetRange("Object ID", Rec."Main Table No.");
+                            if Objects.FindFirst() then begin
+                                Fields.SetRange(TableNo, Objects."Object ID");
+                                Fields.SetRange(Class, Fields.Class::Normal);
+                                if Fields.FindSet() then
                                     repeat
-                                        ExMap2.Reset();
-                                        ExMap2.SetRange("Report No.", Rec."Nr.");
-                                        ExMap2.SetRange("Source Table No.", irObject."Object ID");
-                                        ExMap2.SetRange("Source Field No.", irFields."No.");
-                                        if not ExMap2.FindFirst() then begin
+                                        ExistingExcelMappingLine.Reset();
+                                        ExistingExcelMappingLine.SetRange("Report No.", Rec."Nr.");
+                                        ExistingExcelMappingLine.SetRange("Source Table No.", Objects."Object ID");
+                                        ExistingExcelMappingLine.SetRange("Source Field No.", Fields."No.");
+                                        if not ExistingExcelMappingLine.FindFirst() then begin
                                             pos += 1;
-                                            ExMap.Init();
-                                            ExMap."Report No." := Rec."Nr.";
-                                            ExMap.Position := pos;
+                                            NewExcelMappingLine.Init();
+                                            NewExcelMappingLine."Report No." := Rec."Nr.";
+                                            NewExcelMappingLine.Position := pos;
                                             if Rec."Import Only" then
-                                                ExMap."Field Type" := ExMap."Field Type"::Input;
-                                            ExMap.Validate("Source Table No.", irObject."Object ID");
-                                            ExMap.Validate("Source Field No.", irFields."No.");
-                                            ExMap.Insert();
+                                                NewExcelMappingLine."Field Type" := NewExcelMappingLine."Field Type"::Input;
+                                            NewExcelMappingLine.Validate("Source Table No.", Objects."Object ID");
+                                            NewExcelMappingLine.Validate("Source Field No.", Fields."No.");
+                                            NewExcelMappingLine.Insert();
                                         end;
-                                    until irFields.Next() = 0;
+                                    until Fields.Next() = 0;
                             end;
                         end;
                     end;
@@ -413,12 +367,12 @@ page 50020 "HISExcel Mapping Card"
 
                     trigger OnAction()
                     var
-                        irExMapHeader: Record "HISExcel Mapping Header";
-                        xmlMapImEx: XmlPort "Excel Mapping Definition ImEx";
+                        ExcelMappingHeader: Record "HISExcel Mapping Header";
+                        MappingXMLPort: XmlPort "Excel Mapping Definition ImEx";
                     begin
-                        irExMapHeader.SetRange("Nr.", Rec."Nr.");
-                        xmlMapImEx.SetTableView(irExMapHeader);
-                        xmlMapImEx.Run();
+                        ExcelMappingHeader.SetRange("Nr.", Rec."Nr.");
+                        MappingXMLPort.SetTableView(ExcelMappingHeader);
+                        MappingXMLPort.Run();
                     end;
                 }
                 action("Import Mapping")
@@ -427,9 +381,9 @@ page 50020 "HISExcel Mapping Card"
 
                     trigger OnAction()
                     var
-                        xmlMapImEx: XmlPort "Excel Mapping Definition ImEx";
+                        MappingXMLPort: XmlPort "Excel Mapping Definition ImEx";
                     begin
-                        xmlMapImEx.Run();
+                        MappingXMLPort.Run();
                     end;
                 }
                 action("Copy Mapping")
@@ -448,11 +402,11 @@ page 50020 "HISExcel Mapping Card"
     trigger OnModifyRecord(): Boolean
     begin
         if (Rec.Status = Rec.Status::Released) and (xRec.Status = xRec.Status::Released) then
-            Error(Errtext001);
+            Error(ErrReleasedLabel);
     end;
 
     var
-        Errtext001: Label 'It is not possible to edit released documents';
+        ErrReleasedLabel: Label 'It is not possible to edit released documents';
 
     local procedure ValidateViewFormula()
     begin
@@ -481,32 +435,32 @@ page 50020 "HISExcel Mapping Card"
 
     local procedure CopyMapping()
     var
-        DestinationLine: Record "HISExcel Mapping";
-        SourceLine: Record "HISExcel Mapping";
-        DestinationHeader: Record "HISExcel Mapping Header";
-        SourceHeader: Record "HISExcel Mapping Header";
-        fMappingList: Page "HISExcel Mapping List";
+        DestExcelMappingLine: Record "HISExcel Mapping";
+        SourceExcelMappingLine: Record "HISExcel Mapping";
+        DestExcelMappingHeader: Record "HISExcel Mapping Header";
+        SourceExcelMappingHeader: Record "HISExcel Mapping Header";
+        ExcelMappingList: Page "HISExcel Mapping List";
     begin
         Rec.TestField("Nr.");
         Rec.TestField(Description, '');
-        fMappingList.LookupMode(true);
-        if fMappingList.RunModal() = Action::LookupOK then begin
-            fMappingList.GetRecord(SourceHeader);
-            if not Confirm('Mapping %1 kopieren?', true, SourceHeader."Nr.") then
+        ExcelMappingList.LookupMode(true);
+        if ExcelMappingList.RunModal() = Action::LookupOK then begin
+            ExcelMappingList.GetRecord(SourceExcelMappingHeader);
+            if not Confirm('Mapping %1 kopieren?', true, SourceExcelMappingHeader."Nr.") then
                 exit;
-            DestinationHeader := Rec;
-            DestinationHeader.TransferFields(SourceHeader, false);
-            DestinationHeader."Nr." := Rec."Nr.";
-            DestinationHeader.Modify();
-            SourceLine.SetRange("Report No.", SourceHeader."Nr.");
-            if SourceLine.FindSet() then
+            DestExcelMappingHeader := Rec;
+            DestExcelMappingHeader.TransferFields(SourceExcelMappingHeader, false);
+            DestExcelMappingHeader."Nr." := Rec."Nr.";
+            DestExcelMappingHeader.Modify();
+            SourceExcelMappingLine.SetRange("Report No.", SourceExcelMappingHeader."Nr.");
+            if SourceExcelMappingLine.FindSet() then
                 repeat
-                    DestinationLine.Init();
-                    DestinationLine.TransferFields(SourceLine);
-                    DestinationLine."Report No." := DestinationHeader."Nr.";
-                    DestinationLine.Position := SourceLine.Position;
-                    DestinationLine.Insert();
-                until SourceLine.Next() = 0;
+                    DestExcelMappingLine.Init();
+                    DestExcelMappingLine.TransferFields(SourceExcelMappingLine);
+                    DestExcelMappingLine."Report No." := DestExcelMappingHeader."Nr.";
+                    DestExcelMappingLine.Position := SourceExcelMappingLine.Position;
+                    DestExcelMappingLine.Insert();
+                until SourceExcelMappingLine.Next() = 0;
         end;
     end;
 }

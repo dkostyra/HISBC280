@@ -1,0 +1,53 @@
+OBJECT Page 50011 Attributes
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Attribute;
+               ENU=Attributes];
+    SourceTable=Table50007;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 50003;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50002;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50001;2  ;Field     ;
+                SourceExpr=Code;
+                ImplicitType=Code20 }
+
+    { 50000;2  ;Field     ;
+                SourceExpr=Description;
+                ImplicitType=Text30 }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Description 2";
+                ImplicitType=Text30 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS027  2019-11-12  DAKO    100046691/947 New.
+    }
+    END.
+  }
+}
+

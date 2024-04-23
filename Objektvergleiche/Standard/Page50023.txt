@@ -1,0 +1,53 @@
+OBJECT Page 50023 Release Limits
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=DEU=Freigabelimits;
+    SourceTable=Table50010;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 60000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 60001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 60002;2  ;Field     ;
+                SourceExpr=Code;
+                ImplicitType=Code10 }
+
+    { 60003;2  ;Field     ;
+                SourceExpr=Limit;
+                ImplicitType=Decimal }
+
+    { 60004;2  ;Field     ;
+                SourceExpr="No. of Resources";
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS091  2020-06-18  DAKO    100056228    New Object
+    }
+    END.
+  }
+}
+

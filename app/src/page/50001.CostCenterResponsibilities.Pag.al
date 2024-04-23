@@ -1,18 +1,6 @@
 page 50001 HISCostCenterResponsibilities
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-30  stw     260          Created
-    //
-    // HIS
-    // ---
-    // 001 2022-05-18  DAKO    Merge        New Field "Purchase Order Type"
-    // 002 2023-02-28  DAKO                 New Field "Dimension Name"
-
     Caption = 'Cost Center Responsibilities';
     PageType = List;
     SourceTable = "HISCost Center Responsibility";

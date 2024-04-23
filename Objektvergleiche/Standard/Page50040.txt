@@ -1,0 +1,86 @@
+OBJECT Page 50040 Customer References PSP
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kundenreferenznummern;
+               ENU=Customer Reference Numbers];
+    SourceTable=Table50002;
+    PageType=List;
+    OnNewRecord=VAR
+                  rJob@50001 : Record 167;
+                BEGIN
+                  "Job No." := GETFILTER("Job No.");
+                  IF "Job No." <> '' THEN BEGIN
+                    rJob.GET("Job No.");
+                    "Customer No." := rJob."Sell-to Customer No.";
+                  END;
+                END;
+
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Customer Reference No.";
+                ImplicitType=Code30 }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Customer No.";
+                ImplicitType=Code20 }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Customer Name";
+                ImplicitType=Text100 }
+
+    { 50006;2  ;Field     ;
+                SourceExpr=Treated;
+                ImplicitType=Boolean }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Job No.";
+                ImplicitType=Code20 }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="User ID last modified";
+                Visible=FALSE;
+                ImplicitType=Code50 }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Date last modified";
+                Visible=FALSE;
+                ImplicitType=Date }
+
+    { 50009;1  ;Part      ;
+                SubPageLink=Customer Reference=FIELD(Customer Reference No.);
+                PagePartID=Page5025874;
+                PartType=Page }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 ?       ?           DAKO    ?            ?
+    }
+    END.
+  }
+}
+

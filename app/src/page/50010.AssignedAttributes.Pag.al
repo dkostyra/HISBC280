@@ -1,15 +1,6 @@
 page 50010 "HISAssigned Attributes"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS027  2019-11-12  DAKO    100046691/947 New.
-    // 002 HIS169  2021-01-11  DAKO    200041157    New Function "GetName"
-    // 003 HIS     2022-07-14  DAKO                 New Fields "Department Name", "Department Name 2"
-
     Caption = 'Assigned Attributes';
     PageType = List;
     SourceTable = "HISAssigned Attribute";
@@ -38,35 +29,32 @@ page 50010 "HISAssigned Attributes"
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
-        Rec."Table No." := gTableNo;
-        Rec.Reference := gReference;
-        Rec."Sub Reference" := gSubReference;
+        Rec."Table No." := GlobalTableNo;
+        Rec.Reference := GlobalReference;
+        Rec."Sub Reference" := GlobalSubReference;
     end;
 
     trigger OnOpenPage()
     begin
         Rec.FilterGroup(0);
-        Rec.SetRange("Table No.", gTableNo);
-        Rec.SetRange(Reference, gReference);
-        Rec.SetRange("Sub Reference", gSubReference);
+        Rec.SetRange("Table No.", GlobalTableNo);
+        Rec.SetRange(Reference, GlobalReference);
+        Rec.SetRange("Sub Reference", GlobalSubReference);
         Rec.FilterGroup(2);
     end;
 
-    var
-        gReference: Code[20];
-        gSubReference: Integer;
-        gTableNo: Integer;
+
 
     procedure SetReference(pTableNo: Integer; pReference: Code[20]; pSubReference: Integer)
     begin
-        gTableNo := pTableNo;
-        gReference := pReference;
-        gSubReference := pSubReference;
+        GlobalTableNo := pTableNo;
+        GlobalReference := pReference;
+        GlobalSubReference := pSubReference;
     end;
 
     local procedure GetName(): Text[80]
     var
-        AssAtt: Record "HISAssigned Attribute";
+        AssignedAttribute: Record "HISAssigned Attribute";
         Item: Record Item;
         Job: Record Job;
         Vendor: Record Vendor;
@@ -75,15 +63,12 @@ page 50010 "HISAssigned Attributes"
         i: Integer;
         NameFieldNo: Integer;
     begin
-        // HIS.DAKO++
-        AssAtt.SetRange("Table No.", gTableNo);
-        AssAtt.SetRange(Reference, gReference);
-        AssAtt.SetRange("Sub Reference", gSubReference);
-        if not AssAtt.FindFirst() then
+        AssignedAttribute.SetRange("Table No.", GlobalTableNo);
+        AssignedAttribute.SetRange(Reference, GlobalReference);
+        AssignedAttribute.SetRange("Sub Reference", GlobalSubReference);
+        if not AssignedAttribute.FindFirst() then
             exit('');
-        // HIS.DAKO--
 
-        // HIS169.DAKO++
         if Rec."Table No." = Database::Vendor then begin
             Vendor.Get(Rec.Reference);
 
@@ -135,6 +120,10 @@ page 50010 "HISAssigned Attributes"
             end;
         end;
         exit('');
-        // HIS169.DAKO--
     end;
+
+    var
+        GlobalReference: Code[20];
+        GlobalSubReference: Integer;
+        GlobalTableNo: Integer;
 }

@@ -1,6 +1,6 @@
 table 50019 "HISDimension Mapping"
 {
-    Caption = 'Dimensionsmapping';
+    Caption = 'Dimension Mapping';
     DataClassification = CustomerContent;
     DrillDownPageId = "HISDimension Mapping List";
     LookupPageId = "HISDimension Mapping List";
@@ -9,7 +9,7 @@ table 50019 "HISDimension Mapping"
     {
         field(1; Number; Code[20])
         {
-            Caption = 'Kennzeichen';
+            Caption = 'Number';
         }
         field(2; Description; Text[50])
         {
@@ -17,16 +17,16 @@ table 50019 "HISDimension Mapping"
         }
         field(12; "Job No."; Code[20])
         {
-            Caption = 'Projektnr.';
+            Caption = 'Job No.';
             TableRelation = Job."No.";
 
             trigger OnValidate()
             var
-                rJob: Record Job;
+                Job: Record Job;
             begin
-                if rJob.Get("Job No.") then begin
-                    "Job Description" := rJob.Description;
-                    "Job Cost Center" := rJob."Global Dimension 1 Code";
+                if Job.Get("Job No.") then begin
+                    "Job Description" := Job.Description;
+                    "Job Cost Center" := Job."Global Dimension 1 Code";
                 end else begin
                     "Job Description" := '';
                     "Job Cost Center" := '';
@@ -35,22 +35,22 @@ table 50019 "HISDimension Mapping"
         }
         field(13; "Job Description"; Text[100])
         {
-            Caption = 'Projekt Beschreibung';
+            Caption = 'Job Description';
         }
         field(14; "Job Cost Center"; Code[20])
         {
-            Caption = 'Kostenstelle';
+            Caption = 'Job Cost Center';
             TableRelation = "Dimension Value".Code where("Global Dimension No." = const(1));
         }
         field(15; "Dimension Code"; Code[20])
         {
-            Caption = 'Dimensionscode';
+            Caption = 'Dimension Code';
             NotBlank = true;
             TableRelation = Dimension.Code;
         }
         field(16; "Dimension Value Code"; Code[20])
         {
-            Caption = 'Dimensionswertcode';
+            Caption = 'Dimension Value Code';
             NotBlank = true;
             TableRelation = "Dimension Value".Code where("Dimension Code" = field("Dimension Code"));
         }
@@ -58,19 +58,19 @@ table 50019 "HISDimension Mapping"
         {
             CalcFormula = lookup("Dimension Value".Name where("Dimension Code" = field("Dimension Code"),
                                                                Code = field("Dimension Value Code")));
-            Caption = 'Dimensionswert Name';
+            Caption = 'Dimension Value Name';
             Editable = false;
             FieldClass = FlowField;
         }
         field(20; "Responsible Type"; Option)
         {
-            Caption = 'Verantwortlicher Art';
+            Caption = 'Responsible Type';
             OptionCaption = ' ,Kreditor,Debitor,Kontakt,Ressource';
             OptionMembers = " ",Vendor,Customer,Contact,Resource;
         }
         field(21; "Responsible Code"; Code[20])
         {
-            Caption = 'Verantwortlicher Code';
+            Caption = 'Responsible Code';
             TableRelation = if ("Responsible Type" = const(Vendor)) Vendor."No."
             else
             if ("Responsible Type" = const(Customer)) Customer."No."
@@ -81,38 +81,38 @@ table 50019 "HISDimension Mapping"
 
             trigger OnValidate()
             var
-                rContact: Record Contact;
-                rCustomer: Record Customer;
-                rResource: Record Resource;
-                rVendor: Record Vendor;
+                Contact: Record Contact;
+                Customer: Record Customer;
+                Resource: Record Resource;
+                Vendor: Record Vendor;
             begin
                 case "Responsible Type" of
                     "Responsible Type"::Vendor:
                         begin
-                            rVendor.Get("Responsible Code");
-                            "Responsible Name" := rVendor.Name;
+                            Vendor.Get("Responsible Code");
+                            "Responsible Name" := Vendor.Name;
                         end;
                     "Responsible Type"::Customer:
                         begin
-                            rCustomer.Get("Responsible Code");
-                            "Responsible Name" := rCustomer.Name;
+                            Customer.Get("Responsible Code");
+                            "Responsible Name" := Customer.Name;
                         end;
                     "Responsible Type"::Contact:
                         begin
-                            rContact.Get("Responsible Code");
-                            "Responsible Name" := rContact.Name;
+                            Contact.Get("Responsible Code");
+                            "Responsible Name" := Contact.Name;
                         end;
                     "Responsible Type"::Resource:
                         begin
-                            rResource.Get("Responsible Code");
-                            "Responsible Name" := rResource.Name;
+                            Resource.Get("Responsible Code");
+                            "Responsible Name" := Resource.Name;
                         end;
                 end; // CASE
             end;
         }
         field(22; "Responsible Name"; Text[100])
         {
-            Caption = 'Verantwortlicher Name';
+            Caption = 'Responsible Name';
         }
     }
 

@@ -1,12 +1,6 @@
 page 50021 "HISExcel Mapping Subpage"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS105  2020-07-01  DAKO                 New Object.
 
     Caption = 'Excel Mapping Subpage';
     DelayedInsert = true;
@@ -32,7 +26,7 @@ page 50021 "HISExcel Mapping Subpage"
                 field("Field Type"; Rec."Field Type")
                 {
                     Style = Attention;
-                    StyleExpr = bInputStype;
+                    StyleExpr = InputStyle;
                 }
                 field(Formula; Rec.Formula)
                 {
@@ -41,7 +35,7 @@ page 50021 "HISExcel Mapping Subpage"
                 field("Source Table No."; Rec."Source Table No.")
                 {
                     Style = StandardAccent;
-                    StyleExpr = bStyle;
+                    StyleExpr = Style;
 
                     trigger OnValidate()
                     begin
@@ -51,7 +45,7 @@ page 50021 "HISExcel Mapping Subpage"
                 field("Source Table Name"; Rec."Source Table Name")
                 {
                     Style = StandardAccent;
-                    StyleExpr = bStyle;
+                    StyleExpr = Style;
                 }
                 field("Source Field No."; Rec."Source Field No.")
                 {
@@ -59,7 +53,7 @@ page 50021 "HISExcel Mapping Subpage"
                     Lookup = true;
                     LookupPageId = "Fields Lookup";
                     Style = StandardAccent;
-                    StyleExpr = bStyle;
+                    StyleExpr = Style;
 
                     trigger OnValidate()
                     begin
@@ -69,17 +63,17 @@ page 50021 "HISExcel Mapping Subpage"
                 field("Source Field Name"; Rec."Source Field Name")
                 {
                     Style = StandardAccent;
-                    StyleExpr = bStyle;
+                    StyleExpr = Style;
                 }
                 field("View Formula"; Rec."View Formula")
                 {
                     Style = Favorable;
-                    StyleExpr = bRelatedStyle;
+                    StyleExpr = RelatedStyle;
                 }
                 field("Related to Position"; Rec."Related to Position")
                 {
                     Style = Favorable;
-                    StyleExpr = bRelatedStyle;
+                    StyleExpr = RelatedStyle;
 
                     trigger OnValidate()
                     begin
@@ -89,7 +83,7 @@ page 50021 "HISExcel Mapping Subpage"
                 field("Related to Field No."; Rec."Related to Field No.")
                 {
                     Style = Favorable;
-                    StyleExpr = bRelatedStyle;
+                    StyleExpr = RelatedStyle;
                     ToolTip = '%1';
 
                     trigger OnValidate()
@@ -104,7 +98,7 @@ page 50021 "HISExcel Mapping Subpage"
                 field("Related to Field No. 2"; Rec."Related to Field No. 2")
                 {
                     Style = Favorable;
-                    StyleExpr = bRelatedStyle;
+                    StyleExpr = RelatedStyle;
                     ToolTip = '%2';
 
                     trigger OnValidate()
@@ -119,7 +113,7 @@ page 50021 "HISExcel Mapping Subpage"
                 field("Related to Field No. 3"; Rec."Related to Field No. 3")
                 {
                     Style = Favorable;
-                    StyleExpr = bRelatedStyle;
+                    StyleExpr = RelatedStyle;
                     ToolTip = '%3';
 
                     trigger OnValidate()
@@ -134,7 +128,7 @@ page 50021 "HISExcel Mapping Subpage"
                 field("Related to Field No. 4"; Rec."Related to Field No. 4")
                 {
                     Style = Favorable;
-                    StyleExpr = bRelatedStyle;
+                    StyleExpr = RelatedStyle;
                     ToolTip = '%4';
 
                     trigger OnValidate()
@@ -149,7 +143,7 @@ page 50021 "HISExcel Mapping Subpage"
                 field("Related to Field No. 5"; Rec."Related to Field No. 5")
                 {
                     Style = Favorable;
-                    StyleExpr = bRelatedStyle;
+                    StyleExpr = RelatedStyle;
                     ToolTip = '%5';
 
                     trigger OnValidate()
@@ -270,41 +264,41 @@ page 50021 "HISExcel Mapping Subpage"
     trigger OnAfterGetRecord()
     begin
         ColID := GetxColID(Rec.Position);
-        bStyle := false;
-        bInputStype := false;
-        bRelatedStyle := false;
-        if ExHeader.Get(Rec."Report No.") then
-            if ExHeader."Detail Table No." <> 0 then
-                bStyle := Rec."Source Table No." = ExHeader."Detail Table No.";
+        Style := false;
+        InputStyle := false;
+        RelatedStyle := false;
+        if GlobalExcelMappingHeader.Get(Rec."Report No.") then
+            if GlobalExcelMappingHeader."Detail Table No." <> 0 then
+                Style := Rec."Source Table No." = GlobalExcelMappingHeader."Detail Table No.";
         if Rec."Field Type" = Rec."Field Type"::Input then
-            bInputStype := true;
+            InputStyle := true;
         if Rec."Related to Position" <> 0 then
-            bRelatedStyle := true;
+            RelatedStyle := true;
     end;
 
     trigger OnInsertRecord(BelowxRec: Boolean): Boolean
     var
-        ExHeader: Record "HISExcel Mapping Header";
+        ExcelMappingHeader: Record "HISExcel Mapping Header";
     begin
-        ExHeader.Get(Rec."Report No.");
-        if Rec."Source Table No." = ExHeader."Main Table No." then begin
+        ExcelMappingHeader.Get(Rec."Report No.");
+        if Rec."Source Table No." = ExcelMappingHeader."Main Table No." then begin
             if Rec."View Formula" = '' then begin
-                if ExHeader."Main Field No." <> 0 then begin
-                    ExHeader.CalcFields("Main Field Name", "Main Field 2 Name", "Main Field 3 Name", "Main Field 4 Name", "Main Field 5 Name", "Main Field 6 Name", "Main Field 7 Name");
-                    Rec."View Formula" := StrSubstNo('WHERE(%1=CONST(', ExHeader."Main Field Name") + '%1)';
+                if ExcelMappingHeader."Main Field No." <> 0 then begin
+                    ExcelMappingHeader.CalcFields("Main Field Name", "Main Field 2 Name", "Main Field 3 Name", "Main Field 4 Name", "Main Field 5 Name", "Main Field 6 Name", "Main Field 7 Name");
+                    Rec."View Formula" := StrSubstNo('WHERE(%1=CONST(', ExcelMappingHeader."Main Field Name") + '%1)';
                 end;
-                if ExHeader."Main Field 2 No." <> 0 then
-                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(',%1=CONST(', ExHeader."Main Field 2 Name") + '%2)';
-                if ExHeader."Main Field 3 No." <> 0 then
-                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(',%1=CONST(', ExHeader."Main Field 3 Name") + '%3)';
-                if ExHeader."Main Field 4 No." <> 0 then
-                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(',%1=CONST(', ExHeader."Main Field 4 Name") + '%4)';
-                if ExHeader."Main Field 5 No." <> 0 then
-                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(',%1=CONST(', ExHeader."Main Field 5 Name") + '%5)';
-                if ExHeader."Main Field 6 No." <> 0 then
-                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(',%1=CONST(', ExHeader."Main Field 6 Name") + '%6)';
-                if ExHeader."Main Field 7 No." <> 0 then
-                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(',%1=CONST(', ExHeader."Main Field 7 Name") + '%7)';
+                if ExcelMappingHeader."Main Field 2 No." <> 0 then
+                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(',%1=CONST(', ExcelMappingHeader."Main Field 2 Name") + '%2)';
+                if ExcelMappingHeader."Main Field 3 No." <> 0 then
+                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(',%1=CONST(', ExcelMappingHeader."Main Field 3 Name") + '%3)';
+                if ExcelMappingHeader."Main Field 4 No." <> 0 then
+                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(',%1=CONST(', ExcelMappingHeader."Main Field 4 Name") + '%4)';
+                if ExcelMappingHeader."Main Field 5 No." <> 0 then
+                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(',%1=CONST(', ExcelMappingHeader."Main Field 5 Name") + '%5)';
+                if ExcelMappingHeader."Main Field 6 No." <> 0 then
+                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(',%1=CONST(', ExcelMappingHeader."Main Field 6 Name") + '%6)';
+                if ExcelMappingHeader."Main Field 7 No." <> 0 then
+                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(',%1=CONST(', ExcelMappingHeader."Main Field 7 Name") + '%7)';
                 Rec."View Formula" := Rec."View Formula" + ')';
             end;
         end else
@@ -316,8 +310,8 @@ page 50021 "HISExcel Mapping Subpage"
 
     trigger OnModifyRecord(): Boolean
     begin
-        ExHeader.Get(Rec."Report No.");
-        if ExHeader.Status = ExHeader.Status::Released then
+        GlobalExcelMappingHeader.Get(Rec."Report No.");
+        if GlobalExcelMappingHeader.Status = GlobalExcelMappingHeader.Status::Released then
             Error(Errtext002);
     end;
 
@@ -332,10 +326,10 @@ page 50021 "HISExcel Mapping Subpage"
     end;
 
     var
-        ExHeader: Record "HISExcel Mapping Header";
-        bInputStype: Boolean;
-        bRelatedStyle: Boolean;
-        bStyle: Boolean;
+        GlobalExcelMappingHeader: Record "HISExcel Mapping Header";
+        InputStyle: Boolean;
+        RelatedStyle: Boolean;
+        Style: Boolean;
         ColID: Code[10];
         ErrText001: Label 'You cannot decrease Position 1.';
         Errtext002: Label 'It is not possible to edit released documents';
@@ -370,61 +364,61 @@ page 50021 "HISExcel Mapping Subpage"
 
     local procedure IncreasePos()
     var
-        lExMap: Record "HISExcel Mapping";
-        lNewPos: Integer;
-        lReportNo: Integer;
-        OldPos: Integer;
+        ExcelMappingLine: Record "HISExcel Mapping";
+        NewPosition: Integer;
+        ReportNumber: Integer;
+        OldPosition: Integer;
     begin
-        lReportNo := Rec."Report No.";
-        lExMap.SetCurrentKey("Report No.", Position);
-        lExMap.SetRange("Report No.", Rec."Report No.");
-        lExMap.SetFilter(Position, '%1..', Rec.Position);
-        if lExMap.FindSet(true) then begin
-            lExMap.FindLast();
+        ReportNumber := Rec."Report No.";
+        ExcelMappingLine.SetCurrentKey("Report No.", Position);
+        ExcelMappingLine.SetRange("Report No.", Rec."Report No.");
+        ExcelMappingLine.SetFilter(Position, '%1..', Rec.Position);
+        if ExcelMappingLine.FindSet(true) then begin
+            ExcelMappingLine.FindLast();
             repeat
-                OldPos := lExMap.Position;
-                lNewPos := lExMap.Position + 1;
-                lExMap.Rename(lReportNo, lNewPos);
-                ChangeRelation(OldPos, lNewPos);
-            until lExMap.Next(-1) = 0;
+                OldPosition := ExcelMappingLine.Position;
+                NewPosition := ExcelMappingLine.Position + 1;
+                ExcelMappingLine.Rename(ReportNumber, NewPosition);
+                ChangeRelation(OldPosition, NewPosition);
+            until ExcelMappingLine.Next(-1) = 0;
         end;
     end;
 
     local procedure DecreasePos()
     var
-        lExMap: Record "HISExcel Mapping";
-        lNewPos: Integer;
-        lReportNo: Integer;
-        OldPos: Integer;
+        ExcelMappingLine: Record "HISExcel Mapping";
+        NewPosition: Integer;
+        ReportNumber: Integer;
+        OldPosition: Integer;
     begin
-        lReportNo := Rec."Report No.";
-        lExMap.SetCurrentKey("Report No.", Position);
-        lExMap.SetRange("Report No.", Rec."Report No.");
-        lExMap.SetFilter(Position, '%1..', Rec.Position);
-        if lExMap.FindSet(true) then begin
-            lExMap.FindFirst();
-            if lExMap.Position = 1 then
+        ReportNumber := Rec."Report No.";
+        ExcelMappingLine.SetCurrentKey("Report No.", Position);
+        ExcelMappingLine.SetRange("Report No.", Rec."Report No.");
+        ExcelMappingLine.SetFilter(Position, '%1..', Rec.Position);
+        if ExcelMappingLine.FindSet(true) then begin
+            ExcelMappingLine.FindFirst();
+            if ExcelMappingLine.Position = 1 then
                 Error(ErrText001);
             repeat
-                OldPos := lExMap.Position;
-                lNewPos := lExMap.Position - 1;
-                lExMap.Rename(lReportNo, lNewPos);
-                ChangeRelation(OldPos, lNewPos);
-            until lExMap.Next() = 0;
+                OldPosition := ExcelMappingLine.Position;
+                NewPosition := ExcelMappingLine.Position - 1;
+                ExcelMappingLine.Rename(ReportNumber, NewPosition);
+                ChangeRelation(OldPosition, NewPosition);
+            until ExcelMappingLine.Next() = 0;
         end;
     end;
 
     local procedure ChangeRelation(pOldPos: Integer; pNewPos: Integer)
     var
-        lExMap: Record "HISExcel Mapping";
+        ExcelMappingLine: Record "HISExcel Mapping";
     begin
-        lExMap.SetRange("Report No.", Rec."Report No.");
-        lExMap.SetRange("Related to Position", pOldPos);
-        if lExMap.FindSet(true) then
+        ExcelMappingLine.SetRange("Report No.", Rec."Report No.");
+        ExcelMappingLine.SetRange("Related to Position", pOldPos);
+        if ExcelMappingLine.FindSet(true) then
             repeat
-                lExMap."Related to Position" := pNewPos;
-                lExMap.Modify();
-            until lExMap.Next() = 0;
+                ExcelMappingLine."Related to Position" := pNewPos;
+                ExcelMappingLine.Modify();
+            until ExcelMappingLine.Next() = 0;
     end;
 
     local procedure CalcViewFormula(): Text[250]

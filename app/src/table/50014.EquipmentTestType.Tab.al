@@ -46,14 +46,14 @@ table 50014 "HISEquipment Test Type"
 
             trigger OnValidate()
             var
-                irTestType: Record "HISEquipment Test Type";
+                EquipmentTestType: Record "HISEquipment Test Type";
             begin
                 if "Document Test" then begin
-                    irTestType.SetRange("Document Test", true);
-                    irTestType.SetFilter(Code, '<>%1', Code);
-                    if irTestType.FindFirst() then begin
-                        irTestType."Document Test" := false;
-                        irTestType.Modify();
+                    EquipmentTestType.SetRange("Document Test", true);
+                    EquipmentTestType.SetFilter(Code, '<>%1', Code);
+                    if EquipmentTestType.FindFirst() then begin
+                        EquipmentTestType."Document Test" := false;
+                        EquipmentTestType.Modify();
                     end;
                 end;
             end;
@@ -69,12 +69,9 @@ table 50014 "HISEquipment Test Type"
             else
             if ("Internal Test" = const(true)) Resource."No.";
         }
-        //field(70; Type; Option)
         field(70; Type; Enum HISEquipmentTypes)
         {
             Caption = 'Type';
-            // OptionCaption = ' ,Equipment,Resource,Dimension,Document,License,Occupational safety';
-            // OptionMembers = " ",Equipment,Resource,Dimension,Document,License,"Occupational safety";
         }
     }
 

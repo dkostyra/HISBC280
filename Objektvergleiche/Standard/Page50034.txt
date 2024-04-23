@@ -1,0 +1,209 @@
+OBJECT Page 50034 Audit Types
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.05.23;
+    Time=09:35:13;
+    Version List=HIS14.00,KVS14.30;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Audit Typen;
+               ENU=Audit Types];
+    SourceTable=Table50022;
+    PageType=List;
+    CardPageID=Audit Type Card;
+    OnNewRecord=BEGIN
+                  "Relevant to Assessment" := TRUE;
+                  "Job Status" := "Job Status"::"not available";
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 50009   ;    ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 50010   ;1   ;Action    ;
+                      Name=List;
+                      CaptionML=[DEU=Audit šbersicht;
+                                 ENU=Audit LIst];
+                      RunObject=Page 50036;
+                      RunPageOnRec=No;
+                      RunPageView=SORTING(Audit Type Code,Audit Type,Audit Reference);
+                      RunPageLink=Audit Type=FIELD(Type);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ListPage;
+                      PromotedCategory=Process }
+      { 50011   ;1   ;Action    ;
+                      Name=Codes;
+                      CaptionML=[DEU=Audit Codes;
+                                 ENU=Audit Codes];
+                      RunObject=Page 50035;
+                      RunPageView=SORTING(Code,Audit Type)
+                                  ORDER(Ascending);
+                      RunPageLink=Audit Type=FIELD(Code);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=QuestionaireSetup;
+                      PromotedCategory=Process }
+      { 50012   ;1   ;Action    ;
+                      Name=Sequenz Setup;
+                      CaptionML=[DEU=Sequenz Einrichtung;
+                                 ENU=Sequence Setup];
+                      RunObject=Page 50056;
+                      RunPageView=SORTING(Audit Type,Audit Type Code,Audit Reference);
+                      RunPageLink=Audit Type=FIELD(Type),
+                                  Audit Type Code=FIELD(Code);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SetupLines;
+                      PromotedCategory=Process }
+      { 50030   ;1   ;Action    ;
+                      Name=Work Package Filter Setup;
+                      CaptionML=[DEU=Arbeitspaketfilter;
+                                 ENU=Work Package Filter Setup];
+                      RunObject=Page 50111;
+                      RunPageView=SORTING(Audit Code,Work Package Code);
+                      RunPageLink=Audit Code=FIELD(Code);
+                      Image=FilterLines }
+      { 50021   ;1   ;Action    ;
+                      Name=Refresh;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=AddAction;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 pAuditToDo@50000 : Page 50089;
+                               BEGIN
+                                 pAuditToDo.SetAuditType(Code);
+                                 pAuditToDo.RUNMODAL;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr=Code;
+                ImplicitType=Code20 }
+
+    { 50003;2  ;Field     ;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 50004;2  ;Field     ;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 50015;2  ;Field     ;
+                SourceExpr=Area;
+                ImplicitType=Option }
+
+    { 50026;2  ;Field     ;
+                SourceExpr="Document Type";
+                ImplicitType=Option }
+
+    { 50028;2  ;Field     ;
+                SourceExpr="Document No. Filter";
+                ImplicitType=Text30 }
+
+    { 50020;2  ;Field     ;
+                SourceExpr="Every Document";
+                ImplicitType=Boolean }
+
+    { 50014;2  ;Field     ;
+                SourceExpr="Job Status";
+                ImplicitType=Option }
+
+    { 50023;2  ;Field     ;
+                SourceExpr="Job Date Reference";
+                ImplicitType=Option }
+
+    { 50029;2  ;Field     ;
+                SourceExpr="Job No. Filter";
+                ImplicitType=Text30 }
+
+    { 50018;2  ;Field     ;
+                CaptionML=[DEU=Zeitspanne;
+                           ENU=Timespan];
+                SourceExpr="Timespan after Job finished";
+                ImplicitType=DateFormula }
+
+    { 50017;2  ;Field     ;
+                SourceExpr="Profile Questionnaire Code";
+                OnValidate=BEGIN
+                             IF "Profile Questionnaire Code" <> '' THEN
+                               TESTFIELD(Type,Type::Contact);
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 50022;2  ;Field     ;
+                SourceExpr="Job Contacts";
+                ImplicitType=Boolean }
+
+    { 50019;2  ;Field     ;
+                SourceExpr=Mandatory;
+                ImplicitType=Boolean }
+
+    { 50013;2  ;Field     ;
+                SourceExpr=Optional;
+                ImplicitType=Boolean }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Relevant to Assessment";
+                ImplicitType=Boolean }
+
+    { 50007;2  ;Field     ;
+                SourceExpr=Standard;
+                ImplicitType=Boolean }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="No. of Audit Codes";
+                ImplicitType=Integer }
+
+    { 50024;2  ;Field     ;
+                SourceExpr="No. of Sequences";
+                ImplicitType=Integer }
+
+    { 50025;2  ;Field     ;
+                SourceExpr="No. of Audts";
+                ImplicitType=Integer }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Mail Recipient";
+                ImplicitType=Text50 }
+
+    { 50027;2  ;Field     ;
+                SourceExpr="Job Queue Processing";
+                ImplicitType=Boolean }
+
+    { 50016;2  ;Field     ;
+                SourceExpr="Job Audit";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 ?       ?           DAKO    ?            ?
+    }
+    END.
+  }
+}
+

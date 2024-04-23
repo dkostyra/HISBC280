@@ -15,16 +15,14 @@ table 50028 "HISEquipment Spare Part"
         {
             Caption = 'Code';
             TableRelation = "HISEquipment Spare Part".Code where("No." = const('0'));
-            //This property is currently not supported
-            //TestTableRelation = false;
             ValidateTableRelation = false;
 
             trigger OnValidate()
             var
-                rSparePart: Record "HISEquipment Spare Part";
+                EquipmentSparePart: Record "HISEquipment Spare Part";
             begin
-                if rSparePart.Get(0, Code) then
-                    Description := rSparePart.Description;
+                if EquipmentSparePart.Get(0, Code) then
+                    Description := EquipmentSparePart.Description;
             end;
         }
         field(3; Description; Text[50])

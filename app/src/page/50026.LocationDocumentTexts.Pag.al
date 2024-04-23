@@ -1,13 +1,6 @@
 page 50026 "HISLocation Document Texts"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 HIS109  2020-08-12  DAKO    100057653    New Object.
-
     Caption = 'Location Document Texts';
     PageType = List;
     SourceTable = "HISLocation Document Text";

@@ -1,0 +1,43 @@
+OBJECT Table 50038 Insurance Scope of Coverage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Deckungsumfang;
+               ENU=Scope of Coverage];
+    LookupPageID=Page50070;
+    DrillDownPageID=Page50070;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 2   ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Sum                 ;Decimal       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Summe;
+                                                              ENU=Sum] }
+    { 10  ;   ;Line No.            ;Integer       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+  }
+  KEYS
+  {
+    {    ;Code,Line No.                           ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

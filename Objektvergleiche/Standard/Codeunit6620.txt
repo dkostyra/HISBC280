@@ -2,9 +2,9 @@ OBJECT Codeunit 6620 Copy Document Mgt.
 {
   OBJECT-PROPERTIES
   {
-    Date=23.06.21;
-    Time=01:00:00;
-    Version List=NAVW114.20,QME1.06.12,ZPE14.00.30,AZ3.60.03,PSA14.00.30;
+    Date=26.05.23;
+    Time=11:22:30;
+    Version List=NAVW114.20,QME1.06.12,ZPE14.00.30,AZ3.60.03,PSA14.00.30,KVS14.34;
   }
   PROPERTIES
   {
@@ -426,7 +426,9 @@ OBJECT Codeunit 6620 Copy Document Mgt.
 
       // START KFW012.stw
       RecRefLoc.GET(FromDocRecordIDLoc);
-      RecordLinkLib.CopyDocLinks(FromDocRecordIDLoc,ToSalesHeader.RECORDID);
+      // HIS.DAKO++  No Links to be copied
+      //RecordLinkLib.CopyDocLinks(FromDocRecordIDLoc,ToSalesHeader.RECORDID);
+      // HIS.DAKO--
       // Event does not work because of missing DocNoOcc/VersionNo :(
       // STOP KFW012.stw
 
@@ -1051,7 +1053,9 @@ OBJECT Codeunit 6620 Copy Document Mgt.
 
       // START KFW012.stw
       RecRefLoc.GET(FromDocRecordIDLoc);
-      RecordLinkLib.CopyDocLinks(FromDocRecordIDLoc,ToPurchHeader.RECORDID);
+      // HIS.DAKO++ No Links to be copied
+      //RecordLinkLib.CopyDocLinks(FromDocRecordIDLoc,ToPurchHeader.RECORDID);
+      // HIS.DAKO--
       // STOP KFW012.stw
 
       // START KFW011.stw
@@ -9300,6 +9304,9 @@ OBJECT Codeunit 6620 Copy Document Mgt.
       028 2019-02-20  mz   2186         expand parameter in CreateTempJobJnlLine with TempJobJnlLine
                                         new function SetGetTempJobJnlLine used in CU6620
       029 2020-08-10  mr   1687         Change neg. Qty by transfer InvLedgerEntry from CM to new Invoice
+
+
+      HIS.DAKO  2033-05-26  Do not copy any Links
     }
     END.
   }

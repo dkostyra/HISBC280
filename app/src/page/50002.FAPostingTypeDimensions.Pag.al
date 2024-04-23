@@ -1,13 +1,6 @@
 page 50002 "HISFA Posting Type Dimensions"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-30  stw     272          Created
-
     Caption = 'FA Posting Type Dimensions';
     PageType = List;
     SourceTable = "HISFA Posting Type Dimensions";

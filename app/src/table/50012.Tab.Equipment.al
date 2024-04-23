@@ -41,59 +41,59 @@ table 50012 HISEquipment
 
             trigger OnValidate()
             var
-                rDimVal: Record "Dimension Value";
-                rFixAsset: Record "Fixed Asset";
-                rDimMap: Record "HISDimension Mapping";
-                rEquip: Record HISEquipment;
-                rResource: Record Resource;
+                DimensionValue: Record "Dimension Value";
+                FixedAsset: Record "Fixed Asset";
+                DimensionMapping: Record "HISDimension Mapping";
+                Equipment: Record HISEquipment;
+                Resource: Record Resource;
             begin
                 if xRec."No." <> '' then
-                    if not Confirm(txtChangeNo, false, "Equipment No.", xRec."No.") then
-                        Error(txtBreak);
+                    if not Confirm(QuestChangeAssignmentLabel, false, "Equipment No.", xRec."No.") then
+                        Error(BreakLabel);
                 if "No." <> '' then begin
-                    rEquip.SetRange(Type, Type);
-                    rEquip.SetRange("Dimension Code", "Dimension Code");
-                    rEquip.SetRange("No.", "No.");
-                    rEquip.SetFilter("Equipment No.", '<>%1', "Equipment No.");
-                    if rEquip.FindFirst() then
-                        Error(txtAlreadyExists, Type, "Dimension Code", "No.");
+                    Equipment.SetRange(Type, Type);
+                    Equipment.SetRange("Dimension Code", "Dimension Code");
+                    Equipment.SetRange("No.", "No.");
+                    Equipment.SetFilter("Equipment No.", '<>%1', "Equipment No.");
+                    if Equipment.FindFirst() then
+                        Error(ErrAlreadyExistsLabel, Type, "Dimension Code", "No.");
                 end;
 
                 if Type in [Type::Equipment, Type::License] then
-                    if rFixAsset.Get("No.") then begin
-                        if (Description <> '') and (rFixAsset.Description <> '') then begin
-                            if Confirm(txtOverwriteDescr, false, Description, rFixAsset.Description) then
-                                Description := rFixAsset.Description;
+                    if FixedAsset.Get("No.") then begin
+                        if (Description <> '') and (FixedAsset.Description <> '') then begin
+                            if Confirm(QuestOverwriteDescriptionLabel, false, Description, FixedAsset.Description) then
+                                Description := FixedAsset.Description;
                         end else
                             if Description = '' then
-                                Description := rFixAsset.Description;
+                                Description := FixedAsset.Description;
                         if "Vendor No." = '' then
-                            "Vendor No." := rFixAsset."Vendor No.";
+                            "Vendor No." := FixedAsset."Vendor No.";
                         if "Serial No." = '' then
-                            "Serial No." := rFixAsset."Serial No.";
+                            "Serial No." := FixedAsset."Serial No.";
                     end;
 
                 if Type in [Type::Resource, Type::"Occupational Safety"] then
-                    if rResource.Get("No.") then begin
-                        rResource.TestField(Blocked, false);
-                        Description := rResource.Name;
-                        Responsible := rResource."HISAgiles Substitute No.";
+                    if Resource.Get("No.") then begin
+                        Resource.TestField(Blocked, false);
+                        Description := Resource.Name;
+                        Responsible := Resource."HISAgiles Substitute No.";
                     end;
 
                 if Type = Type::Dimension then begin
-                    rDimVal.Get("Dimension Code", "No.");
-                    rDimVal.TestField(Blocked, false);
-                    if rDimMap.Get("Dimension Code", "No.") then begin
-                        if (Description <> '') and (rDimMap.Description <> '') then begin
-                            if Confirm(txtOverwriteDescr, false, Description, rDimMap.Description) then
-                                Description := rDimMap.Description;
+                    DimensionValue.Get("Dimension Code", "No.");
+                    DimensionValue.TestField(Blocked, false);
+                    if DimensionMapping.Get("Dimension Code", "No.") then begin
+                        if (Description <> '') and (DimensionMapping.Description <> '') then begin
+                            if Confirm(QuestOverwriteDescriptionLabel, false, Description, DimensionMapping.Description) then
+                                Description := DimensionMapping.Description;
                         end else
                             if Description = '' then
-                                Description := rDimMap.Description;
+                                Description := DimensionMapping.Description;
                         if "Serial No. Manufacturer" = '' then
-                            "Serial No. Manufacturer" := rDimMap.Number;
-                        if rDimMap."Responsible Type" = rDimMap."Responsible Type"::Resource then
-                            Responsible := rDimMap."Responsible Code";
+                            "Serial No. Manufacturer" := DimensionMapping.Number;
+                        if DimensionMapping."Responsible Type" = DimensionMapping."Responsible Type"::Resource then
+                            Responsible := DimensionMapping."Responsible Code";
                     end;
                 end;
             end;
@@ -163,13 +163,13 @@ table 50012 HISEquipment
 
             trigger OnValidate()
             var
-                DimMap: Record "HISDimension Mapping";
+                DimensionMapping: Record "HISDimension Mapping";
                 Job: Record Job;
-                rResource: Record Resource;
+                Resource: Record Resource;
                 JobList: Page "Job List";
             begin
-                if rResource.Get(Responsible) then
-                    "Responsible Name" := rResource.Name;
+                if Resource.Get(Responsible) then
+                    "Responsible Name" := Resource.Name;
                 if (Responsible <> '') and (Responsible <> xRec.Responsible) then begin
                     "Responsible from" := Today;
                     "Responsible to" := 0D;
@@ -183,19 +183,19 @@ table 50012 HISEquipment
                     if Type = Type::Dimension then begin
                         TestField("Dimension Code");
                         TestField("No.");
-                        if DimMap.Get("Dimension Code", "No.") then begin
-                            DimMap."Responsible Type" := DimMap."Responsible Type"::Resource;
-                            DimMap.Validate("Responsible Code", Responsible);
-                            if rResource."Global Dimension 1 Code" <> DimMap."Job Cost Center" then begin
-                                Job.SetRange("Global Dimension 1 Code", rResource."Global Dimension 1 Code");
+                        if DimensionMapping.Get("Dimension Code", "No.") then begin
+                            DimensionMapping."Responsible Type" := DimensionMapping."Responsible Type"::Resource;
+                            DimensionMapping.Validate("Responsible Code", Responsible);
+                            if Resource."Global Dimension 1 Code" <> DimensionMapping."Job Cost Center" then begin
+                                Job.SetRange("Global Dimension 1 Code", Resource."Global Dimension 1 Code");
                                 JobList.LookupMode(true);
                                 JobList.SetTableView(Job);
                                 if JobList.RunModal() = Action::LookupOK then begin
                                     JobList.GetRecord(Job);
-                                    DimMap.Validate("Job No.", Job."No.");
+                                    DimensionMapping.Validate("Job No.", Job."No.");
                                 end;
                             end;
-                            DimMap.Modify();
+                            DimensionMapping.Modify();
                         end;
                     end;
                 end;
@@ -219,15 +219,15 @@ table 50012 HISEquipment
 
             trigger OnValidate()
             var
-                rEqEntry: Record "HISEquipment Check Entry";
+                EquipmentCheckEntry: Record "HISEquipment Check Entry";
             begin
                 if "Responsible from" <> 0D then begin
-                    rEqEntry.SetRange("Equipment No.", "Equipment No.");
-                    rEqEntry.SetRange("Entry Type", rEqEntry."Entry Type"::Handover);
-                    rEqEntry.SetRange("Handover to Resource No.", Responsible);
-                    if rEqEntry.FindLast() then begin
-                        rEqEntry.Date := "Responsible from";
-                        rEqEntry.Modify();
+                    EquipmentCheckEntry.SetRange("Equipment No.", "Equipment No.");
+                    EquipmentCheckEntry.SetRange("Entry Type", EquipmentCheckEntry."Entry Type"::Handover);
+                    EquipmentCheckEntry.SetRange("Handover to Resource No.", Responsible);
+                    if EquipmentCheckEntry.FindLast() then begin
+                        EquipmentCheckEntry.Date := "Responsible from";
+                        EquipmentCheckEntry.Modify();
                     end;
                 end;
             end;
@@ -254,16 +254,16 @@ table 50012 HISEquipment
 
             trigger OnValidate()
             var
-                irOrderHeader: Record "Purchase Header";
-                irArchorderHeader: Record "Purchase Header Archive";
+                PurchaseHeader: Record "Purchase Header";
+                PurchaseHeaderArchive: Record "Purchase Header Archive";
             begin
-                if irOrderHeader.Get(irOrderHeader."Document Type"::Order, "Order No.") then begin
-                    "Vendor No." := irOrderHeader."Buy-from Vendor No.";
-                    "Acquisition date" := irOrderHeader."Document Date";
+                if PurchaseHeader.Get(PurchaseHeader."Document Type"::Order, "Order No.") then begin
+                    "Vendor No." := PurchaseHeader."Buy-from Vendor No.";
+                    "Acquisition date" := PurchaseHeader."Document Date";
                 end else
-                    if irArchorderHeader.Get(irArchorderHeader."Document Type"::Order, "Order No.") then begin
-                        "Vendor No." := irArchorderHeader."Buy-from Vendor No.";
-                        "Acquisition date" := irArchorderHeader."Document Date";
+                    if PurchaseHeaderArchive.Get(PurchaseHeaderArchive."Document Type"::Order, "Order No.") then begin
+                        "Vendor No." := PurchaseHeaderArchive."Buy-from Vendor No.";
+                        "Acquisition date" := PurchaseHeaderArchive."Document Date";
                     end;
             end;
         }
@@ -277,26 +277,26 @@ table 50012 HISEquipment
 
             trigger OnValidate()
             var
-                irOrderLine: Record "Purchase Line";
-                irArchOrderLine: Record "Purchase Line Archive";
+                PurchaseLine: Record "Purchase Line";
+                PurchaseLineArchive: Record "Purchase Line Archive";
             begin
-                if irOrderLine.Get(irOrderLine."Document Type"::Order, "Order No.", "Order Line No.") then begin
-                    "Purchase Price" := irOrderLine."Unit Cost (LCY)";
+                if PurchaseLine.Get(PurchaseLine."Document Type"::Order, "Order No.", "Order Line No.") then begin
+                    "Purchase Price" := PurchaseLine."Unit Cost (LCY)";
                     if Description = '' then
-                        Description := irOrderLine.Description;
+                        Description := PurchaseLine.Description;
                     if Model = '' then
-                        Model := CopyStr(irOrderLine."Description 2", 1, 30);
+                        Model := CopyStr(PurchaseLine."Description 2", 1, 30);
                 end else
                     if ("Order No." <> '') and ("Order Line No." <> 0) then begin
-                        irArchOrderLine.SetRange("Document Type", irArchOrderLine."Document Type"::Order);
-                        irArchOrderLine.SetRange("No.", "Order No.");
-                        irArchOrderLine.SetRange("Line No.", "Order Line No.");
-                        if irArchOrderLine.FindLast() then begin
-                            "Purchase Price" := irArchOrderLine."Unit Cost (LCY)";
+                        PurchaseLineArchive.SetRange("Document Type", PurchaseLineArchive."Document Type"::Order);
+                        PurchaseLineArchive.SetRange("No.", "Order No.");
+                        PurchaseLineArchive.SetRange("Line No.", "Order Line No.");
+                        if PurchaseLineArchive.FindLast() then begin
+                            "Purchase Price" := PurchaseLineArchive."Unit Cost (LCY)";
                             if Description = '' then
-                                Description := irArchOrderLine.Description;
+                                Description := PurchaseLineArchive.Description;
                             if Model = '' then
-                                Model := CopyStr(irArchOrderLine."Description 2", 1, 30);
+                                Model := CopyStr(PurchaseLineArchive."Description 2", 1, 30);
                         end;
                     end;
             end;
@@ -369,11 +369,11 @@ table 50012 HISEquipment
 
             trigger OnValidate()
             var
-                irPurchInvHeader: Record "Purch. Inv. Header";
+                PurchInvHeader: Record "Purch. Inv. Header";
             begin
-                if irPurchInvHeader.Get("Posted Purchase Invoice No.") then begin
-                    "Vendor No." := irPurchInvHeader."Buy-from Vendor No.";
-                    "Acquisition date" := irPurchInvHeader."Document Date";
+                if PurchInvHeader.Get("Posted Purchase Invoice No.") then begin
+                    "Vendor No." := PurchInvHeader."Buy-from Vendor No.";
+                    "Acquisition date" := PurchInvHeader."Document Date";
                 end;
             end;
         }
@@ -384,14 +384,14 @@ table 50012 HISEquipment
 
             trigger OnValidate()
             var
-                irPurchInvLine: Record "Purch. Inv. Line";
+                PurchInvLine: Record "Purch. Inv. Line";
             begin
-                if irPurchInvLine.Get("Posted Purchase Invoice No.", "Posted Purch. Invoice Line No.") then begin
-                    "Purchase Price" := irPurchInvLine."Unit Cost (LCY)";
+                if PurchInvLine.Get("Posted Purchase Invoice No.", "Posted Purch. Invoice Line No.") then begin
+                    "Purchase Price" := PurchInvLine."Unit Cost (LCY)";
                     if Description = '' then
-                        Description := irPurchInvLine.Description;
+                        Description := PurchInvLine.Description;
                     if Model = '' then
-                        Model := CopyStr(irPurchInvLine."Description 2", 1, 30);
+                        Model := CopyStr(PurchInvLine."Description 2", 1, 30);
                 end;
             end;
         }
@@ -452,12 +452,12 @@ table 50012 HISEquipment
 
             trigger OnValidate()
             var
-                rLoc: Record Location;
+                Location: Record Location;
             begin
-                if rLoc.Get("Location Code") then begin
-                    Responsible := rLoc."HISWhse. Clerk No.";
-                    rLoc.CalcFields("HISWhse. Clerk Name");
-                    "Responsible Name" := rLoc."HISWhse. Clerk Name";
+                if Location.Get("Location Code") then begin
+                    Responsible := Location."HISWhse. Clerk No.";
+                    Location.CalcFields("HISWhse. Clerk Name");
+                    "Responsible Name" := Location."HISWhse. Clerk Name";
                     "Responsible from" := Today;
                     "Responsible to" := 0D;
                     CreateNewHandOverEntry();
@@ -472,7 +472,7 @@ table 50012 HISEquipment
             trigger OnValidate()
             begin
                 if "Belongs to Equipment No." = "Equipment No." then
-                    Error(MainEqNoErr, "Belongs to Equipment No.");
+                    Error(ErrMainEquipmentNoLabel, "Belongs to Equipment No.");
             end;
         }
         field(91; "Belongs to Equipment No."; Code[20])
@@ -542,11 +542,11 @@ table 50012 HISEquipment
 
             trigger OnValidate()
             var
-                ItemCat: Record "Item Category";
+                ItemCategory: Record "Item Category";
             begin
-                if ItemCat.Get("Product Group Code") then
-                    if ItemCat."Parent Category" <> '' then
-                        "Item Category Code" := ItemCat."Parent Category";
+                if ItemCategory.Get("Product Group Code") then
+                    if ItemCategory."Parent Category" <> '' then
+                        "Item Category Code" := ItemCategory."Parent Category";
             end;
         }
         field(5706; "Item Category Description"; Text[100])
@@ -605,26 +605,26 @@ table 50012 HISEquipment
 
             trigger OnValidate()
             var
-                rEqEntry: Record "HISEquipment Check Entry";
-                rTestType: Record "HISEquipment Test Type";
+                EquipmentCheckEntry: Record "HISEquipment Check Entry";
+                EquipmentTestType: Record "HISEquipment Test Type";
             begin
                 if "Trigger Test Type" <> '' then
                     if "Trigger Date" <> 0D then begin
-                        rTestType.Get("Trigger Test Type");
-                        rEqEntry.SetRange("Equipment No.", "Equipment No.");
-                        rEqEntry.SetRange("Test Type", rTestType.Code);
-                        if rEqEntry.FindFirst() then
+                        EquipmentTestType.Get("Trigger Test Type");
+                        EquipmentCheckEntry.SetRange("Equipment No.", "Equipment No.");
+                        EquipmentCheckEntry.SetRange("Test Type", EquipmentTestType.Code);
+                        if EquipmentCheckEntry.FindFirst() then
                             exit;
-                        rEqEntry.Init();
-                        rEqEntry."Equipment No." := "Equipment No.";
-                        rEqEntry."Entry Type" := rEqEntry."Entry Type"::Test;
-                        rEqEntry."Entry Date" := Today;
-                        rEqEntry.Date := "Trigger Date";
-                        rEqEntry."Test Type" := "Trigger Test Type";
-                        rEqEntry.Open := true;
-                        rEqEntry."User ID" := UserId;
-                        rEqEntry.Insert(true);
-                        if (rTestType."Test Mandatory") and ("Test Mandatory" = false) then begin
+                        EquipmentCheckEntry.Init();
+                        EquipmentCheckEntry."Equipment No." := "Equipment No.";
+                        EquipmentCheckEntry."Entry Type" := EquipmentCheckEntry."Entry Type"::Test;
+                        EquipmentCheckEntry."Entry Date" := Today;
+                        EquipmentCheckEntry.Date := "Trigger Date";
+                        EquipmentCheckEntry."Test Type" := "Trigger Test Type";
+                        EquipmentCheckEntry.Open := true;
+                        EquipmentCheckEntry."User ID" := UserId;
+                        EquipmentCheckEntry.Insert(true);
+                        if (EquipmentTestType."Test Mandatory") and ("Test Mandatory" = false) then begin
                             "Test Mandatory" := true;
                             Modify();
                         end;
@@ -698,7 +698,7 @@ table 50012 HISEquipment
 
             trigger OnValidate()
             begin
-                if ("Contract Ending Date" <> 0D) and ("Contract Latest Termination" <> EmptyDF) then
+                if ("Contract Ending Date" <> 0D) and ("Contract Latest Termination" <> EmptyDateFormula) then
                     "Contract Latest Term. Date" := CalcDate("Contract Latest Termination", "Contract Ending Date");
             end;
         }
@@ -725,7 +725,7 @@ table 50012 HISEquipment
 
             trigger OnValidate()
             begin
-                if ("Contract Ending Date" <> 0D) and ("Contract Latest Termination" <> EmptyDF) then
+                if ("Contract Ending Date" <> 0D) and ("Contract Latest Termination" <> EmptyDateFormula) then
                     "Contract Latest Term. Date" := CalcDate("Contract Latest Termination", "Contract Ending Date");
             end;
         }
@@ -781,13 +781,13 @@ table 50012 HISEquipment
 
     trigger OnDelete()
     var
-        RecordLinkLib: Codeunit "Record Link Management";
-        EquipmentEntry: Record "HISEquipment Check Entry";
+        RecordLinkManagement: Codeunit "Record Link Management";
+        EquipmentCheckEntry: Record "HISEquipment Check Entry";
         EquipmentSparePart: Record "HISEquipment Spare Part";
     begin
-        RecordLinkLib.RemoveLinks(Rec);
-        EquipmentEntry.SetRange("Equipment No.", "Equipment No.");
-        EquipmentEntry.DeleteAll;
+        RecordLinkManagement.RemoveLinks(Rec);
+        EquipmentCheckEntry.SetRange("Equipment No.", "Equipment No.");
+        EquipmentCheckEntry.DeleteAll;
         EquipmentSparePart.SetRange("No.", "Equipment No.");
         EquipmentSparePart.DeleteAll;
     end;
@@ -799,7 +799,7 @@ table 50012 HISEquipment
         if "Equipment No." = '' then begin
             GLSetup.Get();
             GLSetup.TestField("HISEquipment Nos.");
-            NoSeriesMgt.InitSeries(GLSetup."HISEquipment Nos.", xRec."No. Series", 0D, "Equipment No.", "No. Series");
+            NoSeriesManagement.InitSeries(GLSetup."HISEquipment Nos.", xRec."No. Series", 0D, "Equipment No.", "No. Series");
         end;
         SetRecordID();
         "Insert Date" := CurrentDateTime;
@@ -814,33 +814,33 @@ table 50012 HISEquipment
     end;
 
     var
-        NoSeriesMgt: Codeunit NoSeriesManagement;
-        fQtyInput: Page "HISQuantity Enter";
-        EmptyDF: DateFormula;
-        ConfNoOfNew: Label 'Do you want to create %1 Equipment Records?';
-        DimensionExistsErr: Label 'Dimension %1 already exists.';
-        EntryExistsErr: Label '%1 %2 %3 cannot be changed because of existing entries!';
-        FixAssetExistsErr: Label 'Fixed Asset %1 already exists.';
-        MainEqNoErr: Label 'It is not possible to assign Equipment No. %1 as Main Equipment.';
-        ResourceExistsErr: Label 'Resource %1 already exists.';
-        txtAlreadyExists: Label '%1 %2 %3 already exists!';
-        txtBreak: Label 'Processing has been interrupted.';
-        txtChangeNo: Label 'Equipment %1 is already assigned to %2. Doc you really want to change the assignment?';
-        txtInsertFromPurchorder: Label 'Please enter the Quantity of new Equipment Cards';
-        txtOverwriteDescr: Label 'Do you want to overwrite Description %1 with %2?';
+        NoSeriesManagement: Codeunit NoSeriesManagement;
+        QuantityEnter: Page "HISQuantity Enter";
+        EmptyDateFormula: DateFormula;
+        QuestCreatEquipentLabel: Label 'Do you want to create %1 Equipment Records?';
+        ErrDimensionExistsLabel: Label 'Dimension %1 already exists.';
+        ErrEntryExistsLabel: Label '%1 %2 %3 cannot be changed because of existing entries!';
+        ErrFixAssetExistsLabel: Label 'Fixed Asset %1 already exists.';
+        ErrMainEquipmentNoLabel: Label 'It is not possible to assign Equipment No. %1 as Main Equipment.';
+        ErrResourceExistsLabel: Label 'Resource %1 already exists.';
+        ErrAlreadyExistsLabel: Label '%1 %2 %3 already exists!';
+        BreakLabel: Label 'Processing has been interrupted.';
+        QuestChangeAssignmentLabel: Label 'Equipment %1 is already assigned to %2. Doc you really want to change the assignment?';
+        QuestEnterQuantityLabel: Label 'Please enter the Quantity of new Equipment Cards';
+        QuestOverwriteDescriptionLabel: Label 'Do you want to overwrite Description %1 with %2?';
 
     local procedure CreateNewHandOverEntry()
     var
-        rEQEntry: Record "HISEquipment Check Entry";
+        EquipmentCheckEntry: Record "HISEquipment Check Entry";
     begin
-        rEQEntry.Init();
-        rEQEntry."Equipment No." := "Equipment No.";
-        rEQEntry."Entry Type" := rEQEntry."Entry Type"::Handover;
-        rEQEntry."Entry Date" := Today;
-        rEQEntry.Date := Today;
-        rEQEntry."Handover to Resource No." := Responsible;
-        rEQEntry."Handover to Resouce Name" := "Responsible Name";
-        rEQEntry.Insert(true);
+        EquipmentCheckEntry.Init();
+        EquipmentCheckEntry."Equipment No." := "Equipment No.";
+        EquipmentCheckEntry."Entry Type" := EquipmentCheckEntry."Entry Type"::Handover;
+        EquipmentCheckEntry."Entry Date" := Today;
+        EquipmentCheckEntry.Date := Today;
+        EquipmentCheckEntry."Handover to Resource No." := Responsible;
+        EquipmentCheckEntry."Handover to Resouce Name" := "Responsible Name";
+        EquipmentCheckEntry.Insert(true);
     end;
 
     procedure SetDateFilter()
@@ -850,376 +850,376 @@ table 50012 HISEquipment
 
     local procedure TestExistingEntries()
     var
-        rEQEntry: Record "HISEquipment Check Entry";
+        EquipmentCheckEntry: Record "HISEquipment Check Entry";
     begin
-        rEQEntry.SetRange("Equipment No.", "Equipment No.");
-        if rEQEntry.FindFirst() then
-            Error(EntryExistsErr, xRec.Type, xRec."Dimension Code", xRec."No.");
+        EquipmentCheckEntry.SetRange("Equipment No.", "Equipment No.");
+        if EquipmentCheckEntry.FindFirst() then
+            Error(ErrEntryExistsLabel, xRec.Type, xRec."Dimension Code", xRec."No.");
     end;
 
     procedure SetRecordID()
     var
-        RecRefLoc: RecordRef;
+        RecordRef: RecordRef;
     begin
-        RecRefLoc.GetTable(Rec);
-        RecID := RecRefLoc.RecordId;
-        RecIDtxt := Format(RecRefLoc.RecordId);
+        RecordRef.GetTable(Rec);
+        RecID := RecordRef.RecordId;
+        RecIDtxt := Format(RecordRef.RecordId);
     end;
 
-    procedure InsertFromResource(pResource: Record Resource)
+    procedure InsertFromResource(Resource: Record Resource)
     var
-        rEq: Record HISEquipment;
-        fEq: Page "HISEquipment Card";
+        Equipment: Record HISEquipment;
+        EquipmentCard: Page "HISEquipment Card";
     begin
-        rEq.SetRange(Type, rEq.Type::Resource);
-        rEq.SetRange("No.", pResource."No.");
-        if rEq.FindFirst() then
-            Error(ResourceExistsErr, pResource."No.");
-        rEq.Reset();
-        rEq.Init();
-        rEq.Type := rEq.Type::Resource;
-        rEq."No." := pResource."No.";
-        rEq.Description := pResource.Name;
-        rEq.Status_old := rEq.Status_old::new;
-        rEq.Status := rEq.Status::Ready;
-        rEq."Block Reason" := rEq."Block Reason"::Empty;
-        rEq.Insert(true);
+        Equipment.SetRange(Type, Equipment.Type::Resource);
+        Equipment.SetRange("No.", Resource."No.");
+        if Equipment.FindFirst() then
+            Error(ErrResourceExistsLabel, Resource."No.");
+        Equipment.Reset();
+        Equipment.Init();
+        Equipment.Type := Equipment.Type::Resource;
+        Equipment."No." := Resource."No.";
+        Equipment.Description := Resource.Name;
+        Equipment.Status_old := Equipment.Status_old::new;
+        Equipment.Status := Equipment.Status::Ready;
+        Equipment."Block Reason" := Equipment."Block Reason"::Empty;
+        Equipment.Insert(true);
         Commit();
-        fEq.SetRecord(rEq);
-        fEq.RunModal();
+        EquipmentCard.SetRecord(Equipment);
+        EquipmentCard.RunModal();
     end;
 
-    procedure InsertFromDimension(pDimVal: Record "Dimension Value")
+    procedure InsertFromDimension(DimensionValue: Record "Dimension Value")
     var
-        rDimMap: Record "HISDimension Mapping";
-        rEq: Record HISEquipment;
-        fEq: Page "HISEquipment Card";
+        DimensionMapping: Record "HISDimension Mapping";
+        Equipment: Record HISEquipment;
+        EquipmentCard: Page "HISEquipment Card";
     begin
-        rEq.SetRange(Type, rEq.Type::Dimension);
-        rEq.SetRange("Dimension Code", pDimVal."Dimension Code");
-        rEq.SetRange("No.", pDimVal.Code);
-        if rEq.FindFirst() then
-            Error(DimensionExistsErr, pDimVal.Code);
-        rEq.Reset();
-        rEq.Init();
-        rEq.Type := rEq.Type::Dimension;
-        rEq."Dimension Code" := pDimVal."Dimension Code";
-        rEq."No." := pDimVal.Code;
-        rEq.Description := pDimVal.HISDescription;
-        rEq.Status_old := rEq.Status_old::new;
-        rEq.Status := rEq.Status::Ready;
-        rEq."Block Reason" := rEq."Block Reason"::Empty;
-        rEq.Insert(true);
-        rDimMap.SetRange("Dimension Code", pDimVal."Dimension Code");
-        rDimMap.SetRange("Dimension Value Code", pDimVal.Code);
-        rDimMap.SetRange("Responsible Type", rDimMap."Responsible Type"::Resource);
-        if rDimMap.FindFirst() then begin
-            if rDimMap."Responsible Code" <> '' then begin
-                rEq.Validate(Responsible, rDimMap."Responsible Code");
-                rEq.Status_old := rEq.Status_old::"loaned out";
-                rEq.Status := rEq.Status::LoandedOut;
-                rEq."Block Reason" := rEq."Block Reason"::Empty;
+        Equipment.SetRange(Type, Equipment.Type::Dimension);
+        Equipment.SetRange("Dimension Code", DimensionValue."Dimension Code");
+        Equipment.SetRange("No.", DimensionValue.Code);
+        if Equipment.FindFirst() then
+            Error(ErrDimensionExistsLabel, DimensionValue.Code);
+        Equipment.Reset();
+        Equipment.Init();
+        Equipment.Type := Equipment.Type::Dimension;
+        Equipment."Dimension Code" := DimensionValue."Dimension Code";
+        Equipment."No." := DimensionValue.Code;
+        Equipment.Description := DimensionValue.HISDescription;
+        Equipment.Status_old := Equipment.Status_old::new;
+        Equipment.Status := Equipment.Status::Ready;
+        Equipment."Block Reason" := Equipment."Block Reason"::Empty;
+        Equipment.Insert(true);
+        DimensionMapping.SetRange("Dimension Code", DimensionValue."Dimension Code");
+        DimensionMapping.SetRange("Dimension Value Code", DimensionValue.Code);
+        DimensionMapping.SetRange("Responsible Type", DimensionMapping."Responsible Type"::Resource);
+        if DimensionMapping.FindFirst() then begin
+            if DimensionMapping."Responsible Code" <> '' then begin
+                Equipment.Validate(Responsible, DimensionMapping."Responsible Code");
+                Equipment.Status_old := Equipment.Status_old::"loaned out";
+                Equipment.Status := Equipment.Status::LoandedOut;
+                Equipment."Block Reason" := Equipment."Block Reason"::Empty;
             end;
-            rEq."Serial No." := rDimMap.Number;
+            Equipment."Serial No." := DimensionMapping.Number;
         end;
-        rEq.Modify();
+        Equipment.Modify();
         Commit();
-        fEq.SetRecord(rEq);
-        fEq.RunModal();
+        EquipmentCard.SetRecord(Equipment);
+        EquipmentCard.RunModal();
     end;
 
-    procedure InsertFromPurchInv(pPurchInvLine: Record "Purch. Inv. Line")
+    procedure InsertFromPurchInv(PurchInvLine: Record "Purch. Inv. Line")
     var
-        rEq: Record HISEquipment;
-        fEq: Page "HISEquipment Card";
+        Equipment: Record HISEquipment;
+        EquipmentCard: Page "HISEquipment Card";
         i: Integer;
         NoOfRemaining: Integer;
     begin
-        rEq.SetRange("Posted Purchase Invoice No.", pPurchInvLine."Document No.");
-        rEq.SetRange("Posted Purch. Invoice Line No.", pPurchInvLine."Line No.");
-        if rEq.FindLast() then
-            NoOfRemaining := Round(pPurchInvLine."Quantity (Base)", 1) - rEq.Count
+        Equipment.SetRange("Posted Purchase Invoice No.", PurchInvLine."Document No.");
+        Equipment.SetRange("Posted Purch. Invoice Line No.", PurchInvLine."Line No.");
+        if Equipment.FindLast() then
+            NoOfRemaining := Round(PurchInvLine."Quantity (Base)", 1) - Equipment.Count
         else
-            NoOfRemaining := Round(pPurchInvLine."Quantity (Base)", 1);
+            NoOfRemaining := Round(PurchInvLine."Quantity (Base)", 1);
 
         if NoOfRemaining > 0 then begin
-            fQtyInput.SetQuantity(NoOfRemaining, txtInsertFromPurchorder);
-            fQtyInput.LookupMode(true);
-            if fQtyInput.RunModal() = Action::LookupOK then
-                NoOfRemaining := fQtyInput.GetQuantity()
+            QuantityEnter.SetQuantity(NoOfRemaining, QuestEnterQuantityLabel);
+            QuantityEnter.LookupMode(true);
+            if QuantityEnter.RunModal() = Action::LookupOK then
+                NoOfRemaining := QuantityEnter.GetQuantity()
             else
                 Error('');
         end;
         if NoOfRemaining > 0 then begin
-            rEq.LockTable(true);
-            if pPurchInvLine.Type in [pPurchInvLine.Type::"Fixed Asset", pPurchInvLine.Type::Resource] then
+            Equipment.LockTable(true);
+            if PurchInvLine.Type in [PurchInvLine.Type::"Fixed Asset", PurchInvLine.Type::Resource] then
                 NoOfRemaining := 1;
-            if not Confirm(ConfNoOfNew, true, NoOfRemaining) then
+            if not Confirm(QuestCreatEquipentLabel, true, NoOfRemaining) then
                 exit;
             for i := 1 to NoOfRemaining do begin
-                rEq.Reset();
-                Clear(rEq);
-                rEq.Init();
-                case pPurchInvLine.Type of
-                    pPurchInvLine.Type::"Fixed Asset":
+                Equipment.Reset();
+                Clear(Equipment);
+                Equipment.Init();
+                case PurchInvLine.Type of
+                    PurchInvLine.Type::"Fixed Asset":
                         begin
-                            rEq.Type := rEq.Type::Equipment;
-                            rEq.Validate("No.", pPurchInvLine."No.");
+                            Equipment.Type := Equipment.Type::Equipment;
+                            Equipment.Validate("No.", PurchInvLine."No.");
                         end;
-                    pPurchInvLine.Type::Resource:
+                    PurchInvLine.Type::Resource:
                         begin
-                            rEq.Type := rEq.Type::Resource;
-                            rEq.Validate("No.", pPurchInvLine."No.");
+                            Equipment.Type := Equipment.Type::Resource;
+                            Equipment.Validate("No.", PurchInvLine."No.");
                         end;
                     else
-                        rEq.Type := rEq.Type::Equipment;
+                        Equipment.Type := Equipment.Type::Equipment;
                 end;  //CASE
-                rEq.Description := pPurchInvLine.Description;
-                rEq.Validate("Posted Purchase Invoice No.", pPurchInvLine."Document No.");
-                rEq.Validate("Posted Purch. Invoice Line No.", pPurchInvLine."Line No.");
-                rEq.Validate("Order No.", pPurchInvLine."Order No.");
-                rEq.Validate("Order Line No.", pPurchInvLine."Order Line No.");
-                rEq.Status_old := rEq.Status_old::new;
-                rEq.Status := rEq.Status::Ready;
-                rEq."Block Reason" := rEq."Block Reason"::Empty;
-                rEq.Insert(true);
+                Equipment.Description := PurchInvLine.Description;
+                Equipment.Validate("Posted Purchase Invoice No.", PurchInvLine."Document No.");
+                Equipment.Validate("Posted Purch. Invoice Line No.", PurchInvLine."Line No.");
+                Equipment.Validate("Order No.", PurchInvLine."Order No.");
+                Equipment.Validate("Order Line No.", PurchInvLine."Order Line No.");
+                Equipment.Status_old := Equipment.Status_old::new;
+                Equipment.Status := Equipment.Status::Ready;
+                Equipment."Block Reason" := Equipment."Block Reason"::Empty;
+                Equipment.Insert(true);
                 Commit();
             end;
         end;
 
-        fEq.SetRecord(rEq);
-        fEq.RunModal();
+        EquipmentCard.SetRecord(Equipment);
+        EquipmentCard.RunModal();
     end;
 
     procedure InsertFromFixedAsset(pFixAsset: Record "Fixed Asset")
     var
-        rFAEntry: Record "FA Ledger Entry";
-        rEq: Record HISEquipment;
-        rPurchInvLine: Record "Purch. Inv. Line";
-        fEq: Page "HISEquipment Card";
+        FALedgerEntry: Record "FA Ledger Entry";
+        Equipment: Record HISEquipment;
+        PurchInvLine: Record "Purch. Inv. Line";
+        EquipmentCard: Page "HISEquipment Card";
     begin
-        rEq.SetRange(Type, rEq.Type::Equipment);
-        rEq.SetRange("No.", pFixAsset."No.");
-        if rEq.FindFirst() then
-            Error(FixAssetExistsErr, pFixAsset."No.");
-        rEq.Reset();
-        rEq.Init();
-        rEq.Type := rEq.Type::Equipment;
-        rEq."No." := pFixAsset."No.";
-        rEq.Description := pFixAsset.Description;
-        rEq."Vendor No." := pFixAsset."Vendor No.";
-        rEq.Status_old := rEq.Status_old::new;
-        rEq.Status := rEq.Status::Ready;
-        rEq."Block Reason" := rEq."Block Reason"::Empty;
-        rEq.Insert(true);
+        Equipment.SetRange(Type, Equipment.Type::Equipment);
+        Equipment.SetRange("No.", pFixAsset."No.");
+        if Equipment.FindFirst() then
+            Error(ErrFixAssetExistsLabel, pFixAsset."No.");
+        Equipment.Reset();
+        Equipment.Init();
+        Equipment.Type := Equipment.Type::Equipment;
+        Equipment."No." := pFixAsset."No.";
+        Equipment.Description := pFixAsset.Description;
+        Equipment."Vendor No." := pFixAsset."Vendor No.";
+        Equipment.Status_old := Equipment.Status_old::new;
+        Equipment.Status := Equipment.Status::Ready;
+        Equipment."Block Reason" := Equipment."Block Reason"::Empty;
+        Equipment.Insert(true);
         Commit();
-        rFAEntry.SetRange("FA No.", pFixAsset."No.");
-        rFAEntry.SetRange("Document Type", rFAEntry."Document Type"::Invoice);
-        if rFAEntry.FindFirst() then begin
-            rEq.Validate("Posted Purchase Invoice No.", rFAEntry."Document No.");
-            rPurchInvLine.SetRange("Document No.", rFAEntry."Document No.");
-            rPurchInvLine.SetRange(Type, rPurchInvLine.Type::"Fixed Asset");
-            rPurchInvLine.SetRange("No.", pFixAsset."No.");
-            if rPurchInvLine.FindFirst() then
-                rEq.Validate("Posted Purch. Invoice Line No.", rPurchInvLine."Line No.");
-            rEq.Modify();
+        FALedgerEntry.SetRange("FA No.", pFixAsset."No.");
+        FALedgerEntry.SetRange("Document Type", FALedgerEntry."Document Type"::Invoice);
+        if FALedgerEntry.FindFirst() then begin
+            Equipment.Validate("Posted Purchase Invoice No.", FALedgerEntry."Document No.");
+            PurchInvLine.SetRange("Document No.", FALedgerEntry."Document No.");
+            PurchInvLine.SetRange(Type, PurchInvLine.Type::"Fixed Asset");
+            PurchInvLine.SetRange("No.", pFixAsset."No.");
+            if PurchInvLine.FindFirst() then
+                Equipment.Validate("Posted Purch. Invoice Line No.", PurchInvLine."Line No.");
+            Equipment.Modify();
         end;
-        fEq.SetRecord(rEq);
-        fEq.RunModal();
+        EquipmentCard.SetRecord(Equipment);
+        EquipmentCard.RunModal();
     end;
 
-    procedure InsertFromPurchOrder(pPurchOrderLine: Record "Purchase Line")
+    procedure InsertFromPurchOrder(PurchaseLine: Record "Purchase Line")
     var
-        rPurchLineRel: Record "CDC Purchase Line Relationship";
-        rEq: Record HISEquipment;
-        fEq: Page "HISEquipment Card";
-        fEqList: Page "HISEquipment List";
+        CDCPurchaseLineRel: Record "CDC Purchase Line Relationship";
+        Equipment: Record HISEquipment;
+        EquipmentCard: Page "HISEquipment Card";
+        EquipmentList: Page "HISEquipment List";
         i: Integer;
         NoOfRemaining: Integer;
-        txtErrNoPurchLineExists: Label 'To create a relation to Equipment from a Purchase Invoice, you need to connect your Invoice Line with a Order Line (Function "Get order Lines DC"), ';
+        ErrNoPurchLineExistsLabel: Label 'To create a relation to Equipment from a Purchase Invoice, you need to connect your Invoice Line with a Order Line (Function "Get order Lines DC"), ';
     begin
-        if pPurchOrderLine."Document Type" = pPurchOrderLine."Document Type"::Order then begin
-            rEq.SetRange("Order No.", pPurchOrderLine."Document No.");
-            rEq.SetRange("Order Line No.", pPurchOrderLine."Line No.");
+        if PurchaseLine."Document Type" = PurchaseLine."Document Type"::Order then begin
+            Equipment.SetRange("Order No.", PurchaseLine."Document No.");
+            Equipment.SetRange("Order Line No.", PurchaseLine."Line No.");
         end else begin
             // Check Purch.-Line Relation
-            rPurchLineRel.SetRange("Document Type", pPurchOrderLine."Document Type");
-            rPurchLineRel.SetRange("Document No.", pPurchOrderLine."Document No.");
-            rPurchLineRel.SetRange("Document Line No.", pPurchOrderLine."Line No.");
-            rPurchLineRel.SetRange("Related Document Type", rPurchLineRel."Related Document Type"::Order);
-            if not rPurchLineRel.FindLast() then
-                Error(txtErrNoPurchLineExists);
+            CDCPurchaseLineRel.SetRange("Document Type", PurchaseLine."Document Type");
+            CDCPurchaseLineRel.SetRange("Document No.", PurchaseLine."Document No.");
+            CDCPurchaseLineRel.SetRange("Document Line No.", PurchaseLine."Line No.");
+            CDCPurchaseLineRel.SetRange("Related Document Type", CDCPurchaseLineRel."Related Document Type"::Order);
+            if not CDCPurchaseLineRel.FindLast() then
+                Error(ErrNoPurchLineExistsLabel);
 
-            rEq.SetRange("Order No.", rPurchLineRel."Related Document No.");
-            rEq.SetRange("Order Line No.", rPurchLineRel."Related Line No.");
+            Equipment.SetRange("Order No.", CDCPurchaseLineRel."Related Document No.");
+            Equipment.SetRange("Order Line No.", CDCPurchaseLineRel."Related Line No.");
         end;
-        if rEq.FindLast() then
-            NoOfRemaining := Round(pPurchOrderLine."Quantity (Base)", 1) - rEq.Count
+        if Equipment.FindLast() then
+            NoOfRemaining := Round(PurchaseLine."Quantity (Base)", 1) - Equipment.Count
         else
-            NoOfRemaining := Round(pPurchOrderLine."Quantity (Base)", 1);
+            NoOfRemaining := Round(PurchaseLine."Quantity (Base)", 1);
         if NoOfRemaining > 0 then begin
-            fQtyInput.SetQuantity(NoOfRemaining, txtInsertFromPurchorder);
-            fQtyInput.LookupMode(true);
-            if fQtyInput.RunModal() = Action::LookupOK then
-                NoOfRemaining := fQtyInput.GetQuantity()
+            QuantityEnter.SetQuantity(NoOfRemaining, QuestEnterQuantityLabel);
+            QuantityEnter.LookupMode(true);
+            if QuantityEnter.RunModal() = Action::LookupOK then
+                NoOfRemaining := QuantityEnter.GetQuantity()
             else
                 NoOfRemaining := 0;
         end;
         if NoOfRemaining > 0 then begin
-            rEq.LockTable(true);
-            if pPurchOrderLine.Type in [pPurchOrderLine.Type::"Fixed Asset", pPurchOrderLine.Type::Resource] then
+            Equipment.LockTable(true);
+            if PurchaseLine.Type in [PurchaseLine.Type::"Fixed Asset", PurchaseLine.Type::Resource] then
                 NoOfRemaining := 1;
-            if not Confirm(ConfNoOfNew, true, NoOfRemaining) then
+            if not Confirm(QuestCreatEquipentLabel, true, NoOfRemaining) then
                 exit;
             for i := 1 to NoOfRemaining do begin
-                rEq.Reset();
-                Clear(rEq);
-                rEq.Init();
-                case pPurchOrderLine.Type of
-                    pPurchOrderLine.Type::"Fixed Asset":
+                Equipment.Reset();
+                Clear(Equipment);
+                Equipment.Init();
+                case PurchaseLine.Type of
+                    PurchaseLine.Type::"Fixed Asset":
                         begin
-                            rEq.Type := rEq.Type::Equipment;
-                            rEq.Validate("No.", pPurchOrderLine."No.");
+                            Equipment.Type := Equipment.Type::Equipment;
+                            Equipment.Validate("No.", PurchaseLine."No.");
                         end;
-                    pPurchOrderLine.Type::Resource:
+                    PurchaseLine.Type::Resource:
                         begin
-                            rEq.Type := rEq.Type::Resource;
-                            rEq.Validate("No.", pPurchOrderLine."No.");
+                            Equipment.Type := Equipment.Type::Resource;
+                            Equipment.Validate("No.", PurchaseLine."No.");
                         end;
                     else
-                        rEq.Type := rEq.Type::Equipment;
+                        Equipment.Type := Equipment.Type::Equipment;
                 end;  //CASE
 
-                rEq.Description := pPurchOrderLine.Description;
-                if pPurchOrderLine."Document Type" = pPurchOrderLine."Document Type"::Invoice then begin
-                    rEq.Validate("Order No.", rPurchLineRel."Related Document No.");
-                    rEq.Validate("Order Line No.", rPurchLineRel."Related Line No.");
+                Equipment.Description := PurchaseLine.Description;
+                if PurchaseLine."Document Type" = PurchaseLine."Document Type"::Invoice then begin
+                    Equipment.Validate("Order No.", CDCPurchaseLineRel."Related Document No.");
+                    Equipment.Validate("Order Line No.", CDCPurchaseLineRel."Related Line No.");
                 end else begin
-                    rEq.Validate("Order No.", pPurchOrderLine."Document No.");
-                    rEq.Validate("Order Line No.", pPurchOrderLine."Line No.");
+                    Equipment.Validate("Order No.", PurchaseLine."Document No.");
+                    Equipment.Validate("Order Line No.", PurchaseLine."Line No.");
                 end;
-                rEq.Status_old := rEq.Status_old::new;
-                rEq.Status := rEq.Status::Ready;
-                rEq."Block Reason" := rEq."Block Reason"::Empty;
-                rEq.Insert(true);
+                Equipment.Status_old := Equipment.Status_old::new;
+                Equipment.Status := Equipment.Status::Ready;
+                Equipment."Block Reason" := Equipment."Block Reason"::Empty;
+                Equipment.Insert(true);
                 Commit();
             end;
         end;
-        if rEq.Count > 1 then begin
-            fEqList.SetTableView(rEq);
-            fEqList.RunModal();
+        if Equipment.Count > 1 then begin
+            EquipmentList.SetTableView(Equipment);
+            EquipmentList.RunModal();
         end else
-            if rEq.FindLast() then begin
-                fEq.SetRecord(rEq);
-                fEq.RunModal();
+            if Equipment.FindLast() then begin
+                EquipmentCard.SetRecord(Equipment);
+                EquipmentCard.RunModal();
             end;
     end;
 
-    procedure InsertFromArchPurchOrder(pArchOrderLine: Record "Purchase Line Archive")
+    procedure InsertFromArchPurchOrder(PurchaseLineArchive: Record "Purchase Line Archive")
     var
-        rEq: Record HISEquipment;
+        Equipment: Record HISEquipment;
         PurchInvLine: Record "Purch. Inv. Line";
-        fEq: Page "HISEquipment Card";
+        EquipmentCard: Page "HISEquipment Card";
         i: Integer;
         NoOfRemaining: Integer;
     begin
-        rEq.SetRange("Order No.", pArchOrderLine."Document No.");
-        rEq.SetRange("Order Line No.", pArchOrderLine."Line No.");
-        if rEq.FindLast() then
-            NoOfRemaining := Round(pArchOrderLine."Quantity (Base)", 1) - rEq.Count
+        Equipment.SetRange("Order No.", PurchaseLineArchive."Document No.");
+        Equipment.SetRange("Order Line No.", PurchaseLineArchive."Line No.");
+        if Equipment.FindLast() then
+            NoOfRemaining := Round(PurchaseLineArchive."Quantity (Base)", 1) - Equipment.Count
         else
-            NoOfRemaining := Round(pArchOrderLine."Quantity (Base)", 1);
+            NoOfRemaining := Round(PurchaseLineArchive."Quantity (Base)", 1);
 
         if NoOfRemaining > 0 then begin
-            fQtyInput.SetQuantity(NoOfRemaining, txtInsertFromPurchorder);
-            fQtyInput.LookupMode(true);
-            if fQtyInput.RunModal() = Action::LookupOK then
-                NoOfRemaining := fQtyInput.GetQuantity()
+            QuantityEnter.SetQuantity(NoOfRemaining, QuestEnterQuantityLabel);
+            QuantityEnter.LookupMode(true);
+            if QuantityEnter.RunModal() = Action::LookupOK then
+                NoOfRemaining := QuantityEnter.GetQuantity()
             else
                 Error('');
         end;
 
         if NoOfRemaining > 0 then begin
-            rEq.LockTable(true);
-            if pArchOrderLine.Type in [pArchOrderLine.Type::"Fixed Asset", pArchOrderLine.Type::Resource] then
+            Equipment.LockTable(true);
+            if PurchaseLineArchive.Type in [PurchaseLineArchive.Type::"Fixed Asset", PurchaseLineArchive.Type::Resource] then
                 NoOfRemaining := 1;
-            if not Confirm(ConfNoOfNew, true, NoOfRemaining) then
+            if not Confirm(QuestCreatEquipentLabel, true, NoOfRemaining) then
                 exit;
             for i := 1 to NoOfRemaining do begin
-                rEq.Reset();
-                Clear(rEq);
-                rEq.Init();
-                case pArchOrderLine.Type of
-                    pArchOrderLine.Type::"Fixed Asset":
+                Equipment.Reset();
+                Clear(Equipment);
+                Equipment.Init();
+                case PurchaseLineArchive.Type of
+                    PurchaseLineArchive.Type::"Fixed Asset":
                         begin
-                            rEq.Type := rEq.Type::Equipment;
-                            rEq.Validate("No.", pArchOrderLine."No.");
+                            Equipment.Type := Equipment.Type::Equipment;
+                            Equipment.Validate("No.", PurchaseLineArchive."No.");
                         end;
-                    pArchOrderLine.Type::Resource:
+                    PurchaseLineArchive.Type::Resource:
                         begin
-                            rEq.Type := rEq.Type::Resource;
-                            rEq.Validate("No.", pArchOrderLine."No.");
+                            Equipment.Type := Equipment.Type::Resource;
+                            Equipment.Validate("No.", PurchaseLineArchive."No.");
                         end;
                     else
-                        rEq.Type := rEq.Type::Equipment;
+                        Equipment.Type := Equipment.Type::Equipment;
                 end;  //CASE
 
-                rEq.Description := pArchOrderLine.Description;
-                rEq.Validate("Order No.", pArchOrderLine."Document No.");
-                rEq.Validate("Order Line No.", pArchOrderLine."Line No.");
+                Equipment.Description := PurchaseLineArchive.Description;
+                Equipment.Validate("Order No.", PurchaseLineArchive."Document No.");
+                Equipment.Validate("Order Line No.", PurchaseLineArchive."Line No.");
                 PurchInvLine.Reset();
-                PurchInvLine.SetRange("Order No.", pArchOrderLine."Document No.");
-                PurchInvLine.SetRange("Order Line No.", pArchOrderLine."Line No.");
+                PurchInvLine.SetRange("Order No.", PurchaseLineArchive."Document No.");
+                PurchInvLine.SetRange("Order Line No.", PurchaseLineArchive."Line No.");
                 if PurchInvLine.FindFirst() then begin
-                    rEq.Validate("Posted Purchase Invoice No.", PurchInvLine."Document No.");
-                    rEq.Validate("Posted Purch. Invoice Line No.", PurchInvLine."Line No.");
+                    Equipment.Validate("Posted Purchase Invoice No.", PurchInvLine."Document No.");
+                    Equipment.Validate("Posted Purch. Invoice Line No.", PurchInvLine."Line No.");
                 end;
-                rEq.Insert(true);
-                rEq.Status_old := rEq.Status_old::new;
-                rEq.Status := rEq.Status::Ready;
-                rEq."Block Reason" := rEq."Block Reason"::Empty;
+                Equipment.Insert(true);
+                Equipment.Status_old := Equipment.Status_old::new;
+                Equipment.Status := Equipment.Status::Ready;
+                Equipment."Block Reason" := Equipment."Block Reason"::Empty;
                 Commit();
             end;
         end;
 
-        fEq.SetRecord(rEq);
-        fEq.RunModal();
+        EquipmentCard.SetRecord(Equipment);
+        EquipmentCard.RunModal();
     end;
 
-    procedure CopyEquipment(pSourceEqRec: Record HISEquipment)
+    procedure CopyEquipment(SourceEquipment: Record HISEquipment)
     var
-        rDestEqRec: Record HISEquipment;
-        rDestRP: Record "HISEquipment Spare Part";
-        rSourceSP: Record "HISEquipment Spare Part";
-        txtCopyEq: Label 'New Equipment No. %1 %2 created.';
+        DestinationEquipment: Record HISEquipment;
+        DestinationSparePart: Record "HISEquipment Spare Part";
+        SourceSparePart: Record "HISEquipment Spare Part";
+        MsgEquipmentCopiedLabel: Label 'New Equipment No. %1 %2 created.';
     begin
-        rDestEqRec.Init();
-        rDestEqRec.TransferFields(pSourceEqRec, false);
-        rDestEqRec.Status_old := rDestEqRec.Status_old::new;
-        rDestEqRec.Status := rDestEqRec.Status::Ready;
-        rDestEqRec."Block Reason" := rDestEqRec."Block Reason"::Empty;
-        rDestEqRec."Serial No. Manufacturer" := '';
-        rDestEqRec.Responsible := '';
-        rDestEqRec."Responsible Name" := '';
-        rDestEqRec.Insert(true);
-        rSourceSP.SetRange("No.", pSourceEqRec."Equipment No.");
-        if rSourceSP.FindSet(false) then
+        DestinationEquipment.Init();
+        DestinationEquipment.TransferFields(SourceEquipment, false);
+        DestinationEquipment.Status_old := DestinationEquipment.Status_old::new;
+        DestinationEquipment.Status := DestinationEquipment.Status::Ready;
+        DestinationEquipment."Block Reason" := DestinationEquipment."Block Reason"::Empty;
+        DestinationEquipment."Serial No. Manufacturer" := '';
+        DestinationEquipment.Responsible := '';
+        DestinationEquipment."Responsible Name" := '';
+        DestinationEquipment.Insert(true);
+        SourceSparePart.SetRange("No.", SourceEquipment."Equipment No.");
+        if SourceSparePart.FindSet(false) then
             repeat
-                rDestRP.Init();
-                rDestRP.TransferFields(rSourceSP, true);
-                rDestRP."No." := rDestEqRec."Equipment No.";
-                rDestRP.Insert();
-            until rSourceSP.Next() = 0;
-        Message(txtCopyEq, rDestEqRec."Equipment No.", rDestEqRec.Description);
+                DestinationSparePart.Init();
+                DestinationSparePart.TransferFields(SourceSparePart, true);
+                DestinationSparePart."No." := DestinationEquipment."Equipment No.";
+                DestinationSparePart.Insert();
+            until SourceSparePart.Next() = 0;
+        Message(MsgEquipmentCopiedLabel, DestinationEquipment."Equipment No.", DestinationEquipment.Description);
     end;
 
-    procedure UpdateReleations(pEqNo: Code[20])
+    procedure UpdateReleations(EquipmentNo: Code[20])
     var
         Equipment: Record HISEquipment;
         PurchInvLine: Record "Purch. Inv. Line";
     begin
-        if pEqNo <> '' then
-            Equipment.SetRange("Equipment No.", pEqNo);
+        if EquipmentNo <> '' then
+            Equipment.SetRange("Equipment No.", EquipmentNo);
         if Equipment.FindSet(true) then
             repeat
                 if (Equipment."Order Line No." = 0) and (Equipment."Posted Purch. Invoice Line No." <> 0) then
@@ -1241,19 +1241,19 @@ table 50012 HISEquipment
             until Equipment.Next() = 0;
     end;
 
-    procedure AssistEdit(OldEq: Record HISEquipment): Boolean
+    procedure AssistEdit(OldEquipment: Record HISEquipment): Boolean
     var
-        GLSetup: Record "General Ledger Setup";
-        rEq: Record HISEquipment;
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        Equipment: Record HISEquipment;
     begin
-        rEq := Rec;
-        GLSetup.Get();
-        GLSetup.TestField("HISEquipment Nos.");
-        if NoSeriesMgt.SelectSeries(GLSetup."HISEquipment Nos.", OldEq."No. Series", rEq."No. Series") then begin
-            GLSetup.Get();
-            GLSetup.TestField("HISEquipment Nos.");
-            NoSeriesMgt.SetSeries(rEq."Equipment No.");
-            Rec := rEq;
+        Equipment := Rec;
+        GeneralLedgerSetup.Get();
+        GeneralLedgerSetup.TestField("HISEquipment Nos.");
+        if NoSeriesManagement.SelectSeries(GeneralLedgerSetup."HISEquipment Nos.", OldEquipment."No. Series", Equipment."No. Series") then begin
+            GeneralLedgerSetup.Get();
+            GeneralLedgerSetup.TestField("HISEquipment Nos.");
+            NoSeriesManagement.SetSeries(Equipment."Equipment No.");
+            Rec := Equipment;
             exit(true);
         end;
     end;

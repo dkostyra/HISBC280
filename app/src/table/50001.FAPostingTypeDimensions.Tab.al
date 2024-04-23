@@ -1,11 +1,5 @@
 table 50001 "HISFA Posting Type Dimensions"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-10  stw     272          Created
 
     Caption = 'FA Posting Type Dimensions';
     DataClassification = CustomerContent;
@@ -26,8 +20,8 @@ table 50001 "HISFA Posting Type Dimensions"
 
             trigger OnValidate()
             begin
-                if DimValue.Get("Dimension Code", "Dimension Value Code") then
-                    Name := DimValue.Name;
+                if DimensionValue.Get("Dimension Code", "Dimension Value Code") then
+                    Name := DimensionValue.Name;
             end;
         }
         field(3; Name; Text[30])
@@ -60,37 +54,37 @@ table 50001 "HISFA Posting Type Dimensions"
     }
 
     var
-        DimValue: Record "Dimension Value";
+        DimensionValue: Record "Dimension Value";
 
-    internal procedure AssignFAPostingDim(FaPostingTypePar: Enum "Gen. Journal Line FA Posting Type"; FaReclassEntryPar: Boolean; var ActDimSetIDVar: Integer)
+    internal procedure AssignFAPostingDim(FaPostingType: Enum "Gen. Journal Line FA Posting Type"; FaReclassEntry: Boolean; var ActualDimSetID: Integer)
     var
         DimSetEntry: Record "Dimension Set Entry";
-        tempDimSetEntryLoc: Record "Dimension Set Entry" temporary;
-        faPostingDimLoc: Record "HISFA Posting Type Dimensions";
-        dimMgtLoc: Codeunit DimensionManagement;
+        DimensionSetEntryTemp: Record "Dimension Set Entry" temporary;
+        FaPostingTypeDimension: Record "HISFA Posting Type Dimensions";
+        DimensionManagement: Codeunit DimensionManagement;
     begin
-        DimSetEntry.SetRange("Dimension Set ID", ActDimSetIDVar);
+        DimSetEntry.SetRange("Dimension Set ID", ActualDimSetID);
         if DimSetEntry.FindFirst() then
             repeat
-                if tempDimSetEntryLoc.Get(0, DimSetEntry."Dimension Code") then
-                    tempDimSetEntryLoc.Delete();
-                tempDimSetEntryLoc := DimSetEntry;
-                tempDimSetEntryLoc."Dimension Set ID" := 0;
-                tempDimSetEntryLoc.Insert();
+                if DimensionSetEntryTemp.Get(0, DimSetEntry."Dimension Code") then
+                    DimensionSetEntryTemp.Delete();
+                DimensionSetEntryTemp := DimSetEntry;
+                DimensionSetEntryTemp."Dimension Set ID" := 0;
+                DimensionSetEntryTemp.Insert();
             until DimSetEntry.Next() = 0;
 
-        faPostingDimLoc.SetCurrentKey("FA Posting Type", "FA Reclassification Entry");
-        faPostingDimLoc.SetRange("FA Posting Type", FaPostingTypePar);
-        faPostingDimLoc.SetRange("FA Reclassification Entry", FaReclassEntryPar);
-        if faPostingDimLoc.FindFirst() then begin
-            if tempDimSetEntryLoc.Get(0, faPostingDimLoc."Dimension Code") then
-                tempDimSetEntryLoc.Delete();
-            tempDimSetEntryLoc.Init();
-            tempDimSetEntryLoc."Dimension Set ID" := 0;
-            tempDimSetEntryLoc.Validate("Dimension Code", faPostingDimLoc."Dimension Code");
-            tempDimSetEntryLoc.Validate("Dimension Value Code", faPostingDimLoc."Dimension Value Code");
-            tempDimSetEntryLoc.Insert();
-            ActDimSetIDVar := dimMgtLoc.GetDimensionSetID(tempDimSetEntryLoc);
+        FaPostingTypeDimension.SetCurrentKey("FA Posting Type", "FA Reclassification Entry");
+        FaPostingTypeDimension.SetRange("FA Posting Type", FaPostingType);
+        FaPostingTypeDimension.SetRange("FA Reclassification Entry", FaReclassEntry);
+        if FaPostingTypeDimension.FindFirst() then begin
+            if DimensionSetEntryTemp.Get(0, FaPostingTypeDimension."Dimension Code") then
+                DimensionSetEntryTemp.Delete();
+            DimensionSetEntryTemp.Init();
+            DimensionSetEntryTemp."Dimension Set ID" := 0;
+            DimensionSetEntryTemp.Validate("Dimension Code", FaPostingTypeDimension."Dimension Code");
+            DimensionSetEntryTemp.Validate("Dimension Value Code", FaPostingTypeDimension."Dimension Value Code");
+            DimensionSetEntryTemp.Insert();
+            ActualDimSetID := DimensionManagement.GetDimensionSetID(DimensionSetEntryTemp);
         end;
     end;
 }
