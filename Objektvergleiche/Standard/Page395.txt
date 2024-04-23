@@ -324,6 +324,16 @@ OBJECT Page 395 General Posting Setup Card
                 Importance=Additional;
                 ImplicitType=Code20 }
 
+    { 50000;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Revaluation Inv. Adjmt. Acc.";
+                ImplicitType=Code20 }
+
+    { 50001;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Phys. Inventory Adjmt. Account";
+                ImplicitType=Code20 }
+
     { 33  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das erwartete Lagerregulierungen (positive und negative) gebucht werden sollen.;
                            ENU=Specifies the number of the G/L account to which you want the program to post expected inventory adjustments (positive and negative).];
@@ -354,6 +364,23 @@ OBJECT Page 395 General Posting Setup Card
                 ApplicationArea=#Assembly,#Manufacturing;
                 SourceExpr="Purchase Variance Account";
                 Importance=Additional;
+                ImplicitType=Code20 }
+
+    { 50002;1  ;Group     ;
+                CaptionML=[DEU=Produktion;
+                           ENU=Manufacturing];
+                Description=KVS New;
+                Visible=PostInvAdjmtAccountsVisible;
+                GroupType=Group }
+
+    { 50003;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Direct Cost Capacity Account";
+                ImplicitType=Code20 }
+
+    { 50004;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Overhead Capacity Account";
                 ImplicitType=Code20 }
 
     { 5   ;1   ;Group     ;
@@ -388,6 +415,8 @@ OBJECT Page 395 General Posting Setup Card
       PurchLineDiscVisible@1009 : Boolean;
       PurchInvDiscVisible@1008 : Boolean;
       ShowAllAccounts@1001 : Boolean;
+      _KVS_@50000 : Boolean;
+      PostInvAdjmtAccountsVisible@50001 : Boolean INDATASET;
 
     BEGIN
     {

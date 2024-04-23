@@ -295,6 +295,14 @@ OBJECT Page 314 General Posting Setup
                 SourceExpr="Inventory Adjmt. Account";
                 ImplicitType=Code20 }
 
+    { 50002;2  ;Field     ;
+                SourceExpr="Revaluation Inv. Adjmt. Acc.";
+                ImplicitType=Code20 }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Phys. Inventory Adjmt. Account";
+                ImplicitType=Code20 }
+
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das erwartete Lagerregulierungen (positive und negative) gebucht werden sollen.;
                            ENU=Specifies the number of the G/L account to which you want to post expected inventory adjustments (positive and negative).];
@@ -357,6 +365,8 @@ OBJECT Page 314 General Posting Setup
       PurchLineDiscVisible@1002 : Boolean;
       PurchInvDiscVisible@1000 : Boolean;
       ShowAllAccounts@1007 : Boolean;
+      _KVS_@50000 : Integer;
+      PostInvAdjmtAccountsVisible@50001 : Boolean INDATASET;
 
     BEGIN
     {

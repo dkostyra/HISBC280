@@ -4,38 +4,10 @@ pageextension 50075 "HISShip-to Address List" extends "Ship-to Address List"
         CustFilter: Code[20];
         HIS_CopyAdressQst: Label 'Ship-to Address does not exist for Customer %2. Do you want to copy this Address?';
 
-    //Unsupported feature: Code Insertion on "OnClosePage".
-
     trigger OnClosePage()
-    begin
-
-        //DAKO ++
-        HISOnClosePage();
-        //DAKO --
-    end;
-
-    //Unsupported feature: Code Insertion on "OnOpenPage".
-
-    trigger OnOpenPage()
-    begin
-
-        // DAKO ++
-        HISOnOpenPage();
-        // DAKO --
-    end;
-
-    local procedure HISOnOpenPage()
-    begin
-        // DAKO ++
-        CustFilter := Rec.GetFilter("Customer No.");
-        // DAKO --
-    end;
-
-    local procedure HISOnClosePage()
     var
         ShiptoAddressLoc: Record "Ship-to Address";
     begin
-        // DAKO ++
         if CustFilter = '' then
             exit;
 
@@ -48,7 +20,11 @@ pageextension 50075 "HISShip-to Address List" extends "Ship-to Address List"
                 if ShiptoAddressLoc.Insert() then
                     Rec := ShiptoAddressLoc;
             end;
-        // DAKO --
+    end;
+
+    trigger OnOpenPage()
+    begin
+        CustFilter := Rec.GetFilter("Customer No.");
     end;
 }
 
