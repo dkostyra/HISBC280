@@ -2,9 +2,9 @@ OBJECT Codeunit 5988 Serv-Documents Mgt.
 {
   OBJECT-PROPERTIES
   {
-    Date=31.07.20;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.16,KFW9.00.20,PSA14.00.20;
+    Version List=NAVW114.16,KFW9.00.20,PSA14.00.20,KVSECM14.00;
   }
   PROPERTIES
   {
@@ -2299,6 +2299,15 @@ OBJECT Codeunit 5988 Serv-Documents Mgt.
     BEGIN
     END;
 
+    LOCAL PROCEDURE _ECMF_@50001();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE ECMOnAfterPostServiceDocument@50000(ServiceHeaderPar@50005 : Record 5900;InvoiceNoPar@50004 : Code[20];CreditMemoNoPar@50003 : Code[20];ShipmenNoPar@50002 : Code[20]);
+    BEGIN
+    END;
+
     BEGIN
     {
       ---------------------------------------------------------------
@@ -2342,6 +2351,14 @@ OBJECT Codeunit 5988 Serv-Documents Mgt.
       006 2016-12-07  mr                Upgrade to NAV2017
       007 2019-03-22  dm   2203         Multiple lines of code moved to subscriber cu 5025951
       008 2019-06-14  stw  2249         Moved Function from DimMGt. to PSADimMgt.
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ECMModule
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-13  stw     1594         Implemented ECM Back Again
     }
     END.
   }

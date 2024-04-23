@@ -1,5 +1,5 @@
 
-page 50100 "HISHR Job Time Role Center"
+page 50041 "HISHR Job Time Role Center"
 {
     Caption = 'Role Center';
     PageType = RoleCenter;

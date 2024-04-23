@@ -38,34 +38,34 @@ table 50016 "HISEPlan Mapping"
 
             trigger OnLookup()
             var
-                rWorkPack: Record "KVSPSAWork Package";
-                rUoM: Record "Unit of Measure";
-                rVendor: Record Vendor;
-                pWorkPackList: Page "KVSPSAWork Packages";
-                pUOM: Page "Units of Measure";
-                pVendor: Page "Vendor List";
+                WorkPackage: Record "KVSPSAWork Package";
+                UnitOfMeasure: Record "Unit of Measure";
+                Vendor: Record Vendor;
+                WorkPackageList: Page "KVSPSAWork Packages";
+                UnitOfMeasureList: Page "Units of Measure";
+                VendorList: Page "Vendor List";
             begin
                 if Type = Type::BOM then
                     if "Field Index" = 20 then begin
-                        pWorkPackList.LookupMode(true);
-                        if pWorkPackList.RunModal() = Action::LookupOK then begin
-                            pWorkPackList.GetRecord(rWorkPack);
-                            "New Field Value" := rWorkPack.Code;
+                        WorkPackageList.LookupMode(true);
+                        if WorkPackageList.RunModal() = Action::LookupOK then begin
+                            WorkPackageList.GetRecord(WorkPackage);
+                            "New Field Value" := WorkPackage.Code;
                         end;
                     end;
                 if Type = Type::Item then begin
                     if "Field Index" = 6 then begin
-                        pVendor.LookupMode(true);
-                        if pVendor.RunModal() = Action::LookupOK then begin
-                            pVendor.GetRecord(rVendor);
-                            "New Field Value" := rVendor."No.";
+                        VendorList.LookupMode(true);
+                        if VendorList.RunModal() = Action::LookupOK then begin
+                            VendorList.GetRecord(Vendor);
+                            "New Field Value" := Vendor."No.";
                         end;
                     end;
                     if "Field Index" = 13 then begin
-                        pUOM.LookupMode(true);
-                        if pUOM.RunModal() = Action::LookupOK then begin
-                            pUOM.GetRecord(rUoM);
-                            "New Field Value" := rUoM.Code;
+                        UnitOfMeasureList.LookupMode(true);
+                        if UnitOfMeasureList.RunModal() = Action::LookupOK then begin
+                            UnitOfMeasureList.GetRecord(UnitOfMeasure);
+                            "New Field Value" := UnitOfMeasure.Code;
                         end;
                     end;
                 end;

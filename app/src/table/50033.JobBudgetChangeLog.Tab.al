@@ -101,7 +101,6 @@ table 50033 "HISJob Budget Change Log"
         if RecRef.Get(ChangeLogEntry."Record ID") then begin
             KeyString := RecRef.GetPosition(true);
 
-            //JobPSPLine.SETPOSITION(KeyString);
             JobPSPLine.SetView(StrSubstNo('WHERE(%1)', KeyString));
             if JobPSPLine.FindFirst() then begin
                 RecFound := true;
@@ -113,14 +112,12 @@ table 50033 "HISJob Budget Change Log"
                 JobBudEntry."Line No." := JobPSPLine."Line No.";
                 JobBudEntry."Starting Date" := JobPSPLine."Starting Date";
                 JobBudEntry.Description := JobPSPLine.Description;
-                //"Total Price (LCY)" := JobPSPLine."Total Price (LCY)";
                 JobBudEntry.Active := JobPSPLine.Active;
                 JobBudEntry."Work Status" := JobPSPLine."Work Status";
                 JobBudEntry."HISCustomer Reference" := JobPSPLine."HISCustomer Reference";
                 if ChangeLogEntry.GetLocalOldValue() <> '' then begin
                     Evaluate(DecOldValue, ChangeLogEntry.GetLocalOldValue());
                     JobBudEntry."Old Value" := Format(DecOldValue, 0);
-                    //,'<Sign><Integer><Decimals>');
                 end else begin
                     JobBudEntry."Old Value" := '0';
                     DecOldValue := 0;
@@ -129,7 +126,6 @@ table 50033 "HISJob Budget Change Log"
                 if ChangeLogEntry.GetLocalNewValue() <> '' then begin
                     Evaluate(DecNewValue, ChangeLogEntry.GetLocalNewValue());
                     JobBudEntry."New Value" := Format(DecNewValue, 0);
-                    //,'<Sign><Integer><Decimals>');
                 end else begin
                     JobBudEntry."New Value" := '0';
                     DecNewValue := 0;
@@ -153,9 +149,7 @@ table 50033 "HISJob Budget Change Log"
                 Evaluate(DecNewValue, ChangeLogEntry.GetLocalNewValue());
             JobBudEntry."Job No." := ChangeLogEntry."Primary Key Field 1 Value";
             JobBudEntry."Old Value" := Format(DecOldValue, 0);
-            //,'<Sign><Integer><Decimals>');
             JobBudEntry."New Value" := Format(DecNewValue, 0);
-            //,'<Sign><Integer><Decimals>');
             JobBudEntry.Difference := DecNewValue - DecOldValue;
             JobBudEntry."Total Price (LCY)" := DecNewValue;
             JobBudEntry."Change Log Entry No." := ChangeLogEntry."Entry No.";

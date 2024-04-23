@@ -40,8 +40,6 @@ table 50021 "HISEPlan Log"
         {
             Caption = 'Item No.';
             TableRelation = Item."No.";
-            //This property is currently not supported
-            //TestTableRelation = false;
             ValidateTableRelation = false;
         }
         field(21; "BOM No."; Text[250])

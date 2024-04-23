@@ -16,7 +16,7 @@ table 50020 "HISEPlan Item Im-/Export"
 
             trigger OnValidate()
             begin
-                ePlanMgt.CheckItemsForLine(Rec);
+                EPlanManagement.CheckItemsForLine(Rec);
             end;
         }
         field(3; "Item No."; Code[20])
@@ -24,13 +24,11 @@ table 50020 "HISEPlan Item Im-/Export"
             Caption = 'NAV Item No.';
             Description = 'ERP Nummer';
             TableRelation = Item."No.";
-            //This property is currently not supported
-            //TestTableRelation = false;
             ValidateTableRelation = false;
 
             trigger OnValidate()
             begin
-                ePlanMgt.CheckItemsForLine(Rec);
+                EPlanManagement.CheckItemsForLine(Rec);
             end;
         }
         field(4; "Vendor Item No."; Code[250])
@@ -55,7 +53,7 @@ table 50020 "HISEPlan Item Im-/Export"
 
             trigger OnValidate()
             begin
-                ePlanMgt.CheckItemsForLine(Rec);
+                EPlanManagement.CheckItemsForLine(Rec);
             end;
         }
         field(8; "EPlan Description"; Text[250])
@@ -90,7 +88,7 @@ table 50020 "HISEPlan Item Im-/Export"
 
             trigger OnValidate()
             begin
-                ePlanMgt.CheckItemsForLine(Rec);
+                EPlanManagement.CheckItemsForLine(Rec);
             end;
         }
         field(14; Blocked; Boolean)
@@ -145,5 +143,5 @@ table 50020 "HISEPlan Item Im-/Export"
     end;
 
     var
-        ePlanMgt: Codeunit "HISEPlan Mgt";
+        EPlanManagement: Codeunit "HISEPlan Mgt";
 }

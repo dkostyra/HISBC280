@@ -1,11 +1,5 @@
 table 50018 "HISExcel Mapping"
 {
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS105  2020-07-01  DAKO                 New Object.
 
     Caption = 'Excel Mapping';
     DataClassification = CustomerContent;
@@ -25,12 +19,9 @@ table 50018 "HISExcel Mapping"
         {
             Caption = 'Headline';
         }
-        //field(4; "Field Type"; Option)
         field(4; "Field Type"; Enum HISExcelMappingFieldTypes)
         {
             Caption = 'Field Type';
-            // OptionCaption = 'Export,Input,Formula';
-            // OptionMembers = Export,Input,Formula;
 
             trigger OnValidate()
             begin
@@ -72,44 +63,39 @@ table 50018 "HISExcel Mapping"
         field(100; "Source Table No."; Integer)
         {
             Caption = 'Source Table No.';
-            // TableRelation = Object.ID WHERE(Type = CONST(Table));
-            //This property is currently not supported
-            //TestTableRelation = false;
-            // ValidateTableRelation = false;
+            TableRelation = AllObjWithCaption."Object ID" where("Object Type" = const(Table));
 
             trigger OnValidate()
             var
-                lExMap: Record "HISExcel Mapping";
-                ExHeader: Record "HISExcel Mapping Header";
+                ExcelMappingLine: Record "HISExcel Mapping";
+                ExcelMappingHeader: Record "HISExcel Mapping Header";
             begin
-                ExHeader.Get("Report No.");
-                if "Source Table No." = ExHeader."Main Table No." then begin
-                    //IF "View Formula" = '' THEN BEGIN
-                    if ExHeader."Main Field No." <> 0 then begin
-                        ExHeader.CalcFields("Main Field Name", "Main Field 2 Name", "Main Field 3 Name", "Main Field 4 Name");
-                        "View Formula" := StrSubstNo('WHERE(%1=CONST(', ExHeader."Main Field Name") + '%1)';
+                ExcelMappingHeader.Get("Report No.");
+                if "Source Table No." = ExcelMappingHeader."Main Table No." then begin
+                    if ExcelMappingHeader."Main Field No." <> 0 then begin
+                        ExcelMappingHeader.CalcFields("Main Field Name", "Main Field 2 Name", "Main Field 3 Name", "Main Field 4 Name");
+                        "View Formula" := StrSubstNo('WHERE(%1=CONST(', ExcelMappingHeader."Main Field Name") + '%1)';
                     end;
-                    if ExHeader."Main Field 2 No." <> 0 then
-                        "View Formula" := "View Formula" + StrSubstNo(',%1=CONST(', ExHeader."Main Field 2 Name") + '%2)';
-                    if ExHeader."Main Field 3 No." <> 0 then
-                        "View Formula" := "View Formula" + StrSubstNo(',%1=CONST(', ExHeader."Main Field 3 Name") + '%3)';
-                    if ExHeader."Main Field 4 No." <> 0 then
-                        "View Formula" := "View Formula" + StrSubstNo(',%1=CONST(', ExHeader."Main Field 3 Name") + '%4)';
+                    if ExcelMappingHeader."Main Field 2 No." <> 0 then
+                        "View Formula" := "View Formula" + StrSubstNo(',%1=CONST(', ExcelMappingHeader."Main Field 2 Name") + '%2)';
+                    if ExcelMappingHeader."Main Field 3 No." <> 0 then
+                        "View Formula" := "View Formula" + StrSubstNo(',%1=CONST(', ExcelMappingHeader."Main Field 3 Name") + '%3)';
+                    if ExcelMappingHeader."Main Field 4 No." <> 0 then
+                        "View Formula" := "View Formula" + StrSubstNo(',%1=CONST(', ExcelMappingHeader."Main Field 3 Name") + '%4)';
                     "View Formula" := "View Formula" + ')';
-                    //END;
                 end else begin
-                    lExMap.SetRange("Report No.", "Report No.");
-                    lExMap.SetRange("Source Table No.", "Source Table No.");
-                    lExMap.SetFilter("View Formula", '<>%1', '');
-                    lExMap.SetFilter(Position, '<>%1', Position);
-                    if lExMap.FindLast() then begin
-                        "View Formula" := lExMap."View Formula";
-                        "Related to Position" := lExMap."Related to Position";
-                        "Related to Field No." := lExMap."Related to Field No.";
-                        "Related to Field No. 2" := lExMap."Related to Field No. 2";
-                        "Related to Field No. 3" := lExMap."Related to Field No. 3";
-                        "Related to Field No. 4" := lExMap."Related to Field No. 4";
-                        "Related to Field No. 5" := lExMap."Related to Field No. 5";
+                    ExcelMappingLine.SetRange("Report No.", "Report No.");
+                    ExcelMappingLine.SetRange("Source Table No.", "Source Table No.");
+                    ExcelMappingLine.SetFilter("View Formula", '<>%1', '');
+                    ExcelMappingLine.SetFilter(Position, '<>%1', Position);
+                    if ExcelMappingLine.FindLast() then begin
+                        "View Formula" := ExcelMappingLine."View Formula";
+                        "Related to Position" := ExcelMappingLine."Related to Position";
+                        "Related to Field No." := ExcelMappingLine."Related to Field No.";
+                        "Related to Field No. 2" := ExcelMappingLine."Related to Field No. 2";
+                        "Related to Field No. 3" := ExcelMappingLine."Related to Field No. 3";
+                        "Related to Field No. 4" := ExcelMappingLine."Related to Field No. 4";
+                        "Related to Field No. 5" := ExcelMappingLine."Related to Field No. 5";
                     end;
                 end;
             end;
@@ -129,10 +115,10 @@ table 50018 "HISExcel Mapping"
 
             trigger OnValidate()
             var
-                rField: Record "Field";
+                Field: Record "Field";
             begin
-                if rField.Get("Source Table No.", "Source Field No.") then
-                    Headline := rField."Field Caption";
+                if Field.Get("Source Table No.", "Source Field No.") then
+                    Headline := Field."Field Caption";
                 if "Field Type" = "Field Type"::Input then begin
                     "Destination Table No." := "Source Table No.";
                     "Destination Field No." := "Source Field No.";
@@ -152,9 +138,6 @@ table 50018 "HISExcel Mapping"
         {
             Caption = 'Destination Table No.';
             TableRelation = AllObjWithCaption."Object ID" where("Object Type" = const(Table));
-            //This property is currently not supported
-            //TestTableRelation = false;
-            // ValidateTableRelation = false;
         }
         field(105; "Destination Table Name"; Text[30])
         {
@@ -214,11 +197,9 @@ table 50018 "HISExcel Mapping"
         {
             Caption = 'Import Order';
         }
-        //field(130; "Import Deletion"; Option)
         field(130; "Import Deletion"; Enum HISExcelMappingDeleteOptions)
         {
             Caption = 'Import Deletion';
-            // OptionMembers = No,"Field Value","Record";
         }
         field(140; "Import No. Series Code"; Code[20])
         {
@@ -231,15 +212,15 @@ table 50018 "HISExcel Mapping"
 
             trigger OnValidate()
             var
-                lExMap: Record "HISExcel Mapping";
+                ExcelMappingLine: Record "HISExcel Mapping";
             begin
                 if "Related to Position" = 0 then
                     Indent := 0;
-                lExMap.SetRange("Report No.", "Report No.");
-                lExMap.SetRange(Position, "Related to Position");
-                if lExMap.FindFirst() then begin
-                    Indent := lExMap.Indent + 1;
-                    "Related to Table No." := lExMap."Source Table No.";
+                ExcelMappingLine.SetRange("Report No.", "Report No.");
+                ExcelMappingLine.SetRange(Position, "Related to Position");
+                if ExcelMappingLine.FindFirst() then begin
+                    Indent := ExcelMappingLine.Indent + 1;
+                    "Related to Table No." := ExcelMappingLine."Source Table No.";
                 end else begin
                     Indent := 0;
                     "Related to Table No." := 0;
@@ -252,11 +233,11 @@ table 50018 "HISExcel Mapping"
 
             trigger OnLookup()
             var
-                lFieldNo: Integer;
+                FieldNumber: Integer;
             begin
-                lFieldNo := LookUpRelated();
-                if lFieldNo <> 0 then
-                    "Related to Field No." := lFieldNo;
+                FieldNumber := LookUpRelated();
+                if FieldNumber <> 0 then
+                    "Related to Field No." := FieldNumber;
             end;
         }
         field(202; "Related to Field No. 2"; Integer)
@@ -265,11 +246,11 @@ table 50018 "HISExcel Mapping"
 
             trigger OnLookup()
             var
-                lFieldNo: Integer;
+                FieldNumber: Integer;
             begin
-                lFieldNo := LookUpRelated();
-                if lFieldNo <> 0 then
-                    "Related to Field No. 2" := lFieldNo;
+                FieldNumber := LookUpRelated();
+                if FieldNumber <> 0 then
+                    "Related to Field No. 2" := FieldNumber;
             end;
         }
         field(203; "Related to Field No. 3"; Integer)
@@ -278,11 +259,11 @@ table 50018 "HISExcel Mapping"
 
             trigger OnLookup()
             var
-                lFieldNo: Integer;
+                FieldNumber: Integer;
             begin
-                lFieldNo := LookUpRelated();
-                if lFieldNo <> 0 then
-                    "Related to Field No. 3" := lFieldNo;
+                FieldNumber := LookUpRelated();
+                if FieldNumber <> 0 then
+                    "Related to Field No. 3" := FieldNumber;
             end;
         }
         field(204; "Related to Field No. 4"; Integer)
@@ -291,11 +272,11 @@ table 50018 "HISExcel Mapping"
 
             trigger OnLookup()
             var
-                lFieldNo: Integer;
+                FieldNumber: Integer;
             begin
-                lFieldNo := LookUpRelated();
-                if lFieldNo <> 0 then
-                    "Related to Field No. 4" := lFieldNo;
+                FieldNumber := LookUpRelated();
+                if FieldNumber <> 0 then
+                    "Related to Field No. 4" := FieldNumber;
             end;
         }
         field(205; "Related to Field No. 5"; Integer)
@@ -304,11 +285,11 @@ table 50018 "HISExcel Mapping"
 
             trigger OnLookup()
             var
-                lFieldNo: Integer;
+                FieldNumber: Integer;
             begin
-                lFieldNo := LookUpRelated();
-                if lFieldNo <> 0 then
-                    "Related to Field No. 5" := lFieldNo;
+                FieldNumber := LookUpRelated();
+                if FieldNumber <> 0 then
+                    "Related to Field No. 5" := FieldNumber;
             end;
         }
         field(206; "Related to Field No. 6"; Integer)
@@ -398,19 +379,19 @@ table 50018 "HISExcel Mapping"
 
     local procedure LookUpRelated(): Integer
     var
-        rField: Record "Field";
-        lExMap: Record "HISExcel Mapping";
-        lFieldPage: Page "Fields Lookup";
+        Field: Record "Field";
+        ExcelMappingLine: Record "HISExcel Mapping";
+        FieldList: Page "Fields Lookup";
     begin
         if "Related to Position" <> 0 then begin
-            lExMap.Get("Report No.", "Related to Position");
-            if lExMap."Source Table No." <> 0 then begin
-                rField.SetRange(TableNo, lExMap."Source Table No.");
-                lFieldPage.LookupMode(true);
-                lFieldPage.SetTableView(rField);
-                if lFieldPage.RunModal() = Action::LookupOK then begin
-                    lFieldPage.GetRecord(rField);
-                    exit(rField."No.")
+            ExcelMappingLine.Get("Report No.", "Related to Position");
+            if ExcelMappingLine."Source Table No." <> 0 then begin
+                Field.SetRange(TableNo, ExcelMappingLine."Source Table No.");
+                FieldList.LookupMode(true);
+                FieldList.SetTableView(Field);
+                if FieldList.RunModal() = Action::LookupOK then begin
+                    FieldList.GetRecord(Field);
+                    exit(Field."No.")
                 end else
                     exit(0);
             end;

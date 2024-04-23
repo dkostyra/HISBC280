@@ -17,12 +17,9 @@ table 50013 "HISEquipment Check Entry"
             Caption = 'Entry No.';
             Editable = false;
         }
-        //field(3; "Entry Type"; Option)
         field(3; "Entry Type"; Enum HISEquipmentEntryTypes)
         {
             Caption = 'Entry Type';
-            // OptionCaption = ' ,Handover,Test,Return,Repair,Scrapped';
-            // OptionMembers = " ",handover,test,return,repair,scrapped;
         }
         field(4; "Entry Date"; Date)
         {
@@ -31,17 +28,17 @@ table 50013 "HISEquipment Check Entry"
 
             trigger OnValidate()
             var
-                rEq: Record HISEquipment;
-                rEqEntry: Record "HISEquipment Check Entry";
+                Equipment: Record HISEquipment;
+                EquipmentCheckEntry: Record "HISEquipment Check Entry";
             begin
                 if "Entry Type" = "Entry Type"::Handover then begin
-                    rEqEntry.SetRange("Equipment No.", "Equipment No.");
-                    rEqEntry.SetRange("Entry Type", rEqEntry."Entry Type"::Handover);
-                    rEqEntry.SetFilter("Entry No.", '>%1', "Entry No.");
-                    if not rEqEntry.FindFirst() then begin
-                        rEq.Get("Equipment No.");
-                        rEq."Responsible from" := "Entry Date";
-                        rEq.Modify();
+                    EquipmentCheckEntry.SetRange("Equipment No.", "Equipment No.");
+                    EquipmentCheckEntry.SetRange("Entry Type", EquipmentCheckEntry."Entry Type"::Handover);
+                    EquipmentCheckEntry.SetFilter("Entry No.", '>%1', "Entry No.");
+                    if not EquipmentCheckEntry.FindFirst() then begin
+                        Equipment.Get("Equipment No.");
+                        Equipment."Responsible from" := "Entry Date";
+                        Equipment.Modify();
                     end;
                 end;
             end;
@@ -57,53 +54,45 @@ table 50013 "HISEquipment Check Entry"
 
             trigger OnLookup()
             var
-                rEq: Record HISEquipment;
-                rTestType: Record "HISEquipment Test Type";
-                pTestTypes: Page "HISEquipment Test Types";
+                Equipment: Record HISEquipment;
+                EquipmentTestType: Record "HISEquipment Test Type";
+                EquipmentTestTypeList: Page "HISEquipment Test Types";
             begin
-                if rEq.Get("Equipment No.") then
-                    //rTestType.SetFilter(Type, '%1|%2', rEq.Type, rEq.Type::" ");
-                    rTestType.SetFilter(Type, '%1|%2', rEq.Type, rEq.Type::Empty);
-                pTestTypes.LookupMode(true);
-                pTestTypes.SetTableView(rTestType);
-                if pTestTypes.RunModal() = Action::LookupOK then begin
-                    pTestTypes.GetRecord(rTestType);
-                    Validate("Test Type", rTestType.Code);
+                if Equipment.Get("Equipment No.") then
+                    EquipmentTestType.SetFilter(Type, '%1|%2', Equipment.Type, Equipment.Type::Empty);
+                EquipmentTestTypeList.LookupMode(true);
+                EquipmentTestTypeList.SetTableView(EquipmentTestType);
+                if EquipmentTestTypeList.RunModal() = Action::LookupOK then begin
+                    EquipmentTestTypeList.GetRecord(EquipmentTestType);
+                    Validate("Test Type", EquipmentTestType.Code);
                 end;
             end;
 
             trigger OnValidate()
             var
-                rEq: Record HISEquipment;
-                rTestType: Record "HISEquipment Test Type";
+                Equipment: Record HISEquipment;
+                EquipmentTestType: Record "HISEquipment Test Type";
             begin
-
-                //TESTFIELD("Entry Type","Entry Type"::test);
-
                 if "Test Type" <> '' then begin
-                    rTestType.Get("Test Type");
-                    if rTestType."Test Mandatory" then begin
-                        rEq.Get("Equipment No.");
-                        if not rEq."Test Mandatory" then begin
-                            rEq."Test Mandatory" := true;
-                            rEq.Modify();
+                    EquipmentTestType.Get("Test Type");
+                    if EquipmentTestType."Test Mandatory" then begin
+                        Equipment.Get("Equipment No.");
+                        if not Equipment."Test Mandatory" then begin
+                            Equipment."Test Mandatory" := true;
+                            Equipment.Modify();
                         end;
                     end;
                     Open := true;
                 end;
             end;
         }
-        //field(7; "Test Result"; Option)
         field(7; "Test Result"; Enum HISEquipmentTestResults)
         {
             Caption = 'Test Result';
-            // OptionCaption = ' ,not applicable,blocked,okay,not okay';
-            // OptionMembers = " ","not applicable",blocked,okay,"not okay";
 
             trigger OnValidate()
             begin
                 TestField("Entry Type", "Entry Type"::Test);
-                //  ,not applicable,blocked,okay,not okay
                 if "Test Result" <> "Test Result"::Empty then begin
                     if "Test Result" in ["Test Result"::okay, "Test Result"::"not okay", "Test Result"::"not applicable"] then
                         if Date > Today then begin
@@ -115,8 +104,6 @@ table 50013 "HISEquipment Check Entry"
                             Open := false;
                             Validate(Open);
                         end;
-                    //IF "Test Result" = "Test Result"::"not applicable" THEN
-                    //  Open := FALSE;
                 end else
                     Open := true;
             end;
@@ -128,10 +115,10 @@ table 50013 "HISEquipment Check Entry"
 
             trigger OnValidate()
             var
-                rResource: Record Resource;
+                Resource: Record Resource;
             begin
-                if rResource.Get("Handover to Resource No.") then
-                    "Handover to Resouce Name" := rResource.Name;
+                if Resource.Get("Handover to Resource No.") then
+                    "Handover to Resouce Name" := Resource.Name;
             end;
         }
         field(9; "Handover to Resouce Name"; Text[100])
@@ -211,15 +198,12 @@ table 50013 "HISEquipment Check Entry"
         {
             Caption = 'Promised Test Date';
         }
-        //field(102; Type; Option)
         field(102; Type; Enum HISEquipmentTypes)
         {
             CalcFormula = lookup(HISEquipment.Type where("Equipment No." = field("Equipment No.")));
             Caption = 'Type';
             Editable = false;
             FieldClass = FlowField;
-            // OptionCaption = ' ,Equipment,Resource,Dimension,Document,License,Occupational safety';
-            // OptionMembers = " ",Equipment,Resource,Dimension,Document,License,"Occupational safety";
         }
         field(103; "No."; Code[20])
         {
@@ -363,48 +347,47 @@ table 50013 "HISEquipment Check Entry"
 
     procedure CreateNewTestEntry()
     var
-        Eq: Record HISEquipment;
-        rEQEntry: Record "HISEquipment Check Entry";
-        EqTestType: Record "HISEquipment Test Type";
+        Equipment: Record HISEquipment;
+        EquipmentCheckEntry: Record "HISEquipment Check Entry";
+        EquipmentTestType: Record "HISEquipment Test Type";
         EmptyDateFormula: DateFormula;
     begin
-        Eq.Get("Equipment No.");
-        rEQEntry.SetRange("Equipment No.", "Equipment No.");
-        rEQEntry.SetRange("Entry Type", rEQEntry."Entry Type"::Test);
-        rEQEntry.SetRange("Test Type", "Test Type");
-        rEQEntry.SetRange(Open, true);
-        rEQEntry.SetFilter(Date, '>%1', Date);
-        if not rEQEntry.FindFirst() then begin
-            EqTestType.Get(Rec."Test Type");
-            if (EqTestType.Blocked) then
-                while EqTestType.Blocked do begin
-                    EqTestType.TestField("Substitute Test Type");
-                    EqTestType.Get(EqTestType."Substitute Test Type");
+        Equipment.Get("Equipment No.");
+        EquipmentCheckEntry.SetRange("Equipment No.", "Equipment No.");
+        EquipmentCheckEntry.SetRange("Entry Type", EquipmentCheckEntry."Entry Type"::Test);
+        EquipmentCheckEntry.SetRange("Test Type", "Test Type");
+        EquipmentCheckEntry.SetRange(Open, true);
+        EquipmentCheckEntry.SetFilter(Date, '>%1', Date);
+        if not EquipmentCheckEntry.FindFirst() then begin
+            EquipmentTestType.Get(Rec."Test Type");
+            if (EquipmentTestType.Blocked) then
+                while EquipmentTestType.Blocked do begin
+                    EquipmentTestType.TestField("Substitute Test Type");
+                    EquipmentTestType.Get(EquipmentTestType."Substitute Test Type");
                 end
             else
-                if ((EqTestType."Expire Date" <> 0D) and (EqTestType."Substitute Test Type" <> '')) then
-                    if CalcDate(EqTestType."Test Interval", Rec.Date) > EqTestType."Expire Date" then begin
-                        EqTestType.Get(EqTestType."Substitute Test Type");
-                        EqTestType.TestField(Blocked, false);
+                if ((EquipmentTestType."Expire Date" <> 0D) and (EquipmentTestType."Substitute Test Type" <> '')) then
+                    if CalcDate(EquipmentTestType."Test Interval", Rec.Date) > EquipmentTestType."Expire Date" then begin
+                        EquipmentTestType.Get(EquipmentTestType."Substitute Test Type");
+                        EquipmentTestType.TestField(Blocked, false);
                     end;
 
-            if EqTestType."Test Interval" <> EmptyDateFormula then begin
-                rEQEntry.Init();
-                rEQEntry."Equipment No." := Rec."Equipment No.";
-                rEQEntry."Entry Type" := Rec."Entry Type";
-                rEQEntry."Entry Date" := Today;
-                //rEQEntry."Test Type" := Rec."Test Type";
-                rEQEntry."Test Type" := EqTestType.Code;
+            if EquipmentTestType."Test Interval" <> EmptyDateFormula then begin
+                EquipmentCheckEntry.Init();
+                EquipmentCheckEntry."Equipment No." := Rec."Equipment No.";
+                EquipmentCheckEntry."Entry Type" := Rec."Entry Type";
+                EquipmentCheckEntry."Entry Date" := Today;
+                EquipmentCheckEntry."Test Type" := EquipmentTestType.Code;
                 if "Test Result" = "Test Result"::"not okay" then
-                    rEQEntry.Date := Today
+                    EquipmentCheckEntry.Date := Today
                 else
-                    rEQEntry.Date := CalcDate(EqTestType."Test Interval", Rec.Date);
-                rEQEntry.Open := true;
-                rEQEntry."Internal Test" := EqTestType."Internal Test";
-                rEQEntry."Test Responsibility" := EqTestType."Test Responsibility";
-                if rEQEntry."Test Responsibility" = '' then
-                    rEQEntry."Test Responsibility" := Eq."Test Responsibility";
-                rEQEntry.Insert(true);
+                    EquipmentCheckEntry.Date := CalcDate(EquipmentTestType."Test Interval", Rec.Date);
+                EquipmentCheckEntry.Open := true;
+                EquipmentCheckEntry."Internal Test" := EquipmentTestType."Internal Test";
+                EquipmentCheckEntry."Test Responsibility" := EquipmentTestType."Test Responsibility";
+                if EquipmentCheckEntry."Test Responsibility" = '' then
+                    EquipmentCheckEntry."Test Responsibility" := Equipment."Test Responsibility";
+                EquipmentCheckEntry.Insert(true);
             end;
         end;
     end;

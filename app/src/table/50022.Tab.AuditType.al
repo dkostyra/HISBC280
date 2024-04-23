@@ -16,27 +16,20 @@ table 50022 "HISAudit Type"
         {
             Caption = 'Description';
         }
-        //field(3; Type; Option)
         field(3; Type; Enum HISAuditTypes)
         {
             Caption = 'Type';
-            // OptionCaption = ' ,Vendor,Customer,Job,Contact';
-            // OptionMembers = " ",Vendor,Customer,Job,Contact;
 
             trigger OnValidate()
             var
-                irAuSeq: Record "HISAudit Sequence Setup";
+                AuditSequenceSetup: Record "HISAudit Sequence Setup";
             begin
-                //CASE Type OF
-                //  Type::Customer: Area := Area::Sales;
-                //  Type::Vendor: Area := Area::Purchase;
-                //END;
                 if Type <> xRec.Type then begin
-                    irAuSeq.SetRange("Audit Type Code", Code);
-                    if irAuSeq.FindSet(true) then
+                    AuditSequenceSetup.SetRange("Audit Type Code", Code);
+                    if AuditSequenceSetup.FindSet(true) then
                         repeat
-                            irAuSeq.Rename(Type, Code, irAuSeq."Audit Reference");
-                        until irAuSeq.Next() = 0;
+                            AuditSequenceSetup.Rename(Type, Code, AuditSequenceSetup."Audit Reference");
+                        until AuditSequenceSetup.Next() = 0;
                 end;
             end;
         }
@@ -51,7 +44,7 @@ table 50022 "HISAudit Type"
                 AuditHeader.SetRange("Audit Type Code", Code);
                 AuditHeader.SetRange("Relevant to Assessment", not "Relevant to Assessment");
                 if AuditHeader.FindSet(true) then
-                    if Confirm(txtConfRelevant, true, AuditHeader.Count, "Relevant to Assessment") then
+                    if Confirm(QuestSetAuditsToRelevantToAssessmentLabel, true, AuditHeader.Count, "Relevant to Assessment") then
                         AuditHeader.ModifyAll("Relevant to Assessment", "Relevant to Assessment");
             end;
         }
@@ -113,11 +106,9 @@ table 50022 "HISAudit Type"
         {
             Caption = 'Job Contacts';
         }
-        field(50; "Job Date Reference"; Option)
+        field(50; "Job Date Reference"; Enum HISAuditJobDateReference)
         {
             Caption = 'Job Date Reference';
-            OptionCaption = ' ,Creation Date,Starting Date,Ending Date,Closing Date,Postings Allowed Until';
-            OptionMembers = " ","Creation Date","Starting Date","Ending Date","Closing Date","Postings Allowed Until";
         }
         field(51; "Document Type"; Enum HISAuditDocumentTypes)
         {
@@ -166,24 +157,25 @@ table 50022 "HISAudit Type"
 
     trigger OnDelete()
     var
-        irAuditCode: Record "HISAudit Code";
-        irAudit: Record "HISAudit Header";
-        irAuditSeq: Record "HISAudit Sequence Setup";
+        AuditCode: Record "HISAudit Code";
+        AuditHeader: Record "HISAudit Header";
+        AuditSequenceSetup: Record "HISAudit Sequence Setup";
     begin
-        if Confirm('Möchten Sie wirklich alle Daten löschen (auch Audits), die mit %1 verbunden sind?', false, Code) then begin
-            irAuditSeq.SetRange("Audit Type Code", Code);
-            irAuditSeq.DeleteAll();
+        if Confirm(QuestDeleteAuditsOnDeleteAuditType, false, Code) then begin
+            AuditSequenceSetup.SetRange("Audit Type Code", Code);
+            AuditSequenceSetup.DeleteAll();
 
-            irAudit.SetRange("Audit Type Code", Code);
-            irAudit.DeleteAll();
+            AuditHeader.SetRange("Audit Type Code", Code);
+            AuditHeader.DeleteAll();
 
-            irAuditCode.SetRange("Audit Type", Code);
-            irAuditCode.DeleteAll();
+            AuditCode.SetRange("Audit Type", Code);
+            AuditCode.DeleteAll();
 
         end else
             Error('');
     end;
 
     var
-        txtConfRelevant: Label 'Do you want to set %1 Audits to Relevant to Assessment = %2?';
+        QuestSetAuditsToRelevantToAssessmentLabel: Label 'Do you want to set %1 Audits to Relevant to Assessment = %2?';
+        QuestDeleteAuditsOnDeleteAuditType: Label 'All existing Audits of %1 will be deleted. Do you really want to continue?';
 }

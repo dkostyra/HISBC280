@@ -1,0 +1,66 @@
+OBJECT Table 50021 EPlan Log
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               "Log Date" := TODAY;
+               "Log Time" := TIME;
+               "User ID" := USERID;
+             END;
+
+    LookupPageID=Page50052;
+    DrillDownPageID=Page50052;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Log Date            ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date] }
+    { 3   ;   ;Log Time            ;Time          ;CaptionML=[DEU=Zeit;
+                                                              ENU=Time] }
+    { 4   ;   ;Type                ;Option        ;CaptionML=[DEU=Typ;
+                                                              ENU=Type];
+                                                   OptionString=[ ,Item Import,Item Export,BOM Import,BOM Export,Item Created,BOM Created,Item modified,BOM modified,Error] }
+    { 5   ;   ;User ID             ;Text30        ;CaptionML=[DEU=Benutzer ID;
+                                                              ENU=User ID] }
+    { 6   ;   ;BOM Factor          ;Decimal       ;CaptionML=[DEU=Faktor;
+                                                              ENU=Factor] }
+    { 10  ;   ;Filename            ;Text250       ;CaptionML=[DEU=Dateiname;
+                                                              ENU=Filename] }
+    { 20  ;   ;Item No.            ;Code20        ;TableRelation=Item.No.;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 21  ;   ;BOM No.             ;Text250       ;CaptionML=[DEU=StÅcklistennr.;
+                                                              ENU=BOM No.] }
+    { 22  ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 23  ;   ;EPlan No.           ;Code100       ;CaptionML=[DEU=EPlan Nr.;
+                                                              ENU=EPlan No.] }
+    { 24  ;   ;Import Entry No.    ;Integer       ;CaptionML=[DEU=Import Lfd. Nr.;
+                                                              ENU=Import Entry No.] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

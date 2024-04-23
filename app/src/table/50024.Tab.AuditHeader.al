@@ -1,7 +1,5 @@
 table 50024 "HISAudit Header"
 {
-    // HIS.DAKO: New Field "Salesperson/Purchaser Code"
-
     Caption = 'Audit Header';
     DataClassification = CustomerContent;
     DrillDownPageId = "HISAudit List";
@@ -73,12 +71,9 @@ table 50024 "HISAudit Header"
                 end;
             end;
         }
-        //field(4; "Audit Type"; Option)
         field(4; "Audit Type"; Enum HISAuditTypes)
         {
             Caption = 'Audit Type';
-            // OptionCaption = ' ,Vendor,Customer,Job,Contact';
-            // OptionMembers = " ",Vendor,Customer,Job,Contact;
 
             trigger OnValidate()
             begin
@@ -102,10 +97,10 @@ table 50024 "HISAudit Header"
 
             trigger OnValidate()
             var
-                rCont: Record Contact;
-                rCust: Record Customer;
-                rJob: Record Job;
-                rVend: Record Vendor;
+                Contact: Record Contact;
+                Customer: Record Customer;
+                Job: Record Job;
+                Vendor: Record Vendor;
             begin
                 TestField(Status, Status::Open);
                 if "Audit Reference" = '' then
@@ -114,36 +109,32 @@ table 50024 "HISAudit Header"
                     case "Audit Type" of
                         "Audit Type"::Customer:
                             begin
-                                rCust.Get("Audit Reference");
-                                "Reference Name" := rCust.Name;
+                                Customer.Get("Audit Reference");
+                                "Reference Name" := Customer.Name;
                             end;
                         "Audit Type"::Vendor:
                             begin
-                                rVend.Get("Audit Reference");
-                                "Reference Name" := rVend.Name;
+                                Vendor.Get("Audit Reference");
+                                "Reference Name" := Vendor.Name;
                             end;
                         "Audit Type"::Job:
                             begin
-                                rJob.Get("Audit Reference");
-                                "Reference Name" := rJob.Description;
-                                Rec."Job Status" := rJob.Status;
-                                Rec."Job No." := rJob."No.";
+                                Job.Get("Audit Reference");
+                                "Reference Name" := Job.Description;
+                                Rec."Job Status" := Job.Status;
+                                Rec."Job No." := Job."No.";
                             end;
                         "Audit Type"::Contact:
                             begin
-                                rCont.Get("Audit Reference");
-                                "Reference Name" := rCont.Name;
+                                Contact.Get("Audit Reference");
+                                "Reference Name" := Contact.Name;
                             end;
                     end; //CASE
             end;
         }
-        //field(6; "Document Type"; Option)
         field(6; "Document Type"; Enum HISAuditDocumentTypes)
         {
             Caption = 'Document Type';
-            // OptionCaption = ' ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice,Quote,Purchase Order';
-            // OptionMembers = " ","Purchase Rcpt.","Purchase Invoice","Sales Shipment","Sales Invoice","Posted Purch. Invoice","Posted Sales Invoice",Quote,"Purchase Order";
-
             trigger OnValidate()
             begin
                 TestField(Status, Status::Open);
@@ -193,8 +184,6 @@ table 50024 "HISAudit Header"
             if ("Document Type" = const("Purchase Order"), "Audit Type" = const(Contact)) "Purchase Header"."No." where("Document Type" = const(Order))
             else
             if ("Document Type" = const("Purchase Order"), "Audit Type" = const(Vendor)) "Purchase Header"."No." where("Buy-from Vendor No." = field("Audit Reference"), "Document Type" = const(Order));
-            //This property is currently not supported
-            //TestTableRelation = false;
             ValidateTableRelation = false;
 
             trigger OnValidate()
@@ -211,8 +200,6 @@ table 50024 "HISAudit Header"
                 SalesShipHeader: Record "Sales Shipment Header";
                 JobNo: Code[20];
             begin
-                //IF "Audit Type" = "Audit Type"::Contact THEN
-                //  ERROR(Text006);
 
                 TestField(Status, Status::Open);
                 TestField("Audit Type");
@@ -510,24 +497,21 @@ table 50024 "HISAudit Header"
             Caption = 'User ID';
             Editable = false;
         }
-        //field(10; Status; Option)
         field(10; Status; Enum HISAuditStatus)
         {
             Caption = 'Status';
             Editable = false;
-            // OptionCaption = 'Open,Released';
-            // OptionMembers = Open,Released;
 
             trigger OnValidate()
             var
                 AuditCode: Record "HISAudit Code";
                 AuditHeader: Record "HISAudit Header";
                 AuditLine: Record "HISAudit Line";
-                dAverage: Decimal;
-                dRating: Decimal;
-                dSumProd: Decimal;
-                dWeight: Decimal;
-                iCount: Integer;
+                AverageRating: Decimal;
+                SumPercent: Decimal;
+                SumWeightningValue: Decimal;
+                SumWeightFactor: Decimal;
+                NoOfAuditLines: Integer;
             begin
                 if Status = Status::Released then begin
                     TestField("Audit Reference");
@@ -543,17 +527,17 @@ table 50024 "HISAudit Header"
                                     AuditLine.TestField(Comment);
                                 if AuditCode."YesNo Question" then
                                     AuditLine.TestField("Yes-No");
-                                dRating += AuditLine.Percent;
-                                dSumProd += AuditLine."Weightning Value";
-                                dWeight += AuditLine."Weightning Factor";
-                                iCount += 1;
+                                SumPercent += AuditLine.Percent;
+                                SumWeightningValue += AuditLine."Weightning Value";
+                                SumWeightFactor += AuditLine."Weightning Factor";
+                                NoOfAuditLines += 1;
                             end;
                         until AuditLine.Next() = 0;
-                        if (dWeight = 0) and (iCount <> 0) then
-                            Rating := Round(dRating / iCount, 0.01)
+                        if (SumWeightFactor = 0) and (NoOfAuditLines <> 0) then
+                            Rating := Round(SumPercent / NoOfAuditLines, 0.01)
                         else
-                            if dWeight <> 0 then
-                                Rating := (dSumProd * 100) / dWeight
+                            if SumWeightFactor <> 0 then
+                                Rating := (SumWeightningValue * 100) / SumWeightFactor
                             else
                                 Rating := 0;
                     end else
@@ -565,10 +549,10 @@ table 50024 "HISAudit Header"
                     AuditHeader.SetFilter("No.", '<>%1', "No.");
                     if AuditHeader.FindSet() then
                         repeat
-                            dAverage += AuditHeader.Rating;
+                            AverageRating += AuditHeader.Rating;
                         until AuditHeader.Next() = 0;
-                    dAverage += Rating;
-                    "Average Rating" := dAverage / (AuditHeader.Count + 1);
+                    AverageRating += Rating;
+                    "Average Rating" := AverageRating / (AuditHeader.Count + 1);
                     SendAlertMail();
                 end;
             end;
@@ -695,11 +679,11 @@ table 50024 "HISAudit Header"
 
     trigger OnDelete()
     var
-        rAuditLine: Record "HISAudit Line";
+        AuditLine: Record "HISAudit Line";
     begin
         TestField(Status, Status::Open);
-        rAuditLine.SetRange("Audit No.", "No.");
-        rAuditLine.DeleteAll();
+        AuditLine.SetRange("Audit No.", "No.");
+        AuditLine.DeleteAll();
     end;
 
     trigger OnInsert()
@@ -722,21 +706,21 @@ table 50024 "HISAudit Header"
 
     local procedure SendAlertMail()
     var
-        irCust: Record Customer;
+        Customer: Record Customer;
         AuditCode: Record "HISAudit Code";
         AuditLine: Record "HISAudit Line";
         AuditType: Record "HISAudit Type";
-        irJob: Record Job;
-        irVend: Record Vendor;
+        Job: Record Job;
+        Vendor: Record Vendor;
         eMail: Codeunit Email;
         //cMail: Codeunit "SMTP Mail";
         Mail: Codeunit "Email Message";
         SendMail: Boolean;
-        txtBody: Label 'Audit %1 for %2 %3 treshold undercut, rated by %4 with total rating %5 (%6)';
-        txtSubject: Label 'Audit %1 for %2 %3 treshold undercut (%4)';
-        tDescription: Text[80];
-        tBody: Text[250];
-        tSubject: Text[250];
+        BodyLabel: Label 'Audit %1 for %2 %3 treshold undercut, rated by %4 with total rating %5 (%6)';
+        SubjectLabel: Label 'Audit %1 for %2 %3 treshold undercut (%4)';
+        Description: Text[80];
+        Body: Text[250];
+        Subject: Text[250];
     begin
         if "Mail sent" then
             exit;
@@ -754,21 +738,21 @@ table 50024 "HISAudit Header"
         if not SendMail then
             exit;
         if "Audit Type" = "Audit Type"::Vendor then begin
-            irVend.Get("Audit Reference");
-            tDescription := irVend.Name;
+            Vendor.Get("Audit Reference");
+            Description := Vendor.Name;
         end;
         if "Audit Type" = "Audit Type"::Customer then begin
-            irCust.Get("Audit Reference");
-            tDescription := irCust.Name;
+            Customer.Get("Audit Reference");
+            Description := Customer.Name;
         end;
         if "Audit Type" = "Audit Type"::Job then begin
-            irJob.Get("Audit Reference");
-            tDescription := irJob.Description;
+            Job.Get("Audit Reference");
+            Description := Job.Description;
         end;
-        tSubject := StrSubstNo(txtSubject, "No.", Format("Audit Type"), "Audit Reference", tDescription);
-        tBody := StrSubstNo(txtBody, "No.", Format("Audit Type"), "Audit Reference", "User ID", Round(Rating, 0.01), tDescription);
+        Subject := StrSubstNo(SubjectLabel, "No.", Format("Audit Type"), "Audit Reference", Description);
+        Body := StrSubstNo(BodyLabel, "No.", Format("Audit Type"), "Audit Reference", "User ID", Round(Rating, 0.01), Description);
         //Mail.CreateMessage('NAV System', 'NoReply@hoermann-gruppe.com', AuditType."Mail Recipient", tSubject, tBody, true);
-        Mail.Create(AuditType."Mail Recipient", tSubject, tBody);
+        Mail.Create(AuditType."Mail Recipient", Subject, Body);
 
         Mail.AppendToBody('<br>');
         Mail.AppendToBody('<table Border = "1">');
@@ -800,42 +784,42 @@ table 50024 "HISAudit Header"
 
     procedure GetPostedDocNo() DocNo: Code[20]
     var
-        irPurchInvHeader: Record "Purch. Inv. Header";
-        irPurchInvLine: Record "Purch. Inv. Line";
-        irPurchRcptLine: Record "Purch. Rcpt. Line";
-        irSalesInvHeader: Record "Sales Invoice Header";
-        irSalesInvLine: Record "Sales Invoice Line";
-        irSalesShptLine: Record "Sales Shipment Line";
+        PurchInvHeader: Record "Purch. Inv. Header";
+        PurchInvLine: Record "Purch. Inv. Line";
+        PurchRcptLine: Record "Purch. Rcpt. Line";
+        SalesInvHeader: Record "Sales Invoice Header";
+        SalesInvLine: Record "Sales Invoice Line";
+        SalesShptLine: Record "Sales Shipment Line";
     begin
-        // Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
+
         if "Document Type" = "Document Type"::"Purchase Invoice" then begin
-            irPurchInvHeader.SetRange("Pre-Assigned No.", "Document No.");
-            if irPurchInvHeader.FindLast() then
-                DocNo := irPurchInvHeader."No.";
+            PurchInvHeader.SetRange("Pre-Assigned No.", "Document No.");
+            if PurchInvHeader.FindLast() then
+                DocNo := PurchInvHeader."No.";
         end;
         if "Document Type" = "Document Type"::"Sales Invoice" then begin
-            irSalesInvHeader.SetRange("Pre-Assigned No.", "Document No.");
-            if irSalesInvHeader.FindLast() then
-                DocNo := irSalesInvHeader."No.";
+            SalesInvHeader.SetRange("Pre-Assigned No.", "Document No.");
+            if SalesInvHeader.FindLast() then
+                DocNo := SalesInvHeader."No.";
         end;
         if "Document Type" = "Document Type"::"Purchase Rcpt." then begin
-            irPurchRcptLine.SetRange("Document No.", "Document No.");
-            irPurchRcptLine.SetFilter("Qty. Invoiced (Base)", '>%1', 0);
-            if irPurchRcptLine.FindFirst() then begin
-                irPurchInvLine.SetRange("Order No.", irPurchRcptLine."Order No.");
-                irPurchInvLine.SetRange("Order Line No.", irPurchRcptLine."Order Line No.");
-                if irPurchInvLine.FindFirst() then
-                    DocNo := irPurchInvLine."Document No.";
+            PurchRcptLine.SetRange("Document No.", "Document No.");
+            PurchRcptLine.SetFilter("Qty. Invoiced (Base)", '>%1', 0);
+            if PurchRcptLine.FindFirst() then begin
+                PurchInvLine.SetRange("Order No.", PurchRcptLine."Order No.");
+                PurchInvLine.SetRange("Order Line No.", PurchRcptLine."Order Line No.");
+                if PurchInvLine.FindFirst() then
+                    DocNo := PurchInvLine."Document No.";
             end;
         end;
         if "Document Type" = "Document Type"::"Sales Shipment" then begin
-            irSalesShptLine.SetRange("Document No.", "Document No.");
-            irSalesShptLine.SetFilter("Qty. Invoiced (Base)", '>%1', 0);
-            if irSalesShptLine.FindFirst() then begin
-                irSalesInvLine.SetRange("Order No.", irSalesShptLine."Order No.");
-                irSalesInvLine.SetRange("Order Line No.", irSalesShptLine."Order Line No.");
-                if irSalesInvLine.FindFirst() then
-                    DocNo := irSalesInvLine."Document No.";
+            SalesShptLine.SetRange("Document No.", "Document No.");
+            SalesShptLine.SetFilter("Qty. Invoiced (Base)", '>%1', 0);
+            if SalesShptLine.FindFirst() then begin
+                SalesInvLine.SetRange("Order No.", SalesShptLine."Order No.");
+                SalesInvLine.SetRange("Order Line No.", SalesShptLine."Order Line No.");
+                if SalesInvLine.FindFirst() then
+                    DocNo := SalesInvLine."Document No.";
             end;
         end;
 
@@ -843,14 +827,14 @@ table 50024 "HISAudit Header"
             DocNo := "Document No.";
     end;
 
-    procedure SetResponsible(pJobNo: Code[20])
+    procedure SetResponsible(JobNumber: Code[20])
     var
-        rJob: Record Job;
+        Job: Record Job;
     begin
-        if pJobNo = '' then
+        if JobNumber = '' then
             exit;
-        if rJob.Get(pJobNo) then begin
-            Validate("Responsible Resource No.", rJob."Person Responsible");
+        if Job.Get(JobNumber) then begin
+            Validate("Responsible Resource No.", Job."Person Responsible");
             Modify();
         end;
     end;

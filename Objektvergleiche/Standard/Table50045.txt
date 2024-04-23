@@ -1,0 +1,345 @@
+OBJECT Table 50045 Audit To-Do
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.01.23;
+    Time=09:04:37;
+    Version List=HIS14.01,KVS14.19;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;DataClassification=ToBeClassified }
+    { 2   ;   ;Description         ;Text250       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Audit Type Code     ;Code20        ;TableRelation="Audit Type".Code;
+                                                   DataClassification=ToBeClassified }
+    { 4   ;   ;Audit Type          ;Option        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Typ;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=" ,Kreditor,Debitor,Projekt,Kontakt";
+                                                                    ENU=" ,Vendor,Customer,Job,Contact"];
+                                                   OptionString=[ ,Vendor,Customer,Job,Contact] }
+    { 5   ;   ;Audit Reference     ;Code20        ;TableRelation=IF (Audit Type=CONST(Vendor)) Vendor.No.
+                                                                 ELSE IF (Audit Type=CONST(Job)) Job.No.
+                                                                 ELSE IF (Audit Type=CONST(Customer)) Customer.No.
+                                                                 ELSE IF (Audit Type=CONST(Contact)) Contact.No.;
+                                                   OnValidate=VAR
+                                                                rCust@50000 : Record 18;
+                                                                rVend@50001 : Record 23;
+                                                                rJob@50002 : Record 167;
+                                                                rCont@50003 : Record 5050;
+                                                              BEGIN
+
+                                                                IF "Audit Reference" = '' THEN BEGIN
+                                                                  "Reference Name" := '';
+                                                                END ELSE BEGIN
+                                                                  CASE "Audit Type" OF
+                                                                    "Audit Type"::Customer:
+                                                                      BEGIN
+                                                                        rCust.GET("Audit Reference");
+                                                                        "Reference Name" := rCust.Name;
+                                                                      END;
+                                                                    "Audit Type"::Vendor:
+                                                                      BEGIN
+                                                                        rVend.GET("Audit Reference");
+                                                                        "Reference Name" := rVend.Name;
+                                                                      END;
+                                                                    "Audit Type"::Job:
+                                                                      BEGIN
+                                                                        rJob.GET("Audit Reference");
+                                                                        "Reference Name" := rJob.Description;
+                                                                        "Job Status" := rJob.Status;
+                                                                        "Job No." := rJob."No.";
+                                                                      END;
+                                                                    "Audit Type"::Contact:
+                                                                      BEGIN
+                                                                        rCont.GET("Audit Reference");
+                                                                        "Reference Name" := rCont.Name;
+                                                                      END;
+                                                                  END; //CASE
+                                                                END;
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Audit Referenz;
+                                                              ENU=Audit Reference] }
+    { 6   ;   ;Document Type       ;Option        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Dokumententyp;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=" ,Einkaufslieferung,Einkaufsrechnung,Verkaufslieferung,Verkaufsrechnung,Geb. Einkaufsrechnung,Geb. Verkaufsrechnung,Anfrage";
+                                                                    ENU=" ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice,Quote"];
+                                                   OptionString=[ ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice,Quote] }
+    { 7   ;   ;Document No.        ;Code20        ;TableRelation=IF (Document Type=CONST(Purchase Rcpt.),
+                                                                     Audit Type=CONST(Vendor)) "Purch. Rcpt. Header".No. WHERE (Buy-from Vendor No.=FIELD(Audit Reference))
+                                                                     ELSE IF (Document Type=CONST(Purchase Rcpt.),
+                                                                              Audit Type=CONST(Contact)) "Purch. Rcpt. Header".No. WHERE (Buy-from Contact No.=FIELD(Audit Reference))
+                                                                              ELSE IF (Document Type=CONST(Posted Purch. Invoice),
+                                                                                       Audit Type=CONST(Vendor)) "Purch. Inv. Header".No. WHERE (Buy-from Vendor No.=FIELD(Audit Reference))
+                                                                                       ELSE IF (Document Type=CONST(Posted Purch. Invoice),
+                                                                                                Audit Type=CONST(Contact)) "Purch. Inv. Header".No. WHERE (Company Contact No.=FIELD(Audit Reference))
+                                                                                                ELSE IF (Document Type=CONST(Purchase Invoice),
+                                                                                                         Audit Type=CONST(Vendor)) "Purchase Header".No. WHERE (Buy-from Vendor No.=FIELD(Audit Reference))
+                                                                                                         ELSE IF (Document Type=CONST(Purchase Invoice),
+                                                                                                                  Audit Type=CONST(Contact)) "Purchase Header".No. WHERE (Company Contact No.=FIELD(Audit Reference))
+                                                                                                                  ELSE IF (Document Type=CONST(Posted Sales Invoice),
+                                                                                                                           Audit Type=CONST(Customer)) "Sales Invoice Header".No. WHERE (Sell-to Customer No.=FIELD(Audit Reference))
+                                                                                                                           ELSE IF (Document Type=CONST(Posted Sales Invoice),
+                                                                                                                                    Audit Type=CONST(Contact)) "Sales Invoice Header".No. WHERE (Sell-to Contact No.=FIELD(Audit Reference))
+                                                                                                                                    ELSE IF (Document Type=CONST(Sales Shipment),
+                                                                                                                                             Audit Type=CONST(Customer)) "Sales Shipment Header".No. WHERE (Sell-to Customer No.=FIELD(Audit Reference))
+                                                                                                                                             ELSE IF (Document Type=CONST(Sales Shipment),
+                                                                                                                                                      Audit Type=CONST(Contact)) "Sales Shipment Header".No. WHERE (Sell-to Contact No.=FIELD(Audit Reference))
+                                                                                                                                                      ELSE IF (Document Type=CONST(Sales Invoice),
+                                                                                                                                                               Audit Type=CONST(Customer)) "Sales Header".No. WHERE (Sell-to Customer No.=FIELD(Audit Reference))
+                                                                                                                                                               ELSE IF (Document Type=CONST(Sales Invoice),
+                                                                                                                                                                        Audit Type=CONST(Contact)) "Sales Header".No. WHERE (Sell-to Contact No.=FIELD(Audit Reference));
+                                                   OnValidate=VAR
+                                                                SalesHeader@50005 : Record 36;
+                                                                PurchHeader@50006 : Record 38;
+                                                                PurchInvHeader@50000 : Record 122;
+                                                                PurchRcptHeader@50001 : Record 120;
+                                                                SalesInvHeader@50002 : Record 112;
+                                                                SalesShipHeader@50003 : Record 110;
+                                                                AuditHeader@50004 : Record 50024;
+                                                                JobNo@50007 : Code[20];
+                                                                Location@60000 : Record 14;
+                                                                Job@50008 : Record 167;
+                                                              BEGIN
+                                                                IF "Document No." <> '' THEN BEGIN
+                                                                  CASE "Document Type" OF
+                                                                    "Document Type"::"Posted Purch. Invoice":
+                                                                      BEGIN
+                                                                        PurchInvHeader.GET("Document No.");
+                                                                        CASE "Audit Type" OF
+                                                                          "Audit Type"::Job:
+                                                                            BEGIN
+                                                                              "Audit Reference" := PurchInvHeader."Job No."
+                                                                            END;
+                                                                          "Audit Type"::Vendor:
+                                                                            BEGIN
+                                                                              "Audit Reference" := PurchInvHeader."Buy-from Vendor No.";
+                                                                            END;
+                                                                          "Audit Type"::Contact:
+                                                                            BEGIN
+                                                                              "Audit Reference" := PurchInvHeader."Company Contact No.";
+                                                                            END;
+                                                                        END;  // CASE
+                                                                        "Job No." := PurchInvHeader."aWF - Project No.";
+                                                                        IF "Job No." = '' THEN
+                                                                          JobNo := PurchInvHeader."Job No.";
+                                                                        "Salesperson/Purchaser Code" := PurchInvHeader."Purchaser Code";
+                                                                        IF Location.GET(PurchInvHeader."Location Code") THEN
+                                                                          IF Location."Responsible No." <> '' THEN
+                                                                            "Responsible Resource No." := Location."Responsible No.";
+                                                                        IF "Audit Type" = "Audit Type"::Contact THEN
+                                                                          IF Job.GET("Job No.") THEN
+                                                                            "Responsible Resource No." := Job."Person Responsible";
+                                                                      END;
+                                                                    "Document Type"::"Purchase Invoice":
+                                                                      BEGIN
+                                                                        PurchHeader.GET(PurchHeader."Document Type"::Invoice,"Document No.");
+                                                                        CASE "Audit Type" OF
+                                                                          "Audit Type"::Job:
+                                                                            BEGIN
+                                                                              "Audit Reference" := PurchHeader."Job No."
+                                                                            END;
+                                                                          "Audit Type"::Vendor:
+                                                                            BEGIN
+                                                                              "Audit Reference" := PurchHeader."Buy-from Vendor No.";
+                                                                            END;
+                                                                          "Audit Type"::Contact:
+                                                                            BEGIN
+                                                                              "Audit Reference" := PurchHeader."Company Contact No.";
+                                                                            END;
+                                                                        END;  // CASE
+                                                                        JobNo := PurchHeader."aWF - Project No.";
+                                                                        IF "Job No." = '' THEN
+                                                                          "Job No." := PurchHeader."Job No.";
+                                                                        "Salesperson/Purchaser Code" := PurchHeader."Purchaser Code";
+
+                                                                        IF Location.GET(PurchHeader."Location Code") THEN
+                                                                          IF Location."Responsible No." <> '' THEN
+                                                                            "Responsible Resource No." := Location."Responsible No.";
+                                                                        IF "Audit Type" = "Audit Type"::Contact THEN
+                                                                          IF Job.GET("Job No.") THEN
+                                                                            "Responsible Resource No." := Job."Person Responsible";
+                                                                      END;
+
+                                                                    "Document Type"::"Purchase Rcpt.":
+                                                                      BEGIN
+                                                                        PurchRcptHeader.GET("Document No.");
+                                                                        CASE "Audit Type" OF
+                                                                          "Audit Type"::Job:
+                                                                            BEGIN
+                                                                              "Audit Reference" := PurchRcptHeader."Job No."
+                                                                            END;
+                                                                          "Audit Type"::Vendor:
+                                                                            BEGIN
+                                                                              "Audit Reference" := PurchRcptHeader."Buy-from Vendor No.";
+                                                                            END;
+                                                                          "Audit Type"::Contact:
+                                                                            BEGIN
+                                                                              "Audit Reference" := PurchRcptHeader."Buy-from Contact No.";
+                                                                            END;
+                                                                        END;  // CASE
+                                                                        JobNo := PurchRcptHeader."Job No.";
+                                                                        "Salesperson/Purchaser Code" := PurchRcptHeader."Purchaser Code";
+                                                                        IF Location.GET(PurchRcptHeader."Location Code") THEN
+                                                                          IF Location."Responsible No." <> '' THEN
+                                                                            "Responsible Resource No." := Location."Responsible No.";
+                                                                        IF "Audit Type" = "Audit Type"::Contact THEN
+                                                                          IF Job.GET("Job No.") THEN
+                                                                            "Responsible Resource No." := Job."Person Responsible";
+                                                                      END;
+                                                                    "Document Type"::"Posted Sales Invoice":
+                                                                      BEGIN
+                                                                        SalesInvHeader.GET("Document No.");
+                                                                        CASE "Audit Type" OF
+                                                                          "Audit Type"::Job:
+                                                                            BEGIN
+                                                                              "Audit Reference" := SalesInvHeader."Job No."
+                                                                            END;
+                                                                          "Audit Type"::Vendor:
+                                                                            BEGIN
+                                                                              "Audit Reference" := SalesInvHeader."Sell-to Customer No.";
+                                                                            END;
+                                                                          "Audit Type"::Contact:
+                                                                            BEGIN
+                                                                              "Audit Reference" := SalesInvHeader."Sell-to Contact No.";
+                                                                            END;
+                                                                        END;  // CASE
+                                                                        JobNo := SalesInvHeader."Job No.";
+                                                                        "Salesperson/Purchaser Code" := SalesInvHeader."Salesperson Code";
+                                                                        IF Job.GET("Job No.") THEN
+                                                                          "Responsible Resource No." := Job."Person Responsible";
+                                                                      END;
+                                                                    "Document Type"::"Sales Invoice":
+                                                                      BEGIN
+                                                                        SalesHeader.GET(SalesHeader."Document Type","Document No.");
+                                                                        CASE "Audit Type" OF
+                                                                          "Audit Type"::Job:
+                                                                            BEGIN
+                                                                              "Audit Reference" := SalesHeader."Job No."
+                                                                            END;
+                                                                          "Audit Type"::Vendor:
+                                                                            BEGIN
+                                                                              "Audit Reference" := SalesHeader."Sell-to Customer No.";
+                                                                            END;
+                                                                          "Audit Type"::Contact:
+                                                                            BEGIN
+                                                                              "Audit Reference" := SalesHeader."Sell-to Contact No.";
+                                                                            END;
+                                                                        END;  // CASE
+                                                                        JobNo := SalesHeader."Job No.";
+                                                                        "Salesperson/Purchaser Code" := SalesHeader."Salesperson Code";
+                                                                        IF Job.GET("Job No.") THEN
+                                                                          "Responsible Resource No." := Job."Person Responsible";
+                                                                      END;
+
+                                                                    "Document Type"::"Sales Shipment":
+                                                                      BEGIN
+                                                                        SalesShipHeader.GET("Document No.");
+                                                                        CASE "Audit Type" OF
+                                                                          "Audit Type"::Job:
+                                                                            BEGIN
+                                                                              "Audit Reference" := SalesShipHeader."Job No."
+                                                                            END;
+                                                                          "Audit Type"::Vendor:
+                                                                            BEGIN
+                                                                              "Audit Reference" := SalesShipHeader."Sell-to Customer No.";
+                                                                            END;
+                                                                          "Audit Type"::Contact:
+                                                                            BEGIN
+                                                                              "Audit Reference" := SalesShipHeader."Sell-to Contact No.";
+                                                                            END;
+                                                                        END;  // CASE
+                                                                        JobNo := SalesShipHeader."Job No.";
+                                                                        "Salesperson/Purchaser Code" := SalesShipHeader."Salesperson Code";
+                                                                        IF Job.GET("Job No.") THEN
+                                                                          "Responsible Resource No." := Job."Person Responsible";
+                                                                      END;
+                                                                  END; // CASE
+
+                                                                  SetResponsible(JobNo);
+                                                                END;
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Dokumentennr.;
+                                                              ENU=Document No.] }
+    { 8   ;   ;Date                ;Date          ;DataClassification=ToBeClassified }
+    { 25  ;   ;Reference Name      ;Text100       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Referenz Name;
+                                                              ENU=Reference Name];
+                                                   Editable=No }
+    { 26  ;   ;Responsible Resource No.;Code20    ;TableRelation=Resource.No.;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Verantwortlich Ressourcennr.;
+                                                              ENU=Responsible Resource No.] }
+    { 30  ;   ;Salesperson/Purchaser Code;Code20  ;TableRelation=Salesperson/Purchaser.Code;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Verk„ufer/Eink„ufer Code;
+                                                              ENU=Salesperson/Purchaser Code] }
+    { 40  ;   ;Job No.             ;Code20        ;TableRelation=IF (Audit Type=CONST(Customer)) Job.No.
+                                                                 ELSE IF (Audit Type=CONST(Contact)) Job.No.;
+                                                   OnValidate=VAR
+                                                                Job@50000 : Record 167;
+                                                              BEGIN
+                                                                IF Job.GET("Job No.") THEN
+                                                                  "Job Status" :=  Job.Status;
+                                                                SetResponsible("Job No.");
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.] }
+    { 41  ;   ;Job Status          ;Option        ;InitValue=Open;
+                                                   OnValidate=VAR
+                                                                JobPlanningLine@1000 : Record 1003;
+                                                                JobPlanningLineReserve@1001 : Codeunit 1032;
+                                                              BEGIN
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Projekt Status;
+                                                              ENU=Job Status];
+                                                   OptionCaptionML=[DEU=Planung,Angebot,Offen,Abgeschlossen,,,,,Verloren;
+                                                                    ENU=Planning,Quote,Open,Completed,,,,,Lost];
+                                                   OptionString=Planning,Quote,Open,Completed,,,,,Lost;
+                                                   Description=KVS Extend Status with Lost }
+    { 42  ;   ;Date Begin          ;Date          ;DataClassification=ToBeClassified }
+    { 43  ;   ;Mandatory           ;Boolean       ;DataClassification=ToBeClassified }
+    { 50  ;   ;Document Date       ;Date          ;DataClassification=ToBeClassified }
+    { 51  ;   ;Amount              ;Decimal       ;DataClassification=ToBeClassified }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE SetResponsible@50003(pJobNo@50000 : Code[20]);
+    VAR
+      rJob@50001 : Record 167;
+    BEGIN
+      IF pJobNo = '' THEN
+        EXIT;
+      IF rJob.GET(pJobNo) THEN BEGIN
+        VALIDATE("Responsible Resource No.",rJob."Person Responsible");
+        MODIFY;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

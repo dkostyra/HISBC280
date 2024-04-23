@@ -1,7 +1,5 @@
 table 50002 "HISCustomer Reference"
 {
-    // 001 HIS198 DAKO 2021-02-02 Job No. required
-    // 002 KT1477 DAKO 2021-03-08 Job No. added to Primary Key
 
     Caption = 'Customer Reference';
     DataClassification = CustomerContent;
@@ -35,8 +33,6 @@ table 50002 "HISCustomer Reference"
             Caption = 'User ID last modified';
             DataClassification = EndUserIdentifiableInformation;
             TableRelation = User."User Name";
-            //This property is currently not supported
-            //TestTableRelation = false;
             ValidateTableRelation = false;
         }
         field(7; "Date last modified"; Date)
@@ -70,77 +66,63 @@ table 50002 "HISCustomer Reference"
 
     trigger OnDelete()
     begin
-        CheckCustomerReferenceExist();
+        CheckCustomerReferenceIsUsed();
     end;
 
     trigger OnInsert()
     begin
-        // HIS198.DAKO++
-        OnInsertCustRef();
-        // HIS198.DAKO--
+        CheckIfCustomerReferenceAlreadyExists();
         "User ID last modified" := UserId;
         "Date last modified" := Today;
     end;
 
     trigger OnModify()
     begin
-        // HIS198.DAKO++
-        OnInsertCustRef();
-        // HIS198.DAKO--
+        CheckIfCustomerReferenceAlreadyExists();
         "User ID last modified" := UserId;
         "Date last modified" := Today;
     end;
 
     trigger OnRename()
     begin
-        // HIS198.DAKO++
-        OnInsertCustRef();
-        // HIS198.DAKO--
-        CheckCustomerReferenceExist();
+        CheckIfCustomerReferenceAlreadyExists();
+        CheckCustomerReferenceIsUsed();
     end;
 
     var
         Text001: Label 'The Combination of %1 %1 already exists for %3 %4';
 
-    local procedure CheckCustomerReferenceExist() CustRefFound: Boolean
+    local procedure CheckCustomerReferenceIsUsed() CustRefFound: Boolean
     var
-        AdvLine: Record "KVSADVAdvance Planning Entry";
-        BudgetLine: Record "KVSPSA Job Budget Line";
-        PSPLine: Record KVSPSAJobPSPLine;
-        ErrText001: Label 'Customer Reference is already used in %1 %2.';
+        AdvancePlanningEntry: Record "KVSADVAdvance Planning Entry";
+        JobBudgetLine: Record "KVSPSA Job Budget Line";
+        JobPSPLine: Record KVSPSAJobPSPLine;
+        CustomerReferenceAlreadyExistsLabel: Label 'Customer Reference is already used in %1 %2.';
     begin
-        PSPLine.SetRange("HISCustomer Reference", xRec."Customer Reference No.");
-        // HIS198.DAKO++
-        PSPLine.SetRange("Job No.", "Job No.");
-        // HIS198.DAKO--
-        if PSPLine.FindFirst() then
-            Error(ErrText001, PSPLine.TableCaption, PSPLine.GetPosition());
-        AdvLine.SetRange("HISCustomer Reference No.", xRec."Customer Reference No.");
-        // HIS198.DAKO++
-        AdvLine.SetRange("Job No.", "Job No.");
-        // HIS198.DAKO--
-        if AdvLine.FindFirst() then
-            Error(ErrText001, AdvLine.TableCaption, AdvLine.GetPosition());
-        BudgetLine.SetRange("HISCustomer Reference", xRec."Customer Reference No.");
-        // HIS198.DAKO++
-        BudgetLine.SetRange("Job No.", "Job No.");
-        // HIS198.DAKO
-        if BudgetLine.FindFirst() then
-            Error(ErrText001, BudgetLine.TableCaption, BudgetLine.GetPosition());
+        JobPSPLine.SetRange("HISCustomer Reference", xRec."Customer Reference No.");
+        JobPSPLine.SetRange("Job No.", "Job No.");
+        if JobPSPLine.FindFirst() then
+            Error(CustomerReferenceAlreadyExistsLabel, JobPSPLine.TableCaption, JobPSPLine.GetPosition());
+        AdvancePlanningEntry.SetRange("HISCustomer Reference No.", xRec."Customer Reference No.");
+        AdvancePlanningEntry.SetRange("Job No.", "Job No.");
+        if AdvancePlanningEntry.FindFirst() then
+            Error(CustomerReferenceAlreadyExistsLabel, AdvancePlanningEntry.TableCaption, AdvancePlanningEntry.GetPosition());
+        JobBudgetLine.SetRange("HISCustomer Reference", xRec."Customer Reference No.");
+        JobBudgetLine.SetRange("Job No.", "Job No.");
+        if JobBudgetLine.FindFirst() then
+            Error(CustomerReferenceAlreadyExistsLabel, JobBudgetLine.TableCaption, JobBudgetLine.GetPosition());
         CustRefFound := false;
     end;
 
-    local procedure OnInsertCustRef()
+    local procedure CheckIfCustomerReferenceAlreadyExists()
     var
-        irCustRef: Record "HISCustomer Reference";
+        CustomerReference: Record "HISCustomer Reference";
     begin
-        // HIS198.dako++
         TestField("Job No.");
-        irCustRef.SetRange("Customer Reference No.", "Customer Reference No.");
-        irCustRef.SetRange("Job No.", "Job No.");
-        irCustRef.SetFilter("Customer No.", '<>%1', "Customer No.");
-        if irCustRef.FindFirst() then
+        CustomerReference.SetRange("Customer Reference No.", "Customer Reference No.");
+        CustomerReference.SetRange("Job No.", "Job No.");
+        CustomerReference.SetFilter("Customer No.", '<>%1', "Customer No.");
+        if CustomerReference.FindFirst() then
             Error(Text001, "Customer Reference No.", "Job No.", FieldCaption("Customer No."), "Customer No.");
-        // HIS198.DAKO--
     end;
 }

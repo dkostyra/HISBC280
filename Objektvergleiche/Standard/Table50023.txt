@@ -1,0 +1,88 @@
+OBJECT Table 50023 Audit Code
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.07.23;
+    Time=11:36:49;
+    Version List=HIS14.01,KVS14.35;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               AuditSeq@50000 : Record 50029;
+             BEGIN
+             END;
+
+    CaptionML=[DEU=Audit Code;
+               ENU=Audit Code];
+    LookupPageID=Page50035;
+    DrillDownPageID=Page50035;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Audit Type          ;Code20        ;TableRelation="Audit Type".Code;
+                                                   CaptionML=[DEU=Audit Typ;
+                                                              ENU=Audit Type];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Question            ;Text250       ;CaptionML=[DEU=Frage;
+                                                              ENU=Question] }
+    { 4   ;   ;Min. Value          ;Decimal       ;CaptionML=[DEU=Min. Wert;
+                                                              ENU=Min. Value] }
+    { 5   ;   ;Max. Value          ;Decimal       ;CaptionML=[DEU=Max. wert;
+                                                              ENU=Max. Value] }
+    { 6   ;   ;Weightning Factor   ;Integer       ;InitValue=100;
+                                                   CaptionML=[DEU=Gewichtungsfaktor;
+                                                              ENU=Weightning Factor] }
+    { 7   ;   ;Relevant to Assessment;Boolean     ;CaptionML=[DEU=Bewertungsrelevant;
+                                                              ENU=Relevant to Assessment] }
+    { 8   ;   ;Average Assesment   ;Decimal       ;CaptionML=[DEU=Vorgabewert;
+                                                              ENU=Initial Value] }
+    { 9   ;   ;Treshold Value      ;Decimal       ;CaptionML=[DEU=Schwellenwert Mailversand;
+                                                              ENU=Treshold Value Mailing] }
+    { 10  ;   ;School Rating       ;Boolean       ;OnValidate=BEGIN
+                                                                IF "School Rating" THEN BEGIN
+                                                                  "Min. Value" := 1;
+                                                                  "Max. Value" := 6;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Schulnoten;
+                                                              ENU=School Rating] }
+    { 11  ;   ;Help Text           ;Text250       ;CaptionML=[DEU=Hilfetext;
+                                                              ENU=Help Text] }
+    { 12  ;   ;Default Description ;Text250       ;CaptionML=[DEU=Standard Bemerkung;
+                                                              ENU=Default Description] }
+    { 13  ;   ;YesNo Question      ;Boolean       ;OnValidate=BEGIN
+                                                                IF "YesNo Question" THEN BEGIN
+                                                                  "School Rating" := TRUE;
+                                                                  "Min. Value" := 1;
+                                                                  "Max. Value" := 2;
+                                                                  "Average Assesment" := 2;
+                                                                END;
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Ja Nein Frage;
+                                                              ENU=Yes No Question] }
+    { 14  ;   ;Relevance definable ;Boolean       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Relevanz definierbar;
+                                                              ENU=Relevance definable] }
+  }
+  KEYS
+  {
+    {    ;Code,Audit Type                         ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

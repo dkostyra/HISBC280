@@ -10,8 +10,6 @@ table 50044 "HISUser Responsibility"
             Caption = 'User ID';
             DataClassification = EndUserIdentifiableInformation;
             TableRelation = User."User Name";
-            //This property is currently not supported
-            //TestTableRelation = false;
             ValidateTableRelation = false;
         }
         field(2; "Responsibility Center"; Code[10])

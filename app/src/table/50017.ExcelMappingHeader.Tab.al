@@ -2,13 +2,6 @@ table 50017 "HISExcel Mapping Header"
 {
     Caption = 'Excel Mapping Header';
     DataClassification = CustomerContent;
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS105  2020-07-01  DAKO                 New Object.
-
     DrillDownPageId = "HISExcel Mapping List";
     LookupPageId = "HISExcel Mapping List";
     fields
@@ -25,10 +18,7 @@ table 50017 "HISExcel Mapping Header"
         field(3; "Main Table No."; Integer)
         {
             Caption = 'Main Table No.';
-            //TableRelation = Object.ID WHERE(Type = CONST(Table));
             TableRelation = AllObjWithCaption."Object ID" where("Object Type" = const(Table));
-            //This property is currently not supported
-            //TestTableRelation = false;
             ValidateTableRelation = false;
 
             trigger OnValidate()
@@ -83,8 +73,11 @@ table 50017 "HISExcel Mapping Header"
             Caption = 'Date Filter';
 
             trigger OnValidate()
+            var
+                FilterHelper: Codeunit "Filter Helper Triggers";
             begin
-                //AppMgt.MakeDateFilter("Date Filter");
+
+                FilterHelper.MakeDateFilter("Date Filter");
             end;
         }
         field(12; "Date Filter Field No."; Integer)
@@ -281,23 +274,23 @@ table 50017 "HISExcel Mapping Header"
 
     trigger OnDelete()
     var
-        EXMap: Record "HISExcel Mapping";
+        ExcelMapping: Record "HISExcel Mapping";
     begin
-        EXMap.SetRange("Report No.", "Nr.");
-        EXMap.DeleteAll();
+        ExcelMapping.SetRange("Report No.", "Nr.");
+        ExcelMapping.DeleteAll();
     end;
 
     internal procedure RunExcelDefinition(PageToExportID: Integer)
     var
         ExcelMappingList: Page "HISExcel Mapping List";
-        TextErrExcelMap: Label 'No Excel Import/Export Definition found for page %1.';
+        ErrNoMappingFoundLabel: Label 'No Excel Import/Export Definition found for page %1.';
     begin
         Rec.FilterGroup(2);
         Rec.SetRange("Page ID", PageToExportID);
         Rec.SetRange(Status, Rec.Status::Released);
-        REc.FilterGroup(0);
+        Rec.FilterGroup(0);
         if not Rec.FindFirst() then
-            Error(TextErrExcelMap, pagetoexportid);
+            Error(ErrNoMappingFoundLabel, PageToExportID);
 
         ExcelMappingList.SetTableView(Rec);
         ExcelMappingList.RunModal();
