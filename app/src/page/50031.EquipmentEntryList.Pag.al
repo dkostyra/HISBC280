@@ -1,8 +1,6 @@
 page 50031 "HISEquipment Entry List"
 {
     ApplicationArea = All;
-    // New Fields "Manufacturer","Model",Manufacturer Serial No."
-
     Caption = 'Equipment Entry List';
     DeleteAllowed = false;
     InsertAllowed = false;
@@ -64,14 +62,14 @@ page 50031 "HISEquipment Entry List"
     begin
         if (Rec."Entry Type" = Rec."Entry Type"::Test) and Rec.Open then begin
             if Rec.Date <= Today then
-                bAttention := true
+                AttentionFlag := true
             else
-                bAttention := false;
+                AttentionFlag := false;
         end else
-            bAttention := false;
+            AttentionFlag := false;
     end;
 
     var
-        bAttention: Boolean;
+        AttentionFlag: Boolean;
 }
 

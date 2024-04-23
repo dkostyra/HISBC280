@@ -1,7 +1,7 @@
 page 50019 "HISDimension Mapping Card"
 {
     ApplicationArea = All;
-    Caption = 'Dimensionsmapping Karte';
+    Caption = 'Dimension Mapping Card';
     PageType = Card;
     SourceTable = "HISDimension Mapping";
     SourceTableView = sorting("Dimension Code", "Dimension Value Code")
@@ -15,32 +15,54 @@ page 50019 "HISDimension Mapping Card"
             {
                 field(Number; Rec.Number)
                 {
-                    Caption = 'Kennung';
+                    Caption = 'Number';
                 }
-                field(Description; Rec.Description) { }
-                field("Dimension Code"; Rec."Dimension Code") { }
-                field("Dimension Value Code"; Rec."Dimension Value Code") { }
+                field(Description; Rec.Description)
+                {
+                    Caption = 'Description';
+                }
+                field("Dimension Code"; Rec."Dimension Code")
+                {
+                    Caption = 'Dimension Code';
+                }
+                field("Dimension Value Code"; Rec."Dimension Value Code")
+                {
+                    Caption = 'Dimension Value Code';
+                }
                 field("Dimension Value Name"; Rec."Dimension Value Name")
                 {
                     Editable = false;
+                    Caption = 'Dimension Value Name';
                 }
             }
-            group(Zuordnung)
+            group(Assignment)
             {
-                field("Job No."; Rec."Job No.") { }
+                field("Job No."; Rec."Job No.")
+                {
+                    Caption = 'Job No.';
+                }
                 field("Job Description"; Rec."Job Description")
                 {
                     Editable = false;
+                    Caption = 'Job Description';
                 }
                 field("Job Cost Center"; Rec."Job Cost Center")
                 {
                     Editable = false;
+                    Caption = 'Job COst Center';
                 }
-                field("Responsible Type"; Rec."Responsible Type") { }
-                field("Responsible Code"; Rec."Responsible Code") { }
+                field("Responsible Type"; Rec."Responsible Type")
+                {
+                    Caption = 'Responsible Type';
+                }
+                field("Responsible Code"; Rec."Responsible Code")
+                {
+                    Caption = 'Responsible Code';
+                }
                 field("Responsible Name"; Rec."Responsible Name")
                 {
                     Editable = false;
+                    Caption = 'Responible Name';
                 }
             }
         }

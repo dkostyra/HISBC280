@@ -1,13 +1,6 @@
 page 50032 "HISAudit Subpage"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 ?       ?           DAKO    ?            ?
-
     Caption = 'Audit Lines';
     DeleteAllowed = false;
     InsertAllowed = false;
@@ -53,7 +46,7 @@ page 50032 "HISAudit Subpage"
                     Importance = Promoted;
                     Style = Strong;
                     StyleExpr = true;
-                    Visible = not bIsBool;
+                    Visible = not YesNoPageLayout;
 
                     trigger OnValidate()
                     begin
@@ -63,7 +56,7 @@ page 50032 "HISAudit Subpage"
                 field("Full Points"; Rec."Full Points")
                 {
                     Caption = 'Volle Punktzahl';
-                    Visible = not bIsBool;
+                    Visible = not YesNoPageLayout;
 
                     trigger OnValidate()
                     begin
@@ -73,7 +66,7 @@ page 50032 "HISAudit Subpage"
                 field(YesNo; Rec."Yes-No")
                 {
                     Caption = 'Yes/No';
-                    Visible = bIsBool;
+                    Visible = YesNoPageLayout;
 
                     trigger OnValidate()
                     begin
@@ -89,13 +82,13 @@ page 50032 "HISAudit Subpage"
                 {
                     Caption = 'Min. Value';
                     Lookup = false;
-                    Visible = not bIsBool;
+                    Visible = not YesNoPageLayout;
                 }
                 field("Max. Value"; Rec."Max. Value")
                 {
                     Caption = 'Max. Value';
                     Lookup = false;
-                    Visible = not bIsBool;
+                    Visible = not YesNoPageLayout;
                 }
                 field(Percent; Rec.Percent)
                 {
@@ -111,8 +104,6 @@ page 50032 "HISAudit Subpage"
                 }
                 field("Weightning Factor"; Rec."Weightning Factor")
                 {
-                    //The DecimalPlaces property is only supported on fields of type Decimal.
-                    //DecimalPlaces = 0:2;
                     Visible = false;
                 }
                 field("Weightning Value"; Rec."Weightning Value")
@@ -158,7 +149,7 @@ page 50032 "HISAudit Subpage"
     end;
 
     var
-        bIsBool: Boolean;
+        YesNoPageLayout: Boolean;
 
     // local procedure GenerateProgressBar()
     // var
@@ -211,9 +202,9 @@ page 50032 "HISAudit Subpage"
     //     DrawingBitmap.Save(DrawingInStream, DrawingImageFormat.Png);
     // end;
 
-    internal procedure SetPagelayout(pIsBool: Boolean)
+    internal procedure SetPagelayout(IsYesNoPageLayout: Boolean)
     begin
-        bIsBool := pIsBool;
+        YesNoPageLayout := IsYesNoPageLayout;
     end;
 }
 

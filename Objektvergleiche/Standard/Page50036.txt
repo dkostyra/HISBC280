@@ -1,0 +1,113 @@
+OBJECT Page 50036 Audit List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.10.23;
+    Time=11:31:45;
+    Version List=HIS14.00,KVS14.37;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Audit šbersicht;
+               ENU=Audit List];
+    SourceTable=Table50024;
+    PageType=List;
+    CardPageID=Audit Card;
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="No.";
+                ImplicitType=Integer }
+
+    { 50003;2  ;Field     ;
+                SourceExpr=Description;
+                ImplicitType=Text250 }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Audit Type Code";
+                ImplicitType=Code20 }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Audit Type";
+                ImplicitType=Option }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Audit Reference";
+                ImplicitType=Code20 }
+
+    { 60000;2  ;Field     ;
+                SourceExpr="Job No.";
+                ImplicitType=Code20 }
+
+    { 50012;2  ;Field     ;
+                SourceExpr="Job Description";
+                ImplicitType=Text100 }
+
+    { 60001;2  ;Field     ;
+                SourceExpr="Job Status";
+                ImplicitType=Option }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Document Type";
+                ImplicitType=Option }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Document No.";
+                ImplicitType=Code20 }
+
+    { 60005;2  ;Field     ;
+                SourceExpr="Document Date";
+                ImplicitType=Date }
+
+    { 50009;2  ;Field     ;
+                SourceExpr=Date;
+                ImplicitType=Date }
+
+    { 50010;2  ;Field     ;
+                CaptionML=[DEU=Bewertung %;
+                           ENU=Rating %];
+                SourceExpr=Rating;
+                ImplicitType=Decimal }
+
+    { 50011;2  ;Field     ;
+                SourceExpr=Status;
+                ImplicitType=Option }
+
+    { 60002;2  ;Field     ;
+                SourceExpr="Contact No.";
+                ImplicitType=Code20 }
+
+    { 60003;2  ;Field     ;
+                SourceExpr="Contact Name";
+                ImplicitType=Text100 }
+
+    { 60004;2  ;Field     ;
+                SourceExpr="Purchase Order Type";
+                ImplicitType=Code10 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 ?       ?           DAKO    ?            ?
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,85 @@
+OBJECT Page 50029 Equipment Test Types
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=PrÅfungsarten;
+               ENU=Equipment Test Types];
+    SourceTable=Table50014;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 SETRANGE(Blocked,FALSE);
+               END;
+
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr=Code;
+                ImplicitType=Code10 }
+
+    { 50003;2  ;Field     ;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Test Interval";
+                ImplicitType=DateFormula }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Test Mandatory";
+                ImplicitType=Boolean }
+
+    { 50005;2  ;Field     ;
+                SourceExpr=Comment;
+                ImplicitType=Text250 }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Substitute Test Type";
+                ImplicitType=Code10 }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Expire Date";
+                ImplicitType=Date }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="Internal Test";
+                ImplicitType=Boolean }
+
+    { 50012;2  ;Field     ;
+                SourceExpr="Document Test";
+                ImplicitType=Boolean }
+
+    { 50011;2  ;Field     ;
+                SourceExpr="Test Responsibility";
+                ImplicitType=Code20 }
+
+    { 50009;2  ;Field     ;
+                SourceExpr=Blocked;
+                ImplicitType=Boolean }
+
+    { 50014;2  ;Field     ;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

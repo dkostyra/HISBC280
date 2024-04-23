@@ -1,13 +1,6 @@
 page 50034 "HISAudit Types"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 ?       ?           DAKO    ?            ?
-
     Caption = 'Audit Types';
     CardPageId = "HISAudit Type Card";
     PageType = List;

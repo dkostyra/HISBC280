@@ -31,12 +31,12 @@ page 50016 "HISCustomer References"
 
     trigger OnNewRecord(BelowxRec: Boolean)
     var
-        rJob: Record Job;
+        Job: Record Job;
     begin
         Rec."Job No." := Rec.GetFilter("Job No.");
         if Rec."Job No." <> '' then begin
-            rJob.Get(Rec."Job No.");
-            Rec."Customer No." := rJob."Sell-to Customer No.";
+            Job.Get(Rec."Job No.");
+            Rec."Customer No." := Job."Sell-to Customer No.";
         end;
     end;
 }

@@ -1,0 +1,203 @@
+OBJECT Page 50031 Equipment Entry List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.11.23;
+    Time=10:44:13;
+    Version List=HIS14.00,KVS14.38;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Inventarposten;
+               ENU=Equipment Entry List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table50013;
+    PageType=List;
+    OnAfterGetRecord=BEGIN
+                       IF ("Entry Type" = "Entry Type"::test) AND Open THEN BEGIN
+                         IF Date <= TODAY THEN
+                           bAttention := TRUE
+                         ELSE
+                           bAttention := FALSE;
+                       END ELSE
+                         bAttention := FALSE;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr=ID;
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Entry No.";
+                ImplicitType=Integer }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Entry Type";
+                ImplicitType=Option }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Entry Date";
+                ImplicitType=Date }
+
+    { 50006;2  ;Field     ;
+                SourceExpr=Date;
+                ImplicitType=Date }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Test Type";
+                ImplicitType=Code10 }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Test Result";
+                ImplicitType=Option }
+
+    { 50009;2  ;Field     ;
+                SourceExpr="Handover to Resource No.";
+                ImplicitType=Code20 }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="Handover to Resouce Name";
+                ImplicitType=Text100 }
+
+    { 50011;2  ;Field     ;
+                SourceExpr=Open;
+                ImplicitType=Boolean }
+
+    { 50012;2  ;Field     ;
+                SourceExpr="Equipment No.";
+                ImplicitType=Code20 }
+
+    { 50013;2  ;Field     ;
+                SourceExpr="Test Description";
+                ImplicitType=Text50 }
+
+    { 50014;2  ;Field     ;
+                SourceExpr="Test Comment";
+                ImplicitType=Text150 }
+
+    { 50015;2  ;Field     ;
+                SourceExpr="User ID";
+                ImplicitType=Code20 }
+
+    { 50016;2  ;Field     ;
+                SourceExpr=Responsible;
+                ImplicitType=Code20 }
+
+    { 50017;2  ;Field     ;
+                SourceExpr="Responsible Name";
+                ImplicitType=Text100 }
+
+    { 50018;2  ;Field     ;
+                SourceExpr="Internal Test";
+                ImplicitType=Boolean }
+
+    { 50019;2  ;Field     ;
+                SourceExpr="Test Responsibility";
+                ImplicitType=Code20 }
+
+    { 50020;2  ;Field     ;
+                SourceExpr="Test Responsible Name";
+                ImplicitType=Text100 }
+
+    { 50021;2  ;Field     ;
+                SourceExpr="Promised Test Date";
+                ImplicitType=Date }
+
+    { 50022;2  ;Field     ;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 50023;2  ;Field     ;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 50024;2  ;Field     ;
+                SourceExpr=Description;
+                ImplicitType=Text100 }
+
+    { 50025;2  ;Field     ;
+                SourceExpr="Dimension Code";
+                ImplicitType=Code20 }
+
+    { 50026;2  ;Field     ;
+                SourceExpr="Location Code";
+                ImplicitType=Code10 }
+
+    { 50039;2  ;Field     ;
+                SourceExpr="Current Location Code";
+                ImplicitType=Code20 }
+
+    { 50027;2  ;Field     ;
+                SourceExpr=Manufacturer;
+                ImplicitType=Text50 }
+
+    { 50028;2  ;Field     ;
+                SourceExpr=Model;
+                ImplicitType=Text30 }
+
+    { 50029;2  ;Field     ;
+                SourceExpr="Serial No. Manufacturer";
+                ImplicitType=Text30 }
+
+    { 50030;2  ;Field     ;
+                SourceExpr="Shortcut Dimension 1 Code";
+                ImplicitType=Code20 }
+
+    { 50031;2  ;Field     ;
+                SourceExpr="Resource blocked";
+                ImplicitType=Boolean }
+
+    { 50032;2  ;Field     ;
+                SourceExpr="Department Code";
+                ImplicitType=Code10 }
+
+    { 50033;2  ;Field     ;
+                SourceExpr="Department Name";
+                ImplicitType=Text100 }
+
+    { 50034;2  ;Field     ;
+                SourceExpr="Supervisor No.";
+                ImplicitType=Code20 }
+
+    { 50035;2  ;Field     ;
+                SourceExpr="Supervisor Name";
+                ImplicitType=Text100 }
+
+    { 50036;2  ;Field     ;
+                SourceExpr="Organizationally respons. Code";
+                ImplicitType=Code20 }
+
+    { 50037;2  ;Field     ;
+                SourceExpr="Organizationally respons. Name";
+                ImplicitType=Text100 }
+
+    { 50038;2  ;Field     ;
+                SourceExpr="Blocked Since";
+                ImplicitType=Date }
+
+  }
+  CODE
+  {
+    VAR
+      bAttention@50000 : Boolean;
+
+    BEGIN
+    {
+      New Fields "Manufacturer","Model",Manufacturer Serial No."
+    }
+    END.
+  }
+}
+

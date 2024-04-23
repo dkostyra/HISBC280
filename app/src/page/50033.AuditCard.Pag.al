@@ -1,21 +1,7 @@
+// ToDo : ECM File Plan for Audit
 page 50033 "HISAudit Card"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ECMModule
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-12-13  stw     1594         Implemented ECM Back Again
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 ?       ?           DAKO    ?            ?
-
     Caption = 'Audit Card';
     PageType = Card;
     SourceTable = "HISAudit Header";
@@ -43,23 +29,23 @@ page 50033 "HISAudit Card"
 
                     trigger OnAssistEdit()
                     var
-                        rPurchInvHeader: Record "Purch. Inv. Header";
-                        rSalesInvHeader: Record "Sales Invoice Header";
-                        pPurchInv: Page "Posted Purchase Invoice";
-                        pSalesInv: Page "Posted Sales Invoice";
-                        DocNo: Code[20];
+                        PurchInvHeader: Record "Purch. Inv. Header";
+                        SalesInvHeader: Record "Sales Invoice Header";
+                        PostedPurchaseInvoice: Page "Posted Purchase Invoice";
+                        PostedSalesInvoice: Page "Posted Sales Invoice";
+                        DocumentNumber: Code[20];
                     begin
-                        DocNo := Rec.GetPostedDocNo();
+                        DocumentNumber := Rec.GetPostedDocNo();
                         if Rec."Document Type" in [Rec."Document Type"::"Posted Purch. Invoice", Rec."Document Type"::"Purchase Invoice", Rec."Document Type"::"Purchase Rcpt."] then begin
-                            rPurchInvHeader.Get(DocNo);
-                            rPurchInvHeader.SetRecFilter();
-                            pPurchInv.SetTableView(rPurchInvHeader);
-                            pPurchInv.RunModal();
+                            PurchInvHeader.Get(DocumentNumber);
+                            PurchInvHeader.SetRecFilter();
+                            PostedPurchaseInvoice.SetTableView(PurchInvHeader);
+                            PostedPurchaseInvoice.RunModal();
                         end else begin
-                            rSalesInvHeader.Get(DocNo);
-                            rSalesInvHeader.SetRecFilter();
-                            pSalesInv.SetTableView(rSalesInvHeader);
-                            pSalesInv.RunModal();
+                            SalesInvHeader.Get(DocumentNumber);
+                            SalesInvHeader.SetRecFilter();
+                            PostedSalesInvoice.SetTableView(SalesInvHeader);
+                            PostedSalesInvoice.RunModal();
                         end;
                     end;
                 }
@@ -123,13 +109,7 @@ page 50033 "HISAudit Card"
             systempart(Notes; Notes)
             {
             }
-            // ToDo : ECM File Plan for Audit
 
-            //     // part(FilePlan; HISFilePlan)
-            //     // {
-            //     //     Caption = 'File Plan';
-            //     //     Description = 'ECM';
-            //     // }
         }
     }
 
@@ -203,15 +183,11 @@ page 50033 "HISAudit Card"
         }
     }
 
-    // trigger OnAfterGetRecord()
-    // begin
-    //     // START ECM001.stw
-    //     if FilePlanActive then
-    //         CurrPage.FilePlan.PAGE.InitECMBridge(Rec.TableName, Rec.GetPosition(false), 0, 0, false, CurrPage.ObjectId);
-    //     // STOP ECM001.stw
-    //     IsBool := IsOnlyBoolean;
-    //     CurrPage.AuditSubpage.PAGE.SetPagelayout(IsBool);
-    // end;
+    trigger OnAfterGetRecord()
+    begin
+
+        CurrPage.AuditSubpage.PAGE.SetPagelayout(IsOnlyBoolean);
+    end;
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
@@ -219,28 +195,6 @@ page 50033 "HISAudit Card"
         Rec.Date := WorkDate();
     end;
 
-    // trigger OnNextRecord(Steps: Integer): Integer
-    // begin
-    //     // START ECM001.stw
-    //     Rec.Next(Steps);
-    //     if FilePlanActive then begin
-    //         CurrPage.FilePlan.PAGE.InitECMBridge(Rec.TableName, Rec.GetPosition(false), 0, 0, true, CurrPage.ObjectId);
-    //         CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-    //     end;
-    //     exit(Steps);
-    //     // STOP ECM001.stw
-    // end;
-    // ToDo : ECM Integration
-    // trigger OnOpenPage()
-    // var
-    //     _ECMLoc_: Boolean;
-    //     ECMManagementLoc: Codeunit "HISECM Management";
-    // begin
-    //     // START ECM001.stw
-    //     FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"HISAudit Header", 2);
-    //     QueryActive := ECMManagementLoc.ECMActive(DATABASE::"HISAudit Header", 1);
-    //     // STOP ECM001.stw
-    // end;
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean
     var

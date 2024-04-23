@@ -112,13 +112,13 @@ page 50030 "HISEquipment List"
 
                         trigger OnAction()
                         var
-                            rFixAsset: Record "Fixed Asset";
-                            fFixAsset: Page "Fixed Asset List";
+                            FixedAsset: Record "Fixed Asset";
+                            FixedAssetList: Page "Fixed Asset List";
                         begin
-                            fFixAsset.LookupMode(true);
-                            if fFixAsset.RunModal() = Action::LookupOK then begin
-                                fFixAsset.GetRecord(rFixAsset);
-                                Rec.InsertFromFixedAsset(rFixAsset);
+                            FixedAssetList.LookupMode(true);
+                            if FixedAssetList.RunModal() = Action::LookupOK then begin
+                                FixedAssetList.GetRecord(FixedAsset);
+                                Rec.InsertFromFixedAsset(FixedAsset);
                             end;
                         end;
                     }
@@ -130,13 +130,13 @@ page 50030 "HISEquipment List"
 
                         trigger OnAction()
                         var
-                            rResource: Record Resource;
-                            fResource: Page "Resource List";
+                            Resource: Record Resource;
+                            ResourceList: Page "Resource List";
                         begin
-                            fResource.LookupMode(true);
-                            if fResource.RunModal() = Action::LookupOK then begin
-                                fResource.GetRecord(rResource);
-                                Rec.InsertFromResource(rResource);
+                            ResourceList.LookupMode(true);
+                            if ResourceList.RunModal() = Action::LookupOK then begin
+                                ResourceList.GetRecord(Resource);
+                                Rec.InsertFromResource(Resource);
                             end;
                         end;
                     }
@@ -148,13 +148,13 @@ page 50030 "HISEquipment List"
 
                         trigger OnAction()
                         var
-                            rDimVal: Record "Dimension Value";
-                            fDimVal: Page "Dimension Value List";
+                            DimensionValue: Record "Dimension Value";
+                            DimensionValueList: Page "Dimension Value List";
                         begin
-                            fDimVal.LookupMode(true);
-                            if fDimVal.RunModal() = Action::LookupOK then begin
-                                fDimVal.GetRecord(rDimVal);
-                                Rec.InsertFromDimension(rDimVal);
+                            DimensionValueList.LookupMode(true);
+                            if DimensionValueList.RunModal() = Action::LookupOK then begin
+                                DimensionValueList.GetRecord(DimensionValue);
+                                Rec.InsertFromDimension(DimensionValue);
                             end;
                         end;
                     }
@@ -166,13 +166,13 @@ page 50030 "HISEquipment List"
 
                         trigger OnAction()
                         var
-                            irPurchInvLine: Record "Purch. Inv. Line";
-                            fPurchInvLines: Page "Posted Purchase Invoice Lines";
+                            PurchInvLine: Record "Purch. Inv. Line";
+                            PurchInvLinesList: Page "Posted Purchase Invoice Lines";
                         begin
-                            fPurchInvLines.LookupMode(true);
-                            if fPurchInvLines.RunModal() = Action::LookupOK then begin
-                                fPurchInvLines.GetRecord(irPurchInvLine);
-                                Rec.InsertFromPurchInv(irPurchInvLine);
+                            PurchInvLinesList.LookupMode(true);
+                            if PurchInvLinesList.RunModal() = Action::LookupOK then begin
+                                PurchInvLinesList.GetRecord(PurchInvLine);
+                                Rec.InsertFromPurchInv(PurchInvLine);
                             end;
                         end;
                     }
@@ -184,15 +184,15 @@ page 50030 "HISEquipment List"
 
                         trigger OnAction()
                         var
-                            irPurchOrderLine: Record "Purchase Line";
-                            fPurchOrderLines: Page "Purchase Lines";
+                            PurchaseLine: Record "Purchase Line";
+                            PurchaseListines: Page "Purchase Lines";
                         begin
-                            irPurchOrderLine.SetRange("Document Type", irPurchOrderLine."Document Type"::Order);
-                            fPurchOrderLines.SetTableView(irPurchOrderLine);
-                            fPurchOrderLines.LookupMode(true);
-                            if fPurchOrderLines.RunModal() = Action::LookupOK then begin
-                                fPurchOrderLines.GetRecord(irPurchOrderLine);
-                                Rec.InsertFromPurchOrder(irPurchOrderLine);
+                            PurchaseLine.SetRange("Document Type", PurchaseLine."Document Type"::Order);
+                            PurchaseListines.SetTableView(PurchaseLine);
+                            PurchaseListines.LookupMode(true);
+                            if PurchaseListines.RunModal() = Action::LookupOK then begin
+                                PurchaseListines.GetRecord(PurchaseLine);
+                                Rec.InsertFromPurchOrder(PurchaseLine);
                             end;
                         end;
                     }
@@ -204,15 +204,15 @@ page 50030 "HISEquipment List"
 
                         trigger OnAction()
                         var
-                            irArchPurchOrderLine: Record "Purchase Line Archive";
-                            fArchPurchOrderLines: Page "HISArch. Purch. Order Lines";
+                            PurchaseLineArchive: Record "Purchase Line Archive";
+                            ArchivedPurchaseOrderLinesList: Page "HISArch. Purch. Order Lines";
                         begin
-                            irArchPurchOrderLine.SetRange("Document Type", irArchPurchOrderLine."Document Type"::Order);
-                            fArchPurchOrderLines.SetTableView(irArchPurchOrderLine);
-                            fArchPurchOrderLines.LookupMode(true);
-                            if fArchPurchOrderLines.RunModal() = Action::LookupOK then begin
-                                fArchPurchOrderLines.GetRecord(irArchPurchOrderLine);
-                                Rec.InsertFromArchPurchOrder(irArchPurchOrderLine);
+                            PurchaseLineArchive.SetRange("Document Type", PurchaseLineArchive."Document Type"::Order);
+                            ArchivedPurchaseOrderLinesList.SetTableView(PurchaseLineArchive);
+                            ArchivedPurchaseOrderLinesList.LookupMode(true);
+                            if ArchivedPurchaseOrderLinesList.RunModal() = Action::LookupOK then begin
+                                ArchivedPurchaseOrderLinesList.GetRecord(PurchaseLineArchive);
+                                Rec.InsertFromArchPurchOrder(PurchaseLineArchive);
                             end;
                         end;
                     }
@@ -233,42 +233,42 @@ page 50030 "HISEquipment List"
 
                     trigger OnAction()
                     var
-                        rEq: Record HISEquipment;
-                        rEqEntry: Record "HISEquipment Check Entry";
-                        rTestType: Record "HISEquipment Test Type";
-                        pTestTypes: Page "HISEquipment Test Types";
+                        Equipment: Record HISEquipment;
+                        EquipmentCheckEntry: Record "HISEquipment Check Entry";
+                        EquipmentTestType: Record "HISEquipment Test Type";
+                        EquipmentTestTypeList: Page "HISEquipment Test Types";
                     begin
-                        CurrPage.SetSelectionFilter(rEq);
-                        if rEq.FindSet() then begin
-                            rTestType.SetFilter(Type, '%1|%2', Rec.Type, rTestType.Type::Empty);
-                            pTestTypes.SetTableView(rTestType);
-                            pTestTypes.LookupMode(true);
-                            if pTestTypes.RunModal() = Action::LookupOK then begin
-                                pTestTypes.GetRecord(rTestType);
+                        CurrPage.SetSelectionFilter(Equipment);
+                        if Equipment.FindSet() then begin
+                            EquipmentTestType.SetFilter(Type, '%1|%2', Rec.Type, EquipmentTestType.Type::Empty);
+                            EquipmentTestTypeList.SetTableView(EquipmentTestType);
+                            EquipmentTestTypeList.LookupMode(true);
+                            if EquipmentTestTypeList.RunModal() = Action::LookupOK then begin
+                                EquipmentTestTypeList.GetRecord(EquipmentTestType);
                                 repeat
-                                    rEqEntry.SetRange("Equipment No.", rEq."Equipment No.");
-                                    rEqEntry.SetRange("Test Type", rTestType.Code);
-                                    if not rEqEntry.FindFirst() then begin
-                                        rEqEntry.Reset();
-                                        rEqEntry.Init();
-                                        rEqEntry."Equipment No." := rEq."Equipment No.";
-                                        rEqEntry."Entry Type" := rEqEntry."Entry Type"::Test;
-                                        rEqEntry."Entry Date" := Today;
-                                        rEqEntry.Date := Today;
-                                        rEqEntry."Test Type" := rTestType.Code;
-                                        rEqEntry.Open := true;
-                                        rEqEntry."User ID" := UserId;
-                                        rEqEntry."Internal Test" := rTestType."Internal Test";
-                                        rEqEntry."Test Responsibility" := rTestType."Test Responsibility";
-                                        if rEqEntry."Test Responsibility" = '' then
-                                            rEqEntry."Test Responsibility" := rEq."Test Responsibility";
-                                        rEqEntry.Insert(true);
-                                        if (rTestType."Test Mandatory") and (rEq."Test Mandatory" = false) then begin
-                                            rEq."Test Mandatory" := true;
-                                            rEq.Modify();
+                                    EquipmentCheckEntry.SetRange("Equipment No.", Equipment."Equipment No.");
+                                    EquipmentCheckEntry.SetRange("Test Type", EquipmentTestType.Code);
+                                    if not EquipmentCheckEntry.FindFirst() then begin
+                                        EquipmentCheckEntry.Reset();
+                                        EquipmentCheckEntry.Init();
+                                        EquipmentCheckEntry."Equipment No." := Equipment."Equipment No.";
+                                        EquipmentCheckEntry."Entry Type" := EquipmentCheckEntry."Entry Type"::Test;
+                                        EquipmentCheckEntry."Entry Date" := Today;
+                                        EquipmentCheckEntry.Date := Today;
+                                        EquipmentCheckEntry."Test Type" := EquipmentTestType.Code;
+                                        EquipmentCheckEntry.Open := true;
+                                        EquipmentCheckEntry."User ID" := UserId;
+                                        EquipmentCheckEntry."Internal Test" := EquipmentTestType."Internal Test";
+                                        EquipmentCheckEntry."Test Responsibility" := EquipmentTestType."Test Responsibility";
+                                        if EquipmentCheckEntry."Test Responsibility" = '' then
+                                            EquipmentCheckEntry."Test Responsibility" := Equipment."Test Responsibility";
+                                        EquipmentCheckEntry.Insert(true);
+                                        if (EquipmentTestType."Test Mandatory") and (Equipment."Test Mandatory" = false) then begin
+                                            Equipment."Test Mandatory" := true;
+                                            Equipment.Modify();
                                         end;
                                     end;
-                                until rEq.Next() = 0;
+                                until Equipment.Next() = 0;
                             end;
                         end;
                     end;
@@ -285,25 +285,25 @@ page 50030 "HISEquipment List"
 
                     trigger OnAction()
                     var
-                        rEq: Record HISEquipment;
-                        rEqEntry: Record "HISEquipment Check Entry";
-                        rResource: Record Resource;
-                        pResource: Page "Resource List";
+                        Equipment: Record HISEquipment;
+                        EquipmentCheckEntry: Record "HISEquipment Check Entry";
+                        Resource: Record Resource;
+                        ResourceList: Page "Resource List";
                     begin
-                        CurrPage.SetSelectionFilter(rEq);
-                        if rEq.FindSet() then begin
-                            pResource.LookupMode(true);
-                            if pResource.RunModal() = Action::LookupOK then begin
-                                pResource.GetRecord(rResource);
+                        CurrPage.SetSelectionFilter(Equipment);
+                        if Equipment.FindSet() then begin
+                            ResourceList.LookupMode(true);
+                            if ResourceList.RunModal() = Action::LookupOK then begin
+                                ResourceList.GetRecord(Resource);
 
                                 repeat
-                                    if (rResource."No." = rEq.Responsible) and (rEq.Status = rEq.Status::LoandedOut) then
-                                        Error(ErrResourceIsResponsible, rResource."No.");
-                                    if rEq.Type = rEq.Type::Resource then
-                                        Error(ErrTypeResource, rEqEntry."Entry Type"::Handover);
+                                    if (Resource."No." = Equipment.Responsible) and (Equipment.Status = Equipment.Status::LoandedOut) then
+                                        Error(ErrResourceIsResponsible, Resource."No.");
+                                    if Equipment.Type = Equipment.Type::Resource then
+                                        Error(ErrTypeResource, EquipmentCheckEntry."Entry Type"::Handover);
 
-                                    rEq.Validate(Responsible, rResource."No.");
-                                until rEq.Next() = 0;
+                                    Equipment.Validate(Responsible, Resource."No.");
+                                until Equipment.Next() = 0;
                             end;
                         end;
 
@@ -321,25 +321,25 @@ page 50030 "HISEquipment List"
 
                     trigger OnAction()
                     var
-                        rEq: Record HISEquipment;
-                        rEqEntry: Record "HISEquipment Check Entry";
+                        Equipment: Record HISEquipment;
+                        EquipmentCheckEntry: Record "HISEquipment Check Entry";
                     begin
-                        CurrPage.SetSelectionFilter(rEq);
-                        if rEq.FindSet() then
+                        CurrPage.SetSelectionFilter(Equipment);
+                        if Equipment.FindSet() then
                             repeat
-                                if rEq.Type = rEq.Type::Resource then
-                                    Error(ErrTypeResource, rEqEntry."Entry Type"::Repair);
-                                rEqEntry.Init();
-                                rEqEntry."Equipment No." := rEq."Equipment No.";
-                                rEqEntry."Entry Type" := rEqEntry."Entry Type"::Repair;
-                                rEqEntry."Entry Date" := Today;
-                                rEqEntry.Date := Today;
-                                rEqEntry."User ID" := UserId;
-                                rEqEntry.Insert();
-                                rEq.Status_old := rEq.Status_old::"under repair";
-                                rEq.Status := rEq.Status::UnderRepair;
-                                rEq.Modify();
-                            until rEq.Next() = 0;
+                                if Equipment.Type = Equipment.Type::Resource then
+                                    Error(ErrTypeResource, EquipmentCheckEntry."Entry Type"::Repair);
+                                EquipmentCheckEntry.Init();
+                                EquipmentCheckEntry."Equipment No." := Equipment."Equipment No.";
+                                EquipmentCheckEntry."Entry Type" := EquipmentCheckEntry."Entry Type"::Repair;
+                                EquipmentCheckEntry."Entry Date" := Today;
+                                EquipmentCheckEntry.Date := Today;
+                                EquipmentCheckEntry."User ID" := UserId;
+                                EquipmentCheckEntry.Insert();
+                                Equipment.Status_old := Equipment.Status_old::"under repair";
+                                Equipment.Status := Equipment.Status::UnderRepair;
+                                Equipment.Modify();
+                            until Equipment.Next() = 0;
                     end;
                 }
                 action(Disposal)
@@ -354,36 +354,36 @@ page 50030 "HISEquipment List"
 
                     trigger OnAction()
                     var
-                        rEq: Record HISEquipment;
-                        rEqEntry: Record "HISEquipment Check Entry";
+                        Equipment: Record HISEquipment;
+                        EquipmentCheckEntry: Record "HISEquipment Check Entry";
                     begin
-                        CurrPage.SetSelectionFilter(rEq);
-                        if not Confirm(ConfTextScrapped, false, rEq.Count) then
+                        CurrPage.SetSelectionFilter(Equipment);
+                        if not Confirm(ConfTextScrapped, false, Equipment.Count) then
                             exit;
-                        if rEq.FindSet() then
+                        if Equipment.FindSet() then
                             repeat
                                 if Rec.Type = Rec.Type::Resource then
-                                    Error(ErrTypeResource, rEqEntry."Entry Type"::Scrapped);
-                                rEqEntry.Init();
-                                rEqEntry."Equipment No." := rEq."Equipment No.";
-                                rEqEntry."Entry Type" := rEqEntry."Entry Type"::Scrapped;
-                                rEqEntry."Entry Date" := Today;
-                                rEqEntry.Date := Today;
-                                rEqEntry."User ID" := UserId;
-                                rEqEntry.Insert();
-                                rEqEntry.Reset();
-                                rEqEntry.SetRange("Equipment No.", rEq."Equipment No.");
-                                rEqEntry.SetRange(Open, true);
-                                rEqEntry.ModifyAll(Open, false);
-                                rEq.Responsible := '';
-                                rEq."Responsible Name" := '';
-                                rEq."Responsible from" := 0D;
-                                rEq."Responsible to" := 0D;
-                                rEq.Status_old := rEq.Status_old::scrapped;
-                                rEq.Status := rEq.Status::Blocked;
-                                rEq."Block Reason" := rEq."Block Reason"::disposed;
-                                rEq.Modify();
-                            until rEq.Next() = 0;
+                                    Error(ErrTypeResource, EquipmentCheckEntry."Entry Type"::Scrapped);
+                                EquipmentCheckEntry.Init();
+                                EquipmentCheckEntry."Equipment No." := Equipment."Equipment No.";
+                                EquipmentCheckEntry."Entry Type" := EquipmentCheckEntry."Entry Type"::Scrapped;
+                                EquipmentCheckEntry."Entry Date" := Today;
+                                EquipmentCheckEntry.Date := Today;
+                                EquipmentCheckEntry."User ID" := UserId;
+                                EquipmentCheckEntry.Insert();
+                                EquipmentCheckEntry.Reset();
+                                EquipmentCheckEntry.SetRange("Equipment No.", Equipment."Equipment No.");
+                                EquipmentCheckEntry.SetRange(Open, true);
+                                EquipmentCheckEntry.ModifyAll(Open, false);
+                                Equipment.Responsible := '';
+                                Equipment."Responsible Name" := '';
+                                Equipment."Responsible from" := 0D;
+                                Equipment."Responsible to" := 0D;
+                                Equipment.Status_old := Equipment.Status_old::scrapped;
+                                Equipment.Status := Equipment.Status::Blocked;
+                                Equipment."Block Reason" := Equipment."Block Reason"::disposed;
+                                Equipment.Modify();
+                            until Equipment.Next() = 0;
                     end;
                 }
             }
@@ -405,45 +405,45 @@ page 50030 "HISEquipment List"
 
                     trigger OnAction()
                     var
-                        rEq: Record HISEquipment;
-                        rEqEntry: Record "HISEquipment Check Entry";
-                        rLoc: Record Location;
-                        rResource: Record Resource;
-                        fLoc: Page "Location List";
+                        Equipment: Record HISEquipment;
+                        EquipmentCheckEntry: Record "HISEquipment Check Entry";
+                        Location: Record Location;
+                        Resource: Record Resource;
+                        LocationList: Page "Location List";
                     begin
-                        CurrPage.SetSelectionFilter(rEq);
-                        if rEq.FindSet() then begin
-                            fLoc.LookupMode(true);
-                            if fLoc.RunModal() = Action::LookupOK then begin
-                                fLoc.GetRecord(rLoc);
-                                rLoc.CalcFields("HISResponsible Name", "HISWhse. Clerk Name");
+                        CurrPage.SetSelectionFilter(Equipment);
+                        if Equipment.FindSet() then begin
+                            LocationList.LookupMode(true);
+                            if LocationList.RunModal() = Action::LookupOK then begin
+                                LocationList.GetRecord(Location);
+                                Location.CalcFields("HISResponsible Name", "HISWhse. Clerk Name");
                                 repeat
-                                    if rEq.Type = rEq.Type::Resource then
-                                        Error(ErrTypeResource, rEqEntry."Entry Type"::Return);
+                                    if Equipment.Type = Equipment.Type::Resource then
+                                        Error(ErrTypeResource, EquipmentCheckEntry."Entry Type"::Return);
 
-                                    rEqEntry.Init();
-                                    rEqEntry."Equipment No." := rEq."Equipment No.";
-                                    rEqEntry."Entry Type" := rEqEntry."Entry Type"::Return;
-                                    rEqEntry."Entry Date" := Today;
-                                    rEqEntry.Date := Today;
-                                    rEqEntry."User ID" := UserId;
-                                    rEqEntry."Handover to Resource No." := rLoc."HISWhse. Clerk No.";
-                                    rEqEntry."Handover to Resouce Name" := rLoc."HISWhse. Clerk Name";
-                                    rEqEntry."Location Code" := rLoc.Code;
-                                    rEqEntry.Insert();
-                                    rEq.Status_old := 0;
-                                    rEq.Status := rEq.Status::Ready;
-                                    rEq."Block Reason" := rEq."Block Reason"::Empty;
-                                    rEq."Location Code" := rLoc.Code;
-                                    rEq.Responsible := rLoc."HISWhse. Clerk No.";
-                                    if rResource.Get(Rec.Responsible) then
-                                        rEq."Responsible Name" := rResource.Name
+                                    EquipmentCheckEntry.Init();
+                                    EquipmentCheckEntry."Equipment No." := Equipment."Equipment No.";
+                                    EquipmentCheckEntry."Entry Type" := EquipmentCheckEntry."Entry Type"::Return;
+                                    EquipmentCheckEntry."Entry Date" := Today;
+                                    EquipmentCheckEntry.Date := Today;
+                                    EquipmentCheckEntry."User ID" := UserId;
+                                    EquipmentCheckEntry."Handover to Resource No." := Location."HISWhse. Clerk No.";
+                                    EquipmentCheckEntry."Handover to Resouce Name" := Location."HISWhse. Clerk Name";
+                                    EquipmentCheckEntry."Location Code" := Location.Code;
+                                    EquipmentCheckEntry.Insert();
+                                    Equipment.Status_old := 0;
+                                    Equipment.Status := Equipment.Status::Ready;
+                                    Equipment."Block Reason" := Equipment."Block Reason"::Empty;
+                                    Equipment."Location Code" := Location.Code;
+                                    Equipment.Responsible := Location."HISWhse. Clerk No.";
+                                    if Resource.Get(Rec.Responsible) then
+                                        Equipment."Responsible Name" := Resource.Name
                                     else
-                                        rEq."Responsible Name" := '';
-                                    rEq."Responsible from" := WorkDate();
-                                    rEq."Responsible to" := 0D;
-                                    rEq.Modify();
-                                until rEq.Next() = 0;
+                                        Equipment."Responsible Name" := '';
+                                    Equipment."Responsible from" := WorkDate();
+                                    Equipment."Responsible to" := 0D;
+                                    Equipment.Modify();
+                                until Equipment.Next() = 0;
                             end;
                         end;
                     end;
@@ -460,31 +460,31 @@ page 50030 "HISEquipment List"
 
                     trigger OnAction()
                     var
-                        rEq: Record HISEquipment;
-                        rEqEntry: Record "HISEquipment Check Entry";
+                        Equipment: Record HISEquipment;
+                        EquipmentCheckEntry: Record "HISEquipment Check Entry";
                     begin
-                        CurrPage.SetSelectionFilter(rEq);
-                        if rEq.FindSet() then
+                        CurrPage.SetSelectionFilter(Equipment);
+                        if Equipment.FindSet() then
                             repeat
-                                if rEq.Type = rEq.Type::Resource then
-                                    Error(ErrTypeResource, rEqEntry."Entry Type"::Return);
-                                rEqEntry.Init();
-                                rEqEntry."Equipment No." := rEq."Equipment No.";
-                                rEqEntry."Entry Type" := rEqEntry."Entry Type"::Return;
-                                rEqEntry."Entry Date" := Today;
-                                rEqEntry.Date := Today;
-                                rEqEntry."User ID" := UserId;
-                                rEqEntry."Handover to Resource No." := '';
-                                rEqEntry."Handover to Resouce Name" := '';
-                                rEqEntry."Location Code" := '';
-                                rEqEntry.Insert();
-                                rEq.Status_old := 0;
-                                rEq.Status := rEq.Status::Blocked;
-                                rEq."Block Reason" := rEq."Block Reason"::"back to owner";
-                                rEq."Responsible from" := 0D;
-                                rEq."Responsible to" := 0D;
-                                rEq.Modify();
-                            until rEq.Next() = 0;
+                                if Equipment.Type = Equipment.Type::Resource then
+                                    Error(ErrTypeResource, EquipmentCheckEntry."Entry Type"::Return);
+                                EquipmentCheckEntry.Init();
+                                EquipmentCheckEntry."Equipment No." := Equipment."Equipment No.";
+                                EquipmentCheckEntry."Entry Type" := EquipmentCheckEntry."Entry Type"::Return;
+                                EquipmentCheckEntry."Entry Date" := Today;
+                                EquipmentCheckEntry.Date := Today;
+                                EquipmentCheckEntry."User ID" := UserId;
+                                EquipmentCheckEntry."Handover to Resource No." := '';
+                                EquipmentCheckEntry."Handover to Resouce Name" := '';
+                                EquipmentCheckEntry."Location Code" := '';
+                                EquipmentCheckEntry.Insert();
+                                Equipment.Status_old := 0;
+                                Equipment.Status := Equipment.Status::Blocked;
+                                Equipment."Block Reason" := Equipment."Block Reason"::"back to owner";
+                                Equipment."Responsible from" := 0D;
+                                Equipment."Responsible to" := 0D;
+                                Equipment.Modify();
+                            until Equipment.Next() = 0;
                     end;
                 }
             }
@@ -523,13 +523,13 @@ page 50030 "HISEquipment List"
 
                     trigger OnAction()
                     var
-                        EqCheckEntry: Record "HISEquipment Check Entry";
-                        EqEntryList: Page "HISEquipment Entry List";
+                        EquipmentCheckEntry: Record "HISEquipment Check Entry";
+                        EquipmentEntryList: Page "HISEquipment Entry List";
                     begin
-                        EqCheckEntry.SetCurrentKey(Date);
-                        EqCheckEntry.SetRange(Open, true);
-                        EqEntryList.SetTableView(EqCheckEntry);
-                        EqEntryList.RunModal();
+                        EquipmentCheckEntry.SetCurrentKey(Date);
+                        EquipmentCheckEntry.SetRange(Open, true);
+                        EquipmentEntryList.SetTableView(EquipmentCheckEntry);
+                        EquipmentEntryList.RunModal();
                     end;
                 }
                 action("Equipment Entries")
@@ -548,30 +548,30 @@ page 50030 "HISEquipment List"
 
                     trigger OnAction()
                     var
-                        rEq: Record HISEquipment;
-                        rEqEntry: Record "HISEquipment Check Entry";
-                        TestType: Record "HISEquipment Test Type";
-                        EqList: Page "HISEquipment List";
-                        TestTypes: Page "HISEquipment Test Types";
+                        Equipment: Record HISEquipment;
+                        EquipmentCheckEntry: Record "HISEquipment Check Entry";
+                        EquipmentTestType: Record "HISEquipment Test Type";
+                        EquipmentList: Page "HISEquipment List";
+                        EquipmentTestTypeList: Page "HISEquipment Test Types";
                     begin
-                        TestTypes.LookupMode(true);
-                        if TestTypes.RunModal() = Action::LookupOK then begin
-                            TestTypes.GetRecord(TestType);
-                            rEq.SetRange(Type, rEq.Type::Resource);
-                            if rEq.FindSet() then begin
+                        EquipmentTestTypeList.LookupMode(true);
+                        if EquipmentTestTypeList.RunModal() = Action::LookupOK then begin
+                            EquipmentTestTypeList.GetRecord(EquipmentTestType);
+                            Equipment.SetRange(Type, Equipment.Type::Resource);
+                            if Equipment.FindSet() then begin
                                 repeat
-                                    rEqEntry.SetRange("Equipment No.", rEq."Equipment No.");
-                                    rEqEntry.SetRange("Entry Type", rEqEntry."Entry Type"::Test);
-                                    rEqEntry.SetRange("Test Type", TestType.Code);
-                                    if not rEqEntry.FindFirst() then
-                                        rEq.Mark(true);
-                                until rEq.Next() = 0;
+                                    EquipmentCheckEntry.SetRange("Equipment No.", Equipment."Equipment No.");
+                                    EquipmentCheckEntry.SetRange("Entry Type", EquipmentCheckEntry."Entry Type"::Test);
+                                    EquipmentCheckEntry.SetRange("Test Type", EquipmentTestType.Code);
+                                    if not EquipmentCheckEntry.FindFirst() then
+                                        Equipment.Mark(true);
+                                until Equipment.Next() = 0;
 
-                                rEq.MarkedOnly(true);
-                                if rEq.FindFirst() then begin
-                                    EqList.SetRecord(rEq);
-                                    EqList.SetTableView(rEq);
-                                    EqList.RunModal();
+                                Equipment.MarkedOnly(true);
+                                if Equipment.FindFirst() then begin
+                                    EquipmentList.SetRecord(Equipment);
+                                    EquipmentList.SetTableView(Equipment);
+                                    EquipmentList.RunModal();
                                 end;
                             end;
                         end;
@@ -586,8 +586,6 @@ page 50030 "HISEquipment List"
                     Caption = 'Test Types';
                     Image = TaskQualityMeasure;
                     Promoted = false;
-                    //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedCategory = "Report";
                     RunObject = page "HISEquipment Test Types";
                 }
                 action(Categories)
@@ -602,8 +600,6 @@ page 50030 "HISEquipment List"
                 {
                     Caption = 'Spare Parts';
                     Image = ExtendedDataEntry;
-                    //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedCategory = "Report";
                     RunObject = page "HISEquipment Spare Parts";
                     RunPageView = sorting("No.", Code)
                                   where("Equipment No." = const(0));
@@ -632,25 +628,25 @@ page 50030 "HISEquipment List"
 
                     trigger OnAction()
                     var
-                        DimVal: Record "Dimension Value";
-                        irEq: Record HISEquipment;
-                        ipDimVal: Page "Dimension Values";
+                        DimensionValue: Record "Dimension Value";
+                        Equipment: Record HISEquipment;
+                        DimensionValueList: Page "Dimension Values";
                     begin
-                        ipDimVal.LookupMode(true);
-                        DimVal.SetRange("Dimension Code", 'KFZ');
-                        ipDimVal.SetTableView(DimVal);
-                        if ipDimVal.RunModal() = Action::LookupOK then
-                            ipDimVal.GetRecord(DimVal)
+                        DimensionValueList.LookupMode(true);
+                        DimensionValue.SetRange("Dimension Code", 'KFZ');
+                        DimensionValueList.SetTableView(DimensionValue);
+                        if DimensionValueList.RunModal() = Action::LookupOK then
+                            DimensionValueList.GetRecord(DimensionValue)
                         else
                             exit;
 
-                        CurrPage.SetSelectionFilter(irEq);
-                        if irEq.FindSet(true) then
-                            if Confirm('Möchten Sie wirklich für %1 Datensätze den Aufbewahrungsort auf KFZ %2 setzen?', true, irEq.Count, DimVal.Code) then
+                        CurrPage.SetSelectionFilter(Equipment);
+                        if Equipment.FindSet(true) then
+                            if Confirm('Möchten Sie wirklich für %1 Datensätze den Aufbewahrungsort auf KFZ %2 setzen?', true, Equipment.Count, DimensionValue.Code) then
                                 repeat
-                                    irEq.Validate("Assigned to Vehicle", DimVal.Code);
-                                    irEq.Modify();
-                                until irEq.Next() = 0;
+                                    Equipment.Validate("Assigned to Vehicle", DimensionValue.Code);
+                                    Equipment.Modify();
+                                until Equipment.Next() = 0;
                     end;
                 }
                 action("Assign Responsible")
@@ -660,23 +656,23 @@ page 50030 "HISEquipment List"
 
                     trigger OnAction()
                     var
-                        irEq: Record HISEquipment;
-                        irRes: Record Resource;
-                        ipResList: Page "Resource List";
+                        Equipment: Record HISEquipment;
+                        Resource: Record Resource;
+                        ResourceList: Page "Resource List";
                     begin
-                        ipResList.LookupMode(true);
-                        if ipResList.RunModal() = Action::LookupOK then
-                            ipResList.GetRecord(irRes)
+                        ResourceList.LookupMode(true);
+                        if ResourceList.RunModal() = Action::LookupOK then
+                            ResourceList.GetRecord(Resource)
                         else
                             exit;
 
-                        CurrPage.SetSelectionFilter(irEq);
-                        if irEq.FindSet(true) then
-                            if Confirm('Möchten Sie wirklich für %1 Datensätze die Ressource auf %2 setzen?', true, irEq.Count, irRes."No.") then
+                        CurrPage.SetSelectionFilter(Equipment);
+                        if Equipment.FindSet(true) then
+                            if Confirm('Möchten Sie wirklich für %1 Datensätze die Ressource auf %2 setzen?', true, Equipment.Count, Resource."No.") then
                                 repeat
-                                    irEq.Validate(Responsible, irRes."No.");
-                                    irEq.Modify();
-                                until irEq.Next() = 0;
+                                    Equipment.Validate(Responsible, Resource."No.");
+                                    Equipment.Modify();
+                                until Equipment.Next() = 0;
                     end;
                 }
                 action("Hand-Over Protocol")
@@ -686,12 +682,12 @@ page 50030 "HISEquipment List"
 
                     trigger OnAction()
                     var
-                        irEq: Record HISEquipment;
-                        rpHandOver: Report "HISEquipment Handover Protocol";
+                        Equipment: Record HISEquipment;
+                        EquipmentHadoverProtocol: Report "HISEquipment Handover Protocol";
                     begin
-                        irEq.SetRange("Equipment No.", Rec."Equipment No.");
-                        rpHandOver.SetTableView(irEq);
-                        rpHandOver.RunModal();
+                        Equipment.SetRange("Equipment No.", Rec."Equipment No.");
+                        EquipmentHadoverProtocol.SetTableView(Equipment);
+                        EquipmentHadoverProtocol.RunModal();
                     end;
                 }
                 action(Inventory)
@@ -701,12 +697,12 @@ page 50030 "HISEquipment List"
 
                     trigger OnAction()
                     var
-                        irRes: Record Resource;
-                        rpEqRes: Report "HISEquipment per Resource";
+                        Resource: Record Resource;
+                        EquipmentPerResource: Report "HISEquipment per Resource";
                     begin
-                        irRes.SetRange("No.", Rec.Responsible);
-                        rpEqRes.SetTableView(irRes);
-                        rpEqRes.RunModal();
+                        Resource.SetRange("No.", Rec.Responsible);
+                        EquipmentPerResource.SetTableView(Resource);
+                        EquipmentPerResource.RunModal();
                     end;
                 }
                 action("Update Contract Run Time")
@@ -753,33 +749,33 @@ page 50030 "HISEquipment List"
 
     local procedure GetNextTestType(): Code[20]
     var
-        rEqEntry: Record "HISEquipment Check Entry";
+        EquipmentCheckEntry: Record "HISEquipment Check Entry";
     begin
-        rEqEntry.SetCurrentKey(Date);
-        rEqEntry.SetRange("Equipment No.", Rec."Equipment No.");
-        rEqEntry.SetRange("Entry Type", rEqEntry."Entry Type"::Test);
-        rEqEntry.SetRange(Open, true);
-        if rEqEntry.FindFirst() then
-            exit(rEqEntry."Test Type")
+        EquipmentCheckEntry.SetCurrentKey(Date);
+        EquipmentCheckEntry.SetRange("Equipment No.", Rec."Equipment No.");
+        EquipmentCheckEntry.SetRange("Entry Type", EquipmentCheckEntry."Entry Type"::Test);
+        EquipmentCheckEntry.SetRange(Open, true);
+        if EquipmentCheckEntry.FindFirst() then
+            exit(EquipmentCheckEntry."Test Type")
         else
             exit('');
     end;
 
     local procedure UpdateContractRunTime()
     var
-        rEq: Record HISEquipment;
+        Equipment: Record HISEquipment;
         Diff: Integer;
     begin
-        rEq.SetFilter("Contract Begin Date", '<>%1', 0D);
-        if rEq.FindSet(true) then
+        Equipment.SetFilter("Contract Begin Date", '<>%1', 0D);
+        if Equipment.FindSet(true) then
             repeat
-                Diff := Today - rEq."Contract Begin Date";
+                Diff := Today - Equipment."Contract Begin Date";
                 if Diff > 0 then
-                    rEq."Contract running Time" := Diff / 30
+                    Equipment."Contract running Time" := Diff / 30
                 else
-                    rEq."Contract running Time" := 0;
-                rEq.Modify();
-            until rEq.Next() = 0;
+                    Equipment."Contract running Time" := 0;
+                Equipment.Modify();
+            until Equipment.Next() = 0;
     end;
 }
 
