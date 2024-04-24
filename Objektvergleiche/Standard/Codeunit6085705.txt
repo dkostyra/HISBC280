@@ -2,8 +2,8 @@ OBJECT Codeunit 6085705 CDC Purch. - Validation
 {
   OBJECT-PROPERTIES
   {
-    Date=20.08.21;
-    Time=01:00:00;
+    Date=18.10.22;
+    Time=18:11:11;
     Version List=DCW13.70.00.8.00;
   }
   PROPERTIES
@@ -713,7 +713,16 @@ OBJECT Codeunit 6085705 CDC Purch. - Validation
       AccountNo@161024018 : Code[20];
       TempAccountNo@6085573 : Code[1024];
       LinesCaptured@161024015 : Boolean;
+      _KVSLoc_@50000 : Boolean;
+      IsHandled@50001 : Boolean;
+      Result@50002 : Boolean;
     BEGIN
+      // Start KVS001.psc
+      OnBeforeValidateAmtAccounts(Document,Template,Result,IsHandled);
+      IF IsHandled THEN
+        EXIT(Result);
+      // Stop KVS001.psc
+
       Value.SETCURRENTKEY("Document No.","Is Value",Type,"Line No.");
       Value.SETRANGE("Document No.",Document."No.");
       Value.SETRANGE("Is Value",TRUE);
@@ -960,9 +969,26 @@ OBJECT Codeunit 6085705 CDC Purch. - Validation
     BEGIN
     END;
 
+    LOCAL PROCEDURE _KVSF_@50001();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeValidateAmtAccounts@50002(VAR Document@50001 : Record 6085590;Template@50000 : Record 6085579;VAR IsValid@50003 : Boolean;VAR IsHandled@50002 : Boolean);
+    BEGIN
+    END;
+
     BEGIN
     {
       This codeunit validates the full purchase document
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2022-02-16  PSC   HOER46-5       Added Events:
+                                            - OnBeforeValidateAmtAccounts
     }
     END.
   }

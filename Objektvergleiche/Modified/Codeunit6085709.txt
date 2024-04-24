@@ -1340,12 +1340,6 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
               OnAutoMatchOpenPurchDocAllowReceiveRequired(Document,PurchLine,AllowRequireReceive);
               // Stop KVS002.psc
               GetWhseRequirementDialogType(PurchLine,DialogType);
-              // Start KVS005.psc
-              // // START KVS002.stw
-              // // IF ((DialogType <> DialogType::ReciveError) AND (DialogType <> DialogType::ShipError) AND
-              // IF ((DialogType <> DialogType::ReciveError) AND (DialogType <> DialogType::ShipError) AND NOT AllowRequireReceive AND ///?????
-              // // STOP KVS002.stw
-              //   CheckMatchToWithTracking(PurchLine,PurchDocType,FALSE))
               IF ((DialogType <> DialogType::ReciveError) AND (DialogType <> DialogType::ShipError) AND
                   CheckMatchToWithTracking(PurchLine,PurchDocType,FALSE)) OR
                   AllowRequireReceive
