@@ -182,7 +182,13 @@ OBJECT Codeunit 5025948 General Functions PSA
       IF Job.GET(TestJobNo) THEN
         //start psa040.mr
         //IF (Job.Blocked > 1) AND (Job.Blocked <> Job.Blocked::Times) THEN
-        IF (Job."Blocked (User)" >1) AND (Job."Blocked (User)" <> Job."Blocked (User)"::Times) THEN
+        // START KVS001.stw
+        // IF (Job."Blocked (User)" >1) AND (Job."Blocked (User)" <> Job."Blocked (User)"::Times) THEN
+        IF (Job."Blocked (User)" = Job."Blocked (User)"::All) OR  // Problem: auch gesperrt, wenn mit PflichtfeldprÅfung gearbeitet wird.
+           ((Job.Blocked = Job.Blocked::All) AND
+            (Job."Blocked By" <> Job."Blocked By"::"Checking Mandatory Fields"))
+        THEN
+        // STOP KVS001.stw
         //stop psa040.mr
           ERROR(C_PSA002,Job."No.");
 
