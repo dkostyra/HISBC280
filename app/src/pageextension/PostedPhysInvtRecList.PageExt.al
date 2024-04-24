@@ -1,11 +1,5 @@
 pageextension 50145 "HISPostedPhysInvtRecList" extends "Posted Phys. Invt. Rec. List"
 {
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS098  2020-08-19  DAKO    100056876    New Fields "Responsible Resource Name", "Recorded Resource Name"
     layout
     {
         addafter("Person Recorded")
@@ -13,13 +7,11 @@ pageextension 50145 "HISPostedPhysInvtRecList" extends "Posted Phys. Invt. Rec. 
             field("HISResponsible Resource Name"; Rec."HISResponsible Resource Name")
             {
                 ApplicationArea = All;
-
                 DrillDown = false;
             }
             field("HISRecording Resource Name"; Rec."HISRecording Resource Name")
             {
                 ApplicationArea = All;
-
                 DrillDown = false;
             }
         }

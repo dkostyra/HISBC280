@@ -1,13 +1,5 @@
 pageextension 50129 "HISResponsibility Center Card" extends "Responsibility Center Card"
 {
-    // #1..17
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-12-02  stw     156          Add Action for Addition Rates
     actions
     {
         addafter("&Resp. Ctr.")
@@ -15,15 +7,13 @@ pageextension 50129 "HISResponsibility Center Card" extends "Responsibility Cent
             group("Hörmann")
             {
                 Caption = 'Hörmann', Locked = true;
-
                 action(HISJobAdditionRates)
                 {
                     ApplicationArea = All;
                     Caption = 'Job Addition Rates';
-
                     Image = LineDiscount;
-                    //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedCategory = Process;
+                    Promoted = true;
+                    PromotedCategory = Process;
                     RunObject = page HISAdditionRates;
                     RunPageLink = ResponsibilityCenter = field(Code);
                     RunPageView = sorting(ResponsibilityCenter, JobNo, AdditionCode, GeneralProductPostingGroup, StartingDate);

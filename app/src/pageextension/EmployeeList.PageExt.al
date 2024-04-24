@@ -1,14 +1,5 @@
 pageextension 50120 "HISEmployee List" extends "Employee List"
 {
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS143  2020-10-27  DAKO    100061256    New Field "Company E-Mail"
-    //                                              New Action: Count Records
-    //
-    // HIS.DAKO   23-03-06  NEW Fields "City", "Address", "Gender"
     layout
     {
         addafter("Country/Region Code")
@@ -31,7 +22,6 @@ pageextension 50120 "HISEmployee List" extends "Employee List"
             field("HISCompany E-Mail"; Rec."Company E-Mail")
             {
                 ApplicationArea = All;
-
             }
         }
     }

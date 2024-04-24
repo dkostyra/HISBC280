@@ -28,33 +28,14 @@ pageextension 50137 "HISInventoryPostingSetupCard" extends "Inventory Posting Se
     }
 
     var
-
         PostInvAdjmtAccountsVisible: Boolean;
 
-    //Unsupported feature: Code Insertion on "OnInit".
-
-    //trigger OnInit()
-    //Parameters and return type have not been exported.
-    //begin
-    /*
-    // START KVS001.stw
-    PostInvAdjmtAccountsVisible := true;
-    // STOP KVS001.stw
-    */
-    //end;
-
-    //Unsupported feature: Code Insertion on "OnOpenPage".
-
-    //trigger OnOpenPage()
-    //var
-    //InventorySetupLoc: Record "Inventory Setup";
-    //begin
-    /*
-    // START KVS001.stw
-    InventorySetupLoc.Get;
-    PostInvAdjmtAccountsVisible := InventorySetupLoc."Post Inv. Adjmt. with Changes";
-    // STOP KVS001.stw
-    */
-    //end;
+    trigger OnOpenPage()
+    var
+        InventorySetup: Record "Inventory Setup";
+    begin
+        InventorySetup.Get();
+        PostInvAdjmtAccountsVisible := InventorySetup.HISPostInvAdjmtwithChanges;
+    end;
 }
 

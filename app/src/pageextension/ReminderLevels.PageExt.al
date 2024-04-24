@@ -1,6 +1,5 @@
 pageextension 50084 "HISReminder Levels" extends "Reminder Levels"
 {
-    // 001 2023-04-14 DAKO  HIS         New Fields "Alternative Headline", "Alternative Contact"
     layout
     {
         addafter("Add. Fee per Line Description")

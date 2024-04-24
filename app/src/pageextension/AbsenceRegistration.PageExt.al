@@ -1,11 +1,5 @@
 pageextension 50121 "HISAbsence Registration" extends "Absence Registration"
 {
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Date        Dev   ToDo       Description
-    // ---------------------------------------------------------------
-    // 001 2021-06-18  DAKO  200049412  New PageAction "Edit Replacement by"
     actions
     {
         addfirst(Processing)
@@ -14,7 +8,6 @@ pageextension 50121 "HISAbsence Registration" extends "Absence Registration"
             {
                 ApplicationArea = All;
                 Caption = 'Edit Replacement by';
-
                 Image = Replan;
                 RunObject = page "HISaWF - Time of Absence Edit";
                 RunPageLink = "Employee Code" = field("Employee No.");

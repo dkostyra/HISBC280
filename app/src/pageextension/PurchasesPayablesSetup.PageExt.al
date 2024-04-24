@@ -1,39 +1,5 @@
 pageextension 50086 "HISPurchases & Payables Setup" extends "Purchases & Payables Setup"
 {
-    // #1..91
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-12-06  stw     80           New Field 50300 "Cr. Purch. Ord. Perm. RoleID"
-    //                         83           Insert field "Text Code for Purch.Spec."
-    //                         105          New Field 50400, Dummy Vendor No. (Code 20)
-    //                         284          Add Fields Show Workflows Order/Invoice/CR. Memo
-    //                         283          New Field: No Document Posting wo. Job No.
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS013  2019-10-07  DAKO                 New Fields 50005 "Set Purchaser in Purch. Doc."
-    //                                                         50006 "Initial Purchase Order Type"
-    // 002 HIS073  2020-04-23  DAKO    100053484    New Field 50007 "Interdict Del. of Released PO"
-    // 003 HIS100  2020-07-28  DAKO    100057739    New Field Archiving Purchase Invoices
-    // 004 HIS141  2020-10-22  DAKO    HIS141       New Field "Use Item Descr. for CrossRef"
-    // 005 HIS220  2021-03-04  DAKO    200044362    New Field "Check Min. Order Value"
-    // 006 HIS375  2022-01-14  DAKO    HIS375       New Field "Use Finish Entry"
-    // 007 HIS479  2022-06-22  DAKO   200075237     New Field "Mail Address Order Conf."
-    // 008 HIS     2022-10-05  DAKO                 New Field "Post released Documents only"
-    // 009 HIS     2022-10-19  DAKO                 New Field "Vendor Filter"
-    // 010 HIS     2023-02-28  DAKO                 New Field "Get Rcpt. Lines Order Compare"
-    // 011 HIS     2023-05-26  DAKO                 New Field "Archive Order on Release"
-    // 012 HIS     2023-06-13  DAKO                 New Field "Req. create Order per Job"
-    // 013 HIS     2023-07-06  DAKO                 New Field "Check Dim. Gen. Post. G Filter"
-    // 014 HIS     2023-07-11  DAKO                 New Field "Skip VAT Reg.-No. Validation"
-    // 015 HIS     2023-12-11  DAKO                 New Field "Always continue Workflow"
     layout
     {
         addafter("Archive Orders")
@@ -48,16 +14,13 @@ pageextension 50086 "HISPurchases & Payables Setup" extends "Purchases & Payable
             field("HISArchiving Purchase Invoice"; Rec."HISArchiving Purchase Invoice")
             {
                 ApplicationArea = All;
-
             }
-
             group("Hörmann")
             {
                 Caption = 'Hörmann', Locked = true;
                 field("HISDummy Vendor No."; Rec."HISDummy Vendor No.")
                 {
                     ApplicationArea = All;
-
                     ShowMandatory = true;
                 }
                 field("HISVendor Filter"; Rec."HISVendor Filter")
@@ -67,92 +30,74 @@ pageextension 50086 "HISPurchases & Payables Setup" extends "Purchases & Payable
                 field(HISCrPurchQuoPermRoleID; Rec.HISCrPurchQuoPermRoleID)
                 {
                     ApplicationArea = All;
-
                 }
                 field(HISCrPurchOrdPermRoleID; Rec.HISCrPurchOrdPermRoleID)
                 {
                     ApplicationArea = All;
-
                 }
                 field(HISCrPurchInvPermRoleID; Rec.HISCrPurchInvPermRoleID)
                 {
                     ApplicationArea = All;
-
                 }
                 field(HISCrPurchCrMePermRoleID; Rec.HISCrPurchCrMePermRoleID)
                 {
                     ApplicationArea = All;
-
                 }
                 field(HISCrPurchBlOrdPermRoleID; Rec.HISCrPurchBlOrdPermRoleID)
                 {
                     ApplicationArea = All;
-
                 }
                 field(HISCrPurchRetOPermRoleID; Rec.HISCrPurchRetOPermRoleID)
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISText Code for Purch. Spec."; Rec."HISText Code for Purch. Spec.")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISShow Workflows Order"; Rec."HISShow Workflows Order")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISShow Workflows Invoice"; Rec."HISShow Workflows Invoice")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISShow Workflows Credit Memo"; Rec."HISShow Workflows Credit Memo")
                 {
                     ApplicationArea = All;
-
                 }
                 field(HISNoDocumentPostingwoJobNo; Rec.HISNoDocumentPostingwoJobNo)
                 {
                     ApplicationArea = All;
-
                 }
                 field(HISSetPurchaserinPurchDoc; Rec.HISSetPurchaserinPurchDoc)
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISInitial Purchase Order Type"; Rec."HISInitial Purchase Order Type")
                 {
                     ApplicationArea = All;
-
                 }
                 field(HISInterdictDelofReleasedPO; Rec.HISInterdictDelofReleasedPO)
                 {
                     ApplicationArea = All;
-
                 }
                 field(HISUseItemDescrforCrossRef; Rec.HISUseItemDescrforCrossRef)
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISCheck Min. Order Value"; Rec."HISCheck Min. Order Value")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISUse Finish Entry"; Rec."HISUse Finish Entry")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS';
                 }
                 field("HISMail Address Order Conf."; Rec."HISMail Address Order Conf.")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS';
                 }
                 field(HISPostreleasedDocumentsonly; Rec.HISPostreleasedDocumentsonly)
                 {

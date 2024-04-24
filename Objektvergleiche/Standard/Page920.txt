@@ -244,6 +244,30 @@ OBJECT Page 920 Posted Assembly Order
                 PagePartID=Page921;
                 PartType=Page }
 
+    { 50001;1  ;Part      ;
+                Name=Assembly Spare Parts;
+                CaptionML=[DEU=Zubeh”r;
+                           ENU=Assembly Spare Parts];
+                SubPageView=SORTING(No.,Type,Line No.)
+                            ORDER(Ascending)
+                            WHERE(Type=CONST(Spare Part));
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page50081;
+                PartType=Page;
+                ShowFilter=No }
+
+    { 50000;1  ;Part      ;
+                Name=Assembly Package;
+                CaptionML=[DEU=Verpackung;
+                           ENU=Assembly Package];
+                SubPageView=SORTING(No.,Type,Line No.)
+                            ORDER(Ascending)
+                            WHERE(Type=CONST(Coverage));
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page50083;
+                PartType=Page;
+                ShowFilter=No }
+
     { 14  ;1   ;Group     ;
                 Name=Posting;
                 CaptionML=[DEU=Buchung;

@@ -1,16 +1,5 @@
 pageextension 50127 "HISLocation Card" extends "Location Card"
 {
-    // #1..36
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS074  2020-04-28  DAKO   100053968     New Fields - Responsible Code
-    //                                                         - Responsible Name
-    //                                                         - Whse. Clerk Code
-    //                                                         - Whse. Clerk Name
     layout
     {
         addafter(ContactDetails)
@@ -18,23 +7,19 @@ pageextension 50127 "HISLocation Card" extends "Location Card"
             field("HISResponsible No."; Rec."HISResponsible No.")
             {
                 ApplicationArea = All;
-
             }
             field("HISResponsible Name"; Rec."HISResponsible Name")
             {
                 ApplicationArea = All;
-
                 DrillDown = false;
             }
             field("HISWhse. Clerk No."; Rec."HISWhse. Clerk No.")
             {
                 ApplicationArea = All;
-
             }
             field("HISWhse. Clerk Name"; Rec."HISWhse. Clerk Name")
             {
                 ApplicationArea = All;
-
                 DrillDown = false;
             }
         }
