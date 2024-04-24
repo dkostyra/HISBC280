@@ -694,13 +694,6 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
         SingleInstanceMgt.ResetAllowUserJobStatusBudgetChange();
     end;
 
-    procedure SetSkipBlockedTest(NewSkipBlockedCheck: Boolean)
-    begin
-        // START KVS002.stw
-        SkipBlockedCheck := NewSkipBlockedCheck;
-        // STOP KVS002.stw
-    end;
-
     local procedure CheckWorkStatus()
     var
         rWorkPackage: Record "KVSPSAWork Package";
@@ -733,8 +726,4 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
         WorkPackage.Get(Rec."No.");
         exit(WorkPackage.GetGeneralProductPostingGroup());
     end;
-
-
-    var
-        SkipBlockedCheck: Boolean;
 }

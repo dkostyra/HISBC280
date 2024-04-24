@@ -2,9 +2,9 @@ OBJECT Codeunit 5025948 General Functions PSA
 {
   OBJECT-PROPERTIES
   {
-    Date=13.08.20;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA14.00.30;
+    Version List=PSA14.00.30,KVS14.00;
   }
   PROPERTIES
   {
@@ -481,7 +481,10 @@ OBJECT Codeunit 5025948 General Functions PSA
           PSPLineLoc.SETFILTER("Date Filter",FilterTextLoc);
         END;
 
-        PSPLineLoc.SETAUTOCALCFIELDS("Usage Quantity (Base)","Time Commitment","Usage Total Cost (LCY)","Commitment (LCY)","Time Cost Commitment (LCY)");
+        // START KVS001.stw
+        // PSPLineLoc.SETAUTOCALCFIELDS("Usage Quantity (Base)","Time Commitment","Usage Total Cost (LCY)","Commitment (LCY)","Time Cost Commitment (LCY)");
+        PSPLineLoc.SETAUTOCALCFIELDS("Usage Quantity (Base)","Time Commitment","Usage Total Cost (LCY)","Commitment (LCY)","Time Cost Commitment (LCY)","Commitment w. OH Lvl 1 (LCY)","Commitment w. OH Lvl 2 (LCY)");
+        // STOP KVS001.stw
         IF PSPLineLoc.FINDSET THEN BEGIN
           REPEAT
             CalcOutStandingPrice2(PSPLineLoc);
@@ -489,7 +492,10 @@ OBJECT Codeunit 5025948 General Functions PSA
             PSPLineLoc."Variance Qty" := PSPLineLoc.Quantity - PSPLineLoc."Usage Quantity (Base)" - PSPLineLoc."Time Commitment";
             PSPLineLoc."Variance Total Cost" :=
               PSPLineLoc."Total Cost (LCY)" -
-              PSPLineLoc."Usage Total Cost (LCY)" - PSPLineLoc."Commitment (LCY)" -
+              // START KVS001.stw
+              // PSPLineLoc."Usage Total Cost (LCY)" - PSPLineLoc."Commitment (LCY)" -
+              PSPLineLoc."Usage Total Cost (LCY)" - PSPLineLoc."Commitment w. OH Lvl 1 (LCY)" -
+              // STOP KVS001.stw
               PSPLineLoc."Time Cost Commitment (LCY)" - PSPLineLoc."Stock Liability";
 
             IF PSPLineLoc."Total Cost (LCY)" <> 0 THEN BEGIN
@@ -497,7 +503,10 @@ OBJECT Codeunit 5025948 General Functions PSA
                 ROUND(PSPLineLoc."Usage Total Cost (LCY)" * 100 / PSPLineLoc."Total Cost (LCY)",0.01);
               PSPLineLoc."Posting Progress incl. Commit." :=
                 ROUND((PSPLineLoc."Usage Total Cost (LCY)" +
-                  PSPLineLoc."Commitment (LCY)" + PSPLineLoc."Time Cost Commitment (LCY)" +
+                  // START KVS001.stw
+                  // PSPLineLoc."Commitment (LCY)" + PSPLineLoc."Time Cost Commitment (LCY)" +
+                  PSPLineLoc."Commitment w. OH Lvl 1 (LCY)" + PSPLineLoc."Time Cost Commitment (LCY)" +
+                  // STOP KVS001.stw
                   PSPLineLoc."Stock Liability") * 100 /
                   PSPLineLoc."Total Cost (LCY)",0.01);
             END ELSE BEGIN

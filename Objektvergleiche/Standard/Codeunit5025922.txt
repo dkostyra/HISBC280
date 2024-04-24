@@ -2,9 +2,9 @@ OBJECT Codeunit 5025922 SalesDocJobBudChanging
 {
   OBJECT-PROPERTIES
   {
-    Date=26.02.20;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA14.00.20;
+    Version List=PSA14.00.20,KVS14.00;
   }
   PROPERTIES
   {
@@ -121,11 +121,18 @@ OBJECT Codeunit 5025922 SalesDocJobBudChanging
       END;
 
       IF SalesLinePar."Budget Line No." = 0 THEN BEGIN
-        PSPLine.CALCFIELDS("Usage Total Cost (LCY)","Sale - Total Price (LCY)","Commitment (LCY)","Time Commitment");
+        // START KVS001.stw
+        // PSPLine.CALCFIELDS("Usage Total Cost (LCY)","Sale - Total Price (LCY)","Commitment (LCY)","Time Commitment");
+        PSPLine.CALCFIELDS("Usage Total Cost (LCY)","Sale - Total Price (LCY)","Commitment (LCY)","Commitment w. OH Lvl 1 (LCY)","Time Commitment");
+        // STOP KVS001.stw
         IF (PSPLine."Usage Total Cost (LCY)" <> 0) OR
            (PSPLine."Sale - Total Price (LCY)" <> 0) OR
            (PSPLine."Commitment (LCY)" <> 0) OR
-           (PSPLine."Time Commitment" <> 0)
+           // START KVS001.stw
+           // (PSPLine."Time Commitment" <> 0)
+           (PSPLine."Time Commitment" <> 0) OR
+           (PSPLine."Commitment w. OH Lvl 1 (LCY)" <> 0)
+           // STOP KVS001.stw
         THEN BEGIN
           // START PSA003.stw
           IF ErrorHandled(SalesLinePar,C_PSA_ExistingPostingsErr,'') THEN BEGIN
@@ -685,6 +692,13 @@ OBJECT Codeunit 5025922 SalesDocJobBudChanging
       005 2019-01-17  stw  2130         Add all Eventsubscribers using this features, For DeleteQst, add more infos about sales line
       006 2019-06-26  mr                Error Message changed
       007 2019-11-14  dm   2395         Skip connection check of Budget Line with Sales Line when delete Sales Line.
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-10  stw     54           Add Commitment w. OH. to Check
     }
     END.
   }

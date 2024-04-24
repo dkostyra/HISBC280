@@ -2,9 +2,9 @@ OBJECT Codeunit 5025971 PSA Purchase Subscribers
 {
   OBJECT-PROPERTIES
   {
-    Date=05.07.21;
-    Time=12:00:00;
-    Version List=PSA14.00.40;
+    Date=07.11.22;
+    Time=11:45:45;
+    Version List=PSA14.00.40,KVS14.06;
   }
   PROPERTIES
   {
@@ -94,6 +94,9 @@ OBJECT Codeunit 5025971 PSA Purchase Subscribers
             PurchLine."Gen. Prod. Posting Group" := Res."Gen. Prod. Posting Group";
             PurchLine."VAT Prod. Posting Group" := Res."VAT Prod. Posting Group";
             PurchLine."Tax Group Code" := Res."Tax Group Code";
+            // START KVS001.stw
+            OnAfterAssignFieldsForNoT39BeforeUpdatingCost(PurchLine,Res);
+            // STOP KVS001.stw
             UpdateResSalesPrice(PurchLine,xPurchLine,PurchHeader);
             UpdateResUnitCost(PurchLine,xPurchLine,PurchHeader);
           END;
@@ -588,15 +591,19 @@ OBJECT Codeunit 5025971 PSA Purchase Subscribers
       IF PurchRcptLine.Type = PurchRcptLine.Type::Resource THEN BEGIN
         IF PurchRcptLine.Correction THEN
           ERROR(AlreadyReversedErr);
-        PurchInvLine.SETRANGE("Order No.",PurchRcptLine."Order No.");
-        PurchInvLine.SETRANGE("Order Line No.",PurchRcptLine."Order Line No.");
-        IF PurchInvLine.FINDSET THEN
-          REPEAT
-            PurchInvHeader.GET(PurchInvLine."Document No.");
-            PurchInvHeader.CALCFIELDS(Cancelled);
-            IF NOT PurchInvHeader.Cancelled THEN
-              ERROR(Text004);
-          UNTIL PurchInvLine.NEXT = 0;
+        //start psa030.mr
+        //  PurchInvLine.SETRANGE("Order No.",PurchRcptLine."Order No.");
+        //  PurchInvLine.SETRANGE("Order Line No.",PurchRcptLine."Order Line No.");
+        //  IF PurchInvLine.FINDSET THEN
+        //    REPEAT
+        //      PurchInvHeader.GET(PurchInvLine."Document No.");
+        //      PurchInvHeader.CALCFIELDS(Cancelled);
+        //      IF NOT PurchInvHeader.Cancelled THEN
+        //        ERROR(Text004);
+        //    UNTIL PurchInvLine.NEXT = 0;
+          IF PurchRcptLine."Qty. Invoiced (Base)" <> 0 THEN
+            ERROR(Text004);
+        //stop psa030.mr
         IsHandled := TRUE;
       END;
       // Stop PSA029.dm
@@ -1289,6 +1296,16 @@ OBJECT Codeunit 5025971 PSA Purchase Subscribers
       // stop psa028.dm
     END;
 
+    LOCAL PROCEDURE _KVSF_@50000();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAssignFieldsForNoT39BeforeUpdatingCost@50001(VAR PurchaseLineVar@50000 : Record 39;Resource@50001 : Record 156);
+    BEGIN
+      // KVS001
+    END;
+
     BEGIN
     {
       ---------------------------------------------------------------
@@ -1353,6 +1370,15 @@ OBJECT Codeunit 5025971 PSA Purchase Subscribers
                                         New one must be created manually if needed.
       028 2020-03-05  dm   2569         Prevent return order partial shipment
       029 2021-06-25  dm   3295         Enable Undo Purchase Receipt Line for Resources
+      030 2022-11-04  mr                Fix for 029 - test on invoiced resource receipt lines changed
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-05  stw     1594         New Publisher to set Indirect Cost before calculating costs
+      002 2022-11-07  stw                  Downgrade PSA030
     }
     END.
   }

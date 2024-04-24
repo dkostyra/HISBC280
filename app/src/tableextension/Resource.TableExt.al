@@ -26,6 +26,27 @@ tableextension 50037 "HISResource" extends Resource
                 CheckEffortTypeCombination(CurrFieldNo);
             end;
         }
+        // TODO: HIS internal resources are allocated to a vendor. This is not possible anymore as check is done in OnBeforeValidate of vendor no. and base unit of measure
+        // It seems like the vendor no. was only used in the HR cockpit, to allocate and create a vendor based on a resource. This has to be done manually in this case or a new solution has to be 
+        // specified and implemented
+        /*
+        modify("Vendor No.") / modify("Base Unit of Measure")
+        {
+            trigger OnBeforeValidate()
+            begin
+                WITH Rec DO BEGIN
+                    // Start psa001.mr
+                    IF ("Vendor No." <> '') AND
+                       (Type <> Type::Extern)
+                    THEN
+                        //ERROR(C_PSA_VendorOnlyWithExternalResErr);
+                        MESSAGE(C_PSA_VendorOnlyWithExternalResErr);
+                    ...
+                    // Stop psa001.mr
+                END;
+            end;
+        }
+        */
 
         field(50000; "HISRelease Limit Code"; Code[10])
         {

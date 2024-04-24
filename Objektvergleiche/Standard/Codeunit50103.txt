@@ -1,0 +1,23 @@
+OBJECT Codeunit 50103 Ext. Purchase Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.01.24;
+    Time=13:19:49;
+    Modified=Yes;
+    Version List=HIS14.07,KVS14.39;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+ 
+    [EventSubscriber(Codeunit,5025971,OnAfterAssignFieldsForNoT39BeforeUpdatingCost)]
+    LOCAL PROCEDURE FillindirectCostAfterAssignFieldsForNoT39BeforeUpdatingCost@50004(VAR PurchaseLineVar@50000 : Record 39;Resource@50001 : Record 156);
+    BEGIN
+      PurchaseLineVar."Indirect Cost %" := AdditionMgt.GetAdditionLevel1(PurchaseLineVar."Job No.",Resource."Gen. Prod. Posting Group",PurchaseLineVar.GetDate,FALSE);
+    END;
+}
+
