@@ -70,38 +70,38 @@ codeunit 50036 HISJobAccSchedManagement
                 end;
             Enum::HISAdditionType::"Level 1":
                 begin
-                    JobAccountEntryAdd.CalcSums(HISOverheadLevel1LCY);
-                    exit(JobAccountEntryAdd.HISOverheadLevel1LCY);
+                    JobAccountEntryAdd.CalcSums(OverheadLevel1LCY);
+                    exit(JobAccountEntryAdd.OverheadLevel1LCY);
                 end;
             Enum::HISAdditionType::Administration:
                 begin
-                    JobAccountEntryAdd.CalcSums(HISAdministrationOverheadLCY);
-                    exit(JobAccountEntryAdd.HISAdministrationOverheadLCY);
+                    JobAccountEntryAdd.CalcSums(AdministrationOverheadLCY);
+                    exit(JobAccountEntryAdd.AdministrationOverheadLCY);
                 end;
             Enum::HISAdditionType::Sales:
                 begin
-                    JobAccountEntryAdd.CalcSums(HISSalesOverheadLCY);
-                    exit(JobAccountEntryAdd.HISSalesOverheadLCY);
+                    JobAccountEntryAdd.CalcSums(SalesOverheadLCY);
+                    exit(JobAccountEntryAdd.SalesOverheadLCY);
                 end;
             Enum::HISAdditionType::Risk:
                 begin
-                    JobAccountEntryAdd.CalcSums(HISRiskOverheadLCY);
-                    exit(JobAccountEntryAdd.HISRiskOverheadLCY);
+                    JobAccountEntryAdd.CalcSums(RiskOverheadLCY);
+                    exit(JobAccountEntryAdd.RiskOverheadLCY);
                 end;
             Enum::HISAdditionType::Interest:
                 begin
-                    JobAccountEntryAdd.CalcSums(HISInterestOverheadLCY);
-                    exit(JobAccountEntryAdd.HISInterestOverheadLCY);
+                    JobAccountEntryAdd.CalcSums(InterestOverheadLCY);
+                    exit(JobAccountEntryAdd.InterestOverheadLCY);
                 end;
             Enum::HISAdditionType::"Level 2":
                 begin
-                    JobAccountEntryAdd.CalcSums(HISOverheadLevel2LCY);
-                    exit(JobAccountEntryAdd.HISOverheadLevel2LCY);
+                    JobAccountEntryAdd.CalcSums(OverheadLevel2LCY);
+                    exit(JobAccountEntryAdd.OverheadLevel2LCY);
                 end;
             Enum::HISAdditionType::"Total With Level 2":
                 begin
-                    JobAccountEntryAdd.CalcSums(HISTotalCostWithOverheadLCY);
-                    exit(JobAccountEntryAdd.HISTotalCostWithOverheadLCY);
+                    JobAccountEntryAdd.CalcSums(TotalCostWithOverheadLCY);
+                    exit(JobAccountEntryAdd.TotalCostWithOverheadLCY);
                 end;
             else
                 JobAccScheduleLineVar.FieldError("HISAddition Type");
@@ -174,38 +174,38 @@ codeunit 50036 HISJobAccSchedManagement
                 end;
             Enum::HISAdditionType::"Level 1":
                 begin
-                    JobAccountEntryAdd.CalcSums(HISOverheadLevel1LCY);
-                    exit(JobAccountEntryAdd.HISOverheadLevel1LCY);
+                    JobAccountEntryAdd.CalcSums(OverheadLevel1LCY);
+                    exit(JobAccountEntryAdd.OverheadLevel1LCY);
                 end;
             Enum::HISAdditionType::Administration:
                 begin
-                    JobAccountEntryAdd.CalcSums(HISAdministrationOverheadLCY);
-                    exit(JobAccountEntryAdd.HISAdministrationOverheadLCY);
+                    JobAccountEntryAdd.CalcSums(AdministrationOverheadLCY);
+                    exit(JobAccountEntryAdd.AdministrationOverheadLCY);
                 end;
             Enum::HISAdditionType::Sales:
                 begin
-                    JobAccountEntryAdd.CalcSums(HISSalesOverheadLCY);
-                    exit(JobAccountEntryAdd.HISSalesOverheadLCY);
+                    JobAccountEntryAdd.CalcSums(SalesOverheadLCY);
+                    exit(JobAccountEntryAdd.SalesOverheadLCY);
                 end;
             Enum::HISAdditionType::Risk:
                 begin
-                    JobAccountEntryAdd.CalcSums(HISRiskOverheadLCY);
-                    exit(JobAccountEntryAdd.HISRiskOverheadLCY);
+                    JobAccountEntryAdd.CalcSums(RiskOverheadLCY);
+                    exit(JobAccountEntryAdd.RiskOverheadLCY);
                 end;
             Enum::HISAdditionType::Interest:
                 begin
-                    JobAccountEntryAdd.CalcSums(HISInterestOverheadLCY);
-                    exit(JobAccountEntryAdd.HISInterestOverheadLCY);
+                    JobAccountEntryAdd.CalcSums(InterestOverheadLCY);
+                    exit(JobAccountEntryAdd.InterestOverheadLCY);
                 end;
             Enum::HISAdditionType::"Level 2":
                 begin
-                    JobAccountEntryAdd.CalcSums(HISOverheadLevel2LCY);
-                    exit(JobAccountEntryAdd.HISOverheadLevel2LCY);
+                    JobAccountEntryAdd.CalcSums(OverheadLevel2LCY);
+                    exit(JobAccountEntryAdd.OverheadLevel2LCY);
                 end;
             Enum::HISAdditionType::"Total With Level 2":
                 begin
-                    JobAccountEntryAdd.CalcSums(HISTotalCostWithOverheadLCY);
-                    exit(JobAccountEntryAdd.HISTotalCostWithOverheadLCY);
+                    JobAccountEntryAdd.CalcSums(TotalCostWithOverheadLCY);
+                    exit(JobAccountEntryAdd.TotalCostWithOverheadLCY);
                 end;
             else
                 JobAccScheduleLineVar.FieldError("HISAddition Type");
