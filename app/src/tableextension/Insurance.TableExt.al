@@ -2,6 +2,13 @@ tableextension 50092 "HISInsurance" extends Insurance
 {
     fields
     {
+        modify("Insurance Vendor No.")
+        {
+            trigger OnAfterValidate()
+            begin
+                Rec.calcfields("HISInsurance Vendor Name");
+            end;
+        }
         field(50000; "HISScope of Coverage Code"; Code[20])
         {
             Caption = 'Scope of Coverage Code';
@@ -23,6 +30,11 @@ tableextension 50092 "HISInsurance" extends Insurance
             Caption = 'Insurance Broker Contact No.';
             DataClassification = CustomerContent;
             TableRelation = Contact."No.";
+
+            trigger OnValidate()
+            begin
+                Rec.Calcfields("HISInsurance Broker Name");
+            end;
         }
         field(50004; "HISInsurance Broker Name"; Text[100])
         {
@@ -46,6 +58,11 @@ tableextension 50092 "HISInsurance" extends Insurance
             Caption = 'Responsible Resource No.';
             DataClassification = CustomerContent;
             TableRelation = Resource."No.";
+
+            trigger OnValidate()
+            begin
+                Rec.Calcfields("HISResponsible Resource Name");
+            end;
         }
         field(50008; "HISInsurance Vendor Name"; Text[100])
         {
@@ -78,6 +95,11 @@ tableextension 50092 "HISInsurance" extends Insurance
             Caption = 'Policyholder';
             DataClassification = CustomerContent;
             TableRelation = Contact."No.";
+
+            trigger OnValidate()
+            begin
+                Rec.Calcfields("HISPolicyholder Name");
+            end;
         }
         field(50013; "HISPolicyholder Name"; Text[100])
         {

@@ -1,4 +1,4 @@
-table 50039 "HISInsurance Text Line"
+table 50039 HISInsuranceTextLine
 {
     Caption = 'Insurance Text Line';
     DataClassification = CustomerContent;
@@ -11,6 +11,7 @@ table 50039 "HISInsurance Text Line"
         field(2; "Code"; Code[20])
         {
             Caption = 'Code';
+            TableRelation = if ("Table No." = const(Database::insurance)) Insurance;
         }
         field(3; "Line No."; Integer)
         {
@@ -20,11 +21,14 @@ table 50039 "HISInsurance Text Line"
         {
             Caption = 'Text';
         }
-        field(11; Separator; Option)
+        field(6; "Formatted Text"; Blob)
         {
-            Caption = 'Seperator';
-            OptionCaption = ',Space,Carriage Return';
-            OptionMembers = " ",Space,"Carriage Return";
+            Caption = 'Formatted Text';
+            DataClassification = CustomerContent;
+        }
+        field(11; Separator; Enum KVSKBASeparator)
+        {
+            Caption = 'Separator';
         }
     }
 
@@ -35,11 +39,34 @@ table 50039 "HISInsurance Text Line"
             Clustered = true;
         }
     }
-
-    internal procedure EditText()
     var
-        OneEditorMgtLoc: Codeunit KVSKBAEditorMgt;
+        EditorMgt: Codeunit KVSKBAEditorMgt;
+
+    procedure GetBlobText(): Text
+    var
+        InStreamLoc: InStream;
+        ReturnText: Text;
     begin
-        OneEditorMgtLoc.RunEditor(Rec.Text) //   TextEditInsurance(Rec);
+        CalcFields("Formatted Text");
+        if "Formatted Text".HasValue() then begin
+            "Formatted Text".CreateInStream(InStreamLoc, TextEncoding::UTF8);
+            InStreamLoc.Read(ReturnText);
+        end;
+        exit(ReturnText);
     end;
+
+    procedure SetBlobText(WriteTextPar: Text)
+    var
+        OutStreamLoc: OutStream;
+    begin
+        Clear("Formatted Text");
+        "Formatted Text".CreateOutStream(OutStreamLoc, TextEncoding::UTF8);
+        OutStreamLoc.Write(WriteTextPar);
+    end;
+
+    procedure GetPlainBlobText(): Text
+    begin
+        exit(EditorMgt.GetPlainBlobText(GetBlobText()));
+    end;
+
 }
