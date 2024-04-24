@@ -88,7 +88,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
         FieldRule: Record "CDC Template Field Rule";
         PurchHeader: Record "Purchase Header";
         PurchDocMgt: Codeunit "CDC Purch. Doc. - Management";
-        OrderConfirmMgt: Codeunit "HISOrder Confirm. - Mgt";
+        OrderConfirmMgt: Codeunit HISSingleInstDocCaptOrderConf;
         OrderNoFound: Boolean;
         OrderNoFilter: Text;
     begin

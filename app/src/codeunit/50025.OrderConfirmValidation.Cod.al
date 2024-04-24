@@ -14,7 +14,7 @@ codeunit 50025 "HISOrder Confirm. - Validation"
         DocumentCommentLoc: Record "CDC Document Comment";
         TemplateFieldLoc: Record "CDC Template Field";
         PurchaseHeaderLoc: Record "Purchase Header";
-        OrderConfirmMgtLoc: Codeunit "HISOrder Confirm. - Mgt";
+        OrderConfirmMgtLoc: Codeunit HISSingleInstDocCaptOrderConf;
         IsValidLoc: Boolean;
         NoOrderFoundErrLoc: Label 'The Order Confirmation is linked to the order nos. %1, but no purchase orders could be found for these nos.';
         OrderNoFilterLoc: Text;

@@ -2,9 +2,9 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
 {
   OBJECT-PROPERTIES
   {
-    Date=19.08.21;
-    Time=01:00:00;
-    Version List=DCW17.00.00.8.00;
+    Date=06.10.23;
+    Time=16:25:41;
+    Version List=DCW17.00.00.8.00,HIS14.00,KVS14.37;
   }
   PROPERTIES
   {
@@ -34,7 +34,7 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
             ValidateDocument;
             COMMIT;
 
-            IF Rec."File Type" = Rec."File Type"::XML THEN
+            IF "File Type" = "File Type"::XML THEN
               IF ContiniaLicenseMgt.HasLicenseAccessToDCXml THEN
                 IF NOT HasHtmlFile THEN
                   CODEUNIT.RUN(CODEUNIT::"CDC Transform Xml",Rec);
@@ -43,6 +43,10 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
               ContiniaUserMgt.IsForceRegisterAllowed(TRUE)
             ELSE
               CheckOkToRegister;
+
+            // START KVS001.stw
+            OnBeforeRegisterDocument(Rec);
+            // STOP KVS001.stw
 
             DocCat.GET("Document Category Code");
             Template.GET("Template No.");
@@ -62,13 +66,13 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
             PurchDocMatch.SETRANGE("Document No.","No.");
             IF IsInvoice THEN BEGIN
               IF (Template."Purch. Inv. Reg. Step 1" = Template."Purch. Inv. Reg. Step 1"::"Match Order & Create Invoice") AND
-                PurchDocMatch.ISEMPTY
+                  PurchDocMatch.ISEMPTY
               THEN
                 IF NOT GUIALLOWED THEN
                   ERROR('')
                 ELSE
                   IF NOT CONFIRM(Text015,FALSE,
-                    Template.FIELDCAPTION(Template."Purch. Inv. Reg. Step 1"),Template."Purch. Inv. Reg. Step 1")
+                      Template.FIELDCAPTION("Purch. Inv. Reg. Step 1"),Template."Purch. Inv. Reg. Step 1")
                   THEN
                     ERROR('');
 
@@ -82,13 +86,13 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
               END;
             END ELSE BEGIN
               IF (Template."Purch. Cr.Memo Reg. Step 1" =
-                Template."Purch. Cr.Memo Reg. Step 1"::"Match Return Order & Create Credit Memo") AND PurchDocMatch.ISEMPTY
+                  Template."Purch. Cr.Memo Reg. Step 1"::"Match Return Order & Create Credit Memo") AND PurchDocMatch.ISEMPTY
               THEN
                 IF NOT GUIALLOWED THEN
                   ERROR('')
                 ELSE
-                  IF NOT CONFIRM(Text015,FALSE,Template.FIELDCAPTION(Template."Purch. Cr.Memo Reg. Step 1"),
-                    FORMAT(Template."Purch. Inv. Reg. Step 1"::"Match Order & Create Invoice"))
+                  IF NOT CONFIRM(Text015,FALSE,Template.FIELDCAPTION("Purch. Cr.Memo Reg. Step 1"),
+                      FORMAT(Template."Purch. Inv. Reg. Step 1"::"Match Order & Create Invoice"))
                   THEN
                     ERROR('');
 
@@ -193,8 +197,9 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
             CODEUNIT.RUN(CODEUNIT::"CDC Purch. Valid. Curr. Exch.",Rec);
 
             // PERFORM STEP 1
-            SkipNextStep := PerformStep1(Rec,Template,PurchHeader,OurContToPurchSalesperson."Salespers./Purch. Code",
-              ActionToPerform,IsInvoice,OrderNo);
+            SkipNextStep :=
+             PerformStep1(Rec,Template,PurchHeader,OurContToPurchSalesperson."Salespers./Purch. Code",
+               ActionToPerform,IsInvoice,OrderNo);
             OnAfterPerformStep1(Rec,PurchHeader);
 
             // PERFORM STEP 2
@@ -278,7 +283,8 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
           EXIT(TRUE);
 
         IF ContactName <> '' THEN BEGIN
-          Purchaser.SETFILTER(Name,COPYSTR('@' + CaptureMgt.ReplaceIllegalFilterCharacters(
+          Purchaser.SETFILTER(
+          Name,COPYSTR('@' + CaptureMgt.ReplaceIllegalFilterCharacters(
             ContactName,FALSE,0),1,MAXSTRLEN(Purchaser.Name)));
           IF Purchaser.FINDFIRST THEN BEGIN
             OurContToPurchSalesperson.RESET;
@@ -369,7 +375,7 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
                   Selection := Selection::" ";
               END;
             END;
-        END;
+          END;
 
         CASE Selection OF
           Selection::" ":
@@ -456,6 +462,11 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
 
       PurchHeader.VALIDATE("Buy-from Vendor No.",Document.GetSourceID);
 
+      // HIS058.dako++
+      PurchHeader."Origin E-Mail Date" := Document."E-Mail Date";
+      PurchHeader."Origin E-Mail Subject" := COPYSTR(Document."E-Mail Subject",1,MAXSTRLEN(PurchHeader."Origin E-Mail Subject"));
+      // HIS058.dako--
+
       CurrencyCode := PurchDocMgt.GetCurrencyCode(Document);
       IF (CurrencyCode = GLSetup."LCY Code") AND (NOT DCSetup."Fill-out LCY") THEN
         PurchHeader.VALIDATE("Currency Code",'')
@@ -487,8 +498,8 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
 
       // IF HEADER DIMENSIONS HAVE BEEN CONFIGURED TO BE COPIED THE DIMENSIONS FROM
       // THE FIRST DOCUMENT MATCHED WILL BE COPIED. EXISTING DIMENSIONS WILL BE DELETED
-      IF (Template."Copy Matched Header Dimensions") AND
-        (PurchHeader."Document Type" IN [PurchHeader."Document Type"::Invoice,PurchHeader."Document Type"::"Credit Memo"])
+      IF Template."Copy Matched Header Dimensions" AND
+          (PurchHeader."Document Type" IN [PurchHeader."Document Type"::Invoice,PurchHeader."Document Type"::"Credit Memo"])
       THEN BEGIN
         PurchDocMatch.SETRANGE("Document No.",Document."No.");
         IF PurchDocMatch.FINDFIRST THEN BEGIN
@@ -538,6 +549,14 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
       END;
 
       TransferPurchHeader(PurchHeader,Document);
+
+      // START KVS001.stw
+      SetPurchOrderTypeBeforeStep2(PurchHeader,Document);
+
+      IF PurchHeader."Document Type" = PurchHeader."Document Type"::Invoice THEN BEGIN
+        TryGetPostingGroupsFromPurchOrder(PurchHeader,Document."No.");
+      END;
+      // STOP KVS001.stw
 
       PurchHeader.MODIFY(TRUE);
 
@@ -603,6 +622,8 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
       UnitOfMeasure@6085600 : Text[1024];
       TransferBlankUOM@6085601 : Boolean;
       UnitOfMeasureCode@6085602 : Code[10];
+      _KVS_@50000 : Boolean;
+      IsHandled@50001 : Boolean;
     BEGIN
       CreatePurchHeader(Document,PurchHeader,IsInvoice,PurchaserCode);
 
@@ -642,7 +663,7 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
           IF UnitCharge <> 0 THEN
             UnitCost += UnitCharge;
           IF (OtherCharges <> 0) AND (Quantity <> 0) THEN
-            UnitCost += (OtherCharges / Quantity);
+            UnitCost += OtherCharges / Quantity;
 
           // If either Quantity, Unit Cost or Line Amount has a value, then an Account No. for this line is required
           AccountRequired := (Quantity <> 0) OR (UnitCost <> 0) OR (LineAmount <> 0);
@@ -689,7 +710,7 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
               UnitOfMeasure := PurchDocMgt.TranslateUOM(Document."No.",Template."No.",'',UnitOfMeasure);
 
             UnitOfMeasureCode := COPYSTR(UnitOfMeasure,1,MAXSTRLEN(UnitOfMeasureCode));
-            IF ((UnitOfMeasureCode <> '') OR ((UnitOfMeasureCode = '') AND TransferBlankUOM)) THEN
+            IF (UnitOfMeasureCode <> '') OR ((UnitOfMeasureCode = '') AND TransferBlankUOM) THEN
               PurchLine.VALIDATE("Unit of Measure Code",UnitOfMeasureCode);
 
           END ELSE
@@ -761,7 +782,13 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
 
         CreateHeaderAmounts(Document,PurchHeader,TRUE,PostingDesc);
       END ELSE BEGIN
-         NoOfTextLines:= CreateTextArray(PostingDesc,MAXSTRLEN(PurchLine.Description),TextLineArray);
+        // START KVS001.stw
+        IsHandled := FALSE;
+        OnBeforeCreateWithoutMatchCreateLinesByHeaderAmounts2(Document,PurchHeader,PurchaserCode,IsHandled);
+        IF IsHandled THEN
+          EXIT;
+        // STOP KVS001.stw
+        NoOfTextLines := CreateTextArray(PostingDesc,MAXSTRLEN(PurchLine.Description),TextLineArray);
         IF NoOfTextLines > 0 THEN
           PostingDesc := TextLineArray[1];
 
@@ -885,24 +912,23 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
                   MatchTrackedQty := MatchTrackingMgt.GetMatchTrackedQty(PurchDocMatch,TRUE);
                   IF MatchTrackedQty <> 0 THEN  // Transfer match tracking
                     MatchTrackingMgt.TransferMatchTracking(PurchLine,PurchDocMatch,TRUE,FALSE)
-                  ELSE
-                    BEGIN // Check if tracking can be done without choosing
-                      ReservEntry.RESET;
-                      ReservEntry.SETRANGE("Source Type",DATABASE::"Purchase Line");
-                      ReservEntry.SETRANGE("Source Subtype",PurchLine."Document Type");
-                      ReservEntry.SETRANGE("Source ID",PurchLine."Document No.");
-                      ReservEntry.SETRANGE("Source Ref. No.",PurchLine."Line No.");
+                  ELSE BEGIN // Check if tracking can be done without choosing
+                    ReservEntry.RESET;
+                    ReservEntry.SETRANGE("Source Type",DATABASE::"Purchase Line");
+                    ReservEntry.SETRANGE("Source Subtype",PurchLine."Document Type");
+                    ReservEntry.SETRANGE("Source ID",PurchLine."Document No.");
+                    ReservEntry.SETRANGE("Source Ref. No.",PurchLine."Line No.");
 
-                      IF PurchRcptLine.Quantity <> PurchDocMatch.Quantity THEN
-                        IF NOT ReservEntry.ISEMPTY THEN
-                          IF ReservEntry.COUNT = 1 THEN BEGIN
-                            ReservEntry.FINDFIRST;
-                            UpdateReservationEntry := TRUE;
-                            ReservEntry.VALIDATE("Quantity (Base)",0); // Set tracked quantity to Zero to make sure that the validate of quantity on purchline will succeed
-                            ReservEntry.MODIFY;
-                          END ELSE
-                            ERROR(PartialMatchToReceiptWithTrackingErr,PurchDocMatch."Document No.",PurchRcptLine."Document No.",PurchRcptLine."Line No.");
-                    END;
+                    IF PurchRcptLine.Quantity <> PurchDocMatch.Quantity THEN
+                      IF NOT ReservEntry.ISEMPTY THEN
+                        IF ReservEntry.COUNT = 1 THEN BEGIN
+                          ReservEntry.FINDFIRST;
+                          UpdateReservationEntry := TRUE;
+                          ReservEntry.VALIDATE("Quantity (Base)",0); // Set tracked quantity to Zero to make sure that the validate of quantity on purchline will succeed
+                          ReservEntry.MODIFY;
+                        END ELSE
+                          ERROR(PartialMatchToReceiptWithTrackingErr,PurchDocMatch."Document No.",PurchRcptLine."Document No.",PurchRcptLine."Line No.");
+                  END;
                 END;
 
                 IF PurchLine.Quantity <> PurchDocMatch.Quantity THEN
@@ -920,7 +946,7 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
 
                 IF PurchLine.Type = PurchLine.Type::"Charge (Item)" THEN
                   PurchGetReceipt.GetItemChargeAssgnt(PurchRcptLine,PurchDocMatch.Quantity);
-            END;
+              END;
 
             PurchDocMatch."Purch. Doc. Type"::"Return Order":
               BEGIN
@@ -983,24 +1009,23 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
                   MatchTrackedQty := MatchTrackingMgt.GetMatchTrackedQty(PurchDocMatch,TRUE);
                   IF MatchTrackedQty <> 0 THEN  //Transfer match tracking
                     MatchTrackingMgt.TransferMatchTracking(PurchLine,PurchDocMatch,TRUE,FALSE)
-                  ELSE
-                    BEGIN
-                      ReservEntry.RESET;
-                      ReservEntry.SETRANGE("Source Type",DATABASE::"Purchase Line");
-                      ReservEntry.SETRANGE("Source Subtype",PurchLine."Document Type");
-                      ReservEntry.SETRANGE("Source ID",PurchLine."Document No.");
-                      ReservEntry.SETRANGE("Source Ref. No.",PurchLine."Line No.");
+                  ELSE BEGIN
+                    ReservEntry.RESET;
+                    ReservEntry.SETRANGE("Source Type",DATABASE::"Purchase Line");
+                    ReservEntry.SETRANGE("Source Subtype",PurchLine."Document Type");
+                    ReservEntry.SETRANGE("Source ID",PurchLine."Document No.");
+                    ReservEntry.SETRANGE("Source Ref. No.",PurchLine."Line No.");
 
-                      IF ReturnShptLine.Quantity <> PurchDocMatch.Quantity THEN
-                        IF NOT ReservEntry.ISEMPTY THEN
-                          IF ReservEntry.COUNT = 1 THEN BEGIN
-                            ReservEntry.FINDFIRST;
-                            UpdateReservationEntry := TRUE;
-                            ReservEntry.VALIDATE("Quantity (Base)",0); // Set tracked quantity to Zero to make sure that the validate of quantity on purchline will succeed
-                            ReservEntry.MODIFY;
-                          END ELSE
-                            ERROR(PartialMatchToReturnsWithTrackingErr,PurchDocMatch."Document No.",ReturnShptLine."Document No.",ReturnShptLine."Line No.");
-                    END;
+                    IF ReturnShptLine.Quantity <> PurchDocMatch.Quantity THEN
+                      IF NOT ReservEntry.ISEMPTY THEN
+                        IF ReservEntry.COUNT = 1 THEN BEGIN
+                          ReservEntry.FINDFIRST;
+                          UpdateReservationEntry := TRUE;
+                          ReservEntry.VALIDATE("Quantity (Base)",0); // Set tracked quantity to Zero to make sure that the validate of quantity on purchline will succeed
+                          ReservEntry.MODIFY;
+                        END ELSE
+                          ERROR(PartialMatchToReturnsWithTrackingErr,PurchDocMatch."Document No.",ReturnShptLine."Document No.",ReturnShptLine."Line No.");
+                  END;
                 END;
 
                 IF PurchLine.Quantity <> PurchDocMatch.Quantity THEN
@@ -1019,7 +1044,7 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
                 IF PurchLine.Type = PurchLine.Type::"Charge (Item)" THEN
                   PurchGetReturnShpmt.GetItemChargeAssgnt(ReturnShptLine,PurchDocMatch.Quantity);
               END;
-            END;
+          END;
         END;
 
         LineSum := LineSum + PurchLine."Line Amount";
@@ -1028,7 +1053,7 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
       AmountToMatch := PurchDocMgt.GetAmountToMatch(Document);
       IF AmountToMatch <> LineSum THEN BEGIN
         IF PurchDocMgt.MatchWithinTolerance(Template,PurchHeader."Posting Date",PurchHeader."Currency Code",
-          PurchHeader."Currency Factor",AmountToMatch,LineSum)
+            PurchHeader."Currency Factor",AmountToMatch,LineSum)
         THEN BEGIN
           Template.TESTFIELD("Variance Posting Account");
           CreateMatchVarianceLine(PurchHeader,Document,AmountToMatch - LineSum,PurchHeader."Pay-to Name");
@@ -1076,7 +1101,7 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
               ERROR('')
             ELSE
               IF NOT CONFIRM(Text019,FALSE,PurchHeader.FIELDCAPTION("Vendor Invoice No."),
-                PurchHeader."Vendor Invoice No.",OrderNo)
+                  PurchHeader."Vendor Invoice No.",OrderNo)
               THEN
                 ERROR('');
         END;
@@ -1092,7 +1117,7 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
               ERROR('')
             ELSE
               IF NOT CONFIRM(Text020,FALSE,PurchHeader.FIELDCAPTION("Vendor Cr. Memo No."),
-                PurchHeader."Vendor Cr. Memo No.",OrderNo)
+                  PurchHeader."Vendor Cr. Memo No.",OrderNo)
               THEN
                 ERROR('');
         END;
@@ -1128,7 +1153,7 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
 
             REPEAT
               IF (FirstPurchDocMatch."Direct Unit Cost" <> PurchDocMatch."Direct Unit Cost") OR
-                (FirstPurchDocMatch."Line Discount %" <> PurchDocMatch."Line Discount %")
+                  (FirstPurchDocMatch."Line Discount %" <> PurchDocMatch."Line Discount %")
               THEN
                 IF PurchHeader."Document Type" = PurchHeader."Document Type"::Order THEN
                   ERROR(POLineMatchToReceiptsErr,PurchLine.FIELDCAPTION("Line No."),PurchLine."Line No.",
@@ -1143,10 +1168,10 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
             TransferPurchLine(PurchLine,Document,0);
 
             IF (PurchLine."Direct Unit Cost" <> PurchDocMatch."Direct Unit Cost") OR
-              (PurchLine."Line Discount %" <> PurchDocMatch."Line Discount %") OR
-              (PurchLine."Qty. to Invoice" <> QtyToInvoice) OR
-              (PurchLine."Qty. to Receive" <> 0) OR
-              (PurchLine."Return Qty. to Ship" <> 0)
+                (PurchLine."Line Discount %" <> PurchDocMatch."Line Discount %") OR
+                (PurchLine."Qty. to Invoice" <> QtyToInvoice) OR
+                (PurchLine."Qty. to Receive" <> 0) OR
+                (PurchLine."Return Qty. to Ship" <> 0)
             THEN BEGIN
               IF PurchHeader.Status = PurchHeader.Status::Released THEN BEGIN
                 ReleasePurchDoc.Reopen(PurchHeader);
@@ -1167,15 +1192,15 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
                     PurchLine.VALIDATE("Return Qty. to Ship",QtyToInvoice)
                   ELSE
                     PurchLine.VALIDATE("Return Qty. to Ship",0);
-              END;
+                END;
               PurchLine.VALIDATE("Qty. to Invoice",QtyToInvoice);
-              MatchTrackingMgt.TransferMatchTracking(PurchLine,PurchDocMatch,FALSE,TRUE)
+              MatchTrackingMgt.TransferMatchTracking(PurchLine,PurchDocMatch,FALSE,TRUE);
             END;
           END ELSE BEGIN
             IF PurchLine."Document Type" = PurchLine."Document Type"::Order THEN
               PurchLine.VALIDATE("Qty. to Receive",0);
             PurchLine.VALIDATE("Qty. to Invoice",0);
-            MatchTrackingMgt.TransferMatchTracking(PurchLine,PurchDocMatch,FALSE,TRUE)
+            MatchTrackingMgt.TransferMatchTracking(PurchLine,PurchDocMatch,FALSE,TRUE);
           END;
 
           PurchLine.MODIFY(TRUE);
@@ -1198,7 +1223,7 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
             ELSE BEGIN
               IF PurchLine.Quantity <> 0 THEN
                 LineSum := LineSum + ROUND(PurchLine."Direct Unit Cost" * PurchLine."Qty. to Invoice",AmountRoundingPrecision) -
-                  PurchDocMgt.GetLineDiscAmountPurchLine(PurchLine,PurchLine."Qty. to Invoice",AmountRoundingPrecision);
+                   PurchDocMgt.GetLineDiscAmountPurchLine(PurchLine,PurchLine."Qty. to Invoice",AmountRoundingPrecision);
             END;
           END;
         UNTIL PurchLine.NEXT = 0;
@@ -1206,7 +1231,7 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
       AmountToMatch := PurchDocMgt.GetAmountToMatch(Document);
       IF AmountToMatch <> LineSum THEN BEGIN
         IF PurchDocMgt.MatchWithinTolerance(Template,PurchHeader."Posting Date",PurchHeader."Currency Code",0,AmountToMatch,
-          LineSum)
+            LineSum)
         THEN BEGIN
           Template.TESTFIELD("Variance Posting Account");
           CreateMatchVarianceLine(PurchHeader,Document,AmountToMatch - LineSum,PurchHeader."Pay-to Name");
@@ -1318,7 +1343,7 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
             DataTransl := DataTransl2;
         END;
       END ELSE BEGIN
-        IF (AccountNo <> '') THEN BEGIN
+        IF AccountNo <> '' THEN BEGIN
           DataTransl."Translate to Type" := DataTransl."Translate to Type"::"G/L Account";
           DataTransl."Translate to No." := AccountNo;
         END ELSE
@@ -1372,7 +1397,7 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
         PurchLine."Line No." := NextLineNo;
         PurchLine.INSERT(TRUE);
 
-        IF (DataTransl."Translate to No." <> '') THEN BEGIN
+        IF DataTransl."Translate to No." <> '' THEN BEGIN
           PurchLine.VALIDATE(Type,DataTransl."Translate to Type");
           PurchLine.VALIDATE("No.",DataTransl."Translate to No.");
           InsertExtendedText(PurchLine,FALSE);
@@ -1473,7 +1498,8 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
           AssignedAmountInclVAT);
 
         IF NOT (Template."Allow Register without Amounts" AND (AssignedAmountExclVAT = 0) AND (AssignedAmountInclVAT = 0)) THEN
-          MessageText := DCApprMgt.CheckPurchDocAmtAgainstImpAmt(PurchHeader,ImportedAmountExclVAT,ImportedAmountInclVAT,
+          MessageText :=
+           DCApprMgt.CheckPurchDocAmtAgainstImpAmt(PurchHeader,ImportedAmountExclVAT,ImportedAmountInclVAT,
             AssignedAmountExclVAT,AssignedAmountInclVAT);
 
         IF MessageText <> '' THEN BEGIN
@@ -1749,7 +1775,7 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
           EXIT(i);
         END;
 
-        IF COPYSTR(Text,MaxLen+1,1) <> ' ' THEN
+        IF COPYSTR(Text,MaxLen + 1,1) <> ' ' THEN
           Index := LastIndexOf(COPYSTR(Text,1,MaxLen),' ',TRUE)
         ELSE
           Index := MaxLen;
@@ -1759,7 +1785,7 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
 
         Arr[i] := DELCHR(COPYSTR(Text,1,Index),'<>',' ');
 
-        Text := COPYSTR(Text,STRLEN(Arr[i])+1);
+        Text := COPYSTR(Text,STRLEN(Arr[i]) + 1);
       END;
       EXIT(i);
     END;
@@ -1855,13 +1881,13 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
         IF PurchLine."Quantity (Base)" <> 0 THEN
           CASE PurchLine."Document Type" OF
             PurchLine."Document Type"::Invoice:
-              IF (PurchLine."Receipt No." = '') THEN
+              IF PurchLine."Receipt No." = '' THEN
                 IF Location.GET(PurchLine."Location Code") AND Location."Directed Put-away and Pick" THEN BEGIN
                   DialogText += Location.GetRequirementText(Location.FIELDNO("Require Receive"));
                   ERROR(Text026,DialogText,PurchLine.FIELDCAPTION("Line No."),PurchLine."Line No.");
                 END;
             PurchLine."Document Type"::"Credit Memo":
-              IF (PurchLine."Return Shipment No." = '') THEN
+              IF PurchLine."Return Shipment No." = '' THEN
                 IF Location.GET(PurchLine."Location Code") AND Location."Directed Put-away and Pick" THEN BEGIN
                   DialogText += Location.GetRequirementText(Location.FIELDNO("Require Shipment"));
                   ERROR(Text026,DialogText,PurchLine.FIELDCAPTION("Line No."),PurchLine."Line No.");
@@ -1874,7 +1900,8 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
       IF GETLASTERRORTEXT = '' THEN
         EXIT;
 
-      MESSAGE(STRSUBSTNO(Text006,MessageToShow,LOWERCASE(FORMAT(PurchHeader."Document Type")),PurchHeader."No.",
+      MESSAGE(
+      STRSUBSTNO(Text006,MessageToShow,LOWERCASE(FORMAT(PurchHeader."Document Type")),PurchHeader."No.",
         GETLASTERRORTEXT) + Text009);
     END;
 
@@ -1927,7 +1954,7 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
       PurchLine@1006 : Record 39;
       TempPurchLine@1005 : TEMPORARY Record 39;
     BEGIN
-      IF (PurchHeader."Document Type" = PurchHeader."Document Type"::Order) AND (Template."Auto Receive Order Variance") THEN BEGIN
+      IF (PurchHeader."Document Type" = PurchHeader."Document Type"::Order) AND Template."Auto Receive Order Variance" THEN BEGIN
         PurchLine.SETRANGE("Document Type",PurchHeader."Document Type");
         PurchLine.SETRANGE("Document No.",PurchHeader."No.");
         PurchLine.SETRANGE("No.",Template."Variance Posting Account");
@@ -1964,7 +1991,7 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
         END;
       END ELSE
         IF (PurchHeader."Document Type" = PurchHeader."Document Type"::"Return Order") AND
-          (Template."Auto Ship Return Order Var.")
+            (Template."Auto Ship Return Order Var.")
         THEN BEGIN
           PurchLine.SETRANGE("Document Type",PurchHeader."Document Type");
           PurchLine.SETRANGE("Document No.",PurchHeader."No.");
@@ -2126,7 +2153,84 @@ OBJECT Codeunit 6085706 CDC Purch. - Register
     BEGIN
     END;
 
+    LOCAL PROCEDURE _KVSF_@50000();
     BEGIN
+    END;
+
+    LOCAL PROCEDURE SetPurchOrderTypeBeforeStep2@50001(VAR PurchaseHeaderVar@50001 : Record 38;VAR DocumentVar@50004 : Record 6085590);
+    VAR
+      PurchHeaderLoc@50002 : Record 38;
+      PurchDocMatchLoc@50003 : Record 6085700;
+    BEGIN
+      // START KVS001.stw
+      PurchDocMatchLoc.SETRANGE("Document No.",DocumentVar."No.");
+      IF PurchDocMatchLoc.FINDFIRST THEN BEGIN
+        IF PurchHeaderLoc.GET(PurchHeaderLoc."Document Type"::Order,PurchDocMatchLoc."Purch. Doc. No.") THEN BEGIN
+          IF PurchHeaderLoc."Purchase Order Type" <> '' THEN BEGIN
+            PurchaseHeaderVar."Purchase Order Type" := PurchHeaderLoc."Purchase Order Type";
+          END;
+          PurchaseHeaderVar."Purchaser Code" := PurchHeaderLoc."Purchaser Code";
+          PurchaseHeaderVar."Job No." := PurchHeaderLoc."Job No.";
+          PurchaseHeaderVar.VALIDATE("Responsibility Center",PurchHeaderLoc."Responsibility Center");
+        END;
+      END;
+      // STOP KVS001.stw
+    END;
+
+    LOCAL PROCEDURE TryGetPostingGroupsFromPurchOrder@50002(PurchaseHeaderVar@50000 : Record 38;DCDocNoPar@50003 : Code[20]);
+    VAR
+      PurchOrderHeaderLoc@50001 : Record 38;
+      PurchDocMatchLoc@50002 : Record 6085700;
+    BEGIN
+      // START KVS001.stw
+      // find related purchase order and copy posting groups if it does not match with new created fields
+      PurchDocMatchLoc.SETRANGE("Document No.",DCDocNoPar);
+      PurchDocMatchLoc.SETRANGE("Purch. Doc. Type",PurchDocMatchLoc."Purch. Doc. Type"::Order);
+      IF PurchDocMatchLoc.FINDFIRST THEN BEGIN
+        PurchOrderHeaderLoc.GET(PurchaseHeaderVar."Document Type"::Order,PurchDocMatchLoc."Purch. Doc. No.");
+        IF PurchOrderHeaderLoc."Gen. Bus. Posting Group" <> PurchaseHeaderVar."Gen. Bus. Posting Group" THEN
+          PurchaseHeaderVar.VALIDATE("Gen. Bus. Posting Group",PurchOrderHeaderLoc."Gen. Bus. Posting Group");
+
+        IF PurchOrderHeaderLoc."VAT Bus. Posting Group" <> PurchaseHeaderVar."VAT Bus. Posting Group" THEN
+          PurchaseHeaderVar.VALIDATE("VAT Bus. Posting Group",PurchOrderHeaderLoc."VAT Bus. Posting Group");
+      END;
+      // STOP KVS001.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRegisterDocument@50003(VAR Document@50000 : Record 6085590);
+    BEGIN
+      // KVS002.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateWithoutMatchCreateLinesByHeaderAmounts2@50004(VAR Document@50000 : Record 6085590;VAR PurchaseHeader@50001 : Record 38;PurchaserCode@50002 : Code[20];VAR IsHandled@50004 : Boolean);
+    BEGIN
+      // KVS002.stw
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-09  stw     596          Handle Purchase Order Type
+                              596          Added Code in SetPurchOrderTypeBeforeStep2
+                              596/801      Validate Respons. Center to update lines
+                              1090         Change "Fix" Length to MAxStrlen
+                              1523         Code added in CreatePurchHeader
+                                           New Function: TryGetPostingGroupsFromPurchOrder
+      002 2023-10-06  stw     HOER99-1763  Two new Publishers
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS058  2020-02-04  DAKO    100050264    Transfer Fields "E-Mail Subject", "E-Mail Date" to new Fields of PurchHeader
+    }
     END.
   }
 }

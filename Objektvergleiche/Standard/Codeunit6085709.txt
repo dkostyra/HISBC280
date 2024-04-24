@@ -2,9 +2,9 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
 {
   OBJECT-PROPERTIES
   {
-    Date=06.08.21;
-    Time=01:00:00;
-    Version List=DCW13.70.00.8.00;
+    Date=06.10.23;
+    Time=16:26:41;
+    Version List=DCW13.70.00.8.00,KVS14.37;
   }
   PROPERTIES
   {
@@ -66,10 +66,10 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
       PurchDocMatchAginst@6085593 : 'No Match,Document,Document line,Multiple lines';
       DocumentLineMatchQst@6085594 : TextConst 'DEU=Die %1 ist einer einzelnen Zeile im Beleg abgeglichen und die %2 auf der Belegzeile ist %3. Wollen Sie wirklich %4 auf %5 Ñndern?;ENU=The %1 is matched to a single Document Line and the %2 on the Document Line is %3. Are you sure you want to update %4 to %5?';
       NoMatchErr@6085595 : TextConst 'DEU=%1 darf nicht 0 sein.;ENU=%1 must not be 0.';
-      InvoiceQtyRelToOrderErr@6085599 : TextConst 'DEU=Die zu fakturierende Menge (%3) ist grî·er als die noch zu fakturierende Menge in Auftrag %1. Sie kînnen nicht mehr als %2 Einheiten berechnen.;ENU=The quantity (%3) that you are trying to invoice is greater than the outstanding quantity in order %1. You cannnot invoice more than %2 units.';
-      CreditQtyRelToReturnOrderErr@6085598 : TextConst 'DEU=Die Menge (%3) ist grî·er als die Restmenge in Verkaufsreklamation %1. Sie kînnen nicht mehr als %2 Einheiten gutschreiben.;ENU=The quantity (%3) that you are trying to credit is greater than the outstanding quantity in return order %1. You cannnot credit more than %2 units.';
-      QtyToOrderErr@6085597 : TextConst 'DEU=Die Menge (%2), welche Sie bestellen wollen, ist niedriger als die Menge die mit dieser Bestellung abgeglichen ist. Sie mÅssen mindestens %1 Einheiten bestellen.;ENU=The quantity (%2) that you are trying to order is lower than the quantity matched against this order. You must order at least %1 units.';
-      QtyToReturnErr@6085596 : TextConst 'DEU=Die Reklamationsmenge ist niedriger als die Menge (%2), die mit dieser Reklamation abgeglichen wurde. Sie mÅssen mindestens %1 Einheiten reklamieren.;ENU=The quantity (%2) that you are trying to return is lower than the quantity matched against this return order. You must return at least %1 units.';
+      InvoiceQtyRelToOrderErr@6085599 : TextConst 'DEU=Die zu fakturierende Menge (%3) ist grî·er als die noch zu fakturierende Menge in Auftrag %1. Sie kînnen nicht mehr als %2 Einheiten berechnen (Beleg %4 %5 Zeile %6).;ENU=The quantity (%3) that you are trying to invoice is greater than the outstanding quantity in order %1. You cannnot invoice more than %2 units (Document %4 %5 Line %6).';
+      CreditQtyRelToReturnOrderErr@6085598 : TextConst 'DEU=Die Menge (%3) ist grî·er als die Restmenge in Verkaufsreklamation %1. Sie kînnen nicht mehr als %2 Einheiten gutschreiben (Beleg %4 %5 Zeile %6).;ENU=The quantity (%3) that you are trying to credit is greater than the outstanding quantity in return order %1. You cannnot credit more than %2 units (Document %4 %5 Line %6).';
+      QtyToOrderErr@6085597 : TextConst 'DEU=Die Menge (%2), welche Sie bestellen wollen, ist niedriger als die Menge die mit dieser Bestellung abgeglichen ist. Sie mÅssen mindestens %1 Einheiten bestellen (Beleg %3 %4 Zeile %5).;ENU=The quantity (%2) that you are trying to order is lower than the quantity matched against this order. You must order at least %1 units (Document %3 %4 Line %5).';
+      QtyToReturnErr@6085596 : TextConst 'DEU=Die Reklamationsmenge ist niedriger als die Menge (%2), die mit dieser Reklamation abgeglichen wurde. Sie mÅssen mindestens %1 Einheiten reklamieren (Beleg %3 %4 Zeile %5).;ENU=The quantity (%2) that you are trying to return is lower than the quantity matched against this return order. You must return at least %1 units (Document %3 %4 Line %5).';
       PartialMatchToReceiptWithTrack@6085603 : TextConst 'DEU=Es ist kein teilweiser Abgleich zwischen Beleg %1 und Wareneingangszeile (%2 %3) mîglich, da fÅr die Wareneingangszeile mehrere Artikelverfolgungszeilen existieren.;ENU=It is not possible to make a partial match between Document %1 and Receipt Line (%2 %3) as multiple tracking lines exists for the receipt line.';
       PartialMatchToReturnsWithTrack@6085602 : TextConst 'DEU=Es ist kein teilweiser Abgleich zwischen Beleg %1 und Wareneingangszeile (%2 %3) mîglich, da fÅr die Wareneingangszeile mehrere Artikelverfolgungszeilen existieren.;ENU=It is not possible to make a partial match between Document %1 and Return Shipment Line (%2 %3) as multiple tracking lines exists for the return shipment line.';
       MatchToOrderWithTrackingErr@6085601 : TextConst 'DEU=Der Abgleich zu einer Bestellung wird nicht fÅr Artikel unterstÅtzt, bei denen die eingehende Chargennr.-Verfolgung aktiviert ist oder fÅr Bestellzeilen, bei denen Artikelverfolgungszeilen existieren.;ENU=Match to Order is not supported for items with purchase inbound tracking enabled or for order lines where tracking lines exists.';
@@ -432,9 +432,19 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
     VAR
       Template@1160040001 : Record 6085579;
       CDCModuleLicense@6085573 : Codeunit 6086008;
+      _KVSLoc_@50000 : Boolean;
+      IsHandled@50001 : Boolean;
+      Result@50002 : Boolean;
     BEGIN
       IF NOT CDCModuleLicense.IsMatchingActivated(FALSE) THEN
         EXIT(FALSE);
+
+      // START KVS006.stw
+      IsHandled := FALSE;
+      OnBeforeAutoMatchEnabled(Document,Result,IsHandled);
+      IF IsHandled THEN
+        EXIT(Result);
+      // STOP KVS006.stw
 
       Template.GET(Document."Template No.");
       IF Template."Purch. Auto Match" THEN BEGIN
@@ -539,20 +549,20 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
         CurrencyCode := GetCurrencyCode(Document);
 
       MatchReceipt := (PurchDocType = PurchDocType::Order) AND
-        ((Template."Purch. Match Invoice" = Template."Purch. Match Invoice"::"Receipt Only") OR
-        (Template."Purch. Match Invoice" = Template."Purch. Match Invoice"::"Receipt or Order"));
+         ((Template."Purch. Match Invoice" = Template."Purch. Match Invoice"::"Receipt Only") OR
+         (Template."Purch. Match Invoice" = Template."Purch. Match Invoice"::"Receipt or Order"));
 
       MatchOrder := (PurchDocType = PurchDocType::Order) AND
-        ((Template."Purch. Match Invoice" = Template."Purch. Match Invoice"::"Order Only") OR
-        (Template."Purch. Match Invoice" = Template."Purch. Match Invoice"::"Receipt or Order"));
+         ((Template."Purch. Match Invoice" = Template."Purch. Match Invoice"::"Order Only") OR
+         (Template."Purch. Match Invoice" = Template."Purch. Match Invoice"::"Receipt or Order"));
 
       MatchReturnShipment := (PurchDocType = PurchDocType::"Return Order") AND
-        ((Template."Purch. Match Credit Memo" = Template."Purch. Match Credit Memo"::"Return Shipment Only") OR
-        (Template."Purch. Match Credit Memo" = Template."Purch. Match Credit Memo"::"Return Shipment or Return Order"));
+         ((Template."Purch. Match Credit Memo" = Template."Purch. Match Credit Memo"::"Return Shipment Only") OR
+         (Template."Purch. Match Credit Memo" = Template."Purch. Match Credit Memo"::"Return Shipment or Return Order"));
 
       MatchReturnOrder := (PurchDocType = PurchDocType::"Return Order") AND
-        ((Template."Purch. Match Credit Memo" = Template."Purch. Match Credit Memo"::"Return Order Only") OR
-        (Template."Purch. Match Credit Memo" = Template."Purch. Match Credit Memo"::"Return Shipment or Return Order"));
+         ((Template."Purch. Match Credit Memo" = Template."Purch. Match Credit Memo"::"Return Order Only") OR
+         (Template."Purch. Match Credit Memo" = Template."Purch. Match Credit Memo"::"Return Shipment or Return Order"));
 
       SetPurchHeaderFilters(PurchHeader,PurchDocType,PayToVendorNo,CurrencyCode,TRUE,TRUE);
       OnAfterSetPurchHeaderFilters(Document,PurchHeader,PurchDocType);
@@ -573,8 +583,8 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
           EXIT;
 
         IF TryToMatchTotalAmount(OrderNoFilter,PurchHeader,PurchLine,PurchRcptLine,ReturnShptLine,Template,Document,PurchDocType,
-          PayToVendorNo,CurrencyCode,MatchReceipt,MatchOrder,MatchReturnShipment,MatchReturnOrder,OrderNoNotFound,
-          OrderNoHasIllegalFilterChars)
+            PayToVendorNo,CurrencyCode,MatchReceipt,MatchOrder,MatchReturnShipment,MatchReturnOrder,OrderNoNotFound,
+            OrderNoHasIllegalFilterChars)
         THEN
           EXIT;
 
@@ -671,7 +681,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
                 IF PurchLine.FINDSET THEN BEGIN
                   REPEAT
                     IF ((PurchLine.Type = PurchLine.Type::Item) AND (NOT Location.RequireReceive(PurchLine."Location Code"))) OR
-                      (PurchLine.Type <> PurchLine.Type::Item)
+                        (PurchLine.Type <> PurchLine.Type::Item)
                     THEN
                       RequireReceive := FALSE;
                   UNTIL PurchLine.NEXT = 0;
@@ -717,17 +727,23 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
               END;
             END;
 
+            // Start KVS002.psc
+            OnBeforeShowToleranceWarnings(Document,Template,ShowTolerenceMsg,ShowRequireReceiveMsg,ShowPOFullyReceivedAndInvoiMsg,ShowNoReceiptExistMsg,ShowReturnShptExistMsg,ShowPOFullyReceivedAndInvoiMsg);
+            // Stop KVS002.psc
+
             CASE TRUE OF
               ShowTolerenceMsg:
                 MessageCenterSetupMgt.OutsideTolerence(Document,Field2,0,Field."Field Name",OurDocumentNo,ErrorWasAdded);
               ShowRequireReceiveMsg:
-                Comment.Add(Document,Field2,0,Comment.Area::Match,Comment."Comment Type"::Warning,STRSUBSTNO(LocationRequireReceiveMsg,
+                Comment.Add(
+                Document,Field2,0,Comment.Area::Match,Comment."Comment Type"::Warning,STRSUBSTNO(LocationRequireReceiveMsg,
                   Field."Field Name",OurDocumentNo));
               ShowPOFullyReceivedAndInvoiMsg:
                 Comment.Add(Document,Field2,0,Comment.Area::Match,Comment."Comment Type"::Warning,
                   STRSUBSTNO(POFullyReceivedAndInvoicedMsg,Field."Field Name",OurDocumentNo));
               ShowPOFullyReceivedMsg:
-                Comment.Add(Document,Field2,0,Comment.Area::Match,Comment."Comment Type"::Warning,STRSUBSTNO(POFullyReceivedMsg,
+                Comment.Add(
+                Document,Field2,0,Comment.Area::Match,Comment."Comment Type"::Warning,STRSUBSTNO(POFullyReceivedMsg,
                   Field."Field Name",OurDocumentNo));
               ShowNoReceiptExistMsg:
                 IF RequireReceive THEN
@@ -767,15 +783,20 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
             MatchedPurchDocsPerType[4],MatchedPurchDocs);
 
           IF MatchWithinTolerance(Template,GetPurchPostingDate(Document,Template),CurrencyCode,0,GetAmountToMatch(Document),
-            MatchedAmount)
+              MatchedAmount)
           THEN
-            Comment.Add(Document,Field,0,Comment.Area::Match,Comment."Comment Type"::Information,COPYSTR(STRSUBSTNO(Text024,
+            Comment.Add(
+            Document,Field,0,Comment.Area::Match,Comment."Comment Type"::Information,COPYSTR(STRSUBSTNO(Text024,
               MatchedPurchDocs),1,MAXSTRLEN(Comment.Comment)))
           ELSE
             MessageCenterSetupMgt.PartialMatch(Document,Field,0,ErrorWasAdded);
         END ELSE
-            MessageCenterSetupMgt.NoMatch(Document,Field,0,ErrorWasAdded);
+          MessageCenterSetupMgt.NoMatch(Document,Field,0,ErrorWasAdded);
       END;
+
+      // Start KVS002.psc
+      OnAfterAutoMatch(Document);
+      // Stop KVS002.psc
     END;
 
     PROCEDURE TryToMatchTotalAmount@1160040096(OrderNoFilter@1160040006 : Code[1024];VAR PurchHeader@1160040005 : Record 38;VAR PurchLine@1160040004 : Record 39;VAR PurchRcptLine@1160040003 : Record 121;VAR ReturnShptLine@1160040001 : Record 6651;Template@1160040014 : Record 6085579;VAR Document@1160040013 : Record 6085590;PurchDocType@1160040012 : 'Receipt,Return Shipment,Order,Return Order';PayToVendorNo@1160040002 : Code[20];CurrencyCode@1160040000 : Code[10];MatchReceipt@1160040008 : Boolean;MatchOrder@1160040009 : Boolean;MatchReturnShipment@1160040010 : Boolean;MatchReturnOrder@1160040011 : Boolean;VAR OrderNoNotFound@1160040019 : Boolean;OrderNoHasIllegalFilterChars@6085573 : Boolean) : Boolean;
@@ -981,11 +1002,18 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
       AvailMatchQty@1160040002 : Decimal;
       Handled@1000 : Boolean;
     BEGIN
+      // Start KVS002.psc
+      AllowRequireReceive := FALSE;
+      OnFindOpenPurchLinesAllowReceiveRequired(DocumentNo,PurchLine,PurchDocType,AllowRequireReceive);
+      // Stop KVS002.psc
       IF PurchLine.FINDSET THEN
         REPEAT
           IF (PurchLine.Type <> PurchLine.Type::Item) OR
-            ((PurchLine.Type = PurchLine.Type::Item) AND (NOT Location.RequireReceive(PurchLine."Location Code")) AND
-            CheckMatchToWithTracking(PurchLine,PurchDocType,FALSE))
+            // Start KVS002.psc
+              AllowRequireReceive OR
+            // Stop KVS002.psc
+              ((PurchLine.Type = PurchLine.Type::Item) AND (NOT Location.RequireReceive(PurchLine."Location Code")) AND
+              CheckMatchToWithTracking(PurchLine,PurchDocType,FALSE))
           THEN BEGIN
             AvailMatchQty := PurchLine."Outstanding Quantity" - GetPurchLineMatchedQty(PurchLine);
             IF ((PurchLine.Quantity > 0) AND (AvailMatchQty > 0)) OR ((PurchLine.Quantity < 0) AND (AvailMatchQty < 0)) THEN BEGIN
@@ -1012,10 +1040,10 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
         REPEAT
           AvailMatchQty := PurchRcptLine."Qty. Rcd. Not Invoiced" - GetRcptLineMatchedQty(PurchRcptLine);
           IF ((PurchRcptLine.Quantity > 0) AND (AvailMatchQty > 0)) OR
-            ((PurchRcptLine.Quantity < 0) AND (AvailMatchQty < 0))
+              ((PurchRcptLine.Quantity < 0) AND (AvailMatchQty < 0))
           THEN BEGIN
             IF (PurchLine."Document No." <> PurchRcptLine."Order No.") OR
-              (PurchLine."Line No." <> PurchRcptLine."Order Line No.")
+                (PurchLine."Line No." <> PurchRcptLine."Order Line No.")
             THEN
               PurchLine.GET(PurchLine."Document Type"::Order,PurchRcptLine."Order No.",PurchRcptLine."Order Line No.");
 
@@ -1043,10 +1071,10 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
         REPEAT
           AvailMatchQty := ReturnShptLine."Return Qty. Shipped Not Invd." - GetReturnShptLineMatchedQty(ReturnShptLine);
           IF ((ReturnShptLine.Quantity > 0) AND (AvailMatchQty > 0)) OR
-            ((ReturnShptLine.Quantity < 0) AND (AvailMatchQty < 0))
+              ((ReturnShptLine.Quantity < 0) AND (AvailMatchQty < 0))
           THEN BEGIN
             IF (PurchLine."Document No." <> ReturnShptLine."Return Order No.") OR
-              (PurchLine."Line No." <> ReturnShptLine."Return Order Line No.")
+                (PurchLine."Line No." <> ReturnShptLine."Return Order Line No.")
             THEN
               PurchLine.GET(PurchLine."Document Type"::"Return Order",ReturnShptLine."Return Order No.",
                 ReturnShptLine."Return Order Line No.");
@@ -1076,8 +1104,9 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
       MatchedAmount := CalcPurchDocMatchAmt(Document,PurchDocMatchTmp);
       DocumentAmount := GetAmountToMatch(Document);
 
-      IF (MatchWithinTolerance(Template,GetPurchPostingDate(Document,Template),GetCurrencyCode(Document),0,DocumentAmount,
-        MatchedAmount))
+      IF (MatchWithinTolerance(
+         Template,GetPurchPostingDate(Document,Template),GetCurrencyCode(Document),0,DocumentAmount,
+          MatchedAmount))
       THEN BEGIN
         MatchedAmount2 := CalcPurchDocMatchAmt(Document,BestPurchDocMatchTmp);
         IF BestPurchDocMatchTmp.ISEMPTY OR (ABS(DocumentAmount - MatchedAmount) < ABS(DocumentAmount - MatchedAmount2)) THEN BEGIN
@@ -1123,7 +1152,8 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
       IF PurchDocType = PurchDocType::Order THEN BEGIN
         CASE TRUE OF
           (MatchedPurchOrders <> '') AND (MatchedPurchRcpts <> ''):
-            Temptext1 := COPYSTR(STRSUBSTNO(CombineMsg,PurchaseOrderNosMsg,MatchedPurchOrders,PurchaseReceiptNosMsg,MatchedPurchRcpts),
+            Temptext1 :=
+             COPYSTR(STRSUBSTNO(CombineMsg,PurchaseOrderNosMsg,MatchedPurchOrders,PurchaseReceiptNosMsg,MatchedPurchRcpts),
               1,MAXSTRLEN(Temptext1));
           (MatchedPurchOrders <> ''):
             Temptext1 := COPYSTR(STRSUBSTNO('%1 %2',PurchaseOrderNosMsg,MatchedPurchOrders),1,MAXSTRLEN(Temptext1));
@@ -1133,7 +1163,8 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
       END ELSE BEGIN
         CASE TRUE OF
           (MatchedReturnOrders <> '') AND (MatchedReturnShipment <> ''):
-            Temptext1 := COPYSTR(STRSUBSTNO(CombineMsg,ReturnOrderNosMsg,MatchedReturnOrders,ReturnShipmentNosMsg,
+            Temptext1 :=
+             COPYSTR(STRSUBSTNO(CombineMsg,ReturnOrderNosMsg,MatchedReturnOrders,ReturnShipmentNosMsg,
               MatchedReturnShipment),1,MAXSTRLEN(Temptext1));
           (MatchedReturnOrders <> ''):
             Temptext1 := COPYSTR(STRSUBSTNO('%1 %2',ReturnOrderNosMsg,MatchedReturnOrders),1,MAXSTRLEN(Temptext1));
@@ -1147,11 +1178,13 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
         Comment.Add(Document,Field,0,Comment.Area::Match,Comment."Comment Type"::Information,Temptext2);
       END ELSE BEGIN
         IF CurrencyCode <> '' THEN
-          Temptext2 := COPYSTR(STRSUBSTNO(MatchInMsg,DCAppMgt.FormatAmount(MatchedAmount,CurrencyCode),
+          Temptext2 :=
+           COPYSTR(STRSUBSTNO(MatchInMsg,DCAppMgt.FormatAmount(MatchedAmount,CurrencyCode),
             DCAppMgt.FormatAmount(DocumentAmount,CurrencyCode),CurrencyCode,Temptext1),1,MAXSTRLEN(Comment.Comment))
         ELSE BEGIN
           GetGLSetup;
-          Temptext2 := COPYSTR(STRSUBSTNO(MatchInMsg,DCAppMgt.FormatAmount(MatchedAmount,CurrencyCode),
+          Temptext2 :=
+           COPYSTR(STRSUBSTNO(MatchInMsg,DCAppMgt.FormatAmount(MatchedAmount,CurrencyCode),
             DCAppMgt.FormatAmount(DocumentAmount,CurrencyCode),GLSetup."LCY Code",Temptext1),1,MAXSTRLEN(Comment.Comment));
         END;
         MessageCenterSetupMgt.AutoMatchWithinVariance(Document,Field,0,Temptext2,ErrorWasAdded);
@@ -1192,6 +1225,8 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
       MaxToleranceLineAmtFCY@6085585 : Decimal;
       ErrorWasAdded@6085586 : Boolean;
       Handled@1000 : Boolean;
+      _KVSLoc_@50001 : Boolean;
+      AllowRequireReceive@50000 : Boolean;
     BEGIN
       GetGLSetup;
       GetDCSetup;
@@ -1259,8 +1294,9 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
           END;
 
           IF MatchUnitCost(Template,Document,DocumentLine."Line No.",TRUE,UnitCost) THEN BEGIN
-            MaxToleranceLineAmtFCY := GetVarianceToleranceUnitCost(Template,GetPurchPostingDate(Document,Template),
-              GetCurrencyCode(Document),0,UnitCost);
+            MaxToleranceLineAmtFCY :=
+             GetVarianceToleranceUnitCost(Template,GetPurchPostingDate(Document,Template),
+               GetCurrencyCode(Document),0,UnitCost);
             PurchLine.SETRANGE("Direct Unit Cost",UnitCost - MaxToleranceLineAmtFCY,UnitCost + MaxToleranceLineAmtFCY);
             IF GetLineDiscPct(Document,DocumentLine."Line No.") <> 0 THEN
               PurchLine.SETRANGE("Line Discount %",GetLineDiscPct(Document,DocumentLine."Line No."))
@@ -1272,8 +1308,9 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
           END;
 
           IF TemplField.Code <> '' THEN BEGIN
-            OrderNoFilter := COPYSTR(CaptureMgt.GetText(Document,TemplField.Type::Line,'ORDERNO',DocumentLine."Line No."),1,
-              MAXSTRLEN(OrderNoFilter));
+            OrderNoFilter :=
+             COPYSTR(CaptureMgt.GetText(Document,TemplField.Type::Line,'ORDERNO',DocumentLine."Line No."),1,
+               MAXSTRLEN(OrderNoFilter));
 
             CASE Template."Purch. Match Order No." OF
               Template."Purch. Match Order No."::"Yes - always":
@@ -1315,7 +1352,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
                     LineAmount := GetLineAmount(Document,DocumentLine."Line No.");
 
                     IF (LineDiscAmount + LineAmount) <> 0 THEN
-                      LineDiscPct := ROUND(LineDiscAmount / (LineDiscAmount + LineAmount) * 100,0.00001)
+                      LineDiscPct := ROUND(LineDiscAmount / (LineDiscAmount + LineAmount) * 100,0.00001);
                   END ELSE
                     LineDiscPct := GetLineDiscPct(Document,DocumentLine."Line No.");
 
@@ -1337,9 +1374,9 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
                   END;
 
                   IF WarningTxt <> '' THEN BEGIN
-                    WarningTxt := STRSUBSTNO(WarningTxt+WarehouseOperationsMsg,PurchLine.FIELDCAPTION("Document Type"),
-                      PurchLine."Document Type",PurchLine.FIELDCAPTION("Document No."),PurchLine."Document No.",
-                      PurchLine.FIELDCAPTION("Line No."),PurchLine."Line No.");
+                    WarningTxt := STRSUBSTNO(WarningTxt + WarehouseOperationsMsg,PurchLine.FIELDCAPTION("Document Type"),
+                       PurchLine."Document Type",PurchLine.FIELDCAPTION("Document No."),PurchLine."Document No.",
+                       PurchLine.FIELDCAPTION("Line No."),PurchLine."Line No.");
                     Comment.Add(Document,Field2,0,Comment.Area::Match,Comment."Comment Type"::Warning,WarningTxt);
                   END;
                 END;
@@ -1348,13 +1385,14 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
         UNTIL DocumentLine.NEXT = 0;
 
         CalcMatchedValuesOnDoc(Document."No.",DocMatchedLineAmount,DocMatchedDifference,DocPurchDocLineAmt);
-        MaxToleranceHeaderAmtFCY := GetVarianceToleranceAmount(Template,GetPurchPostingDate(Document,Template),
-          GetCurrencyCode(Document),0,GetAmountToMatch(Document));
+        MaxToleranceHeaderAmtFCY :=
+         GetVarianceToleranceAmount(Template,GetPurchPostingDate(Document,Template),
+           GetCurrencyCode(Document),0,GetAmountToMatch(Document));
         IF Matched AND (ABS(DocMatchedDifference) > ABS(MaxToleranceHeaderAmtFCY)) THEN
           MessageCenterSetupMgt.LineAmtOutsideDocTol(Document,Field2,0,
             FORMAT(ABS(DocMatchedDifference),0,'<Precision,2:2><Sign><Integer Thousand><Decimals>'),ErrorWasAdded);
         IF Matched AND (Template."Purch. Inv. Reg. Step 1" IN
-          [Template."Purch. Inv. Reg. Step 1"::"Match Order & Create Invoice",Template."Purch. Inv. Reg. Step 1"::"Create Invoice"])
+            [Template."Purch. Inv. Reg. Step 1"::"Match Order & Create Invoice",Template."Purch. Inv. Reg. Step 1"::"Create Invoice"])
         THEN
           Matched := DeleteMultipleDCLineMatchToOnePurchLine(DocumentLine."Document No.");
 
@@ -1457,7 +1495,8 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
               PurchLine.GET(PurchLine."Document Type"::Order,PurchRcptLine."Order No.",PurchRcptLine."Order Line No.");
 
               IF MatchUnitCost(Template,Document,DocumentLine."Line No.",FALSE,UnitCost) THEN BEGIN
-                MaxToleranceLineAmtFCY := GetVarianceToleranceUnitCost(Template,GetPurchPostingDate(Document,Template),
+                MaxToleranceLineAmtFCY :=
+                 GetVarianceToleranceUnitCost(Template,GetPurchPostingDate(Document,Template),
                   GetCurrencyCode(Document),0,UnitCost);
                 Include := ABS(PurchLine."Direct Unit Cost" - GetLineUnitCost(Document,DocumentLine."Line No."))
                   <= MaxToleranceLineAmtFCY;
@@ -1469,7 +1508,8 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
 
               IF Include THEN BEGIN
                 IF TemplField.Code <> '' THEN BEGIN
-                  OrderNoFilter := COPYSTR(CaptureMgt.GetText(Document,TemplField.Type::Line,'ORDERNO',DocumentLine."Line No."),1,
+                  OrderNoFilter :=
+                   COPYSTR(CaptureMgt.GetText(Document,TemplField.Type::Line,'ORDERNO',DocumentLine."Line No."),1,
                     MAXSTRLEN(OrderNoFilter));
 
                   CASE Template."Purch. Match Order No." OF
@@ -1500,7 +1540,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
                     LineAmount := GetLineAmount(Document,DocumentLine."Line No.");
 
                     IF (LineDiscAmount + LineAmount) <> 0 THEN
-                      LineDiscPct := ROUND(LineDiscAmount / (LineDiscAmount + LineAmount) * 100,0.00001)
+                      LineDiscPct := ROUND(LineDiscAmount / (LineDiscAmount + LineAmount) * 100,0.00001);
                   END ELSE
                     LineDiscPct := GetLineDiscPct(Document,DocumentLine."Line No.");
 
@@ -1619,7 +1659,8 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
                 ReturnShptLine."Return Order Line No.");
 
               IF MatchUnitCost(Template,Document,DocumentLine."Line No.",FALSE,UnitCost) THEN BEGIN
-                MaxToleranceLineAmtFCY := GetVarianceToleranceUnitCost(Template,GetPurchPostingDate(Document,Template),
+                MaxToleranceLineAmtFCY :=
+                 GetVarianceToleranceUnitCost(Template,GetPurchPostingDate(Document,Template),
                   GetCurrencyCode(Document),0,UnitCost);
                 Include := ABS(PurchLine."Direct Unit Cost" - GetLineUnitCost(Document,DocumentLine."Line No."))
                   <= MaxToleranceLineAmtFCY;
@@ -1631,7 +1672,8 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
 
               IF Include THEN BEGIN
                 IF TemplField.Code <> '' THEN BEGIN
-                  OrderNoFilter := COPYSTR(CaptureMgt.GetText(Document,TemplField.Type::Line,'ORDERNO',DocumentLine."Line No."),1,
+                  OrderNoFilter :=
+                   COPYSTR(CaptureMgt.GetText(Document,TemplField.Type::Line,'ORDERNO',DocumentLine."Line No."),1,
                     MAXSTRLEN(OrderNoFilter));
 
                   CASE Template."Purch. Match Order No." OF
@@ -1662,7 +1704,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
                     LineAmount := GetLineAmount(Document,DocumentLine."Line No.");
 
                     IF (LineDiscAmount + LineAmount) <> 0 THEN
-                      LineDiscPct := ROUND(LineDiscAmount / (LineDiscAmount + LineAmount) * 100,0.00001)
+                      LineDiscPct := ROUND(LineDiscAmount / (LineDiscAmount + LineAmount) * 100,0.00001);
                   END ELSE
                     LineDiscPct := GetLineDiscPct(Document,DocumentLine."Line No.");
 
@@ -1750,7 +1792,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
                     MatchedReturnShipment := PurchDocMatch2."Purch. Doc. No."
                   ELSE
                     IF STRLEN(MatchedReturnShipment) + STRLEN(PurchDocMatch2."Purch. Doc. No.") + 2 <=
-                      MAXSTRLEN(MatchedReturnShipment)
+                        MAXSTRLEN(MatchedReturnShipment)
                     THEN
                       MatchedReturnShipment := MatchedReturnShipment + ', ' + PurchDocMatch2."Purch. Doc. No.";
 
@@ -2161,8 +2203,9 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
     VAR
       Document@161024016 : Record 6085590;
     BEGIN
-      IF NOT (PurchHeader."Document Type" IN [PurchHeader."Document Type"::Invoice,PurchHeader."Document Type"::Order,
-        PurchHeader."Document Type"::"Credit Memo",PurchHeader."Document Type"::"Return Order"])
+      IF NOT (
+         PurchHeader."Document Type" IN [PurchHeader."Document Type"::Invoice,PurchHeader."Document Type"::Order,
+          PurchHeader."Document Type"::"Credit Memo",PurchHeader."Document Type"::"Return Order"])
       THEN
         EXIT;
 
@@ -2238,8 +2281,8 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
           AssignedAmountExclVATLCY,AssignedAmountInclVATLCY)
       ELSE BEGIN
         IF (PurchHeader2."Document Type" IN [PurchHeader2."Document Type"::Invoice,PurchHeader2."Document Type"::"Credit Memo"]) OR
-          ((PurchHeader2."Document Type" IN [PurchHeader2."Document Type"::Order,PurchHeader2."Document Type"::"Return Order"]) AND
-          CalcFullOrderAmt)
+            ((PurchHeader2."Document Type" IN [PurchHeader2."Document Type"::Order,PurchHeader2."Document Type"::"Return Order"]) AND
+            CalcFullOrderAmt)
         THEN
           QtyType := QtyType::General
         ELSE
@@ -2371,9 +2414,11 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
       PurchSetup.GET;
       Template.GET(Document."Template No.");
 
-      AmtExclVATTest := DCAppMgt.TestAmtExclVAT(DCSetup."Purch: Amount Valid. on Post.",ImportedAmountExclVAT,AssignedAmountExclVAT,
+      AmtExclVATTest :=
+       DCAppMgt.TestAmtExclVAT(DCSetup."Purch: Amount Valid. on Post.",ImportedAmountExclVAT,AssignedAmountExclVAT,
         PurchHeader."Currency Code",PurchSetup."Invoice Rounding");
-      AmtInclVATTest := DCAppMgt.TestAmtInclVAT(DCSetup."Purch: Amount Valid. on Post.",ImportedAmountInclVAT,AssignedAmountInclVAT,
+      AmtInclVATTest :=
+       DCAppMgt.TestAmtInclVAT(DCSetup."Purch: Amount Valid. on Post.",ImportedAmountInclVAT,AssignedAmountInclVAT,
         PurchHeader."Currency Code");
 
       IF AmtExclVATTest THEN
@@ -2428,11 +2473,11 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
       WebSearchMgt@161024015 : Codeunit 6085748;
     BEGIN
       IF (PurchHeader."Posting Date" <> xPurchHeader."Posting Date") OR
-        (PurchHeader."Document Date" <> xPurchHeader."Document Date") OR
-        (PurchHeader."Vendor Invoice No." <> xPurchHeader."Vendor Invoice No.") OR
-        (PurchHeader."Vendor Cr. Memo No." <> xPurchHeader."Vendor Cr. Memo No.") OR
-        (PurchHeader."Purchaser Code" <> xPurchHeader."Purchaser Code") OR
-        (Force)
+          (PurchHeader."Document Date" <> xPurchHeader."Document Date") OR
+          (PurchHeader."Vendor Invoice No." <> xPurchHeader."Vendor Invoice No.") OR
+          (PurchHeader."Vendor Cr. Memo No." <> xPurchHeader."Vendor Cr. Memo No.") OR
+          (PurchHeader."Purchaser Code" <> xPurchHeader."Purchaser Code") OR
+          (Force)
       THEN
         WebSearchMgt.UpdateWebSearchFromPurchHeader(PurchHeader,FALSE);
     END;
@@ -2442,10 +2487,10 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
       PurchLineRel@1160040002 : Record 6085702;
     BEGIN
       IF NOT (PurchLine."Document Type" IN
-        [PurchLine."Document Type"::Order,
-        PurchLine."Document Type"::Invoice,
-        PurchLine."Document Type"::"Credit Memo",
-        PurchLine."Document Type"::"Return Order"])
+          [PurchLine."Document Type"::Order,
+          PurchLine."Document Type"::Invoice,
+          PurchLine."Document Type"::"Credit Memo",
+          PurchLine."Document Type"::"Return Order"])
       THEN
         EXIT;
 
@@ -2502,7 +2547,8 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
         IF DocumentCurrFactor = 0 THEN
           DocumentCurrFactor := CurrExchRate.ExchangeRate(DocumentPostingDate,DocumentCurrCode);
 
-        AllowedVarianceAmount := CurrExchRate.ExchangeAmtLCYToFCY(DocumentPostingDate,DocumentCurrCode,
+        AllowedVarianceAmount :=
+         CurrExchRate.ExchangeAmtLCYToFCY(DocumentPostingDate,DocumentCurrCode,
           Template."Max. Variance Amt Allowed LCY",DocumentCurrFactor);
       END ELSE
         AllowedVarianceAmount := Template."Max. Variance Amt Allowed LCY";
@@ -2520,7 +2566,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
           TolerenceAmount := AllowedVarianceAmount;
 
         Template."Allowed Variance %" <> 0:
-          TolerenceAmount := AllowedVarianceAmountPct
+          TolerenceAmount := AllowedVarianceAmountPct;
       END;
     END;
 
@@ -2541,7 +2587,8 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
         IF DocumentCurrFactor = 0 THEN
           DocumentCurrFactor := CurrExchRate.ExchangeRate(DocumentPostinDate,DocumentCurrCode);
 
-        AllowedVarianceAmount := CurrExchRate.ExchangeAmtLCYToFCY(DocumentPostinDate,DocumentCurrCode,
+        AllowedVarianceAmount :=
+         CurrExchRate.ExchangeAmtLCYToFCY(DocumentPostinDate,DocumentCurrCode,
           Template."Unit Cost - Variance Amt (LCY)",DocumentCurrFactor);
       END ELSE
         AllowedVarianceAmount := Template."Unit Cost - Variance Amt (LCY)";
@@ -2559,7 +2606,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
           TolerenceAmount := AllowedVarianceAmount;
 
         Template."Unit Cost - Variance %" <> 0:
-          TolerenceAmount := AllowedVarianceAmountPct
+          TolerenceAmount := AllowedVarianceAmountPct;
       END;
     END;
 
@@ -2602,7 +2649,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
         (ToType = LineTransl."Translate to Type"::Item) AND LineTransl.FINDFIRST AND
           (LineTransl."Translate to Type" = LineTransl."Translate to Type"::Item):
           BEGIN // Update Linetranslation
-            IF ((LineTransl."Translate to No." <> ToNo) OR (LineTransl."Translate to Type" <> ToType)) THEN BEGIN
+            IF (LineTransl."Translate to No." <> ToNo) OR (LineTransl."Translate to Type" <> ToType) THEN BEGIN
               IF NOT CONFIRM(Text002,FALSE,VendItemNo,LineTransl."Translate to Type",LineTransl."Translate to No.") THEN
                 ERROR('');
 
@@ -2617,27 +2664,26 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
           BEGIN
             ItemReferenceMgt.UpdateItemReferenceVendor(VendorNo,LineNo,ToType,ToNo,LineTransl,VendItemNo,Item);
           END;
-        ELSE
-          BEGIN
-            IF LineTransl.FINDFIRST THEN BEGIN
-              IF ((LineTransl."Translate to No." <> ToNo) OR (LineTransl."Translate to Type" <> ToType)) THEN BEGIN
-                IF NOT CONFIRM(Text002,FALSE,VendItemNo,LineTransl."Translate to Type",LineTransl."Translate to No.") THEN
-                  ERROR('');
+        ELSE BEGIN
+          IF LineTransl.FINDFIRST THEN BEGIN
+            IF (LineTransl."Translate to No." <> ToNo) OR (LineTransl."Translate to Type" <> ToType) THEN BEGIN
+              IF NOT CONFIRM(Text002,FALSE,VendItemNo,LineTransl."Translate to Type",LineTransl."Translate to No.") THEN
+                ERROR('');
 
-                LineTransl."Translate to UOM Code" := '';
-                LineTransl.VALIDATE("Translate to Type",ToType);
-                LineTransl.VALIDATE("Translate to No.",ToNo);
-                LineTransl.MODIFY(TRUE);
-              END;
-            END ELSE BEGIN
-              LineTransl.INIT;
-              LineTransl.VALIDATE("Template No.",Template."No.");
-              LineTransl.VALIDATE(Type,LineTransl.Type::"Line Field");
-              LineTransl.VALIDATE("Field Code",'NO');
-              LineTransl.VALIDATE("Translate From",COPYSTR(VendItemNo,1,MAXSTRLEN(LineTransl."Translate From")));
+              LineTransl."Translate to UOM Code" := '';
               LineTransl.VALIDATE("Translate to Type",ToType);
               LineTransl.VALIDATE("Translate to No.",ToNo);
-              LineTransl.INSERT(TRUE);
+              LineTransl.MODIFY(TRUE);
+            END;
+          END ELSE BEGIN
+            LineTransl.INIT;
+            LineTransl.VALIDATE("Template No.",Template."No.");
+            LineTransl.VALIDATE(Type,LineTransl.Type::"Line Field");
+            LineTransl.VALIDATE("Field Code",'NO');
+            LineTransl.VALIDATE("Translate From",COPYSTR(VendItemNo,1,MAXSTRLEN(LineTransl."Translate From")));
+            LineTransl.VALIDATE("Translate to Type",ToType);
+            LineTransl.VALIDATE("Translate to No.",ToNo);
+            LineTransl.INSERT(TRUE);
           END;
         END;
       END;
@@ -2651,7 +2697,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
 
     PROCEDURE CheckRetOrderRelation@1160040012(PurchLine@6085573 : Record 39) : Boolean;
     BEGIN
-      IF (PurchLine."Document Type" = PurchLine."Document Type"::"Credit Memo") AND (PurchLine."Return Shipment No."  = 'RETURNORDER')
+      IF (PurchLine."Document Type" = PurchLine."Document Type"::"Credit Memo") AND (PurchLine."Return Shipment No." = 'RETURNORDER')
       THEN
         EXIT(TRUE);
     END;
@@ -2732,7 +2778,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
       IF StdAmountDistribLine.FINDSET THEN
         REPEAT
           IF (StdAmountDistribLine.Type = StdAmountDistribLine.Type::" ") OR
-            ((StdAmountDistribLine.Type <> StdAmountDistribLine.Type::" ") AND (StdAmountDistribLine."No." = ''))
+              ((StdAmountDistribLine.Type <> StdAmountDistribLine.Type::" ") AND (StdAmountDistribLine."No." = ''))
           THEN BEGIN
             StdAmountDistribLine.TESTFIELD("Unit Cost",0);
             StdAmountDistribLine.TESTFIELD("Distribution %",0);
@@ -2762,7 +2808,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
         PurchLine.INIT;
         PurchLine."Line No." := NextLineNo;
         IF (StdAmountDistribLine.Type = StdAmountDistribLine.Type::" ") OR
-          ((StdAmountDistribLine.Type <> StdAmountDistribLine.Type::" ") AND (StdAmountDistribLine."No." = ''))
+            ((StdAmountDistribLine.Type <> StdAmountDistribLine.Type::" ") AND (StdAmountDistribLine."No." = ''))
         THEN BEGIN
           PurchLine.VALIDATE(Type,PurchLine.Type::" ");
           PurchLine.VALIDATE("No.",StdAmountDistribLine."No.");
@@ -2778,7 +2824,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
 
           IF StdAmountDistribLine."Unit Cost" <> 0 THEN BEGIN
             StdAmountDistribLine.TESTFIELD(Quantity);
-            PurchLine.VALIDATE(Quantity,StdAmountDistribLine.Quantity)
+            PurchLine.VALIDATE(Quantity,StdAmountDistribLine.Quantity);
           END ELSE
             PurchLine.VALIDATE(Quantity,1);
 
@@ -2800,7 +2846,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
             PurchLine.VALIDATE("Direct Unit Cost",
               ROUND(PctAmtToDistribute / 100 * StdAmountDistribLine."Distribution %",Currency."Unit-Amount Rounding Precision"));
 
-             LineNoToAdjust := PurchLine."Line No.";
+            LineNoToAdjust := PurchLine."Line No.";
           END;
 
           PurchLine.INSERT(TRUE);
@@ -2864,7 +2910,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
       Document.SETFILTER("Related Document No.",'=%1','');
 
       IF (CreatedDocTableNo = DATABASE::"Purchase Header") AND
-        (CreatedDocSubType IN [PurchHeader."Document Type"::Order,PurchHeader."Document Type"::"Return Order"])
+          (CreatedDocSubType IN [PurchHeader."Document Type"::Order,PurchHeader."Document Type"::"Return Order"])
       THEN BEGIN
         PurchHeader.GET(CreatedDocSubType,CreatedDocNo);
         IF Document.FINDFIRST THEN
@@ -3166,32 +3212,39 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
       DialogType@6085579 : 'None,ShipError,ReciveError,Shipwarning,ReceiveWarning';
       MatchTrackingMgt@6085578 : Codeunit 6085830;
       Handled@1000 : Boolean;
+      _KVSLoc_@50000 : Boolean;
+      AllowRequireReceive@50001 : Boolean;
     BEGIN
-      IF (MatchedToDocType IN [MatchedToDocType::Order,MatchedToDocType::"Return Order"]) THEN BEGIN
-        IF (PurchLine.Type = PurchLine.Type::Item) AND (((MatchedQuantity <> 0) AND (NOT AutoCalcQtyCostsDiscount)) OR
-          ((MatchedQuantity = 0) AND AutoCalcQtyCostsDiscount))
-        THEN BEGIN
-          GetWhseRequirementDialogType(PurchLine,DialogType);
-          CASE DialogType OF
-            DialogType::ReciveError:
-              ERROR(WarehouseReceiveErr,PurchLine.FIELDCAPTION("Document Type"),PurchLine."Document Type",
-                PurchLine.FIELDCAPTION("Document No."),PurchLine."Document No.",
-                PurchLine.FIELDCAPTION("Line No."),PurchLine."Line No.");
-            DialogType::ReceiveWarning:
-              MESSAGE(WarehouseReceiveErr+'\'+WarehouseOperationsMsg,PurchLine.FIELDCAPTION("Document Type"),PurchLine."Document Type",
-                PurchLine.FIELDCAPTION("Document No."),PurchLine."Document No.",
-                PurchLine.FIELDCAPTION("Line No."),PurchLine."Line No.");
-            DialogType::ShipError:
-              ERROR(WarehouseShipErr,PurchLine.FIELDCAPTION("Document Type"),PurchLine."Document Type",
-                PurchLine.FIELDCAPTION("Document No."),PurchLine."Document No.",
-                PurchLine.FIELDCAPTION("Line No."),PurchLine."Line No.");
-            DialogType::Shipwarning:
-              MESSAGE(WarehouseShipErr+'\'+WarehouseOperationsMsg,PurchLine.FIELDCAPTION("Document Type"),PurchLine."Document Type",
-                PurchLine.FIELDCAPTION("Document No."),PurchLine."Document No.",
-                PurchLine.FIELDCAPTION("Line No."),PurchLine."Line No.");
+      // Start KVS002.psc
+      OnUpdateMatchedQuantityAllowReceiveRequired(Document,PurchLine,AllowRequireReceive);
+
+      IF NOT AllowRequireReceive THEN
+      // Stop KVS002.psc
+        IF MatchedToDocType IN [MatchedToDocType::Order,MatchedToDocType::"Return Order"] THEN BEGIN
+          IF (PurchLine.Type = PurchLine.Type::Item) AND (((MatchedQuantity <> 0) AND (NOT AutoCalcQtyCostsDiscount)) OR
+              ((MatchedQuantity = 0) AND AutoCalcQtyCostsDiscount))
+          THEN BEGIN
+            GetWhseRequirementDialogType(PurchLine,DialogType);
+            CASE DialogType OF
+              DialogType::ReciveError:
+                ERROR(WarehouseReceiveErr,PurchLine.FIELDCAPTION("Document Type"),PurchLine."Document Type",
+                  PurchLine.FIELDCAPTION("Document No."),PurchLine."Document No.",
+                  PurchLine.FIELDCAPTION("Line No."),PurchLine."Line No.");
+              DialogType::ReceiveWarning:
+                MESSAGE(WarehouseReceiveErr + '\' + WarehouseOperationsMsg,PurchLine.FIELDCAPTION("Document Type"),PurchLine."Document Type",
+                  PurchLine.FIELDCAPTION("Document No."),PurchLine."Document No.",
+                  PurchLine.FIELDCAPTION("Line No."),PurchLine."Line No.");
+              DialogType::ShipError:
+                ERROR(WarehouseShipErr,PurchLine.FIELDCAPTION("Document Type"),PurchLine."Document Type",
+                  PurchLine.FIELDCAPTION("Document No."),PurchLine."Document No.",
+                  PurchLine.FIELDCAPTION("Line No."),PurchLine."Line No.");
+              DialogType::Shipwarning:
+                MESSAGE(WarehouseShipErr + '\' + WarehouseOperationsMsg,PurchLine.FIELDCAPTION("Document Type"),PurchLine."Document Type",
+                  PurchLine.FIELDCAPTION("Document No."),PurchLine."Document No.",
+                  PurchLine.FIELDCAPTION("Line No."),PurchLine."Line No.");
+            END;
           END;
         END;
-      END;
 
       IF NOT AutoCalcQtyCostsDiscount THEN BEGIN
         IF (MatchedQuantity < 0) AND (MatchedToQuantity > 0) THEN
@@ -3202,7 +3255,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
       END;
 
       // TotalMatchedQty = the total quantity already matched to the purchase order / return order / receipt or return shipment line
-      TotalMatchedQty :=  CalculateMatchedQty(Document."No.",MatchedToDocType,MatchedToDocNo,MatchedToLineNo,FALSE);
+      TotalMatchedQty := CalculateMatchedQty(Document."No.",MatchedToDocType,MatchedToDocNo,MatchedToLineNo,FALSE);
 
       // PrevMatchedQty = the total quantity already matched to the purchase order / return order / receipt or return shipment line
       //                  from the current DC document
@@ -3215,6 +3268,9 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
         ELSE BEGIN
           // calculate quantity when line has zero in quantity
           MatchedQuantity := QtyAvailableOnMatchedToLine - (TotalMatchedQty - PrevMatchedQty);
+          // Start KVS002.psc
+          OnUpdateMatchedQuanitityAfterAutoCalcMatchedQuantity(Document,PurchLine,MatchedQuantity,MatchedToQuantity,QtyAvailableOnMatchedToLine,TotalMatchedQty,PrevMatchedQty);
+          // Stop KVS002.psc
           IF MatchedQuantity = 0 THEN
             ERROR(NothingToMatchErr);
         END;
@@ -3343,23 +3399,27 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
             IF UnitCost <> MatchedUnitCost THEN BEGIN
               CASE PurchDocType OF
                 PurchDocType::Receipt:
-                  IF NOT CONFIRM(DocumentLineMatchQst,TRUE,PurchRcptLine.TABLECAPTION,Field."Field Name",DCAppMgt.FormatUnitAmount(
-                    UnitCost,CurrencyCode),DirectUnitCostInvCap,DCAppMgt.FormatUnitAmount(MatchedUnitCost,CurrencyCode))
+                  IF NOT CONFIRM(
+                     DocumentLineMatchQst,TRUE,PurchRcptLine.TABLECAPTION,Field."Field Name",DCAppMgt.FormatUnitAmount(
+                      UnitCost,CurrencyCode),DirectUnitCostInvCap,DCAppMgt.FormatUnitAmount(MatchedUnitCost,CurrencyCode))
                   THEN
                     ERROR('');
                 PurchDocType::"Return Shipment":
-                  IF NOT CONFIRM(DocumentLineMatchQst,TRUE,ReturnShipmentLine.TABLECAPTION,Field."Field Name",DCAppMgt.FormatUnitAmount(
-                    UnitCost,CurrencyCode),DirectUnitCostCMCap,DCAppMgt.FormatUnitAmount(MatchedUnitCost,CurrencyCode))
+                  IF NOT CONFIRM(
+                     DocumentLineMatchQst,TRUE,ReturnShipmentLine.TABLECAPTION,Field."Field Name",DCAppMgt.FormatUnitAmount(
+                      UnitCost,CurrencyCode),DirectUnitCostCMCap,DCAppMgt.FormatUnitAmount(MatchedUnitCost,CurrencyCode))
                   THEN
                     ERROR('');
                 PurchDocType::Order:
-                  IF NOT CONFIRM(DocumentLineMatchQst,TRUE,OrderLineCap,Field."Field Name",DCAppMgt.FormatUnitAmount(UnitCost,
-                    CurrencyCode),DirectUnitCostInvCap,DCAppMgt.FormatUnitAmount(MatchedUnitCost,CurrencyCode))
+                  IF NOT CONFIRM(
+                     DocumentLineMatchQst,TRUE,OrderLineCap,Field."Field Name",DCAppMgt.FormatUnitAmount(UnitCost,
+                      CurrencyCode),DirectUnitCostInvCap,DCAppMgt.FormatUnitAmount(MatchedUnitCost,CurrencyCode))
                   THEN
                     ERROR('');
                 PurchDocType::"Return Order":
-                  IF NOT CONFIRM(DocumentLineMatchQst,TRUE,ReturnOrderLineCap,Field."Field Name",DCAppMgt.FormatUnitAmount(UnitCost,
-                    CurrencyCode),DirectUnitCostCMCap,DCAppMgt.FormatUnitAmount(MatchedUnitCost,CurrencyCode))
+                  IF NOT CONFIRM(
+                     DocumentLineMatchQst,TRUE,ReturnOrderLineCap,Field."Field Name",DCAppMgt.FormatUnitAmount(UnitCost,
+                      CurrencyCode),DirectUnitCostCMCap,DCAppMgt.FormatUnitAmount(MatchedUnitCost,CurrencyCode))
                   THEN
                     ERROR('');
               END;
@@ -3384,7 +3444,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
               PurchDocType::"Return Order":
                 ERROR(MultipleLinesMatchErr,DirectUnitCostCMCap,ReturnOrderLineCap);
             END;
-        END;
+          END;
       END;
 
       Document.FIND('=');
@@ -3436,22 +3496,22 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
               CASE PurchDocType OF
                 PurchDocType::Receipt:
                   IF NOT CONFIRM(DocumentLineMatchQst,TRUE,PurchRcptLine.TABLECAPTION,Field."Field Name",LineDiscPct,
-                    LineDiscountPctInvCap,MatchedLineDiscPct)
+                      LineDiscountPctInvCap,MatchedLineDiscPct)
                   THEN
                     ERROR('');
                 PurchDocType::"Return Shipment":
                   IF NOT CONFIRM(DocumentLineMatchQst,TRUE,ReturnShipmentLine.TABLECAPTION,Field."Field Name",LineDiscPct,
-                    LineDiscountPctCMCap,MatchedLineDiscPct)
+                      LineDiscountPctCMCap,MatchedLineDiscPct)
                   THEN
                     ERROR('');
                 PurchDocType::Order:
                   IF NOT CONFIRM(DocumentLineMatchQst,TRUE,OrderLineCap,Field."Field Name",LineDiscPct,LineDiscountPctInvCap,
-                    MatchedLineDiscPct)
+                      MatchedLineDiscPct)
                   THEN
                     ERROR('');
                 PurchDocType::"Return Order":
                   IF NOT CONFIRM(DocumentLineMatchQst,TRUE,ReturnOrderLineCap,Field."Field Name",LineDiscPct,LineDiscountPctCMCap,
-                    MatchedLineDiscPct)
+                      MatchedLineDiscPct)
                   THEN
                     ERROR('');
               END;
@@ -3476,7 +3536,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
               PurchDocType::"Return Order":
                 ERROR(MultipleLinesMatchErr,LineDiscountPctCMCap,ReturnOrderLineCap);
             END;
-        END;
+          END;
       END;
 
       Document.FIND('=');
@@ -3573,7 +3633,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
           DocMatchedDifference += CurrDocMatchedDifference;
           DocMatchedLineAmount += CurrDocMatchedLineAmount;
           DocPurchDocLineAmt += CurrDocMatchedQuantity * SourcePurchLine."Direct Unit Cost";
-        UNTIL PurchDocMatch.NEXT = 0
+        UNTIL PurchDocMatch.NEXT = 0;
     END;
 
     [External]
@@ -3614,7 +3674,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
           MatchSpec.INSERT;
         UNTIL PurchDocMatch.NEXT = 0;
 
-      IF (PurchDocType IN [PurchDocType::Order,PurchDocType::"Return Order"]) THEN BEGIN
+      IF PurchDocType IN [PurchDocType::Order,PurchDocType::"Return Order"] THEN BEGIN
         PurchLineRel.SETCURRENTKEY("Related Document Type","Related Document No.","Related Line No.");
 
         IF PurchDocType = PurchDocType::Order THEN
@@ -3817,23 +3877,23 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
                       LastPostingNo := '';
                     END;
                   END;
-                END
+                END;
               END;
             PurchHeader."Document Type"::"Return Order",PurchHeader."Document Type"::"Credit Memo":
               BEGIN
                 IF PurchCrMemoHeader.GET(PurchHeader."No.") THEN
                   _DeletingPurchDocFromC90 := TRUE;
-                  LastPostingNo := PurchHeader."No.";
+                LastPostingNo := PurchHeader."No.";
 
-                  PurchCrMemoLine.SETRANGE("Document No.",PurchCrMemoHeader."No.");
-                  IF PurchCrMemoLine.COUNT = 1 THEN BEGIN
-                    PurchCrMemoLine.FINDFIRST;
+                PurchCrMemoLine.SETRANGE("Document No.",PurchCrMemoHeader."No.");
+                IF PurchCrMemoLine.COUNT = 1 THEN BEGIN
+                  PurchCrMemoLine.FINDFIRST;
                     // Found Posted Credit Memo created during delete of un-posted Credit Memo and not from posting from C90
-                    IF PurchCrMemoLine.Type = PurchCrMemoLine.Type::" " THEN BEGIN
-                      _DeletingPurchDocFromC90 := FALSE;
-                      LastPostingNo := '';
-                    END;
+                  IF PurchCrMemoLine.Type = PurchCrMemoLine.Type::" " THEN BEGIN
+                    _DeletingPurchDocFromC90 := FALSE;
+                    LastPostingNo := '';
                   END;
+                END;
               END;
           END;
 
@@ -3890,8 +3950,8 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
             IF PurchLineRel2.FINDSET THEN
               REPEAT
                 IF NOT ((PurchaseLine."Document Type" = PurchLineRel2."Document Type") AND
-                  (PurchaseLine."Document No." = PurchLineRel2."Document No.") AND
-                  (PurchaseLine."Line No." = PurchLineRel2."Document Line No."))
+                    (PurchaseLine."Document No." = PurchLineRel2."Document No.") AND
+                    (PurchaseLine."Line No." = PurchLineRel2."Document Line No."))
                 THEN BEGIN
                   RelatedPurchLine.GET(PurchLineRel2."Document Type",PurchLineRel2."Document No.",PurchLineRel2."Document Line No.");
                   OtherMatchedQuantity := OtherMatchedQuantity + RelatedPurchLine.Quantity;
@@ -3914,7 +3974,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
             AvailableQty := MatchedToPurchOrderLine."Outstanding Quantity" - OtherMatchedQuantity;
 
             IF (PurchaseLine.Quantity * MatchedToPurchOrderLine.Quantity < 0) OR
-              (ABS(MatchedToPurchOrderLine."Outstanding Quantity") < ABS(OtherMatchedQuantity + PurchaseLine.Quantity))
+                (ABS(MatchedToPurchOrderLine."Outstanding Quantity") < ABS(OtherMatchedQuantity + PurchaseLine.Quantity))
             THEN
               IF PurchLineRel."Related Document Type" = PurchLineRel."Related Document Type"::Order THEN
                 ERROR(InvoiceQtyRelToOrderErr,PurchLineRel."Related Document No.",AvailableQty,PurchaseLine.Quantity)
@@ -4050,7 +4110,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
         ItemTrackingCode.GET(Item."Item Tracking Code");
         IF MatchedToDocType = MatchedToDocType::Order THEN BEGIN
           IF ItemTrackingCode."SN Specific Tracking" OR ItemTrackingCode."SN Purchase Inbound Tracking" OR
-            ItemTrackingCode."Lot Specific Tracking" OR ItemTrackingCode."Lot Purchase Inbound Tracking"
+              ItemTrackingCode."Lot Specific Tracking" OR ItemTrackingCode."Lot Purchase Inbound Tracking"
           THEN
             IF ShowError THEN
               ERROR(MatchToOrderWithTrackingErr)
@@ -4058,7 +4118,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
               EXIT(FALSE);
         END ELSE BEGIN
           IF ItemTrackingCode."SN Specific Tracking" OR ItemTrackingCode."SN Purchase Outbound Tracking" OR
-            ItemTrackingCode."Lot Specific Tracking" OR ItemTrackingCode."Lot Purchase Outbound Tracking"
+              ItemTrackingCode."Lot Specific Tracking" OR ItemTrackingCode."Lot Purchase Outbound Tracking"
           THEN
             IF ShowError THEN
               ERROR(MatchToReturnWithTrackingErr)
@@ -4125,7 +4185,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
       Template@1160040002 : Record 6085579;
     BEGIN
       IF Template.GET(Document."Template No.") THEN
-        EXIT(GetLineTranslation(Template,Document,LineNo,LineTransl))
+        EXIT(GetLineTranslation(Template,Document,LineNo,LineTransl));
     END;
 
     [External]
@@ -4280,10 +4340,10 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
     LOCAL PROCEDURE CheckTranslFilter@6085607(Filter@6085600 : Text[1024]) : Boolean;
     BEGIN
       IF (STRPOS(Filter,'(') > 0) OR
-        (STRPOS(Filter,')') > 0) OR
-        (STRPOS(Filter,'>') > 0) OR
-        (STRPOS(Filter,'<') > 0) OR
-        (STRPOS(Filter,'=') > 0)
+          (STRPOS(Filter,')') > 0) OR
+          (STRPOS(Filter,'>') > 0) OR
+          (STRPOS(Filter,'<') > 0) OR
+          (STRPOS(Filter,'=') > 0)
       THEN
         EXIT(TRUE);
     END;
@@ -4296,7 +4356,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
       PrevCharacter@6085577 : Char;
       Character@6085576 : Char;
     BEGIN
-      IF (OurOrderNo <> '') THEN BEGIN
+      IF OurOrderNo <> '' THEN BEGIN
         IF COPYSTR(OurOrderNo,STRLEN(OurOrderNo),1) = ',' THEN
           InvalidOrderNoFilter := TRUE
         ELSE BEGIN
@@ -4309,7 +4369,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
                 i := STRLEN(OurOrderNo);
               END;
 
-            PrevCharacter := OurOrderNo[i]
+            PrevCharacter := OurOrderNo[i];
           END;
         END;
       END;
@@ -4347,7 +4407,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
       OriginalUOM := CaptureMgt.GetText(Document,UOMField.Type,UOMField.Code,TempDocLine."Line No.");
 
       IF (TempDocLine."Translate to Type" = TempDocLine."Translate to Type"::Item) AND
-        (TempDocLine."Translate to No." <> '') AND Item.GET(TempDocLine."Translate to No.")
+          (TempDocLine."Translate to No." <> '') AND Item.GET(TempDocLine."Translate to No.")
       THEN
         // Translate UOM With Item No
         TranslatedUOM := TranslateUOM(Document."No.",Document."Template No.",Item."No.",OriginalUOM)
@@ -4513,25 +4573,29 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
         UNTIL PurchDocMatch.NEXT = 0;
       END;
       CASE TRUE OF
-       (MatchedPurchOrders <> '') AND (MatchedPurchRcpts <> ''):
-          PurchDocString := COPYSTR(STRSUBSTNO(CombineMsg,PurchaseOrderNosMsg,MatchedPurchOrders,PurchaseReceiptNosMsg,
-            MatchedPurchRcpts),1,MAXSTRLEN(PurchDocString));
-       (MatchedPurchOrders <> ''):
+        (MatchedPurchOrders <> '') AND (MatchedPurchRcpts <> ''):
+          PurchDocString :=
+           COPYSTR(STRSUBSTNO(CombineMsg,PurchaseOrderNosMsg,MatchedPurchOrders,PurchaseReceiptNosMsg,
+             MatchedPurchRcpts),1,MAXSTRLEN(PurchDocString));
+        (MatchedPurchOrders <> ''):
           PurchDocString := COPYSTR(STRSUBSTNO('%1 %2',PurchaseOrderNosMsg,MatchedPurchOrders),1,MAXSTRLEN(PurchDocString));
-       (MatchedPurchRcpts <> ''):
+        (MatchedPurchRcpts <> ''):
           PurchDocString := COPYSTR(STRSUBSTNO('%1 %2',PurchaseReceiptNosMsg,MatchedPurchRcpts),1,MAXSTRLEN(PurchDocString));
       END;
 
       CASE TRUE OF
         (MatchedReturnOrders <> '') AND (MatchedReturnShipment <> ''):
-          PurchDocString += COPYSTR(STRSUBSTNO(CombineMsg,ReturnOrderNosMsg,MatchedReturnOrders,ReturnShipmentNosMsg,
-            MatchedReturnShipment),1,MAXSTRLEN(PurchDocString)-STRLEN(PurchDocString));
+          PurchDocString +=
+           COPYSTR(STRSUBSTNO(CombineMsg,ReturnOrderNosMsg,MatchedReturnOrders,ReturnShipmentNosMsg,
+             MatchedReturnShipment),1,MAXSTRLEN(PurchDocString)-STRLEN(PurchDocString));
         (MatchedReturnOrders <> ''):
-          PurchDocString += COPYSTR(STRSUBSTNO('%1 %2',ReturnOrderNosMsg,MatchedReturnOrders),1,MAXSTRLEN(PurchDocString)-
-            STRLEN(PurchDocString));
+          PurchDocString +=
+           COPYSTR(STRSUBSTNO('%1 %2',ReturnOrderNosMsg,MatchedReturnOrders),1,MAXSTRLEN(PurchDocString)-
+             STRLEN(PurchDocString));
         (MatchedReturnShipment <> ''):
-          PurchDocString += COPYSTR(STRSUBSTNO('%1 %2',ReturnShipmentNosMsg,MatchedReturnShipment),1,MAXSTRLEN(PurchDocString)-
-            STRLEN(PurchDocString));
+          PurchDocString +=
+           COPYSTR(STRSUBSTNO('%1 %2',ReturnShipmentNosMsg,MatchedReturnShipment),1,MAXSTRLEN(PurchDocString)-
+             STRLEN(PurchDocString));
       END;
 
       IF STRLEN(PurchDocString) <= (MAXSTRLEN(PurchDocString)-2) THEN
@@ -4567,7 +4631,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
           NewLineNo := PurchaseLine."Line No." + 10000
         ELSE BEGIN
           //Try to find a line no. between the 2 lines
-          NewLineNo := PurchaseLine."Line No." + ROUND(((NewPurchaseLine."Line No." - PurchaseLine."Line No.")/2),1,'=');
+          NewLineNo := PurchaseLine."Line No." + ROUND(((NewPurchaseLine."Line No." - PurchaseLine."Line No.") / 2),1,'=');
           IF NewLineNo = NewPurchaseLine."Line No." THEN BEGIN
             //Insert Line at the bottom instead
             NewPurchaseLine.FINDLAST;
@@ -4602,7 +4666,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
       InFilter := CONVERTSTR(InFilter,'|',',');
       FOR i := 1 TO (NoOfSubStrings + 1) DO BEGIN
         CurrSubStr := SELECTSTR(i,InFilter);
-        IF (CurrSubStr <> '') THEN
+        IF CurrSubStr <> '' THEN
           OutFilter += COPYSTR(CurrSubStr,1,MAXSTRLEN(PurchaseHeader."No.")) + '|';
       END;
 
@@ -4640,13 +4704,13 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
             SourcePurchLine.GET(SourcePurchLine."Document Type"::"Return Order",ReturnShipmentLine."Return Order No.",
               ReturnShipmentLine."Return Order Line No.");
           END;
-        END;
+      END;
     END;
 
     [External]
     PROCEDURE GetLineDiscAmountPurchLine@10(SourcePurchLine@1000 : Record 39;QtyToInvoice@1001 : Decimal;RoundingPrecision@1002 : Decimal) DiscAmount : Decimal;
     BEGIN
-        DiscAmount := ROUND((QtyToInvoice * SourcePurchLine."Direct Unit Cost"*SourcePurchLine."Line Discount %" / 100),RoundingPrecision);
+      DiscAmount := ROUND((QtyToInvoice * SourcePurchLine."Direct Unit Cost" * SourcePurchLine."Line Discount %" / 100),RoundingPrecision);
     END;
 
     LOCAL PROCEDURE GetWhseRequirementDialogType@6085603(PurchLine@6085574 : Record 39;VAR DialogType@6085575 : 'None,ShipError,ReciveError,Shipwarning,ReceiveWarning');
@@ -4657,7 +4721,8 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
       HandlingType@6085578 : 'None,DirectedPutAwayAndPick,RequireReceive,RequireShip';
     BEGIN
       IF (PurchLine.Type <> PurchLine.Type::Item) OR ((PurchLine."Document Type" <> PurchLine."Document Type"::Order) AND (PurchLine.
-      "Document Type" <> PurchLine."Document Type"::"Return Order")) THEN BEGIN
+      "Document Type" <> PurchLine."Document Type"::"Return Order"))
+       THEN BEGIN
         DialogType := DialogType::None;
         EXIT;
       END;
@@ -4670,7 +4735,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
         Location."Require Receive" := WhseSetup."Require Receive";
         Location."Require Put-away" := WhseSetup."Require Put-away";
       END ELSE BEGIN
-        IF NOT (Location.GET(PurchLine."Location Code")) THEN
+        IF NOT Location.GET(PurchLine."Location Code") THEN
           ERROR(PurchLineLocationCodeErr,PurchLine.FIELDCAPTION("Location Code"),PurchLine."Location Code",PurchLine."Document Type",
             PurchLine."Document No.",PurchLine.FIELDCAPTION("Line No."),PurchLine."Line No.");
       END;
@@ -4709,14 +4774,14 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
           END;
         HandlingType::RequireReceive:
           IF WhseValidateSourceLine.WhseLinesExist(DATABASE::"Purchase Line",PurchLine."Document Type",PurchLine."Document No.",
-            PurchLine."Line No.",0,PurchLine.Quantity)
+              PurchLine."Line No.",0,PurchLine.Quantity)
           THEN
             DialogType := DialogType::ReciveError
           ELSE
             DialogType := DialogType::ReceiveWarning;
         HandlingType::RequireShip:
           IF WhseValidateSourceLine.WhseLinesExist(DATABASE::"Purchase Line",PurchLine."Document Type",PurchLine."Document No.",
-            PurchLine."Line No.",0,PurchLine.Quantity)
+              PurchLine."Line No.",0,PurchLine.Quantity)
           THEN
             DialogType := DialogType::ShipError
           ELSE
@@ -4783,15 +4848,15 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
       IF PurchaseLine."Receipt No." <> '' THEN BEGIN
         IF PurchRcptLine.GET(PurchaseLine."Receipt No.",PurchaseLine."Receipt Line No.") THEN
           IF PurchaseLineOrder.GET(PurchaseLineOrder."Document Type"::Order,PurchRcptLine."Order No.",
-            PurchRcptLine."Order Line No.")
+              PurchRcptLine."Order Line No.")
           THEN
             PurchaseLineOrderFound := TRUE;
       END ELSE BEGIN
         IF PurchaseLineRelationship.GET(PurchaseLineRelationship."Document Type"::Invoice,PurchaseLine."Document No.",
-          PurchaseLine."Line No.")
+            PurchaseLine."Line No.")
         THEN
           IF PurchaseLineOrder.GET(PurchaseLineRelationship."Related Document Type",PurchaseLineRelationship."Related Document No.",
-            PurchaseLineRelationship."Related Line No.")
+              PurchaseLineRelationship."Related Line No.")
           THEN
             PurchaseLineOrderFound := TRUE;
       END;
@@ -4799,7 +4864,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
       IF PurchaseLineOrderFound THEN BEGIN
         PurchaseLineOrderUnitCost := PurchaseLineOrder."Direct Unit Cost";
         PurchaseLineOrderLineAmount := ROUND(PurchaseLine.Quantity * PurchaseLineOrderUnitCost,Currency."Amount Rounding Precision") -
-          GetLineDiscAmountPurchLine(PurchaseLineOrder,PurchaseLine.Quantity,Currency."Amount Rounding Precision");
+           GetLineDiscAmountPurchLine(PurchaseLineOrder,PurchaseLine.Quantity,Currency."Amount Rounding Precision");
       END ELSE
         EXIT;
     END;
@@ -4815,7 +4880,7 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
 
       IF (PurchRcptLine."Order No." <> '') AND (PurchRcptLine."Order Line No." <> 0) THEN BEGIN
         IF NOT PurchLine.GET(PurchLine."Document Type"::Order,PurchRcptLine."Order No.",PurchRcptLine."Order Line No.") THEN
-          EXIT(0)
+          EXIT(0);
       END ELSE
         EXIT(0);
 
@@ -4953,7 +5018,105 @@ OBJECT Codeunit 6085709 CDC Purch. Doc. - Management
     BEGIN
     END;
 
+    LOCAL PROCEDURE _KVSF_@50000();
     BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE _OnAfterSetPurchLineFilters@50009(Document@1000 : Record 6085590;VAR PurchLine@1160040001 : Record 39;PurchDocType@1160040003 : 'Receipt,Return Shipment,Order,Return Order');
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowToleranceWarnings@50008(VAR Document@50000 : Record 6085590;Template@50001 : Record 6085579;VAR ShowTolerenceMsg@50008 : Boolean;VAR ShowRequireReceiveMsg@50007 : Boolean;VAR ShowPOFullyReceivedMsg@50006 : Boolean;VAR ShowNoReceiptExistMsg@50005 : Boolean;VAR ShowReturnShptExistMsg@50004 : Boolean;VAR ShowPOFullyReceivedAndInvoiMsg@50003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFindOpenPurchLinesAllowReceiveRequired@50006(DocumentNo@50002 : Code[20];VAR PurchLine@50003 : Record 39;PurchDocType@50001 : 'Receipt,Return Shipment,Order,Return Order';VAR AllowRequireReceive@50000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFindOpenPurchLinesCalcAvailableQty@50007(DocumentNo@50001 : Code[20];VAR PurchLine@50000 : Record 39;VAR AvailableQty@50002 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE _OnAfterSetFiltersAutoMatchOpenPurchDoc@50005(Document@1000 : Record 6085590;DocumentLine@1001 : TEMPORARY Record 6085596;Template@1002 : Record 6085579;OrderNo@1003 : Code[20];PurchDocType@1005 : 'Receipt,Return Shipment,Order,Return Order';VAR PurchLine@1004 : Record 39;VAR Stop@1006 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAutoMatchOpenPurchDocAllowReceiveRequired@50011(Document@50002 : Record 6085590;VAR PurchLine@50003 : Record 39;VAR AllowRequireReceive@50000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE _OnAfterCalcAvailMatchQtyAutoMatchOpenPurchDoc@50004(Document@1000 : Record 6085590;DocumentLine@1005 : TEMPORARY Record 6085596;Template@1004 : Record 6085579;PurchLine@1001 : Record 39;VAR AvailableMatchQty@1002 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateMatchedQuantityAllowReceiveRequired@50015(VAR Document@50002 : Record 6085590;PurchLine@50001 : Record 39;VAR AllowRequireReceive@50000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateMatchedQuantityBeforeCheckOvermatch@50017(VAR Document@50001 : Record 6085590;PurchLine@50000 : Record 39;MatchedToQuantity@50006 : Decimal;QtyAvailableOnMatchedToLine@50005 : Decimal;TotalMatchedQty@50003 : Decimal;PrevMatchedQty@50004 : Decimal;VAR Handled@50002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateMatchedQuanitityAfterAutoCalcMatchedQuantity@50021(VAR Document@50001 : Record 6085590;PurchLine@50000 : Record 39;VAR MatchedQuantity@50002 : Decimal;MatchedToQuantity@50006 : Decimal;QtyAvailableOnMatchedToLine@50005 : Decimal;TotalMatchedQty@50003 : Decimal;PrevMatchedQty@50004 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalculateMatchedQtyOnAfterSetFilter@50002(DCDocumentNo@50004 : Code[20];MatchedToDocType@50003 : 'Receipt,Return Shipment,Order,Return Order';MatchedToDocNo@50002 : Code[20];MatchedToLineNo@50001 : Integer;ForDCDocOnly@50000 : Boolean;VAR PurchDocMatch@50005 : Record 6085700);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAutoMatch@50001(VAR Document@50000 : Record 6085590);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCheckMatchedToQtyAfterSetFilterPurchDocMatch@50003(PurchaseLine@50001 : Record 39;OnTrigger@50000 : 'OnDelete,OnValidateQty';VAR PurchDocMatch@50002 : Record 6085700);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAutoMatchEnabled@50010(VAR Document@50000 : Record 6085590;VAR Result@50001 : Boolean;VAR IsHandled@50002 : Boolean);
+    BEGIN
+      // KVS006 Result only active with ishandled = true!
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-09  stw     1226         Improve Errors with DocType/No.
+      002 2022-02-16  PSC     HOER46-5     Added Events:
+                                           - OnBeforeShowToleranceWarnings
+                                           - OnFindOpenPurchLinesAllowReceiveRequired
+                                           - OnFindOpenPurchLinesCalcAvailableQty
+                                           - OnAutoMatchOpenPurchDocAllowReceiveRequired
+                                           - OnUpdateMatchedQuantityAllowReceiveRequired
+                                           - OnUpdateMatchedQuantityBeforeCheckOvermatch
+                                           - OnUpdateMatchedQuanitityAfterAutoCalcMatchedQuantity
+                                           - OnCalculateMatchedQtyOnAfterSetFilter
+                                           - OnAfterAutoMatch
+                                           - OnCheckMatchedToQtyAfterSetFilterPurchDocMatch
+      003 2022-10-25  stw     Go Live      Reset Handled
+      004 2022-11-08 PSC      HOER46-40    Code changed in function "CheckMatchedToQty"
+      005 2022-12-23 PSC      HOER46-51    Code changed in function "AutoMatchOpenPurchDoc", fixed merge error from NAV2016 to BC14
+      006 2023-10-06  stw     HOER99-1763  New Publisher
+    }
     END.
   }
 }
