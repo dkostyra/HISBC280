@@ -1,5 +1,5 @@
 #pragma warning disable AL0432 // TODO: - // ToDo : Forecast
-pageextension 50236 "HISKVSPSAFCHistData" extends "KVSPSAFC Hist. Data"
+pageextension 50236 HISKVSPSAFCHistData extends "KVSPSAFC Hist. Data"
 {
     layout
     {
@@ -8,45 +8,6 @@ pageextension 50236 "HISKVSPSAFCHistData" extends "KVSPSAFC Hist. Data"
             field("HISBudget Line No."; Rec."HISBudget Line No.")
             {
                 ApplicationArea = All;
-
-            }
-        }
-        addafter(AmountLCY)
-        {
-            field("HISOverhead Level 1 (LCY)"; Rec."HISOverhead Level 1 (LCY)")
-            {
-                ApplicationArea = All;
-
-            }
-            field("HISOverhead Level 2 (LCY)"; Rec."HISOverhead Level 2 (LCY)")
-            {
-                ApplicationArea = All;
-
-            }
-            field("HISAdministrationOverhead(LCY)"; Rec."HISAdministrationOverhead(LCY)")
-            {
-                ApplicationArea = All;
-
-            }
-            field("HISSales Overhead (LCY)"; Rec."HISSales Overhead (LCY)")
-            {
-                ApplicationArea = All;
-
-            }
-            field("HISRisk Overhead (LCY)"; Rec."HISRisk Overhead (LCY)")
-            {
-                ApplicationArea = All;
-
-            }
-            field("HISInterest Overhead (LCY)"; Rec."HISInterest Overhead (LCY)")
-            {
-                ApplicationArea = All;
-
-            }
-            field("HISTotalCostWithOverhead (LCY)"; Rec."HISTotalCostWithOverhead (LCY)")
-            {
-                ApplicationArea = All;
-
             }
         }
         addlast(RepeaterControl)
@@ -54,8 +15,21 @@ pageextension 50236 "HISKVSPSAFCHistData" extends "KVSPSAFC Hist. Data"
             field("HISJob Forecast Line No."; Rec."Job Forecast Line No.")
             {
                 ApplicationArea = All;
-
                 Visible = false;
+            }
+        }
+    }
+    actions
+    {
+        addlast(Navigation)
+        {
+            action(HISJobLedgerEntryAdd)
+            {
+                ApplicationArea = All;
+                Caption = 'Forecast Historical Addition Data';
+                Image = AdjustEntries;
+                RunObject = page HISFCHistoricalAdditionData;
+                RunPageLink = EntryNo = field("Entry No.");
             }
         }
     }

@@ -1,7 +1,7 @@
 page 50017 HISJobAccountEntryAdd
 {
     ApplicationArea = All;
-    Caption = 'Job Account Addition Entry';
+    Caption = 'Job Account Addition Entries';
     Editable = false;
     PageType = List;
     SourceTable = HISJobAccountEntryAdd;
@@ -30,6 +30,11 @@ page 50017 HISJobAccountEntryAdd
                 field(InterestOverheadLCY; Rec.InterestOverheadLCY) { }
                 field(TotalCostWithOverheadLCY; Rec.TotalCostWithOverheadLCY) { }
             }
+        }
+        area(FactBoxes)
+        {
+            systempart(Links; Links) { }
+            systempart(Notes; Notes) { }
         }
     }
 }

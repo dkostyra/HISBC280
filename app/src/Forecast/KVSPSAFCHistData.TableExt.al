@@ -4,92 +4,43 @@ tableextension 50166 "HISKVSPSAFC Hist. Data" extends "KVSPSAFC Hist. Data"
 {
     fields
     {
-        field(50500; "HISOverhead Level 1 (LCY)"; Decimal)
-        {
-            AutoFormatExpression = '';
-            AutoFormatType = 1;
-            BlankZero = true;
-            Caption = 'Overhead Level 1 (LCY)';
-            DataClassification = CustomerContent;
-            Editable = false;
-        }
-        field(50501; "HISOverhead Level 2 (LCY)"; Decimal)
-        {
-            AutoFormatExpression = '';
-            AutoFormatType = 1;
-            BlankZero = true;
-            Caption = 'Overhead Level 2 (LCY)';
-            DataClassification = CustomerContent;
-            Editable = false;
-        }
-        field(50502; "HISAdministrationOverhead(LCY)"; Decimal)
-        {
-            AutoFormatExpression = '';
-            AutoFormatType = 1;
-            BlankZero = true;
-            Caption = 'Administration Overhead (LCY)';
-            DataClassification = CustomerContent;
-            Editable = false;
-        }
-        field(50503; "HISSales Overhead (LCY)"; Decimal)
-        {
-            AutoFormatExpression = '';
-            AutoFormatType = 1;
-            BlankZero = true;
-            Caption = 'Sales Overhead (LCY)';
-            DataClassification = CustomerContent;
-            Editable = false;
-        }
-        field(50504; "HISRisk Overhead (LCY)"; Decimal)
-        {
-            AutoFormatExpression = '';
-            AutoFormatType = 1;
-            BlankZero = true;
-            Caption = 'Risk Overhead (LCY)';
-            DataClassification = CustomerContent;
-            Editable = false;
-        }
-        field(50505; "HISInterest Overhead (LCY)"; Decimal)
-        {
-            AutoFormatExpression = '';
-            AutoFormatType = 1;
-            BlankZero = true;
-            Caption = 'Interest Overhead (LCY)';
-            DataClassification = CustomerContent;
-            Editable = false;
-        }
-        field(50509; "HISTotalCostWithOverhead (LCY)"; Decimal)
-        {
-            AutoFormatExpression = '';
-            AutoFormatType = 1;
-            BlankZero = true;
-            Caption = 'Total Cost including Overhead (LCY)';
-            DataClassification = CustomerContent;
-
-            Editable = false;
-        }
         field(50600; HISJobForecastDetailLineNo; Integer)
         {
             Caption = 'Job Forecast Detail Line No.';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50601; "HISBudget Line No."; Integer)
         {
             Caption = 'Budget Line No.';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
+    }
 
-    }
-    keys
-    {
-        // TODO - Für gute Performance sorgen, ggfs. die zu filternden Werte zusätlich hier mit aufnehmen!
-        // key(Key1; "Job Forecast No.", "Job Forecast Line No.", HISJobForecastDetailLineNo)
-        // {
-        //     SumIndexFields = "Overhead Level 1 (LCY)", "Overhead Level 2 (LCY)", "Administration Overhead (LCY)", "HISSales Overhead (LCY)", "Risk Overhead (LCY)", "Interest Overhead (LCY)", "Total Cost with Overhead (LCY)";
-        // }
-    }
+    [InherentPermissions(PermissionObjectType::TableData, Database::HISFCHistDataAdd, 'D')]
+    internal procedure DeleteAdditionEntry()
+    var
+        FCHistDataAdd: Record HISFCHistDataAdd;
+    begin
+        FCHistDataAdd.Reset();
+        FCHistDataAdd.SetRange(EntryNo, Rec."Entry No.");
+        FCHistDataAdd.Delete(true);
+    end;
+
+    [InherentPermissions(PermissionObjectType::TableData, Database::HISFCHistDataAdd, 'IM')]
+    internal procedure GetAdditionEntry(var FCHistDataAdd: Record HISFCHistDataAdd);
+    begin
+        if not FCHistDataAdd.Get(Rec."Entry No.") then begin
+            FCHistDataAdd.Init();
+            FCHistDataAdd.EntryNo := Rec."Entry No.";
+            FCHistDataAdd.Insert(false);
+        end;
+        FCHistDataAdd.TableNo := Rec."Table No.";
+        FCHistDataAdd.JobForecastNo := Rec."Job Forecast No.";
+        FCHistDataAdd.JobForecastLineNo := Rec."Job Forecast Line No.";
+        FCHistDataAdd.JobForecastDetailLineNo := Rec.HISJobForecastDetailLineNo;
+        FCHistDataAdd.BudgetLineNo := Rec."HISBudget Line No.";
+        FCHistDataAdd.Modify(false);
+    end;
 }

@@ -563,11 +563,11 @@ table 50600 HISJobForecastDetailLine
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("KVSPSAFC Hist. Data"."HISOverhead Level 1 (LCY)" where(
-                "Job Forecast No." = field("Job Forecast No."),
-                "Job Forecast Line No." = field("Job Forecast Line No."),
-                HISJobForecastDetailLineNo = field("Detail Line No."),
-                "Table No." = const(Database::"Job Ledger Entry")));
+            CalcFormula = sum(HISFCHistDataAdd.OverheadLevel1LCY where(
+                JobForecastNo = field("Job Forecast No."),
+                JobForecastLineNo = field("Job Forecast Line No."),
+                JobForecastDetailLineNo = field("Detail Line No."),
+                TableNo = const(Database::"Job Ledger Entry")));
             Caption = 'Usage Overhead Level 1 (LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -577,11 +577,11 @@ table 50600 HISJobForecastDetailLine
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("KVSPSAFC Hist. Data"."HISOverhead Level 2 (LCY)" where(
-                "Job Forecast No." = field("Job Forecast No."),
-                "Job Forecast Line No." = field("Job Forecast Line No."),
-                HISJobForecastDetailLineNo = field("Detail Line No."),
-                "Table No." = const(Database::"Job Ledger Entry")));
+            CalcFormula = sum(HISFCHistDataAdd.OverheadLevel2LCY where(
+                JobForecastNo = field("Job Forecast No."),
+                JobForecastLineNo = field("Job Forecast Line No."),
+                JobForecastDetailLineNo = field("Detail Line No."),
+                TableNo = const(Database::"Job Ledger Entry")));
             Caption = 'Usage Overhead Level 2 (LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -591,11 +591,11 @@ table 50600 HISJobForecastDetailLine
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("KVSPSAFC Hist. Data"."HISAdministrationOverhead(LCY)" where(
-                "Job Forecast No." = field("Job Forecast No."),
-                "Job Forecast Line No." = field("Job Forecast Line No."),
-                HISJobForecastDetailLineNo = field("Detail Line No."),
-                "Table No." = const(Database::"Job Ledger Entry")));
+            CalcFormula = sum(HISFCHistDataAdd.AdministrationOverheadLCY where(
+                JobForecastNo = field("Job Forecast No."),
+                JobForecastLineNo = field("Job Forecast Line No."),
+                JobForecastDetailLineNo = field("Detail Line No."),
+                TableNo = const(Database::"Job Ledger Entry")));
             Caption = 'Usage Administration Overhead (LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -605,11 +605,11 @@ table 50600 HISJobForecastDetailLine
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("KVSPSAFC Hist. Data"."HISSales Overhead (LCY)" where(
-                "Job Forecast No." = field("Job Forecast No."),
-                "Job Forecast Line No." = field("Job Forecast Line No."),
-                HISJobForecastDetailLineNo = field("Detail Line No."),
-                "Table No." = const(Database::"Job Ledger Entry")));
+            CalcFormula = sum(HISFCHistDataAdd.SalesOverheadLCY where(
+                JobForecastNo = field("Job Forecast No."),
+                JobForecastLineNo = field("Job Forecast Line No."),
+                JobForecastDetailLineNo = field("Detail Line No."),
+                TableNo = const(Database::"Job Ledger Entry")));
             Caption = 'Usage Sales Overhead (LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -619,11 +619,11 @@ table 50600 HISJobForecastDetailLine
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("KVSPSAFC Hist. Data"."HISRisk Overhead (LCY)" where(
-                "Job Forecast No." = field("Job Forecast No."),
-                "Job Forecast Line No." = field("Job Forecast Line No."),
-                HISJobForecastDetailLineNo = field("Detail Line No."),
-                "Table No." = const(Database::"Job Ledger Entry")));
+            CalcFormula = sum(HISFCHistDataAdd.RiskOverheadLCY where(
+                JobForecastNo = field("Job Forecast No."),
+                JobForecastLineNo = field("Job Forecast Line No."),
+                JobForecastDetailLineNo = field("Detail Line No."),
+                TableNo = const(Database::"Job Ledger Entry")));
             Caption = 'Usage Risk Overhead (LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -633,11 +633,11 @@ table 50600 HISJobForecastDetailLine
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("KVSPSAFC Hist. Data"."HISInterest Overhead (LCY)" where(
-                "Job Forecast No." = field("Job Forecast No."),
-                "Job Forecast Line No." = field("Job Forecast Line No."),
-                HISJobForecastDetailLineNo = field("Detail Line No."),
-                "Table No." = const(Database::"Job Ledger Entry")));
+            CalcFormula = sum(HISFCHistDataAdd.InterestOverheadLCY where(
+                JobForecastNo = field("Job Forecast No."),
+                JobForecastLineNo = field("Job Forecast Line No."),
+                JobForecastDetailLineNo = field("Detail Line No."),
+                TableNo = const(Database::"Job Ledger Entry")));
             Caption = 'Usage Interest Overhead (LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -647,11 +647,11 @@ table 50600 HISJobForecastDetailLine
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("KVSPSAFC Hist. Data"."HISTotalCostWithOverhead (LCY)" where(
-                "Job Forecast No." = field("Job Forecast No."),
-                "Job Forecast Line No." = field("Job Forecast Line No."),
-                HISJobForecastDetailLineNo = field("Detail Line No."),
-                "Table No." = const(Database::"Job Ledger Entry")));
+            CalcFormula = sum(HISFCHistDataAdd.TotalCostWithOverheadLCY where(
+                JobForecastNo = field("Job Forecast No."),
+                JobForecastLineNo = field("Job Forecast Line No."),
+                JobForecastDetailLineNo = field("Detail Line No."),
+                TableNo = const(Database::"Job Ledger Entry")));
             Caption = 'Usage Total Cost including Overhead (LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -878,14 +878,21 @@ table 50600 HISJobForecastDetailLine
 
     procedure CalcUsgTotalCostwoOH(): Decimal
     var
-        rFCHistData: Record "KVSPSAFC Hist. Data";
+        FCHIstDataAdd: Record HISFCHistDataAdd;
+        KVSPSAFCHistData: Record "KVSPSAFC Hist. Data";
     begin
-        rFCHistData.SetRange("Job Forecast No.", "Job Forecast No.");
-        rFCHistData.SetRange("Job Forecast Line No.", "Job Forecast Line No.");
-        rFCHistData.SetRange(HISJobForecastDetailLineNo, "Detail Line No.");
-        rFCHistData.SetRange("Table No.", Database::"Job Ledger Entry");
-        rFCHistData.CalcSums("Amount (LCY)", "HISOverhead Level 1 (LCY)");
-        exit(rFCHistData."Amount (LCY)" - rFCHistData."HISOverhead Level 1 (LCY)");
+        KVSPSAFCHistData.SetRange("Job Forecast No.", Rec."Job Forecast No.");
+        KVSPSAFCHistData.SetRange("Job Forecast Line No.", Rec."Job Forecast Line No.");
+        KVSPSAFCHistData.SetRange(HISJobForecastDetailLineNo, Rec."Detail Line No.");
+        KVSPSAFCHistData.SetRange("Table No.", Database::"Job Ledger Entry");
+        KVSPSAFCHistData.CalcSums("Amount (LCY)");
+
+        FCHIstDataAdd.SetRange(JobForecastNo, Rec."Job Forecast No.");
+        FCHIstDataAdd.SetRange(JobForecastLineNo, Rec."Job Forecast Line No.");
+        FCHIstDataAdd.SetRange(JobForecastDetailLineNo, Rec."Detail Line No.");
+        FCHIstDataAdd.SetRange(TableNo, Database::"Job Ledger Entry");
+        FCHIstDataAdd.CalcSums(OverheadLevel1LCY);
+        exit(KVSPSAFCHistData."Amount (LCY)" - FCHIstDataAdd.OverheadLevel1LCY);
     end;
 }
 #pragma warning restore AL0432

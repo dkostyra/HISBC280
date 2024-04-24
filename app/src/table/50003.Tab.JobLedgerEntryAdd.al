@@ -1,6 +1,6 @@
 table 50003 HISJobLedgerEntryAdd
 {
-    Caption = 'JobLedgerEntryAdd';
+    Caption = 'Job Ledger Addition Entry';
     DataClassification = CustomerContent;
     DrillDownPageId = HISJobLedgerEntryAdd;
     LookupPageId = HISJobLedgerEntryAdd;
@@ -150,20 +150,20 @@ table 50003 HISJobLedgerEntryAdd
         }
         key(key2; JobNo, EntryType, PostingDate)
         {
-            SumIndexFields = OverheadLevel1LCY, OverheadLevel2LCY, AdministrationOverheadLCY, SalesOverheadLCY, RiskOverheadLCY, InterestOverheadLCY, TotalCostWithOverheadLCY;
             Description = 'used in JobEvaluationTemplate Mgt';
+            SumIndexFields = OverheadLevel1LCY, OverheadLevel2LCY, AdministrationOverheadLCY, SalesOverheadLCY, RiskOverheadLCY, InterestOverheadLCY, TotalCostWithOverheadLCY;
         }
         key(Key3; JobNo, EntryType, PostingDate, WorkPackageCode, PhaseCode, TaskCode, StepCode, BudgetLineNo)
         {
-            SumIndexFields = OverheadLevel1LCY, OverheadLevel2LCY, AdministrationOverheadLCY, SalesOverheadLCY, RiskOverheadLCY, InterestOverheadLCY, TotalCostWithOverheadLCY;
             Description = 'Used for flowfield in JobBudgetline';
             MaintainSqlIndex = false;
+            SumIndexFields = OverheadLevel1LCY, OverheadLevel2LCY, AdministrationOverheadLCY, SalesOverheadLCY, RiskOverheadLCY, InterestOverheadLCY, TotalCostWithOverheadLCY;
         }
         key(key4; JobNo, JobAccountNo, PostingDate, EntryType, GlobalDimension1Code, GlobalDimension2Code)
         {
-            SumIndexFields = OverheadLevel1LCY, OverheadLevel2LCY, AdministrationOverheadLCY, SalesOverheadLCY, RiskOverheadLCY, InterestOverheadLCY, TotalCostWithOverheadLCY;
             Description = 'used in JobAccScheduleManagement Mgt';
             MaintainSqlIndex = false;
+            SumIndexFields = OverheadLevel1LCY, OverheadLevel2LCY, AdministrationOverheadLCY, SalesOverheadLCY, RiskOverheadLCY, InterestOverheadLCY, TotalCostWithOverheadLCY;
         }
     }
 }

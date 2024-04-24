@@ -31,9 +31,7 @@ tableextension 50039 "HISJob Ledger Entry" extends "Job Ledger Entry"
     }
     keys
     {
-        key(HISKey1; "HISOutline Agreement No.")
-        {
-        }
+        key(HISKey1; "HISOutline Agreement No.") { }
     }
     [InherentPermissions(PermissionObjectType::TableData, Database::HISJobLedgerEntryAdd, 'IM')]
     internal procedure GetAdditionEntry(var JobLedgerEntryAdd: Record HISJobLedgerEntryAdd);
@@ -56,5 +54,15 @@ tableextension 50039 "HISJob Ledger Entry" extends "Job Ledger Entry"
         JobLedgerEntryAdd.TaskCode := Rec."KVSPSATask Code";
         JobLedgerEntryAdd.StepCode := Rec."KVSPSAStep Code";
         JobLedgerEntryAdd.Modify(false);
+    end;
+
+    [InherentPermissions(PermissionObjectType::TableData, Database::HISJobLedgerEntryAdd, 'D')]
+    internal procedure DeleteAdditionEntry()
+    var
+        JobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
+    begin
+        JobLedgerEntryAdd.Reset();
+        JobLedgerEntryAdd.SetRange(EntryNo, Rec."Entry No.");
+        JobLedgerEntryAdd.Delete(true);
     end;
 }
