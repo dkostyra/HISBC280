@@ -5,31 +5,26 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
     {
         addafter(FCDescription)
         {
-            field("HISJob Responsibility Center"; Rec."HISJob Responsibility Center")
+            field("HISJob Responsibility Center"; Rec.HISJobResponsibilityCenter)
             {
                 ApplicationArea = All;
-
             }
-            field("HISJob Person Responsible"; Rec."HISJob Person Responsible")
+            field("HISJob Person Responsible"; Rec.HISJobPersonResponsible)
             {
                 ApplicationArea = All;
-
             }
-            field("HISJob Responsible Name"; Rec."HISJob Responsible Name")
+            field("HISJob Responsible Name"; Rec.HISJobResponsibleName)
             {
                 ApplicationArea = All;
-
                 DrillDown = false;
             }
             field(HISJobPersonResponsibleSubst; Rec.HISJobPersonResponsibleSubst)
             {
                 ApplicationArea = All;
-
             }
             field("HISJob Responsible Subst. Name"; Rec."HISJob Responsible Subst. Name")
             {
                 ApplicationArea = All;
-
                 DrillDown = false;
             }
         }
@@ -39,33 +34,28 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
             {
                 Caption = 'Status';
 
-                field("HISDegree of Completion"; Rec."HISDegree of Completion")
+                field(HISDegreeOfCompletion; Rec.HISDegreeOfCompletion)
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISProject Phase"; Rec."HISProject Phase")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISStatus Summary"; Rec."HISStatus Summary")
                 {
                     ApplicationArea = All;
                     ColumnSpan = 2;
-
                     MultiLine = true;
                     RowSpan = 2;
                 }
-                field("HISAcceptance Date"; Rec."HISAcceptance Date")
+                field("HISAcceptance Date"; Rec.HISAcceptanceDate)
                 {
                     ApplicationArea = All;
-
                 }
-                field("HISBudget Status"; Rec."HISBudget Status")
+                field(HISBudgetStatus; Rec.HISBudgetStatus)
                 {
                     ApplicationArea = All;
-
                     StyleExpr = StyleBudget;
 
                     trigger OnValidate()
@@ -73,10 +63,9 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
                         CurrPage.Update();
                     end;
                 }
-                field("HISAppointment Status"; Rec."HISAppointment Status")
+                field(HISAppointmentStatus; Rec.HISAppointmentStatus)
                 {
                     ApplicationArea = All;
-
                     StyleExpr = StyleAppointment;
 
                     trigger OnValidate()
@@ -84,10 +73,9 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
                         CurrPage.Update();
                     end;
                 }
-                field("HISQuality Status"; Rec."HISQuality Status")
+                field(HISQualityStatus; Rec.HISQualityStatus)
                 {
                     ApplicationArea = All;
-
                     StyleExpr = StyleQuality;
 
                     trigger OnValidate()
@@ -95,10 +83,9 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
                         CurrPage.Update();
                     end;
                 }
-                field("HISResource Status"; Rec."HISResource Status")
+                field(HISResourceStatus; Rec.HISResourceStatus)
                 {
                     ApplicationArea = All;
-
                     StyleExpr = StyleResource;
 
                     trigger OnValidate()
@@ -106,10 +93,9 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
                         CurrPage.Update();
                     end;
                 }
-                field("HISRisk Status"; Rec."HISRisk Status")
+                field(HISRiskStatus; Rec.HISRiskStatus)
                 {
                     ApplicationArea = All;
-
                     StyleExpr = StyleRisk;
 
                     trigger OnValidate()
@@ -140,7 +126,6 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
             {
                 ApplicationArea = All;
                 Caption = 'Create Forecast Batch';
-
                 Ellipsis = true;
                 Image = CreateLinesFromJob;
                 RunObject = report "HISCreate Job Forecast Batch";
@@ -149,7 +134,6 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
             {
                 ApplicationArea = All;
                 Caption = 'Delete Open Forecasts';
-
                 Ellipsis = true;
                 Image = Delete;
                 RunObject = report "HISDelete Job Forecasts";
@@ -161,7 +145,6 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
             {
                 ApplicationArea = All;
                 Caption = 'Excel Export/Import';
-
                 Image = Excel;
 
                 trigger OnAction()
@@ -202,21 +185,21 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
 
     trigger OnAfterGetRecord()
     begin
-        StyleBudget := GetStyleText(Rec."HISBudget Status");
-        StyleAppointment := GetStyleText(Rec."HISAppointment Status");
-        StyleQuality := GetStyleText(Rec."HISQuality Status");
-        StyleResource := GetStyleText(Rec."HISResource Status");
-        StyleRisk := GetStyleText(Rec."HISRisk Status");
+        StyleBudget := GetStyleText(Rec.HISBudgetStatus);
+        StyleAppointment := GetStyleText(Rec.HISAppointmentStatus);
+        StyleQuality := GetStyleText(Rec.HISQualityStatus);
+        StyleResource := GetStyleText(Rec.HISResourceStatus);
+        StyleRisk := GetStyleText(Rec.HISRiskStatus);
     end;
 
-    local procedure GetStyleText(pStatus: Integer): Text
+    local procedure GetStyleText(StatusSignal: Enum HISStatusSignal): Text
     begin
-        case pStatus of
-            0:
+        case StatusSignal of
+            Enum::HISStatusSignal::Green:
                 exit('Favorable');
-            1:
+            Enum::HISStatusSignal::Yellow:
                 exit('Ambiguous');
-            2:
+            Enum::HISStatusSignal::Red:
                 exit('Attention');
         end;
     end;

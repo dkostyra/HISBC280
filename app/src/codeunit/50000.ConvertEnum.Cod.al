@@ -8,9 +8,9 @@ codeunit 50000 HISConvertEnum
             Enum::KVSPSAJobBudgetLineType::Item:
                 exit(Enum::HISForecastEntryType::Item);
             Enum::KVSPSAJobBudgetLineType::"G/L Account":
-                exit(Enum::HISForecastEntryType::"G/L Account");
+                exit(Enum::HISForecastEntryType::GLAccount);
             Enum::KVSPSAJobBudgetLineType::"Group (Resource)":
-                exit(Enum::HISForecastEntryType::"Group (Resource)");
+                exit(Enum::HISForecastEntryType::GroupResource);
         end;
         Error('NoConvertFrom%1 to %2', 'KVSPSAJobBudgetLineType', 'HISForecastEntryType');
     end;

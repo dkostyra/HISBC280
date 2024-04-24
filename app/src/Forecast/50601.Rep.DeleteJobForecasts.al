@@ -16,10 +16,8 @@ report 50601 "HISDelete Job Forecasts"
         dataitem("Job Forecast Header"; "KVSPSAJob Forecast Header")
         {
             DataItemTableView = where("Forecast Status" = const(Open));
-            RequestFilterFields = "No.", "Job No.", "HISJob Person Responsible", "HISJob Responsibility Center", "Created By", "Creating Date";
-            column(Companyname; CompanyName)
-            {
-            }
+            RequestFilterFields = "No.", "Job No.", HISJobPersonResponsible, HISJobResponsibilityCenter, "Created By", "Creating Date";
+            column(Companyname; CompanyName) { }
             column(JobNo_FCH; "Job No.")
             {
                 IncludeCaption = true;
