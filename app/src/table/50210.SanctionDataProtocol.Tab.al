@@ -1,12 +1,5 @@
 table 50210 "HISSanction Data Protocol"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-11  stw     209          Created
-
     Caption = 'Sanction Data Protocol';
     DataClassification = CustomerContent;
     DrillDownPageId = "HISSanction Data Protocol";
@@ -176,18 +169,21 @@ table 50210 "HISSanction Data Protocol"
             Caption = 'Release given';
 
             trigger OnValidate()
+            var
+                usersetuploc: Record "User Setup";
+                ZerberusSanctionCheckMgt: Codeunit "Zerberus Sanction Check Mgt.";
+                ReleaseCurrRecQst: label 'Do you want to release the current record?';
             begin
                 TestField("Release Reason");
                 if not "Release given" and xRec."Release given" then
-                    Error(C_CannotChangeReleaseCodeErr, FieldCaption("Release given"));
-                // ToDo : Sanction Check
-                // if Confirm(C_ReleaseCurrRecConf, false) then begin
-                //     UserSetupLoc.Get(UserId);
-                //     UserSetupLoc.TestField("HISCompliance Officer", true);
-                //     ZerberusSanctionCheckMgtLoc.ReleaseRecordFromLog(Rec);
-                //     "Release given by" := UserId;
-                //     "Release given on/at" := CurrentDateTime;
-                // end;
+                    Error(CannotChangeReleaseCodeErr, FieldCaption("Release given"));
+                if Confirm(ReleaseCurrRecQst, false) then begin
+                    UserSetupLoc.Get(UserId);
+                    UserSetupLoc.TestField("HISCompliance Officer", true);
+                    ZerberusSanctionCheckMgt.ReleaseRecordFromLog(Rec);
+                    "Release given by" := UserId;
+                    "Release given on/at" := CurrentDateTime;
+                end;
             end;
         }
         field(36; "Release given by"; Code[50])
@@ -301,31 +297,24 @@ table 50210 "HISSanction Data Protocol"
            ("Out. Country Code" <> xRec."Out. Country Code") or
            ("Out. Name" <> xRec."Out. Name"))
         then
-            Error(C_CannotChangeManualErr, Type::Manual);
+            Error(CannotChangeManualErr, Type::Manual);
     end;
 
     var
-        C_CannotChangeManualErr: Label 'You can only manually change data records with type %1 as long as they have not yet been checked.';
-        C_CannotChangeReleaseCodeErr: Label 'You cannot change %1 if it has already been released.';
+        CannotChangeManualErr: Label 'You can only manually change data records with type %1 as long as they have not yet been checked.';
+        CannotChangeReleaseCodeErr: Label 'You cannot change %1 if it has already been released.';
 
     local procedure DownloadResponse()
     var
-    // ToDo : Download Response Sanction Data Protocol
-    // FileMgtLoc: Codeunit "File Management";
-    // SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
-    // TempBlobLoc: Record TempBlob temporary;
-    // FileNameLoc: Text;
+        FileManagement: Codeunit "File Management";
+        SanctionDataProtocol: Record "HISSanction Data Protocol";
+        SanctionCheckResponseInStram: InStream;
     begin
-        // SanctionDataProtocolLoc.SetRange("Transaction No.", Rec."Transaction No.");
-        // if SanctionDataProtocolLoc.FindLast then begin
-        //     CalcFields("Sanction Check Response");
-        //     TempBlobLoc.Init;
-        //     TempBlobLoc.Blob := SanctionDataProtocolLoc."Sanction Check Response";
-        //     FileNameLoc := FileMgtLoc.ServerTempFileName('xml');
-        //     FileMgtLoc.BLOBExportToServerFile(TempBlobLoc, FileNameLoc);
-        //     FileMgtLoc.MoveAndRenameClientFile(FileMgtLoc.DownloadTempFile(FileNameLoc),
-        //                                        FileMgtLoc.SaveFileDialog(FieldCaption("Sanction Check Response"), '*.xml', ''),
-        //                                        '.xml');
-        // end;
+        SanctionDataProtocol.SetRange("Transaction No.", Rec."Transaction No.");
+        if SanctionDataProtocol.FindLast then begin
+            SanctionDataProtocol.CalcFields("Sanction Check Response");
+            SanctionDataProtocol."Sanction Check Response".CreateInStream(SanctionCheckResponseInStram);
+            FileManagement.DownloadFromStreamHandler(SanctionCheckResponseInStram, 'Sanction Response', '', FileManagement.GetToFilterText('', 'Response.xml'), 'Response.xml');
+        end;
     end;
 }

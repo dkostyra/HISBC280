@@ -134,4 +134,23 @@ codeunit 50130 HISExtDimensionMgt
         exit(DimMgt.GetDimensionSetID(DimSetEntryTEMPLoc));
         // Stop GL001.sst
     end;
+
+    // TODO new PSA
+    //[EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob&Resource Subscribers", KVSPSAOnBeforeInsertDimValueOnUpsertIntegrationDim, '', false, false)]
+    local procedure AddAdministrationOnBeforeInsertDimValueOnUpsertIntegrationDim(var DimensionValue: Record "Dimension Value"; TableID: Integer; DimNo: Code[20])
+    var
+        JobTemplate: Record "KVSPSAJob Template";
+        Job: Record Job;
+    begin
+        if TableID <> Database::Job then
+            exit;
+
+        Job.SetLoadFields("KVSPSAPSP Job Template Code");
+        if not Job.Get(DimNo) then
+            exit;
+        IF not JobTemplate.Get(Job."KVSPSAPSP Job Template Code") then
+            exit;
+
+        DimensionValue."HISAdmin. Project Code" := JobTemplate."HISAdministration Job";
+    end;
 }

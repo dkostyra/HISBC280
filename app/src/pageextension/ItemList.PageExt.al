@@ -155,24 +155,6 @@ pageextension 50015 "HISItem List" extends "Item List"
                 RunObject = page "HISEPlan Item Im-/Export";
             }
         }
-        addafter("Stockkeepin&g Units")
-        {
-            action("HISBarcode Print")
-            {
-                ApplicationArea = All;
-                Caption = 'Barcode Print...';
-
-                trigger OnAction()
-                var
-                    rItem: Record Item;
-                    pPrint: Page "HISItem Barcode Print";
-                begin
-                    CurrPage.SetSelectionFilter(rItem);
-                    pPrint.SetItems(rItem);
-                    pPrint.RunModal();
-                end;
-            }
-        }
     }
 
     trigger OnAfterGetRecord()

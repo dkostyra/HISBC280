@@ -97,7 +97,7 @@ codeunit 50106 "HISExt. Job"
 
     // TODO new PSA
     //  [EventSubscriber(ObjectType::Table, Database::Job, KVSPSAOnAfterSetFilterPurchaseLineInCheckToFinish, '', false, false)]
-    local procedure MyProcedure(Job: Record Job; var PurchaseLine: Record "Purchase Line")
+    local procedure SetFilterOnDocumentTypeOnAfterSetFilterPurchaseLineInCheckToFinish(Job: Record Job; var PurchaseLine: Record "Purchase Line")
     var
         JobsSetup: Record "Jobs Setup";
     begin
@@ -106,4 +106,11 @@ codeunit 50106 "HISExt. Job"
             PurchaseLine.SETFILTER("Document Type", '<>%1', Enum::"Purchase Document Type"::Quote);
     end;
 
+    // TODO new PSA
+    //  [EventSubscriber(ObjectType::Table, Database::Job, KVSPSAOnBeforeTestClosingInvoiveCreated, '', false, false)]
+    local procedure SkipCheckOnBeforeTestClosingInvoiveCreated(var Job: Record Job; var IsHandled: Boolean)
+    begin
+        if not Job.JobLedgEntryExist() then
+            IsHandled := true;
+    end;
 }

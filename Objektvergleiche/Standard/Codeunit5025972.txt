@@ -2,12 +2,13 @@ OBJECT Codeunit 5025972 Job&Resource Subscribers
 {
   OBJECT-PROPERTIES
   {
-    Date=05.07.21;
-    Time=12:00:00;
-    Version List=PSA14.00.40;
+    Date=21.11.23;
+    Time=15:52:01;
+    Version List=PSA14.00.40,HIS14.01,KVS14.39;
   }
   PROPERTIES
   {
+    Permissions=TableData 349=rimd;
     OnRun=BEGIN
           END;
 
@@ -266,7 +267,8 @@ OBJECT Codeunit 5025972 Job&Resource Subscribers
         IF ("Vendor No." <> '') AND
            (Type <> Type::Extern)
         THEN
-          ERROR(C_PSA_VendorOnlyWithExternalResErr);
+          //ERROR(C_PSA_VendorOnlyWithExternalResErr);
+          MESSAGE(C_PSA_VendorOnlyWithExternalResErr);
 
         IF Type = Type::Extern THEN BEGIN
           JobsSetup.GET;
@@ -307,7 +309,8 @@ OBJECT Codeunit 5025972 Job&Resource Subscribers
         IF ("Vendor No." <> '') AND
            (Type <> Type::Extern)
         THEN
-          ERROR(C_PSA_VendorOnlyWithExternalResErr);
+          //ERROR(C_PSA_VendorOnlyWithExternalResErr);
+          MESSAGE(C_PSA_VendorOnlyWithExternalResErr);
         // Stop psa001.mr
       END;
     END;
@@ -335,9 +338,12 @@ OBJECT Codeunit 5025972 Job&Resource Subscribers
           EXIT;
 
         JobsSetup.GET;
-        // START PSA007.stw
-        "Responsibility Center" := UserSetupMgt.GetRespCenter(6,"Responsibility Center"); // 6 = Job
-        // STOP PSA007.stw
+        // HIS197.DAKO++
+        IF "Responsibility Center" = '' THEN
+        // HIS197.DAKO--
+          // START PSA007.stw
+          "Responsibility Center" := UserSetupMgt.GetRespCenter(6,"Responsibility Center"); // 6 = Job
+          // STOP PSA007.stw
       END;
     END;
 
@@ -448,7 +454,10 @@ OBJECT Codeunit 5025972 Job&Resource Subscribers
         IF NOT RunTrigger OR ISTEMPORARY THEN
           EXIT;
 
-        IF Status <> Status::Completed THEN BEGIN
+        // START KVS001.stw
+        // IF Status <> Status::Completed THEN BEGIN
+        IF NOT (Status IN [Status::Completed,Status::Lost]) THEN BEGIN
+        // STOP KVS001.stw
           // START PSA010.stw
           DeleteIntegrationDims(Rec);
           // STOP PSA010.stw
@@ -761,7 +770,10 @@ OBJECT Codeunit 5025972 Job&Resource Subscribers
     BEGIN
       IF xRec.Status <> Rec.Status THEN BEGIN
         // start psa015.mr
-        IF xRec.Status = xRec.Status::Completed THEN BEGIN
+        // START KVS001.stw
+        // IF xRec.Status = xRec.Status::Completed THEN BEGIN
+        IF xRec.Status IN [xRec.Status::Completed,xRec.Status::Lost] THEN BEGIN
+        // STOP KVS001.stw
           PSPHeaderLoc.SETRANGE("Job No.",Rec."No.");
           PSPHeaderLoc.SETRANGE(Active,TRUE);
           IF PSPHeaderLoc.FINDFIRST THEN BEGIN
@@ -772,7 +784,12 @@ OBJECT Codeunit 5025972 Job&Resource Subscribers
         // stop psa015.mr
 
         // Start psa001.mr
-        IF (Rec.Status = Rec.Status::Open) AND (xRec.Status <> xRec.Status::Completed) THEN BEGIN
+        // START KVS001.stw
+        // IF (Rec.Status = Rec.Status::Open) AND (xRec.Status <> xRec.Status::Completed) THEN BEGIN
+        IF (Rec.Status = Rec.Status::Open) AND
+            NOT (xRec.Status IN [xRec.Status::Completed,xRec.Status::Lost])
+        THEN BEGIN
+        // STOP KVS009.stw
           IF Rec."Sell-to Customer No." = '' THEN
             IF CheckSellToCustCreated(Rec) THEN
               Rec.VALIDATE("Sell-to Contact No.");
@@ -800,9 +817,18 @@ OBJECT Codeunit 5025972 Job&Resource Subscribers
           END;
         END;
 
-        IF Rec.Status = Rec.Status::Completed THEN BEGIN
+        // START KVS001.stw
+        // IF Rec.Status = Rec.Status::Completed THEN BEGIN
+        IF Rec.Status IN [Rec.Status::Completed,Rec.Status::Lost] THEN BEGIN
+        // STOP KVS001.stw
           TestStatusToComplete(Rec);
-          Rec.TESTFIELD("Closing Invoice created",TRUE);
+          // START KVS001.stw
+          IF Rec.JobLedgEntryExist(0) THEN BEGIN
+          // STOP KVS001.stw
+            Rec.TESTFIELD("Closing Invoice created",TRUE);
+          // START KVS001.stw
+          END;
+          // STOP KVS001.stw
         //start psa016.tst + psa078.mr
           Rec."Closing Date" := TODAY;
           // START PSA085.stw
@@ -829,7 +855,10 @@ OBJECT Codeunit 5025972 Job&Resource Subscribers
         // STOP PSA020.stw
 
         // Start psa001.mr
-        IF Rec.Status = Rec.Status::Completed THEN BEGIN
+        // START KVS001.stw
+        // IF Rec.Status = Rec.Status::Completed THEN BEGIN
+        IF Rec.Status IN [Rec.Status::Completed,Rec.Status::Lost] THEN BEGIN
+        // STOP KVS001.stw
           CLEAR(PSPLines);
           PSPLines.SETRANGE("Job No.",Rec."No.");
           IF PSPLines.FINDSET(TRUE,FALSE) THEN
@@ -841,14 +870,20 @@ OBJECT Codeunit 5025972 Job&Resource Subscribers
 
         PSPLines.RESET;
         PSPLines.SETRANGE("Job No.",Rec."No.");
-        IF xRec.Status = xRec.Status::Completed THEN
+        // START KVS001.stw
+        // IF xRec.Status = xRec.Status::Completed THEN
+        IF xRec.Status IN [xRec.Status::Completed,xRec.Status::Lost] THEN
+        // STOP KVS001.stw
           PSPLines.SETRANGE(Active,TRUE);
         IF PSPLines.FINDSET(TRUE,FALSE) THEN
           REPEAT
             PSPLines.TransferStatusIntoBudgEntries;
           UNTIL PSPLines.NEXT = 0;
 
-        IF Rec.Status = Rec.Status::Completed THEN BEGIN
+        // START KVS001.stw
+        // IF Rec.Status = Rec.Status::Completed THEN BEGIN
+        IF Rec.Status IN [Rec.Status::Completed,Rec.Status::Lost] THEN BEGIN
+        // STOP KVS001.stw
           CLEAR(PSPHeader);
           PSPHeader.SETRANGE("Job No.",Rec."No.");
           PSPHeader.MODIFYALL(Blocked,TRUE);
@@ -1198,7 +1233,9 @@ OBJECT Codeunit 5025972 Job&Resource Subscribers
              (ItemLoc."Costing Method" = ItemLoc."Costing Method"::Standard)
           THEN
             EXIT;
-          VALIDATE("Unit Cost (LCY)","Direct Unit Cost (LCY)");
+          // START KVS001.stw
+          // VALIDATE("Unit Cost (LCY)","Direct Unit Cost (LCY)");
+          // STOP KVS001.stw
         END;
         // stop psa001.mr
       END;
@@ -2287,6 +2324,8 @@ OBJECT Codeunit 5025972 Job&Resource Subscribers
       DefDimLoc@5025852 : Record 352;
       NewCodeLoc@5025857 : Code[20];
       C_PSA003@5025858 : TextConst 'DEU=%1 %2 existiert bereits.;ENU=%1 %2 is already existing.';
+      _KVSLoc_@50000 : Boolean;
+      JobTemplateLoc@50001 : Record 5025876;
     BEGIN
       // START PSA195.stw
       GLSetupLoc.GET;
@@ -2317,6 +2356,11 @@ OBJECT Codeunit 5025972 Job&Resource Subscribers
                 "Global Dimension 2 Code" := DimValueLoc.Code;
               END;
           END;
+          // START KVS001.stw
+          IF JobTemplateLoc.GET("PSP Job Template Code") THEN BEGIN
+            DimValueLoc."Admin. Project Code" := JobTemplateLoc."Administration Job";
+          END;
+          // STOP KVS001.stw
           DimValueLoc.INSERT(FALSE);
         END;
 
@@ -2533,6 +2577,9 @@ OBJECT Codeunit 5025972 Job&Resource Subscribers
         PSAJobPSPLineLoc.SETRANGE(Status,PSAJobPSPLineLoc.Status::Order);
         IF PSAJobPSPLineLoc.FINDSET THEN BEGIN
           REPEAT
+            // START KVS003.stw
+            PSAJobPSPLineLoc.SetSkipBlockedTest(TRUE);
+            // STOP KVS003.stw
             IF PSAJobPSPLineLoc."Usage Quantity (Base)" <> 0 THEN BEGIN
               PSAJobPSPLineLoc.VALIDATE("Work Status",PSAJobPSPLineLoc."Work Status"::finished);
             END ELSE BEGIN
@@ -2540,6 +2587,9 @@ OBJECT Codeunit 5025972 Job&Resource Subscribers
             END;
           UNTIL PSAJobPSPLineLoc.NEXT = 0;
         END;
+        // START KVS003.stw
+        PSAJobPSPLineLoc.SetSkipBlockedTest(FALSE);
+        // STOP KVS003.stw
         EVACalculationManagementLoc.CalcEVAProject(Rec,2);
       END;
     END;
@@ -2750,9 +2800,16 @@ OBJECT Codeunit 5025972 Job&Resource Subscribers
         // start psa058.tl
         CheckToFinish(FALSE);
         // stop psa058.tl
+        // HIS.DAKO++
+        JobsSetup.GET;
+        // HIS.DAKO--
 
         PurchLineLoc.SETCURRENTKEY("Job No.");
         PurchLineLoc.SETRANGE("Job No.","No.");
+        // HIS.DAKO++
+        IF JobsSetup."No Quote Check Job finish" THEN
+          PurchLineLoc.SETFILTER("Document Type",'<>%1',PurchLineLoc."Document Type"::Quote);
+        // HIS.DAKO--
         PurchLineLoc.SETFILTER("Outstanding Quantity",'<>0');
         IF PurchLineLoc.FINDFIRST THEN BEGIN
           ERROR(C_PSA_JobMustNotBeCompletedBecauseTxt + C_PSA_OpenPurchDocExistErr,"No.");
@@ -3874,6 +3931,24 @@ OBJECT Codeunit 5025972 Job&Resource Subscribers
       084 2019-07-25  stw               Use Only Global Text Constants with new names.
       085 2020-01-08  stw  2487         Check in CloseJob has wrong job status
       086 2021-05-31  dm   3253         Prevent Negative Whse Adjustment by Purch Receipt if Job Posting with inventory
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-05  stw     153          Extend Status with Lost
+                              54           Don't Calculate price based on Direct unit cost (LCY)
+      002 2022-03-18  stw     Mail         Add indirect permission for Dimension Value
+      003 2022-11-07  stw                  Set Info to skip blocked Check on closing the job
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS197  2021-02-02  DAKO    200043730    Transfer Responsibility Center from Template
+      002 HIS     2023-11-21  DAKO                 No Quote Check Job finish
     }
     END.
   }

@@ -2,6 +2,7 @@ pageextension 50125 "HISInsurance Card" extends "Insurance Card"
 {
     layout
     {
+
         modify("Insurance Vendor No.")
         {
             trigger OnAfterValidate()
@@ -9,16 +10,19 @@ pageextension 50125 "HISInsurance Card" extends "Insurance Card"
                 CurrPage.Update();
             end;
         }
+
+
+
         addafter("Insurance Vendor No.")
         {
             field("HISInsurance Vendor Name"; Rec."HISInsurance Vendor Name")
             {
                 ApplicationArea = All;
+                DrillDown = false;
             }
             field(HISInsuranceBrokerContactNo; Rec.HISInsuranceBrokerContactNo)
             {
                 ApplicationArea = All;
-
                 trigger OnValidate()
                 begin
                     CurrPage.Update();
@@ -27,12 +31,13 @@ pageextension 50125 "HISInsurance Card" extends "Insurance Card"
             field("HISInsurance Broker Name"; Rec."HISInsurance Broker Name")
             {
                 ApplicationArea = All;
+                DrillDown = false;
             }
             field(HISPolicyholder; Rec.HISPolicyholder)
             {
                 ApplicationArea = All;
 
-                trigger OnValidate()
+               trigger OnValidate()
                 begin
                     CurrPage.Update();
                 end;
@@ -40,6 +45,7 @@ pageextension 50125 "HISInsurance Card" extends "Insurance Card"
             field("HISPolicyholder Name"; Rec."HISPolicyholder Name")
             {
                 ApplicationArea = All;
+                DrillDown = false;
             }
         }
         addafter("Expiration Date")
@@ -51,8 +57,17 @@ pageextension 50125 "HISInsurance Card" extends "Insurance Card"
             field(HISStatus; Rec.HISStatus)
             {
                 ApplicationArea = All;
+
             }
         }
+        addbefore(Posting)
+        {
+            group(HISDetails)
+            {
+                Caption = 'Details';
+            }
+        }
+        movefirst(HISDetails; "Insurance Type", "Policy No.", "Search Description", "Annual Premium", "Policy Coverage", Blocked, "Last Date Modified")
         addafter("Policy No.")
         {
             field("HISTransaction No. Broker"; Rec."HISTransaction No. Broker")
@@ -80,6 +95,7 @@ pageextension 50125 "HISInsurance Card" extends "Insurance Card"
             field("HISResponsible Resource Name"; Rec."HISResponsible Resource Name")
             {
                 ApplicationArea = All;
+                DrillDown = false;
             }
             field("HISTime of Message"; Rec."HISTime of Message")
             {
@@ -106,35 +122,47 @@ pageextension 50125 "HISInsurance Card" extends "Insurance Card"
                 SubPageView = sorting(Code, "Line No.");
             }
             part("HISInsurance Text"; "HISInsurance Text")
+            part(HISInsuranceTextPart; HISInsuranceTextPart)
             {
                 ApplicationArea = All;
                 SubPageLink = Code = field("No.");
                 SubPageView = sorting("Table No.", Code, "Line No.")
-                              where("Table No." = const(50039));
+                              where("Table No." = const(5628));
             }
         }
+
         addafter(Control1905767507)
         {
-            part("Vendor Details FactBox"; "Vendor Details FactBox")
+            part(VendorDetailsFactBox; "Vendor Details FactBox")
             {
                 ApplicationArea = All;
-                Description = 'HIS';
                 SubPageLink = "No." = field("Insurance Vendor No.");
                 Visible = false;
             }
-            part("Vendor Statistics FactBox"; "Vendor Statistics FactBox")
+            part(VendorStatisticsFactBox; "Vendor Statistics FactBox")
             {
                 ApplicationArea = All;
-                Description = 'HIS';
                 SubPageLink = "No." = field("Insurance Vendor No.");
                 Visible = true;
             }
-            part("Vendor Hist. Buy-from FactBox"; "Vendor Hist. Buy-from FactBox")
+            part(VendorHistBuyFromFactBox; "Vendor Hist. Buy-from FactBox")
             {
                 ApplicationArea = All;
-                Description = 'v';
                 SubPageLink = "No." = field("Insurance Vendor No.");
                 Visible = true;
+            }
+        }
+        addfirst(factboxes)
+        {
+            part(Preview; HISHtmlEditPrevInsuranceText)
+            {
+                ApplicationArea = All;
+                Caption = 'Formatted Preview';
+                ShowFilter = false;
+                Provider = HISInsuranceTextPart;
+                SubPageLink = "Table No." = const(5628),
+                    Code = field(Code),
+                    "Line No." = field("Line No.");
             }
         }
     }

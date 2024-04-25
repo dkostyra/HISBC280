@@ -2,9 +2,9 @@ OBJECT Codeunit 5026220 Get Activity Management
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.18;
-    Time=12:00:00;
-    Version List=PSA11.00.20;
+    Date=25.07.23;
+    Time=14:56:57;
+    Version List=PSA11.00.20,HIS14.00,KVS14.35;
   }
   PROPERTIES
   {
@@ -943,6 +943,7 @@ OBJECT Codeunit 5026220 Get Activity Management
       DummyOptionLoc@5025853 : '0,1';
       DummyIntLoc@5025854 : Integer;
       DummyTextLoc@5025850 : Text[50];
+      PSPLine@50000 : Record 5026264;
     BEGIN
       WITH AdvancePlanningEntryVar DO BEGIN
         GetActivity(
@@ -956,7 +957,44 @@ OBJECT Codeunit 5026220 Get Activity Management
         END;
         "Source Subtype" := "Source Subtype"::"PSP-Line";
         VALIDATE("Percent of Amount");
+        // HIS127.DAKO++
+        SetCustRefforAdvPlanEntry(AdvancePlanningEntryVar,Job);
+        // HIS127.DAKO--
       END;
+    END;
+
+    LOCAL PROCEDURE _HIS_@50000();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE SetCustRefforAdvPlanEntry@50001(VAR pAdvPlanEntry@50001 : Record 67420;pJob@50002 : Record 167);
+    VAR
+      PSPLine@50000 : Record 5026264;
+    BEGIN
+      // HIS127.DAKO++
+      PSPLine.RESET;
+      PSPLine.SETRANGE("Job No.",pJob."No.");
+      PSPLine.SETRANGE(Active,TRUE);
+      PSPLine.SETRANGE(Type,JobPSPLine.Type::"Work Package");
+      PSPLine.SETRANGE("No.",pAdvPlanEntry."Source Work Package Code");
+      PSPLine.SETRANGE("Phase Code",pAdvPlanEntry."Source Phase Code"); // Phase, task, step added - Work package alone may not be unique enough
+      PSPLine.SETRANGE("Task Code",pAdvPlanEntry."Source Task Code");
+      PSPLine.SETRANGE("Step Code",pAdvPlanEntry."Source Step Code");
+      IF PSPLine.FINDFIRST THEN BEGIN
+        pAdvPlanEntry."Customer Reference No." := PSPLine."Customer Reference";
+        pAdvPlanEntry.Description := PSPLine.Description;
+        pAdvPlanEntry."Description 2" := PSPLine."Description 2";
+      END ELSE BEGIN
+        PSPLine.SETRANGE("Phase Code"); // Phase, task, step added - Work package alone may not be unique enough
+        PSPLine.SETRANGE("Task Code");
+        PSPLine.SETRANGE("Step Code");
+        IF PSPLine.FINDFIRST THEN BEGIN
+          pAdvPlanEntry."Customer Reference No." := PSPLine."Customer Reference";
+          pAdvPlanEntry.Description := PSPLine.Description;             // HIS.DAKO++
+          pAdvPlanEntry."Description 2" := PSPLine."Description 2";     // HIS.DAKO++
+        END;
+      END;
+      // HIS127.DAKO--
     END;
 
     BEGIN
@@ -997,6 +1035,13 @@ OBJECT Codeunit 5026220 Get Activity Management
       getActivity/getActivityTime/getActivitySalesLine
       are called from
       GetActFor%Tablename%
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS127  2020-10-21  DAKO    HIS127       Get Customer Reference from PSPLine for Advance Plan
     }
     END.
   }

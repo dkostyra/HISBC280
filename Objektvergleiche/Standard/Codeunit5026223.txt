@@ -2,16 +2,19 @@ OBJECT Codeunit 5026223 ZDE-Card Post
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA14.00.10;
+    Version List=PSA14.00.10,KVS14.00;
   }
   PROPERTIES
   {
     TableNo=5026244;
     Permissions=TableData 169=rimd,
+                TableData 5200=r,
+                TableData 5207=ri,
                 TableData 5026246=rimd,
-                TableData 5026247=rimd;
+                TableData 5026247=rimd,
+                TableData 5026261=rm;
     OnRun=BEGIN
             ZDEHeader.COPY(Rec);
             Code;
@@ -189,10 +192,12 @@ OBJECT Codeunit 5026223 ZDE-Card Post
         CheckDimComb("Line No.","Dimension Set ID");
         CheckDimValuePosting("Line No.","Dimension Set ID");
 
-        IF Quantity = 0 THEN BEGIN
-          Window.CLOSE;
-          ERROR(C_PSA_QtyZeroErr,"ZDE No.",Date,"Line No.");
-        END;
+        // START KVS001.stw
+        // IF Quantity = 0 THEN BEGIN
+        //  Window.CLOSE;
+        //  ERROR(C_PSA_QtyZeroErr,"ZDE No.",Date,"Line No.");
+        // END;
+        // STOP KVS001.stw
 
         PSATimeMgt.TestJobOnPosting("Res.-No.","Job No.");
         IF "Job No." <> '' THEN BEGIN
@@ -210,6 +215,12 @@ OBJECT Codeunit 5026223 ZDE-Card Post
     LOCAL PROCEDURE PostZDELines@5025852(ZDELinePar@5025850 : Record 5026243);
     BEGIN
       WITH ZDELinePar DO BEGIN
+
+        // START KVS001.stw
+        IF Quantity = 0 THEN BEGIN
+          EXIT;
+        END;
+        // STOP KVS001.stw
 
         // posting Job Time Entries:
         IF "Job No." <> '' THEN BEGIN
@@ -581,6 +592,14 @@ OBJECT Codeunit 5026223 ZDE-Card Post
       057 2019-06-14  stw  2249         Moved Functions from DimMgt. to PSADimMGt.
       058 2019-09-02  stw  2287         New Eventpublisher
       059 2019-09-09  stw  2287         New Publisher
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-09  stw     285          Property Permission extended TableID: 5200 r, 5207 ri
+                              1389         Allow 0-Lines, but do not post them
     }
     END.
   }

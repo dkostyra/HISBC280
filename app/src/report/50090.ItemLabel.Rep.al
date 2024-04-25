@@ -2,19 +2,8 @@ report 50090 "HISItem Label"
 {
     ApplicationArea = All;
     Caption = 'Item Label';
-    // ToDo : Encoding & TempBlob
-    /*
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-18  stw     1020         Created
-    //                         HIS162       New Logic to find Bin Code
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/ItemLabel.rdlc';
-
-    Caption = 'Item Label';
 
     dataset
     {
@@ -30,7 +19,7 @@ report 50090 "HISItem Label"
                     CurrReport.Break;
                 end;
 
-                TempItem."No." := '___$EL' + Format(Number);
+                TempItem."No." := SuffixTok + Format(Number);
                 TempItem.Insert;
 
                 if ColumnNo < MaxColumnPerPage then begin
@@ -70,14 +59,14 @@ report 50090 "HISItem Label"
                 column(Description_Item; TempItem.Description) { }
                 column(Description2_Item; TempItem."Description 2") { }
                 column(BinCode; BinContent."Bin Code") { }
-                column(NoBarcode; recTmpBlob.Blob) { }
+                column(NoBarcode; BarCodeAsText) { }
                 column(ColumnNo; ColumnNo) { }
                 column(RowNo; RowNo) { }
                 column(GroupNo; GroupNo) { }
 
                 trigger OnAfterGetRecord()
                 begin
-                    if (CopyStr(TempItem."No.", 1, 6) = '___$EL') and (Number > 1) then begin
+                    if (CopyStr(TempItem."No.", 1, 6) = SuffixTok) and (Number > 1) then begin
                         CurrReport.Skip;
                     end;
 
@@ -98,13 +87,7 @@ report 50090 "HISItem Label"
                     TempItem.CalcFields("Identifier Code");
                     NoBarcode := TempItem."Identifier Code";
 
-                    Clear(BarcodeMgt);
-                    Clear(recTmpBlob);
-                    if NoBarcode = '' then begin
-                        NoBarcode := '';
-                    end else begin
-                        BarcodeMgt.EncodeCode128(NoBarcode, 2, false, recTmpBlob);
-                    end;
+                    BarCodeAsText := CreateBarCodeAsText(NoBarcode); // TODO TEST BARCODE - Font is another barcode!
 
                     BinContent.SetRange("Item No.", TempItem."No.");
                     BinContent.SetRange("Bin Code", TempItem."Shelf No.");
@@ -203,19 +186,24 @@ report 50090 "HISItem Label"
     end;
 
     var
-        recTmpBlob: Record TempBlob temporary;
         BinContent: Record "Bin Content";
         TempItem: Record Item temporary;
-        BarcodeMgt: Codeunit KVSKBABarcodeManagament;
         NoBarcode: Text[30];
-        NoOfLabels: Integer;
-        NoOfLoops: Integer;
-        StartColumn: Integer;
-        StartRow: Integer;
-        ColumnNo: Integer;
-        RowNo: Integer;
-        MaxRowPerPage: Integer;
-        MaxColumnPerPage: Integer;
-        GroupNo: Integer;
-        */
+        NoOfLabels, NoOfLoops, StartColumn, StartRow, ColumnNo, RowNo, MaxRowPerPage, MaxColumnPerPage, GroupNo : Integer;
+        BarCodeAsText: Text;
+        SuffixTok: Label '___$EL', Locked = true;
+
+    local procedure CreateBarCodeAsText(BarCodeBase: Text) BarCodeText: Text
+    var
+        SalesReceivablesSetup: Record "Sales & Receivables Setup";
+        BarcodeSymbology: Enum "Barcode Symbology";
+        BarcodeFontProvider: Interface "Barcode Font Provider";
+        BarcodeString: Text;
+    begin
+        BarcodeFontProvider := Enum::"Barcode Font Provider"::IDAutomation1D; // TODO?
+        BarcodeSymbology := Enum::"Barcode Symbology"::Code128;
+        BarcodeString := BarCodeBase;
+        BarcodeFontProvider.ValidateInput(BarcodeString, BarcodeSymbology);
+        BarcodeText := BarcodeFontProvider.EncodeFont(BarcodeString, BarcodeSymbology);
+    end;
 }

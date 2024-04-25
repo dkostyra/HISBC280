@@ -2,9 +2,9 @@ OBJECT Codeunit 5026100 Job Forecast Functions
 {
   OBJECT-PROPERTIES
   {
-    Date=05.06.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA13.00.10;
+    Version List=PSA13.00.10,KVS14.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@ OBJECT Codeunit 5026100 Job Forecast Functions
       C_PSA_LicErr@5025851 : TextConst 'DEU=Das Freischaltmodul Projektforecast wurde nicht aktiviert.;ENU=The module project forecast has not been activated.';
       C_PSA_InternalError@5025857 : TextConst 'DEU=Interner Fehler: Feld wird nicht unterstÅtzt.;ENU=Internal Error: Field is unsupported.';
       C_PSA_NewerVersionExistsQst@5025860 : TextConst 'DEU=Es gibt bereits eine aktuellere Prognose fÅr Projekt %1. Wollen Sie den Forecast trotzdem freigeben?;ENU=There is a more actual forecast for job %1. Do you want to release this forecast anyway?';
+      C_KVS_PSPLinesTransferInProgrTxt@50000 : TextConst 'DEU=PSP-Zeilen Projekt %1 werden Åbertragen...;ENU=Transfer of PSP-Lines job %1 is running...';
 
     PROCEDURE CreateForecast@5025851(VAR ForecastHeaderVar@5025850 : Record 5026100);
     VAR
@@ -63,7 +64,10 @@ OBJECT Codeunit 5026100 Job Forecast Functions
         MODIFY(TRUE);
 
         IF GUIALLOWED THEN BEGIN
-          WindowLoc.OPEN(C_PSA_PSPLinesTransferInProgrTxt);
+          // START KVS001.stw
+          // WindowLoc.OPEN(C_PSA_PSPLinesTransferInProgrTxt);
+          WindowLoc.OPEN(C_KVS_PSPLinesTransferInProgrTxt,"Job No.");
+          // STOP KVS001.stw
         END;
         TransferPSPLines("Job No.","Job Budget Name","PSP Version No.","No.");
 
@@ -179,6 +183,9 @@ OBJECT Codeunit 5026100 Job Forecast Functions
       PSPLinesLoc.SETRANGE("Job Budget Name",BudgetnamePar);
       PSPLinesLoc.SETRANGE("Version No.",VersionNoPar);
       PSPLinesLoc.SETFILTER(Type,'<>%1',PSPLinesLoc.Type::" ");
+      // START KVS001.stw
+      PSPLinesLoc.SETFILTER("No.",'<>%1','');
+      // STOP KVS001.stw
 
       IF PSPLinesLoc.ISEMPTY THEN BEGIN
         ERROR(C_PSA_NothingToCreateErr);
