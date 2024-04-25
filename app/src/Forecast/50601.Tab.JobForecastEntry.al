@@ -57,9 +57,9 @@ table 50601 "HISJob Forecast Entry"
             else
             if (Type = const(Item)) Item
             else
-            if (Type = const("G/L Account")) "G/L Account"
+            if (Type = const(GLAccount)) "G/L Account"
             else
-            if (Type = const("Group (Resource)")) "Resource Group"
+            if (Type = const(GroupResource)) "Resource Group"
             else
             if (Type = const(WorkPackage)) "KVSPSAWork Package";
         }
@@ -240,13 +240,13 @@ table 50601 "HISJob Forecast Entry"
         if "No." = '' then
             exit;
         case Type of
-            Enum::HISForecastEntryType::"G/L Account":
+            Enum::HISForecastEntryType::GLAccount:
                 begin
                     GLAccount.Get("No.");
                     GLAccount.TestField("Gen. Prod. Posting Group");
                     exit(GLAccount."Gen. Prod. Posting Group");
                 end;
-            Enum::HISForecastEntryType::"Group (Resource)":
+            Enum::HISForecastEntryType::GroupResource:
                 begin
                     ResourceGroup.Get("No.");
                     ResourceGroup.TestField(KVSPSAGenProductPostingGroup);

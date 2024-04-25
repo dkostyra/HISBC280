@@ -28,6 +28,7 @@
         "AddObjectCaptions",
         "AddPageFieldCaptions",
         "AddTableFieldCaptions",
+        "CollapseEmptyBrackets",
         "ConvertObjectIdsToNames",
         "FixIdentifiersCase",
         "FixKeywordsCase",

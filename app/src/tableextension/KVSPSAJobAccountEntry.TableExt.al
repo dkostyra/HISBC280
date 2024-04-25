@@ -19,6 +19,16 @@ tableextension 50208 "HISKVSPSA Job Account Entry" extends "KVSPSA Job Account E
         JobAccountEntryAdd.Modify(false);
     end;
 
+    [InherentPermissions(PermissionObjectType::TableData, Database::HISJobAccountEntryAdd, 'D')]
+    internal procedure DeleteAdditionEntry()
+    var
+        JobAccountEntryAdd: Record HISJobAccountEntryAdd;
+    begin
+        JobAccountEntryAdd.Reset();
+        JobAccountEntryAdd.SetRange(EntryNo, Rec."Entry No.");
+        JobAccountEntryAdd.Delete(true);
+    end;
+
     internal procedure GetGeneralProductPostingGroup(): Code[20]
     var
         GLAccount: Record "G/L Account";

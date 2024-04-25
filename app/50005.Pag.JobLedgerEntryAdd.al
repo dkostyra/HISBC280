@@ -13,67 +13,32 @@ page 50005 HISJobLedgerEntryAdd
         {
             repeater(General)
             {
-                field(EntryNo; Rec.EntryNo)
-                {
-                }
-                field(JobNo; Rec.JobNo)
-                {
-                }
-                field(PostingDate; Rec.PostingDate)
-                {
-                }
-                field(GlobalDimension1Code; Rec.GlobalDimension1Code)
-                {
-                }
-                field(GlobalDimension2Code; Rec.GlobalDimension2Code)
-                {
-                }
-                field(EntryType; Rec.EntryType)
-                {
-                }
-                field(OverheadLevel1LCY; Rec.OverheadLevel1LCY)
-                {
-                }
-                field(OverheadLevel2LCY; Rec.OverheadLevel2LCY)
-                {
-                }
-                field(AdministrationOverheadLCY; Rec.AdministrationOverheadLCY)
-                {
-                }
-                field(SalesOverheadLCY; Rec.SalesOverheadLCY)
-                {
-                }
-                field(RiskOverheadLCY; Rec.RiskOverheadLCY)
-                {
-                }
-                field(InterestOverheadLCY; Rec.InterestOverheadLCY)
-                {
-                }
-                field(TotalCostWithOverheadLCY; Rec.TotalCostWithOverheadLCY)
-                {
-                }
-                field(BudgetLineNo; Rec.BudgetLineNo)
-                {
-                }
-                field(JobAccountNo; Rec.JobAccountNo)
-                {
-                }
-                field(WorkPackageCode; Rec.WorkPackageCode)
-                {
-                }
-                field(PhaseCode; Rec.PhaseCode)
-                {
-                }
-                field(TaskCode; Rec.TaskCode)
-                {
-                }
-                field(StepCode; Rec.StepCode)
-                {
-                }
-                field(ADVDepositCode; Rec.ADVDepositCode)
-                {
-                }
+                field(EntryNo; Rec.EntryNo) { }
+                field(JobNo; Rec.JobNo) { }
+                field(PostingDate; Rec.PostingDate) { }
+                field(GlobalDimension1Code; Rec.GlobalDimension1Code) { }
+                field(GlobalDimension2Code; Rec.GlobalDimension2Code) { }
+                field(EntryType; Rec.EntryType) { }
+                field(OverheadLevel1LCY; Rec.OverheadLevel1LCY) { }
+                field(OverheadLevel2LCY; Rec.OverheadLevel2LCY) { }
+                field(AdministrationOverheadLCY; Rec.AdministrationOverheadLCY) { }
+                field(SalesOverheadLCY; Rec.SalesOverheadLCY) { }
+                field(RiskOverheadLCY; Rec.RiskOverheadLCY) { }
+                field(InterestOverheadLCY; Rec.InterestOverheadLCY) { }
+                field(TotalCostWithOverheadLCY; Rec.TotalCostWithOverheadLCY) { }
+                field(BudgetLineNo; Rec.BudgetLineNo) { }
+                field(JobAccountNo; Rec.JobAccountNo) { }
+                field(WorkPackageCode; Rec.WorkPackageCode) { }
+                field(PhaseCode; Rec.PhaseCode) { }
+                field(TaskCode; Rec.TaskCode) { }
+                field(StepCode; Rec.StepCode) { }
+                field(ADVDepositCode; Rec.ADVDepositCode) { }
             }
+        }
+        area(FactBoxes)
+        {
+            systempart(Links; Links) { }
+            systempart(Notes; Notes) { }
         }
     }
 }

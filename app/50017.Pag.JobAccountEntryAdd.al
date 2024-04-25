@@ -1,7 +1,7 @@
 page 50017 HISJobAccountEntryAdd
 {
     ApplicationArea = All;
-    Caption = 'Job Account Addition Entry';
+    Caption = 'Job Account Addition Entries';
     Editable = false;
     PageType = List;
     SourceTable = HISJobAccountEntryAdd;
@@ -22,14 +22,19 @@ page 50017 HISJobAccountEntryAdd
                 field(SalesJobAccountNo; Rec.SalesJobAccountNo) { }
                 field(GlobalDimension1Code; Rec.GlobalDimension1Code) { }
                 field(GlobalDimension2Code; Rec.GlobalDimension2Code) { }
-                field(HISOverheadLevel1LCY; Rec.HISOverheadLevel1LCY) { }
-                field(HISOverheadLevel2LCY; Rec.HISOverheadLevel2LCY) { }
-                field(HISAdministrationOverheadLCY; Rec.HISAdministrationOverheadLCY) { }
-                field(HISSalesOverheadLCY; Rec.HISSalesOverheadLCY) { }
-                field(HISRiskOverheadLCY; Rec.HISRiskOverheadLCY) { }
-                field(HISInterestOverheadLCY; Rec.HISInterestOverheadLCY) { }
-                field(HISTotalCostWithOverheadLCY; Rec.HISTotalCostWithOverheadLCY) { }
+                field(OverheadLevel1LCY; Rec.OverheadLevel1LCY) { }
+                field(OverheadLevel2LCY; Rec.OverheadLevel2LCY) { }
+                field(AdministrationOverheadLCY; Rec.AdministrationOverheadLCY) { }
+                field(SalesOverheadLCY; Rec.SalesOverheadLCY) { }
+                field(RiskOverheadLCY; Rec.RiskOverheadLCY) { }
+                field(InterestOverheadLCY; Rec.InterestOverheadLCY) { }
+                field(TotalCostWithOverheadLCY; Rec.TotalCostWithOverheadLCY) { }
             }
+        }
+        area(FactBoxes)
+        {
+            systempart(Links; Links) { }
+            systempart(Notes; Notes) { }
         }
     }
 }

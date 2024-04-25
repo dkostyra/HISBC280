@@ -1,7 +1,10 @@
 table 50049 HISJobBudgetEntryAdd
 {
-    Caption = 'JobBudgetEntryAdd';
+    Caption = 'Job Budget Addition Entry';
     DataClassification = CustomerContent;
+    DrillDownPageId = HISJobBudgetEntryAdd;
+    LookupPageId = HISJobBudgetEntryAdd;
+
     fields
     {
         field(1; EntryNo; Integer)

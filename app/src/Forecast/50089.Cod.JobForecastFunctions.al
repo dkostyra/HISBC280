@@ -1,4 +1,4 @@
-codeunit 50089 "HISJob Forecast Functions"
+codeunit 50089 HISJobForecastFunctions
 {
     // TODO new PSA
     //[EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions", KVSPSAOnBeforeTransferPSPLines, '', false, false)]

@@ -225,16 +225,16 @@ codeunit 50600 "ForeCast Budgetline Management"
         JobLoc: Record Job;
     begin
         if Rec."Job No." = '' then begin
-            Rec."HISJob Responsibility Center" := '';
-            Rec."HISJob Person Responsible" := '';
+            Rec.HISJobResponsibilityCenter := '';
+            Rec.HISJobPersonResponsible := '';
             Rec.HISJobPersonResponsibleSubst := '';
         end else begin
             JobLoc.Get(Rec."Job No.");
-            Rec."HISJob Responsibility Center" := JobLoc."KVSPSAResponsibility Center";
-            Rec."HISJob Person Responsible" := JobLoc."Person Responsible";
+            Rec.HISJobResponsibilityCenter := JobLoc."KVSPSAResponsibility Center";
+            Rec.HISJobPersonResponsible := JobLoc."Person Responsible";
             Rec.HISJobPersonResponsibleSubst := JobLoc.KVSPSAPersonResponsibleSubstit;
         end;
-        Rec.CalcFields(Rec."HISJob Responsible Name", Rec."HISJob Responsible Subst. Name");
+        Rec.CalcFields(Rec.HISJobResponsibleName, Rec."HISJob Responsible Subst. Name");
     end;
 
     [EventSubscriber(ObjectType::Table, Database::HISJobForecastDetailLine, OnBeforeValidateEvent, "Sales Profit Forecast", false, false)]

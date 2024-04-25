@@ -318,9 +318,7 @@ codeunit 50501 HISAdditionManagement
         CalculateAdditionsInForecastDetailLine(Rec);
     end;
 
-    [Obsolete('Move to Rolling Planning', '23.1')]
 #pragma warning disable AL0432 // TODO: -  Rolling Planning
-
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Line", OnBeforeModifyEvent, '', false, false)]
     local procedure CalculateAdditionsBeforeModifyJobForecastLine(var Rec: Record "KVSPSAJob Forecast Line"; var xRec: Record "KVSPSAJob Forecast Line")
 #pragma warning restore AL0432 // TODO: -  Rolling Planning
@@ -404,13 +402,26 @@ codeunit 50501 HISAdditionManagement
         if Rec."Overhead Rate" <> 0 then
             Error(UnsupportedFieldNotSupportedErr, Rec.FieldCaption("Overhead Rate"));
     end;
+
+    #region KVSPSAFCHistData
+#pragma warning disable AL0432
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAFC Hist. Data", OnAfterDeleteEvent, '', false, false)]
+    local procedure DeleteAdditionEntryAfterDeleteFCHistData(var Rec: Record "KVSPSAFC Hist. Data")
+#pragma warning restore AL0432
+    begin
+        if Rec.IsTemporary then
+            exit;
+
+        Rec.DeleteAdditionEntry();
+    end;
+    #endregion
     #region JobBudgetEntry
     [InherentPermissions(PermissionObjectType::TableData, Database::HISJobBudgetEntryAdd, 'M')]
     local procedure CalculateAdditionsInPSAJobBudgetEntry(var KVSPSAJobBudgetEntry: Record "KVSPSA Job Budget Entry")
     var
+        JobBudgetEntryAdd: Record HISJobBudgetEntryAdd;
         Item: Record Item;
         KVSPSAJobBudgetLine: Record "KVSPSA Job Budget Line";
-        JobBudgetEntryAdd: Record HISJobBudgetEntryAdd;
     begin
         KVSPSAJobBudgetLine.Get(KVSPSAJobBudgetEntry."Job No.", KVSPSAJobBudgetEntry."Job Budget Name", KVSPSAJobBudgetEntry."Version No.", KVSPSAJobBudgetEntry."PSP Line No.", KVSPSAJobBudgetEntry."Line No.");
         if (KVSPSAJobBudgetLine.Type = Enum::KVSPSAJobBudgetLineType::Item) and
@@ -426,6 +437,15 @@ codeunit 50501 HISAdditionManagement
           JobBudgetEntryAdd.SalesOverheadLCY, JobBudgetEntryAdd.AdministrationOverheadLCY, JobBudgetEntryAdd.RiskOverheadLCY, JobBudgetEntryAdd.InterestOverheadLCY);
 
         JobBudgetEntryAdd.Modify(false);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Entry", OnAfterDeleteEvent, '', false, false)]
+    local procedure DeleteAdditionEntryAfterDeleteJobBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry")
+    begin
+        if Rec.IsTemporary then
+            exit;
+
+        Rec.DeleteAdditionEntry();
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Entry", OnAfterInsertEvent, '', false, false)]
@@ -477,21 +497,21 @@ codeunit 50501 HISAdditionManagement
     local procedure CalculateAdditionsInKVSPSAJobAccountEntry(var KVSPSAJobAccountEntry: Record "KVSPSA Job Account Entry")
     var
         Item: Record Item;
-        HISJobAccountEntryAdd: Record HISJobAccountEntryAdd;
+        JobAccountEntryAdd: Record HISJobAccountEntryAdd;
     begin
         if (KVSPSAJobAccountEntry.Type = Enum::KVSPSAJobAccountEntryType::Item) and
            (KVSPSAJobAccountEntry."No." <> '')
         then
             Item.Get(KVSPSAJobAccountEntry."No.");
 
-        KVSPSAJobAccountEntry.GetAdditionEntry(HISJobAccountEntryAdd);
+        KVSPSAJobAccountEntry.GetAdditionEntry(JobAccountEntryAdd);
 
         CalculateFields(
             KVSPSAJobAccountEntry."Job No.", KVSPSAJobAccountEntry.GetGeneralProductPostingGroup(), KVSPSAJobAccountEntry.Date, KVSPSAJobAccountEntry."Total Cost (LCY)", Item."Indirect Cost %",
-            HISJobAccountEntryAdd.HISOverheadLevel1LCY, HISJobAccountEntryAdd.HISOverheadLevel2LCY, HISJobAccountEntryAdd.HISTotalCostWithOverheadLCY,
-            HISJobAccountEntryAdd.HISSalesOverheadLCY, HISJobAccountEntryAdd.HISAdministrationOverheadLCY, HISJobAccountEntryAdd.HISRiskOverheadLCY, HISJobAccountEntryAdd.HISInterestOverheadLCY);
+            JobAccountEntryAdd.OverheadLevel1LCY, JobAccountEntryAdd.OverheadLevel2LCY, JobAccountEntryAdd.TotalCostWithOverheadLCY,
+            JobAccountEntryAdd.SalesOverheadLCY, JobAccountEntryAdd.AdministrationOverheadLCY, JobAccountEntryAdd.RiskOverheadLCY, JobAccountEntryAdd.InterestOverheadLCY);
 
-        HISJobAccountEntryAdd.Modify(false);
+        JobAccountEntryAdd.Modify(false);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Account Entry", OnAfterInsertEvent, '', false, false)]
@@ -514,6 +534,15 @@ codeunit 50501 HISAdditionManagement
         if Rec.CurrentCompany <> CompanyName then
             Error(CompanyNotHandledErr);
         CalculateAdditionsInKVSPSAJobAccountEntry(Rec);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Account Entry", OnAfterDeleteEvent, '', false, false)]
+    local procedure DeleteAdditionEntryAfterDeleteJobAccountEntry(var Rec: Record "KVSPSA Job Account Entry")
+    begin
+        if Rec.IsTemporary then
+            exit;
+
+        Rec.DeleteAdditionEntry();
     end;
     #endregion
 
@@ -548,6 +577,15 @@ codeunit 50501 HISAdditionManagement
         if Rec.CurrentCompany <> CompanyName then
             Error(CompanyNotHandledErr);
         CalculateAdditionsInJobLedgerEntry(Rec);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Job Ledger Entry", OnAfterDeleteEvent, '', false, false)]
+    local procedure DeleteAdditionEntryAfterDeleteJobLedgerEntry(var Rec: Record "Job Ledger Entry")
+    begin
+        if Rec.IsTemporary then
+            exit;
+
+        Rec.DeleteAdditionEntry();
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Job Ledger Entry", OnAfterModifyEvent, '', false, false)]

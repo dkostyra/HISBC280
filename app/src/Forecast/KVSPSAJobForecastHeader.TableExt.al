@@ -2,31 +2,12 @@
 tableextension 50164 "HISKVSPSAJob Forecast Header" extends "KVSPSAJob Forecast Header"
 #pragma warning restore AL0432 // TODO: - // ToDo : Forecast
 {
-    // #1..27
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-15  stw     154          New Fields 50600 -  50604
-    //                         195          New Field 90000 "Job No. Filter" Code20
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSTECHNIK GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS233  2021-03-22  DAKO    HIS233       New Fields "Degree of Completion","Project Phase","Status Summary","Budget Status",
-    //                                                         "Appointment Status","Quality Status","Resource Status","Risk Status"
-    // 002 HIS315  2021-08-04  DAKO    200054352    New Field "Acceptance Date"
     fields
     {
-        field(50000; "HISDegree of Completion"; Integer)
+        field(50000; HISDegreeOfCompletion; Integer)
         {
             Caption = 'Degree of Completion (estimated)';
             DataClassification = CustomerContent;
-            Description = 'HIS233.DAKO';
             MaxValue = 100;
             MinValue = 0;
         }
@@ -34,81 +15,60 @@ tableextension 50164 "HISKVSPSAJob Forecast Header" extends "KVSPSAJob Forecast 
         {
             Caption = 'Project Phase';
             DataClassification = CustomerContent;
-            Description = 'HIS233.DAKO';
         }
         field(50002; "HISStatus Summary"; Text[250])
         {
             Caption = 'Status Summary';
             DataClassification = CustomerContent;
-            Description = 'HIS233.DAKO';
         }
-        field(50005; "HISBudget Status"; Option)
+        field(50005; HISBudgetStatus; Enum HISStatusSignal)
         {
             Caption = 'Budget Status';
             DataClassification = CustomerContent;
-            Description = 'HIS233.DAKO';
-            OptionCaption = 'green,yellow,red';
-            OptionMembers = green,yellow,red;
         }
-        field(50006; "HISAppointment Status"; Option)
+        field(50006; HISAppointmentStatus; Enum HISStatusSignal)
         {
             Caption = 'Appointment Status';
             DataClassification = CustomerContent;
-            Description = 'HIS233.DAKO';
-            OptionCaption = 'green,yellow,red';
-            OptionMembers = green,yellow,red;
         }
-        field(50007; "HISQuality Status"; Option)
+        field(50007; HISQualityStatus; Enum HISStatusSignal)
         {
             Caption = 'Quality Status';
             DataClassification = CustomerContent;
-            Description = 'HIS233.DAKO';
-            OptionCaption = 'green,yellow,red';
-            OptionMembers = green,yellow,red;
         }
-        field(50008; "HISResource Status"; Option)
+        field(50008; HISResourceStatus; Enum HISStatusSignal)
         {
             Caption = 'Resource Status';
             DataClassification = CustomerContent;
-            Description = 'HIS233.DAKO';
-            OptionCaption = 'green,yellow,red';
-            OptionMembers = green,yellow,red;
         }
-        field(50009; "HISRisk Status"; Option)
+        field(50009; HISRiskStatus; Enum HISStatusSignal)
         {
             Caption = 'Risk Status';
             DataClassification = CustomerContent;
-            Description = 'HIS233.DAKO';
-            OptionCaption = 'green,yellow,red';
-            OptionMembers = green,yellow,red;
         }
-        field(50010; "HISAcceptance Date"; Date)
+        field(50010; HISAcceptanceDate; Date)
         {
             Caption = 'Acceptance Date';
             DataClassification = CustomerContent;
-            Description = 'HIS315.DAKO';
         }
-        field(50600; "HISJob Responsibility Center"; Code[10])
+        field(50600; HISJobResponsibilityCenter; Code[10])
         {
             Caption = 'Job Responsibility Center';
             DataClassification = CustomerContent;
-
             Editable = false;
             TableRelation = "Responsibility Center";
         }
-        field(50601; "HISJob Person Responsible"; Code[20])
+        field(50601; HISJobPersonResponsible; Code[20])
         {
             Caption = 'Job Person Responsible';
             DataClassification = CustomerContent;
-
             Editable = false;
             TableRelation = Resource;
         }
-        field(50602; "HISJob Responsible Name"; Text[100])
+        field(50602; HISJobResponsibleName; Text[100])
         {
-            CalcFormula = lookup(Resource.Name where("No." = field("HISJob Person Responsible")));
+            CalcFormula = lookup(Resource.Name where("No." = field(HISJobPersonResponsible)));
             Caption = 'Job Responsible Name';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -116,7 +76,6 @@ tableextension 50164 "HISKVSPSAJob Forecast Header" extends "KVSPSAJob Forecast 
         {
             Caption = 'Job Person Responsible Substitute';
             DataClassification = CustomerContent;
-
             Editable = false;
             TableRelation = Resource;
         }
@@ -124,10 +83,8 @@ tableextension 50164 "HISKVSPSAJob Forecast Header" extends "KVSPSAJob Forecast 
         {
             CalcFormula = lookup(Resource.Name where("No." = field(HISJobPersonResponsibleSubst)));
             Caption = 'Job Responsible Substitute Name';
-
             Editable = false;
             FieldClass = FlowField;
         }
-
     }
 }

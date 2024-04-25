@@ -1,7 +1,6 @@
 #pragma warning disable AL0432 // TODO: - // ToDo : Forecast
 pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast List"
 {
-
     layout
     {
         addafter(JobDescription)
@@ -9,39 +8,33 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
             field("HISFC Description"; Rec."FC Description")
             {
                 ApplicationArea = All;
-
             }
-            field("HISJob Responsibility Center"; Rec."HISJob Responsibility Center")
+            field("HISJob Responsibility Center"; Rec.HISJobResponsibilityCenter)
             {
                 ApplicationArea = All;
-
             }
-            field("HISJob Person Responsible"; Rec."HISJob Person Responsible")
+            field("HISJob Person Responsible"; Rec.HISJobPersonResponsible)
             {
                 ApplicationArea = All;
-
             }
-            field("HISJob Responsible Name"; Rec."HISJob Responsible Name")
+            field("HISJob Responsible Name"; Rec.HISJobResponsibleName)
             {
                 ApplicationArea = All;
-
                 DrillDown = false;
                 Visible = false;
             }
             field(HISJobPersonResponsibleSubst; Rec.HISJobPersonResponsibleSubst)
             {
                 ApplicationArea = All;
-
             }
             field("HISJob Responsible Subst. Name"; Rec."HISJob Responsible Subst. Name")
             {
                 ApplicationArea = All;
-
                 DrillDown = false;
                 Visible = false;
             }
 
-            field("HISDegree of Completion"; Rec."HISDegree of Completion")
+            field(HISDegreeOfCompletion; Rec.HISDegreeOfCompletion)
             {
                 ApplicationArea = All;
                 Description = 'HIS';
@@ -59,12 +52,12 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
                 MultiLine = true;
                 RowSpan = 2;
             }
-            field("HISAcceptance Date"; Rec."HISAcceptance Date")
+            field("HISAcceptance Date"; Rec.HISAcceptanceDate)
             {
                 ApplicationArea = All;
                 Description = 'HIS';
             }
-            field("HISBudget Status"; Rec."HISBudget Status")
+            field(HISBudgetStatus; Rec.HISBudgetStatus)
             {
                 ApplicationArea = All;
                 Description = 'HIS';
@@ -75,7 +68,7 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
                     CurrPage.Update();
                 end;
             }
-            field("HISAppointment Status"; Rec."HISAppointment Status")
+            field(HISAppointmentStatus; Rec.HISAppointmentStatus)
             {
                 ApplicationArea = All;
                 StyleExpr = StyleAppointment;
@@ -85,7 +78,7 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
                     CurrPage.Update();
                 end;
             }
-            field("HISQuality Status"; Rec."HISQuality Status")
+            field(HISQualityStatus; Rec.HISQualityStatus)
             {
                 ApplicationArea = All;
                 StyleExpr = StyleQuality;
@@ -95,7 +88,7 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
                     CurrPage.Update();
                 end;
             }
-            field("HISResource Status"; Rec."HISResource Status")
+            field(HISResourceStatus; Rec.HISResourceStatus)
             {
                 ApplicationArea = All;
                 StyleExpr = StyleResource;
@@ -105,7 +98,7 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
                     CurrPage.Update();
                 end;
             }
-            field("HISRisk Status"; Rec."HISRisk Status")
+            field(HISRiskStatus; Rec.HISRiskStatus)
             {
                 ApplicationArea = All;
                 StyleExpr = StyleRisk;
@@ -121,42 +114,38 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
     {
         addfirst(Processing)
         {
-
             action(HISKVS_CreationBatch)
             {
+                ApplicationArea = All;
                 Caption = 'Create Forecast Batch';
-
                 Ellipsis = true;
                 Image = CreateLinesFromJob;
                 Promoted = true;
                 PromotedCategory = New;
                 PromotedIsBig = true;
-                RunObject = Report "HISCreate Job Forecast Batch";
-                ApplicationArea = All;
+                RunObject = report "HISCreate Job Forecast Batch";
             }
             action(HISKVS_DeleteBatch)
             {
                 ApplicationArea = All;
                 Caption = 'Delete Open Forecasts';
-
                 Ellipsis = true;
                 Image = Delete;
                 RunObject = report "HISDelete Job Forecasts";
             }
             action(HIS_Release)
             {
+                ApplicationArea = All;
                 Caption = 'Release Status';
-
                 Image = ReleaseDoc;
                 Promoted = true;
                 PromotedCategory = Process;
-                ShortCutKey = 'Ctrl+F9';
-                ApplicationArea = All;
+                ShortcutKey = 'Ctrl+F9';
 
                 trigger OnAction()
                 var
-                    JobForecastFunctionsLoc: Codeunit "kvspsaJob Forecast Functions";
                     rFC: Record "KVSPSAJob Forecast Header";
+                    JobForecastFunctionsLoc: Codeunit "KVSPSAJob Forecast Functions";
                 begin
                     CurrPage.SetSelectionFilter(rFC);
                     if rFC.FindSet(true) then
@@ -164,31 +153,30 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
                             Clear(JobForecastFunctionsLoc);
                         // ToDo : Release / Open Forecasts
                         // JobForecastFunctionsLoc.ReleaseForecast(rFC);
-                        until rFC.Next = 0;
+                        until rFC.Next() = 0;
                     CurrPage.Update(false);
                 end;
             }
             action(HIS_Reopen)
             {
+                ApplicationArea = All;
                 Caption = 'Reopen Status';
-
                 Image = ReOpen;
                 Promoted = true;
                 PromotedCategory = Process;
-                ApplicationArea = All;
 
                 trigger OnAction()
                 var
-                    JobForecastFunctionsLoc: Codeunit "kvspsaJob Forecast Functions";
                     rFC: Record "KVSPSAJob Forecast Header";
+                    JobForecastFunctionsLoc: Codeunit "KVSPSAJob Forecast Functions";
                 begin
                     CurrPage.SetSelectionFilter(rFC);
                     if rFC.FindSet(true) then
                         repeat
                             Clear(JobForecastFunctionsLoc);
-                        // TODO 
+                        // TODO
                         //JobForecastFunctionsLoc.ReopenForecast(rFC);
-                        until rFC.Next = 0;
+                        until rFC.Next() = 0;
                     CurrPage.Update(false);
                 end;
             }
@@ -199,7 +187,6 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
             {
                 ApplicationArea = All;
                 Caption = 'Excel Export/Import';
-
                 Image = Excel;
 
                 trigger OnAction()
@@ -216,7 +203,6 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
                 {
                     ApplicationArea = All;
                     Caption = 'Job Reporting';
-
                     Image = "Report";
                     Promoted = true;
                     PromotedCategory = "Report";
@@ -238,25 +224,23 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
     var
         StyleAppointment, StyleBudget, StyleQuality, StyleResource, StyleRisk : Text;
 
-
     trigger OnAfterGetRecord()
     begin
-        StyleBudget := GetStyleText(Rec."HISBudget Status");
-        StyleAppointment := GetStyleText(Rec."HISAppointment Status");
-        StyleQuality := GetStyleText(Rec."HISQuality Status");
-        StyleResource := GetStyleText(Rec."HISResource Status");
-        StyleRisk := GetStyleText(Rec."HISRisk Status");
-
+        StyleBudget := GetStyleText(Rec.HISBudgetStatus);
+        StyleAppointment := GetStyleText(Rec.HISAppointmentStatus);
+        StyleQuality := GetStyleText(Rec.HISQualityStatus);
+        StyleResource := GetStyleText(Rec.HISResourceStatus);
+        StyleRisk := GetStyleText(Rec.HISRiskStatus);
     end;
 
-    local procedure GetStyleText(pStatus: Integer): Text[50]
+    local procedure GetStyleText(StatusSignal: Enum HISStatusSignal): Text
     begin
-        case pStatus of
-            0:
+        case StatusSignal of
+            Enum::HISStatusSignal::Green:
                 exit('Favorable');
-            1:
+            Enum::HISStatusSignal::Yellow:
                 exit('Ambiguous');
-            2:
+            Enum::HISStatusSignal::Red:
                 exit('Attention');
         end;
     end;
