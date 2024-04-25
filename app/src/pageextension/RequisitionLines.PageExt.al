@@ -7,7 +7,6 @@ pageextension 50090 "HISRequisition Lines" extends "Requisition Lines"
             field("HISDirect Unit Cost"; Rec."Direct Unit Cost")
             {
                 ApplicationArea = All;
-
             }
 
             field("HISCauser of Demand Name"; Rec."HISCauser of Demand Name")

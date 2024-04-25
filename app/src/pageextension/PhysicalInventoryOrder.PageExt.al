@@ -11,6 +11,11 @@ pageextension 50138 "HISPhysical Inventory Order" extends "Physical Inventory Or
             field("HISResponsible Resource No."; Rec."HISResponsible Resource No.")
             {
                 ApplicationArea = All;
+
+                trigger OnValidate()
+                begin
+                    CurrPage.Update();
+                end;
             }
             field("HISResponsible Resource Name"; Rec."HISResponsible Resource Name")
             {

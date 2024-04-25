@@ -1,8 +1,5 @@
 pageextension 50103 "HISPosted Assembly Order" extends "Posted Assembly Order"
 {
-    // #1..12
-    //
-    // 001 2022-05-17  DAKO  HIS Merge   New PartPages Assembly Spare Parts, Assembly Package
     layout
     {
         addafter(Lines)

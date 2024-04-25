@@ -3,6 +3,16 @@ pageextension 50125 "HISInsurance Card" extends "Insurance Card"
     layout
     {
 
+        modify("Insurance Vendor No.")
+        {
+            trigger OnAfterValidate()
+            begin
+                CurrPage.Update();
+            end;
+        }
+
+
+
         addafter("Insurance Vendor No.")
         {
             field("HISInsurance Vendor Name"; Rec."HISInsurance Vendor Name")
@@ -13,6 +23,10 @@ pageextension 50125 "HISInsurance Card" extends "Insurance Card"
             field(HISInsuranceBrokerContactNo; Rec.HISInsuranceBrokerContactNo)
             {
                 ApplicationArea = All;
+                trigger OnValidate()
+                begin
+                    CurrPage.Update();
+                end;
             }
             field("HISInsurance Broker Name"; Rec."HISInsurance Broker Name")
             {
@@ -23,6 +37,10 @@ pageextension 50125 "HISInsurance Card" extends "Insurance Card"
             {
                 ApplicationArea = All;
 
+               trigger OnValidate()
+                begin
+                    CurrPage.Update();
+                end;
             }
             field("HISPolicyholder Name"; Rec."HISPolicyholder Name")
             {
@@ -39,6 +57,7 @@ pageextension 50125 "HISInsurance Card" extends "Insurance Card"
             field(HISStatus; Rec.HISStatus)
             {
                 ApplicationArea = All;
+
             }
         }
         addbefore(Posting)
@@ -54,12 +73,10 @@ pageextension 50125 "HISInsurance Card" extends "Insurance Card"
             field("HISTransaction No. Broker"; Rec."HISTransaction No. Broker")
             {
                 ApplicationArea = All;
-                Description = 'HIS';
             }
             field("HISNecessary Messages"; Rec."HISNecessary Messages")
             {
                 ApplicationArea = All;
-                Description = 'HIS';
             }
         }
         addafter("Policy Coverage")
@@ -98,12 +115,13 @@ pageextension 50125 "HISInsurance Card" extends "Insurance Card"
         }
         addafter(Posting)
         {
-            part(Control50017; "HISInsurance Scope of Cov. Sub")
+            part("HISInsurance Scope of Cov. Sub"; "HISInsurance Scope of Cov. Sub")
             {
                 ApplicationArea = All;
                 SubPageLink = Code = field("No.");
                 SubPageView = sorting(Code, "Line No.");
             }
+            part("HISInsurance Text"; "HISInsurance Text")
             part(HISInsuranceTextPart; HISInsuranceTextPart)
             {
                 ApplicationArea = All;
@@ -149,5 +167,3 @@ pageextension 50125 "HISInsurance Card" extends "Insurance Card"
         }
     }
 }
-
-

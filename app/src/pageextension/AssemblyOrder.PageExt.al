@@ -1,20 +1,5 @@
 pageextension 50100 "HISAssembly Order" extends "Assembly Order"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-12-02  stw     920          Insert fields "Total Cost Amount","Total Weight"
-    //                         955          Insert PageAction "PrintDispositionList"
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS144  2020-10-27  DAKO    100061266    New Field "Description 2"
-    // 002 HIS     2022-05-17  DAKO    Merge        New PartPages SpareParts,Package,Comments
     layout
     {
         addafter(Description)
@@ -22,7 +7,6 @@ pageextension 50100 "HISAssembly Order" extends "Assembly Order"
             field("HISDescription 2"; Rec."Description 2")
             {
                 ApplicationArea = All;
-
             }
         }
         addafter(Status)
@@ -30,12 +14,10 @@ pageextension 50100 "HISAssembly Order" extends "Assembly Order"
             field("HISTotal Weight"; Rec."HISTotal Weight")
             {
                 ApplicationArea = All;
-
             }
             field("HISTotal Cost Amount"; Rec."HISTotal Cost Amount")
             {
                 ApplicationArea = All;
-
             }
         }
         addafter(Lines)
@@ -76,7 +58,6 @@ pageextension 50100 "HISAssembly Order" extends "Assembly Order"
             {
                 ApplicationArea = All;
                 Caption = 'Disposition List';
-
                 Ellipsis = true;
                 Image = "Report";
 
@@ -84,11 +65,9 @@ pageextension 50100 "HISAssembly Order" extends "Assembly Order"
                 var
                     AssemblyHeaderLoc: Record "Assembly Header";
                 begin
-                    // START KVS001.stw
                     AssemblyHeaderLoc := Rec;
                     AssemblyHeaderLoc.SetRecFilter();
                     Report.RunModal(Report::"HISAssembly Disposition List", true, false, AssemblyHeaderLoc);
-                    // STOP KVS001.stw
                 end;
             }
         }

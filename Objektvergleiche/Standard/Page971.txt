@@ -2,9 +2,9 @@ OBJECT Page 971 Activity Details FactBox
 {
   OBJECT-PROPERTIES
   {
-    Date=04.09.19;
-    Time=12:00:00;
-    Version List=NAVW114.05,PSA14.00.10;
+    Date=04.07.23;
+    Time=11:59:01;
+    Version List=NAVW114.05,PSA14.00.10,KVS14.34;
   }
   PROPERTIES
   {
@@ -62,6 +62,12 @@ OBJECT Page 971 Activity Details FactBox
 
                 ImplicitType=Code20 }
 
+    { 50000;1  ;Field     ;
+                CaptionML=[DEU=Projektname;
+                           ENU=Job Description];
+                SourceExpr=JobName;
+                ImplicitType=Text100 }
+
   }
   CODE
   {
@@ -71,6 +77,7 @@ OBJECT Page 971 Activity Details FactBox
       ActivitySubCaption@1010 : Text;
       ActivitiID@1003 : Code[20];
       ActivitySubID@1011 : Code[20];
+      JobName@50000 : Text[100];
 
     [External]
     PROCEDURE SetEmptyLine@2();

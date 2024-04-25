@@ -1,17 +1,5 @@
 pageextension 50093 "HISDimension Values" extends "Dimension Values"
 {
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS052  2020-01-30  DAKO    100049995    New Field "Description"
-    // 002 HIS052  2020-03-17  DAKO    100049995    New page Action "Dimension Mapping", "No. of Sets Used"
-    // 003 HIS052  2020-03-25  DAKO    100049995    New Fields "Job No.", "Responsible Name"
-    // 004 HIS052  2020-05-25  DAKO    HIS052       New Fields "Job Cost Center", "Job Description",
-    //                                              "Responsible Code", "Identification Code"
-    // 005 HIS290  2021-06-17  DAKO    200050184    New Field "Admin. Project Code"
-    // 006 HIS424  2022-03-30  DAKO    200069580    New Field and Function "Responsible Cost Center Code"
     layout
     {
         addafter("Consolidation Code")
@@ -19,41 +7,34 @@ pageextension 50093 "HISDimension Values" extends "Dimension Values"
             field(HISDescription; Rec.HISDescription)
             {
                 ApplicationArea = All;
-
             }
             field("HISIdentification Code"; Rec."HISIdentification Code")
             {
                 ApplicationArea = All;
-
             }
             field("HISJob No."; Rec."HISJob No.")
             {
                 ApplicationArea = All;
-
                 DrillDown = false;
             }
             field("HISJob Description"; Rec."HISJob Description")
             {
                 ApplicationArea = All;
-
                 DrillDown = false;
             }
             field("HISJob Cost center"; Rec."HISJob Cost center")
             {
                 ApplicationArea = All;
-
                 DrillDown = false;
             }
             field("HISResponsible Code"; Rec."HISResponsible Code")
             {
                 ApplicationArea = All;
-
                 DrillDown = false;
             }
             field("HISResponsible Name"; Rec."HISResponsible Name")
             {
                 ApplicationArea = All;
-
                 DrillDown = false;
             }
             field("HISResponsible Cost Center Code"; GetResponsibleCostCenter())
@@ -66,7 +47,6 @@ pageextension 50093 "HISDimension Values" extends "Dimension Values"
             field("HISNo. of Sets Used"; Rec."HISNo. of Sets Used")
             {
                 ApplicationArea = All;
-
             }
             field("HISAdmin. Project Code"; Rec."HISAdmin. Project Code")
             {

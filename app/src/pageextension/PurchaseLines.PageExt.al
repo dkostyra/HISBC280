@@ -14,10 +14,10 @@ pageextension 50091 "HISPurchase Lines" extends "Purchase Lines"
 
     local procedure GetVendorName(): Text[100]
     var
-        irVend: Record Vendor;
+        Vendor: Record Vendor;
     begin
-        if irVend.Get(Rec."Buy-from Vendor No.") then
-            exit(irVend.Name)
+        if Vendor.Get(Rec."Buy-from Vendor No.") then
+            exit(Vendor.Name)
         else
             exit('');
     end;

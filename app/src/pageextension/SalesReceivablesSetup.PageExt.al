@@ -1,27 +1,5 @@
 pageextension 50085 "HISSales & Receivables Setup" extends "Sales & Receivables Setup"
 {
-    // #1..101
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-12-06  stw     47           Merge CU26
-    //                         251          Insert group "H”rmann" with field "Text Code for Sales Invoice","Text Code for Sales Cr. Memo"
-    //                         251          Insert field "Print Paym. Info on Sales Inv."
-    //                         283          New Field: No Document Posting wo. Job No.
-    //                         537          Show New Field "Performance Date Necessary"
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS103  2020-07-31  DAKO    100057685    New Field "Print Resp.-Center Addr."
-    // 002 HIS110  2020-08-13  DAKO    KT1281       New Field "Allow not to print Sales Lines"
-    // 004 HIS165  2020-12-16  DAKO    200042794    New Field "Print VAT Registration No."
-    // 005 HIS     2022-09-29  DAKO                 New Field "Advance Entry mandatory"
     layout
     {
         addafter(Archiving)
@@ -33,46 +11,37 @@ pageextension 50085 "HISSales & Receivables Setup" extends "Sales & Receivables 
             group("Hörmann")
             {
                 Caption = 'Hörmann', Locked = true;
-                Description = 'kvs002.nu';
                 field("HISText Code for Sales Invoice"; Rec."HISText Code for Sales Invoice")
                 {
                     ApplicationArea = All;
-
                 }
                 field(HISTextCodeforSalesCrMemo; Rec.HISTextCodeforSalesCrMemo)
                 {
                     ApplicationArea = All;
-
                 }
                 field(HISPrintPaymInfoonSalesInv; Rec.HISPrintPaymInfoonSalesInv)
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISPrint VAT Registration No."; Rec."HISPrint VAT Registration No.")
                 {
                     ApplicationArea = All;
-
                 }
                 field(HISNoDocumentPostingwoJobNo; Rec.HISNoDocumentPostingwoJobNo)
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISPerformance Date Necessary"; Rec."HISPerformance Date Necessary")
                 {
                     ApplicationArea = All;
-
                 }
                 field(HISAllownottoprintSalesLines; Rec.HISAllownottoprintSalesLines)
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISPrint Resp.-Center Addr."; Rec."HISPrint Resp.-Center Addr.")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISUse Job Commission Grp."; Rec."HISUse Job Commission Grp.")
                 {
