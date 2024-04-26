@@ -2,9 +2,9 @@ pageextension 50077 "HISGen. Product Posting Groups" extends "Gen. Product Posti
 {
     layout
     {
-        addafter("Auto Insert Default")
+        addlast(Control1)
         {
-            field("HISUse Indirect Cost %"; Rec."HISUseIndirectCost%")
+            field(HISUseIndirectCostPerc; Rec.HISUseIndirectCostPerc)
             {
                 ApplicationArea = All;
             }

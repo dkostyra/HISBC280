@@ -15,6 +15,7 @@ codeunit 50502 HISJobStatusBudgetModifCheck
         C_KVS_PSPLineError: Label 'You are not allowed to insert or delete or PSP Line (%1) in Status Order.';
         C_KVS_PSPLineFieldError: Label 'You are not allowed to field %1 in PSP Line (%2) in Status Order.';
         C_KVS_ResetStatusQst: Label 'Do you want to reset the status to quote? %1 will be cleared.';
+        CompanyNotHandledErr: Label 'Writing into other companies is not implemented. Please check, if necessary.';
 
     internal procedure CheckUserPermissionBeforeModificationBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry")
     var
@@ -1172,4 +1173,16 @@ codeunit 50502 HISJobStatusBudgetModifCheck
         if ModificationIsNotAllowedPSPLine(Rec) then
             Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."Unit Price (LCY)"), Rec.GetLineNoAndUniquePos());
     end;
+
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Line", OnBeforeModifyEvent, '', false, false)]
+    local procedure CalculateAdditionsBeforeModifyPSAJobBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line")
+    begin
+        if Rec.IsTemporary then
+            exit;
+
+        if Rec.CurrentCompany <> CompanyName then
+            Error(CompanyNotHandledErr);
+        CheckUserPermissionBeforeModificationBudgetLine(Rec, xRec);
+    end;
+
 }
