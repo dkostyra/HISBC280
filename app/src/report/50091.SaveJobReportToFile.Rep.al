@@ -2,250 +2,219 @@ report 50091 "HISSave Job Report To File"
 {
     ApplicationArea = All;
     Caption = 'Save Job Report To File';
-    // ToDo : Check if Object still necessary
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-18  stw     1359         Created. Allows User to save Job Report as File.
-    /*
-        Caption = 'Save Job Report To File';
-        ProcessingOnly = true;
+    ProcessingOnly = true;
 
-        dataset
+    dataset
+    {
+        dataitem(Job; Job)
         {
-            dataitem(Job; Job)
-            {
-                RequestFilterFields = "No.", Status, "Job Type";
+            RequestFilterFields = "No.", Status, "KVSPSAJob Type";
 
-                trigger OnAfterGetRecord()
-                var
-                    JobLoc: Record Job;
-                    JobReportingLoc: Report "HISJob Reporting";
-                    ServerfileNameLoc: Text;
-                    ClientFileNameLoc: Text;
-                    ExtensionLoc: Text;
-                begin
-                    ServerfileNameLoc := FileManagement.ServerTempFileName('.pdf');
+            trigger OnAfterGetRecord()
+            var
+                JobLoc: Record Job;
+                JobReportingLoc: Report "HISJob Reporting";
+                TempBlob: Codeunit "Temp Blob";
+                ServerfileNameLoc: Text;
+                ClientFileNameLoc: Text;
+                ExtensionLoc: Text;
+                MyOutstream: OutStream;
+            begin
 
-                    JobLoc := Job;
-                    JobLoc.SetRecFilter;
+                JobLoc := Job;
+                JobLoc.SetRecFilter;
 
-                    JobReportingLoc.SetOptions(
-                      DateFilter, ReportingTypeChoice, ReportingTypeAmtChoice, ShowError, UpdateJobAccEntries,
-                      MaxRemBudgetFilter, MinRemBudgetFilter, MinJobResultFullCostFilter, MaxJobResultFullCostFilter,
-                      UseAlternativeLayout, JobColumnLayoutName, JobAccScheduleName);
+                JobReportingLoc.SetOptions(
+                  DateFilter, ReportLayoutTypeChoice, ReportingTypeAmtChoice, ShowErrorKVSPSAJobAccSchCellCalcErrType, UpdateJobAccEntries,
+                  MaxRemBudgetFilter, MinRemBudgetFilter, MinJobResultFullCostFilter, MaxJobResultFullCostFilter,
+                  UseAlternativeLayout, JobColumnLayoutName, JobAccScheduleName);
 
-                    JobReportingLoc.SetTableView(JobLoc);
-                    case FileType of
-                        FileType::PDF:
-                            begin
-                                JobReportingLoc.SaveAsPdf(ServerfileNameLoc);
-                                ExtensionLoc := 'pdf';
-                            end;
-                        FileType::Excel:
-                            begin
-                                JobReportingLoc.SaveAsExcel(ServerfileNameLoc);
-                                ExtensionLoc := 'xlsx';
-                            end;
-                        FileType::Word:
-                            begin
-                                JobReportingLoc.SaveAsWord(ServerfileNameLoc);
-                                ExtensionLoc := 'docx';
-                            end;
-                    end;
-                    ClientFileNameLoc := FileManagement.CombinePath(SaveToPath, FileManagement.StripNotsupportChrInFileName(StrSubstNo('%1 %2.%3', "No.", Description, ExtensionLoc)));
-                    FileManagement.DownloadToFile(ServerfileNameLoc, ClientFileNameLoc);
-                    FileManagement.DeleteServerFile(ServerfileNameLoc);
+                JobReportingLoc.SetTableView(JobLoc);
+
+                Clear(TempBlob);
+                TempBlob.CreateOutStream(MyOutstream);
+                case SaveAsFileType of
+                    Enum::HISSaveAsFileType::PDF:
+                        JobReportingLoc.SaveAs('', ReportFormat::Pdf, MyOutstream);
+                    Enum::HISSaveAsFileType::Excel:
+                        JobReportingLoc.SaveAs('', ReportFormat::Excel, MyOutstream);
+                    Enum::HISSaveAsFileType::Word:
+                        JobReportingLoc.SaveAs('', ReportFormat::Word, MyOutstream);
                 end;
-            }
-        }
 
-        requestpage
+
+                /* TODO - Speichern auf Dateisystem nicht mehr möglich. Speichern in Berichtstabelle, oder versand als Mail?
+                 oder speichern auf Azure File Storage / Azure Blob Storage? 
+                 Bereits erfolgt: TempBlob Codeunit wird verwendet, der Bericht wird hier gespeichert
+
+                 */
+                FileManagement.BLOBExport(TempBlob, 'Job Report', false); //?
+            end;
+        }
+    }
+
+    requestpage
+    {
+        layout
         {
-            layout
+            area(content)
             {
-                area(content)
+                group(Optionen)
                 {
-                    group(Optionen)
+                    Caption = 'Options';
+
+                    field(FileType; SaveAsFileType)
                     {
-                        Caption = 'Options';
-                        field(SaveToPath; SaveToPath)
+                        Caption = 'File Format';
+                    }
+                    field(ReportingTypeChoice; ReportLayoutTypeChoice)
+                    {
+                        Caption = 'Manual Choice of Reporting Type';
+                    }
+                    field(ReportingTypeAmtChoice; ReportingTypeAmtChoice)
+                    {
+                        AutoFormatExpression = '';
+                        AutoFormatType = 1;
+                        Caption = 'Order Value (LCY) for Extended Reporting';
+                        ToolTip = 'This Value will only be respected, if the reporting type "By Order Value" is chosen.';
+                    }
+                    field(UpdateJobAccEntries; UpdateJobAccEntries)
+                    {
+                        Caption = 'Update Job Account Entries';
+                    }
+                    group(Projektkontenschema)
+                    {
+                        Caption = 'Job Account Schedule';
+                        field(DateFilter; DateFilter)
                         {
-                            Caption = 'Save in';
+                            Caption = 'Date Filter';
                             ShowMandatory = true;
 
-                            trigger OnAssistEdit()
+                            trigger OnValidate()
+                            var
+                                FilterTokens: Codeunit "Filter Tokens";
                             begin
-                                FileManagement.SelectFolderDialog(C_FolderDlg, SaveToPath);
+                                FilterTokens.MakeDateFilter(DateFilter);
                             end;
+                        }
+                        field(ShowError; ShowErrorKVSPSAJobAccSchCellCalcErrType)
+                        {
+                            Caption = 'Show Error';
+                        }
+                        field(UseAlternativeLayout; UseAlternativeLayout)
+                        {
+                            Caption = 'Use Alternative Job Account Schedule';
+                            Visible = AltLayoutVisible;
 
                             trigger OnValidate()
                             begin
-                                if SaveToPath <> '' then begin
-                                    if not FileManagement.ClientDirectoryExists(SaveToPath) then begin
-                                        Error(C_ClientPathErr);
-                                    end;
-                                end;
+                                FillJobAccInfo;
                             end;
                         }
-                        field(FileType; FileType)
+                        field(JobAccScheduleName; JobAccScheduleName)
                         {
-                            Caption = 'File Format';
-                            OptionCaption = 'PDF,Excel,Word';
+                            Caption = 'Account Schedule Name';
+                            Editable = false;
+                            Visible = AltLayoutVisible;
                         }
-                        field(ReportingTypeChoice; ReportingTypeChoice)
+                        field(JobColumnLayoutName; JobColumnLayoutName)
                         {
-                            Caption = 'Manual Choice of Reporting Type';
-                            OptionCaption = 'From Setup,Slim,Extended,By Order Value';
+                            Caption = 'Column Layout Name';
+                            Editable = false;
+                            Visible = AltLayoutVisible;
                         }
-                        field(ReportingTypeAmtChoice; ReportingTypeAmtChoice)
+                    }
+                    group("Abgespeckte Projektauswertung")
+                    {
+                        Caption = 'Slim Job Reporting';
+                        field(MinRemBudgetFilter; MinRemBudgetFilter)
                         {
-                            AutoFormatExpression = '';
-                            AutoFormatType = 1;
-                            Caption = 'Order Value (LCY) for Extended Reporting';
-                            ToolTip = 'This Value will only be respected, if the reporting type "By Order Value" is chosen.';
+                            BlankZero = true;
+                            Caption = 'Min. Remaining Budget';
                         }
-                        field(UpdateJobAccEntries; UpdateJobAccEntries)
+                        field(MaxRemBudgetFilter; MaxRemBudgetFilter)
                         {
-                            Caption = 'Update Job Account Entries';
+                            BlankZero = true;
+                            Caption = 'Max. Remaining Budget';
                         }
-                        group(Projektkontenschema)
+                    }
+                    group("Erweiterte Projektauswertung")
+                    {
+                        Caption = 'Extended Job Reporting';
+                        field(MinJobResultFullCostFilter; MinJobResultFullCostFilter)
                         {
-                            Caption = 'Job Account Schedule';
-                            field(DateFilter; DateFilter)
-                            {
-                                Caption = 'Date Filter';
-                                ShowMandatory = true;
-
-                                trigger OnValidate()
-                                var
-                                    TextManagementLoc: Codeunit TextManagement;
-                                begin
-                                    TextManagementLoc.MakeDateFilter(DateFilter);
-                                end;
-                            }
-                            field(ShowError; ShowError)
-                            {
-                                Caption = 'Show Error';
-                                OptionCaption = 'None,Division by Zero,Period Error,Both';
-                            }
-                            field(UseAlternativeLayout; UseAlternativeLayout)
-                            {
-                                Caption = 'Use Alternative Job Account Schedule';
-                                Visible = AltLayoutVisible;
-
-                                trigger OnValidate()
-                                begin
-                                    FillJobAccInfo;
-                                end;
-                            }
-                            field(JobAccScheduleName; JobAccScheduleName)
-                            {
-                                Caption = 'Account Schedule Name';
-                                Editable = false;
-                                Visible = AltLayoutVisible;
-                            }
-                            field(JobColumnLayoutName; JobColumnLayoutName)
-                            {
-                                Caption = 'Column Layout Name';
-                                Editable = false;
-                                Visible = AltLayoutVisible;
-                            }
+                            BlankZero = true;
+                            Caption = 'Min. Job Result to Full Cost';
                         }
-                        group("Abgespeckte Projektauswertung")
+                        field(MaxJobResultFullCostFilter; MaxJobResultFullCostFilter)
                         {
-                            Caption = 'Slim Job Reporting';
-                            field(MinRemBudgetFilter; MinRemBudgetFilter)
-                            {
-                                BlankZero = true;
-                                Caption = 'Min. Remaining Budget';
-                            }
-                            field(MaxRemBudgetFilter; MaxRemBudgetFilter)
-                            {
-                                BlankZero = true;
-                                Caption = 'Max. Remaining Budget';
-                            }
-                        }
-                        group("Erweiterte Projektauswertung")
-                        {
-                            Caption = 'Extended Job Reporting';
-                            field(MinJobResultFullCostFilter; MinJobResultFullCostFilter)
-                            {
-                                BlankZero = true;
-                                Caption = 'Min. Job Result to Full Cost';
-                            }
-                            field(MaxJobResultFullCostFilter; MaxJobResultFullCostFilter)
-                            {
-                                BlankZero = true;
-                                Caption = 'Max. Job Result to Full Cost';
-                            }
+                            BlankZero = true;
+                            Caption = 'Max. Job Result to Full Cost';
                         }
                     }
                 }
             }
-
-            actions
-            {
-            }
-
-            trigger OnOpenPage()
-            begin
-                ReportingTypeChoice := ReportingTypeChoice::FromSetup;
-                ReportingTypeAmtChoice := JobReportingSetup."Order Value (LCY) f. Ext.";
-
-                AltLayoutVisible := JobReportingSetup."Alt. Job Column Layout Name" <> '';
-                if not AltLayoutVisible then begin
-                    UseAlternativeLayout := false;
-                end;
-
-                FillJobAccInfo;
-            end;
         }
 
-        labels
+        actions
         {
         }
 
-        trigger OnPreReport()
+        trigger OnOpenPage()
         begin
-            if SaveToPath = '' then begin
-                Error(C_EnterPathErr);
-            end;
-        end;
+            ReportLayoutTypeChoice := ReportLayoutTypeChoice::FromSetup;
+            ReportingTypeAmtChoice := JobReportingSetup."Order Value (LCY) f. Ext.";
 
-        var
-            JobReportingSetup: Record "HISJob Reporting Setup";
-            FileManagement: Codeunit "File Management";
-            SaveToPath: Text;
-            C_FolderDlg: Label 'Save Job Reports to';
-            C_ClientPathErr: Label 'Path %1 cannot be found.';
-            FileType: Option PDF,Excel,Word;
-            DateFilter: Text;
-            ReportingTypeChoice: Option FromSetup,Slim,Extended,ByAmount;
-            ReportingTypeAmtChoice: Decimal;
-            ShowError: Option "None","Division by Zero","Period Error",Both;
-            UpdateJobAccEntries: Boolean;
-            MaxRemBudgetFilter: Decimal;
-            MinRemBudgetFilter: Decimal;
-            MinJobResultFullCostFilter: Decimal;
-            MaxJobResultFullCostFilter: Decimal;
-            UseAlternativeLayout: Boolean;
-            AltLayoutVisible: Boolean;
-            JobColumnLayoutName: Code[10];
-            JobAccScheduleName: Code[10];
-            C_EnterPathErr: Label 'Please enter path.';
-
-        local procedure FillJobAccInfo()
-        begin
-            if not UseAlternativeLayout then begin
-                JobColumnLayoutName := JobReportingSetup."Job Column Layout Name";
-                JobAccScheduleName := JobReportingSetup."Job Acc. Schedule Name";
-            end else begin
-                JobColumnLayoutName := JobReportingSetup."Alt. Job Column Layout Name";
-                JobAccScheduleName := JobReportingSetup."Alt. Job Acc. Schedule Name";
+            AltLayoutVisible := JobReportingSetup."Alt. Job Column Layout Name" <> '';
+            if not AltLayoutVisible then begin
+                UseAlternativeLayout := false;
             end;
+
+            FillJobAccInfo;
         end;
-        */
+    }
+
+    labels
+    {
+    }
+
+    trigger OnPreReport()
+    begin
+        if SaveToPath = '' then begin
+            Error(C_EnterPathErr);
+        end;
+    end;
+
+    var
+        JobReportingSetup: Record HISJobReportingSetup;
+        FileManagement: Codeunit "File Management";
+        SaveToPath: Text;
+        C_FolderDlg: Label 'Save Job Reports to';
+        C_ClientPathErr: Label 'Path %1 cannot be found.';
+        SaveAsFileType: Enum HISSaveAsFileType;
+        DateFilter: Text;
+        ReportLayoutTypeChoice: Enum HISReportLayoutTypeChoice;
+        ReportingTypeAmtChoice: Decimal;
+        ShowErrorKVSPSAJobAccSchCellCalcErrType: enum KVSPSAJobAccSchCellCalcErrType;
+        UpdateJobAccEntries: Boolean;
+        MaxRemBudgetFilter: Decimal;
+        MinRemBudgetFilter: Decimal;
+        MinJobResultFullCostFilter: Decimal;
+        MaxJobResultFullCostFilter: Decimal;
+        UseAlternativeLayout: Boolean;
+        AltLayoutVisible: Boolean;
+        JobColumnLayoutName: Code[10];
+        JobAccScheduleName: Code[10];
+        C_EnterPathErr: Label 'Please enter path.';
+
+    local procedure FillJobAccInfo()
+    begin
+        if not UseAlternativeLayout then begin
+            JobColumnLayoutName := JobReportingSetup."Job Column Layout Name";
+            JobAccScheduleName := JobReportingSetup."Job Acc. Schedule Name";
+        end else begin
+            JobColumnLayoutName := JobReportingSetup."Alt. Job Column Layout Name";
+            JobAccScheduleName := JobReportingSetup."Alt. Job Acc. Schedule Name";
+        end;
+    end;
 }

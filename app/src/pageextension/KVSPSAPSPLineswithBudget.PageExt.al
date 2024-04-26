@@ -18,7 +18,6 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
             field("HISOutline Agreement No."; Rec."HISOutline Agreement No.")
             {
                 ApplicationArea = All;
-
             }
             field("HISSupplement Number"; Rec."HISSupplement Number")
             {
@@ -30,46 +29,38 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
             field(HISDifferBudgetCalculation; Rec."HISDiffer. Budget Calculation")
             {
                 ApplicationArea = All;
-
                 Visible = false;
             }
         }
         addafter(TotalCostLCY)
         {
-            field("HISPSP Overhead Level 1 (LCY)"; Rec."HISPSP Overhead Level 1 (LCY)")
+            field("HISPSP Overhead Level 1 (LCY)"; Rec.HISPSPOverheadLevel1LCY)
             {
                 ApplicationArea = All;
-
             }
-            field("HISPSP Overhead Level 2 (LCY)"; Rec."HISPSP Overhead Level 2 (LCY)")
+            field("HISPSP Overhead Level 2 (LCY)"; Rec.HISPSPOverheadLevel2LCY)
             {
                 ApplicationArea = All;
-
             }
-            field("HISPSP Administration Oh. (LCY)"; Rec."HISPSPAdministration Oh. (LCY)")
+            field("HISPSP Administration Oh. (LCY)"; Rec.HISPSPAdministrationOhLCY)
             {
                 ApplicationArea = All;
-
             }
-            field("HISPSP Sales Overhead (LCY)"; Rec."HISPSP Sales Overhead (LCY)")
+            field("HISPSP Sales Overhead (LCY)"; Rec.HISPSPSalesOverheadLCY)
             {
                 ApplicationArea = All;
-
             }
-            field("HISPSP Risk Overhead (LCY)"; Rec."HISPSP Risk Overhead (LCY)")
+            field("HISPSP Risk Overhead (LCY)"; Rec.HISPSPRiskOverheadLCY)
             {
                 ApplicationArea = All;
-
             }
-            field("HISPSP Interest Overhead (LCY)"; Rec."HISPSP Interest Overhead (LCY)")
+            field("HISPSP Interest Overhead (LCY)"; Rec.HISPSPInterestOverheadLCY)
             {
                 ApplicationArea = All;
-
             }
-            field("HISPSP Total Cost with Oh. (LCY)"; Rec."HISPSPTotalCost with Oh (LCY)")
+            field("HISPSP Total Cost with Oh. (LCY)"; Rec.HISPSPTotalCostWithOhLCY)
             {
                 ApplicationArea = All;
-
                 StyleExpr = MySumStyle;
             }
         }
@@ -78,98 +69,81 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
                 ApplicationArea = All;
-
             }
             field("HISPrint Order No. Addition"; Rec."HISPrint Order No. Addition")
             {
                 ApplicationArea = All;
-
             }
         }
         addafter(UsageTotalCostLCY)
         {
-            field("HISUsg. Overhead Level 1 (LCY)"; Rec."HISUsg. Overhead Level 1 (LCY)")
+            field("HISUsg. Overhead Level 1 (LCY)"; Rec.HISUsageOverheadLevel1LCY)
             {
                 ApplicationArea = All;
-
             }
-            field("HISUsg. Overhead Level 2 (LCY)"; Rec."HISUsg. Overhead Level 2 (LCY)")
+            field("HISUsg. Overhead Level 2 (LCY)"; Rec.HISUsageOverheadLevel2LCY)
             {
                 ApplicationArea = All;
-
             }
-            field("HISUsgAdministrationOh(LCY)"; Rec."HISUsgAdministration Oh (LCY)")
+            field("HISUsgAdministrationOh(LCY)"; Rec.HISUsageAdministrationOhLCY)
             {
                 ApplicationArea = All;
-
             }
-            field("HISUsg. Sales Overhead (LCY)"; Rec."HISUsg. Sales Overhead (LCY)")
+            field("HISUsg. Sales Overhead (LCY)"; Rec.HISUsageSalesOverheadLCY)
             {
                 ApplicationArea = All;
-
             }
-            field("HISUsg. Risk Overhead (LCY)"; Rec."HISUsg. Risk Overhead (LCY)")
+            field("HISUsg. Risk Overhead (LCY)"; Rec.HISUsgRiskOverheadLCY)
             {
                 ApplicationArea = All;
-
             }
-            field("HISUsgInterestOverhead(LCY)"; Rec."HISUsgInterest Overhead (LCY)")
+            field("HISUsgInterestOverhead(LCY)"; Rec.HISUsageInterestOverheadLCY)
             {
                 ApplicationArea = All;
-
             }
-            field("HISUsgTotalCostWithOh(LCY)"; Rec."HISUsgTotal Cost with Oh (LCY)")
+            field("HISUsgTotalCostWithOh(LCY)"; Rec.HISUsageTotalCostWithOhLCY)
             {
                 ApplicationArea = All;
-
                 StyleExpr = MySumStyle;
             }
         }
         addafter(TotalCostBudgetLCY)
         {
-            field("HISBudget Overhead Level 1 (LCY)"; Rec."HISBudgetOverheadLevel 1 (LCY)")
+            field("HISBudget Overhead Level 1 (LCY)"; Rec.HISBudgetOverheadLevel1LCY)
             {
                 ApplicationArea = All;
-
             }
-            field("HISBudget Overhead Level 2 (LCY)"; Rec."HISBudgetOverheadLevel 2 (LCY)")
+            field("HISBudget Overhead Level 2 (LCY)"; Rec.HISBudgetOverheadLevel2LCY)
             {
                 ApplicationArea = All;
-
             }
-            field("HISBudget Administr. Oh. (LCY)"; Rec."HISBudget Administr. Oh. (LCY)")
+            field("HISBudget Administr. Oh. (LCY)"; Rec.HISBudgetAdministrOhLCY)
             {
                 ApplicationArea = All;
-
             }
-            field("HISBudget Sales Overhead (LCY)"; Rec."HISBudget Sales Overhead (LCY)")
+            field("HISBudget Sales Overhead (LCY)"; Rec.HISBudgetSalesOverheadLCY)
             {
                 ApplicationArea = All;
-
             }
-            field("HISBudget Risk Overhead (LCY)"; Rec."HISBudget Risk Overhead (LCY)")
+            field("HISBudget Risk Overhead (LCY)"; Rec.HISBudgetRiskOverheadLCY)
             {
                 ApplicationArea = All;
-
             }
-            field("HISBudget Interest Overhead (LCY)"; Rec."HISBudgetInterestOverhead(LCY)")
+            field("HISBudget Interest Overhead (LCY)"; Rec.HISBudgetInterestOverheadLCY)
             {
                 ApplicationArea = All;
-
             }
-            field("HISBudget Total Cost w. Oh. (LCY)"; Rec."HISBudgetTotalCost w Oh (LCY)")
+            field("HISBudget Total Cost w. Oh. (LCY)"; Rec.HISBudgetTotalCostWithOhLCY)
             {
                 ApplicationArea = All;
-
                 StyleExpr = MySumStyle;
             }
         }
         addafter(CommitmentLCY)
         {
-            field(HISCommitmentwOHLvl1LCY; Rec."HISCommitment w OH Lvl 1 (LCY)")
+            field(HISCommitmentwOHLvl1LCY; Rec.HISCommitmentWithOHLvl1LCY)
             {
                 ApplicationArea = All;
-
                 StyleExpr = MySumStyle;
                 Visible = false;
             }
@@ -179,74 +153,61 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
             field(HISAddendum; Rec.HISAddendum)
             {
                 ApplicationArea = All;
-
                 Visible = false;
             }
             field("HISEffort Range Code"; Rec."HISEffort Range Code")
             {
                 ApplicationArea = All;
-
                 Visible = false;
             }
             field(HISQuantityFC; Rec.HISQuantityFC)
             {
                 ApplicationArea = All;
-
                 StyleExpr = MySumStyle;
                 Visible = false;
             }
             field("HISCalc. Amount"; Rec."HISCalc. Amount")
             {
                 ApplicationArea = All;
-
             }
             field(HISTotalCostLCYFC; Rec.HISTotalCostLCYFC)
             {
                 ApplicationArea = All;
-
                 StyleExpr = MySumStyle;
                 Visible = false;
             }
             field(HISTotalPriceLCYFC; Rec.HISTotalPriceLCYFC)
             {
                 ApplicationArea = All;
-
                 Visible = false;
             }
             field(HISFCOverheadLevel1LCY; Rec.HISFCOverheadLevel1LCY)
             {
                 ApplicationArea = All;
-
             }
             field(HISFCOverheadLevel2LCY; Rec.HISFCOverheadLevel2LCY)
             {
                 ApplicationArea = All;
-
             }
             field(HISFCAdministrationOhLCY; Rec.HISFCAdministrationOhLCY)
             {
                 ApplicationArea = All;
-
             }
             field(HISFCSalesOverheadLCY; Rec.HISFCSalesOverheadLCY)
             {
                 ApplicationArea = All;
-
             }
             field(HISFCRiskOverheadLCY; Rec.HISFCRiskOverheadLCY)
             {
                 ApplicationArea = All;
-
             }
             field(HISFCInterestOverheadLCY; Rec.HISFCInterestOverheadLCY)
             {
                 ApplicationArea = All;
-
             }
             field("HISFCTotalCostWithOh(LCY)"; Rec.HISFCTotalCostWithOverheadLCY)
             {
                 ApplicationArea = All;
-
                 StyleExpr = MySumStyle;
             }
         }
@@ -259,7 +220,7 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
             {
                 Caption = 'Job Forecast Entries';
                 ApplicationArea = All;
-                image = Entries;
+                Image = Entries;
 #pragma warning disable AL0432 // TODO  Replace by Rolling Planning
                 RunObject = page "HISJob Forecast Entries";
 #pragma warning restore AL0432
@@ -291,7 +252,6 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
                 {
                     ApplicationArea = All;
                     Caption = 'Job Reporting';
-
                     Image = "Report";
                     Promoted = true;
                     PromotedCategory = "Report";
@@ -299,8 +259,8 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
 
                     trigger OnAction()
                     var
-                        Job: REcord Job;
-                        JobReportingSubscribers: codeunit "HISJob Reporting Subscribers";
+                        Job: Record Job;
+                        JobReportingSubscribers: Codeunit "HISJob Reporting Subscribers";
                     begin
                         Rec.TestField("Job No.");
                         Job.Get(Rec."Job No.");
@@ -341,4 +301,3 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
         exit(StrSubstNo('%1 - %2 - %3', Rec."Job No.", Rec."HISJob Decription", Rec."Version No."));
     end;
 }
-

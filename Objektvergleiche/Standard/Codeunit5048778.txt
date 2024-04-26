@@ -2,9 +2,9 @@ OBJECT Codeunit 5048778 Editor Mgt.
 {
   OBJECT-PROPERTIES
   {
-    Date=14.02.19;
-    Time=01:00:00;
-    Version List=ZPE13.00.30;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=ZPE13.00.30,HIS14.00;
   }
   PROPERTIES
   {
@@ -769,6 +769,118 @@ OBJECT Codeunit 5048778 Editor Mgt.
         UNTIL tempTextSplitterBufferVar.NEXT = 0;
       END;
       // stop zpe-001.mkl
+    END;
+
+    LOCAL PROCEDURE _HIS_@50002();
+    BEGIN
+    END;
+
+    PROCEDURE TextEditInsurance@50000(pGeneralTextLine@50004 : Record 50039);
+    VAR
+      rGenTextLine@50005 : TEMPORARY Record 50039;
+      TextSplitterBufferLoc@50003 : TEMPORARY Record 5048771;
+      OneEditorLoc@50002 : Page 5048930;
+      EditorTextLoc@50001 : Text;
+      MaxTextLengthLoc@50000 : Integer;
+    BEGIN
+      GetCISetup;
+
+      MaxTextLengthLoc := CISetup."Doc. Text Length (Header)";
+      IF MaxTextLengthLoc >= MAXSTRLEN(rGenTextLine.Text) THEN BEGIN
+        MaxTextLengthLoc := MAXSTRLEN(rGenTextLine.Text) -1;
+      END;
+      //stop kfw001.mr
+
+      //Build String
+      EditorTextLoc := InsuranceTextBuildString(pGeneralTextLine);
+
+      //Run Editor
+      OneEditorLoc.SetText(EditorTextLoc);
+      OneEditorLoc.SetMode('plain');
+      OneEditorLoc.RUNMODAL;
+      IF NOT OneEditorLoc.SavingChanges THEN BEGIN
+        EXIT;
+      END;
+
+      //Prepare new text
+      EditorTextLoc := OneEditorLoc.GetText;
+      EditorTextLoc := GeneralLib.GetPlainTextFromHtml(EditorTextLoc);
+      TextSplitterBufferLoc.SplitText(EditorTextLoc,MaxTextLengthLoc);
+
+      //Move existing Text to buffer
+
+      InsuranceTextMoveToBuffer(pGeneralTextLine,rGenTextLine);
+      //Create new lines from buffer and splitter
+      InsuranceTextCreateNew(pGeneralTextLine,TextSplitterBufferLoc,rGenTextLine);
+    END;
+
+    LOCAL PROCEDURE InsuranceTextCreateNew@50001(InsuranceTextPar@5157104 : Record 50039;VAR TextSplitterBufferVar@5157105 : TEMPORARY Record 5048771;VAR InsuranceTextBufferVar@5157106 : TEMPORARY Record 50039);
+    VAR
+      InsuranceTextLoc@5157107 : Record 50039;
+    BEGIN
+      //Create new lines from buffer and splitter
+      IF TextSplitterBufferVar.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          //get line from buffer to restore boolean fields
+          InsuranceTextBufferVar.SETRANGE("Line No.",0,TextSplitterBufferVar."Line No.");
+          IF NOT InsuranceTextBufferVar.FINDLAST THEN BEGIN
+            //if not find old line than create a dummy
+            InsuranceTextBufferVar."Table No." := 50039;
+            InsuranceTextBufferVar.Code := InsuranceTextPar.Code;
+          END;
+
+          InsuranceTextLoc.TRANSFERFIELDS(InsuranceTextBufferVar);
+          InsuranceTextLoc."Line No." := TextSplitterBufferVar."Line No.";
+          InsuranceTextLoc.Text := TextSplitterBufferVar.String;
+          InsuranceTextLoc.Separator := TextSplitterBufferVar.Seperator;
+          InsuranceTextLoc.INSERT(FALSE);
+        UNTIL TextSplitterBufferVar.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE InsuranceTextMoveToBuffer@50003(InsuranceTextPar@5157104 : Record 50039;VAR InsuranceTextBufferVar@5157105 : TEMPORARY Record 50039);
+    VAR
+      InsuranceTextLoc@5157106 : Record 50039;
+    BEGIN
+      //Move existing Text to buffer
+      InsuranceTextLoc.RESET;
+      InsuranceTextLoc.SETRANGE("Table No.",InsuranceTextPar."Table No.");
+      InsuranceTextLoc.SETRANGE(Code,InsuranceTextPar.Code);
+      //InsuranceTextLoc.SETFILTER("Line No.",'=%1',InsuranceTextPar."Line No.");
+      //InsuranceTextLoc.SETRANGE(Position,InsuranceTextPar.Position);
+      IF InsuranceTextLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          InsuranceTextBufferVar := InsuranceTextLoc;
+          InsuranceTextBufferVar.INSERT(FALSE);
+          InsuranceTextLoc.DELETE(FALSE);
+        UNTIL InsuranceTextLoc.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE InsuranceTextBuildString@50004(InsuranceTextPar@5157104 : Record 50039) EditorTextLoc : Text;
+    VAR
+      InsuranceTextLoc@5157105 : Record 50039;
+    BEGIN
+      InsuranceTextLoc.RESET;
+      InsuranceTextLoc.SETRANGE("Table No.",InsuranceTextPar."Table No.");
+      InsuranceTextLoc.SETRANGE(Code,InsuranceTextPar.Code);
+      //InsuranceTextLoc.SETFILTER("Document Line No.",'=%1',InsuranceTextPar."Document Line No.");
+      //InsuranceTextLoc.SETRANGE(Position,InsuranceTextPar.Position);
+      IF InsuranceTextLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          EditorTextLoc += InsuranceTextLoc.Text;
+          CASE InsuranceTextLoc.Separator OF
+            InsuranceTextLoc.Separator::Space :
+              BEGIN
+                EditorTextLoc += ' ';
+              END;
+            InsuranceTextLoc.Separator::"Carriage Return" :
+              BEGIN
+                EditorTextLoc += '<br />';
+              END;
+          END;
+        UNTIL InsuranceTextLoc.NEXT = 0;
+      END;
     END;
 
     BEGIN

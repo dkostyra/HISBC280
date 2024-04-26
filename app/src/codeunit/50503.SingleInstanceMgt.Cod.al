@@ -1,4 +1,4 @@
-codeunit 50503 "HISSingle Instance Mgt"
+codeunit 50503 HISSingleInstanceManagement
 {
     SingleInstance = true;
 
@@ -7,22 +7,11 @@ codeunit 50503 "HISSingle Instance Mgt"
         CheckAdvOnRecreateSalesLines: Boolean;
         SkipDCRecreationPurchLines: Boolean;
         SkipJobChecksForAdditionCalculation: Boolean;
+        GlobalGeneralProductPostingGroup: Code[20];
         JobNoSeries: Code[20];
         AllowUserJobStatusBudgetChangeOn: DateTime;
         SkipJobChecksForAdditionCalculationDateTime: DateTime;
-        GlobalGeneralProductPostingGroup: Code[20];
-
-    internal procedure SetAllowUserJobStatusBudgetChange()
-    begin
-        AllowUserJobStatusBudgetChange := true;
-        AllowUserJobStatusBudgetChangeOn := CurrentDateTime;
-    end;
-
-    internal procedure ResetAllowUserJobStatusBudgetChange()
-    begin
-        AllowUserJobStatusBudgetChange := false;
-        AllowUserJobStatusBudgetChangeOn := 0DT;
-    end;
+        GlobalDescriptionChoice: Enum HISDescriptionChoice;
 
     internal procedure GetAllowUserJobStatusBudgetChange(): Boolean
     begin
@@ -32,13 +21,29 @@ codeunit 50503 "HISSingle Instance Mgt"
         exit(false);
     end;
 
-    internal procedure SetSkipJobChecksForAdditionCalculation(SkipJobChecksForAdditionCalculationPar: Boolean)
+    internal procedure GetCheckAdvOnRecreateSalesLines(): Boolean
     begin
-        SkipJobChecksForAdditionCalculation := SkipJobChecksForAdditionCalculationPar;
-        if SkipJobChecksForAdditionCalculationPar then
-            SkipJobChecksForAdditionCalculationDateTime := CurrentDateTime
-        else
-            SkipJobChecksForAdditionCalculationDateTime := 0DT;
+        exit(CheckAdvOnRecreateSalesLines);
+    end;
+
+    internal procedure GetDecision(): Enum HISDescriptionChoice
+    begin
+        exit(GlobalDescriptionChoice);
+    end;
+
+    internal procedure GetGeneralProductPostingGroupFromJobJournal(): Code[20]
+    begin
+        exit(GlobalGeneralProductPostingGroup);
+    end;
+
+    internal procedure GetJobNoSeries(): Code[20]
+    begin
+        exit(JobNoSeries);
+    end;
+
+    internal procedure GetSkipDCRecreationPurchLines(): Boolean
+    begin
+        exit(SkipDCRecreationPurchLines);
     end;
 
     internal procedure GetSkipJobChecksForAdditionCalculation(): Boolean
@@ -50,24 +55,16 @@ codeunit 50503 "HISSingle Instance Mgt"
         exit(false);
     end;
 
-    internal procedure SetSkipDCRecreationPurchLines(SetFlagPar: Boolean)
+    internal procedure ResetAllowUserJobStatusBudgetChange()
     begin
-        SkipDCRecreationPurchLines := SetFlagPar;
+        AllowUserJobStatusBudgetChange := false;
+        AllowUserJobStatusBudgetChangeOn := 0DT;
     end;
 
-    internal procedure GetSkipDCRecreationPurchLines(): Boolean
+    internal procedure SetAllowUserJobStatusBudgetChange()
     begin
-        exit(SkipDCRecreationPurchLines);
-    end;
-
-    internal procedure SetJobNoSeries(JobNoSeriesToSet: Code[20])
-    begin
-        JobNoSeries := JobNoSeriesToSet;
-    end;
-
-    internal procedure GetJobNoSeries(): Code[20]
-    begin
-        exit(JobNoSeries);
+        AllowUserJobStatusBudgetChange := true;
+        AllowUserJobStatusBudgetChangeOn := CurrentDateTime;
     end;
 
     internal procedure SetCheckAdvOnRecreateSalesLines(CheckAdvOnRecreateSalesLineToSet: Boolean)
@@ -75,9 +72,9 @@ codeunit 50503 "HISSingle Instance Mgt"
         CheckAdvOnRecreateSalesLines := CheckAdvOnRecreateSalesLineToSet;
     end;
 
-    internal procedure GetCheckAdvOnRecreateSalesLines(): Boolean
+    internal procedure SetDecision(NewDescriptionChoice: Enum HISDescriptionChoice)
     begin
-        exit(CheckAdvOnRecreateSalesLines);
+        GlobalDescriptionChoice := NewDescriptionChoice;
     end;
 
     internal procedure SetGeneralProductPostingGroupFromJobJournal(GeneralProductPostingGroup: Code[20])
@@ -85,8 +82,22 @@ codeunit 50503 "HISSingle Instance Mgt"
         GlobalGeneralProductPostingGroup := GeneralProductPostingGroup;
     end;
 
-    internal procedure GetGeneralProductPostingGroupFromJobJournal(): Code[20]
+    internal procedure SetJobNoSeries(JobNoSeriesToSet: Code[20])
     begin
-        exit(GlobalGeneralProductPostingGroup);
+        JobNoSeries := JobNoSeriesToSet;
+    end;
+
+    internal procedure SetSkipDCRecreationPurchLines(SetFlagPar: Boolean)
+    begin
+        SkipDCRecreationPurchLines := SetFlagPar;
+    end;
+
+    internal procedure SetSkipJobChecksForAdditionCalculation(SkipJobChecksForAdditionCalculationPar: Boolean)
+    begin
+        SkipJobChecksForAdditionCalculation := SkipJobChecksForAdditionCalculationPar;
+        if SkipJobChecksForAdditionCalculationPar then
+            SkipJobChecksForAdditionCalculationDateTime := CurrentDateTime
+        else
+            SkipJobChecksForAdditionCalculationDateTime := 0DT;
     end;
 }

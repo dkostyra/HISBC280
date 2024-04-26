@@ -256,7 +256,7 @@ report 50501 "HISUpdate Job Prices"
     var
         GLSetup: Record "General Ledger Setup";
         UserSetup: Record "User Setup";
-        SingleInstanceMgt: Codeunit "HISSingle Instance Mgt";
+        SingleInstanceMgt: Codeunit HISSingleInstanceManagement;
         DoUpdate: Boolean;
         NoCorrectionDocumentNeeded: Boolean;
         AllowPostingFrom: Date;

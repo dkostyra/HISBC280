@@ -17,89 +17,37 @@ report 50008 "HISOrder Opening"
         dataitem(Job; Job)
         {
             RequestFilterFields = "No.";
-            column(Description2_Job; "Description 2")
-            {
-            }
-            column(Description_Job; Description)
-            {
-            }
-            column(EndingDate_Job; "Ending Date")
-            {
-            }
-            column(IndividualField1Caption_Job; "HISIndividual Field Caption 1")
-            {
-            }
-            column(IndividualField1Value_Job; "HISIndividual Field Value 1")
-            {
-            }
-            column(IndividualField2Caption_Job; "HISIndividual Field Caption 2")
-            {
-            }
-            column(IndividualField2Value_Job; "HISIndividual Field Value 2")
-            {
-            }
-            column(IndividualField3Caption_Job; "HISIndividual Field Caption 3")
-            {
-            }
-            column(IndividualField3Value_Job; "HISIndividual Field Value 3")
-            {
-            }
-            column(IndividualField4Caption_Job; "HISIndividual Field Caption 4")
-            {
-            }
-            column(IndividualField4Value_Job; "HISIndividual Field Value 4")
-            {
-            }
-            column(IndividualField5Caption_Job; "HISIndividual Field Caption 5")
-            {
-            }
-            column(IndividualField5Value_Job; "HISIndividual Field Value 5")
-            {
-            }
-            column(IndividualField6Caption_Job; "HISIndividual Field Caption 6")
-            {
-            }
-            column(IndividualField6Value_Job; "HISIndividual Field Value 6")
-            {
-            }
-            column(No_Job; "No.")
-            {
-            }
-            column(PaymentTermsCode_Job; "Payment Terms Code")
-            {
-            }
-            column(PlaceOfPerformance; PlaceOfPerformance)
-            {
-            }
-            column(Responsible2Name_Job; "KVSPSAResponsible Name")
-            {
-            }
-            column(ResponsibleName_Job; "KVSPSAResponsible Name")
-            {
-            }
-            column(SellToAddr1; SellToAddr[1])
-            {
-            }
-            column(SellToAddr2; SellToAddr[2])
-            {
-            }
-            column(SellToAddr3; SellToAddr[3])
-            {
-            }
-            column(SellToAddr4; SellToAddr[4])
-            {
-            }
-            column(SellToContact_Job; "Sell-to Contact")
-            {
-            }
-            column(StartingDate_Job; "Starting Date")
-            {
-            }
+            column(Description2_Job; "Description 2") { }
+            column(Description_Job; Description) { }
+            column(EndingDate_Job; "Ending Date") { }
+            column(IndividualField1Caption_Job; "HISIndividual Field Caption 1") { }
+            column(IndividualField1Value_Job; "HISIndividual Field Value 1") { }
+            column(IndividualField2Caption_Job; "HISIndividual Field Caption 2") { }
+            column(IndividualField2Value_Job; "HISIndividual Field Value 2") { }
+            column(IndividualField3Caption_Job; "HISIndividual Field Caption 3") { }
+            column(IndividualField3Value_Job; "HISIndividual Field Value 3") { }
+            column(IndividualField4Caption_Job; "HISIndividual Field Caption 4") { }
+            column(IndividualField4Value_Job; "HISIndividual Field Value 4") { }
+            column(IndividualField5Caption_Job; "HISIndividual Field Caption 5") { }
+            column(IndividualField5Value_Job; "HISIndividual Field Value 5") { }
+            column(IndividualField6Caption_Job; "HISIndividual Field Caption 6") { }
+            column(IndividualField6Value_Job; "HISIndividual Field Value 6") { }
+            column(No_Job; "No.") { }
+            column(PaymentTermsCode_Job; "Payment Terms Code") { }
+            column(PlaceOfPerformance; PlaceOfPerformance) { }
+            column(Responsible2Name_Job; "KVSPSAResponsible Name") { }
+            column(ResponsibleName_Job; "KVSPSAResponsible Name") { }
+            column(SellToAddr1; SellToAddr[1]) { }
+            column(SellToAddr2; SellToAddr[2]) { }
+            column(SellToAddr3; SellToAddr[3]) { }
+            column(SellToAddr4; SellToAddr[4]) { }
+            column(SellToContact_Job; "Sell-to Contact") { }
+            column(StartingDate_Job; "Starting Date") { }
             dataitem("PSA Job PSP Line"; KVSPSAJobPSPLine)
             {
                 DataItemLink = "Job No." = field("No.");
                 DataItemTableView = sorting(Active, "Job No.", Type, "No.", "Phase Code", "Task Code", "Step Code", PSPStatus) where(Active = const(true), Type = const("Work Package"));
-                column(BudgetTotalCostWOh_PSPLine; "HISBudgetTotalCost w Oh (LCY)") { }
+                column(BudgetTotalCostWOh_PSPLine; HISBudgetTotalCostWithOhLCY) { }
                 column(JobNo_PSPSLine; "Job No.") { }
                 column(No_PSPLine; "No.") { }
                 column(TotalCostLCY_PSPLine; "Total Cost (LCY)") { }
@@ -144,9 +92,7 @@ report 50008 "HISOrder Opening"
         dataitem(StaticData; "Integer")
         {
             DataItemTableView = sorting(Number) where(Number = const(1));
-            column(Picture_CompanyInfo; CompanyInfo.Picture)
-            {
-            }
+            column(Picture_CompanyInfo; CompanyInfo.Picture) { }
         }
     }
 

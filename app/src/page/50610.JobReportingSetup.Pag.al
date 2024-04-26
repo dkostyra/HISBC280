@@ -29,7 +29,7 @@ page 50610 "HISJob Reporting Setup"
     AdditionalSearchTerms = 'Hörmann', Locked = true;
     DeleteAllowed = false;
     InsertAllowed = false;
-    SourceTable = "HISJob Reporting Setup";
+    SourceTable = HISJobReportingSetup;
     UsageCategory = Administration;
 
     layout
@@ -42,7 +42,7 @@ page 50610 "HISJob Reporting Setup"
                 field("Reporting Type"; Rec."Reporting Type") { }
                 field("Order Value (LCY) f. Ext."; Rec."Order Value (LCY) f. Ext.")
                 {
-                    Editable = Rec."Reporting Type" = Rec."Reporting Type"::"By Amount";
+                    Editable = Rec."Reporting Type" = Enum::HISReportLayoutType::ByAmount;
                 }
             }
             group("Job Account Schedule")

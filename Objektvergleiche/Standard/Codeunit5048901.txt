@@ -2,9 +2,9 @@ OBJECT Codeunit 5048901 Com. Lib
 {
   OBJECT-PROPERTIES
   {
-    Date=18.05.18;
-    Time=01:00:00;
-    Version List=KFW10.00.50,ZPE11.00.10;
+    Date=25.07.23;
+    Time=15:07:56;
+    Version List=KFW10.00.50,ZPE11.00.10,KVS14.35;
   }
   PROPERTIES
   {
@@ -173,6 +173,8 @@ OBJECT Codeunit 5048901 Com. Lib
     END;
 
     PROCEDURE CreateNewJnlLineToEntryCancel@1140003(VAR comJnlLineVar@1140000 : Record 5048885;comEntryPar@1140001 : Record 5048883;jnlTemplNamePar@1140002 : Code[10];jnlBatchNamePar@1140003 : Code[10];jnlLineNoPar@1140004 : Integer);
+    VAR
+      Job@60000 : Record 167;
     BEGIN
       // This function will to transfer all Fields from a comEntryPar to a new comJnlLineVar to cancel this Entry
 
@@ -215,6 +217,9 @@ OBJECT Codeunit 5048901 Com. Lib
         "Doc.-Line Profit (LCY)" := comEntryPar."Doc.-Line Profit (LCY)";
         "Doc.-Line Adj. Profit (LCY)" := comEntryPar."Doc.-Line Adj. Profit (LCY)";
         "Calculation For" := comEntryPar."Calculation For";
+        // HIS.DAKO++
+        TransferJobFieldsonCreateJnlLine(comJnlLineVar,comEntryPar);
+        // HIS.DAKO--
       END;
     END;
 
@@ -299,6 +304,347 @@ OBJECT Codeunit 5048901 Com. Lib
         "Doc.-Line Profit (LCY)" := "Doc.-Line Amt. (LCY)" - "Doc.-Line Cost (LCY)";
         "Doc.-Line Adj. Profit (LCY)" := "Doc.-Line Amt. (LCY)" - "Doc.-Line Adj. Cost (LCY)";
       END;
+    END;
+
+    LOCAL PROCEDURE __HIS__@50001();
+    BEGIN
+    END;
+
+    PROCEDURE FindJobCommissionRate@50000(calculationForPar@1140000 : 'Salesperson,2. Salesperson';salesPersonCodePar@1140001 : Code[20];customerCodePar@1140002 : Code[20];custComGrpCodePar@1140003 : Code[10];prodComGrpCodePar@1140004 : Code[10];lineTypePar@1140005 : ' ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)';lineNoPar@1140006 : Code[20];commDatePar@1140007 : Date;VAR toComRateTempVar@1140008 : TEMPORARY Record 5048882) counterRetValue : Integer;
+    VAR
+      fromComRateLoc@1140009 : Record 5048882;
+      sPComTypeLoc@1140010 : Integer;
+      debComTypeLoc@1140011 : Integer;
+      prodComTypeLoc@1140012 : Integer;
+    BEGIN
+      // Find all Commission Rates that match the Base of the Parameters of the Function
+      // The founded Commission Rates will to give back by the temporary Parameter ToComRateTempVar
+      // The Return Value of the function is the Count of founded Commission Rates
+      //
+
+      // Start kfw01.MS:
+      // Bugfixing. following locals has been changed:
+      // - Paramter "customerCodePar" length changed from 10 to 20
+      // - Paramter "lineNoPar" length changed from 10 to 20
+
+
+      toComRateTempVar.RESET;
+      toComRateTempVar.DELETEALL;
+      counterRetValue:= 0;
+
+      WITH fromComRateLoc DO BEGIN
+        SETRANGE("Starting Date", 0D, commDatePar);
+        SETFILTER("Ending Date",'%1|>=%2', 0D, commDatePar);
+        SETRANGE(Blocked, FALSE);
+        SETRANGE("Job Commission",TRUE);
+
+        FOR sPComTypeLoc := "Salesperson Comm.-Type"::"All Salespersons" TO "Salesperson Comm.-Type"::"2. Salesperson" DO BEGIN
+          IF ( (sPComTypeLoc = "Salesperson Comm.-Type"::"All Salespersons") ) OR
+             ( (sPComTypeLoc = "Salesperson Comm.-Type"::Salesperson) AND
+                 (calculationForPar = calculationForPar::Salesperson) AND
+               (salesPersonCodePar <> '') ) OR
+             ( (sPComTypeLoc = "Salesperson Comm.-Type"::"2. Salesperson") AND
+                 (calculationForPar = calculationForPar::"2. Salesperson") AND
+               (salesPersonCodePar <> '') )
+          THEN BEGIN
+            SETRANGE("Salesperson Comm.-Type", sPComTypeLoc);
+            CASE sPComTypeLoc OF
+              "Salesperson Comm.-Type"::"All Salespersons":
+                BEGIN
+                  SETRANGE("Salesperson Code", '');
+                END;
+              "Salesperson Comm.-Type"::Salesperson .. "Salesperson Comm.-Type"::"2. Salesperson":
+                BEGIN
+                  SETRANGE("Salesperson Code", salesPersonCodePar);
+                END;
+            END;
+
+            FOR debComTypeLoc := "Customer Comm.-Type"::"All Customers" TO "Customer Comm.-Type"::Customer DO BEGIN
+              IF ( (debComTypeLoc = "Customer Comm.-Type"::"All Customers") ) OR
+                 ( (debComTypeLoc = "Customer Comm.-Type"::"Group (Customer Comm.)") AND
+                   (custComGrpCodePar <> '') ) OR
+                 ( (debComTypeLoc = "Customer Comm.-Type"::Customer) AND
+                   (customerCodePar <> '') )
+              THEN BEGIN
+                SETRANGE("Customer Comm.-Type", debComTypeLoc);
+                CASE debComTypeLoc OF
+                  "Customer Comm.-Type"::"All Customers":
+                    BEGIN
+                      SETRANGE("Customer Code", '');
+                    END;
+                  "Customer Comm.-Type"::"Group (Customer Comm.)":
+                    BEGIN
+                      SETRANGE("Customer Code", custComGrpCodePar);
+                    END;
+                  "Customer Comm.-Type"::Customer:
+                    BEGIN
+                      SETRANGE("Customer Code", customerCodePar);
+                    END;
+                END;
+
+                FOR prodComTypeLoc := "Product Comm.-Type"::"All Products" TO "Product Comm.-Type"::"Charge (Item)" DO BEGIN
+                  IF ( (prodComTypeLoc = "Product Comm.-Type"::"All Products") ) OR
+                     ( (prodComTypeLoc = "Product Comm.-Type"::"Group (Product Comm.)") AND
+                       (prodComGrpCodePar <> '') ) OR
+                     ( (prodComTypeLoc = "Product Comm.-Type"::"G/L Account") AND
+                       (lineTypePar = lineTypePar::"G/L Account") AND (lineNoPar <> '') ) OR
+                     ( (prodComTypeLoc = "Product Comm.-Type"::Item) AND
+                       (lineTypePar = lineTypePar::Item) AND (lineNoPar <> '') ) OR
+                     ( (prodComTypeLoc = "Product Comm.-Type"::Resource) AND
+                       (lineTypePar = lineTypePar::Resource) AND (lineNoPar <> '') ) OR
+                     ( (prodComTypeLoc = "Product Comm.-Type"::"Fixed Asset") AND
+                       (lineTypePar = lineTypePar::"Fixed Asset") AND (lineNoPar <> '') ) OR
+                     ( (prodComTypeLoc = "Product Comm.-Type"::"Charge (Item)") AND
+                       (lineTypePar = lineTypePar::"Charge (Item)") AND (lineNoPar <> '') )
+                  THEN BEGIN
+                    SETRANGE("Product Comm.-Type", prodComTypeLoc);
+                    CASE prodComTypeLoc OF
+                      "Product Comm.-Type"::"All Products":
+                        BEGIN
+                          SETRANGE("Product Code", '');
+                        END;
+                      "Product Comm.-Type"::"Group (Product Comm.)":
+                        BEGIN
+                          SETRANGE("Product Code", prodComGrpCodePar);
+                        END;
+                      "Product Comm.-Type"::"G/L Account" .. "Product Comm.-Type"::"Charge (Item)":
+                        BEGIN
+                          SETRANGE("Product Code", lineNoPar);
+                        END;
+                    END;
+
+                    IF FINDSET THEN BEGIN
+                      REPEAT
+                        toComRateTempVar := fromComRateLoc;
+                        toComRateTempVar.INSERT;
+                        counterRetValue := counterRetValue + 1;
+                      UNTIL NEXT = 0;
+                    END;
+
+                  END;
+                END;     // FOR ProdComTypeLoc := ... DO BEGIN
+
+              END;
+            END;         // FOR DebComTypeLoc  := ... DO BEGIN
+
+          END;
+        END;             // FOR SPComTypeLoc   := ... DO BEGIN
+
+      END;            // WITH fromComRateLoc DO BEGIN
+    END;
+
+    PROCEDURE CancelJobComEntries@50002(VAR comEntryVar@1140001 : Record 5048883);
+    VAR
+      comJnlLineLoc@1140000 : Record 5048885;
+      C_KFW000Loc@1140002 : TextConst 'DEU=M”chten Sie die markierten Posten stornieren?;ENU=Do you want to cancel the marked entries?';
+      C_KFW001Loc@1140003 : TextConst 'DEU=Die markierten Posten wurden storniert.;ENU=The marked entries were canceled.';
+    BEGIN
+      IF NOT CONFIRM(C_KFW000Loc, FALSE) THEN BEGIN
+        EXIT;
+      END;
+
+      IF comEntryVar.FINDSET THEN BEGIN
+        REPEAT
+          CreateNewJnlLineToEntryCancel(
+            comJnlLineLoc, comEntryVar,
+            '', '', 0);
+          ComJnlPostLine.RunWithCheck(comJnlLineLoc);
+        UNTIL comEntryVar.NEXT = 0;
+      END;
+
+      MESSAGE(C_KFW001Loc);
+    END;
+
+    PROCEDURE CreateNewJnlLineToJob@50007(VAR comJnlLineVar@1140002 : Record 5048885;jnlTemplNamePar@1140006 : Code[10];jnlBatchNamePar@1140005 : Code[10];jnlLineNoPar@1140004 : Integer;JobPar@1140001 : Record 167) : Boolean;
+    VAR
+      costCalcMgtLoc@1140003 : Codeunit 5836;
+      JobLedgerEntry@50000 : Record 169;
+      SalesInvHeader@50001 : Record 112;
+      SalesInvLine@50002 : Record 113;
+      Cust@60000 : Record 18;
+    BEGIN
+      // HIS.DAKO++
+      JobLedgerEntry.SETRANGE("Job No.",JobPar."No.");
+      JobLedgerEntry.SETRANGE("Entry Type",JobLedgerEntry."Entry Type"::Sale);
+      JobLedgerEntry.SETFILTER("Document No.",'<>%1','');
+      JobLedgerEntry.SETFILTER("Line Amount (LCY)",'<%1',0);
+      IF NOT JobLedgerEntry.FINDLAST THEN
+        EXIT(FALSE)
+      ELSE
+        IF NOT SalesInvHeader.GET(JobLedgerEntry."Document No.") THEN
+          EXIT(FALSE);
+
+      SalesInvLine.SETRANGE("Document No.",SalesInvHeader."No.");
+      SalesInvLine.SETFILTER(Quantity,'<>%1',0);
+      SalesInvLine.FINDFIRST;
+      JobLedgerEntry.RESET;
+      JobLedgerEntry.SETRANGE("Job No.",JobPar."No.");
+      JobLedgerEntry.CALCSUMS("Total Price (LCY)","Total Cost (LCY)");
+
+      WITH comJnlLineVar DO BEGIN
+        INIT;
+        "Journal Template Name" := jnlTemplNamePar;
+        "Journal Batch Name" := jnlBatchNamePar;
+        "Line No." := jnlLineNoPar;
+
+        "Document Type" := "Document Type"::"Invoice (Sales)";
+        "Document No." := SalesInvLine."Document No.";
+        "Document Line No." := SalesInvLine."Line No.";
+        "Document Date" := JobLedgerEntry."Document Date";
+        "Job No." := JobLedgerEntry."Job No.";
+
+        "Currency Code" := JobLedgerEntry."Currency Code";
+        "Currency Factor" := JobLedgerEntry."Currency Factor";
+        IF "Currency Factor" = 0 THEN
+          "Currency Factor" := 1;
+
+        //Type := salesInvLinePar.Type;
+        CASE JobLedgerEntry.Type OF
+          JobLedgerEntry.Type::"G/L Account": comJnlLineVar.Type := comJnlLineVar.Type::"G/L Account";
+          JobLedgerEntry.Type::Item: comJnlLineVar.Type := comJnlLineVar.Type::Item;
+          JobLedgerEntry.Type::Resource: comJnlLineVar.Type := comJnlLineVar.Type::Resource;
+        END; //CASE
+        "No." := JobLedgerEntry."No.";
+        "Customer No." := JobLedgerEntry."Customer No. / Vendor No.";
+        IF Cust.GET("Customer No.") THEN
+          IF Cust."Customer Comm. Grp. Code" <> '' THEN
+            "Customer Commission Group" := Cust."Customer Comm. Grp. Code";
+
+        //"Customer Commission Group" := salesInvHeaderPar."Customer Comm. Grp. Code";
+        //"Product Commission Group" := salesInvLinePar."Product Comm. Grp. Code";
+
+        "Shortcut Dimension 2 Code" := JobPar."Global Dimension 2 Code";
+        "Shortcut Dimension 1 Code" := JobPar."Global Dimension 1 Code";
+        "Gen. Bus. Posting Group" := JobPar."Gen. Bus. Posting Group";
+        "Gen. Prod. Posting Group" := JobLedgerEntry."Gen. Prod. Posting Group";
+
+        //"Doc.-Line Amt. Inc. VAT (LCY)" := ROUND(JobledgerEntryPar."Amount Including VAT" / "Currency Factor");
+        "Doc.-Line Amt. (LCY)" := -JobLedgerEntry."Total Price (LCY)"; // ROUND(salesInvLinePar.Amount  / "Currency Factor");
+        "Doc.-Line Cost (LCY)" :=  JobLedgerEntry."Total Cost (LCY)";
+        "Doc.-Line Adj. Cost (LCY)" := JobLedgerEntry."Total Cost (LCY)";
+        "Doc.-Line Profit (LCY)" := "Doc.-Line Amt. (LCY)" - "Doc.-Line Cost (LCY)";
+        "Doc.-Line Adj. Profit (LCY)" := "Doc.-Line Amt. (LCY)" - "Doc.-Line Adj. Cost (LCY)";
+        "Job Commission" := TRUE;
+        "Job No." := JobPar."No.";
+        "Job Ledger Entry No." := JobLedgerEntry."Entry No.";
+      END;
+      EXIT(TRUE);
+      // HIS.DAKO--
+    END;
+
+    PROCEDURE CreateNewJnlLineToJobSales@50003(VAR comJnlLineVar@1140002 : Record 5048885;jnlTemplNamePar@1140006 : Code[10];jnlBatchNamePar@1140005 : Code[10];jnlLineNoPar@1140004 : Integer;JobPar@1140001 : Record 167;JobLedgerEntryPar@1140000 : Record 169);
+    VAR
+      costCalcMgtLoc@1140003 : Codeunit 5836;
+    BEGIN
+      // HIS.DAKO++
+      WITH comJnlLineVar DO BEGIN
+        INIT;
+        "Journal Template Name" := jnlTemplNamePar;
+        "Journal Batch Name" := jnlBatchNamePar;
+        "Line No." := jnlLineNoPar;
+
+        "Document Type" := "Document Type"::"Invoice (Sales)";
+        "Document No." := JobLedgerEntryPar."Document No.";
+        //"Document Line No." := salesInvLinePar."Line No.";
+        "Document Date" := JobLedgerEntryPar."Document Date";
+
+        "Currency Code" := JobLedgerEntryPar."Currency Code";
+        "Currency Factor" := JobLedgerEntryPar."Currency Factor";
+        IF "Currency Factor" = 0 THEN
+          "Currency Factor" := 1;
+
+        //Type := salesInvLinePar.Type;
+        CASE JobLedgerEntryPar.Type OF
+          JobLedgerEntryPar.Type::"G/L Account": comJnlLineVar.Type := comJnlLineVar.Type::"G/L Account";
+          JobLedgerEntryPar.Type::Item: comJnlLineVar.Type := comJnlLineVar.Type::Item;
+          JobLedgerEntryPar.Type::Resource: comJnlLineVar.Type := comJnlLineVar.Type::Resource;
+        END; //CASE
+        "No." := JobLedgerEntryPar."No.";
+        "Customer No." := JobLedgerEntryPar."Customer No. / Vendor No.";
+
+        //"Customer Commission Group" := salesInvHeaderPar."Customer Comm. Grp. Code";
+        //"Product Commission Group" := salesInvLinePar."Product Comm. Grp. Code";
+
+        "Shortcut Dimension 2 Code" := JobPar."Global Dimension 2 Code";
+        "Shortcut Dimension 1 Code" := JobPar."Global Dimension 1 Code";
+        "Gen. Bus. Posting Group" := JobLedgerEntryPar."Gen. Bus. Posting Group";
+        "Gen. Prod. Posting Group" := JobLedgerEntryPar."Gen. Prod. Posting Group";
+
+        //"Doc.-Line Amt. Inc. VAT (LCY)" := ROUND(JobledgerEntryPar."Amount Including VAT" / "Currency Factor");
+        "Doc.-Line Amt. (LCY)" := JobLedgerEntryPar."Line Amount (LCY)"; // ROUND(salesInvLinePar.Amount  / "Currency Factor");
+        "Doc.-Line Cost (LCY)" :=  JobLedgerEntryPar.Quantity * JobLedgerEntryPar."Unit Cost (LCY)";
+        "Doc.-Line Adj. Cost (LCY)" := JobLedgerEntryPar.Quantity * JobLedgerEntryPar."Unit Cost (LCY)";
+        "Doc.-Line Profit (LCY)" := "Doc.-Line Amt. (LCY)" - "Doc.-Line Cost (LCY)";
+        "Doc.-Line Adj. Profit (LCY)" := "Doc.-Line Amt. (LCY)" - "Doc.-Line Adj. Cost (LCY)";
+        "Job Commission" := TRUE;
+        "Job No." := JobLedgerEntryPar."Job No.";
+        "Job Ledger Entry No." := JobLedgerEntryPar."Entry No.";
+      END;
+      // HIS.DAKO--
+    END;
+
+    PROCEDURE CreateNewJnlLineToJobUsage@50004(VAR comJnlLineVar@1140000 : Record 5048885;jnlTemplNamePar@1140006 : Code[10];jnlBatchNamePar@1140005 : Code[10];jnlLineNoPar@1140004 : Integer;JobPar@1140002 : Record 167;JobLedgerEntryPar@1140001 : Record 169);
+    VAR
+      costCalcMgtLoc@1140003 : Codeunit 5836;
+    BEGIN
+      // HIS.DAKO++
+      WITH comJnlLineVar DO BEGIN
+        INIT;
+        "Journal Template Name" := jnlTemplNamePar;
+        "Journal Batch Name" := jnlBatchNamePar;
+        "Line No." := jnlLineNoPar;
+
+        "Document Type" := "Document Type"::"Credit Memo (Sales)";
+        "Document No." := JobLedgerEntryPar."Document No.";
+        //"Document Line No." := salesCrMemoLinePar."Line No.";
+        "Document Date" := JobLedgerEntryPar."Document Date";
+
+        "Currency Code" := JobLedgerEntryPar."Currency Code";
+        "Currency Factor" := JobLedgerEntryPar."Currency Factor";
+        IF "Currency Factor" = 0 THEN BEGIN
+          "Currency Factor" := 1;
+        END;
+
+        //Type := salesCrMemoLinePar.Type;
+        CASE JobLedgerEntryPar.Type OF
+          JobLedgerEntryPar.Type::"G/L Account": comJnlLineVar.Type := comJnlLineVar.Type::"G/L Account";
+          JobLedgerEntryPar.Type::Item: comJnlLineVar.Type := comJnlLineVar.Type::Item;
+          JobLedgerEntryPar.Type::Resource: comJnlLineVar.Type := comJnlLineVar.Type::Resource;
+        END; //CASE
+
+        "No." := JobLedgerEntryPar."No.";
+        "Customer No." := JobLedgerEntryPar."Customer No. / Vendor No.";
+
+        //"Customer Commission Group" := salesCrMemoHeaderPar."Customer Comm. Grp. Code";
+        //"Product Commission Group" := salesCrMemoLinePar."Product Comm. Grp. Code";
+
+        "Shortcut Dimension 2 Code" := JobPar."Global Dimension 2 Code";
+        "Shortcut Dimension 1 Code" := JobPar."Global Dimension 1 Code";
+        "Gen. Bus. Posting Group" := JobLedgerEntryPar."Gen. Bus. Posting Group";
+        "Gen. Prod. Posting Group" := JobLedgerEntryPar."Gen. Prod. Posting Group";
+
+        //"Doc.-Line Amt. Inc. VAT (LCY)" := - ROUND(salesCrMemoLinePar."Amount Including VAT" / "Currency Factor");
+        "Doc.-Line Amt. (LCY)" := -ROUND(JobLedgerEntryPar."Total Cost (LCY)");
+        "Doc.-Line Cost (LCY)" := -JobLedgerEntryPar.Quantity * JobLedgerEntryPar."Unit Cost (LCY)";
+        "Doc.-Line Adj. Cost (LCY)" := - JobLedgerEntryPar.Quantity * JobLedgerEntryPar."Unit Cost (LCY)";
+        "Doc.-Line Profit (LCY)" := "Doc.-Line Amt. (LCY)" - "Doc.-Line Cost (LCY)";
+        "Doc.-Line Adj. Profit (LCY)" := "Doc.-Line Amt. (LCY)" - "Doc.-Line Adj. Cost (LCY)";
+
+        "Job Commission" := TRUE;
+        "Job No." := JobLedgerEntryPar."Job No.";
+        "Job Ledger Entry No." := JobLedgerEntryPar."Entry No.";
+
+      END;
+      // HIS.DAKO--
+    END;
+
+    LOCAL PROCEDURE TransferJobFieldsonCreateJnlLine@50005(VAR pComJnlLine@50000 : Record 5048885;pComEntryPar@50001 : Record 5048883);
+    BEGIN
+      // HIS.DAKO++
+      pComJnlLine."Job Commission" := pComEntryPar."Job Commission";
+      pComJnlLine."Job No." := pComEntryPar."Job No.";
+      pComJnlLine."Job Ledger Entry No." := pComEntryPar."Job Ledger Entry No.";
+      // HIS.DAKO--
     END;
 
     BEGIN

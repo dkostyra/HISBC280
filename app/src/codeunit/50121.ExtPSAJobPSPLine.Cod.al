@@ -150,7 +150,7 @@ codeunit 50121 HISExtPSAJobPSPLine
     [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, KVSPSAOnBeforeTransferBudgetQty, '', false, false)]
     local procedure CallOwnTransferImplementation(var JobPSPLine: Record KVSPSAJobPSPLine; var IsHandled: Boolean)
     var
-        SingleInstanceMgt: Codeunit "HISSingle Instance Mgt";
+        SingleInstanceMgt: Codeunit HISSingleInstanceManagement;
     begin
         SingleInstanceMgt.SetAllowUserJobStatusBudgetChange();
         if JobPSPLine."HISDiffer. Budget Calculation" then begin
@@ -163,12 +163,12 @@ codeunit 50121 HISExtPSAJobPSPLine
     [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, KVSPSAOnAfterFillSumLinesForPage, '', false, false)]
     local procedure AddHISFieldsOnAfterFillSumLinesForPage(var JobPSPLine: Record KVSPSAJobPSPLine)
     begin
-        JobPSPLine."HISCommitment w OH Lvl 1 (LCY)" := JobPSPLine."HISSubtotalCommit w OH L1(LCY)";
-        JobPSPLine."HISCommitment w OH Lvl 2 (LCY)" := JobPSPLine."HISSubtotalCommit w OH L2(LCY)";
+        JobPSPLine.HISCommitmentWithOHLvl1LCY := JobPSPLine."HISSubtotalCommit w OH L1(LCY)";
+        JobPSPLine.HISCommitmentWithOHLvl2LCY := JobPSPLine."HISSubtotalCommit w OH L2(LCY)";
 
-        JobPSPLine."HISPSPTotalCost with Oh (LCY)" := JobPSPLine.HISSubtPSPTotalCostwOhLCY;
-        JobPSPLine."HISBudgetTotalCost w Oh (LCY)" := JobPSPLine.HISSubtBudgTotalCostwOhLCY;
-        JobPSPLine."HISUsgTotal Cost with Oh (LCY)" := JobPSPLine.HISSubtUsgTotalCostwOhLCY;
+        JobPSPLine.HISPSPTotalCostWithOhLCY := JobPSPLine.HISSubtPSPTotalCostwOhLCY;
+        JobPSPLine.HISBudgetTotalCostWithOhLCY := JobPSPLine.HISSubtBudgTotalCostwOhLCY;
+        JobPSPLine.HISUsageTotalCostWithOhLCY := JobPSPLine.HISSubtUsgTotalCostwOhLCY;
         JobPSPLine.HISFCTotalCostWithOverheadLCY := JobPSPLine.HISSubtFCTotalCostwOhLCY;
         JobPSPLine.HISQuantityFC := JobPSPLine.HISSubtotalQuantityFC;
         JobPSPLine.HISTotalCostLCYFC := JobPSPLine.HISSubtotalTotalCostLCYFC;

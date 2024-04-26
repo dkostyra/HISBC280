@@ -9,33 +9,28 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
                 FillEffortType();
             end;
         }
-        modify("Usage Qty. (Base)")
-        {
-            Description = 'TODO: Früher gab es eine Erweiterung der Flowfieldformel um Auslösen auszufiltern. dies ist nicht mehr möglich.';
-        }
         field(50000; "HISCustomer Reference"; Code[30])
         {
             Caption = 'Customer Reference';
             DataClassification = CustomerContent;
-            Description = 'HIS126.DAKO';
             TableRelation = "HISCustomer Reference"."Customer Reference No.";
 
             trigger OnLookup()
             var
-                rCustRef: Record "HISCustomer Reference";
-                rJob: Record Job;
-                fCustRef: Page "HISCustomer References";
+                CustomerReference: Record "HISCustomer Reference";
+                Job: Record Job;
+                PageCustomerReferences: Page "HISCustomer References";
             begin
-                rJob.Get("Job No.");
-                FilterGroup(2);
-                rCustRef.SetRange("Job No.", rJob."No.");
-                FilterGroup(0);
-                rCustRef.SetRange(Treated, false);
-                fCustRef.LookupMode := true;
-                fCustRef.SetTableView(rCustRef);
-                if fCustRef.RunModal() = Action::LookupOK then begin
-                    fCustRef.GetRecord(rCustRef);
-                    "HISCustomer Reference" := rCustRef."Customer Reference No.";
+                Job.Get("Job No.");
+                CustomerReference.FilterGroup(2);
+                CustomerReference.SetRange("Job No.", Job."No.");
+                CustomerReference.FilterGroup(0);
+                CustomerReference.SetRange(Treated, false);
+                PageCustomerReferences.LookupMode := true;
+                PageCustomerReferences.SetTableView(CustomerReference);
+                if PageCustomerReferences.RunModal() = Action::LookupOK then begin
+                    PageCustomerReferences.GetRecord(CustomerReference);
+                    "HISCustomer Reference" := CustomerReference."Customer Reference No.";
                 end;
             end;
         }
@@ -43,47 +38,45 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
         {
             Caption = 'Ship-to Vendor No.';
             DataClassification = CustomerContent;
-            Description = 'HIS135.DAKO';
-            TableRelation = Vendor."No.";
+            TableRelation = Vendor;
 
             trigger OnValidate()
             begin
-                "HISShip-to Job Address" := false;
-                "HISShip-to Customer No." := '';
-                "HISShip-to Customer Address" := '';
-                if "HISShip-to Vendor No." = '' then
-                    "HISShip-to Vendor Address" := '';
+                Rec."HISShip-to Job Address" := false;
+                Rec."HISShip-to Customer No." := '';
+                Rec."HISShip-to Customer Address" := '';
+                if Rec."HISShip-to Vendor No." = '' then
+                    Rec."HISShip-to Vendor Address" := '';
             end;
         }
         field(50002; "HISShip-to Vendor Address"; Code[10])
         {
             Caption = 'Ship-to Vendor Address';
             DataClassification = CustomerContent;
-            Description = 'HIS135.DAKO';
-            TableRelation = "Order Address".Code where("Vendor No." = field("HISShip-to Vendor No."));
+            TableRelation = "Order Address".Code where(
+                "Vendor No." = field("HISShip-to Vendor No."));
         }
         field(50003; "HISShip-to Customer No."; Code[20])
         {
             Caption = 'Ship-to Customer No.';
             DataClassification = CustomerContent;
-            Description = 'HIS135.DAKO';
-            TableRelation = Customer."No.";
+            TableRelation = Customer;
 
             trigger OnValidate()
             begin
-                "HISShip-to Job Address" := false;
-                "HISShip-to Vendor No." := '';
-                "HISShip-to Vendor Address" := '';
-                if "HISShip-to Customer No." = '' then
-                    "HISShip-to Customer Address" := '';
+                Rec."HISShip-to Job Address" := false;
+                Rec."HISShip-to Vendor No." := '';
+                Rec."HISShip-to Vendor Address" := '';
+                if Rec."HISShip-to Customer No." = '' then
+                    Rec."HISShip-to Customer Address" := '';
             end;
         }
         field(50004; "HISShip-to Customer Address"; Code[10])
         {
             Caption = 'Ship-to Customer Address';
             DataClassification = CustomerContent;
-            Description = 'HIS135.DAKO';
-            TableRelation = "Ship-to Address".Code where("Customer No." = field("HISShip-to Customer No."));
+            TableRelation = "Ship-to Address".Code where(
+                "Customer No." = field("HISShip-to Customer No."));
 
             trigger OnValidate()
             begin
@@ -94,24 +87,23 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
         {
             Caption = 'Ship-to Job Address';
             DataClassification = CustomerContent;
-            Description = 'HIS146.DAKO';
 
             trigger OnValidate()
             var
-                lrJob: Record Job;
+                Job: Record Job;
             begin
-                if "HISShip-to Job Address" then begin
-                    lrJob.Get("Job No.");
-                    "HISShip-to Customer No." := lrJob."Sell-to Customer No.";
-                    if lrJob."Ship-to Code" <> '' then
-                        "HISShip-to Customer Address" := lrJob."Ship-to Code"
+                if Rec."HISShip-to Job Address" then begin
+                    Job.Get("Job No.");
+                    Rec."HISShip-to Customer No." := Job."Sell-to Customer No.";
+                    if Job."Ship-to Code" <> '' then
+                        Rec."HISShip-to Customer Address" := Job."Ship-to Code"
                     else
-                        "HISShip-to Customer Address" := '';
-                    "HISShip-to Vendor No." := '';
-                    "HISShip-to Vendor Address" := '';
+                        Rec."HISShip-to Customer Address" := '';
+                    Rec."HISShip-to Vendor No." := '';
+                    Rec."HISShip-to Vendor Address" := '';
                 end else begin
-                    "HISShip-to Customer No." := '';
-                    "HISShip-to Customer Address" := '';
+                    Rec."HISShip-to Customer No." := '';
+                    Rec."HISShip-to Customer Address" := '';
                 end;
             end;
         }
@@ -128,7 +120,8 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
         }
         field(50011; "HISPurchase By Vendor Name"; Text[100])
         {
-            CalcFormula = lookup(Vendor.Name where("No." = field("Purchase By Vendor")));
+            CalcFormula = lookup(Vendor.Name where(
+                "No." = field("Purchase By Vendor")));
             Caption = 'Purchase By Vendor';
             Editable = false;
             FieldClass = FlowField;
@@ -137,15 +130,13 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
         {
             Caption = 'Excpected Rcpt. Date';
             DataClassification = CustomerContent;
-            Description = 'HIS217.DAKO';
         }
         field(50021; "HISPromised Delivery Date"; Date)
         {
             CalcFormula = max("Purchase Line"."Promised Receipt Date" where(
                 "Job No." = field("Job No."),
-                                                                             "KVSPSATo-Do No." = field("To-Do No.")));
+                "KVSPSATo-Do No." = field("To-Do No.")));
             Caption = 'Promised Del. Date (latest)';
-            Description = 'HIS288.DAKO';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -153,7 +144,7 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
         {
             CalcFormula = max("Purch. Rcpt. Line"."Posting Date" where(
                 "Job No." = field("Job No."),
-                                                                        "KVSPSATo-Do No." = field("To-Do No.")));
+                "KVSPSATo-Do No." = field("To-Do No.")));
             Caption = 'Date Shipped';
             Description = 'HIS288.DAKO';
             Editable = false;
@@ -171,19 +162,18 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
         {
             CalcFormula = lookup(User."Full Name" where("User Name" = field("HISCauser of Demand")));
             Caption = 'Causer of Demand Name';
-            Description = 'HIS259.DAKO';
             Editable = false;
             FieldClass = FlowField;
         }
         field(50032; "HISPurch. Order No."; Code[20])
         {
-            CalcFormula = lookup("Purchase Line"."Document No." where("Document Type" = const(Order),
-                                                                       Type = const(Item),
-                                                                       "No." = field("No."),
-                                                                       "Location Code" = field("Location Code"),
-                                                                       "Variant Code" = field("Variant Code")));
+            CalcFormula = lookup("Purchase Line"."Document No." where(
+                "Document Type" = const(Order),
+                Type = const(Item),
+                "No." = field("No."),
+                "Location Code" = field("Location Code"),
+                "Variant Code" = field("Variant Code")));
             Caption = 'Purch. Order No.';
-            Description = 'HIS.DAKO';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -191,20 +181,17 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
         {
             Caption = 'EPlan Import';
             DataClassification = CustomerContent;
-            Description = 'HIS301.DAKO';
         }
         field(50050; "HISBudget Calculation"; Boolean)
         {
             Caption = 'Budget Calculation';
             DataClassification = CustomerContent;
-            Description = 'HIS301.DAKO';
         }
         field(50051; "HISSupplement Number"; Code[20])
         {
             Caption = 'Supplement Number';
             DataClassification = CustomerContent;
-            Description = 'HIS.DAKO';
-            TableRelation = HISSupplementNumber.Code;
+            TableRelation = HISSupplementNumber;
         }
         field(50100; "HISCalc. Unit Cost"; Decimal)
         {
@@ -238,7 +225,7 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             Description = 'HIS.DAKO';
             Editable = false;
         }
-        field(50500; "HISBudgetOverheadLevel 1 (LCY)"; Decimal)
+        field(50500; HISBudgetOverheadLevel1LCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -254,7 +241,7 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50501; "HISBudgetOverheadLevel 2 (LCY)"; Decimal)
+        field(50501; HISBudgetOverheadLevel2LCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -270,7 +257,7 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50502; "HISBudget Administr. Oh. (LCY)"; Decimal)
+        field(50502; HISBudgetAdministrationOhLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -286,7 +273,7 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50503; "HISBudget Sales Overhead (LCY)"; Decimal)
+        field(50503; HISBudgetSalesOverheadLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -302,55 +289,55 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50504; "HISBudget Risk Overhead (LCY)"; Decimal)
+        field(50504; HISBudgetRiskOverheadLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
             CalcFormula = sum(HISJobBudgetEntryAdd.RiskOverheadLCY where(
                 JobNo = field("Job No."),
-                                                                                  JobBudgetName = field("Job Budget Name"),
-                                                                                  VersionNo = field("Version No."),
-                                                                                  PSPLineNo = field("PSP Line No."),
-                                                                                  LineNo = field("Line No."),
-                                                                                  SalesBudget = const(false)));
+                JobBudgetName = field("Job Budget Name"),
+                VersionNo = field("Version No."),
+                PSPLineNo = field("PSP Line No."),
+                LineNo = field("Line No."),
+                SalesBudget = const(false)));
             Caption = 'Budget Risk Overhead (LCY)';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50505; "HISBudgetInterestOverhead(LCY)"; Decimal)
+        field(50505; HISBudgetInterestOverheadLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
             CalcFormula = sum(HISJobBudgetEntryAdd.InterestOverheadLCY where(
                 JobNo = field("Job No."),
-                   JobBudgetName = field("Job Budget Name"),
-                   VersionNo = field("Version No."),
-                   PSPLineNo = field("PSP Line No."),
-                   LineNo = field("Line No."),
-                   SalesBudget = const(false)));
+                JobBudgetName = field("Job Budget Name"),
+                VersionNo = field("Version No."),
+                PSPLineNo = field("PSP Line No."),
+                LineNo = field("Line No."),
+                SalesBudget = const(false)));
             Caption = 'Budget Interest Overhead (LCY)';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50509; "HISBudgetTotalCost w Oh (LCY)"; Decimal)
+        field(50509; HISBudgetTotalCostWithOhLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
             CalcFormula = sum(HISJobBudgetEntryAdd.TotalCostWithOverheadLCY where(
                 JobNo = field("Job No."),
-                          JobBudgetName = field("Job Budget Name"),
-                          VersionNo = field("Version No."),
-                          PSPLineNo = field("PSP Line No."),
-                          LineNo = field("Line No."),
-                          SalesBudget = const(false)));
+                JobBudgetName = field("Job Budget Name"),
+                VersionNo = field("Version No."),
+                PSPLineNo = field("PSP Line No."),
+                LineNo = field("Line No."),
+                SalesBudget = const(false)));
             Caption = 'Budget Total Cost including Overhead (LCY)';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50510; "HISUsg. Overhead Level 1 (LCY)"; Decimal)
+        field(50510; HISUsageOverheadLevel1LCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -368,7 +355,7 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50511; "HISUsg. Overhead Level 2 (LCY)"; Decimal)
+        field(50511; HISUsageOverheadLevel2LCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -386,7 +373,7 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50512; "HISUsgAdministration Oh (LCY)"; Decimal)
+        field(50512; HISUsageAdministrationOhLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -404,7 +391,7 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50513; "HISUsg. Sales Overhead (LCY)"; Decimal)
+        field(50513; HISUsageSalesOverheadLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -422,7 +409,7 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50514; "HISUsg. Risk Overhead (LCY)"; Decimal)
+        field(50514; HISUsageRiskOverheadLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -440,7 +427,7 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50515; "HISUsgInterest Overhead (LCY)"; Decimal)
+        field(50515; HISUsageInterestOverheadLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -458,7 +445,7 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50519; "HISUsgTotalCost with Oh. (LCY)"; Decimal)
+        field(50519; HISUsageTotalCostWithOhLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -482,30 +469,32 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             DataClassification = CustomerContent;
             TableRelation = "HISEffort Type";
         }
-        field(50615; "HISCommitment w OH Lvl 1 (LCY)"; Decimal)
+        field(50615; HISCommitmentWOHLvl1LCY; Decimal)
         {
             BlankZero = true;
-            CalcFormula = sum("Purchase Line"."HISOutstAmt w. OH Lvl 1 (LCY)" where("Document Type" = const(Order),
-                  "Job No." = field("Job No."),
-                  "KVSPSAWork Package Code" = field("Work Package Code"),
-                  "KVSPSAPhase Code" = field("Phase Code"),
-                  "KVSPSATask Code" = field("Task Code"),
-                  "KVSPSAStep Code" = field("Step Code"),
-                  "KVSPSABudget Line No." = field("Line No.")));
+            CalcFormula = sum("Purchase Line".HISOutstAmtWithOHLvl1LCY where(
+                "Document Type" = const(Order),
+                "Job No." = field("Job No."),
+                "KVSPSAWork Package Code" = field("Work Package Code"),
+                "KVSPSAPhase Code" = field("Phase Code"),
+                "KVSPSATask Code" = field("Task Code"),
+                "KVSPSAStep Code" = field("Step Code"),
+                "KVSPSABudget Line No." = field("Line No.")));
             Caption = 'Commitment with Overhead Level 1 (LCY)';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50616; "HISCommitment w OH Lvl 2 (LCY)"; Decimal)
+        field(50616; HISCommitmentWOHLvl2LCY; Decimal)
         {
             BlankZero = true;
-            CalcFormula = sum("Purchase Line"."HISOutstAmt w. OH Lvl 2 (LCY)" where("Document Type" = const(Order),
-                  "Job No." = field("Job No."),
-                  "KVSPSAWork Package Code" = field("Work Package Code"),
-                  "KVSPSAPhase Code" = field("Phase Code"),
-                  "KVSPSATask Code" = field("Task Code"),
-                  "KVSPSAStep Code" = field("Step Code"),
-                  "KVSPSABudget Line No." = field("Line No.")));
+            CalcFormula = sum("Purchase Line".HISOutstAmtWithOHLvl2LCY where(
+                "Document Type" = const(Order),
+                "Job No." = field("Job No."),
+                "KVSPSAWork Package Code" = field("Work Package Code"),
+                "KVSPSAPhase Code" = field("Phase Code"),
+                "KVSPSATask Code" = field("Task Code"),
+                "KVSPSAStep Code" = field("Step Code"),
+                "KVSPSABudget Line No." = field("Line No.")));
             Caption = 'Commitment with Overhead Level 2 (LCY)';
             Editable = false;
             FieldClass = FlowField;

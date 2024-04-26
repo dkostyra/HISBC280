@@ -1,4 +1,4 @@
-table 50610 "HISJob Reporting Setup"
+table 50610 HISJobReportingSetup
 {
     // ---------------------------------------------------------------
     // KUMAVISION
@@ -16,15 +16,13 @@ table 50610 "HISJob Reporting Setup"
         {
             Caption = 'Primary Key';
         }
-        field(10; "Reporting Type"; Option)
+        field(10; "Reporting Type"; Enum HISReportLayoutType)
         {
             Caption = 'Reporting Type';
-            OptionCaption = 'Slim,Extended,By Amount';
-            OptionMembers = Slim,Extended,"By Amount";
 
             trigger OnValidate()
             begin
-                if "Reporting Type" <> "Reporting Type"::"By Amount" then
+                if "Reporting Type" <> Enum::HISReportLayoutType::ByAmount then
                     Validate("Order Value (LCY) f. Ext.", 0);
             end;
         }
@@ -36,8 +34,8 @@ table 50610 "HISJob Reporting Setup"
 
             trigger OnValidate()
             begin
-                if "Order Value (LCY) f. Ext." <> 0 then
-                    TestField("Reporting Type", "Reporting Type"::"By Amount");
+                if Rec."Order Value (LCY) f. Ext." <> 0 then
+                    Rec.TestField("Reporting Type", Enum::HISReportLayoutType::ByAmount);
             end;
         }
         field(20; "Job Column Layout Name"; Code[10])

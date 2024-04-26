@@ -212,7 +212,7 @@ report 50510 "Split Budget Line Dir. U. Cost"
 
     var
         PSAJobBudgetLine: Record "KVSPSA Job Budget Line";
-        SingleInstanceMgt: Codeunit "HISSingle Instance Mgt";
+        SingleInstanceMgt: Codeunit HISSingleInstanceManagement;
         ChangeNewLineToResource: Boolean;
         SaveExtTxt: Boolean;
         NewResourceNo: Code[20];

@@ -148,8 +148,8 @@ codeunit 50501 HISAdditionManagement
     begin
         CalculateFields(
           KVSPSAJobPSPLine."Job No.", KVSPSAJobPSPLine.GetGeneralProductPostingGroup(), KVSPSAJobPSPLine."Starting Date", KVSPSAJobPSPLine."Total Cost (LCY)", 0,
-          KVSPSAJobPSPLine."HISPSP Overhead Level 1 (LCY)", KVSPSAJobPSPLine."HISPSP Overhead Level 2 (LCY)", KVSPSAJobPSPLine."HISPSPTotalCost with Oh (LCY)",
-          KVSPSAJobPSPLine."HISPSP Sales Overhead (LCY)", KVSPSAJobPSPLine."HISPSPAdministration Oh. (LCY)", KVSPSAJobPSPLine."HISPSP Risk Overhead (LCY)", KVSPSAJobPSPLine."HISPSP Interest Overhead (LCY)");
+          KVSPSAJobPSPLine.HISPSPOverheadLevel1LCY, KVSPSAJobPSPLine.HISPSPOverheadLevel2LCY, KVSPSAJobPSPLine.HISPSPTotalCostWithOhLCY,
+          KVSPSAJobPSPLine.HISPSPSalesOverheadLCY, KVSPSAJobPSPLine.HISPSPAdministrationOhLCY, KVSPSAJobPSPLine.HISPSPRiskOverheadLCY, KVSPSAJobPSPLine.HISPSPInterestOverheadLCY);
     end;
 
     local procedure CalculateFields(JobNo: Code[20]; GeneralProductPostingGroup: Code[20]; Date: Date; BaseAmount: Decimal; IndirectCostPercentage: Decimal; var OverheadLevel1: Decimal; var OverheadLevel2: Decimal; var TotalCostIncludingOverhead: Decimal; var SalesOverhead: Decimal; var AdministrationOverhead: Decimal; var RiskOverhead: Decimal; var InterestOverhead: Decimal)
@@ -496,8 +496,8 @@ codeunit 50501 HISAdditionManagement
     [InherentPermissions(PermissionObjectType::TableData, Database::HISJobAccountEntryAdd, 'M')]
     local procedure CalculateAdditionsInKVSPSAJobAccountEntry(var KVSPSAJobAccountEntry: Record "KVSPSA Job Account Entry")
     var
-        Item: Record Item;
         JobAccountEntryAdd: Record HISJobAccountEntryAdd;
+        Item: Record Item;
     begin
         if (KVSPSAJobAccountEntry.Type = Enum::KVSPSAJobAccountEntryType::Item) and
            (KVSPSAJobAccountEntry."No." <> '')

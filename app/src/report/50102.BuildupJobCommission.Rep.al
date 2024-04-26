@@ -2,33 +2,6 @@ report 50102 "HISBuild up Job Commission"
 {
     ApplicationArea = All;
     Caption = 'Build up Job Commission';
-    // Check if Object still necessary
-    /*
-    // ---------------------------------------------------------------
-    // KUMAVISION AG
-    // Modul : KUMAVISION Framework (KFW)
-    // ---------------------------------------------------------------
-    // Dev  Name
-    // ---------------------------------------------------------------
-    // MS  Matthias Schubert
-    // DM   David Maravic (Ever Near)
-    // ---------------------------------------------------------------
-    // No. Date        DEV  ToDo         Description
-    // ---------------------------------------------------------------
-    // 00  2007-08-24  MS   43-04        Created
-    // 01  2009-10-13  MS   43-04.KuQS02 Bugfixing in "Sales Cr.Memo Header - OnAfterGetRecord:
-    //                                   - Dont use variable InvoiceStatusOnly, but use the own variable CreditMemoStatusOnly
-    // 02  2010-04-30  MS   00-02.02     Changes on RequestForm for RTC-Transformation
-    // 003 2017-09-21  DM   1707         OMA Tool suggestions applied
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION ZPE
-    // ---------------------------------------------------------------
-    // No. Date        Dev ToDo  Description
-    // ---------------------------------------------------------------
-    // 001 2018-10-30  DM        Transfer ZPE to BC
-
-    Caption = 'Build up Commission';
     ProcessingOnly = true;
 
     dataset
@@ -55,7 +28,7 @@ report 50102 "HISBuild up Job Commission"
                             trigger OnAfterGetRecord()
                             var
                                 comJnlLineLoc: Record KVSKBACommissionJournalLine;
-                                comRateTempLoc: Record "KVSKBACommissionRate" temporary;
+                                comRateTempLoc: Record KVSKBAComRate temporary;
                             begin
                                 Window.Update(1, "No.");
 
@@ -66,7 +39,7 @@ report 50102 "HISBuild up Job Commission"
                                                 CurrReport.Skip;
                                             if not ComLib.CreateNewJnlLineToJob(
                                               comJnlLineLoc,
-                                              ComJnlBatch."Journal Template Name", ComJnlBatch.Name, NextLineNo,
+                                              KVSKBACommissionJournalBatch."Journal Template Name", KVSKBACommissionJournalBatch.Name, NextLineNo,
                                               Job) then
                                                 CurrReport.Skip;
                                             comJnlLineLoc."Calculation For" := comJnlLineLoc."Calculation For"::Salesperson;
@@ -81,7 +54,7 @@ report 50102 "HISBuild up Job Commission"
                                                 CurrReport.Skip;
                                             if not ComLib.CreateNewJnlLineToJob(
                                               comJnlLineLoc,
-                                              ComJnlBatch."Journal Template Name", ComJnlBatch.Name, NextLineNo,
+                                              KVSKBACommissionJournalBatch."Journal Template Name", KVSKBACommissionJournalBatch.Name, NextLineNo,
                                               Job) then
                                                 CurrReport.Skip;
                                             comJnlLineLoc."Calculation For" := comJnlLineLoc."Calculation For"::"2. Salesperson";
@@ -91,12 +64,6 @@ report 50102 "HISBuild up Job Commission"
                                             comJnlLineLoc."HISJob Postings Allowed Until" := Job."HISPostings Allowed Until";
                                         end;
                                 end;
-
-                                // IF ComLib.CreateNewJnlLineToJob(comJnlLineLoc, ComJnlBatch."Journal Template Name", ComJnlBatch.Name, NextLineNo,Job) THEN BEGIN
-                                //   comJnlLineLoc."Salesperson Code" := "Salesperson/Purchaser".Code;
-                                //   comJnlLineLoc."Posting Date" := PostDate;
-                                //   comJnlLineLoc."Posting Description" := Job.Description;
-                                //   comJnlLineLoc."Job Postings Allowed Until" := Job."Postings Allowed Until";
 
                                 if ComLib.FindJobCommissionRate(
                                   comJnlLineLoc."Calculation For", comJnlLineLoc."Salesperson Code",
@@ -259,7 +226,7 @@ report 50102 "HISBuild up Job Commission"
 
         trigger OnOpenPage()
         begin
-            if ComJnlBatch.Name = '' then
+            if KVSKBACommissionJournalBatch.Name = '' then
                 Error(Text000);
         end;
     }
@@ -277,7 +244,7 @@ report 50102 "HISBuild up Job Commission"
     var
         comJnlLineLoc: Record KVSKBACommissionJournalLine;
     begin
-        if ComJnlBatch.Name = '' then
+        if KVSKBACommissionJournalBatch.Name = '' then
             Error(Text000);
 
         if PostDate = 0D then
@@ -285,8 +252,8 @@ report 50102 "HISBuild up Job Commission"
 
         comJnlLineLoc.LockTable;
         comJnlLineLoc.Reset;
-        comJnlLineLoc.SetRange("Journal Template Name", ComJnlBatch."Journal Template Name");
-        comJnlLineLoc.SetRange("Journal Batch Name", ComJnlBatch.Name);
+        comJnlLineLoc.SetRange("Journal Template Name", KVSKBACommissionJournalBatch."Journal Template Name");
+        comJnlLineLoc.SetRange("Journal Batch Name", KVSKBACommissionJournalBatch.Name);
         if comJnlLineLoc.FindLast then
             NextLineNo := comJnlLineLoc."Line No." + 10000
         else
@@ -299,9 +266,9 @@ report 50102 "HISBuild up Job Commission"
     end;
 
     var
-        ComJnlBatch: Record KVSKBACommissionJournalBatch;
+        KVSKBACommissionJournalBatch: Record KVSKBACommissionJournalBatch;
         CustLedgEntry: Record "Cust. Ledger Entry";
-        ComLib: Codeunit KVSKBAComLib;
+        ComLib: Codeunit HISComLib;
         Window: Dialog;
         DocDateFilter: Text[250];
         PostDescript: Text[30];
@@ -323,22 +290,18 @@ report 50102 "HISBuild up Job Commission"
         UserSetup: Record "User Setup";
         Salesperson: Record "Salesperson/Purchaser";
 
-    internal procedure SetCurrentJnlBatch(comJnlBatchPar: Record KVSKBACommissionJournalBatch)
+    internal procedure SetCurrentJnlBatch(NewKVSKBACommissionJournalBatch: Record KVSKBACommissionJournalBatch)
     begin
-        ComJnlBatch := comJnlBatchPar;
+        KVSKBACommissionJournalBatch := NewKVSKBACommissionJournalBatch;
     end;
 
-    internal procedure SetDate(dateFilterTextPar: Text[250])
+    internal procedure SetDate(DateFilterText: Text[250])
     var
-        TextManagementLoc: Codeunit TextManagement;
-        glAccLoc: Record "G/L Account";
+        FilterTokens: Codeunit "Filter Tokens";
+        GLAccount: Record "G/L Account";
     begin
-        // Start ZPEBC001.dm
-        //IF applManagementLoc.MakeDateFilter(dateFilterTextPar) = 0 THEN;
-        if TextManagementLoc.MakeDateFilter(dateFilterTextPar) = 0 then;
-        // Stop ZPEBC001.dm
-        glAccLoc.SetFilter("Date Filter", dateFilterTextPar);
-        DocDateFilter := glAccLoc.GetFilter("Date Filter");
+        FilterTokens.MakeDateFilter(DateFilterText);
+        GLAccount.SetFilter("Date Filter", DateFilterText);
+        DocDateFilter := GLAccount.GetFilter("Date Filter");
     end;
-    */
 }

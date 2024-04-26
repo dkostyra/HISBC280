@@ -2,33 +2,21 @@ tableextension 50014 "HISPurchase Line" extends "Purchase Line"
 {
     fields
     {
-        // TODO: HIS MinValue cannot be changed anymore. User has to modify the unit cost instead
-        /*
-        //Unsupported feature: Property Modification (MinValue) on ""Line Discount %"(Field 27)".
-           { 27  ;   ;Line Discount %     ;Decimal       ;OnValidate=VAR
-        ...
-                                                   DecimalPlaces=0:5;
-                                                   MinValue=-100;
-                                                   MaxValue=100 }
-        ...
-        */
-
-        modify("Requested Receipt Date")
+        modify("No.")
         {
             trigger OnAfterValidate()
             begin
-                if "Requested Receipt Date" <> 0D then
-                    Validate("HISReceipt not later than", "Requested Receipt Date");
+                if Rec."No." <> '' then
+                    GetFAPostingDim(Rec);
             end;
         }
-
         modify("KVSPSABudget Line No.")
         {
             trigger OnAfterValidate()
             var
                 KVSPSAJobBudgetLine: Record "KVSPSA Job Budget Line";
-                KVSPSAFindPSPAndBudgetLine: Codeunit KVSPSAFindPSPAndBudgetLine;
                 HISEnumMapping: Codeunit HISEnumMapping;
+                KVSPSAFindPSPAndBudgetLine: Codeunit KVSPSAFindPSPAndBudgetLine;
                 ErrorText: Text;
             begin
                 if Rec."KVSPSABudget Line No." <> 0 then
@@ -37,16 +25,47 @@ tableextension 50014 "HISPurchase Line" extends "Purchase Line"
                                 KVSPSAJobBudgetLine, ErrorText)
                     then
                         Rec.Validate("Expected Receipt Date", KVSPSAJobBudgetLine."Starting Date");
-
             end;
         }
+        modify("Job No.")
+        {
+            trigger OnBeforeValidate()
+            begin
+                if Rec."Job No." <> xRec."Job No." then
+                    Rec.TestStatusOpen();
+            end;
 
+        }
+        modify("Line Discount %")
+        {
+            trigger OnBeforeValidate()
+            var
+                MinDiscountErr: Label 'The minimum value that is allowed for %1 is -100.', comment = '%1 = Fieldcaption of Line Discount %';
+            begin
+                if Rec."Line Discount %" < -100 then
+                    Error(MinDiscountErr, Rec.FieldCaption("Line Discount %"));
+            end;
+        }
+        modify("Unit Cost (LCY)")
+        {
+            trigger OnAfterValidate()
+            begin
+                Rec.InitOutstandingAmount();
+            end;
+        }
+        modify("Requested Receipt Date")
+        {
+            trigger OnAfterValidate()
+            begin
+                if "Requested Receipt Date" <> 0D then
+                    Validate("HISReceipt not later than", "Requested Receipt Date");
+            end;
+        }
         field(50000; "HISActual Quantity"; Decimal)
         {
             Caption = 'Actual Quantity';
             DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
-
 
             trigger OnValidate()
             var
@@ -181,29 +200,71 @@ tableextension 50014 "HISPurchase Line" extends "Purchase Line"
             DataClassification = CustomerContent;
             Description = 'HIS399';
         }
-        field(50600; "HISOutstAmt w. OH Lvl 1 (LCY)"; Decimal)
+        field(50600; HISOutstAmtWithOHLvl1LCY; Decimal)
         {
             AutoFormatType = 1;
             Caption = 'Outstanding Amount (LCY) excl. VAT With Overhead Level 1';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
-        field(50601; "HISOutstAmt w. OH Lvl 2 (LCY)"; Decimal)
+        field(50601; HISOutstAmtWithOHLvl2LCY; Decimal)
         {
             AutoFormatType = 1;
             Caption = 'Outstanding Amount (LCY) excl. VAT With Overhead Level 2';
             DataClassification = CustomerContent;
             Editable = false;
         }
-
     }
 
+    trigger OnInsert()
+    begin
+        GetFAPostingDim(Rec);
+    end;
+
+    var
+        InitOutstandingAmounts: Boolean;
+
+    internal procedure GetFAPostingDim(var PurchaseLineVar: Record "Purchase Line")
+    var
+        FaPostingDimLoc: Record "HISFA Posting Type Dimensions";
+        DimensionManagement: Codeunit DimensionManagement;
+    begin
+        if PurchaseLineVar.Type = PurchaseLineVar.Type::"Fixed Asset" then
+            FaPostingDimLoc.AssignFAPostingDim(FaPostingDimLoc."FA Posting Type"::"Acquisition Cost",
+              false, PurchaseLineVar."Dimension Set ID");
+        DimensionManagement.UpdateGlobalDimFromDimSetID(PurchaseLineVar."Dimension Set ID", PurchaseLineVar."Shortcut Dimension 1 Code", PurchaseLineVar."Shortcut Dimension 2 Code");
+    end;
+
+    internal procedure GetInitOutstandingAmounts(): Boolean
+    begin
+        exit(InitOutstandingAmounts);
+    end;
+
+    internal procedure HISInitOutStandingAmountWithOverhead()
+    var
+        AdditionManagement: Codeunit HISAdditionManagement;
+    begin
+        if Rec.Quantity = 0 then begin
+            Rec.HISOutstAmtWithOHLvl1LCY := 0;
+            Rec.HISOutstAmtWithOHLvl2LCY := 0;
+        end else begin
+            Rec.HISOutstAmtWithOHLvl1LCY :=
+                Rec."Outstanding Amount" * (1 + AdditionManagement.GetAdditionLevel1(Rec."Job No.", Rec."Gen. Prod. Posting Group", Rec.GetDate(), false) / 100);
+            Rec.HISOutstAmtWithOHLvl2LCY :=
+              Rec.HISOutstAmtWithOHLvl1LCY * (1 + AdditionManagement.GetAdditionLevel2(Rec."Job No.", Rec."Gen. Prod. Posting Group", Rec.GetDate()) / 100);
+            Rec.HISOutstAmtWithOHLvl1LCY := Round(Rec.HISOutstAmtWithOHLvl1LCY);
+            Rec.HISOutstAmtWithOHLvl2LCY := Round(Rec.HISOutstAmtWithOHLvl2LCY);
+        end;
+    end;
+
+    internal procedure SetInitOutstandingAmounts(NewValue: Boolean)
+    begin
+        InitOutstandingAmounts := NewValue;
+    end;
+
     internal procedure UpdateQtyBaseAndWorkPackageCodeFromPurchInvLedgerEntry()
-    VAR
-        KVSPSAPurchInvLedgerEntry: Record "KVSPSAPurch. Inv. Ledger Entry";
+    var
         PurchInvLedgerEntry: Record "KVSPSAPurch. Inv. Ledger Entry";
-        PurchInvLedEntries: Page "KVSPSAPurch. Inv. Led. Entries";
         InvLedgerEntryContextErr: Label 'You can only use invoice entries for resources related to a project.';
     begin
         if (Type <> Type::Resource) or
@@ -222,36 +283,23 @@ tableextension 50014 "HISPurchase Line" extends "Purchase Line"
 
         Rec.Validate("KVSPSAWork Package Code", PurchInvLedgerEntry."Work Package Code");
         if Rec.Quantity = 0 then begin
-            PurchInvLedgerEntry.CALCSUMS("Quantity (Base)");
+            PurchInvLedgerEntry.CalcSums("Quantity (Base)");
             Rec.Validate("Quantity (Base)", (PurchInvLedgerEntry."Quantity (Base)" * (-1)));
         end;
         Rec.Modify();
     end;
 
-    internal PROCEDURE ValidateJobNoToPurchLine(FieldNumber: Integer; ShortcutDimCode: Code[20]);
-    VAR
+    internal procedure ValidateJobNoToPurchLine(FieldNumber: Integer; ShortcutDimCode: Code[20]);
+    var
         ExtDimensionMgt: Codeunit HISExtDimensionMgt;
         JobNoDimValue: Code[20];
-    BEGIN
-        IF Rec."Job No." <> '' THEN
+    begin
+        if Rec."Job No." <> '' then
             exit;
 
         JobNoDimValue := ExtDimensionMgt.GetJobNoFromShortCutDim(ShortcutDimCode, FieldNumber);
 
-        Rec.VALIDATE("Job No.", JobNoDimValue);
-        Rec.MODIFY;
-    END;
-
-    internal procedure SetInitOutstandingAmounts(NewValue: Boolean)
-    begin
-        InitOutstandingAmounts := NewValue;
+        Rec.Validate("Job No.", JobNoDimValue);
+        Rec.Modify();
     end;
-
-    internal procedure GetInitOutstandingAmounts(): Boolean
-    begin
-        exit(InitOutstandingAmounts);
-    end;
-
-    var
-        InitOutstandingAmounts: Boolean;
 }

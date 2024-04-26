@@ -8,14 +8,14 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
     // ---------------------------------------------------------------
     // 000 2021-12-10  stw     54/50        On Release of Forecast, Job Forecast entries will be created.
 
-    Permissions = tabledata "HISJob Forecast Entry" = rimd;
+    Permissions = tabledata HISJobForecastEntry = rimd;
 
     var
         NextEntryNo: Integer;
 
     local procedure MakeOldEntriesObsolete(var JobForecastHeaderVar: Record "KVSPSAJob Forecast Header")
     var
-        JobForecastEntryLoc: Record "HISJob Forecast Entry";
+        JobForecastEntryLoc: Record HISJobForecastEntry;
     begin
         JobForecastEntryLoc.Reset();
         JobForecastEntryLoc.SetRange(JobForecastEntryLoc."Job No.", JobForecastHeaderVar."Job No.");
@@ -32,7 +32,7 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
 
     local procedure UpdateEntriesForecast(var JobForecastHeaderVar: Record "KVSPSAJob Forecast Header"; SetLatestVersionPar: Boolean)
     var
-        JobForecastEntryLoc: Record "HISJob Forecast Entry";
+        JobForecastEntryLoc: Record HISJobForecastEntry;
     begin
         JobForecastEntryLoc.Reset();
         JobForecastEntryLoc.SetRange(JobForecastEntryLoc."Job Forecast No.", JobForecastHeaderVar."No.");
@@ -43,7 +43,7 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
 
     local procedure DeleteOldEntriesOnANewRelease(var JobForecastHeaderVar: Record "KVSPSAJob Forecast Header")
     var
-        JobForecastEntryLoc: Record "HISJob Forecast Entry";
+        JobForecastEntryLoc: Record HISJobForecastEntry;
     begin
         JobForecastEntryLoc.Reset();
         JobForecastEntryLoc.SetRange("Job Forecast No.", JobForecastHeaderVar."No.");
@@ -87,7 +87,7 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
 
     local procedure CreateJobAccEntryFromPSP(var JobForecastHeaderVar: Record "KVSPSAJob Forecast Header"; var JobForecastLineVar: Record "KVSPSAJob Forecast Line")
     var
-        JobForecastEntryLoc: Record "HISJob Forecast Entry";
+        JobForecastEntryLoc: Record HISJobForecastEntry;
     begin
         JobForecastEntryLoc.Init();
         JobForecastEntryLoc."Entry No." := NextEntryNo;
@@ -119,7 +119,7 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
 
     local procedure CreateJobAccEntryFromBudgetEntry(var JobForecastHeaderVar: Record "KVSPSAJob Forecast Header"; var JobForecastDetailLineVar: Record HISJobForecastDetailLine)
     var
-        JobForecastEntryLoc: Record "HISJob Forecast Entry";
+        JobForecastEntryLoc: Record HISJobForecastEntry;
         HISConvertEnum: Codeunit HISConvertEnum;
     begin
         JobForecastEntryLoc.Init();
@@ -154,7 +154,7 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
 
     local procedure GetNextEntyNo(): Integer
     var
-        JobForecastEntryLoc: Record "HISJob Forecast Entry";
+        JobForecastEntryLoc: Record HISJobForecastEntry;
     begin
         JobForecastEntryLoc.Reset();
         JobForecastEntryLoc.LockTable();
@@ -166,7 +166,7 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
     [EventSubscriber(ObjectType::Table, Database::Job, OnAfterDeleteEvent, '', false, false)]
     local procedure DeleteJobForecastEntriesAfterDeleteJob(var Rec: Record Job; RunTrigger: Boolean)
     var
-        JobForecastEntryLoc: Record "HISJob Forecast Entry";
+        JobForecastEntryLoc: Record HISJobForecastEntry;
     begin
         if Rec.IsTemporary then
             exit;
