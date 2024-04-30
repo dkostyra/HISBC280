@@ -845,7 +845,18 @@ tableextension 50038 HISJob extends Job
             Message(PurchOrdersExistMsg);
     end;
 
+    procedure HISSetNoSeriesForNewJob(NewValue: Code[20])
+    begin
+        NoSeriesCode := NewValue;
+    end;
+
+    procedure HISGetNoSeriesForNewJob(): Code[20]
+    begin
+        exit(NoSeriesCode);
+    end;
+
     var
+        NoSeriesCode: Code[20];
         ZeroDateFormula: DateFormula;
         C_HIS_CheckWarrantyDate1Err: Label '%1 is not allowed to be before %2.';
         C_HIS_CheckWarrantyDate2Err: Label '%1 is not allowed to be after %2.';

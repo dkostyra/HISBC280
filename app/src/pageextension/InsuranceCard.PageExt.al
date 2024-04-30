@@ -37,7 +37,7 @@ pageextension 50125 "HISInsurance Card" extends "Insurance Card"
             {
                 ApplicationArea = All;
 
-               trigger OnValidate()
+                trigger OnValidate()
                 begin
                     CurrPage.Update();
                 end;
@@ -121,7 +121,8 @@ pageextension 50125 "HISInsurance Card" extends "Insurance Card"
                 SubPageLink = Code = field("No.");
                 SubPageView = sorting(Code, "Line No.");
             }
-            part("HISInsurance Text"; "HISInsurance Text")
+            // TODO: Nicht kompilierbar
+            //part("HISInsurance Text"; "HISInsurance Text")
             part(HISInsuranceTextPart; HISInsuranceTextPart)
             {
                 ApplicationArea = All;

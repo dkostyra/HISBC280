@@ -2,9 +2,9 @@ OBJECT Codeunit 5026252 Copy PSP Template Management
 {
   OBJECT-PROPERTIES
   {
-    Date=26.02.20;
-    Time=12:00:00;
-    Version List=PSA14.00.20;
+    Date=06.09.23;
+    Time=13:53:02;
+    Version List=PSA14.00.20,HIS14.00,KVS14.36;
   }
   PROPERTIES
   {
@@ -79,6 +79,11 @@ OBJECT Codeunit 5026252 Copy PSP Template Management
       InsertNewPSPHeader(PSPHeaderLoc);
 
       IF ExistsPSPLines(PSPHeaderLoc) THEN BEGIN
+        // START KVS001.stw
+        IF HideMessage THEN BEGIN
+          EXIT; //Skip this Job
+        END;
+        // STOP KVS001.stw
         ERROR(C_PSA_PSPExistsErr);
       END;
 
@@ -351,6 +356,8 @@ OBJECT Codeunit 5026252 Copy PSP Template Management
       CustomerLoc@5025854 : Record 18;
       TemplateSkillLoc@5025856 : Record 5025901;
       PSPLineSkillLoc@5025855 : Record 5025900;
+      _KVSLoc_@50000 : Boolean;
+      ExtPSAJobPSPLineLoc@50001 : Codeunit 50121;
     BEGIN
       // Creates a new PSP Line from a Template Line
       WITH NewPSPLineLoc DO BEGIN
@@ -365,8 +372,14 @@ OBJECT Codeunit 5026252 Copy PSP Template Management
         // start psa002.mr
         IF NewStartDate = 0D THEN BEGIN
         // stop psa002.mr
+          // VALIDATE("Ending Date",Job."Ending Date"); // Duration Calculation
           "Starting Date" := Job."Starting Date";
-          VALIDATE("Ending Date",Job."Ending Date"); // Duration Calculation
+          END ELSE BEGIN
+            "Starting Date" := ExtPSAJobPSPLineLoc.GetStartingDate(NewPSPLineLoc);
+          END;
+          "Ending Date" := ExtPSAJobPSPLineLoc.GetEndingDate(NewPSPLineLoc);
+          VALIDATE("Ending Date");
+          // STOP KVS001.stw
         // start psa002.mr
         END ELSE BEGIN
           "Starting Date" := NewStartDate;
@@ -408,6 +421,9 @@ OBJECT Codeunit 5026252 Copy PSP Template Management
         "Differing Sales Description 2" := PSPLineTemplatePar."Differing Sales Description 2";
         "Use as bundle" := PSPLineTemplatePar."Use as bundle";
 
+        // HIS310.DAKO++
+        HIS_TransferAdditionalFields(NewPSPLineLoc,PSPLineTemplatePar);
+        // HIS310.DAKO--
         //start psa010.mr
         IF PSPLineTemplatePar.Type = PSPLineTemplatePar.Type::"Work Package" THEN
           CASE PSPLineTemplatePar."Budget calculation" OF
@@ -498,6 +514,10 @@ OBJECT Codeunit 5026252 Copy PSP Template Management
           "Ending Date" := 0D;
         END;
 
+        // START KVS001.stw
+        VALIDATE("Outline Agreement Performance",PSPLineTemplatePar."Outline Agreement Performance");
+        // STOP KVS001.stw
+
         DefInsertByTemplate(TRUE); // to avoid insert Skill by WP
         // START PSA016.stw
         "Dimension Set ID" := PSADimMgt.MergeDimensionIDSetInExistingSet("Dimension Set ID",PSPLineTemplatePar."Dimension Set ID",FALSE);
@@ -535,6 +555,9 @@ OBJECT Codeunit 5026252 Copy PSP Template Management
                 (PSPLineTemplatePar."Invoicing Quantity" <> "Invoicing Quantity")
             THEN
               VALIDATE("Invoicing Quantity",PSPLineTemplatePar."Invoicing Quantity");
+            // HIS.DAKO++
+            "Sales Budget Blocked" := SetSalesBudgetBlocked("No.");
+            // HIS.DAKO--
             MODIFY(FALSE);
           END;
       END;
@@ -585,6 +608,11 @@ OBJECT Codeunit 5026252 Copy PSP Template Management
         "Task Code" := NewPSPLinePar."Task Code";
         "Step Code" := NewPSPLinePar."Step Code";
         Description := BudgetLineTemplatePar.Description;
+
+        // HIS301.DAKO++
+        "Budget Calculation" := BudgetLineTemplatePar."Budget Calculation";
+        // HIS301.DAKO--
+
         IF ("Work Type Code" <> BudgetLineTemplatePar."Work Type Code") AND
            (BudgetLineTemplatePar."Work Type Code" <> '')
         THEN
@@ -606,6 +634,18 @@ OBJECT Codeunit 5026252 Copy PSP Template Management
       //  "Starting Date" := NewPSPLinePar."Starting Date";
       //  "Ending Date" := NewPSPLinePar."Ending Date";
       //stop psa013.mr
+
+        // START KVS001.stw
+        IF BudgetLineTemplatePar."Effort Type Code" <> '' THEN BEGIN
+          VALIDATE("Effort Type Code",BudgetLineTemplatePar."Effort Type Code");
+        END;
+        IF BudgetLineTemplatePar."Purchase By Vendor" <> '' THEN BEGIN
+          VALIDATE("Purchase By Vendor",BudgetLineTemplatePar."Purchase By Vendor");
+        END;
+        IF BudgetLineTemplatePar."Direct Unit Cost (LCY)" <> 0 THEN BEGIN
+          VALIDATE("Direct Unit Cost (LCY)",BudgetLineTemplatePar."Direct Unit Cost (LCY)");
+        END;
+        // STOP KVS001.stw
 
         // START PSA009.stw
         OnAfterCopyBudgetLineFieldsFromTemplate(BudgetLineTemplatePar,NewBudgetLineLoc);
@@ -736,7 +776,10 @@ OBJECT Codeunit 5026252 Copy PSP Template Management
     LOCAL PROCEDURE JobHasValidStatusForPosting@5025867() : Boolean;
     BEGIN
       // START PSA006.stw
-      IF JobSetup."Job Posting in Quote" THEN BEGIN
+      // START KVS001.stw
+      // IF JobSetup."Job Posting in Quote" THEN BEGIN
+      IF Job."Job Posting in Quote" THEN BEGIN
+      // STOP KVS001.stw
         EXIT(Job.Status IN [Job.Status::Quote,Job.Status::Open]);
       END;
       EXIT(Job.Status = Job.Status::Open);
@@ -788,6 +831,33 @@ OBJECT Codeunit 5026252 Copy PSP Template Management
     BEGIN
     END;
 
+    LOCAL PROCEDURE _KVSF_@50000();
+    BEGIN
+    END;
+    LOCAL PROCEDURE _HISFNC_@60000();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE SetSalesBudgetBlocked@60001(pWorkPackage@60000 : Code[20]) : Boolean;
+    VAR
+      rWorkPackage@60001 : Record 5026269;
+    BEGIN
+      // HIS.DAKO++
+      IF NOT rWorkPackage.GET(pWorkPackage) THEN
+        EXIT(FALSE);
+      EXIT(rWorkPackage."Sales Budget Blocked")
+      // HIS.DAKO--
+    END;
+
+    LOCAL PROCEDURE HIS_TransferAdditionalFields@50001(VAR pNewPSPLine@50000 : Record 5026264;pPSPLineTemplate@50001 : Record 5025878);
+    BEGIN
+      // HIS301.DAKO++
+      pNewPSPLine."Print Order No. Addition" := pPSPLineTemplate."Print Order No. Addition";
+      pNewPSPLine."Differ. Budget Calculation" := pPSPLineTemplate."Differ. Budget Calculation";
+      pNewPSPLine."Subproject Manager" := pPSPLineTemplate."Sub-Project Manager";
+      // HIS301.DAKO--
+    END;
+
     BEGIN
     {
       ------------------------------------------------------------------------------
@@ -827,6 +897,29 @@ OBJECT Codeunit 5026252 Copy PSP Template Management
       015 2019-02-08  stw  2176         More Respect for Autoactivity.
       016 2019-06-14  stw  2249         Moved Function into PSA DimMgt.
       017 2019-11-18  stw  1958         if a block is textended, the reference from Job. PSP Template code is wrong
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-09  stw     39           Transfer Outline Agreement Performance - From TemplateLine to PSPLine
+                              108          Fill Starting Date with Actual Month-Date
+                              128          Functions added: SetForceStartingDateFromJob
+                                           Global added: ForceStartingDateFromJob
+                              185          Use Effort Type From Template
+                              697          transfer new fields from budget line template
+                              901          Transfer Price only, if filled.
+                              380          If the job has "Posting in Quote" allowed, keep work status in PSP Lines
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSTECHNIK GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001         2021-08-02  DAKO    200053731    Transfer "Print Order No. Addition"
+      002         2021-09-01  DAKO    200053730    Transfer "budget Calculation, "Differ. Budget Calculation"
+      003         2022-05-16  DAKO    Merge        New Function SetSalesBudgetBlocked
     }
     END.
   }
