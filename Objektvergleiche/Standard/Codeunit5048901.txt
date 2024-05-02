@@ -153,7 +153,7 @@ OBJECT Codeunit 5048901 Com. Lib
     PROCEDURE CancelComEntries@1140002(VAR comEntryVar@1140001 : Record 5048883);
     VAR
       comJnlLineLoc@1140000 : Record 5048885;
-      C_KFW000Loc@1140002 : TextConst 'DEU=Mîchten Sie die markierten Posten stornieren?;ENU=Do you want to cancel the marked entries?';
+      C_KFW000Loc@1140002 : TextConst 'DEU=M‚Äùchten Sie die markierten Posten stornieren?;ENU=Do you want to cancel the marked entries?';
       C_KFW001Loc@1140003 : TextConst 'DEU=Die markierten Posten wurden storniert.;ENU=The marked entries were canceled.';
     BEGIN
       IF NOT CONFIRM(C_KFW000Loc, FALSE) THEN BEGIN
@@ -436,7 +436,7 @@ OBJECT Codeunit 5048901 Com. Lib
     PROCEDURE CancelJobComEntries@50002(VAR comEntryVar@1140001 : Record 5048883);
     VAR
       comJnlLineLoc@1140000 : Record 5048885;
-      C_KFW000Loc@1140002 : TextConst 'DEU=Mîchten Sie die markierten Posten stornieren?;ENU=Do you want to cancel the marked entries?';
+      C_KFW000Loc@1140002 : TextConst 'DEU=M‚Äùchten Sie die markierten Posten stornieren?;ENU=Do you want to cancel the marked entries?';
       C_KFW001Loc@1140003 : TextConst 'DEU=Die markierten Posten wurden storniert.;ENU=The marked entries were canceled.';
     BEGIN
       IF NOT CONFIRM(C_KFW000Loc, FALSE) THEN BEGIN
@@ -665,6 +665,8 @@ OBJECT Codeunit 5048901 Com. Lib
                                         - Length of 2 Parameters enlarged from 10 to 20
       002 2017-09-22  DM   1707         OMA Tool suggestions applied
       003 2018-05-15  tme  0369         Var salesPersonCodePar enlarged to 20
+
+      HIS.DAKO  Transfer additional Job Fields to Com. Journal Line
     }
     END.
   }

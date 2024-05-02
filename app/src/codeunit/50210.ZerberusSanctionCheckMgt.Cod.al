@@ -998,9 +998,8 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
            (Rec.City <> xRec.City) or
            (Rec."Country/Region Code" <> xRec."Country/Region Code") or
            (Rec."Post Code" <> xRec."Post Code")
-        then begin
+        then
             SetSanctionCheckStatusPendingOnCust(Rec, false);
-        end;
     end;
 
     local procedure SkipFullCheck(Customer: Record Customer): Boolean
@@ -1018,17 +1017,16 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
     [EventSubscriber(ObjectType::Table, Database::Vendor, OnBeforeModifyEvent, '', false, false)]
     local procedure SetSanctionCheckStatusOnModifyVend(var Rec: Record Vendor; var xRec: Record Vendor; RunTrigger: Boolean)
     begin
-        if Rec.IsTemporary or not RunTrigger then begin
+        if Rec.IsTemporary or not RunTrigger then
             exit;
-        end;
+
         if (Rec.Name <> xRec.Name) or
            (Rec.Address <> xRec.Address) or
            (Rec.City <> xRec.City) or
            (Rec."Country/Region Code" <> xRec."Country/Region Code") or
            (Rec."Post Code" <> xRec."Post Code")
-        then begin
+        then
             SetSanctionCheckStatusPendingOnVend(Rec, false);
-        end;
     end;
 
     local procedure SkipFullCheck(Vendor: Record Vendor): Boolean

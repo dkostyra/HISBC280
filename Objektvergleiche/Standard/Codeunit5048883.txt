@@ -2,9 +2,9 @@ OBJECT Codeunit 5048883 Purchase Lib
 {
   OBJECT-PROPERTIES
   {
-    Date=23.06.21;
-    Time=01:00:00;
-    Version List=ZPE14.00.30;
+    Date=07.11.22;
+    Time=15:45:57;
+    Version List=ZPE14.00.30,KVS14.06;
   }
   PROPERTIES
   {
@@ -1759,6 +1759,11 @@ OBJECT Codeunit 5048883 Purchase Lib
       // this functin contains the code to delete added tables to a Purchase Line
       // it will be called in Table 37 - Ondelete
       //
+      // HIS.DAKO++
+      // Document Texts for header disappear when Line No = 0.
+      IF PurchLinePar."Line No." = 0 THEN
+        EXIT;
+      // HIS.DAKO--
       PurchDocTextLoc.RESET;
       PurchDocTextLoc.SETRANGE("Document Type",PurchLinePar."Document Type");
       PurchDocTextLoc.SETRANGE("Document No.",PurchLinePar."Document No.");
@@ -3376,6 +3381,12 @@ OBJECT Codeunit 5048883 Purchase Lib
         PurchHeaderVar."Assigned User ID" := USERID;
       END;
       // Stop KFW045.dm
+
+      // HIS.DAKO++
+      PurchSetup.GET;
+      IF NOT PurchSetup."Set Purchaser in Purch. Doc." THEN
+        PurchHeaderVar."Assigned User ID" := '';
+      // HIS.DAKO--
     END;
 
     PROCEDURE TestAdditionalTableRelationatT39@5487185(PurchaseLinePar@5487185 : Record 39);
@@ -3879,6 +3890,9 @@ OBJECT Codeunit 5048883 Purchase Lib
       013 2019-07-23  tme  0642     At Publisher OnCheckQtyToReceiveInTab39ChangeQtyatOverdelivery Parameter xRecQty added
       014 2019-09-18  tme  0661     Parameter DescrPar enlarged to Text 100 at Function InsertBundleLines
       015 2020-03-16  gte  0768     Fix Parameter Length in Fct: InsertBundleLines
+
+
+      HIS.DAKO: 2022-11-07  DeleteAddedTablesTab39 only when Line No. <> 0
     }
     END.
   }

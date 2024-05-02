@@ -2,9 +2,9 @@ OBJECT Codeunit 5048888 Purch. Price Calc. Lib
 {
   OBJECT-PROPERTIES
   {
-    Date=09.05.17;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=KFW10.00.20;
+    Version List=KFW10.00.20,KVS14.00;
   }
   PROPERTIES
   {
@@ -78,6 +78,10 @@ OBJECT Codeunit 5048888 Purch. Price Calc. Lib
       WITH PurchLineVar DO BEGIN
         SETRANGE("Unit of Measure Code",CurrentPurchLinePar."Unit of Measure Code");
         SETRANGE("Qty. per Unit of Measure",CurrentPurchLinePar."Qty. per Unit of Measure");
+        // START KVS001.stw
+        SETRANGE(Description,CurrentPurchLinePar.Description);
+        SETRANGE("Description 2",CurrentPurchLinePar."Description 2");
+        // STOP KVS001.stw
         FilterPurchLineToSumUpQty2(PurchLineVar);
       END; // WITH PurchLineVar DO
     END;
@@ -763,6 +767,14 @@ OBJECT Codeunit 5048888 Purch. Price Calc. Lib
       No. Date        Dev  ToDo         Description
       ---------------------------------------------------------------
       000 2016-12-13  wme  545          Object created.
+
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-13  stw     HIS213       for HIS: 21-02-24 DAKO involve Description in GetPurchLinesSameItemInDoc
     }
     END.
   }

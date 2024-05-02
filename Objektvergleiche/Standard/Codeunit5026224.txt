@@ -2,13 +2,15 @@ OBJECT Codeunit 5026224 ZDE-Cancel-Function
 {
   OBJECT-PROPERTIES
   {
-    Date=26.02.20;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA14.00.20;
+    Version List=PSA14.00.20,KVS14.00;
   }
   PROPERTIES
   {
-    Permissions=TableData 5026246=rimd,
+    Permissions=TableData 5200=r,
+                TableData 5207=ri,
+                TableData 5026246=rimd,
                 TableData 5026247=rimd;
     OnRun=BEGIN
           END;
@@ -322,6 +324,13 @@ OBJECT Codeunit 5026224 ZDE-Cancel-Function
       029 2017-09-29  stw  1717         Centralize Field Transfer from JobTimeEntry to Journal Line
       030 2019-09-02  stw  2287         new EventPublisher
       031 2019-10-22  stw  2287         New EventPublisher for Success Message
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-09  stw     285          Property Permission extended TableID: 5200 r, 5207 ri
     }
     END.
   }

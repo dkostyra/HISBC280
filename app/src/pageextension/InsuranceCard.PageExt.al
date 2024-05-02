@@ -117,6 +117,7 @@ pageextension 50125 "HISInsurance Card" extends "Insurance Card"
                 SubPageLink = Code = field("No.");
                 SubPageView = sorting(Code, "Line No.");
             }
+
             part(HISInsuranceTextPart; HISInsuranceTextPart)
             {
                 ApplicationArea = All;
