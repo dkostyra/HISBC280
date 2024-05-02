@@ -215,7 +215,7 @@ codeunit 50036 HISJobAccSchedManagement
     local procedure GetInfosFromForecastEntries(var JobAccountVar: Record "KVSPSAJob Account"; var JobAccScheduleLineVar: Record "KVSPSAJob Acc. Schedule Line"; var JobColumnLayoutVar: Record "KVSPSAJob Column Layout"; AccSchedName: Record "KVSPSAJob Acc. Schedule Name"): Decimal;
     var
 #pragma warning disable AL0432 // TODO: - replace with rolling planning
-        ForecastEntry: Record "HISJob Forecast Entry";
+        ForecastEntry: Record HISJobForecastEntry;
 #pragma warning restore AL0432 // TODO: - replace with rolling planning
         C_KVS_UnsupportedCombErr: Label 'Forecast can only be calculated by column layout %1 = %2.';
     begin

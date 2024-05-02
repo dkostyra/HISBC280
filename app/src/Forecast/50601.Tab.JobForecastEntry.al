@@ -1,22 +1,6 @@
-#pragma warning disable AL0432 // TODO: - // ToDo : Forecast
-table 50601 "HISJob Forecast Entry"
+#pragma warning disable AL0432 // TODO:  Forecast
+table 50601 HISJobForecastEntry
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-11  stw     54           Add New Fields:
-    //                                       - 50500 Overhead Level 1 (LCY) (Decimal)
-    //                                       - 50501 Overhead Level 2 (LCY) (Decimal)
-    //                                       - 50502 Administration Overhead (LCY) (Decimal)
-    //                                       - 50503 Sales Overhead (LCY) (Decimal)
-    //                                       - 50504 Risk Overhead (LCY) (Decimal)
-    //                                       - 50505 Interest Overhead (LCY) (Decimal)
-    //                                       - 50510 Total Cost with Overhead (LCY) (Decimal)
-    //                                       (Also added for SIFT-Fields) in KEy: Active,Job Status,Job Account No.,Sales Job Account No.,Job No.,Job Budget Name,Global Dimension 1 Code,Global Dimension 2 Code,Date
-    //                         195          New Field 90000 "Job No. Filter" Code20
-
     Caption = 'Job Forecast Entry';
     DataClassification = CustomerContent;
     DrillDownPageId = "HISJob Forecast Entries";
@@ -74,17 +58,7 @@ table 50601 "HISJob Forecast Entry"
             DataClassification = EndUserIdentifiableInformation;
             Editable = false;
             TableRelation = User."User Name";
-            //This property is currently not supported
-            //TestTableRelation = false;
             ValidateTableRelation = false;
-            // ToDo : LookUp UserID
-
-            // trigger OnLookup()
-            // var
-            //     LoginMgt: Codeunit LogInManagement;
-            // begin
-            //     LoginMgt.LookupUserID("User ID");
-            // end;
         }
         field(31; "Release Date"; Date)
         {

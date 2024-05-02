@@ -2,7 +2,6 @@ pageextension 50125 "HISInsurance Card" extends "Insurance Card"
 {
     layout
     {
-
         modify("Insurance Vendor No.")
         {
             trigger OnAfterValidate()
@@ -10,8 +9,6 @@ pageextension 50125 "HISInsurance Card" extends "Insurance Card"
                 CurrPage.Update();
             end;
         }
-
-
 
         addafter("Insurance Vendor No.")
         {
@@ -57,7 +54,6 @@ pageextension 50125 "HISInsurance Card" extends "Insurance Card"
             field(HISStatus; Rec.HISStatus)
             {
                 ApplicationArea = All;
-
             }
         }
         addbefore(Posting)
@@ -121,8 +117,7 @@ pageextension 50125 "HISInsurance Card" extends "Insurance Card"
                 SubPageLink = Code = field("No.");
                 SubPageView = sorting(Code, "Line No.");
             }
-            // TODO: Nicht kompilierbar
-            //part("HISInsurance Text"; "HISInsurance Text")
+
             part(HISInsuranceTextPart; HISInsuranceTextPart)
             {
                 ApplicationArea = All;
@@ -159,8 +154,8 @@ pageextension 50125 "HISInsurance Card" extends "Insurance Card"
             {
                 ApplicationArea = All;
                 Caption = 'Formatted Preview';
-                ShowFilter = false;
                 Provider = HISInsuranceTextPart;
+                ShowFilter = false;
                 SubPageLink = "Table No." = const(5628),
                     Code = field(Code),
                     "Line No." = field("Line No.");

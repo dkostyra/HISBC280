@@ -153,7 +153,7 @@ OBJECT Codeunit 5048901 Com. Lib
     PROCEDURE CancelComEntries@1140002(VAR comEntryVar@1140001 : Record 5048883);
     VAR
       comJnlLineLoc@1140000 : Record 5048885;
-      C_KFW000Loc@1140002 : TextConst 'DEU=Mîchten Sie die markierten Posten stornieren?;ENU=Do you want to cancel the marked entries?';
+      C_KFW000Loc@1140002 : TextConst 'DEU=M‚Äùchten Sie die markierten Posten stornieren?;ENU=Do you want to cancel the marked entries?';
       C_KFW001Loc@1140003 : TextConst 'DEU=Die markierten Posten wurden storniert.;ENU=The marked entries were canceled.';
     BEGIN
       IF NOT CONFIRM(C_KFW000Loc, FALSE) THEN BEGIN
@@ -436,7 +436,7 @@ OBJECT Codeunit 5048901 Com. Lib
     PROCEDURE CancelJobComEntries@50002(VAR comEntryVar@1140001 : Record 5048883);
     VAR
       comJnlLineLoc@1140000 : Record 5048885;
-      C_KFW000Loc@1140002 : TextConst 'DEU=Mîchten Sie die markierten Posten stornieren?;ENU=Do you want to cancel the marked entries?';
+      C_KFW000Loc@1140002 : TextConst 'DEU=M‚Äùchten Sie die markierten Posten stornieren?;ENU=Do you want to cancel the marked entries?';
       C_KFW001Loc@1140003 : TextConst 'DEU=Die markierten Posten wurden storniert.;ENU=The marked entries were canceled.';
     BEGIN
       IF NOT CONFIRM(C_KFW000Loc, FALSE) THEN BEGIN
@@ -637,6 +637,7 @@ OBJECT Codeunit 5048901 Com. Lib
       END;
       // HIS.DAKO--
     END;
+
     LOCAL PROCEDURE TransferJobFieldsonCreateJnlLine@50005(VAR pComJnlLine@50000 : Record 5048885;pComEntryPar@50001 : Record 5048883);
     BEGIN
       // HIS.DAKO++
@@ -645,6 +646,7 @@ OBJECT Codeunit 5048901 Com. Lib
       pComJnlLine."Job Ledger Entry No." := pComEntryPar."Job Ledger Entry No.";
       // HIS.DAKO--
     END;
+
     BEGIN
     {
       ---------------------------------------------------------------

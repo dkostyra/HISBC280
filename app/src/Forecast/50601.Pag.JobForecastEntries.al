@@ -12,7 +12,7 @@ page 50601 "HISJob Forecast Entries"
     Caption = 'Job Forecast Entries';
     Editable = false;
     PageType = List;
-    SourceTable = "HISJob Forecast Entry";
+    SourceTable = HISJobForecastEntry;
     ObsoleteReason = 'Will be replaced by Rolling Planning.';
     ObsoleteState = Pending;
     ObsoleteTag = '20.3';

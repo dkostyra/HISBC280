@@ -1,83 +1,22 @@
 tableextension 50038 HISJob extends Job
 {
-    // #1..233
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-08  stw     153          Extend Status with Lost
-    //                         540          New Field: "Postings allowed until"
-    //                                       - Don't block job on validate "Final Invoice Created"
-    //                                       set function OpenEvalEntriesExisting from local to global
-    //                         38           IndividualFields
-    //                         281          New Field "Final Invoice Created" (Boolean)
-    //                         102          New Field "Job Posting in Quote"
-    //                         1055         new field 50601 Deactivated with Cl. Invoice (Boolean)
-    //                         51           New Field: Quote Value (LCY)
-    //                         54           New Field Purchase Liability w. OH.(LCY), Change Code
-    //                         96           New Field Purch. Liability w. OH.L2 (LCY)
-    //                         39           New Field 50800 Outline Agreement No. (Code 20)
-    //                         195          New Field 90000 "Job No. Filter" Code20
-    //                         70           Handle Diff. No. Series
-    //                         174          New function "CreateJobShipment"
-    //                         38           New Function for Job List PSA
-    //                         815/HIS009   New Fields "Job Proceeds", "Post. Sales Inv. Amount Adv."
-    //                         922          posting after "Closing Invoice created" allowed, if User "Edit Job Closing"
-    //                                       Delete Check in Bill-to contact no. OnValidate (Blocked -> Error Linked Entry)
-    //                         922          field 50000: DEU caption changed to "Schlussrechnungsdatum"
-    //                                      change status to completed: check UserSetup
-    //                         1093         Correct Captions, Editable False for HIS002
-    //                         1306         Skip Block Check
-    //                         1420         Transfer Administration Job from Job Template to new integrated Dimension Value
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS044  2020-01-14  DAKO    100049059    Field "Ext. Job No." Table relation added (no validation and no test)
-    // 002 HIS061  2020-02-06  DAKO    100049059    New Field "No. of Sub Jobs"
-    // 003 HIS093  2020-06-24  DAKO    100056249    New DropDown FieldGroup Field "Responsibility Center"
-    // 004 HIS102  2020-07-31  DAKO    KT1082/83    New Fields "HISWarranty Begin Date", "HISWarranty End Date", "HISWarranty Duration", "HISPlanned Warranty Begin Date", "Priority", "Order Estimation"
-    // 005 HIS108  2020-08-11  DAKO    100058059    New Fields "Request Date", "Offer Date"
-    // 006 HIS121  2020-09-10  DAKO    100059500    New Field "Post. Sales CrM. Amount Adv."
-    // 007 HIS122  2020-09-10  DAKO    100059501    New Field "No. of archived Purch. Orders"
-    // 008 HIS197  2021-02-02  DAKO    200043730    Transfer Responsibility Center from Template
-    // 009 HIS206  2021-02-12  DAKO    200045731    New Fields "Order Date", "Shipping Date", "Planned Ending Date"
-    // 021 HIS253  2021-05-10  DAKO    200047176    New Function Call "HisMgt.UpdateDocsFromJob" to Update Dimensions in open Documents
-    // 022 HIS273  2021-06-14  DAKO    200051797    New Field "Business Area"
-    // 023 HIS284  2021-06-15  DAKO    200051037    New Field "Credit Booking"
-    // 025 HIS     2022-05-12  DAKO    Merge        New Fields 50050..50068
-    // 026 HIS     2023-02-28  DAKO                 New Field VT Job No.
-    // 027 HIS     2023-03-02  DAKO                 New Field "Product Comm. Grp. Code"
-    // 028 HIS     2023-05-05  DAKO                 New Field "Commission Posted"
-    // 029 HIS     2023-07-10  DAKO                 New Fields for Audit Result
-    // 030 HIS     2023-07-18  DAKO                 New Field "Job Classification"
-    // 031 HIS     2023-09-06  DAKO                 New Fields "PL AT", "PL AT Name", "PL IT", "PL IT Name"
-    // 032 HIS     2023-10-17  DAKO                 Status finish "No Quote Check Job finish"
     fields
     {
-        modify(status)
+        modify("Bill-to Customer No.")
         {
-            Trigger onbeforevalidate()
+            trigger OnAfterValidate()
             var
-                UserSetupLoc: Record "User Setup";
-                JobStatusBudgetModifCheck: Codeunit HISJobStatusBudgetModifCheck;
-                C_KVS_UseSetLostFunctionErr: Label 'Status "Lost" must only be set with Function "Set Job Lost".';
-                C_KVS_NoAllowancetoChangeStatusErr: Label 'You have, regarding to field %1 in user setup, no allowance to change the job status.';
+                Customer: Record Customer;
             begin
-                if Rec.Status <> xRec.Status then
-                    if JobStatusBudgetModifCheck.RecordMustBeChecked() then
-                        Error(C_KVS_NoAllowancetoChangeStatusErr, UserSetupLoc.FieldCaption("HISAllow Job Status Change"));
+                if Customer.Get(Rec."Bill-to Customer No.") then
+                    Rec."HISCredit Booking" := Customer."HISCredit Booking";
             end;
         }
         modify("KVSPSAResponsibility Center")
         {
             trigger OnAfterValidate()
             var
-                NewAdditionRate, ExistingAdditionRate : Record HISAdditionRate;
+                ExistingAdditionRate, NewAdditionRate : Record HISAdditionRate;
             begin
                 ExistingAdditionRate.Reset();
                 ExistingAdditionRate.SetRange(JobNo, Rec."No.");
@@ -99,100 +38,31 @@ tableextension 50038 HISJob extends Job
         {
             trigger OnAfterValidate()
             var
+                Customer: Record Customer;
                 UserSetupMgt: Codeunit "User Setup Management";
-                Customer: Record Customer;
             begin
-                IF Customer.GET(rec."Sell-to Customer No.") then
-                    IF rec."KVSPSAResponsibility Center" = '' then
-                        rec."KVSPSAResponsibility Center" := UserSetupMgt.GetRespCenter(6, Customer."Responsibility Center")
+                if Customer.Get(Rec."Sell-to Customer No.") then
+                    if Rec."KVSPSAResponsibility Center" = '' then
+                        Rec."KVSPSAResponsibility Center" := UserSetupMgt.GetRespCenter(6, Customer."Responsibility Center")
             end;
         }
-        modify("Bill-to Customer No.")
+        modify(Status)
         {
-            trigger OnAfterValidate()
+            trigger OnBeforeValidate()
             var
-
-                Customer: Record Customer;
+                UserSetupLoc: Record "User Setup";
+                JobStatusBudgetModifCheck: Codeunit HISJobStatusBudgetModifCheck;
+                C_KVS_NoAllowancetoChangeStatusErr: Label 'You have, regarding to field %1 in user setup, no allowance to change the job status.';
             begin
-                IF Customer.GET(rec."Bill-to Customer No.") then
-                    rec."HISCredit Booking" := Customer."HISCredit Booking";
+                if Rec.Status <> xRec.Status then
+                    if JobStatusBudgetModifCheck.RecordMustBeChecked() then
+                        Error(C_KVS_NoAllowancetoChangeStatusErr, UserSetupLoc.FieldCaption("HISAllow Job Status Change"));
             end;
         }
-
-        //Unsupported feature: Code Modification on "Status(Field 19).OnValidate".
-
-        //trigger OnValidate()
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        if xRec.Status <> Status then begin
-          if Status = Status::Completed then
-            Validate(Complete,true);
-          if xRec.Status = xRec.Status::Completed then
-            if DIALOG.Confirm(StatusChangeQst) then
-              Validate(Complete,false)
-            else
-        #8..17
-            PerformAutoReserve(JobPlanningLine);
-          end;
-        end;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        if xRec.Status <> Status then begin
-          // START KVS001.stw
-          // IF Status = Status::Completed THEN
-          if Status in [Status::Completed,Status::Lost] then
-          // STOP KVS001.stw
-            Validate(Complete,true);
-          // START KVS001.stw
-          // IF xRec.Status = xRec.Status::Completed THEN
-          if xRec.Status in [xRec.Status::Completed,xRec.Status::Lost] then
-          // STOP KVS001.stw
-        #5..20
-        */
-        //end;
-
-        //Unsupported feature: Code Modification on ""Sell-to Customer No."(Field 5026060).OnValidate".
-
-        //trigger "(Field 5026060)()
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        // Start psa104.rb
-        ConfirmedLoc := true;
-        ExistLedgEntriesLoc := false;
-        #4..108
-          "Sell-to Customer No." := xRec."Sell-to Customer No.";
-        end;
-        // Stop psa104.rb
-
-        // START PSA169.stw
-        "Responsibility Center" := UserSetupMgt.GetRespCenter(6,Cust."Responsibility Center"); // 6 = Job
-        // STOP PSA169.stw
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..111
-        // HIS197.DAKO++
-        if "Responsibility Center" = '' then
-        // HIS197.DAKO--
-        // START PSA169.stw
-          "Responsibility Center" := UserSetupMgt.GetRespCenter(6,Cust."Responsibility Center"); // 6 = Job
-        // STOP PSA169.stw
-        */
-        //end;
         field(50000; "HISPostings Allowed Until"; Date)
         {
             Caption = 'Postings allowed until';
             DataClassification = CustomerContent;
-
         }
         field(50001; "HISWarranty Begin Date"; Date)
         {
@@ -200,6 +70,8 @@ tableextension 50038 HISJob extends Job
             DataClassification = CustomerContent;
 
             trigger OnValidate()
+            var
+                C_HIS_CheckWarrantyDate2Err: Label '%1 is not allowed to be after %2.';
             begin
                 if "HISWarranty End Date" <> 0D then
                     if "HISWarranty End Date" < "HISWarranty Begin Date" then
@@ -216,10 +88,12 @@ tableextension 50038 HISJob extends Job
             DataClassification = CustomerContent;
 
             trigger OnValidate()
+            var
+                CheckWarrantyDate1Err: Label '%1 is not allowed to be before %2.';
             begin
                 if ("HISWarranty Begin Date" <> 0D) and ("HISWarranty End Date" <> 0D) then
                     if "HISWarranty Begin Date" > "HISWarranty End Date" then
-                        Error(C_HIS_CheckWarrantyDate1Err, FieldCaption("HISWarranty End Date"), FieldCaption("HISWarranty Begin Date"));
+                        Error(CheckWarrantyDate1Err, FieldCaption("HISWarranty End Date"), FieldCaption("HISWarranty Begin Date"));
             end;
         }
         field(50003; "HISWarranty Duration"; DateFormula)
@@ -249,6 +123,12 @@ tableextension 50038 HISJob extends Job
                         if "HISPlanned Warranty Begin Date" <> 0D then
                             "HISWarranty End Date" := CalcDate("HISWarranty Duration", "HISPlanned Warranty Begin Date");
             end;
+        }
+        field(50005; HISLost; Boolean)
+        {
+            Caption = 'Lost';
+            DataClassification = CustomerContent;
+            Editable = false;
         }
         field(50008; HISPriority; Option)
         {
@@ -529,12 +409,13 @@ tableextension 50038 HISJob extends Job
         }
         field(50091; "HISOptional Audit Result"; Decimal)
         {
-            CalcFormula = average("HISAudit Header".Rating where("Audit Type" = const(Job),
-                                                               "Audit Reference" = field("No."),
-                                                               "Relevant to Assessment" = const(true),
-                                                               Date = field("Posting Date Filter"),
-                                                               Optional = const(true),
-                                                               Status = const(Released)));
+            CalcFormula = average("HISAudit Header".Rating where(
+                "Audit Type" = const(Job),
+                "Audit Reference" = field("No."),
+                "Relevant to Assessment" = const(true),
+                Date = field("Posting Date Filter"),
+                Optional = const(true),
+                Status = const(Released)));
             Caption = 'Optional Audit Result';
             Editable = false;
             FieldClass = FlowField;
@@ -555,85 +436,72 @@ tableextension 50038 HISJob extends Job
         {
             Caption = 'Individual Field Caption 1';
             DataClassification = CustomerContent;
-
         }
         field(50501; "HISIndividual Field Value 1"; Text[50])
         {
             Caption = 'Individual Field Value 1';
             CaptionClass = GetIndividualFieldCaption(1);
             DataClassification = CustomerContent;
-
         }
         field(50502; "HISIndividual Field Caption 2"; Text[50])
         {
             Caption = 'Individual Field Caption 2';
             DataClassification = CustomerContent;
-
         }
         field(50503; "HISIndividual Field Value 2"; Text[50])
         {
             Caption = 'Individual Field Value 2';
             CaptionClass = GetIndividualFieldCaption(2);
             DataClassification = CustomerContent;
-
         }
         field(50504; "HISIndividual Field Caption 3"; Text[50])
         {
             Caption = 'Individual Field Caption 3';
             DataClassification = CustomerContent;
-
         }
         field(50505; "HISIndividual Field Value 3"; Text[50])
         {
             Caption = 'Individual Field Value 3';
             CaptionClass = GetIndividualFieldCaption(3);
             DataClassification = CustomerContent;
-
         }
         field(50506; "HISIndividual Field Caption 4"; Text[50])
         {
             Caption = 'Individual Field Caption 4';
             DataClassification = CustomerContent;
-
         }
         field(50507; "HISIndividual Field Value 4"; Text[50])
         {
             Caption = 'Individual Field Value 4';
             CaptionClass = GetIndividualFieldCaption(4);
             DataClassification = CustomerContent;
-
         }
         field(50508; "HISIndividual Field Caption 5"; Text[50])
         {
             Caption = 'Individual Field Caption 5';
             DataClassification = CustomerContent;
-
         }
         field(50509; "HISIndividual Field Value 5"; Text[50])
         {
             Caption = 'Individual Field Value 5';
             CaptionClass = GetIndividualFieldCaption(5);
             DataClassification = CustomerContent;
-
         }
         field(50510; "HISIndividual Field Caption 6"; Text[50])
         {
             Caption = 'Individual Field Caption 6';
             DataClassification = CustomerContent;
-
         }
         field(50512; "HISIndividual Field Value 6"; Text[50])
         {
             Caption = 'Individual Field Value 6';
             CaptionClass = GetIndividualFieldCaption(6);
             DataClassification = CustomerContent;
-
         }
         field(50520; "HISJob Loss Reason Code"; Code[20])
         {
             Caption = 'Job Loss Reason Code';
             DataClassification = CustomerContent;
-
             Editable = false;
             TableRelation = HISJobLossReason;
         }
@@ -642,7 +510,6 @@ tableextension 50038 HISJob extends Job
             AccessByPermission = tabledata HISJobLossReason = R;
             CalcFormula = lookup(HISJobLossReason.Description where(Code = field("HISJob Loss Reason Code")));
             Caption = 'Job Loss Reason Description';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -650,7 +517,6 @@ tableextension 50038 HISJob extends Job
         {
             Caption = 'Final Invoice Created';
             DataClassification = CustomerContent;
-
 
             trigger OnValidate()
             begin
@@ -675,7 +541,6 @@ tableextension 50038 HISJob extends Job
         {
             Caption = 'Deactivated with Cl. Invoice';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50610; "HISQuote Value (LCY)"; Decimal)
@@ -684,11 +549,10 @@ tableextension 50038 HISJob extends Job
             AutoFormatType = 1;
             Caption = 'Quote Value (LCY)';
             DataClassification = CustomerContent;
-
         }
         field(50611; "HISPurchLiability w OH.L1(LCY)"; Decimal)
         {
-            CalcFormula = sum("Purchase Line"."HISOutstAmt w. OH Lvl 1 (LCY)" where("Document Type" = const(Order),
+            CalcFormula = sum("Purchase Line".HISOutstAmtWithOHLvl1LCY where("Document Type" = const(Order),
                                                                                      "Job No." = field("No.")));
             Caption = 'Purchase Liability with Overhead Level 1 (LCY)';
             Description = 'KVS: Like Field 5026058, but with Overhead Level 1 (New Field in PurchLine)';
@@ -697,18 +561,12 @@ tableextension 50038 HISJob extends Job
         }
         field(50612; "HISPurchLiability w OH.L2(LCY)"; Decimal)
         {
-            CalcFormula = sum("Purchase Line"."HISOutstAmt w. OH Lvl 2 (LCY)" where("Document Type" = const(Order),
+            CalcFormula = sum("Purchase Line".HISOutstAmtWithOHLvl2LCY where("Document Type" = const(Order),
                                                                                      "Job No." = field("No.")));
             Caption = 'Purchase Liability with Overhead Level 2 (LCY)';
             Description = 'KVS: Like Field 5026058, but with Overhead  Level 2 (New Field in PurchLine)';
             Editable = false;
             FieldClass = FlowField;
-        }
-        field(50005; HISLost; Boolean)
-        {
-            Caption = 'Lost';
-            DataClassification = CustomerContent;
-            Editable = false;
         }
         field(50800; "HISOutline Agreement No."; Code[20])
         {
@@ -716,7 +574,6 @@ tableextension 50038 HISJob extends Job
             DataClassification = CustomerContent;
             TableRelation = "HISOutline Agreement";
         }
-
     }
 
     keys
@@ -734,7 +591,7 @@ tableextension 50038 HISJob extends Job
 
     trigger OnBeforeRename()
     var
-        NewAdditionRate, ExistingAdditionRate : Record HISAdditionRate;
+        ExistingAdditionRate, NewAdditionRate : Record HISAdditionRate;
     begin
         ExistingAdditionRate.SetRange(JobNo, xRec."No.");
         if not ExistingAdditionRate.FindSet(true) then
@@ -747,37 +604,15 @@ tableextension 50038 HISJob extends Job
         ExistingAdditionRate.DeleteAll(false);
     end;
 
-    local procedure GetIndividualFieldCaption(FieldNoPar: Integer): Text
-    begin
-        if not (FieldNoPar in [1 .. 6]) then
-            Error(InternalErrorErr);
-        case FieldNoPar of
-            1:
-                exit("HISIndividual Field Caption 1");
-            2:
-                exit("HISIndividual Field Caption 2");
-            3:
-                exit("HISIndividual Field Caption 3");
-            4:
-                exit("HISIndividual Field Caption 4");
-            5:
-                exit("HISIndividual Field Caption 5");
-            6:
-                exit("HISIndividual Field Caption 6");
-        end;
-    end;
+    var
+        ZeroDateFormula: DateFormula;
 
-    procedure GetIndividualFieldCaption2(IndividualFieldNumber: Integer): Text
-    begin
-        if not (IndividualFieldNumber in [1 .. 6]) then
-            Error(InternalErrorErr);
-        exit(StrSubstNo(C_KVS_IndFieldCaptionTxt, IndividualFieldNumber));
-    end;
+        InternalErrorErr: Label 'Internal Error. Parameter is not valid.';
 
     procedure AssistEditWithoutWriting(JobVar: Record Job): Boolean
     var
         JobsSetup: Record "Jobs Setup";
-        SingleInstanceMgtLoc: Codeunit "HISSingle Instance Mgt";
+        SingleInstanceMgtLoc: Codeunit HISSingleInstanceManagement;
         SelectedLoc: Boolean;
     begin
         JobsSetup.Get();
@@ -790,13 +625,13 @@ tableextension 50038 HISJob extends Job
         exit(SelectedLoc);
     end;
 
-    procedure CreateJobShipment(JobPar: Record Job)
+    internal procedure CreateJobShipment(JobPar: Record Job)
     var
         JobsSetup: Record "Jobs Setup";
-        JobShipment: Record "KVSPSAJob Document Header";
+        CreatedJobShipmentHeader: Record "KVSPSAJob Document Header";
         JobShipmentHeader: Record "KVSPSAJob Document Header";
         JobShipmentLine: Record "KVSPSAJob Document Line";
-        JobShipmentPage: Page "KVSPSAJob Shipment";
+        ConfirmJobShipmentCreatedQst: Label 'Job Shipment %1 created, do you want to modify the document?';
     begin
         JobsSetup.Get();
         JobShipmentHeader.Init();
@@ -822,19 +657,26 @@ tableextension 50038 HISJob extends Job
 
         JobShipmentLine.Insert();
 
-        if Confirm(C_KVS_ConfirmJobShipmentCreated, true, JobShipmentHeader."No.") then begin
-            Commit();
-            JobShipment.SetRange("Document Type", JobShipmentHeader."Document Type");
-            JobShipment.SetRange("No.", JobShipmentHeader."No.");
-            JobShipmentPage.SetTableView(JobShipment);
-            JobShipmentPage.RunModal();
+        Commit();
+        if Confirm(ConfirmJobShipmentCreatedQst, true, JobShipmentHeader."No.") then begin
+            CreatedJobShipmentHeader := JobShipmentHeader;
+            CreatedJobShipmentHeader.SetRecFilter();
+            Page.Run(Page::"KVSPSAJob Shipment", JobShipmentHeader)
         end;
+    end;
+
+    procedure GetIndividualFieldCaption2(IndividualFieldNumber: Integer): Text
+    var
+        IndividualFieldCaptionTxt: Label 'Individual Field %1';
+    begin
+        if not (IndividualFieldNumber in [1 .. 6]) then
+            Error(InternalErrorErr);
+        exit(StrSubstNo(IndividualFieldCaptionTxt, IndividualFieldNumber));
     end;
 
     local procedure CheckOpenPurchaseOrders()
     var
         PurchaseLineLoc: Record "Purchase Line";
-        HandledLoc: Boolean;
         PurchOrdersExistMsg: Label 'There exists purchase orders which still have to be shipped.';
     begin
         PurchaseLineLoc.Reset();
@@ -844,6 +686,7 @@ tableextension 50038 HISJob extends Job
         if not PurchaseLineLoc.IsEmpty then
             Message(PurchOrdersExistMsg);
     end;
+
 
     procedure HISSetNoSeriesForNewJob(NewValue: Code[20])
     begin
@@ -864,12 +707,31 @@ tableextension 50038 HISJob extends Job
         C_KVS_IndFieldCaptionTxt: Label 'Individual Field %1';
         InternalErrorErr: Label 'Internal Error. Parameter is not valid.';
 
-
     local procedure CheckUserPermissionJobStatus()
     var
         UserSetup: Record "User Setup";
     begin
         UserSetup.Get(UserId);
         UserSetup.TestField("HISSet Job Status to Completed", true);
+    end;
+
+    local procedure GetIndividualFieldCaption(FieldNoPar: Integer): Text
+    begin
+        if not (FieldNoPar in [1 .. 6]) then
+            Error(InternalErrorErr);
+        case FieldNoPar of
+            1:
+                exit("HISIndividual Field Caption 1");
+            2:
+                exit("HISIndividual Field Caption 2");
+            3:
+                exit("HISIndividual Field Caption 3");
+            4:
+                exit("HISIndividual Field Caption 4");
+            5:
+                exit("HISIndividual Field Caption 5");
+            6:
+                exit("HISIndividual Field Caption 6");
+        end;
     end;
 }

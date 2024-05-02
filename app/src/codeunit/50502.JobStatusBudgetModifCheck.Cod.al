@@ -3,7 +3,7 @@ codeunit 50502 HISJobStatusBudgetModifCheck
     var
         IntegerTMP: Record "Integer" temporary;
         JobsSetup: Record "Jobs Setup";
-        SingleInstanceMgt: Codeunit "HISSingle Instance Mgt";
+        SingleInstanceMgt: Codeunit HISSingleInstanceManagement;
         C_KVS_BudgetEntryError: Label 'You are not allowed to insert, delete or modify a Budget Entry in Status Order.';
         C_KVS_BudgetEntryFieldError: Label 'You are not allowed modify field %1 in a Budget Entry in Status Order.';
         C_KVS_BudgetLineError: Label 'You are not allowed to insert or delete budget line (%1) in Status Order.';
@@ -15,6 +15,7 @@ codeunit 50502 HISJobStatusBudgetModifCheck
         C_KVS_PSPLineError: Label 'You are not allowed to insert or delete or PSP Line (%1) in Status Order.';
         C_KVS_PSPLineFieldError: Label 'You are not allowed to field %1 in PSP Line (%2) in Status Order.';
         C_KVS_ResetStatusQst: Label 'Do you want to reset the status to quote? %1 will be cleared.';
+        CompanyNotHandledErr: Label 'Writing into other companies is not implemented. Please check, if necessary.';
 
     internal procedure CheckUserPermissionBeforeModificationBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry")
     var
@@ -153,13 +154,13 @@ codeunit 50502 HISJobStatusBudgetModifCheck
         AddField(Rec.FieldNo(Rec."Unit Price (ICY)"));
         AddField(Rec.FieldNo(Rec."Total Price (ICY)"));
         AddField(Rec.FieldNo(Rec."Line Discount Amount (ICY)"));
-        AddField(Rec.FieldNo(Rec."HISPSP Overhead Level 1 (LCY)"));
-        AddField(Rec.FieldNo(Rec."HISPSP Overhead Level 2 (LCY)"));
-        AddField(Rec.FieldNo(Rec."HISPSPAdministration Oh. (LCY)"));
-        AddField(Rec.FieldNo(Rec."HISPSP Sales Overhead (LCY)"));
-        AddField(Rec.FieldNo(Rec."HISPSP Risk Overhead (LCY)"));
-        AddField(Rec.FieldNo(Rec."HISPSP Interest Overhead (LCY)"));
-        AddField(Rec.FieldNo(Rec."HISPSPTotalCost with Oh (LCY)"));
+        AddField(Rec.FieldNo(Rec.HISPSPOverheadLevel1LCY));
+        AddField(Rec.FieldNo(Rec.HISPSPOverheadLevel2LCY));
+        AddField(Rec.FieldNo(Rec.HISPSPAdministrationOhLCY));
+        AddField(Rec.FieldNo(Rec.HISPSPSalesOverheadLCY));
+        AddField(Rec.FieldNo(Rec.HISPSPRiskOverheadLCY));
+        AddField(Rec.FieldNo(Rec.HISPSPInterestOverheadLCY));
+        AddField(Rec.FieldNo(Rec.HISPSPTotalCostWithOhLCY));
 
         IntegerTMP.FindSet(false);
         repeat
@@ -513,7 +514,6 @@ codeunit 50502 HISJobStatusBudgetModifCheck
             Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."Direct Unit Cost (LCY)"), Rec.GetLineNoAndUniquePos());
     end;
 
-
     [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Line", OnBeforeValidateEvent, "Invoicing Qty. %", false, false)]
     internal procedure CheckUserPermissionBeforeValidateInvoicingQtyInBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line"; CurrFieldNo: Integer)
     begin
@@ -766,103 +766,102 @@ codeunit 50502 HISJobStatusBudgetModifCheck
             Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."No."), Rec.GetLineNoAndUniquePos());
     end;
 
-
-    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeValidateEvent, "HISPSPAdministration Oh. (LCY)", false, false)]
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeValidateEvent, HISPSPAdministrationOhLCY, false, false)]
     internal procedure CheckUserPermissionBeforeValidatePSPAdministrationOhLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        if CurrFieldNo <> Rec.FieldNo(Rec."HISPSPAdministration Oh. (LCY)") then
+        if CurrFieldNo <> Rec.FieldNo(Rec.HISPSPAdministrationOhLCY) then
             exit;
-        if Rec."HISPSPAdministration Oh. (LCY)" = xRec."HISPSPAdministration Oh. (LCY)" then
+        if Rec.HISPSPAdministrationOhLCY = xRec.HISPSPAdministrationOhLCY then
             exit;
         if not RecordMustBeChecked() then
             exit;
 
         if ModificationIsNotAllowedPSPLine(Rec) then
-            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."HISPSPAdministration Oh. (LCY)"), Rec.GetLineNoAndUniquePos());
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec.HISPSPAdministrationOhLCY), Rec.GetLineNoAndUniquePos());
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeValidateEvent, "HISPSP Interest Overhead (LCY)", false, false)]
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeValidateEvent, HISPSPInterestOverheadLCY, false, false)]
     internal procedure CheckUserPermissionBeforeValidatePSPInterestOverheadLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        if CurrFieldNo <> Rec.FieldNo(Rec."HISPSP Interest Overhead (LCY)") then
+        if CurrFieldNo <> Rec.FieldNo(Rec.HISPSPInterestOverheadLCY) then
             exit;
-        if Rec."HISPSP Interest Overhead (LCY)" = xRec."HISPSP Interest Overhead (LCY)" then
+        if Rec.HISPSPInterestOverheadLCY = xRec.HISPSPInterestOverheadLCY then
             exit;
         if not RecordMustBeChecked() then
             exit;
 
         if ModificationIsNotAllowedPSPLine(Rec) then
-            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."HISPSP Interest Overhead (LCY)"), Rec.GetLineNoAndUniquePos());
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec.HISPSPInterestOverheadLCY), Rec.GetLineNoAndUniquePos());
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeValidateEvent, "HISPSP Overhead Level 1 (LCY)", false, false)]
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeValidateEvent, HISPSPOverheadLevel1LCY, false, false)]
     internal procedure CheckUserPermissionBeforeValidatePSPOverheadLevel1LCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        if CurrFieldNo <> Rec.FieldNo(Rec."HISPSP Overhead Level 1 (LCY)") then
+        if CurrFieldNo <> Rec.FieldNo(Rec.HISPSPOverheadLevel1LCY) then
             exit;
-        if Rec."HISPSP Overhead Level 1 (LCY)" = xRec."HISPSP Overhead Level 1 (LCY)" then
+        if Rec.HISPSPOverheadLevel1LCY = xRec.HISPSPOverheadLevel1LCY then
             exit;
         if not RecordMustBeChecked() then
             exit;
 
         if ModificationIsNotAllowedPSPLine(Rec) then
-            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."HISPSP Overhead Level 1 (LCY)"), Rec.GetLineNoAndUniquePos());
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec.HISPSPOverheadLevel1LCY), Rec.GetLineNoAndUniquePos());
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeValidateEvent, "HISPSP Overhead Level 2 (LCY)", false, false)]
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeValidateEvent, HISPSPOverheadLevel2LCY, false, false)]
     internal procedure CheckUserPermissionBeforeValidatePSPOverheadLevel2LCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        if CurrFieldNo <> Rec.FieldNo(Rec."HISPSP Overhead Level 2 (LCY)") then
+        if CurrFieldNo <> Rec.FieldNo(Rec.HISPSPOverheadLevel2LCY) then
             exit;
-        if Rec."HISPSP Overhead Level 2 (LCY)" = xRec."HISPSP Overhead Level 2 (LCY)" then
+        if Rec.HISPSPOverheadLevel2LCY = xRec.HISPSPOverheadLevel2LCY then
             exit;
         if not RecordMustBeChecked() then
             exit;
 
         if ModificationIsNotAllowedPSPLine(Rec) then
-            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."HISPSP Overhead Level 2 (LCY)"), Rec.GetLineNoAndUniquePos());
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec.HISPSPOverheadLevel2LCY), Rec.GetLineNoAndUniquePos());
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeValidateEvent, "HISPSP Risk Overhead (LCY)", false, false)]
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeValidateEvent, HISPSPRiskOverheadLCY, false, false)]
     internal procedure CheckUserPermissionBeforeValidatePSPRiskOverheadLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        if CurrFieldNo <> Rec.FieldNo(Rec."HISPSP Risk Overhead (LCY)") then
+        if CurrFieldNo <> Rec.FieldNo(Rec.HISPSPRiskOverheadLCY) then
             exit;
-        if Rec."HISPSP Risk Overhead (LCY)" = xRec."HISPSP Risk Overhead (LCY)" then
+        if Rec.HISPSPRiskOverheadLCY = xRec.HISPSPRiskOverheadLCY then
             exit;
         if not RecordMustBeChecked() then
             exit;
 
         if ModificationIsNotAllowedPSPLine(Rec) then
-            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."HISPSP Risk Overhead (LCY)"), Rec.GetLineNoAndUniquePos());
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec.HISPSPRiskOverheadLCY), Rec.GetLineNoAndUniquePos());
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeValidateEvent, "HISPSP Sales Overhead (LCY)", false, false)]
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeValidateEvent, HISPSPSalesOverheadLCY, false, false)]
     internal procedure CheckUserPermissionBeforeValidatePSPSalesOverheadLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        if CurrFieldNo <> Rec.FieldNo(Rec."HISPSP Sales Overhead (LCY)") then
+        if CurrFieldNo <> Rec.FieldNo(Rec.HISPSPSalesOverheadLCY) then
             exit;
-        if Rec."HISPSP Sales Overhead (LCY)" = xRec."HISPSP Sales Overhead (LCY)" then
+        if Rec.HISPSPSalesOverheadLCY = xRec.HISPSPSalesOverheadLCY then
             exit;
         if not RecordMustBeChecked() then
             exit;
 
         if ModificationIsNotAllowedPSPLine(Rec) then
-            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."HISPSP Sales Overhead (LCY)"), Rec.GetLineNoAndUniquePos());
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec.HISPSPSalesOverheadLCY), Rec.GetLineNoAndUniquePos());
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeValidateEvent, "HISPSPTotalCost with Oh (LCY)", false, false)]
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeValidateEvent, HISPSPTotalCostWithOhLCY, false, false)]
     internal procedure CheckUserPermissionBeforeValidatePSPTotalCostWithOhLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        if CurrFieldNo <> Rec.FieldNo(Rec."HISPSPTotalCost with Oh (LCY)") then
+        if CurrFieldNo <> Rec.FieldNo(Rec.HISPSPTotalCostWithOhLCY) then
             exit;
-        if Rec."HISPSPTotalCost with Oh (LCY)" = xRec."HISPSPTotalCost with Oh (LCY)" then
+        if Rec.HISPSPTotalCostWithOhLCY = xRec.HISPSPTotalCostWithOhLCY then
             exit;
         if not RecordMustBeChecked() then
             exit;
 
         if ModificationIsNotAllowedPSPLine(Rec) then
-            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."HISPSPTotalCost with Oh (LCY)"), Rec.GetLineNoAndUniquePos());
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec.HISPSPTotalCostWithOhLCY), Rec.GetLineNoAndUniquePos());
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Line", OnBeforeValidateEvent, "Purch. Unit Price", false, false)]
@@ -1174,4 +1173,16 @@ codeunit 50502 HISJobStatusBudgetModifCheck
         if ModificationIsNotAllowedPSPLine(Rec) then
             Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."Unit Price (LCY)"), Rec.GetLineNoAndUniquePos());
     end;
+
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Line", OnBeforeModifyEvent, '', false, false)]
+    local procedure CalculateAdditionsBeforeModifyPSAJobBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line")
+    begin
+        if Rec.IsTemporary then
+            exit;
+
+        if Rec.CurrentCompany <> CompanyName then
+            Error(CompanyNotHandledErr);
+        CheckUserPermissionBeforeModificationBudgetLine(Rec, xRec);
+    end;
+
 }

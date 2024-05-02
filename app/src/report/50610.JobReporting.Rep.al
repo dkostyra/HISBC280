@@ -2,130 +2,42 @@ report 50610 "HISJob Reporting"
 {
     ApplicationArea = All;
     Caption = 'Job Reporting';
-    // ToDo : Check if Object still needed
-    /*
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-18  stw     51           created
-    //                         75           Bonus Management
-    //                         89           Job Evaluation Values
-    //                         94           Show Actual/Plan-Costs with Total incl. Overhead!
-    //                         96           Commitment Field from Budget Line instead of new Calculation
-    //                         97           Show Start/EndDate, DateFilter
-    //                         96           Change Commitment Calc. to lvl 2 fields
-    //                         144          include Advance
-    //                         145          Ordervalue incl. Addendum
-    //                         51           Filter PSP on Budget Values
-    //                         181          Add Travel Costs
-    //                         263          Extended Slim-Variant
-    //                         295          Add "Closing Invoice Created" to filter Fields
-    //                         517          Calculate Difference, if needed
-    //                         538          Rem Budget Filter
-    //                         539          New Function: CheckJobResultFilters
-    //                                      - MinJobResultFullCostFilter
-    //                                      - MaxJobResultFullCostFilter
-    //                         747          Print Job Evaluation Data by Setup (more flexible)
-    //                         785          Feature for Alternative Job Acc Schedule implemented
-    //                         1359         New Procedure SetOptions
-    //                         1350         Internal Accounting-Values
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS078  2020-05-07  DAKO    MAIL         Layout - Expression for SUM - Fields in Slim Modus modified
+
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/JobReporting.rdlc';
-
-    Caption = 'Job Reporting';
     PreviewMode = PrintLayout;
 
     dataset
     {
         dataitem(Job; Job)
         {
-            CalcFields = "Purch. Liability w. OH.L2(LCY)";
-            RequestFilterFields = "No.", "Closing Invoice created", "Starting Date", "Job Type", "Person Responsible", "Bill-to Customer No.";
-            column(GroupPageBreak; GroupPageBreak)
-            {
-            }
-            column(CompanyName; CompanyName)
-            {
-            }
-            column(DateFilter; UserDateFilter)
-            {
-            }
-            column(IsBigReport; ReportingType = ReportingType::Extended)
-            {
-            }
-            column(No_Job; "No.")
-            {
-            }
-            column(Desc_Job; Description)
-            {
-            }
-            column(SellToName_Job; "Sell-to Name")
-            {
-            }
-            column(StartDate_Job; "Starting Date")
-            {
-            }
-            column(EndDate_Job; "Ending Date")
-            {
-            }
-            column(OutLineAgreementNo_Job; "Outline Agreement No.")
-            {
-            }
-            column(ResponsibleName_Job; "Responsible Name")
-            {
-            }
-            column(ShiptoContact_Job; "Ship-to Contact")
-            {
-            }
-            column(IndivField1Caption_Job; "HISIndividual Field Caption 1")
-            {
-            }
-            column(IndivField2Caption_Job; "HISIndividual Field Caption 2")
-            {
-            }
-            column(IndivField3Caption_Job; "HISIndividual Field Caption 3")
-            {
-            }
-            column(IndivField4Caption_Job; "HISIndividual Field Caption 4")
-            {
-            }
-            column(IndivField5Caption_Job; "HISIndividual Field Caption 5")
-            {
-            }
-            column(IndivField6Caption_Job; "HISIndividual Field Caption 6")
-            {
-            }
-            column(IndivField1Value_Job; "Individual Field Value 1")
-            {
-            }
-            column(IndivField2Value_Job; "Individual Field Value 2")
-            {
-            }
-            column(IndivField3Value_Job; "Individual Field Value 3")
-            {
-            }
-            column(IndivField4Value_Job; "Individual Field Value 4")
-            {
-            }
-            column(IndivField5Value_Job; "Individual Field Value 5")
-            {
-            }
-            column(IndivField6Value_Job; "Individual Field Value 6")
-            {
-            }
-            column(QuoteValueLCY_Job; "Quote Value (LCY)")
-            {
-                DecimalPlaces = 0 : 0;
-            }
+            CalcFields = "HISPurchLiability w OH.L2(LCY)";
+            RequestFilterFields = "No.", "KVSPSAClosing Invoice created", "Starting Date", "KVSPSAJob Type", "Person Responsible", "Bill-to Customer No.";
+            column(GroupPageBreak; GroupPageBreak) { }
+            column(CompanyName; CompanyName) { }
+            column(DateFilter; UserDateFilter) { }
+            column(IsBigReport; ReportLayoutType = ReportLayoutType::Extended) { }
+            column(No_Job; "No.") { }
+            column(Desc_Job; Description) { }
+            column(SellToName_Job; "Sell-to Customer Name") { }
+            column(StartDate_Job; "Starting Date") { }
+            column(EndDate_Job; "Ending Date") { }
+            column(OutLineAgreementNo_Job; "HISOutline Agreement No.") { }
+            column(ResponsibleName_Job; "KVSPSAResponsible Name") { }
+            column(ShiptoContact_Job; "Ship-to Contact") { }
+            column(IndivField1Caption_Job; "HISIndividual Field Caption 1") { }
+            column(IndivField2Caption_Job; "HISIndividual Field Caption 2") { }
+            column(IndivField3Caption_Job; "HISIndividual Field Caption 3") { }
+            column(IndivField4Caption_Job; "HISIndividual Field Caption 4") { }
+            column(IndivField5Caption_Job; "HISIndividual Field Caption 5") { }
+            column(IndivField6Caption_Job; "HISIndividual Field Caption 6") { }
+            column(IndivField1Value_Job; "HISIndividual Field Value 1") { }
+            column(IndivField2Value_Job; "HISIndividual Field Value 2") { }
+            column(IndivField3Value_Job; "HISIndividual Field Value 3") { }
+            column(IndivField4Value_Job; "HISIndividual Field Value 4") { }
+            column(IndivField5Value_Job; "HISIndividual Field Value 5") { }
+            column(IndivField6Value_Job; "HISIndividual Field Value 6") { }
+            column(QuoteValueLCY_Job; "HISQuote Value (LCY)") { }
             column(OrderValueLCY_Job; OrderValueLCY)
             {
                 DecimalPlaces = 0 : 0;
@@ -134,9 +46,7 @@ report 50610 "HISJob Reporting"
             {
                 DecimalPlaces = 0 : 0;
             }
-            column(ForecastTxt_Job; ForeCastTxt)
-            {
-            }
+            column(ForecastTxt_Job; ForeCastTxt) { }
             column(PlanOrderValue_JobStat; PlanOrderValueLCY)
             {
                 DecimalPlaces = 0 : 0;
@@ -149,10 +59,7 @@ report 50610 "HISJob Reporting"
             {
                 DecimalPlaces = 0 : 0;
             }
-            column(PlanResultPerc_JobStat; PlanResultPerc)
-            {
-                DecimalPlaces = 1 : 1;
-            }
+            column(PlanResultPerc_JobStat; PlanResultPerc) { }
             column(PlanBonusValue_JobStat; PlanBonusValueLCY)
             {
                 DecimalPlaces = 0 : 0;
@@ -169,10 +76,7 @@ report 50610 "HISJob Reporting"
             {
                 DecimalPlaces = 0 : 0;
             }
-            column(ActualResultPerc_JobStat; ActualResultPerc)
-            {
-                DecimalPlaces = 1 : 1;
-            }
+            column(ActualResultPerc_JobStat; ActualResultPerc) { }
             column(ActualBonusValue_JobStat; ActualBonusValueLCY)
             {
                 DecimalPlaces = 0 : 0;
@@ -189,10 +93,7 @@ report 50610 "HISJob Reporting"
             {
                 DecimalPlaces = 0 : 0;
             }
-            column(ForecastResultPerc_JobStat; ForecastResultPerc)
-            {
-                DecimalPlaces = 1 : 1;
-            }
+            column(ForecastResultPerc_JobStat; ForecastResultPerc) { }
             column(Commitment_JobStat; Commitment)
             {
                 AutoFormatExpression = '';
@@ -203,18 +104,10 @@ report 50610 "HISJob Reporting"
                 AutoFormatExpression = '';
                 AutoFormatType = 1;
             }
-            column(MaxRemBudgetFilter; MaxRemBudgetFilter)
-            {
-            }
-            column(MinRemBudgetFilter; MinRemBudgetFilter)
-            {
-            }
-            column(ReportIsSlim; ReportingType = ReportingType::Slim)
-            {
-            }
-            column(ShowIntAcc; ShowIntAcc)
-            {
-            }
+            column(MaxRemBudgetFilter; MaxRemBudgetFilter) { }
+            column(MinRemBudgetFilter; MinRemBudgetFilter) { }
+            column(ReportIsSlim; ReportLayoutType = ReportLayoutType::Slim) { }
+            column(ShowIntAcc; ShowIntAcc) { }
             column(ActualIntAccCredit; IntAccCreditActual)
             {
                 DecimalPlaces = 0 : 0;
@@ -239,7 +132,7 @@ report 50610 "HISJob Reporting"
             {
                 DecimalPlaces = 0 : 0;
             }
-            dataitem(EffortRangeBuffer; "Job Reporting Buffer")
+            dataitem(EffortRangeBuffer; "HISJob Reporting Buffer")
             {
                 DataItemTableView = SORTING(Type, Sequence);
                 UseTemporary = true;
@@ -260,7 +153,7 @@ report 50610 "HISJob Reporting"
                     TestField(Type, Type::"Section Of Performance");
                 end;
             }
-            dataitem(EffortTypeInternalBuffer; "Job Reporting Buffer")
+            dataitem(EffortTypeInternalBuffer; "HISJob Reporting Buffer")
             {
                 DataItemTableView = SORTING(Type, Sequence);
                 UseTemporary = true;
@@ -281,7 +174,7 @@ report 50610 "HISJob Reporting"
                     TestField(Type, Type::"In House Effort");
                 end;
             }
-            dataitem(EffortTypeExternalBuffer; "Job Reporting Buffer")
+            dataitem(EffortTypeExternalBuffer; "HISJob Reporting Buffer")
             {
                 DataItemTableView = SORTING(Type, Sequence);
                 UseTemporary = true;
@@ -297,7 +190,7 @@ report 50610 "HISJob Reporting"
                     TestField(Type, Type::"External Effort");
                 end;
             }
-            dataitem(EffortTypeTravelCostBuffer; "Job Reporting Buffer")
+            dataitem(EffortTypeTravelCostBuffer; "HISJob Reporting Buffer")
             {
                 DataItemTableView = SORTING(Type, Sequence);
                 UseTemporary = true;
@@ -338,7 +231,7 @@ report 50610 "HISJob Reporting"
             }
             dataitem("Purchase Header"; "Purchase Header")
             {
-                DataItemLink = "Job No." = FIELD("No.");
+                DataItemLink = "KVSPSAJob No." = FIELD("No.");
                 DataItemTableView = SORTING("No.", "Document Type") WHERE("Document Type" = CONST(Order));
                 column(DocNo_PH; "No.") { }
                 column(VendorNo_PH; "Buy-from Vendor No.") { }
@@ -346,14 +239,16 @@ report 50610 "HISJob Reporting"
                 column(OrderDate_PH; "Order Date") { }
                 column(ShortcutDimension1Code_PH; "Shortcut Dimension 1 Code") { }
                 column(Amt_PH; Amount) { }
-                column(OutStAmtexVATLCY_PH; "Outst. Amt. (LCY)") { }
-                column(OutstAmtwOHLvl2LCY_PurchaseHeader; "Outst. Amt. w. OH Lvl 2 (LCY)") { }
+                column(OutStAmtexVATLCY_PH; "HISOutst. Amt. (LCY)") { }
+                column(OutstAmtwOHLvl2LCY_PurchaseHeader; "HISOutstAmt w. OH Lvl 2 (LCY)") { }
             }
             dataitem("Cust. Ledger Entry"; "Cust. Ledger Entry")
             {
                 CalcFields = "Amount (LCY)", "Remaining Amt. (LCY)";
-                DataItemLink = "Job No." = FIELD("No.");
-                DataItemTableView = SORTING("Job No.", "Posting Date", Advance, "Document Type") WHERE(Open = CONST(true));
+                DataItemLink = "KVSPSAJob No." = FIELD("No.");
+#pragma warning disable AL0254 // just not possible...
+                DataItemTableView = SORTING("KVSPSAJob No.", "Posting Date", "Document Type") WHERE(Open = CONST(true));
+#pragma warning restore AL0254
                 column(InvStatusCap_CLE; InvStatusCap) { }
                 column(DocNo_CLE; "Document No.")
                 {
@@ -408,16 +303,16 @@ report 50610 "HISJob Reporting"
                 trigger OnPreDataItem()
                 begin
                     SetFilter("Posting Date", DateFilter);
-                    if ReportingType = ReportingType::Slim then begin
+                    if ReportLayoutType = ReportLayoutType::Slim then begin
                         CurrReport.Break;
                     end;
                 end;
             }
-            dataitem(AccScheduleName; "Job Acc. Schedule Name")
+            dataitem(AccScheduleName; "KVSPSAJob Acc. Schedule Name")
             {
                 DataItemTableView = SORTING(Name);
                 column(AccScheduleName_Name; Name) { }
-                dataitem("Job Acc. Schedule Line"; "Job Acc. Schedule Line")
+                dataitem("Job Acc. Schedule Line"; "KVSPSAJob Acc. Schedule Line")
                 {
                     DataItemLink = "Schedule Name" = FIELD(Name);
                     DataItemLinkReference = AccScheduleName;
@@ -425,38 +320,19 @@ report 50610 "HISJob Reporting"
                     PrintOnlyIfDetail = true;
                     column(NextPageGroupNo; NextPageGroupNo)
                     {
-                        OptionCaption = 'None,Division by Zero,Period Error,Both';
                     }
-                    column(Descr_JASL; Description)
-                    {
-                    }
-                    column(LineNo_JASL; "Line No.")
-                    {
-                    }
-                    column(Bold_JASL; Bold_control)
-                    {
-                    }
-                    column(Italic_JASL; Italic_control)
-                    {
-                    }
-                    column(Underline_JASL; Underline_control)
-                    {
-                    }
-                    column(DoubleUnderline_JASL; DoubleUnderline_control)
-                    {
-                    }
-                    column(LineShadowed_JASL; LineShadowed)
-                    {
-                    }
-                    dataitem("Job Column Layout"; "Job Column Layout")
+                    column(Descr_JASL; Description) { }
+                    column(LineNo_JASL; "Line No.") { }
+                    column(Bold_JASL; Bold_control) { }
+                    column(Italic_JASL; Italic_control) { }
+                    column(Underline_JASL; Underline_control) { }
+                    column(DoubleUnderline_JASL; DoubleUnderline_control) { }
+                    column(LineShadowed_JASL; LineShadowed) { }
+                    dataitem("Job Column Layout"; "KVSPSAJob Column Layout")
                     {
                         DataItemTableView = SORTING("Column Layout Name", "Line No.");
-                        column(ColumnNo_JCL; "Column No.")
-                        {
-                        }
-                        column(Header_JCL; Header)
-                        {
-                        }
+                        column(ColumnNo_JCL; "Column No.") { }
+                        column(Header_JCL; Header) { }
                         column(RoundingHeader_JCL; RoundingHeader)
                         {
                             AutoCalcField = false;
@@ -465,12 +341,8 @@ report 50610 "HISJob Reporting"
                         {
                             AutoCalcField = false;
                         }
-                        column(LineSkipped_JCL; LineSkipped)
-                        {
-                        }
-                        column(LineNo_JCL; "Line No.")
-                        {
-                        }
+                        column(LineSkipped_JCL; LineSkipped) { }
+                        column(LineNo_JCL; "Line No.") { }
 
                         trigger OnAfterGetRecord()
                         begin
@@ -492,14 +364,16 @@ report 50610 "HISJob Reporting"
 
                             ColumnValuesAsText := '';
 
-                            ColumnValuesDisplayed := AccSchedManagement.CalcCell("Job Acc. Schedule Line", "Job Column Layout", false);
+                            // TODO Next PSA - for next lines Total block! (CalcCell, GetDivisionError, GetPeriodError, FormatCellasText)
+                            // ColumnValuesDisplayed := AccSchedManagement.CalcCell("Job Acc. Schedule Line", "Job Column Layout", false);
+                            /*
                             if AccSchedManagement.GetDivisionError then begin
-                                if ShowError in [ShowError::"Division by Zero", ShowError::Both] then begin
+                                if ShowErrorKVSPSAJobAccSchCellCalcErrType in [ShowErrorKVSPSAJobAccSchCellCalcErrType::"Division by Zero", ShowErrorKVSPSAJobAccSchCellCalcErrType::Both] then begin
                                     ColumnValuesAsText := ERRORTxt;
                                 end;
                             end else begin
                                 if AccSchedManagement.GetPeriodError then begin
-                                    if ShowError in [ShowError::"Period Error", ShowError::Both] then begin
+                                    if ShowErrorKVSPSAJobAccSchCellCalcErrType in [ShowErrorKVSPSAJobAccSchCellCalcErrType::"Period Error", ShowErrorKVSPSAJobAccSchCellCalcErrType::Both] then begin
                                         ColumnValuesAsText := NotAvailableTxt;
                                     end;
                                 end else begin
@@ -530,6 +404,7 @@ report 50610 "HISJob Reporting"
                                     end;
                                 end;
                             end;
+                            */
                             if (ColumnValuesAsText <> '') or
                                ("Job Acc. Schedule Line".Show = "Job Acc. Schedule Line".Show::Yes)
                             then begin
@@ -591,50 +466,51 @@ report 50610 "HISJob Reporting"
 
                 trigger OnAfterGetRecord()
                 begin
-                    CurrReport.PageNo := 1;
-                    GLSetup.Get;
+                    GeneralLedgerSetup.Get;
                     if "Analysis View Name" <> '' then begin
                         AnalysisView.Get("Analysis View Name");
                     end else begin
                         AnalysisView.Init;
-                        AnalysisView."Dimension 1 Code" := GLSetup."Global Dimension 1 Code";
-                        AnalysisView."Dimension 2 Code" := GLSetup."Global Dimension 2 Code";
+                        AnalysisView."Dimension 1 Code" := GeneralLedgerSetup."Global Dimension 1 Code";
+                        AnalysisView."Dimension 2 Code" := GeneralLedgerSetup."Global Dimension 2 Code";
                     end;
                 end;
 
                 trigger OnPreDataItem()
                 begin
-                    if ReportingType = ReportingType::Slim then begin
+                    if ReportLayoutType = ReportLayoutType::Slim then begin
                         CurrReport.Break;
                     end;
                     SetRange(Name, JobReportingSetup."Job Acc. Schedule Name");
                     PageGroupNo := 1;
                     NextPageGroupNo := 1;
-                    ShowError := ShowError::None;
+                    ShowErrorKVSPSAJobAccSchCellCalcErrType := Enum::KVSPSAJobAccSchCellCalcErrType::None;
                 end;
             }
-            dataitem(GLIntegrationCodes; "G/L Integration Code")
+            dataitem(DIKVSPSAGLIntegrationCode; "KVSPSAG/L Integration Code")
             {
-                DataItemTableView = SORTING("Job Reporting Order") WHERE("Print in Job Reporting" = CONST(true));
+                DataItemTableView = SORTING("HISJob Reporting Order") WHERE("HISPrint in Job Reporting" = CONST(true));
                 column(Code_GLInt; Code) { }
-                column(Description_GLInt; "Text for Job Reporting") { }
+                column(Description_GLInt; "HISText for Job Reporting") { }
                 column(GLValue_GLInt; GLIntegrationValue) { }
+
+                trigger OnPreDataItem()
+                begin
+                    if ReportLayoutType = ReportLayoutType::Slim then begin
+                        CurrReport.Break;
+                    end;
+                end;
 
                 trigger OnAfterGetRecord()
                 begin
                     GLIntegrationValue := GetValueFromJobEvaluationEntry(Job, Code);
 
-                    if "Text for Job Reporting" = '' then begin
-                        "Text for Job Reporting" := Description;
+                    if "HISText for Job Reporting" = '' then begin
+                        "HISText for Job Reporting" := Description;
                     end;
                 end;
 
-                trigger OnPreDataItem()
-                begin
-                    if ReportingType = ReportingType::Slim then begin
-                        CurrReport.Break;
-                    end;
-                end;
+
             }
 
             trigger OnAfterGetRecord()
@@ -646,7 +522,7 @@ report 50610 "HISJob Reporting"
                 if UpdateJobAccEntries then begin
                     PSAJobPSPHeaderLoc.SetRange("Job No.", Job."No.");
                     PSAJobPSPHeaderLoc.SetRange(Active, true);
-                    REPORT.RunModal(REPORT::"Update Job Account Entries", false, false, PSAJobPSPHeaderLoc);
+                    REPORT.RunModal(5025977, false, false, PSAJobPSPHeaderLoc);
                 end;
 
                 EffortRangeBuffer.DeleteAll(false);
@@ -655,8 +531,8 @@ report 50610 "HISJob Reporting"
                 EffortTypeTravelCostBuffer.DeleteAll(false);
 
                 // Auftragseingang
-                OrderValueLCY := JobStatisticMgt.CalcOrderValueLCY(Job, 0 /Base/, DateFilter);
-                AddendumValueLCY := JobStatisticMgt.CalcOrderValueLCY(Job, 1/Addendum/, DateFilter);
+                OrderValueLCY := JobStatisticMgt.CalcOrderValueLCY(Job, 0 /* Base*/, DateFilter);
+                AddendumValueLCY := JobStatisticMgt.CalcOrderValueLCY(Job, 1 /* Addendum */, DateFilter);
 
                 // Kenngrößen
                 // - Plan
@@ -678,7 +554,7 @@ report 50610 "HISJob Reporting"
                     ForecastOrderValueLCY := CalcForecastOrderValue;
                     ForecastCostsLCY := -CalcForecastCosts;
                     CalcResult(ForecastOrderValueLCY, ForecastCostsLCY, ForecastResultLCY, ForecastResultPerc);
-                    ForeCastTxt := StrSubstNo(PreviewTxt, JobForecastHeader."Release Date");
+                    ForeCastTxt := StrSubstNo(PreviewTxt, GlobalKVSPSAJobForecastHeader."Release Date");
                 end else begin
                     ForecastCostsLCY := 0;
                     ForecastOrderValueLCY := 0;
@@ -691,22 +567,22 @@ report 50610 "HISJob Reporting"
 
                 CreateSoPBuffer(Job);
                 CreateEffortBuffers(Job);
-                Commitment := -"Purch. Liability w. OH.L2(LCY)";
+                Commitment := -"HISPurchLiability w OH.L2(LCY)";
                 PlannedCommitment := CalcPlannedCommitment(Job);
 
                 case JobReportingSetup."Reporting Type" of
-                    JobReportingSetup."Reporting Type"::Extended:
+                    Enum::HISReportLayoutType::Extended:
                         begin
                             GroupPageBreak := GroupPageBreak + 1;
                             CheckJobResultFilters;
                         end;
-                    JobReportingSetup."Reporting Type"::"By Amount":
+                    Enum::HISReportLayoutType::ByAmount:
                         begin
-                            if LastReportingType = LastReportingType::Extended then begin
+                            if LastReportLayoutType = LastReportLayoutType::Extended then begin
                                 GroupPageBreak := GroupPageBreak + 1;
                                 CheckJobResultFilters;
                             end;
-                            LastReportingType := ReportingType;
+                            LastReportLayoutType := ReportLayoutType;
                         end;
                 end;
             end;
@@ -729,10 +605,9 @@ report 50610 "HISJob Reporting"
                 group(Optionen)
                 {
                     Caption = 'Options';
-                    field(ReportingTypeChoice; ReportingTypeChoice)
+                    field(ReportingTypeChoice; ReportingLayoutTypeChoice)
                     {
                         Caption = 'Manual Choice of Reporting Type';
-                        OptionCaption = 'From Setup,Slim,Extended,By Order Value';
                     }
                     field(ReportingTypeAmtChoice; ReportingTypeAmtChoice)
                     {
@@ -745,7 +620,7 @@ report 50610 "HISJob Reporting"
                     {
                         Caption = 'Update Job Account Entries';
                     }
-                    group(Projektkontenschema)
+                    group(JobAccountSchedule)
                     {
                         Caption = 'Job Account Schedule';
                         field(DateFilter; DateFilter)
@@ -755,17 +630,16 @@ report 50610 "HISJob Reporting"
 
                             trigger OnValidate()
                             var
-                                TextManagementLoc: Codeunit TextManagement;
+                                FilterTokens: Codeunit "Filter Tokens";
                             begin
-                                TextManagementLoc.MakeDateFilter(DateFilter);
+                                FilterTokens.MakeDateFilter(DateFilter);
                             end;
                         }
-                        field(ShowError; ShowError)
+                        field(ShowErrorKVSPSAJobAccSchCellCalcErrTypeCtrl; ShowErrorKVSPSAJobAccSchCellCalcErrType)
                         {
                             Caption = 'Show Error';
-                            OptionCaption = 'None,Division by Zero,Period Error,Both';
                         }
-                        field(UseAlternativeLayout; UseAlternativeLayout)
+                        field(UseAlternativeLayoutCtrl; UseAlternativeLayout)
                         {
                             Caption = 'Use Alternative Job Account Schedule';
                             Visible = AltLayoutVisible;
@@ -820,13 +694,11 @@ report 50610 "HISJob Reporting"
             }
         }
 
-        actions
-        {
-        }
+        actions { }
 
         trigger OnOpenPage()
         begin
-            ReportingTypeChoice := ReportingTypeChoice::FromSetup;
+            ReportingLayoutTypeChoice := ReportingLayoutTypeChoice::FromSetup;
             ReportingTypeAmtChoice := JobReportingSetup."Order Value (LCY) f. Ext.";
 
             AltLayoutVisible := JobReportingSetup."Alt. Job Column Layout Name" <> '';
@@ -920,7 +792,7 @@ report 50610 "HISJob Reporting"
     var
         GLSetupLoc: Record "General Ledger Setup";
     begin
-        if JobReportingSetup."Reporting Type" <> JobReportingSetup."Reporting Type"::Slim then begin
+        if JobReportingSetup."Reporting Type" <> Enum::HISReportLayoutType::Slim then begin
             if not UseAlternativeLayout then begin
                 JobReportingSetup.TestField("Job Acc. Schedule Name");
                 JobReportingSetup.TestField("Job Column Layout Name");
@@ -941,20 +813,21 @@ report 50610 "HISJob Reporting"
     end;
 
     var
-        JobReportingSetup: Record "Job Reporting Setup";
-        JobForecastHeader: Record "KVSPSAJob Forecast Header";
+        JobReportingSetup: Record HISJobReportingSetup;
+#pragma warning disable AL0432
+        GlobalKVSPSAJobForecastHeader: Record "KVSPSAJob Forecast Header";
+#pragma warning restore AL0432
         AnalysisView: Record "Analysis View";
-        GLSetup: Record "General Ledger Setup";
-        OutlineAgreementSetup: Record "Outline Agreement Setup";
-        AccSchedManagement: Codeunit JobAccSchedManagement;
-        JobStatisticMgt: Codeunit "Job Statistic Mgt.";
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        OutlineAgreementSetup: Record "HISOutline Agreement Setup";
+        AccSchedManagement: Codeunit KVSPSAJobAccSchedManagement;
+        JobStatisticMgt: Codeunit "HISJob Statistic Mgt.";
         DateFilter: Text;
         UserDateFilter: Text;
         DateFilterWoStartingDate: Text;
         EntryNo: Integer;
-        ReportingTypeChoice: Option FromSetup,Slim,Extended,ByAmount;
-        ReportingType: Option Slim,Extended;
-        LastReportingType: Option Slim,Extended;
+        ReportingLayoutTypeChoice: Enum HISReportLayoutTypeChoice;
+        LastReportLayoutType, ReportLayoutType : Enum HISReportLayoutType;
         ReportingTypeAmtChoice: Decimal;
         OrderValueLCY: Decimal;
         AddendumValueLCY: Decimal;
@@ -982,7 +855,7 @@ report 50610 "HISJob Reporting"
         InvoicingStatusTxt: Label 'Invoicing Status (%1)';
         InvStatusCap: Text;
         ValuePercTxt: Label '%1%';
-        ShowError: Option "None","Division by Zero","Period Error",Both;
+        ShowErrorKVSPSAJobAccSchCellCalcErrType: Enum KVSPSAJobAccSchCellCalcErrType;
         Dim1Filter: Text;
         Dim2Filter: Text;
         Dim3Filter: Text;
@@ -1012,7 +885,6 @@ report 50610 "HISJob Reporting"
         MinJobResultFullCostFilter: Decimal;
         MaxJobResultFullCostFilter: Decimal;
         UseAlternativeLayout: Boolean;
-        [InDataSet]
         AltLayoutVisible: Boolean;
         JobColumnLayoutName: Code[10];
         JobAccScheduleName: Code[10];
@@ -1024,12 +896,24 @@ report 50610 "HISJob Reporting"
         IntAccCreditForecast: Decimal;
         IntAccDebitForecast: Decimal;
 
-    internal procedure SetOptions(DateFilterPar: Text; ReportingTypeChoicePar: Option FromSetup,Slim,Extended,ByAmount; ReportingTypeAmtChoicePar: Decimal; ShowErrorPar: Option "None","Division by Zero","Period Error",Both; UpdateJobAccEntriesPar: Boolean; MaxRemBudgetFilterPar: Decimal; MinRemBudgetFilterPar: Decimal; MinJobResultFullCostFilterPar: Decimal; MaxJobResultFullCostFilterPar: Decimal; UseAlternativeLayoutPar: Boolean; JobColumnLayoutNamePar: Code[10]; JobAccScheduleNamePar: Code[10])
+    internal procedure SetOptions(
+        DateFilter: Text;
+        NewReportingLayoutTypeChoice: Enum HISReportLayoutTypeChoice;
+        ReportingTypeAmtChoicePar: Decimal;
+        NewKVSPSAJobAccSchCellCalcErrType: Enum KVSPSAJobAccSchCellCalcErrType;
+        UpdateJobAccEntriesPar: Boolean;
+        MaxRemBudgetFilterPar: Decimal;
+        MinRemBudgetFilterPar: Decimal;
+        MinJobResultFullCostFilterPar: Decimal;
+        MaxJobResultFullCostFilterPar: Decimal;
+        UseAlternativeLayoutPar: Boolean;
+        JobColumnLayoutNamePar: Code[10];
+        JobAccScheduleNamePar: Code[10])
     begin
-        DateFilter := DateFilterPar;
-        ReportingTypeChoice := ReportingTypeChoicePar;
+        DateFilter := DateFilter;
+        ReportingLayoutTypeChoice := NewReportingLayoutTypeChoice;
         ReportingTypeAmtChoice := ReportingTypeAmtChoicePar;
-        ShowError := ShowErrorPar;
+        ShowErrorKVSPSAJobAccSchCellCalcErrType := NewKVSPSAJobAccSchCellCalcErrType;
         UpdateJobAccEntries := UpdateJobAccEntriesPar;
         MaxRemBudgetFilter := MaxRemBudgetFilterPar;
         MinRemBudgetFilter := MinRemBudgetFilterPar;
@@ -1052,22 +936,22 @@ report 50610 "HISJob Reporting"
             JobReportingSetup."Job Result Col. Lay. Line No." := JobReportingSetup."Alt. Job Res. Col.Lay. LineNo.";
         end;
 
-        case ReportingTypeChoice of
-            ReportingTypeChoice::FromSetup:
+        case ReportingLayoutTypeChoice of
+            ReportingLayoutTypeChoice::FromSetup:
                 begin
                     exit;
                 end;
-            ReportingTypeChoice::Slim:
+            ReportingLayoutTypeChoice::Slim:
                 begin
-                    JobReportingSetup."Reporting Type" := JobReportingSetup."Reporting Type"::Slim;
+                    JobReportingSetup."Reporting Type" := Enum::HISReportLayoutType::Slim;
                 end;
-            ReportingTypeChoice::Extended:
+            ReportingLayoutTypeChoice::Extended:
                 begin
-                    JobReportingSetup."Reporting Type" := JobReportingSetup."Reporting Type"::Extended;
+                    JobReportingSetup."Reporting Type" := Enum::HISReportLayoutType::Extended;
                 end;
-            ReportingTypeChoice::ByAmount:
+            ReportingLayoutTypeChoice::ByAmount:
                 begin
-                    JobReportingSetup."Reporting Type" := JobReportingSetup."Reporting Type"::"By Amount";
+                    JobReportingSetup."Reporting Type" := Enum::HISReportLayoutType::ByAmount;
                     JobReportingSetup."Order Value (LCY) f. Ext." := ReportingTypeAmtChoice;
                 end;
         end;
@@ -1086,21 +970,18 @@ report 50610 "HISJob Reporting"
 
     local procedure GetReportingType()
     begin
-        with JobReportingSetup do begin
-            case "Reporting Type" of
-                "Reporting Type"::Slim:
-                    ReportingType := ReportingType::Slim;
-                "Reporting Type"::Extended:
-                    ReportingType := ReportingType::Extended;
-                "Reporting Type"::"By Amount":
-                    begin
-                        if PlanOrderValueLCY >= "Order Value (LCY) f. Ext." then begin
-                            ReportingType := ReportingType::Extended;
-                        end else begin
-                            ReportingType := ReportingType::Slim;
-                        end;
-                    end;
-            end;
+        case JobReportingSetup."Reporting Type" of
+            Enum::HISReportLayoutType::Slim:
+                ReportLayoutType := Enum::HISReportLayoutType::Slim;
+            Enum::HISReportLayoutType::Extended:
+                ReportLayoutType := Enum::HISReportLayoutType::Extended;
+            Enum::HISReportLayoutType::ByAmount:
+                begin
+                    if PlanOrderValueLCY >= JobReportingSetup."Order Value (LCY) f. Ext." then
+                        ReportLayoutType := Enum::HISReportLayoutType::Extended
+                    else
+                        ReportLayoutType := Enum::HISReportLayoutType::Slim;
+                end;
         end;
     end;
 
@@ -1109,11 +990,10 @@ report 50610 "HISJob Reporting"
         JobLoc: Record Job;
     begin
         UserDateFilter := DateFilter;
-        // START PSA014.stw
+
         JobLoc.SetFilter("Starting Date", DateFilter);
         JobLoc.SetFilter("Starting Date", '..%1', JobLoc.GetRangeMax("Starting Date"));
         DateFilterWoStartingDate := JobLoc.GetFilter("Starting Date");
-        // STOP PSA014.stw
         if DateFilter <> '' then begin
             exit;
         end;
@@ -1122,20 +1002,18 @@ report 50610 "HISJob Reporting"
 
     local procedure GetJobForecast(JobPar: Record Job): Boolean
     begin
-        with JobForecastHeader do begin
-            Clear(JobForecastHeader);
-            Reset;
-            SetCurrentKey("Job No.", "Forecast Status", "Release Date");
-            SetRange("Job No.", JobPar."No.");
-            SetRange("Forecast Status", "Forecast Status"::Released);
-            exit(FindLast);
-        end;
+        Clear(GlobalKVSPSAJobForecastHeader);
+        GlobalKVSPSAJobForecastHeader.Reset;
+        GlobalKVSPSAJobForecastHeader.SetCurrentKey("Job No.", "Forecast Status", "Release Date");
+        GlobalKVSPSAJobForecastHeader.SetRange("Job No.", JobPar."No.");
+        GlobalKVSPSAJobForecastHeader.SetRange("Forecast Status", GlobalKVSPSAJobForecastHeader."Forecast Status"::Released);
+        exit(GlobalKVSPSAJobForecastHeader.FindLast);
     end;
 
     local procedure CreateSoPBuffer(JobPar: Record Job)
     var
-        EffortRangeLoc: Record "Effort Range";
-        PSPLinesPerEffortRangeLoc: Query "PSP Lines Per Effort Range";
+        EffortRangeLoc: Record "HISEffort Range";
+        PSPLinesPerEffortRangeLoc: Query "HISPSP Lines Per Effort Range";
     begin
         Clear(PSPLinesPerEffortRangeLoc);
         PSPLinesPerEffortRangeLoc.SetFilter(JobNoFilter, JobPar."No.");
@@ -1154,7 +1032,7 @@ report 50610 "HISJob Reporting"
 
     local procedure CreateEffortBuffers(JobPar: Record Job)
     var
-        EffortTypeLoc: Record "Effort Type";
+        EffortTypeLoc: Record "HISEffort Type";
         BudgetLinesPerEffortTypeLoc: Query "Budget Lines Per Effort Type";
     begin
         Clear(BudgetLinesPerEffortTypeLoc);
@@ -1185,93 +1063,85 @@ report 50610 "HISJob Reporting"
         end;
     end;
 
-    local procedure AddSoP(EffortRangePar: Record "Effort Range"; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
+    local procedure AddSoP(EffortRangePar: Record "HISEffort Range"; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
     begin
-        with EffortRangeBuffer do begin
 
-            Init;
-            "Entry No." := EntryNo;
-            Validate("Effort Range Code", EffortRangePar.Code);
+        EffortRangeBuffer.Init;
+        EffortRangeBuffer."Entry No." := EntryNo;
+        EffortRangeBuffer.Validate("Effort Range Code", EffortRangePar.Code);
 
-            "Plan Qty." := PlanQtyPar;
-            "Plan Total Cost (LCY)" := PlanAmtPar;
-            CalcPriceByQtyTotal("Plan Qty.", "Plan Total Cost (LCY)", "Plan Unit Cost (LCY)");
+        EffortRangeBuffer."Plan Qty." := PlanQtyPar;
+        EffortRangeBuffer."Plan Total Cost (LCY)" := PlanAmtPar;
+        CalcPriceByQtyTotal(EffortRangeBuffer."Plan Qty.", EffortRangeBuffer."Plan Total Cost (LCY)", EffortRangeBuffer."Plan Unit Cost (LCY)");
 
-            "Actual Qty." := ActualQtyPar;
-            "Actual Total Cost (LCY)" := ActualAmtPar;
-            CalcPriceByQtyTotal("Actual Qty.", "Actual Total Cost (LCY)", "Actual Unit Cost (LCY)");
+        EffortRangeBuffer."Actual Qty." := ActualQtyPar;
+        EffortRangeBuffer."Actual Total Cost (LCY)" := ActualAmtPar;
+        CalcPriceByQtyTotal(EffortRangeBuffer."Actual Qty.", EffortRangeBuffer."Actual Total Cost (LCY)", EffortRangeBuffer."Actual Unit Cost (LCY)");
 
-            CalcForeCastSOP(EffortRangePar, "Forecast Qty.", "Forecast Unit Cost (LCY)", "Forecast Total Cost (LCY)");
-            Insert(true);
-        end;
+        CalcForeCastSOP(EffortRangePar, EffortRangeBuffer."Forecast Qty.", EffortRangeBuffer."Forecast Unit Cost (LCY)", EffortRangeBuffer."Forecast Total Cost (LCY)");
+        EffortRangeBuffer.Insert(true);
     end;
 
-    local procedure AddInHouseEffort(EffortTypePar: Record "Effort Type"; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
+    local procedure AddInHouseEffort(EffortTypePar: Record "HISEffort Type"; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
     begin
-        with EffortTypeInternalBuffer do begin
-            Init;
-            "Entry No." := EntryNo;
-            Validate("Effort Type Code", EffortTypePar.Code);
+        EffortTypeInternalBuffer.Init;
+        EffortTypeInternalBuffer."Entry No." := EntryNo;
+        EffortTypeInternalBuffer.Validate("Effort Type Code", EffortTypePar.Code);
 
-            "Plan Qty." := PlanQtyPar;
-            "Plan Total Cost (LCY)" := PlanAmtPar;
-            CalcPriceByQtyTotal("Plan Qty.", "Plan Total Cost (LCY)", "Plan Unit Cost (LCY)");
+        EffortTypeInternalBuffer."Plan Qty." := PlanQtyPar;
+        EffortTypeInternalBuffer."Plan Total Cost (LCY)" := PlanAmtPar;
+        CalcPriceByQtyTotal(EffortTypeInternalBuffer."Plan Qty.", EffortTypeInternalBuffer."Plan Total Cost (LCY)", EffortTypeInternalBuffer."Plan Unit Cost (LCY)");
 
-            "Actual Qty." := ActualQtyPar;
-            "Actual Total Cost (LCY)" := ActualAmtPar;
-            CalcPriceByQtyTotal("Actual Qty.", "Actual Total Cost (LCY)", "Actual Unit Cost (LCY)");
+        EffortTypeInternalBuffer."Actual Qty." := ActualQtyPar;
+        EffortTypeInternalBuffer."Actual Total Cost (LCY)" := ActualAmtPar;
+        CalcPriceByQtyTotal(EffortTypeInternalBuffer."Actual Qty.", EffortTypeInternalBuffer."Actual Total Cost (LCY)", EffortTypeInternalBuffer."Actual Unit Cost (LCY)");
 
-            CalcForeCastByEffortType(EffortTypePar, "Forecast Qty.", "Forecast Unit Cost (LCY)", "Forecast Total Cost (LCY)");
-            Insert(true);
-        end;
+        CalcForeCastByEffortType(EffortTypePar, EffortTypeInternalBuffer."Forecast Qty.", EffortTypeInternalBuffer."Forecast Unit Cost (LCY)", EffortTypeInternalBuffer."Forecast Total Cost (LCY)");
+        EffortTypeInternalBuffer.Insert(true);
     end;
 
-    local procedure AddExtEffort(EffortTypePar: Record "Effort Type"; PlanAmtPar: Decimal; ActualAmtPar: Decimal)
+    local procedure AddExtEffort(EffortTypePar: Record "HISEffort Type"; PlanAmtPar: Decimal; ActualAmtPar: Decimal)
     begin
-        with EffortTypeExternalBuffer do begin
-            Init;
-            "Entry No." := EntryNo;
-            Validate("Effort Type Code", EffortTypePar.Code);
+        EffortTypeExternalBuffer.Init;
+        EffortTypeExternalBuffer."Entry No." := EntryNo;
+        EffortTypeExternalBuffer.Validate("Effort Type Code", EffortTypePar.Code);
 
-            "Plan Total Cost (LCY)" := PlanAmtPar;
-            CalcPriceByQtyTotal("Plan Qty.", "Plan Total Cost (LCY)", "Plan Unit Cost (LCY)");
+        EffortTypeExternalBuffer."Plan Total Cost (LCY)" := PlanAmtPar;
+        CalcPriceByQtyTotal(EffortTypeExternalBuffer."Plan Qty.", EffortTypeExternalBuffer."Plan Total Cost (LCY)", EffortTypeExternalBuffer."Plan Unit Cost (LCY)");
 
-            "Actual Total Cost (LCY)" := ActualAmtPar;
-            CalcPriceByQtyTotal("Actual Qty.", "Actual Total Cost (LCY)", "Actual Unit Cost (LCY)");
+        EffortTypeExternalBuffer."Actual Total Cost (LCY)" := ActualAmtPar;
+        CalcPriceByQtyTotal(EffortTypeExternalBuffer."Actual Qty.", EffortTypeExternalBuffer."Actual Total Cost (LCY)", EffortTypeExternalBuffer."Actual Unit Cost (LCY)");
 
-            CalcForeCastByEffortType(EffortTypePar, "Forecast Qty.", "Forecast Unit Cost (LCY)", "Forecast Total Cost (LCY)");
+        CalcForeCastByEffortType(EffortTypePar, EffortTypeExternalBuffer."Forecast Qty.", EffortTypeExternalBuffer."Forecast Unit Cost (LCY)", EffortTypeExternalBuffer."Forecast Total Cost (LCY)");
 
-            if EffortTypePar."Use Diff. in Rem Budget" then begin
-                "Difference (LCY)" := "Plan Total Cost (LCY)" - "Actual Total Cost (LCY)";
-            end else begin
-                "Difference (LCY)" := 0;
-            end;
-
-            Insert(true);
+        if EffortTypePar."Use Diff. in Rem Budget" then begin
+            EffortTypeExternalBuffer."Difference (LCY)" := EffortTypeExternalBuffer."Plan Total Cost (LCY)" - EffortTypeExternalBuffer."Actual Total Cost (LCY)";
+        end else begin
+            EffortTypeExternalBuffer."Difference (LCY)" := 0;
         end;
+
+        EffortTypeExternalBuffer.Insert(true);
     end;
 
-    local procedure AddTravelCosts(EffortTypePar: Record "Effort Type"; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
+    local procedure AddTravelCosts(EffortTypePar: Record "HISEffort Type"; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
     begin
-        with EffortTypeTravelCostBuffer do begin
-            Init;
-            "Entry No." := EntryNo;
-            Validate("Effort Type Code", EffortTypePar.Code);
-            if not EffortTypePar."Print Amount Only" then begin
-                "Plan Qty." := PlanQtyPar;
-            end;
-            "Plan Total Cost (LCY)" := PlanAmtPar;
-            CalcPriceByQtyTotal("Plan Qty.", "Plan Total Cost (LCY)", "Plan Unit Cost (LCY)");
-
-            if not EffortTypePar."Print Amount Only" then begin
-                "Actual Qty." := ActualQtyPar;
-            end;
-            "Actual Total Cost (LCY)" := ActualAmtPar;
-            CalcPriceByQtyTotal("Actual Qty.", "Actual Total Cost (LCY)", "Actual Unit Cost (LCY)");
-
-            CalcForeCastByEffortType(EffortTypePar, "Forecast Qty.", "Forecast Unit Cost (LCY)", "Forecast Total Cost (LCY)");
-            Insert(true);
+        EffortTypeTravelCostBuffer.Init;
+        EffortTypeTravelCostBuffer."Entry No." := EntryNo;
+        EffortTypeTravelCostBuffer.Validate("Effort Type Code", EffortTypePar.Code);
+        if not EffortTypePar."Print Amount Only" then begin
+            EffortTypeTravelCostBuffer."Plan Qty." := PlanQtyPar;
         end;
+        EffortTypeTravelCostBuffer."Plan Total Cost (LCY)" := PlanAmtPar;
+        CalcPriceByQtyTotal(EffortTypeTravelCostBuffer."Plan Qty.", EffortTypeTravelCostBuffer."Plan Total Cost (LCY)", EffortTypeTravelCostBuffer."Plan Unit Cost (LCY)");
+
+        if not EffortTypePar."Print Amount Only" then begin
+            EffortTypeTravelCostBuffer."Actual Qty." := ActualQtyPar;
+        end;
+        EffortTypeTravelCostBuffer."Actual Total Cost (LCY)" := ActualAmtPar;
+        CalcPriceByQtyTotal(EffortTypeTravelCostBuffer."Actual Qty.", EffortTypeTravelCostBuffer."Actual Total Cost (LCY)", EffortTypeTravelCostBuffer."Actual Unit Cost (LCY)");
+
+        CalcForeCastByEffortType(EffortTypePar, EffortTypeTravelCostBuffer."Forecast Qty.", EffortTypeTravelCostBuffer."Forecast Unit Cost (LCY)", EffortTypeTravelCostBuffer."Forecast Total Cost (LCY)");
+        EffortTypeTravelCostBuffer.Insert(true);
     end;
 
     local procedure CalcResult(SalePar: Decimal; CostPar: Decimal; var ResultVar: Decimal; var ResultPercVar: Text)
@@ -1301,113 +1171,115 @@ report 50610 "HISJob Reporting"
     var
         PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
     begin
-        with PSAJobPSPLineLoc do begin
-            Reset;
-            SetRange("Job No.", JobPar."No.");
-            SetRange(Active, true);
-            SetRange(Type, Type::"Work Package");
-            SetFilter("Starting Date", DateFilterWoStartingDate);
-            SetFilter("Date Filter", DateFilter);
-            SetAutoCalcFields("Budget Total Cost w. Oh. (LCY)");
-            if FINDSET(FALSE) then begin
-                repeat
-                    TotalRetVal := TotalRetVal + "Budget Total Cost w. Oh. (LCY)";
-                until Next = 0;
-            end;
+        PSAJobPSPLineLoc.Reset;
+        PSAJobPSPLineLoc.SetRange("Job No.", JobPar."No.");
+        PSAJobPSPLineLoc.SetRange(Active, true);
+        PSAJobPSPLineLoc.SetRange(Type, PSAJobPSPLineLoc.Type::"Work Package");
+        PSAJobPSPLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
+        PSAJobPSPLineLoc.SetFilter("Date Filter", DateFilter);
+        PSAJobPSPLineLoc.SetAutoCalcFields(HISBudgetTotalCostWithOhLCY);
+        if PSAJobPSPLineLoc.FINDSET(FALSE) then begin
+            repeat
+                TotalRetVal := TotalRetVal + PSAJobPSPLineLoc.HISBudgetTotalCostWithOhLCY;
+            until PSAJobPSPLineLoc.Next = 0;
         end;
     end;
 
-    local procedure CalcActualCosts(JobPar: Record Job): Decimal
+    local procedure CalcActualCosts(Job: Record Job): Decimal
     var
-        JobLedgerEntryLoc: Record "Job Ledger Entry";
+        JobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
     begin
-        with JobLedgerEntryLoc do begin
-            Reset;
-            SetRange("Job No.", JobPar."No.");
-            SetRange("Entry Type", "Entry Type"::Usage);
-            SetFilter("Posting Date", DateFilter);
-            CalcSums("Total Cost with Overhead (LCY)");
-            exit("Total Cost with Overhead (LCY)");
-        end;
+        JobLedgerEntryAdd.Reset;
+        JobLedgerEntryAdd.SetRange(JobNo, Job."No.");
+        JobLedgerEntryAdd.SetRange(EntryType, Enum::"Job Journal Line Entry Type"::Usage);
+        JobLedgerEntryAdd.SetFilter(PostingDate, DateFilter);
+        JobLedgerEntryAdd.CalcSums(TotalCostWithOverheadLCY);
+        exit(JobLedgerEntryAdd.TotalCostWithOverheadLCY);
     end;
 
     local procedure CalcForecastOrderValue(): Decimal
     var
+#pragma warning disable AL0432
         JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
+#pragma warning restore AL0432
     begin
-        with JobForecastLineLoc do begin
-            Reset;
-            SetRange("Job Forecast No.", JobForecastHeader."No.");
-            SetRange(Type, Type::"Work Package");
-            CalcSums("Sales Profit EAC");
-            exit("Sales Profit EAC");
-        end;
+        JobForecastLineLoc.Reset;
+        JobForecastLineLoc.SetRange("Job Forecast No.", GlobalKVSPSAJobForecastHeader."No.");
+        JobForecastLineLoc.SetRange(Type, JobForecastLineLoc.Type::"Work Package");
+        JobForecastLineLoc.CalcSums("Sales Profit EAC");
+        exit(JobForecastLineLoc."Sales Profit EAC");
     end;
 
     local procedure CalcForecastCosts(): Decimal
     var
-        JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
+#pragma warning disable AL0432 // TODO: - Rolling Planning    
+        KVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line";
+#pragma warning restore AL0432 // TODO: - Rolling Planning        
     begin
-        with JobForecastLineLoc do begin
-            Reset;
-            SetRange("Job Forecast No.", JobForecastHeader."No.");
-            SetRange(Type, Type::"Work Package");
-            SetFilter("Starting Date", DateFilterWoStartingDate);
-            CalcSums(FCTotalCostWithOhLCY);
-            exit(FCTotalCostWithOhLCY);
-        end;
+        KVSPSAJobForecastLine.Reset;
+        KVSPSAJobForecastLine.SetRange("Job Forecast No.", GlobalKVSPSAJobForecastHeader."No.");
+        KVSPSAJobForecastLine.SetRange(Type, KVSPSAJobForecastLine.Type::"Work Package");
+        KVSPSAJobForecastLine.SetFilter("Starting Date", DateFilterWoStartingDate);
+#pragma warning disable AL0432 // TODO: - Rolling Planning           
+        KVSPSAJobForecastLine.CalcSums(HISFCTotalCostWithOhLCY);
+        exit(KVSPSAJobForecastLine.HISFCTotalCostWithOhLCY);
+#pragma warning restore AL0432 // TODO: - Rolling Planning           
     end;
 
-    local procedure CalcForeCastSOP(EffortRangePar: Record "Effort Range"; var QtyVar: Decimal; var UnitCostVar: Decimal; var TotalCostVar: Decimal)
+    local procedure CalcForeCastSOP(EffortRangePar: Record "HISEffort Range"; var QtyVar: Decimal; var UnitCostVar: Decimal; var TotalCostVar: Decimal)
     var
-        JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
+#pragma warning disable AL0432    
+        KKVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line";
+#pragma warning restore AL0432        
     begin
         QtyVar := 0;
         UnitCostVar := 0;
         TotalCostVar := 0;
-        if JobForecastHeader."No." = '' then begin
+        if GlobalKVSPSAJobForecastHeader."No." = '' then begin
             exit;
         end;
 
-        with JobForecastLineLoc do begin
-            Reset;
-            SetRange("Job Forecast No.", JobForecastHeader."No.");
-            SetRange("Effort Range Code", EffortRangePar.Code);
-            SetFilter("Starting Date", DateFilterWoStartingDate);
-            CalcSums("H EAC", FCTotalCostWithOhLCY);
+        KKVSPSAJobForecastLine.Reset;
+        KKVSPSAJobForecastLine.SetRange("Job Forecast No.", GlobalKVSPSAJobForecastHeader."No.");
+#pragma warning disable AL0432
+        KKVSPSAJobForecastLine.SetRange("HISEffort Range Code", EffortRangePar.Code);
+#pragma warning restore AL0432
+        KKVSPSAJobForecastLine.SetFilter("Starting Date", DateFilterWoStartingDate);
+#pragma warning disable AL0432
+        KKVSPSAJobForecastLine.CalcSums("H EAC", HISFCTotalCostWithOhLCY);
+#pragma warning restore AL0432
 
-            QtyVar := "H EAC";
-            TotalCostVar := FCTotalCostWithOhLCY;
-            CalcPriceByQtyTotal(QtyVar, TotalCostVar, UnitCostVar);
-        end;
+        QtyVar := KKVSPSAJobForecastLine."H EAC";
+#pragma warning disable AL0432
+        TotalCostVar := KKVSPSAJobForecastLine.HISFCTotalCostWithOhLCY;
+#pragma warning restore AL0432
+        CalcPriceByQtyTotal(QtyVar, TotalCostVar, UnitCostVar);
     end;
 
-    local procedure CalcForeCastByEffortType(EffortTypePar: Record "Effort Type"; var QtyVar: Decimal; var UnitCostVar: Decimal; var TotalCostVar: Decimal)
+    local procedure CalcForeCastByEffortType(EffortTypePar: Record "HISEffort Type"; var QtyVar: Decimal; var UnitCostVar: Decimal; var TotalCostVar: Decimal)
     var
         JobForecastDetailLineLoc: Record HISJobForecastDetailLine;
     begin
         QtyVar := 0;
         UnitCostVar := 0;
         TotalCostVar := 0;
-        if JobForecastHeader."No." = '' then begin
+        if GlobalKVSPSAJobForecastHeader."No." = '' then begin
             exit;
         end;
 
-        with JobForecastDetailLineLoc do begin
-            Reset;
-            SetRange("Job Forecast No.", JobForecastHeader."No.");
-            SetRange("Effort Type Code", EffortTypePar.Code);
-            SetFilter("Starting Date", DateFilterWoStartingDate);
-            CalcSums("H EAC", FCTotalCostWithOhLCY);
-            QtyVar := "H EAC";
-            TotalCostVar := FCTotalCostWithOhLCY;
-            CalcPriceByQtyTotal(QtyVar, TotalCostVar, UnitCostVar);
-        end;
+        JobForecastDetailLineLoc.Reset;
+        JobForecastDetailLineLoc.SetRange("Job Forecast No.", GlobalKVSPSAJobForecastHeader."No.");
+        JobForecastDetailLineLoc.SetRange("Effort Type Code", EffortTypePar.Code);
+        JobForecastDetailLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
+        JobForecastDetailLineLoc.CalcSums("H EAC", FCTotalCostWithOhLCY);
+        QtyVar := JobForecastDetailLineLoc."H EAC";
+        TotalCostVar := JobForecastDetailLineLoc.FCTotalCostWithOhLCY;
+        CalcPriceByQtyTotal(QtyVar, TotalCostVar, UnitCostVar);
     end;
 
     local procedure CalcPlannedCommitment(JobPar: Record Job) PlannedCommitRetVal: Decimal
     var
-        EffortTypeLoc: Record "Effort Type";
+        EffortTypeLoc: Record "HISEffort Type";
         PSAJobBudgetLineLoc: Record "KVSPSA Job Budget Line";
         PlannedAmtLoc: Decimal;
     begin
@@ -1418,22 +1290,20 @@ report 50610 "HISJob Reporting"
         end;
 
         repeat
-            with PSAJobBudgetLineLoc do begin
-                Reset;
-                SetRange("Job No.", JobPar."No.");
-                SetRange(Active, true);
-                SetRange("Effort Type Code", EffortTypeLoc.Code);
-                SetFilter("Starting Date", DateFilterWoStartingDate);
-                SetAutoCalcFields("Budget Total Cost w. Oh. (LCY)", UsageTotalCostWithOhLCY, "Commitment w. OH Lvl 2 (LCY)");
-                if FINDSET(FALSE) then begin
-                    repeat
-                        PlannedAmtLoc :=
-                           "Budget Total Cost w. Oh. (LCY)" - UsageTotalCostWithOhLCY - "Commitment w. OH Lvl 2 (LCY)";
-                        if PlannedAmtLoc > 0 then begin
-                            PlannedCommitRetVal := PlannedCommitRetVal + PlannedAmtLoc;
-                        end;
-                    until Next = 0;
-                end;
+            PSAJobBudgetLineLoc.Reset;
+            PSAJobBudgetLineLoc.SetRange("Job No.", JobPar."No.");
+            PSAJobBudgetLineLoc.SetRange(Active, true);
+            PSAJobBudgetLineLoc.SetRange("HISEffort Type Code", EffortTypeLoc.Code);
+            PSAJobBudgetLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
+            PSAJobBudgetLineLoc.SetAutoCalcFields(HISBudgetTotalCostWithOhLCY, HISUsageTotalCostWithOhLCY, HISCommitmentWOHLvl2LCY);
+            if PSAJobBudgetLineLoc.FINDSET(FALSE) then begin
+                repeat
+                    PlannedAmtLoc :=
+                       psajobbudgetlineloc.HISBudgetTotalCostWithOhLCY - psajobbudgetlineloc.HISUsageTotalCostWithOhLCY - psajobbudgetlineloc.HISCommitmentWOHLvl2LCY;
+                    if PlannedAmtLoc > 0 then begin
+                        PlannedCommitRetVal := PlannedCommitRetVal + PlannedAmtLoc;
+                    end;
+                until PSAJobBudgetLineLoc.Next = 0;
             end;
         until EffortTypeLoc.Next = 0;
         exit(PlannedCommitRetVal);
@@ -1446,33 +1316,29 @@ report 50610 "HISJob Reporting"
         if OutlineAgreementSetup."Work Package Accruals" = '' then begin
             exit(0);
         end;
-        with PSAJobPSPLineLoc do begin
-            Reset;
-            SetRange("Job No.", JobPar."No.");
-            SetRange(Active, true);
-            SetRange("No.", OutlineAgreementSetup."Work Package Accruals");
-            SetFilter("Starting Date", DateFilterWoStartingDate);
-            CalcSums("Total Price (LCY)");
-            exit("Total Price (LCY)");
-        end;
+        PSAJobPSPLineLoc.Reset;
+        PSAJobPSPLineLoc.SetRange("Job No.", JobPar."No.");
+        PSAJobPSPLineLoc.SetRange(Active, true);
+        PSAJobPSPLineLoc.SetRange("No.", OutlineAgreementSetup."Work Package Accruals");
+        PSAJobPSPLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
+        PSAJobPSPLineLoc.CalcSums("Total Price (LCY)");
+        exit(PSAJobPSPLineLoc."Total Price (LCY)");
     end;
 
     local procedure CalcBonusValueActualLCY(JobPar: Record Job): Decimal
     var
-        JobLedgerEntryLoc: Record "Job Ledger Entry";
+        JobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
     begin
         if OutlineAgreementSetup."Work Package Accruals" = '' then begin
             exit(0);
         end;
 
-        with JobLedgerEntryLoc do begin
-            Reset;
-            SetRange("Job No.", JobPar."No.");
-            SetRange("Work Package Code", OutlineAgreementSetup."Work Package Accruals");
-            SetFilter("Posting Date", DateFilter);
-            CalcSums("Total Cost with Overhead (LCY)");
-            exit("Total Cost with Overhead (LCY)");
-        end;
+        JobLedgerEntryAdd.Reset;
+        JobLedgerEntryAdd.SetRange(JobNo, JobPar."No.");
+        JobLedgerEntryAdd.SetRange(WorkPackageCode, OutlineAgreementSetup."Work Package Accruals");
+        JobLedgerEntryAdd.SetFilter(PostingDate, DateFilter);
+        JobLedgerEntryAdd.CalcSums(TotalCostWithOverheadLCY);
+        exit(JobLedgerEntryAdd.TotalCostWithOverheadLCY);
     end;
 
     local procedure CalcInternalAccountingValues(JobNoPar: Code[20])
@@ -1483,7 +1349,7 @@ report 50610 "HISJob Reporting"
         IntAccCreditPlan := 0;
         IntAccDebitForecast := 0;
         IntAccCreditForecast := 0;
-        if ReportingType = ReportingType::Slim then begin
+        if ReportLayoutType = ReportLayoutType::Slim then begin
             ShowIntAcc := false;
             exit;
         end;
@@ -1503,7 +1369,7 @@ report 50610 "HISJob Reporting"
 
     local procedure CalcInternalAccountingActual(JobNoPar: Code[20]; JobAccNoPar: Code[20]): Decimal
     var
-        JobAccountLoc: Record "Job Account";
+        JobAccountLoc: Record "KVSPSAJob Account";
     begin
         if JobAccNoPar = '' then begin
             exit(0);
@@ -1525,21 +1391,21 @@ report 50610 "HISJob Reporting"
 
     local procedure CalcInternalAccountingFromJobLedgerEntry(JobNoPar: Code[20]; JobAccNoFilterPar: Text): Decimal
     var
-        JobLedgerEntryLoc: Record "Job Ledger Entry";
+        JobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
     begin
-        JobLedgerEntryLoc.Reset;
-        JobLedgerEntryLoc.SetCurrentKey("Job No.", "Entry Type", "Job Account No.");
-        JobLedgerEntryLoc.SetRange("Job No.", JobNoPar);
-        JobLedgerEntryLoc.SetRange("Entry Type", JobLedgerEntryLoc."Entry Type"::Usage);
-        JobLedgerEntryLoc.SetFilter("Job Account No.", JobAccNoFilterPar);
-        JobLedgerEntryLoc.SetFilter("Posting Date", DateFilter);
-        JobLedgerEntryLoc.CalcSums("Total Cost with Overhead (LCY)");
-        exit(-JobLedgerEntryLoc."HISTotalCostWithOverhead (LCY)");
+        JobLedgerEntryAdd.Reset;
+        JobLedgerEntryAdd.SetCurrentKey(JobNo, EntryType, JobAccountNo);
+        JobLedgerEntryAdd.SetRange(JobNo, JobNoPar);
+        JobLedgerEntryAdd.SetRange("EntryType", Enum::"Job Journal Line Entry Type"::Usage);
+        JobLedgerEntryAdd.SetFilter("JobAccountNo", JobAccNoFilterPar);
+        JobLedgerEntryAdd.SetFilter("PostingDate", DateFilter);
+        JobLedgerEntryAdd.CalcSums(TotalCostWithOverheadLCY);
+        exit(-JobLedgerEntryAdd.TotalCostWithOverheadLCY);
     end;
 
     local procedure CalcInternalAccountingPlan(JobNoPar: Code[20]; JobAccNoPar: Code[20]): Decimal
     var
-        JobAccountLoc: Record "Job Account";
+        JobAccountLoc: Record "KVSPSAJob Account";
     begin
         if JobAccNoPar = '' then begin
             exit(0);
@@ -1561,20 +1427,20 @@ report 50610 "HISJob Reporting"
 
     local procedure CalcInternalAccountingFromJobAccountEntry(JobNoPar: Code[20]; JobAccNoFilterPar: Text): Decimal
     var
-        JobAccountEntryLoc: Record "PSA Job Account Entry";
+        JobAccountEntryAdd: Record HISJobAccountEntryAdd;
     begin
-        JobAccountEntryLoc.Reset;
-        JobAccountEntryLoc.SetCurrentKey("Job No.", "Job Account No.");
-        JobAccountEntryLoc.SetRange("Job No.", JobNoPar);
-        JobAccountEntryLoc.SetFilter("Job Account No.", JobAccNoFilterPar);
-        JobAccountEntryLoc.SetFilter(Date, DateFilterWoStartingDate);
-        JobAccountEntryLoc.CalcSums("Total Cost with Overhead (LCY)");
-        exit(-JobAccountEntryLoc."HISTotalCostWithOverhead (LCY)");
+        JobAccountEntryAdd.Reset;
+        JobAccountEntryAdd.SetCurrentKey(JobNo, JobAccountNo);
+        JobAccountEntryAdd.SetRange("JobNo", JobNoPar);
+        JobAccountEntryAdd.SetFilter("JobAccountNo", JobAccNoFilterPar);
+        JobAccountEntryAdd.SetFilter(Date, DateFilterWoStartingDate);
+        JobAccountEntryAdd.CalcSums(TotalCostWithOverheadLCY);
+        exit(-JobAccountEntryAdd.TotalCostWithOverheadLCY);
     end;
 
     local procedure CalcInternalAccountingForecast(JobNoPar: Code[20]; JobAccNoPar: Code[20]): Decimal
     var
-        JobAccountLoc: Record "Job Account";
+        JobAccountLoc: Record "KVSPSAJob Account";
     begin
         if JobAccNoPar = '' then begin
             exit(0);
@@ -1600,43 +1466,43 @@ report 50610 "HISJob Reporting"
 
     local procedure CalcInternalAccountingFromForecastEntry(JobNoPar: Code[20]; JobAccNoFilterPar: Text): Decimal
     var
-        JobForecastEntryLoc: Record "Job Forecast Entry";
+#pragma warning disable AL0432 // TODO: - Rolling Planning
+        JobForecastEntry: Record HISJobForecastEntry;
+#pragma warning restore AL0432 // TODO: - Rolling Planning
     begin
-        JobForecastEntryLoc.Reset;
-        JobForecastEntryLoc.SetCurrentKey("Job No.", "Job Account No.");
-        JobForecastEntryLoc.SetRange("Job No.", JobNoPar);
-        JobForecastEntryLoc.SetFilter("Job Account No.", JobAccNoFilterPar);
-        JobForecastEntryLoc.SetFilter(Date, DateFilterWoStartingDate);
-        JobForecastEntryLoc.CalcSums("Total Cost with Overhead (LCY)");
-        exit(-JobForecastEntryLoc."HISTotalCostWithOverhead (LCY)");
+        JobForecastEntry.Reset;
+        JobForecastEntry.SetCurrentKey("Job No.", "Job Account No.");
+        JobForecastEntry.SetRange("Job No.", JobNoPar);
+        JobForecastEntry.SetFilter("Job Account No.", JobAccNoFilterPar);
+        JobForecastEntry.SetFilter(Date, DateFilterWoStartingDate);
+        JobForecastEntry.CalcSums(TotalCostWithOverheadLCY);
+        exit(-JobForecastEntry.TotalCostWithOverheadLCY);
     end;
 
     local procedure ShowLine(BoldPar: Boolean; ItalicPar: Boolean): Boolean
     begin
-        with "Job Acc. Schedule Line" do begin
-            if "Totaling Type" = "Totaling Type"::"Set Base For Percent" then begin
-                exit(false);
-            end;
-
-            if Show = Show::No then begin
-                exit(false);
-            end;
-
-            if Bold <> BoldPar then begin
-                exit(false);
-            end;
-
-            if Italic <> ItalicPar then begin
-                exit(false);
-            end;
-
-            exit(true);
+        if "Job Acc. Schedule Line"."Totaling Type" = "Job Acc. Schedule Line"."Totaling Type"::"Set Base For Percent" then begin
+            exit(false);
         end;
+
+        if "Job Acc. Schedule Line".Show = "Job Acc. Schedule Line".Show::No then begin
+            exit(false);
+        end;
+
+        if "Job Acc. Schedule Line".Bold <> BoldPar then begin
+            exit(false);
+        end;
+
+        if "Job Acc. Schedule Line".Italic <> ItalicPar then begin
+            exit(false);
+        end;
+
+        exit(true);
     end;
 
     local procedure GetValueFromJobEvaluationEntry(var JobVar: Record Job; GLIntegrationCodeFilterPar: Text): Decimal
     var
-        JobEvaluationEntryLoc: Record "Job Evaluation Entry";
+        JobEvaluationEntryLoc: Record "KVSPSAJob Evaluation Entry";
         ActivationAmtLoc: Decimal;
         i: Integer;
     begin
@@ -1644,28 +1510,26 @@ report 50610 "HISJob Reporting"
             exit(0);
         end;
 
-        with JobEvaluationEntryLoc do begin
-            for i := 0 to 1 do begin
-                Reset;
-                SetRange("Job No.", JobVar."No.");
-                SetFilter("G/L Integration", GLIntegrationCodeFilterPar);
-                SetFilter("Posting Date", DateFilter);
-                SetRange("Evaluation Type", i);
-                CalcSums("Post. Evaluation Amount");
-                if i = 0 then begin
-                    ActivationAmtLoc := "Post. Evaluation Amount";
-                end else begin
-                    ActivationAmtLoc := ActivationAmtLoc - "Post. Evaluation Amount";
-                end;
+        for i := 0 to 1 do begin
+            JobEvaluationEntryLoc.Reset;
+            JobEvaluationEntryLoc.SetRange("Job No.", JobVar."No.");
+            JobEvaluationEntryLoc.SetFilter("G/L Integration", GLIntegrationCodeFilterPar);
+            JobEvaluationEntryLoc.SetFilter("Posting Date", DateFilter);
+            JobEvaluationEntryLoc.SetRange("Evaluation Type", i);
+            JobEvaluationEntryLoc.CalcSums("Post. Evaluation Amount");
+            if i = 0 then begin
+                ActivationAmtLoc := JobEvaluationEntryLoc."Post. Evaluation Amount";
+            end else begin
+                ActivationAmtLoc := ActivationAmtLoc - JobEvaluationEntryLoc."Post. Evaluation Amount";
             end;
-            exit(ActivationAmtLoc);
         end;
+        exit(ActivationAmtLoc);
     end;
 
     local procedure CheckJobResultFilters()
     var
-        JobAccScheduleLineLoc: Record "Job Acc. Schedule Line";
-        JobColumnLayoutLoc: Record "Job Column Layout";
+        JobAccScheduleLineLoc: Record "KVSPSAJob Acc. Schedule Line";
+        JobColumnLayoutLoc: Record "KVSPSAJob Column Layout";
         TextLoc: Text;
         DecimalLoc: Decimal;
     begin
@@ -1691,12 +1555,12 @@ report 50610 "HISJob Reporting"
         JobAccScheduleLineLoc.Get(JobReportingSetup."Job Acc. Schedule Name", JobReportingSetup."Job Result Acc. Sch. Line No.");
         JobColumnLayoutLoc.Get(JobReportingSetup."Job Acc. Schedule Name", JobReportingSetup."Job Result Col. Lay. Line No.");
 
-        DecimalLoc := AccSchedManagement.CalcCell(JobAccScheduleLineLoc, JobColumnLayoutLoc, false);
+        // TODO - Next PSA
+        // DecimalLoc := AccSchedManagement.CalcCell(JobAccScheduleLineLoc, JobColumnLayoutLoc, false);
 
         if ((MinJobResultFullCostFilter <> 0) and (DecimalLoc < MinJobResultFullCostFilter)) or
            ((MaxJobResultFullCostFilter <> 0) and (DecimalLoc > MaxJobResultFullCostFilter)) then begin
             CurrReport.Skip;
         end;
     end;
-*/
 }

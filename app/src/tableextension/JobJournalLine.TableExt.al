@@ -9,7 +9,6 @@ tableextension 50044 "HISJob Journal Line" extends "Job Journal Line"
                 FillGenProdPostinGroupFromWorkPackage();
             end;
         }
-
     }
 
     local procedure FillGenProdPostinGroupFromWorkPackage()

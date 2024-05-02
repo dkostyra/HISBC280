@@ -11,6 +11,7 @@ tableextension 50161 "HISKVSPSAG/L Integration Code" extends "KVSPSAG/L Integrat
             trigger OnValidate()
             var
                 KVSPSAGLIntegrationCode: Record "KVSPSAG/L Integration Code";
+                MaxNumberofCodesErr: Label 'You can only mark 10 codes for display.';
             begin
                 if Rec."HISShow in Evaluation Template" then begin
                     KVSPSAGLIntegrationCode.SetRange("HISShow in Evaluation Template", true);
@@ -51,6 +52,8 @@ tableextension 50161 "HISKVSPSAG/L Integration Code" extends "KVSPSAG/L Integrat
         }
     }
 
-    var
-        MaxNumberofCodesErr: Label 'You can only mark 10 codes for display.';
+    keys
+    {
+        key(HISReportingOrder; "HISJob Reporting Order") { }
+    }
 }

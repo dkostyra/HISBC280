@@ -1,8 +1,8 @@
-tableextension 50047 "HISGen.Product Posting Group" extends "Gen. Product Posting Group"
+tableextension 50047 HISGenProductPostingGroup extends "Gen. Product Posting Group"
 {
     fields
     {
-        field(50500; "HISUseIndirectCost%"; Boolean)
+        field(50500; HISUseIndirectCostPerc; Boolean)
         {
             Caption = 'Use Indirect Cost %';
             DataClassification = CustomerContent;
@@ -10,12 +10,12 @@ tableextension 50047 "HISGen.Product Posting Group" extends "Gen. Product Postin
 
             trigger OnValidate()
             var
-                AdditionRateLoc: Record HISAdditionRate;
+                AdditionRate: Record HISAdditionRate;
                 Item, WorkingItem : Record Item;
             begin
-                if "HISUseIndirectCost%" then begin
-                    AdditionRateLoc.SetRange(GeneralProductPostingGroup, Code);
-                    if not AdditionRateLoc.IsEmpty then
+                if HISUseIndirectCostPerc then begin
+                    AdditionRate.SetRange(GeneralProductPostingGroup, Code);
+                    if not AdditionRate.IsEmpty then
                         if not Confirm(RatesExistQst, false, TableCaption, Code) then
                             Error('');
                 end else begin

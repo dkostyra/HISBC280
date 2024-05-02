@@ -51,6 +51,8 @@ page 50503 HISJobAdditionRates
                 PromotedIsBig = true;
 
                 trigger OnAction()
+                var
+                    AdditionManagement: Codeunit HISAdditionManagement;
                 begin
                     AdditionManagement.InsertJobSpecificRates(Rec.JobNo);
                 end;
@@ -76,7 +78,6 @@ page 50503 HISJobAdditionRates
         Rec.FilterGroup(0);
     end;
 
-    var
-        AdditionManagement: Codeunit HISAdditionManagement;
+
 }
 
