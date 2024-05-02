@@ -1,4 +1,4 @@
-codeunit 50099 "HISExt. Sales Header"
+codeunit 50099 HISExtSalesHeader
 {
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterUpdateSellToCust, '', false, false)]
     local procedure SetHISCompanyContactNoOnAfterUpdateSellToCust(var SalesHeader: Record "Sales Header"; Contact: Record Contact)
@@ -34,7 +34,7 @@ codeunit 50099 "HISExt. Sales Header"
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnRecreateSalesLinesOnBeforeConfirm, '', false, false)]
     local procedure HISSetCheckAdvOnRecreateSalesLinesOnBeforeConfirm(var SalesHeader: Record "Sales Header")
     var
-        HISSingleInstanceMgt: Codeunit "HISSingle Instance Mgt";
+        HISSingleInstanceMgt: Codeunit HISSingleInstanceManagement;
     begin
         if SalesHeader.IsTemporary then
             exit;
@@ -44,7 +44,7 @@ codeunit 50099 "HISExt. Sales Header"
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterRecreateSalesLines, '', false, false)]
     local procedure HISSetCheckAdvOnAfterRecreateSalesLines(var SalesHeader: Record "Sales Header")
     var
-        HISSingleInstanceMgt: Codeunit "HISSingle Instance Mgt";
+        HISSingleInstanceMgt: Codeunit HISSingleInstanceManagement;
     begin
         if SalesHeader.IsTemporary then
             exit;

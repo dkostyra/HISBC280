@@ -159,8 +159,10 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
                     Caption = 'Keep Description';
 
                     trigger OnAction()
+                    var
+                        SingleInstanceManagement: Codeunit HISSingleInstanceManagement;
                     begin
-                        PurchSI.SetDecision(goDescrDecision::"Keep Description");
+                        SingleInstanceManagement.SetDecision(Enum::HISDescriptionChoice::KeepDescription);
                     end;
                 }
                 action("HISOverwrite Description")
@@ -169,8 +171,10 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
                     Caption = 'Overwrite Description';
 
                     trigger OnAction()
+                    var
+                        SingleInstanceManagement: Codeunit HISSingleInstanceManagement;
                     begin
-                        PurchSI.SetDecision(goDescrDecision::"Overwrite Description");
+                        SingleInstanceManagement.SetDecision(Enum::HISDescriptionChoice::OverwriteDescription);
                     end;
                 }
             }
@@ -196,7 +200,5 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
 
     var
         HISManagement: Codeunit "HIS Management";
-        PurchSI: Codeunit "HISPurchase Order SI";
-        goDescrDecision: Option " ","Keep Description","Overwrite Description";
 }
 

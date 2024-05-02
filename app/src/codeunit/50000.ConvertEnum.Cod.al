@@ -1,5 +1,8 @@
 codeunit 50000 HISConvertEnum
 {
+    var
+        NoConvertErr: Label 'No convert from %1 to %2', Comment = '%1 = From Enum or Option, %2 = to Enum or Option';
+
     internal procedure ConvertFromBudgetLineTypeToHIsForecastEntryType(BudgetLineType: Enum KVSPSAJobBudgetLineType): Enum HISForecastEntryType
     begin
         case BudgetLineType of
@@ -11,8 +14,9 @@ codeunit 50000 HISConvertEnum
                 exit(Enum::HISForecastEntryType::GLAccount);
             Enum::KVSPSAJobBudgetLineType::"Group (Resource)":
                 exit(Enum::HISForecastEntryType::GroupResource);
+            else
+                Error('NoConvertFrom %1 to %2', 'KVSPSAJobBudgetLineType', 'HISForecastEntryType');
         end;
-        Error('NoConvertFrom%1 to %2', 'KVSPSAJobBudgetLineType', 'HISForecastEntryType');
     end;
 
     internal procedure ConvertFromPurchDocTypeToDocCAptDocTypeOption(PurchaseDoctyp: Enum "Purchase Document Type"): Integer
@@ -32,6 +36,23 @@ codeunit 50000 HISConvertEnum
                 exit(CDCPurchaseLineRelationship."Document Type"::"Blanket Order");
             Enum::"Purchase Document Type"::"Return Order":
                 exit(CDCPurchaseLineRelationship."Document Type"::"Return Order");
+            else
+                Error(NoConvertErr, 'Purchase Document Type"', 'DocCaptureDocType');
+        end;
+    end;
+
+    internal procedure ConvertFromPurchaseLineTypeToKVSPSAActType(PurchaseLineType: Enum "Purchase Line Type"): Enum KVSPSAActType
+    begin
+        // PurchlineLoc.Type::"G/L Account",          PurchlineLoc.Type::Resource);
+        case PurchaseLineType of
+            Enum::"Purchase Line Type"::"G/L Account":
+                exit(enum::KVSPSAActType::"G/L Account");
+            enum::"Purchase Line Type"::Item:
+                exit(enum::KVSPSAActType::Item);
+            enum::"Purchase Line Type"::Resource:
+                exit(enum::KVSPSAActType::Resource);
+            else
+                Error(NoConvertErr, 'Purchase Line Type"', 'KVSPSAActType');
         end;
     end;
 }

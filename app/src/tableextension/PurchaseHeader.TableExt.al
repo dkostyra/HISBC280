@@ -1,16 +1,28 @@
 tableextension 50013 "HISPurchase Header" extends "Purchase Header"
 {
-
     fields
     {
+        modify("Buy-from Contact No.")
+        {
+            trigger OnAfterValidate()
+            var
+                Contact: Record Contact;
 
+            begin
+                if Contact.Get("Buy-from Contact No.") then
+                    if Contact.Type = Enum::"Contact Type"::Company then
+                        Rec."HISCompany Contact No." := Contact."No."
+                    else
+                        Rec."HISCompany Contact No." := Contact."Company No.";
+            end;
+        }
         modify("Posting Date")
         {
             trigger OnAfterValidate()
             var
                 GeneralLedgerSetup: Record "General Ledger Setup";
             begin
-                GeneralLedgerSetup.Get;
+                GeneralLedgerSetup.Get();
                 if (GeneralLedgerSetup."Don't Update Doc. Date Auto." and
                     not ("Document Type" in ["Document Type"::Invoice, "Document Type"::"Credit Memo"]) and
                     ("Incoming Document Entry No." = 0) and
@@ -19,22 +31,7 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
                     (not GeneralLedgerSetup."Don't Update Doc. Date Auto." and
                      ("Incoming Document Entry No." = 0))
                 then
-                    VALIDATE("Document Date", "Posting Date");
-            end;
-        }
-
-        modify("Buy-from Contact No.")
-        {
-            trigger OnAfterValidate()
-            var
-                Contact: Record Contact;
-
-            begin
-                IF Contact.Get("Buy-from Contact No.") then
-                    if Contact.Type = enum::"Contact Type"::Company then
-                        Rec."HISCompany Contact No." := Contact."No."
-                    else
-                        Rec."HISCompany Contact No." := Contact."Company No.";
+                    Validate("Document Date", "Posting Date");
             end;
         }
 
@@ -59,11 +56,9 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
             Caption = 'Finish Entry';
             DataClassification = CustomerContent;
 
-
             trigger OnValidate()
             var
                 ReleasePurchaseDocumentLoc: Codeunit "Release Purchase Document";
-                MandFieldsLibLoc: Codeunit "KVSPSA Mandatory Fields Lib";
             begin
                 if HISFinishEntry then begin
                     HISFinishEntry := false;
@@ -136,7 +131,6 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
                         "HISaWF Status Name" := aWFTextTranslationMgt.GetTextFieldTranslationDescription(Database::"aWF - Status Level", WorkflowStatusLevel.FieldNo(Name), 0, '', "HISaWF Status Code", false, false)
                     else
                         "HISaWF Status Name" := '';
-
             end;
         }
         field(50014; "HISaWF Status Name"; Text[30])
@@ -186,9 +180,9 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
                 ArchiveDocumentManualSubcr: Codeunit HISArchiveDocumentManualSubcr;
             begin
                 if "HISaWF Archive" then begin
-                    bindsubscription(ArchiveDocumentManualSubcr);
+                    BindSubscription(ArchiveDocumentManualSubcr);
                     ArchiveManagement.AutoArchivePurchDocument(Rec);
-                    unbindsubscription(ArchiveDocumentManualSubcr);
+                    UnbindSubscription(ArchiveDocumentManualSubcr);
                     "HISaWF Archive" := false;
                 end;
             end;
@@ -388,7 +382,7 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
         field(50600; "HISOutstAmt w. OH Lvl 1 (LCY)"; Decimal)
         {
             AutoFormatType = 1;
-            CalcFormula = sum("Purchase Line"."HISOutstAmt w. OH Lvl 1 (LCY)" where("Document Type" = field("Document Type"), "Document No." = field("No.")));
+            CalcFormula = sum("Purchase Line".HISOutstAmtWithOHLvl1LCY where("Document Type" = field("Document Type"), "Document No." = field("No.")));
             Caption = 'Outstanding Amount (LCY) excl. VAT With Overhead Level 1';
             Description = 'KVS: With GK';
             Editable = false;
@@ -397,7 +391,7 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
         field(50601; "HISOutstAmt w. OH Lvl 2 (LCY)"; Decimal)
         {
             AutoFormatType = 1;
-            CalcFormula = sum("Purchase Line"."HISOutstAmt w. OH Lvl 2 (LCY)" where("Document Type" = field("Document Type"),
+            CalcFormula = sum("Purchase Line".HISOutstAmtWithOHLvl2LCY where("Document Type" = field("Document Type"),
                                                                                      "Document No." = field("No.")));
             Caption = 'Outstanding Amount (LCY) excl. VAT With Overhead Level 2';
             Description = 'KVS with GK 1 + 2';
@@ -414,7 +408,6 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
             Editable = false;
             FieldClass = FlowField;
         }
-
         field(95000; "HISUnpDocument to archive ECM"; Boolean)
         {
             Caption = 'Unp. Document to archive in ECM';
@@ -478,7 +471,7 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
 
     // TODO: HIS Check if this code regarding Purchase Line Relation (DC) is still necessary, what was the problem these changes is done for.
     // Changes: ***MODIFICATION***: HIS210.DAKO++, KVS001.stw, HIS.DAKO
-    /* 
+    /*
     PROCEDURE RecreatePurchLines@4(ChangedFieldName@1000 : Text[100]);
         ...
             OnRecreatePurchLinesOnBeforeTempPurchLineInsert(TempPurchLine,PurchLine);
@@ -541,7 +534,7 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
               // STOP KVS001.stw
               OnRecreatePurchLinesOnAfterValidateType(PurchLine,TempPurchLine);
             ...
-            
+
               OnAfterRecreatePurchLine(PurchLine,TempPurchLine);
               //***MODIFICATION***
               // HIS.DAKO++

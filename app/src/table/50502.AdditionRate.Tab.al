@@ -23,8 +23,8 @@ table 50502 HISAdditionRate
             begin
                 if Rec.GeneralProductPostingGroup <> '' then begin
                     GenProductPostingGroup.Get(Rec.GeneralProductPostingGroup);
-                    if GenProductPostingGroup."HISUseIndirectCost%" then
-                        if not Confirm(DoubleRateSetupQst, false, GenProductPostingGroup.TableCaption, GenProductPostingGroup, GenProductPostingGroup.FieldCaption("HISUseIndirectCost%")) then
+                    if GenProductPostingGroup.HISUseIndirectCostPerc then
+                        if not Confirm(DoubleRateSetupQst, false, GenProductPostingGroup.TableCaption, GenProductPostingGroup, GenProductPostingGroup.FieldCaption(HISUseIndirectCostPerc)) then
                             Error('');
                 end;
             end;

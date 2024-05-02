@@ -35,7 +35,7 @@ query 50610 "Budget Lines Per Effort Type"
             {
                 Method = Sum;
             }
-            column(Sum_Budget_Total_Cost_w_Oh_LCY; "HISBudgetTotalCost w Oh (LCY)")
+            column(Sum_Budget_Total_Cost_w_Oh_LCY; HISBudgetTotalCostWithOhLCY)
             {
                 Method = Sum;
             }
@@ -43,7 +43,7 @@ query 50610 "Budget Lines Per Effort Type"
             {
                 Method = Sum;
             }
-            column(Sum_Usg_Total_Cost_with_Oh_LCY; "HISUsgTotalCost with Oh. (LCY)")
+            column(Sum_Usg_Total_Cost_with_Oh_LCY; HISUsageTotalCostWithOhLCY)
             {
                 Method = Sum;
             }

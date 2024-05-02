@@ -211,7 +211,7 @@ table 50600 HISJobForecastDetailLine
             begin
                 TestStatus();
                 JobForecastFunc.OnValidateHForecast(Rec);
-                CalculateMDForcastPercent(FieldNo("H Forecast"));
+                CalculateMDForecastPercent(FieldNo("H Forecast"));
                 CalculateDifferenceFields();
                 UpdateForecastLine(1); // Sourcepar: 1: H Forecast, 2: MC Forecast, 3 Sales Profit Forecast
             end;
@@ -401,7 +401,7 @@ table 50600 HISJobForecastDetailLine
             trigger OnValidate()
             begin
                 TestStatus();
-                CalculateMDForcastPercent(FieldNo("H Forecast %"));
+                CalculateMDForecastPercent(FieldNo("H Forecast %"));
             end;
         }
         field(105; "Sales Profit EAC Prev. Version"; Decimal)
@@ -733,7 +733,7 @@ table 50600 HISJobForecastDetailLine
 
     local procedure CalculateActualValues()
     begin
-        JobForecastFunc.CalculateFieldsIfForcastChange(Rec);
+        JobForecastFunc.CalculateFieldsIfForecastChange(Rec);
     end;
 
     local procedure CalculateTotales()
@@ -745,7 +745,7 @@ table 50600 HISJobForecastDetailLine
         Validate("Total Cost Forecast", "PC Forecast" + "MC Forecast");
     end;
 
-    procedure CalculateMDForcastPercent(FieldNoPar: Integer)
+    procedure CalculateMDForecastPercent(FieldNoPar: Integer)
     begin
         case FieldNoPar of
             FieldNo("H Forecast %"):

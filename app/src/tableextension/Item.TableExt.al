@@ -11,7 +11,7 @@ tableextension 50009 HISItem extends Item
                 if Rec."Indirect Cost %" <> 0 then begin
                     Rec.TestField("Gen. Prod. Posting Group");
                     GenProductPostingGroup.Get(Rec."Gen. Prod. Posting Group");
-                    GenProductPostingGroup.TestField("HISUseIndirectCost%", true);
+                    GenProductPostingGroup.TestField(HISUseIndirectCostPerc, true);
                 end;
             end;
         }

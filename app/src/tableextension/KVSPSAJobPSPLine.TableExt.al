@@ -181,7 +181,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50500; "HISPSP Overhead Level 1 (LCY)"; Decimal)
+        field(50500; HISPSPOverheadLevel1LCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -190,7 +190,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             DataClassification = CustomerContent;
             Editable = false;
         }
-        field(50501; "HISPSP Overhead Level 2 (LCY)"; Decimal)
+        field(50501; HISPSPOverheadLevel2LCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -199,7 +199,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             DataClassification = CustomerContent;
             Editable = false;
         }
-        field(50502; "HISPSPAdministration Oh. (LCY)"; Decimal)
+        field(50502; HISPSPAdministrationOhLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -208,7 +208,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             DataClassification = CustomerContent;
             Editable = false;
         }
-        field(50503; "HISPSP Sales Overhead (LCY)"; Decimal)
+        field(50503; HISPSPSalesOverheadLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -217,7 +217,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             DataClassification = CustomerContent;
             Editable = false;
         }
-        field(50504; "HISPSP Risk Overhead (LCY)"; Decimal)
+        field(50504; HISPSPRiskOverheadLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -226,7 +226,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             DataClassification = CustomerContent;
             Editable = false;
         }
-        field(50505; "HISPSP Interest Overhead (LCY)"; Decimal)
+        field(50505; HISPSPInterestOverheadLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -235,7 +235,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             DataClassification = CustomerContent;
             Editable = false;
         }
-        field(50509; "HISPSPTotalCost with Oh (LCY)"; Decimal)
+        field(50509; HISPSPTotalCostWithOhLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -244,7 +244,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             DataClassification = CustomerContent;
             Editable = false;
         }
-        field(50510; "HISBudgetOverheadLevel 1 (LCY)"; Decimal)
+        field(50510; HISBudgetOverheadLevel1LCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -259,7 +259,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50511; "HISBudgetOverheadLevel 2 (LCY)"; Decimal)
+        field(50511; HISBudgetOverheadLevel2LCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -274,7 +274,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50512; "HISBudget Administr. Oh. (LCY)"; Decimal)
+        field(50512; HISBudgetAdministrOhLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -289,7 +289,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50513; "HISBudget Sales Overhead (LCY)"; Decimal)
+        field(50513; HISBudgetSalesOverheadLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -304,7 +304,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50514; "HISBudget Risk Overhead (LCY)"; Decimal)
+        field(50514; HISBudgetRiskOverheadLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -319,7 +319,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50515; "HISBudgetInterestOverhead(LCY)"; Decimal)
+        field(50515; HISBudgetInterestOverheadLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -334,7 +334,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50519; "HISBudgetTotalCost w Oh (LCY)"; Decimal)
+        field(50519; HISBudgetTotalCostWithOhLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -349,7 +349,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50520; "HISUsg. Overhead Level 1 (LCY)"; Decimal)
+        field(50520; HISUsageOverheadLevel1LCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -367,7 +367,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50521; "HISUsg. Overhead Level 2 (LCY)"; Decimal)
+        field(50521; HISUsageOverheadLevel2LCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -385,7 +385,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50522; "HISUsgAdministration Oh (LCY)"; Decimal)
+        field(50522; HISUsageAdministrationOhLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -403,7 +403,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50523; "HISUsg. Sales Overhead (LCY)"; Decimal)
+        field(50523; HISUsageSalesOverheadLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -421,7 +421,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50524; "HISUsg. Risk Overhead (LCY)"; Decimal)
+        field(50524; HISUsgRiskOverheadLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -439,7 +439,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50525; "HISUsgInterest Overhead (LCY)"; Decimal)
+        field(50525; HISUsageInterestOverheadLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -457,7 +457,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50529; "HISUsgTotal Cost with Oh (LCY)"; Decimal)
+        field(50529; HISUsageTotalCostWithOhLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -627,10 +627,10 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             DataClassification = CustomerContent;
             TableRelation = "HISEffort Range";
         }
-        field(50615; "HISCommitment w OH Lvl 1 (LCY)"; Decimal)
+        field(50615; HISCommitmentWithOHLvl1LCY; Decimal)
         {
             BlankZero = true;
-            CalcFormula = sum("Purchase Line"."HISOutstAmt w. OH Lvl 1 (LCY)" where("Document Type" = const(Order),
+            CalcFormula = sum("Purchase Line".HISOutstAmtWithOHLvl1LCY where("Document Type" = const(Order),
                       "Job No." = field("Job No."),
                       "KVSPSAWork Package Code" = field("No."),
                       "KVSPSAPhase Code" = field("Phase Code"),
@@ -647,10 +647,10 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             DataClassification = CustomerContent;
             Editable = false;
         }
-        field(50617; "HISCommitment w OH Lvl 2 (LCY)"; Decimal)
+        field(50617; HISCommitmentWithOHLvl2LCY; Decimal)
         {
             BlankZero = true;
-            CalcFormula = sum("Purchase Line"."HISOutstAmt w. OH Lvl 2 (LCY)" where("Document Type" = const(Order),
+            CalcFormula = sum("Purchase Line".HISOutstAmtWithOHLvl2LCY where("Document Type" = const(Order),
                       "Job No." = field("Job No."),
                       "KVSPSAWork Package Code" = field("No."),
                       "KVSPSAPhase Code" = field("Phase Code"),
@@ -682,14 +682,12 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
     }
     keys
     {
-        key(HISKey1; "HISOutline Agreement No.")
-        {
-        }
+        key(HISKey1; "HISOutline Agreement No.") { }
     }
 
     trigger OnAfterModify()
     var
-        SingleInstanceMgt: Codeunit "HISSingle Instance Mgt";
+        SingleInstanceMgt: Codeunit HISSingleInstanceManagement;
     begin
         SingleInstanceMgt.ResetAllowUserJobStatusBudgetChange();
     end;
