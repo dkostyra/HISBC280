@@ -1,13 +1,6 @@
 page 50047 "HISaWF - Time of Absence Edit"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 ?       ?           DAKO    ?            ?
-
     Caption = 'aWF - Time of Absence Edit';
     DeleteAllowed = false;
     InsertAllowed = false;
@@ -32,18 +25,14 @@ page 50047 "HISaWF - Time of Absence Edit"
                 {
                     Editable = false;
                 }
-                // ToDo : awf New Fields
-                //field("Replacement by"; Rec."HISReplacement by") { }
+                field("Replacement by"; Rec."HISReplacement by") { }
             }
         }
     }
 
-    trigger OnClosePage()
-    begin
-        //aWFTimeChange.RUN;
-    end;
-
     trigger OnOpenPage()
+    var
+        UserSetup: Record "User Setup";
     begin
         UserSetup.Get(UserId);
         UserSetup.TestField("KVSPSAEmployee No.");
@@ -52,7 +41,5 @@ page 50047 "HISaWF - Time of Absence Edit"
         Rec.FilterGroup(0);
     end;
 
-    var
-        UserSetup: Record "User Setup";
 }
 
