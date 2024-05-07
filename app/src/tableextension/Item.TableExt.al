@@ -108,7 +108,7 @@ tableextension 50009 HISItem extends Item
         {
             Caption = 'Effort Type Code';
             DataClassification = CustomerContent;
-            TableRelation = "HISEffort Type";
+            TableRelation = HISEffortType;
         }
     }
 

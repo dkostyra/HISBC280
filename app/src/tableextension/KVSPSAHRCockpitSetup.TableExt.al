@@ -16,7 +16,7 @@ tableextension 50142 "HISKVSPSAHR Cockpit Setup" extends "KVSPSAHR Cockpit Setup
         {
             Caption = 'Default Effort Type Code';
             DataClassification = CustomerContent;
-            TableRelation = "HISEffort Type";
+            TableRelation = HISEffortType;
         }
     }
 }

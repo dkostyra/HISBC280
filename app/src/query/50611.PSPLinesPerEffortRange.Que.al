@@ -1,13 +1,5 @@
-query 50611 "HISPSP Lines Per Effort Range"
+query 50611 HISPSPLinesPerEffortRange
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-19  stw     51           created
-    //                         97           Add Datefilter Column, Starting Date
-
     Caption = 'PSP Lines Per Effort Range';
 
     elements

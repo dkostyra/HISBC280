@@ -1,6 +1,6 @@
 codeunit 50042 HISTransferREsPerfToProjAcc
 {
-    Permissions = tabledata "HISRef. Unit Posting Setup" = r;
+    Permissions = tabledata HISRefUnitPostingSetup = r;
 
     // TODO New COA
     //[EventSubscriber(ObjectType::Report, 5000231, OnBeforeInsertProjAccJnlLine, '', false, false)]
@@ -11,7 +11,7 @@ codeunit 50042 HISTransferREsPerfToProjAcc
 
     local procedure InsertPerformanceRefUnitPostSetup(var ProjAccJnlLine: Record "Project Account Jnl. Line COA"; "Res. Ledger Entry": Record "Res. Ledger Entry"; var LastData: Integer): Boolean;
     var
-        RefUnitPostingSetupLoc: Record "HISRef. Unit Posting Setup";
+        RefUnitPostingSetupLoc: Record HISRefUnitPostingSetup;
     begin
         if not RefUnitPostingSetupLoc.GetRefUnitPostingSetup(
             ProjAccJnlLine."Reference Unit Code",
@@ -33,11 +33,11 @@ codeunit 50042 HISTransferREsPerfToProjAcc
                 ProjAccJnlLine.Validate("Project Account No.");
             end;
             case RefUnitPostingSetupLoc."Cost Type Direct Cost" of
-                RefUnitPostingSetupLoc."Cost Type Direct Cost"::Fix:
+                Enum::HISCostDistributionMethod::Fix:
                     ProjAccJnlLine.Validate("Cost Rate Fix", "Res. Ledger Entry"."Direct Unit Cost" - RefUnitPostingSetupLoc."Car Share");
-                RefUnitPostingSetupLoc."Cost Type Direct Cost"::Variable:
+                Enum::HISCostDistributionMethod::Variable:
                     ProjAccJnlLine.Validate("Cost Rate Var", "Res. Ledger Entry"."Direct Unit Cost" - RefUnitPostingSetupLoc."Car Share");
-                RefUnitPostingSetupLoc."Cost Type Direct Cost"::"Mixed %":
+                Enum::HISCostDistributionMethod::Mixed:
                     begin
                         ProjAccJnlLine.Validate("Cost Rate Fix", Round(("Res. Ledger Entry"."Direct Unit Cost" - RefUnitPostingSetupLoc."Car Share") * RefUnitPostingSetupLoc."Fix % Direct Cost" / 100));
                         ProjAccJnlLine.Validate("Cost Rate Var", "Res. Ledger Entry"."Direct Unit Cost" - RefUnitPostingSetupLoc."Car Share" - ProjAccJnlLine."Cost Rate Fix");
@@ -70,11 +70,11 @@ codeunit 50042 HISTransferREsPerfToProjAcc
             ProjAccJnlLine.Validate("Cost Rate Var", 0);
 
             case RefUnitPostingSetupLoc."Cost Type Overhead Cost" of
-                RefUnitPostingSetupLoc."Cost Type Overhead Cost"::Fix:
+                Enum::HISCostDistributionMethod::Fix:
                     ProjAccJnlLine.Validate("Cost Rate Fix", "Res. Ledger Entry"."Unit Cost" - "Res. Ledger Entry"."Direct Unit Cost");
-                RefUnitPostingSetupLoc."Cost Type Overhead Cost"::Variable:
+                Enum::HISCostDistributionMethod::Variable:
                     ProjAccJnlLine.Validate("Cost Rate Var", "Res. Ledger Entry"."Unit Cost" - "Res. Ledger Entry"."Direct Unit Cost");
-                RefUnitPostingSetupLoc."Cost Type Overhead Cost"::"Mixed %":
+                Enum::HISCostDistributionMethod::Mixed:
                     begin
                         ProjAccJnlLine.Validate("Cost Rate Fix", Round(
                           ("Res. Ledger Entry"."Unit Cost" - "Res. Ledger Entry"."Direct Unit Cost") * RefUnitPostingSetupLoc."Fix % Overhead Cost" / 100));
@@ -89,11 +89,11 @@ codeunit 50042 HISTransferREsPerfToProjAcc
                 ProjAccJnlLine.Validate("Project Account No.");
             end;
             case RefUnitPostingSetupLoc."Cost Type Direct Cost" of
-                RefUnitPostingSetupLoc."Cost Type Direct Cost"::Fix:
+                Enum::HISCostDistributionMethod::Fix:
                     ProjAccJnlLine.Validate("Cost Rate Fix", "Res. Ledger Entry"."Unit Cost" - RefUnitPostingSetupLoc."Car Share");
-                RefUnitPostingSetupLoc."Cost Type Direct Cost"::Variable:
+                Enum::HISCostDistributionMethod::Variable:
                     ProjAccJnlLine.Validate("Cost Rate Var", "Res. Ledger Entry"."Unit Cost" - RefUnitPostingSetupLoc."Car Share");
-                RefUnitPostingSetupLoc."Cost Type Direct Cost"::"Mixed %":
+                Enum::HISCostDistributionMethod::Mixed:
                     begin
                         ProjAccJnlLine.Validate("Cost Rate Fix", Round(("Res. Ledger Entry"."Unit Cost" - RefUnitPostingSetupLoc."Car Share") * RefUnitPostingSetupLoc."Fix % Direct Cost" / 100));
                         ProjAccJnlLine.Validate("Cost Rate Var", "Res. Ledger Entry"."Unit Cost" - RefUnitPostingSetupLoc."Car Share" - ProjAccJnlLine."Cost Rate Fix");
@@ -129,11 +129,11 @@ codeunit 50042 HISTransferREsPerfToProjAcc
             ProjAccJnlLine.Validate("Cost Rate Var", 0);
 
             case RefUnitPostingSetupLoc."Cost Type Car Share" of
-                RefUnitPostingSetupLoc."Cost Type Car Share"::Fix:
+                Enum::HISCostDistributionMethod::Fix:
                     ProjAccJnlLine.Validate("Cost Rate Fix", RefUnitPostingSetupLoc."Car Share");
-                RefUnitPostingSetupLoc."Cost Type Car Share"::Variable:
+                Enum::HISCostDistributionMethod::Variable:
                     ProjAccJnlLine.Validate("Cost Rate Var", RefUnitPostingSetupLoc."Car Share");
-                RefUnitPostingSetupLoc."Cost Type Car Share"::"Mixed %":
+                Enum::HISCostDistributionMethod::Mixed:
                     begin
                         ProjAccJnlLine.Validate("Cost Rate Fix", Round(
                           RefUnitPostingSetupLoc."Car Share" * RefUnitPostingSetupLoc."Fix % Car Share" / 100));

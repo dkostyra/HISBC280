@@ -22,28 +22,28 @@ codeunit 50550 "HISJob Statistic Mgt."
         exit(JobLedgerEntryLoc."Total Price (LCY)");
     end;
 
-    internal procedure CalcOrderValueLCY(JobPar: Record Job; AmountTypePar: Option Base,Addendum,Both; DateFilterPar: Text): Decimal
+    internal procedure CalcOrderValueLCY(JobPar: Record Job; AmountTypePar: Enum HISOrderValueAmountType; DateFilterPar: Text): Decimal
     var
-        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
+        KVSPSAJobPSPLine: Record KVSPSAJobPSPLine;
     begin
         // Used in Rep. 50610 and 50600
         GetOutLineAgreementSetup();
-        PSAJobPSPLineLoc.Reset();
-        PSAJobPSPLineLoc.SetRange("Job No.", JobPar."No.");
-        PSAJobPSPLineLoc.SetRange(Active, true);
+        KVSPSAJobPSPLine.Reset();
+        KVSPSAJobPSPLine.SetRange("Job No.", JobPar."No.");
+        KVSPSAJobPSPLine.SetRange(Active, true);
         case AmountTypePar of
-            AmountTypePar::Base:
-                PSAJobPSPLineLoc.SetRange(HISAddendum, false);
-            AmountTypePar::Addendum:
-                PSAJobPSPLineLoc.SetRange(HISAddendum, true);
+            HISOrderValueAmountType::Base:
+                KVSPSAJobPSPLine.SetRange(HISAddendum, false);
+            HISOrderValueAmountType::Addendum:
+                KVSPSAJobPSPLine.SetRange(HISAddendum, true);
         end;
-        PSAJobPSPLineLoc.SetRange(Type, PSAJobPSPLineLoc.Type::"Work Package");
+        KVSPSAJobPSPLine.SetRange(Type, KVSPSAJobPSPLine.Type::"Work Package");
         if DateFilterPar <> '' then
-            PSAJobPSPLineLoc.SetFilter("Starting Date", DateFilterPar);
+            KVSPSAJobPSPLine.SetFilter("Starting Date", DateFilterPar);
         if OutlineAgreementSetup."Work Package Accruals" <> '' then
-            PSAJobPSPLineLoc.SetFilter("No.", '<>%1', OutlineAgreementSetup."Work Package Accruals");
-        PSAJobPSPLineLoc.CalcSums("Total Price (LCY)");
-        exit(PSAJobPSPLineLoc."Total Price (LCY)");
+            KVSPSAJobPSPLine.SetFilter("No.", '<>%1', OutlineAgreementSetup."Work Package Accruals");
+        KVSPSAJobPSPLine.CalcSums("Total Price (LCY)");
+        exit(KVSPSAJobPSPLine."Total Price (LCY)");
     end;
 
     local procedure GetOutLineAgreementSetup()

@@ -1,13 +1,5 @@
-query 50610 "Budget Lines Per Effort Type"
+query 50610 HISBudgetLinesPerEffortType
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-19  stw     51           created
-    //                         97           Add Datefilter Column, Colum Starting Date
-
     Caption = 'Budget Lines Per Effort Type';
 
     elements

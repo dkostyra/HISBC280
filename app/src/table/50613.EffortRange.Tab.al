@@ -1,16 +1,9 @@
-table 50613 "HISEffort Range"
+table 50613 HISEffortRange
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-11  stw     51,185       created
-
     Caption = 'Effort Range';
     DataClassification = CustomerContent;
-    DrillDownPageId = "HISEffort Ranges";
-    LookupPageId = "HISEffort Ranges";
+    DrillDownPageId = HISEffortRanges;
+    LookupPageId = HISEffortRanges;
 
     fields
     {
@@ -45,14 +38,12 @@ table 50613 "HISEffort Range"
 
     trigger OnDelete()
     var
-        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
+        KVSPSAJobPSPLine: Record KVSPSAJobPSPLine;
+        RecordUsedErr: Label '%1 %2 is used and must not be deleted.';
     begin
-        PSAJobPSPLineLoc.Reset();
-        PSAJobPSPLineLoc.SetRange("HISEffort Range Code", Code);
-        if not PSAJobPSPLineLoc.IsEmpty then
-            Error(C_KVS_RecordUsedErr, TableCaption, Code);
+        KVSPSAJobPSPLine.Reset();
+        KVSPSAJobPSPLine.SetRange("HISEffort Range Code", Code);
+        if not KVSPSAJobPSPLine.IsEmpty then
+            Error(RecordUsedErr, TableCaption, Code);
     end;
-
-    var
-        C_KVS_RecordUsedErr: Label '%1 %2 is used and must not be deleted.';
 }

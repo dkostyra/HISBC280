@@ -1,12 +1,5 @@
-table 50100 "HISRef. Unit Posting Setup"
+table 50100 HISRefUnitPostingSetup
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-10  stw     1015         Created
-
     Caption = 'Ref. Unit Posting Setup';
     DataCaptionFields = "Reference Unit Code";
     DataClassification = CustomerContent;
@@ -62,17 +55,15 @@ table 50100 "HISRef. Unit Posting Setup"
             Caption = 'Proj. Acc. Car Share';
             TableRelation = "KVSPSAJob Account";
         }
-        field(10; "Cost Type Direct Cost"; Option)
+        field(10; "Cost Type Direct Cost"; enum HISCostDistributionMethod)
         {
             Caption = 'Cost Type Direct Cost';
             InitValue = Variable;
-            OptionCaption = 'Fix,Variable,Mixed %';
-            OptionMembers = Fix,Variable,"Mixed %";
 
             trigger OnValidate()
             begin
-                if "Cost Type Direct Cost" <> "Cost Type Direct Cost"::"Mixed %" then
-                    "Fix % Direct Cost" := 0;
+                if Rec."Cost Type Direct Cost" <> Enum::HISCostDistributionMethod::"Mixed" then
+                    Rec."Fix % Direct Cost" := 0;
             end;
         }
         field(11; "Fix % Direct Cost"; Integer)
@@ -83,22 +74,19 @@ table 50100 "HISRef. Unit Posting Setup"
 
             trigger OnValidate()
             begin
-                if "Cost Type Direct Cost" <> "Cost Type Direct Cost"::"Mixed %" then begin
+                if Rec."Cost Type Direct Cost" <> enum::HISCostDistributionMethod::"Mixed" then begin
                     Message(Msg_NoInputNec);
-                    "Fix % Direct Cost" := 0;
+                    REc."Fix % Direct Cost" := 0;
                 end;
             end;
         }
-        field(12; "Cost Type Overhead Cost"; Option)
+        field(12; "Cost Type Overhead Cost"; enum HISCostDistributionMethod)
         {
             Caption = 'Cost Type Overhead Cost';
-            OptionCaption = 'Fix,Variable,Mixed %';
-            OptionMembers = Fix,Variable,"Mixed %";
-
             trigger OnValidate()
             begin
-                if "Cost Type Overhead Cost" <> "Cost Type Overhead Cost"::"Mixed %" then
-                    "Fix % Overhead Cost" := 0;
+                if Rec."Cost Type Overhead Cost" <> enum::HISCostDistributionMethod::"Mixed" then
+                    Rec."Fix % Overhead Cost" := 0;
             end;
         }
         field(13; "Fix % Overhead Cost"; Integer)
@@ -109,22 +97,20 @@ table 50100 "HISRef. Unit Posting Setup"
 
             trigger OnValidate()
             begin
-                if "Cost Type Overhead Cost" <> "Cost Type Overhead Cost"::"Mixed %" then begin
+                if REc."Cost Type Overhead Cost" <> Enum::HISCostDistributionMethod::Mixed then begin
                     Message(Msg_NoInputNec);
-                    "Fix % Overhead Cost" := 0;
+                    Rec."Fix % Overhead Cost" := 0;
                 end;
             end;
         }
-        field(14; "Cost Type Car Share"; Option)
+        field(14; "Cost Type Car Share"; enum HISCostDistributionMethod)
         {
             Caption = 'Cost Type Car Share';
-            OptionCaption = 'Fix,Variable,Mixed %';
-            OptionMembers = Fix,Variable,"Mixed %";
 
             trigger OnValidate()
             begin
-                if "Cost Type Car Share" <> "Cost Type Car Share"::"Mixed %" then
-                    "Fix % Car Share" := 0;
+                if Rec."Cost Type Car Share" <> Enum::HISCostDistributionMethod::Mixed then
+                    Rec."Fix % Car Share" := 0;
             end;
         }
         field(15; "Fix % Car Share"; Integer)
@@ -135,9 +121,9 @@ table 50100 "HISRef. Unit Posting Setup"
 
             trigger OnValidate()
             begin
-                if "Cost Type Car Share" <> "Cost Type Car Share"::"Mixed %" then begin
+                if Rec."Cost Type Car Share" <> Enum::HISCostDistributionMethod::Mixed then begin
                     Message(Msg_NoInputNec);
-                    "Fix % Car Share" := 0;
+                    Rec."Fix % Car Share" := 0;
                 end;
             end;
         }
@@ -154,7 +140,7 @@ table 50100 "HISRef. Unit Posting Setup"
     var
         Msg_NoInputNec: Label 'This input is not necessary.';
 
-    internal procedure GetRefUnitPostingSetup(RefUnitCode: Code[10]; StartingDate: Date; ResGr: Code[20]; Dim1Code: Code[20]; Dim2Code: Code[20]; var RefUnitPostingSetup: Record "HISRef. Unit Posting Setup"): Boolean
+    internal procedure GetRefUnitPostingSetup(RefUnitCode: Code[10]; StartingDate: Date; ResGr: Code[20]; Dim1Code: Code[20]; Dim2Code: Code[20]; var RefUnitPostingSetup: Record HISRefUnitPostingSetup): Boolean
     var
         RespCenterDim1, RespCenterDim2 : Record "Cost Acc. Default Dim. COA";
         DimValue: Record "Dimension Value";

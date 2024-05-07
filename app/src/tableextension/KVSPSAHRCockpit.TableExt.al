@@ -72,7 +72,7 @@ tableextension 50143 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
         {
             Caption = 'Effort Type Code';
             DataClassification = CustomerContent;
-            TableRelation = "HISEffort Type";
+            TableRelation = HISEffortType;
         }
     }
 

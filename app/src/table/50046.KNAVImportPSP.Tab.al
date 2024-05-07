@@ -89,11 +89,9 @@ table 50046 "HISK-NAV Import PSP"
         {
             Caption = 'Verkaufsbetrag adjust';
         }
-        field(22; Budgetart; Option)
+        field(22; Budgetart; enum KVSPSAJobBudgetLineType)
         {
             Caption = 'Budgetart';
-            OptionCaption = 'Resource,Item,Account (G/L),Group (Resource)';
-            OptionMembers = Resource,Item,"Account (G/L)","Group (Resource)";
         }
         field(100; "Sorting"; Code[10])
         {

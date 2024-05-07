@@ -1,20 +1,10 @@
-table 50612 "HISEffort Type"
+table 50612 HISEffortType
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-11  stw     51           created
-    //                         181          New Option Travel Cost
-    //                                      New Field Print Amount Only
-    //                         185          Delete-Check
-    //                         517          New field Use Diff. in Rem Budget Boolean
 
     Caption = 'Effort Type';
     DataClassification = CustomerContent;
-    DrillDownPageId = "HISEffort Types";
-    LookupPageId = "HISEffort Types";
+    DrillDownPageId = HISEffortTypes;
+    LookupPageId = HISEffortTypes;
 
     fields
     {
@@ -27,28 +17,26 @@ table 50612 "HISEffort Type"
         {
             Caption = 'Description';
         }
-        field(11; "Effort Source"; Option)
+        field(11; "Effort Source"; enum HISEffortSourceType)
         {
             Caption = 'Effort Source';
-            OptionCaption = ',Internal,External,Travel Costs';
-            OptionMembers = ,Internal,External,"Travel Costs";
 
             trigger OnValidate()
             begin
-                case "Effort Source" of
-                    "Effort Source"::Internal:
+                case Rec."Effort Source" of
+                    Enum::HISEffortSourceType::Internal:
                         begin
-                            "Print Amount Only" := false;
-                            "Use Diff. in Rem Budget" := false;
+                            Rec."Print Amount Only" := false;
+                            Rec."Use Diff. in Rem Budget" := false;
                         end;
-                    "Effort Source"::External:
+                    Enum::HISEffortSourceType::External:
 
-                        "Print Amount Only" := true;
-                    "Effort Source"::"Travel Costs":
+                        Rec."Print Amount Only" := true;
+                    Enum::HISEffortSourceType::"TravelCost":
 
-                        "Use Diff. in Rem Budget" := false;
+                        Rec."Use Diff. in Rem Budget" := false;
                     else
-                        FieldError("Effort Source");
+                        Rec.FieldError("Effort Source");
                 end;
             end;
         }
@@ -63,12 +51,12 @@ table 50612 "HISEffort Type"
 
             trigger OnValidate()
             begin
-                if "Print Amount Only" then begin
-                    if not ("Effort Source" in ["Effort Source"::External, "Effort Source"::"Travel Costs"]) then
-                        FieldError("Effort Source");
+                if Rec."Print Amount Only" then begin
+                    if not (Rec."Effort Source" in [Enum::HISEffortSourceType::External, Enum::HISEffortSourceType::"TravelCost"]) then
+                        Rec.FieldError("Effort Source");
                 end else
-                    if not ("Effort Source" in ["Effort Source"::Internal, "Effort Source"::"Travel Costs"]) then
-                        FieldError("Effort Source");
+                    if not (Rec."Effort Source" in [Enum::HISEffortSourceType::Internal, Enum::HISEffortSourceType::"TravelCost"]) then
+                        Rec.FieldError("Effort Source");
             end;
         }
         field(21; "Use Diff. in Rem Budget"; Boolean)
@@ -77,8 +65,8 @@ table 50612 "HISEffort Type"
 
             trigger OnValidate()
             begin
-                if "Use Diff. in Rem Budget" then
-                    TestField("Effort Source", "Effort Source"::External);
+                if Rec."Use Diff. in Rem Budget" then
+                    Rec.TestField("Effort Source", Enum::HISEffortSourceType::External);
             end;
         }
     }
@@ -98,20 +86,19 @@ table 50612 "HISEffort Type"
 
     trigger OnDelete()
     var
-        PSAJobBudgetLineLoc: Record "KVSPSA Job Budget Line";
-        PSAJobBudgetLineTemplateLoc: Record "KVSPSA Job BudgetLine Template";
+        KVSPSAJobBudgetLine: Record "KVSPSA Job Budget Line";
+        KVSPSAJobBudgetLineTemplate: Record "KVSPSA Job BudgetLine Template";
+        RecordUsedErr: Label '%1 %2 is used and must not be deleted.';
     begin
-        PSAJobBudgetLineLoc.Reset();
-        PSAJobBudgetLineLoc.SetRange("HISEffort Type Code", Code);
-        if not PSAJobBudgetLineLoc.IsEmpty then
-            Error(C_KVS_RecordUsedErr, TableCaption, Code);
+        KVSPSAJobBudgetLine.Reset();
+        KVSPSAJobBudgetLine.SetRange("HISEffort Type Code", Rec.Code);
+        if not KVSPSAJobBudgetLine.IsEmpty then
+            Error(RecordUsedErr, TableCaption, Code);
 
-        PSAJobBudgetLineTemplateLoc.Reset();
-        PSAJobBudgetLineTemplateLoc.SetRange("HISEffort Type Code", Code);
-        if not PSAJobBudgetLineTemplateLoc.IsEmpty then
-            Error(C_KVS_RecordUsedErr, TableCaption, Code);
+        KVSPSAJobBudgetLineTemplate.Reset();
+        KVSPSAJobBudgetLineTemplate.SetRange("HISEffort Type Code", Rec.Code);
+        if not KVSPSAJobBudgetLineTemplate.IsEmpty then
+            Error(RecordUsedErr, TableCaption, Code);
     end;
 
-    var
-        C_KVS_RecordUsedErr: Label '%1 %2 is used and must not be deleted.';
 }

@@ -6,7 +6,7 @@ codeunit 50119 "HISExt. ZDE-Header"
 
     local procedure CheckWarningIfNoCapForRes(var ZDEHeaderVar: Record "KVSPSAZDE-Header")
     var
-        TimeCheckSetupLoc: Record "HISTime Check Setup";
+        TimeCheckSetupLoc: Record HISTimeCheckSetup;
         ResourceLoc: Record Resource;
     begin
         TimeCheckSetupLoc.Get();

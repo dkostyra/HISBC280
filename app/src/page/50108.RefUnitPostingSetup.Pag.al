@@ -10,7 +10,7 @@ page 50108 "HISRef. Unit Posting Setup"
 
     Caption = 'Ref. Unit Posting Setup';
     PageType = List;
-    SourceTable = "HISRef. Unit Posting Setup";
+    SourceTable = HISRefUnitPostingSetup;
 
     layout
     {

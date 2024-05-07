@@ -1,4 +1,4 @@
-table 50615 "HISTime Check Setup"
+table 50615 HISTimeCheckSetup
 {
     Caption = 'Time Check Setup';
     DataClassification = CustomerContent;

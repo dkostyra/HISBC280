@@ -67,7 +67,7 @@ tableextension 50138 HISKVSPSAJobBudgetLineTemplate extends "KVSPSA Job BudgetLi
         {
             Caption = 'Effort Type Code';
             DataClassification = CustomerContent;
-            TableRelation = "HISEffort Type";
+            TableRelation = HISEffortType;
         }
     }
     var

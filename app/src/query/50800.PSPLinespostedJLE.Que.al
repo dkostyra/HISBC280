@@ -1,12 +1,5 @@
-query 50800 "HISPSP Lines posted (JLE)"
+query 50800 HISPSPLinespostedJLE
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-19  stw     39           created
-
     Caption = 'PSP Lines posted (JLE)';
 
     elements

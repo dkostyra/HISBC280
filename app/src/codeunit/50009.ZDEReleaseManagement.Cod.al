@@ -125,7 +125,7 @@ codeunit 50009 "HISZDE Release Management"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAZDE-Card Post", KVSPSAOnBeforeCode, '', false, false)]
     local procedure ReleaseZDECardOnBeforePost(var ZDEHeader: Record "KVSPSAZDE-Header"; var NoMessages: Boolean)
     var
-        TimeCheckSetupLoc: Record "HISTime Check Setup";
+        TimeCheckSetupLoc: Record HISTimeCheckSetup;
         ReleaseZDECardLoc: Codeunit "KVSPSARelease ZDE Card";
     begin
         if ZDEHeader.IsTemporary then

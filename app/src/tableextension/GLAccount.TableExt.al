@@ -6,7 +6,7 @@ tableextension 50004 "HISG/L Account" extends "G/L Account"
         {
             Caption = 'Effort Type Code';
             DataClassification = CustomerContent;
-            TableRelation = "HISEffort Type";
+            TableRelation = HISEffortType;
         }
     }
 }

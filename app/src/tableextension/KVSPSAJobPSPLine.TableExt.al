@@ -625,7 +625,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
         {
             Caption = 'Effort Range Code';
             DataClassification = CustomerContent;
-            TableRelation = "HISEffort Range";
+            TableRelation = HISEffortRange;
         }
         field(50615; HISCommitmentWithOHLvl1LCY; Decimal)
         {

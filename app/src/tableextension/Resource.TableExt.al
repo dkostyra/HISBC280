@@ -199,7 +199,7 @@ tableextension 50037 HISResource extends Resource
         {
             Caption = 'Effort Type Code';
             DataClassification = CustomerContent;
-            TableRelation = "HISEffort Type";
+            TableRelation = HISEffortType;
 
             trigger OnValidate()
             begin

@@ -61,7 +61,7 @@ codeunit 50615 "HISTime Check Mgt."
 
     internal procedure GetDefaultValues(ResNoPar: Code[20]; var StartTimeVar: Time; var EndTimeVar: Time; var BreakVar: Decimal)
     var
-        TimeCheckSetupLoc: Record "HISTime Check Setup";
+        TimeCheckSetupLoc: Record HISTimeCheckSetup;
         ResourceLoc: Record Resource;
         WorkHourTemplate: Record "Work-Hour Template";
     begin

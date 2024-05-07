@@ -6,7 +6,7 @@ tableextension 50036 "HISResource Group" extends "Resource Group"
         {
             Caption = 'Effort Type Code';
             DataClassification = CustomerContent;
-            TableRelation = "HISEffort Type";
+            TableRelation = HISEffortType;
         }
     }
 }

@@ -111,7 +111,7 @@ table 50600 HISJobForecastDetailLine
         {
             Caption = 'Effort Type Code';
             Editable = false;
-            TableRelation = "HISEffort Type";
+            TableRelation = HISEffortType;
         }
         field(40; "H Expected"; Decimal)
         {

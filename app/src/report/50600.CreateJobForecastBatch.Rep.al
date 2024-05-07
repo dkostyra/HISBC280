@@ -25,7 +25,7 @@ report 50600 "HISCreate Job Forecast Batch"
                         if KVSPSAJobForecastHeader."Forecast Status" = KVSPSAJobForecastHeader."Forecast Status"::Open then
                             CurrReport.Skip();
                 end;
-                if GlobalJobstatisticMgt.CalcOrderValueLCY(Job, 2/*Both*/, '') < GlobalOrderValueLowerLimit then
+                if GlobalJobstatisticMgt.CalcOrderValueLCY(Job, Enum::HISOrderValueAmountType::Both, '') < GlobalOrderValueLowerLimit then
                     CurrReport.Skip();
 
                 KVSPSAJobPSPHeader.Reset();

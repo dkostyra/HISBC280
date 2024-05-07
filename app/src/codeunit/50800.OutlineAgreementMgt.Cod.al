@@ -16,11 +16,11 @@ codeunit 50800 "HISOutline Agreement Mgt."
 
     local procedure JobHasPostedEntries(var JobVar: Record Job) HasEntriesRetValue: Boolean
     var
-        PSPLinespostedJLELoc: Query "HISPSP Lines posted (JLE)";
-        PSPLinespostedJTLELoc: Query "HISPSP Lines posted (JTLE)";
+        PSPLinespostedJLELoc: Query HISPSPLinespostedJLE;
+        PSPLinespostedJTLELoc: Query HISPSPLinesPostedJTLE;
     begin
         PSPLinespostedJLELoc.SetRange(JobNoFilter, JobVar."No.");
-        PSPLinespostedJLELoc.SetFilter(OutlineAgreementPerfFilter, '=true');
+        PSPLinespostedJLELoc.SetRange(OutlineAgreementPerfFilter, true);
         PSPLinespostedJLELoc.Open();
         HasEntriesRetValue := PSPLinespostedJLELoc.Read();
         PSPLinespostedJLELoc.Close();
@@ -36,8 +36,8 @@ codeunit 50800 "HISOutline Agreement Mgt."
 
     local procedure PSPLineHasPostedEntries(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine) HasEntriesRetValue: Boolean
     var
-        PSPLinespostedJLELoc: Query "HISPSP Lines posted (JLE)";
-        PSPLinespostedJTLELoc: Query "HISPSP Lines posted (JTLE)";
+        PSPLinespostedJLELoc: Query HISPSPLinespostedJLE;
+        PSPLinespostedJTLELoc: Query HISPSPLinesPostedJTLE;
     begin
         PSPLinespostedJLELoc.SetRange(JobNoFilter, PSAJobPSPLineVar."Job No.");
         PSPLinespostedJLELoc.SetRange(JobBudgetNameFilter, PSAJobPSPLineVar."Job Budget Name");

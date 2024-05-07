@@ -1,16 +1,10 @@
-page 50612 "HISEffort Ranges"
+page 50612 HISEffortRanges
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-29  stw     51           created
-
     Caption = 'Effort Ranges';
     PageType = List;
-    SourceTable = "HISEffort Range";
+    SourceTable = HISEffortRange;
+    UsageCategory = Administration;
 
     layout
     {
@@ -18,7 +12,6 @@ page 50612 "HISEffort Ranges"
         {
             repeater(RepeaterCtrl)
             {
-                ShowCaption = false;
                 field("Code"; Rec.Code) { }
                 field(Description; Rec.Description) { }
                 field(Sequence; Rec.Sequence) { }

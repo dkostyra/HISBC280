@@ -5,7 +5,7 @@ page 50615 "HISTime Check Setup"
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Document;
-    SourceTable = "HISTime Check Setup";
+    SourceTable = HISTimeCheckSetup;
 
     layout
     {

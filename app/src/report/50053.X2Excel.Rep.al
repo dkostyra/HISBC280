@@ -745,7 +745,6 @@ report 50053 HISX2Excel
     local procedure CreateAndFillExcelBuffer(var TempExcelBuf: Record "Excel Buffer" temporary; SheetNameTxt: Text)
     begin
         TempExcelBuf.CreateNewBook(SheetNameTxt);
-        //FillExcelBuffer(TempExcelBuf);
         TempExcelBuf.WriteSheet(ExMapHeader.Description, CompanyName(), UserId());
         TempExcelBuf.CloseBook();
     end;
@@ -834,67 +833,8 @@ report 50053 HISX2Excel
                           StrLen(pFormula) - StrPos(pFormula, '$'));
     end;
 
-    // procedure OpenFile(WindowTitle: Text[50]; DefaultFileName: Text; DefaultFileType: Option " ",Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt; FilterString: Text[250]; "Action": Option Open,Save): Text
-    // var
-    //     [RunOnClient]
-    //     FileDialog: DotNet FileDialog;
 
-    //     [RunOnClient]
-    //     OpenFileDialog: DotNet OpenFileDialog;
-    //     [RunOnClient]
-    //     SaveFileDialog: DotNet SaveFileDialog;
-    //     "Filter": Text[255];
-    //     DefaultFolder: Text;
-    // begin
-    //     if DefaultFileType = DefaultFileType::Custom then begin
-    //         GetDefaultFileType(DefaultFileName, DefaultFileType);
-    //         Filter := FilterString;
-    //     end else
-    //         Filter := GetFilterString(DefaultFileType);
 
-    //     if Action = Action::Open then begin
-    //         OpenFileDialog := OpenFileDialog.OpenFileDialog;
-    //         OpenFileDialog.ShowReadOnly := false;
-    //         FileDialog := OpenFileDialog;
-    //     end else begin
-    //         SaveFileDialog := SaveFileDialog.SaveFileDialog;
-    //         SaveFileDialog.CheckPathExists := true;
-    //         SaveFileDialog.OverwritePrompt := true;
-    //         FileDialog := SaveFileDialog;
-    //     end;
-
-    //     SplitFileName(DefaultFolder, DefaultFileName);
-    //     FileDialog.FileName := DefaultFileName;
-    //     FileDialog.Title := WindowTitle;
-    //     FileDialog.Filter := Filter;
-    //     FileDialog.InitialDirectory := DefaultFolder;
-
-    //     FileDialog.ShowDialog;
-
-    //     exit(FileDialog.FileName);
-    // end;
-
-    local procedure GetDefaultFileType(DefaultFileName: Text; var DefaultFileType: Option " ",Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt)
-    begin
-        case true of
-            CheckFileNameForFileType(DefaultFileName, '.DOC'):
-                DefaultFileType := DefaultFileType::Word;
-            CheckFileNameForFileType(DefaultFileName, '.XLS'):
-                DefaultFileType := DefaultFileType::Excel;
-            CheckFileNameForFileType(DefaultFileName, '.TXT'):
-                DefaultFileType := DefaultFileType::Custom;
-            CheckFileNameForFileType(DefaultFileName, '.XML'):
-                DefaultFileType := DefaultFileType::Xml;
-            CheckFileNameForFileType(DefaultFileName, '.HTM'):
-                DefaultFileType := DefaultFileType::Htm;
-            CheckFileNameForFileType(DefaultFileName, '.XSD'):
-                DefaultFileType := DefaultFileType::Xsd;
-            CheckFileNameForFileType(DefaultFileName, '.XSLT'):
-                DefaultFileType := DefaultFileType::Xslt;
-            else
-                DefaultFileType := DefaultFileType::Custom;
-        end;
-    end;
 
     local procedure GetKeysForRefRec(var pKey1: Text[250]; var pKey2: Text[250]; var pKey3: Text[250]; var pKey4: Text[250]; var pKey5: Text[250]; var pKey6: Text[250]; var pKey7: Text[250]; var pExMap: Record "HISExcel Mapping") RefRecFound: Boolean
     var

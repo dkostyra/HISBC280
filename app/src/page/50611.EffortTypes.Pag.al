@@ -1,18 +1,10 @@
-page 50611 "HISEffort Types"
+page 50611 HISEffortTypes
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-29  stw     51           created
-    //                         181          Add New Field Print Amount Only
-    //                         517          New field Use Diff. in Rem Budget Boolean
-
     Caption = 'Effort Types';
     PageType = List;
-    SourceTable = "HISEffort Type";
+    SourceTable = HISEffortType;
+    UsageCategory = Administration;
 
     layout
     {

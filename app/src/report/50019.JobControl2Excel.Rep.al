@@ -1,18 +1,6 @@
-/*
-// ToDo : Job Control 2 Excel
 report 50019 "HISJob Control 2 Excel"
 {
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS033  2020-01-02  DAKO                 Object created.
-    // 002 HIS062  2020-02-12  DAKO                 Actual Result % by Plan
-    //
-    //
-    // // CellType Option: Number,Text,Date,Time
-
+    ApplicationArea = All;
     Caption = 'Job Control 2 Excel';
     ProcessingOnly = true;
     UseRequestPage = true;
@@ -21,23 +9,63 @@ report 50019 "HISJob Control 2 Excel"
     {
         dataitem(Job; Job)
         {
-            RequestFilterFields = "No.", "Bill-to Customer No.", Status, "Responsibility Center";
+            RequestFilterFields = "No.", "Bill-to Customer No.", Status, "KVSPSAResponsibility Center";
 
-            trigger OnAfterGetRecord()
+            trigger OnPreDataItem() // DI Job
             var
-                Column: Integer;
-                i: Integer;
-                j: Integer;
-                ColumnSpace: Integer;
+                rRespCenter: Record "Responsibility Center";
+                RespCenterFilter: Text;
+            begin
+                // TODO new project
+                // Job.KVSPSASetSecurityFilterOnRespCenter;
+                JobReportingSetup.Get();
+                SetFilter(Status, '<>%1&', Enum::"Job Status"::Completed);
+                Window.Open(
+                  'Projektcontrolling Export' +
+                  '@1@@@@@@@@@@@@@@@@@@@@@\');
+                Window.Update(1, 0);
+                TotalRecNo := Job.Count;
+                RecNo := 0;
+
+                ExcelBuffer.DeleteAll();
+                Clear(ExcelBuffer);
+                EnterCell2(1, 1, 'Projektcontrolling', true, true, false, 1);
+                EnterCell2(2, 1, 'Erstellungsdatum', true, true, false, 1);
+                EnterCell2(2, 2, StrSubstNo('%1.%2.%3', Date2DMY(Today, 1), Date2DMY(Today, 2), Date2DMY(Today, 3)), true, true, false, 2);
+                EnterCell2(3, 1, 'Datumsfilter', true, true, false, 1);
+                EnterCell2(3, 2, Job.GetFilter("Posting Date Filter"), false, false, false, 1);
+
+                RespCenterFilter := Job.GetFilter("KVSPSAResponsibility Center");
+                if RespCenterFilter <> '' then begin
+                    rRespCenter.Get(RespCenterFilter);
+                    EnterCell2(4, 1, 'Zustädigkeit', true, true, false, 1);
+                    EnterCell2(4, 2, StrSubstNo('%1 %2', rRespCenter.Code, rRespCenter.Name), false, false, false, 1);
+                end;
+                EnterCell2(1, 3, 'MGK %', false, false, false, 1);
+                EnterCell2(2, 3, Format(JobReportingSetup."Surcharge % Material"), false, false, false, 0);
+
+                Row := 6;
+                RowHL := Row;
+
+                InsertHeadline();
+            end;
+
+            trigger OnAfterGetRecord() // DI Job
+            var
+                rResource: Record Resource;
                 ColAdd1: Integer;
                 ColAdd2: Integer;
                 ColAdd3: Integer;
                 ColSK: Integer;
-                rResource: Record Resource;
+                Column: Integer;
+                ColumnSpace: Integer;
+                i: Integer;
+                j: Integer;
                 FieldString: Text;
             begin
-                CalcBudgetIndicators;
-                CalcProfitIndicators;
+                // TODO new project
+                // Job.KVSPSACalcBudgetIndicators;
+                // Job.KVSPSACalcProfitIndicators;
 
                 EntryNo := 1;
                 EffortRangeBuffer.DeleteAll(false);
@@ -46,8 +74,8 @@ report 50019 "HISJob Control 2 Excel"
                 EffortTypeTravelCostBuffer.DeleteAll(false);
 
                 // Auftragseingang
-                OrderValueLCY := JobStatisticMgt.CalcOrderValueLCY(Job, 0 /Base/, DateFilter);
-                AddendumValueLCY := JobStatisticMgt.CalcOrderValueLCY(Job, 1/Addendum/, DateFilter);
+                OrderValueLCY := JobStatisticMgt.CalcOrderValueLCY(Job, Enum::HISOrderValueAmountType::Base, DateFilter);
+                AddendumValueLCY := JobStatisticMgt.CalcOrderValueLCY(Job, Enum::HISOrderValueAmountType::Addendum, DateFilter);
 
                 // Kenngrößen
                 // - Plan
@@ -61,16 +89,14 @@ report 50019 "HISJob Control 2 Excel"
                 ActualOrderValueLCY := -JobStatisticMgt.CalcActualOrderValue(Job, DateFilter, true);
                 ActualBonusValueLCY := -CalcBonusValueActualLCY(Job);
                 ActualCostsLCY := -CalcActualCosts(Job);
-                // HIS062.dako++
                 if JobReportingSetup."Calc Actual Result from Plan" then
                     CalcResult(PlanOrderValueLCY, ActualCostsLCY, ActualResultLCY, ActualResultPerc)
                 else
-                    // HIS062.dako--
                     CalcResult(ActualOrderValueLCY, ActualCostsLCY, ActualResultLCY, ActualResultPerc);
 
                 if GetJobForecast(Job) then begin
-                    ForecastOrderValueLCY := CalcForecastOrderValue;
-                    ForecastCostsLCY := -CalcForecastCosts;
+                    ForecastOrderValueLCY := CalcForecastOrderValue();
+                    ForecastCostsLCY := -CalcForecastCosts();
                     CalcResult(ForecastOrderValueLCY, ForecastCostsLCY, ForecastResultLCY, ForecastResultPerc);
                 end else begin
                     ForecastCostsLCY := 0;
@@ -81,9 +107,9 @@ report 50019 "HISJob Control 2 Excel"
 
                 CreateSoPBuffer(Job);
                 CreateEffortBuffers(Job);
-                Commitment := -"Purch. Liability w. OH.L2(LCY)";
+                Commitment := -Job."HISPurchLiability w OH.L2(LCY)";
                 PlannedCommitment := CalcPlannedCommitment(Job);
-                EffortRangeBuffer.SetRange(Type, EffortRangeBuffer.Type::"Section Of Performance");
+                EffortRangeBuffer.SetRange(Type, Enum::HISPerformanceType::SectionOfPerformance);
                 EffortRangeBuffer.CalcSums("Plan Qty.", "Plan Unit Cost (LCY)",
                   "Plan Total Cost (LCY)",
                   "Actual Qty.",
@@ -102,7 +128,7 @@ report 50019 "HISJob Control 2 Excel"
                 ForecastUnitPriceLCY_SoP := EffortRangeBuffer."Forecast Unit Cost (LCY)";
                 ForecastTotalPriceLCY_SoP := EffortRangeBuffer."Forecast Total Cost (LCY)";
 
-                EffortTypeInternalBuffer.SetRange(Type, EffortTypeInternalBuffer.Type::"In House Effort");
+                EffortTypeInternalBuffer.SetRange(Type, Enum::HISPerformanceType::InHouseEffort);
                 EffortTypeInternalBuffer.CalcSums("Plan Qty.", "Plan Unit Cost (LCY)",
                   "Plan Total Cost (LCY)",
                   "Actual Qty.",
@@ -121,7 +147,7 @@ report 50019 "HISJob Control 2 Excel"
                 ForecastUnitPriceLCY_IntEff := EffortTypeInternalBuffer."Forecast Unit Cost (LCY)";
                 ForecastTotalPriceLCY_IntEff := EffortTypeInternalBuffer."Forecast Total Cost (LCY)";
 
-                EffortTypeExternalBuffer.SetRange(Type, EffortTypeExternalBuffer.Type::"External Effort");
+                EffortTypeExternalBuffer.SetRange(Type, Enum::HISPerformanceType::ExternalEffort);
                 EffortTypeExternalBuffer.CalcSums("Plan Qty.", "Plan Unit Cost (LCY)",
                   "Plan Total Cost (LCY)",
                   "Actual Total Cost (LCY)",
@@ -130,7 +156,7 @@ report 50019 "HISJob Control 2 Excel"
                 ForeignActualLCY_ExtEff := EffortTypeExternalBuffer."Actual Total Cost (LCY)";
                 ForecastLCY_ExtEff := EffortTypeExternalBuffer."Forecast Total Cost (LCY)";
 
-                EffortTypeTravelCostBuffer.SetRange(Type, EffortTypeTravelCostBuffer.Type::"Travel Costs");
+                EffortTypeTravelCostBuffer.SetRange(Type, Enum::HISPerformanceType::TravelCost);
                 EffortTypeTravelCostBuffer.CalcSums("Plan Qty.", "Plan Unit Cost (LCY)",
                   "Plan Total Cost (LCY)",
                   "Actual Qty.",
@@ -160,11 +186,11 @@ report 50019 "HISJob Control 2 Excel"
                 // Transfer Values to Buffer
 
                 if not rResource.Get(Job."Person Responsible") then
-                    rResource.Init;
+                    rResource.Init();
                 Row := Row + 1;
                 Column := 1;
                 EnterCell(Row, Column, Job."No.", false, false, false, 1);
-                EnterCell(Row, Column, Job."Sell-to Name", false, false, false, 1);
+                EnterCell(Row, Column, Job."Sell-to Customer Name", false, false, false, 1);
                 EnterCell(Row, Column, rResource.Name, false, false, false, 1);
                 EnterCell(Row, Column, Job.Description, false, false, false, 1);
                 if bShowJobFields then begin
@@ -178,15 +204,13 @@ report 50019 "HISJob Control 2 Excel"
                     EnterCell(Row, Column, Format(Job.Blocked), false, false, false, 1);
                     EnterCell(Row, Column, Format(Job."Last Date Modified"), false, false, false, 2);
                     EnterCell(Row, Column, Job."Sell-to Customer No.", false, false, false, 1);
-                    EnterCell(Row, Column, Job."Sell-to Name", false, false, false, 1);
-                    EnterCell(Row, Column, Format(Job."Quote Value (LCY)"), false, false, false, 0);
+                    EnterCell(Row, Column, Job."Sell-to Customer Name", false, false, false, 1);
+                    EnterCell(Row, Column, Format(Job."HISQuote Value (LCY)"), false, false, false, 0);
                     EnterCell(Row, Column, Format(OrderValueLCY), false, false, false, 0);
                 end;
                 EnterCell(Row, Column, Format(OpenOrderValueLCY), false, false, false, 0);
-                // HIS081.dako++
                 EnterCell(Row, Column, Format(OpenSalesAmountLCY), false, false, false, 0);
                 EnterCell(Row, Column, Format(SalesAmountLCY), false, false, false, 0);
-                // HIS081.dako--
                 if bShowAddFields then begin
                     EnterCell(Row, Column, Format(PlanOrderValueLCY), false, false, false, 0);
                     EnterCell(Row, Column, Format(ActualOrderValueLCY), false, false, false, 0);
@@ -228,7 +252,7 @@ report 50019 "HISJob Control 2 Excel"
                     EnterCell(Row, Column, Format(ForecastTotalPriceLCY_TravCost), false, false, false, 0);
                 end;
 
-                CalcAccSchedule;
+                CalcAccSchedule();
                 SetGLIntegration(Job."No.");
                 ColumnSpace := Column;
                 j := 1;
@@ -301,48 +325,17 @@ report 50019 "HISJob Control 2 Excel"
                 Window.Update(1, Round(RecNo / TotalRecNo * 10000, 1));
             end;
 
-            trigger OnPostDataItem()
-            begin
-                Window.Close;
-                ExcelBuf.CreateBookAndOpenExcel('', 'Projekte', '', CompanyName, UserId);
-            end;
-
-            trigger OnPreDataItem()
+            trigger OnPostDataItem() // DI Job
             var
-                RespCenterFilter: Text;
-                rRespCenter: Record "Responsibility Center";
+                FileManagement: Codeunit "File Management";
+                ExcelFileName: Label '%1 Jobs %2';
+                FileNameWithoutExtension: Text;
             begin
-                SetSecurityFilterOnRespCenter;
-                JobReportingSetup.Get;
-                SetFilter(Status, '<>%1&<>%2', Status::Completed, Status::Lost);
-                Window.Open(
-                  'Projektcontrolling Export' +
-                  '@1@@@@@@@@@@@@@@@@@@@@@\');
-                Window.Update(1, 0);
-                TotalRecNo := Job.Count;
-                RecNo := 0;
-
-                ExcelBuf.DeleteAll;
-                Clear(ExcelBuf);
-                EnterCell2(1, 1, 'Projektcontrolling', true, true, false, 1);
-                EnterCell2(2, 1, 'Erstellungsdatum', true, true, false, 1);
-                EnterCell2(2, 2, StrSubstNo('%1.%2.%3', Date2DMY(Today, 1), Date2DMY(Today, 2), Date2DMY(Today, 3)), true, true, false, 2);
-                EnterCell2(3, 1, 'Datumsfilter', true, true, false, 1);
-                EnterCell2(3, 2, Job.GetFilter("Posting Date Filter"), false, false, false, 1);
-
-                RespCenterFilter := Job.GetFilter("Responsibility Center");
-                if RespCenterFilter <> '' then begin
-                    rRespCenter.Get(RespCenterFilter);
-                    EnterCell2(4, 1, 'Zustädigkeit', true, true, false, 1);
-                    EnterCell2(4, 2, StrSubstNo('%1 %2', rRespCenter.Code, rRespCenter.Name), false, false, false, 1);
-                end;
-                EnterCell2(1, 3, 'MGK %', false, false, false, 1);
-                EnterCell2(2, 3, Format(JobReportingSetup."Surcharge % Material"), false, false, false, 0);
-
-                Row := 6;
-                RowHL := Row;
-
-                InsertHeadline;
+                Window.Close();
+                FileNameWithoutExtension := StrSubstNo(ExcelFileName, CompanyName, CurrentDateTime);
+                FileNameWithoutExtension := FileManagement.StripNotsupportChrInFileName(FileNameWithoutExtension);
+                ExcelBuffer.SetFriendlyFilename(FileNameWithoutExtension);
+                ExcelBuffer.OpenExcel();
             end;
         }
     }
@@ -351,51 +344,52 @@ report 50019 "HISJob Control 2 Excel"
     {
         layout
         {
-            area(content)
+            area(Content)
             {
                 field("Show Job Fields"; bShowJobFields)
                 {
+                    ApplicationArea = All;
                     Caption = 'Show Job Fields';
                 }
                 field("Show Additional Sums"; bShowAddFields)
                 {
+                    ApplicationArea = All;
                     Caption = 'Show Additional Sums';
                 }
                 field("Show G/L Integration Codes"; bShowGLFields)
                 {
+                    ApplicationArea = All;
                     Caption = 'Zeige Fibu Integrationscodes';
                 }
                 field("Export Input Fields"; ExportInputFields)
                 {
+                    ApplicationArea = All;
                     Caption = 'Export Input Fields';
                 }
                 field(Grouping; oSort)
                 {
+                    ApplicationArea = All;
                     Caption = 'Grouping';
                     OptionCaption = 'Column Layout,Row Layout';
                 }
             }
         }
-
-        actions
-        {
-        }
     }
 
-    labels
-    {
-    }
+    labels { }
 
     var
         Window: Dialog;
-        ExcelBuf: Record "Excel Buffer" temporary;
+        ExcelBuffer: Record "Excel Buffer" temporary;
         Row: Integer;
         RecNo: Integer;
         TotalRecNo: Integer;
+#pragma warning disable AL0432
         JobForecastHeader: Record "KVSPSAJob Forecast Header";
-        OutlineAgreementSetup: Record "Outline Agreement Setup";
-        AccSchedManagement: Codeunit JobAccSchedManagement;
-        JobStatisticMgt: Codeunit "Job Statistic Mgt.";
+#pragma warning restore AL0432
+        OutlineAgreementSetup: Record "HISOutline Agreement Setup";
+        AccSchedManagement: Codeunit KVSPSAJobAccSchedManagement;
+        JobStatisticMgt: Codeunit "HISJob Statistic Mgt.";
         DateFilter: Text;
         DateFilterWoStartingDate: Text;
         EntryNo: Integer;
@@ -419,10 +413,7 @@ report 50019 "HISJob Control 2 Excel"
         ForecastResultPerc: Text;
         Commitment: Decimal;
         PlannedCommitment: Decimal;
-        EffortRangeBuffer: Record "Job Reporting Buffer" temporary;
-        EffortTypeInternalBuffer: Record "Job Reporting Buffer" temporary;
-        EffortTypeExternalBuffer: Record "Job Reporting Buffer" temporary;
-        EffortTypeTravelCostBuffer: Record "Job Reporting Buffer" temporary;
+        EffortRangeBuffer, EffortTypeExternalBuffer, EffortTypeInternalBuffer, EffortTypeTravelCostBuffer : Record HISJobReportingBuffer;
         PlanQty_SoP: Decimal;
         PlanUnitPriceLCY_SoP: Decimal;
         PlanTotalPriceLCY_SoP: Decimal;
@@ -460,7 +451,7 @@ report 50019 "HISJob Control 2 Excel"
         bShowJobFields: Boolean;
         bShowGLFields: Boolean;
         oSort: Option Columnlayout,Rowlayout;
-        JobReportingSetup: Record "Job Reporting Setup";
+        JobReportingSetup: Record HISJobReportingSetup;
         ExportInputFields: Boolean;
         OpenOrderValueLCY: Decimal;
         ColumnSK: Integer;
@@ -491,374 +482,346 @@ report 50019 "HISJob Control 2 Excel"
 
     local procedure EnterCell(RowNo: Integer; var ColumnNo: Integer; CellValue: Text[250]; Bold: Boolean; Itallic: Boolean; UnderLine: Boolean; CellType: Option Number,Text,Date,Time)
     begin
-        ExcelBuf.Init;
-        ExcelBuf.Validate("Row No.", RowNo);
-        ExcelBuf.Validate("Column No.", ColumnNo);
-        ExcelBuf."Cell Value as Text" := CellValue;
-        ExcelBuf.Formula := '';
-        ExcelBuf.Bold := Bold;
-        ExcelBuf.Underline := UnderLine;
-        ExcelBuf.Italic := Itallic;
+        ExcelBuffer.Init();
+        ExcelBuffer.Validate("Row No.", RowNo);
+        ExcelBuffer.Validate("Column No.", ColumnNo);
+        ExcelBuffer."Cell Value as Text" := CellValue;
+        ExcelBuffer.Formula := '';
+        ExcelBuffer.Bold := Bold;
+        ExcelBuffer.Underline := UnderLine;
+        ExcelBuffer.Italic := Itallic;
         if CellType = CellType::Number then
-            ExcelBuf.NumberFormat := tNumFormat;
-        ExcelBuf."Cell Type" := CellType;
-        ExcelBuf.Insert;
+            ExcelBuffer.NumberFormat := tNumFormat;
+        ExcelBuffer."Cell Type" := CellType;
+        ExcelBuffer.Insert();
         ColumnNo += 1;
     end;
 
-    local procedure GetJobForecast(JobPar: Record Job): Boolean
+    local procedure GetJobForecast(Job: Record Job): Boolean
     begin
-        with JobForecastHeader do begin
-            Clear(JobForecastHeader);
-            Reset;
-            SetCurrentKey("Job No.", "Forecast Status", "Release Date");
-            SetRange("Job No.", JobPar."No.");
-            SetRange("Forecast Status", "Forecast Status"::Released);
-            exit(FindLast);
-        end;
+        Clear(JobForecastHeader);
+        JobForecastHeader.Reset();
+        JobForecastHeader.SetCurrentKey("Job No.", "Forecast Status", "Release Date");
+        JobForecastHeader.SetRange("Job No.", Job."No.");
+        JobForecastHeader.SetRange("Forecast Status", JobForecastHeader."Forecast Status"::Released);
+        exit(JobForecastHeader.FindLast());
     end;
 
-    local procedure CreateSoPBuffer(JobPar: Record Job)
+    local procedure CreateSoPBuffer(Job: Record Job)
     var
-        EffortRangeLoc: Record "Effort Range";
-        PSPLinesPerEffortRangeLoc: Query "PSP Lines Per Effort Range";
+        EffortRange: Record HISEffortRange;
+        PSPLinesPerEffortRange: Query HISPSPLinesPerEffortRange;
     begin
-        Clear(PSPLinesPerEffortRangeLoc);
-        PSPLinesPerEffortRangeLoc.SetFilter(JobNoFilter, JobPar."No.");
-        PSPLinesPerEffortRangeLoc.SetFilter(DateFilter, DateFilter);
-        PSPLinesPerEffortRangeLoc.SetFilter(StartingDateFilter, DateFilterWoStartingDate);
-        PSPLinesPerEffortRangeLoc.Open;
-        while PSPLinesPerEffortRangeLoc.Read do begin
-            EffortRangeLoc.Get(PSPLinesPerEffortRangeLoc.Effort_Range_Code);
+        Clear(PSPLinesPerEffortRange);
+        PSPLinesPerEffortRange.SetFilter(JobNoFilter, Job."No.");
+        PSPLinesPerEffortRange.SetFilter(DateFilter, DateFilter);
+        PSPLinesPerEffortRange.SetFilter(StartingDateFilter, DateFilterWoStartingDate);
+        PSPLinesPerEffortRange.Open();
+        while PSPLinesPerEffortRange.Read() do begin
+            EffortRange.Get(PSPLinesPerEffortRange.Effort_Range_Code);
             AddSoP(
-              EffortRangeLoc,
-              PSPLinesPerEffortRangeLoc.Sum_Quantity, PSPLinesPerEffortRangeLoc.Sum_PSP_Total_Cost_with_Oh_LCY,
-              PSPLinesPerEffortRangeLoc.Sum_Usage_Quantity_Base, PSPLinesPerEffortRangeLoc.Sum_Usg_Total_Cost_with_Oh_LCY);
+              EffortRange,
+              PSPLinesPerEffortRange.Sum_Quantity, PSPLinesPerEffortRange.Sum_PSP_Total_Cost_with_Oh_LCY,
+              PSPLinesPerEffortRange.Sum_Usage_Quantity_Base, PSPLinesPerEffortRange.Sum_Usg_Total_Cost_with_Oh_LCY);
             EntryNo := EntryNo + 1;
         end;
     end;
 
-    local procedure CreateEffortBuffers(JobPar: Record Job)
+    local procedure CreateEffortBuffers(Job: Record Job)
     var
-        EffortTypeLoc: Record "Effort Type";
-        BudgetLinesPerEffortTypeLoc: Query "Budget Lines Per Effort Type";
+        EffortType: Record HISEffortType;
+        BudgetLinesPerEffortType: Query HISBudgetLinesPerEffortType;
     begin
-        Clear(BudgetLinesPerEffortTypeLoc);
-        BudgetLinesPerEffortTypeLoc.SetFilter(JobNoFilter, JobPar."No.");
-        BudgetLinesPerEffortTypeLoc.SetFilter(DateFilter, DateFilter);
-        BudgetLinesPerEffortTypeLoc.SetFilter(StartingDateFilter, DateFilterWoStartingDate);
-        BudgetLinesPerEffortTypeLoc.Open;
-        while BudgetLinesPerEffortTypeLoc.Read do begin
-            EffortTypeLoc.Get(BudgetLinesPerEffortTypeLoc.Effort_Type_Code);
-            case EffortTypeLoc."Effort Source" of
-                EffortTypeLoc."Effort Source"::Internal:
+        Clear(BudgetLinesPerEffortType);
+        BudgetLinesPerEffortType.SetFilter(JobNoFilter, Job."No.");
+        BudgetLinesPerEffortType.SetFilter(DateFilter, DateFilter);
+        BudgetLinesPerEffortType.SetFilter(StartingDateFilter, DateFilterWoStartingDate);
+        BudgetLinesPerEffortType.Open();
+        while BudgetLinesPerEffortType.Read() do begin
+            EffortType.Get(BudgetLinesPerEffortType.Effort_Type_Code);
+            case EffortType."Effort Source" of
+                Enum::HISEffortSourceType::Internal:
                     AddInHouseEffort(
-                      EffortTypeLoc,
-                      BudgetLinesPerEffortTypeLoc.Sum_Quantity_Base, BudgetLinesPerEffortTypeLoc.Sum_Budget_Total_Cost_w_Oh_LCY,  // PlanMenge und PlanEK Betrag
-                      BudgetLinesPerEffortTypeLoc.Sum_Usage_Qty_Base, BudgetLinesPerEffortTypeLoc.Sum_Usg_Total_Cost_with_Oh_LCY); // Verbrauch zu Verkaufsbetrag
-                EffortTypeLoc."Effort Source"::External:
-                    AddExtEffort(EffortTypeLoc,
-                      BudgetLinesPerEffortTypeLoc.Sum_Budget_Total_Cost_w_Oh_LCY,  // PlanEK Betrag
-                      BudgetLinesPerEffortTypeLoc.Sum_Usg_Total_Cost_with_Oh_LCY); // Verbrauch zu EK Betrag
-                EffortTypeLoc."Effort Source"::"Travel Costs":
-                    AddTravelCosts(EffortTypeLoc,
-                      BudgetLinesPerEffortTypeLoc.Sum_Quantity_Base, BudgetLinesPerEffortTypeLoc.Sum_Budget_Total_Cost_w_Oh_LCY,  // PlanMenge und PlanEK Betrag
-                      BudgetLinesPerEffortTypeLoc.Sum_Usage_Qty_Base, BudgetLinesPerEffortTypeLoc.Sum_Usg_Total_Cost_with_Oh_LCY); // Verbrauch zu Verkaufsbetrag
+                      EffortType,
+                      BudgetLinesPerEffortType.Sum_Quantity_Base, BudgetLinesPerEffortType.Sum_Budget_Total_Cost_w_Oh_LCY,  // PlanMenge und PlanEK Betrag
+                      BudgetLinesPerEffortType.Sum_Usage_Qty_Base, BudgetLinesPerEffortType.Sum_Usg_Total_Cost_with_Oh_LCY); // Verbrauch zu Verkaufsbetrag
+                Enum::HISEffortSourceType::External:
+                    AddExtEffort(EffortType,
+                      BudgetLinesPerEffortType.Sum_Budget_Total_Cost_w_Oh_LCY,  // PlanEK Betrag
+                      BudgetLinesPerEffortType.Sum_Usg_Total_Cost_with_Oh_LCY); // Verbrauch zu EK Betrag
+                Enum::HISEffortSourceType::TravelCost:
+                    AddTravelCosts(EffortType,
+                      BudgetLinesPerEffortType.Sum_Quantity_Base, BudgetLinesPerEffortType.Sum_Budget_Total_Cost_w_Oh_LCY,  // PlanMenge und PlanEK Betrag
+                      BudgetLinesPerEffortType.Sum_Usage_Qty_Base, BudgetLinesPerEffortType.Sum_Usg_Total_Cost_with_Oh_LCY); // Verbrauch zu Verkaufsbetrag
                 else
-                    EffortTypeLoc.TestField("Effort Source");
+                    EffortType.TestField("Effort Source");
             end;
             EntryNo := EntryNo + 1;
         end;
     end;
 
-    local procedure AddSoP(EffortRangePar: Record "Effort Range"; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
+    local procedure AddSoP(EffortRange: Record HISEffortRange; PlanQuantity: Decimal; PlanAmount: Decimal; ActualQuantity: Decimal; ActualAmount: Decimal)
     begin
-        with EffortRangeBuffer do begin
 
-            Init;
-            "Entry No." := EntryNo;
-            Validate("Effort Range Code", EffortRangePar.Code);
+        EffortRangeBuffer.Init();
+        EffortRangeBuffer."Entry No." := EntryNo;
+        EffortRangeBuffer.Validate("Effort Range Code", EffortRange.Code);
 
-            "Plan Qty." := PlanQtyPar;
-            "Plan Total Cost (LCY)" := PlanAmtPar;
-            CalcPriceByQtyTotal("Plan Qty.", "Plan Total Cost (LCY)", "Plan Unit Cost (LCY)");
+        EffortRangeBuffer."Plan Qty." := PlanQuantity;
+        EffortRangeBuffer."Plan Total Cost (LCY)" := PlanAmount;
+        CalcPriceByQtyTotal(EffortRangeBuffer."Plan Qty.", EffortRangeBuffer."Plan Total Cost (LCY)", EffortRangeBuffer."Plan Unit Cost (LCY)");
 
-            "Actual Qty." := ActualQtyPar;
-            "Actual Total Cost (LCY)" := ActualAmtPar;
-            CalcPriceByQtyTotal("Actual Qty.", "Actual Total Cost (LCY)", "Actual Unit Cost (LCY)");
+        EffortRangeBuffer."Actual Qty." := ActualQuantity;
+        EffortRangeBuffer."Actual Total Cost (LCY)" := ActualAmount;
+        CalcPriceByQtyTotal(EffortRangeBuffer."Actual Qty.", EffortRangeBuffer."Actual Total Cost (LCY)", EffortRangeBuffer."Actual Unit Cost (LCY)");
 
-            CalcForeCastSOP(EffortRangePar, "Forecast Qty.", "Forecast Unit Cost (LCY)", "Forecast Total Cost (LCY)");
-            Insert(true);
-        end;
+        CalcForeCastSOP(EffortRange, EffortRangeBuffer."Forecast Qty.", EffortRangeBuffer."Forecast Unit Cost (LCY)", EffortRangeBuffer."Forecast Total Cost (LCY)");
+        EffortRangeBuffer.Insert(true);
     end;
 
-    local procedure AddInHouseEffort(EffortTypePar: Record "Effort Type"; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
+    local procedure AddInHouseEffort(EffortType: Record HISEffortType; PlanQuantity: Decimal; PlanAmount: Decimal; ActualQuantity: Decimal; ActualAmount: Decimal)
     begin
-        with EffortTypeInternalBuffer do begin
-            Init;
-            "Entry No." := EntryNo;
-            Validate("Effort Type Code", EffortTypePar.Code);
+        EffortTypeInternalBuffer.Init();
+        EffortTypeInternalBuffer."Entry No." := EntryNo;
+        EffortTypeInternalBuffer.Validate("Effort Type Code", EffortType.Code);
 
-            "Plan Qty." := PlanQtyPar;
-            "Plan Total Cost (LCY)" := PlanAmtPar;
-            CalcPriceByQtyTotal("Plan Qty.", "Plan Total Cost (LCY)", "Plan Unit Cost (LCY)");
+        EffortTypeInternalBuffer."Plan Qty." := PlanQuantity;
+        EffortTypeInternalBuffer."Plan Total Cost (LCY)" := PlanAmount;
+        CalcPriceByQtyTotal(EffortTypeInternalBuffer."Plan Qty.", EffortTypeInternalBuffer."Plan Total Cost (LCY)", EffortTypeInternalBuffer."Plan Unit Cost (LCY)");
 
-            "Actual Qty." := ActualQtyPar;
-            "Actual Total Cost (LCY)" := ActualAmtPar;
-            CalcPriceByQtyTotal("Actual Qty.", "Actual Total Cost (LCY)", "Actual Unit Cost (LCY)");
+        EffortTypeInternalBuffer."Actual Qty." := ActualQuantity;
+        EffortTypeInternalBuffer."Actual Total Cost (LCY)" := ActualAmount;
+        CalcPriceByQtyTotal(EffortTypeInternalBuffer."Actual Qty.", EffortTypeInternalBuffer."Actual Total Cost (LCY)", EffortTypeInternalBuffer."Actual Unit Cost (LCY)");
 
-            CalcForeCastByEffortType(EffortTypePar, "Forecast Qty.", "Forecast Unit Cost (LCY)", "Forecast Total Cost (LCY)");
-            Insert(true);
-        end;
+        CalcForeCastByEffortType(EffortType, EffortTypeInternalBuffer."Forecast Qty.", EffortTypeInternalBuffer."Forecast Unit Cost (LCY)", EffortTypeInternalBuffer."Forecast Total Cost (LCY)");
+        EffortTypeInternalBuffer.Insert(true);
     end;
 
-    local procedure AddExtEffort(EffortTypePar: Record "Effort Type"; PlanAmtPar: Decimal; ActualAmtPar: Decimal)
+    local procedure AddExtEffort(EffortType: Record HISEffortType; PlanAmount: Decimal; ActualAmount: Decimal)
     begin
-        with EffortTypeExternalBuffer do begin
-            Init;
-            "Entry No." := EntryNo;
-            Validate("Effort Type Code", EffortTypePar.Code);
+        EffortTypeExternalBuffer.Init();
+        EffortTypeExternalBuffer."Entry No." := EntryNo;
+        EffortTypeExternalBuffer.Validate("Effort Type Code", EffortType.Code);
 
-            "Plan Total Cost (LCY)" := PlanAmtPar;
-            CalcPriceByQtyTotal("Plan Qty.", "Plan Total Cost (LCY)", "Plan Unit Cost (LCY)");
+        EffortTypeExternalBuffer."Plan Total Cost (LCY)" := PlanAmount;
+        CalcPriceByQtyTotal(EffortTypeExternalBuffer."Plan Qty.", EffortTypeExternalBuffer."Plan Total Cost (LCY)", EffortTypeExternalBuffer."Plan Unit Cost (LCY)");
 
-            "Actual Total Cost (LCY)" := ActualAmtPar;
-            CalcPriceByQtyTotal("Actual Qty.", "Actual Total Cost (LCY)", "Actual Unit Cost (LCY)");
+        EffortTypeExternalBuffer."Actual Total Cost (LCY)" := ActualAmount;
+        CalcPriceByQtyTotal(EffortTypeExternalBuffer."Actual Qty.", EffortTypeExternalBuffer."Actual Total Cost (LCY)", EffortTypeExternalBuffer."Actual Unit Cost (LCY)");
 
-            CalcForeCastByEffortType(EffortTypePar, "Forecast Qty.", "Forecast Unit Cost (LCY)", "Forecast Total Cost (LCY)");
+        CalcForeCastByEffortType(EffortType, EffortTypeExternalBuffer."Forecast Qty.", EffortTypeExternalBuffer."Forecast Unit Cost (LCY)", EffortTypeExternalBuffer."Forecast Total Cost (LCY)");
 
-            if EffortTypePar."Use Diff. in Rem Budget" then begin
-                "Difference (LCY)" := "Plan Total Cost (LCY)" - "Actual Total Cost (LCY)";
-            end else begin
-                "Difference (LCY)" := 0;
-            end;
+        if EffortType."Use Diff. in Rem Budget" then
+            EffortTypeExternalBuffer."Difference (LCY)" := EffortTypeExternalBuffer."Plan Total Cost (LCY)" - EffortTypeExternalBuffer."Actual Total Cost (LCY)"
+        else
+            EffortTypeExternalBuffer."Difference (LCY)" := 0;
 
-            Insert(true);
-        end;
+        EffortTypeExternalBuffer.Insert(true);
     end;
 
-    local procedure AddTravelCosts(EffortTypePar: Record "Effort Type"; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
+    local procedure AddTravelCosts(EffortType: Record HISEffortType; PlanQuantity: Decimal; PlanAmount: Decimal; ActualQuantity: Decimal; ActualAmount: Decimal)
     begin
-        with EffortTypeTravelCostBuffer do begin
-            Init;
-            "Entry No." := EntryNo;
-            Validate("Effort Type Code", EffortTypePar.Code);
-            if not EffortTypePar."Print Amount Only" then begin
-                "Plan Qty." := PlanQtyPar;
-            end;
-            "Plan Total Cost (LCY)" := PlanAmtPar;
-            CalcPriceByQtyTotal("Plan Qty.", "Plan Total Cost (LCY)", "Plan Unit Cost (LCY)");
+        EffortTypeTravelCostBuffer.Init();
+        EffortTypeTravelCostBuffer."Entry No." := EntryNo;
+        EffortTypeTravelCostBuffer.Validate("Effort Type Code", EffortType.Code);
+        if not EffortType."Print Amount Only" then
+            EffortTypeTravelCostBuffer."Plan Qty." := PlanQuantity;
+        EffortTypeTravelCostBuffer."Plan Total Cost (LCY)" := PlanAmount;
+        CalcPriceByQtyTotal(EffortTypeTravelCostBuffer."Plan Qty.", EffortTypeTravelCostBuffer."Plan Total Cost (LCY)", EffortTypeTravelCostBuffer."Plan Unit Cost (LCY)");
 
-            if not EffortTypePar."Print Amount Only" then begin
-                "Actual Qty." := ActualQtyPar;
-            end;
-            "Actual Total Cost (LCY)" := ActualAmtPar;
-            CalcPriceByQtyTotal("Actual Qty.", "Actual Total Cost (LCY)", "Actual Unit Cost (LCY)");
+        if not EffortType."Print Amount Only" then
+            EffortTypeTravelCostBuffer."Actual Qty." := ActualQuantity;
+        EffortTypeTravelCostBuffer."Actual Total Cost (LCY)" := ActualAmount;
+        CalcPriceByQtyTotal(EffortTypeTravelCostBuffer."Actual Qty.", EffortTypeTravelCostBuffer."Actual Total Cost (LCY)", EffortTypeTravelCostBuffer."Actual Unit Cost (LCY)");
 
-            CalcForeCastByEffortType(EffortTypePar, "Forecast Qty.", "Forecast Unit Cost (LCY)", "Forecast Total Cost (LCY)");
-            Insert(true);
-        end;
+        CalcForeCastByEffortType(EffortType, EffortTypeTravelCostBuffer."Forecast Qty.", EffortTypeTravelCostBuffer."Forecast Unit Cost (LCY)", EffortTypeTravelCostBuffer."Forecast Total Cost (LCY)");
+        EffortTypeTravelCostBuffer.Insert(true);
     end;
 
-    local procedure CalcResult(SalePar: Decimal; CostPar: Decimal; var ResultVar: Decimal; var ResultPercVar: Text)
+    local procedure CalcResult(SaleAmount: Decimal; CostAmount: Decimal; var Result: Decimal; var ResultPercentAsText: Text)
     var
-        ResultPercLoc: Decimal;
+        ResultPercentAsDecimal: Decimal;
     begin
-        ResultVar := SalePar + CostPar;
-        if SalePar <> 0 then begin
-            ResultPercLoc := Round(ResultVar / SalePar * 100, 0.1);
-        end else begin
-            ResultPercLoc := 0;
-        end;
-        ResultPercVar := StrSubstNo(ValuePercTxt, Format(ResultPercLoc, 0, '<Sign><Integer Thousand><Decimals,2>'));
+        Result := SaleAmount + CostAmount;
+        if SaleAmount <> 0 then
+            ResultPercentAsDecimal := Round(Result / SaleAmount * 100, 0.1)
+        else
+            ResultPercentAsDecimal := 0;
+        ResultPercentAsText := StrSubstNo(ValuePercTxt, Format(ResultPercentAsDecimal, 0, '<Sign><Integer Thousand><Decimals,2>'));
     end;
 
-    local procedure CalcPriceByQtyTotal(QtyPar: Decimal; TotalPar: Decimal; var UnitVar: Decimal)
+    local procedure CalcPriceByQtyTotal(Quantity: Decimal; TotalAmount: Decimal; var UnitAmount: Decimal)
     begin
-        if QtyPar <> 0 then begin
-            UnitVar := TotalPar / QtyPar;
-        end else begin
-            UnitVar := 0;
-        end;
-        UnitVar := Round(UnitVar, 0.01);
+        if Quantity <> 0 then
+            UnitAmount := TotalAmount / Quantity
+        else
+            UnitAmount := 0;
+        UnitAmount := Round(UnitAmount, 0.01);
     end;
 
-    local procedure CalcPlanCosts(JobPar: Record Job) TotalRetVal: Decimal
+    local procedure CalcPlanCosts(Job: Record Job) TotalValue: Decimal
     var
-        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
+        KVSPSAJobPSPLine: Record KVSPSAJobPSPLine;
     begin
-        with PSAJobPSPLineLoc do begin
-            Reset;
-            SetRange("Job No.", JobPar."No.");
-            SetRange(Active, true);
-            SetRange(Type, Type::"Work Package");
-            SetFilter("Starting Date", DateFilterWoStartingDate);
-            SetFilter("Date Filter", DateFilter);
-            SetAutoCalcFields("Budget Total Cost w. Oh. (LCY)");
-            if FINDSET(FALSE) then begin
-                repeat
-                    TotalRetVal := TotalRetVal + "Budget Total Cost w. Oh. (LCY)";
-                until Next = 0;
-            end;
-        end;
+        KVSPSAJobPSPLine.Reset();
+        KVSPSAJobPSPLine.SetRange("Job No.", Job."No.");
+        KVSPSAJobPSPLine.SetRange(Active, true);
+        KVSPSAJobPSPLine.SetRange(Type, KVSPSAJobPSPLine.Type::"Work Package");
+        KVSPSAJobPSPLine.SetFilter("Starting Date", DateFilterWoStartingDate);
+        KVSPSAJobPSPLine.SetFilter("Date Filter", DateFilter);
+        KVSPSAJobPSPLine.SetAutoCalcFields(HISBudgetTotalCostWithOhLCY);
+        if KVSPSAJobPSPLine.FindSet(false) then
+            repeat
+                TotalValue := TotalValue + KVSPSAJobPSPLine.HISBudgetTotalCostWithOhLCY;
+            until KVSPSAJobPSPLine.Next() = 0;
     end;
 
-    local procedure CalcActualCosts(JobPar: Record Job): Decimal
+    local procedure CalcActualCosts(Job: Record Job): Decimal
     var
-        JobLedgerEntryLoc: Record "Job Ledger Entry";
+        HISJobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
     begin
-        with JobLedgerEntryLoc do begin
-            Reset;
-            SetRange("Job No.", JobPar."No.");
-            SetRange("Entry Type", "Entry Type"::Usage);
-            SetFilter("Posting Date", DateFilter);
-            CalcSums("Total Cost with Overhead (LCY)");
-            exit("Total Cost with Overhead (LCY)");
-        end;
+        HISJobLedgerEntryAdd.Reset();
+        HISJobLedgerEntryAdd.SetRange(JobNo, Job."No.");
+        HISJobLedgerEntryAdd.SetRange(EntryType, Enum::"Job Journal Line Entry Type"::Usage);
+        HISJobLedgerEntryAdd.SetFilter(PostingDate, DateFilter);
+        HISJobLedgerEntryAdd.CalcSums(TotalCostWithOverheadLCY);
+        exit(HISJobLedgerEntryAdd.TotalCostWithOverheadLCY);
     end;
 
     local procedure CalcForecastOrderValue(): Decimal
     var
-        JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
+#pragma warning disable AL0432
+        KVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line";
+#pragma warning restore AL0432
     begin
-        with JobForecastLineLoc do begin
-            Reset;
-            SetRange("Job Forecast No.", JobForecastHeader."No.");
-            SetRange(Type, Type::"Work Package");
-            CalcSums("Sales Profit EAC");
-            exit("Sales Profit EAC");
-        end;
+        KVSPSAJobForecastLine.Reset();
+        KVSPSAJobForecastLine.SetRange("Job Forecast No.", JobForecastHeader."No.");
+        KVSPSAJobForecastLine.SetRange(Type, KVSPSAJobForecastLine.Type::"Work Package");
+        KVSPSAJobForecastLine.CalcSums("Sales Profit EAC");
+        exit(KVSPSAJobForecastLine."Sales Profit EAC");
     end;
 
     local procedure CalcForecastCosts(): Decimal
     var
-        JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
+#pragma warning disable AL0432
+        KVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line";
+#pragma warning restore AL0432
     begin
-        with JobForecastLineLoc do begin
-            Reset;
-            SetRange("Job Forecast No.", JobForecastHeader."No.");
-            SetRange(Type, Type::"Work Package");
-            SetFilter("Starting Date", DateFilterWoStartingDate);
-            CalcSums(FCTotalCostWithOhLCY);
-            exit(FCTotalCostWithOhLCY);
-        end;
+        KVSPSAJobForecastLine.Reset();
+        KVSPSAJobForecastLine.SetRange("Job Forecast No.", JobForecastHeader."No.");
+        KVSPSAJobForecastLine.SetRange(Type, KVSPSAJobForecastLine.Type::"Work Package");
+        KVSPSAJobForecastLine.SetFilter("Starting Date", DateFilterWoStartingDate);
+#pragma warning disable AL0432
+        KVSPSAJobForecastLine.CalcSums(HISFCTotalCostWithOhLCY);
+        exit(KVSPSAJobForecastLine.HISFCTotalCostWithOhLCY);
+#pragma warning restore AL0432
     end;
 
-    local procedure CalcForeCastSOP(EffortRangePar: Record "Effort Range"; var QtyVar: Decimal; var UnitCostVar: Decimal; var TotalCostVar: Decimal)
+    local procedure CalcForeCastSOP(EffortRange: Record HISEffortRange; var Quantity: Decimal; var UnitCost: Decimal; var TotalCost: Decimal)
     var
-        JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
+#pragma warning disable AL0432
+        KVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line";
+#pragma warning restore AL0432
     begin
-        QtyVar := 0;
-        UnitCostVar := 0;
-        TotalCostVar := 0;
-        if JobForecastHeader."No." = '' then begin
+        Quantity := 0;
+        UnitCost := 0;
+        TotalCost := 0;
+        if JobForecastHeader."No." = '' then
             exit;
-        end;
 
-        with JobForecastLineLoc do begin
-            Reset;
-            SetRange("Job Forecast No.", JobForecastHeader."No.");
-            SetRange("Effort Range Code", EffortRangePar.Code);
-            SetFilter("Starting Date", DateFilterWoStartingDate);
-            CalcSums("H EAC", FCTotalCostWithOhLCY);
-
-            QtyVar := "H EAC";
-            TotalCostVar := FCTotalCostWithOhLCY;
-            CalcPriceByQtyTotal(QtyVar, TotalCostVar, UnitCostVar);
-        end;
+        KVSPSAJobForecastLine.Reset();
+        KVSPSAJobForecastLine.SetRange("Job Forecast No.", JobForecastHeader."No.");
+#pragma warning disable AL0432
+        KVSPSAJobForecastLine.SetRange("HISEffort Range Code", EffortRange.Code);
+#pragma warning restore AL0432
+        KVSPSAJobForecastLine.SetFilter("Starting Date", DateFilterWoStartingDate);
+#pragma warning disable AL0432
+        KVSPSAJobForecastLine.CalcSums("H EAC", HISFCTotalCostWithOhLCY);
+#pragma warning restore AL0432
+        Quantity := KVSPSAJobForecastLine."H EAC";
+#pragma warning disable AL0432
+        TotalCost := KVSPSAJobForecastLine.HISFCTotalCostWithOhLCY;
+#pragma warning restore AL0432
+        CalcPriceByQtyTotal(Quantity, TotalCost, UnitCost);
     end;
 
-    local procedure CalcForeCastByEffortType(EffortTypePar: Record "Effort Type"; var QtyVar: Decimal; var UnitCostVar: Decimal; var TotalCostVar: Decimal)
+    local procedure CalcForeCastByEffortType(EffortType: Record HISEffortType; var Quantity: Decimal; var UnitCost: Decimal; var TotalCost: Decimal)
     var
-        JobForecastDetailLineLoc: Record HISJobForecastDetailLine;
+        JobForecastDetailLine: Record HISJobForecastDetailLine;
     begin
-        QtyVar := 0;
-        UnitCostVar := 0;
-        TotalCostVar := 0;
-        if JobForecastHeader."No." = '' then begin
+        Quantity := 0;
+        UnitCost := 0;
+        TotalCost := 0;
+        if JobForecastHeader."No." = '' then
             exit;
-        end;
 
-        with JobForecastDetailLineLoc do begin
-            Reset;
-            SetRange("Job Forecast No.", JobForecastHeader."No.");
-            SetRange("Effort Type Code", EffortTypePar.Code);
-            SetFilter("Starting Date", DateFilterWoStartingDate);
-            CalcSums("H EAC", FCTotalCostWithOhLCY);
-            QtyVar := "H EAC";
-            TotalCostVar := FCTotalCostWithOhLCY;
-            CalcPriceByQtyTotal(QtyVar, TotalCostVar, UnitCostVar);
-        end;
+        JobForecastDetailLine.Reset();
+        JobForecastDetailLine.SetRange("Job Forecast No.", JobForecastHeader."No.");
+        JobForecastDetailLine.SetRange("Effort Type Code", EffortType.Code);
+        JobForecastDetailLine.SetFilter("Starting Date", DateFilterWoStartingDate);
+        JobForecastDetailLine.CalcSums("H EAC", FCTotalCostWithOhLCY);
+        Quantity := JobForecastDetailLine."H EAC";
+        TotalCost := JobForecastDetailLine.FCTotalCostWithOhLCY;
+        CalcPriceByQtyTotal(Quantity, TotalCost, UnitCost);
     end;
 
-    local procedure CalcPlannedCommitment(JobPar: Record Job) PlannedCommitRetVal: Decimal
+    local procedure CalcPlannedCommitment(Job: Record Job) PlannedCommitRetVal: Decimal
     var
-        EffortTypeLoc: Record "Effort Type";
-        PSAJobBudgetLineLoc: Record "KVSPSA Job Budget Line";
-        PlannedAmtLoc: Decimal;
+        EffortType: Record HISEffortType;
+        KVSPSAJobBudgetLine: Record "KVSPSA Job Budget Line";
+        PlannedAmount: Decimal;
     begin
-        EffortTypeLoc.Reset;
-        EffortTypeLoc.SetRange("Effort Source", EffortTypeLoc."Effort Source"::External);
-        if not EffortTypeLoc.FINDSET(FALSE) then begin
+        EffortType.Reset();
+        EffortType.SetRange("Effort Source", EffortType."Effort Source"::External);
+        if not EffortType.FindSet(false) then
             exit(0);
-        end;
 
         repeat
-            with PSAJobBudgetLineLoc do begin
-                Reset;
-                SetRange("Job No.", JobPar."No.");
-                SetRange(Active, true);
-                SetRange("Effort Type Code", EffortTypeLoc.Code);
-                SetFilter("Starting Date", DateFilterWoStartingDate);
-                SetAutoCalcFields("Budget Total Cost w. Oh. (LCY)", UsageTotalCostWithOhLCY, "Commitment w. OH Lvl 2 (LCY)");
-                if FINDSET(FALSE) then begin
-                    repeat
-                        PlannedAmtLoc :=
-                           "Budget Total Cost w. Oh. (LCY)" - UsageTotalCostWithOhLCY - "Commitment w. OH Lvl 2 (LCY)";
-                        if PlannedAmtLoc > 0 then begin
-                            PlannedCommitRetVal := PlannedCommitRetVal + PlannedAmtLoc;
-                        end;
-                    until Next = 0;
-                end;
-            end;
-        until EffortTypeLoc.Next = 0;
+            KVSPSAJobBudgetLine.Reset();
+            KVSPSAJobBudgetLine.SetRange("Job No.", Job."No.");
+            KVSPSAJobBudgetLine.SetRange(Active, true);
+            KVSPSAJobBudgetLine.SetRange("HISEffort Type Code", EffortType.Code);
+            KVSPSAJobBudgetLine.SetFilter("Starting Date", DateFilterWoStartingDate);
+            KVSPSAJobBudgetLine.SetAutoCalcFields(HISBudgetTotalCostWithOhLCY, HISUsageTotalCostWithOhLCY, HISCommitmentWOHLvl2LCY);
+            if KVSPSAJobBudgetLine.FindSet(false) then
+                repeat
+                    PlannedAmount :=
+                       KVSPSAJobBudgetLine.HISBudgetTotalCostWithOhLCY - KVSPSAJobBudgetLine.HISUsageTotalCostWithOhLCY - KVSPSAJobBudgetLine.HISCommitmentWOHLvl2LCY;
+                    if PlannedAmount > 0 then
+                        PlannedCommitRetVal := PlannedCommitRetVal + PlannedAmount;
+                until KVSPSAJobBudgetLine.Next() = 0;
+        until EffortType.Next() = 0;
         exit(PlannedCommitRetVal);
     end;
 
-    local procedure CalcBonusValuePlanLCY(JobPar: Record Job): Decimal
+    local procedure CalcBonusValuePlanLCY(Job: Record Job): Decimal
     var
-        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
+        KVSPSAJobPSPLine: Record KVSPSAJobPSPLine;
     begin
-        if OutlineAgreementSetup."Work Package Accruals" = '' then begin
+        if OutlineAgreementSetup."Work Package Accruals" = '' then
             exit(0);
-        end;
-        with PSAJobPSPLineLoc do begin
-            Reset;
-            SetRange("Job No.", JobPar."No.");
-            SetRange(Active, true);
-            SetRange("No.", OutlineAgreementSetup."Work Package Accruals");
-            SetFilter("Starting Date", DateFilterWoStartingDate);
-            CalcSums("Total Price (LCY)");
-            exit("Total Price (LCY)");
-        end;
+        KVSPSAJobPSPLine.Reset();
+        KVSPSAJobPSPLine.SetRange("Job No.", Job."No.");
+        KVSPSAJobPSPLine.SetRange(Active, true);
+        KVSPSAJobPSPLine.SetRange("No.", OutlineAgreementSetup."Work Package Accruals");
+        KVSPSAJobPSPLine.SetFilter("Starting Date", DateFilterWoStartingDate);
+        KVSPSAJobPSPLine.CalcSums("Total Price (LCY)");
+        exit(KVSPSAJobPSPLine."Total Price (LCY)");
     end;
 
-    local procedure CalcBonusValueActualLCY(JobPar: Record Job): Decimal
+    local procedure CalcBonusValueActualLCY(Job: Record Job): Decimal
     var
-        JobLedgerEntryLoc: Record "Job Ledger Entry";
+        HISJobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
     begin
-        if OutlineAgreementSetup."Work Package Accruals" = '' then begin
+        if OutlineAgreementSetup."Work Package Accruals" = '' then
             exit(0);
-        end;
 
-        with JobLedgerEntryLoc do begin
-            Reset;
-            SetRange("Job No.", JobPar."No.");
-            SetRange("Work Package Code", OutlineAgreementSetup."Work Package Accruals");
-            SetFilter("Posting Date", DateFilter);
-            CalcSums("Total Cost with Overhead (LCY)");
-            exit("Total Cost with Overhead (LCY)");
-        end;
+        HISJobLedgerEntryAdd.Reset();
+        HISJobLedgerEntryAdd.SetRange(JobNo, Job."No.");
+        HISJobLedgerEntryAdd.SetRange(WorkPackageCode, OutlineAgreementSetup."Work Package Accruals");
+        HISJobLedgerEntryAdd.SetFilter(PostingDate, DateFilter);
+        HISJobLedgerEntryAdd.CalcSums(TotalCostWithOverheadLCY);
+        exit(HISJobLedgerEntryAdd.TotalCostWithOverheadLCY);
     end;
 
     local procedure CalcOpenSalesAmtLCY(pJobNo: Code[20]): Decimal
@@ -866,17 +829,14 @@ report 50019 "HISJob Control 2 Excel"
         lCustLEntry: Record "Cust. Ledger Entry";
         OpenAmt: Decimal;
     begin
-        // HIS081.dako++
-        lCustLEntry.SetRange("Job No.", pJobNo);
+        lCustLEntry.SetRange("KVSPSAJob No.", pJobNo);
         lCustLEntry.SetRange(Open, true);
         lCustLEntry.SetAutoCalcFields("Remaining Amt. (LCY)");
-        if lCustLEntry.FindSet then
+        if lCustLEntry.FindSet() then
             repeat
-
                 OpenAmt += lCustLEntry."Remaining Amt. (LCY)";
-            until lCustLEntry.Next = 0;
+            until lCustLEntry.Next() = 0;
         exit(OpenAmt);
-        // HIS081.dako--
     end;
 
     local procedure CalcSalesAmtLCY(pJobNo: Code[20]): Decimal
@@ -884,44 +844,37 @@ report 50019 "HISJob Control 2 Excel"
         lCustLEntry: Record "Cust. Ledger Entry";
         SalesAmt: Decimal;
     begin
-        // HIS081.dako++
-        lCustLEntry.SetRange("Job No.", pJobNo);
-        //lCustLEntry.SETRANGE(Open,TRUE);
+        lCustLEntry.SetRange("KVSPSAJob No.", pJobNo);
         lCustLEntry.SetAutoCalcFields("Amount (LCY)");
-        if lCustLEntry.FindSet then
+        if lCustLEntry.FindSet() then
             repeat
                 SalesAmt += lCustLEntry."Amount (LCY)";
-            until lCustLEntry.Next = 0;
+            until lCustLEntry.Next() = 0;
         exit(SalesAmt);
-        // HIS081.dako--
     end;
 
-    local procedure GetValueFromJobEvaluationEntry(var JobVar: Record Job; GLIntegrationCodeFilterPar: Text): Decimal
+    local procedure GetValueFromJobEvaluationEntry(var Job: Record Job; GLIntegrationCodeFilter: Text): Decimal
     var
-        JobEvaluationEntryLoc: Record "Job Evaluation Entry";
-        ActivationAmtLoc: Decimal;
+        KVSPSAJobEvaluationEntry: Record "KVSPSAJob Evaluation Entry";
+        ActivationAmount: Decimal;
         i: Integer;
     begin
-        if GLIntegrationCodeFilterPar = '' then begin
+        if GLIntegrationCodeFilter = '' then
             exit(0);
-        end;
 
-        with JobEvaluationEntryLoc do begin
-            for i := 0 to 1 do begin
-                Reset;
-                SetRange("Job No.", JobVar."No.");
-                SetFilter("G/L Integration", GLIntegrationCodeFilterPar);
-                SetFilter("Posting Date", DateFilter);
-                SetRange("Evaluation Type", i);
-                CalcSums("Post. Evaluation Amount");
-                if i = 0 then begin
-                    ActivationAmtLoc := "Post. Evaluation Amount";
-                end else begin
-                    ActivationAmtLoc := ActivationAmtLoc - "Post. Evaluation Amount";
-                end;
-            end;
-            exit(ActivationAmtLoc);
+        for i := 0 to 1 do begin
+            KVSPSAJobEvaluationEntry.Reset();
+            KVSPSAJobEvaluationEntry.SetRange("Job No.", Job."No.");
+            KVSPSAJobEvaluationEntry.SetFilter("G/L Integration", GLIntegrationCodeFilter);
+            KVSPSAJobEvaluationEntry.SetFilter("Posting Date", DateFilter);
+            KVSPSAJobEvaluationEntry.SetRange("Evaluation Type", i);
+            KVSPSAJobEvaluationEntry.CalcSums("Post. Evaluation Amount");
+            if i = 0 then
+                ActivationAmount := KVSPSAJobEvaluationEntry."Post. Evaluation Amount"
+            else
+                ActivationAmount := ActivationAmount - KVSPSAJobEvaluationEntry."Post. Evaluation Amount";
         end;
+        exit(ActivationAmount);
     end;
 
     local procedure SetAddFilter()
@@ -931,21 +884,21 @@ report 50019 "HISJob Control 2 Excel"
 
     local procedure CalcAccSchedule()
     var
-        JobReportingSetup: Record "Job Reporting Setup";
-        AccScheduleName: Record "Job Acc. Schedule Name";
-        JobAccScheduleLine: Record "Job Acc. Schedule Line";
-        JobColumnLayout: Record "Job Column Layout";
+        JobReportingSetup: Record HISJobReportingSetup;
+        JobAccScheduleLine: Record "KVSPSAJob Acc. Schedule Line";
+        AccScheduleName: Record "KVSPSAJob Acc. Schedule Name";
+        JobColumnLayout: Record "KVSPSAJob Column Layout";
         i: Integer;
         j: Integer;
     begin
-        JobReportingSetup.Get;
+        JobReportingSetup.Get();
         RowSK := 0;
         ColumnSK := 0;
         if JobReportingSetup."Job Control Schedule Usage" = JobReportingSetup."Job Control Schedule Usage"::Standard then
             AccScheduleName.SetRange(Name, JobReportingSetup."Job Acc. Schedule Name")
         else
             AccScheduleName.SetRange(Name, JobReportingSetup."Alt. Job Acc. Schedule Name");
-        if not AccScheduleName.FindFirst then
+        if not AccScheduleName.FindFirst() then
             exit;
         //ERROR('No Job Account Schedule Name found');
         i := 1;
@@ -954,22 +907,22 @@ report 50019 "HISJob Control 2 Excel"
         if oSort = oSort::Columnlayout then begin
             JobAccScheduleLine.SetRange("Schedule Name", AccScheduleName.Name);
             JobAccScheduleLine.SetFilter("Date Filter", Job.GetFilter("Posting Date Filter"));
-            JobAccScheduleLine.SetRange("Include in Project Control", true);
+            JobAccScheduleLine.SetRange("HISInclude in Project Control", true);
             JobAccScheduleLine.SetFilter("Job Filter", Job."No.");
 
-            if JobAccScheduleLine.FINDSET(FALSE) then
+            if JobAccScheduleLine.FindSet(false) then
                 repeat
                     if JobReportingSetup."Job Control Schedule Usage" = JobReportingSetup."Job Control Schedule Usage"::Standard then
                         JobColumnLayout.SetRange("Column Layout Name", JobReportingSetup."Job Column Layout Name")
                     else
                         JobColumnLayout.SetRange("Column Layout Name", JobReportingSetup."Alt. Job Column Layout Name");
-                    JobColumnLayout.SetRange("Include in Project Control", true);
-                    if not JobColumnLayout.FindFirst then
-                        JobColumnLayout.SetRange("Include in Project Control");
-                    if JobColumnLayout.FINDSET(FALSE) then
+                    JobColumnLayout.SetRange("HISInclude in Project Control", true);
+                    if not JobColumnLayout.FindFirst() then
+                        JobColumnLayout.SetRange("HISInclude in Project Control");
+                    if JobColumnLayout.FindSet(false) then
                         repeat
-                            ColumnValuesDisplayed[i, j] := AccSchedManagement.CalcCell(JobAccScheduleLine, JobColumnLayout, false);
-                            // dako++
+                            // TODO new project
+                            // ColumnValuesDisplayed[i, j] := AccSchedManagement.CalcCell(JobAccScheduleLine, JobColumnLayout, false);
                             if (JobAccScheduleLine."Row No." = JobReportingSetup."Row No. Prime Costs") and
                                (JobColumnLayout."Column No." = JobReportingSetup."Line No. Actual Value") then begin
                                 RowSK := i;
@@ -977,9 +930,8 @@ report 50019 "HISJob Control 2 Excel"
                                 ValueSK := ColumnValuesDisplayed[i, j] + OpenOrderValueLCY;
                             end;
                             if (JobAccScheduleLine."Row No." = JobReportingSetup."Row No. Invoiced") and
-                               (JobColumnLayout."Column No." = JobReportingSetup."Line No. Actual Value") then begin
+                               (JobColumnLayout."Column No." = JobReportingSetup."Line No. Actual Value") then
                                 InvoicedValue := ColumnValuesDisplayed[i, j];
-                            end;
                             // dako--
                             //ColumnTextDisplayed[i,j] := JobAccScheduleLine.Description + ' ' + JobColumnLayout."Column Header";
                             if i = 10 then begin
@@ -987,27 +939,27 @@ report 50019 "HISJob Control 2 Excel"
                                 i := 1;
                             end else
                                 i += 1;
-                        until JobColumnLayout.Next = 0;
-                until JobAccScheduleLine.Next = 0;
+                        until JobColumnLayout.Next() = 0;
+                until JobAccScheduleLine.Next() = 0;
         end else begin
             if JobReportingSetup."Job Control Schedule Usage" = JobReportingSetup."Job Control Schedule Usage"::Standard then
                 JobColumnLayout.SetRange("Column Layout Name", JobReportingSetup."Job Column Layout Name")
             else
                 JobColumnLayout.SetRange("Column Layout Name", JobReportingSetup."Alt. Job Column Layout Name");
 
-            JobColumnLayout.SetRange("Include in Project Control", true);
-            if not JobColumnLayout.FindFirst then
-                JobColumnLayout.SetRange("Include in Project Control");
-            if JobColumnLayout.FINDSET(FALSE) then
+            JobColumnLayout.SetRange("HISInclude in Project Control", true);
+            if not JobColumnLayout.FindFirst() then
+                JobColumnLayout.SetRange("HISInclude in Project Control");
+            if JobColumnLayout.FindSet(false) then
                 repeat
                     JobAccScheduleLine.SetRange("Schedule Name", AccScheduleName.Name);
                     JobAccScheduleLine.SetFilter("Date Filter", Job.GetFilter("Posting Date Filter"));
-                    JobAccScheduleLine.SetRange("Include in Project Control", true);
+                    JobAccScheduleLine.SetRange("HISInclude in Project Control", true);
                     JobAccScheduleLine.SetFilter("Job Filter", Job."No.");
-                    if JobAccScheduleLine.FINDSET(FALSE) then
+                    if JobAccScheduleLine.FindSet(false) then
                         repeat
-                            ColumnValuesDisplayed[i, j] := AccSchedManagement.CalcCell(JobAccScheduleLine, JobColumnLayout, false);
-                            // dako++
+                            // TODO new project
+                            //ColumnValuesDisplayed[i, j] := AccSchedManagement.CalcCell(JobAccScheduleLine, JobColumnLayout, false);
                             if (JobAccScheduleLine."Row No." = JobReportingSetup."Row No. Prime Costs") and
                                (JobColumnLayout."Column No." = JobReportingSetup."Line No. Actual Value") then begin
                                 RowSK := i;
@@ -1015,9 +967,8 @@ report 50019 "HISJob Control 2 Excel"
                                 ValueSK := ColumnValuesDisplayed[i, j];
                             end;
                             if (JobAccScheduleLine."Row No." = JobReportingSetup."Row No. Invoiced") and
-                               (JobColumnLayout."Column No." = JobReportingSetup."Line No. Actual Value") then begin
+                               (JobColumnLayout."Column No." = JobReportingSetup."Line No. Actual Value") then
                                 InvoicedValue := ColumnValuesDisplayed[i, j];
-                            end;
                             // dako--
                             //ColumnTextDisplayed[i,j] := JobAccScheduleLine.Description + ' ' + JobColumnLayout."Column Header";
                             if i = 10 then begin
@@ -1025,8 +976,8 @@ report 50019 "HISJob Control 2 Excel"
                                 i := 1;
                             end else
                                 i += 1;
-                        until JobAccScheduleLine.Next = 0;
-                until JobColumnLayout.Next = 0;
+                        until JobAccScheduleLine.Next() = 0;
+                until JobColumnLayout.Next() = 0;
         end;
         i_Global := i;
         j_Global := j;
@@ -1034,12 +985,12 @@ report 50019 "HISJob Control 2 Excel"
 
     local procedure InsertHeadline()
     var
-        JobReportingSetup: Record "Job Reporting Setup";
-        AccScheduleName: Record "Job Acc. Schedule Name";
-        JobAccScheduleLine: Record "Job Acc. Schedule Line";
-        JobColumnLayout: Record "Job Column Layout";
+        JobReportingSetup: Record HISJobReportingSetup;
+        GLInt: Record "KVSPSAG/L Integration Code";
+        JobAccScheduleLine: Record "KVSPSAJob Acc. Schedule Line";
+        AccScheduleName: Record "KVSPSAJob Acc. Schedule Name";
+        JobColumnLayout: Record "KVSPSAJob Column Layout";
         NextColumn: Integer;
-        GLInt: Record "G/L Integration Code";
     begin
         NextColumn := 1;
         EnterCell(Row, NextColumn, 'Nr.', true, false, false, 1);
@@ -1108,68 +1059,68 @@ report 50019 "HISJob Control 2 Excel"
         end;
 
         NoOfColumns := 0;
-        JobReportingSetup.Get;
+        JobReportingSetup.Get();
         if JobReportingSetup."Job Control Schedule Usage" = JobReportingSetup."Job Control Schedule Usage"::Standard then
             AccScheduleName.SetRange(Name, JobReportingSetup."Job Acc. Schedule Name")
         else
             AccScheduleName.SetRange(Name, JobReportingSetup."Alt. Job Acc. Schedule Name");
 
-        if not AccScheduleName.FindFirst then
+        if not AccScheduleName.FindFirst() then
             exit;
         //ERROR('No Job Account Schedule Name found');
 
         if oSort = oSort::Columnlayout then begin
             JobAccScheduleLine.SetRange("Schedule Name", AccScheduleName.Name);
             JobAccScheduleLine.SetFilter("Date Filter", Job.GetFilter("Posting Date Filter"));
-            JobAccScheduleLine.SetRange("Include in Project Control", true);
+            JobAccScheduleLine.SetRange("HISInclude in Project Control", true);
             JobAccScheduleLine.SetFilter("Job Filter", Job."No.");
-            if JobAccScheduleLine.FINDSET(FALSE) then
+            if JobAccScheduleLine.FindSet(false) then
                 repeat
                     if JobReportingSetup."Job Control Schedule Usage" = JobReportingSetup."Job Control Schedule Usage"::Standard then
                         JobColumnLayout.SetRange("Column Layout Name", JobReportingSetup."Job Column Layout Name")
                     else
                         JobColumnLayout.SetRange("Column Layout Name", JobReportingSetup."Alt. Job Column Layout Name");
-                    JobColumnLayout.SetRange("Include in Project Control", true);
-                    if not JobColumnLayout.FindFirst then
-                        JobColumnLayout.SetRange("Include in Project Control");
-                    if JobColumnLayout.FINDSET(FALSE) then
+                    JobColumnLayout.SetRange("HISInclude in Project Control", true);
+                    if not JobColumnLayout.FindFirst() then
+                        JobColumnLayout.SetRange("HISInclude in Project Control");
+                    if JobColumnLayout.FindSet(false) then
                         repeat
                             EnterCell(Row, NextColumn, JobAccScheduleLine.Description + ' ' + JobColumnLayout."Column Header", true, true, false, 1);
                             //NextColumn += 1;
                             NoOfColumns += 1;
-                        until JobColumnLayout.Next = 0;
-                until JobAccScheduleLine.Next = 0;
+                        until JobColumnLayout.Next() = 0;
+                until JobAccScheduleLine.Next() = 0;
         end else begin
             if JobReportingSetup."Job Control Schedule Usage" = JobReportingSetup."Job Control Schedule Usage"::Standard then
                 JobColumnLayout.SetRange("Column Layout Name", JobReportingSetup."Job Column Layout Name")
             else
                 JobColumnLayout.SetRange("Column Layout Name", JobReportingSetup."Alt. Job Column Layout Name");
-            JobColumnLayout.SetRange("Include in Project Control", true);
-            if not JobColumnLayout.FindFirst then
-                JobColumnLayout.SetRange("Include in Project Control");
-            if JobColumnLayout.FINDSET(FALSE) then
+            JobColumnLayout.SetRange("HISInclude in Project Control", true);
+            if not JobColumnLayout.FindFirst() then
+                JobColumnLayout.SetRange("HISInclude in Project Control");
+            if JobColumnLayout.FindSet(false) then
                 repeat
                     JobAccScheduleLine.SetRange("Schedule Name", AccScheduleName.Name);
                     JobAccScheduleLine.SetFilter("Date Filter", Job.GetFilter("Posting Date Filter"));
-                    JobAccScheduleLine.SetRange("Include in Project Control", true);
+                    JobAccScheduleLine.SetRange("HISInclude in Project Control", true);
                     JobAccScheduleLine.SetFilter("Job Filter", Job."No.");
-                    if JobAccScheduleLine.FINDSET(FALSE) then
+                    if JobAccScheduleLine.FindSet(false) then
                         repeat
                             EnterCell(Row, NextColumn, JobAccScheduleLine.Description + ' ' + JobColumnLayout."Column Header", true, true, false, 1);
                             //NextColumn += 1;
                             NoOfColumns += 1;
-                        until JobAccScheduleLine.Next = 0;
-                until JobColumnLayout.Next = 0;
+                        until JobAccScheduleLine.Next() = 0;
+                until JobColumnLayout.Next() = 0;
         end;
         if bShowGLFields then begin
-            GLInt.SetCurrentKey("Job Reporting Order");
-            GLInt.SetRange("Print in Job Reporting", true);
-            if GLInt.FindSet then
+            GLInt.SetCurrentKey("HISJob Reporting Order");
+            GLInt.SetRange("HISPrint in Job Reporting", true);
+            if GLInt.FindSet() then
                 repeat
                     EnterCell(Row, NextColumn, GLInt.Description, true, true, false, 1);
                     //NextColumn += 1;
                     NoOfColumns += 1;
-                until GLInt.Next = 0;
+                until GLInt.Next() = 0;
         end;
         if ExportInputFields then begin
             RowRangeStart := RowHL;
@@ -1205,24 +1156,24 @@ report 50019 "HISJob Control 2 Excel"
 
     local procedure EnterFormula(RowNo: Integer; var ColumnNo: Integer; CellValue: Text[250]; Bold: Boolean; UnderLine: Boolean; NumberFormat: Text[30])
     begin
-        ExcelBuf.Init;
-        ExcelBuf.Validate("Row No.", RowNo);
-        ExcelBuf.Validate("Column No.", ColumnNo);
-        ExcelBuf."Cell Value as Text" := '';
-        ExcelBuf.Formula := CellValue; // is converted to formula later.
-        ExcelBuf.Bold := Bold;
-        ExcelBuf.Underline := UnderLine;
-        ExcelBuf.NumberFormat := NumberFormat;
-        ExcelBuf.Insert;
+        ExcelBuffer.Init();
+        ExcelBuffer.Validate("Row No.", RowNo);
+        ExcelBuffer.Validate("Column No.", ColumnNo);
+        ExcelBuffer."Cell Value as Text" := '';
+        ExcelBuffer.Formula := CellValue; // is converted to formula later.
+        ExcelBuffer.Bold := Bold;
+        ExcelBuffer.Underline := UnderLine;
+        ExcelBuffer.NumberFormat := NumberFormat;
+        ExcelBuffer.Insert();
         ColumnNo += 1;
     end;
 
     local procedure GetxColID(pColumn: Integer) pXColID: Text[10]
     var
-        x: Integer;
-        i: Integer;
-        y: Integer;
         c: Char;
+        i: Integer;
+        x: Integer;
+        y: Integer;
         t: Text[30];
     begin
         pXColID := '';
@@ -1254,32 +1205,32 @@ report 50019 "HISJob Control 2 Excel"
         rPurchLine.SetRange("Job No.", pJobNo);
         rPurchLine.SetFilter("Outstanding Qty. (Base)", '<>%1', 0);
         rPurchLine.SetFilter(Type, '<>%1', 0);
-        rPurchLine.CalcSums("Outst. Amt. w. OH Lvl 2 (LCY)");
-        exit(rPurchLine."HISOutst. Amt. w. OH Lvl 2 (LCY)");
+        rPurchLine.CalcSums(HISOutstAmtWithOHLvl2LCY);
+        exit(rPurchLine.HISOutstAmtWithOHLvl2LCY);
     end;
 
     local procedure EnterCell2(RowNo: Integer; ColumnNo: Integer; CellValue: Text[250]; Bold: Boolean; Itallic: Boolean; UnderLine: Boolean; CellType: Option Number,Text,Date,Time)
     begin
-        ExcelBuf.Init;
-        ExcelBuf.Validate("Row No.", RowNo);
-        ExcelBuf.Validate("Column No.", ColumnNo);
-        ExcelBuf."Cell Value as Text" := CellValue;
-        ExcelBuf.Formula := '';
-        ExcelBuf.Bold := Bold;
-        ExcelBuf.Underline := UnderLine;
-        ExcelBuf.Italic := Itallic;
+        ExcelBuffer.Init();
+        ExcelBuffer.Validate("Row No.", RowNo);
+        ExcelBuffer.Validate("Column No.", ColumnNo);
+        ExcelBuffer."Cell Value as Text" := CellValue;
+        ExcelBuffer.Formula := '';
+        ExcelBuffer.Bold := Bold;
+        ExcelBuffer.Underline := UnderLine;
+        ExcelBuffer.Italic := Itallic;
         if CellType = CellType::Number then
-            ExcelBuf.NumberFormat := tNumFormat;
-        ExcelBuf."Cell Type" := CellType;
-        ExcelBuf.Insert;
+            ExcelBuffer.NumberFormat := tNumFormat;
+        ExcelBuffer."Cell Type" := CellType;
+        ExcelBuffer.Insert();
     end;
 
     local procedure SetGLIntegration(pJobNo: Code[20])
     var
-        GLIntegration: Record "G/L Integration Code";
+        Job: Record Job;
+        GLIntegration: Record "KVSPSAG/L Integration Code";
         i: Integer;
         j: Integer;
-        Job: Record Job;
     begin
         if not bShowGLFields then
             exit;
@@ -1288,9 +1239,9 @@ report 50019 "HISJob Control 2 Excel"
         i := i_Global;
         j := j_Global;
 
-        GLIntegration.SetCurrentKey("Job Reporting Order");
-        GLIntegration.SetRange("Print in Job Reporting", true);
-        if GLIntegration.FindSet then
+        GLIntegration.SetCurrentKey("HISJob Reporting Order");
+        GLIntegration.SetRange("HISPrint in Job Reporting", true);
+        if GLIntegration.FindSet() then
             repeat
                 ColumnValuesDisplayed[i, j] := GetValueFromJobEvaluationEntry(Job, GLIntegration.Code);
                 //ColumnTextDisplayed[i,j] := GLIntegration.Description;
@@ -1299,8 +1250,6 @@ report 50019 "HISJob Control 2 Excel"
                     i := 1;
                 end else
                     i += 1;
-            until GLIntegration.Next = 0;
+            until GLIntegration.Next() = 0;
     end;
 }
-
-*/

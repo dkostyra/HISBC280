@@ -131,7 +131,7 @@ report 50610 "HISJob Reporting"
             column(ShiptoContact_Job; "Ship-to Contact") { }
             column(ShowIntAcc; ShowIntAcc) { }
             column(StartDate_Job; "Starting Date") { }
-            dataitem(EffortRangeBuffer; "HISJob Reporting Buffer")
+            dataitem(EffortRangeBuffer; HISJobReportingBuffer)
             {
                 DataItemTableView = sorting(Type, Sequence);
                 UseTemporary = true;
@@ -149,10 +149,10 @@ report 50610 "HISJob Reporting"
 
                 trigger OnAfterGetRecord()
                 begin
-                    TestField(Type, Type::"Section Of Performance");
+                    TestField(Type, Enum::HISPerformanceType::SectionOfPerformance);
                 end;
             }
-            dataitem(EffortTypeInternalBuffer; "HISJob Reporting Buffer")
+            dataitem(EffortTypeInternalBuffer; HISJobReportingBuffer)
             {
                 DataItemTableView = sorting(Type, Sequence);
                 UseTemporary = true;
@@ -170,10 +170,10 @@ report 50610 "HISJob Reporting"
 
                 trigger OnAfterGetRecord()
                 begin
-                    TestField(Type, Type::"In House Effort");
+                    TestField(Type, Enum::HISPerformanceType::InHouseEffort);
                 end;
             }
-            dataitem(EffortTypeExternalBuffer; "HISJob Reporting Buffer")
+            dataitem(EffortTypeExternalBuffer; HISJobReportingBuffer)
             {
                 DataItemTableView = sorting(Type, Sequence);
                 UseTemporary = true;
@@ -186,10 +186,10 @@ report 50610 "HISJob Reporting"
 
                 trigger OnAfterGetRecord()
                 begin
-                    TestField(Type, Type::"External Effort");
+                    TestField(Type, Enum::HISPerformanceType::ExternalEffort);
                 end;
             }
-            dataitem(EffortTypeTravelCostBuffer; "HISJob Reporting Buffer")
+            dataitem(EffortTypeTravelCostBuffer; HISJobReportingBuffer)
             {
                 DataItemTableView = sorting(Type, Sequence);
                 UseTemporary = true;
@@ -225,7 +225,7 @@ report 50610 "HISJob Reporting"
 
                 trigger OnAfterGetRecord()
                 begin
-                    TestField(Type, Type::"Travel Costs");
+                    TestField(Type, Enum::HISPerformanceType::TravelCost);
                 end;
             }
             dataitem("Purchase Header"; "Purchase Header")
@@ -515,8 +515,8 @@ report 50610 "HISJob Reporting"
                 EffortTypeTravelCostBuffer.DeleteAll(false);
 
                 // Auftragseingang
-                OrderValueLCY := JobStatisticMgt.CalcOrderValueLCY(Job, 0 /* Base*/, DateFilter);
-                AddendumValueLCY := JobStatisticMgt.CalcOrderValueLCY(Job, 1 /* Addendum */, DateFilter);
+                OrderValueLCY := JobStatisticMgt.CalcOrderValueLCY(Job, Enum::HISOrderValueAmountType::Base, DateFilter);
+                AddendumValueLCY := JobStatisticMgt.CalcOrderValueLCY(Job, Enum::HISOrderValueAmountType::Addendum, DateFilter);
 
                 // Kenngrößen
                 // - Plan
@@ -918,7 +918,7 @@ report 50610 "HISJob Reporting"
         FillJobAccInfo();
     end;
 
-    local procedure AddExtEffort(EffortTypePar: Record "HISEffort Type"; PlanAmtPar: Decimal; ActualAmtPar: Decimal)
+    local procedure AddExtEffort(EffortTypePar: Record HISEffortType; PlanAmtPar: Decimal; ActualAmtPar: Decimal)
     begin
         EffortTypeExternalBuffer.Init();
         EffortTypeExternalBuffer."Entry No." := EntryNo;
@@ -940,7 +940,7 @@ report 50610 "HISJob Reporting"
         EffortTypeExternalBuffer.Insert(true);
     end;
 
-    local procedure AddInHouseEffort(EffortTypePar: Record "HISEffort Type"; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
+    local procedure AddInHouseEffort(EffortTypePar: Record HISEffortType; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
     begin
         EffortTypeInternalBuffer.Init();
         EffortTypeInternalBuffer."Entry No." := EntryNo;
@@ -958,7 +958,7 @@ report 50610 "HISJob Reporting"
         EffortTypeInternalBuffer.Insert(true);
     end;
 
-    local procedure AddSoP(EffortRangePar: Record "HISEffort Range"; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
+    local procedure AddSoP(EffortRangePar: Record HISEffortRange; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
     begin
 
         EffortRangeBuffer.Init();
@@ -977,7 +977,7 @@ report 50610 "HISJob Reporting"
         EffortRangeBuffer.Insert(true);
     end;
 
-    local procedure AddTravelCosts(EffortTypePar: Record "HISEffort Type"; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
+    local procedure AddTravelCosts(EffortTypePar: Record HISEffortType; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
     begin
         EffortTypeTravelCostBuffer.Init();
         EffortTypeTravelCostBuffer."Entry No." := EntryNo;
@@ -1038,7 +1038,7 @@ report 50610 "HISJob Reporting"
         exit(PSAJobPSPLineLoc."Total Price (LCY)");
     end;
 
-    local procedure CalcForeCastByEffortType(EffortTypePar: Record "HISEffort Type"; var QtyVar: Decimal; var UnitCostVar: Decimal; var TotalCostVar: Decimal)
+    local procedure CalcForeCastByEffortType(EffortTypePar: Record HISEffortType; var QtyVar: Decimal; var UnitCostVar: Decimal; var TotalCostVar: Decimal)
     var
         JobForecastDetailLineLoc: Record HISJobForecastDetailLine;
     begin
@@ -1087,7 +1087,7 @@ report 50610 "HISJob Reporting"
         exit(JobForecastLineLoc."Sales Profit EAC");
     end;
 
-    local procedure CalcForeCastSOP(EffortRangePar: Record "HISEffort Range"; var QtyVar: Decimal; var UnitCostVar: Decimal; var TotalCostVar: Decimal)
+    local procedure CalcForeCastSOP(EffortRangePar: Record HISEffortRange; var QtyVar: Decimal; var UnitCostVar: Decimal; var TotalCostVar: Decimal)
     var
 #pragma warning disable AL0432
         KKVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line";
@@ -1268,7 +1268,7 @@ report 50610 "HISJob Reporting"
 
     local procedure CalcPlannedCommitment(JobPar: Record Job) PlannedCommitRetVal: Decimal
     var
-        EffortTypeLoc: Record "HISEffort Type";
+        EffortTypeLoc: Record HISEffortType;
         PSAJobBudgetLineLoc: Record "KVSPSA Job Budget Line";
         PlannedAmtLoc: Decimal;
     begin
@@ -1354,53 +1354,53 @@ report 50610 "HISJob Reporting"
 
     local procedure CreateEffortBuffers(JobPar: Record Job)
     var
-        EffortTypeLoc: Record "HISEffort Type";
-        BudgetLinesPerEffortTypeLoc: Query "Budget Lines Per Effort Type";
+        EffortType: Record HISEffortType;
+        BudgetLinesPerEffortType: Query HISBudgetLinesPerEffortType;
     begin
-        Clear(BudgetLinesPerEffortTypeLoc);
-        BudgetLinesPerEffortTypeLoc.SetFilter(JobNoFilter, JobPar."No.");
-        BudgetLinesPerEffortTypeLoc.SetFilter(DateFilter, DateFilter);
-        BudgetLinesPerEffortTypeLoc.SetFilter(StartingDateFilter, DateFilterWoStartingDate);
-        BudgetLinesPerEffortTypeLoc.Open();
-        while BudgetLinesPerEffortTypeLoc.Read() do begin
-            EffortTypeLoc.Get(BudgetLinesPerEffortTypeLoc.Effort_Type_Code);
-            case EffortTypeLoc."Effort Source" of
-                EffortTypeLoc."Effort Source"::Internal:
+        Clear(BudgetLinesPerEffortType);
+        BudgetLinesPerEffortType.SetFilter(JobNoFilter, JobPar."No.");
+        BudgetLinesPerEffortType.SetFilter(DateFilter, DateFilter);
+        BudgetLinesPerEffortType.SetFilter(StartingDateFilter, DateFilterWoStartingDate);
+        BudgetLinesPerEffortType.Open();
+        while BudgetLinesPerEffortType.Read() do begin
+            EffortType.Get(BudgetLinesPerEffortType.Effort_Type_Code);
+            case EffortType."Effort Source" of
+                Enum::HISEffortSourceType::Internal:
                     AddInHouseEffort(
-                      EffortTypeLoc,
-                      BudgetLinesPerEffortTypeLoc.Sum_Quantity_Base, BudgetLinesPerEffortTypeLoc.Sum_Budget_Total_Cost_w_Oh_LCY,  // PlanMenge und PlanEK Betrag
-                      BudgetLinesPerEffortTypeLoc.Sum_Usage_Qty_Base, BudgetLinesPerEffortTypeLoc.Sum_Usg_Total_Cost_with_Oh_LCY); // Verbrauch zu Verkaufsbetrag
-                EffortTypeLoc."Effort Source"::External:
-                    AddExtEffort(EffortTypeLoc,
-                      BudgetLinesPerEffortTypeLoc.Sum_Budget_Total_Cost_w_Oh_LCY,  // PlanEK Betrag
-                      BudgetLinesPerEffortTypeLoc.Sum_Usg_Total_Cost_with_Oh_LCY); // Verbrauch zu EK Betrag
-                EffortTypeLoc."Effort Source"::"Travel Costs":
-                    AddTravelCosts(EffortTypeLoc,
-                      BudgetLinesPerEffortTypeLoc.Sum_Quantity_Base, BudgetLinesPerEffortTypeLoc.Sum_Budget_Total_Cost_w_Oh_LCY,  // PlanMenge und PlanEK Betrag
-                      BudgetLinesPerEffortTypeLoc.Sum_Usage_Qty_Base, BudgetLinesPerEffortTypeLoc.Sum_Usg_Total_Cost_with_Oh_LCY); // Verbrauch zu Verkaufsbetrag
+                      EffortType,
+                      BudgetLinesPerEffortType.Sum_Quantity_Base, BudgetLinesPerEffortType.Sum_Budget_Total_Cost_w_Oh_LCY,  // PlanMenge und PlanEK Betrag
+                      BudgetLinesPerEffortType.Sum_Usage_Qty_Base, BudgetLinesPerEffortType.Sum_Usg_Total_Cost_with_Oh_LCY); // Verbrauch zu Verkaufsbetrag
+                Enum::HISEffortSourceType::External:
+                    AddExtEffort(EffortType,
+                      BudgetLinesPerEffortType.Sum_Budget_Total_Cost_w_Oh_LCY,  // PlanEK Betrag
+                      BudgetLinesPerEffortType.Sum_Usg_Total_Cost_with_Oh_LCY); // Verbrauch zu EK Betrag
+                Enum::HISEffortSourceType::TravelCost:
+                    AddTravelCosts(EffortType,
+                      BudgetLinesPerEffortType.Sum_Quantity_Base, BudgetLinesPerEffortType.Sum_Budget_Total_Cost_w_Oh_LCY,  // PlanMenge und PlanEK Betrag
+                      BudgetLinesPerEffortType.Sum_Usage_Qty_Base, BudgetLinesPerEffortType.Sum_Usg_Total_Cost_with_Oh_LCY); // Verbrauch zu Verkaufsbetrag
                 else
-                    EffortTypeLoc.TestField("Effort Source");
+                    EffortType.TestField("Effort Source");
             end;
             EntryNo := EntryNo + 1;
         end;
     end;
 
-    local procedure CreateSoPBuffer(JobPar: Record Job)
+    local procedure CreateSoPBuffer(Job: Record Job)
     var
-        EffortRangeLoc: Record "HISEffort Range";
-        PSPLinesPerEffortRangeLoc: Query "HISPSP Lines Per Effort Range";
+        EffortRange: Record HISEffortRange;
+        PSPLinesPerEffortRange: Query HISPSPLinesPerEffortRange;
     begin
-        Clear(PSPLinesPerEffortRangeLoc);
-        PSPLinesPerEffortRangeLoc.SetFilter(JobNoFilter, JobPar."No.");
-        PSPLinesPerEffortRangeLoc.SetFilter(DateFilter, DateFilter);
-        PSPLinesPerEffortRangeLoc.SetFilter(StartingDateFilter, DateFilterWoStartingDate);
-        PSPLinesPerEffortRangeLoc.Open();
-        while PSPLinesPerEffortRangeLoc.Read() do begin
-            EffortRangeLoc.Get(PSPLinesPerEffortRangeLoc.Effort_Range_Code);
+        Clear(PSPLinesPerEffortRange);
+        PSPLinesPerEffortRange.SetFilter(JobNoFilter, Job."No.");
+        PSPLinesPerEffortRange.SetFilter(DateFilter, DateFilter);
+        PSPLinesPerEffortRange.SetFilter(StartingDateFilter, DateFilterWoStartingDate);
+        PSPLinesPerEffortRange.Open();
+        while PSPLinesPerEffortRange.Read() do begin
+            EffortRange.Get(PSPLinesPerEffortRange.Effort_Range_Code);
             AddSoP(
-              EffortRangeLoc,
-              PSPLinesPerEffortRangeLoc.Sum_Quantity, PSPLinesPerEffortRangeLoc.Sum_PSP_Total_Cost_with_Oh_LCY,
-              PSPLinesPerEffortRangeLoc.Sum_Usage_Quantity_Base, PSPLinesPerEffortRangeLoc.Sum_Usg_Total_Cost_with_Oh_LCY);
+              EffortRange,
+              PSPLinesPerEffortRange.Sum_Quantity, PSPLinesPerEffortRange.Sum_PSP_Total_Cost_with_Oh_LCY,
+              PSPLinesPerEffortRange.Sum_Usage_Quantity_Base, PSPLinesPerEffortRange.Sum_Usg_Total_Cost_with_Oh_LCY);
             EntryNo := EntryNo + 1;
         end;
     end;

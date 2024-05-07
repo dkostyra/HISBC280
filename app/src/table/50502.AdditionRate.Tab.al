@@ -90,6 +90,9 @@ table 50502 HISAdditionRate
         {
             Clustered = true;
         }
+        key(Key2; JobNo, AdditionCode, GeneralProductPostingGroup, StartingDate)
+        {
+        }
     }
 
     trigger OnDelete()

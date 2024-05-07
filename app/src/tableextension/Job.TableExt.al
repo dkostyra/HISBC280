@@ -728,4 +728,17 @@ tableextension 50038 HISJob extends Job
                 exit("HISIndividual Field Caption 6");
         end;
     end;
+
+    internal procedure HISShowChangeLogEntries()
+    var
+        ChangeLogEntry: record "Change log entry";
+    begin
+        ChangeLogEntry.SETCURRENTKEY("Table No.", "Primary Key Field 1 Value");
+        ChangeLogEntry.ASCENDING(FALSE);
+        ChangeLogEntry.FILTERGROUP(2);
+        ChangeLogEntry.SETRANGE("Table No.", DATABASE::Job);
+        ChangeLogEntry.SETRANGE("Primary Key Field 1 Value", Rec."No.");
+        ChangeLogEntry.FILTERGROUP(0);
+        PAGE.RUNMODAL(PAGE::"Change Log Entries", ChangeLogEntry);
+    end;
 }

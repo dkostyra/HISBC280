@@ -64,15 +64,14 @@ tableextension 50398 HISCDCTemplateField extends "CDC Template Field"
                     Rec.TestField("Data Type", Rec."Data Type"::Number);
             end;
         }
-        field(50004; "HISToleranceAllowedDateForw."; DateFormula)
+        field(50004; HISToleranceAllowedDateForward; DateFormula)
         {
             Caption = 'Tolerance allowed - Late Date';
             DataClassification = CustomerContent;
-            Description = 'KVS002.psc';
 
             trigger OnValidate()
             begin
-                if Format(Rec."HISToleranceAllowedDateForw.") <> '' then
+                if Format(Rec.HISToleranceAllowedDateForward) <> '' then
                     Rec.TestField("Data Type", Rec."Data Type"::Date);
             end;
         }

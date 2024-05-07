@@ -1,12 +1,5 @@
 table 50610 HISJobReportingSetup
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-11  stw     51,89,539,785,1192, 1350: created
-
     Caption = 'Job Reporting Setup';
     DataClassification = CustomerContent;
 

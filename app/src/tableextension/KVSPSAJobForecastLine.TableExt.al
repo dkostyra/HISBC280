@@ -1,25 +1,8 @@
 #pragma warning disable AL0432 // TODO: - // ToDo : Forecast
 tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Line"
 {
-    // #1..40
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-15  stw     50           Forecast Budget Ebene: Add Filter to Comment Lines and FC Hist Data
-    //                         51           New Field Effort Range Code"
-    //                         54           New Fields for Addition
-    //                         195          New Field 90000 "Job No. Filter" Code20
     fields
     {
-        modify(Comment)
-        {
-            //Unsupported feature: Property Modification (CalcFormula) on "Comment(Field 100)".
-
-            Description = 'KVS: Extended TableRelation with Filter "Budget Line" = 0';
-        }
         field(50001; "HISShortcut Dimension 1 Code"; Code[20])
         {
             Caption = 'Shortcut Dimension 1 Code';
@@ -293,7 +276,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             Caption = 'Effort Range Code';
             DataClassification = CustomerContent;
             Editable = false;
-            TableRelation = "HISEffort Range";
+            TableRelation = HISEffortRange;
         }
     }
 
@@ -308,40 +291,5 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
         WorkPackage.Get(Rec."Work Package Code");
         exit(WorkPackage.GetGeneralProductPostingGroup());
     end;
-
-    //Unsupported feature: Code Modification on "OnDelete".
-
-    //trigger OnDelete()
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    TestStatus;
-
-    Clear(PspCommentLineLoc);
-    PspCommentLineLoc.SetRange("Table Name",PspCommentLineLoc."Table Name"::"Job Forecast");
-    PspCommentLineLoc.SetRange("No.","Job Forecast No.");
-    PspCommentLineLoc.SetRange("Table Line","Line No.");
-    PspCommentLineLoc.DeleteAll;
-
-    FCHistDataLoc.SetCurrentKey("Job Forecast No.","Job Forecast Line No.");
-    FCHistDataLoc.SetRange("Job Forecast No.","Job Forecast No.");
-    FCHistDataLoc.SetRange("Job Forecast Line No.","Line No.");
-    FCHistDataLoc.DeleteAll;
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..6
-    // START KVS001.stw
-    PspCommentLineLoc.SetRange("Budget Line No.",0);
-    // STOP KVS001.stw
-    #7..11
-    // START KVS001.stw
-    FCHistDataLoc.SetRange("HISJobForecastDetailLineNo",0);
-    // STOP KVS001.stw
-    FCHistDataLoc.DeleteAll;
-    */
-    //end;
 }
 #pragma warning restore AL0432 // TODO: - // ToDo : Forecast

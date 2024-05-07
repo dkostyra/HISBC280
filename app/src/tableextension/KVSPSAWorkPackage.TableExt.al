@@ -47,7 +47,7 @@ tableextension 50207 HISKVSPSAWorkPackage extends "KVSPSAWork Package"
         {
             Caption = 'Effort Range Code';
             DataClassification = CustomerContent;
-            TableRelation = "HISEffort Range";
+            TableRelation = HISEffortRange;
         }
         field(50611; HISAddendum; Boolean)
         {

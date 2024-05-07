@@ -91,7 +91,7 @@ pageextension 50639 "HISCDC Template Field Card" extends "CDC Template Field Car
                     ApplicationArea = All;
                     Editable = Rec."Data Type" = Rec."Data Type"::Number;
                 }
-                field("HISToleranceAllowedDateForw."; Rec."HISToleranceAllowedDateForw.")
+                field("HISToleranceAllowedDateForw."; Rec.HISToleranceAllowedDateForward)
                 {
                     ApplicationArea = All;
                     Editable = Rec."Data Type" = Rec."Data Type"::Date;

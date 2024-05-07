@@ -1,14 +1,8 @@
-table 50611 "HISJob Reporting Buffer"
+table 50611 HISJobReportingBuffer
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-11  stw     51, 181, 517 created
-
     Caption = 'Job Reporting Buffer';
-    DataClassification = CustomerContent;
+    DataClassification = SystemMetadata;
+    TableType = Temporary;
 
     fields
     {
@@ -20,54 +14,52 @@ table 50611 "HISJob Reporting Buffer"
         field(10; "Effort Type Code"; Code[20])
         {
             Caption = 'Effort Type Code';
-            TableRelation = "HISEffort Type";
+            TableRelation = HISEffortType;
 
             trigger OnValidate()
             var
-                EffortTypeLoc: Record "HISEffort Type";
+                EffortType: Record HISEffortType;
             begin
-                if "Effort Type Code" <> '' then begin
-                    EffortTypeLoc.Get("Effort Type Code");
-                    case EffortTypeLoc."Effort Source" of
-                        EffortTypeLoc."Effort Source"::Internal:
-                            Type := Type::"In House Effort";
-                        EffortTypeLoc."Effort Source"::External:
-                            Type := Type::"External Effort";
-                        // START KVS001.stw
-                        EffortTypeLoc."Effort Source"::"Travel Costs":
-                            Type := Type::"Travel Costs";
-                        // STOP KVS001.stw
+                if Rec."Effort Type Code" <> '' then begin
+                    EffortType.Get(Rec."Effort Type Code");
+                    case EffortType."Effort Source" of
+                        Enum::HISEffortSourceType::Internal:
+                            Rec.Type := Enum::HISPerformanceType::InHouseEffort;
+                        Enum::HISEffortSourceType::External:
+                            Rec.Type := Enum::HISPerformanceType::ExternalEffort;
+                        Enum::HISEffortSourceType::TravelCost:
+                            Rec.Type := Enum::HISPerformanceType::TravelCost;
                         else
-                            EffortTypeLoc.TestField("Effort Source");
+                            EffortType.TestField("Effort Source");
                     end;
-                    Description := EffortTypeLoc.Description;
-                    Sequence := EffortTypeLoc.Sequence;
+                    Rec.Description := EffortType.Description;
+                    Rec.Sequence := EffortType.Sequence;
                 end;
+
+
             end;
         }
         field(11; "Effort Range Code"; Code[20])
         {
             Caption = 'Effort Range Code';
-            TableRelation = "HISEffort Range";
+            TableRelation = HISEffortRange;
 
             trigger OnValidate()
             var
-                EffortRangeLoc: Record "HISEffort Range";
+                EffortRange: Record HISEffortRange;
             begin
-                if "Effort Range Code" <> '' then begin
-                    EffortRangeLoc.Get("Effort Range Code");
-                    Type := Type::"Section Of Performance";
-                    Description := EffortRangeLoc.Description;
-                    Sequence := EffortRangeLoc.Sequence;
+                if Rec."Effort Range Code" <> '' then begin
+                    EffortRange.Get(Rec."Effort Range Code");
+                    Rec.Type := Enum::HISPerformanceType::SectionOfPerformance;
+                    Rec.Description := EffortRange.Description;
+                    Rec.Sequence := EffortRange.Sequence;
                 end;
             end;
         }
-        field(15; Type; Option)
+        field(15; Type; Enum HISPerformanceType)
         {
             Caption = 'Type';
             Editable = false;
-            OptionCaption = 'Section Of Performance,In House Effort,External Effort,Travel Costs';
-            OptionMembers = "Section Of Performance","In House Effort","External Effort","Travel Costs";
         }
         field(16; Description; Text[50])
         {
@@ -138,13 +130,4 @@ table 50611 "HISJob Reporting Buffer"
         }
         key(Key2; Type, Sequence) { }
     }
-
-    trigger OnInsert()
-    begin
-        if not IsTemporary then
-            Error(C_KVS_MustBeusedTemporary);
-    end;
-
-    var
-        C_KVS_MustBeusedTemporary: Label 'Buffer Table must be used temporary.';
 }

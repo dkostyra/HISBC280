@@ -139,7 +139,7 @@ codeunit 50025 "HISOrder Confirm. - Validation"
         MatchInToleranceForLineErrLoc: Label 'Deviation for Line %4: The captured Value for %1 (%2) lies inside the allowed tolerance of the exp. value (%3).';
         NoMatchForHeaderErrLoc: Label 'Deviation for Document: The captured Value for %1 (%2) lies outside the allowed tolerance of the exp. value (%3).';
         NoMatchForLineErrLoc: Label 'Deviation for Line %4: The captured Value for %1 (%2) lies outside the allowed tolerance of the exp. value (%3).';
-        ValuesMatchLoc: Option "Direct Match","In Tolerance","Out of Tolerance";
+        DateComparisonWithTolerance: enum HISDateComparison;
         ActualValueLoc: Text;
         ExpValueLoc: Text;
     begin
@@ -167,25 +167,25 @@ codeunit 50025 "HISOrder Confirm. - Validation"
             exit;
 
         // Compare within tolerance
-        ValuesMatchLoc := ValuesMatchLoc::"Direct Match";
+        DateComparisonWithTolerance := Enum::HISDateComparison::"DirectMAtch";
 
         case TemplateFieldPar."Data Type" of
             TemplateFieldPar."Data Type"::Boolean:
                 begin
                     if DocValueLoc."Value (Boolean)" <> CompareDocValueLoc."Value (Boolean)" then
-                        ValuesMatchLoc := ValuesMatchLoc::"Out of Tolerance";
+                        DateComparisonWithTolerance := Enum::HISDateComparison::"OutofTolerance";
                     ExpValueLoc := Format(CompareDocValueLoc."Value (Boolean)");
                     ActualValueLoc := Format(DocValueLoc."Value (Boolean)");
                 end;
             TemplateFieldPar."Data Type"::Date:
                 begin
-                    ValuesMatchLoc := DoDateFieldsMatchWithinTolerance(TemplateFieldPar, CompareDocValueLoc."Value (Date)", DocValueLoc."Value (Date)");
+                    DateComparisonWithTolerance := DoDateFieldsMatchWithinTolerance(TemplateFieldPar, CompareDocValueLoc."Value (Date)", DocValueLoc."Value (Date)");
                     ExpValueLoc := Format(CompareDocValueLoc."Value (Date)");
                     ActualValueLoc := Format(DocValueLoc."Value (Date)");
                 end;
             TemplateFieldPar."Data Type"::Number:
                 begin
-                    ValuesMatchLoc := DoNumberFieldsMatchWithinTolerance(TemplateFieldPar, CompareDocValueLoc."Value (Decimal)", DocValueLoc."Value (Decimal)");
+                    DateComparisonWithTolerance := DoNumberFieldsMatchWithinTolerance(TemplateFieldPar, CompareDocValueLoc."Value (Decimal)", DocValueLoc."Value (Decimal)");
                     ExpValueLoc := Format(CompareDocValueLoc."Value (Decimal)");
                     ActualValueLoc := Format(DocValueLoc."Value (Decimal)");
                 end;
@@ -193,15 +193,15 @@ codeunit 50025 "HISOrder Confirm. - Validation"
             TemplateFieldPar."Data Type"::Text:
                 begin
                     if DelChr(DocValueLoc."Value (Text)") <> DelChr(CompareDocValueLoc."Value (Text)") then
-                        ValuesMatchLoc := ValuesMatchLoc::"Out of Tolerance";
+                        DateComparisonWithTolerance := Enum::HISDateComparison::"OutofTolerance";
                     ExpValueLoc := CompareDocValueLoc."Value (Text)";
                     ActualValueLoc := DocValueLoc."Value (Text)";
                 end;
         end;
 
         // Comment if not matching
-        case ValuesMatchLoc of
-            ValuesMatchLoc::"Out of Tolerance":
+        case DateComparisonWithTolerance of
+            Enum::HISDateComparison::"OutofTolerance":
                 begin
                     IsValidVar := false;
 
@@ -212,7 +212,7 @@ codeunit 50025 "HISOrder Confirm. - Validation"
                         DocumentCommentLoc.Add(DocumentVar, TemplateFieldPar, 0, DocumentCommentLoc.Area::Validation, DocumentCommentLoc."Comment Type"::Error,
                           StrSubstNo(NoMatchForLineErrLoc, TemplateFieldPar."Field Name", ActualValueLoc, ExpValueLoc, DCLineNoPar));
                 end;
-            ValuesMatchLoc::"In Tolerance":
+            Enum::HISDateComparison::"InTolerance":
 
                 if DCLineNoPar = 0 then
                     DocumentCommentLoc.Add(DocumentVar, TemplateFieldPar, 0, DocumentCommentLoc.Area::Validation, DocumentCommentLoc."Comment Type"::Information,
@@ -375,49 +375,57 @@ codeunit 50025 "HISOrder Confirm. - Validation"
         Template.TestField("Purch. Match Invoice", Template."Purch. Match Invoice"::"Order Only");
     end;
 
-    local procedure DoDateFieldsMatchWithinTolerance(TemplateFieldPar: Record "CDC Template Field"; BaseValuePar: Date; NewValuePar: Date): Integer
+    local procedure DoDateFieldsMatchWithinTolerance(TemplateFieldPar: Record "CDC Template Field"; BaseDate: Date; NewDate: Date): Enum HISDateComparison
+    var
+        CalendarManagementLoc: Codeunit "Calendar Management";
+        ToleranceDateLoc: Date;
+        CalendarSourceType: enum "Calendar Source Type";
+        CustomCalendarChange: array[2] of Record "Customized Calendar Change";
     begin
-        // ToDo : Missing Function CalendarMgt: CalcDateBOC2
-        // if (BaseValuePar = NewValuePar) then
-        //     exit(ValuesMatchLoc::"Direct Match");
-        // if NewValuePar = 0D then
-        //     exit(ValuesMatchLoc::"Out of Tolerance");
-        // if BaseValuePar = 0D then
-        //     exit(ValuesMatchLoc::"Direct Match");
+        if (BaseDate = NewDate) then
+            exit(Enum::HISDateComparison::"DirectMAtch");
+        if NewDate = 0D then
+            exit(Enum::HISDateComparison::"OutofTolerance");
+        if BaseDate = 0D then
+            exit(Enum::HISDateComparison::"DirectMAtch");
 
-        // if NewValuePar > BaseValuePar then begin
-        //     if Format(TemplateFieldPar."HISToleranceAllowedDateForw.") = '' then
-        //         exit(ValuesMatchLoc::"Out of Tolerance");
-        //     ToleranceDateLoc := CalendarManagementLoc.CalcDateBOC(Format(TemplateFieldPar."HISToleranceAllowedDateForw."), BaseValuePar, CalendarSourceType::Company, '', '', CalendarSourceType::Company, '', '', false);
-        //     if NewValuePar <= ToleranceDateLoc then
-        //         exit(ValuesMatchLoc::"In Tolerance");
-        // end else begin
-        //     if Format(TemplateFieldPar."HISToleranceallowedDateback") = '' then
-        //         exit(ValuesMatchLoc::"Out of Tolerance");
-        //     ToleranceDateLoc := CalendarManagementLoc.CalcDateBOC2(Format(TemplateFieldPar."HISToleranceallowedDateback"), BaseValuePar, CalendarSourceType::Company, '', '', CalendarSourceType::Company, '', '', false);
-        //     if NewValuePar >= ToleranceDateLoc then
-        //         exit(ValuesMatchLoc::"In Tolerance");
-        // end;
 
-        // exit(ValuesMatchLoc::"Out of Tolerance");
+        CustomCalendarChange[1].SetSource(enum::"Calendar Source Type"::Company, '', '', '');
+        CustomCalendarChange[2].SetSource(enum::"Calendar Source Type"::Company, '', '', '');
+
+        if NewDate > BaseDate then begin
+            if Format(TemplateFieldPar.HISToleranceAllowedDateForward) = '' then
+                exit(Enum::HISDateComparison::"OutofTolerance");
+
+            ToleranceDateLoc := CalendarManagementLoc.CalcDateBOC(Format(TemplateFieldPar.HISToleranceAllowedDateForward), BaseDate, CustomCalendarChange, false);
+            if NewDate <= ToleranceDateLoc then
+                exit(Enum::HISDateComparison::"InTolerance");
+        end else begin
+            if Format(TemplateFieldPar.HISToleranceallowedDateback) = '' then
+                exit(Enum::HISDateComparison::"OutofTolerance");
+            ToleranceDateLoc := CalendarManagementLoc.CalcDateBOC2(Format(TemplateFieldPar.HISToleranceallowedDateback), BaseDate, CustomCalendarChange, false);
+            if NewDate >= ToleranceDateLoc then
+                exit(Enum::HISDateComparison::"InTolerance");
+        end;
+
+        exit(Enum::HISDateComparison::"OutofTolerance");
     end;
 
-    local procedure DoNumberFieldsMatchWithinTolerance(TemplateFieldPar: Record "CDC Template Field"; BaseValuePar: Decimal; NewValuePar: Decimal): Integer
+    local procedure DoNumberFieldsMatchWithinTolerance(TemplateFieldPar: Record "CDC Template Field"; BaseValuePar: Decimal; NewValuePar: Decimal): Enum HISDateComparison
     var
         ToleranceAmountLoc: Decimal;
-        ValuesMatchLoc: Option "Direct Match","In Tolerance","Out of Tolerance";
     begin
         if BaseValuePar = NewValuePar then
-            exit(ValuesMatchLoc::"Direct Match");
+            exit(Enum::HISDateComparison::"DirectMatch");
         if (TemplateFieldPar.HISToleranceallowedAbsolute = 0) and (TemplateFieldPar.HISToleranceallowedPercentage = 0) then
-            exit(ValuesMatchLoc::"Out of Tolerance");
+            exit(Enum::HISDateComparison::OutOfTolerance);
 
         ToleranceAmountLoc := Abs(TemplateFieldPar.HISToleranceallowedAbsolute);
         if Abs(TemplateFieldPar.HISToleranceallowedPercentage * BaseValuePar / 100) > ToleranceAmountLoc then
             ToleranceAmountLoc := Abs(TemplateFieldPar.HISToleranceallowedPercentage * BaseValuePar / 100);
 
         if Abs(BaseValuePar - NewValuePar) <= ToleranceAmountLoc then
-            exit(ValuesMatchLoc::"In Tolerance");
-        exit(ValuesMatchLoc::"Out of Tolerance");
+            exit(Enum::HISDateComparison::"InTolerance");
+        exit(Enum::HISDateComparison::"OutofTolerance");
     end;
 }
