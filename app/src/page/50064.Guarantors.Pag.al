@@ -30,35 +30,11 @@ page 50064 HISGuarantors
         area(factboxes)
         {
             // ToDo : ECM File Plan Integration
-            // part(FilePlan; HISFilePlan)
-            // {
-            //     Caption = 'File Plan';
-            //     Description = 'KVS Visible TRUE';
-            //     Visible = FilePlanActive;
-            // }
+
             systempart(Notes; Notes)
             {
             }
         }
     }
-
-    // trigger OnAfterGetCurrRecord()
-    // begin
-    //     // Start KVS001
-    //     if FilePlanActive then begin
-    //         CurrPage.FilePlan.PAGE.InitECMBridge(Rec.TableName, Rec.GetPosition(false), 0, 0, true, CurrPage.ObjectId);
-    //         CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-    //     end;
-    //     // Stop KVS001
-    // end;
-
-    trigger OnOpenPage()
-    begin
-        // Start KVS001
-        //FilePlanActive := GeneralLib.ECMActive(ECMBridge.GetTableID(Rec.TableName), 2);
-        // QueryActive := GeneralLib.ECMActive(ECMBridge.GetTableID(TABLENAME,1);
-        // Stopp KVS001
-    end;
-    //ECMBridge: Codeunit HISECMBridge;
 }
 

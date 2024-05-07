@@ -5,6 +5,8 @@ page 50115 HISFields
     Caption = ' Fields';
     PageType = List;
     SourceTable = "Field";
+    UsageCategory = Administration;
+
     layout
     {
         area(Content)

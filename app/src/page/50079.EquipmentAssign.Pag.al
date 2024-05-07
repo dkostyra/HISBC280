@@ -79,42 +79,42 @@ page 50079 "HISEquipment Assign"
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean
     var
-        PurchLine: Record "Purchase Line";
+        PurchaseLine: Record "Purchase Line";
     begin
 
         if CloseAction = Action::LookupOK then begin
-            MainEqExists := false;
+            MainEquipmentExists := false;
             Rec.SetRange("Internal Test", true);
             if Rec.FindFirst() then begin
-                PurchLine.Get(PurchLine."Document Type"::Order, Rec."Order No.", Rec."Order Line No.");
+                PurchaseLine.Get(PurchaseLine."Document Type"::Order, Rec."Order No.", Rec."Order Line No.");
                 InsertFromTempRecords();
-                MainEqNo := LastEqNo;
-                MainEqExists := true;
+                MainEquipmentNumber := LastEquipmentNumber;
+                MainEquipmentExists := true;
             end;
             Rec.SetRange("Internal Test", false);
             if Rec.FindSet() then
                 repeat
-                    PurchLine.Get(PurchLine."Document Type"::Order, Rec."Order No.", Rec."Order Line No.");
+                    PurchaseLine.Get(PurchaseLine."Document Type"::Order, Rec."Order No.", Rec."Order Line No.");
                     InsertFromTempRecords();
                 until Rec.Next() = 0;
-            Message(Text001, NoCreated);
+            Message(MsgEquipmentCreatedLabel, NoCreated);
         end;
     end;
 
     var
-        gPurchInvHeader: Record "Purch. Inv. Header";
-        gPurchInvLine: Record "Purch. Inv. Line";
-        gPurchHeader: Record "Purchase Header";
-        gPurchLine: Record "Purchase Line";
-        MainEqExists: Boolean;
-        DocNo: Code[20];
-        LastEqNo: Code[20];
-        MainEqNo: Code[20];
+        GlobalPurchInvHeader: Record "Purch. Inv. Header";
+        GlobalPurchInvLine: Record "Purch. Inv. Line";
+        GlobalPurchaseHeader: Record "Purchase Header";
+        GlobalPurchaseLine: Record "Purchase Line";
+        MainEquipmentExists: Boolean;
+        DocumentNumber: Code[20];
+        LastEquipmentNumber: Code[20];
+        MainEquipmentNumber: Code[20];
         NoCreated: Integer;
-        Text001: Label '%1 Equipment Cards created.';
-        Text002: Label 'You cannot create more than %1 Equipment Cards for %2.';
-        Text003: Label 'No Lines found for Equipment Creation';
-        DocType: Option "Order",Invoice,"Posted Invoice";
+        MsgEquipmentCreatedLabel: Label '%1 Equipment Cards created.';
+        ErrQuantityEnterLabel: Label 'You cannot create more than %1 Equipment Cards for %2.';
+        ErrNoLinesForEquipmentFoundLabel: Label 'No Lines found for Equipment Creation';
+        DocumentType: Option "Order",Invoice,"Posted Invoice";
 
     local procedure CreateTmpEquipment()
     var
@@ -122,213 +122,213 @@ page 50079 "HISEquipment Assign"
     begin
         Rec.DeleteAll();
         NoStr := '1';
-        if DocType <> DocType::"Posted Invoice" then begin
-            if gPurchLine.FindSet() then
+        if DocumentType <> DocumentType::"Posted Invoice" then begin
+            if GlobalPurchaseLine.FindSet() then
                 repeat
                     Rec.Init();
                     Rec."Equipment No." := NoStr;
                     NoStr := IncStr(NoStr);
-                    case gPurchLine.Type of
-                        gPurchLine.Type::"Fixed Asset":
+                    case GlobalPurchaseLine.Type of
+                        GlobalPurchaseLine.Type::"Fixed Asset":
                             begin
                                 Rec.Type := Rec.Type::Equipment;
-                                Rec."No." := gPurchLine."No.";
+                                Rec."No." := GlobalPurchaseLine."No.";
                             end;
-                        gPurchLine.Type::Resource:
+                        GlobalPurchaseLine.Type::Resource:
                             begin
                                 Rec.Type := Rec.Type::Resource;
-                                Rec."No." := gPurchLine."No.";
+                                Rec."No." := GlobalPurchaseLine."No.";
                             end;
                         else begin
                             Rec.Type := Rec.Type::Equipment;
-                            Rec."No." := gPurchLine."No.";
+                            Rec."No." := GlobalPurchaseLine."No.";
                         end;
                     end;  //CASE
 
-                    Rec.Description := gPurchLine.Description;
-                    if DocType = DocType::Order then begin
-                        Rec.Validate("Order No.", gPurchLine."Document No.");
-                        Rec.Validate("Order Line No.", gPurchLine."Line No.");
+                    Rec.Description := GlobalPurchaseLine.Description;
+                    if DocumentType = DocumentType::Order then begin
+                        Rec.Validate("Order No.", GlobalPurchaseLine."Document No.");
+                        Rec.Validate("Order Line No.", GlobalPurchaseLine."Line No.");
                     end else begin
-                        Rec.Validate("Order No.", gPurchLine."Order No.");
-                        Rec.Validate("Order Line No.", gPurchLine."Order Line No.");
-                        Rec."Posted Purchase Invoice No." := gPurchLine."Document No.";
-                        Rec."Posted Purch. Invoice Line No." := gPurchLine."Line No.";
+                        Rec.Validate("Order No.", GlobalPurchaseLine."Order No.");
+                        Rec.Validate("Order Line No.", GlobalPurchaseLine."Order Line No.");
+                        Rec."Posted Purchase Invoice No." := GlobalPurchaseLine."Document No.";
+                        Rec."Posted Purch. Invoice Line No." := GlobalPurchaseLine."Line No.";
                     end;
                     Rec.Status_old := Rec.Status_old::new;
-                    Rec.ID := GetRemainingQty(Rec."Order No.", Rec."Order Line No.", Round(gPurchLine."Quantity (Base)", 1));
+                    Rec.ID := GetRemainingQty(Rec."Order No.", Rec."Order Line No.", Round(GlobalPurchaseLine."Quantity (Base)", 1));
                     Rec.Insert();
                     Commit();
-                until gPurchLine.Next() = 0;
+                until GlobalPurchaseLine.Next() = 0;
         end else
-            if gPurchInvLine.FindSet() then
+            if GlobalPurchInvLine.FindSet() then
                 repeat
                     Rec.Init();
                     Rec."Equipment No." := NoStr;
                     NoStr := IncStr(NoStr);
-                    case gPurchInvLine.Type of
-                        gPurchInvLine.Type::"Fixed Asset":
+                    case GlobalPurchInvLine.Type of
+                        GlobalPurchInvLine.Type::"Fixed Asset":
                             begin
                                 Rec.Type := Rec.Type::Equipment;
-                                Rec."No." := gPurchInvLine."No.";
+                                Rec."No." := GlobalPurchInvLine."No.";
                             end;
-                        gPurchInvLine.Type::Resource:
+                        GlobalPurchInvLine.Type::Resource:
                             begin
                                 Rec.Type := Rec.Type::Resource;
-                                Rec."No." := gPurchInvLine."No.";
+                                Rec."No." := GlobalPurchInvLine."No.";
                             end;
                         else begin
                             Rec.Type := Rec.Type::Equipment;
-                            Rec."No." := gPurchInvLine."No.";
+                            Rec."No." := GlobalPurchInvLine."No.";
                         end;
                     end;  //CASE
 
-                    Rec.Description := gPurchInvLine.Description;
-                    Rec.Validate("Order No.", gPurchInvLine."Order No.");
-                    Rec.Validate("Order Line No.", gPurchInvLine."Order Line No.");
-                    Rec."Posted Purchase Invoice No." := gPurchInvLine."Document No.";
-                    Rec."Posted Purch. Invoice Line No." := gPurchInvLine."Line No.";
+                    Rec.Description := GlobalPurchInvLine.Description;
+                    Rec.Validate("Order No.", GlobalPurchInvLine."Order No.");
+                    Rec.Validate("Order Line No.", GlobalPurchInvLine."Order Line No.");
+                    Rec."Posted Purchase Invoice No." := GlobalPurchInvLine."Document No.";
+                    Rec."Posted Purch. Invoice Line No." := GlobalPurchInvLine."Line No.";
                     Rec.Status_old := Rec.Status_old::new;
-                    Rec.ID := GetRemainingQty(Rec."Order No.", Rec."Order Line No.", Round(gPurchInvLine."Quantity (Base)", 1));
+                    Rec.ID := GetRemainingQty(Rec."Order No.", Rec."Order Line No.", Round(GlobalPurchInvLine."Quantity (Base)", 1));
                     Rec.Insert();
                     Commit();
-                until gPurchInvLine.Next() = 0;
+                until GlobalPurchInvLine.Next() = 0;
     end;
 
     internal procedure InsertFromTempRecords()
     var
-        rPurchLineRel: Record "CDC Purchase Line Relationship";
-        rEq: Record HISEquipment;
+        CDCPurchaseLineRelation: Record "CDC Purchase Line Relationship";
+        Equipment: Record HISEquipment;
         i: Integer;
         NoOfRemaining: Integer;
-        txtErrNoPurchLineExists: Label 'To create a relation to Equipment from a Purchase Invoice, you need to connect your Invoice Line with a Order Line (Function "Get order Lines DC"), ';
+        ErrNoPurchLineExistsLabel: Label 'To create a relation to Equipment from a Purchase Invoice, you need to connect your Invoice Line with a Order Line (Function "Get order Lines DC"), ';
     begin
-        if DocType = DocType::Order then begin
-            gPurchLine.Get(gPurchLine."Document Type"::Order, Rec."Order No.", Rec."Order Line No.");
-            rEq.SetRange("Order No.", gPurchLine."Document No.");
-            rEq.SetRange("Order Line No.", gPurchLine."Line No.");
-            NoOfRemaining := GetRemainingQty(gPurchLine."Document No.", gPurchLine."Line No.", Round(gPurchLine."Quantity (Base)", 1));
+        if DocumentType = DocumentType::Order then begin
+            GlobalPurchaseLine.Get(GlobalPurchaseLine."Document Type"::Order, Rec."Order No.", Rec."Order Line No.");
+            Equipment.SetRange("Order No.", GlobalPurchaseLine."Document No.");
+            Equipment.SetRange("Order Line No.", GlobalPurchaseLine."Line No.");
+            NoOfRemaining := GetRemainingQty(GlobalPurchaseLine."Document No.", GlobalPurchaseLine."Line No.", Round(GlobalPurchaseLine."Quantity (Base)", 1));
         end;
-        if DocType = DocType::Invoice then begin
-            gPurchLine.Get(gPurchLine."Document Type"::Invoice, Rec."Posted Purchase Invoice No.", Rec."Posted Purch. Invoice Line No.");
+        if DocumentType = DocumentType::Invoice then begin
+            GlobalPurchaseLine.Get(GlobalPurchaseLine."Document Type"::Invoice, Rec."Posted Purchase Invoice No.", Rec."Posted Purch. Invoice Line No.");
             // Check Purch.-Line Relation
-            rPurchLineRel.SetRange("Document Type", gPurchLine."Document Type");
-            rPurchLineRel.SetRange("Document No.", gPurchLine."Document No.");
-            rPurchLineRel.SetRange("Document Line No.", gPurchLine."Line No.");
-            rPurchLineRel.SetRange("Related Document Type", rPurchLineRel."Related Document Type"::Order);
-            if not rPurchLineRel.FindLast() then
-                Error(txtErrNoPurchLineExists);
+            CDCPurchaseLineRelation.SetRange("Document Type", GlobalPurchaseLine."Document Type");
+            CDCPurchaseLineRelation.SetRange("Document No.", GlobalPurchaseLine."Document No.");
+            CDCPurchaseLineRelation.SetRange("Document Line No.", GlobalPurchaseLine."Line No.");
+            CDCPurchaseLineRelation.SetRange("Related Document Type", CDCPurchaseLineRelation."Related Document Type"::Order);
+            if not CDCPurchaseLineRelation.FindLast() then
+                Error(ErrNoPurchLineExistsLabel);
 
-            rEq.SetRange("Order No.", gPurchLine."Order No.");
-            rEq.SetRange("Order Line No.", gPurchLine."Order Line No.");
-            NoOfRemaining := GetRemainingQty(gPurchLine."Order No.", gPurchLine."Order Line No.", Round(gPurchLine."Quantity (Base)", 1));
+            Equipment.SetRange("Order No.", GlobalPurchaseLine."Order No.");
+            Equipment.SetRange("Order Line No.", GlobalPurchaseLine."Order Line No.");
+            NoOfRemaining := GetRemainingQty(GlobalPurchaseLine."Order No.", GlobalPurchaseLine."Order Line No.", Round(GlobalPurchaseLine."Quantity (Base)", 1));
         end;
-        if DocType = DocType::"Posted Invoice" then begin
-            gPurchInvLine.Get(Rec."Posted Purchase Invoice No.", Rec."Posted Purch. Invoice Line No.");
-            rEq.SetRange("Order No.", gPurchInvLine."Order No.");
-            rEq.SetRange("Order Line No.", gPurchInvLine."Order Line No.");
-            NoOfRemaining := GetRemainingQty(gPurchInvLine."Order No.", gPurchInvLine."Order Line No.", Round(gPurchInvLine."Quantity (Base)", 1));
+        if DocumentType = DocumentType::"Posted Invoice" then begin
+            GlobalPurchInvLine.Get(Rec."Posted Purchase Invoice No.", Rec."Posted Purch. Invoice Line No.");
+            Equipment.SetRange("Order No.", GlobalPurchInvLine."Order No.");
+            Equipment.SetRange("Order Line No.", GlobalPurchInvLine."Order Line No.");
+            NoOfRemaining := GetRemainingQty(GlobalPurchInvLine."Order No.", GlobalPurchInvLine."Order Line No.", Round(GlobalPurchInvLine."Quantity (Base)", 1));
         end;
 
         if Rec.ID > NoOfRemaining then
-            if DocType <> DocType::"Posted Invoice" then
-                Error(Text002, NoOfRemaining, gPurchLine."No.")
+            if DocumentType <> DocumentType::"Posted Invoice" then
+                Error(ErrQuantityEnterLabel, NoOfRemaining, GlobalPurchaseLine."No.")
             else
-                Error(Text002, NoOfRemaining, gPurchInvLine."No.");
+                Error(ErrQuantityEnterLabel, NoOfRemaining, GlobalPurchInvLine."No.");
 
         if Rec.ID > 0 then begin
-            rEq.LockTable(true);
-            if DocType <> DocType::"Posted Invoice" then begin
+            Equipment.LockTable(true);
+            if DocumentType <> DocumentType::"Posted Invoice" then begin
 
-                if gPurchLine.Type in [gPurchLine.Type::"Fixed Asset", gPurchLine.Type::Resource] then
+                if GlobalPurchaseLine.Type in [GlobalPurchaseLine.Type::"Fixed Asset", GlobalPurchaseLine.Type::Resource] then
                     NoOfRemaining := 1;
 
                 for i := 1 to Rec.ID do begin
-                    rEq.Reset();
-                    Clear(rEq);
-                    rEq.Init();
-                    case gPurchLine.Type of
-                        gPurchLine.Type::"Fixed Asset":
+                    Equipment.Reset();
+                    Clear(Equipment);
+                    Equipment.Init();
+                    case GlobalPurchaseLine.Type of
+                        GlobalPurchaseLine.Type::"Fixed Asset":
                             begin
-                                rEq.Type := rEq.Type::Equipment;
-                                rEq.Validate("No.", gPurchLine."No.");
+                                Equipment.Type := Equipment.Type::Equipment;
+                                Equipment.Validate("No.", GlobalPurchaseLine."No.");
                             end;
-                        gPurchLine.Type::Resource:
+                        GlobalPurchaseLine.Type::Resource:
                             begin
-                                rEq.Type := rEq.Type::Resource;
-                                rEq.Validate("No.", gPurchLine."No.");
+                                Equipment.Type := Equipment.Type::Resource;
+                                Equipment.Validate("No.", GlobalPurchaseLine."No.");
                             end;
-                        gPurchLine.Type::Item:
+                        GlobalPurchaseLine.Type::Item:
                             begin
-                                rEq.Type := rEq.Type::Equipment;
-                                rEq."Item No." := gPurchLine."No.";
+                                Equipment.Type := Equipment.Type::Equipment;
+                                Equipment."Item No." := GlobalPurchaseLine."No.";
                             end;
                         else
-                            rEq.Type := rEq.Type::Equipment;
+                            Equipment.Type := Equipment.Type::Equipment;
                     end;  //CASE
 
-                    rEq.Description := gPurchLine.Description;
-                    if gPurchLine."Document Type" = gPurchLine."Document Type"::Invoice then begin
-                        rEq.Validate("Order No.", rPurchLineRel."Related Document No.");
-                        rEq.Validate("Order Line No.", rPurchLineRel."Related Line No.");
+                    Equipment.Description := GlobalPurchaseLine.Description;
+                    if GlobalPurchaseLine."Document Type" = GlobalPurchaseLine."Document Type"::Invoice then begin
+                        Equipment.Validate("Order No.", CDCPurchaseLineRelation."Related Document No.");
+                        Equipment.Validate("Order Line No.", CDCPurchaseLineRelation."Related Line No.");
                     end else begin
-                        rEq.Validate("Order No.", gPurchLine."Document No.");
-                        rEq.Validate("Order Line No.", gPurchLine."Line No.");
+                        Equipment.Validate("Order No.", GlobalPurchaseLine."Document No.");
+                        Equipment.Validate("Order Line No.", GlobalPurchaseLine."Line No.");
                     end;
-                    rEq."Category Code" := Rec."Category Code";
-                    rEq."Item Category Code" := Rec."Item Category Code";
-                    rEq."Product Group Code" := Rec."Product Group Code";
-                    if (MainEqExists) and (Rec."Belongs to Equipment No." = '') then
-                        rEq."Belongs to Equipment No." := MainEqNo
+                    Equipment."Category Code" := Rec."Category Code";
+                    Equipment."Item Category Code" := Rec."Item Category Code";
+                    Equipment."Product Group Code" := Rec."Product Group Code";
+                    if (MainEquipmentExists) and (Rec."Belongs to Equipment No." = '') then
+                        Equipment."Belongs to Equipment No." := MainEquipmentNumber
                     else
-                        rEq."Belongs to Equipment No." := Rec."Belongs to Equipment No.";
-                    rEq.Status_old := rEq.Status_old::new;
-                    rEq.Insert(true);
-                    LastEqNo := rEq."Equipment No.";
+                        Equipment."Belongs to Equipment No." := Rec."Belongs to Equipment No.";
+                    Equipment.Status_old := Equipment.Status_old::new;
+                    Equipment.Insert(true);
+                    LastEquipmentNumber := Equipment."Equipment No.";
                     NoCreated += 1;
                 end;
             end else begin
-                if gPurchInvLine.Type in [gPurchInvLine.Type::"Fixed Asset", gPurchInvLine.Type::Resource] then
+                if GlobalPurchInvLine.Type in [GlobalPurchInvLine.Type::"Fixed Asset", GlobalPurchInvLine.Type::Resource] then
                     NoOfRemaining := 1;
                 for i := 1 to Rec.ID do begin
-                    rEq.Reset();
-                    Clear(rEq);
-                    rEq.Init();
-                    case gPurchInvLine.Type of
-                        gPurchInvLine.Type::"Fixed Asset":
+                    Equipment.Reset();
+                    Clear(Equipment);
+                    Equipment.Init();
+                    case GlobalPurchInvLine.Type of
+                        GlobalPurchInvLine.Type::"Fixed Asset":
                             begin
-                                rEq.Type := rEq.Type::Equipment;
-                                rEq.Validate("No.", gPurchInvLine."No.");
+                                Equipment.Type := Equipment.Type::Equipment;
+                                Equipment.Validate("No.", GlobalPurchInvLine."No.");
                             end;
-                        gPurchInvLine.Type::Resource:
+                        GlobalPurchInvLine.Type::Resource:
                             begin
-                                rEq.Type := rEq.Type::Resource;
-                                rEq.Validate("No.", gPurchInvLine."No.");
+                                Equipment.Type := Equipment.Type::Resource;
+                                Equipment.Validate("No.", GlobalPurchInvLine."No.");
                             end;
-                        gPurchInvLine.Type::Item:
+                        GlobalPurchInvLine.Type::Item:
                             begin
-                                rEq.Type := rEq.Type::Equipment;
-                                rEq."Item No." := gPurchInvLine."No.";
+                                Equipment.Type := Equipment.Type::Equipment;
+                                Equipment."Item No." := GlobalPurchInvLine."No.";
                             end;
                         else
-                            rEq.Type := rEq.Type::Equipment;
+                            Equipment.Type := Equipment.Type::Equipment;
                     end;  //CASE
 
-                    rEq.Description := gPurchInvLine.Description;
-                    rEq.Validate("Order No.", gPurchInvLine."Order No.");
-                    rEq.Validate("Order Line No.", gPurchInvLine."Order Line No.");
-                    rEq.Validate("Posted Purchase Invoice No.", gPurchInvLine."Document No.");
-                    rEq.Validate("Posted Purch. Invoice Line No.", gPurchInvLine."Line No.");
-                    rEq."Category Code" := Rec."Category Code";
-                    rEq."Item Category Code" := Rec."Item Category Code";
-                    rEq."Product Group Code" := Rec."Product Group Code";
-                    if (MainEqExists) and (Rec."Belongs to Equipment No." = '') then
-                        rEq."Belongs to Equipment No." := MainEqNo
+                    Equipment.Description := GlobalPurchInvLine.Description;
+                    Equipment.Validate("Order No.", GlobalPurchInvLine."Order No.");
+                    Equipment.Validate("Order Line No.", GlobalPurchInvLine."Order Line No.");
+                    Equipment.Validate("Posted Purchase Invoice No.", GlobalPurchInvLine."Document No.");
+                    Equipment.Validate("Posted Purch. Invoice Line No.", GlobalPurchInvLine."Line No.");
+                    Equipment."Category Code" := Rec."Category Code";
+                    Equipment."Item Category Code" := Rec."Item Category Code";
+                    Equipment."Product Group Code" := Rec."Product Group Code";
+                    if (MainEquipmentExists) and (Rec."Belongs to Equipment No." = '') then
+                        Equipment."Belongs to Equipment No." := MainEquipmentNumber
                     else
-                        rEq."Belongs to Equipment No." := Rec."Belongs to Equipment No.";
-                    rEq.Status_old := rEq.Status_old::new;
-                    rEq.Insert(true);
-                    LastEqNo := rEq."Equipment No.";
+                        Equipment."Belongs to Equipment No." := Rec."Belongs to Equipment No.";
+                    Equipment.Status_old := Equipment.Status_old::new;
+                    Equipment.Insert(true);
+                    LastEquipmentNumber := Equipment."Equipment No.";
                     NoCreated += 1;
                 end;
             end;
@@ -337,38 +337,38 @@ page 50079 "HISEquipment Assign"
 
     local procedure GetRemainingQty(pOrderNo: Code[20]; pOrderLineNo: Integer; pQuantity: Integer): Integer
     var
-        irEq: Record HISEquipment;
+        Equipment: Record HISEquipment;
     begin
-        irEq.SetRange("Order No.", pOrderNo);
-        irEq.SetRange("Order Line No.", pOrderLineNo);
-        exit(pQuantity - irEq.Count);
+        Equipment.SetRange("Order No.", pOrderNo);
+        Equipment.SetRange("Order Line No.", pOrderLineNo);
+        exit(pQuantity - Equipment.Count);
     end;
 
     internal procedure SetSourceDocument(pDocType: Option "Order",Invoice,"Posted Invoice"; pDocNo: Code[20])
     begin
-        DocType := pDocType;
-        DocNo := pDocNo;
+        DocumentType := pDocType;
+        DocumentNumber := pDocNo;
     end;
 
     local procedure GetSourceRecords()
     begin
-        if DocType = DocType::"Posted Invoice" then begin
-            gPurchInvHeader.Get(DocNo);
-            gPurchInvLine.SetRange("Document No.", DocNo);
-            gPurchInvLine.SetFilter(Type, '%1|%2|%3|%4', gPurchInvLine.Type::"Fixed Asset", gPurchInvLine.Type::Item, gPurchInvLine.Type::Resource, gPurchInvLine.Type::"G/L Account");
-            gPurchInvLine.SetFilter("Quantity (Base)", '>%1', 0);
-            if not gPurchInvLine.FindSet() then
-                Error(Text003);
+        if DocumentType = DocumentType::"Posted Invoice" then begin
+            GlobalPurchInvHeader.Get(DocumentNumber);
+            GlobalPurchInvLine.SetRange("Document No.", DocumentNumber);
+            GlobalPurchInvLine.SetFilter(Type, '%1|%2|%3|%4', GlobalPurchInvLine.Type::"Fixed Asset", GlobalPurchInvLine.Type::Item, GlobalPurchInvLine.Type::Resource, GlobalPurchInvLine.Type::"G/L Account");
+            GlobalPurchInvLine.SetFilter("Quantity (Base)", '>%1', 0);
+            if not GlobalPurchInvLine.FindSet() then
+                Error(ErrNoLinesForEquipmentFoundLabel);
         end else begin
-            if DocType = DocType::Invoice then
-                gPurchHeader.Get(gPurchHeader."Document Type"::Invoice, DocNo)
+            if DocumentType = DocumentType::Invoice then
+                GlobalPurchaseHeader.Get(GlobalPurchaseHeader."Document Type"::Invoice, DocumentNumber)
             else
-                gPurchHeader.Get(gPurchHeader."Document Type"::Order, DocNo);
-            gPurchLine.SetRange("Document No.", DocNo);
-            gPurchLine.SetFilter(Type, '%1|%2|%3|%4', gPurchLine.Type::"Fixed Asset", gPurchLine.Type::Item, gPurchLine.Type::Resource, gPurchLine.Type::"G/L Account");
-            gPurchLine.SetFilter("Quantity (Base)", '>%1', 0);
-            if not gPurchLine.FindSet() then
-                Error(Text003);
+                GlobalPurchaseHeader.Get(GlobalPurchaseHeader."Document Type"::Order, DocumentNumber);
+            GlobalPurchaseLine.SetRange("Document No.", DocumentNumber);
+            GlobalPurchaseLine.SetFilter(Type, '%1|%2|%3|%4', GlobalPurchaseLine.Type::"Fixed Asset", GlobalPurchaseLine.Type::Item, GlobalPurchaseLine.Type::Resource, GlobalPurchaseLine.Type::"G/L Account");
+            GlobalPurchaseLine.SetFilter("Quantity (Base)", '>%1', 0);
+            if not GlobalPurchaseLine.FindSet() then
+                Error(ErrNoLinesForEquipmentFoundLabel);
         end;
     end;
 }

@@ -22,12 +22,12 @@ page 50086 "HISUser Responsibilities"
     }
 
     var
-        gEditable: Boolean;
+        IsEditable: Boolean;
 
     internal procedure SetEditable(bEditable: Boolean)
     begin
-        gEditable := bEditable;
-        CurrPage.Editable(gEditable);
+        IsEditable := bEditable;
+        CurrPage.Editable(IsEditable);
     end;
 }
 

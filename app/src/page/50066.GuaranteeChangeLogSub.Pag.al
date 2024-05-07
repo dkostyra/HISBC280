@@ -1,13 +1,6 @@
 page 50066 "HISGuarantee ChangeLog Sub"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 ?       ?           DAKO    ?            ?
-
     Caption = 'Change Log';
     PageType = ListPart;
     SourceTable = "Change Log Entry";

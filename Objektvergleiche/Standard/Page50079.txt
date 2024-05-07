@@ -1,0 +1,427 @@
+OBJECT Page 50079 Equipment Assign
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.12.22;
+    Time=14:21:23;
+    Version List=HIS14.03,KVS14.15;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Inventar Zuweisung;
+               ENU=Equipment Assign];
+    InsertAllowed=No;
+    DeleteAllowed=Yes;
+    SourceTable=Table50012;
+    PageType=List;
+    SourceTableTemporary=Yes;
+    OnOpenPage=BEGIN
+                 GetSourceRecords;
+                 CreateTmpEquipment;
+               END;
+
+    OnQueryClosePage=VAR
+                       PurchLine@50000 : Record 39;
+                     BEGIN
+
+                       IF CloseAction = ACTION::LookupOK THEN BEGIN
+                         MainEqExists := FALSE;
+                         SETRANGE("Internal Test",TRUE);
+                         IF FINDFIRST THEN BEGIN
+                           PurchLine.GET(PurchLine."Document Type"::Order,"Order No.","Order Line No.");
+                           InsertFromTempRecords;
+                           MainEqNo := LastEqNo;
+                           MainEqExists := TRUE;
+                         END;
+                         SETRANGE("Internal Test",FALSE);
+                         IF FINDSET THEN REPEAT
+                           PurchLine.GET(PurchLine."Document Type"::Order,"Order No.","Order Line No.");
+                           InsertFromTempRecords;
+                         UNTIL NEXT = 0;
+                         MESSAGE(Text001,NoCreated);
+                       END;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50011;2  ;Field     ;
+                SourceExpr="Equipment No.";
+                ImplicitType=Code20 }
+
+    { 50002;2  ;Field     ;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 50004;2  ;Field     ;
+                SourceExpr=Description;
+                ImplicitType=Text100 }
+
+    { 50010;2  ;Field     ;
+                Name=Quantity;
+                CaptionML=[DEU=Menge;
+                           ENU=Quantity];
+                SourceExpr=ID;
+                OnValidate=BEGIN
+                             IF GetRemainingQty("Order No.","Order Line No.",ID) < 0 THEN
+                               ID := xRec.ID;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 50009;2  ;Field     ;
+                Name=Main Item;
+                CaptionML=[DEU=Hauptartikel;
+                           ENU=Main Item];
+                SourceExpr="Internal Test";
+                OnValidate=BEGIN
+                             IF "Internal Test" THEN BEGIN
+                               ID := 1;
+                               SETFILTER("Equipment No.",'<>%1',"Equipment No.");
+                               MODIFYALL("Internal Test",FALSE);
+                               MODIFYALL("Category Code","Category Code");
+                               SETRANGE("Equipment No.");
+                             END;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Category Code";
+                OnValidate=BEGIN
+                             IF "Internal Test" THEN BEGIN
+                               SETFILTER("Equipment No.",'<>%1',"Equipment No.");
+                               MODIFYALL("Category Code","Category Code");
+                               SETRANGE("Equipment No.");
+                             END;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Item Category Code";
+                ImplicitType=Code20 }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Product Group Code";
+                ImplicitType=Code20 }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Belongs to Equipment No.";
+                LookupPageID=Equipment List;
+                DrillDownPageID=Equipment List;
+                OnValidate=BEGIN
+                             IF "Belongs to Equipment No." <> '' THEN
+                               "Internal Test" := FALSE;
+                           END;
+
+                ImplicitType=Code20 }
+
+  }
+  CODE
+  {
+    VAR
+      MainEqNo@50000 : Code[20];
+      LastEqNo@50001 : Code[20];
+      OrderNo@50002 : Code[20];
+      NoCreated@50003 : Integer;
+      Text001@50004 : TextConst 'DEU=%1 Inventarkarten erstellt.;ENU=%1 Equipment Cards created.';
+      MainEqExists@50005 : Boolean;
+      Text002@50006 : TextConst 'DEU=Sie kînnen nicht mehr als %1 Inventarkarten fÅr %2 erzeugen.;ENU=You cannot create more than %1 Equipment Cards for %2.';
+      DocType@50007 : 'Order,Invoice,Posted Invoice';
+      DocNo@50008 : Code[20];
+      gPurchHeader@50009 : Record 38;
+      gPurchInvHeader@50010 : Record 122;
+      gPurchLine@50011 : Record 39;
+      gPurchInvLine@50012 : Record 123;
+      Text003@50013 : TextConst 'DEU=Es wurden keine Zeilen zur Inventarerstellung gefunden.;ENU=No Lines found for Equipment Creation';
+
+    LOCAL PROCEDURE CreateTmpEquipment@50001();
+    VAR
+      PurchLine@50001 : Record 39;
+      NoStr@50002 : Code[20];
+    BEGIN
+      DELETEALL;
+      NoStr := '1';
+      {
+      PurchLine.SETRANGE("Document Type",PurchLine."Document Type"::Order);
+      PurchLine.SETRANGE("Document No.",pOrderNo);
+      PurchLine.SETFILTER(Type,'%1|%2|%3|%4',PurchLine.Type::Item,PurchLine.Type::"Fixed Asset",PurchLine.Type::Resource,PurchLine.Type::"G/L Account");
+      }
+      IF DocType <> DocType::"Posted Invoice" THEN BEGIN
+        IF gPurchLine.FINDSET THEN REPEAT
+          INIT;
+          "Equipment No." := NoStr;
+          NoStr := INCSTR(NoStr);
+          CASE gPurchLine.Type OF
+            gPurchLine.Type::"Fixed Asset":
+               BEGIN
+                Type := Type::Equipment;
+                "No." := gPurchLine."No.";
+              END;
+            gPurchLine.Type::Resource:
+              BEGIN
+                Type := Type::Resource;
+                "No." := gPurchLine."No.";
+              END;
+            ELSE
+              BEGIN
+                Type := Type::Equipment;
+                "No." := gPurchLine."No.";
+              END;
+          END;  //CASE
+
+          Description := gPurchLine.Description;
+          IF DocType = DocType::Order THEN BEGIN
+            VALIDATE("Order No.",gPurchLine."Document No.");
+            VALIDATE("Order Line No.",gPurchLine."Line No.");
+          END ELSE BEGIN
+            VALIDATE("Order No.",gPurchLine."Order No.");
+            VALIDATE("Order Line No.",gPurchLine."Order Line No.");
+            "Posted Purchase Invoice No." := gPurchLine."Document No.";
+            "Posted Purch. Invoice Line No.":= gPurchLine."Line No.";
+          END;
+          Status_old := Status_old::new;
+          ID := GetRemainingQty("Order No.","Order Line No.",ROUND(gPurchLine."Quantity (Base)",1));
+          INSERT;
+          COMMIT;
+        UNTIL gPurchLine.NEXT = 0;
+      END ELSE BEGIN
+        IF gPurchInvLine.FINDSET THEN REPEAT
+          INIT;
+          "Equipment No." := NoStr;
+          NoStr := INCSTR(NoStr);
+          CASE gPurchInvLine.Type OF
+            gPurchInvLine.Type::"Fixed Asset":
+                BEGIN
+                Type := Type::Equipment;
+                "No." := gPurchInvLine."No.";
+              END;
+            gPurchInvLine.Type::Resource:
+              BEGIN
+                Type := Type::Resource;
+                "No." := gPurchInvLine."No.";
+              END;
+            ELSE
+              BEGIN
+                Type := Type::Equipment;
+                "No." := gPurchInvLine."No.";
+              END;
+          END;  //CASE
+
+          Description := gPurchInvLine.Description;
+          VALIDATE("Order No.",gPurchInvLine."Order No.");
+          VALIDATE("Order Line No.",gPurchInvLine."Order Line No.");
+          "Posted Purchase Invoice No." := gPurchInvLine."Document No.";
+          "Posted Purch. Invoice Line No.":= gPurchInvLine."Line No.";
+          Status_old := Status_old::new;
+          ID := GetRemainingQty("Order No.","Order Line No.",ROUND(gPurchInvLine."Quantity (Base)",1));
+          INSERT;
+          COMMIT;
+        UNTIL gPurchInvLine.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE InsertFromTempRecords@50007();
+    VAR
+      rEq@50002 : Record 50012;
+      fEq@50001 : Page 50027;
+      fEqList@50005 : Page 50030;
+      i@50004 : Integer;
+      NoOfRemaining@50003 : Integer;
+      rPurchLineRel@50006 : Record 6085702;
+      txtErrNoPurchLineExists@50007 : TextConst 'DEU=Damit aus einer Einkaufsrechnung Inventar verknÅpft werden kann, muss eine verbundene Bestellzeile existieren (Funktion "Bestellzeilen holen DC");ENU="To create a relation to Equipment from a Purchase Invoice, you need to connect your Invoice Line with a Order Line (Function ""Get order Lines DC""), "';
+    BEGIN
+      IF DocType = DocType::Order THEN BEGIN
+        gPurchLine.GET(gPurchLine."Document Type"::Order,"Order No.","Order Line No.");
+        rEq.SETRANGE("Order No.",gPurchLine."Document No.");
+        rEq.SETRANGE("Order Line No.",gPurchLine."Line No.");
+        NoOfRemaining := GetRemainingQty(gPurchLine."Document No.",gPurchLine."Line No.",ROUND(gPurchLine."Quantity (Base)",1));
+      END;
+      IF DocType = DocType::Invoice THEN BEGIN
+        gPurchLine.GET(gPurchLine."Document Type"::Invoice,"Posted Purchase Invoice No.","Posted Purch. Invoice Line No.");
+        // Check Purch.-Line Relation
+        rPurchLineRel.SETRANGE("Document Type",gPurchLine."Document Type");
+        rPurchLineRel.SETRANGE("Document No.",gPurchLine."Document No.");
+        rPurchLineRel.SETRANGE("Document Line No.",gPurchLine."Line No.");
+        rPurchLineRel.SETRANGE("Related Document Type",rPurchLineRel."Related Document Type"::Order);
+        IF NOT rPurchLineRel.FINDLAST THEN
+          ERROR(txtErrNoPurchLineExists);
+
+        rEq.SETRANGE("Order No.",gPurchLine."Order No.");
+        rEq.SETRANGE("Order Line No.",gPurchLine."Order Line No.");
+        NoOfRemaining := GetRemainingQty(gPurchLine."Order No.",gPurchLine."Order Line No.",ROUND(gPurchLine."Quantity (Base)",1));
+      END;
+      IF DocType = DocType::"Posted Invoice" THEN BEGIN
+        gPurchInvLine.GET("Posted Purchase Invoice No.","Posted Purch. Invoice Line No.");
+        rEq.SETRANGE("Order No.",gPurchInvLine."Order No.");
+        rEq.SETRANGE("Order Line No.",gPurchInvLine."Order Line No.");
+        NoOfRemaining := GetRemainingQty(gPurchInvLine."Order No.",gPurchInvLine."Order Line No.",ROUND(gPurchInvLine."Quantity (Base)",1));
+      END;
+
+
+
+      IF ID >  NoOfRemaining THEN BEGIN
+        IF DocType <> DocType::"Posted Invoice" THEN
+          ERROR(Text002,NoOfRemaining,gPurchLine."No.")
+        ELSE
+          ERROR(Text002,NoOfRemaining,gPurchInvLine."No.");
+      END;
+
+      IF ID > 0 THEN BEGIN
+      //ERROR(ErrOrderLineExists,pPurchOrderLine."Document No.",pPurchOrderLine."Line No.");
+        rEq.LOCKTABLE(TRUE);
+        IF DocType <> DocType::"Posted Invoice" THEN BEGIN
+
+          IF gPurchLine.Type IN [gPurchLine.Type::"Fixed Asset",gPurchLine.Type::Resource] THEN
+            NoOfRemaining := 1;
+
+          FOR i := 1 TO ID DO BEGIN
+            rEq.RESET;
+            CLEAR(rEq);
+            rEq.INIT;
+            CASE gPurchLine.Type OF
+              gPurchLine.Type::"Fixed Asset":
+                BEGIN
+                  rEq.Type := rEq.Type::Equipment;
+                  rEq.VALIDATE("No.",gPurchLine."No.");
+                END;
+              gPurchLine.Type::Resource:
+                BEGIN
+                  rEq.Type := rEq.Type::Resource;
+                  rEq.VALIDATE("No.",gPurchLine."No.");
+                END;
+              gPurchLine.Type::Item:
+                BEGIN
+                  rEq.Type := rEq.Type::Equipment;
+                  rEq."Item No." := gPurchLine."No.";
+                END;
+              ELSE
+                BEGIN
+                  rEq.Type := rEq.Type::Equipment;
+                END;
+            END;  //CASE
+
+            rEq.Description := gPurchLine.Description;
+            IF gPurchLine."Document Type" = gPurchLine."Document Type"::Invoice THEN BEGIN
+              rEq.VALIDATE("Order No.",rPurchLineRel."Related Document No.");
+              rEq.VALIDATE("Order Line No.",rPurchLineRel."Related Line No.");
+            END ELSE BEGIN
+              rEq.VALIDATE("Order No.",gPurchLine."Document No.");
+              rEq.VALIDATE("Order Line No.",gPurchLine."Line No.");
+            END;
+            rEq."Category Code" := "Category Code";
+            rEq."Item Category Code" := "Item Category Code";
+            rEq."Product Group Code" := "Product Group Code";
+            IF (MainEqExists) AND ("Belongs to Equipment No." = '') THEN
+              rEq."Belongs to Equipment No." := MainEqNo
+            ELSE
+              rEq."Belongs to Equipment No." := "Belongs to Equipment No.";
+            rEq.Status_old := rEq.Status_old::new;
+            rEq.INSERT(TRUE);
+            LastEqNo := rEq."Equipment No.";
+            NoCreated +=1;
+          END;
+        END ELSE BEGIN
+          IF gPurchInvLine.Type IN [gPurchInvLine.Type::"Fixed Asset",gPurchInvLine.Type::Resource] THEN
+            NoOfRemaining := 1;
+          FOR i := 1 TO ID DO BEGIN
+            rEq.RESET;
+            CLEAR(rEq);
+            rEq.INIT;
+            CASE gPurchInvLine.Type OF
+              gPurchInvLine.Type::"Fixed Asset":
+                BEGIN
+                  rEq.Type := rEq.Type::Equipment;
+                  rEq.VALIDATE("No.",gPurchInvLine."No.");
+                END;
+              gPurchInvLine.Type::Resource:
+                BEGIN
+                  rEq.Type := rEq.Type::Resource;
+                  rEq.VALIDATE("No.",gPurchInvLine."No.");
+                END;
+              gPurchInvLine.Type::Item:
+                BEGIN
+                  rEq.Type := rEq.Type::Equipment;
+                  rEq."Item No." := gPurchInvLine."No.";
+                END;
+              ELSE
+                BEGIN
+                  rEq.Type := rEq.Type::Equipment;
+                END;
+            END;  //CASE
+
+            rEq.Description := gPurchInvLine.Description;
+            rEq.VALIDATE("Order No.",gPurchInvLine."Order No.");
+            rEq.VALIDATE("Order Line No.",gPurchInvLine."Order Line No.");
+            rEq.VALIDATE("Posted Purchase Invoice No.",gPurchInvLine."Document No.");
+            rEq.VALIDATE("Posted Purch. Invoice Line No.",gPurchInvLine."Line No.");
+            rEq."Category Code" := "Category Code";
+            rEq."Item Category Code" := "Item Category Code";
+            rEq."Product Group Code" := "Product Group Code";
+            IF (MainEqExists) AND ("Belongs to Equipment No." = '') THEN
+              rEq."Belongs to Equipment No." := MainEqNo
+            ELSE
+              rEq."Belongs to Equipment No." := "Belongs to Equipment No.";
+            rEq.Status_old := rEq.Status_old::new;
+            rEq.INSERT(TRUE);
+            LastEqNo := rEq."Equipment No.";
+            NoCreated +=1;
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetRemainingQty@50005(pOrderNo@50000 : Code[20];pOrderLineNo@50001 : Integer;pQuantity@50003 : Integer) : Integer;
+    VAR
+      irEq@50002 : Record 50012;
+    BEGIN
+      irEq.SETRANGE("Order No.",pOrderNo);
+      irEq.SETRANGE("Order Line No.",pOrderLineNo);
+      EXIT(pQuantity-irEq.COUNT);
+    END;
+
+    PROCEDURE SetSourceDocument@50000(pDocType@50000 : 'Order,Invoice,Posted Invoice';pDocNo@50001 : Code[20]);
+    BEGIN
+      DocType := pDocType;
+      DocNo := pDocNo;
+    END;
+
+    LOCAL PROCEDURE GetSourceRecords@50002();
+    BEGIN
+      IF DocType = DocType::"Posted Invoice" THEN BEGIN
+        gPurchInvHeader.GET(DocNo);
+        gPurchInvLine.SETRANGE("Document No.",DocNo);
+        gPurchInvLine.SETFILTER(Type,'%1|%2|%3|%4',gPurchInvLine.Type::"Fixed Asset",gPurchInvLine.Type::Item,gPurchInvLine.Type::Resource,gPurchInvLine.Type::"G/L Account");
+        gPurchInvLine.SETFILTER("Quantity (Base)",'>%1',0);
+        IF NOT gPurchInvLine.FINDSET THEN
+          ERROR(Text003);
+      END ELSE BEGIN
+        IF DocType = DocType::Invoice THEN
+          gPurchHeader.GET(gPurchHeader."Document Type"::Invoice,DocNo)
+        ELSE
+          gPurchHeader.GET(gPurchHeader."Document Type"::Order,DocNo);
+        gPurchLine.SETRANGE("Document No.",DocNo);
+        gPurchLine.SETFILTER(Type,'%1|%2|%3|%4',gPurchLine.Type::"Fixed Asset",gPurchLine.Type::Item,gPurchLine.Type::Resource,gPurchLine.Type::"G/L Account");
+        gPurchLine.SETFILTER("Quantity (Base)",'>%1',0);
+        IF NOT gPurchLine.FINDSET THEN
+          ERROR(Text003);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

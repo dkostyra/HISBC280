@@ -117,11 +117,9 @@ page 50058 "HISEPlan BOM Import"
                 var
                     tFilename: Text[250];
                 begin
-                    //tFilename := FileMgt.OpenFileDialog('Select Eplan Item File', '', 'xml Files (*.xml)|*.xml');
-                    //if tFilename <> '' then
-                    EplanMgt.ImportEPlanItemBOMFile(tFilename);
+                    EplanManagement.ImportEPlanItemBOMFile(tFilename);
                     Commit();
-                    EplanMgt.CheckBOM(false);
+                    EplanManagement.CheckBOM(false);
                 end;
             }
             action("Check Eplan BOM")
@@ -134,7 +132,7 @@ page 50058 "HISEPlan BOM Import"
 
                 trigger OnAction()
                 begin
-                    EplanMgt.CheckBOM(true);
+                    EplanManagement.CheckBOM(true);
                 end;
             }
             action("Update Eplan BOM")
@@ -147,10 +145,10 @@ page 50058 "HISEPlan BOM Import"
 
                 trigger OnAction()
                 begin
-                    EplanMgt.CheckBOM(true);
+                    EplanManagement.CheckBOM(true);
                     Commit();
-                    EplanMgt.CreateBOM();
-                    EplanMgt.CheckBOM(true);
+                    EplanManagement.CreateBOM();
+                    EplanManagement.CheckBOM(true);
                 end;
             }
             action("View Log")
@@ -171,15 +169,13 @@ page 50058 "HISEPlan BOM Import"
 
                 trigger OnAction()
                 var
-                    rMap: Record "HISEPlan Mapping";
-                    pMap: Page "HISEPlan Mapping Entries";
+                    EPlanMapping: Record "HISEPlan Mapping";
+                    EplanMappingEntryList: Page "HISEPlan Mapping Entries";
                 begin
-                    //FILTERGROUP(2);
-                    rMap.SetRange(Type, rMap.Type::BOM);
-                    //FILTERGROUP(0);
-                    pMap.Set(1);
-                    pMap.SetTableView(rMap);
-                    pMap.RunModal();
+                    EPlanMapping.SetRange(Type, EPlanMapping.Type::BOM);
+                    EplanMappingEntryList.Set(1);
+                    EplanMappingEntryList.SetTableView(EPlanMapping);
+                    EplanMappingEntryList.RunModal();
                 end;
             }
             action("Copy Line")
@@ -189,22 +185,22 @@ page 50058 "HISEPlan BOM Import"
 
                 trigger OnAction()
                 var
-                    lrEPlanBOM: Record "HISEPlan BOM Import";
+                    EPlanBOMImport: Record "HISEPlan BOM Import";
                     NextEntryNo: Integer;
                 begin
-                    lrEPlanBOM.FindLast();
-                    NextEntryNo := lrEPlanBOM."Entry No." + 1;
-                    lrEPlanBOM.Init();
-                    lrEPlanBOM.TransferFields(Rec, false);
-                    lrEPlanBOM."Entry No." := NextEntryNo;
-                    lrEPlanBOM.Treated := false;
-                    lrEPlanBOM.Insert(true);
+                    EPlanBOMImport.FindLast();
+                    NextEntryNo := EPlanBOMImport."Entry No." + 1;
+                    EPlanBOMImport.Init();
+                    EPlanBOMImport.TransferFields(Rec, false);
+                    EPlanBOMImport."Entry No." := NextEntryNo;
+                    EPlanBOMImport.Treated := false;
+                    EPlanBOMImport.Insert(true);
                 end;
             }
         }
     }
 
     var
-        EplanMgt: Codeunit "HISEPlan Mgt";
+        EplanManagement: Codeunit "HISEPlan Mgt";
 }
 

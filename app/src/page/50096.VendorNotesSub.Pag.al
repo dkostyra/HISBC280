@@ -23,11 +23,6 @@ page 50096 "HISVendor Notes Sub"
         BlobText := GetRecordLinkNote(Rec);
     end;
 
-    trigger OnOpenPage()
-    begin
-        //SetVendor('30000');
-    end;
-
     var
         Vendor: Record Vendor;
         VendorRecID: RecordId;
@@ -62,22 +57,18 @@ page 50096 "HISVendor Notes Sub"
 
     local procedure GetRecordLinkNote(recordLinkPar: Record "Record Link"): Text
     var
-        //encodingLoc: codeunit Encoding;  //DotNet Encoding;
-        binaryReaderLoc: Codeunit DotNet_BinaryReader;//BinaryReader;
+        binaryReaderLoc: Codeunit DotNet_BinaryReader;
         DotEncode: Codeunit DotNet_Encoding;
         DotInS: Codeunit DotNet_Stream;
         inStreamLoc: InStream;
     begin
-        // returns the message of a given "Record Link" (notification in RoleCenter)
 
         if recordLinkPar.Note.HasValue then begin
             recordLinkPar.CalcFields(Note);
             recordLinkPar.Note.CreateInStream(inStreamLoc);
-            //encodingLoc.Run(Convert();//encodingLoc.UTF8;
             DotInS.FromInStream(inStreamLoc);
             DotEncode.UTF8();
             binaryReaderLoc.BinaryReaderWithEncoding(DotInS, DotEncode);
-            //binaryReaderLoc := binaryReaderLoc.BinaryReader(inStreamLoc, encodingLoc);
             exit(CopyStr(binaryReaderLoc.ReadString(), 1, 250));
         end;
     end;

@@ -17,12 +17,12 @@ page 50080 "HISAssembly Spare Parts"
                 field("Item No."; Rec."Item No.")
                 {
                     trigger OnValidate()
+                    var
+                        AssHeader: Record "Assembly Header";
                     begin
-                        /*
-                        IF AssHeader.GET("No.") THEN BEGIN
-                          "Location Code" := AssHeader."Location Code";
+                        IF AssHeader.GET(Rec."No.") THEN BEGIN
+                            Rec."Location Code" := AssHeader."Location Code";
                         END;
-                        */
                     end;
                 }
                 field("Bin Code"; Rec."Bin Code") { }

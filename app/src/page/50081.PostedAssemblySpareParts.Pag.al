@@ -25,17 +25,18 @@ page 50081 "HISPosted Assembly Spare Parts"
                 field(Quantity; Rec.Quantity)
                 {
                     trigger OnValidate()
+                    var
+                        AssemblyHeader: Record "Assembly Header";
                     begin
                         if Rec.Type = Rec.Type::"Spare Part" then
-                            if AssHeader.Get(AssHeader."Document Type"::Order, Rec."No.") then
-                                Rec."Total Quantity" := AssHeader."Quantity to Assemble (Base)" * Rec.Quantity;
+                            if AssemblyHeader.Get(AssemblyHeader."Document Type"::Order, Rec."No.") then
+                                Rec."Total Quantity" := AssemblyHeader."Quantity to Assemble (Base)" * Rec.Quantity;
                     end;
                 }
             }
         }
     }
 
-    var
-        AssHeader: Record "Assembly Header";
+
 }
 

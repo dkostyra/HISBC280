@@ -2,13 +2,6 @@ page 50051 "HISEPlan Mapping Entries"
 {
     ApplicationArea = All;
     Caption = 'EPlan Mapping Entries';
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 ?       ?           DAKO    ?            ?
-
     PageType = List;
     SourceTable = "HISEPlan Mapping";
     layout
@@ -36,7 +29,7 @@ page 50051 "HISEPlan Mapping Entries"
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
-        Rec.Type := gType;
+        Rec.Type := GlobalImportType;
         if Rec.Type = Rec.Type::Item then
             Rec."Source Table No." := Database::"HISEPlan Item Im-/Export"
         else
@@ -44,11 +37,11 @@ page 50051 "HISEPlan Mapping Entries"
     end;
 
     var
-        gType: Option Item,BOM;
+        GlobalImportType: Option Item,BOM;
 
-    internal procedure Set(pType: Option Item,BOM)
+    internal procedure Set(ImportType: Option Item,BOM)
     begin
-        gType := pType;
+        GlobalImportType := ImportType;
     end;
 }
 

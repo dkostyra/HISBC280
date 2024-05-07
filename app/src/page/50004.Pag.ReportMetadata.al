@@ -39,11 +39,6 @@ page 50004 HISReportMetadata
                 field(DefaultLayoutName; Rec.DefaultLayoutName) { }
                 field(FormatRegion; Rec.FormatRegion) { }
                 field(ExcelLayoutMultipleDataSheets; Rec.ExcelLayoutMultipleDataSheets) { }
-                field(SystemCreatedAt; Rec.SystemCreatedAt) { }
-                field(SystemCreatedBy; Rec.SystemCreatedBy) { }
-                field(SystemId; Rec.SystemId) { }
-                field(SystemModifiedAt; Rec.SystemModifiedAt) { }
-                field(SystemModifiedBy; Rec.SystemModifiedBy) { }
             }
         }
     }

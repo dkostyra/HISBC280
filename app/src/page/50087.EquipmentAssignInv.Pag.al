@@ -73,145 +73,138 @@ page 50087 "HISEquipment Assign Inv"
 
     trigger OnOpenPage()
     begin
-        if InvNo = '' then
+        if InvoiceNumber = '' then
             Error('Keine Rechnungsnummer!');
-        CreateTmpEquipment(InvNo);
+        CreateTmpEquipment(InvoiceNumber);
     end;
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean
     var
-        InvLine: Record "Purch. Inv. Line";
+        PurchInvLine: Record "Purch. Inv. Line";
     begin
 
         if CloseAction = Action::LookupOK then begin
-            MainEqExists := false;
+            MainEquipmentExists := false;
             Rec.SetRange("Internal Test", true);
             if Rec.FindFirst() then begin
-                InvLine.Get(Rec."Posted Purchase Invoice No.", Rec."Posted Purch. Invoice Line No.");
-                InsertFromTempRecords(InvLine);
-                MainEqNo := LastEqNo;
-                MainEqExists := true;
+                PurchInvLine.Get(Rec."Posted Purchase Invoice No.", Rec."Posted Purch. Invoice Line No.");
+                InsertFromTempRecords(PurchInvLine);
+                MainEquipmentNumber := LastEquipmentNumber;
+                MainEquipmentExists := true;
             end;
             Rec.SetRange("Internal Test", false);
             if Rec.FindSet() then
                 repeat
-                    InvLine.Get(Rec."Posted Purchase Invoice No.", Rec."Posted Purch. Invoice Line No.");
-                    InsertFromTempRecords(InvLine);
+                    PurchInvLine.Get(Rec."Posted Purchase Invoice No.", Rec."Posted Purch. Invoice Line No.");
+                    InsertFromTempRecords(PurchInvLine);
                 until Rec.Next() = 0;
-            Message(Text001, NoCreated);
+            Message(MsgEquipmentCreatedLabel, NoCreated);
         end;
     end;
 
     var
-        MainEqExists: Boolean;
-        InvNo: Code[20];
-        LastEqNo: Code[20];
-        MainEqNo: Code[20];
+        MainEquipmentExists: Boolean;
+        InvoiceNumber: Code[20];
+        LastEquipmentNumber: Code[20];
+        MainEquipmentNumber: Code[20];
         NoCreated: Integer;
-        Text001: Label '%1 Equipment Cards created.';
-        Text002: Label 'You cannot create more than %1 Equipment Cards for %2.';
+        MsgEquipmentCreatedLabel: Label '%1 Equipment Cards created.';
+        ErrEquipmentQuantityLabel: Label 'You cannot create more than %1 Equipment Cards for %2.';
 
     local procedure CreateTmpEquipment(pInvNo: Code[20])
     var
-        InvLine: Record "Purch. Inv. Line";
+        PurchInvLine: Record "Purch. Inv. Line";
         NoStr: Code[20];
     begin
         Rec.DeleteAll();
         NoStr := '1';
-        InvLine.SetRange("Document No.", pInvNo);
-        InvLine.SetFilter(Type, '%1|%2|%3|%4', InvLine.Type::Item, InvLine.Type::"Fixed Asset", InvLine.Type::Resource, InvLine.Type::"G/L Account");
-        if InvLine.FindSet() then
+        PurchInvLine.SetRange("Document No.", pInvNo);
+        PurchInvLine.SetFilter(Type, '%1|%2|%3|%4', PurchInvLine.Type::Item, PurchInvLine.Type::"Fixed Asset", PurchInvLine.Type::Resource, PurchInvLine.Type::"G/L Account");
+        if PurchInvLine.FindSet() then
             repeat
                 Rec.Init();
                 Rec."Equipment No." := NoStr;
                 NoStr := IncStr(NoStr);
-                case InvLine.Type of
-                    InvLine.Type::"Fixed Asset":
+                case PurchInvLine.Type of
+                    PurchInvLine.Type::"Fixed Asset":
                         begin
                             Rec.Type := Rec.Type::Equipment;
-                            Rec."No." := InvLine."No.";
+                            Rec."No." := PurchInvLine."No.";
                         end;
-                    InvLine.Type::Resource:
+                    PurchInvLine.Type::Resource:
                         begin
                             Rec.Type := Rec.Type::Resource;
-                            Rec."No." := InvLine."No.";
+                            Rec."No." := PurchInvLine."No.";
                         end;
                     else begin
                         Rec.Type := Rec.Type::Equipment;
-                        Rec."No." := InvLine."No.";
+                        Rec."No." := PurchInvLine."No.";
                     end;
                 end;  //CASE
 
-                Rec.Description := InvLine.Description;
-                Rec.Validate("Posted Purchase Invoice No.", InvLine."Document No.");
-                Rec.Validate("Posted Purch. Invoice Line No.", InvLine."Line No.");
+                Rec.Description := PurchInvLine.Description;
+                Rec.Validate("Posted Purchase Invoice No.", PurchInvLine."Document No.");
+                Rec.Validate("Posted Purch. Invoice Line No.", PurchInvLine."Line No.");
                 Rec.Status_old := Rec.Status_old::new;
-                Rec.ID := GetRemainingQty(InvLine."Document No.", InvLine."Line No.", Round(InvLine."Quantity (Base)", 1));
+                Rec.ID := GetRemainingQty(PurchInvLine."Document No.", PurchInvLine."Line No.", Round(PurchInvLine."Quantity (Base)", 1));
                 Rec.Insert();
                 Commit();
-            until InvLine.Next() = 0;
+            until PurchInvLine.Next() = 0;
     end;
 
     internal procedure InsertFromTempRecords(pPurchInvLine: Record "Purch. Inv. Line")
     var
-        rEq: Record HISEquipment;
+        Equipment: Record HISEquipment;
         i: Integer;
         NoOfRemaining: Integer;
     begin
-        rEq.SetRange("Posted Purchase Invoice No.", pPurchInvLine."Document No.");
-        rEq.SetRange("Posted Purch. Invoice Line No.", pPurchInvLine."Line No.");
-        /*
-        IF rEq.FINDLAST THEN
-          NoOfRemaining := ROUND(ID,1) - rEq.COUNT
-        ELSE
-          NoOfRemaining := ROUND(ID,1);
-        */
+        Equipment.SetRange("Posted Purchase Invoice No.", pPurchInvLine."Document No.");
+        Equipment.SetRange("Posted Purch. Invoice Line No.", pPurchInvLine."Line No.");
         NoOfRemaining := GetRemainingQty(pPurchInvLine."Document No.", pPurchInvLine."Line No.", Round(pPurchInvLine."Quantity (Base)", 1));
         if Rec.ID > NoOfRemaining then
-            Error(Text002, NoOfRemaining, pPurchInvLine."No.");
+            Error(ErrEquipmentQuantityLabel, NoOfRemaining, pPurchInvLine."No.");
 
         if Rec.ID > 0 then begin
-            //ERROR(ErrOrderLineExists,pPurchOrderLine."Document No.",pPurchOrderLine."Line No.");
-            rEq.LockTable(true);
+            Equipment.LockTable(true);
             if pPurchInvLine.Type in [pPurchInvLine.Type::"Fixed Asset", pPurchInvLine.Type::Resource] then
                 NoOfRemaining := 1;
             for i := 1 to Rec.ID do begin
-                rEq.Reset();
-                Clear(rEq);
-                rEq.Init();
+                Equipment.Reset();
+                Clear(Equipment);
+                Equipment.Init();
                 case pPurchInvLine.Type of
                     pPurchInvLine.Type::"Fixed Asset":
                         begin
-                            rEq.Type := rEq.Type::Equipment;
-                            rEq.Validate("No.", pPurchInvLine."No.");
+                            Equipment.Type := Equipment.Type::Equipment;
+                            Equipment.Validate("No.", pPurchInvLine."No.");
                         end;
                     pPurchInvLine.Type::Resource:
                         begin
-                            rEq.Type := rEq.Type::Resource;
-                            rEq.Validate("No.", pPurchInvLine."No.");
+                            Equipment.Type := Equipment.Type::Resource;
+                            Equipment.Validate("No.", pPurchInvLine."No.");
                         end;
                     pPurchInvLine.Type::Item:
                         begin
-                            rEq.Type := rEq.Type::Equipment;
-                            rEq."Item No." := pPurchInvLine."No.";
+                            Equipment.Type := Equipment.Type::Equipment;
+                            Equipment."Item No." := pPurchInvLine."No.";
                         end;
                     else
-                        rEq.Type := rEq.Type::Equipment;
+                        Equipment.Type := Equipment.Type::Equipment;
                 end;  //CASE
 
-                rEq.Description := pPurchInvLine.Description;
-                rEq.Validate("Posted Purchase Invoice No.", pPurchInvLine."Document No.");
-                rEq.Validate("Posted Purch. Invoice Line No.", pPurchInvLine."Line No.");
-                rEq."Category Code" := Rec."Category Code";
-                rEq."Item Category Code" := Rec."Item Category Code";
-                rEq."Product Group Code" := Rec."Product Group Code";
-                if (MainEqExists) and (Rec."Belongs to Equipment No." = '') then
-                    rEq."Belongs to Equipment No." := MainEqNo
+                Equipment.Description := pPurchInvLine.Description;
+                Equipment.Validate("Posted Purchase Invoice No.", pPurchInvLine."Document No.");
+                Equipment.Validate("Posted Purch. Invoice Line No.", pPurchInvLine."Line No.");
+                Equipment."Category Code" := Rec."Category Code";
+                Equipment."Item Category Code" := Rec."Item Category Code";
+                Equipment."Product Group Code" := Rec."Product Group Code";
+                if (MainEquipmentExists) and (Rec."Belongs to Equipment No." = '') then
+                    Equipment."Belongs to Equipment No." := MainEquipmentNumber
                 else
-                    rEq."Belongs to Equipment No." := Rec."Belongs to Equipment No.";
-                rEq.Status_old := rEq.Status_old::new;
-                rEq.Insert(true);
-                LastEqNo := rEq."Equipment No.";
+                    Equipment."Belongs to Equipment No." := Rec."Belongs to Equipment No.";
+                Equipment.Status_old := Equipment.Status_old::new;
+                Equipment.Insert(true);
+                LastEquipmentNumber := Equipment."Equipment No.";
                 NoCreated += 1;
             end;
         end;
@@ -219,7 +212,7 @@ page 50087 "HISEquipment Assign Inv"
 
     internal procedure SetOrderNo(pInvNo: Code[20])
     begin
-        InvNo := pInvNo;
+        InvoiceNumber := pInvNo;
     end;
 
     local procedure GetRemainingQty(pInvNo: Code[20]; pInvLineNo: Integer; pQuantity: Integer): Integer

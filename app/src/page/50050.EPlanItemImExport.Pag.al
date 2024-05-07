@@ -76,8 +76,6 @@ page 50050 "HISEPlan Item Im-/Export"
                 var
                     tFilename: Text[250];
                 begin
-                    //tFilename := FileMgt.OpenFileDialog('Select Eplan Item File', '', 'xml Files (*.xml)|*.xml');
-                    //if tFilename <> '' then
                     EplanMgt.ImportEPlanItemXMLFile(tFilename);
                 end;
             }
@@ -117,7 +115,6 @@ page 50050 "HISEPlan Item Im-/Export"
 
                 trigger OnAction()
                 begin
-                    //tFilename := FileMgt.SaveFileDialog('Save Eplan Item File','','xml Files (*.xml)|*.xml');
                     EplanMgt.CreateEplanItemXMLFile('');
                 end;
             }
@@ -131,7 +128,6 @@ page 50050 "HISEPlan Item Im-/Export"
 
                 trigger OnAction()
                 begin
-                    //tFilename := FileMgt.SaveFileDialog('Save Eplan Item File','','xml Files (*.xml)|*.xml');
                     EplanMgt.BuildChangedEPlanItemXMLFile('');
                 end;
             }
@@ -147,7 +143,7 @@ page 50050 "HISEPlan Item Im-/Export"
                 var
                     tFilename: Text[250];
                 begin
-                    tFilename := 'NavItems.XML'; //FileMgt.SaveFileDialog('Save Eplan Item File', '', 'xml Files (*.xml)|*.xml');
+                    tFilename := 'NavItems.XML';
                     EplanMgt.WriteEplanXmlFile(tFilename);
                 end;
             }
@@ -155,8 +151,6 @@ page 50050 "HISEPlan Item Im-/Export"
             {
                 Caption = 'View Log';
                 Image = Log;
-                //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                //PromotedCategory = Category4;
                 RunObject = page "HISEPlan Log Entries";
                 RunPageView = sorting("Entry No.")
                               order(ascending);
@@ -165,8 +159,6 @@ page 50050 "HISEPlan Item Im-/Export"
             {
                 Caption = 'EPlan Fieldmapping';
                 Image = Map;
-                //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                //PromotedCategory = Category4;
 
                 trigger OnAction()
                 var

@@ -1,0 +1,60 @@
+OBJECT Page 50068 Quantity Enter
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Mengeneingabe;
+               ENU=Quantity Enter];
+  }
+  CONTROLS
+  {
+    { 50000;   ;Container ;
+                Name=Enter Quantity;
+                ContainerType=ContentArea }
+
+    { 50002;1  ;Field     ;
+                SourceExpr=InputText;
+                Editable=FALSE }
+
+    { 50001;1  ;Field     ;
+                SourceExpr=QtyToCreate }
+
+  }
+  CODE
+  {
+    VAR
+      QtyToCreate@50000 : Decimal;
+      InputText@50001 : Text[250];
+      txtInputText@50002 : TextConst 'DEU=Bitte geben Sie eine Menge ein;ENU=Please enter a Quantity';
+
+    PROCEDURE SetQuantity@50001(pQuantity@50000 : Decimal;pInputText@50001 : Text[250]);
+    BEGIN
+      QtyToCreate := pQuantity;
+      InputText := pInputText;
+      IF InputText = '' THEN
+        InputText := txtInputText;
+    END;
+
+    PROCEDURE GetQuantity@50002() : Decimal;
+    BEGIN
+      EXIT(QtyToCreate);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 ?       ?           DAKO    ?            ?
+    }
+    END.
+  }
+}
+

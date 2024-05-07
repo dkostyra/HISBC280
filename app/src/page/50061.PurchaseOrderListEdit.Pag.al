@@ -1,21 +1,6 @@
 page 50061 "HISPurchase Order List Edit"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ECMModule
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-12-13  stw     1594         Implemented ECM Back Again
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 ?       ?           DAKO    ?            ?
-
     Caption = 'Purchase Orders';
     CardPageId = "Purchase Order";
     DeleteAllowed = false;
@@ -174,7 +159,7 @@ page 50061 "HISPurchase Order List Edit"
                 field("Outst. Amt. w. OH Lvl 2 (LCY)"; Rec."HISOutstAmt w. OH Lvl 2 (LCY)") { }
                 field("Outst. Amt. (LCY)"; Rec."HISOutst. Amt. (LCY)") { }
                 field(HISFinishEntry; Rec.HISFinishEntry) { }
-                //field("Created By"; "Created By") { }
+                field("Created By"; Rec.SystemCreatedBy) { }
             }
         }
         area(FactBoxes)
@@ -198,12 +183,6 @@ page 50061 "HISPurchase Order List Edit"
             {
                 Visible = true;
             }
-            // ToDo :ECM File Plan Integration
-            // part(FilePlan; HISFilePlan)
-            // {
-            //     Caption = 'File Plan';
-            //     Description = 'ECM';
-            // }
         }
     }
 
@@ -221,8 +200,6 @@ page 50061 "HISPurchase Order List Edit"
                     Caption = 'Dimensions';
                     Image = Dimensions;
                     Promoted = false;
-                    //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedIsBig = false;
                     ShortcutKey = 'Shift+Ctrl+D';
 
                     trigger OnAction()
@@ -249,8 +226,6 @@ page 50061 "HISPurchase Order List Edit"
                     Caption = 'Approvals';
                     Image = Approvals;
                     Promoted = false;
-                    //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedIsBig = false;
 
                     trigger OnAction()
                     var
@@ -279,8 +254,6 @@ page 50061 "HISPurchase Order List Edit"
                     Caption = 'Receipts';
                     Image = PostedReceipts;
                     Promoted = false;
-                    //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedIsBig = false;
                     RunObject = page "Posted Purchase Receipts";
                     RunPageLink = "Order No." = field("No.");
                     RunPageView = sorting("Order No.");
@@ -290,8 +263,6 @@ page 50061 "HISPurchase Order List Edit"
                     Caption = 'Invoices';
                     Image = Invoice;
                     Promoted = false;
-                    //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedIsBig = false;
                     RunObject = page "Posted Purchase Invoices";
                     RunPageLink = "Order No." = field("No.");
                     RunPageView = sorting("Order No.");
@@ -575,28 +546,16 @@ page 50061 "HISPurchase Order List Edit"
     begin
         SetControlAppearance();
         CurrPage.IncomingDocAttachFactBox.Page.LoadDataFromRecord(Rec);
-        // ToDo : ECM File Plan Integration
-        // // START ECM001.stw
-        // if FilePlanActive then begin
-        //     CurrPage.FilePlan.PAGE.InitECMBridge(Rec.TableName, Rec.GetPosition(false), 0, 0, true, CurrPage.ObjectId);
-        //     CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-        // end;
-        // // STOP ECM001.stw
     end;
     // ToDo : ECM Integration
     trigger OnOpenPage()
     var
         PurchasesPayablesSetup: Record "Purchases & Payables Setup";
-    // _ECMLoc_: Boolean;
-    // ECMManagementLoc: Codeunit "HISECM Management";
     begin
         Rec.SetSecurityFilterOnRespCenter();
 
         JobQueueActive := PurchasesPayablesSetup.JobQueueActive();
 
-        // START ECM001.stw
-        //FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header", 2);
-        // STOP ECM001.stw
     end;
 
     var

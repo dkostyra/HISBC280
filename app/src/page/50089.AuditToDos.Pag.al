@@ -114,13 +114,6 @@ page 50089 "HISAudit To-Dos"
                 var
                     AuditMgt: Codeunit "HISNew Audit Management";
                 begin
-
-                    //IF "Document Type" = 0 THEN
-                    //  cDocNo := "Job No."
-                    //ELSE
-                    //  cDocNo := "Document No.";
-                    //AuditMgt.CreateAudit("Audit Type","Audit Reference","Document Type",cDocNo,"Audit Type Code",Date);
-                    //AuditMgt.CreatAuditFromToDo(Rec);
                     AuditMgt.SaveNewAuditFormToDo(Rec);
                     AuditMgt.CreateTempAudit(Rec, AuditTypeCode);
                 end;

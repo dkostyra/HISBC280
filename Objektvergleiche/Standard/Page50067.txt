@@ -1,0 +1,164 @@
+OBJECT Page 50067 Guarantor Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVSECM14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=BÅrgenkarte;
+               ENU=Guarantor Card];
+    SourceTable=Table50035;
+    PageType=Card;
+    OnOpenPage=VAR
+                 ECMManagementLoc@50000 : Codeunit 50052;
+               BEGIN
+                 FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::Guarantor,2);
+                 QueryActive := ECMManagementLoc.ECMActive(DATABASE::Guarantor,1);
+               END;
+
+    OnNextRecord=BEGIN
+                   NEXT(Steps);
+                   IF FilePlanActive THEN BEGIN
+                     CurrPage.FilePlan.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE),0,0,TRUE,CurrPage.OBJECTID);
+                     CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+                   END;
+                   // Start KVS002
+                   IF QueryActive THEN BEGIN
+                     CurrPage.QueryPart.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE),0,CurrPage.OBJECTID);
+                     CurrPage.QueryPart.PAGE.QueryAction();
+                   END;
+                   // Stop KVS002
+                   EXIT(Steps);
+                 END;
+
+    OnAfterGetRecord=BEGIN
+                       IF FilePlanActive THEN
+                         CurrPage.FilePlan.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE),0,0,FALSE,CurrPage.OBJECTID);
+                       // Start KVS002
+                       IF QueryActive THEN
+                         CurrPage.QueryPart.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE),0,CurrPage.OBJECTID);
+                       // Stop KVS002
+                     END;
+
+    OnModifyRecord=BEGIN
+                     // Start KVS002
+                     IF QueryActive THEN BEGIN
+                       CurrPage.QueryPart.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE), 0,CurrPage.OBJECTID);
+                       CurrPage.QueryPart.PAGE.QueryAction;
+                     END;
+                     // Stop KVS002
+                   END;
+
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=General;
+                GroupType=Group }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="No.";
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+
+                ImplicitType=Code20 }
+
+    { 50003;2  ;Field     ;
+                SourceExpr=Name;
+                ImplicitType=Text100 }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Insurance No.";
+                ImplicitType=Text50 }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Credit Line";
+                ImplicitType=Decimal }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Possible Types of Guarantee";
+                ImplicitType=Text100 }
+
+    { 50007;2  ;Field     ;
+                SourceExpr=Conditions;
+                ImplicitType=Text100 }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Request by";
+                ImplicitType=Option }
+
+    { 50009;2  ;Field     ;
+                SourceExpr="Online Url";
+                ImplicitType=Text250 }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="E-Mail";
+                ImplicitType=Text80 }
+
+    { 50015;1  ;Part      ;
+                Name=QueryPart;
+                CaptionML=[DEU=Vorlage-Dokumente;
+                           ENU=Hitlist];
+                PagePartID=Page5408926;
+                Visible=QueryActive;
+                PartType=Page }
+
+    { 50012;   ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 50011;1  ;Part      ;
+                Name=FilePlan;
+                CaptionML=[DEU=Aktenplan;
+                           ENU=File Plan];
+                Description=KVS Visible TRUE;
+                PagePartID=Page5408929;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 50014;1  ;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 50013;1  ;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      FilePlanActive@50001 : Boolean INDATASET;
+      QueryActive@50000 : Boolean INDATASET;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG  KVS
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001         2022-02-09  HHX24   1596     FilePlan added
+      002         2022-02-18  HHX24   1596_01    QueryPart added
+
+      000         2022-07-14  HHX24              Merged from NAV2016
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 ?       ?           DAKO    ?            ?
+    }
+    END.
+  }
+}
+

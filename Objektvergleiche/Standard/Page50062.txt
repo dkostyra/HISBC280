@@ -1,0 +1,319 @@
+OBJECT Page 50062 Guarantee Statement Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVSECM14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=BÅrgschaftskarte;
+               ENU=Guarantee Statement Card];
+    SourceTable=Table50034;
+    PageType=Card;
+    CardPageID=Guarantee Statement Card;
+    OnOpenPage=VAR
+                 ECMManagementLoc@50000 : Codeunit 50052;
+               BEGIN
+                 // START ECM001.stw
+                 FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Guarantee Statement",2);
+                 QueryActive := ECMManagementLoc.ECMActive(ECMBridge.GetTableID(TABLENAME),1);
+                 // STOP ECM001.stw
+               END;
+
+    OnNextRecord=BEGIN
+                   // START ECM001.stw
+                   NEXT(Steps);
+                   IF FilePlanActive THEN BEGIN
+                     CurrPage.FilePlan.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE),0,0,TRUE,CurrPage.OBJECTID);
+                     CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+                   END;
+                   // Start KVS002
+                   IF QueryActive THEN BEGIN
+                     CurrPage.QueryPart.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE),0,CurrPage.OBJECTID);
+                     CurrPage.QueryPart.PAGE.QueryAction();
+                   END;
+                   // Stop KVS002
+                   EXIT(Steps);
+                   // STOP ECM001.stw
+                 END;
+
+    OnAfterGetRecord=VAR
+                       CDCContiniaLicenseMgt@50000 : Codeunit 6192771;
+                     BEGIN
+                       // START ECM001.stw
+                       IF FilePlanActive THEN
+                         CurrPage.FilePlan.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE),0,0,FALSE,CurrPage.OBJECTID);
+                       // STOP ECM001.stw
+                       // Start KVS002
+                       IF QueryActive THEN
+                         CurrPage.QueryPart.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE),0,CurrPage.OBJECTID);
+                       // Stop KVS002
+
+                       // Start KVS001.TEN
+                       IF CDCContiniaLicenseMgt.HasLicenseAccessToDC THEN BEGIN
+                         CurrPage.DocumentFilesFactbox.PAGE.SetDocument(DATABASE::"Guarantee Statement",0,"No.",0,FALSE);
+                       END;
+                       // Stop KVS001.TEN
+                     END;
+
+    OnNewRecord=BEGIN
+                  IF GETFILTER(Type) IN ['Vendor','Kreditor'] THEN
+                    Type := Type::Vendor;
+                  VALIDATE("Cust. Vend. No.",GETFILTER("Cust. Vend. No."));
+                  "Job No." := GETFILTER("Job No.");
+                  IF Type = Type::Vendor THEN
+                    "Order No." := GETFILTER("Order No.");
+                  IF Type = Type::Customer THEN
+                    Status := 1;
+                END;
+
+    OnModifyRecord=BEGIN
+                     // Start KVS002
+                     IF QueryActive THEN
+                       CurrPage.QueryPart.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE),0,CurrPage.OBJECTID);
+                     // Stop KVS002
+                   END;
+
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=General;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="No.";
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+
+                ImplicitType=Code20 }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Job No.";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 50029;2  ;Field     ;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Cust. Vend. No.";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 50027;2  ;Field     ;
+                SourceExpr="Cust. Vend. Name";
+                ImplicitType=Text50 }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Guarantee Number";
+                ImplicitType=Text80 }
+
+    { 50006;2  ;Field     ;
+                SourceExpr=Guarantor;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 50034;2  ;Field     ;
+                SourceExpr="Guarantor Name";
+                ImplicitType=Text50 }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Guarantee Type";
+                ImplicitType=Code20 }
+
+    { 50035;2  ;Field     ;
+                SourceExpr="Correspondence Type";
+                ImplicitType=Option }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Order Value";
+                ImplicitType=Decimal }
+
+    { 50009;2  ;Field     ;
+                SourceExpr="Guarantee Value";
+                ImplicitType=Decimal }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="Percent of Order Value";
+                ImplicitType=Decimal }
+
+    { 50011;2  ;Field     ;
+                SourceExpr="Begin Date";
+                ImplicitType=Date }
+
+    { 50012;2  ;Field     ;
+                SourceExpr=Duration;
+                ImplicitType=DateFormula }
+
+    { 50013;2  ;Field     ;
+                SourceExpr="Ending Date";
+                ImplicitType=Date }
+
+    { 50030;2  ;Field     ;
+                SourceExpr="Order No.";
+                ImplicitType=Code20 }
+
+    { 50031;2  ;Field     ;
+                SourceExpr="Work Package Code";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 50032;2  ;Field     ;
+                SourceExpr="To-Do No.";
+                OnValidate=VAR
+                             JobBudgetLine@50000 : Record 5026261;
+                           BEGIN
+                             JobBudgetLine.SETRANGE("Job No.","Job No.");
+                             JobBudgetLine.SETRANGE("To-Do No.","To-Do No.");
+
+                             IF JobBudgetLine.FINDFIRST THEN
+                               "Work Package Code" := JobBudgetLine."Work Package Code";
+
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 50033;2  ;Field     ;
+                SourceExpr=Consumption;
+                ImplicitType=Decimal }
+
+    { 50020;2  ;Field     ;
+                SourceExpr=Status;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Option }
+
+    { 50022;2  ;Field     ;
+                SourceExpr="Courier Tracking Number";
+                ImplicitType=Text50 }
+
+    { 50021;1  ;Group     ;
+                Name=Detail;
+                CaptionML=[DEU=Details;
+                           ENU=Detail];
+                GroupType=Group }
+
+    { 50014;2  ;Field     ;
+                SourceExpr=Limited;
+                ImplicitType=Boolean }
+
+    { 50015;2  ;Field     ;
+                SourceExpr="Use attached Text";
+                ImplicitType=Boolean }
+
+    { 50016;2  ;Field     ;
+                SourceExpr="Sample Text of the Insurer";
+                ImplicitType=Boolean }
+
+    { 50017;2  ;Field     ;
+                SourceExpr="Without Deposit";
+                ImplicitType=Boolean }
+
+    { 50018;2  ;Field     ;
+                SourceExpr="On first request";
+                ImplicitType=Boolean }
+
+    { 50019;2  ;Field     ;
+                SourceExpr="without a reduction clause";
+                ImplicitType=Boolean }
+
+    { 50023;2  ;Field     ;
+                SourceExpr="Status changed at";
+                ImplicitType=Date }
+
+    { 50024;2  ;Field     ;
+                SourceExpr="Status changed by";
+                ImplicitType=Code50 }
+
+    { 50028;1  ;Part      ;
+                SubPageLink=Primary Key Field 1 Value=FIELD(No.);
+                PagePartID=Page50066;
+                PartType=Page }
+
+    { 50039;1  ;Part      ;
+                Name=QueryPart;
+                CaptionML=[DEU=Vorlage-Dokumente;
+                           ENU=Hitlist];
+                PagePartID=Page5408926;
+                Visible=QueryActive;
+                PartType=Page }
+
+    { 50025;   ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 50038;1  ;Part      ;
+                Name=DocumentFilesFactbox;
+                PagePartID=Page6085759;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 50026;1  ;Part      ;
+                Name=FilePlan;
+                CaptionML=[DEU=Aktenplan;
+                           ENU=File Plan];
+                Description=ECM;
+                PagePartID=Page5408929;
+                PartType=Page }
+
+    { 50036;1  ;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 50037;1  ;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+    VAR
+      FilePlanActive@50001 : Boolean INDATASET;
+      QueryActive@50000 : Boolean INDATASET;
+      ECMBridge@50002 : Codeunit 5408907;
+      GeneralLib@50003 : Codeunit 50052;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ECMModule
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-13  stw     1594         Implemented ECM Back Again
+      000 2022-02-01  TEN     1622         Guarantee Statements: added Code, added DocumentFiles FB
+      001 2022-02-09  MFE     1596         FilePlan added
+      002 2022-02-18  MFE     1596_01      QueryPart added
+      003 2022-07-14  TEN                  Continia Document Factobx
+    }
+    END.
+  }
+}
+

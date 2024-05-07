@@ -2,13 +2,6 @@ page 50060 "HISArch. Purch. Order Lines"
 {
     ApplicationArea = All;
     Caption = 'Arch. Purch. Order Lines';
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 ?       ?           DAKO    ?            ?
-
     DeleteAllowed = false;
     Editable = false;
     InsertAllowed = false;

@@ -42,22 +42,22 @@ page 50114 "HISEquipment Missing Resources"
 
                 trigger OnAction()
                 var
-                    rEq: Record HISEquipment;
-                    rRes: Record Resource;
+                    Equipment: Record HISEquipment;
+                    Resource: Record Resource;
                     i: Integer;
                 begin
-                    CurrPage.SetSelectionFilter(rRes);
-                    if rRes.FindSet() then
+                    CurrPage.SetSelectionFilter(Resource);
+                    if Resource.FindSet() then
                         repeat
-                            rEq.Init();
-                            rEq.Type := rEq.Type::"Occupational Safety";
-                            rEq.Validate("No.", rRes."No.");
-                            rEq."Equipment No." := '';
-                            rEq.Insert(true);
+                            Equipment.Init();
+                            Equipment.Type := Equipment.Type::"Occupational Safety";
+                            Equipment.Validate("No.", Resource."No.");
+                            Equipment."Equipment No." := '';
+                            Equipment.Insert(true);
                             i += 1;
-                            Rec.Get(rRes."No.");
+                            Rec.Get(Resource."No.");
                             Rec.Delete();
-                        until rRes.Next() = 0;
+                        until Resource.Next() = 0;
                     Message(Text001, i);
                 end;
             }
@@ -74,22 +74,22 @@ page 50114 "HISEquipment Missing Resources"
 
     local procedure SearchMissingResources()
     var
-        rEq: Record HISEquipment;
-        rRes: Record Resource;
+        Equipment: Record HISEquipment;
+        Resource: Record Resource;
     begin
         Rec.DeleteAll();
-        rRes.SetRange(Blocked, false);
-        rRes.SetFilter("Resource Group No.", '<>%1', '');
-        if rRes.FindSet() then
+        Resource.SetRange(Blocked, false);
+        Resource.SetFilter("Resource Group No.", '<>%1', '');
+        if Resource.FindSet() then
             repeat
-                rEq.SetRange(Type, rEq.Type::"Occupational Safety");
-                rEq.SetRange("No.", rRes."No.");
-                if not rEq.FindFirst() then begin
+                Equipment.SetRange(Type, Equipment.Type::"Occupational Safety");
+                Equipment.SetRange("No.", Resource."No.");
+                if not Equipment.FindFirst() then begin
                     Rec.Init();
-                    Rec.TransferFields(rRes);
+                    Rec.TransferFields(Resource);
                     Rec.Insert();
                 end;
-            until rRes.Next() = 0;
+            until Resource.Next() = 0;
     end;
 }
 

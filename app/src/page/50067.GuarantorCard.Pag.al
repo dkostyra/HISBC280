@@ -28,21 +28,12 @@ page 50067 "HISGuarantor Card"
                 field("Online Url"; Rec."Online Url") { }
                 field("E-Mail"; Rec."E-Mail") { }
             }
-            // part(QueryPart; HISHitlistByPart)
-            // {
-            //     Caption = 'Hitlist';
-            //     Visible = QueryActive;
-            // }
+
         }
         area(FactBoxes)
         {
             // ToDo :ECM File Plan Integration
-            // part(FilePlan; HISFilePlan)
-            // {
-            //     Caption = 'File Plan';
-            //     Description = 'KVS Visible TRUE';
-            //     Visible = true;
-            // }
+
             systempart(Links; Links)
             {
                 Visible = false;

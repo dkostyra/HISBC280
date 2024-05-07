@@ -1,0 +1,81 @@
+OBJECT Page 50056 Audit Sequence
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.01.23;
+    Time=15:33:18;
+    Version List=HIS14.00,KVS14.15;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Audit Sequenzen;
+               ENU=Audit Sequence Setup];
+    SourceTable=Table50029;
+    PageType=List;
+    OnNewRecord=BEGIN
+                  "No. of Audits in Period" := 1;
+                END;
+
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Audit Type";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Audit Type Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 50009;2  ;Field     ;
+                SourceExpr="Starting Date";
+                ImplicitType=Date }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="Ending Date";
+                ImplicitType=Date }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Audit Period";
+                ImplicitType=Option }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Min. Net Amount";
+                ImplicitType=Decimal }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Audit Reference";
+                ImplicitType=Code20 }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Reference Name";
+                ImplicitType=Text100 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 ?       ?           DAKO    ?            ?
+    }
+    END.
+  }
+}
+

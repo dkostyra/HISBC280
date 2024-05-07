@@ -103,11 +103,7 @@ page 50062 "HISGuarantee Statement Card"
             {
                 SubPageLink = "Primary Key Field 1 Value" = field("No.");
             }
-            // part(QueryPart; HISHitlistByPart)
-            // {
-            //     Caption = 'Hitlist';
-            //     Visible = QueryActive;
-            // }
+
         }
         area(FactBoxes)
         {
@@ -116,11 +112,6 @@ page 50062 "HISGuarantee Statement Card"
                 Visible = true;
             }
             // ToDo : ECM File Plan Integration
-            // part(FilePlan; HISFilePlan)
-            // {
-            //     Caption = 'File Plan';
-            //     Description = 'ECM';
-            // }
             systempart(Links; Links)
             {
                 Visible = false;
@@ -135,29 +126,11 @@ page 50062 "HISGuarantee Statement Card"
     var
         CDCContiniaLicenseMgt: Codeunit "CDC Continia License Mgt.";
     begin
-        // ToDo : ECM File Plan Integration
-        // // START ECM001.stw
-        // if FilePlanActive then
-        //     CurrPage.FilePlan.PAGE.InitECMBridge(Rec.TableName, Rec.GetPosition(false), 0, 0, false, CurrPage.ObjectId);
-        // // STOP ECM001.stw
-        // // Start KVS002
-        // if QueryActive then
-        //     CurrPage.QueryPart.PAGE.InitECMBridge(Rec.TableName, Rec.GetPosition(false), 0, CurrPage.ObjectId);
-        // // Stop KVS002
 
-        // Start KVS001.TEN
         if CDCContiniaLicenseMgt.HasLicenseAccessToDC() then
             CurrPage.DocumentFilesFactbox.Page.SetDocument(Database::"HISGuarantee Statement", 0, Rec."No.", 0, false);
-        // Stop KVS001.TEN
-    end;
 
-    // trigger OnModifyRecord(): Boolean
-    // begin
-    //     // Start KVS002
-    //     if QueryActive then
-    //         CurrPage.QueryPart.PAGE.InitECMBridge(Rec.TableName, Rec.GetPosition(false), 0, CurrPage.ObjectId);
-    //     // Stop KVS002
-    // end;
+    end;
 
     trigger OnNewRecord(BelowxRec: Boolean)
     var
@@ -173,7 +146,6 @@ page 50062 "HISGuarantee Statement Card"
         if Rec.Type = Enum::HISPartnerType::Customer then
             Rec.Status := Enum::HISGuaranteeStatementStatus::"Not yet applied";
     end;
-    //ECMBridge: Codeunit ECMBridge;
-    //GeneralLib: Codeunit "ECM Management";
+
 }
 

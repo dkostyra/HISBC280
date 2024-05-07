@@ -46,40 +46,19 @@ page 50063 "HISGuarantee Statement List"
             {
             }
             // ToDo :ECM File Plan Integration
-            // part(FilePlan; HISFilePlan)
-            // {
-            //     Caption = 'File Plan';
-            //     Description = 'KVS Visible TRUE';
-            //     Visible = true;
-            // }
+
             systempart(Notes; Notes)
             {
             }
         }
     }
 
-    // trigger OnAfterGetCurrRecord()
-    // begin
-    //     // START ECM001.stw
-    //     if FilePlanActive then begin
-    //         CurrPage.FilePlan.PAGE.InitECMBridge(Rec.TableName, Rec.GetPosition(false), 0, 0, true, CurrPage.ObjectId);
-    //         CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-    //     end;
-    //     // STOP ECM001.stw
-    // end;
-
     trigger OnOpenPage()
     var
-        //ECMManagementLoc: Codeunit "ECM Management";
         CDCContiniaLicenseMgt: Codeunit "CDC Continia License Mgt.";
     begin
-        // START ECM001.stw
-        //FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"HISGuarantee Statement", 2);
-        // STOP ECM001.stw
-        // Start KVS001.TEN
         if CDCContiniaLicenseMgt.HasLicenseAccessToDC() then
             CurrPage.DocumentFilesFactbox.Page.SetDocument(Database::"HISGuarantee Statement", 0, Rec."No.", 0, false);
-        // Stop KVS001.TEN
     end;
 }
 
