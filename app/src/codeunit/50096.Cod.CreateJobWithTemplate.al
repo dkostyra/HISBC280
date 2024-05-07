@@ -5,7 +5,7 @@ codeunit 50096 HISCreateJobWithTemplate
     local procedure GetJobNoOnBeforeInitNoSeries(var JobTemplate: Record "KVSPSAJob Template"; var Job: Record Job; xJob: Record Job; var IsHandled: Boolean)
     var
         JobSetup: Record "Jobs Setup";
-        SingleInstanceMgt: Codeunit "HISSingle Instance Mgt";
+        SingleInstanceMgt: Codeunit HISSingleInstanceManagement;
         NoSeriesMgt: Codeunit NoSeriesManagement;
         NoSeriesCode: Code[20];
     begin
@@ -30,7 +30,7 @@ codeunit 50096 HISCreateJobWithTemplate
     local procedure TransferAndClearFieldsOnCopyFieldsFromTemplate(var Job: Record Job; var JobTemplate: Record "KVSPSAJob Template")
     var
         JobSetup: Record "Jobs Setup";
-        SingleInstanceMgt: Codeunit "HISSingle Instance Mgt";
+        SingleInstanceMgt: Codeunit HISSingleInstanceManagement;
         NoSeriesCode: Code[20];
     begin
         Job."KVSPSAResponsibility Center" := JobTemplate."HISResponsibility Center";

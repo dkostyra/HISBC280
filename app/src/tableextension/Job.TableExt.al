@@ -604,11 +604,6 @@ tableextension 50038 HISJob extends Job
         ExistingAdditionRate.DeleteAll(false);
     end;
 
-    var
-        ZeroDateFormula: DateFormula;
-
-        InternalErrorErr: Label 'Internal Error. Parameter is not valid.';
-
     procedure AssistEditWithoutWriting(JobVar: Record Job): Boolean
     var
         JobsSetup: Record "Jobs Setup";
