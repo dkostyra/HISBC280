@@ -1,4 +1,4 @@
-pageextension 50056 "HISPostedPurchInvoiceSubform" extends "Posted Purch. Invoice Subform"
+pageextension 50056 HISPostedPurchInvoiceSubform extends "Posted Purch. Invoice Subform"
 {
     layout
     {
@@ -38,7 +38,6 @@ pageextension 50056 "HISPostedPurchInvoiceSubform" extends "Posted Purch. Invoic
             {
                 ApplicationArea = All;
                 Caption = 'Show Purchase Order';
-
                 Image = "Order";
 
                 trigger OnAction()
@@ -52,7 +51,6 @@ pageextension 50056 "HISPostedPurchInvoiceSubform" extends "Posted Purch. Invoic
             {
                 ApplicationArea = All;
                 Caption = 'Equipment Card';
-
                 Image = MaintenanceRegistrations;
 
                 trigger OnAction()
@@ -80,4 +78,3 @@ pageextension 50056 "HISPostedPurchInvoiceSubform" extends "Posted Purch. Invoic
         }
     }
 }
-

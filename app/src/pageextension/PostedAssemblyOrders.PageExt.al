@@ -2,24 +2,18 @@ pageextension 50104 "HISPosted Assembly Orders" extends "Posted Assembly Orders"
 {
     actions
     {
-        //Unsupported feature: Code Modification on "Print(Action 20).OnAction".
+        modify(Print)
+        {
+            Description = 'Prevents printing empty records.';
 
-        //trigger OnAction()
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        CurrPage.SetSelectionFilter(PostedAssemblyHeader);
-        PostedAssemblyHeader.PrintRecords(true);
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        CurrPage.SetSelectionFilter(PostedAssemblyHeader);
-        if PostedAssemblyHeader.FindFirst then  // HIS.DAKO++
-          PostedAssemblyHeader.PrintRecords(true);
-        */
-        //end;
+            trigger OnBeforeAction()
+            var
+                PostedAssemblyHeader: Record "Posted Assembly Header";
+            begin
+                CurrPage.SetSelectionFilter(PostedAssemblyHeader);
+                if not PostedAssemblyHeader.FindFirst() then
+                    Error('');
+            end;
+        }
     }
 }

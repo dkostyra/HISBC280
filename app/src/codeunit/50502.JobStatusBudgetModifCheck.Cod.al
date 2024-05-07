@@ -392,6 +392,17 @@ codeunit 50502 HISJobStatusBudgetModifCheck
         exit(UserSetupLoc."HISAllow Job Status Change");
     end;
 
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Line", OnBeforeModifyEvent, '', false, false)]
+    local procedure CalculateAdditionsBeforeModifyPSAJobBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line")
+    begin
+        if Rec.IsTemporary then
+            exit;
+
+        if Rec.CurrentCompany <> CompanyName then
+            Error(CompanyNotHandledErr);
+        CheckUserPermissionBeforeModificationBudgetLine(Rec, xRec);
+    end;
+
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterValidateEvent, "KVSPSAJob No.", false, false)]
     local procedure CheckFinalInvoiceInJobAfterValidateJobNoInPurchaseHeader(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
     begin
@@ -1173,16 +1184,4 @@ codeunit 50502 HISJobStatusBudgetModifCheck
         if ModificationIsNotAllowedPSPLine(Rec) then
             Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec."Unit Price (LCY)"), Rec.GetLineNoAndUniquePos());
     end;
-
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Line", OnBeforeModifyEvent, '', false, false)]
-    local procedure CalculateAdditionsBeforeModifyPSAJobBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; var xRec: Record "KVSPSA Job Budget Line")
-    begin
-        if Rec.IsTemporary then
-            exit;
-
-        if Rec.CurrentCompany <> CompanyName then
-            Error(CompanyNotHandledErr);
-        CheckUserPermissionBeforeModificationBudgetLine(Rec, xRec);
-    end;
-
 }

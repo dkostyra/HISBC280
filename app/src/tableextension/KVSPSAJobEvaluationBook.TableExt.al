@@ -1,4 +1,4 @@
-tableextension 50197 "HISKVSPSAJobEvaluationBook" extends "KVSPSAJob Evaluation Book"
+tableextension 50197 HISKVSPSAJobEvaluationBook extends "KVSPSAJob Evaluation Book"
 {
     fields
     {

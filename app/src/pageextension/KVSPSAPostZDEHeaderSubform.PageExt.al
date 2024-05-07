@@ -1,4 +1,4 @@
-pageextension 50243 "HISKVSPSAPostZDEHeaderSubform" extends "KVSPSAPost. ZDE-Header Subform"
+pageextension 50243 HISKVSPSAPostZDEHeaderSubform extends "KVSPSAPost. ZDE-Header Subform"
 {
     layout
     {

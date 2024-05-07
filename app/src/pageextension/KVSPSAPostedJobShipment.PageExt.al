@@ -11,17 +11,14 @@ pageextension 50217 HISKVSPSAPostedJobShipment extends "KVSPSAPosted Job Shipmen
                 field("HISPurchaser Code"; Rec."HISPurchaser Code")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISShipping Agent Code"; Rec."Shipping Agent Code")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISShipping Contact"; Rec."HISShipping Contact")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISShipment Date"; Rec."Shipment Date")
                 {
@@ -30,24 +27,20 @@ pageextension 50217 HISKVSPSAPostedJobShipment extends "KVSPSAPosted Job Shipmen
                 field("HISYour order"; Rec."HISYour order")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISOrder No."; Rec."HISOrder No.")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISTotal Gross Weight"; Rec."HISTotal Gross Weight")
                 {
                     ApplicationArea = All;
-
                 }
             }
             part(HISPostJobShipmentPalletLine; HISPostJobShipmentPalletLine)
             {
                 ApplicationArea = All;
                 Caption = 'Pallet allocation';
-
                 SubPageLink = "Document Type" = field("Document Type"),
                               "Document No." = field("No.");
             }
@@ -62,7 +55,6 @@ pageextension 50217 HISKVSPSAPostedJobShipment extends "KVSPSAPosted Job Shipmen
             {
                 ApplicationArea = All;
                 Caption = 'Print Shipment';
-
                 Ellipsis = true;
                 Image = Print;
                 Promoted = true;
@@ -78,7 +70,6 @@ pageextension 50217 HISKVSPSAPostedJobShipment extends "KVSPSAPosted Job Shipmen
             {
                 ApplicationArea = All;
                 Caption = 'Print Finishing Message';
-
                 Ellipsis = true;
                 Image = Print;
                 Promoted = true;
@@ -93,4 +84,3 @@ pageextension 50217 HISKVSPSAPostedJobShipment extends "KVSPSAPosted Job Shipmen
         }
     }
 }
-

@@ -29,7 +29,7 @@ table 50009 "HISSAP Interface Protocol"
         {
             Caption = 'Interface';
         }
-        field(6; Direction; enum HISSAPDirection)
+        field(6; Direction; Enum HISSAPDirection)
         {
             Caption = 'Direction';
         }

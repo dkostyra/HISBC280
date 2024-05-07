@@ -11,4 +11,3 @@ pageextension 50042 "HISSales Cr. Memo Subform" extends "Sales Cr. Memo Subform"
         }
     }
 }
-

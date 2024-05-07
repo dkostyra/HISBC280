@@ -1,4 +1,4 @@
-page 50083 "HISPosted Assembly Packing"
+page 50083 HISPostedAssemblyPacking
 {
     ApplicationArea = All;
     Caption = 'Posted Assembly Packing';
@@ -27,4 +27,3 @@ page 50083 "HISPosted Assembly Packing"
         }
     }
 }
-

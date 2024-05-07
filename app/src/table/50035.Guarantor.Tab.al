@@ -70,7 +70,9 @@ table 50035 HISGuarantor
         end;
     end;
 
-
+    var
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        NoSeriesManagement: Codeunit NoSeriesManagement;
 
     internal procedure AssistEdit(OldGuarantor: Record HISGuarantor): Boolean
     var
@@ -87,8 +89,4 @@ table 50035 HISGuarantor
             exit(true);
         end;
     end;
-
-    var
-        GeneralLedgerSetup: Record "General Ledger Setup";
-        NoSeriesManagement: Codeunit NoSeriesManagement;
 }

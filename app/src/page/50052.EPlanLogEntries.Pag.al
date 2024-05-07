@@ -26,4 +26,3 @@ page 50052 "HISEPlan Log Entries"
         }
     }
 }
-

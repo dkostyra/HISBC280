@@ -134,4 +134,3 @@ page 50028 "HISEquipment Entry SubPage"
         Rec.Date := Today;
     end;
 }
-

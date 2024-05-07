@@ -1,4 +1,4 @@
-pageextension 50054 "HISPostedPurchaseRcptSubform" extends "Posted Purchase Rcpt. Subform"
+pageextension 50054 HISPostedPurchaseRcptSubform extends "Posted Purchase Rcpt. Subform"
 {
     layout
     {
@@ -15,4 +15,3 @@ pageextension 50054 "HISPostedPurchaseRcptSubform" extends "Posted Purchase Rcpt
         }
     }
 }
-

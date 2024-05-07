@@ -9,10 +9,8 @@ tableextension 50011 "HISSales Header" extends "Sales Header"
         }
         modify("KVSPSAJob No.")
         {
-
-            TableRelation = Job."No." WHERE(Blocked = FILTER(" "),
-            Status = FILTER(<> Completed));
-
+            TableRelation = Job."No." where(Blocked = filter(" "),
+            Status = filter(<> Completed));
         }
         field(50000; "HISFinish Entry"; Boolean)
         {

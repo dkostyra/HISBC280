@@ -1,4 +1,4 @@
-tableextension 50138 "HISKVSPSAJobBudgetLineTemplate" extends "KVSPSA Job BudgetLine Template"
+tableextension 50138 HISKVSPSAJobBudgetLineTemplate extends "KVSPSA Job BudgetLine Template"
 {
     fields
     {
@@ -6,13 +6,11 @@ tableextension 50138 "HISKVSPSAJobBudgetLineTemplate" extends "KVSPSA Job Budget
         {
             trigger OnAfterValidate()
             begin
-                calcunitcost();
+                CalcUnitCost();
 
                 FillEffortType();
             end;
         }
-
-
         modify(Quantity)
         {
             trigger OnBeforeValidate()
@@ -22,7 +20,7 @@ tableextension 50138 "HISKVSPSAJobBudgetLineTemplate" extends "KVSPSA Job Budget
 
             trigger OnAfterValidate()
             begin
-                Rec.validate("Invoicing Quantity", OldInvoicingQuantity);
+                Rec.Validate("Invoicing Quantity", OldInvoicingQuantity);
                 if Rec.Type = Enum::KVSPSAJobBudgetLineType::Item then
                     CalcUnitCost();
             end;
@@ -31,10 +29,9 @@ tableextension 50138 "HISKVSPSAJobBudgetLineTemplate" extends "KVSPSA Job Budget
         {
             trigger OnAfterValidate()
             begin
-                calcunitcost();
+                CalcUnitCost();
             end;
         }
-
         field(50000; "HISPurchase By Vendor"; Code[20])
         {
             Caption = 'Purchase By Vendor';
@@ -43,7 +40,7 @@ tableextension 50138 "HISKVSPSAJobBudgetLineTemplate" extends "KVSPSA Job Budget
 
             trigger OnValidate()
             begin
-                calcunitcost();
+                CalcUnitCost();
             end;
 
             trigger OnLookup()
@@ -59,7 +56,6 @@ tableextension 50138 "HISKVSPSAJobBudgetLineTemplate" extends "KVSPSA Job Budget
             AutoFormatType = 2;
             Caption = 'Direct Unit Cost (LCY)';
             DataClassification = CustomerContent;
-
         }
         field(50050; "HISBudget Calculation"; Boolean)
         {
@@ -71,7 +67,6 @@ tableextension 50138 "HISKVSPSAJobBudgetLineTemplate" extends "KVSPSA Job Budget
         {
             Caption = 'Effort Type Code';
             DataClassification = CustomerContent;
-
             TableRelation = "HISEffort Type";
         }
     }
@@ -118,32 +113,6 @@ tableextension 50138 "HISKVSPSAJobBudgetLineTemplate" extends "KVSPSA Job Budget
         end;
     end;
 
-    local procedure LookupVendor(var VendorVar: Record Vendor): Boolean
-    var
-        ItemVendor: Record "Item Vendor";
-    begin
-        if (Rec.Type <> Enum::KVSPSAJobBudgetLineType::Item) or
-          not ItemVendor.ReadPermission
-        then begin
-            VendorVar."No." := Rec."HISPurchase By Vendor";
-            exit(Page.RunModal(0, VendorVar) = Action::LookupOK);
-        end;
-
-        ItemVendor.Init();
-        ItemVendor.SetRange("Item No.", Rec."No.");
-        ItemVendor.SetRange("Vendor No.", Rec."HISPurchase By Vendor");
-        if not ItemVendor.FindLast() then begin
-            ItemVendor."Item No." := Rec."No.";
-            ItemVendor."Vendor No." := Rec."HISPurchase By Vendor";
-        end;
-        ItemVendor.SetRange("Vendor No.");
-        if Page.RunModal(0, ItemVendor) = Action::LookupOK then begin
-            VendorVar.Get(ItemVendor."Vendor No.");
-            exit(true);
-        end;
-        exit(false);
-    end;
-
     local procedure FillEffortType()
     var
         GLAccountLoc: Record "G/L Account";
@@ -178,5 +147,31 @@ tableextension 50138 "HISKVSPSAJobBudgetLineTemplate" extends "KVSPSA Job Budget
             else
                 Rec.FieldError(Rec.Type);
         end;
+    end;
+
+    local procedure LookupVendor(var VendorVar: Record Vendor): Boolean
+    var
+        ItemVendor: Record "Item Vendor";
+    begin
+        if (Rec.Type <> Enum::KVSPSAJobBudgetLineType::Item) or
+          not ItemVendor.ReadPermission
+        then begin
+            VendorVar."No." := Rec."HISPurchase By Vendor";
+            exit(Page.RunModal(0, VendorVar) = Action::LookupOK);
+        end;
+
+        ItemVendor.Init();
+        ItemVendor.SetRange("Item No.", Rec."No.");
+        ItemVendor.SetRange("Vendor No.", Rec."HISPurchase By Vendor");
+        if not ItemVendor.FindLast() then begin
+            ItemVendor."Item No." := Rec."No.";
+            ItemVendor."Vendor No." := Rec."HISPurchase By Vendor";
+        end;
+        ItemVendor.SetRange("Vendor No.");
+        if Page.RunModal(0, ItemVendor) = Action::LookupOK then begin
+            VendorVar.Get(ItemVendor."Vendor No.");
+            exit(true);
+        end;
+        exit(false);
     end;
 }

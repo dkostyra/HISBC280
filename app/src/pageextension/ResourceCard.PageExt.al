@@ -161,4 +161,3 @@ pageextension 50035 "HISResource Card" extends "Resource Card"
         }
     }
 }
-

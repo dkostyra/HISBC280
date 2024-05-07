@@ -35,4 +35,3 @@ page 50075 "HISAssembly Comment Sub"
         Rec.SetupNewLine();
     end;
 }
-

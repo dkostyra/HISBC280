@@ -1,4 +1,4 @@
-page 50105 "HISHKNHRManagementActivities"
+page 50105 HISHKNHRManagementActivities
 {
     ApplicationArea = All;
     Caption = 'Activities';
@@ -18,7 +18,7 @@ page 50105 "HISHKNHRManagementActivities"
 
                     trigger OnDrillDown()
                     begin
-                        PAGE.Run(PAGE::"KVSPSATime Sheet List PSA", TimeSheetHeader);
+                        Page.Run(Page::"KVSPSATime Sheet List PSA", TimeSheetHeader);
                     end;
                 }
 
@@ -111,9 +111,9 @@ page 50105 "HISHKNHRManagementActivities"
 
                     trigger OnDrillDown()
                     var
-                        ParameterHRCockpit: record "KVSPSAHR Cockpit";
+                        ParameterHRCockpit: Record "KVSPSAHR Cockpit";
                     begin
-                        ParameterHRCockpit.type := ParameterHRCockpit.type::New;
+                        ParameterHRCockpit.Type := ParameterHRCockpit.Type::New;
                         OpenHRCockpit(ParameterHRCockpit);
                     end;
                 }
@@ -123,9 +123,9 @@ page 50105 "HISHKNHRManagementActivities"
 
                     trigger OnDrillDown()
                     var
-                        ParameterHRCockpit: record "KVSPSAHR Cockpit";
+                        ParameterHRCockpit: Record "KVSPSAHR Cockpit";
                     begin
-                        ParameterHRCockpit.type := ParameterHRCockpit.type::Update;
+                        ParameterHRCockpit.Type := ParameterHRCockpit.Type::Update;
                         OpenHRCockpit(ParameterHRCockpit);
                     end;
                 }
@@ -299,6 +299,14 @@ page 50105 "HISHKNHRManagementActivities"
         TimeSheetCount: Integer;
         C_PSA001: Label 'Please choose a month.';
 
+    local procedure OpenHRCockpit(ParameterHRCockpit: Record "KVSPSAHR Cockpit")
+    var
+        PSAHRCockpit: Record "KVSPSAHR Cockpit";
+    begin
+        PSAHRCockpit.SetRange(Type, ParameterHRCockpit.Type);
+        Page.Run(Page::"KVSPSAHR Cockpit", PSAHRCockpit);
+    end;
+
     local procedure selectMonth(var startDateVar: Date; var endDateVar: Date): Boolean
     var
         dateLoc: Record Date;
@@ -332,11 +340,11 @@ page 50105 "HISHKNHRManagementActivities"
 
     local procedure SetCounter()
     var
-        PSAHRCockpit: Record "KVSPSAHR Cockpit";
         TECueDevicesLoc: Record "CRK Cue";
         IncHRDataErrorLogLoc: Record "HISIncoming HR Data Error Log";
         SAPGLDataBufferLoc: Record "HISSAP G/L Data Buffer";
         SAPIncGLDataErrorLogLoc: Record "HISSAP Inc. G/L Data Error Log";
+        PSAHRCockpit: Record "KVSPSAHR Cockpit";
         TVSetupV1Loc: Record TempVisionSetupVol1TVX;
     begin
         TVSetupV1Loc.Get('1');
@@ -355,13 +363,5 @@ page 50105 "HISHKNHRManagementActivities"
         GLImportCount := SAPGLDataBufferLoc.Count;
         GLImportErrorCount := SAPIncGLDataErrorLogLoc.Count;
         TEAccToApprove := TECueDevicesLoc.CountTEAccountFinishEntry();
-    end;
-
-    local procedure OpenHRCockpit(ParameterHRCockpit: record "KVSPSAHR Cockpit")
-    var
-        PSAHRCockpit: Record "KVSPSAHR Cockpit";
-    begin
-        PSAHRCockpit.SetRange(Type, ParameterHRCockpit.Type);
-        page.run(Page::"KVSPSAHR Cockpit", PSAHRCockpit);
     end;
 }

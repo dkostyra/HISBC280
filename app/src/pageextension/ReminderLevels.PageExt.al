@@ -15,4 +15,3 @@ pageextension 50084 "HISReminder Levels" extends "Reminder Levels"
         }
     }
 }
-

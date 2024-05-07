@@ -1,4 +1,4 @@
-pageextension 50157 "HISMyJobs" extends "My Jobs"
+pageextension 50157 HISMyJobs extends "My Jobs"
 {
     layout
     {

@@ -18,4 +18,3 @@ page 50038 "HISAudit Help Texts"
         }
     }
 }
-

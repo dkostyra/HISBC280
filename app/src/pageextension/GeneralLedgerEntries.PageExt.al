@@ -39,4 +39,3 @@ pageextension 50007 "HISGeneral Ledger Entries" extends "General Ledger Entries"
         }
     }
 }
-

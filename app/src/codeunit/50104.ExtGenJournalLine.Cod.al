@@ -3,13 +3,12 @@ codeunit 50104 "HISExt. Gen. Journal Line"
     var
         DimensionManagement: Codeunit DimensionManagement;
 
-    [EventSubscriber(ObjectType::Table, Database::"Gen. Journal Line", OnBeforeInsertEvent, '', false, false)]
-    local procedure GetFAPostingDimBeforeInsertGenJournalLine(var Rec: Record "Gen. Journal Line"; RunTrigger: Boolean)
+    local procedure GetFAPostingTypeDim(var GenJournalLineVar: Record "Gen. Journal Line")
+    var
+        FAPostingTypeDimensionsLoc: Record "HISFA Posting Type Dimensions";
     begin
-        if not RunTrigger then
-            exit;
-
-        GetFAPostingTypeDim(Rec);
+        FAPostingTypeDimensionsLoc.AssignFAPostingDim(GenJournalLineVar."FA Posting Type", GenJournalLineVar."FA Reclassification Entry", GenJournalLineVar."Dimension Set ID");
+        DimensionManagement.UpdateGlobalDimFromDimSetID(GenJournalLineVar."Dimension Set ID", GenJournalLineVar."Shortcut Dimension 1 Code", GenJournalLineVar."Shortcut Dimension 2 Code");
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Gen. Journal Line", OnAfterValidateEvent, "Bal. Account No.", false, false)]
@@ -24,11 +23,12 @@ codeunit 50104 "HISExt. Gen. Journal Line"
         GetFAPostingTypeDim(Rec);
     end;
 
-    local procedure GetFAPostingTypeDim(var GenJournalLineVar: Record "Gen. Journal Line")
-    var
-        FAPostingTypeDimensionsLoc: Record "HISFA Posting Type Dimensions";
+    [EventSubscriber(ObjectType::Table, Database::"Gen. Journal Line", OnBeforeInsertEvent, '', false, false)]
+    local procedure GetFAPostingDimBeforeInsertGenJournalLine(var Rec: Record "Gen. Journal Line"; RunTrigger: Boolean)
     begin
-        FAPostingTypeDimensionsLoc.AssignFAPostingDim(GenJournalLineVar."FA Posting Type", GenJournalLineVar."FA Reclassification Entry", GenJournalLineVar."Dimension Set ID");
-        DimensionManagement.UpdateGlobalDimFromDimSetID(GenJournalLineVar."Dimension Set ID", GenJournalLineVar."Shortcut Dimension 1 Code", GenJournalLineVar."Shortcut Dimension 2 Code");
+        if not RunTrigger then
+            exit;
+
+        GetFAPostingTypeDim(Rec);
     end;
 }

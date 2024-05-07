@@ -15,4 +15,3 @@ pageextension 50048 "HISPosted Sales Shpt. Subform" extends "Posted Sales Shpt. 
         }
     }
 }
-

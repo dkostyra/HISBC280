@@ -5,24 +5,17 @@ codeunit 50015 "Purch. Doc. Posting Group Mgt."
         Text004: Label 'Do you want to change %1?';
         Text016: Label 'If you change %1 in related %2 %3, the existing purchase lines will be deleted and new purchase lines based on the new information in the header will be created.\\';
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterValidateEvent, "Gen. Bus. Posting Group", false, false)]
-    local procedure SyncGenBusPostGroupBetweenPurchInvAndOrderAfterValidateInT38(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
+    local procedure CheckDestinatinDocIfUnposted(pPurchHeader: Record "Purchase Header")
+    var
+        PurchLine: Record "Purchase Line";
     begin
-        if Rec.IsTemporary or not (Rec."Document Type" in [Rec."Document Type"::Order, Rec."Document Type"::Invoice]) then
-            exit;
-
-        if Rec."Gen. Bus. Posting Group" <> xRec."Gen. Bus. Posting Group" then
-            CopyGenBusPostGroup(Rec);
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterValidateEvent, "VAT Bus. Posting Group", false, false)]
-    local procedure SyncVATBusPostGroupBetweenPurchInvAndOrderAfterValidateInT38(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
-    begin
-        if Rec.IsTemporary or not (Rec."Document Type" in [Rec."Document Type"::Order, Rec."Document Type"::Invoice]) then
-            exit;
-
-        if Rec."VAT Bus. Posting Group" <> xRec."VAT Bus. Posting Group" then
-            CopyVATBusPostGroup(Rec);
+        PurchLine.SetRange("Document Type", pPurchHeader."Document Type");
+        PurchLine.SetRange("Document No.", pPurchHeader."No.");
+        PurchLine.SetFilter(Type, '<>%1', 0);
+        if PurchLine.FindSet(false) then
+            repeat
+                PurchLine.TestField("Qty. Received (Base)", 0);
+            until PurchLine.Next() = 0;
     end;
 
     local procedure CopyGenBusPostGroup(SourcePurchHeaderPar: Record "Purchase Header")
@@ -147,16 +140,23 @@ codeunit 50015 "Purch. Doc. Posting Group Mgt."
             until PurchaseLineLoc.Next() = 0;
     end;
 
-    local procedure CheckDestinatinDocIfUnposted(pPurchHeader: Record "Purchase Header")
-    var
-        PurchLine: Record "Purchase Line";
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterValidateEvent, "Gen. Bus. Posting Group", false, false)]
+    local procedure SyncGenBusPostGroupBetweenPurchInvAndOrderAfterValidateInT38(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
     begin
-        PurchLine.SetRange("Document Type", pPurchHeader."Document Type");
-        PurchLine.SetRange("Document No.", pPurchHeader."No.");
-        PurchLine.SetFilter(Type, '<>%1', 0);
-        if PurchLine.FindSet(false) then
-            repeat
-                PurchLine.TestField("Qty. Received (Base)", 0);
-            until PurchLine.Next() = 0;
+        if Rec.IsTemporary or not (Rec."Document Type" in [Rec."Document Type"::Order, Rec."Document Type"::Invoice]) then
+            exit;
+
+        if Rec."Gen. Bus. Posting Group" <> xRec."Gen. Bus. Posting Group" then
+            CopyGenBusPostGroup(Rec);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterValidateEvent, "VAT Bus. Posting Group", false, false)]
+    local procedure SyncVATBusPostGroupBetweenPurchInvAndOrderAfterValidateInT38(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
+    begin
+        if Rec.IsTemporary or not (Rec."Document Type" in [Rec."Document Type"::Order, Rec."Document Type"::Invoice]) then
+            exit;
+
+        if Rec."VAT Bus. Posting Group" <> xRec."VAT Bus. Posting Group" then
+            CopyVATBusPostGroup(Rec);
     end;
 }

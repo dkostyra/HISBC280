@@ -12,4 +12,3 @@ pageextension 50098 "HISChart of Accounts Overview" extends "Chart of Accounts O
         }
     }
 }
-

@@ -34,4 +34,3 @@ page 50401 HISPostJobShipmentPalletLine
         }
     }
 }
-

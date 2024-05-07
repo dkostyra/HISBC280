@@ -22,7 +22,6 @@ pageextension 50629 "HISOPP Cash Book Journal" extends "OPP Cash Book Journal"
             field("HISBudget Line No."; Rec."KVSPSABudget Line No.")
             {
                 ApplicationArea = All;
-
             }
         }
     }
@@ -34,7 +33,6 @@ pageextension 50629 "HISOPP Cash Book Journal" extends "OPP Cash Book Journal"
             {
                 ApplicationArea = All;
                 Caption = 'Excel Export/Import';
-
                 Image = Excel;
                 Promoted = true;
                 PromotedCategory = Process;

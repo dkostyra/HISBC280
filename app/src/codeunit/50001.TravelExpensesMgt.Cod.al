@@ -1,16 +1,5 @@
 codeunit 50001 "HISTravel Expenses Mgt."
 {
-    [EventSubscriber(ObjectType::Table, Database::"CRK Part Account", OnAfterInsertEvent, '', false, false)]
-    local procedure SetCountryCodeOnTEPartAccount(var Rec: Record "CRK Part Account"; RunTrigger: Boolean)
-    var
-        CRKSetupLoc: Record "CRK Setup";
-    begin
-        if Rec.IsTemporary or not RunTrigger then
-            exit;
-        CRKSetupLoc.Get();
-        Rec."Country Code" := CRKSetupLoc."Country Code";
-    end;
-
     internal procedure TEFixRates(var CRKPartAccountVar: Record "CRK Part Account")
     var
         TravelExpensesFixRate: Page "HISTravel Expenses fix rate";
@@ -36,5 +25,16 @@ codeunit 50001 "HISTravel Expenses Mgt."
                                 CRKPartAccountVar."Travel-Type");
         TravelExpensesFixRate.Abspeichern();
         Clear(TravelExpensesFixRate);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"CRK Part Account", OnAfterInsertEvent, '', false, false)]
+    local procedure SetCountryCodeOnTEPartAccount(var Rec: Record "CRK Part Account"; RunTrigger: Boolean)
+    var
+        CRKSetupLoc: Record "CRK Setup";
+    begin
+        if Rec.IsTemporary or not RunTrigger then
+            exit;
+        CRKSetupLoc.Get();
+        Rec."Country Code" := CRKSetupLoc."Country Code";
     end;
 }

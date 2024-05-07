@@ -38,30 +38,6 @@ codeunit 50017 "HISGuarantee - Register"
         Text006: Label 'The following error occurred when performing %1 on %2 %3:\\%4';
         Text009: Label '\\Any subsequent steps will have to be performed manually.';
 
-    internal procedure UpdateGuaranteeStatement(var Document: Record "CDC Document"; var GuaranteeStatment: Record "HISGuarantee Statement")
-    var
-        DocumentCategoryLoc: Record "CDC Document Category";
-        Template: Record "CDC Template";
-        GuaranteeMgt: Codeunit "HISGuarantee Mgt.";
-    begin
-        Template.Get(Document."Template No.");
-        DocumentCategoryLoc.Get(Document."Document Category Code");
-        GuaranteeStatment.Get(GuaranteeMgt.GetGuaranteeNo(Document));
-        TransferGuaranteeStatment(GuaranteeStatment, Document);
-        GuaranteeStatment.Modify(true);
-    end;
-
-    internal procedure StoreDocReference(var Document: Record "CDC Document"; GuaranteeStatement: Record "HISGuarantee Statement")
-    begin
-        // *********************************************************************************************************************************
-        // SAVE A REFERENCE TO THE DOCUMENT CREATE FOR LATER TRACKING ETC.
-        // *********************************************************************************************************************************
-        Document."Created Doc. Table No." := Database::"HISGuarantee Statement";
-        Document."Created Doc. No." := GuaranteeStatement."No.";
-        Document.Description := StrSubstNo(C_GuaranteeLbl, GuaranteeStatement."No.");
-        Document.Modify(false);
-    end;
-
     internal procedure PerformStep1(var Document: Record "CDC Document"; Template: Record "CDC Template"; var GuaranteeStatement: Record "HISGuarantee Statement")
     var
         FieldRule: Record "CDC Template Field Rule";
@@ -92,15 +68,6 @@ codeunit 50017 "HISGuarantee - Register"
         end;
     end;
 
-    internal procedure TransferGuaranteeStatment(var GuaranteeStatement: Record "HISGuarantee Statement"; Document: Record "CDC Document")
-    var
-        RecRef: RecordRef;
-    begin
-        RecRef.GetTable(GuaranteeStatement);
-        CaptureMgt.TransferTableFields(RecRef, Document, 0, true);
-        RecRef.SetTable(GuaranteeStatement);
-    end;
-
     internal procedure ShowAfterRegister(var Document: Record "CDC Document")
     var
         GuaranteeStatementLoc: Record "HISGuarantee Statement";
@@ -113,6 +80,39 @@ codeunit 50017 "HISGuarantee - Register"
             Page.RunModal(Page::"HISGuarantee Statement Card", GuaranteeStatementLoc);
     end;
 
+    internal procedure StoreDocReference(var Document: Record "CDC Document"; GuaranteeStatement: Record "HISGuarantee Statement")
+    begin
+        // *********************************************************************************************************************************
+        // SAVE A REFERENCE TO THE DOCUMENT CREATE FOR LATER TRACKING ETC.
+        // *********************************************************************************************************************************
+        Document."Created Doc. Table No." := Database::"HISGuarantee Statement";
+        Document."Created Doc. No." := GuaranteeStatement."No.";
+        Document.Description := StrSubstNo(C_GuaranteeLbl, GuaranteeStatement."No.");
+        Document.Modify(false);
+    end;
+
+    internal procedure TransferGuaranteeStatment(var GuaranteeStatement: Record "HISGuarantee Statement"; Document: Record "CDC Document")
+    var
+        RecRef: RecordRef;
+    begin
+        RecRef.GetTable(GuaranteeStatement);
+        CaptureMgt.TransferTableFields(RecRef, Document, 0, true);
+        RecRef.SetTable(GuaranteeStatement);
+    end;
+
+    internal procedure UpdateGuaranteeStatement(var Document: Record "CDC Document"; var GuaranteeStatment: Record "HISGuarantee Statement")
+    var
+        DocumentCategoryLoc: Record "CDC Document Category";
+        Template: Record "CDC Template";
+        GuaranteeMgt: Codeunit "HISGuarantee Mgt.";
+    begin
+        Template.Get(Document."Template No.");
+        DocumentCategoryLoc.Get(Document."Document Category Code");
+        GuaranteeStatment.Get(GuaranteeMgt.GetGuaranteeNo(Document));
+        TransferGuaranteeStatment(GuaranteeStatment, Document);
+        GuaranteeStatment.Modify(true);
+    end;
+
     local procedure ShowLastError(GuaranteeStatement: Record "HISGuarantee Statement"; MessageToShow: Text[250])
     begin
         if GetLastErrorText = '' then
@@ -122,4 +122,3 @@ codeunit 50017 "HISGuarantee - Register"
           GetLastErrorText) + Text009);
     end;
 }
-

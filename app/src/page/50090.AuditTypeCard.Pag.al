@@ -120,4 +120,3 @@ page 50090 "HISAudit Type Card"
         }
     }
 }
-

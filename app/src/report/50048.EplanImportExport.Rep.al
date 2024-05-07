@@ -43,9 +43,7 @@ report 50048 "HISEplan Import Export"
         }
     }
 
-    labels
-    {
-    }
+    labels { }
 
     var
         EPlanMgt: Codeunit "HISEPlan Mgt";

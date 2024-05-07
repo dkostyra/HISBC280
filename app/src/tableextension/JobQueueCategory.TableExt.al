@@ -1,4 +1,4 @@
-tableextension 50059 "HISJobQueueCategory" extends "Job Queue Category"
+tableextension 50059 HISJobQueueCategory extends "Job Queue Category"
 {
     fields
     {

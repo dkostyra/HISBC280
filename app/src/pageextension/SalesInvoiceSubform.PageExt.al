@@ -25,4 +25,3 @@ pageextension 50025 "HISSales Invoice Subform" extends "Sales Invoice Subform"
         }
     }
 }
-

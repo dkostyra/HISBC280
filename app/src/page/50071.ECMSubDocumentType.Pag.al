@@ -18,4 +18,3 @@ page 50071 "HISECM-Sub Document Type"
         }
     }
 }
-

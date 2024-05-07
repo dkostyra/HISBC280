@@ -139,4 +139,3 @@ ShowNewEntryRequiredMessage := NewShowNewEntryRequiredMessage;
 end;
 */
 }
-

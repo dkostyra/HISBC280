@@ -10,8 +10,6 @@ tableextension 50103 "HISReturn Shipment Header" extends "Return Shipment Header
     }
     keys
     {
-        key(HISKey1; "HISDocument Archived")
-        {
-        }
+        key(HISKey1; "HISDocument Archived") { }
     }
 }

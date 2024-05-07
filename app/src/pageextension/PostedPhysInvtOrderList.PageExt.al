@@ -1,4 +1,4 @@
-pageextension 50143 "HISPostedPhysInvtOrderList" extends "Posted Phys. Invt. Order List"
+pageextension 50143 HISPostedPhysInvtOrderList extends "Posted Phys. Invt. Order List"
 {
     layout
     {
@@ -16,4 +16,3 @@ pageextension 50143 "HISPostedPhysInvtOrderList" extends "Posted Phys. Invt. Ord
         }
     }
 }
-

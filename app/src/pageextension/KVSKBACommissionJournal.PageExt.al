@@ -84,4 +84,3 @@ pageextension 50278 HISKVSKBACommissionJournal extends KVSKBACommissionJournal
     //     }
     // }
 }
-

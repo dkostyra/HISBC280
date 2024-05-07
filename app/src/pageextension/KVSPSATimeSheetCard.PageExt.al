@@ -8,10 +8,8 @@ pageextension 50195 HISKVSPSATimeSheetCard extends KVSPSATimeSheetCard
             {
                 ApplicationArea = All;
                 Caption = 'Ressourcenname';
-
                 Editable = false;
             }
-
         }
     }
     actions
@@ -49,7 +47,7 @@ pageextension 50195 HISKVSPSATimeSheetCard extends KVSPSATimeSheetCard
         }
         addlast(Promoted)
         {
-            group(Hoermann)
+            group(HISHoermann)
             {
                 Caption = 'Hörmann', Locked = true;
                 actionref(HISCreateTEAccountPromoted; HISCreateTEAccount) { }

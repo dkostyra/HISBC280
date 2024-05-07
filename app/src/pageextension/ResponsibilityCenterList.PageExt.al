@@ -43,4 +43,3 @@ pageextension 50130 "HISResponsibility Center List" extends "Responsibility Cent
         }
     }
 }
-

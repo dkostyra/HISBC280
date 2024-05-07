@@ -11,18 +11,18 @@ pageextension 50116 "HISPurchase Quote Archive" extends "Purchase Quote Archive"
             }
             field(HISSystemCreatedAt; Rec.SystemCreatedAt)
             {
-                Caption = 'Created On';
                 ApplicationArea = All;
+                Caption = 'Created On';
             }
             field(HISSystemModifiedBy; GlobalUserManagement.GetUserByID(Rec.SystemModifiedBy))
             {
-                Caption = 'Last Modification By';
                 ApplicationArea = All;
+                Caption = 'Last Modification By';
             }
             field(HISSystemModifiedAt; Rec.SystemModifiedAt)
             {
-                Caption = 'Last Modification On';
                 ApplicationArea = All;
+                Caption = 'Last Modification On';
             }
         }
     }
@@ -37,4 +37,3 @@ pageextension 50116 "HISPurchase Quote Archive" extends "Purchase Quote Archive"
     var
         GlobalUserManagement: Codeunit HISUserManagement;
 }
-

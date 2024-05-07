@@ -169,15 +169,12 @@ xmlport 50202 "HISImport General Ledger Data"
 
     requestpage
     {
-        actions
-        {
-        }
     }
 
     trigger OnInitXmlPort()
     begin
         //HIS028.dako++
-        HISMgt.InsertSAPProtocol('GLDATA', Enum::HISSAPDirection::Outgoing, enum::HISSAPActionType::Transfer, 'Incoming Request', 0);  //dako++
+        HISMgt.InsertSAPProtocol('GLDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, 'Incoming Request', 0);  //dako++
         //HIS028.dako--
     end;
 
@@ -189,7 +186,7 @@ xmlport 50202 "HISImport General Ledger Data"
         //HIS028.dako++
         if not Evaluate(iTransNo, DelChr(transactionnoinput, '<', '0')) then
             iTransNo := -1;
-        HISMgt.InsertSAPProtocol('GLDATA', Enum::HISSAPDirection::Outgoing, enum::HISSAPActionType::Transfer, StrSubstNo('%1 Records sent', iCounter), iTransNo);  //dako++
+        HISMgt.InsertSAPProtocol('GLDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, StrSubstNo('%1 Records sent', iCounter), iTransNo);  //dako++
         //HIS028.dako--
     end;
 

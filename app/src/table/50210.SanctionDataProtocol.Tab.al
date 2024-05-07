@@ -172,14 +172,14 @@ table 50210 "HISSanction Data Protocol"
             var
                 usersetuploc: Record "User Setup";
                 ZerberusSanctionCheckMgt: Codeunit "Zerberus Sanction Check Mgt.";
-                ReleaseCurrRecQst: label 'Do you want to release the current record?';
+                ReleaseCurrRecQst: Label 'Do you want to release the current record?';
             begin
                 TestField("Release Reason");
                 if not "Release given" and xRec."Release given" then
                     Error(CannotChangeReleaseCodeErr, FieldCaption("Release given"));
                 if Confirm(ReleaseCurrRecQst, false) then begin
-                    UserSetupLoc.Get(UserId);
-                    UserSetupLoc.TestField("HISCompliance Officer", true);
+                    usersetuploc.Get(UserId);
+                    usersetuploc.TestField("HISCompliance Officer", true);
                     ZerberusSanctionCheckMgt.ReleaseRecordFromLog(Rec);
                     "Release given by" := UserId;
                     "Release given on/at" := CurrentDateTime;
@@ -306,12 +306,12 @@ table 50210 "HISSanction Data Protocol"
 
     local procedure DownloadResponse()
     var
-        FileManagement: Codeunit "File Management";
         SanctionDataProtocol: Record "HISSanction Data Protocol";
+        FileManagement: Codeunit "File Management";
         SanctionCheckResponseInStram: InStream;
     begin
         SanctionDataProtocol.SetRange("Transaction No.", Rec."Transaction No.");
-        if SanctionDataProtocol.FindLast then begin
+        if SanctionDataProtocol.FindLast() then begin
             SanctionDataProtocol.CalcFields("Sanction Check Response");
             SanctionDataProtocol."Sanction Check Response".CreateInStream(SanctionCheckResponseInStram);
             FileManagement.DownloadFromStreamHandler(SanctionCheckResponseInStram, 'Sanction Response', '', FileManagement.GetToFilterText('', 'Response.xml'), 'Response.xml');

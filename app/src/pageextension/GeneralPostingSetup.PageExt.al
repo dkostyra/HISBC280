@@ -39,4 +39,3 @@ pageextension 50078 "HISGeneral Posting Setup" extends "General Posting Setup"
         PostInvAdjmtAccountsVisible := InventorySetupLoc.HISPostInvAdjmtwithChanges;
     end;
 }
-

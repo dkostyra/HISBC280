@@ -31,4 +31,3 @@ page 50014 "HISLicense Permissions"
         }
     }
 }
-

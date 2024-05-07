@@ -692,6 +692,18 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
         SingleInstanceMgt.ResetAllowUserJobStatusBudgetChange();
     end;
 
+    internal procedure GetGeneralProductPostingGroup(): Code[20]
+    var
+        WorkPackage: Record "KVSPSAWork Package";
+    begin
+        if (Rec.Type <> Rec.Type::"Work Package") or
+           (Rec."No." = '')
+        then
+            exit('');
+        WorkPackage.Get(Rec."No.");
+        exit(WorkPackage.GetGeneralProductPostingGroup());
+    end;
+
     local procedure CheckWorkStatus()
     var
         rWorkPackage: Record "KVSPSAWork Package";
@@ -711,17 +723,5 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
                 if not (Rec."Work Status" in [Rec."Work Status"::"in progress", Rec."Work Status"::finished, Rec."Work Status"::canceled]) then
                     Error(C_KVS_WorkStatusErr, Rec."Work Status", rWorkPackage."HISWork Status");
         end;
-    end;
-
-    internal procedure GetGeneralProductPostingGroup(): Code[20]
-    var
-        WorkPackage: Record "KVSPSAWork Package";
-    begin
-        if (Rec.Type <> Rec.Type::"Work Package") or
-           (Rec."No." = '')
-        then
-            exit('');
-        WorkPackage.Get(Rec."No.");
-        exit(WorkPackage.GetGeneralProductPostingGroup());
     end;
 }

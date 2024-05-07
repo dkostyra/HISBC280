@@ -26,4 +26,3 @@ pageextension 50277 HISKVSKBACommissionEntries extends KVSKBACommissionEntries
         }
     }
 }
-

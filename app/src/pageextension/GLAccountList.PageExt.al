@@ -12,4 +12,3 @@ pageextension 50006 "HISG/L Account List" extends "G/L Account List"
         }
     }
 }
-

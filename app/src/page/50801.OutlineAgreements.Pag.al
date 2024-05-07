@@ -44,9 +44,7 @@ page 50801 "HISOutline Agreements"
             {
                 Visible = false;
             }
-            systempart(Notes; Notes)
-            {
-            }
+            systempart(Notes; Notes) { }
         }
     }
 
@@ -55,4 +53,3 @@ page 50801 "HISOutline Agreements"
         Rec.SetWorkPackageFilter();
     end;
 }
-

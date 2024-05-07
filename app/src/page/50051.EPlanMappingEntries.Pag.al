@@ -44,4 +44,3 @@ page 50051 "HISEPlan Mapping Entries"
         GlobalImportType := ImportType;
     end;
 }
-

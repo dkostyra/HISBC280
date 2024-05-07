@@ -21,12 +21,8 @@ xmlport 50011 HISEPLAN
                 XmlName = 'Part';
                 textelement(Properties)
                 {
-                    fieldattribute(PartProperty; Item."No.")
-                    {
-                    }
-                    fieldattribute(PartProperty; Item.Description)
-                    {
-                    }
+                    fieldattribute(PartProperty; Item."No.") { }
+                    fieldattribute(PartProperty; Item.Description) { }
                 }
 
                 trigger OnAfterGetRecord()
@@ -39,9 +35,6 @@ xmlport 50011 HISEPLAN
 
     requestpage
     {
-        actions
-        {
-        }
     }
 
     trigger OnInitXmlPort()

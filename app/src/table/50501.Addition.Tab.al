@@ -7,7 +7,7 @@ table 50501 HISAddition
 
     fields
     {
-        field(1; Code; Code[10])
+        field(1; "Code"; Code[10])
         {
             Caption = 'Code';
             NotBlank = true;
@@ -32,9 +32,7 @@ table 50501 HISAddition
 
     fieldgroups
     {
-        fieldgroup(DropDown; "Code", Description, Level)
-        {
-        }
+        fieldgroup(DropDown; "Code", Description, Level) { }
     }
 
     trigger OnDelete()
@@ -58,5 +56,4 @@ table 50501 HISAddition
 
     var
         AdditionSetup: Record HISAdditionSetup;
-
 }

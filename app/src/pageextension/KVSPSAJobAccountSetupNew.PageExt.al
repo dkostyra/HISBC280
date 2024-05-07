@@ -14,7 +14,6 @@ pageextension 50176 HISKVSPSAJobAccountSetupNew extends KVSPSAJobAccountSetupNew
             field(HISDimCodeResponsibilityCent; Rec.HISDimCodeResponsibilityCent)
             {
                 ApplicationArea = All;
-
             }
         }
     }

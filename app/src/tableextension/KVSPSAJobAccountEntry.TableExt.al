@@ -1,5 +1,15 @@
 tableextension 50208 "HISKVSPSA Job Account Entry" extends "KVSPSA Job Account Entry"
 {
+    [InherentPermissions(PermissionObjectType::TableData, Database::HISJobAccountEntryAdd, 'D')]
+    internal procedure DeleteAdditionEntry()
+    var
+        JobAccountEntryAdd: Record HISJobAccountEntryAdd;
+    begin
+        JobAccountEntryAdd.Reset();
+        JobAccountEntryAdd.SetRange(EntryNo, Rec."Entry No.");
+        JobAccountEntryAdd.Delete(true);
+    end;
+
     [InherentPermissions(PermissionObjectType::TableData, Database::HISJobAccountEntryAdd, 'IM')]
     internal procedure GetAdditionEntry(var JobAccountEntryAdd: Record HISJobAccountEntryAdd);
     begin
@@ -17,16 +27,6 @@ tableextension 50208 "HISKVSPSA Job Account Entry" extends "KVSPSA Job Account E
         JobAccountEntryAdd.GlobalDimension1Code := Rec."Global Dimension 1 Code";
         JobAccountEntryAdd.GlobalDimension2Code := Rec."Global Dimension 2 Code";
         JobAccountEntryAdd.Modify(false);
-    end;
-
-    [InherentPermissions(PermissionObjectType::TableData, Database::HISJobAccountEntryAdd, 'D')]
-    internal procedure DeleteAdditionEntry()
-    var
-        JobAccountEntryAdd: Record HISJobAccountEntryAdd;
-    begin
-        JobAccountEntryAdd.Reset();
-        JobAccountEntryAdd.SetRange(EntryNo, Rec."Entry No.");
-        JobAccountEntryAdd.Delete(true);
     end;
 
     internal procedure GetGeneralProductPostingGroup(): Code[20]

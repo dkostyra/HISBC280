@@ -22,7 +22,5 @@ report 50054 "HISUpdate Job FC Detail Line"
         }
     }
 
-    labels
-    {
-    }
+    labels { }
 }

@@ -42,14 +42,10 @@ page 50063 "HISGuarantee Statement List"
         }
         area(FactBoxes)
         {
-            part(DocumentFilesFactbox; "CDC Document Files Factbox")
-            {
-            }
+            part(DocumentFilesFactbox; "CDC Document Files Factbox") { }
             // ToDo :ECM File Plan Integration
 
-            systempart(Notes; Notes)
-            {
-            }
+            systempart(Notes; Notes) { }
         }
     }
 
@@ -61,4 +57,3 @@ page 50063 "HISGuarantee Statement List"
             CurrPage.DocumentFilesFactbox.Page.SetDocument(Database::"HISGuarantee Statement", 0, Rec."No.", 0, false);
     end;
 }
-

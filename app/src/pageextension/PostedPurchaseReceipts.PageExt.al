@@ -27,4 +27,3 @@ pageextension 50061 HISPostedPurchaseReceipts extends "Posted Purchase Receipts"
         VendorFilter.SetVendorFilter(Rec);
     end;
 }
-

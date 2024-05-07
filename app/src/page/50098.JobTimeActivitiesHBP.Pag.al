@@ -252,4 +252,3 @@ page 50098 "HISJob Time Activities HBP"
         exit(true);
     end;
 }
-

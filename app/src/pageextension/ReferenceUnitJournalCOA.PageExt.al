@@ -6,19 +6,19 @@ pageextension 50171 HISReferenceUnitJournalCOA extends "Reference Unit Journal C
         {
             action(HISTransferResPerfFromJobLedgEntry)
             {
-                Ellipsis = true;
-                Caption = 'Transfer Resource Performance from Job Ledger Entries';
-                Image = TransferToLines;
                 ApplicationArea = All;
+                Caption = 'Transfer Resource Performance from Job Ledger Entries';
+                Ellipsis = true;
+                Image = TransferToLines;
 
                 trigger OnAction()
                 var
-                    TransResPerffJobEntryLoc: Report 50058;
+                    TransResPerffJobEntryLoc: Report HISTransResPerffJobEntry;
                 begin
                     TransResPerffJobEntryLoc.ActJournal(Rec);
-                    TransResPerffJobEntryLoc.RUNMODAL;
-                    CLEAR(TransResPerffJobEntryLoc);
-                    CurrPage.UPDATE();
+                    TransResPerffJobEntryLoc.RunModal();
+                    Clear(TransResPerffJobEntryLoc);
+                    CurrPage.Update();
                 end;
             }
         }

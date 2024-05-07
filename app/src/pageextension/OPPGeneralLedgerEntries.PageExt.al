@@ -21,4 +21,3 @@ pageextension 50630 "HISOPP General Ledger Entries" extends "OPP General Ledger 
         }
     }
 }
-

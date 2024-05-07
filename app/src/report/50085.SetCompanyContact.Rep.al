@@ -47,9 +47,7 @@ report 50085 "HISSet Company Contact"
         }
     }
 
-    labels
-    {
-    }
+    labels { }
 
     local procedure GetCompanyContact(ContactNo: Code[20]): Code[20]
     var

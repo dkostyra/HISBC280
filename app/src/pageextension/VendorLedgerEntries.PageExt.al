@@ -228,4 +228,3 @@ pageextension 50013 "HISVendor Ledger Entries" extends "Vendor Ledger Entries"
                 TextTotal := Format(TextNew);
     end;
 }
-

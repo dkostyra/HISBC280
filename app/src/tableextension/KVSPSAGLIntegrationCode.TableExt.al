@@ -7,7 +7,6 @@ tableextension 50161 "HISKVSPSAG/L Integration Code" extends "KVSPSAG/L Integrat
             Caption = 'Show in Evaluation Template';
             DataClassification = CustomerContent;
 
-
             trigger OnValidate()
             var
                 KVSPSAGLIntegrationCode: Record "KVSPSAG/L Integration Code";
@@ -33,17 +32,16 @@ tableextension 50161 "HISKVSPSAG/L Integration Code" extends "KVSPSAG/L Integrat
 
             trigger OnValidate()
             begin
-                if rec."HISPrint in Job Reporting" and
-                   (rec."HISText for Job Reporting" = '')
+                if Rec."HISPrint in Job Reporting" and
+                   (Rec."HISText for Job Reporting" = '')
                 then
-                    rec."HISText for Job Reporting" := rec.Description;
+                    Rec."HISText for Job Reporting" := Rec.Description;
             end;
         }
         field(50611; "HISText for Job Reporting"; Text[50])
         {
             Caption = 'Text for Job Reporting';
             DataClassification = CustomerContent;
-
         }
         field(50612; "HISJob Reporting Order"; Integer)
         {

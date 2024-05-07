@@ -118,4 +118,3 @@ page 50007 "aWF Puchase Comments FactBox"
         gPurchHeader := pPurchHeader;
     end;
 }
-

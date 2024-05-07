@@ -8,7 +8,6 @@ pageextension 50079 "HISItem Reclass. Journal" extends "Item Reclass. Journal"
             {
                 ApplicationArea = All;
                 Caption = 'Set Standard Bin';
-
                 Image = Bin;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -37,4 +36,3 @@ pageextension 50079 "HISItem Reclass. Journal" extends "Item Reclass. Journal"
     var
         HIS_UpdateBinCodeQst: Label 'Do you really want to update New Bin Code from Item Card?';
 }
-

@@ -9,93 +9,35 @@ report 50111 "Abgleich Rueckstellungen Neu"
         dataitem(Job; Job)
         {
             RequestFilterFields = "No.", "HISFinal Invoice Created", "HISPostings Allowed Until";
-            column(ActAmtAN; ActAmtAN)
-            {
-            }
-            column(ActAmtEK; ActAmtEK)
-            {
-            }
-            column(DeActAmtAN; DeActAmtAN)
-            {
-            }
-            column(DeActAmtEK; DeActAmtEK)
-            {
-            }
-            column(DiffAN; DiffAN)
-            {
-            }
-            column(DiffEK; DiffEK)
-            {
-            }
-            column(GLAN; GLAN)
-            {
-            }
-            column(GLEK; GLEK)
-            {
-            }
-            column(GlobalActAmt; GlobalActAmt)
-            {
-            }
-            column(GlobalDeActAmt; GlobalDeActAmt)
-            {
-            }
-            column(IntCodeAN; IntCodeAN)
-            {
-            }
-            column(IntCodeEK; IntCodeEK)
-            {
-            }
-            column(Job_Description; Job.Description)
-            {
-            }
-            column(Job_Description_2; Job."Description 2")
-            {
-            }
-            column(Job_FinalInv; Job."HISFinal Invoice Created")
-            {
-            }
-            column(Job_No; Job."No.")
-            {
-            }
-            column(JobFilterText; JobFilter)
-            {
-            }
-            column(PLine_Total; TotalLineAmt)
-            {
-            }
-            column(SumPLineAmt; SumPLineAmt)
-            {
-            }
-            column(SumResAmt; SumResAmt)
-            {
-            }
-            column(TotalActAmtAN; TotalActAmtAn)
-            {
-            }
-            column(TotalActAmtEK; TotalActAmtEK)
-            {
-            }
-            column(TotalAmt; TotalAmt)
-            {
-            }
-            column(TotalDeactAmtAN; TotalDeactAmtAN)
-            {
-            }
-            column(TotalDeactAmtEK; TotalDeactAmtEK)
-            {
-            }
-            column(TotalDiff; TotalDiff)
-            {
-            }
-            column(TotalDiffAN; TotalDiffAN)
-            {
-            }
-            column(TotalDiffEK; TotalDiffEK)
-            {
-            }
-            column(TotalResAmt; TotalResAmt)
-            {
-            }
+            column(ActAmtAN; ActAmtAN) { }
+            column(ActAmtEK; ActAmtEK) { }
+            column(DeActAmtAN; DeActAmtAN) { }
+            column(DeActAmtEK; DeActAmtEK) { }
+            column(DiffAN; DiffAN) { }
+            column(DiffEK; DiffEK) { }
+            column(GLAN; GLAN) { }
+            column(GLEK; GLEK) { }
+            column(GlobalActAmt; GlobalActAmt) { }
+            column(GlobalDeActAmt; GlobalDeActAmt) { }
+            column(IntCodeAN; IntCodeAN) { }
+            column(IntCodeEK; IntCodeEK) { }
+            column(Job_Description; Job.Description) { }
+            column(Job_Description_2; Job."Description 2") { }
+            column(Job_FinalInv; Job."HISFinal Invoice Created") { }
+            column(Job_No; Job."No.") { }
+            column(JobFilterText; JobFilter) { }
+            column(PLine_Total; TotalLineAmt) { }
+            column(SumPLineAmt; SumPLineAmt) { }
+            column(SumResAmt; SumResAmt) { }
+            column(TotalActAmtAN; TotalActAmtAn) { }
+            column(TotalActAmtEK; TotalActAmtEK) { }
+            column(TotalAmt; TotalAmt) { }
+            column(TotalDeactAmtAN; TotalDeactAmtAN) { }
+            column(TotalDeactAmtEK; TotalDeactAmtEK) { }
+            column(TotalDiff; TotalDiff) { }
+            column(TotalDiffAN; TotalDiffAN) { }
+            column(TotalDiffEK; TotalDiffEK) { }
+            column(TotalResAmt; TotalResAmt) { }
             dataitem("G/L Integration Code"; "KVSPSAG/L Integration Code")
             {
                 trigger OnAfterGetRecord()
@@ -259,9 +201,7 @@ report 50111 "Abgleich Rueckstellungen Neu"
         }
     }
 
-    labels
-    {
-    }
+    labels { }
 
     trigger OnInitReport()
     begin
@@ -301,39 +241,6 @@ report 50111 "Abgleich Rueckstellungen Neu"
         JobDateFilter: Text[30];
         JobFilter: Text[250];
 
-    local procedure CalcTotalDiff(JobNo: Code[20]; IntCode: Code[20]; var ActAmt: Decimal; var DeActAmt: Decimal): Decimal
-    var
-        GLIntegration: Record "KVSPSAG/L Integration Code";
-        JobEvalEntry: Record "KVSPSAJob Evaluation Entry";
-    begin
-        if NextEntryNo = 0 then
-            NextEntryNo := 1;
-        GLIntegration.SetRange(HISEvaluationafterClInvoice, true);
-        if GLIntegration.FindSet() then
-            repeat
-
-                JobEvalEntry.Reset();
-                JobEvalEntry.SetRange("Job No.", JobNo);
-                JobEvalEntry.SetRange("G/L Integration", GLIntegration.Code);
-                JobEvalEntry.SetRange("Evaluation Type", JobEvalEntry."Evaluation Type"::Activation);
-                if JobEvalEntry.FindSet() then
-                    repeat
-                        ActAmt += JobEvalEntry."Post. Evaluation Amount";
-                    until JobEvalEntry.Next() = 0;
-
-                JobEvalEntry.Reset();
-                JobEvalEntry.SetRange("Job No.", JobNo);
-                JobEvalEntry.SetRange("G/L Integration", GLIntegration.Code);
-                JobEvalEntry.SetRange("Evaluation Type", JobEvalEntry."Evaluation Type"::Deactivation);
-                if JobEvalEntry.FindSet() then
-                    repeat
-                        DeActAmt += JobEvalEntry."Post. Evaluation Amount";
-                    until JobEvalEntry.Next() = 0;
-            until GLIntegration.Next() = 0;
-
-        exit(ActAmt - DeActAmt);
-    end;
-
     local procedure CalcAmtRcpt(JobNo: Code[20]): Decimal
     var
         PurchLine: Record "Purchase Line";
@@ -366,5 +273,38 @@ report 50111 "Abgleich Rueckstellungen Neu"
                 if rRes."KVSPSAUse Purch. Inv. Ledger" then
                     TotalResAmt += JobLEntry."Total Cost (LCY)" - JobLedgerEntryAdd.OverheadLevel1LCY;
             until JobLEntry.Next() = 0;
+    end;
+
+    local procedure CalcTotalDiff(JobNo: Code[20]; IntCode: Code[20]; var ActAmt: Decimal; var DeActAmt: Decimal): Decimal
+    var
+        GLIntegration: Record "KVSPSAG/L Integration Code";
+        JobEvalEntry: Record "KVSPSAJob Evaluation Entry";
+    begin
+        if NextEntryNo = 0 then
+            NextEntryNo := 1;
+        GLIntegration.SetRange(HISEvaluationafterClInvoice, true);
+        if GLIntegration.FindSet() then
+            repeat
+
+                JobEvalEntry.Reset();
+                JobEvalEntry.SetRange("Job No.", JobNo);
+                JobEvalEntry.SetRange("G/L Integration", GLIntegration.Code);
+                JobEvalEntry.SetRange("Evaluation Type", JobEvalEntry."Evaluation Type"::Activation);
+                if JobEvalEntry.FindSet() then
+                    repeat
+                        ActAmt += JobEvalEntry."Post. Evaluation Amount";
+                    until JobEvalEntry.Next() = 0;
+
+                JobEvalEntry.Reset();
+                JobEvalEntry.SetRange("Job No.", JobNo);
+                JobEvalEntry.SetRange("G/L Integration", GLIntegration.Code);
+                JobEvalEntry.SetRange("Evaluation Type", JobEvalEntry."Evaluation Type"::Deactivation);
+                if JobEvalEntry.FindSet() then
+                    repeat
+                        DeActAmt += JobEvalEntry."Post. Evaluation Amount";
+                    until JobEvalEntry.Next() = 0;
+            until GLIntegration.Next() = 0;
+
+        exit(ActAmt - DeActAmt);
     end;
 }

@@ -17,10 +17,10 @@ pageextension 50069 "HISJob Journal" extends "Job Journal"
                     Item.SetFilter("Location Filter", Rec."Location Code");
                 Item.CalcFields(Inventory);
                 Item.SetFilter(Inventory, '>%1', 0);
-                if not Item.FindFirst then
+                if not Item.FindFirst() then
                     Message(HISNoInventoryMsg, Rec."Location Code");
                 ItemList.SetTableView(Item);
-                if ItemList.RunModal = ACTION::LookupOK then begin
+                if ItemList.RunModal() = Action::LookupOK then begin
                     ItemList.GetRecord(Item);
                     Rec.Validate("No.", Item."No.");
                 end;
@@ -79,4 +79,3 @@ pageextension 50069 "HISJob Journal" extends "Job Journal"
     var
         HISNoInventoryMsg: Label 'Location %1 has no inventory.';
 }
-

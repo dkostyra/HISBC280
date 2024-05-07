@@ -20,4 +20,3 @@ pageextension 50003 "HISSalespersons/Purchasers" extends "Salespersons/Purchaser
         Rec.SetRange(Blocked, false);
     end;
 }
-

@@ -1,4 +1,4 @@
-pageextension 50151 "HISAccountingManagerRoleCenter" extends "Accounting Manager Role Center"
+pageextension 50151 HISAccountingManagerRoleCenter extends "Accounting Manager Role Center"
 {
     layout
     {

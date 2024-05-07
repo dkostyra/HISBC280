@@ -75,7 +75,6 @@ page 50020 "HISExcel Mapping Card"
                                 Rec."Main Field 7 No." := FieldRef.Number;
                                 ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%7)';
                             end;
-
                         end;
                         ViewFormula := ViewFormula + ')';
                         for j := 1 to KeyRef.FieldCount do begin
@@ -88,7 +87,6 @@ page 50020 "HISExcel Mapping Card"
                             ExcelMappingLine."View Formula" := ViewFormula;
                             ExcelMappingLine.Validate("Source Field No.", FieldRef.Number);
                             ExcelMappingLine.Insert(true);
-
                         end;
                     end;
                 }
@@ -324,8 +322,8 @@ page 50020 "HISExcel Mapping Card"
                     var
                         Objects: Record AllObjWithCaption;
                         Fields: Record "Field";
-                        NewExcelMappingLine: Record "HISExcel Mapping";
                         ExistingExcelMappingLine: Record "HISExcel Mapping";
+                        NewExcelMappingLine: Record "HISExcel Mapping";
                         pos: Integer;
                     begin
                         if Rec."Main Table No." <> 0 then begin
@@ -408,31 +406,6 @@ page 50020 "HISExcel Mapping Card"
     var
         ErrReleasedLabel: Label 'It is not possible to edit released documents';
 
-    local procedure ValidateViewFormula()
-    begin
-
-        if Rec."Main Table No." <> 0 then begin
-            if Rec."View Formula" <> '' then
-                if not Confirm('Update View Formula ?', true) then
-                    exit;
-            Rec."View Formula" := '';
-
-            if Rec."Parameter Field No." <> 0 then begin
-                Rec.CalcFields("Parameter Field Name");
-                Rec."View Formula" := StrSubstNo('WHERE(%1=CONST(', Rec."Parameter Field Name") + '%1)';
-            end;
-            if Rec."Date Filter Field No." <> 0 then begin
-                Rec.CalcFields("Date Filter Field Name");
-                if Rec."View Formula" = '' then
-                    Rec."View Formula" := StrSubstNo('WHERE(%1=FILTER(', Rec."Date Filter Field Name") + '%6)'
-                else
-                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(',%1=FILTER(', Rec."Date Filter Field Name") + '%6)';
-            end;
-            if Rec."View Formula" <> '' then
-                Rec."View Formula" := Rec."View Formula" + ')';
-        end;
-    end;
-
     local procedure CopyMapping()
     var
         DestExcelMappingLine: Record "HISExcel Mapping";
@@ -463,5 +436,29 @@ page 50020 "HISExcel Mapping Card"
                 until SourceExcelMappingLine.Next() = 0;
         end;
     end;
-}
 
+    local procedure ValidateViewFormula()
+    begin
+
+        if Rec."Main Table No." <> 0 then begin
+            if Rec."View Formula" <> '' then
+                if not Confirm('Update View Formula ?', true) then
+                    exit;
+            Rec."View Formula" := '';
+
+            if Rec."Parameter Field No." <> 0 then begin
+                Rec.CalcFields("Parameter Field Name");
+                Rec."View Formula" := StrSubstNo('WHERE(%1=CONST(', Rec."Parameter Field Name") + '%1)';
+            end;
+            if Rec."Date Filter Field No." <> 0 then begin
+                Rec.CalcFields("Date Filter Field Name");
+                if Rec."View Formula" = '' then
+                    Rec."View Formula" := StrSubstNo('WHERE(%1=FILTER(', Rec."Date Filter Field Name") + '%6)'
+                else
+                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(',%1=FILTER(', Rec."Date Filter Field Name") + '%6)';
+            end;
+            if Rec."View Formula" <> '' then
+                Rec."View Formula" := Rec."View Formula" + ')';
+        end;
+    end;
+}

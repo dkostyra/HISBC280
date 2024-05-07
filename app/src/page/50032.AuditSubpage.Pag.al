@@ -207,4 +207,3 @@ page 50032 "HISAudit Subpage"
         YesNoPageLayout := IsYesNoPageLayout;
     end;
 }
-

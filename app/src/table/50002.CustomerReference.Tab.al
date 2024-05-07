@@ -1,6 +1,5 @@
 table 50002 "HISCustomer Reference"
 {
-
     Caption = 'Customer Reference';
     DataClassification = CustomerContent;
     DrillDownPageId = "HISCustomer References";
@@ -52,16 +51,12 @@ table 50002 "HISCustomer Reference"
         {
             Clustered = true;
         }
-        key(Key2; "Customer No.", Treated)
-        {
-        }
+        key(Key2; "Customer No.", Treated) { }
     }
 
     fieldgroups
     {
-        fieldgroup(DropDown; "Customer Reference No.", "Customer No.", "Customer Name")
-        {
-        }
+        fieldgroup(DropDown; "Customer Reference No.", "Customer No.", "Customer Name") { }
     }
 
     trigger OnDelete()

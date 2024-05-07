@@ -23,4 +23,3 @@ page 50505 HISJobLossReasons
         }
     }
 }
-

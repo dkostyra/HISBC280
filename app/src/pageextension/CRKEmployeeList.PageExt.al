@@ -18,7 +18,7 @@ pageextension 50283 "HISCRK Employee List" extends "CRK Employee List"
     begin
         if Rec."Staff Car" <> '' then
             if not TEVoucherType.Get(Rec."Staff Car") then
-                clear(TEVoucherType);
+                Clear(TEVoucherType);
     end;
 
     var

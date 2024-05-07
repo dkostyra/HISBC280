@@ -1,4 +1,4 @@
-tableextension 50329 "HISAbsentTimeApplicationTVX" extends AbsentTimeApplicationTVX
+tableextension 50329 HISAbsentTimeApplicationTVX extends AbsentTimeApplicationTVX
 {
     fields
     {
@@ -10,7 +10,7 @@ tableextension 50329 "HISAbsentTimeApplicationTVX" extends AbsentTimeApplication
 
             trigger OnValidate()
             begin
-                rec.CalcFields("HISAgiles Substitute Name")
+                Rec.CalcFields("HISAgiles Substitute Name")
             end;
         }
         field(50001; "HISAgiles Substitute Name"; Text[90])

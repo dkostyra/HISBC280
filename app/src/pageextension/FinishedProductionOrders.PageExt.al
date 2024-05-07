@@ -12,4 +12,3 @@ pageextension 50168 "HISFinished Production Orders" extends "Finished Production
         }
     }
 }
-

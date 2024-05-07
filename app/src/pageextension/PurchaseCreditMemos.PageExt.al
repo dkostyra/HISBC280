@@ -7,7 +7,6 @@ pageextension 50164 "HISPurchase Credit Memos" extends "Purchase Credit Memos"
             field("HISPurchase Order Type"; Rec.KVSKBAPurchaseOrderType)
             {
                 ApplicationArea = All;
-
             }
         }
         addafter("Job Queue Status")
@@ -15,7 +14,6 @@ pageextension 50164 "HISPurchase Credit Memos" extends "Purchase Credit Memos"
             field("HISFinish Entry"; Rec.HISFinishEntry)
             {
                 ApplicationArea = All;
-
             }
         }
     }
@@ -26,4 +24,3 @@ pageextension 50164 "HISPurchase Credit Memos" extends "Purchase Credit Memos"
         VendorFilter.SetVendorFilter(Rec);
     end;
 }
-

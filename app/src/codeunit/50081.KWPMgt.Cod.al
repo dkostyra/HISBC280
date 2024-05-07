@@ -110,6 +110,25 @@ codeunit 50081 "HISKWP Mgt"
             end;
     end;
 
+    internal procedure Set(pGenJnlTemplate: Code[20]; pGenJnlLineBatch: Code[20])
+    begin
+        GenJnlTemplateName := pGenJnlTemplate;
+        GenJnlBatchName := pGenJnlLineBatch;
+    end;
+
+    local procedure DeleteLog(pType: Option Item,BOM)
+    var
+        rLog: Record "HISEPlan Log";
+    begin
+        if pType = pType::BOM then begin
+            rLog.SetFilter(Type, '%1|%2', rLog.Type::"BOM Import", rLog.Type::Error);
+            rLog.SetFilter("BOM No.", '<>%1', '');
+        end else
+            rLog.SetFilter(Type, '%1|%2', rLog.Type::"Item Import", rLog.Type::Error);
+        //rLog.SETFILTER("Item No.",'<>%1','');
+        rLog.DeleteAll();
+    end;
+
     local procedure FindCSVFile()
     var
         OPPCSVPortProcedures: Codeunit "OPP CSV Port Procedures";
@@ -177,91 +196,6 @@ codeunit 50081 "HISKWP Mgt"
                     UploadPDF(CurrGUID, CurrDirectoryName + '\' + CurrFileName, GLJournal."Line No.");
         end;
     end;
-
-    local procedure UploadPDF(pGUID: Text[250]; pFileName: Text[250]; pLineNo: Integer)
-    var
-#pragma warning disable AL0432
-        IncDocAttOverview: Record "Inc. Doc. Attachment Overview" temporary;
-        TempIncDocAtt: Record "Inc. Doc. Attachment Overview" temporary;
-# pragma warning restore AL0432       
-
-        IncomingDocument: Record "Incoming Document";
-        IncomingDocumentAttachment: Record "Incoming Document Attachment";
-        ImpAtt: Codeunit "Import Attachment - Inc. Doc.";
-        TempBlob: Codeunit "Temp Blob";
-        Success: Boolean;
-
-    begin
-        //IncomingDocumentAttachment.INIT;
-        IncomingDocumentAttachment.SetRange("Journal Template Name Filter", GenJnlTemplateName);
-        IncomingDocumentAttachment.SetRange("Journal Batch Name Filter", GenJnlBatchName);
-        IncomingDocumentAttachment.SetRange("Journal Line No. Filter", pLineNo);
-        //IncomingDocumentAttachment.Name := pFileName;
-        Success := ImpAtt.ImportAttachment(IncomingDocumentAttachment, pFileName, TempBlob);
-
-        if IncomingDocumentAttachment.Import() then
-            if IncomingDocument.Get(IncomingDocumentAttachment."Incoming Document Entry No.") then
-                IncDocAttOverview.InsertFromIncomingDocument(IncomingDocument, TempIncDocAtt);
-        //LoadDataFromIncomingDocument(IncomingDocument);
-    end;
-
-    local procedure ReadChildNode(CurrXMLNode: XmlNode)
-    var
-        CurrElementName: Text[50];
-        CurrElementValue: Text[250];
-        XMLAttrib: XmlAttribute;
-        TempXMLAttribList: XmlAttributeCollection;
-        e: XmlElement;
-        CurrXMLNode1: XmlNode;
-        XMLNode1: XmlNode;
-        TempXMLNodeList: XmlNodeList;
-    begin
-        CurrXMLNode1 := CurrXMLNode;
-        // case Format(CurrXMLNode1.NodeType) of
-        //     'Element':
-        if CurrXMLNode1.IsXmlElement then begin
-            CurrElementName := e.Name;
-            CurrElementValue := CurrXMLNode1.AsXmlElement().InnerText;
-            CurrColNo += 1;
-            PrevElementName := CurrElementName;
-            if CurrElementName = 'document' then
-                CurrLineNo += 1;
-            InsertDataField(1, CurrLineNo, CurrColNo, Format(CurrXMLNode1.AsXmlElement().InnerText), CurrElementName);
-            GlobalEntryNo := rData."Line No.";
-            TempXMLAttribList := e.Attributes();
-            // for k := 0 to TempXMLAttribList.Count - 1 do
-            //     // ReadChildNode(TempXMLAttribList.Item(k));
-            //     ReadChildNode(CurrXMLElement, CurrXMLNode1);
-            foreach XMLAttrib in TempXMLAttribList do begin
-                XMLNode1 := XMLAttrib.AsXmlNode();
-                ReadChildNode(XMLNode1);
-            end;
-            TempXMLNodeList := e.GetChildNodes();
-            foreach XMLNode1 in TempXMLNodeList do
-                ReadChildNode(XMLNode1);
-            // for j := 0 to TempXMLNodeList.Count - 1 do
-            //     // ReadChildNode(TempXMLNodeList.Item(j));
-            //     TempXMLNodeList.Get(j,CurrXMLNode1);
-            //     ReadChildNode(CurrXMLElement, CurrXMLNode1);
-        end;
-        // 'Attribute':
-        if CurrXMLNode1.IsXmlAttribute then begin
-            CurrElementName := e.Name;
-            CurrElementValue := CurrXMLNode1.AsXmlElement().InnerText;
-            CurrColNo += 1;
-            InsertDataField(1, CurrLineNo, CurrColNo, Format(CurrXMLNode1.AsXmlElement().InnerText), CurrElementName);
-            GlobalEntryNo := rData."Line No.";
-        end;
-        if CurrXMLNode1.IsXmlText then begin
-            CurrElementName := e.Name;
-            CurrElementValue := CurrXMLNode1.AsXmlElement().InnerText;
-            //IF CurrElementName = 'document guid' THEN BEGIN
-            CurrColNo += 1;
-            InsertDataField(1, CurrLineNo, CurrColNo, Format(CurrXMLNode1.AsXmlElement().InnerText), CurrElementName);
-            GlobalEntryNo := rData."Line No.";
-            //END;
-        end;
-    end;  //CASE
 
     local procedure InsertDataField(ImportNo: Integer; LineNo: Integer; ColumnNo: Integer; Value: Text[250]; NodeName: Text[250])
     begin
@@ -350,22 +284,88 @@ codeunit 50081 "HISKWP Mgt"
         rLog.Insert(true);
     end;
 
-    local procedure DeleteLog(pType: Option Item,BOM)
+    local procedure ReadChildNode(CurrXMLNode: XmlNode)
     var
-        rLog: Record "HISEPlan Log";
+        CurrElementName: Text[50];
+        CurrElementValue: Text[250];
+        XMLAttrib: XmlAttribute;
+        TempXMLAttribList: XmlAttributeCollection;
+        e: XmlElement;
+        CurrXMLNode1: XmlNode;
+        XMLNode1: XmlNode;
+        TempXMLNodeList: XmlNodeList;
     begin
-        if pType = pType::BOM then begin
-            rLog.SetFilter(Type, '%1|%2', rLog.Type::"BOM Import", rLog.Type::Error);
-            rLog.SetFilter("BOM No.", '<>%1', '');
-        end else
-            rLog.SetFilter(Type, '%1|%2', rLog.Type::"Item Import", rLog.Type::Error);
-        //rLog.SETFILTER("Item No.",'<>%1','');
-        rLog.DeleteAll();
-    end;
+        CurrXMLNode1 := CurrXMLNode;
+        // case Format(CurrXMLNode1.NodeType) of
+        //     'Element':
+        if CurrXMLNode1.IsXmlElement then begin
+            CurrElementName := e.Name;
+            CurrElementValue := CurrXMLNode1.AsXmlElement().InnerText;
+            CurrColNo += 1;
+            PrevElementName := CurrElementName;
+            if CurrElementName = 'document' then
+                CurrLineNo += 1;
+            InsertDataField(1, CurrLineNo, CurrColNo, Format(CurrXMLNode1.AsXmlElement().InnerText), CurrElementName);
+            GlobalEntryNo := rData."Line No.";
+            TempXMLAttribList := e.Attributes();
+            // for k := 0 to TempXMLAttribList.Count - 1 do
+            //     // ReadChildNode(TempXMLAttribList.Item(k));
+            //     ReadChildNode(CurrXMLElement, CurrXMLNode1);
+            foreach XMLAttrib in TempXMLAttribList do begin
+                XMLNode1 := XMLAttrib.AsXmlNode();
+                ReadChildNode(XMLNode1);
+            end;
+            TempXMLNodeList := e.GetChildNodes();
+            foreach XMLNode1 in TempXMLNodeList do
+                ReadChildNode(XMLNode1);
+            // for j := 0 to TempXMLNodeList.Count - 1 do
+            //     // ReadChildNode(TempXMLNodeList.Item(j));
+            //     TempXMLNodeList.Get(j,CurrXMLNode1);
+            //     ReadChildNode(CurrXMLElement, CurrXMLNode1);
+        end;
+        // 'Attribute':
+        if CurrXMLNode1.IsXmlAttribute then begin
+            CurrElementName := e.Name;
+            CurrElementValue := CurrXMLNode1.AsXmlElement().InnerText;
+            CurrColNo += 1;
+            InsertDataField(1, CurrLineNo, CurrColNo, Format(CurrXMLNode1.AsXmlElement().InnerText), CurrElementName);
+            GlobalEntryNo := rData."Line No.";
+        end;
+        if CurrXMLNode1.IsXmlText then begin
+            CurrElementName := e.Name;
+            CurrElementValue := CurrXMLNode1.AsXmlElement().InnerText;
+            //IF CurrElementName = 'document guid' THEN BEGIN
+            CurrColNo += 1;
+            InsertDataField(1, CurrLineNo, CurrColNo, Format(CurrXMLNode1.AsXmlElement().InnerText), CurrElementName);
+            GlobalEntryNo := rData."Line No.";
+            //END;
+        end;
+    end;  //CASE
 
-    internal procedure Set(pGenJnlTemplate: Code[20]; pGenJnlLineBatch: Code[20])
+    local procedure UploadPDF(pGUID: Text[250]; pFileName: Text[250]; pLineNo: Integer)
+    var
+#pragma warning disable AL0432
+        IncDocAttOverview: Record "Inc. Doc. Attachment Overview" temporary;
+        TempIncDocAtt: Record "Inc. Doc. Attachment Overview" temporary;
+# pragma warning restore AL0432
+
+        IncomingDocument: Record "Incoming Document";
+        IncomingDocumentAttachment: Record "Incoming Document Attachment";
+        ImpAtt: Codeunit "Import Attachment - Inc. Doc.";
+        TempBlob: Codeunit "Temp Blob";
+        Success: Boolean;
+
     begin
-        GenJnlTemplateName := pGenJnlTemplate;
-        GenJnlBatchName := pGenJnlLineBatch;
+        //IncomingDocumentAttachment.INIT;
+        IncomingDocumentAttachment.SetRange("Journal Template Name Filter", GenJnlTemplateName);
+        IncomingDocumentAttachment.SetRange("Journal Batch Name Filter", GenJnlBatchName);
+        IncomingDocumentAttachment.SetRange("Journal Line No. Filter", pLineNo);
+        //IncomingDocumentAttachment.Name := pFileName;
+        Success := ImpAtt.ImportAttachment(IncomingDocumentAttachment, pFileName, TempBlob);
+
+        if IncomingDocumentAttachment.Import() then
+            if IncomingDocument.Get(IncomingDocumentAttachment."Incoming Document Entry No.") then
+                IncDocAttOverview.InsertFromIncomingDocument(IncomingDocument, TempIncDocAtt);
+        //LoadDataFromIncomingDocument(IncomingDocument);
     end;
 }

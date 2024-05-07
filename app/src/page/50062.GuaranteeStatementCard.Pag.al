@@ -103,7 +103,6 @@ page 50062 "HISGuarantee Statement Card"
             {
                 SubPageLink = "Primary Key Field 1 Value" = field("No.");
             }
-
         }
         area(FactBoxes)
         {
@@ -116,9 +115,7 @@ page 50062 "HISGuarantee Statement Card"
             {
                 Visible = false;
             }
-            systempart(Notes; Notes)
-            {
-            }
+            systempart(Notes; Notes) { }
         }
     }
 
@@ -129,14 +126,13 @@ page 50062 "HISGuarantee Statement Card"
 
         if CDCContiniaLicenseMgt.HasLicenseAccessToDC() then
             CurrPage.DocumentFilesFactbox.Page.SetDocument(Database::"HISGuarantee Statement", 0, Rec."No.", 0, false);
-
     end;
 
     trigger OnNewRecord(BelowxRec: Boolean)
     var
-        PartnerType: enum HISPartnerType;
+        PartnerType: Enum HISPartnerType;
     begin
-        if evaluate(PartnerType, Rec.GetFilter(Type)) then
+        if Evaluate(PartnerType, Rec.GetFilter(Type)) then
             Rec.Type := PartnerType;
 
         Rec.Validate("Cust. Vend. No.", Rec.GetFilter("Cust. Vend. No."));
@@ -146,6 +142,4 @@ page 50062 "HISGuarantee Statement Card"
         if Rec.Type = Enum::HISPartnerType::Customer then
             Rec.Status := Enum::HISGuaranteeStatementStatus::"Not yet applied";
     end;
-
 }
-

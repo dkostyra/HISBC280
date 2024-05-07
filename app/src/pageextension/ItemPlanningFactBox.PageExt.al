@@ -8,7 +8,6 @@ pageextension 50156 "HISItem Planning FactBox" extends "Item Planning FactBox"
             {
                 ApplicationArea = All;
                 Caption = 'Bin Content';
-
             }
         }
     }

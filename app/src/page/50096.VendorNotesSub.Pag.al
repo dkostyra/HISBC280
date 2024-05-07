@@ -73,4 +73,3 @@ page 50096 "HISVendor Notes Sub"
         end;
     end;
 }
-

@@ -1,57 +1,5 @@
 codeunit 50121 HISExtPSAJobPSPLine
 {
-    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, KVSPSAOnAfterTransferWorkPackageFieldToPSPLine, '', false, false)]
-    local procedure TransferDifferBudgetCalculation(var JobPSPLine: Record KVSPSAJobPSPLine; WorkPackage: Record "KVSPSAWork Package")
-    begin
-        JobPSPLine."HISDiffer. Budget Calculation" := WorkPackage."HISDiffer. Budget Calculation";
-        JobPSPLine."Work Status" := WorkPackage."HISWork Status";
-
-        JobPSPLine.HISAddendum := WorkPackage.HISAddendum;
-
-        JobPSPLine."Sales Budget Blocked" := WorkPackage."HISSales Budget Blocked";
-    end;
-
-    // TODO New PSA
-    //[EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, KVSPSAOnAfterInitNewRecord, '', false, false)]
-    local procedure FillHISStartingDate(var JobPSPLine: Record KVSPSAJobPSPLine)
-    var
-        EndingDate: Date;
-    begin
-        EndingDate := JobPSPLine."Ending Date";
-        JobPSPLine."Ending Date" := 0D;
-        JobPSPLine."Starting Date" := GetStartingDate(JobPSPLine);
-        JobPSPLine.Validate("Ending Date", EndingDate);
-    end;
-
-    internal procedure IsPostingInQuoteAllowed(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine): Boolean
-    var
-        JobLoc: Record Job;
-    begin
-        PSAJobPSPLineVar.TestField("Job No.");
-        JobLoc.Get(PSAJobPSPLineVar."Job No.");
-        exit(JobLoc."HISJob Posting in Quote")
-    end;
-
-    internal procedure GetStartingDate(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine) StartingDateRetVAl: Date
-    var
-        JobLoc: Record Job;
-    begin
-        PSAJobPSPLineVar.TestField("Job No.");
-        JobLoc.Get(PSAJobPSPLineVar."Job No.");
-        StartingDateRetVAl := Today;
-        if JobLoc."Starting Date" > StartingDateRetVAl then
-            StartingDateRetVAl := JobLoc."Starting Date";
-    end;
-
-    internal procedure GetEndingDate(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine) EndingDateRetValue: Date
-    var
-        JobLoc: Record Job;
-    begin
-        PSAJobPSPLineVar.TestField("Job No.");
-        JobLoc.Get(PSAJobPSPLineVar."Job No.");
-        EndingDateRetValue := JobLoc."Ending Date";
-    end;
-
     internal procedure DetailedBudgetIntoPSPLine(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine; var pCostSum: Decimal; var pPriceSum: Decimal; var pDiscountSum: Decimal; var pPriceSumFCY: Decimal; var pDiscountSumFCY: Decimal)
     var
         rBudgetEntry: Record "KVSPSA Job Budget Entry";
@@ -89,6 +37,35 @@ codeunit 50121 HISExtPSAJobPSPLine
                         pDiscountSumFCY += rBudgetEntry."Line Discount Amount (ICY)";
                     until rBudgetEntry.Next() = 0;
             until rBudgetLine.Next() = 0;
+    end;
+
+    internal procedure GetEndingDate(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine) EndingDateRetValue: Date
+    var
+        JobLoc: Record Job;
+    begin
+        PSAJobPSPLineVar.TestField("Job No.");
+        JobLoc.Get(PSAJobPSPLineVar."Job No.");
+        EndingDateRetValue := JobLoc."Ending Date";
+    end;
+
+    internal procedure GetStartingDate(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine) StartingDateRetVAl: Date
+    var
+        JobLoc: Record Job;
+    begin
+        PSAJobPSPLineVar.TestField("Job No.");
+        JobLoc.Get(PSAJobPSPLineVar."Job No.");
+        StartingDateRetVAl := Today;
+        if JobLoc."Starting Date" > StartingDateRetVAl then
+            StartingDateRetVAl := JobLoc."Starting Date";
+    end;
+
+    internal procedure IsPostingInQuoteAllowed(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine): Boolean
+    var
+        JobLoc: Record Job;
+    begin
+        PSAJobPSPLineVar.TestField("Job No.");
+        JobLoc.Get(PSAJobPSPLineVar."Job No.");
+        exit(JobLoc."HISJob Posting in Quote")
     end;
 
     internal procedure TransferDetailedBudgetQty(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine)
@@ -138,13 +115,30 @@ codeunit 50121 HISExtPSAJobPSPLine
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, KVSPSAOnBeforeBudgetIntoPSPLine, '', false, false)]
-    local procedure KVSPSAOnBeforeBudgetIntoPSPLine(var JobPSPLine: Record KVSPSAJobPSPLine; var CostSum: Decimal; var DiscountSum: Decimal; var DiscountSumFCY: Decimal; var PriceSum: Decimal; var PriceSumFCY: Decimal)
+    // TODO New PSA
+    //[EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, KVSPSAOnAfterInitNewRecord, '', false, false)]
+    local procedure FillHISStartingDate(var JobPSPLine: Record KVSPSAJobPSPLine)
+    var
+        EndingDate: Date;
     begin
-        if JobPSPLine."WP-BOM in Usage" then
-            exit;
-        if JobPSPLine."HISDiffer. Budget Calculation" then
-            DetailedBudgetIntoPSPLine(JobPSPLine, CostSum, PriceSum, DiscountSum, PriceSumFCY, DiscountSumFCY);
+        EndingDate := JobPSPLine."Ending Date";
+        JobPSPLine."Ending Date" := 0D;
+        JobPSPLine."Starting Date" := GetStartingDate(JobPSPLine);
+        JobPSPLine.Validate("Ending Date", EndingDate);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, KVSPSAOnAfterFillSumLinesForPage, '', false, false)]
+    local procedure AddHISFieldsOnAfterFillSumLinesForPage(var JobPSPLine: Record KVSPSAJobPSPLine)
+    begin
+        JobPSPLine.HISCommitmentWithOHLvl1LCY := JobPSPLine."HISSubtotalCommit w OH L1(LCY)";
+        JobPSPLine.HISCommitmentWithOHLvl2LCY := JobPSPLine."HISSubtotalCommit w OH L2(LCY)";
+
+        JobPSPLine.HISPSPTotalCostWithOhLCY := JobPSPLine.HISSubtPSPTotalCostwOhLCY;
+        JobPSPLine.HISBudgetTotalCostWithOhLCY := JobPSPLine.HISSubtBudgTotalCostwOhLCY;
+        JobPSPLine.HISUsageTotalCostWithOhLCY := JobPSPLine.HISSubtUsgTotalCostwOhLCY;
+        JobPSPLine.HISFCTotalCostWithOverheadLCY := JobPSPLine.HISSubtFCTotalCostwOhLCY;
+        JobPSPLine.HISQuantityFC := JobPSPLine.HISSubtotalQuantityFC;
+        JobPSPLine.HISTotalCostLCYFC := JobPSPLine.HISSubtotalTotalCostLCYFC;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, KVSPSAOnBeforeTransferBudgetQty, '', false, false)]
@@ -160,17 +154,23 @@ codeunit 50121 HISExtPSAJobPSPLine
         SingleInstanceMgt.SetAllowUserJobStatusBudgetChange();
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, KVSPSAOnAfterFillSumLinesForPage, '', false, false)]
-    local procedure AddHISFieldsOnAfterFillSumLinesForPage(var JobPSPLine: Record KVSPSAJobPSPLine)
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, KVSPSAOnBeforeBudgetIntoPSPLine, '', false, false)]
+    local procedure KVSPSAOnBeforeBudgetIntoPSPLine(var JobPSPLine: Record KVSPSAJobPSPLine; var CostSum: Decimal; var DiscountSum: Decimal; var DiscountSumFCY: Decimal; var PriceSum: Decimal; var PriceSumFCY: Decimal)
     begin
-        JobPSPLine.HISCommitmentWithOHLvl1LCY := JobPSPLine."HISSubtotalCommit w OH L1(LCY)";
-        JobPSPLine.HISCommitmentWithOHLvl2LCY := JobPSPLine."HISSubtotalCommit w OH L2(LCY)";
+        if JobPSPLine."WP-BOM in Usage" then
+            exit;
+        if JobPSPLine."HISDiffer. Budget Calculation" then
+            DetailedBudgetIntoPSPLine(JobPSPLine, CostSum, PriceSum, DiscountSum, PriceSumFCY, DiscountSumFCY);
+    end;
 
-        JobPSPLine.HISPSPTotalCostWithOhLCY := JobPSPLine.HISSubtPSPTotalCostwOhLCY;
-        JobPSPLine.HISBudgetTotalCostWithOhLCY := JobPSPLine.HISSubtBudgTotalCostwOhLCY;
-        JobPSPLine.HISUsageTotalCostWithOhLCY := JobPSPLine.HISSubtUsgTotalCostwOhLCY;
-        JobPSPLine.HISFCTotalCostWithOverheadLCY := JobPSPLine.HISSubtFCTotalCostwOhLCY;
-        JobPSPLine.HISQuantityFC := JobPSPLine.HISSubtotalQuantityFC;
-        JobPSPLine.HISTotalCostLCYFC := JobPSPLine.HISSubtotalTotalCostLCYFC;
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, KVSPSAOnAfterTransferWorkPackageFieldToPSPLine, '', false, false)]
+    local procedure TransferDifferBudgetCalculation(var JobPSPLine: Record KVSPSAJobPSPLine; WorkPackage: Record "KVSPSAWork Package")
+    begin
+        JobPSPLine."HISDiffer. Budget Calculation" := WorkPackage."HISDiffer. Budget Calculation";
+        JobPSPLine."Work Status" := WorkPackage."HISWork Status";
+
+        JobPSPLine.HISAddendum := WorkPackage.HISAddendum;
+
+        JobPSPLine."Sales Budget Blocked" := WorkPackage."HISSales Budget Blocked";
     end;
 }

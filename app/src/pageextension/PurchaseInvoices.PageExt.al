@@ -7,7 +7,6 @@ pageextension 50163 HISPurchaseInvoices extends "Purchase Invoices"
             field("HISPosting Description"; Rec."Posting Description")
             {
                 ApplicationArea = All;
-
             }
         }
         addafter("Purchaser Code")
@@ -15,7 +14,6 @@ pageextension 50163 HISPurchaseInvoices extends "Purchase Invoices"
             field("HISPurchase Order Type"; Rec.KVSKBAPurchaseOrderType)
             {
                 ApplicationArea = All;
-
             }
             field("HISCalc. Order No."; Rec."HISCalc. Order No.")
             {
@@ -27,7 +25,6 @@ pageextension 50163 HISPurchaseInvoices extends "Purchase Invoices"
             field("HISaWF Status Name"; Rec."HISaWF Status Name")
             {
                 ApplicationArea = All;
-
             }
         }
         addafter("Payment Discount %")
@@ -35,7 +32,6 @@ pageextension 50163 HISPurchaseInvoices extends "Purchase Invoices"
             field("HISPmt. Discount Date"; Rec."Pmt. Discount Date")
             {
                 ApplicationArea = All;
-
             }
         }
         addafter(Amount)
@@ -53,4 +49,3 @@ pageextension 50163 HISPurchaseInvoices extends "Purchase Invoices"
         VendorFilter.SetVendorFilter(Rec);
     end;
 }
-

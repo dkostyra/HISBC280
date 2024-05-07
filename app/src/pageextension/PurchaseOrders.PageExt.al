@@ -7,4 +7,3 @@ pageextension 50033 "HISPurchase Orders" extends "Purchase Orders"
         VendorFilter.SetVendorFilter(Rec);
     end;
 }
-

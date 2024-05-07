@@ -8,6 +8,5 @@ tableextension 50084 "HISSales Line Archive" extends "Sales Line Archive"
             DataClassification = CustomerContent;
             TableRelation = "HISCustomer Reference"."Customer Reference No.";
         }
-
     }
 }

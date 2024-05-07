@@ -40,9 +40,7 @@ table 50613 "HISEffort Range"
 
     fieldgroups
     {
-        fieldgroup(DropDown; "Code", Description, Sequence)
-        {
-        }
+        fieldgroup(DropDown; "Code", Description, Sequence) { }
     }
 
     trigger OnDelete()

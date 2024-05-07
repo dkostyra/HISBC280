@@ -31,8 +31,8 @@ page 50019 "HISDimension Mapping Card"
                 }
                 field("Dimension Value Name"; Rec."Dimension Value Name")
                 {
-                    Editable = false;
                     Caption = 'Dimension Value Name';
+                    Editable = false;
                 }
             }
             group(Assignment)
@@ -43,13 +43,13 @@ page 50019 "HISDimension Mapping Card"
                 }
                 field("Job Description"; Rec."Job Description")
                 {
-                    Editable = false;
                     Caption = 'Job Description';
+                    Editable = false;
                 }
                 field("Job Cost Center"; Rec."Job Cost Center")
                 {
-                    Editable = false;
                     Caption = 'Job COst Center';
+                    Editable = false;
                 }
                 field("Responsible Type"; Rec."Responsible Type")
                 {
@@ -61,8 +61,8 @@ page 50019 "HISDimension Mapping Card"
                 }
                 field("Responsible Name"; Rec."Responsible Name")
                 {
-                    Editable = false;
                     Caption = 'Responible Name';
+                    Editable = false;
                 }
             }
         }

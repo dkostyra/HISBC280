@@ -7,7 +7,6 @@ pageextension 50117 "HISPurchase List Archive" extends "Purchase List Archive"
             field("HISPosting Description"; Rec."Posting Description")
             {
                 ApplicationArea = All;
-
                 Visible = false;
             }
         }
@@ -17,7 +16,6 @@ pageextension 50117 "HISPurchase List Archive" extends "Purchase List Archive"
             field("HISPurchase Order Type"; Rec.KVSKBAPurchaseOrderType)
             {
                 ApplicationArea = All;
-
             }
         }
         addafter("Currency Code")
@@ -29,18 +27,18 @@ pageextension 50117 "HISPurchase List Archive" extends "Purchase List Archive"
             }
             field(HISSystemCreatedAt; Rec.SystemCreatedAt)
             {
-                Caption = 'Created On';
                 ApplicationArea = All;
+                Caption = 'Created On';
             }
             field(HISSystemModifiedBy; GlobalUserManagement.GetUserByID(Rec.SystemModifiedBy))
             {
-                Caption = 'Last Modification By';
                 ApplicationArea = All;
+                Caption = 'Last Modification By';
             }
             field(HISSystemModifiedAt; Rec.SystemModifiedAt)
             {
-                Caption = 'Last Modification On';
                 ApplicationArea = All;
+                Caption = 'Last Modification On';
             }
         }
     }
@@ -55,4 +53,3 @@ pageextension 50117 "HISPurchase List Archive" extends "Purchase List Archive"
     var
         GlobalUserManagement: Codeunit HISUserManagement;
 }
-

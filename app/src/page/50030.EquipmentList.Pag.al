@@ -1,7 +1,6 @@
 page 50030 "HISEquipment List"
 {
     ApplicationArea = All;
-
     Caption = 'Equipment List';
     CardPageId = "HISEquipment Card";
     DeleteAllowed = false;
@@ -306,7 +305,6 @@ page 50030 "HISEquipment List"
                                 until Equipment.Next() = 0;
                             end;
                         end;
-
                     end;
                 }
                 action(Repair)
@@ -778,4 +776,3 @@ page 50030 "HISEquipment List"
             until Equipment.Next() = 0;
     end;
 }
-

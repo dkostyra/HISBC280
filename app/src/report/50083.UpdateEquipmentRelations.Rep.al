@@ -20,7 +20,5 @@ report 50083 "HISUpdate Equipment Relations"
         }
     }
 
-    labels
-    {
-    }
+    labels { }
 }

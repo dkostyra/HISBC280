@@ -428,22 +428,6 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
             Editable = false;
         }
     }
-    local procedure EvaluateJobNoPurch(var prPurchHeader: Record "Purchase Header")
-    var
-        HISMgt: Codeunit "HIS Management";
-    begin
-        HISMgt.SetJobNoPurch(prPurchHeader);
-    end;
-
-    internal procedure SetKeepDescription(NewValue: Boolean)
-    begin
-        KeepDescription := NewValue;
-    end;
-
-    internal procedure GetKeepDescription(): Boolean
-    begin
-        exit(KeepDescription);
-    end;
 
     // TODO: HIS Solution not possible anymore. Has to be redesigned if necessary: HIS.DAKO++
     /*
@@ -574,4 +558,21 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
     var
         HISMgt: Codeunit "HIS Management";
         KeepDescription: Boolean;
+
+    internal procedure GetKeepDescription(): Boolean
+    begin
+        exit(KeepDescription);
+    end;
+
+    internal procedure SetKeepDescription(NewValue: Boolean)
+    begin
+        KeepDescription := NewValue;
+    end;
+
+    local procedure EvaluateJobNoPurch(var prPurchHeader: Record "Purchase Header")
+    var
+        HISMgt: Codeunit "HIS Management";
+    begin
+        HISMgt.SetJobNoPurch(prPurchHeader);
+    end;
 }

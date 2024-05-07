@@ -19,8 +19,8 @@ codeunit 50026 "HISOrder Confirm. - Register"
     var
         DocCat: Record "CDC Document Category";
         Template: Record "CDC Template";
-        UpdateMode: Option "Yes - Update Order Positions incl. Prices","Yes - Update Order Positions without Prices","Yes - Do not update Order Positions",No;
         SelectedMode: Integer;
+        UpdateMode: Option "Yes - Update Order Positions incl. Prices","Yes - Update Order Positions without Prices","Yes - Do not update Order Positions",No;
     begin
         // The following code is based on Codeunit 6085706 "Purch. Doc. - Register", Trigger OnRun
         Rec.ValidateDocument();
@@ -81,6 +81,462 @@ codeunit 50026 "HISOrder Confirm. - Register"
         SelectEnforceRegisterAsk: Label 'The Document %1 contains errors. Do you want to enforce the registration anyway?';
         SelectionMenuEnforceRegisterLbl: Label 'Yes - Update Order Positions incl. Prices,Yes - Update Order Positions without Prices,Yes - Do not update Order Positions,No';
         Text005: Label 'No Account has been configured for %1.';
+
+    internal procedure CreateHeaderAmounts(var Document: Record "CDC Document"; var PurchHeader: Record "Purchase Header"; LinesRecognised: Boolean; Description: Text[250])
+    var
+        Template: Record "CDC Template";
+        "Field": Record "CDC Template Field";
+        CaptureMgt: Codeunit "CDC Capture Management";
+        Amount: Decimal;
+    begin
+        Field.SetRange("Template No.", Document."Template No.");
+        Field.SetRange(Type, Field.Type::Header);
+        Field.SetRange("Data Type", Field."Data Type"::Number);
+        if LinesRecognised then
+            Field.SetRange("Transfer Amount to Document", Field."Transfer Amount to Document"::Always)
+        else
+            Field.SetFilter("Transfer Amount to Document", '<>%1', Field."Transfer Amount to Document"::" ");
+
+        Template.Get(Document."Template No.");
+
+        if Field.FindSet() then
+            repeat
+                Amount := CaptureMgt.GetDecimal(Document, Field.Type, Field.Code, 0);
+
+                // FIND POTENTIAL AMOUNTS (FROM OTHER TEMPLATE FIELDS) TO BE SUBTRACTED
+                Amount -= CaptureMgt.GetAmountToSubtract(Document, Field);
+
+                if Amount <> 0 then
+                    CreatePurchLine(Document, PurchHeader, Field, Amount, Description, Template."Allow Register without Amounts");
+            until Field.Next() = 0;
+    end;
+
+    internal procedure CreateMatchVarianceLine(var PurchHeader: Record "Purchase Header"; Document: Record "CDC Document"; Amount: Decimal; Description: Text[250])
+    var
+        Template: Record "CDC Template";
+        PurchLine: Record "Purchase Line";
+        NextLineNo: Integer;
+    begin
+        Template.Get(Document."Template No.");
+        NextLineNo := GetNextLineNo(PurchHeader);
+
+        PurchLine.Init();
+        PurchLine."Document Type" := PurchHeader."Document Type";
+        PurchLine.Validate("Document No.", PurchHeader."No.");
+        PurchLine."Line No." := NextLineNo;
+        PurchLine.Insert(true);
+
+        PurchLine.Validate(Type, PurchLine.Type::"G/L Account");
+        PurchLine.Validate("No.", Template."Variance Posting Account");
+        PurchLine.Validate(Description, CopyStr(Description, 1, MaxStrLen(PurchLine.Description)));
+        PurchLine.Validate(Quantity, 1);
+        PurchLine.Validate("Direct Unit Cost", Amount);
+
+        TransferPurchLine(PurchLine, Document, 0);
+        PurchLine.Modify(true);
+        // Start KVS001.psc
+        CreateSingleOrderConfirmationLine(PurchLine);
+        // Stop KVS001.psc
+    end;
+
+    internal procedure CreatePurchLine(var Document: Record "CDC Document"; var PurchHeader: Record "Purchase Header"; "Field": Record "CDC Template Field"; Amount: Decimal; Description: Text[250]; CreateIfNoAccountNo: Boolean)
+    var
+        DataTransl: Record "CDC Data Translation";
+        DataTransl2: Record "CDC Data Translation";
+        TemplField2: Record "CDC Template Field";
+        EmptyPurchLine: Record "Purchase Line";
+        PurchLine: Record "Purchase Line";
+        CaptureMgt: Codeunit "CDC Capture Management";
+        PurchDocMgt: Codeunit "CDC Purch. Doc. - Management";
+        IsHeadingLine: Boolean;
+        AccountNo: Code[20];
+        FirstLineNo: Integer;
+        NextLineNo: Integer;
+        LineAction: Option ReplaceLines,KeepLines;
+    begin
+        if Field."G/L Account Field Code" <> '' then
+            if TemplField2.Get(Field."Template No.", Field.Type, Field."G/L Account Field Code") then
+                AccountNo := CaptureMgt.GetValueAsText(Document."No.", 0, TemplField2);
+
+        DataTransl.Init();
+        if DataTransl2.Get(Document."Template No.", Field.Type, Field.Code) then begin
+            if (DataTransl2."Translate to No." <> AccountNo) and (AccountNo <> '') then begin
+                DataTransl."Translate to Type" := DataTransl2."Translate to Type"::"G/L Account";
+                DataTransl."Translate to No." := AccountNo;
+            end else
+                DataTransl := DataTransl2;
+        end else
+            if AccountNo <> '' then begin
+                DataTransl."Translate to Type" := DataTransl."Translate to Type"::"G/L Account";
+                DataTransl."Translate to No." := AccountNo;
+            end else
+                if not CreateIfNoAccountNo then
+                    Error(Text005, Field."Field Name")
+                else
+                    if Description = '' then
+                        exit;
+
+        NextLineNo := GetNextLineNo(PurchHeader);
+
+        // *********************************************************************************************************************************
+        // CREATE THE PURCHASE LINE
+        // *********************************************************************************************************************************
+        if DataTransl."Translate to Type" = DataTransl."Translate to Type"::"Amount Distribution Code" then begin
+            DataTransl.TestField("Translate to No.");
+            PurchLine.SetRange("Document Type", PurchHeader."Document Type");
+            PurchLine.SetRange("Document No.", PurchHeader."No.");
+            if PurchLine.FindLast() then
+                FirstLineNo := PurchLine."Line No.";
+            Clear(EmptyPurchLine);
+            PurchDocMgt.ApplyAmountDistribution2(PurchHeader, EmptyPurchLine, DataTransl."Translate to No.", LineAction::KeepLines, Amount);
+
+            IsHeadingLine := true;
+            PurchLine.SetFilter("Line No.", '>%1', FirstLineNo);
+            if PurchLine.FindSet(true) then
+                repeat
+                    if not IsHeadingLine then
+                        case true of
+                            DataTransl."Translate to (Text)" <> '':
+                                PurchLine.Validate(Description, CopyStr(DataTransl."Translate to (Text)", 1, MaxStrLen(PurchLine.Description)));
+                            Description <> '':
+                                PurchLine.Validate(Description, CopyStr(Description, 1, MaxStrLen(PurchLine.Description)));
+                        end;
+
+                    TransferPurchLine(PurchLine, Document, 0);
+                    PurchLine.Modify(true);
+                    CreateSingleOrderConfirmationLine(PurchLine);
+
+                    TransferLineDim(Document, 0, PurchLine, DataTransl);
+
+                    IsHeadingLine := false;
+                until PurchLine.Next() = 0;
+        end else begin
+            PurchLine.Init();
+            PurchLine."Document Type" := PurchHeader."Document Type";
+            PurchLine.Validate("Document No.", PurchHeader."No.");
+            PurchLine."Line No." := NextLineNo;
+            PurchLine.Insert(true);
+
+            if DataTransl."Translate to No." <> '' then begin
+                PurchLine.Validate(Type, DataTransl."Translate to Type");
+                PurchLine.Validate("No.", DataTransl."Translate to No.");
+
+                if DataTransl."Transl. to VAT Prod. Post.Grp." <> '' then
+                    PurchLine.Validate("VAT Prod. Posting Group", DataTransl."Transl. to VAT Prod. Post.Grp.");
+
+                if DataTransl."Translate to Variant Code" <> '' then
+                    PurchLine.Validate("Variant Code", DataTransl."Translate to Variant Code");
+
+                if DataTransl."Translate to UOM Code" <> '' then
+                    PurchLine.Validate("Unit of Measure Code", DataTransl."Translate to UOM Code");
+            end;
+
+            case true of
+                DataTransl."Translate to (Text)" <> '':
+                    PurchLine.Validate(Description, CopyStr(DataTransl."Translate to (Text)", 1, MaxStrLen(PurchLine.Description)));
+                Description <> '':
+                    PurchLine.Validate(Description, CopyStr(Description, 1, MaxStrLen(PurchLine.Description)));
+            end;
+
+            if DataTransl."Translate to No." <> '' then begin
+                PurchLine.Validate(Quantity, 1);
+                PurchLine.Validate("Direct Unit Cost", Amount);
+            end;
+
+            TransferPurchLine(PurchLine, Document, 0);
+            PurchLine.Modify(true);
+            // Start KVS001.psc
+            CreateSingleOrderConfirmationLine(PurchLine);
+            // Stop KVS001.psc
+            TransferLineDim(Document, 0, PurchLine, DataTransl);
+        end;
+    end;
+
+    internal procedure GetNextLineNo(PurchHeader: Record "Purchase Header"): Integer
+    var
+        PurchLine: Record "Purchase Line";
+    begin
+        PurchLine.SetRange("Document Type", PurchHeader."Document Type");
+        PurchLine.SetRange("Document No.", PurchHeader."No.");
+        if PurchLine.FindLast() then
+            exit(PurchLine."Line No." + 10000)
+        else
+            exit(10000);
+    end;
+
+    internal procedure HandleVariance(var Template: Record "CDC Template"; var PurchHeader: Record "Purchase Header") SkipNextStep: Boolean
+    var
+        PurchLine: Record "Purchase Line";
+        TempPurchLine: Record "Purchase Line" temporary;
+    begin
+        if (PurchHeader."Document Type" = PurchHeader."Document Type"::Order) and (Template."Auto Receive Order Variance") then begin
+            PurchLine.SetRange("Document Type", PurchHeader."Document Type");
+            PurchLine.SetRange("Document No.", PurchHeader."No.");
+            PurchLine.SetRange("No.", Template."Variance Posting Account");
+            PurchLine.SetFilter("Outstanding Quantity", '<>%1', 0);
+            if PurchLine.FindSet(true) then begin
+                repeat
+                    PurchLine.Validate("Qty. to Receive", PurchLine."Outstanding Quantity");
+                    PurchLine.Modify(true);
+                until PurchLine.Next() = 0;
+
+                PurchLine.SetFilter("No.", '<>%1', Template."Variance Posting Account");
+                if PurchLine.FindSet(true) then
+                    repeat
+                        if PurchLine."Qty. to Receive" <> 0 then begin
+                            TempPurchLine := PurchLine;
+                            TempPurchLine.Insert();
+                            PurchLine.Validate("Qty. to Receive", 0);
+                            PurchLine.Modify(true);
+                        end;
+                    until PurchLine.Next() = 0;
+
+                Commit();
+                PurchHeader.Receive := true;
+                PurchHeader.Ship := false;
+                PurchHeader.Invoice := false;
+                SkipNextStep := not Codeunit.Run(Codeunit::"Purch.-Post", PurchHeader);
+
+                if TempPurchLine.FindSet() then
+                    repeat
+                        PurchLine.Get(TempPurchLine."Document Type", TempPurchLine."Document No.", TempPurchLine."Line No.");
+                        PurchLine.Validate("Qty. to Receive", TempPurchLine."Qty. to Receive");
+                        PurchLine.Modify(true);
+                    until TempPurchLine.Next() = 0;
+            end;
+        end else
+            if (PurchHeader."Document Type" = PurchHeader."Document Type"::"Return Order") and
+              (Template."Auto Ship Return Order Var.")
+            then begin
+                PurchLine.SetRange("Document Type", PurchHeader."Document Type");
+                PurchLine.SetRange("Document No.", PurchHeader."No.");
+                PurchLine.SetRange("No.", Template."Variance Posting Account");
+                PurchLine.SetFilter("Outstanding Quantity", '<>%1', 0);
+                if PurchLine.FindSet(true) then begin
+                    repeat
+                        PurchLine.Validate("Return Qty. to Ship", PurchLine."Outstanding Quantity");
+                        PurchLine.Modify(true);
+                    until PurchLine.Next() = 0;
+
+                    PurchLine.SetFilter("No.", '<>%1', Template."Variance Posting Account");
+                    if PurchLine.FindSet(true) then
+                        repeat
+                            if PurchLine."Return Qty. to Ship" <> 0 then begin
+                                TempPurchLine := PurchLine;
+                                TempPurchLine.Insert();
+                                PurchLine.Validate("Return Qty. to Ship", 0);
+                                PurchLine.Modify(true);
+                            end;
+                        until PurchLine.Next() = 0;
+
+                    Commit();
+                    PurchHeader.Receive := false;
+                    PurchHeader.Ship := true;
+                    PurchHeader.Invoice := false;
+                    SkipNextStep := not Codeunit.Run(Codeunit::"Purch.-Post", PurchHeader);
+
+                    if TempPurchLine.FindSet() then
+                        repeat
+                            PurchLine.Get(TempPurchLine."Document Type", TempPurchLine."Document No.", TempPurchLine."Line No.");
+                            PurchLine.Validate("Return Qty. to Ship", TempPurchLine."Return Qty. to Ship");
+                            PurchLine.Modify(true);
+                        until TempPurchLine.Next() = 0;
+                end;
+            end;
+    end;
+
+    internal procedure TransferDates(var PurchHeader: Record "Purchase Header"; Template: Record "CDC Template"; Document: Record "CDC Document"; IsInvoice: Boolean)
+    var
+        PurchDocMgt: Codeunit "CDC Purch. Doc. - Management";
+        DueDate: Date;
+    begin
+        PurchHeader.Validate("Posting Date", PurchDocMgt.GetPurchPostingDate(Document, Template));
+        PurchHeader.Validate("Document Date", PurchDocMgt.GetDocumentDate(Document));
+
+        if IsInvoice then begin
+            DueDate := PurchDocMgt.GetDueDate(Document);
+
+            if DueDate <> 0D then
+                PurchHeader.Validate("Due Date", DueDate);
+        end else
+            PurchHeader.Validate("Due Date", WorkDate());
+    end;
+
+    internal procedure TransferLineDim(var Document: Record "CDC Document"; LineNo: Integer; var PurchLine: Record "Purchase Line"; var LineTrans: Record "CDC Data Translation")
+    var
+        DataTranslDim: Record "CDC Data Translation Dimension";
+        "Field": Record "CDC Template Field";
+        GLSetup: Record "General Ledger Setup";
+        CaptureMgt: Codeunit "CDC Capture Management";
+        DimValueCode: Code[20];
+        OldDimID: Integer;
+    begin
+        GLSetup.Get();
+
+        DataTranslDim.SetRange("Template No.", LineTrans."Template No.");
+        DataTranslDim.SetRange("Field Type", LineTrans.Type);
+        DataTranslDim.SetRange("Field Code", LineTrans."Field Code");
+        DataTranslDim.SetRange("Translate From", LineTrans."Translate From");
+        if DataTranslDim.FindSet() then begin
+            OldDimID := PurchLine."Dimension Set ID";
+            repeat
+                case true of
+                    DataTranslDim."Dimension Code" = GLSetup."Global Dimension 1 Code":
+                        PurchLine.Validate("Shortcut Dimension 1 Code", DataTranslDim."Dimension Value Code");
+                    DataTranslDim."Dimension Code" = GLSetup."Global Dimension 2 Code":
+                        PurchLine.Validate("Shortcut Dimension 2 Code", DataTranslDim."Dimension Value Code");
+                    else
+                        PurchLine."Dimension Set ID" := UpdateDimension(PurchLine."Dimension Set ID", DataTranslDim."Dimension Code", DataTranslDim."Dimension Value Code");
+                end;
+            until DataTranslDim.Next() = 0;
+            if OldDimID <> PurchLine."Dimension Set ID" then
+                PurchLine.Modify(true);
+        end;
+
+        if LineNo = 0 then
+            exit;
+
+        Field.SetRange("Template No.", Document."Template No.");
+        Field.SetRange(Type, Field.Type::Line);
+        Field.SetRange("Data Type", Field."Data Type"::Lookup);
+        Field.SetRange("Source Table No.", Database::"Dimension Value");
+        if Field.FindSet() then begin
+            OldDimID := PurchLine."Dimension Set ID";
+            repeat
+                DimValueCode := CaptureMgt.GetValueAsText(Document."No.", LineNo, Field);
+                if (DimValueCode <> '') or Field."Transfer Blank Values" then
+                    case true of
+                        Field.Code = GLSetup."Global Dimension 1 Code":
+                            PurchLine.Validate("Shortcut Dimension 1 Code", DimValueCode);
+                        Field.Code = GLSetup."Global Dimension 2 Code":
+                            PurchLine.Validate("Shortcut Dimension 2 Code", DimValueCode);
+                        else
+                            PurchLine."Dimension Set ID" := UpdateDimension(PurchLine."Dimension Set ID", Field.Code, DimValueCode);
+                    end;
+            until Field.Next() = 0;
+
+            if OldDimID <> PurchLine."Dimension Set ID" then
+                PurchLine.Modify(true);
+        end;
+    end;
+
+    internal procedure TransferPurchHeader(var PurchHeader: Record "Purchase Header"; Document: Record "CDC Document")
+    var
+        CaptureMgt: Codeunit "CDC Capture Management";
+        RecRef: RecordRef;
+    begin
+        RecRef.GetTable(PurchHeader);
+        CaptureMgt.TransferTableFields(RecRef, Document, 0, true);
+        RecRef.SetTable(PurchHeader);
+    end;
+
+    internal procedure TransferPurchLine(var PurchLine: Record "Purchase Line"; Document: Record "CDC Document"; DocumentLineNo: Integer)
+    var
+        CaptureMgt: Codeunit "CDC Capture Management";
+        RecRef: RecordRef;
+    begin
+        RecRef.GetTable(PurchLine);
+        CaptureMgt.TransferTableFields(RecRef, Document, DocumentLineNo, false);
+        RecRef.SetTable(PurchLine);
+    end;
+
+    internal procedure UpdateDimension(DimSetID: Integer; DimCode: Code[20]; DimValueCode: Code[20]): Integer
+    var
+        DimSetEntry: Record "Dimension Set Entry" temporary;
+        DimMgt: Codeunit DimensionManagement;
+    begin
+        DimMgt.GetDimensionSet(DimSetEntry, DimSetID);
+
+        if DimSetEntry.Get(DimSetID, DimCode) then begin
+            if DimSetEntry."Dimension Value Code" <> DimValueCode then
+                if DimValueCode <> '' then begin
+                    DimSetEntry.Validate("Dimension Value Code", DimValueCode);
+                    DimSetEntry.Modify(true);
+                end else
+                    DimSetEntry.Delete();
+        end else begin
+            DimSetEntry.Init();
+            DimSetEntry."Dimension Set ID" := DimSetID;
+            DimSetEntry.Validate("Dimension Code", DimCode);
+            DimSetEntry.Validate("Dimension Value Code", DimValueCode);
+            DimSetEntry.Insert(true);
+        end;
+
+        exit(DimMgt.GetDimensionSetID(DimSetEntry));
+    end;
+
+    local procedure __CopiedFromCU6085709__()
+    begin
+    end;
+
+    local procedure CheckNonEnforceableErrorsExist(var Document: Record "CDC Document"; Template: Record "CDC Template")
+    var
+        DocumentValueLoc: Record "CDC Document Value";
+        PurchDocMatchLoc: Record "CDC Purch. Doc. Match";
+    begin
+        // Start KVS003.psc
+        // Check if lines exist but no order match
+        DocumentValueLoc.SetRange("Document No.", Document."No.");
+        DocumentValueLoc.SetRange(Type, DocumentValueLoc.Type::Line);
+        DocumentValueLoc.SetRange("Is Value", true);
+        DocumentValueLoc.SetFilter("Line No.", '>%1', 0);
+        if not DocumentValueLoc.IsEmpty then begin
+            PurchDocMatchLoc.SetRange("Document No.", Document."No.");
+            if PurchDocMatchLoc.IsEmpty then
+                Error(NoOrderMatchDespiteLineRecognitionErr, Document."No.");
+        end;
+        // Stop KVS003.psc
+    end;
+
+    local procedure CreateOrderConfirmationLines(DocumentPar: Record "CDC Document"; PurchaseHeaderPar: Record "Purchase Header")
+    var
+        PurchDocMatchLoc: Record "CDC Purch. Doc. Match";
+        PurchaseLineLoc: Record "Purchase Line";
+    begin
+        // Start KVS001.psc
+        PurchDocMatchLoc.SetRange("Document No.", DocumentPar."No.");
+        PurchDocMatchLoc.SetRange("Purch. Doc. No.", PurchaseHeaderPar."No.");
+        if PurchDocMatchLoc.FindSet(false) then
+            repeat
+                PurchaseLineLoc.Get(PurchaseLineLoc."Document Type"::Order, PurchDocMatchLoc."Purch. Doc. No.", PurchDocMatchLoc."Purch. Line No.");
+                CreateSingleOrderConfirmationLine(PurchaseLineLoc);
+            until PurchDocMatchLoc.Next() = 0
+        else begin // Create for all purchase lines
+            PurchaseLineLoc.SetRange("Document Type", PurchaseHeaderPar."Document Type");
+            PurchaseLineLoc.SetRange("Document No.", PurchaseHeaderPar."No.");
+            PurchaseLineLoc.SetFilter(Type, '<>%1', PurchaseLineLoc.Type::" ");
+            PurchaseLineLoc.SetFilter("No.", '<>%1', '');
+            if not PurchaseLineLoc.FindSet(false) then
+                exit;
+
+            repeat
+                CreateSingleOrderConfirmationLine(PurchaseLineLoc);
+            until PurchaseLineLoc.Next() = 0;
+        end;
+
+        // Stop KVS001.psc
+    end;
+
+    local procedure CreateSingleOrderConfirmationLine(PurchaseLinePar: Record "Purchase Line")
+    var
+        OrderConfLineLoc: Record KVSKBAPurchOrderConfLine;
+        PurchaseLibLoc: Codeunit KVSKBAPurchaseLib;
+    begin
+        // Start KVS001.psc
+        OrderConfLineLoc.SetRange("Document Type", PurchaseLinePar."Document Type");
+        OrderConfLineLoc.SetRange("Document No.", PurchaseLinePar."Document No.");
+        OrderConfLineLoc.SetRange("Line No.", PurchaseLinePar."Line No.");
+        OrderConfLineLoc.SetRange("Confirmation No.", OrderConfNo);
+        // Start KVS002.psc
+        // IF OrderConfLineLoc.FINDFIRST THEN
+        //  EXIT;
+        // Stop KVS002.psc
+
+        PurchaseLibLoc.CalcPurchOrderConfLine4PurchLi(PurchaseLinePar, OrderConfNo, OrderConfDate, OrderConfLineLoc);
+        if not OrderConfLineLoc.Modify(false) then
+            OrderConfLineLoc.Insert(false);
+        // Stop KVS001.psc
+    end;
 
     local procedure PerformStep1(var Document: Record "CDC Document"; Template: Record "CDC Template"; UpdateMode: Option "Yes - Update Order Positions incl. Prices","Yes - Update Order Positions without Prices","Yes - Do not update Order Positions",No)
     var
@@ -151,6 +607,31 @@ codeunit 50026 "HISOrder Confirm. - Register"
         until PurchHeader.Next() = 0;
     end;
 
+    local procedure ShowAfterRegister(var Document: Record "CDC Document")
+    var
+        PurchHeader: Record "Purchase Header";
+        PageManagement: Codeunit "Page Management";
+        RecRef: RecordRef;
+    begin
+        if not PurchHeader.Get(Document."Created Doc. Subtype", Document."Created Doc. No.") then
+            exit;
+
+        RecRef.GetTable(PurchHeader);
+        Page.Run(PageManagement.GetConditionalCardPageID(RecRef), PurchHeader);
+    end;
+
+    local procedure StoreDocReference(var Document: Record "CDC Document"; var PurchHeader: Record "Purchase Header")
+    begin
+        // *********************************************************************************************************************************
+        // SAVE A REFERENCE TO THE DOCUMENT CREATE FOR LATER TRACKING ETC.
+        // *********************************************************************************************************************************
+        Document.Description := StrSubstNo('%1 %2', PurchHeader."Document Type", PurchHeader."No.");
+        Document."Created Doc. Table No." := Database::"Purchase Header";
+        Document."Created Doc. Subtype" := PurchHeader."Document Type".AsInteger();
+        Document."Created Doc. No." := PurchHeader."No.";
+        Document.Modify();
+    end;
+
     local procedure UpdateOrderWithMatch(var Document: Record "CDC Document"; Template: Record "CDC Template"; UpdateMode: Option "Yes - Update Order Positions incl. Prices","Yes - Update Order Positions without Prices","Yes - Do not update Order Positions",No; var PurchHeader: Record "Purchase Header")
     var
         FirstPurchDocMatch: Record "CDC Purch. Doc. Match";
@@ -159,8 +640,8 @@ codeunit 50026 "HISOrder Confirm. - Register"
         ArchiveManagement: Codeunit ArchiveManagement;
         DCApprovalsBridge: Codeunit "CDC Approvals Bridge";
         PurchDocMgt: Codeunit "CDC Purch. Doc. - Management";
-        ReleasePurchDoc: Codeunit "Release Purchase Document";
         ArchiveDocumentManualSubcr: Codeunit HISArchiveDocumentManualSubcr;
+        ReleasePurchDoc: Codeunit "Release Purchase Document";
         ReleaseDoc: Boolean;
         LatestReceiptDate: Date;
         AmountToMatch: Decimal;
@@ -290,486 +771,5 @@ codeunit 50026 "HISOrder Confirm. - Register"
             ArchiveManagement.ArchivePurchDocument(PurchHeader);
             UnbindSubscription(ArchiveDocumentManualSubcr);
         end;
-    end;
-
-    local procedure ShowAfterRegister(var Document: Record "CDC Document")
-    var
-        PurchHeader: Record "Purchase Header";
-        PageManagement: Codeunit "Page Management";
-        RecRef: RecordRef;
-    begin
-        if not PurchHeader.Get(Document."Created Doc. Subtype", Document."Created Doc. No.") then
-            exit;
-
-        RecRef.GetTable(PurchHeader);
-        Page.Run(PageManagement.GetConditionalCardPageID(RecRef), PurchHeader);
-    end;
-
-    local procedure CreateOrderConfirmationLines(DocumentPar: Record "CDC Document"; PurchaseHeaderPar: Record "Purchase Header")
-    var
-        PurchDocMatchLoc: Record "CDC Purch. Doc. Match";
-        PurchaseLineLoc: Record "Purchase Line";
-    begin
-        // Start KVS001.psc
-        PurchDocMatchLoc.SetRange("Document No.", DocumentPar."No.");
-        PurchDocMatchLoc.SetRange("Purch. Doc. No.", PurchaseHeaderPar."No.");
-        if PurchDocMatchLoc.FindSet(false) then
-            repeat
-                PurchaseLineLoc.Get(PurchaseLineLoc."Document Type"::Order, PurchDocMatchLoc."Purch. Doc. No.", PurchDocMatchLoc."Purch. Line No.");
-                CreateSingleOrderConfirmationLine(PurchaseLineLoc);
-            until PurchDocMatchLoc.Next() = 0
-        else begin // Create for all purchase lines
-            PurchaseLineLoc.SetRange("Document Type", PurchaseHeaderPar."Document Type");
-            PurchaseLineLoc.SetRange("Document No.", PurchaseHeaderPar."No.");
-            PurchaseLineLoc.SetFilter(Type, '<>%1', PurchaseLineLoc.Type::" ");
-            PurchaseLineLoc.SetFilter("No.", '<>%1', '');
-            if not PurchaseLineLoc.FindSet(false) then
-                exit;
-
-            repeat
-                CreateSingleOrderConfirmationLine(PurchaseLineLoc);
-            until PurchaseLineLoc.Next() = 0;
-        end;
-
-        // Stop KVS001.psc
-    end;
-
-    local procedure CreateSingleOrderConfirmationLine(PurchaseLinePar: Record "Purchase Line")
-    var
-        OrderConfLineLoc: Record KVSKBAPurchOrderConfLine;
-        PurchaseLibLoc: Codeunit KVSKBAPurchaseLib;
-    begin
-        // Start KVS001.psc
-        OrderConfLineLoc.SetRange("Document Type", PurchaseLinePar."Document Type");
-        OrderConfLineLoc.SetRange("Document No.", PurchaseLinePar."Document No.");
-        OrderConfLineLoc.SetRange("Line No.", PurchaseLinePar."Line No.");
-        OrderConfLineLoc.SetRange("Confirmation No.", OrderConfNo);
-        // Start KVS002.psc
-        // IF OrderConfLineLoc.FINDFIRST THEN
-        //  EXIT;
-        // Stop KVS002.psc
-
-        PurchaseLibLoc.CalcPurchOrderConfLine4PurchLi(PurchaseLinePar, OrderConfNo, OrderConfDate, OrderConfLineLoc);
-        if not OrderConfLineLoc.Modify(false) then
-            OrderConfLineLoc.Insert(false);
-        // Stop KVS001.psc
-    end;
-
-    local procedure CheckNonEnforceableErrorsExist(var Document: Record "CDC Document"; Template: Record "CDC Template")
-    var
-        DocumentValueLoc: Record "CDC Document Value";
-        PurchDocMatchLoc: Record "CDC Purch. Doc. Match";
-    begin
-        // Start KVS003.psc
-        // Check if lines exist but no order match
-        DocumentValueLoc.SetRange("Document No.", Document."No.");
-        DocumentValueLoc.SetRange(Type, DocumentValueLoc.Type::Line);
-        DocumentValueLoc.SetRange("Is Value", true);
-        DocumentValueLoc.SetFilter("Line No.", '>%1', 0);
-        if not DocumentValueLoc.IsEmpty then begin
-            PurchDocMatchLoc.SetRange("Document No.", Document."No.");
-            if PurchDocMatchLoc.IsEmpty then
-                Error(NoOrderMatchDespiteLineRecognitionErr, Document."No.");
-        end;
-        // Stop KVS003.psc
-    end;
-
-    local procedure __CopiedFromCU6085709__()
-    begin
-    end;
-
-    internal procedure CreateMatchVarianceLine(var PurchHeader: Record "Purchase Header"; Document: Record "CDC Document"; Amount: Decimal; Description: Text[250])
-    var
-        Template: Record "CDC Template";
-        PurchLine: Record "Purchase Line";
-        NextLineNo: Integer;
-    begin
-        Template.Get(Document."Template No.");
-        NextLineNo := GetNextLineNo(PurchHeader);
-
-        PurchLine.Init();
-        PurchLine."Document Type" := PurchHeader."Document Type";
-        PurchLine.Validate("Document No.", PurchHeader."No.");
-        PurchLine."Line No." := NextLineNo;
-        PurchLine.Insert(true);
-
-        PurchLine.Validate(Type, PurchLine.Type::"G/L Account");
-        PurchLine.Validate("No.", Template."Variance Posting Account");
-        PurchLine.Validate(Description, CopyStr(Description, 1, MaxStrLen(PurchLine.Description)));
-        PurchLine.Validate(Quantity, 1);
-        PurchLine.Validate("Direct Unit Cost", Amount);
-
-        TransferPurchLine(PurchLine, Document, 0);
-        PurchLine.Modify(true);
-        // Start KVS001.psc
-        CreateSingleOrderConfirmationLine(PurchLine);
-        // Stop KVS001.psc
-    end;
-
-    internal procedure CreateHeaderAmounts(var Document: Record "CDC Document"; var PurchHeader: Record "Purchase Header"; LinesRecognised: Boolean; Description: Text[250])
-    var
-        Template: Record "CDC Template";
-        "Field": Record "CDC Template Field";
-        CaptureMgt: Codeunit "CDC Capture Management";
-        Amount: Decimal;
-    begin
-        Field.SetRange("Template No.", Document."Template No.");
-        Field.SetRange(Type, Field.Type::Header);
-        Field.SetRange("Data Type", Field."Data Type"::Number);
-        if LinesRecognised then
-            Field.SetRange("Transfer Amount to Document", Field."Transfer Amount to Document"::Always)
-        else
-            Field.SetFilter("Transfer Amount to Document", '<>%1', Field."Transfer Amount to Document"::" ");
-
-        Template.Get(Document."Template No.");
-
-        if Field.FindSet() then
-            repeat
-                Amount := CaptureMgt.GetDecimal(Document, Field.Type, Field.Code, 0);
-
-                // FIND POTENTIAL AMOUNTS (FROM OTHER TEMPLATE FIELDS) TO BE SUBTRACTED
-                Amount -= CaptureMgt.GetAmountToSubtract(Document, Field);
-
-                if Amount <> 0 then
-                    CreatePurchLine(Document, PurchHeader, Field, Amount, Description, Template."Allow Register without Amounts");
-            until Field.Next() = 0;
-    end;
-
-    internal procedure CreatePurchLine(var Document: Record "CDC Document"; var PurchHeader: Record "Purchase Header"; "Field": Record "CDC Template Field"; Amount: Decimal; Description: Text[250]; CreateIfNoAccountNo: Boolean)
-    var
-        DataTransl: Record "CDC Data Translation";
-        DataTransl2: Record "CDC Data Translation";
-        TemplField2: Record "CDC Template Field";
-        PurchLine: Record "Purchase Line";
-        CaptureMgt: Codeunit "CDC Capture Management";
-        PurchDocMgt: Codeunit "CDC Purch. Doc. - Management";
-        IsHeadingLine: Boolean;
-        AccountNo: Code[20];
-        FirstLineNo: Integer;
-        NextLineNo: Integer;
-        LineAction: Option ReplaceLines,KeepLines;
-        EmptyPurchLine: Record "Purchase Line";
-    begin
-        if Field."G/L Account Field Code" <> '' then
-            if TemplField2.Get(Field."Template No.", Field.Type, Field."G/L Account Field Code") then
-                AccountNo := CaptureMgt.GetValueAsText(Document."No.", 0, TemplField2);
-
-        DataTransl.Init();
-        if DataTransl2.Get(Document."Template No.", Field.Type, Field.Code) then begin
-            if (DataTransl2."Translate to No." <> AccountNo) and (AccountNo <> '') then begin
-                DataTransl."Translate to Type" := DataTransl2."Translate to Type"::"G/L Account";
-                DataTransl."Translate to No." := AccountNo;
-            end else
-                DataTransl := DataTransl2;
-        end else
-            if AccountNo <> '' then begin
-                DataTransl."Translate to Type" := DataTransl."Translate to Type"::"G/L Account";
-                DataTransl."Translate to No." := AccountNo;
-            end else
-                if not CreateIfNoAccountNo then
-                    Error(Text005, Field."Field Name")
-                else
-                    if Description = '' then
-                        exit;
-
-        NextLineNo := GetNextLineNo(PurchHeader);
-
-        // *********************************************************************************************************************************
-        // CREATE THE PURCHASE LINE
-        // *********************************************************************************************************************************
-        if DataTransl."Translate to Type" = DataTransl."Translate to Type"::"Amount Distribution Code" then begin
-            DataTransl.TestField("Translate to No.");
-            PurchLine.SetRange("Document Type", PurchHeader."Document Type");
-            PurchLine.SetRange("Document No.", PurchHeader."No.");
-            if PurchLine.FindLast() then
-                FirstLineNo := PurchLine."Line No.";
-            Clear(EmptyPurchLine);
-            PurchDocMgt.ApplyAmountDistribution2(PurchHeader, EmptyPurchLine, DataTransl."Translate to No.", LineAction::KeepLines, Amount);
-
-            IsHeadingLine := true;
-            PurchLine.SetFilter("Line No.", '>%1', FirstLineNo);
-            if PurchLine.FindSet(true) then
-                repeat
-                    if not IsHeadingLine then
-                        case true of
-                            DataTransl."Translate to (Text)" <> '':
-                                PurchLine.Validate(Description, CopyStr(DataTransl."Translate to (Text)", 1, MaxStrLen(PurchLine.Description)));
-                            Description <> '':
-                                PurchLine.Validate(Description, CopyStr(Description, 1, MaxStrLen(PurchLine.Description)));
-                        end;
-
-                    TransferPurchLine(PurchLine, Document, 0);
-                    PurchLine.Modify(true);
-                    CreateSingleOrderConfirmationLine(PurchLine);
-
-                    TransferLineDim(Document, 0, PurchLine, DataTransl);
-
-                    IsHeadingLine := false;
-                until PurchLine.Next() = 0;
-        end else begin
-            PurchLine.Init();
-            PurchLine."Document Type" := PurchHeader."Document Type";
-            PurchLine.Validate("Document No.", PurchHeader."No.");
-            PurchLine."Line No." := NextLineNo;
-            PurchLine.Insert(true);
-
-            if DataTransl."Translate to No." <> '' then begin
-                PurchLine.Validate(Type, DataTransl."Translate to Type");
-                PurchLine.Validate("No.", DataTransl."Translate to No.");
-
-                if DataTransl."Transl. to VAT Prod. Post.Grp." <> '' then
-                    PurchLine.Validate("VAT Prod. Posting Group", DataTransl."Transl. to VAT Prod. Post.Grp.");
-
-                if DataTransl."Translate to Variant Code" <> '' then
-                    PurchLine.Validate("Variant Code", DataTransl."Translate to Variant Code");
-
-                if DataTransl."Translate to UOM Code" <> '' then
-                    PurchLine.Validate("Unit of Measure Code", DataTransl."Translate to UOM Code");
-            end;
-
-            case true of
-                DataTransl."Translate to (Text)" <> '':
-                    PurchLine.Validate(Description, CopyStr(DataTransl."Translate to (Text)", 1, MaxStrLen(PurchLine.Description)));
-                Description <> '':
-                    PurchLine.Validate(Description, CopyStr(Description, 1, MaxStrLen(PurchLine.Description)));
-            end;
-
-            if DataTransl."Translate to No." <> '' then begin
-                PurchLine.Validate(Quantity, 1);
-                PurchLine.Validate("Direct Unit Cost", Amount);
-            end;
-
-            TransferPurchLine(PurchLine, Document, 0);
-            PurchLine.Modify(true);
-            // Start KVS001.psc
-            CreateSingleOrderConfirmationLine(PurchLine);
-            // Stop KVS001.psc
-            TransferLineDim(Document, 0, PurchLine, DataTransl);
-        end;
-    end;
-
-    internal procedure TransferDates(var PurchHeader: Record "Purchase Header"; Template: Record "CDC Template"; Document: Record "CDC Document"; IsInvoice: Boolean)
-    var
-        PurchDocMgt: Codeunit "CDC Purch. Doc. - Management";
-        DueDate: Date;
-    begin
-        PurchHeader.Validate("Posting Date", PurchDocMgt.GetPurchPostingDate(Document, Template));
-        PurchHeader.Validate("Document Date", PurchDocMgt.GetDocumentDate(Document));
-
-        if IsInvoice then begin
-            DueDate := PurchDocMgt.GetDueDate(Document);
-
-            if DueDate <> 0D then
-                PurchHeader.Validate("Due Date", DueDate);
-        end else
-            PurchHeader.Validate("Due Date", WorkDate());
-    end;
-
-    internal procedure TransferPurchHeader(var PurchHeader: Record "Purchase Header"; Document: Record "CDC Document")
-    var
-        CaptureMgt: Codeunit "CDC Capture Management";
-        RecRef: RecordRef;
-    begin
-        RecRef.GetTable(PurchHeader);
-        CaptureMgt.TransferTableFields(RecRef, Document, 0, true);
-        RecRef.SetTable(PurchHeader);
-    end;
-
-    internal procedure TransferPurchLine(var PurchLine: Record "Purchase Line"; Document: Record "CDC Document"; DocumentLineNo: Integer)
-    var
-        CaptureMgt: Codeunit "CDC Capture Management";
-        RecRef: RecordRef;
-    begin
-        RecRef.GetTable(PurchLine);
-        CaptureMgt.TransferTableFields(RecRef, Document, DocumentLineNo, false);
-        RecRef.SetTable(PurchLine);
-    end;
-
-    local procedure StoreDocReference(var Document: Record "CDC Document"; var PurchHeader: Record "Purchase Header")
-    begin
-        // *********************************************************************************************************************************
-        // SAVE A REFERENCE TO THE DOCUMENT CREATE FOR LATER TRACKING ETC.
-        // *********************************************************************************************************************************
-        Document.Description := StrSubstNo('%1 %2', PurchHeader."Document Type", PurchHeader."No.");
-        Document."Created Doc. Table No." := Database::"Purchase Header";
-        Document."Created Doc. Subtype" := PurchHeader."Document Type".AsInteger();
-        Document."Created Doc. No." := PurchHeader."No.";
-        Document.Modify();
-    end;
-
-    internal procedure HandleVariance(var Template: Record "CDC Template"; var PurchHeader: Record "Purchase Header") SkipNextStep: Boolean
-    var
-        PurchLine: Record "Purchase Line";
-        TempPurchLine: Record "Purchase Line" temporary;
-    begin
-        if (PurchHeader."Document Type" = PurchHeader."Document Type"::Order) and (Template."Auto Receive Order Variance") then begin
-            PurchLine.SetRange("Document Type", PurchHeader."Document Type");
-            PurchLine.SetRange("Document No.", PurchHeader."No.");
-            PurchLine.SetRange("No.", Template."Variance Posting Account");
-            PurchLine.SetFilter("Outstanding Quantity", '<>%1', 0);
-            if PurchLine.FindSet(true) then begin
-                repeat
-                    PurchLine.Validate("Qty. to Receive", PurchLine."Outstanding Quantity");
-                    PurchLine.Modify(true);
-                until PurchLine.Next() = 0;
-
-                PurchLine.SetFilter("No.", '<>%1', Template."Variance Posting Account");
-                if PurchLine.FindSet(true) then
-                    repeat
-                        if PurchLine."Qty. to Receive" <> 0 then begin
-                            TempPurchLine := PurchLine;
-                            TempPurchLine.Insert();
-                            PurchLine.Validate("Qty. to Receive", 0);
-                            PurchLine.Modify(true);
-                        end;
-                    until PurchLine.Next() = 0;
-
-                Commit();
-                PurchHeader.Receive := true;
-                PurchHeader.Ship := false;
-                PurchHeader.Invoice := false;
-                SkipNextStep := not Codeunit.Run(Codeunit::"Purch.-Post", PurchHeader);
-
-                if TempPurchLine.FindSet() then
-                    repeat
-                        PurchLine.Get(TempPurchLine."Document Type", TempPurchLine."Document No.", TempPurchLine."Line No.");
-                        PurchLine.Validate("Qty. to Receive", TempPurchLine."Qty. to Receive");
-                        PurchLine.Modify(true);
-                    until TempPurchLine.Next() = 0;
-            end;
-        end else
-            if (PurchHeader."Document Type" = PurchHeader."Document Type"::"Return Order") and
-              (Template."Auto Ship Return Order Var.")
-            then begin
-                PurchLine.SetRange("Document Type", PurchHeader."Document Type");
-                PurchLine.SetRange("Document No.", PurchHeader."No.");
-                PurchLine.SetRange("No.", Template."Variance Posting Account");
-                PurchLine.SetFilter("Outstanding Quantity", '<>%1', 0);
-                if PurchLine.FindSet(true) then begin
-                    repeat
-                        PurchLine.Validate("Return Qty. to Ship", PurchLine."Outstanding Quantity");
-                        PurchLine.Modify(true);
-                    until PurchLine.Next() = 0;
-
-                    PurchLine.SetFilter("No.", '<>%1', Template."Variance Posting Account");
-                    if PurchLine.FindSet(true) then
-                        repeat
-                            if PurchLine."Return Qty. to Ship" <> 0 then begin
-                                TempPurchLine := PurchLine;
-                                TempPurchLine.Insert();
-                                PurchLine.Validate("Return Qty. to Ship", 0);
-                                PurchLine.Modify(true);
-                            end;
-                        until PurchLine.Next() = 0;
-
-                    Commit();
-                    PurchHeader.Receive := false;
-                    PurchHeader.Ship := true;
-                    PurchHeader.Invoice := false;
-                    SkipNextStep := not Codeunit.Run(Codeunit::"Purch.-Post", PurchHeader);
-
-                    if TempPurchLine.FindSet() then
-                        repeat
-                            PurchLine.Get(TempPurchLine."Document Type", TempPurchLine."Document No.", TempPurchLine."Line No.");
-                            PurchLine.Validate("Return Qty. to Ship", TempPurchLine."Return Qty. to Ship");
-                            PurchLine.Modify(true);
-                        until TempPurchLine.Next() = 0;
-                end;
-            end;
-    end;
-
-    internal procedure GetNextLineNo(PurchHeader: Record "Purchase Header"): Integer
-    var
-        PurchLine: Record "Purchase Line";
-    begin
-        PurchLine.SetRange("Document Type", PurchHeader."Document Type");
-        PurchLine.SetRange("Document No.", PurchHeader."No.");
-        if PurchLine.FindLast() then
-            exit(PurchLine."Line No." + 10000)
-        else
-            exit(10000);
-    end;
-
-    internal procedure TransferLineDim(var Document: Record "CDC Document"; LineNo: Integer; var PurchLine: Record "Purchase Line"; var LineTrans: Record "CDC Data Translation")
-    var
-        DataTranslDim: Record "CDC Data Translation Dimension";
-        "Field": Record "CDC Template Field";
-        GLSetup: Record "General Ledger Setup";
-        CaptureMgt: Codeunit "CDC Capture Management";
-        DimValueCode: Code[20];
-        OldDimID: Integer;
-    begin
-        GLSetup.Get();
-
-        DataTranslDim.SetRange("Template No.", LineTrans."Template No.");
-        DataTranslDim.SetRange("Field Type", LineTrans.Type);
-        DataTranslDim.SetRange("Field Code", LineTrans."Field Code");
-        DataTranslDim.SetRange("Translate From", LineTrans."Translate From");
-        if DataTranslDim.FindSet() then begin
-            OldDimID := PurchLine."Dimension Set ID";
-            repeat
-                case true of
-                    DataTranslDim."Dimension Code" = GLSetup."Global Dimension 1 Code":
-                        PurchLine.Validate("Shortcut Dimension 1 Code", DataTranslDim."Dimension Value Code");
-                    DataTranslDim."Dimension Code" = GLSetup."Global Dimension 2 Code":
-                        PurchLine.Validate("Shortcut Dimension 2 Code", DataTranslDim."Dimension Value Code");
-                    else
-                        PurchLine."Dimension Set ID" := UpdateDimension(PurchLine."Dimension Set ID", DataTranslDim."Dimension Code", DataTranslDim."Dimension Value Code");
-                end;
-            until DataTranslDim.Next() = 0;
-            if OldDimID <> PurchLine."Dimension Set ID" then
-                PurchLine.Modify(true);
-        end;
-
-        if LineNo = 0 then
-            exit;
-
-        Field.SetRange("Template No.", Document."Template No.");
-        Field.SetRange(Type, Field.Type::Line);
-        Field.SetRange("Data Type", Field."Data Type"::Lookup);
-        Field.SetRange("Source Table No.", Database::"Dimension Value");
-        if Field.FindSet() then begin
-            OldDimID := PurchLine."Dimension Set ID";
-            repeat
-                DimValueCode := CaptureMgt.GetValueAsText(Document."No.", LineNo, Field);
-                if (DimValueCode <> '') or Field."Transfer Blank Values" then
-                    case true of
-                        Field.Code = GLSetup."Global Dimension 1 Code":
-                            PurchLine.Validate("Shortcut Dimension 1 Code", DimValueCode);
-                        Field.Code = GLSetup."Global Dimension 2 Code":
-                            PurchLine.Validate("Shortcut Dimension 2 Code", DimValueCode);
-                        else
-                            PurchLine."Dimension Set ID" := UpdateDimension(PurchLine."Dimension Set ID", Field.Code, DimValueCode);
-                    end;
-            until Field.Next() = 0;
-
-            if OldDimID <> PurchLine."Dimension Set ID" then
-                PurchLine.Modify(true);
-        end;
-    end;
-
-    internal procedure UpdateDimension(DimSetID: Integer; DimCode: Code[20]; DimValueCode: Code[20]): Integer
-    var
-        DimSetEntry: Record "Dimension Set Entry" temporary;
-        DimMgt: Codeunit DimensionManagement;
-    begin
-        DimMgt.GetDimensionSet(DimSetEntry, DimSetID);
-
-        if DimSetEntry.Get(DimSetID, DimCode) then begin
-            if DimSetEntry."Dimension Value Code" <> DimValueCode then
-                if DimValueCode <> '' then begin
-                    DimSetEntry.Validate("Dimension Value Code", DimValueCode);
-                    DimSetEntry.Modify(true);
-                end else
-                    DimSetEntry.Delete();
-        end else begin
-            DimSetEntry.Init();
-            DimSetEntry."Dimension Set ID" := DimSetID;
-            DimSetEntry.Validate("Dimension Code", DimCode);
-            DimSetEntry.Validate("Dimension Value Code", DimValueCode);
-            DimSetEntry.Insert(true);
-        end;
-
-        exit(DimMgt.GetDimensionSetID(DimSetEntry));
     end;
 }

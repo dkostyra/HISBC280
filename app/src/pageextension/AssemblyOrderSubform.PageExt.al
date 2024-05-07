@@ -15,4 +15,3 @@ pageextension 50101 "HISAssembly Order Subform" extends "Assembly Order Subform"
         }
     }
 }
-

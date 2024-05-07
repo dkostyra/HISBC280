@@ -126,4 +126,3 @@ page 50034 "HISAudit Types"
         Rec.IgnoreJobStatus := true;
     end;
 }
-

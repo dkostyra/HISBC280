@@ -73,7 +73,6 @@ pageextension 50132 "HISCatalog Item List" extends "Catalog Item List"
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 
-
                 trigger OnAction()
                 var
                     ExcelMappingHeader: Record "HISExcel Mapping Header";
@@ -84,4 +83,3 @@ pageextension 50132 "HISCatalog Item List" extends "Catalog Item List"
         }
     }
 }
-

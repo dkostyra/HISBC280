@@ -2,8 +2,6 @@ tableextension 50045 "HISRequisition Line" extends "Requisition Line"
 {
     fields
     {
-
-
         modify("Vendor No.")
         {
             trigger OnAfterValidate()
@@ -11,7 +9,6 @@ tableextension 50045 "HISRequisition Line" extends "Requisition Line"
                 CalcFields("HISVendor Name")
             end;
         }
-
         field(50000; "HISCustomer Reference"; Code[30])
         {
             Caption = 'Customer Reference';
@@ -100,7 +97,6 @@ tableextension 50045 "HISRequisition Line" extends "Requisition Line"
         {
             CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No.")));
             Caption = 'Vendor Name';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -123,12 +119,9 @@ tableextension 50045 "HISRequisition Line" extends "Requisition Line"
             Editable = false;
             FieldClass = FlowField;
         }
-
     }
     keys
     {
-        key(HISKey1; "HISShip-to Vendor No.", "HISShip-to Vendor Address", "HISShip-to Customer No.", "HISShip-to Customer Address")
-        {
-        }
+        key(HISKey1; "HISShip-to Vendor No.", "HISShip-to Vendor Address", "HISShip-to Customer No.", "HISShip-to Customer Address") { }
     }
 }

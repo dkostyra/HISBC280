@@ -1,4 +1,4 @@
-tableextension 50037 "HISResource" extends Resource
+tableextension 50037 HISResource extends Resource
 {
     fields
     {
@@ -6,7 +6,7 @@ tableextension 50037 "HISResource" extends Resource
         {
             trigger OnAfterValidate()
             begin
-                if Rec.blocked then
+                if Rec.Blocked then
                     Rec."HISBlocked Since" := WorkDate()
                 else
                     Rec."HISBlocked Since" := 0D;
@@ -16,7 +16,7 @@ tableextension 50037 "HISResource" extends Resource
         {
             trigger OnBeforeValidate()
             begin
-                Rec.Testfield("Indirect Cost %", 0); // prevent double addition 1
+                Rec.TestField("Indirect Cost %", 0); // prevent double addition 1
             end;
         }
         modify("Resource Group No.")
@@ -27,7 +27,7 @@ tableextension 50037 "HISResource" extends Resource
             end;
         }
         // TODO: HIS internal resources are allocated to a vendor. This is not possible anymore as check is done in OnBeforeValidate of vendor no. and base unit of measure
-        // It seems like the vendor no. was only used in the HR cockpit, to allocate and create a vendor based on a resource. This has to be done manually in this case or a new solution has to be 
+        // It seems like the vendor no. was only used in the HR cockpit, to allocate and create a vendor based on a resource. This has to be done manually in this case or a new solution has to be
         // specified and implemented
         /*
         modify("Vendor No.") / modify("Base Unit of Measure")
@@ -228,5 +228,4 @@ tableextension 50037 "HISResource" extends Resource
                       ResourceGroup.FieldCaption("HISEffort Type Code"), ResourceGroup."HISEffort Type Code",
                       Rec."HISEffort Type Code", Rec.TableCaption, Rec."No.");
     end;
-
 }

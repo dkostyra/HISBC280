@@ -1,4 +1,4 @@
-pageextension 50649 "HISCDCPurchaseCrMemoArchive" extends "CDC Purchase Cr. Memo Archive"
+pageextension 50649 HISCDCPurchaseCrMemoArchive extends "CDC Purchase Cr. Memo Archive"
 {
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
@@ -15,14 +15,11 @@ pageextension 50649 "HISCDCPurchaseCrMemoArchive" extends "CDC Purchase Cr. Memo
             field("HISaWF - Project No."; Rec."HISaWF - Project No.")
             {
                 ApplicationArea = All;
-
             }
             field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
             {
                 ApplicationArea = All;
-
             }
         }
     }
 }
-

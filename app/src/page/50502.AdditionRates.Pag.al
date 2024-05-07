@@ -18,8 +18,8 @@ page 50502 HISAdditionRates
                 field(AdditionCode; Rec.AdditionCode) { }
                 field(GeneralProductPostingGroup; Rec.GeneralProductPostingGroup) { }
                 field(StartingDate; Rec.StartingDate) { }
-                field(EndingDate; Rec."EndingDate") { }
-                field(AdditionPercentage; Rec."AdditionPercentage") { }
+                field(EndingDate; Rec.EndingDate) { }
+                field(AdditionPercentage; Rec.AdditionPercentage) { }
             }
         }
         area(FactBoxes)
@@ -44,4 +44,3 @@ page 50502 HISAdditionRates
         }
     }
 }
-

@@ -1,6 +1,5 @@
 table 50001 "HISFA Posting Type Dimensions"
 {
-
     Caption = 'FA Posting Type Dimensions';
     DataClassification = CustomerContent;
 
@@ -48,9 +47,7 @@ table 50001 "HISFA Posting Type Dimensions"
         {
             Clustered = true;
         }
-        key(Key2; "FA Posting Type", "FA Reclassification Entry", "FA Disposal")
-        {
-        }
+        key(Key2; "FA Posting Type", "FA Reclassification Entry", "FA Disposal") { }
     }
 
     var
@@ -58,8 +55,8 @@ table 50001 "HISFA Posting Type Dimensions"
 
     internal procedure AssignFAPostingDim(FaPostingType: Enum "Gen. Journal Line FA Posting Type"; FaReclassEntry: Boolean; var ActualDimSetID: Integer)
     var
-        DimSetEntry: Record "Dimension Set Entry";
         DimensionSetEntryTemp: Record "Dimension Set Entry" temporary;
+        DimSetEntry: Record "Dimension Set Entry";
         FaPostingTypeDimension: Record "HISFA Posting Type Dimensions";
         DimensionManagement: Codeunit DimensionManagement;
     begin

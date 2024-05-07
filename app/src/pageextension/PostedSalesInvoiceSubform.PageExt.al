@@ -1,4 +1,4 @@
-pageextension 50050 "HISPostedSalesInvoiceSubform" extends "Posted Sales Invoice Subform"
+pageextension 50050 HISPostedSalesInvoiceSubform extends "Posted Sales Invoice Subform"
 {
     layout
     {
@@ -65,4 +65,3 @@ pageextension 50050 "HISPostedSalesInvoiceSubform" extends "Posted Sales Invoice
         }
     }
 }
-

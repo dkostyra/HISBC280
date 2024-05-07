@@ -27,7 +27,5 @@ report 50115 "Set Job Closing Invoice Date"
         }
     }
 
-    labels
-    {
-    }
+    labels { }
 }

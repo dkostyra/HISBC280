@@ -15,7 +15,6 @@ tableextension 50025 "HISSales Invoice Header" extends "Sales Invoice Header"
             Description = 'HIS.DAKO';
             TableRelation = "HISCompany Location".Code;
         }
-
         field(95001; "HISDocument Archived"; Boolean)
         {
             Caption = 'Document Archived';

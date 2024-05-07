@@ -1,4 +1,4 @@
-pageextension 50628 "HISOPPApplyendLedgerEntries" extends "OPP Apply Vend. Ledger Entries"
+pageextension 50628 HISOPPApplyendLedgerEntries extends "OPP Apply Vend. Ledger Entries"
 {
     // #1..9
     //
@@ -15,7 +15,6 @@ pageextension 50628 "HISOPPApplyendLedgerEntries" extends "OPP Apply Vend. Ledge
             field("HISPurchase (LCY)"; Rec."Purchase (LCY)")
             {
                 ApplicationArea = All;
-
                 Editable = false;
                 //StyleExpr = ColouredLineStyleExpr;
             }

@@ -51,9 +51,7 @@ report 50104 "HISCalculate CashPool"
         }
     }
 
-    labels
-    {
-    }
+    labels { }
 
     trigger OnPreReport()
     begin
@@ -73,6 +71,12 @@ report 50104 "HISCalculate CashPool"
         AmtForderung: Decimal;
         AmtVerbindlichkeit: Decimal;
         NextLineNo: Integer;
+
+    internal procedure SetJnlTemplateBatch(pTempateName: Code[20]; pBatchName: Code[20])
+    begin
+        TemlateName := pTempateName;
+        BatchName := pBatchName;
+    end;
 
     local procedure CreateGLJournalLine(pFordKto: Code[20]; pVerbKto: Code[20]; pAmount: Decimal)
     var
@@ -96,11 +100,5 @@ report 50104 "HISCalculate CashPool"
         GLJournal.Validate(GLJournal."Bal. Account Type", GLJournal."Bal. Account Type"::"G/L Account");
         GLJournal.Validate(GLJournal."Bal. Account No.", pVerbKto);
         GLJournal.Insert();
-    end;
-
-    internal procedure SetJnlTemplateBatch(pTempateName: Code[20]; pBatchName: Code[20])
-    begin
-        TemlateName := pTempateName;
-        BatchName := pBatchName;
     end;
 }

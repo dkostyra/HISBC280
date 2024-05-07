@@ -147,7 +147,7 @@ page 50024 "HISPurchase Invoice Archives"
     {
         area(Navigation)
         {
-            group("Version")
+            group(Version)
             {
                 Caption = 'Version';
                 Image = Versions;
@@ -156,14 +156,14 @@ page 50024 "HISPurchase Invoice Archives"
                     AccessByPermission = tabledata Dimension = R;
                     Caption = 'Dimensions';
                     Image = Dimensions;
-                    ShortCutKey = 'Alt+D';
+                    ShortcutKey = 'Alt+D';
 
                     trigger OnAction()
                     begin
                         Rec.ShowDimensions();
                     end;
                 }
-                action("Comments")
+                action(Comments)
                 {
                     Caption = 'Comments';
                     Image = ViewComments;
@@ -186,4 +186,3 @@ page 50024 "HISPurchase Invoice Archives"
         VendorFilter.SetVendorFilter(Rec);
     end;
 }
-

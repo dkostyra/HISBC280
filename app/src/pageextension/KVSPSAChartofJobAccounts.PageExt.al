@@ -11,4 +11,3 @@ pageextension 50184 HISKVSPSAChartOfJobAccounts extends "KVSPSAChart of Job Acco
         }
     }
 }
-

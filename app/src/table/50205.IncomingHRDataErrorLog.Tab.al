@@ -73,9 +73,7 @@ table 50205 "HISIncoming HR Data Error Log"
         {
             Clustered = true;
         }
-        key(Key2; "Inc. HR Data Header Entry No.", "Inc. HR Data Accounting Unit")
-        {
-        }
+        key(Key2; "Inc. HR Data Header Entry No.", "Inc. HR Data Accounting Unit") { }
     }
 
     trigger OnInsert()

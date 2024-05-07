@@ -1,93 +1,5 @@
 codeunit 50130 HISExtDimensionMgt
 {
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::DimensionManagement, OnAfterGetRecDefaultDimIDProcedure, '', false, false)]
-    local procedure DeleteICDimAfterGetRecDefaultDimIDProcedure(RecVariant: Variant; var DefaultDimSetID: Integer; var GlobalDim1Code: Code[20]; var GlobalDim2Code: Code[20])
-    var
-        GeneralLedgerSetup: Record "General Ledger Setup";
-        Job: Record Job;
-        Dimension: Record Dimension;
-        RecordRef: RecordRef;
-        TempDimensionSetEntry: Record "Dimension Set Entry" temporary;
-        DimMgt: Codeunit DimensionManagement;
-    begin
-        if not RecVariant.IsRecord then
-            exit;
-
-        Recordref.GetTable(RecVariant);
-
-        if not (Recordref.Number in [Database::"job", Database::KVSPSAJobPSPLine, Database::"KVSPSA Job Budget Line"]) then
-            exit;
-
-        // now, we have the created dimension set with IC dim.
-        Dimension.Reset();
-        Dimension.SetFilter(Code, 'IC*');
-        if not Dimension.findfirst then
-            exit;
-
-        DimMgt.GetDimensionSet(TempDimensionSetEntry, DefaultDimSetID);
-
-        TempDimensionSetEntry.setrange("Dimension Code", Dimension.Code);
-        if not TempDimensionSetEntry.FindFirst() then
-            exit;
-
-        TempDimensionSetEntry.Delete();
-
-        DefaultDimSetID := DimMgt.GetDimensionSetID(TempDimensionSetEntry);
-
-        GeneralLedgerSetup.get();
-        if GeneralLedgerSetup."Global Dimension 1 Code" = Dimension.Code then
-            GlobalDim1Code := '';
-        if GeneralLedgerSetup."Global Dimension 2 Code" = Dimension.Code then
-            GlobalDim2Code := ''
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::DimensionManagement, OnGetDefaultDimIDOnBeforeFindNewDimSetIDProcedure, '', false, false)]
-    local procedure DeleteICDimOnGetDefaultDimIDOnBeforeFindNewDimSetIDProcedure(InheritFromTableNo: Integer; var TempDimensionBuffer: Record "Dimension Buffer" temporary; var GlobalDim1Code: Code[20]; var GlobalDim2Code: Code[20])
-    var
-        GeneralLedgerSetup: Record "General Ledger Setup";
-        Dimension: Record Dimension;
-    begin
-        if InheritFromTableNo <> Database::Job then
-            exit;
-        Dimension.Reset();
-        Dimension.SetFilter(Code, 'IC*');
-        if not Dimension.findfirst then
-            exit;
-
-        TempDimensionBuffer.setrange("Dimension Code", Dimension.code);
-        if not TempDimensionBuffer.FindFirst() then
-            exit;
-
-        TempDimensionBuffer.delete();
-
-        GeneralLedgerSetup.get();
-        if GeneralLedgerSetup."Global Dimension 1 Code" = Dimension.Code then
-            GlobalDim1Code := '';
-        if GeneralLedgerSetup."Global Dimension 2 Code" = Dimension.Code then
-            GlobalDim2Code := ''
-    end;
-
-    internal procedure GetJobNoFromShortCutDim(ShortCutDimCode: Code[20]; DimensionNumber: Integer): Code[20]
-    var
-        DimVal: Record 349;
-        dimmgt: codeunit DimensionManagement;
-        GLSetupShortcutDimCode: array[8] of Code[20];
-    begin
-        IF ShortcutDimCode = '' THEN
-            exit('');
-
-        dimmgt.GetGLSetup(GLSetupShortcutDimCode);
-        DimVal.SETRANGE("Dimension Code", GLSetupShortcutDimCode[DimensionNumber]);
-        DimVal.SETRANGE(Code, ShortcutDimCode);
-        DimVal.SETAUTOCALCFIELDS("HISJob No.");
-        IF NOT DimVal.FINDFIRST THEN
-            DimVal.SETFILTER(Code, STRSUBSTNO('%1*', ShortcutDimCode));
-        IF not DimVal.FINDFIRST THEN
-            exit('');
-        exit(DimVal."HISJob No.");
-    end;
-
     procedure UpdateDimensionInExistingSet(OldDimensionSetIDPar: Integer; NewDimensionCodePar: Code[20]; NewDimensionValueCodePar: Code[20]; FromDeletePar: Boolean; TypePar: Integer): Integer
     var
         DimSetEntryTEMPLoc: Record "Dimension Set Entry";
@@ -135,12 +47,32 @@ codeunit 50130 HISExtDimensionMgt
         // Stop GL001.sst
     end;
 
+    internal procedure GetJobNoFromShortCutDim(ShortCutDimCode: Code[20]; DimensionNumber: Integer): Code[20]
+    var
+        DimVal: Record "Dimension Value";
+        dimmgt: Codeunit DimensionManagement;
+        GLSetupShortcutDimCode: array[8] of Code[20];
+    begin
+        if ShortCutDimCode = '' then
+            exit('');
+
+        dimmgt.GetGLSetup(GLSetupShortcutDimCode);
+        DimVal.SetRange("Dimension Code", GLSetupShortcutDimCode[DimensionNumber]);
+        DimVal.SetRange(Code, ShortCutDimCode);
+        DimVal.SetAutoCalcFields("HISJob No.");
+        if not DimVal.FindFirst() then
+            DimVal.SetFilter(Code, StrSubstNo('%1*', ShortCutDimCode));
+        if not DimVal.FindFirst() then
+            exit('');
+        exit(DimVal."HISJob No.");
+    end;
+
     // TODO new PSA
     //[EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob&Resource Subscribers", KVSPSAOnBeforeInsertDimValueOnUpsertIntegrationDim, '', false, false)]
     local procedure AddAdministrationOnBeforeInsertDimValueOnUpsertIntegrationDim(var DimensionValue: Record "Dimension Value"; TableID: Integer; DimNo: Code[20])
     var
-        JobTemplate: Record "KVSPSAJob Template";
         Job: Record Job;
+        JobTemplate: Record "KVSPSAJob Template";
     begin
         if TableID <> Database::Job then
             exit;
@@ -148,9 +80,76 @@ codeunit 50130 HISExtDimensionMgt
         Job.SetLoadFields("KVSPSAPSP Job Template Code");
         if not Job.Get(DimNo) then
             exit;
-        IF not JobTemplate.Get(Job."KVSPSAPSP Job Template Code") then
+        if not JobTemplate.Get(Job."KVSPSAPSP Job Template Code") then
             exit;
 
         DimensionValue."HISAdmin. Project Code" := JobTemplate."HISAdministration Job";
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::DimensionManagement, OnAfterGetRecDefaultDimIDProcedure, '', false, false)]
+    local procedure DeleteICDimAfterGetRecDefaultDimIDProcedure(RecVariant: Variant; var DefaultDimSetID: Integer; var GlobalDim1Code: Code[20]; var GlobalDim2Code: Code[20])
+    var
+        Dimension: Record Dimension;
+        TempDimensionSetEntry: Record "Dimension Set Entry" temporary;
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        Job: Record Job;
+        DimMgt: Codeunit DimensionManagement;
+        RecordRef: RecordRef;
+    begin
+        if not RecVariant.IsRecord then
+            exit;
+
+        RecordRef.GetTable(RecVariant);
+
+        if not (RecordRef.Number in [Database::Job, Database::KVSPSAJobPSPLine, Database::"KVSPSA Job Budget Line"]) then
+            exit;
+
+        // now, we have the created dimension set with IC dim.
+        Dimension.Reset();
+        Dimension.SetFilter(Code, 'IC*');
+        if not Dimension.FindFirst() then
+            exit;
+
+        DimMgt.GetDimensionSet(TempDimensionSetEntry, DefaultDimSetID);
+
+        TempDimensionSetEntry.SetRange("Dimension Code", Dimension.Code);
+        if not TempDimensionSetEntry.FindFirst() then
+            exit;
+
+        TempDimensionSetEntry.Delete();
+
+        DefaultDimSetID := DimMgt.GetDimensionSetID(TempDimensionSetEntry);
+
+        GeneralLedgerSetup.Get();
+        if GeneralLedgerSetup."Global Dimension 1 Code" = Dimension.Code then
+            GlobalDim1Code := '';
+        if GeneralLedgerSetup."Global Dimension 2 Code" = Dimension.Code then
+            GlobalDim2Code := ''
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::DimensionManagement, OnGetDefaultDimIDOnBeforeFindNewDimSetIDProcedure, '', false, false)]
+    local procedure DeleteICDimOnGetDefaultDimIDOnBeforeFindNewDimSetIDProcedure(InheritFromTableNo: Integer; var TempDimensionBuffer: Record "Dimension Buffer" temporary; var GlobalDim1Code: Code[20]; var GlobalDim2Code: Code[20])
+    var
+        Dimension: Record Dimension;
+        GeneralLedgerSetup: Record "General Ledger Setup";
+    begin
+        if InheritFromTableNo <> Database::Job then
+            exit;
+        Dimension.Reset();
+        Dimension.SetFilter(Code, 'IC*');
+        if not Dimension.FindFirst() then
+            exit;
+
+        TempDimensionBuffer.SetRange("Dimension Code", Dimension.Code);
+        if not TempDimensionBuffer.FindFirst() then
+            exit;
+
+        TempDimensionBuffer.Delete();
+
+        GeneralLedgerSetup.Get();
+        if GeneralLedgerSetup."Global Dimension 1 Code" = Dimension.Code then
+            GlobalDim1Code := '';
+        if GeneralLedgerSetup."Global Dimension 2 Code" = Dimension.Code then
+            GlobalDim2Code := ''
     end;
 }

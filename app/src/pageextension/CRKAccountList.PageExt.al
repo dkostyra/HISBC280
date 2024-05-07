@@ -1,4 +1,4 @@
-pageextension 50289 "HISCRKAccountList" extends "CRK Account List"
+pageextension 50289 HISCRKAccountList extends "CRK Account List"
 {
     layout
     {

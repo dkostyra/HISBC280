@@ -13,20 +13,17 @@ tableextension 50148 "HISKVSPSAJob Document Header" extends "KVSPSAJob Document 
         {
             Caption = 'Purchaser Code';
             DataClassification = CustomerContent;
-
             TableRelation = "Salesperson/Purchaser";
         }
         field(50001; "HISYour order"; Text[20])
         {
             Caption = 'Your order';
             DataClassification = CustomerContent;
-
         }
         field(50002; "HISOrder No."; Text[20])
         {
             Caption = 'Order No.';
             DataClassification = CustomerContent;
-
         }
         field(50003; "HISTotal Gross Weight"; Decimal)
         {
@@ -35,7 +32,6 @@ tableextension 50148 "HISKVSPSAJob Document Header" extends "KVSPSAJob Document 
                 "Document No." = field("No."),
                 Type = const(Item)));
             Caption = 'Total Gross Weight';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -43,7 +39,6 @@ tableextension 50148 "HISKVSPSAJob Document Header" extends "KVSPSAJob Document 
         {
             Caption = 'Shipping Contact';
             DataClassification = CustomerContent;
-
         }
         field(50010; "HISShip-to Contact No."; Code[20])
         {
@@ -70,14 +65,52 @@ tableextension 50148 "HISKVSPSAJob Document Header" extends "KVSPSAJob Document 
         }
         field(59949; HISPrintTypeFlowFilter; Enum HISJobDocumentPrintingVariant)
         {
-            FieldClass = FlowFilter;
             Caption = 'Print Type Flow filter';
+            FieldClass = FlowFilter;
         }
     }
 
     trigger OnInsert()
     begin
         Rec."HISPurchaser Code" := GetSalesPersonCode();
+    end;
+
+    internal procedure PrintUnpostedJobShipment(JobDocumentPrintingVariant: Enum HISJobDocumentPrintingVariant)
+    var
+        KVSPSAJobDocumentHeader: Record "KVSPSAJob Document Header";
+        HISUnpostedJobShipment: Report "HIS Unposted Job - Shipment";
+    begin
+        Rec.UpdateUnitCostAndWeight(true);
+        KVSPSAJobDocumentHeader.SetRange("No.", Rec."No.");
+        KVSPSAJobDocumentHeader.SetRange(HISPrintTypeFlowFilter, JobDocumentPrintingVariant);
+        HISUnpostedJobShipment.SetTableView(KVSPSAJobDocumentHeader);
+        HISUnpostedJobShipment.RunModal();
+    end;
+
+    internal procedure UpdateUnitCostAndWeight(WithCommit: Boolean)
+    var
+        Item: Record Item;
+        JobsSetup: Record "Jobs Setup";
+        KVSPSAJobDocumentLine: Record "KVSPSAJob Document Line";
+    begin
+        JobsSetup.Get();
+        if not JobsSetup."HISUpdUnitCost for Job Shipmt." then
+            exit;
+        KVSPSAJobDocumentLine.SetRange("Document Type", Rec."Document Type");
+        KVSPSAJobDocumentLine.SetRange("Document No.", Rec."No.");
+        KVSPSAJobDocumentLine.SetRange(Type, KVSPSAJobDocumentLine.Type::Item);
+        if KVSPSAJobDocumentLine.FindSet(true) then begin
+            repeat
+                if Item.Get(KVSPSAJobDocumentLine."No.") then begin
+                    KVSPSAJobDocumentLine.Validate("Unit Cost (LCY)", Item."Unit Cost");
+                    KVSPSAJobDocumentLine.Validate("Net Weight", Item."Net Weight");
+                    KVSPSAJobDocumentLine.Validate("Gross Weight", Item."Gross Weight");
+                    KVSPSAJobDocumentLine.Modify();
+                end;
+            until KVSPSAJobDocumentLine.Next() = 0;
+            if WithCommit then
+                Commit();
+        end;
     end;
 
     local procedure _KVSF_()
@@ -132,43 +165,4 @@ tableextension 50148 "HISKVSPSAJob Document Header" extends "KVSPSAJob Document 
             JobDocumentLineLoc.Modify();
         until JobDocumentLineLoc.Next() = 0;
     end;
-
-    internal procedure UpdateUnitCostAndWeight(WithCommit: Boolean)
-    var
-        Item: Record Item;
-        JobsSetup: Record "Jobs Setup";
-        KVSPSAJobDocumentLine: Record "KVSPSAJob Document Line";
-    begin
-        JobsSetup.Get();
-        if not JobsSetup."HISUpdUnitCost for Job Shipmt." then
-            exit;
-        KVSPSAJobDocumentLine.SetRange("Document Type", Rec."Document Type");
-        KVSPSAJobDocumentLine.SetRange("Document No.", Rec."No.");
-        KVSPSAJobDocumentLine.SetRange(Type, KVSPSAJobDocumentLine.Type::Item);
-        if KVSPSAJobDocumentLine.FindSet(true) then begin
-            repeat
-                if Item.Get(KVSPSAJobDocumentLine."No.") then begin
-                    KVSPSAJobDocumentLine.Validate("Unit Cost (LCY)", Item."Unit Cost");
-                    KVSPSAJobDocumentLine.Validate("Net Weight", Item."Net Weight");
-                    KVSPSAJobDocumentLine.Validate("Gross Weight", Item."Gross Weight");
-                    KVSPSAJobDocumentLine.Modify();
-                end;
-            until KVSPSAJobDocumentLine.Next() = 0;
-            if WithCommit then
-                Commit();
-        end;
-    end;
-
-    internal procedure PrintUnpostedJobShipment(JobDocumentPrintingVariant: Enum HISJobDocumentPrintingVariant)
-    var
-        KVSPSAJobDocumentHeader: Record "KVSPSAJob Document Header";
-        HISUnpostedJobShipment: Report "HIS Unposted Job - Shipment";
-    begin
-        Rec.UpdateUnitCostAndWeight(true);
-        KVSPSAJobDocumentHeader.SetRange("No.", Rec."No.");
-        KVSPSAJobDocumentHeader.setrange(HISPrintTypeFlowFilter, JobDocumentPrintingVariant);
-        HISUnpostedJobShipment.SetTableView(KVSPSAJobDocumentHeader);
-        HISUnpostedJobShipment.RunModal();
-    end;
 }
-

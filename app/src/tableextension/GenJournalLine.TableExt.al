@@ -7,7 +7,6 @@ tableextension 50018 "HISGen.Journal Line" extends "Gen. Journal Line"
             Caption = 'Shortcut Dimension 3 Code';
             CaptionClass = '1,2,3';
             DataClassification = CustomerContent;
-
             Editable = false;
             TableRelation = "Dimension Value".Code where("Global Dimension No." = const(3),
                                                           Blocked = const(false));
@@ -22,7 +21,6 @@ tableextension 50018 "HISGen.Journal Line" extends "Gen. Journal Line"
             Caption = 'Shortcut Dimension 4 Code';
             CaptionClass = '1,2,4';
             DataClassification = CustomerContent;
-
             Editable = false;
             TableRelation = "Dimension Value".Code where("Global Dimension No." = const(4),
                                                           Blocked = const(false));
@@ -37,7 +35,6 @@ tableextension 50018 "HISGen.Journal Line" extends "Gen. Journal Line"
             Caption = 'Shortcut Dimension 5 Code';
             CaptionClass = '1,2,5';
             DataClassification = CustomerContent;
-
             Editable = false;
             TableRelation = "Dimension Value".Code where("Global Dimension No." = const(5),
                                                           Blocked = const(false));
@@ -52,7 +49,6 @@ tableextension 50018 "HISGen.Journal Line" extends "Gen. Journal Line"
             Caption = 'Shortcut Dimension 6 Code';
             CaptionClass = '1,2,6';
             DataClassification = CustomerContent;
-
             Editable = false;
             TableRelation = "Dimension Value".Code where("Global Dimension No." = const(6),
                                                           Blocked = const(false));
@@ -67,7 +63,6 @@ tableextension 50018 "HISGen.Journal Line" extends "Gen. Journal Line"
             Caption = 'Shortcut Dimension 7 Code';
             CaptionClass = '1,2,7';
             DataClassification = CustomerContent;
-
             Editable = false;
             TableRelation = "Dimension Value".Code where("Global Dimension No." = const(7),
                                                           Blocked = const(false));
@@ -82,7 +77,6 @@ tableextension 50018 "HISGen.Journal Line" extends "Gen. Journal Line"
             Caption = 'Shortcut Dimension 8 Code';
             CaptionClass = '1,2,8';
             DataClassification = CustomerContent;
-
             Editable = false;
             TableRelation = "Dimension Value".Code where("Global Dimension No." = const(8),
                                                           Blocked = const(false));
@@ -100,6 +94,5 @@ tableextension 50018 "HISGen.Journal Line" extends "Gen. Journal Line"
             DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
         }
-
     }
 }

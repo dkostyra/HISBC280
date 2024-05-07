@@ -90,7 +90,6 @@ pageextension 50088 "HISJobs Setup" extends "Jobs Setup"
             {
                 ApplicationArea = All;
                 Caption = 'Job automatic Dimension Mapping';
-
                 Image = LinkAccount;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -106,4 +105,3 @@ pageextension 50088 "HISJobs Setup" extends "Jobs Setup"
         }
     }
 }
-

@@ -96,9 +96,6 @@ xmlport 50006 "HISDatev Job Time Import"
 
     requestpage
     {
-        actions
-        {
-        }
     }
 
     trigger OnPostXmlPort()
@@ -124,6 +121,12 @@ xmlport 50006 "HISDatev Job Time Import"
         iNextLineNo: Integer;
         SuccessNoOfLinesImportedMsg: Label '%1 Lines imported.';
 
+    procedure SetJournal(pTemplateName: Code[20]; pBatchName: Code[20])
+    begin
+        TemplateName := pTemplateName;
+        BatchName := pBatchName;
+    end;
+
     local procedure MapWorkPackage(Code2Map: Code[20]): Code[20]
     var
         AssAttrib: Record "HISAssigned Attribute";
@@ -133,11 +136,5 @@ xmlport 50006 "HISDatev Job Time Import"
         if AssAttrib.FindFirst() then
             exit(AssAttrib.Reference);
         exit(Code2Map);
-    end;
-
-    procedure SetJournal(pTemplateName: Code[20]; pBatchName: Code[20])
-    begin
-        TemplateName := pTemplateName;
-        BatchName := pBatchName;
     end;
 }

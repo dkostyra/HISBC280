@@ -18,12 +18,31 @@ codeunit 50616 HISTimeSheetTravelExpensesMgt
 
         TEEmployeeNoLoc := GetTeEmployeeNoFromResNo(TimeSheetHeaderVar."Resource No.");
 
-        if not FindOpenTEAccount(teaccount, TEEmployeeNoLoc, TimeSheetHeaderVar."Starting Date", TimeSheetHeaderVar."Ending Date") then begin
+        if not FindOpenTEAccount(TEAccount, TEEmployeeNoLoc, TimeSheetHeaderVar."Starting Date", TimeSheetHeaderVar."Ending Date") then begin
             CreateTEAccount(TEEmployeeNoLoc, TimeSheetHeaderVar."Starting Date", TimeSheetHeaderVar."Ending Date", TEAccount);
             Commit();
         end;
 
         OpenTEAccount(TEAccount);
+    end;
+
+    local procedure CreateTEAccount(TEEmployeeNoPar: Code[20]; StartingDatePar: Date; EndingDatePar: Date; var CRKAccount: Record "CRK Account")
+    begin
+        CRKAccount.Reset();
+        CRKAccount.Init();
+        CRKAccount.Validate("Employee-No.", TEEmployeeNoPar);
+        CRKAccount.Validate("Period Start Date", StartingDatePar);
+        CRKAccount.Validate("Period Final Date", EndingDatePar);
+        CRKAccount.Insert(true);
+    end;
+
+    local procedure FindOpenTEAccount(var TEAccount: Record "CRK Account"; TEEmployeeNoPar: Code[20]; StartingDatePar: Date; EndingDatePar: Date): Boolean
+    begin
+        TEAccount.Reset();
+        TEAccount.SetRange("Employee-No.", TEEmployeeNoPar);
+        TEAccount.SetFilter("Period Start Date", '<=%1', EndingDatePar);
+        TEAccount.SetFilter("Period Final Date", '>=%1', StartingDatePar);
+        exit(TEAccount.FindFirst());
     end;
 
     local procedure GetTeEmployeeNoFromResNo(ResNoPar: Code[20]): Code[20]
@@ -46,27 +65,7 @@ codeunit 50616 HISTimeSheetTravelExpensesMgt
         end;
     end;
 
-
-    local procedure FindOpenTEAccount(var TEAccount: Record "CRK Account"; TEEmployeeNoPar: Code[20]; StartingDatePar: Date; EndingDatePar: Date): Boolean
-    begin
-        TEAccount.Reset();
-        TEAccount.SetRange("Employee-No.", TEEmployeeNoPar);
-        TEAccount.SetFilter("Period Start Date", '<=%1', EndingDatePar);
-        TEAccount.SetFilter("Period Final Date", '>=%1', StartingDatePar);
-        exit(TEAccount.FindFirst());
-    end;
-
-    local procedure CreateTEAccount(TEEmployeeNoPar: Code[20]; StartingDatePar: Date; EndingDatePar: Date; var CRKAccount: Record "CRK Account")
-    begin
-        CRKAccount.Reset();
-        CRKAccount.Init();
-        CRKAccount.Validate("Employee-No.", TEEmployeeNoPar);
-        CRKAccount.Validate("Period Start Date", StartingDatePar);
-        CRKAccount.Validate("Period Final Date", EndingDatePar);
-        CRKAccount.Insert(true);
-    end;
-
-    local procedure OpenTEAccount(var CRKAccount: record "CRK Account")
+    local procedure OpenTEAccount(var CRKAccount: Record "CRK Account")
     begin
         CRKAccount.TestField("No.");
         Page.Run(Page::"CRK Entry Account Card", CRKAccount);

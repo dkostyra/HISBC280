@@ -9,13 +9,12 @@ tableextension 50032 "HISPurch.Inv.Line" extends "Purch. Inv. Line"
             Description = 'HIS317.DAKO';
             TableRelation = "HISGuarantee Statement"."No.";
         }
-        field(50021; "HISGuarantee Statement Status"; enum HISGuaranteeStatementStatus)
+        field(50021; "HISGuarantee Statement Status"; Enum HISGuaranteeStatementStatus)
         {
-            FieldClass = FlowField;
             CalcFormula = lookup("HISGuarantee Statement".Status where("No." = field("HISGuarantee Statement No.")));
             Caption = 'Guarantee Statement Status';
             Editable = false;
+            FieldClass = FlowField;
         }
-
     }
 }

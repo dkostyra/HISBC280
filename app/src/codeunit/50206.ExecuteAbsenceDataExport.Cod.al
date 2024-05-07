@@ -25,7 +25,7 @@ codeunit 50206 "HISExecute Absence Data Export"
         SAPInterfaceSetupLoc.Get();
         SAPInterfaceSetupLoc.TestField("Accounting Unit");
         DateRangePar := DelChr(DateRangePar, '<', '0');
-        HISMgt.InsertSAPProtocol('ABSDATA', Enum::HISSAPDirection::Outgoing, enum::HISSAPActionType::Transfer, StrSubstNo('Incoming Request %1 %2', StartDatePar, DateRangePar), 0);  //HIS030.dako++
+        HISMgt.InsertSAPProtocol('ABSDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, StrSubstNo('Incoming Request %1 %2', StartDatePar, DateRangePar), 0);  //HIS030.dako++
         Commit();
         if not SAPInterfaceSetupLoc."SAP Interface active" then begin
             SAPInterfaceSetupLoc.TestField("SAP Interface active", true);
@@ -44,7 +44,7 @@ codeunit 50206 "HISExecute Absence Data Export"
         end;
 
         if (StartDatePar = '') or (StartDatePar = '00000000') then begin
-            HISMgt.InsertSAPProtocol('ABSDATA', Enum::HISSAPDirection::Outgoing, enum::HISSAPActionType::Transfer, 'StartDatePar not valid', 0);  //HIS030.dako++
+            HISMgt.InsertSAPProtocol('ABSDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, 'StartDatePar not valid', 0);  //HIS030.dako++
             Commit();
             Error(C_ParameterError);
 
@@ -52,7 +52,7 @@ codeunit 50206 "HISExecute Absence Data Export"
         end;
         //dako++
         if DateRangePar = '' then begin
-            HISMgt.InsertSAPProtocol('ABSDATA', Enum::HISSAPDirection::Outgoing, enum::HISSAPActionType::Transfer, 'DateRangePar missing', 0);  //HIS030.dako++
+            HISMgt.InsertSAPProtocol('ABSDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, 'DateRangePar missing', 0);  //HIS030.dako++
             Commit();
             Error(D_ParameterError);
             exit(false);
@@ -73,7 +73,7 @@ codeunit 50206 "HISExecute Absence Data Export"
         DateLoc := DMY2Date(DayLoc, MonthLoc, YearLoc);
         DateFrom := CalcDate(StrSubstNo('-%1M', DateRangePar), DateLoc);
         DateTo := GetLastDayOfMonth(DateLoc);
-        HISMgt.InsertSAPProtocol('ABSDATA', Enum::HISSAPDirection::Outgoing, enum::HISSAPActionType::Transfer, StrSubstNo('Serving Request in Range %1..%2', DateFrom, DateTo), 0);  //HIS030.dako++
+        HISMgt.InsertSAPProtocol('ABSDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, StrSubstNo('Serving Request in Range %1..%2', DateFrom, DateTo), 0);  //HIS030.dako++
         Commit();
         //dako--
         //HIS030.Dako--
@@ -88,17 +88,17 @@ codeunit 50206 "HISExecute Absence Data Export"
         if SAPAbsenceExportBufferLoc.FindSet(false) then begin
             ExportAbsenceDataVar.SetTableView(SAPAbsenceExportBufferLoc);
             if ExportAbsenceDataVar.Export() then begin
-                HISMgt.InsertSAPProtocol('ABSDATA', Enum::HISSAPDirection::Outgoing, enum::HISSAPActionType::Transfer, StrSubstNo('%1 Records exported', SAPAbsenceExportBufferLoc.Count), 0);  //HIS030.dako++
+                HISMgt.InsertSAPProtocol('ABSDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, StrSubstNo('%1 Records exported', SAPAbsenceExportBufferLoc.Count), 0);  //HIS030.dako++
                 Commit();
                 exit(true);
             end else begin
-                HISMgt.InsertSAPProtocol('ABSDATA', Enum::HISSAPDirection::Outgoing, enum::HISSAPActionType::Transfer, 'Error when parsing Data to xml Port', 0);  //HIS030.dako++
+                HISMgt.InsertSAPProtocol('ABSDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, 'Error when parsing Data to xml Port', 0);  //HIS030.dako++
                 Commit();
                 Error(C_XMLError);
                 exit(false);
             end;
         end else begin
-            HISMgt.InsertSAPProtocol('ABSDATA', Enum::HISSAPDirection::Outgoing,enum::HISSAPActionType::Transfer, StrSubstNo('No Data in Filter %1', SAPAbsenceExportBufferLoc.GetFilters), 0);  //HIS030.dako++
+            HISMgt.InsertSAPProtocol('ABSDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, StrSubstNo('No Data in Filter %1', SAPAbsenceExportBufferLoc.GetFilters), 0);  //HIS030.dako++
             Commit();
             Error(C_NoRecordsFoundError);
             exit(false);

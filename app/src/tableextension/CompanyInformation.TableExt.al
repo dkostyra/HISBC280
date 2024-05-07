@@ -9,6 +9,4 @@ tableextension 50017 "HISCompany Information" extends "Company Information"
             Subtype = Bitmap;
         }
     }
-
-
 }

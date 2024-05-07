@@ -16,6 +16,5 @@ tableextension 50064 "HISTime Sheet Detail" extends "Time Sheet Detail"
             Editable = false;
             FieldClass = FlowField;
         }
-
     }
 }

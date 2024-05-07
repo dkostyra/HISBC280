@@ -19,4 +19,3 @@ page 50077 "HISInsurance Scope of Cov. Sub"
         }
     }
 }
-

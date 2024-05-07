@@ -12,7 +12,7 @@ tableextension 50008 HISVendor extends Vendor
         field(50100; "HISNo. of Attributes"; Integer)
         {
             CalcFormula = count("HISAssigned Attribute" where(
-                "Table No." = const(database::vendor),
+                "Table No." = const(Database::Vendor),
                 Reference = field("No.")));
             Caption = 'No. of Attributes';
             Editable = false;

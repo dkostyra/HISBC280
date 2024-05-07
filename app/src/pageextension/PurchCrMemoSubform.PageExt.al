@@ -1,21 +1,5 @@
 pageextension 50044 "HISPurch. Cr. Memo Subform" extends "Purch. Cr. Memo Subform"
 {
-    // #1..67
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS203  2021-02-08  DAKO    200045378    New Field "Gen. Prod. Posting Group"
-    // 002 HIS226  2021-03-09  DAKO    HIS226       New Field "Purch. Account"
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION AG
-    // ---------------------------------------------------------------
-    // No. Date        Dev  ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2023-10-06  stw  HOER99-1763  Add Advance Field (this subpage page is also used in CDC Document with image)
     layout
     {
         modify("Unit Price (LCY)")
@@ -28,14 +12,9 @@ pageextension 50044 "HISPurch. Cr. Memo Subform" extends "Purch. Cr. Memo Subfor
         }
         addafter(ShortcutDimCode8)
         {
-            // field("HISGen. Prod. Posting Group"; "Gen. Prod. Posting Group")
-            // {
-            //     
-            // }
             field("HISPurch. Account"; Rec."HISPurch. Account")
             {
                 ApplicationArea = All;
-
             }
 
             field(HISAdvance; Rec.KVSADVAdvance)
@@ -50,16 +29,12 @@ pageextension 50044 "HISPurch. Cr. Memo Subform" extends "Purch. Cr. Memo Subfor
                 Editable = false;
                 Visible = false;
             }
-            // field("HISAdv. Source Type"; "Adv. Source Type")
-            // {
-            //     Editable = false;
-            //     Visible = false;
-            // }
-            // field("HISAdv. Source No."; "Adv. Source No.")
-            // {
-            //     Editable = false;
-            //     Visible = false;
-            // }
+            field("HISKVSADVAdvance Chain No."; Rec."KVSADVAdvance Chain No.")
+            {
+                ApplicationArea = All;
+                Editable = false;
+                Visible = false;
+            }
 
             field("HISEntry No. Planning Entry"; Rec."KVSADVEntry No. Planning Entry")
             {
@@ -71,9 +46,42 @@ pageextension 50044 "HISPurch. Cr. Memo Subform" extends "Purch. Cr. Memo Subfor
 
     actions
     {
+        addfirst("F&unctions")
+        {
+            group(HISDescription)
+            {
+                Caption = 'Description ...';
+
+                action(HISKeepDescription)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Keep Description';
+                    ToolTip = 'Saves the value, so that the user is not asked if the purchase lines have to be recreated.';
+                    trigger OnAction()
+                    var
+                        SingleInstanceManagement: Codeunit HISSingleInstanceManagement;
+                    begin
+                        SingleInstanceManagement.SetDecision(Enum::HISDescriptionChoice::KeepDescription);
+                    end;
+                }
+                action(HISOverwriteDescription)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Overwrite Description';
+                    ToolTip = 'Saves the value, so that the user is not asked if the purchase lines have to be recreated.';
+
+                    trigger OnAction()
+                    var
+                        SingleInstanceManagement: Codeunit HISSingleInstanceManagement;
+                    begin
+                        SingleInstanceManagement.SetDecision(Enum::HISDescriptionChoice::OverwriteDescription);
+                    end;
+                }
+            }
+        }
         addlast("F&unctions")
         {
-            // TODO: HIS This function substitutes the modification on Field "KVSPSAPurch. Inv. Led. Entries" OnDrillDown (function KVSPSAShowPurchInvLederEntries) 
+            // TODO: HIS This function substitutes the modification on Field "KVSPSAPurch. Inv. Led. Entries" OnDrillDown (function KVSPSAShowPurchInvLederEntries)
             // where the update of Work Package and Qty. (Base) is done before
             // The function returns an error if update is not possible
             action(HISUpdateWorkPackageAndQtyFromPurchInvLedgerEntry)
@@ -90,4 +98,3 @@ pageextension 50044 "HISPurch. Cr. Memo Subform" extends "Purch. Cr. Memo Subfor
         }
     }
 }
-

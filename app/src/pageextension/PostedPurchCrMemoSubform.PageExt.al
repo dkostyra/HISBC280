@@ -1,4 +1,4 @@
-pageextension 50058 "HISPostedPurchCrMemoSubform" extends "Posted Purch. Cr. Memo Subform"
+pageextension 50058 HISPostedPurchCrMemoSubform extends "Posted Purch. Cr. Memo Subform"
 {
     layout
     {
@@ -15,4 +15,3 @@ pageextension 50058 "HISPostedPurchCrMemoSubform" extends "Posted Purch. Cr. Mem
         }
     }
 }
-

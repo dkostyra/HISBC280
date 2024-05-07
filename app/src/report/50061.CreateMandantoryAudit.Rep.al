@@ -18,7 +18,5 @@ report 50061 "HISCreate Mandantory Audit"
         }
     }
 
-    labels
-    {
-    }
+    labels { }
 }

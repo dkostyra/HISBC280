@@ -1,8 +1,8 @@
-tableextension 50160 "HISPSAPostedJobEvalTemplateLi" extends KVSPSAPostedJobEvalTemplateLi
+tableextension 50160 HISPSAPostedJobEvalTemplateLi extends KVSPSAPostedJobEvalTemplateLi
 {
     fields
     {
-        field(50610; "HISAddition Type"; enum HISAdditionType)
+        field(50610; "HISAddition Type"; Enum HISAdditionType)
         {
             Caption = 'Addition Type';
             DataClassification = CustomerContent;

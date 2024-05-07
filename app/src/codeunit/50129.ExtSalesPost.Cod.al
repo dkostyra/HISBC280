@@ -1,30 +1,20 @@
 codeunit 50129 "HISExt. Sales-Post"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnRunOnBeforeFinalizePosting, '', false, false)]
-    local procedure HIS_OnRunOnBeforeFinalizePosting(var SalesHeader: Record "Sales Header"; var SalesShipmentHeader: Record "Sales Shipment Header"; var SalesInvoiceHeader: Record "Sales Invoice Header"; var SalesCrMemoHeader: Record "Sales Cr.Memo Header"; var ReturnReceiptHeader: Record "Return Receipt Header"; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line"; CommitIsSuppressed: Boolean)
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSASalesPost, KVSPSAOnBeforePostJobJnlForSalesLine, '', false, false)]
+    local procedure CheckJobClosingInvoiceUserAllowance(SalesLine: Record "Sales Line")
     var
-        AdvancePlanVar: Record "KVSADVAdvance Planning Entry";
-        lSalesLine: Record "Sales Line";
+        Job: Record Job;
+        UserSetup: Record "User Setup";
     begin
-        // Updates References in AdvancePlan
-        exit; // !!!
-        lSalesLine.SetRange("Document Type", SalesHeader."Document Type");
-        lSalesLine.SetRange("Document No.", SalesHeader."No.");
-        lSalesLine.SetFilter("KVSADVEntry No. Planning Entry", '<>%1', 0);
-        if not lSalesLine.FindSet() then
+        if SalesLine."Job No." = '' then
             exit;
-        repeat
-            if AdvancePlanVar.Get(lSalesLine."KVSADVEntry No. Planning Entry") then begin
-                if lSalesLine."Document Type" = lSalesLine."Document Type"::Invoice then begin
-                    AdvancePlanVar."Advance Invoice No." := SalesInvoiceHeader."No.";
-                    AdvancePlanVar.Modify();
-                end;
-                if lSalesLine."Document Type" = lSalesLine."Document Type"::"Credit Memo" then begin
-                    AdvancePlanVar."HISAdvance Credit Memo No." := SalesCrMemoHeader."No.";
-                    AdvancePlanVar.Modify();
-                end;
-            end;
-        until lSalesLine.Next() = 0;
+
+        Job.Get(SalesLine."Job No.");
+        if not Job."KVSPSAClosing Invoice created" then
+            exit;
+
+        UserSetup.Get(UserId());
+        UserSetup.TestField("HISEdit Job Sales Correction", true);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnAfterPostSalesDoc, '', false, false)]
@@ -62,6 +52,14 @@ codeunit 50129 "HISExt. Sales-Post"
         end;
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post (Yes/No)", OnBeforeConfirmSalesPost, '', false, false)]
+    local procedure HIS_OnBeforeConfSalesPost(var SalesHeader: Record "Sales Header"; var HideDialog: Boolean; var IsHandled: Boolean; var DefaultOption: Integer; var PostAndSend: Boolean)
+    var
+        HisMgt: Codeunit "HIS Management";
+    begin
+        HisMgt.CheckSalesAmtwithPSP(SalesHeader);
+    end;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnBeforePostSalesDoc, '', false, false)]
     local procedure HIS_OnBeforeSalesPost(var Sender: Codeunit "Sales-Post"; var SalesHeader: Record "Sales Header"; CommitIsSuppressed: Boolean; PreviewMode: Boolean; var HideProgressWindow: Boolean)
     var
@@ -75,28 +73,30 @@ codeunit 50129 "HISExt. Sales-Post"
             AuditHeader.TestField(Status, AuditHeader.Status::Released);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post (Yes/No)", OnBeforeConfirmSalesPost, '', false, false)]
-    local procedure HIS_OnBeforeConfSalesPost(var SalesHeader: Record "Sales Header"; var HideDialog: Boolean; var IsHandled: Boolean; var DefaultOption: Integer; var PostAndSend: Boolean)
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnRunOnBeforeFinalizePosting, '', false, false)]
+    local procedure HIS_OnRunOnBeforeFinalizePosting(var SalesHeader: Record "Sales Header"; var SalesShipmentHeader: Record "Sales Shipment Header"; var SalesInvoiceHeader: Record "Sales Invoice Header"; var SalesCrMemoHeader: Record "Sales Cr.Memo Header"; var ReturnReceiptHeader: Record "Return Receipt Header"; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line"; CommitIsSuppressed: Boolean)
     var
-        HisMgt: Codeunit "HIS Management";
+        AdvancePlanVar: Record "KVSADVAdvance Planning Entry";
+        lSalesLine: Record "Sales Line";
     begin
-        HisMgt.CheckSalesAmtwithPSP(SalesHeader);
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSASalesPost, KVSPSAOnBeforePostJobJnlForSalesLine, '', false, false)]
-    local procedure CheckJobClosingInvoiceUserAllowance(SalesLine: Record "Sales Line")
-    var
-        Job: Record Job;
-        UserSetup: Record "User Setup";
-    begin
-        if SalesLine."Job No." = '' then
+        // Updates References in AdvancePlan
+        exit; // !!!
+        lSalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        lSalesLine.SetRange("Document No.", SalesHeader."No.");
+        lSalesLine.SetFilter("KVSADVEntry No. Planning Entry", '<>%1', 0);
+        if not lSalesLine.FindSet() then
             exit;
-
-        Job.GET(SalesLine."Job No.");
-        if not Job."KVSPSAClosing Invoice created" then
-            exit;
-
-        UserSetup.GET(USERID());
-        UserSetup.TESTFIELD("HISEdit Job Sales Correction", TRUE);
+        repeat
+            if AdvancePlanVar.Get(lSalesLine."KVSADVEntry No. Planning Entry") then begin
+                if lSalesLine."Document Type" = lSalesLine."Document Type"::Invoice then begin
+                    AdvancePlanVar."Advance Invoice No." := SalesInvoiceHeader."No.";
+                    AdvancePlanVar.Modify();
+                end;
+                if lSalesLine."Document Type" = lSalesLine."Document Type"::"Credit Memo" then begin
+                    AdvancePlanVar."HISAdvance Credit Memo No." := SalesCrMemoHeader."No.";
+                    AdvancePlanVar.Modify();
+                end;
+            end;
+        until lSalesLine.Next() = 0;
     end;
 }

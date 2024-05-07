@@ -84,4 +84,3 @@ page 50205 "Incoming HR Cockpit Data List"
         }
     }
 }
-

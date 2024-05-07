@@ -7,7 +7,7 @@ tableextension 50129 HISKVSPSAJobAccScheduleLine extends "KVSPSAJob Acc. Schedul
             Caption = 'Include in Project Control';
             DataClassification = CustomerContent;
         }
-        field(50610; "HISAddition Type"; enum HISAdditionType)
+        field(50610; "HISAddition Type"; Enum HISAdditionType)
         {
             Caption = 'Addition Type';
             DataClassification = CustomerContent;

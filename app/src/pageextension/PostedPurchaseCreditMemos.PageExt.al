@@ -31,7 +31,6 @@ pageextension 50063 HISPostedPurchaseCreditMemos extends "Posted Purchase Credit
                 Editable = false;
             }
         }
-
     }
 
     trigger OnOpenPage()
@@ -41,4 +40,3 @@ pageextension 50063 HISPostedPurchaseCreditMemos extends "Posted Purchase Credit
         VendorFilter.SetVendorFilter(Rec);
     end;
 }
-

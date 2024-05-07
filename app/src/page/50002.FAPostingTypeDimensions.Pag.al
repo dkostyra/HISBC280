@@ -22,4 +22,3 @@ page 50002 "HISFA Posting Type Dimensions"
         }
     }
 }
-

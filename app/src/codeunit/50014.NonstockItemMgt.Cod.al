@@ -22,6 +22,14 @@ codeunit 50014 "HIS Nonstock Item Mgt."
     var
         f: Dialog;
 
+    internal procedure DeleteObsoleteNSItems()
+    var
+        NSItem: Record "Nonstock Item";
+    begin
+        NSItem.SetRange(HISObsolete, true);
+        NSItem.DeleteAll();
+    end;
+
     internal procedure OnAfterImportNSItem()
     var
         Item: Record Item;
@@ -131,6 +139,66 @@ codeunit 50014 "HIS Nonstock Item Mgt."
         UpdatePurchPrice(Nonstock2);
     end;
 
+    local procedure CheckLicensePermission(TableID: Integer): Boolean
+    var
+        LicensePermission: Record "License Permission";
+    begin
+        LicensePermission.SetRange("Object Type", LicensePermission."Object Type"::TableData);
+        LicensePermission.SetRange("Object Number", TableID);
+        LicensePermission.SetFilter("Insert Permission", '<>%1', LicensePermission."Insert Permission"::" ");
+        exit(LicensePermission.FindFirst());
+    end;
+
+    local procedure NonstockItemCrossRef(var NonStock2: Record "Nonstock Item")
+    var
+        ItemCrossReference: Record "Item Reference";
+    begin
+        ItemCrossReference.SetRange("Item No.", NonStock2."Item No.");
+        ItemCrossReference.SetRange("Unit of Measure", NonStock2."Unit of Measure");
+        ItemCrossReference.SetRange("Reference Type", ItemCrossReference."Reference Type"::Vendor);
+        ItemCrossReference.SetRange("Reference Type No.", NonStock2."Vendor No.");
+        ItemCrossReference.SetRange("Reference No.", NonStock2."Vendor Item No.");
+        if not ItemCrossReference.FindFirst() then begin
+            ItemCrossReference.Init();
+            ItemCrossReference.Validate("Item No.", NonStock2."Item No.");
+            ItemCrossReference.Validate("Unit of Measure", NonStock2."Unit of Measure");
+            ItemCrossReference.Validate("Reference Type", ItemCrossReference."Reference Type"::Vendor);
+            ItemCrossReference.Validate("Reference Type No.", NonStock2."Vendor No.");
+            ItemCrossReference.Validate("Reference No.", NonStock2."Vendor Item No.");
+            ItemCrossReference.Insert();
+        end;
+        if NonStock2."Bar Code" <> '' then begin
+            ItemCrossReference.Reset();
+            ItemCrossReference.SetRange("Item No.", NonStock2."Item No.");
+            ItemCrossReference.SetRange("Unit of Measure", NonStock2."Unit of Measure");
+            ItemCrossReference.SetRange("Reference Type", ItemCrossReference."Reference Type"::"Bar Code");
+            ItemCrossReference.SetRange("Reference No.", NonStock2."Bar Code");
+            if not ItemCrossReference.FindFirst() then begin
+                ItemCrossReference.Init();
+                ItemCrossReference.Validate("Item No.", NonStock2."Item No.");
+                ItemCrossReference.Validate("Unit of Measure", NonStock2."Unit of Measure");
+                ItemCrossReference.Validate("Reference Type", ItemCrossReference."Reference Type"::"Bar Code");
+                ItemCrossReference.Validate("Reference No.", NonStock2."Bar Code");
+                ItemCrossReference.Insert();
+            end;
+        end;
+    end;
+
+    local procedure NonstockItemVend(NonStock2: Record "Nonstock Item")
+    var
+        ItemVend: Record "Item Vendor";
+    begin
+        ItemVend.SetRange("Item No.", NonStock2."Item No.");
+        ItemVend.SetRange("Vendor No.", NonStock2."Vendor No.");
+        if ItemVend.FindFirst() then
+            exit;
+
+        ItemVend."Item No." := NonStock2."Item No.";
+        ItemVend."Vendor No." := NonStock2."Vendor No.";
+        ItemVend."Vendor Item No." := NonStock2."Vendor Item No.";
+        ItemVend.Insert(true);
+    end;
+
     local procedure UpdatePurchPrice(pNSItem: Record "Nonstock Item")
     begin
         // ToDo : Update Purchase Prices from Nonstock Items
@@ -187,73 +255,5 @@ codeunit 50014 "HIS Nonstock Item Mgt."
         //     PurchPrice.Validate("Starting Date", WorkDate);
         //     PurchPrice.Insert(true);
         // end;
-    end;
-
-    internal procedure DeleteObsoleteNSItems()
-    var
-        NSItem: Record "Nonstock Item";
-    begin
-        NSItem.SetRange(HISObsolete, true);
-        NSItem.DeleteAll();
-    end;
-
-    local procedure NonstockItemVend(NonStock2: Record "Nonstock Item")
-    var
-        ItemVend: Record "Item Vendor";
-    begin
-        ItemVend.SetRange("Item No.", NonStock2."Item No.");
-        ItemVend.SetRange("Vendor No.", NonStock2."Vendor No.");
-        if ItemVend.FindFirst() then
-            exit;
-
-        ItemVend."Item No." := NonStock2."Item No.";
-        ItemVend."Vendor No." := NonStock2."Vendor No.";
-        ItemVend."Vendor Item No." := NonStock2."Vendor Item No.";
-        ItemVend.Insert(true);
-    end;
-
-    local procedure NonstockItemCrossRef(var NonStock2: Record "Nonstock Item")
-    var
-        ItemCrossReference: Record "Item Reference";
-    begin
-        ItemCrossReference.SetRange("Item No.", NonStock2."Item No.");
-        ItemCrossReference.SetRange("Unit of Measure", NonStock2."Unit of Measure");
-        ItemCrossReference.SetRange("Reference Type", ItemCrossReference."Reference Type"::Vendor);
-        ItemCrossReference.SetRange("Reference Type No.", NonStock2."Vendor No.");
-        ItemCrossReference.SetRange("Reference No.", NonStock2."Vendor Item No.");
-        if not ItemCrossReference.FindFirst() then begin
-            ItemCrossReference.Init();
-            ItemCrossReference.Validate("Item No.", NonStock2."Item No.");
-            ItemCrossReference.Validate("Unit of Measure", NonStock2."Unit of Measure");
-            ItemCrossReference.Validate("Reference Type", ItemCrossReference."Reference Type"::Vendor);
-            ItemCrossReference.Validate("Reference Type No.", NonStock2."Vendor No.");
-            ItemCrossReference.Validate("Reference No.", NonStock2."Vendor Item No.");
-            ItemCrossReference.Insert();
-        end;
-        if NonStock2."Bar Code" <> '' then begin
-            ItemCrossReference.Reset();
-            ItemCrossReference.SetRange("Item No.", NonStock2."Item No.");
-            ItemCrossReference.SetRange("Unit of Measure", NonStock2."Unit of Measure");
-            ItemCrossReference.SetRange("Reference Type", ItemCrossReference."Reference Type"::"Bar Code");
-            ItemCrossReference.SetRange("Reference No.", NonStock2."Bar Code");
-            if not ItemCrossReference.FindFirst() then begin
-                ItemCrossReference.Init();
-                ItemCrossReference.Validate("Item No.", NonStock2."Item No.");
-                ItemCrossReference.Validate("Unit of Measure", NonStock2."Unit of Measure");
-                ItemCrossReference.Validate("Reference Type", ItemCrossReference."Reference Type"::"Bar Code");
-                ItemCrossReference.Validate("Reference No.", NonStock2."Bar Code");
-                ItemCrossReference.Insert();
-            end;
-        end;
-    end;
-
-    local procedure CheckLicensePermission(TableID: Integer): Boolean
-    var
-        LicensePermission: Record "License Permission";
-    begin
-        LicensePermission.SetRange("Object Type", LicensePermission."Object Type"::TableData);
-        LicensePermission.SetRange("Object Number", TableID);
-        LicensePermission.SetFilter("Insert Permission", '<>%1', LicensePermission."Insert Permission"::" ");
-        exit(LicensePermission.FindFirst());
     end;
 }

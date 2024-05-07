@@ -1,4 +1,4 @@
-tableextension 50053 "HISPurchasesPayablesSetup" extends "Purchases & Payables Setup"
+tableextension 50053 HISPurchasesPayablesSetup extends "Purchases & Payables Setup"
 {
     fields
     {
@@ -144,26 +144,22 @@ tableextension 50053 "HISPurchasesPayablesSetup" extends "Purchases & Payables S
         {
             Caption = 'Dummy Vendor No.';
             DataClassification = CustomerContent;
-
             TableRelation = Vendor;
         }
         field(50900; "HISShow Workflows Order"; Boolean)
         {
             Caption = 'Show Workflows Order';
             DataClassification = CustomerContent;
-
         }
         field(50901; "HISShow Workflows Invoice"; Boolean)
         {
             Caption = 'Show Workflows Invoice';
             DataClassification = CustomerContent;
-
         }
         field(50902; "HISShow Workflows Credit Memo"; Boolean)
         {
             Caption = 'Show Workflows Credit Memo';
             DataClassification = CustomerContent;
-
         }
     }
 }

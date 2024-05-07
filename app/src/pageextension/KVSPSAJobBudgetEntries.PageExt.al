@@ -15,4 +15,3 @@ pageextension 50255 "HISKVSPSA Job Budget Entries" extends "KVSPSA Job Budget En
         }
     }
 }
-

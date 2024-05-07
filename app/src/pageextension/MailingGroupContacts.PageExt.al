@@ -35,14 +35,14 @@ pageextension 50111 HISMailingGroupContacts extends "Mailing Group Contacts"
             field(HISAddress; Rec.HISAddress)
             {
                 ApplicationArea = All;
-                Visible = false;
                 DrillDown = false;
+                Visible = false;
             }
             field("HISAddress 2"; Rec."HISAddress 2")
             {
                 ApplicationArea = All;
-                Visible = false;
                 DrillDown = false;
+                Visible = false;
             }
             field("HISPost Code"; Rec."HISPost Code")
             {
@@ -52,8 +52,8 @@ pageextension 50111 HISMailingGroupContacts extends "Mailing Group Contacts"
             field("HISCountry/Region Code"; Rec."HISCountry/Region Code")
             {
                 ApplicationArea = All;
-                Visible = false;
                 DrillDown = false;
+                Visible = false;
             }
             field(HISCity; Rec.HISCity)
             {
@@ -63,20 +63,20 @@ pageextension 50111 HISMailingGroupContacts extends "Mailing Group Contacts"
             field("HISFirst Name"; Rec."HISFirst Name")
             {
                 ApplicationArea = All;
-                Visible = false;
                 DrillDown = false;
+                Visible = false;
             }
             field(HISSurname; Rec.HISSurname)
             {
                 ApplicationArea = All;
-                Visible = false;
                 DrillDown = false;
+                Visible = false;
             }
             field("HISJob Title"; Rec."HISJob Title")
             {
                 ApplicationArea = All;
-                Visible = false;
                 DrillDown = false;
+                Visible = false;
             }
             field("HISPhone No."; Rec."HISPhone No.")
             {
@@ -86,14 +86,14 @@ pageextension 50111 HISMailingGroupContacts extends "Mailing Group Contacts"
             field("HISMobile Phone No."; Rec."HISMobile Phone No.")
             {
                 ApplicationArea = All;
-                Visible = false;
                 DrillDown = false;
+                Visible = false;
             }
             field("HISLanguage Code"; Rec."HISLanguage Code")
             {
                 ApplicationArea = All;
-                Visible = false;
                 DrillDown = false;
+                Visible = false;
             }
             field("HISSalesperson Code"; Rec."HISSalesperson Code")
             {
@@ -113,12 +113,12 @@ pageextension 50111 HISMailingGroupContacts extends "Mailing Group Contacts"
                 Ellipsis = true;
                 Image = AddAction;
                 trigger OnAction()
-                VAR
-                    AddContactsToMailingGroup: Report "HISAddContactsToMailingGroup";
-                BEGIN
-                    AddContactsToMailingGroup.SetMailingList(Rec.GETFILTER("Mailing Group Code"));
-                    AddContactsToMailingGroup.RUNMODAL;
-                END;
+                var
+                    AddContactsToMailingGroup: Report HISAddContactsToMailingGroup;
+                begin
+                    AddContactsToMailingGroup.SetMailingList(Rec.GetFilter("Mailing Group Code"));
+                    AddContactsToMailingGroup.RunModal();
+                end;
             }
         }
         addfirst(Promoted)
@@ -127,4 +127,3 @@ pageextension 50111 HISMailingGroupContacts extends "Mailing Group Contacts"
         }
     }
 }
-

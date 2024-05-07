@@ -77,15 +77,12 @@ xmlport 50201 "HISExport Payroll Data"
 
     requestpage
     {
-        actions
-        {
-        }
     }
 
     trigger OnInitXmlPort()
     begin
         //HIS028.dako++
-        HISMgt.InsertSAPProtocol('PAYDATA', Enum::HISSAPDirection::Outgoing, enum::HISSAPActionType::Transfer, 'Incoming Request', 0);
+        HISMgt.InsertSAPProtocol('PAYDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, 'Incoming Request', 0);
         iTransNo := HISMgt.GetNextSAPTransNo('PAYDATA');
         //HIS028.dako--
     end;
@@ -93,7 +90,7 @@ xmlport 50201 "HISExport Payroll Data"
     trigger OnPostXmlPort()
     begin
         //HIS028.dako++
-        HISMgt.InsertSAPProtocol('PAYDATA', Enum::HISSAPDirection::Outgoing, enum::HISSAPActionType::Transfer, StrSubstNo('%1 Records sent', iCounter), iTransNo);  //dako++
+        HISMgt.InsertSAPProtocol('PAYDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, StrSubstNo('%1 Records sent', iCounter), iTransNo);  //dako++
         //HIS028.dako--
     end;
 

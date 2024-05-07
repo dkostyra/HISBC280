@@ -25,4 +25,3 @@ pageextension 50653 "HISCDC Purchase List Archive" extends "CDC Purchase List Ar
         }
     }
 }
-

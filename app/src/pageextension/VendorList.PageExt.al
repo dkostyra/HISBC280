@@ -22,11 +22,9 @@ pageextension 50012 "HISVendor List" extends "Vendor List"
         }
         addafter("Payments (LCY)")
         {
-
             field(HISAddress; Rec.Address)
             {
                 ApplicationArea = All;
-
             }
             field("HISAddress 2"; Rec."Address 2")
             {
@@ -44,23 +42,19 @@ pageextension 50012 "HISVendor List" extends "Vendor List"
             field("HISOur Account No."; Rec."Our Account No.")
             {
                 ApplicationArea = All;
-
             }
             field("HISVAT Registration No."; Rec."VAT Registration No.")
             {
                 ApplicationArea = All;
-
             }
             field("HISPayment Method Code"; Rec."Payment Method Code")
             {
                 ApplicationArea = All;
-
             }
             field(HISGetAttributes; AttributeMgt.GetAttributes(Rec))
             {
                 ApplicationArea = All;
                 Caption = 'Assigned Attributes';
-
                 Editable = false;
                 ToolTip = 'Cannot be filtered';
             }
@@ -71,12 +65,10 @@ pageextension 50012 "HISVendor List" extends "Vendor List"
             field("HISPurchases (LCY)"; Rec."Purchases (LCY)")
             {
                 ApplicationArea = All;
-
             }
             field("HISNet Change (LCY)"; Rec."Net Change (LCY)")
             {
                 ApplicationArea = All;
-
             }
             field("HISAudit Result"; Rec."HISAudit Result")
             {
@@ -95,4 +87,3 @@ pageextension 50012 "HISVendor List" extends "Vendor List"
     var
         AttributeMgt: Codeunit HISAttributeMgt;
 }
-

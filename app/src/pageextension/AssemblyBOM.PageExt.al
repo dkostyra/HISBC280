@@ -25,4 +25,3 @@ pageextension 50018 "HISAssembly BOM" extends "Assembly BOM"
             Item.Init();
     end;
 }
-

@@ -17,27 +17,13 @@ report 50006 "Directory Folder Constr. Mgt."
         dataitem(Job; Job)
         {
             RequestFilterFields = "No.";
-            column(Description2_Job; "Description 2")
-            {
-            }
-            column(Description_Job; Description)
-            {
-            }
-            column(InividualFieldVal; "HISIndividual Field Value 6")
-            {
-            }
-            column(No_Job; "No.")
-            {
-            }
-            column(ResponsibleName_Job; "KVSPSAResponsible Name")
-            {
-            }
-            column(SellToContact_Job; "Sell-to Contact")
-            {
-            }
-            column(ShipToContact_Job; "Ship-to Contact")
-            {
-            }
+            column(Description2_Job; "Description 2") { }
+            column(Description_Job; Description) { }
+            column(InividualFieldVal; "HISIndividual Field Value 6") { }
+            column(No_Job; "No.") { }
+            column(ResponsibleName_Job; "KVSPSAResponsible Name") { }
+            column(SellToContact_Job; "Sell-to Contact") { }
+            column(ShipToContact_Job; "Ship-to Contact") { }
             dataitem(StaticDocData; "Integer")
             {
                 DataItemTableView = sorting(Number) where(Number = const(1));
@@ -65,9 +51,7 @@ report 50006 "Directory Folder Constr. Mgt."
         }
     }
 
-    labels
-    {
-    }
+    labels { }
 
     trigger OnPreReport()
     begin

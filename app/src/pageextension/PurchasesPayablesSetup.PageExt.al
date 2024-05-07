@@ -131,4 +131,3 @@ pageextension 50086 "HISPurchases & Payables Setup" extends "Purchases & Payable
         }
     }
 }
-

@@ -1,6 +1,5 @@
 pageextension 50249 HISCreateJobShipmentFromPSP extends KVSPSACreateJobShipmentFromPSP
 {
-
     layout
     {
         addafter(TypeFilterCtrl)
@@ -15,14 +14,14 @@ pageextension 50249 HISCreateJobShipmentFromPSP extends KVSPSACreateJobShipmentF
                     GLAccountLoc: Record "G/L Account";
                     ItemLoc: Record Item;
                     ResourceLoc: Record Resource;
-                    ActualFilter: enum KVSPSAJobBudgetLineType;
+                    ActualFilter: Enum KVSPSAJobBudgetLineType;
                 begin
-                    if Rec.Getfilter(type) = '' then
+                    if Rec.GetFilter(Type) = '' then
                         exit;
 
-                    evaluate(ActualFilter, rec.GetFilter(Type));
+                    Evaluate(ActualFilter, Rec.GetFilter(Type));
 
-                    case actualfilter of
+                    case ActualFilter of
                         Enum::KVSPSAJobBudgetLineType::Resource:
 
                             if Page.RunModal(Page::"Resource List", ResourceLoc) = Action::LookupOK then
@@ -71,85 +70,71 @@ pageextension 50249 HISCreateJobShipmentFromPSP extends KVSPSACreateJobShipmentF
             {
                 ApplicationArea = All;
                 Visible = false;
-
             }
             field("HISBudget Overhead Level 2 (LCY)"; Rec.HISBudgetOverheadLevel2LCY)
             {
                 ApplicationArea = All;
                 Visible = false;
-
             }
             field("HISBudget Administr. Oh. (LCY)"; Rec.HISBudgetAdministrationOhLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
-
             }
             field("HISBudget Sales Overhead (LCY)"; Rec.HISBudgetSalesOverheadLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
-
             }
             field("HISBudget Risk Overhead (LCY)"; Rec.HISBudgetRiskOverheadLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
-
             }
             field("HISBudget Interest Overhead (LCY)"; Rec.HISBudgetInterestOverheadLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
-
             }
             field("HISBudget Total Cost w. Oh. (LCY)"; Rec.HISBudgetTotalCostWithOhLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
-
             }
             field("HISUsg. Overhead Level 1 (LCY)"; Rec.HISUsageOverheadLevel1LCY)
             {
                 ApplicationArea = All;
                 Visible = false;
-
             }
             field("HISUsg. Overhead Level 2 (LCY)"; Rec.HISUsageOverheadLevel2LCY)
             {
                 ApplicationArea = All;
                 Visible = false;
-
             }
             field("HISUsgAdministrationOh(LCY)"; Rec.HISUsageAdministrationOhLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
-
             }
             field("HISUsg. Sales Overhead (LCY)"; Rec.HISUsageSalesOverheadLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
-
             }
             field("HISUsg. Risk Overhead (LCY)"; Rec.HISUsageRiskOverheadLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
-
             }
             field("HISUsgInterestOverhead(LCY)"; Rec.HISUsageInterestOverheadLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
-
             }
             field("HISUsgTotalCostWithOh(LCY)"; Rec.HISUsageTotalCostWithOhLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
-
             }
         }
         addafter(TotalPriceLCY)
@@ -169,9 +154,9 @@ pageextension 50249 HISCreateJobShipmentFromPSP extends KVSPSACreateJobShipmentF
 
     trigger OnOpenPage()
     begin
-        rec.setrange(type);
-        SetQtyInUnpJobShptFilter;
-        SetQtyInPostJobShptFilter;
+        Rec.SetRange(Type);
+        SetQtyInUnpJobShptFilter();
+        SetQtyInPostJobShptFilter();
     end;
 
     local procedure SetNumberFilter()
@@ -180,16 +165,15 @@ pageextension 50249 HISCreateJobShipmentFromPSP extends KVSPSACreateJobShipmentF
         CurrPage.Update();
     end;
 
-    local procedure SetQtyInUnpJobShptFilter()
-    begin
-        Rec.SetFilter("Qty. in unp. Job Shipment (B)", QtyInUnpJobShptFilter);
-        CurrPage.Update();
-    end;
-
     local procedure SetQtyInPostJobShptFilter()
     begin
         Rec.SetFilter("Qty. in post. Job Shipment (B)", QtyInPostJobShptFilter);
         CurrPage.Update();
     end;
-}
 
+    local procedure SetQtyInUnpJobShptFilter()
+    begin
+        Rec.SetFilter("Qty. in unp. Job Shipment (B)", QtyInUnpJobShptFilter);
+        CurrPage.Update();
+    end;
+}

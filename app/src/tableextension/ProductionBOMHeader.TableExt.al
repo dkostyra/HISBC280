@@ -4,30 +4,30 @@ tableextension 50058 HISProductionBOMHeader extends "Production BOM Header"
     {
         field(50000; HISTotalCostAmount; Decimal)
         {
-            FieldClass = FlowField;
-            CalcFormula = Sum("Production BOM Line"."HISCost Amount" WHERE("Production BOM No." = FIELD("No.")));
+            AutoFormatType = 1;
+            CalcFormula = sum("Production BOM Line"."HISCost Amount" where("Production BOM No." = field("No.")));
             Caption = 'Total Cost Amount';
             Editable = false;
-            AutoFormatType = 1;
+            FieldClass = FlowField;
         }
         field(50001; HISTotalWeight; Decimal)
         {
-            FieldClass = FlowField;
-            CalcFormula = Sum("Production BOM Line"."HISTotal Gross Weight" WHERE("Production BOM No." = FIELD("No.")));
+            CalcFormula = sum("Production BOM Line"."HISTotal Gross Weight" where("Production BOM No." = field("No.")));
             Caption = 'Total Weight';
             DecimalPlaces = 0 : 5;
             Editable = false;
+            FieldClass = FlowField;
         }
     }
-
-    internal procedure UpdateUnitPriceAndWeightInBOMLine()
-    begin
-        UpdateItemBOMLines(false, true);
-    end;
 
     internal procedure UpdateDescriptionInBOMLine()
     begin
         UpdateItemBOMLines(true, false);
+    end;
+
+    internal procedure UpdateUnitPriceAndWeightInBOMLine()
+    begin
+        UpdateItemBOMLines(false, true);
     end;
 
     local procedure UpdateItemBOMLines(UpdateDescription: Boolean; UpdateWeight: Boolean)
@@ -44,7 +44,7 @@ tableextension 50058 HISProductionBOMHeader extends "Production BOM Header"
 
         ProductionBOMLine.SetRange("Production BOM No.", Rec."No.");
         ProductionBOMLine.SetRange("Version Code", ActiveVersionCode);
-        ProductionBOMLine.Setrange(Type, Enum::"Production BOM Line Type"::Item);
+        ProductionBOMLine.SetRange(Type, Enum::"Production BOM Line Type"::Item);
         ProductionBOMLine.SetFilter("No.", '<>%1', '');
         if not ProductionBOMLine.FindSet() then
             exit;
@@ -62,6 +62,6 @@ tableextension 50058 HISProductionBOMHeader extends "Production BOM Header"
             ProductionBOMLine.Modify();
         until ProductionBOMLine.Next() = 0;
 
-        Rec.Calcfields(HISTotalCostAmount, HISTotalWeight);
+        Rec.CalcFields(HISTotalCostAmount, HISTotalWeight);
     end;
 }

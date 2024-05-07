@@ -93,36 +93,30 @@ pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
             field("HISGen. Prod. Posting Group"; Rec."Gen. Prod. Posting Group")
             {
                 ApplicationArea = All;
-
                 Editable = false;
                 Visible = false;
             }
             field("HISPurch. Account"; Rec."HISPurch. Account")
             {
                 ApplicationArea = All;
-
                 Visible = false;
             }
             field("HISCauser of Demand Name"; Rec."HISCauser of Demand Name")
             {
                 ApplicationArea = All;
-
             }
             field("HISGuarantee Statement No."; Rec."HISGuarantee Statement No.")
             {
                 ApplicationArea = All;
-
             }
             field("HISGuarantee Statement Status"; Rec."HISGuarantee Statement Status")
             {
                 ApplicationArea = All;
-
             }
         }
     }
     actions
     {
-
         //Unsupported feature: Code Insertion (VariableCollection) on "BlanketOrder(Action 29).OnAction".
 
         //trigger (Variable: lPurchaseHeader)()
@@ -164,7 +158,6 @@ pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
             {
                 ApplicationArea = All;
                 Caption = 'Equipment Card';
-
                 Image = MaintenanceRegistrations;
 
                 trigger OnAction()
@@ -192,7 +185,7 @@ pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
         }
         addlast("F&unctions")
         {
-            // TODO: HIS This function substitutes the modification on Field "KVSPSAPurch. Inv. Led. Entries" OnDrillDown (function KVSPSAShowPurchInvLederEntries) 
+            // TODO: HIS This function substitutes the modification on Field "KVSPSAPurch. Inv. Led. Entries" OnDrillDown (function KVSPSAShowPurchInvLederEntries)
             // where the update of Work Package and Qty. (Base) is done before
             // The function returns an error if update is not possible
             action(HISUpdateWorkPackageAndQtyFromPurchInvLedgerEntry)
@@ -222,4 +215,3 @@ pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
 
     //Unsupported feature: Property Modification (Name) on "OnAfterValidateShortcutDimCode(PROCEDURE 27).ShortcutDimCode(Parameter 1001)".
 }
-

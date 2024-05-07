@@ -92,4 +92,3 @@ page 50114 "HISEquipment Missing Resources"
             until Resource.Next() = 0;
     end;
 }
-

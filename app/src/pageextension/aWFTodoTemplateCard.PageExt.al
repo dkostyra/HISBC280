@@ -1,4 +1,4 @@
-pageextension 50619 "HISaWFToDoTemplateCard" extends "aWF - To-do Template Card"
+pageextension 50619 HISaWFToDoTemplateCard extends "aWF - To-do Template Card"
 {
     layout
     {
@@ -34,4 +34,3 @@ pageextension 50619 "HISaWFToDoTemplateCard" extends "aWF - To-do Template Card"
         }
     }
 }
-

@@ -805,32 +805,32 @@ End Function
   <DataSets>
     <DataSet Name="DataSet_Result">
       <Fields>
-        <Field Name="OutputNo">
-          <DataField>OutputNo</DataField>
-        </Field>
-        <Field Name="No_Item">
-          <DataField>No_Item</DataField>
-        </Field>
-        <Field Name="Description_Item">
-          <DataField>Description_Item</DataField>
-        </Field>
-        <Field Name="Description2_Item">
-          <DataField>Description2_Item</DataField>
-        </Field>
         <Field Name="BinCode">
           <DataField>BinCode</DataField>
-        </Field>
-        <Field Name="NoBarcode">
-          <DataField>NoBarcode</DataField>
         </Field>
         <Field Name="ColumnNo">
           <DataField>ColumnNo</DataField>
         </Field>
-        <Field Name="RowNo">
-          <DataField>RowNo</DataField>
+        <Field Name="Description2_Item">
+          <DataField>Description2_Item</DataField>
+        </Field>
+        <Field Name="Description_Item">
+          <DataField>Description_Item</DataField>
         </Field>
         <Field Name="GroupNo">
           <DataField>GroupNo</DataField>
+        </Field>
+        <Field Name="No_Item">
+          <DataField>No_Item</DataField>
+        </Field>
+        <Field Name="NoBarcode">
+          <DataField>NoBarcode</DataField>
+        </Field>
+        <Field Name="OutputNo">
+          <DataField>OutputNo</DataField>
+        </Field>
+        <Field Name="RowNo">
+          <DataField>RowNo</DataField>
         </Field>
       </Fields>
       <Query>

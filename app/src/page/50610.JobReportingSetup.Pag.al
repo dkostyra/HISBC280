@@ -1,5 +1,6 @@
 page 50610 "HISJob Reporting Setup"
 {
+    AdditionalSearchTerms = 'Hörmann', Locked = true;
     ApplicationArea = All;
     // ---------------------------------------------------------------
     // KUMAVISION
@@ -26,7 +27,6 @@ page 50610 "HISJob Reporting Setup"
     // 004 HIS062  2020-03-02  DAKO                 New Fields "Row No. Prime Costs", "Line No. Actual Value","Row No. Invoiced"
 
     Caption = 'Job Reporting Setup';
-    AdditionalSearchTerms = 'Hörmann', Locked = true;
     DeleteAllowed = false;
     InsertAllowed = false;
     SourceTable = HISJobReportingSetup;
@@ -101,4 +101,3 @@ page 50610 "HISJob Reporting Setup"
         end;
     end;
 }
-

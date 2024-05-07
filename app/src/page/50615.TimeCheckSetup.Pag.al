@@ -29,9 +29,7 @@ page 50615 "HISTime Check Setup"
                 field("Default Break in hrs."; Rec."Default Break in hrs.") { }
                 field("Auto Release on Posting"; Rec."Auto Release on Posting") { }
             }
-            part(HisTimeCheckStages; "HISTime Check Stages Subform")
-            {
-            }
+            part(HisTimeCheckStages; "HISTime Check Stages Subform") { }
         }
         area(FactBoxes)
         {
@@ -48,7 +46,7 @@ page 50615 "HISTime Check Setup"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             action(WorkHourTemplates)
             {
@@ -57,7 +55,7 @@ page 50615 "HISTime Check Setup"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                RunObject = Page "Work-Hour Templates";
+                RunObject = page "Work-Hour Templates";
             }
         }
     }
@@ -70,4 +68,3 @@ page 50615 "HISTime Check Setup"
         end;
     end;
 }
-

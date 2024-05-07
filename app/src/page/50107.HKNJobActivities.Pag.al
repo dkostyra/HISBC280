@@ -27,7 +27,6 @@ field("Order Jobs as PM"; "Order Jobs as PM") { }
 field("Completed Jobs as PM"; "Completed Jobs as PM") { }
 field("Lost Jobs as PM"; "Lost Jobs as PM")
 {
-
 }
 
 actions

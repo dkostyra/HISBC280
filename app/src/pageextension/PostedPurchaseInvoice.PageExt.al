@@ -30,7 +30,6 @@ pageextension 50055 "HISPosted Purchase Invoice" extends "Posted Purchase Invoic
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
                 ApplicationArea = All;
-
                 Editable = false;
             }
         }
@@ -97,61 +96,51 @@ pageextension 50055 "HISPosted Purchase Invoice" extends "Posted Purchase Invoic
             field("HISPrices Including VAT"; Rec."Prices Including VAT")
             {
                 ApplicationArea = All;
-
                 Editable = false;
             }
             field("HISVAT Bus. Posting Group"; Rec."VAT Bus. Posting Group")
             {
                 ApplicationArea = All;
-
                 Editable = false;
             }
             field("HISPosting Description"; Rec."Posting Description")
             {
                 ApplicationArea = All;
-
                 Editable = false;
             }
             field("HISOrigin E-Mail Date"; Rec."HISOrigin E-Mail Date")
             {
                 ApplicationArea = All;
-
                 Importance = Additional;
             }
             field("HISOrigin E-Mail Subject"; Rec."HISOrigin E-Mail Subject")
             {
                 ApplicationArea = All;
-
                 Importance = Additional;
             }
             field("HISTransaction Type"; Rec."Transaction Type")
             {
                 ApplicationArea = All;
-
                 Editable = false;
             }
             field("HISTransaction Specification"; Rec."Transaction Specification")
             {
                 ApplicationArea = All;
-
                 Editable = false;
             }
             field("HISTransport Method"; Rec."Transport Method")
             {
                 ApplicationArea = All;
-
                 Editable = false;
             }
             field("HISEntry Point"; Rec."Entry Point")
             {
                 ApplicationArea = All;
-
                 Editable = false;
             }
             field(HISArea; Rec."Area")
             {
                 ApplicationArea = All;
-
                 Editable = false;
             }
         }
@@ -164,14 +153,13 @@ pageextension 50055 "HISPosted Purchase Invoice" extends "Posted Purchase Invoic
             {
                 ApplicationArea = All;
                 Caption = 'New Audit';
-
                 Image = Answers;
                 trigger OnAction()
                 var
 
                     NewAuditMgt: Codeunit "HISNew Audit Management";
                 begin
-                    NewAuditMgt.CreateAudit(enum::HISAuditTypes::Vendor, Rec."Buy-from Vendor No.", Enum::HISAuditDocumentTypes::"Posted Purch. Invoice", Rec."No.", '', Rec."Document Date", Rec."KVSPSAJob No.");
+                    NewAuditMgt.CreateAudit(Enum::HISAuditTypes::Vendor, Rec."Buy-from Vendor No.", Enum::HISAuditDocumentTypes::"Posted Purch. Invoice", Rec."No.", '', Rec."Document Date", Rec."KVSPSAJob No.");
                 end;
             }
             action(HISEquipment)
@@ -207,7 +195,7 @@ pageextension 50055 "HISPosted Purchase Invoice" extends "Posted Purchase Invoic
 
     trigger OnOpenPage()
     var
-        VendorFilter: codeunit HISVendorFilter;
+        VendorFilter: Codeunit HISVendorFilter;
     begin
         VendorFilter.SetVendorFilter(Rec);
     end;

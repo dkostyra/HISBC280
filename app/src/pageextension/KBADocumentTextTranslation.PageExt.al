@@ -36,74 +36,61 @@ pageextension 50270 HISKBADocumentTextTranslation extends KVSKBADocumentTextTran
         }
         addafter("Footer Text Left 4")
         {
-            field("HISFooterTextLeft5"; Rec."HISFooter Text Left 5")
-            {
-                ApplicationArea = All;
-
-            }
-            field("HISFooterTextLeft6"; Rec."HISFooter Text Left 6")
-            {
-                ApplicationArea = All;
-
-            }
-            field("HISFooterTextLeft7"; Rec."HISFooter Text Left 7")
+            field(HISFooterTextLeft5; Rec."HISFooter Text Left 5")
             {
                 ApplicationArea = All;
             }
-            field("HISFooterTextCenter1"; Rec."HISFooter Text Center 1")
+            field(HISFooterTextLeft6; Rec."HISFooter Text Left 6")
             {
                 ApplicationArea = All;
-
             }
-            field("HISFooterTextCenter2"; Rec."HISFooter Text Center 2")
+            field(HISFooterTextLeft7; Rec."HISFooter Text Left 7")
             {
                 ApplicationArea = All;
-
             }
-            field("HISFooterTextCenter3"; Rec."HISFooter Text Center 3")
+            field(HISFooterTextCenter1; Rec."HISFooter Text Center 1")
             {
                 ApplicationArea = All;
-
             }
-            field("HISFooterTextCenter4"; Rec."HISFooter Text Center 4")
+            field(HISFooterTextCenter2; Rec."HISFooter Text Center 2")
             {
                 ApplicationArea = All;
-
             }
-            field("HISFooterTextCenter5"; Rec."HISFooter Text Center 5")
+            field(HISFooterTextCenter3; Rec."HISFooter Text Center 3")
             {
                 ApplicationArea = All;
-
             }
-            field("HISFooterTextCenter6"; Rec."HISFooter Text Center 6")
+            field(HISFooterTextCenter4; Rec."HISFooter Text Center 4")
             {
                 ApplicationArea = All;
-
             }
-            field("HISFooterTextCenter7"; Rec."HISFooter Text Center 7")
+            field(HISFooterTextCenter5; Rec."HISFooter Text Center 5")
             {
                 ApplicationArea = All;
-
+            }
+            field(HISFooterTextCenter6; Rec."HISFooter Text Center 6")
+            {
+                ApplicationArea = All;
+            }
+            field(HISFooterTextCenter7; Rec."HISFooter Text Center 7")
+            {
+                ApplicationArea = All;
             }
         }
         addafter("Footer Text Right 4")
         {
-            field("HISFooterTextRight5"; Rec."HISFooter Text Right 5")
+            field(HISFooterTextRight5; Rec."HISFooter Text Right 5")
             {
                 ApplicationArea = All;
-
             }
-            field("HISFooterTextRight6"; Rec."HISFooter Text Right 6")
+            field(HISFooterTextRight6; Rec."HISFooter Text Right 6")
             {
                 ApplicationArea = All;
-
             }
-            field("HISFooterTextRight7"; Rec."HISFooter Text Right 7")
+            field(HISFooterTextRight7; Rec."HISFooter Text Right 7")
             {
                 ApplicationArea = All;
-
             }
         }
     }
 }
-

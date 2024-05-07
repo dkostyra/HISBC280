@@ -14,6 +14,46 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
         C_KVS_OnlyAccrualsErr: Label 'You are only allowed to post on Work package %1 with g/l Account %2.';
         C_KVS_TransactionStoppedErr: Label 'Process cancelled.';
 
+    internal procedure CheckJobJnlLineAccrualWPPosting(var JobJournalLineVar: Record "Job Journal Line")
+    begin
+        OutlineAgreementSetup.Get();
+        if (OutlineAgreementSetup."Bonus Accrual G/L Account No." = '') or
+           (OutlineAgreementSetup."Work Package Accruals" = '')
+        then
+            exit;
+
+        if OutlineAgreementSetup."Work Package Accruals" <> JobJournalLineVar."KVSPSAWork Package Code" then
+            exit;
+
+        if (JobJournalLineVar.Type = JobJournalLineVar.Type::"G/L Account") and
+           (OutlineAgreementSetup."Bonus Accrual G/L Account No." = JobJournalLineVar."No.")
+        then
+            exit;
+
+        Error(C_KVS_OnlyAccrualsErr, OutlineAgreementSetup."Work Package Accruals", OutlineAgreementSetup."Bonus Accrual G/L Account No.");
+    end;
+
+    internal procedure DeAccrualForJob(JobNoPar: Code[20]): Boolean
+    var
+        ExistingAccrualsLoc: Decimal;
+    begin
+        if JobNoPar = '' then
+            exit(false);
+
+        GetAndCheckOutlineAgreementSetup();
+
+        Job.Get(JobNoPar);
+
+        ExistingAccrualsLoc := CalcExistingAccruals();
+        if ExistingAccrualsLoc = 0 then
+            exit(false);
+
+        GetFirstActiveAccrualWorkPackageLine();
+
+        CreateJobJnlLine(-ExistingAccrualsLoc);
+        exit(true);
+    end;
+
     internal procedure InsertAccrualForJob(JobNoPar: Code[20]): Boolean
     var
         AmtToAccrualLoc: Decimal;
@@ -43,36 +83,29 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
         exit(true);
     end;
 
-    internal procedure DeAccrualForJob(JobNoPar: Code[20]): Boolean
+    internal procedure OpenJobJnl()
     var
-        ExistingAccrualsLoc: Decimal;
-    begin
-        if JobNoPar = '' then
-            exit(false);
-
-        GetAndCheckOutlineAgreementSetup();
-
-        Job.Get(JobNoPar);
-
-        ExistingAccrualsLoc := CalcExistingAccruals();
-        if ExistingAccrualsLoc = 0 then
-            exit(false);
-
-        GetFirstActiveAccrualWorkPackageLine();
-
-        CreateJobJnlLine(-ExistingAccrualsLoc);
-        exit(true);
-    end;
-
-    local procedure GetAndCheckOutlineAgreementSetup()
+        JobJournalLineLoc: Record "Job Journal Line";
     begin
         OutlineAgreementSetup.Get();
-        OutlineAgreementSetup.TestField("Bonus Accrual G/L Account No.");
-        OutlineAgreementSetup.TestField("Work Package Accruals");
-        OutlineAgreementSetup.TestField("Job Journal Template Name");
-        OutlineAgreementSetup.TestField("Job Journal Batch Name");
-        JobJournalTemplate.Get(OutlineAgreementSetup."Job Journal Template Name");
-        JobJournalBatch.Get(OutlineAgreementSetup."Job Journal Template Name", OutlineAgreementSetup."Job Journal Batch Name");
+        JobJournalLineLoc.FilterGroup := 2;
+        JobJournalLineLoc.SetRange("Journal Template Name", OutlineAgreementSetup."Job Journal Template Name");
+        JobJournalLineLoc.FilterGroup := 0;
+        JobJournalLineLoc."Journal Template Name" := '';
+        JobJournalLineLoc."Journal Batch Name" := OutlineAgreementSetup."Job Journal Batch Name";
+        Page.Run(Page::"Job Journal", JobJournalLineLoc);
+    end;
+
+    local procedure AccrualJobJnlLineExists(): Boolean
+    var
+        JobJournalLineLoc: Record "Job Journal Line";
+    begin
+        JobJournalLineLoc.Reset();
+        JobJournalLineLoc.SetRange("Journal Template Name", OutlineAgreementSetup."Job Journal Template Name");
+        JobJournalLineLoc.SetRange("Journal Batch Name", OutlineAgreementSetup."Job Journal Batch Name");
+        JobJournalLineLoc.SetRange("Job No.", Job."No.");
+        JobJournalLineLoc.SetRange("KVSPSAWork Package Code", OutlineAgreementSetup."Work Package Accruals");
+        exit(not JobJournalLineLoc.IsEmpty);
     end;
 
     local procedure CalcExistingAccruals(): Decimal
@@ -136,16 +169,26 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
         JobJournalLineLoc.Modify(true);
     end;
 
-    local procedure GetNextLineNo() NextLineNoRetVal: Integer
-    var
-        JobJournalLineLoc: Record "Job Journal Line";
+    local procedure GetAndCheckOutlineAgreementSetup()
     begin
-        JobJournalLineLoc.Reset();
-        JobJournalLineLoc.SetRange(JobJournalLineLoc."Journal Template Name", JobJournalTemplate.Name);
-        JobJournalLineLoc.SetRange(JobJournalLineLoc."Journal Batch Name", JobJournalBatch.Name);
-        if JobJournalLineLoc.FindLast() then
-            NextLineNoRetVal := JobJournalLineLoc."Line No.";
-        NextLineNoRetVal := Round(NextLineNoRetVal + 1, 10000, '>');
+        OutlineAgreementSetup.Get();
+        OutlineAgreementSetup.TestField("Bonus Accrual G/L Account No.");
+        OutlineAgreementSetup.TestField("Work Package Accruals");
+        OutlineAgreementSetup.TestField("Job Journal Template Name");
+        OutlineAgreementSetup.TestField("Job Journal Batch Name");
+        JobJournalTemplate.Get(OutlineAgreementSetup."Job Journal Template Name");
+        JobJournalBatch.Get(OutlineAgreementSetup."Job Journal Template Name", OutlineAgreementSetup."Job Journal Batch Name");
+    end;
+
+    local procedure GetBonusLine(var SourcePSAJobPSPLineVar: Record KVSPSAJobPSPLine; var BonusPSAJobPSPLineVar: Record KVSPSAJobPSPLine): Boolean
+    begin
+        BonusPSAJobPSPLineVar.Reset();
+        BonusPSAJobPSPLineVar.SetRange(BonusPSAJobPSPLineVar."Job No.", SourcePSAJobPSPLineVar."Job No.");
+        BonusPSAJobPSPLineVar.SetRange(BonusPSAJobPSPLineVar."Version No.", SourcePSAJobPSPLineVar."Version No.");
+        BonusPSAJobPSPLineVar.SetRange(BonusPSAJobPSPLineVar."Job Budget Name", SourcePSAJobPSPLineVar."Job Budget Name");
+        BonusPSAJobPSPLineVar.SetRange(BonusPSAJobPSPLineVar.Type, BonusPSAJobPSPLineVar.Type::"Work Package");
+        BonusPSAJobPSPLineVar.SetRange(BonusPSAJobPSPLineVar."No.", OutlineAgreementSetup."Work Package Accruals");
+        exit(BonusPSAJobPSPLineVar.FindFirst());
     end;
 
     local procedure GetFirstActiveAccrualWorkPackageLine()
@@ -162,81 +205,31 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
         PSAJobPSPLine.TestField(PSAJobPSPLine.HISOutlineAgreementPerformance, true);
     end;
 
-    local procedure AccrualJobJnlLineExists(): Boolean
+    local procedure GetNextLineNo() NextLineNoRetVal: Integer
     var
         JobJournalLineLoc: Record "Job Journal Line";
     begin
         JobJournalLineLoc.Reset();
-        JobJournalLineLoc.SetRange("Journal Template Name", OutlineAgreementSetup."Job Journal Template Name");
-        JobJournalLineLoc.SetRange("Journal Batch Name", OutlineAgreementSetup."Job Journal Batch Name");
-        JobJournalLineLoc.SetRange("Job No.", Job."No.");
-        JobJournalLineLoc.SetRange("KVSPSAWork Package Code", OutlineAgreementSetup."Work Package Accruals");
-        exit(not JobJournalLineLoc.IsEmpty);
+        JobJournalLineLoc.SetRange(JobJournalLineLoc."Journal Template Name", JobJournalTemplate.Name);
+        JobJournalLineLoc.SetRange(JobJournalLineLoc."Journal Batch Name", JobJournalBatch.Name);
+        if JobJournalLineLoc.FindLast() then
+            NextLineNoRetVal := JobJournalLineLoc."Line No.";
+        NextLineNoRetVal := Round(NextLineNoRetVal + 1, 10000, '>');
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Job, OnBeforeValidateEvent, Status, false, false)]
-    local procedure CheckExistingAccrualsBeforeFinishingJob(var Rec: Record Job; var xRec: Record Job; CurrFieldNo: Integer)
+    local procedure GetSalesAmtForOutlineAgreement(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine): Decimal
     var
-        ExistingAccrualsLoc: Decimal;
+        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
     begin
-        if Rec.Status <> Rec.Status::Completed then
-            exit;
-
-        Job := Rec;
-        GetAndCheckOutlineAgreementSetup();
-        ExistingAccrualsLoc := CalcExistingAccruals();
-        if ExistingAccrualsLoc <> 0 then
-            if not Confirm(C_KVS_DeAccrualBeforeCompletingQst, false, Rec."No.", ExistingAccrualsLoc) then
-                Error(C_KVS_TransactionStoppedErr);
-    end;
-
-    internal procedure OpenJobJnl()
-    var
-        JobJournalLineLoc: Record "Job Journal Line";
-    begin
-        OutlineAgreementSetup.Get();
-        JobJournalLineLoc.FilterGroup := 2;
-        JobJournalLineLoc.SetRange("Journal Template Name", OutlineAgreementSetup."Job Journal Template Name");
-        JobJournalLineLoc.FilterGroup := 0;
-        JobJournalLineLoc."Journal Template Name" := '';
-        JobJournalLineLoc."Journal Batch Name" := OutlineAgreementSetup."Job Journal Batch Name";
-        Page.Run(Page::"Job Journal", JobJournalLineLoc);
-    end;
-
-    internal procedure CheckJobJnlLineAccrualWPPosting(var JobJournalLineVar: Record "Job Journal Line")
-    begin
-        OutlineAgreementSetup.Get();
-        if (OutlineAgreementSetup."Bonus Accrual G/L Account No." = '') or
-           (OutlineAgreementSetup."Work Package Accruals" = '')
-        then
-            exit;
-
-        if OutlineAgreementSetup."Work Package Accruals" <> JobJournalLineVar."KVSPSAWork Package Code" then
-            exit;
-
-        if (JobJournalLineVar.Type = JobJournalLineVar.Type::"G/L Account") and
-           (OutlineAgreementSetup."Bonus Accrual G/L Account No." = JobJournalLineVar."No.")
-        then
-            exit;
-
-        Error(C_KVS_OnlyAccrualsErr, OutlineAgreementSetup."Work Package Accruals", OutlineAgreementSetup."Bonus Accrual G/L Account No.");
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnAfterModifyEvent, '', false, false)]
-    local procedure UpdateOutlineAgreementBonusBudgetAfterModifyPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; RunTrigger: Boolean)
-    begin
-        if Rec.IsTemporary then
-            exit;
-
-        UpdateOutlineAgreementBonus(Rec);
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnAfterModifyEvent, '', false, false)]
-    local procedure UpdateOutlineAgreementBonusBudgetAfterDeletePSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; RunTrigger: Boolean)
-    begin
-        if Rec.IsTemporary then
-            exit;
-        UpdateOutlineAgreementBonus(Rec);
+        PSAJobPSPLineLoc.Reset();
+        PSAJobPSPLineLoc.SetRange(PSAJobPSPLineLoc."Job No.", PSAJobPSPLineVar."Job No.");
+        PSAJobPSPLineLoc.SetRange(PSAJobPSPLineLoc."Version No.", PSAJobPSPLineVar."Version No.");
+        PSAJobPSPLineLoc.SetRange(PSAJobPSPLineLoc."Job Budget Name", PSAJobPSPLineVar."Job Budget Name");
+        PSAJobPSPLineLoc.SetRange(PSAJobPSPLineLoc.HISOutlineAgreementPerformance, true);
+        PSAJobPSPLineLoc.SetRange(PSAJobPSPLineLoc.Type, PSAJobPSPLineLoc.Type::"Work Package");
+        PSAJobPSPLineLoc.SetFilter(PSAJobPSPLineLoc."No.", '<>%1', OutlineAgreementSetup."Work Package Accruals");
+        PSAJobPSPLineLoc.CalcSums(PSAJobPSPLineLoc."Total Price (ICY)");
+        exit(PSAJobPSPLineLoc."Total Price (ICY)");
     end;
 
     local procedure UpdateOutlineAgreementBonus(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine)
@@ -281,29 +274,36 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
         BonusPSAJobPSPLineLoc.Modify(false);
     end;
 
-    local procedure GetSalesAmtForOutlineAgreement(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine): Decimal
+    [EventSubscriber(ObjectType::Table, Database::Job, OnBeforeValidateEvent, Status, false, false)]
+    local procedure CheckExistingAccrualsBeforeFinishingJob(var Rec: Record Job; var xRec: Record Job; CurrFieldNo: Integer)
     var
-        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
+        ExistingAccrualsLoc: Decimal;
     begin
-        PSAJobPSPLineLoc.Reset();
-        PSAJobPSPLineLoc.SetRange(PSAJobPSPLineLoc."Job No.", PSAJobPSPLineVar."Job No.");
-        PSAJobPSPLineLoc.SetRange(PSAJobPSPLineLoc."Version No.", PSAJobPSPLineVar."Version No.");
-        PSAJobPSPLineLoc.SetRange(PSAJobPSPLineLoc."Job Budget Name", PSAJobPSPLineVar."Job Budget Name");
-        PSAJobPSPLineLoc.SetRange(PSAJobPSPLineLoc.HISOutlineAgreementPerformance, true);
-        PSAJobPSPLineLoc.SetRange(PSAJobPSPLineLoc.Type, PSAJobPSPLineLoc.Type::"Work Package");
-        PSAJobPSPLineLoc.SetFilter(PSAJobPSPLineLoc."No.", '<>%1', OutlineAgreementSetup."Work Package Accruals");
-        PSAJobPSPLineLoc.CalcSums(PSAJobPSPLineLoc."Total Price (ICY)");
-        exit(PSAJobPSPLineLoc."Total Price (ICY)");
+        if Rec.Status <> Rec.Status::Completed then
+            exit;
+
+        Job := Rec;
+        GetAndCheckOutlineAgreementSetup();
+        ExistingAccrualsLoc := CalcExistingAccruals();
+        if ExistingAccrualsLoc <> 0 then
+            if not Confirm(C_KVS_DeAccrualBeforeCompletingQst, false, Rec."No.", ExistingAccrualsLoc) then
+                Error(C_KVS_TransactionStoppedErr);
     end;
 
-    local procedure GetBonusLine(var SourcePSAJobPSPLineVar: Record KVSPSAJobPSPLine; var BonusPSAJobPSPLineVar: Record KVSPSAJobPSPLine): Boolean
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnAfterModifyEvent, '', false, false)]
+    local procedure UpdateOutlineAgreementBonusBudgetAfterDeletePSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; RunTrigger: Boolean)
     begin
-        BonusPSAJobPSPLineVar.Reset();
-        BonusPSAJobPSPLineVar.SetRange(BonusPSAJobPSPLineVar."Job No.", SourcePSAJobPSPLineVar."Job No.");
-        BonusPSAJobPSPLineVar.SetRange(BonusPSAJobPSPLineVar."Version No.", SourcePSAJobPSPLineVar."Version No.");
-        BonusPSAJobPSPLineVar.SetRange(BonusPSAJobPSPLineVar."Job Budget Name", SourcePSAJobPSPLineVar."Job Budget Name");
-        BonusPSAJobPSPLineVar.SetRange(BonusPSAJobPSPLineVar.Type, BonusPSAJobPSPLineVar.Type::"Work Package");
-        BonusPSAJobPSPLineVar.SetRange(BonusPSAJobPSPLineVar."No.", OutlineAgreementSetup."Work Package Accruals");
-        exit(BonusPSAJobPSPLineVar.FindFirst());
+        if Rec.IsTemporary then
+            exit;
+        UpdateOutlineAgreementBonus(Rec);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnAfterModifyEvent, '', false, false)]
+    local procedure UpdateOutlineAgreementBonusBudgetAfterModifyPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; RunTrigger: Boolean)
+    begin
+        if Rec.IsTemporary then
+            exit;
+
+        UpdateOutlineAgreementBonus(Rec);
     end;
 }

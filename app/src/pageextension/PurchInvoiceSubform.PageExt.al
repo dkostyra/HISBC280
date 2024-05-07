@@ -54,13 +54,11 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
             field("HISGuarantee Statement No."; Rec."HISGuarantee Statement No.")
             {
                 ApplicationArea = All;
-
                 Visible = false;
             }
             field("HISGuarantee Statement Status"; Rec."HISGuarantee Statement Status")
             {
                 ApplicationArea = All;
-
                 Visible = false;
             }
         }
@@ -69,7 +67,6 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
             field("HISGen. Prod. Posting Group"; Rec."Gen. Prod. Posting Group")
             {
                 ApplicationArea = All;
-
                 Editable = false;
                 Visible = false;
             }
@@ -79,29 +76,14 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
                 Visible = false;
             }
         }
-        addafter(ShortcutDimCode8)
+        addbefore("KVSADVEntry No. Planning Entry")
         {
-            // field("HISAdvance Document Type"; Rec."KVSADVAdvance Document Type")
-            // {
-            //     Editable = false;
-            //     Visible = false;
-            // }
-            // field("HISAdv. Source Type"; "Adv. Source Type")
-            // {
-            //     Editable = false;
-            //     Visible = false;
-            // }
-            // field("HISAdv. Source No."; "Adv. Source No.")
-            // {
-            //     Editable = false;
-            //     Visible = false;
-            // }
-            // field("HISEntry No. Planning Entry"; Rec."KVSADVEntry No. Planning Entry")
-            // {
-            //     ApplicationArea = All;
-            //     Editable = false;
-            //     Visible = false;
-            // }
+            field("HISAdvance Document Type"; Rec."KVSADVAdvance Document Type")
+            {
+                ApplicationArea = All;
+                Editable = false;
+                Visible = false;
+            }
         }
     }
     actions
@@ -181,7 +163,7 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
         }
         addlast("F&unctions")
         {
-            // TODO: HIS This function substitutes the modification on Field "KVSPSAPurch. Inv. Led. Entries" OnDrillDown (function KVSPSAShowPurchInvLederEntries) 
+            // TODO: HIS This function substitutes the modification on Field "KVSPSAPurch. Inv. Led. Entries" OnDrillDown (function KVSPSAShowPurchInvLederEntries)
             // where the update of Work Package and Qty. (Base) is done before
             // The function returns an error if update is not possible
             action(HISUpdateWorkPackageAndQtyFromPurchInvLedgerEntry)
@@ -201,4 +183,3 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
     var
         HISManagement: Codeunit "HIS Management";
 }
-

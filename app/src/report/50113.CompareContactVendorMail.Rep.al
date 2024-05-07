@@ -9,18 +9,10 @@ report 50113 "HISCompare Contact Vendor Mail"
         dataitem(Vendor; Vendor)
         {
             PrintOnlyIfDetail = false;
-            column(ContMail; ContMail)
-            {
-            }
-            column(ContNo; ContNo)
-            {
-            }
-            column(VendMail; Vendor."E-Mail")
-            {
-            }
-            column(VendNo; Vendor."No.")
-            {
-            }
+            column(ContMail; ContMail) { }
+            column(ContNo; ContNo) { }
+            column(VendMail; Vendor."E-Mail") { }
+            column(VendNo; Vendor."No.") { }
 
             trigger OnAfterGetRecord()
             begin
@@ -57,9 +49,7 @@ report 50113 "HISCompare Contact Vendor Mail"
         }
     }
 
-    labels
-    {
-    }
+    labels { }
 
     var
         Cont: Record Contact;

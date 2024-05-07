@@ -1,4 +1,4 @@
-tableextension 50092 "HISInsurance" extends Insurance
+tableextension 50092 HISInsurance extends Insurance
 {
     fields
     {
@@ -6,7 +6,7 @@ tableextension 50092 "HISInsurance" extends Insurance
         {
             trigger OnAfterValidate()
             begin
-                Rec.calcfields("HISInsurance Vendor Name");
+                Rec.CalcFields("HISInsurance Vendor Name");
             end;
         }
         field(50000; "HISScope of Coverage Code"; Code[20])
@@ -33,7 +33,7 @@ tableextension 50092 "HISInsurance" extends Insurance
 
             trigger OnValidate()
             begin
-                Rec.Calcfields("HISInsurance Broker Name");
+                Rec.CalcFields("HISInsurance Broker Name");
             end;
         }
         field(50004; "HISInsurance Broker Name"; Text[100])
@@ -61,7 +61,7 @@ tableextension 50092 "HISInsurance" extends Insurance
 
             trigger OnValidate()
             begin
-                Rec.Calcfields("HISResponsible Resource Name");
+                Rec.CalcFields("HISResponsible Resource Name");
             end;
         }
         field(50008; "HISInsurance Vendor Name"; Text[100])
@@ -98,7 +98,7 @@ tableextension 50092 "HISInsurance" extends Insurance
 
             trigger OnValidate()
             begin
-                Rec.Calcfields("HISPolicyholder Name");
+                Rec.CalcFields("HISPolicyholder Name");
             end;
         }
         field(50013; "HISPolicyholder Name"; Text[100])

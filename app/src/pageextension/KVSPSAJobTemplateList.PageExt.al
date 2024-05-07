@@ -12,4 +12,3 @@ pageextension 50227 HISKVSPSAJobTemplateList extends "KVSPSAJob Template List"
         }
     }
 }
-

@@ -93,8 +93,6 @@ table 50029 "HISAudit Sequence Setup"
         {
             Clustered = true;
         }
-        key(Key2; "Starting Date")
-        {
-        }
+        key(Key2; "Starting Date") { }
     }
 }

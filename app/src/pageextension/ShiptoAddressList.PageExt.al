@@ -27,4 +27,3 @@ pageextension 50075 "HISShip-to Address List" extends "Ship-to Address List"
         CustFilter := Rec.GetFilter("Customer No.");
     end;
 }
-

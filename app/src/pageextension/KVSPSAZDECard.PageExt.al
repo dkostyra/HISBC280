@@ -8,7 +8,6 @@ pageextension 50246 "HISKVSPSAZDE-Card" extends "KVSPSAZDE-Card"
             {
                 ApplicationArea = All;
                 Caption = 'Time Card';
-
                 Image = "Report";
                 trigger OnAction()
                 begin
@@ -19,7 +18,6 @@ pageextension 50246 "HISKVSPSAZDE-Card" extends "KVSPSAZDE-Card"
             {
                 ApplicationArea = All;
                 Caption = 'Job Ledger Entries';
-
                 Image = "Report";
 
                 trigger OnAction()
@@ -31,7 +29,6 @@ pageextension 50246 "HISKVSPSAZDE-Card" extends "KVSPSAZDE-Card"
             {
                 ApplicationArea = All;
                 Caption = 'Job Time Entries';
-
                 Image = "Report";
 
                 trigger OnAction()
@@ -51,5 +48,4 @@ pageextension 50246 "HISKVSPSAZDE-Card" extends "KVSPSAZDE-Card"
             }
         }
     }
-
 }

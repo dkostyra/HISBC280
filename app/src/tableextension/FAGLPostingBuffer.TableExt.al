@@ -6,7 +6,6 @@ tableextension 50093 "HISFA G/L Posting Buffer" extends "FA G/L Posting Buffer"
         {
             Caption = 'FA Posting Type Dim. Value';
             DataClassification = CustomerContent;
-
         }
     }
 }

@@ -34,6 +34,51 @@ codeunit 50048 "HISSanction Check Mgt."
         SetBlockedWhenMaintenanceInProgress(VendVar, SanctionCheckIsRequiredLoc);
     end;
 
+    local procedure HISCheckSanctionBlockOnCustomer(Customer: Record Customer)
+    var
+        SAPInterfaceSetup: Record "HISSAP Interface Setup";
+    begin
+        Customer.TestField(HISSanctionBlocked, false);
+        if not SAPInterfaceSetup.Get() then
+            exit;
+        if not SAPInterfaceSetup."Sanction check active" then
+            exit;
+        if Customer."HISSanction Check Status" in [Enum::HISSanctionStatus::Failed, Enum::HISSanctionStatus::Pending] then
+            Customer.FieldError("HISSanction Check Status");
+    end;
+
+    local procedure HISCheckSanctionBlockOnVendor(Vendor: Record Vendor)
+    var
+        SAPInterfaceSetup: Record "HISSAP Interface Setup";
+    begin
+        Vendor.TestField(HISSanctionBlocked, false);
+
+        if not SAPInterfaceSetup.Get() then
+            exit;
+        if not SAPInterfaceSetup."Sanction check active" then
+            exit;
+        if Vendor."HISSanction Check Status" in [Enum::HISSanctionStatus::Failed, Enum::HISSanctionStatus::Pending] then
+            Vendor.FieldError("HISSanction Check Status");
+    end;
+
+    local procedure InitCustSanctionCheckStatus2(var CustVar: Record Customer; SanctionCheckIsRequiredPar: Boolean)
+    begin
+        CustVar."HISSanction Check Status" := InitializeSanctionCheckStatus(SanctionCheckIsRequiredPar);
+    end;
+
+    local procedure InitializeSanctionCheckStatus(SanctionCheckIsRequiredPar: Boolean): Enum HISSanctionStatus
+    begin
+        if SanctionCheckIsRequiredPar then
+            exit(Enum::HISSanctionStatus::Pending);
+
+        exit(Enum::HISSanctionStatus::NotRequired);
+    end;
+
+    local procedure InitVendSanctionCheckStatus2(var VendVar: Record Vendor; SanctionCheckIsRequiredPar: Boolean)
+    begin
+        VendVar."HISSanction Check Status" := InitializeSanctionCheckStatus(SanctionCheckIsRequiredPar);
+    end;
+
     local procedure IsCustSanctionCheckRequiredOnFinishMaintenance(CustPar: Record Customer) SanctionCheckIsRequired: Boolean
     begin
         SanctionCheckIsRequired := false;
@@ -46,24 +91,6 @@ codeunit 50048 "HISSanction Check Mgt."
         SanctionCheckIsRequired := false;
 
         exit(SanctionCheckIsRequired);
-    end;
-
-    local procedure InitCustSanctionCheckStatus2(var CustVar: Record Customer; SanctionCheckIsRequiredPar: Boolean)
-    begin
-        CustVar."HISSanction Check Status" := InitializeSanctionCheckStatus(SanctionCheckIsRequiredPar);
-    end;
-
-    local procedure InitVendSanctionCheckStatus2(var VendVar: Record Vendor; SanctionCheckIsRequiredPar: Boolean)
-    begin
-        VendVar."HISSanction Check Status" := InitializeSanctionCheckStatus(SanctionCheckIsRequiredPar);
-    end;
-
-    local procedure InitializeSanctionCheckStatus(SanctionCheckIsRequiredPar: Boolean): Enum HISSanctionStatus
-    begin
-        if SanctionCheckIsRequiredPar then
-            exit(Enum::HISSanctionStatus::Pending);
-
-        exit(Enum::HISSanctionStatus::NotRequired);
     end;
 
     local procedure SetBlockedWhenMaintenanceInProgress(var Customer: Record Customer; SanctionCheckIsRequiredPar: Boolean)
@@ -104,36 +131,9 @@ codeunit 50048 "HISSanction Check Mgt."
         HISCheckSanctionBlockOnCustomer(Customer);
     end;
 
-    local procedure HISCheckSanctionBlockOnCustomer(Customer: Record Customer)
-    var
-        SAPInterfaceSetup: Record "HISSAP Interface Setup";
-    begin
-        Customer.TestField(HISSanctionBlocked, false);
-        if not SAPInterfaceSetup.Get() then
-            exit;
-        if not SAPInterfaceSetup."Sanction check active" then
-            exit;
-        if Customer."HISSanction Check Status" in [Enum::HISSanctionStatus::Failed, Enum::HISSanctionStatus::Pending] then
-            Customer.FieldError("HISSanction Check Status");
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::Vendor, OnBeforeCheckBlockedVend, '', false, false)]
     local procedure OnBeforeCheckBlockedVend(Vendor: Record Vendor)
     begin
         HISCheckSanctionBlockOnVendor(Vendor);
-    end;
-
-    local procedure HISCheckSanctionBlockOnVendor(Vendor: Record Vendor)
-    var
-        SAPInterfaceSetup: Record "HISSAP Interface Setup";
-    begin
-        Vendor.TestField(HISSanctionBlocked, false);
-
-        if not SAPInterfaceSetup.Get() then
-            exit;
-        if not SAPInterfaceSetup."Sanction check active" then
-            exit;
-        if Vendor."HISSanction Check Status" in [Enum::HISSanctionStatus::Failed, Enum::HISSanctionStatus::Pending] then
-            Vendor.FieldError("HISSanction Check Status");
     end;
 }

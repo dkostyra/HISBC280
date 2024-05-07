@@ -1,6 +1,5 @@
 tableextension 50398 HISCDCTemplateField extends "CDC Template Field"
 {
-
     fields
     {
         field(50000; "HISComparewithHeaderFieldNo."; Integer)
@@ -84,7 +83,7 @@ tableextension 50398 HISCDCTemplateField extends "CDC Template Field"
 
             trigger OnValidate()
             begin
-                if format(Rec.HISToleranceallowedDateback) <> '' then
+                if Format(Rec.HISToleranceallowedDateback) <> '' then
                     Rec.TestField("Data Type", Rec."Data Type"::Date);
             end;
         }
@@ -107,7 +106,7 @@ tableextension 50398 HISCDCTemplateField extends "CDC Template Field"
                 end;
             end;
         }
-        field(50007; "HISCalendar Week Specification"; enum HISCDCCalendarWeekSpecificatn)
+        field(50007; "HISCalendar Week Specification"; Enum HISCDCCalendarWeekSpecificatn)
         {
             Caption = 'Calendar Week Specification';
             DataClassification = CustomerContent;
@@ -125,8 +124,8 @@ tableextension 50398 HISCDCTemplateField extends "CDC Template Field"
 
         CDCTemplate.Get("Template No.");
         CDCDocumentCategory.Get(CDCTemplate."Category Code");
-        case recordtype of
-            Recordtype::Header:
+        case RecordType of
+            RecordType::Header:
                 begin
                     CDCDocumentCategory.TestField("Destination Header Table No.");
                     TableNo := CDCDocumentCategory."Destination Header Table No.";

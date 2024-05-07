@@ -45,8 +45,8 @@ tableextension 50150 HISPostedJobDocumentHeader extends KVSPSAPostedJobDocumentH
         }
         field(59949; HISPrintTypeFlowFilter; Enum HISJobDocumentPrintingVariant)
         {
-            FieldClass = FlowFilter;
             Caption = 'Print Type Flow filter';
+            FieldClass = FlowFilter;
         }
     }
 

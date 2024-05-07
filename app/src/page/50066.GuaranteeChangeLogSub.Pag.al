@@ -38,4 +38,3 @@ page 50066 "HISGuarantee ChangeLog Sub"
         }
     }
 }
-

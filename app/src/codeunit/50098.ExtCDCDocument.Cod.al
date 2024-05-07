@@ -5,6 +5,11 @@ codeunit 50098 "HISExt. CDC Document"
         DiffInfoMsg: Label 'The %1 %2 (%3) is not the same as the %2 found in the XML Document (%4).';
         WarningTxtMsg: Label 'WARNING:';
 
+    local procedure RemoveChars(Str: Text[20]): Text[20]
+    begin
+        exit(DelChr(Str, '=', DelChr(Str, '=', '1234567890')));
+    end;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Purch. - Validation", OnBeforeGetDocumentDate, '', false, false)]
     local procedure CheckCDCIBANPurchase(var Document: Record "CDC Document"; var DueDate: Date; var Handled: Boolean)
     var
@@ -41,10 +46,5 @@ codeunit 50098 "HISExt. CDC Document"
                             VendBank.IBAN, XmlIBAN)));
                     end;
                 end;
-    end;
-
-    local procedure RemoveChars(Str: Text[20]): Text[20]
-    begin
-        exit(DelChr(Str, '=', DelChr(Str, '=', '1234567890')));
     end;
 }

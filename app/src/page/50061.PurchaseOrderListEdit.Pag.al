@@ -306,7 +306,7 @@ page 50061 "HISPurchase Order List Edit"
                     RunPageLink = "Source Type" = const(Database::"Purchase Line"),
 #pragma warning disable AL0603
                                   "Source Subtype" = field("Document Type"),
-#pragma warning restore AL0603                                  
+#pragma warning restore AL0603
                                   "Source No." = field("No.");
                     RunPageView = sorting("Source Type", "Source Subtype", "Source No.", "Source Line No.");
                 }
@@ -486,7 +486,7 @@ page 50061 "HISPurchase Order List Edit"
                         Rec.SendToPosting(Codeunit::"Purch.-Post (Yes/No)");
                     end;
                 }
-                action("Preview")
+                action(Preview)
                 {
                     Caption = 'Preview Posting';
                     Image = ViewPostedOrder;
@@ -555,7 +555,6 @@ page 50061 "HISPurchase Order List Edit"
         Rec.SetSecurityFilterOnRespCenter();
 
         JobQueueActive := PurchasesPayablesSetup.JobQueueActive();
-
     end;
 
     var
@@ -570,4 +569,3 @@ page 50061 "HISPurchase Order List Edit"
         OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(Rec.RecordId);
     end;
 }
-

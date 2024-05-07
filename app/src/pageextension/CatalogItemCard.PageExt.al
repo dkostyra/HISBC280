@@ -94,4 +94,3 @@ pageextension 50131 "HISCatalog Item Card" extends "Catalog Item Card"
         }
     }
 }
-

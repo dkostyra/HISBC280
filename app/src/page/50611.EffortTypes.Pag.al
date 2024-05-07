@@ -34,13 +34,8 @@ page 50611 "HISEffort Types"
         }
         area(FactBoxes)
         {
-            systempart(Links; Links)
-            {
-            }
-            systempart(Notes; Notes)
-            {
-            }
+            systempart(Links; Links) { }
+            systempart(Notes; Notes) { }
         }
     }
 }
-

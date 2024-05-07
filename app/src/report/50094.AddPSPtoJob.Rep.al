@@ -17,9 +17,7 @@ report 50094 HISAddPSPtoJob
         }
     }
 
-    labels
-    {
-    }
+    labels { }
 
     var
         CopyPSPTemplateMgt: Codeunit KVSPSACopyPSPTemplateMgmt;

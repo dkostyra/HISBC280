@@ -1,19 +1,18 @@
 pageextension 50175 HISKVSPSAJobTimePostingRC extends "KVSPSAJob Time Activities"
 {
-
     actions
     {
         addfirst(Processing)
         {
             action(HISChangeRepsonsibility)
             {
-                image = Responsibility;
-                Caption = 'Change Responsibility Center';
                 ApplicationArea = All;
+                Caption = 'Change Responsibility Center';
+                Image = Responsibility;
 
                 trigger OnAction()
                 var
-                    HISUserSetupResponsibilityMgt: codeunit HISUserSetupResponsibilityMgt;
+                    HISUserSetupResponsibilityMgt: Codeunit HISUserSetupResponsibilityMgt;
                 begin
                     HISUserSetupResponsibilityMgt.ChangeResponsibilty();
                 end;

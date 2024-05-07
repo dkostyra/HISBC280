@@ -1,7 +1,6 @@
 page 50021 "HISExcel Mapping Subpage"
 {
     ApplicationArea = All;
-
     Caption = 'Excel Mapping Subpage';
     DelayedInsert = true;
     PageType = ListPart;
@@ -334,93 +333,6 @@ page 50021 "HISExcel Mapping Subpage"
         ErrText001: Label 'You cannot decrease Position 1.';
         Errtext002: Label 'It is not possible to edit released documents';
 
-    local procedure GetxColID(pColumn: Integer) pXColID: Text[10]
-    var
-        c: Char;
-        i: Integer;
-        x: Integer;
-        y: Integer;
-        t: Text[30];
-    begin
-        pXColID := '';
-        x := pColumn;
-        while x > 26 do begin
-            y := x mod 26;
-            if y = 0 then
-                y := 26;
-            c := 64 + y;
-            i := i + 1;
-            t[i] := c;
-            x := (x - y) div 26;
-        end;
-        if x > 0 then begin
-            c := 64 + x;
-            i := i + 1;
-            t[i] := c;
-        end;
-        for x := 1 to i do
-            pXColID[x] := t[1 + i - x];
-    end;
-
-    local procedure IncreasePos()
-    var
-        ExcelMappingLine: Record "HISExcel Mapping";
-        NewPosition: Integer;
-        ReportNumber: Integer;
-        OldPosition: Integer;
-    begin
-        ReportNumber := Rec."Report No.";
-        ExcelMappingLine.SetCurrentKey("Report No.", Position);
-        ExcelMappingLine.SetRange("Report No.", Rec."Report No.");
-        ExcelMappingLine.SetFilter(Position, '%1..', Rec.Position);
-        if ExcelMappingLine.FindSet(true) then begin
-            ExcelMappingLine.FindLast();
-            repeat
-                OldPosition := ExcelMappingLine.Position;
-                NewPosition := ExcelMappingLine.Position + 1;
-                ExcelMappingLine.Rename(ReportNumber, NewPosition);
-                ChangeRelation(OldPosition, NewPosition);
-            until ExcelMappingLine.Next(-1) = 0;
-        end;
-    end;
-
-    local procedure DecreasePos()
-    var
-        ExcelMappingLine: Record "HISExcel Mapping";
-        NewPosition: Integer;
-        ReportNumber: Integer;
-        OldPosition: Integer;
-    begin
-        ReportNumber := Rec."Report No.";
-        ExcelMappingLine.SetCurrentKey("Report No.", Position);
-        ExcelMappingLine.SetRange("Report No.", Rec."Report No.");
-        ExcelMappingLine.SetFilter(Position, '%1..', Rec.Position);
-        if ExcelMappingLine.FindSet(true) then begin
-            ExcelMappingLine.FindFirst();
-            if ExcelMappingLine.Position = 1 then
-                Error(ErrText001);
-            repeat
-                OldPosition := ExcelMappingLine.Position;
-                NewPosition := ExcelMappingLine.Position - 1;
-                ExcelMappingLine.Rename(ReportNumber, NewPosition);
-                ChangeRelation(OldPosition, NewPosition);
-            until ExcelMappingLine.Next() = 0;
-        end;
-    end;
-
-    local procedure ChangeRelation(pOldPos: Integer; pNewPos: Integer)
-    var
-        ExcelMappingLine: Record "HISExcel Mapping";
-    begin
-        ExcelMappingLine.SetRange("Report No.", Rec."Report No.");
-        ExcelMappingLine.SetRange("Related to Position", pOldPos);
-        if ExcelMappingLine.FindSet(true) then
-            repeat
-                ExcelMappingLine."Related to Position" := pNewPos;
-                ExcelMappingLine.Modify();
-            until ExcelMappingLine.Next() = 0;
-    end;
-
     local procedure CalcViewFormula(): Text[250]
     var
         RecRef: RecordRef;
@@ -474,5 +386,91 @@ page 50021 "HISExcel Mapping Subpage"
         ViewFormula := ViewFormula + ')';
         exit(ViewFormula);
     end;
-}
 
+    local procedure ChangeRelation(pOldPos: Integer; pNewPos: Integer)
+    var
+        ExcelMappingLine: Record "HISExcel Mapping";
+    begin
+        ExcelMappingLine.SetRange("Report No.", Rec."Report No.");
+        ExcelMappingLine.SetRange("Related to Position", pOldPos);
+        if ExcelMappingLine.FindSet(true) then
+            repeat
+                ExcelMappingLine."Related to Position" := pNewPos;
+                ExcelMappingLine.Modify();
+            until ExcelMappingLine.Next() = 0;
+    end;
+
+    local procedure DecreasePos()
+    var
+        ExcelMappingLine: Record "HISExcel Mapping";
+        NewPosition: Integer;
+        OldPosition: Integer;
+        ReportNumber: Integer;
+    begin
+        ReportNumber := Rec."Report No.";
+        ExcelMappingLine.SetCurrentKey("Report No.", Position);
+        ExcelMappingLine.SetRange("Report No.", Rec."Report No.");
+        ExcelMappingLine.SetFilter(Position, '%1..', Rec.Position);
+        if ExcelMappingLine.FindSet(true) then begin
+            ExcelMappingLine.FindFirst();
+            if ExcelMappingLine.Position = 1 then
+                Error(ErrText001);
+            repeat
+                OldPosition := ExcelMappingLine.Position;
+                NewPosition := ExcelMappingLine.Position - 1;
+                ExcelMappingLine.Rename(ReportNumber, NewPosition);
+                ChangeRelation(OldPosition, NewPosition);
+            until ExcelMappingLine.Next() = 0;
+        end;
+    end;
+
+    local procedure GetxColID(pColumn: Integer) pXColID: Text[10]
+    var
+        c: Char;
+        i: Integer;
+        x: Integer;
+        y: Integer;
+        t: Text[30];
+    begin
+        pXColID := '';
+        x := pColumn;
+        while x > 26 do begin
+            y := x mod 26;
+            if y = 0 then
+                y := 26;
+            c := 64 + y;
+            i := i + 1;
+            t[i] := c;
+            x := (x - y) div 26;
+        end;
+        if x > 0 then begin
+            c := 64 + x;
+            i := i + 1;
+            t[i] := c;
+        end;
+        for x := 1 to i do
+            pXColID[x] := t[1 + i - x];
+    end;
+
+    local procedure IncreasePos()
+    var
+        ExcelMappingLine: Record "HISExcel Mapping";
+        NewPosition: Integer;
+        OldPosition: Integer;
+        ReportNumber: Integer;
+    begin
+        ReportNumber := Rec."Report No.";
+        ExcelMappingLine.SetCurrentKey("Report No.", Position);
+        ExcelMappingLine.SetRange("Report No.", Rec."Report No.");
+        ExcelMappingLine.SetFilter(Position, '%1..', Rec.Position);
+        if ExcelMappingLine.FindSet(true) then begin
+            ExcelMappingLine.FindLast();
+            repeat
+                OldPosition := ExcelMappingLine.Position;
+                NewPosition := ExcelMappingLine.Position + 1;
+                ExcelMappingLine.Rename(ReportNumber, NewPosition);
+                ChangeRelation(OldPosition, NewPosition);
+            until ExcelMappingLine.Next(-1) = 0;
+        end;
+    end;
+}

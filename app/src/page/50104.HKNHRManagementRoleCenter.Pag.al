@@ -1,8 +1,8 @@
 page 50104 "HISHKNHR ManagementRoleCenter"
 {
+    ApplicationArea = All;
     Caption = 'Role Center';
     PageType = RoleCenter;
-    ApplicationArea = All;
     UsageCategory = None;
 
     layout
@@ -24,13 +24,13 @@ page 50104 "HISHKNHR ManagementRoleCenter"
                 part(aWFToDoActivities; "aWF - To-do Activities") { }
                 part(LastMonthJobTimeWebCalendar; "KVSPSAJob Time Web Calendar")
                 {
-                    SubPageView = SORTING(Number)
-                                  WHERE(Number = CONST(-1));
+                    SubPageView = sorting(Number)
+                                  where(Number = const(-1));
                 }
                 part(CurrentMonthJobTimeWebCalendar; "KVSPSAJob Time Web Calendar")
                 {
-                    SubPageView = SORTING(Number)
-                                  WHERE(Number = CONST(0));
+                    SubPageView = sorting(Number)
+                                  where(Number = const(0));
                 }
                 systempart(MyNotes; MyNotes) { }
             }

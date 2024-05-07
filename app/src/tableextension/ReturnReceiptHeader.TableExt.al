@@ -8,5 +8,4 @@ tableextension 50105 "HISReturn Receipt Header" extends "Return Receipt Header"
             DataClassification = CustomerContent;
         }
     }
-
 }

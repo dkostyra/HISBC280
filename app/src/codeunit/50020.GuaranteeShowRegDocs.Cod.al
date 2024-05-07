@@ -18,4 +18,3 @@ codeunit 50020 "HISGuarantee - Show Reg. Docs."
             Page.Run(Page::"HISGuarantee Statement Card", GuaranteeStatement)
     end;
 }
-

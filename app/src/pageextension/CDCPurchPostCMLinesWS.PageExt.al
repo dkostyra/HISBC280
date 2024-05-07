@@ -1,4 +1,4 @@
-pageextension 50652 "HISCDCPurchPostCMLinesWS" extends "CDC Purch. Post. CM Lines (WS)"
+pageextension 50652 HISCDCPurchPostCMLinesWS extends "CDC Purch. Post. CM Lines (WS)"
 {
     layout
     {

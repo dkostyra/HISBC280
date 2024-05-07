@@ -15,22 +15,14 @@ query 50610 "Budget Lines Per Effort Type"
         dataitem(PSA_Job_Budget_Line; "KVSPSA Job Budget Line")
         {
             DataItemTableFilter = Active = const(true);
-            column(Job_No; "Job No.")
-            {
-            }
+            column(Job_No; "Job No.") { }
             column(Effort_Type_Code; "HISEffort Type Code")
             {
                 ColumnFilter = Effort_Type_Code = filter(<> '');
             }
-            filter(JobNoFilter; "Job No.")
-            {
-            }
-            filter(DateFilter; "Date Filter")
-            {
-            }
-            filter(StartingDateFilter; "Starting Date")
-            {
-            }
+            filter(JobNoFilter; "Job No.") { }
+            filter(DateFilter; "Date Filter") { }
+            filter(StartingDateFilter; "Starting Date") { }
             column(Sum_Quantity_Base; "Quantity (Base)")
             {
                 Method = Sum;

@@ -1,4 +1,4 @@
-page 50081 "HISPosted Assembly Spare Parts"
+page 50081 HISPostedAssemblySpareParts
 {
     ApplicationArea = All;
     Caption = 'Posted Assembly Spare Parts';
@@ -36,7 +36,4 @@ page 50081 "HISPosted Assembly Spare Parts"
             }
         }
     }
-
-
 }
-

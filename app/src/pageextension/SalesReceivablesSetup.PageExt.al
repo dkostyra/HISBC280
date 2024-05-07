@@ -51,4 +51,3 @@ pageextension 50085 "HISSales & Receivables Setup" extends "Sales & Receivables 
         }
     }
 }
-

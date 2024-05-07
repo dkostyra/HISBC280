@@ -11,4 +11,3 @@ pageextension 50133 "HISItem Categories" extends "Item Categories"
         }
     }
 }
-

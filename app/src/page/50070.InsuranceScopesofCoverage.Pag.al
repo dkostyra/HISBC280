@@ -17,4 +17,3 @@ page 50070 "Insurance Scopes of Coverage"
         }
     }
 }
-

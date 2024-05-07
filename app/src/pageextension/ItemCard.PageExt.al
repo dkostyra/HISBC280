@@ -2,7 +2,6 @@ pageextension 50014 "HISItem Card" extends "Item Card"
 {
     layout
     {
-
         addafter("No.")
         {
             field("HISNo. 2"; Rec."No. 2")
@@ -32,7 +31,7 @@ pageextension 50014 "HISItem Card" extends "Item Card"
         {
 #pragma warning disable AL0432
             field(HISCalcJobBudgetOutstQty; Rec.HISCalcJobBudgetOutstandingQuantity())
-#pragma warning restore AL0432            
+#pragma warning restore AL0432
             {
                 ApplicationArea = All;
                 Caption = 'Qty. in Job Budget';
@@ -116,14 +115,12 @@ pageextension 50014 "HISItem Card" extends "Item Card"
                 field("HISEffort Type Code"; Rec."HISEffort Type Code")
                 {
                     ApplicationArea = All;
-
                 }
             }
         }
     }
     actions
     {
-
         modify(KVSKBAFinishItemMaintenance)
         {
             trigger OnBeforeAction()
@@ -131,16 +128,15 @@ pageextension 50014 "HISItem Card" extends "Item Card"
                 DuplicateQst: Label 'Item with Description %1 or Vendor Item No. %2 already exists. Do you want to continue?';
                 ReleaseCancelledErr: Label 'Release has been cancelled.';
             begin
-                IF Rec.CalcDuplicates() <> 0 THEN begin
-                    Currpage.SaveRecord();
-                    Commit;
-                    if not confirm(DuplicateQst, FALSE, Rec.Description, Rec."Vendor Item No.") then
-                        error(ReleaseCancelledErr);
+                if Rec.CalcDuplicates() <> 0 then begin
+                    CurrPage.SaveRecord();
+                    Commit();
+                    if not Confirm(DuplicateQst, false, Rec.Description, Rec."Vendor Item No.") then
+                        Error(ReleaseCancelledErr);
                 end;
             end;
         }
-
-        Addlast(reporting)
+        addlast(reporting)
         {
             action(HISItemLabel)
             {
@@ -157,7 +153,6 @@ pageextension 50014 "HISItem Card" extends "Item Card"
                     Report.RunModal(Report::"HISItem Label", true, false, Item);
                 end;
             }
-
         }
         addlast(processing)
         {
@@ -203,4 +198,3 @@ pageextension 50014 "HISItem Card" extends "Item Card"
         // Stop psa11.ms
     end;
 }
-

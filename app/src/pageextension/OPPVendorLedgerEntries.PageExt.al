@@ -22,4 +22,3 @@ pageextension 50632 "HISOPP Vendor Ledger Entries" extends "OPP Vendor Ledger En
         }
     }
 }
-

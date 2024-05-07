@@ -1,4 +1,4 @@
-tableextension 50130 "HISKVSPSAJobAccount" extends "KVSPSAJob Account"
+tableextension 50130 HISKVSPSAJobAccount extends "KVSPSAJob Account"
 {
     fields
     {

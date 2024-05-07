@@ -161,15 +161,9 @@ report 50501 "HISUpdate Job Prices"
         {
             DataItemTableView = sorting(Number);
             MaxIteration = 1;
-            column(CompanyName; CompanyName)
-            {
-            }
-            column(JobLedgerEntryFilter; Job.GetFilters + ', ' + "Job Ledger Entry".GetFilters)
-            {
-            }
-            column(PrintNoDocument; NoCorrectionDocumentNeeded)
-            {
-            }
+            column(CompanyName; CompanyName) { }
+            column(JobLedgerEntryFilter; Job.GetFilters + ', ' + "Job Ledger Entry".GetFilters) { }
+            column(PrintNoDocument; NoCorrectionDocumentNeeded) { }
         }
     }
 
@@ -296,6 +290,13 @@ report 50501 "HISUpdate Job Prices"
           (PostingDatePar <= AllowPostingTo));
     end;
 
+    local procedure CloseProgressDlg()
+    begin
+        if not GuiAllowed then
+            exit;
+        ProgressWindow.Close();
+    end;
+
     local procedure FindNewCost(var JobLedgerEntryVar: Record "Job Ledger Entry"; NewUnitCostLCYVar: Decimal)
     var
         JobJournalLineLoc: Record "Job Journal Line";
@@ -320,6 +321,13 @@ report 50501 "HISUpdate Job Prices"
         NewUnitCostLCYVar := JobJournalLineLoc."Unit Cost (LCY)";
         NewUnitCost := JobJournalLineLoc."Unit Cost";
         NewTotalCost := JobJournalLineLoc."Total Cost";
+    end;
+
+    local procedure OpenProgressDlg()
+    begin
+        if not GuiAllowed then
+            exit;
+        ProgressWindow.Open(C_ProgressTxt);
     end;
 
     local procedure UpdateLedgerEntryPrices(var JobLedgerEntryVar: Record "Job Ledger Entry")
@@ -355,27 +363,6 @@ report 50501 "HISUpdate Job Prices"
         end;
     end;
 
-    local procedure OpenProgressDlg()
-    begin
-        if not GuiAllowed then
-            exit;
-        ProgressWindow.Open(C_ProgressTxt);
-    end;
-
-    local procedure UpdateProgressDlgJob()
-    begin
-        if not GuiAllowed then
-            exit;
-        ProgressWindow.Update(1, Job."No.");
-    end;
-
-    local procedure UpdateProgressDlgJLECount()
-    begin
-        if not GuiAllowed then
-            exit;
-        ProgressWindow.Update(3, TotalNoOfRecords);
-    end;
-
     local procedure UpdateProgressDlg()
     begin
         if not GuiAllowed then
@@ -388,10 +375,17 @@ report 50501 "HISUpdate Job Prices"
         LastUpdate := CurrentDateTime;
     end;
 
-    local procedure CloseProgressDlg()
+    local procedure UpdateProgressDlgJLECount()
     begin
         if not GuiAllowed then
             exit;
-        ProgressWindow.Close();
+        ProgressWindow.Update(3, TotalNoOfRecords);
+    end;
+
+    local procedure UpdateProgressDlgJob()
+    begin
+        if not GuiAllowed then
+            exit;
+        ProgressWindow.Update(1, Job."No.");
     end;
 }

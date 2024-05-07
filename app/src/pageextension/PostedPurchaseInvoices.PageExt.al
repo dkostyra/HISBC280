@@ -8,7 +8,6 @@ pageextension 50062 HISPostedPurchaseInvoices extends "Posted Purchase Invoices"
             {
                 ApplicationArea = All;
                 Editable = false;
-
             }
             field("HISPurchase Order Type"; Rec.KVSKBAPurchaseOrderType)
             {
@@ -41,4 +40,3 @@ pageextension 50062 HISPostedPurchaseInvoices extends "Posted Purchase Invoices"
         VendorFilter.SetVendorFilter(Rec);
     end;
 }
-

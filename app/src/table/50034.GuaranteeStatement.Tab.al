@@ -138,7 +138,7 @@ table 50034 "HISGuarantee Statement"
             Caption = 'Cust./Vend. Name';
             Editable = false;
         }
-        field(30; Status; enum HISGuaranteeStatementStatus)
+        field(30; Status; Enum HISGuaranteeStatementStatus)
         {
             Caption = 'Status';
             trigger OnValidate()
@@ -241,9 +241,7 @@ table 50034 "HISGuarantee Statement"
 
     fieldgroups
     {
-        fieldgroup(DropDown; "No.", "Job No.", "Guarantee Number", Status)
-        {
-        }
+        fieldgroup(DropDown; "No.", "Job No.", "Guarantee Number", Status) { }
     }
 
     trigger OnInsert()
@@ -255,7 +253,9 @@ table 50034 "HISGuarantee Statement"
         end;
     end;
 
-
+    var
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        NoSeriesManagement: Codeunit NoSeriesManagement;
 
     internal procedure AssistEdit(OldGStatement: Record "HISGuarantee Statement"): Boolean
     var
@@ -278,8 +278,4 @@ table 50034 "HISGuarantee Statement"
         if (Rec."Guarantee Value" <> 0) and (Rec."Order Value" <> 0) then
             Rec."Percent of Order Value" := (1 / (Rec."Order Value" / Rec."Guarantee Value")) * 100;
     end;
-
-    var
-        GeneralLedgerSetup: Record "General Ledger Setup";
-        NoSeriesManagement: Codeunit NoSeriesManagement;
 }

@@ -1,4 +1,4 @@
-pageextension 50145 "HISPostedPhysInvtRecList" extends "Posted Phys. Invt. Rec. List"
+pageextension 50145 HISPostedPhysInvtRecList extends "Posted Phys. Invt. Rec. List"
 {
     layout
     {
@@ -17,4 +17,3 @@ pageextension 50145 "HISPostedPhysInvtRecList" extends "Posted Phys. Invt. Rec. 
         }
     }
 }
-

@@ -7,7 +7,6 @@ pageextension 50259 "HISKVSPSAWork Packages" extends "KVSPSAWork Packages"
             field("HISWork Status"; Rec."HISWork Status")
             {
                 ApplicationArea = All;
-
             }
         }
         addafter(CommonCode)
@@ -15,7 +14,6 @@ pageextension 50259 "HISKVSPSAWork Packages" extends "KVSPSAWork Packages"
             field("HISAdd. Order No. Text"; Rec."HISAdd. Order No. Text")
             {
                 ApplicationArea = All;
-
             }
         }
         addafter(BudgetAllowed)
@@ -23,7 +21,6 @@ pageextension 50259 "HISKVSPSAWork Packages" extends "KVSPSAWork Packages"
             field("HISDiffer. Budget Calculation"; Rec."HISDiffer. Budget Calculation")
             {
                 ApplicationArea = All;
-
             }
             field("HISSales Budget Blocked"; Rec."HISSales Budget Blocked")
             {
@@ -34,17 +31,14 @@ pageextension 50259 "HISKVSPSAWork Packages" extends "KVSPSAWork Packages"
             field("HISEffort Range Code"; Rec."HISEffort Range Code")
             {
                 ApplicationArea = All;
-
             }
             field(HISAddendum; Rec.HISAddendum)
             {
                 ApplicationArea = All;
-
             }
             field("HISCheck Usage On Closing Invoice"; Rec."HISCheckUsageOnClosing Invoice")
             {
                 ApplicationArea = All;
-
             }
             field("HISHierarchy 1"; Rec."HISHierarchy 1")
             {
@@ -57,4 +51,3 @@ pageextension 50259 "HISKVSPSAWork Packages" extends "KVSPSAWork Packages"
         }
     }
 }
-

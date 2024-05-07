@@ -40,6 +40,4 @@ page 50047 "HISaWF - Time of Absence Edit"
         Rec.SetRange("Employee Code", UserSetup."KVSPSAEmployee No.");
         Rec.FilterGroup(0);
     end;
-
 }
-

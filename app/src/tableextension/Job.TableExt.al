@@ -604,6 +604,15 @@ tableextension 50038 HISJob extends Job
         ExistingAdditionRate.DeleteAll(false);
     end;
 
+    var
+        ZeroDateFormula: DateFormula;
+        NoSeriesCode: Code[20];
+        C_HIS_CheckWarrantyDate1Err: Label '%1 is not allowed to be before %2.';
+        C_HIS_CheckWarrantyDate2Err: Label '%1 is not allowed to be after %2.';
+        C_KVS_ConfirmJobShipmentCreated: Label 'Job Shipment %1 created, do you want to modify the document?';
+        C_KVS_IndFieldCaptionTxt: Label 'Individual Field %1';
+        InternalErrorErr: Label 'Internal Error. Parameter is not valid.';
+
     procedure AssistEditWithoutWriting(JobVar: Record Job): Boolean
     var
         JobsSetup: Record "Jobs Setup";
@@ -618,6 +627,25 @@ tableextension 50038 HISJob extends Job
         else
             SingleInstanceMgtLoc.SetJobNoSeries('');
         exit(SelectedLoc);
+    end;
+
+    procedure GetIndividualFieldCaption2(IndividualFieldNumber: Integer): Text
+    var
+        IndividualFieldCaptionTxt: Label 'Individual Field %1';
+    begin
+        if not (IndividualFieldNumber in [1 .. 6]) then
+            Error(InternalErrorErr);
+        exit(StrSubstNo(IndividualFieldCaptionTxt, IndividualFieldNumber));
+    end;
+
+    procedure HISGetNoSeriesForNewJob(): Code[20]
+    begin
+        exit(NoSeriesCode);
+    end;
+
+    procedure HISSetNoSeriesForNewJob(NewValue: Code[20])
+    begin
+        NoSeriesCode := NewValue;
     end;
 
     internal procedure CreateJobShipment(JobPar: Record Job)
@@ -660,15 +688,6 @@ tableextension 50038 HISJob extends Job
         end;
     end;
 
-    procedure GetIndividualFieldCaption2(IndividualFieldNumber: Integer): Text
-    var
-        IndividualFieldCaptionTxt: Label 'Individual Field %1';
-    begin
-        if not (IndividualFieldNumber in [1 .. 6]) then
-            Error(InternalErrorErr);
-        exit(StrSubstNo(IndividualFieldCaptionTxt, IndividualFieldNumber));
-    end;
-
     local procedure CheckOpenPurchaseOrders()
     var
         PurchaseLineLoc: Record "Purchase Line";
@@ -681,26 +700,6 @@ tableextension 50038 HISJob extends Job
         if not PurchaseLineLoc.IsEmpty then
             Message(PurchOrdersExistMsg);
     end;
-
-
-    procedure HISSetNoSeriesForNewJob(NewValue: Code[20])
-    begin
-        NoSeriesCode := NewValue;
-    end;
-
-    procedure HISGetNoSeriesForNewJob(): Code[20]
-    begin
-        exit(NoSeriesCode);
-    end;
-
-    var
-        NoSeriesCode: Code[20];
-        ZeroDateFormula: DateFormula;
-        C_HIS_CheckWarrantyDate1Err: Label '%1 is not allowed to be before %2.';
-        C_HIS_CheckWarrantyDate2Err: Label '%1 is not allowed to be after %2.';
-        C_KVS_ConfirmJobShipmentCreated: Label 'Job Shipment %1 created, do you want to modify the document?';
-        C_KVS_IndFieldCaptionTxt: Label 'Individual Field %1';
-        InternalErrorErr: Label 'Internal Error. Parameter is not valid.';
 
     local procedure CheckUserPermissionJobStatus()
     var

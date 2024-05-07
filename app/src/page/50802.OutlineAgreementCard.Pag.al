@@ -79,9 +79,7 @@ page 50802 "HISOutline Agreement Card"
             {
                 Visible = false;
             }
-            systempart(Notes; Notes)
-            {
-            }
+            systempart(Notes; Notes) { }
         }
     }
 
@@ -90,4 +88,3 @@ page 50802 "HISOutline Agreement Card"
         Rec.SetWorkPackageFilter();
     end;
 }
-

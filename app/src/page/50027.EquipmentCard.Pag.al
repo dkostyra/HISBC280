@@ -61,9 +61,7 @@ page 50027 "HISEquipment Card"
                             CurrPage.Update();
                         end;
                     }
-                    field("Responsible Name_Doc"; Rec."Responsible Name")
-                    {
-                    }
+                    field("Responsible Name_Doc"; Rec."Responsible Name") { }
                 }
                 group(Control50095)
                 {
@@ -161,18 +159,10 @@ page 50027 "HISEquipment Card"
                     Enabled = Rec.Type <> Rec.Type::Document;
                     ShowCaption = false;
                     Visible = Rec.Type <> Rec.Type::Document;
-                    field("Item Category Code"; Rec."Item Category Code")
-                    {
-                    }
-                    field("Item Category Description"; Rec."Item Category Description")
-                    {
-                    }
-                    field("Product Group Code"; Rec."Product Group Code")
-                    {
-                    }
-                    field("Product Group Description"; Rec."Product Group Description")
-                    {
-                    }
+                    field("Item Category Code"; Rec."Item Category Code") { }
+                    field("Item Category Description"; Rec."Item Category Description") { }
+                    field("Product Group Code"; Rec."Product Group Code") { }
+                    field("Product Group Description"; Rec."Product Group Description") { }
                     field(Accessories; Rec.Accessories)
                     {
                         Editable = EditEquipment;
@@ -222,24 +212,12 @@ page 50027 "HISEquipment Card"
                     Caption = 'Occupational Safety';
                     Enabled = ShowASI;
                     Visible = ShowASI;
-                    field("Resource Name"; Rec."Resource Name")
-                    {
-                    }
-                    field("Birth Date"; rec."Birth Date")
-                    {
-                    }
-                    field("Resource blocked"; Rec."Resource blocked")
-                    {
-                    }
-                    field("Area"; Rec.Area)
-                    {
-                    }
-                    field(Site; Rec.Site)
-                    {
-                    }
-                    field("Agiles Substitute No."; Rec."Agiles Substitute No.")
-                    {
-                    }
+                    field("Resource Name"; Rec."Resource Name") { }
+                    field("Birth Date"; Rec."Birth Date") { }
+                    field("Resource blocked"; Rec."Resource blocked") { }
+                    field("Area"; Rec.Area) { }
+                    field(Site; Rec.Site) { }
+                    field("Agiles Substitute No."; Rec."Agiles Substitute No.") { }
                     // field("Agiles Substitute Name"; "Agiles Substitute Name")
                     // {
                     // }
@@ -462,9 +440,7 @@ page 50027 "HISEquipment Card"
             {
                 Visible = false;
             }
-            systempart(Notes; Notes)
-            {
-            }
+            systempart(Notes; Notes) { }
             // ToDo : Equipment Picture FactBox
             // part(PictureFactBox; "HISEquipment  Picture FactBox")
             // {
@@ -734,7 +710,6 @@ page 50027 "HISEquipment Card"
                             if (Resource."No." = Rec.Responsible) and (Rec.Status_old = Rec.Status_old::"loaned out") then
                                 Error(ErrResourceIsResponsible, Resource."No.");
                             Rec.Validate(Responsible, Resource."No.");
-
                         end;
                     end;
                 }
@@ -1101,7 +1076,6 @@ page 50027 "HISEquipment Card"
             UserSetup.Get(UserId);
             ShowEntries := UserSetup."HISEquipment Admin";
         end;
-
     end;
 
     trigger OnInit()
@@ -1147,10 +1121,10 @@ page 50027 "HISEquipment Card"
     var
         UserSetup: Record "User Setup";
         EditEquipment: Boolean;
-        ShowDimCode: Boolean;
         HideHidden: Boolean;
 
         ShowASI: Boolean;
+        ShowDimCode: Boolean;
 
         ShowDocFields: Boolean;
 
@@ -1174,6 +1148,4 @@ page 50027 "HISEquipment Card"
         else
             exit('');
     end;
-
 }
-

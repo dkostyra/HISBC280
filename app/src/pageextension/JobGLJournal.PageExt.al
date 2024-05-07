@@ -33,4 +33,3 @@ pageextension 50106 "HISJob G/L Journal" extends "Job G/L Journal"
         }
     }
 }
-

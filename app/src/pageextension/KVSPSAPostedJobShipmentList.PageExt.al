@@ -5,7 +5,7 @@ pageextension 50220 HISKVSPSAPostedJobShipmentList extends "KVSPSAPosted Job Shi
         addafter("Job No.")
         {
             // TODO Next PSA
-            // field("HISJobDescription"; Rec."Job Description")
+            // field(HISJobDescription; Rec."Job Description")
             // {
             //     ApplicationArea = All;
             //     DrillDown = false;
@@ -26,7 +26,7 @@ pageextension 50220 HISKVSPSAPostedJobShipmentList extends "KVSPSAPosted Job Shi
                 trigger OnAction()
                 begin
                     Rec.PrintReportType(Enum::HISJobDocumentPrintingVariant::Shipment);
-                    CurrPage.update(false);
+                    CurrPage.Update(false);
                 end;
             }
             action(HISPrintFinishingMessage)
@@ -38,7 +38,7 @@ pageextension 50220 HISKVSPSAPostedJobShipmentList extends "KVSPSAPosted Job Shi
                 trigger OnAction()
                 begin
                     Rec.PrintReportType(Enum::HISJobDocumentPrintingVariant::"Finishing Message");
-                    CurrPage.update(false);
+                    CurrPage.Update(false);
                 end;
             }
         }

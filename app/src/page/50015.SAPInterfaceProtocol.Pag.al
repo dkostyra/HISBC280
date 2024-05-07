@@ -24,4 +24,3 @@ page 50015 "HISSAP Interface Protocol"
         }
     }
 }
-

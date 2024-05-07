@@ -7,7 +7,6 @@ pageextension 50208 HISKVSPSAEvaluationTemplate extends "KVSPSAEvaluation Templa
             field(HISAdditionType; Rec."HISAddition Type")
             {
                 ApplicationArea = All;
-
             }
         }
         addafter(Show)
@@ -15,9 +14,7 @@ pageextension 50208 HISKVSPSAEvaluationTemplate extends "KVSPSAEvaluation Templa
             field(HISShowInJobEvaluation; Rec."HISShow in Job Evaluation")
             {
                 ApplicationArea = All;
-
             }
         }
     }
 }
-

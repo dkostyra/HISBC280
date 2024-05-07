@@ -19,4 +19,3 @@ pageextension 50024 "HISSales Order Subform" extends "Sales Order Subform"
         }
     }
 }
-

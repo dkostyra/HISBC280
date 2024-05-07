@@ -1,4 +1,4 @@
-tableextension 50228 "HISKVSKBAComRate" extends KVSKBAComRate
+tableextension 50228 HISKVSKBAComRate extends KVSKBAComRate
 {
     fields
     {

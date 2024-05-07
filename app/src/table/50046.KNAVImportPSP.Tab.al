@@ -131,11 +131,7 @@ table 50046 "HISK-NAV Import PSP"
         {
             Clustered = true;
         }
-        key(Key2; Arbeitspaketcode, Budgetzeile)
-        {
-        }
-        key(Key3; "Parent Sorting", Sorting)
-        {
-        }
+        key(Key2; Arbeitspaketcode, Budgetzeile) { }
+        key(Key3; "Parent Sorting", Sorting) { }
     }
 }

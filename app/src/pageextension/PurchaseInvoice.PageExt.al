@@ -11,7 +11,6 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
                 ApplicationArea = All;
-
             }
         }
         addafter(Status)
@@ -19,7 +18,6 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
             field(HISFinishEntry; Rec.HISFinishEntry)
             {
                 ApplicationArea = All;
-
                 Enabled = GlobalUseFinishEntry;
                 Visible = GlobalUseFinishEntry;
             }
@@ -35,47 +33,38 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
         {
             group(HISWorkflow)
             {
-
                 Caption = 'Workflow';
                 field("HISaWF - Project No."; Rec."HISaWF - Project No.")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISaWF Amount"; Rec."HISaWF Amount")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISaWF Status Code"; Rec."HISaWF Status Code")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISaWF Status Name"; Rec."HISaWF Status Name")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISAudit mandatory"; Rec."HISAudit mandatory")
                 {
                     ApplicationArea = All;
-
                     Importance = Additional;
                 }
             }
@@ -85,7 +74,6 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
             field("HISGen. Bus. Posting Group"; Rec."Gen. Bus. Posting Group")
             {
                 ApplicationArea = All;
-
             }
         }
         addafter("Pmt. Discount Date")
@@ -93,7 +81,6 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
             field("HISRemainingPmt Disc. Possible"; Rec.HISRemainingPmtDiscPossible)
             {
                 ApplicationArea = All;
-
             }
         }
         addafter("Foreign Trade")
@@ -116,7 +103,6 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
                 Visible = false;
             }
         }
-
     }
     actions
     {
@@ -186,7 +172,7 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
                             Rec.Validate(HISFinishEntry, false);
                             if not CurrPage.Editable then begin
                                 Rec.Modify();
-                                currpage.Update(false);
+                                CurrPage.Update(false);
                             end;
                         end;
                     end;
@@ -199,7 +185,6 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
             {
                 ApplicationArea = All;
                 Caption = 'New Audit';
-
                 Image = Answers;
 
                 trigger OnAction()
@@ -208,7 +193,7 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
                 begin
                     if Rec."HISaWF - Project No." = '' then
                         Rec."HISaWF - Project No." := Rec."KVSPSAJob No.";
-                    AuditMgt.CreateAudit(enum::HISAuditTypes::Vendor, Rec."Buy-from Vendor No.", Enum::HISAuditDocumentTypes::"Purchase Invoice", Rec."No.", '', Rec."Document Date", Rec."HISaWF - Project No.")
+                    AuditMgt.CreateAudit(Enum::HISAuditTypes::Vendor, Rec."Buy-from Vendor No.", Enum::HISAuditDocumentTypes::"Purchase Invoice", Rec."No.", '', Rec."Document Date", Rec."HISaWF - Project No.")
                 end;
             }
             action(HISEquipment)
@@ -236,7 +221,7 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
                                     Equipment.Mark(true);
                                 until Equipment.Next() = 0;
                         until CDCPurchaseLineRelationship.Next() = 0;
-                    Equipment.setrange("Order No.");
+                    Equipment.SetRange("Order No.");
                     Equipment.SetRange("Order Line No.");
                     Equipment.SetCurrentKey("Equipment No.");
                     Equipment.MarkedOnly(true);
@@ -253,7 +238,7 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
         VendorFilter: Codeunit HISVendorFilter;
     begin
         VendorFilter.SetVendorFilter(Rec);
-        PurchasesPayablesSetup.GET();
+        PurchasesPayablesSetup.Get();
         GlobalUseFinishEntry := PurchasesPayablesSetup."HISUse Finish Entry";
         GlobalToDoGrpEnabled := PurchasesPayablesSetup."HISShow Workflows Invoice";
     end;
@@ -265,13 +250,12 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
 
     trigger OnAfterGetCurrRecord()
     begin
-        CurrPage.HISWorkflowNotes.PAGE.Loadrec(Rec);
-        CurrPage.HISWorkflowNotes.PAGE.UPDATE(FALSE);
+        CurrPage.HISWorkflowNotes.Page.Loadrec(Rec);
+        CurrPage.HISWorkflowNotes.Page.Update(false);
     end;
 
     var
-
-        GlobalUseFinishEntry, GlobalToDoGrpEnabled : Boolean;
+        GlobalToDoGrpEnabled, GlobalUseFinishEntry : Boolean;
         GlobalLastEntryNo: Integer;
 
     local procedure LoadExpandedView()

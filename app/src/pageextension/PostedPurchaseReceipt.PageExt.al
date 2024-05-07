@@ -8,14 +8,13 @@ pageextension 50053 "HISPosted Purchase Receipt" extends "Posted Purchase Receip
             {
                 ApplicationArea = All;
                 Caption = 'New Audit';
-
                 Image = Answers;
 
                 trigger OnAction()
                 var
                     NewAuditManagement: Codeunit "HISNew Audit Management";
                 begin
-                    NewAuditManagement.CreateAudit(enum::HISAuditTypes::Vendor, Rec."Buy-from Vendor No.", Enum::HISAuditDocumentTypes::"Purchase Rcpt.", Rec."No.", '', Rec."Document Date", Rec."KVSPSAJob No.");
+                    NewAuditManagement.CreateAudit(Enum::HISAuditTypes::Vendor, Rec."Buy-from Vendor No.", Enum::HISAuditDocumentTypes::"Purchase Rcpt.", Rec."No.", '', Rec."Document Date", Rec."KVSPSAJob No.");
                 end;
             }
         }
@@ -25,7 +24,6 @@ pageextension 50053 "HISPosted Purchase Receipt" extends "Posted Purchase Receip
     var
         VendorFilter: Codeunit HISVendorFilter;
     begin
-        Vendorfilter.SetVendorFilter(Rec);
+        VendorFilter.SetVendorFilter(Rec);
     end;
 }
-

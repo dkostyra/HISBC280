@@ -8,12 +8,12 @@ report 50105 "Build up Individual Commission"
     {
         dataitem(Job; Job)
         {
-            DataItemTableView = SORTING("No.") WHERE("HISFinal Invoice Created" = CONST(true));
+            DataItemTableView = sorting("No.") where("HISFinal Invoice Created" = const(true));
             RequestFilterFields = "No.", "Person Responsible", Status, "KVSPSAClosing Date";
 
             trigger OnAfterGetRecord()
             var
-                KVSKBACommissionJournalLine: Record "KVSKBACommissionJournalLine";
+                KVSKBACommissionJournalLine: Record KVSKBACommissionJournalLine;
                 TempKVSKBAComRate: Record KVSKBAComRate temporary;
             begin
                 Window.Update(1, "No.");
@@ -50,7 +50,7 @@ report 50105 "Build up Individual Commission"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Optionen)
                 {
@@ -70,19 +70,23 @@ report 50105 "Build up Individual Commission"
                         }
                         field(inpSalesPerson; inpSalesPerson)
                         {
+                            ApplicationArea = All;
                             Caption = 'Salesperson';
                             TableRelation = "Salesperson/Purchaser";
                         }
                         field(inpComRate; inpComRate)
                         {
+                            ApplicationArea = All;
                             Caption = 'Commission Rate';
                         }
                         field(inpComPercent; inpComPercent)
                         {
+                            ApplicationArea = All;
                             Caption = 'Commission %';
                         }
                         field(inpProdComGrp; inpProdComGrp)
                         {
+                            ApplicationArea = All;
                             Caption = 'Product Code';
                             TableRelation = KVSKBAProductCommissionGroup;
                         }
@@ -106,10 +110,6 @@ report 50105 "Build up Individual Commission"
             }
         }
 
-        actions
-        {
-        }
-
         trigger OnOpenPage()
         begin
             if ComJnlBatch.Name = '' then
@@ -117,13 +117,11 @@ report 50105 "Build up Individual Commission"
         end;
     }
 
-    labels
-    {
-    }
+    labels { }
 
     trigger OnPostReport()
     begin
-        Window.Close;
+        Window.Close();
     end;
 
     trigger OnPreReport()
@@ -136,11 +134,11 @@ report 50105 "Build up Individual Commission"
         if PostDate = 0D then
             Error(Text003);
 
-        comJnlLineLoc.LockTable;
-        comJnlLineLoc.Reset;
+        comJnlLineLoc.LockTable();
+        comJnlLineLoc.Reset();
         comJnlLineLoc.SetRange("Journal Template Name", ComJnlBatch."Journal Template Name");
         comJnlLineLoc.SetRange("Journal Batch Name", ComJnlBatch.Name);
-        if comJnlLineLoc.FindLast then
+        if comJnlLineLoc.FindLast() then
             NextLineNo := comJnlLineLoc."Line No." + 10000
         else
             NextLineNo := 10000;
@@ -152,33 +150,33 @@ report 50105 "Build up Individual Commission"
     end;
 
     var
-        ComJnlBatch: Record KVSKBACommissionJournalBatch;
         CustLedgEntry: Record "Cust. Ledger Entry";
+        ComJnlBatch: Record KVSKBACommissionJournalBatch;
+        Salesperson: Record "Salesperson/Purchaser";
+        UserSetup: Record "User Setup";
         ComLib: Codeunit HISComLib;
-        Window: Dialog;
-        DocDateFilter: Text[250];
-        PostDescript: Text[30];
-        Text000: Label 'Calling the report is not valid on this place.';
-        NextLineNo: Integer;
+        inpProdComGrp: Code[20];
+        inpSalesPerson: Code[20];
         PostDate: Date;
+        inpComPercent: Decimal;
+        Window: Dialog;
+        NextLineNo: Integer;
+        Text000: Label 'Calling the report is not valid on this place.';
         Text001: Label 'You must choose a Salesperson.';
         Text002: Label 'You must put in a Document Date Filter.';
         Text003: Label 'You must put in a Posting Date.';
-        CalculationForSP: Option Both,SP,SP2;
         Text010: Label 'Posted Sales Documents will be handeld ...';
         Text011: Label 'Invoices #1########';
         Text012: Label 'Cr. Memos #2########';
-        InvoiceStatusOnly: Option All,Open,Closed;
-        CreditMemoStatusOnly: Option All,Open,Closed;
+        Text19009275: Label 'Calculation for';
         Text19014806: Label 'Other document filters:';
         Text19051443: Label 'Data for Journal:';
-        Text19009275: Label 'Calculation for';
-        UserSetup: Record "User Setup";
-        Salesperson: Record "Salesperson/Purchaser";
-        inpSalesPerson: Code[20];
         inpComRate: Option " ","Amount excl. VAT",Profit;
-        inpComPercent: Decimal;
-        inpProdComGrp: Code[20];
+        CreditMemoStatusOnly: Option All,Open,Closed;
+        InvoiceStatusOnly: Option All,Open,Closed;
+        CalculationForSP: Option Both,SP,SP2;
+        PostDescript: Text[30];
+        DocDateFilter: Text[250];
 
     internal procedure SetCurrentJnlBatch(comJnlBatchPar: Record KVSKBACommissionJournalBatch)
     begin
@@ -187,8 +185,8 @@ report 50105 "Build up Individual Commission"
 
     internal procedure SetDate(dateFilterTextPar: Text[250])
     var
-        FilterTokens: Codeunit "Filter Tokens";
         GLAccount: Record "G/L Account";
+        FilterTokens: Codeunit "Filter Tokens";
     begin
         FilterTokens.MakeDateFilter(dateFilterTextPar);
         GLAccount.SetFilter("Date Filter", dateFilterTextPar);

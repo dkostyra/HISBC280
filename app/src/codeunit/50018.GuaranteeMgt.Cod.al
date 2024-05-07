@@ -5,14 +5,6 @@ codeunit 50018 "HISGuarantee Mgt."
         MoreGuarantessMsg: Label 'There are more than one matching Guarantees. Please select the right Guarantee or specify more details.';
         NoGuarantee: Label 'There is no matching Guarantee.';
 
-    internal procedure GetGuaranteeNo(var Document: Record "CDC Document"): Code[20]
-    var
-        "Field": Record "CDC Template Field";
-        CaptureMgt: Codeunit "CDC Capture Management";
-    begin
-        exit(CopyStr(CaptureMgt.GetText(Document, Field.Type::Header, 'BÜRGSCHAFT', 0), 1, 20));
-    end;
-
     internal procedure AutoMatch(var Document: Record "CDC Document")
     var
         Comment: Record "CDC Document Comment";
@@ -63,12 +55,20 @@ codeunit 50018 "HISGuarantee Mgt."
         UpdateFieldsFromGuarantee(Document);
     end;
 
-    internal procedure GetGuaranteeType(var Document: Record "CDC Document"): Code[20]
+    internal procedure GetGuaranteeJobNo(var Document: Record "CDC Document"): Code[20]
     var
         "Field": Record "CDC Template Field";
         CaptureMgt: Codeunit "CDC Capture Management";
     begin
-        exit(CopyStr(CaptureMgt.GetText(Document, Field.Type::Header, 'AVALART', 0), 1, 20));
+        exit(CopyStr(CaptureMgt.GetText(Document, Field.Type::Header, 'PROJEKTNUMMER', 0), 1, 20));
+    end;
+
+    internal procedure GetGuaranteeNo(var Document: Record "CDC Document"): Code[20]
+    var
+        "Field": Record "CDC Template Field";
+        CaptureMgt: Codeunit "CDC Capture Management";
+    begin
+        exit(CopyStr(CaptureMgt.GetText(Document, Field.Type::Header, 'BÜRGSCHAFT', 0), 1, 20));
     end;
 
     internal procedure GetGuaranteeOrderNo(var Document: Record "CDC Document"): Code[20]
@@ -77,6 +77,14 @@ codeunit 50018 "HISGuarantee Mgt."
         CaptureMgt: Codeunit "CDC Capture Management";
     begin
         exit(CopyStr(CaptureMgt.GetText(Document, Field.Type::Header, 'BESTELLNUMMER', 0), 1, 20));
+    end;
+
+    internal procedure GetGuaranteeType(var Document: Record "CDC Document"): Code[20]
+    var
+        "Field": Record "CDC Template Field";
+        CaptureMgt: Codeunit "CDC Capture Management";
+    begin
+        exit(CopyStr(CaptureMgt.GetText(Document, Field.Type::Header, 'AVALART', 0), 1, 20));
     end;
 
     internal procedure UpdateFieldsFromGuarantee(var Document: Record "CDC Document")
@@ -129,13 +137,5 @@ codeunit 50018 "HISGuarantee Mgt."
                 CaptureMgt.UpdateFieldValue(Document."No.", 0, 0, Field, GuaranteeStatement."Order No.", true, false);
             Comment.Add(Document, Field, 0, Comment.Area::Match, Comment."Comment Type"::Information, StrSubstNo(DeviationGuarantee, ImportedValue, Field.Code, GuaranteeStatement."Order No."));
         end;
-    end;
-
-    internal procedure GetGuaranteeJobNo(var Document: Record "CDC Document"): Code[20]
-    var
-        "Field": Record "CDC Template Field";
-        CaptureMgt: Codeunit "CDC Capture Management";
-    begin
-        exit(CopyStr(CaptureMgt.GetText(Document, Field.Type::Header, 'PROJEKTNUMMER', 0), 1, 20));
     end;
 }

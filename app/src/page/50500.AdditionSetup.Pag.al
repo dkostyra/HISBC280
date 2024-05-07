@@ -23,12 +23,8 @@ page 50500 HISAdditionSetup
         }
         area(FactBoxes)
         {
-            systempart(Links; Links)
-            {
-            }
-            systempart(Notes; Notes)
-            {
-            }
+            systempart(Links; Links) { }
+            systempart(Notes; Notes) { }
         }
     }
 
@@ -36,7 +32,7 @@ page 50500 HISAdditionSetup
     {
         area(Reporting)
         {
-            action("UpdateAdditions")
+            action(UpdateAdditions)
             {
                 Caption = 'Update Additions';
                 Image = ExecuteBatch;
@@ -56,4 +52,3 @@ page 50500 HISAdditionSetup
         end;
     end;
 }
-

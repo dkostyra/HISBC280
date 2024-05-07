@@ -1,7 +1,7 @@
 report 50210 "HISZerberus Sanction Check Log"
 {
-    Caption = 'Zerberus Sanction Check Log';
     ApplicationArea = All;
+    Caption = 'Zerberus Sanction Check Log';
     // ToDo : Zerberus Sanction Check    ApplicationArea = All;
 
     /*

@@ -1,4 +1,4 @@
-tableextension 50128 "HISKVSPSAJobColumnLayout" extends "KVSPSAJob Column Layout"
+tableextension 50128 HISKVSPSAJobColumnLayout extends "KVSPSAJob Column Layout"
 {
     fields
     {

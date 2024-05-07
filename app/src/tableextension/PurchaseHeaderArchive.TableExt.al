@@ -50,7 +50,7 @@ tableextension 50085 "HISPurchase Header Archive" extends "Purchase Header Archi
             Caption = 'aWF Archive';
             DataClassification = CustomerContent;
         }
-        field(50020; "HISInvoice Deleted By"; enum HISInvoiceDeletion)
+        field(50020; "HISInvoice Deleted By"; Enum HISInvoiceDeletion)
         {
             Caption = 'Invoice Deleted By';
             DataClassification = CustomerContent;

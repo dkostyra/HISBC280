@@ -4,13 +4,6 @@ codeunit 50119 "HISExt. ZDE-Header"
         C_KVS_CancelError: Label 'Abbruch durch Benutzer.';
         C_KVS_NoCapaEntryAvailConfirm: Label 'No planned hours (with regard of absence entries (%2 hours)) are defined for %1. Do you want to record times nevertheless?';
 
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAZDE-Header", OnAfterInsertEvent, '', false, false)]
-    local procedure CheckCapacityAfterInsertRecord(var Rec: Record "KVSPSAZDE-Header"; RunTrigger: Boolean)
-    begin
-        CheckWarningIfNoCapForRes(Rec);
-    end;
-
-
     local procedure CheckWarningIfNoCapForRes(var ZDEHeaderVar: Record "KVSPSAZDE-Header")
     var
         TimeCheckSetupLoc: Record "HISTime Check Setup";
@@ -29,5 +22,11 @@ codeunit 50119 "HISExt. ZDE-Header"
         if ResourceLoc.Capacity - ResourceLoc."KVSPSAAbsence Qty." <= 0 then
             if not Confirm(C_KVS_NoCapaEntryAvailConfirm, false, ZDEHeaderVar.Date, ResourceLoc."KVSPSAAbsence Qty.") then
                 Error(C_KVS_CancelError);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAZDE-Header", OnAfterInsertEvent, '', false, false)]
+    local procedure CheckCapacityAfterInsertRecord(var Rec: Record "KVSPSAZDE-Header"; RunTrigger: Boolean)
+    begin
+        CheckWarningIfNoCapForRes(Rec);
     end;
 }

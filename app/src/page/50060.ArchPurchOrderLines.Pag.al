@@ -31,4 +31,3 @@ page 50060 "HISArch. Purch. Order Lines"
         }
     }
 }
-

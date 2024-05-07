@@ -15,4 +15,3 @@ pageextension 50115 "HISSalesperson/Purchaser Card" extends "Salesperson/Purchas
         }
     }
 }
-

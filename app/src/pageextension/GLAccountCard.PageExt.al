@@ -28,18 +28,18 @@ pageextension 50005 "HISG/L Account Card" extends "G/L Account Card"
         {
             field("HISDatev Account Type"; Rec."SNC Datev Account Type")
             {
-                Visible = false;
                 ApplicationArea = All;
+                Visible = false;
             }
             field("HISDatev Account No."; Rec."SNC Datev Account No.")
             {
-                Visible = false;
                 ApplicationArea = All;
+                Visible = false;
             }
             field("HISDatev Account Name"; Rec."SNC Datev Account Name")
             {
-                Visible = false;
                 ApplicationArea = All;
+                Visible = false;
             }
         }
         addafter("Cost Accounting")
@@ -51,10 +51,8 @@ pageextension 50005 "HISG/L Account Card" extends "G/L Account Card"
                 field("HISEffort Type Code"; Rec."HISEffort Type Code")
                 {
                     ApplicationArea = All;
-
                 }
             }
         }
     }
 }
-

@@ -1,10 +1,10 @@
-tableextension 50137 "HISKVSPSAJobTeamSetup" extends "KVSPSAJob Team Setup"
+tableextension 50137 HISKVSPSAJobTeamSetup extends "KVSPSAJob Team Setup"
 {
     fields
     {
         modify("Resource No.")
         {
-            trigger onaftervalidate()
+            trigger OnAfterValidate()
             var
                 Resource: Record Resource;
             begin
@@ -20,7 +20,7 @@ tableextension 50137 "HISKVSPSAJobTeamSetup" extends "KVSPSAJob Team Setup"
             DataClassification = CustomerContent;
             TableRelation = "Resource Group";
 
-            trigger Onvalidate()
+            trigger OnValidate()
             begin
                 Rec.CalcFields("HISResource Group Name");
             end;

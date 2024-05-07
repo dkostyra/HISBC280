@@ -2,12 +2,12 @@ tableextension 50014 "HISPurchase Line" extends "Purchase Line"
 {
     fields
     {
-        modify("No.")
+        modify("Job No.")
         {
-            trigger OnAfterValidate()
+            trigger OnBeforeValidate()
             begin
-                if Rec."No." <> '' then
-                    GetFAPostingDim(Rec);
+                if Rec."Job No." <> xRec."Job No." then
+                    Rec.TestStatusOpen();
             end;
         }
         modify("KVSPSABudget Line No.")
@@ -27,30 +27,22 @@ tableextension 50014 "HISPurchase Line" extends "Purchase Line"
                         Rec.Validate("Expected Receipt Date", KVSPSAJobBudgetLine."Starting Date");
             end;
         }
-        modify("Job No.")
-        {
-            trigger OnBeforeValidate()
-            begin
-                if Rec."Job No." <> xRec."Job No." then
-                    Rec.TestStatusOpen();
-            end;
-
-        }
         modify("Line Discount %")
         {
             trigger OnBeforeValidate()
             var
-                MinDiscountErr: Label 'The minimum value that is allowed for %1 is -100.', comment = '%1 = Fieldcaption of Line Discount %';
+                MinDiscountErr: Label 'The minimum value that is allowed for %1 is -100.', Comment = '%1 = Fieldcaption of Line Discount %';
             begin
                 if Rec."Line Discount %" < -100 then
                     Error(MinDiscountErr, Rec.FieldCaption("Line Discount %"));
             end;
         }
-        modify("Unit Cost (LCY)")
+        modify("No.")
         {
             trigger OnAfterValidate()
             begin
-                Rec.InitOutstandingAmount();
+                if Rec."No." <> '' then
+                    GetFAPostingDim(Rec);
             end;
         }
         modify("Requested Receipt Date")
@@ -59,6 +51,13 @@ tableextension 50014 "HISPurchase Line" extends "Purchase Line"
             begin
                 if "Requested Receipt Date" <> 0D then
                     Validate("HISReceipt not later than", "Requested Receipt Date");
+            end;
+        }
+        modify("Unit Cost (LCY)")
+        {
+            trigger OnAfterValidate()
+            begin
+                Rec.InitOutstandingAmount();
             end;
         }
         field(50000; "HISActual Quantity"; Decimal)

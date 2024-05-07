@@ -39,4 +39,3 @@ pageextension 50096 "HISDimension Value List" extends "Dimension Value List"
         }
     }
 }
-

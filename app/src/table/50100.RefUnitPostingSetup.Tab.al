@@ -156,34 +156,31 @@ table 50100 "HISRef. Unit Posting Setup"
 
     internal procedure GetRefUnitPostingSetup(RefUnitCode: Code[10]; StartingDate: Date; ResGr: Code[20]; Dim1Code: Code[20]; Dim2Code: Code[20]; var RefUnitPostingSetup: Record "HISRef. Unit Posting Setup"): Boolean
     var
+        RespCenterDim1, RespCenterDim2 : Record "Cost Acc. Default Dim. COA";
+        DimValue: Record "Dimension Value";
         GLSetup: Record "General Ledger Setup";
         ProjAccSetup: Record KVSPSAJobAccountSetupNew;
-        DimValue: Record "Dimension Value";
-        RespCenterDim1, RespCenterDim2 : Record "Cost Acc. Default Dim. COA";
     begin
-        GLSetup.Get;
-        ProjAccSetup.Get;
-        ProjAccSetup.TestField("HISDimCodeResponsibilityCent");
+        GLSetup.Get();
+        ProjAccSetup.Get();
+        ProjAccSetup.TestField(HISDimCodeResponsibilityCent);
 
         RefUnitPostingSetup.SetRange(RefUnitPostingSetup."Reference Unit Code", RefUnitCode);
         RefUnitPostingSetup.SetFilter(RefUnitPostingSetup."Starting Date", '<=%1', StartingDate);
         RefUnitPostingSetup.SetRange(RefUnitPostingSetup."Resource Group No.", ResGr);
 
         RefUnitPostingSetup.SetRange(RefUnitPostingSetup."Resp. Center identical", false);
-        if RespCenterDim1.Get(GLSetup."Global Dimension 1 Code", Dim1Code, ProjAccSetup."HISDimCodeResponsibilityCent") then begin
-            if RespCenterDim2.Get(GLSetup."Global Dimension 2 Code", Dim2Code, ProjAccSetup."HISDimCodeResponsibilityCent") then begin
+        if RespCenterDim1.Get(GLSetup."Global Dimension 1 Code", Dim1Code, ProjAccSetup.HISDimCodeResponsibilityCent) then
+            if RespCenterDim2.Get(GLSetup."Global Dimension 2 Code", Dim2Code, ProjAccSetup.HISDimCodeResponsibilityCent) then
                 if RespCenterDim1."Dimension Value Code" = RespCenterDim2."Dimension Value Code" then
                     RefUnitPostingSetup.SetRange(RefUnitPostingSetup."Resp. Center identical", true);
-            end;
-        end;
 
         RefUnitPostingSetup.SetRange(RefUnitPostingSetup."Admin. Project Code", false);
-        if DimValue.Get(GLSetup."Global Dimension 2 Code", Dim2Code) then begin
+        if DimValue.Get(GLSetup."Global Dimension 2 Code", Dim2Code) then
             if DimValue."HISAdmin. Project Code" then
                 RefUnitPostingSetup.SetRange(RefUnitPostingSetup."Admin. Project Code", true);
-        end;
 
-        if RefUnitPostingSetup.FindLast then
+        if RefUnitPostingSetup.FindLast() then
             exit(true);
         exit(false);
     end;

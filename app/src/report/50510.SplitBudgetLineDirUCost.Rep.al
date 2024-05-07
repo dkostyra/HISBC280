@@ -12,9 +12,7 @@ report 50510 "Split Budget Line Dir. U. Cost"
     Caption = 'Split Budget Line Direct Unit Cost';
     ProcessingOnly = true;
 
-    dataset
-    {
-    }
+    dataset { }
 
     requestpage
     {
@@ -198,9 +196,7 @@ report 50510 "Split Budget Line Dir. U. Cost"
         end;
     }
 
-    labels
-    {
-    }
+    labels { }
 
     trigger OnPreReport()
     begin
@@ -233,6 +229,24 @@ report 50510 "Split Budget Line Dir. U. Cost"
         PSAJobBudgetLine.TestField("Quantity (Base)", 1);
     end;
 
+    local procedure CalcNewAmount()
+    begin
+        if not ChangeNewLineToResource then
+            exit;
+
+        PriceForNewLine := Round(NewQty * NewCost, 0.01);
+        OnValidateNewPrice();
+    end;
+
+    local procedure CalcOtherPrice(ChangedPricePar: Decimal; var OtherPriceVar: Decimal)
+    begin
+        CheckMax(ChangedPricePar);
+
+        OtherPriceVar := PSAJobBudgetLine."Direct Unit Cost (LCY)" - ChangedPricePar;
+        if OtherPriceVar < 0 then
+            OtherPriceVar := 0;
+    end;
+
     local procedure CheckBudgetLine()
     begin
         PSAJobBudgetLine.TestField("Line No.");
@@ -244,6 +258,33 @@ report 50510 "Split Budget Line Dir. U. Cost"
             if NewQty = 0 then
                 Error(EnterDataErr);
         end;
+    end;
+
+    local procedure CheckMax(PricePar: Decimal)
+    begin
+        if PricePar > PSAJobBudgetLine."Direct Unit Cost (LCY)" then
+            Error(PriceToHighErr, PSAJobBudgetLine.FieldCaption("Direct Unit Cost (LCY)"), PSAJobBudgetLine."Direct Unit Cost (LCY)");
+    end;
+
+    local procedure CopyCommentsToNewLine(NewLineNoPar: Integer)
+    var
+        NewCommentLoc: Record KVSPSAPSPJobCommentLineText;
+        OldCommentLoc: Record KVSPSAPSPJobCommentLineText;
+    begin
+        OldCommentLoc.SetRange("Table Name", OldCommentLoc."Table Name"::"Job Budget Line");
+        OldCommentLoc.SetRange("No.", PSAJobBudgetLine."Job No.");
+        OldCommentLoc.SetRange("Job Budget Name", PSAJobBudgetLine."Job Budget Name");
+        OldCommentLoc.SetRange("Version No.", PSAJobBudgetLine."Version No.");
+        OldCommentLoc.SetRange("Table Line", PSAJobBudgetLine."PSP Line No.");
+        OldCommentLoc.SetRange("Budget Line No.", PSAJobBudgetLine."Line No.");
+        if not OldCommentLoc.FindSet(false) then
+            exit;
+        repeat
+            NewCommentLoc.Init();
+            NewCommentLoc := OldCommentLoc;
+            NewCommentLoc."Budget Line No." := NewLineNoPar;
+            NewCommentLoc.Insert();
+        until OldCommentLoc.Next() = 0;
     end;
 
     local procedure CreateNewBudgetLine()
@@ -296,6 +337,26 @@ report 50510 "Split Budget Line Dir. U. Cost"
         HandleExtTexts(NewBudgetLineLoc);
     end;
 
+    [TryFunction]
+    local procedure FindCost(var NewDirectCostVar: Decimal; var NewCostVar: Decimal; FromDirectCostPar: Boolean)
+    var
+        PSAJobBudgetLineTEMPLoc: Record "KVSPSA Job Budget Line" temporary;
+    begin
+        LastErrorText := '';
+        // Problem? This function should not write to the database, and this behaviour is checked in later versions.
+        // to simulate work package Worktype and so, the resource no. ist validated
+        PSAJobBudgetLineTEMPLoc := PSAJobBudgetLine;
+        PSAJobBudgetLineTEMPLoc."Line No." := 0;
+        PSAJobBudgetLineTEMPLoc.Validate(Type, PSAJobBudgetLineTEMPLoc.Type::Resource);
+        PSAJobBudgetLineTEMPLoc.Validate("No.", NewResourceNo);
+        if not FromDirectCostPar then
+            PSAJobBudgetLineTEMPLoc.FindUnitPrice(PSAJobBudgetLineTEMPLoc.FieldNo("No."))
+        else
+            PSAJobBudgetLineTEMPLoc.Validate("Direct Unit Cost (LCY)", NewDirectUCost);
+        NewDirectCostVar := PSAJobBudgetLineTEMPLoc."Direct Unit Cost (LCY)";
+        NewCostVar := PSAJobBudgetLineTEMPLoc."Unit Cost (LCY)";
+    end;
+
     local procedure GetNewLineNo() NewLineNo: Integer
     var
         BudgetLineLoc: Record "KVSPSA Job Budget Line";
@@ -313,61 +374,6 @@ report 50510 "Split Budget Line Dir. U. Cost"
             exit(PSAJobBudgetLine."Line No." + NewLineNo);
         end;
         exit(PSAJobBudgetLine."Line No." + 10000);
-    end;
-
-    local procedure OnValidateNewPrice()
-    begin
-        CalcOtherPrice(PriceForNewLine, PriceForOldLine);
-    end;
-
-    local procedure OnValidateOldPrice()
-    begin
-        CalcOtherPrice(PriceForNewLine, PriceForOldLine);
-    end;
-
-    local procedure UpdateOldBudgetLine()
-    begin
-        SingleInstanceMgt.SetAllowUserJobStatusBudgetChange();
-        PSAJobBudgetLine.Validate("Direct Unit Cost (LCY)", PriceForOldLine);
-        PSAJobBudgetLine.Validate("Progress %");
-        PSAJobBudgetLine.Modify(false);
-        SingleInstanceMgt.SetAllowUserJobStatusBudgetChange();
-    end;
-
-    local procedure CheckMax(PricePar: Decimal)
-    begin
-        if PricePar > PSAJobBudgetLine."Direct Unit Cost (LCY)" then
-            Error(PriceToHighErr, PSAJobBudgetLine.FieldCaption("Direct Unit Cost (LCY)"), PSAJobBudgetLine."Direct Unit Cost (LCY)");
-    end;
-
-    local procedure CalcOtherPrice(ChangedPricePar: Decimal; var OtherPriceVar: Decimal)
-    begin
-        CheckMax(ChangedPricePar);
-
-        OtherPriceVar := PSAJobBudgetLine."Direct Unit Cost (LCY)" - ChangedPricePar;
-        if OtherPriceVar < 0 then
-            OtherPriceVar := 0;
-    end;
-
-    local procedure CopyCommentsToNewLine(NewLineNoPar: Integer)
-    var
-        NewCommentLoc: Record KVSPSAPSPJobCommentLineText;
-        OldCommentLoc: Record KVSPSAPSPJobCommentLineText;
-    begin
-        OldCommentLoc.SetRange("Table Name", OldCommentLoc."Table Name"::"Job Budget Line");
-        OldCommentLoc.SetRange("No.", PSAJobBudgetLine."Job No.");
-        OldCommentLoc.SetRange("Job Budget Name", PSAJobBudgetLine."Job Budget Name");
-        OldCommentLoc.SetRange("Version No.", PSAJobBudgetLine."Version No.");
-        OldCommentLoc.SetRange("Table Line", PSAJobBudgetLine."PSP Line No.");
-        OldCommentLoc.SetRange("Budget Line No.", PSAJobBudgetLine."Line No.");
-        if not OldCommentLoc.FindSet(false) then
-            exit;
-        repeat
-            NewCommentLoc.Init();
-            NewCommentLoc := OldCommentLoc;
-            NewCommentLoc."Budget Line No." := NewLineNoPar;
-            NewCommentLoc.Insert();
-        until OldCommentLoc.Next() = 0;
     end;
 
     local procedure HandleExtTexts(var NewPSAJobBudgetLineVar: Record "KVSPSA Job Budget Line")
@@ -403,32 +409,22 @@ report 50510 "Split Budget Line Dir. U. Cost"
         PriceForOldLine := PSAJobBudgetLine."Direct Unit Cost (LCY)";
     end;
 
-    [TryFunction]
-    local procedure FindCost(var NewDirectCostVar: Decimal; var NewCostVar: Decimal; FromDirectCostPar: Boolean)
-    var
-        PSAJobBudgetLineTEMPLoc: Record "KVSPSA Job Budget Line" temporary;
+    local procedure OnValidateNewPrice()
     begin
-        LastErrorText := '';
-        // Problem? This function should not write to the database, and this behaviour is checked in later versions.
-        // to simulate work package Worktype and so, the resource no. ist validated
-        PSAJobBudgetLineTEMPLoc := PSAJobBudgetLine;
-        PSAJobBudgetLineTEMPLoc."Line No." := 0;
-        PSAJobBudgetLineTEMPLoc.Validate(Type, PSAJobBudgetLineTEMPLoc.Type::Resource);
-        PSAJobBudgetLineTEMPLoc.Validate("No.", NewResourceNo);
-        if not FromDirectCostPar then
-            PSAJobBudgetLineTEMPLoc.FindUnitPrice(PSAJobBudgetLineTEMPLoc.FieldNo("No."))
-        else
-            PSAJobBudgetLineTEMPLoc.Validate("Direct Unit Cost (LCY)", NewDirectUCost);
-        NewDirectCostVar := PSAJobBudgetLineTEMPLoc."Direct Unit Cost (LCY)";
-        NewCostVar := PSAJobBudgetLineTEMPLoc."Unit Cost (LCY)";
+        CalcOtherPrice(PriceForNewLine, PriceForOldLine);
     end;
 
-    local procedure CalcNewAmount()
+    local procedure OnValidateOldPrice()
     begin
-        if not ChangeNewLineToResource then
-            exit;
+        CalcOtherPrice(PriceForNewLine, PriceForOldLine);
+    end;
 
-        PriceForNewLine := Round(NewQty * NewCost, 0.01);
-        OnValidateNewPrice();
+    local procedure UpdateOldBudgetLine()
+    begin
+        SingleInstanceMgt.SetAllowUserJobStatusBudgetChange();
+        PSAJobBudgetLine.Validate("Direct Unit Cost (LCY)", PriceForOldLine);
+        PSAJobBudgetLine.Validate("Progress %");
+        PSAJobBudgetLine.Modify(false);
+        SingleInstanceMgt.SetAllowUserJobStatusBudgetChange();
     end;
 }

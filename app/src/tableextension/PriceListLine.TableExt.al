@@ -1,4 +1,4 @@
-tableextension 50049 HISPriceListLine extends "Price list line"
+tableextension 50049 HISPriceListLine extends "Price List Line"
 {
     fields
     {
@@ -6,7 +6,7 @@ tableextension 50049 HISPriceListLine extends "Price list line"
         {
             trigger OnAfterValidate()
             begin
-                Rec.Testfield("Cost Factor", 0)
+                Rec.TestField("Cost Factor", 0)
             end;
         }
     }

@@ -17,37 +17,30 @@ pageextension 50029 HISPurchaseCreditMemo extends "Purchase Credit Memo"
                 field("HISaWF - Project No."; Rec."HISaWF - Project No.")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISaWF Amount"; Rec."HISaWF Amount")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISaWF Status Code"; Rec."HISaWF Status Code")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISaWF Status Name"; Rec."HISaWF Status Name")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader")
                 {
                     ApplicationArea = All;
-
                 }
             }
         }
@@ -70,9 +63,7 @@ pageextension 50029 HISPurchaseCreditMemo extends "Purchase Credit Memo"
                 Caption = 'Workflow Notes';
             }
         }
-
     }
-
 
     trigger OnOpenPage()
     var
@@ -80,10 +71,9 @@ pageextension 50029 HISPurchaseCreditMemo extends "Purchase Credit Memo"
         VendorFilter: Codeunit HISVendorFilter;
     begin
         VendorFilter.SetVendorFilter(Rec);
-        PurchasesPayablesSetup.GET();
+        PurchasesPayablesSetup.Get();
         GlobalToDoGrpEnabled := PurchasesPayablesSetup."HISShow Workflows Invoice";
     end;
-
 
     trigger OnAfterGetRecord()
     begin
@@ -92,14 +82,13 @@ pageextension 50029 HISPurchaseCreditMemo extends "Purchase Credit Memo"
 
     trigger OnAfterGetCurrRecord()
     begin
-        CurrPage.HISWorkflowNotes.PAGE.Loadrec(Rec);
-        CurrPage.HISWorkflowNotes.PAGE.UPDATE(FALSE);
+        CurrPage.HISWorkflowNotes.Page.Loadrec(Rec);
+        CurrPage.HISWorkflowNotes.Page.Update(false);
     end;
 
     var
         GlobalToDoGrpEnabled: Boolean;
         GlobalLastEntryNo: Integer;
-
 
     local procedure LoadExpandedView()
     var
@@ -127,4 +116,3 @@ pageextension 50029 HISPurchaseCreditMemo extends "Purchase Credit Memo"
         CurrPage.HISTodoGrpExpandedViewSubf.Page.DummyOnTimer();
     end;
 }
-

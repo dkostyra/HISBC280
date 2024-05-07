@@ -54,4 +54,3 @@ pageextension 50150 "HISBin List" extends "Bin List"
         Rec.SetFilter(Code, BinFilter);
     end;
 }
-

@@ -33,4 +33,3 @@ codeunit 50019 "HISGuarantee - Reopen"
         Text003: Label 'Do you want to reopen the document?';
         Text004: Label '%1 is already open.';
 }
-

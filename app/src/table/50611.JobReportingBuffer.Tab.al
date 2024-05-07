@@ -136,9 +136,7 @@ table 50611 "HISJob Reporting Buffer"
         {
             Clustered = true;
         }
-        key(Key2; Type, Sequence)
-        {
-        }
+        key(Key2; Type, Sequence) { }
     }
 
     trigger OnInsert()

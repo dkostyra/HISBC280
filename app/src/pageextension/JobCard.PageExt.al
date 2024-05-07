@@ -1,68 +1,10 @@
-// ToDo : ECM Integration
 pageextension 50037 "HISJob Card" extends "Job Card"
 {
-    // #1..28
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ECMModule
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-12-13  stw     1594         Implemented ECM Back Again
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-26  stw     38           IndividualFields
-    //                         39           Add "Outline Agreement No." - in Invoicing Tab
-    //                         51           Add Quote Value (LCY), Print Job Reporting
-    //                         70           AssistButton for No.
-    //                         102          Add "Job Posting IN Quote" to Register "Posting"
-    //                         153          Show Job Loss Reason + Description
-    //                         172          added Action: DirectoryContrMgt
-    //                         173          added Action: ProjectLabelConstr
-    //                         171          new Action "OrderOpening"
-    //                         174          new action "CreateJobShipment"
-    //                         281          New Field "Final Invoice Created"
-    //                         528          New Action: CopyJob
-    //                         601          confirm close page if mandatory fields must be checked
-    //                         540          New Field: "Postings allowed until"
-    //                         601          Bugfix on close page after delete
-    //                                      - Global Variables added: _KVSV_, SkipPageClosingConfirm
-    //                         1055         new field 50601 Deactivated with Cl. Invoice (Boolean)
-    //                         1093         Implement HIS002
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS044  2020-01-20  DAKO    100049059    New PageAction LinkedJobs
-    // ** 002 HIS061  2020-02-06  DAKO    100049059    New Field "No. of Sub Jobs"
-    // 003 HIS102  2020-07-31  DAKO    KT1082/83    New Fields "Warranty Begin Date", "Warranty End Date", "Warranty Duration", "Planned Warranty Begin Date", "Priority", "Order Estimation"
-    // 004 HIS105  2020-08-11  DAKO                 New PageAction "Excel Export/Import"
-    // 005 HIS108  2020-08-11  DAKO    100058059    New Fields "Request Date", "Offer Date"
-    // 006 HIS140  2020-12-01  DAKO    HIS140       New Action "New Audit"
-    // 007 HIS206  2021-02-12  DAKO    200045731    New Fields "Order Date", "Shipping Date", "Planned Ending Date"
-    // 008 HIS273  2021-06-14  DAKO    200051797    New Field "Business Area"
-    // 009 HIS284  2021-06-15  DAKO    200051037    New Field "Credit Booking"
-    // 010 HIS317  2021-09-01  DAKO    200053195    New PageAction "Guarantee Statements"
-    // 011 HIS     2021-11-10  DAKO    (mr 539)     ECM Bridge
-    // 011 HIS     2022-07-14  DAKO                 New PageActions "Job Costs", "Record Count"
-    // 012 HHX24   2023-02-16  HHX24   HOER46-24    New PageAction "DMS Global-Search"
-    // 013 HIS     2023-03-02  DAKO                 New Field "Product Comm. Grp. Code", "Commission Posted (SP)" + (SP2)
-    // 014 HIS     2023-07-10  DAKO                 New Fields for Audit Result
-    // 015 HIS     2023-07-18  DAKO                 New Field "Job Classification"
-    // 016 HIS     2023-09-06  DAKO                 New Fields "PL AT", "PL AT Name", "PL IT", "PL IT Name"
     layout
     {
         modify("No.")
         {
             AssistEdit = true;
-            Description = 'KVS AssistEdit True';
 
             trigger OnAssistEdit()
             begin
@@ -70,7 +12,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     CurrPage.Update();
             end;
         }
-        addafter(status)
+        addafter(Status)
         {
             field(HISLost; Rec.HISLost)
             {
@@ -216,9 +158,10 @@ pageextension 50037 "HISJob Card" extends "Job Card"
         }
         addafter(Posted)
         {
-            group(HISControl50033)
+            group(HISHoermann)
             {
                 Caption = 'Hörmann', Locked = true;
+                Editable = KVSPSAGlobalAllFieldsEditable;
 
                 field("HISBusiness Area"; Rec."HISBusiness Area")
                 {
@@ -290,7 +233,6 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                 {
                     ApplicationArea = All;
                 }
-                // ToDo : Advance Payment
                 field("HISPost. Sales Inv. Amount Adv."; Rec.HISPostSalesInvAmountAdv)
                 {
                     ApplicationArea = All;
@@ -328,10 +270,12 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     ApplicationArea = All;
                 }
             }
-            group("Hörmann Logistik")
+            group(HISHoermannLogistik)
             {
-                Caption = 'Hörmann Logistik';
+                Caption = 'Hörmann Logistik', Locked = true;
+                Editable = KVSPSAGlobalAllFieldsEditable;
                 Visible = HLGFieldVisible;
+
                 field("HISNo. of Sub Jobs"; Rec."HISNo. of Sub Jobs")
                 {
                     ApplicationArea = All;
@@ -450,7 +394,6 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                 {
                     ApplicationArea = All;
                 }
-                // ToDo : New Fields For HLG Job Information
                 field("HISERP System Customer"; Rec."HISERP System Customer")
                 {
                     ApplicationArea = All;
@@ -471,6 +414,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
             group("HISJob Reporting")
             {
                 Caption = 'Job Reporting';
+                Editable = KVSPSAGlobalAllFieldsEditable;
 
                 field("HISQuote Value (LCY)"; Rec."HISQuote Value (LCY)")
                 {
@@ -490,7 +434,6 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                 {
                     ApplicationArea = All;
                     Caption = 'Guarantee Statements';
-
                     Image = InsuranceRegisters;
                     RunObject = page "HISGuarantee Statement List";
                     RunPageLink = "Job No." = field(filter("No."));
@@ -519,7 +462,6 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                 {
                     ApplicationArea = All;
                     Caption = 'Job Addition Rates';
-
                     Enabled = false;
                     Image = LineDiscount;
                     Promoted = true;
@@ -578,14 +520,13 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                 {
                     ApplicationArea = All;
                     Caption = 'New Audit';
-
                     Image = Answers;
 
                     trigger OnAction()
                     var
                         AuditMgt: Codeunit "HISNew Audit Management";
                     begin
-                        AuditMgt.CreateAudit(enum::HISAuditTypes::Job, Rec."No.", Enum::HISAuditDocumentTypes::Empty, '', '', Rec."Starting Date", Rec."No.");
+                        AuditMgt.CreateAudit(Enum::HISAuditTypes::Job, Rec."No.", Enum::HISAuditDocumentTypes::Empty, '', '', Rec."Starting Date", Rec."No.");
                     end;
                 }
                 action("HISExcel Export/Import")
@@ -642,7 +583,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
 
                     trigger OnAction()
                     var
-                        JobReportingSubscribers: codeunit "HISJob Reporting Subscribers";
+                        JobReportingSubscribers: Codeunit "HISJob Reporting Subscribers";
                     begin
                         JobReportingSubscribers.PrintJobReporting(Rec);
                     end;
@@ -740,38 +681,35 @@ pageextension 50037 "HISJob Card" extends "Job Card"
         TextErrExcelMap: Label 'No Excel Mapping Definitions found.';
         TextSubJobExists: Label 'No Jobs are linked to %1.';
 
-    local procedure HandleUserInteractionOnClosePage(var CloseActionVar: Action): Boolean
+    local procedure HandleUserInteractionOnClosePage(var CloseAction: Action): Boolean
     var
-        JobSetupLoc: Record "Jobs Setup";
+        JobsSetup: Record "Jobs Setup";
         PSAMandatoryFieldsLibLoc: Codeunit "KVSPSA Mandatory Fields Lib";
         C_ClosePageConfirm: Label 'Do you want to finish project maintenance?';
     begin
-        // START KVS001.stw
         if SkipPageClosingConfirm then
             exit(true);
 
-        JobSetupLoc.Get();
+        if CloseAction <> Action::OK then
+            exit(true);
 
-        if (CloseActionVar <> Action::OK) or
-           not JobSetupLoc."HISConfRelease Close Job Card"
-        then
-            exit(true);  // HIS.DAKO
-        //ToDo : Sanction Check Maintenance
+        JobsSetup.Get();
+
+        if not JobsSetup."HISConfRelease Close Job Card" then
+            exit(true);
+
         if Rec.KVSPSAMaintenance <> Rec.KVSPSAMaintenance::"In Progress" then
-            // EXIT;
-            exit(true);  // HIS.DAKO
+            exit(true);
 
         if Confirm(C_ClosePageConfirm, false) then begin
             PSAMandatoryFieldsLibLoc.FinishJob(Rec);
             if Rec.KVSPSAStatusCheckingMandFields = Rec.KVSPSAStatusCheckingMandFields::Incomplete then
-                exit(false)
-            else begin
-                CurrPage.Editable(false);
-                exit(true);
-            end;
+                exit(false);
+
+            CurrPage.Editable(false);
+            exit(true);
         end;
         exit(true);
-        // STOP KVS001.stw
     end;
 
     local procedure SetHLGFieldsVisible()
@@ -782,4 +720,3 @@ pageextension 50037 "HISJob Card" extends "Job Card"
         HLGFieldVisible := JobSetup."HISUse HLG Job Fields";
     end;
 }
-

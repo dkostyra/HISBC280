@@ -1,9 +1,9 @@
-tableextension 50226 "HISKVSKBAIssuedPOrdConfRemHdr" extends KVSKBAIssuedPOrdConfRemHdr
+tableextension 50226 HISKVSKBAIssuedPOrdConfRemHdr extends KVSKBAIssuedPOrdConfRemHdr
 {
     trigger OnBeforeDelete()
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         DeleteUnprintedDocumentQst: Label '%1 %2 was not printed. Do you want to delete anyway?';
-        ConfirmManagement: codeunit "Confirm Management";
     begin
         if Rec.IsTemporary() then
             exit;

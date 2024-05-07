@@ -26,13 +26,8 @@ page 50612 "HISEffort Ranges"
         }
         area(FactBoxes)
         {
-            systempart(Links; Links)
-            {
-            }
-            systempart(Notes; Notes)
-            {
-            }
+            systempart(Links; Links) { }
+            systempart(Notes; Notes) { }
         }
     }
 }
-

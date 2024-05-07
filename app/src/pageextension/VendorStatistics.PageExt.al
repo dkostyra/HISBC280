@@ -7,4 +7,3 @@ pageextension 50064 "HISVendor Statistics" extends "Vendor Statistics"
         HISVendorFilter.SetVendorFilter(Rec)
     end;
 }
-

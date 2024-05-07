@@ -1,4 +1,4 @@
-tableextension 50193 "HISKVSPSATVCalendarCodeSetup" extends KVSPSATVCalendarCodeSetup
+tableextension 50193 HISKVSPSATVCalendarCodeSetup extends KVSPSATVCalendarCodeSetup
 {
     fields
     {

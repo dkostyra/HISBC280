@@ -6,27 +6,23 @@ tableextension 50052 "HISSales & Receivables Setup" extends "Sales & Receivables
         {
             Caption = 'Text Code for Sales Invoice';
             DataClassification = CustomerContent;
-
             TableRelation = "Standard Text";
         }
         field(50001; HISTextCodeforSalesCrMemo; Code[20])
         {
             Caption = 'Text Code for Sales Cr. Memo';
             DataClassification = CustomerContent;
-
             TableRelation = "Standard Text";
         }
         field(50002; HISPrintPaymInfoonSalesInv; Boolean)
         {
             Caption = 'Print Payment Infotext on Sales Invoice';
             DataClassification = CustomerContent;
-
         }
         field(50003; "HISPerformance Date Necessary"; Option)
         {
             Caption = 'Performance Date Necessary';
             DataClassification = CustomerContent;
-
             OptionCaption = 'No,Release,Posting';
             OptionMembers = No,Release,Posting;
         }
@@ -40,7 +36,6 @@ tableextension 50052 "HISSales & Receivables Setup" extends "Sales & Receivables
         {
             Caption = 'No Document Posting without Job No.';
             DataClassification = CustomerContent;
-
         }
         field(50015; HISAllownottoprintSalesLines; Boolean)
         {

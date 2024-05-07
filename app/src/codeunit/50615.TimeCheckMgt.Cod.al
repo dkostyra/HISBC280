@@ -7,94 +7,6 @@ codeunit 50615 "HISTime Check Mgt."
         C_KVS_ResourceUnknownErr: Label 'Please enter Resource No. first.';
         C_KVS_TVNotImplementedErr: Label 'TV Integration for Default Start/End Times is not yet implemented.';
 
-    // ToDo : Missing Event
-    // [EventSubscriber(ObjectType::Codeunit, 5026225, 'OnBeforeReleaseZDEHeader', '', false, false)]
-    // local procedure CheckTimesZDEHeaderOnRelease(var ZDEHeaderVar: Record "KVSPSAZDE-Header")
-    // var
-    //     TimeCheckSetupLoc: Record "HISTime Check Setup";
-    //     TimeCheckStageLoc: Record "HISTime Check Stage";
-    // begin
-    //     //IF ZDEHeaderVar.Status <> ZDEHeaderVar.Status::released THEN BEGIN  // HIS.DAKO--
-    //     if ZDEHeaderVar.Status = ZDEHeaderVar.Status::released then begin     // HIS.DAKO++
-    //         exit;
-    //     end;
-
-    //     if not TimeCheckSetupLoc.Get then begin
-    //         exit;
-    //     end;
-    //     if not TimeCheckSetupLoc."Time Check Activated" then begin
-    //         exit;
-    //     end;
-
-    //     ZDEHeaderVar.CalcFields("Qty. Allocated");
-    //     TimeCheckStageLoc.SetFilter("From Minimum Working Time (H.)", '..%1', ZDEHeaderVar."Qty. Allocated");
-
-    //     // Keine Einrichtung oder Menge noch nicht erreicht.
-    //     if not TimeCheckStageLoc.FindLast then begin
-    //         exit;
-    //     end;
-
-    //     if ZDEHeaderVar."Break Time" < TimeCheckStageLoc."Minimum Break (H.)" then begin
-    //         Error(C_KVS_MakeMoreBreaksErr,
-    //           TimeCheckStageLoc."From Minimum Working Time (H.)", TimeCheckStageLoc."Minimum Break (H.)",
-    //           TimeCheckStageLoc."Minimum Break (H.)" - ZDEHeaderVar."Break Time", ZDEHeaderVar.Date);
-    //     end;
-    //     if not TimeCheckStageLoc.Allowed then begin
-    //         Error(C_KVS_BurnOutErr, ZDEHeaderVar.Date, TimeCheckStageLoc."From Minimum Working Time (H.)");
-    //     end;
-    // end;
-
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAZDE-Header", OnBeforeInsertEvent, '', false, false)]
-    local procedure SetDefaultValuesInZDEHeaderInsert(var Rec: Record "KVSPSAZDE-Header"; RunTrigger: Boolean)
-    var
-        BreakLoc: Decimal;
-        EndTimeLoc: Time;
-        StartTimeLoc: Time;
-    begin
-        GetDefaultValues(Rec."No.", StartTimeLoc, EndTimeLoc, BreakLoc);
-        if (BreakLoc = 0) and
-           (StartTimeLoc = 0T) and
-           (EndTimeLoc = 0T)
-        then
-            exit;
-
-        if Rec."From Time" = 0T then
-            Rec.Validate("From Time", StartTimeLoc);
-        if Rec."To Time" = 0T then
-            Rec.Validate("To Time", EndTimeLoc);
-        if Rec."Break Time" = 0 then
-            Rec.Validate("Break Time", BreakLoc);
-    end;
-
-    internal procedure GetDefaultValues(ResNoPar: Code[20]; var StartTimeVar: Time; var EndTimeVar: Time; var BreakVar: Decimal)
-    var
-        TimeCheckSetupLoc: Record "HISTime Check Setup";
-        ResourceLoc: Record Resource;
-        WorkHourTemplate: Record "Work-Hour Template";
-    begin
-        if not TimeCheckSetupLoc.Get() then
-            exit;
-
-        case TimeCheckSetupLoc."Default Time Source" of
-            Enum::HISTimeSource::None:
-                exit;
-            Enum::HISTimeSource::Setup:
-                begin
-                    StartTimeVar := TimeCheckSetupLoc."Default Start Time ZDE";
-                    EndTimeVar := TimeCheckSetupLoc."Default End Time ZDE";
-                    BreakVar := TimeCheckSetupLoc."Default Break in hrs.";
-                end;
-            Enum::HISTimeSource::"WorkTemplate":
-                if ResourceLoc.Get(ResNoPar) then
-                    if ResourceLoc."KVSPSAWorking Hour Template" <> '' then begin
-                        WorkHourTemplate.Get(ResourceLoc."KVSPSAWorking Hour Template");
-                        StartTimeVar := WorkHourTemplate."HISDefault Start Time ZDE";
-                        EndTimeVar := WorkHourTemplate."HISDefault End Time ZDE";
-                        BreakVar := WorkHourTemplate.KVSPSADefaultBreakTime;
-                    end;
-        end;
-    end;
-
     internal procedure CopyLastZDEtoZDE(NoPar: Code[20]; DatePar: Date)
     var
         ZDEHeaderLoc: Record "KVSPSAZDE-Header";
@@ -145,6 +57,35 @@ codeunit 50615 "HISTime Check Mgt."
             end;
         // HIS281.DAKO--
         until TEMPZDELineLoc.Next() = 0;
+    end;
+
+    internal procedure GetDefaultValues(ResNoPar: Code[20]; var StartTimeVar: Time; var EndTimeVar: Time; var BreakVar: Decimal)
+    var
+        TimeCheckSetupLoc: Record "HISTime Check Setup";
+        ResourceLoc: Record Resource;
+        WorkHourTemplate: Record "Work-Hour Template";
+    begin
+        if not TimeCheckSetupLoc.Get() then
+            exit;
+
+        case TimeCheckSetupLoc."Default Time Source" of
+            Enum::HISTimeSource::None:
+                exit;
+            Enum::HISTimeSource::Setup:
+                begin
+                    StartTimeVar := TimeCheckSetupLoc."Default Start Time ZDE";
+                    EndTimeVar := TimeCheckSetupLoc."Default End Time ZDE";
+                    BreakVar := TimeCheckSetupLoc."Default Break in hrs.";
+                end;
+            Enum::HISTimeSource::WorkTemplate:
+                if ResourceLoc.Get(ResNoPar) then
+                    if ResourceLoc."KVSPSAWorking Hour Template" <> '' then begin
+                        WorkHourTemplate.Get(ResourceLoc."KVSPSAWorking Hour Template");
+                        StartTimeVar := WorkHourTemplate."HISDefault Start Time ZDE";
+                        EndTimeVar := WorkHourTemplate."HISDefault End Time ZDE";
+                        BreakVar := WorkHourTemplate.KVSPSADefaultBreakTime;
+                    end;
+        end;
     end;
 
     local procedure GetOldZDELines(var ZDELineBufferVar: Record "KVSPSAZDE-Line"; NoPar: Code[20]; DatePar: Date)
@@ -220,5 +161,64 @@ codeunit 50615 "HISTime Check Mgt."
             exit(false);
         exit(true);
         // HIS281.DAKO--
+    end;
+
+    // ToDo : Missing Event
+    // [EventSubscriber(ObjectType::Codeunit, 5026225, 'OnBeforeReleaseZDEHeader', '', false, false)]
+    // local procedure CheckTimesZDEHeaderOnRelease(var ZDEHeaderVar: Record "KVSPSAZDE-Header")
+    // var
+    //     TimeCheckSetupLoc: Record "HISTime Check Setup";
+    //     TimeCheckStageLoc: Record "HISTime Check Stage";
+    // begin
+    //     //IF ZDEHeaderVar.Status <> ZDEHeaderVar.Status::released THEN BEGIN  // HIS.DAKO--
+    //     if ZDEHeaderVar.Status = ZDEHeaderVar.Status::released then begin     // HIS.DAKO++
+    //         exit;
+    //     end;
+
+    //     if not TimeCheckSetupLoc.Get then begin
+    //         exit;
+    //     end;
+    //     if not TimeCheckSetupLoc."Time Check Activated" then begin
+    //         exit;
+    //     end;
+
+    //     ZDEHeaderVar.CalcFields("Qty. Allocated");
+    //     TimeCheckStageLoc.SetFilter("From Minimum Working Time (H.)", '..%1', ZDEHeaderVar."Qty. Allocated");
+
+    //     // Keine Einrichtung oder Menge noch nicht erreicht.
+    //     if not TimeCheckStageLoc.FindLast then begin
+    //         exit;
+    //     end;
+
+    //     if ZDEHeaderVar."Break Time" < TimeCheckStageLoc."Minimum Break (H.)" then begin
+    //         Error(C_KVS_MakeMoreBreaksErr,
+    //           TimeCheckStageLoc."From Minimum Working Time (H.)", TimeCheckStageLoc."Minimum Break (H.)",
+    //           TimeCheckStageLoc."Minimum Break (H.)" - ZDEHeaderVar."Break Time", ZDEHeaderVar.Date);
+    //     end;
+    //     if not TimeCheckStageLoc.Allowed then begin
+    //         Error(C_KVS_BurnOutErr, ZDEHeaderVar.Date, TimeCheckStageLoc."From Minimum Working Time (H.)");
+    //     end;
+    // end;
+
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAZDE-Header", OnBeforeInsertEvent, '', false, false)]
+    local procedure SetDefaultValuesInZDEHeaderInsert(var Rec: Record "KVSPSAZDE-Header"; RunTrigger: Boolean)
+    var
+        BreakLoc: Decimal;
+        EndTimeLoc: Time;
+        StartTimeLoc: Time;
+    begin
+        GetDefaultValues(Rec."No.", StartTimeLoc, EndTimeLoc, BreakLoc);
+        if (BreakLoc = 0) and
+           (StartTimeLoc = 0T) and
+           (EndTimeLoc = 0T)
+        then
+            exit;
+
+        if Rec."From Time" = 0T then
+            Rec.Validate("From Time", StartTimeLoc);
+        if Rec."To Time" = 0T then
+            Rec.Validate("To Time", EndTimeLoc);
+        if Rec."Break Time" = 0 then
+            Rec.Validate("Break Time", BreakLoc);
     end;
 }

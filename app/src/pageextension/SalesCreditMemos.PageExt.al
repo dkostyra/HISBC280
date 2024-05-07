@@ -7,7 +7,6 @@ pageextension 50159 "HISSales Credit Memos" extends "Sales Credit Memos"
             group(HISPrint)
             {
                 Caption = 'Print';
-
                 Image = Print;
             }
             action("HISProforma-Credit Memo")

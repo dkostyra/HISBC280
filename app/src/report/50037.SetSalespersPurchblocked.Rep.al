@@ -42,9 +42,7 @@ report 50037 "Set Salespers./Purch. blocked"
         }
     }
 
-    labels
-    {
-    }
+    labels { }
 
     var
         BlockedForLeavingDateTxt: Label 'Blocked because leaving date reached.';

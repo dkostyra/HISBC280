@@ -104,12 +104,9 @@ page 50033 "HISAudit Card"
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
-            systempart(Notes; Notes)
-            {
-            }
-
+            systempart(Notes; Notes) { }
         }
     }
 
@@ -128,8 +125,6 @@ page 50033 "HISAudit Card"
                 begin
                     ExcelMappingHeader.RunExcelDefinition(Page::"HISAudit Card");
                 end;
-
-
             }
             action(Release)
             {
@@ -186,7 +181,7 @@ page 50033 "HISAudit Card"
     trigger OnAfterGetRecord()
     begin
 
-        CurrPage.AuditSubpage.PAGE.SetPagelayout(IsOnlyBoolean);
+        CurrPage.AuditSubpage.Page.SetPagelayout(IsOnlyBoolean());
     end;
 
     trigger OnNewRecord(BelowxRec: Boolean)
@@ -194,7 +189,6 @@ page 50033 "HISAudit Card"
         Rec."User ID" := UserId;
         Rec.Date := WorkDate();
     end;
-
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean
     var

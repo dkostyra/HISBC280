@@ -73,4 +73,3 @@ pageextension 50100 "HISAssembly Order" extends "Assembly Order"
         }
     }
 }
-

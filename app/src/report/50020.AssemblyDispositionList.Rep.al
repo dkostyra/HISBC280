@@ -31,37 +31,19 @@ report 50020 "HISAssembly Disposition List"
             DataItemTableView = sorting("Document Type", "No.");
             PrintOnlyIfDetail = true;
             RequestFilterFields = "Document Type", "No.";
-            column(CompanyName; CompanyName)
-            {
-            }
-            column(Desc2_AssemblyHdr; "Description 2")
-            {
-            }
-            column(Desc_AssemblyHdr; Description)
-            {
-            }
-            column(Filter_AssemblyHdr; AssemblyFilter)
-            {
-            }
-            column(ItemNo; "Item No.")
-            {
-            }
-            column(No_AssemblyHdr; "No.")
-            {
-            }
+            column(CompanyName; CompanyName) { }
+            column(Desc2_AssemblyHdr; "Description 2") { }
+            column(Desc_AssemblyHdr; Description) { }
+            column(Filter_AssemblyHdr; AssemblyFilter) { }
+            column(ItemNo; "Item No.") { }
+            column(No_AssemblyHdr; "No.") { }
             column(Qty_AssemblyHdr; Quantity)
             {
                 IncludeCaption = true;
             }
-            column(SourceNo_AssemblyHdr; 'Source No.')
-            {
-            }
-            column(Status_AssemblyHdr; Status)
-            {
-            }
-            column(TableCaptionFilter; TableCaption + ':' + AssemblyFilter)
-            {
-            }
+            column(SourceNo_AssemblyHdr; 'Source No.') { }
+            column(Status_AssemblyHdr; Status) { }
+            column(TableCaptionFilter; TableCaption + ':' + AssemblyFilter) { }
             dataitem("Assembly Line"; "Assembly Line")
             {
                 DataItemLink = "Document Type" = field("Document Type"), "Document No." = field("No.");

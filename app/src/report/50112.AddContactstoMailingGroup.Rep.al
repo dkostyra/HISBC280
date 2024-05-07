@@ -1,4 +1,4 @@
-report 50112 "HISAddContactsToMailingGroup"
+report 50112 HISAddContactsToMailingGroup
 {
     ApplicationArea = All;
     Caption = 'Add Contacts to Mailing Group';
@@ -104,9 +104,7 @@ report 50112 "HISAddContactsToMailingGroup"
         }
     }
 
-    labels
-    {
-    }
+    labels { }
 
     trigger OnInitReport()
     begin
@@ -129,6 +127,14 @@ report 50112 "HISAddContactsToMailingGroup"
     internal procedure SetMailingList(pCode: Code[20])
     begin
         MailingListCode := pCode;
+    end;
+
+    local procedure InsertContact(ListCode: Code[20]; ContNo: Code[20])
+    begin
+        TempMailingList.Init();
+        TempMailingList."Mailing Group Code" := ListCode;
+        TempMailingList.Validate("Contact No.", ContNo);
+        TempMailingList.Insert();
     end;
 
     local procedure IsInList(ListCode: Code[20]; ContNo: Code[20]): Boolean
@@ -156,13 +162,5 @@ report 50112 "HISAddContactsToMailingGroup"
             exit(true);
 
         exit(false);
-    end;
-
-    local procedure InsertContact(ListCode: Code[20]; ContNo: Code[20])
-    begin
-        TempMailingList.Init();
-        TempMailingList."Mailing Group Code" := ListCode;
-        TempMailingList.Validate("Contact No.", ContNo);
-        TempMailingList.Insert();
     end;
 }

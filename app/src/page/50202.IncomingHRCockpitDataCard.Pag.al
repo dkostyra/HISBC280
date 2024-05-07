@@ -107,4 +107,3 @@ page 50202 "Incoming HR Cockpit Data Card"
     var
         C_TrasferDataQst: Label 'Do you want to transfer the HR Data?';
 }
-

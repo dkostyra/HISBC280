@@ -36,4 +36,3 @@ page 50056 "HISAudit Sequence"
         Rec."No. of Audits in Period" := 1;
     end;
 }
-

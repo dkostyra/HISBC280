@@ -45,9 +45,7 @@ report 50072 "HISAdd Resources To Inventory"
         }
     }
 
-    labels
-    {
-    }
+    labels { }
 
     trigger OnPreReport()
     begin

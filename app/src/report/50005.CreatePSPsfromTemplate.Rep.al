@@ -44,9 +44,7 @@ report 50005 "HISCreate PSPs from Template"
         }
     }
 
-    labels
-    {
-    }
+    labels { }
 
     var
         Window: Dialog;

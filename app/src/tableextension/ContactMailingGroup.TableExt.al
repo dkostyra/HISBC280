@@ -95,10 +95,10 @@ tableextension 50080 "HISContact Mailing Group" extends "Contact Mailing Group"
         }
         field(50013; "HISSalesperson Name"; Text[50])
         {
+            CalcFormula = lookup("Salesperson/Purchaser".Name where(Code = field("HISSalesperson Code")));
             Caption = 'Salesperson Name';
             Editable = false;
             FieldClass = FlowField;
-            CalcFormula = lookup("Salesperson/Purchaser".name where(code = field("HISSalesperson Code")));
         }
         field(50014; "HISResource blocked"; Boolean)
         {

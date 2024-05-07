@@ -178,4 +178,3 @@ page 50050 "HISEPlan Item Im-/Export"
     var
         EplanMgt: Codeunit "HISEPlan Mgt";
 }
-

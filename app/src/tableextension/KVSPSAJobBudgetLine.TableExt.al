@@ -501,42 +501,6 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
         }
     }
 
-    local procedure FillEffortType()
-    var
-        GLAccount: Record "G/L Account";
-        Item: Record Item;
-        Resource: Record Resource;
-        ResourceGroup: Record "Resource Group";
-    begin
-        if Rec."No." = '' then
-            exit;
-
-        case Rec.Type of
-            Rec.Type::"G/L Account":
-                begin
-                    GLAccount.Get(Rec."No.");
-                    Rec."HISEffort Type Code" := GLAccount."HISEffort Type Code";
-                end;
-            Rec.Type::"Group (Resource)":
-                begin
-                    ResourceGroup.Get(Rec."No.");
-                    Rec."HISEffort Type Code" := ResourceGroup."HISEffort Type Code";
-                end;
-            Rec.Type::Item:
-                begin
-                    Item.Get(Rec."No.");
-                    Rec."HISEffort Type Code" := Item."HISEffort Type Code";
-                end;
-            Rec.Type::Resource:
-                begin
-                    Resource.Get(Rec."No.");
-                    Rec."HISEffort Type Code" := Resource."HISEffort Type Code";
-                end;
-            else
-                Rec.FieldError(Rec.Type);
-        end;
-    end;
-
     internal procedure GetGeneralProductPostingGroup(): Code[20]
     var
         GLAccount: Record "G/L Account";
@@ -573,6 +537,42 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
                 end;
             else
                 Rec.FieldError(Type);
+        end;
+    end;
+
+    local procedure FillEffortType()
+    var
+        GLAccount: Record "G/L Account";
+        Item: Record Item;
+        Resource: Record Resource;
+        ResourceGroup: Record "Resource Group";
+    begin
+        if Rec."No." = '' then
+            exit;
+
+        case Rec.Type of
+            Rec.Type::"G/L Account":
+                begin
+                    GLAccount.Get(Rec."No.");
+                    Rec."HISEffort Type Code" := GLAccount."HISEffort Type Code";
+                end;
+            Rec.Type::"Group (Resource)":
+                begin
+                    ResourceGroup.Get(Rec."No.");
+                    Rec."HISEffort Type Code" := ResourceGroup."HISEffort Type Code";
+                end;
+            Rec.Type::Item:
+                begin
+                    Item.Get(Rec."No.");
+                    Rec."HISEffort Type Code" := Item."HISEffort Type Code";
+                end;
+            Rec.Type::Resource:
+                begin
+                    Resource.Get(Rec."No.");
+                    Rec."HISEffort Type Code" := Resource."HISEffort Type Code";
+                end;
+            else
+                Rec.FieldError(Rec.Type);
         end;
     end;
 }

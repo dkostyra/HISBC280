@@ -1,4 +1,4 @@
-pageextension 50119 "HISPurchaseOrderArchiveSubform" extends "Purchase Order Archive Subform"
+pageextension 50119 HISPurchaseOrderArchiveSubform extends "Purchase Order Archive Subform"
 {
     actions
     {

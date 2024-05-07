@@ -1,4 +1,4 @@
-tableextension 50379 "HISTempVisionSetupVol3TVX" extends TempVisionSetupVol3TVX
+tableextension 50379 HISTempVisionSetupVol3TVX extends TempVisionSetupVol3TVX
 {
     fields
     {

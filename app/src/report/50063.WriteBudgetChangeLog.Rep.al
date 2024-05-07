@@ -29,9 +29,7 @@ report 50063 "HISWrite Budget Change Log"
         }
     }
 
-    labels
-    {
-    }
+    labels { }
 
     var
         BudgetEntry: Record "HISJob Budget Change Log";

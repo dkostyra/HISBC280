@@ -1,4 +1,4 @@
-pageextension 50137 "HISInventoryPostingSetupCard" extends "Inventory Posting Setup Card"
+pageextension 50137 HISInventoryPostingSetupCard extends "Inventory Posting Setup Card"
 {
     layout
     {
@@ -38,4 +38,3 @@ pageextension 50137 "HISInventoryPostingSetupCard" extends "Inventory Posting Se
         PostInvAdjmtAccountsVisible := InventorySetup.HISPostInvAdjmtwithChanges;
     end;
 }
-

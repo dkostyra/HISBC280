@@ -24,9 +24,7 @@ tableextension 50027 "HISSales Cr.Memo Header" extends "Sales Cr.Memo Header"
     }
     keys
     {
-        key(HISKey1; "HISDocument Archived")
-        {
-        }
+        key(HISKey1; "HISDocument Archived") { }
         // TODO : Check with newer Version 24.0
     }
 }

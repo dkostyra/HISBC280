@@ -2,9 +2,9 @@ page 50074 "HISContact Industry Group Sub"
 {
     ApplicationArea = All;
     Caption = 'Contact Industry Group Sub';
+    Editable = true;
     PageType = ListPart;
     SourceTable = "Contact Industry Group";
-    Editable = true;
 
     layout
     {
@@ -26,7 +26,6 @@ page 50074 "HISContact Industry Group Sub"
 
     trigger OnInsertRecord(BelowxRec: Boolean): Boolean
     begin
-        Rec.Testfield("Contact No.");
+        Rec.TestField("Contact No.");
     end;
 }
-

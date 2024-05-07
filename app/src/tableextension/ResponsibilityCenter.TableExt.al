@@ -2,7 +2,7 @@ tableextension 50074 HISResponsibilityCenter extends "Responsibility Center"
 {
     trigger OnBeforeRename()
     var
-        NewAdditionRate, ExistingAdditionRate : Record HISAdditionRate;
+        ExistingAdditionRate, NewAdditionRate : Record HISAdditionRate;
     begin
         ExistingAdditionRate.SetRange(ResponsibilityCenter, xRec.Code);
         if not ExistingAdditionRate.FindSet(true) then

@@ -39,7 +39,7 @@ pageextension 50011 "HISVendor Card" extends "Vendor Card"
                     rOutlAgree: Record "HISOutline Agreement";
                     pOutlAgree: Page "HISOutline Agreements";
                 begin
-                    rOutlAgree.SetRange("Agreement Partner Type", enum::HISPartnerType::Vendor);
+                    rOutlAgree.SetRange("Agreement Partner Type", Enum::HISPartnerType::Vendor);
                     rOutlAgree.SetRange("Customer No.", Rec."No.");
                     rOutlAgree.SetFilter("Ending Date", '>%1|%2', WorkDate(), 0D);
                     pOutlAgree.SetTableView(rOutlAgree);
@@ -52,7 +52,6 @@ pageextension 50011 "HISVendor Card" extends "Vendor Card"
             field("HISMin. Order Value"; Rec."HISMin. Order Value")
             {
                 ApplicationArea = All;
-
             }
         }
         addafter("Creditor No.")
@@ -77,7 +76,7 @@ pageextension 50011 "HISVendor Card" extends "Vendor Card"
                 var
                     NewAuditManagment: Codeunit "HISNew Audit Management";
                 begin
-                    NewAuditManagment.CreateAudit(enum::HISAuditTypes::Vendor, Rec."No.", Enum::HISAuditDocumentTypes::Empty, '', '', WorkDate(), '');
+                    NewAuditManagment.CreateAudit(Enum::HISAuditTypes::Vendor, Rec."No.", Enum::HISAuditDocumentTypes::Empty, '', '', WorkDate(), '');
                 end;
             }
             action("HISAudit Sequence Setup")
@@ -89,11 +88,10 @@ pageextension 50011 "HISVendor Card" extends "Vendor Card"
                 var
                     NewAuditManagment: Codeunit "HISNew Audit Management";
                 begin
-                    NewAuditManagment.CreateSequence(enum::HISAuditTypes::Vendor, Rec."No.");
+                    NewAuditManagment.CreateSequence(Enum::HISAuditTypes::Vendor, Rec."No.");
                 end;
             }
         }
-
     }
     trigger OnOpenPage()
     var
@@ -106,10 +104,9 @@ pageextension 50011 "HISVendor Card" extends "Vendor Card"
     var
         OutlineAgreement: Record "HISOutline Agreement";
     begin
-        OutlineAgreement.SetRange("Agreement Partner Type", enum::HISPartnerType::Vendor);
+        OutlineAgreement.SetRange("Agreement Partner Type", Enum::HISPartnerType::Vendor);
         OutlineAgreement.SetRange("Customer No.", Rec."No.");
         OutlineAgreement.SetFilter("Ending Date", '>%1|%2', WorkDate(), 0D);
         exit(OutlineAgreement.Count);
     end;
 }
-

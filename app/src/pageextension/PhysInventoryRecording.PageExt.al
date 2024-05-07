@@ -46,4 +46,3 @@ pageextension 50140 "HISPhys. Inventory Recording" extends "Phys. Inventory Reco
         }
     }
 }
-

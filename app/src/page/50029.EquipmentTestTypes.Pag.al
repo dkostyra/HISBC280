@@ -32,4 +32,3 @@ page 50029 "HISEquipment Test Types"
         Rec.SetRange(Blocked, false);
     end;
 }
-

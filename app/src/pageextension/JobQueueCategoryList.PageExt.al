@@ -1,4 +1,4 @@
-pageextension 50099 "HISJobQueueCategoryList" extends "Job Queue Category List"
+pageextension 50099 HISJobQueueCategoryList extends "Job Queue Category List"
 {
     layout
     {
@@ -15,4 +15,3 @@ pageextension 50099 "HISJobQueueCategoryList" extends "Job Queue Category List"
         }
     }
 }
-

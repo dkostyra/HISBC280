@@ -1,4 +1,4 @@
-pageextension 50641 "HISCDCDocumentSplitandMerge" extends "CDC Document Split and Merge"
+pageextension 50641 HISCDCDocumentSplitandMerge extends "CDC Document Split and Merge"
 {
     // HIS.DAKO 2022-11-18  New Fields "E-Mail Date", "E-Mail Subject"
     layout
@@ -16,4 +16,3 @@ pageextension 50641 "HISCDCDocumentSplitandMerge" extends "CDC Document Split an
         }
     }
 }
-

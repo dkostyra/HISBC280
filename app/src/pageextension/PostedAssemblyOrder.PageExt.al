@@ -1,10 +1,10 @@
-pageextension 50103 "HISPosted Assembly Order" extends "Posted Assembly Order"
+pageextension 50103 HISPostedAssemblyOrder extends "Posted Assembly Order"
 {
     layout
     {
         addafter(Lines)
         {
-            part("Assembly Spare Parts"; "HISPosted Assembly Spare Parts")
+            part(HISAssemblySpareParts; HISPostedAssemblySpareParts)
             {
                 ApplicationArea = All;
                 Caption = 'Assembly Spare Parts';
@@ -14,7 +14,7 @@ pageextension 50103 "HISPosted Assembly Order" extends "Posted Assembly Order"
                               order(ascending)
                               where(Type = const("Spare Part"));
             }
-            part("Assembly Package"; "HISPosted Assembly Packing")
+            part(HISAssemblyPackage; HISPostedAssemblyPacking)
             {
                 ApplicationArea = All;
                 Caption = 'Assembly Package';
@@ -28,24 +28,18 @@ pageextension 50103 "HISPosted Assembly Order" extends "Posted Assembly Order"
     }
     actions
     {
-        //Unsupported feature: Code Modification on "Print(Action 28).OnAction".
+        modify(Print)
+        {
+            Description = 'Prevents printing empty records.';
 
-        //trigger OnAction()
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        CurrPage.SetSelectionFilter(PostedAssemblyHeader);
-        PostedAssemblyHeader.PrintRecords(true);
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        CurrPage.SetSelectionFilter(PostedAssemblyHeader);
-        if PostedAssemblyHeader.FindFirst then  // HIS.DAKO++
-          PostedAssemblyHeader.PrintRecords(true);
-        */
-        //end;
+            trigger OnBeforeAction()
+            var
+                PostedAssemblyHeader: Record "Posted Assembly Header";
+            begin
+                CurrPage.SetSelectionFilter(PostedAssemblyHeader);
+                if not PostedAssemblyHeader.FindFirst() then
+                    Error('');
+            end;
+        }
     }
 }

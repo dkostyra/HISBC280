@@ -4,7 +4,7 @@ tableextension 50063 "HISTime Sheet Line" extends "Time Sheet Line"
     var
         TimeSheetHeader: Record "Time Sheet Header";
     begin
-        TimeSheetHeader.get(rec."Time Sheet No.");
+        TimeSheetHeader.Get(Rec."Time Sheet No.");
         TimeSheetHeader.StartPersPlanningT();
     end;
 }

@@ -10597,83 +10597,56 @@ End Function
   <DataSets>
     <DataSet Name="DataSet_Result">
       <Fields>
-        <Field Name="DocType">
-          <DataField>DocType</DataField>
-        </Field>
         <Field Name="DocHeader_No">
           <DataField>DocHeader_No</DataField>
         </Field>
-        <Field Name="DocHeader_Sell_to_Customer_No__">
-          <DataField>DocHeader_Sell_to_Customer_No__</DataField>
+        <Field Name="DocType">
+          <DataField>DocType</DataField>
         </Field>
-        <Field Name="PageNo">
-          <DataField>PageNo</DataField>
+        <Field Name="BankDetailCaptionCaption">
+          <DataField>BankDetailCaptionCaption</DataField>
         </Field>
-        <Field Name="DocDate">
-          <DataField>DocDate</DataField>
+        <Field Name="C_KVS_OrderNo_Caption">
+          <DataField>C_KVS_OrderNo_Caption</DataField>
         </Field>
-        <Field Name="CompanyInfo__Home_Page_">
-          <DataField>CompanyInfo__Home_Page_</DataField>
+        <Field Name="C_KVS_Performance_Caption">
+          <DataField>C_KVS_Performance_Caption</DataField>
         </Field>
-        <Field Name="CompanyInfo__E_Mail_">
-          <DataField>CompanyInfo__E_Mail_</DataField>
+        <Field Name="C_KVS_PlaceOfPerformance_Caption">
+          <DataField>C_KVS_PlaceOfPerformance_Caption</DataField>
         </Field>
-        <Field Name="CompanyInfo__Fax_No__">
-          <DataField>CompanyInfo__Fax_No__</DataField>
+        <Field Name="C_KVS_Vendor_Caption">
+          <DataField>C_KVS_Vendor_Caption</DataField>
         </Field>
-        <Field Name="CompanyInfo__Phone_No__">
-          <DataField>CompanyInfo__Phone_No__</DataField>
+        <Field Name="CommercialRegisterCaption">
+          <DataField>CommercialRegisterCaption</DataField>
         </Field>
-        <Field Name="DocHeader_NoPL">
-          <DataField>DocHeader_NoPL</DataField>
+        <Field Name="CompanyAddr1">
+          <DataField>CompanyAddr1</DataField>
         </Field>
-        <Field Name="CompanyAddrLeft6">
-          <DataField>CompanyAddrLeft6</DataField>
+        <Field Name="CompanyAddr2">
+          <DataField>CompanyAddr2</DataField>
         </Field>
-        <Field Name="CompanyAddrLeft5">
-          <DataField>CompanyAddrLeft5</DataField>
+        <Field Name="CompanyAddr3">
+          <DataField>CompanyAddr3</DataField>
         </Field>
-        <Field Name="CopyText">
-          <DataField>CopyText</DataField>
-        </Field>
-        <Field Name="CompanyAddrLeft4">
-          <DataField>CompanyAddrLeft4</DataField>
-        </Field>
-        <Field Name="ShipToAddr7">
-          <DataField>ShipToAddr7</DataField>
-        </Field>
-        <Field Name="ShipToAddr8">
-          <DataField>ShipToAddr8</DataField>
-        </Field>
-        <Field Name="ShipToAddr6">
-          <DataField>ShipToAddr6</DataField>
-        </Field>
-        <Field Name="ShipToAddr5">
-          <DataField>ShipToAddr5</DataField>
-        </Field>
-        <Field Name="ShipToAddr4">
-          <DataField>ShipToAddr4</DataField>
-        </Field>
-        <Field Name="ShipToAddr3">
-          <DataField>ShipToAddr3</DataField>
-        </Field>
-        <Field Name="ShipToAddr2">
-          <DataField>ShipToAddr2</DataField>
-        </Field>
-        <Field Name="CompanyAddrLeft3">
-          <DataField>CompanyAddrLeft3</DataField>
-        </Field>
-        <Field Name="ShipToAddr1">
-          <DataField>ShipToAddr1</DataField>
+        <Field Name="CompanyAddrLeft1">
+          <DataField>CompanyAddrLeft1</DataField>
         </Field>
         <Field Name="CompanyAddrLeft2">
           <DataField>CompanyAddrLeft2</DataField>
         </Field>
-        <Field Name="SenderWindow">
-          <DataField>SenderWindow</DataField>
+        <Field Name="CompanyAddrLeft3">
+          <DataField>CompanyAddrLeft3</DataField>
         </Field>
-        <Field Name="CompanyAddrLeft1">
-          <DataField>CompanyAddrLeft1</DataField>
+        <Field Name="CompanyAddrLeft4">
+          <DataField>CompanyAddrLeft4</DataField>
+        </Field>
+        <Field Name="CompanyAddrLeft5">
+          <DataField>CompanyAddrLeft5</DataField>
+        </Field>
+        <Field Name="CompanyAddrLeft6">
+          <DataField>CompanyAddrLeft6</DataField>
         </Field>
         <Field Name="CompanyAddrRight1">
           <DataField>CompanyAddrRight1</DataField>
@@ -10693,113 +10666,80 @@ End Function
         <Field Name="CompanyAddrRight6">
           <DataField>CompanyAddrRight6</DataField>
         </Field>
-        <Field Name="CompanyInfoLeft_Picture">
-          <DataField>CompanyInfoLeft_Picture</DataField>
-        </Field>
-        <Field Name="CompanyInfoCenter_Picture">
-          <DataField>CompanyInfoCenter_Picture</DataField>
-        </Field>
-        <Field Name="CompanyInfoRight_Picture">
-          <DataField>CompanyInfoRight_Picture</DataField>
-        </Field>
-        <Field Name="DocHeader_Job_No__">
-          <DataField>DocHeader_Job_No__</DataField>
-        </Field>
-        <Field Name="ShipToAddr10">
-          <DataField>ShipToAddr10</DataField>
-        </Field>
-        <Field Name="ShipToAddr9">
-          <DataField>ShipToAddr9</DataField>
-        </Field>
-        <Field Name="OutputNo">
-          <DataField>OutputNo</DataField>
-        </Field>
-        <Field Name="PrintOnNotePaper">
-          <DataField>PrintOnNotePaper</DataField>
-        </Field>
-        <Field Name="PrintOnNote">
-          <DataField>PrintOnNote</DataField>
-        </Field>
-        <Field Name="NoOfCopies">
-          <DataField>NoOfCopies</DataField>
-        </Field>
-        <Field Name="SalesPersonText">
-          <DataField>SalesPersonText</DataField>
-        </Field>
-        <Field Name="ManagementText2">
-          <DataField>ManagementText2</DataField>
-        </Field>
-        <Field Name="ManagementText1">
-          <DataField>ManagementText1</DataField>
-        </Field>
-        <Field Name="CompanyInfo__VAT_Registration_No__">
-          <DataField>CompanyInfo__VAT_Registration_No__</DataField>
-        </Field>
-        <Field Name="CompanyInfo__Bank_Name_">
-          <DataField>CompanyInfo__Bank_Name_</DataField>
+        <Field Name="CompanyInfo__Bank_Account_No__">
+          <DataField>CompanyInfo__Bank_Account_No__</DataField>
         </Field>
         <Field Name="CompanyInfo__Bank_Branch_No__">
           <DataField>CompanyInfo__Bank_Branch_No__</DataField>
         </Field>
-        <Field Name="CompanyInfo__Bank_Account_No__">
-          <DataField>CompanyInfo__Bank_Account_No__</DataField>
+        <Field Name="CompanyInfo__Bank_Name_">
+          <DataField>CompanyInfo__Bank_Name_</DataField>
         </Field>
-        <Field Name="CustomerCaption">
-          <DataField>CustomerCaption</DataField>
-        </Field>
-        <Field Name="DocDateCaption">
-          <DataField>DocDateCaption</DataField>
-        </Field>
-        <Field Name="CompanyInfo__Home_Page_Caption">
-          <DataField>CompanyInfo__Home_Page_Caption</DataField>
+        <Field Name="CompanyInfo__E_Mail_">
+          <DataField>CompanyInfo__E_Mail_</DataField>
         </Field>
         <Field Name="CompanyInfo__E_Mail_Caption">
           <DataField>CompanyInfo__E_Mail_Caption</DataField>
         </Field>
+        <Field Name="CompanyInfo__Fax_No__">
+          <DataField>CompanyInfo__Fax_No__</DataField>
+        </Field>
         <Field Name="CompanyInfo__Fax_No__Caption">
           <DataField>CompanyInfo__Fax_No__Caption</DataField>
+        </Field>
+        <Field Name="CompanyInfo__Home_Page_">
+          <DataField>CompanyInfo__Home_Page_</DataField>
+        </Field>
+        <Field Name="CompanyInfo__Home_Page_Caption">
+          <DataField>CompanyInfo__Home_Page_Caption</DataField>
+        </Field>
+        <Field Name="CompanyInfo__Phone_No__">
+          <DataField>CompanyInfo__Phone_No__</DataField>
         </Field>
         <Field Name="CompanyInfo__Phone_No__Caption">
           <DataField>CompanyInfo__Phone_No__Caption</DataField>
         </Field>
+        <Field Name="CompanyInfo__VAT_Registration_No__">
+          <DataField>CompanyInfo__VAT_Registration_No__</DataField>
+        </Field>
+        <Field Name="CompanyInfoCenter_Picture">
+          <DataField>CompanyInfoCenter_Picture</DataField>
+        </Field>
+        <Field Name="CompanyInfoLeft_Picture">
+          <DataField>CompanyInfoLeft_Picture</DataField>
+        </Field>
+        <Field Name="CompanyInfoRight_Picture">
+          <DataField>CompanyInfoRight_Picture</DataField>
+        </Field>
+        <Field Name="ContinuedCaption">
+          <DataField>ContinuedCaption</DataField>
+        </Field>
+        <Field Name="CopyText">
+          <DataField>CopyText</DataField>
+        </Field>
+        <Field Name="CustomerCaption">
+          <DataField>CustomerCaption</DataField>
+        </Field>
         <Field Name="DocCaption">
           <DataField>DocCaption</DataField>
+        </Field>
+        <Field Name="DocDate">
+          <DataField>DocDate</DataField>
+        </Field>
+        <Field Name="DocDateCaption">
+          <DataField>DocDateCaption</DataField>
+        </Field>
+        <Field Name="DocHeader_Job_No__">
+          <DataField>DocHeader_Job_No__</DataField>
         </Field>
         <Field Name="DocHeader_Job_No__Caption">
           <DataField>DocHeader_Job_No__Caption</DataField>
         </Field>
-        <Field Name="PageCaption">
-          <DataField>PageCaption</DataField>
+        <Field Name="DocHeader_NoPL">
+          <DataField>DocHeader_NoPL</DataField>
         </Field>
-        <Field Name="CommercialRegisterCaption">
-          <DataField>CommercialRegisterCaption</DataField>
-        </Field>
-        <Field Name="ManagementCaption">
-          <DataField>ManagementCaption</DataField>
-        </Field>
-        <Field Name="BankDetailCaptionCaption">
-          <DataField>BankDetailCaptionCaption</DataField>
-        </Field>
-        <Field Name="FooterText_Left1">
-          <DataField>FooterText_Left1</DataField>
-        </Field>
-        <Field Name="FooterText_Left2">
-          <DataField>FooterText_Left2</DataField>
-        </Field>
-        <Field Name="FooterText_Left3">
-          <DataField>FooterText_Left3</DataField>
-        </Field>
-        <Field Name="FooterText_Left4">
-          <DataField>FooterText_Left4</DataField>
-        </Field>
-        <Field Name="FooterText_Left5">
-          <DataField>FooterText_Left5</DataField>
-        </Field>
-        <Field Name="FooterText_Left6">
-          <DataField>FooterText_Left6</DataField>
-        </Field>
-        <Field Name="FooterText_Left7">
-          <DataField>FooterText_Left7</DataField>
+        <Field Name="DocHeader_Sell_to_Customer_No__">
+          <DataField>DocHeader_Sell_to_Customer_No__</DataField>
         </Field>
         <Field Name="FooterText_Center1">
           <DataField>FooterText_Center1</DataField>
@@ -10822,6 +10762,27 @@ End Function
         <Field Name="FooterText_Center7">
           <DataField>FooterText_Center7</DataField>
         </Field>
+        <Field Name="FooterText_Left1">
+          <DataField>FooterText_Left1</DataField>
+        </Field>
+        <Field Name="FooterText_Left2">
+          <DataField>FooterText_Left2</DataField>
+        </Field>
+        <Field Name="FooterText_Left3">
+          <DataField>FooterText_Left3</DataField>
+        </Field>
+        <Field Name="FooterText_Left4">
+          <DataField>FooterText_Left4</DataField>
+        </Field>
+        <Field Name="FooterText_Left5">
+          <DataField>FooterText_Left5</DataField>
+        </Field>
+        <Field Name="FooterText_Left6">
+          <DataField>FooterText_Left6</DataField>
+        </Field>
+        <Field Name="FooterText_Left7">
+          <DataField>FooterText_Left7</DataField>
+        </Field>
         <Field Name="FooterText_Right1">
           <DataField>FooterText_Right1</DataField>
         </Field>
@@ -10843,107 +10804,155 @@ End Function
         <Field Name="FooterText_Right7">
           <DataField>FooterText_Right7</DataField>
         </Field>
-        <Field Name="PageLoop_Number">
-          <DataField>PageLoop_Number</DataField>
-        </Field>
-        <Field Name="ContinuedCaption">
-          <DataField>ContinuedCaption</DataField>
-        </Field>
         <Field Name="IndividualFieldCaption1_Job">
           <DataField>IndividualFieldCaption1_Job</DataField>
-        </Field>
-        <Field Name="IndividualFieldValue1_Job">
-          <DataField>IndividualFieldValue1_Job</DataField>
         </Field>
         <Field Name="IndividualFieldCaption2_Job">
           <DataField>IndividualFieldCaption2_Job</DataField>
         </Field>
-        <Field Name="IndividualFieldValue2_Job">
-          <DataField>IndividualFieldValue2_Job</DataField>
-        </Field>
         <Field Name="IndividualFieldCaption3_Job">
           <DataField>IndividualFieldCaption3_Job</DataField>
-        </Field>
-        <Field Name="IndividualFieldValue3_Job">
-          <DataField>IndividualFieldValue3_Job</DataField>
         </Field>
         <Field Name="IndividualFieldCaption4_Job">
           <DataField>IndividualFieldCaption4_Job</DataField>
         </Field>
-        <Field Name="IndividualFieldValue4_Job">
-          <DataField>IndividualFieldValue4_Job</DataField>
-        </Field>
         <Field Name="IndividualFieldCaption5_Job">
           <DataField>IndividualFieldCaption5_Job</DataField>
-        </Field>
-        <Field Name="IndividualFieldValue5_Job">
-          <DataField>IndividualFieldValue5_Job</DataField>
         </Field>
         <Field Name="IndividualFieldCaption6_Job">
           <DataField>IndividualFieldCaption6_Job</DataField>
         </Field>
+        <Field Name="IndividualFieldValue1_Job">
+          <DataField>IndividualFieldValue1_Job</DataField>
+        </Field>
+        <Field Name="IndividualFieldValue2_Job">
+          <DataField>IndividualFieldValue2_Job</DataField>
+        </Field>
+        <Field Name="IndividualFieldValue3_Job">
+          <DataField>IndividualFieldValue3_Job</DataField>
+        </Field>
+        <Field Name="IndividualFieldValue4_Job">
+          <DataField>IndividualFieldValue4_Job</DataField>
+        </Field>
+        <Field Name="IndividualFieldValue5_Job">
+          <DataField>IndividualFieldValue5_Job</DataField>
+        </Field>
         <Field Name="IndividualFieldValue6_Job">
           <DataField>IndividualFieldValue6_Job</DataField>
         </Field>
-        <Field Name="C_KVS_OrderNo_Caption">
-          <DataField>C_KVS_OrderNo_Caption</DataField>
+        <Field Name="ManagementCaption">
+          <DataField>ManagementCaption</DataField>
         </Field>
-        <Field Name="C_KVS_Performance_Caption">
-          <DataField>C_KVS_Performance_Caption</DataField>
+        <Field Name="ManagementText1">
+          <DataField>ManagementText1</DataField>
         </Field>
-        <Field Name="C_KVS_Vendor_Caption">
-          <DataField>C_KVS_Vendor_Caption</DataField>
+        <Field Name="ManagementText2">
+          <DataField>ManagementText2</DataField>
         </Field>
-        <Field Name="CompanyAddr1">
-          <DataField>CompanyAddr1</DataField>
+        <Field Name="NoOfCopies">
+          <DataField>NoOfCopies</DataField>
         </Field>
-        <Field Name="CompanyAddr2">
-          <DataField>CompanyAddr2</DataField>
+        <Field Name="OutputNo">
+          <DataField>OutputNo</DataField>
         </Field>
-        <Field Name="CompanyAddr3">
-          <DataField>CompanyAddr3</DataField>
+        <Field Name="PageCaption">
+          <DataField>PageCaption</DataField>
         </Field>
-        <Field Name="C_KVS_PlaceOfPerformance_Caption">
-          <DataField>C_KVS_PlaceOfPerformance_Caption</DataField>
+        <Field Name="PageLoop_Number">
+          <DataField>PageLoop_Number</DataField>
+        </Field>
+        <Field Name="PageNo">
+          <DataField>PageNo</DataField>
         </Field>
         <Field Name="PlaceOfPerformance">
           <DataField>PlaceOfPerformance</DataField>
         </Field>
+        <Field Name="PrintOnNote">
+          <DataField>PrintOnNote</DataField>
+        </Field>
+        <Field Name="PrintOnNotePaper">
+          <DataField>PrintOnNotePaper</DataField>
+        </Field>
+        <Field Name="SalesPersonText">
+          <DataField>SalesPersonText</DataField>
+        </Field>
+        <Field Name="SenderWindow">
+          <DataField>SenderWindow</DataField>
+        </Field>
+        <Field Name="ShipToAddr1">
+          <DataField>ShipToAddr1</DataField>
+        </Field>
+        <Field Name="ShipToAddr2">
+          <DataField>ShipToAddr2</DataField>
+        </Field>
+        <Field Name="ShipToAddr3">
+          <DataField>ShipToAddr3</DataField>
+        </Field>
+        <Field Name="ShipToAddr4">
+          <DataField>ShipToAddr4</DataField>
+        </Field>
+        <Field Name="ShipToAddr5">
+          <DataField>ShipToAddr5</DataField>
+        </Field>
+        <Field Name="ShipToAddr6">
+          <DataField>ShipToAddr6</DataField>
+        </Field>
+        <Field Name="ShipToAddr7">
+          <DataField>ShipToAddr7</DataField>
+        </Field>
+        <Field Name="ShipToAddr8">
+          <DataField>ShipToAddr8</DataField>
+        </Field>
+        <Field Name="ShipToAddr9">
+          <DataField>ShipToAddr9</DataField>
+        </Field>
+        <Field Name="ShipToAddr10">
+          <DataField>ShipToAddr10</DataField>
+        </Field>
         <Field Name="TypeOfPrint">
           <DataField>TypeOfPrint</DataField>
-        </Field>
-        <Field Name="Headertext_Text">
-          <DataField>Headertext_Text</DataField>
-        </Field>
-        <Field Name="Headertext_Document_Type">
-          <DataField>Headertext_Document_Type</DataField>
-        </Field>
-        <Field Name="Headertext_No_">
-          <DataField>Headertext_No_</DataField>
         </Field>
         <Field Name="Headertext_Document_Line_No_">
           <DataField>Headertext_Document_Line_No_</DataField>
         </Field>
-        <Field Name="Headertext_Type">
-          <DataField>Headertext_Type</DataField>
+        <Field Name="Headertext_Document_Type">
+          <DataField>Headertext_Document_Type</DataField>
         </Field>
         <Field Name="Headertext_Line_No_">
           <DataField>Headertext_Line_No_</DataField>
         </Field>
-        <Field Name="DimText">
-          <DataField>DimText</DataField>
+        <Field Name="Headertext_No_">
+          <DataField>Headertext_No_</DataField>
+        </Field>
+        <Field Name="Headertext_Text">
+          <DataField>Headertext_Text</DataField>
+        </Field>
+        <Field Name="Headertext_Type">
+          <DataField>Headertext_Type</DataField>
         </Field>
         <Field Name="DimensionLoop1_Number">
           <DataField>DimensionLoop1_Number</DataField>
         </Field>
+        <Field Name="DimText">
+          <DataField>DimText</DataField>
+        </Field>
         <Field Name="HeaderDimCaption">
           <DataField>HeaderDimCaption</DataField>
+        </Field>
+        <Field Name="BeschreibungCaption">
+          <DataField>BeschreibungCaption</DataField>
         </Field>
         <Field Name="EinheitCaption">
           <DataField>EinheitCaption</DataField>
         </Field>
-        <Field Name="BeschreibungCaption">
-          <DataField>BeschreibungCaption</DataField>
+        <Field Name="Job_Document_Line_Document_No_">
+          <DataField>Job_Document_Line_Document_No_</DataField>
+        </Field>
+        <Field Name="Job_Document_Line_Document_Type">
+          <DataField>Job_Document_Line_Document_Type</DataField>
+        </Field>
+        <Field Name="Job_Document_Line_Line_No_">
+          <DataField>Job_Document_Line_Line_No_</DataField>
         </Field>
         <Field Name="Nr_Caption">
           <DataField>Nr_Caption</DataField>
@@ -10951,53 +10960,47 @@ End Function
         <Field Name="OrderQtyCaption">
           <DataField>OrderQtyCaption</DataField>
         </Field>
+        <Field Name="PositionCaption">
+          <DataField>PositionCaption</DataField>
+        </Field>
         <Field Name="ShippingQtyCaption">
           <DataField>ShippingQtyCaption</DataField>
         </Field>
         <Field Name="WorkPackageCaption">
           <DataField>WorkPackageCaption</DataField>
         </Field>
-        <Field Name="PositionCaption">
-          <DataField>PositionCaption</DataField>
-        </Field>
-        <Field Name="Job_Document_Line_Document_Type">
-          <DataField>Job_Document_Line_Document_Type</DataField>
-        </Field>
-        <Field Name="Job_Document_Line_Document_No_">
-          <DataField>Job_Document_Line_Document_No_</DataField>
-        </Field>
-        <Field Name="Job_Document_Line_Line_No_">
-          <DataField>Job_Document_Line_Line_No_</DataField>
-        </Field>
-        <Field Name="Header2Text_Text">
-          <DataField>Header2Text_Text</DataField>
+        <Field Name="Header2Text_Document_Line_No_">
+          <DataField>Header2Text_Document_Line_No_</DataField>
         </Field>
         <Field Name="Header2Text_Document_Type">
           <DataField>Header2Text_Document_Type</DataField>
         </Field>
+        <Field Name="Header2Text_Line_No_">
+          <DataField>Header2Text_Line_No_</DataField>
+        </Field>
         <Field Name="Header2Text_No_">
           <DataField>Header2Text_No_</DataField>
         </Field>
-        <Field Name="Header2Text_Document_Line_No_">
-          <DataField>Header2Text_Document_Line_No_</DataField>
+        <Field Name="Header2Text_Text">
+          <DataField>Header2Text_Text</DataField>
         </Field>
         <Field Name="Header2Text_Type">
           <DataField>Header2Text_Type</DataField>
         </Field>
-        <Field Name="Header2Text_Line_No_">
-          <DataField>Header2Text_Line_No_</DataField>
-        </Field>
         <Field Name="OutputHeading_Description">
           <DataField>OutputHeading_Description</DataField>
-        </Field>
-        <Field Name="PrintOutputHeading">
-          <DataField>PrintOutputHeading</DataField>
         </Field>
         <Field Name="OutputHeading_Number">
           <DataField>OutputHeading_Number</DataField>
         </Field>
+        <Field Name="PrintOutputHeading">
+          <DataField>PrintOutputHeading</DataField>
+        </Field>
         <Field Name="OutputBeginTotal_Description">
           <DataField>OutputBeginTotal_Description</DataField>
+        </Field>
+        <Field Name="OutputBeginTotal_Number">
+          <DataField>OutputBeginTotal_Number</DataField>
         </Field>
         <Field Name="OutputBeginTotal_PosNo">
           <DataField>OutputBeginTotal_PosNo</DataField>
@@ -11005,23 +11008,23 @@ End Function
         <Field Name="PrintOutputBeginTotal">
           <DataField>PrintOutputBeginTotal</DataField>
         </Field>
-        <Field Name="OutputBeginTotal_Number">
-          <DataField>OutputBeginTotal_Number</DataField>
-        </Field>
-        <Field Name="OutputGLAccount_UnitOfMeasure">
-          <DataField>OutputGLAccount_UnitOfMeasure</DataField>
-        </Field>
         <Field Name="OutputGLAccount_Description">
           <DataField>OutputGLAccount_Description</DataField>
+        </Field>
+        <Field Name="OutputGLAccount_Description2">
+          <DataField>OutputGLAccount_Description2</DataField>
+        </Field>
+        <Field Name="OutputGLAccount_InvType">
+          <DataField>OutputGLAccount_InvType</DataField>
         </Field>
         <Field Name="OutputGLAccount_No">
           <DataField>OutputGLAccount_No</DataField>
         </Field>
-        <Field Name="OutputGLAccount_Quantity">
-          <DataField>OutputGLAccount_Quantity</DataField>
+        <Field Name="OutputGLAccount_Number">
+          <DataField>OutputGLAccount_Number</DataField>
         </Field>
-        <Field Name="OutputGLAccount_QuantityFormat">
-          <DataField>OutputGLAccount_QuantityFormat</DataField>
+        <Field Name="OutputGLAccount_PosNo">
+          <DataField>OutputGLAccount_PosNo</DataField>
         </Field>
         <Field Name="OutputGLAccount_QtyToPerform">
           <DataField>OutputGLAccount_QtyToPerform</DataField>
@@ -11029,38 +11032,38 @@ End Function
         <Field Name="OutputGLAccount_QtyToPerformFormat">
           <DataField>OutputGLAccount_QtyToPerformFormat</DataField>
         </Field>
+        <Field Name="OutputGLAccount_Quantity">
+          <DataField>OutputGLAccount_Quantity</DataField>
+        </Field>
+        <Field Name="OutputGLAccount_QuantityFormat">
+          <DataField>OutputGLAccount_QuantityFormat</DataField>
+        </Field>
+        <Field Name="OutputGLAccount_UnitOfMeasure">
+          <DataField>OutputGLAccount_UnitOfMeasure</DataField>
+        </Field>
         <Field Name="OutputGLAccount_WPCode">
           <DataField>OutputGLAccount_WPCode</DataField>
-        </Field>
-        <Field Name="OutputGLAccount_InvType">
-          <DataField>OutputGLAccount_InvType</DataField>
-        </Field>
-        <Field Name="OutputGLAccount_PosNo">
-          <DataField>OutputGLAccount_PosNo</DataField>
         </Field>
         <Field Name="PrintOutputGLAccount">
           <DataField>PrintOutputGLAccount</DataField>
         </Field>
-        <Field Name="OutputGLAccount_Number">
-          <DataField>OutputGLAccount_Number</DataField>
-        </Field>
-        <Field Name="OutputGLAccount_Description2">
-          <DataField>OutputGLAccount_Description2</DataField>
-        </Field>
         <Field Name="OutputItem_Description">
           <DataField>OutputItem_Description</DataField>
+        </Field>
+        <Field Name="OutputItem_Description2">
+          <DataField>OutputItem_Description2</DataField>
+        </Field>
+        <Field Name="OutputItem_InvType">
+          <DataField>OutputItem_InvType</DataField>
         </Field>
         <Field Name="OutputItem_No">
           <DataField>OutputItem_No</DataField>
         </Field>
-        <Field Name="OutputItem_UnitOfMeasure">
-          <DataField>OutputItem_UnitOfMeasure</DataField>
+        <Field Name="OutputItem_Number">
+          <DataField>OutputItem_Number</DataField>
         </Field>
-        <Field Name="OutputItem_Quantity">
-          <DataField>OutputItem_Quantity</DataField>
-        </Field>
-        <Field Name="OutputItem_QuantityFormat">
-          <DataField>OutputItem_QuantityFormat</DataField>
+        <Field Name="OutputItem_PosNo">
+          <DataField>OutputItem_PosNo</DataField>
         </Field>
         <Field Name="OutputItem_QtyToPerform">
           <DataField>OutputItem_QtyToPerform</DataField>
@@ -11068,38 +11071,38 @@ End Function
         <Field Name="OutputItem_QtyToPerformFormat">
           <DataField>OutputItem_QtyToPerformFormat</DataField>
         </Field>
+        <Field Name="OutputItem_Quantity">
+          <DataField>OutputItem_Quantity</DataField>
+        </Field>
+        <Field Name="OutputItem_QuantityFormat">
+          <DataField>OutputItem_QuantityFormat</DataField>
+        </Field>
+        <Field Name="OutputItem_UnitOfMeasure">
+          <DataField>OutputItem_UnitOfMeasure</DataField>
+        </Field>
         <Field Name="OutputItem_WPCode">
           <DataField>OutputItem_WPCode</DataField>
-        </Field>
-        <Field Name="OutputItem_InvType">
-          <DataField>OutputItem_InvType</DataField>
-        </Field>
-        <Field Name="OutputItem_PosNo">
-          <DataField>OutputItem_PosNo</DataField>
         </Field>
         <Field Name="PrintOutputItem">
           <DataField>PrintOutputItem</DataField>
         </Field>
-        <Field Name="OutputItem_Number">
-          <DataField>OutputItem_Number</DataField>
-        </Field>
-        <Field Name="OutputItem_Description2">
-          <DataField>OutputItem_Description2</DataField>
-        </Field>
         <Field Name="OutputRess_Description">
           <DataField>OutputRess_Description</DataField>
+        </Field>
+        <Field Name="OutputRess_Description2">
+          <DataField>OutputRess_Description2</DataField>
+        </Field>
+        <Field Name="OutputRess_InvType">
+          <DataField>OutputRess_InvType</DataField>
         </Field>
         <Field Name="OutputRess_No">
           <DataField>OutputRess_No</DataField>
         </Field>
-        <Field Name="OutputRess_UnitOfMeasure">
-          <DataField>OutputRess_UnitOfMeasure</DataField>
+        <Field Name="OutputRess_Number">
+          <DataField>OutputRess_Number</DataField>
         </Field>
-        <Field Name="OutputRess_Quantity">
-          <DataField>OutputRess_Quantity</DataField>
-        </Field>
-        <Field Name="OutputRess_QuantityFormat">
-          <DataField>OutputRess_QuantityFormat</DataField>
+        <Field Name="OutputRess_PosNo">
+          <DataField>OutputRess_PosNo</DataField>
         </Field>
         <Field Name="OutputRess_QtyToPerform">
           <DataField>OutputRess_QtyToPerform</DataField>
@@ -11107,23 +11110,20 @@ End Function
         <Field Name="OutputRess_QtyToPerformFormat">
           <DataField>OutputRess_QtyToPerformFormat</DataField>
         </Field>
+        <Field Name="OutputRess_Quantity">
+          <DataField>OutputRess_Quantity</DataField>
+        </Field>
+        <Field Name="OutputRess_QuantityFormat">
+          <DataField>OutputRess_QuantityFormat</DataField>
+        </Field>
+        <Field Name="OutputRess_UnitOfMeasure">
+          <DataField>OutputRess_UnitOfMeasure</DataField>
+        </Field>
         <Field Name="OutputRess_WPCode">
           <DataField>OutputRess_WPCode</DataField>
         </Field>
-        <Field Name="OutputRess_InvType">
-          <DataField>OutputRess_InvType</DataField>
-        </Field>
-        <Field Name="OutputRess_PosNo">
-          <DataField>OutputRess_PosNo</DataField>
-        </Field>
         <Field Name="PrintOutputRess">
           <DataField>PrintOutputRess</DataField>
-        </Field>
-        <Field Name="OutputRess_Number">
-          <DataField>OutputRess_Number</DataField>
-        </Field>
-        <Field Name="OutputRess_Description2">
-          <DataField>OutputRess_Description2</DataField>
         </Field>
         <Field Name="LineDim_DimText">
           <DataField>LineDim_DimText</DataField>
@@ -11137,14 +11137,17 @@ End Function
         <Field Name="OutputComment_Description">
           <DataField>OutputComment_Description</DataField>
         </Field>
-        <Field Name="PrintOutputComment">
-          <DataField>PrintOutputComment</DataField>
-        </Field>
         <Field Name="OutputComment_Number">
           <DataField>OutputComment_Number</DataField>
         </Field>
+        <Field Name="PrintOutputComment">
+          <DataField>PrintOutputComment</DataField>
+        </Field>
         <Field Name="OutputEndTotal_Description">
           <DataField>OutputEndTotal_Description</DataField>
+        </Field>
+        <Field Name="OutputEndTotal_Number">
+          <DataField>OutputEndTotal_Number</DataField>
         </Field>
         <Field Name="OutputEndTotal_PosNo">
           <DataField>OutputEndTotal_PosNo</DataField>
@@ -11152,35 +11155,26 @@ End Function
         <Field Name="PrintOutputEndTotal">
           <DataField>PrintOutputEndTotal</DataField>
         </Field>
-        <Field Name="OutputEndTotal_Number">
-          <DataField>OutputEndTotal_Number</DataField>
-        </Field>
-        <Field Name="FootText_Text">
-          <DataField>FootText_Text</DataField>
+        <Field Name="FooterText_Document_Line_No_">
+          <DataField>FooterText_Document_Line_No_</DataField>
         </Field>
         <Field Name="FooterText_Document_Type">
           <DataField>FooterText_Document_Type</DataField>
         </Field>
+        <Field Name="FooterText_Line_No_">
+          <DataField>FooterText_Line_No_</DataField>
+        </Field>
         <Field Name="FooterText_No_">
           <DataField>FooterText_No_</DataField>
-        </Field>
-        <Field Name="FooterText_Document_Line_No_">
-          <DataField>FooterText_Document_Line_No_</DataField>
         </Field>
         <Field Name="FooterText_Type">
           <DataField>FooterText_Type</DataField>
         </Field>
-        <Field Name="FooterText_Line_No_">
-          <DataField>FooterText_Line_No_</DataField>
+        <Field Name="FootText_Text">
+          <DataField>FootText_Text</DataField>
         </Field>
         <Field Name="PrintReservationEntryHeader">
           <DataField>PrintReservationEntryHeader</DataField>
-        </Field>
-        <Field Name="Reservation_Entry__Serial_No__">
-          <DataField>Reservation_Entry__Serial_No__</DataField>
-        </Field>
-        <Field Name="Reservation_Entry__Lot_No__">
-          <DataField>Reservation_Entry__Lot_No__</DataField>
         </Field>
         <Field Name="Qty_in_UnitOfMeasure">
           <DataField>Qty_in_UnitOfMeasure</DataField>
@@ -11188,14 +11182,17 @@ End Function
         <Field Name="Qty_in_UnitOfMeasureFormat">
           <DataField>Qty_in_UnitOfMeasureFormat</DataField>
         </Field>
-        <Field Name="Reservation_Entry__Serial_No__Caption">
-          <DataField>Reservation_Entry__Serial_No__Caption</DataField>
+        <Field Name="Reservation_Entry__Lot_No__">
+          <DataField>Reservation_Entry__Lot_No__</DataField>
         </Field>
         <Field Name="Reservation_Entry__Lot_No__Caption">
           <DataField>Reservation_Entry__Lot_No__Caption</DataField>
         </Field>
-        <Field Name="ShipmentQtyCaption">
-          <DataField>ShipmentQtyCaption</DataField>
+        <Field Name="Reservation_Entry__Serial_No__">
+          <DataField>Reservation_Entry__Serial_No__</DataField>
+        </Field>
+        <Field Name="Reservation_Entry__Serial_No__Caption">
+          <DataField>Reservation_Entry__Serial_No__Caption</DataField>
         </Field>
         <Field Name="Reservation_Entry_Entry_No_">
           <DataField>Reservation_Entry_Entry_No_</DataField>
@@ -11203,32 +11200,35 @@ End Function
         <Field Name="Reservation_Entry_Positive">
           <DataField>Reservation_Entry_Positive</DataField>
         </Field>
-        <Field Name="Reservation_Entry_Source_Subtype">
-          <DataField>Reservation_Entry_Source_Subtype</DataField>
-        </Field>
         <Field Name="Reservation_Entry_Source_ID">
           <DataField>Reservation_Entry_Source_ID</DataField>
         </Field>
         <Field Name="Reservation_Entry_Source_Ref__No_">
           <DataField>Reservation_Entry_Source_Ref__No_</DataField>
         </Field>
-        <Field Name="LineText_Text">
-          <DataField>LineText_Text</DataField>
+        <Field Name="Reservation_Entry_Source_Subtype">
+          <DataField>Reservation_Entry_Source_Subtype</DataField>
         </Field>
-        <Field Name="LineText_Document_Type">
-          <DataField>LineText_Document_Type</DataField>
-        </Field>
-        <Field Name="LineText_No_">
-          <DataField>LineText_No_</DataField>
+        <Field Name="ShipmentQtyCaption">
+          <DataField>ShipmentQtyCaption</DataField>
         </Field>
         <Field Name="LineText_Document_Line_No_">
           <DataField>LineText_Document_Line_No_</DataField>
         </Field>
-        <Field Name="LineText_Type">
-          <DataField>LineText_Type</DataField>
+        <Field Name="LineText_Document_Type">
+          <DataField>LineText_Document_Type</DataField>
         </Field>
         <Field Name="LineText_Line_No_">
           <DataField>LineText_Line_No_</DataField>
+        </Field>
+        <Field Name="LineText_No_">
+          <DataField>LineText_No_</DataField>
+        </Field>
+        <Field Name="LineText_Text">
+          <DataField>LineText_Text</DataField>
+        </Field>
+        <Field Name="LineText_Type">
+          <DataField>LineText_Type</DataField>
         </Field>
         <Field Name="PrintShipToAddr">
           <DataField>PrintShipToAddr</DataField>
@@ -11239,11 +11239,32 @@ End Function
         <Field Name="Total2_Number">
           <DataField>Total2_Number</DataField>
         </Field>
+        <Field Name="C_KVS_Acceptance_Caption">
+          <DataField>C_KVS_Acceptance_Caption</DataField>
+        </Field>
+        <Field Name="C_KVS_BlockLetters_Caption">
+          <DataField>C_KVS_BlockLetters_Caption</DataField>
+        </Field>
+        <Field Name="C_KVS_DateSignature_Caption">
+          <DataField>C_KVS_DateSignature_Caption</DataField>
+        </Field>
+        <Field Name="C_KVS_Deficit_Caption">
+          <DataField>C_KVS_Deficit_Caption</DataField>
+        </Field>
+        <Field Name="C_KVS_General_Caption">
+          <DataField>C_KVS_General_Caption</DataField>
+        </Field>
+        <Field Name="C_KVS_Name_Caption">
+          <DataField>C_KVS_Name_Caption</DataField>
+        </Field>
+        <Field Name="C_KVS_PresenterAcceptance_Caption">
+          <DataField>C_KVS_PresenterAcceptance_Caption</DataField>
+        </Field>
+        <Field Name="C_KVS_ResidualPower_Caption">
+          <DataField>C_KVS_ResidualPower_Caption</DataField>
+        </Field>
         <Field Name="CompanyInfo_Name">
           <DataField>CompanyInfo_Name</DataField>
-        </Field>
-        <Field Name="SalesPurchPerson_Name">
-          <DataField>SalesPurchPerson_Name</DataField>
         </Field>
         <Field Name="PrintUnderLine">
           <DataField>PrintUnderLine</DataField>
@@ -11251,32 +11272,11 @@ End Function
         <Field Name="RegardsText">
           <DataField>RegardsText</DataField>
         </Field>
+        <Field Name="SalesPurchPerson_Name">
+          <DataField>SalesPurchPerson_Name</DataField>
+        </Field>
         <Field Name="Underline_Number">
           <DataField>Underline_Number</DataField>
-        </Field>
-        <Field Name="C_KVS_General_Caption">
-          <DataField>C_KVS_General_Caption</DataField>
-        </Field>
-        <Field Name="C_KVS_Deficit_Caption">
-          <DataField>C_KVS_Deficit_Caption</DataField>
-        </Field>
-        <Field Name="C_KVS_ResidualPower_Caption">
-          <DataField>C_KVS_ResidualPower_Caption</DataField>
-        </Field>
-        <Field Name="C_KVS_PresenterAcceptance_Caption">
-          <DataField>C_KVS_PresenterAcceptance_Caption</DataField>
-        </Field>
-        <Field Name="C_KVS_Acceptance_Caption">
-          <DataField>C_KVS_Acceptance_Caption</DataField>
-        </Field>
-        <Field Name="C_KVS_DateSignature_Caption">
-          <DataField>C_KVS_DateSignature_Caption</DataField>
-        </Field>
-        <Field Name="C_KVS_Name_Caption">
-          <DataField>C_KVS_Name_Caption</DataField>
-        </Field>
-        <Field Name="C_KVS_BlockLetters_Caption">
-          <DataField>C_KVS_BlockLetters_Caption</DataField>
         </Field>
         <Field Name="LogoPicture">
           <DataField>LogoPicture</DataField>

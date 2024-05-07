@@ -1,6 +1,5 @@
 tableextension 50086 "HISPurchase Line Archive" extends "Purchase Line Archive"
 {
-
     fields
     {
         field(50020; "HISGuarantee Statement No."; Code[20])
@@ -18,6 +17,5 @@ tableextension 50086 "HISPurchase Line Archive" extends "Purchase Line Archive"
             Editable = false;
             FieldClass = FlowField;
         }
-
     }
 }

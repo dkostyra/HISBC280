@@ -246,4 +246,3 @@ page 50101 "HISHR Job Time Activities"
         exit(true);
     end;
 }
-

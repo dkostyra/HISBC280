@@ -65,9 +65,7 @@ tabledata "Res. Ledger Entry" = r;
         SaveValues = true;
     }
 
-    labels
-    {
-    }
+    labels { }
 
     trigger OnPreReport()
     begin
@@ -137,188 +135,6 @@ tabledata "Res. Ledger Entry" = r;
             Commit();
         end;
         SystCreatedEntry := true;
-    end;
-
-    local procedure InsertProjJournalLine(var SourceType: Option " ",Resource,"Machine Centers","Work Centers",,,,,,,,,,"Performance Type","Job Ledger Entry")
-    var
-        WorkTypeCOA: Record "Work Type COA";
-    begin
-        ProjAccJnlLine.Init();
-        ProjAccJnlLine."Line No." := LastData + 10000;
-        ProjAccJnlLine."Journal Template Name" := ProjAccJnlTemplate2.Name;
-        if not SystCreatedEntry then begin
-            ProjAccJnlLine."Journal Batch Name" := ProjAccJnlLine2."Journal Batch Name";
-            ProjAccJnlLine."Reason Code" := ProjAccJnlName2."Reason Code";
-        end;
-        ProjAccJnlLine."Posting Type" := ProjAccJnlLine."Posting Type"::"Reference Unit";
-
-        ProjAccJnlLine."Performance Source Type" := SourceType;
-        ProjAccJnlLine."Entry No. Performance Source" := "Job Ledger Entry"."Entry No.";
-        ProjAccJnlLine."Posting Date" := "Job Ledger Entry"."Posting Date";
-        ProjAccJnlLine."Shortcut Dimension 2 Code" := "Job Ledger Entry"."Global Dimension 2 Code";
-        ProjAccJnlLine.Quantity := "Job Ledger Entry".Quantity;
-        // Find the Project Account No.
-        if "Job Ledger Entry"."Work Type Code" <> '' then begin
-            WorkTypeCOA.Get("Job Ledger Entry"."Work Type Code");
-            ProjAccJnlLine."Project Account No." := WorkTypeCOA."Project Account No.";
-            ProjAccJnlLine.Validate("Project Account No.");
-        end;
-        if (ProjAccJnlLine."Project Account No." = '') then begin
-            ProjAccJnlLine."Project Account No." := ProjectAccSetup."Project Account No.";
-            ProjAccJnlLine.Validate("Project Account No.");
-        end;
-
-        // find the Reference Unit for Posting
-        if ("Job Ledger Entry"."Unit of Measure Code" <> '') then begin
-            if UnitOfMeasureCOA.Get("Job Ledger Entry"."Unit of Measure Code") then begin
-                if (UnitOfMeasureCOA."Reference Unit Code" <> '') then
-                    ProjAccJnlLine."Reference Unit Code" := UnitOfMeasureCOA."Reference Unit Code";
-            end else
-                if Resource.Get("Job Ledger Entry"."No.") then
-                    if (Resource."Base Unit of Measure" <> '') then
-                        if UnitOfMeasureCOA.Get(Resource."Base Unit of Measure") then
-                            if (UnitOfMeasureCOA."Reference Unit Code" <> '') then
-                                ProjAccJnlLine."Reference Unit Code" := UnitOfMeasureCOA."Reference Unit Code";
-            ProjAccJnlLine.Validate("Reference Unit Code");
-        end else begin
-            if Resource.Get("Job Ledger Entry"."No.") then
-                if (Resource."Base Unit of Measure" <> '') then
-                    if UnitOfMeasureCOA.Get(Resource."Base Unit of Measure") then
-                        if (UnitOfMeasureCOA."Reference Unit Code" <> '') then
-                            ProjAccJnlLine."Reference Unit Code" := UnitOfMeasureCOA."Reference Unit Code";
-            ProjAccJnlLine.Validate("Reference Unit Code");
-        end;
-        if (ProjAccJnlLine."Reference Unit Code" = '') then begin
-            if (ProjectAccSetup."Reference Unit Code" <> '') then
-                ProjAccJnlLine."Reference Unit Code" := ProjectAccSetup."Reference Unit Code";
-            ProjAccJnlLine.Validate("Reference Unit Code");
-        end;
-
-        ProjAccJnlLine."Source Code" := SourceCodeSetup."Trans. Perform. to Proj. Acc.";
-        ProjAccJnlLine."Document No." := "Job Ledger Entry"."Document No.";
-        ProjAccJnlLine."Gen. Bus. Posting Group" := "Job Ledger Entry"."Gen. Bus. Posting Group";
-        ProjAccJnlLine."Gen. Prod. Posting Group" := "Job Ledger Entry"."Gen. Prod. Posting Group";
-        ProjAccJnlLine.Description := "Job Ledger Entry".Description;
-        ProjAccJnlLine."Dimension Set ID" := "Job Ledger Entry"."Dimension Set ID";
-        if "Job Ledger Entry"."No." <> '' then begin
-            Resource.Get("Job Ledger Entry"."No.");
-            ProjAccJnlLine.Validate("Shortcut Dimension 1 Code", Resource."Global Dimension 1 Code");
-        end;
-
-        AutomaticCAPosting.CreateDimProjAcc(ProjAccJnlLine, SourceCodeSetup."Trans. Perform. to Proj. Acc.");
-
-        RefUnitPostingSetupExists := InsertPerformanceRefUnitPostSetup();
-
-        if not RefUnitPostingSetupExists then
-            InsertPerformanceSourceValues();
-
-        ProjAccJnlLine."User ID" := UserId;
-        ProjAccJnlLine."Document Date" := Today;
-        ProjAccJnlLine."Operational Amount Var" := Round(ProjAccJnlLine."Operational Amount Var");
-        ProjAccJnlLine."Tax Amount Var" := Round(ProjAccJnlLine."Tax Amount Var");
-        ProjAccJnlLine."Operational Amount" := Round(ProjAccJnlLine."Operational Amount");
-        ProjAccJnlLine."Tax Amount" := Round(ProjAccJnlLine."Tax Amount");
-        ProjAccJnlLine."Operational Amount Fix" := Round(ProjAccJnlLine."Operational Amount Fix");
-        ProjAccJnlLine."Tax Amount Fix" := Round(ProjAccJnlLine."Tax Amount Fix");
-        if (ProjAccJnlLine."Operational Amount" + ProjAccJnlLine."Tax Amount" <> 0) then begin
-            ProjAccJnlLine.Insert();
-            LastData := ProjAccJnlLine."Line No.";
-        end;
-    end;
-
-    local procedure InsertPerformanceSourceValues()
-    begin
-        if (CostRatePerfSource."Ref. Unit Type" <> CostRatePerfSource."Ref. Unit Type"::"Reference Unit") or
-            (CostRatePerfSource."Reference Unit Code" <> ProjAccJnlLine."Reference Unit Code") or
-            (CostRatePerfSource.Type <> CostRatePerfSource.Type::"Work Type") or
-            (CostRatePerfSource.Code <> "Job Ledger Entry"."No.")
-        then
-            if not CostRatePerfSource.GetCostRatePerformanceSource(
-              ProjAccJnlLine."Posting Date",
-              CostRatePerfSource."Ref. Unit Type"::"Reference Unit",
-              ProjAccJnlLine."Reference Unit Code",
-              CostRatePerfSource.Type::"Work Type",
-              "Job Ledger Entry"."Work Type Code",
-              "Job Ledger Entry"."No.",
-              ProjAccJnlLine."Shortcut Dimension 1 Code",
-              CostRatePerfSource)
-            then
-                exit;
-
-        ProjAccJnlLine.Validate("Cost Rate Fix", 0);
-        ProjAccJnlLine.Validate("Cost Rate Var", 0);
-
-        if CostRatePerfSource."Project Account Direct Cost" <> CostRatePerfSource."Project Account Overhead Cost" then begin
-            // use direct cost values for first line and insert that line
-            if CostRatePerfSource."Project Account Direct Cost" <> '' then begin
-                ProjAccJnlLine."Project Account No." := CostRatePerfSource."Project Account Direct Cost";
-                ProjAccJnlLine.Validate("Project Account No.");
-            end;
-            case CostRatePerfSource."Cost Type Direct Cost" of
-                CostRatePerfSource."Cost Type Direct Cost"::Fix:
-                    ProjAccJnlLine.Validate("Cost Rate Fix", "Job Ledger Entry"."Direct Unit Cost (LCY)");
-                CostRatePerfSource."Cost Type Direct Cost"::Variable:
-                    ProjAccJnlLine.Validate("Cost Rate Var", "Job Ledger Entry"."Direct Unit Cost (LCY)");
-                CostRatePerfSource."Cost Type Direct Cost"::"Mixed %":
-                    begin
-                        ProjAccJnlLine.Validate("Cost Rate Fix", Round("Job Ledger Entry"."Direct Unit Cost (LCY)" * CostRatePerfSource."Fix % Direct Cost" / 100));
-                        ProjAccJnlLine.Validate("Cost Rate Var", "Job Ledger Entry"."Direct Unit Cost (LCY)" - ProjAccJnlLine."Cost Rate Fix");
-                    end;
-            end;
-
-            ProjAccJnlLine."User ID" := UserId;
-            ProjAccJnlLine."Document Date" := Today;
-            ProjAccJnlLine."Operational Amount Var" := Round(ProjAccJnlLine."Operational Amount Var");
-            ProjAccJnlLine."Tax Amount Var" := Round(ProjAccJnlLine."Tax Amount Var");
-            ProjAccJnlLine."Operational Amount" := Round(ProjAccJnlLine."Operational Amount");
-            ProjAccJnlLine."Tax Amount" := Round(ProjAccJnlLine."Tax Amount");
-            ProjAccJnlLine."Operational Amount Fix" := Round(ProjAccJnlLine."Operational Amount Fix");
-            ProjAccJnlLine."Tax Amount Fix" := Round(ProjAccJnlLine."Tax Amount Fix");
-            ProjAccJnlLine.Insert();
-            LastData := ProjAccJnlLine."Line No.";
-
-            // Change to overhead cost values for second line
-            ProjAccJnlLine."Line No." := LastData + 10000;
-            ProjAccJnlLine."Second Split Line Perf. Source" := true;
-
-            if CostRatePerfSource."Project Account Overhead Cost" <> '' then begin
-                ProjAccJnlLine."Project Account No." := CostRatePerfSource."Project Account Overhead Cost";
-                ProjAccJnlLine.Validate("Project Account No.");
-            end;
-
-            ProjAccJnlLine.Quantity := 1;
-            ProjAccJnlLine.Validate("Cost Rate Fix", 0);
-            ProjAccJnlLine.Validate("Cost Rate Var", 0);
-
-            case CostRatePerfSource."Cost Type Overhead Cost" of
-                CostRatePerfSource."Cost Type Direct Cost"::Fix:
-                    ProjAccJnlLine.Validate("Cost Rate Fix", JobLedgerEntryAdd.OverheadLevel1LCY);
-                CostRatePerfSource."Cost Type Overhead Cost"::Variable:
-                    ProjAccJnlLine.Validate("Cost Rate Var", JobLedgerEntryAdd.OverheadLevel1LCY);
-                CostRatePerfSource."Cost Type Overhead Cost"::"Mixed %":
-                    begin
-                        ProjAccJnlLine.Validate("Cost Rate Fix", Round((JobLedgerEntryAdd.OverheadLevel1LCY) * CostRatePerfSource."Fix % Direct Cost" / 100));
-                        ProjAccJnlLine.Validate("Cost Rate Var", JobLedgerEntryAdd.OverheadLevel1LCY - ProjAccJnlLine."Cost Rate Fix");
-                    end;
-            end;
-        end else begin
-            // Use unit cost values
-            if CostRatePerfSource."Project Account Direct Cost" <> '' then begin
-                ProjAccJnlLine."Project Account No." := CostRatePerfSource."Project Account Direct Cost";
-                ProjAccJnlLine.Validate("Project Account No.");
-            end;
-            case CostRatePerfSource."Cost Type Direct Cost" of
-                CostRatePerfSource."Cost Type Direct Cost"::Fix:
-                    ProjAccJnlLine.Validate("Cost Rate Fix", "Job Ledger Entry"."Unit Cost (LCY)");
-                CostRatePerfSource."Cost Type Direct Cost"::Variable:
-                    ProjAccJnlLine.Validate("Cost Rate Var", "Job Ledger Entry"."Unit Cost (LCY)");
-                CostRatePerfSource."Cost Type Direct Cost"::"Mixed %":
-                    begin
-                        ProjAccJnlLine.Validate("Cost Rate Fix", Round("Job Ledger Entry"."Unit Cost (LCY)" * CostRatePerfSource."Fix % Direct Cost" / 100));
-                        ProjAccJnlLine.Validate("Cost Rate Var", "Job Ledger Entry"."Unit Cost (LCY)" - ProjAccJnlLine."Cost Rate Fix");
-                    end;
-            end;
-        end;
     end;
 
     local procedure _KVSf_()
@@ -460,5 +276,187 @@ tabledata "Res. Ledger Entry" = r;
         end;
 
         exit(true);
+    end;
+
+    local procedure InsertPerformanceSourceValues()
+    begin
+        if (CostRatePerfSource."Ref. Unit Type" <> CostRatePerfSource."Ref. Unit Type"::"Reference Unit") or
+            (CostRatePerfSource."Reference Unit Code" <> ProjAccJnlLine."Reference Unit Code") or
+            (CostRatePerfSource.Type <> CostRatePerfSource.Type::"Work Type") or
+            (CostRatePerfSource.Code <> "Job Ledger Entry"."No.")
+        then
+            if not CostRatePerfSource.GetCostRatePerformanceSource(
+              ProjAccJnlLine."Posting Date",
+              CostRatePerfSource."Ref. Unit Type"::"Reference Unit",
+              ProjAccJnlLine."Reference Unit Code",
+              CostRatePerfSource.Type::"Work Type",
+              "Job Ledger Entry"."Work Type Code",
+              "Job Ledger Entry"."No.",
+              ProjAccJnlLine."Shortcut Dimension 1 Code",
+              CostRatePerfSource)
+            then
+                exit;
+
+        ProjAccJnlLine.Validate("Cost Rate Fix", 0);
+        ProjAccJnlLine.Validate("Cost Rate Var", 0);
+
+        if CostRatePerfSource."Project Account Direct Cost" <> CostRatePerfSource."Project Account Overhead Cost" then begin
+            // use direct cost values for first line and insert that line
+            if CostRatePerfSource."Project Account Direct Cost" <> '' then begin
+                ProjAccJnlLine."Project Account No." := CostRatePerfSource."Project Account Direct Cost";
+                ProjAccJnlLine.Validate("Project Account No.");
+            end;
+            case CostRatePerfSource."Cost Type Direct Cost" of
+                CostRatePerfSource."Cost Type Direct Cost"::Fix:
+                    ProjAccJnlLine.Validate("Cost Rate Fix", "Job Ledger Entry"."Direct Unit Cost (LCY)");
+                CostRatePerfSource."Cost Type Direct Cost"::Variable:
+                    ProjAccJnlLine.Validate("Cost Rate Var", "Job Ledger Entry"."Direct Unit Cost (LCY)");
+                CostRatePerfSource."Cost Type Direct Cost"::"Mixed %":
+                    begin
+                        ProjAccJnlLine.Validate("Cost Rate Fix", Round("Job Ledger Entry"."Direct Unit Cost (LCY)" * CostRatePerfSource."Fix % Direct Cost" / 100));
+                        ProjAccJnlLine.Validate("Cost Rate Var", "Job Ledger Entry"."Direct Unit Cost (LCY)" - ProjAccJnlLine."Cost Rate Fix");
+                    end;
+            end;
+
+            ProjAccJnlLine."User ID" := UserId;
+            ProjAccJnlLine."Document Date" := Today;
+            ProjAccJnlLine."Operational Amount Var" := Round(ProjAccJnlLine."Operational Amount Var");
+            ProjAccJnlLine."Tax Amount Var" := Round(ProjAccJnlLine."Tax Amount Var");
+            ProjAccJnlLine."Operational Amount" := Round(ProjAccJnlLine."Operational Amount");
+            ProjAccJnlLine."Tax Amount" := Round(ProjAccJnlLine."Tax Amount");
+            ProjAccJnlLine."Operational Amount Fix" := Round(ProjAccJnlLine."Operational Amount Fix");
+            ProjAccJnlLine."Tax Amount Fix" := Round(ProjAccJnlLine."Tax Amount Fix");
+            ProjAccJnlLine.Insert();
+            LastData := ProjAccJnlLine."Line No.";
+
+            // Change to overhead cost values for second line
+            ProjAccJnlLine."Line No." := LastData + 10000;
+            ProjAccJnlLine."Second Split Line Perf. Source" := true;
+
+            if CostRatePerfSource."Project Account Overhead Cost" <> '' then begin
+                ProjAccJnlLine."Project Account No." := CostRatePerfSource."Project Account Overhead Cost";
+                ProjAccJnlLine.Validate("Project Account No.");
+            end;
+
+            ProjAccJnlLine.Quantity := 1;
+            ProjAccJnlLine.Validate("Cost Rate Fix", 0);
+            ProjAccJnlLine.Validate("Cost Rate Var", 0);
+
+            case CostRatePerfSource."Cost Type Overhead Cost" of
+                CostRatePerfSource."Cost Type Direct Cost"::Fix:
+                    ProjAccJnlLine.Validate("Cost Rate Fix", JobLedgerEntryAdd.OverheadLevel1LCY);
+                CostRatePerfSource."Cost Type Overhead Cost"::Variable:
+                    ProjAccJnlLine.Validate("Cost Rate Var", JobLedgerEntryAdd.OverheadLevel1LCY);
+                CostRatePerfSource."Cost Type Overhead Cost"::"Mixed %":
+                    begin
+                        ProjAccJnlLine.Validate("Cost Rate Fix", Round((JobLedgerEntryAdd.OverheadLevel1LCY) * CostRatePerfSource."Fix % Direct Cost" / 100));
+                        ProjAccJnlLine.Validate("Cost Rate Var", JobLedgerEntryAdd.OverheadLevel1LCY - ProjAccJnlLine."Cost Rate Fix");
+                    end;
+            end;
+        end else begin
+            // Use unit cost values
+            if CostRatePerfSource."Project Account Direct Cost" <> '' then begin
+                ProjAccJnlLine."Project Account No." := CostRatePerfSource."Project Account Direct Cost";
+                ProjAccJnlLine.Validate("Project Account No.");
+            end;
+            case CostRatePerfSource."Cost Type Direct Cost" of
+                CostRatePerfSource."Cost Type Direct Cost"::Fix:
+                    ProjAccJnlLine.Validate("Cost Rate Fix", "Job Ledger Entry"."Unit Cost (LCY)");
+                CostRatePerfSource."Cost Type Direct Cost"::Variable:
+                    ProjAccJnlLine.Validate("Cost Rate Var", "Job Ledger Entry"."Unit Cost (LCY)");
+                CostRatePerfSource."Cost Type Direct Cost"::"Mixed %":
+                    begin
+                        ProjAccJnlLine.Validate("Cost Rate Fix", Round("Job Ledger Entry"."Unit Cost (LCY)" * CostRatePerfSource."Fix % Direct Cost" / 100));
+                        ProjAccJnlLine.Validate("Cost Rate Var", "Job Ledger Entry"."Unit Cost (LCY)" - ProjAccJnlLine."Cost Rate Fix");
+                    end;
+            end;
+        end;
+    end;
+
+    local procedure InsertProjJournalLine(var SourceType: Option " ",Resource,"Machine Centers","Work Centers",,,,,,,,,,"Performance Type","Job Ledger Entry")
+    var
+        WorkTypeCOA: Record "Work Type COA";
+    begin
+        ProjAccJnlLine.Init();
+        ProjAccJnlLine."Line No." := LastData + 10000;
+        ProjAccJnlLine."Journal Template Name" := ProjAccJnlTemplate2.Name;
+        if not SystCreatedEntry then begin
+            ProjAccJnlLine."Journal Batch Name" := ProjAccJnlLine2."Journal Batch Name";
+            ProjAccJnlLine."Reason Code" := ProjAccJnlName2."Reason Code";
+        end;
+        ProjAccJnlLine."Posting Type" := ProjAccJnlLine."Posting Type"::"Reference Unit";
+
+        ProjAccJnlLine."Performance Source Type" := SourceType;
+        ProjAccJnlLine."Entry No. Performance Source" := "Job Ledger Entry"."Entry No.";
+        ProjAccJnlLine."Posting Date" := "Job Ledger Entry"."Posting Date";
+        ProjAccJnlLine."Shortcut Dimension 2 Code" := "Job Ledger Entry"."Global Dimension 2 Code";
+        ProjAccJnlLine.Quantity := "Job Ledger Entry".Quantity;
+        // Find the Project Account No.
+        if "Job Ledger Entry"."Work Type Code" <> '' then begin
+            WorkTypeCOA.Get("Job Ledger Entry"."Work Type Code");
+            ProjAccJnlLine."Project Account No." := WorkTypeCOA."Project Account No.";
+            ProjAccJnlLine.Validate("Project Account No.");
+        end;
+        if (ProjAccJnlLine."Project Account No." = '') then begin
+            ProjAccJnlLine."Project Account No." := ProjectAccSetup."Project Account No.";
+            ProjAccJnlLine.Validate("Project Account No.");
+        end;
+
+        // find the Reference Unit for Posting
+        if ("Job Ledger Entry"."Unit of Measure Code" <> '') then begin
+            if UnitOfMeasureCOA.Get("Job Ledger Entry"."Unit of Measure Code") then begin
+                if (UnitOfMeasureCOA."Reference Unit Code" <> '') then
+                    ProjAccJnlLine."Reference Unit Code" := UnitOfMeasureCOA."Reference Unit Code";
+            end else
+                if Resource.Get("Job Ledger Entry"."No.") then
+                    if (Resource."Base Unit of Measure" <> '') then
+                        if UnitOfMeasureCOA.Get(Resource."Base Unit of Measure") then
+                            if (UnitOfMeasureCOA."Reference Unit Code" <> '') then
+                                ProjAccJnlLine."Reference Unit Code" := UnitOfMeasureCOA."Reference Unit Code";
+            ProjAccJnlLine.Validate("Reference Unit Code");
+        end else begin
+            if Resource.Get("Job Ledger Entry"."No.") then
+                if (Resource."Base Unit of Measure" <> '') then
+                    if UnitOfMeasureCOA.Get(Resource."Base Unit of Measure") then
+                        if (UnitOfMeasureCOA."Reference Unit Code" <> '') then
+                            ProjAccJnlLine."Reference Unit Code" := UnitOfMeasureCOA."Reference Unit Code";
+            ProjAccJnlLine.Validate("Reference Unit Code");
+        end;
+        if (ProjAccJnlLine."Reference Unit Code" = '') then begin
+            if (ProjectAccSetup."Reference Unit Code" <> '') then
+                ProjAccJnlLine."Reference Unit Code" := ProjectAccSetup."Reference Unit Code";
+            ProjAccJnlLine.Validate("Reference Unit Code");
+        end;
+
+        ProjAccJnlLine."Source Code" := SourceCodeSetup."Trans. Perform. to Proj. Acc.";
+        ProjAccJnlLine."Document No." := "Job Ledger Entry"."Document No.";
+        ProjAccJnlLine."Gen. Bus. Posting Group" := "Job Ledger Entry"."Gen. Bus. Posting Group";
+        ProjAccJnlLine."Gen. Prod. Posting Group" := "Job Ledger Entry"."Gen. Prod. Posting Group";
+        ProjAccJnlLine.Description := "Job Ledger Entry".Description;
+        ProjAccJnlLine."Dimension Set ID" := "Job Ledger Entry"."Dimension Set ID";
+        if "Job Ledger Entry"."No." <> '' then begin
+            Resource.Get("Job Ledger Entry"."No.");
+            ProjAccJnlLine.Validate("Shortcut Dimension 1 Code", Resource."Global Dimension 1 Code");
+        end;
+
+        AutomaticCAPosting.CreateDimProjAcc(ProjAccJnlLine, SourceCodeSetup."Trans. Perform. to Proj. Acc.");
+
+        RefUnitPostingSetupExists := InsertPerformanceRefUnitPostSetup();
+
+        if not RefUnitPostingSetupExists then
+            InsertPerformanceSourceValues();
+
+        ProjAccJnlLine."User ID" := UserId;
+        ProjAccJnlLine."Document Date" := Today;
+        ProjAccJnlLine."Operational Amount Var" := Round(ProjAccJnlLine."Operational Amount Var");
+        ProjAccJnlLine."Tax Amount Var" := Round(ProjAccJnlLine."Tax Amount Var");
+        ProjAccJnlLine."Operational Amount" := Round(ProjAccJnlLine."Operational Amount");
+        ProjAccJnlLine."Tax Amount" := Round(ProjAccJnlLine."Tax Amount");
+        ProjAccJnlLine."Operational Amount Fix" := Round(ProjAccJnlLine."Operational Amount Fix");
+        ProjAccJnlLine."Tax Amount Fix" := Round(ProjAccJnlLine."Tax Amount Fix");
+        if (ProjAccJnlLine."Operational Amount" + ProjAccJnlLine."Tax Amount" <> 0) then begin
+            ProjAccJnlLine.Insert();
+            LastData := ProjAccJnlLine."Line No.";
+        end;
     end;
 }

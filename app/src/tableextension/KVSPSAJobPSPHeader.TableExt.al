@@ -6,9 +6,8 @@ tableextension 50206 HISKVSPSAJobPSPHeader extends KVSPSAJobPSPHeader
     var
         JobsSetup: Record "Jobs Setup";
     begin
-        JobsSetup.GET;
-        IF JobsSetup."HISFixed Budget on new PSP" THEN
-            Rec."Sales Budget Blocked" := TRUE;
+        JobsSetup.Get();
+        if JobsSetup."HISFixed Budget on new PSP" then
+            Rec."Sales Budget Blocked" := true;
     end;
-
 }

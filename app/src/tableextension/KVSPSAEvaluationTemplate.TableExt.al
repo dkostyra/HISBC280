@@ -8,7 +8,7 @@ tableextension 50156 "HISKVSPSAEvaluation Template" extends "KVSPSAEvaluation Te
             DataClassification = CustomerContent;
             Description = 'HIS';
         }
-        field(50610; "HISAddition Type"; enum HISAdditionType)
+        field(50610; "HISAddition Type"; Enum HISAdditionType)
         {
             Caption = 'Addition Type';
             DataClassification = CustomerContent;

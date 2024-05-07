@@ -1,4 +1,4 @@
-tableextension 50159 "HISKVSPSAPostedJobEvalTemplHdr" extends KVSPSAPostedJobEvalTemplHdr
+tableextension 50159 HISKVSPSAPostedJobEvalTemplHdr extends KVSPSAPostedJobEvalTemplHdr
 {
     fields
     {
@@ -29,7 +29,6 @@ tableextension 50159 "HISKVSPSAPostedJobEvalTemplHdr" extends KVSPSAPostedJobEva
             BlankZero = true;
             Caption = 'Value 2';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50603; "HISValue 3"; Decimal)
@@ -37,7 +36,6 @@ tableextension 50159 "HISKVSPSAPostedJobEvalTemplHdr" extends KVSPSAPostedJobEva
             BlankZero = true;
             Caption = 'Value 3';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50604; "HISValue 4"; Decimal)
@@ -45,7 +43,6 @@ tableextension 50159 "HISKVSPSAPostedJobEvalTemplHdr" extends KVSPSAPostedJobEva
             BlankZero = true;
             Caption = 'Value 4';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50605; "HISValue 5"; Decimal)
@@ -53,7 +50,6 @@ tableextension 50159 "HISKVSPSAPostedJobEvalTemplHdr" extends KVSPSAPostedJobEva
             BlankZero = true;
             Caption = 'Value 5';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50606; "HISValue 6"; Decimal)
@@ -61,7 +57,6 @@ tableextension 50159 "HISKVSPSAPostedJobEvalTemplHdr" extends KVSPSAPostedJobEva
             BlankZero = true;
             Caption = 'Value 6';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50607; "HISValue 7"; Decimal)
@@ -69,7 +64,6 @@ tableextension 50159 "HISKVSPSAPostedJobEvalTemplHdr" extends KVSPSAPostedJobEva
             BlankZero = true;
             Caption = 'Value 7';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50608; "HISValue 8"; Decimal)
@@ -77,7 +71,6 @@ tableextension 50159 "HISKVSPSAPostedJobEvalTemplHdr" extends KVSPSAPostedJobEva
             BlankZero = true;
             Caption = 'Value 8';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50609; "HISValue 9"; Decimal)
@@ -85,7 +78,6 @@ tableextension 50159 "HISKVSPSAPostedJobEvalTemplHdr" extends KVSPSAPostedJobEva
             BlankZero = true;
             Caption = 'Value 9';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50610; "HISValue 10"; Decimal)
@@ -93,14 +85,12 @@ tableextension 50159 "HISKVSPSAPostedJobEvalTemplHdr" extends KVSPSAPostedJobEva
             BlankZero = true;
             Caption = 'Value 10';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50611; "HISValue Type 1"; Code[20])
         {
             Caption = 'Value Type 1';
             DataClassification = CustomerContent;
-
             Editable = false;
             TableRelation = "KVSPSAG/L Integration Code";
         }
@@ -108,7 +98,6 @@ tableextension 50159 "HISKVSPSAPostedJobEvalTemplHdr" extends KVSPSAPostedJobEva
         {
             Caption = 'Value Type 2';
             DataClassification = CustomerContent;
-
             Editable = false;
             TableRelation = "KVSPSAG/L Integration Code";
         }
@@ -116,7 +105,6 @@ tableextension 50159 "HISKVSPSAPostedJobEvalTemplHdr" extends KVSPSAPostedJobEva
         {
             Caption = 'Value Type 3';
             DataClassification = CustomerContent;
-
             Editable = false;
             TableRelation = "KVSPSAG/L Integration Code";
         }
@@ -124,7 +112,6 @@ tableextension 50159 "HISKVSPSAPostedJobEvalTemplHdr" extends KVSPSAPostedJobEva
         {
             Caption = 'Value Type 4';
             DataClassification = CustomerContent;
-
             Editable = false;
             TableRelation = "KVSPSAG/L Integration Code";
         }
@@ -132,7 +119,6 @@ tableextension 50159 "HISKVSPSAPostedJobEvalTemplHdr" extends KVSPSAPostedJobEva
         {
             Caption = 'Value Type 5';
             DataClassification = CustomerContent;
-
             Editable = false;
             TableRelation = "KVSPSAG/L Integration Code";
         }
@@ -140,7 +126,6 @@ tableextension 50159 "HISKVSPSAPostedJobEvalTemplHdr" extends KVSPSAPostedJobEva
         {
             Caption = 'Value Type 6';
             DataClassification = CustomerContent;
-
             Editable = false;
             TableRelation = "KVSPSAG/L Integration Code";
         }
@@ -148,7 +133,6 @@ tableextension 50159 "HISKVSPSAPostedJobEvalTemplHdr" extends KVSPSAPostedJobEva
         {
             Caption = 'Value Type 7';
             DataClassification = CustomerContent;
-
             Editable = false;
             TableRelation = "KVSPSAG/L Integration Code";
         }
@@ -156,7 +140,6 @@ tableextension 50159 "HISKVSPSAPostedJobEvalTemplHdr" extends KVSPSAPostedJobEva
         {
             Caption = 'Value Type 8';
             DataClassification = CustomerContent;
-
             Editable = false;
             TableRelation = "KVSPSAG/L Integration Code";
         }
@@ -164,7 +147,6 @@ tableextension 50159 "HISKVSPSAPostedJobEvalTemplHdr" extends KVSPSAPostedJobEva
         {
             Caption = 'Value Type 9';
             DataClassification = CustomerContent;
-
             Editable = false;
             TableRelation = "KVSPSAG/L Integration Code";
         }
@@ -172,10 +154,8 @@ tableextension 50159 "HISKVSPSAPostedJobEvalTemplHdr" extends KVSPSAPostedJobEva
         {
             Caption = 'Value Type 10';
             DataClassification = CustomerContent;
-
             Editable = false;
             TableRelation = "KVSPSAG/L Integration Code";
         }
-
     }
 }

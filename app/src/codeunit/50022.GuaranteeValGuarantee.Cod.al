@@ -17,4 +17,3 @@ codeunit 50022 "HISGuarantee - Val. Guarantee"
         end;
     end;
 }
-

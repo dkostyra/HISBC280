@@ -689,184 +689,26 @@ page 50076 "HISPurch. Order Lines HLG"
         JobNoFilter: Text[250];
         VendNoFilter: Text[250];
 
-    internal procedure ApproveCalcInvDisc()
-    begin
-        Codeunit.Run(Codeunit::"Purch.-Disc. (Yes/No)", Rec);
-    end;
-
-    local procedure CalcInvDisc()
-    begin
-        Codeunit.Run(Codeunit::"Purch.-Calc.Discount", Rec);
-    end;
-
-    local procedure ExplodeBOM()
-    begin
-        if Rec."Prepmt. Amt. Inv." <> 0 then
-            Error(Text001);
-        Codeunit.Run(Codeunit::"Purch.-Explode BOM", Rec);
-    end;
-
-    local procedure OpenSalesOrderForm()
-    var
-        SalesHeader: Record "Sales Header";
-        SalesOrder: Page "Sales Order";
-    begin
-        Rec.TestField("Sales Order No.");
-        SalesHeader.SetRange("No.", Rec."Sales Order No.");
-        SalesOrder.SetTableView(SalesHeader);
-        SalesOrder.Editable := false;
-        SalesOrder.Run();
-    end;
-
-    local procedure InsertExtendedText(Unconditionally: Boolean)
-    begin
-        if TransferExtendedText.PurchCheckIfAnyExtText(Rec, Unconditionally) then begin
-            CurrPage.SaveRecord();
-            TransferExtendedText.InsertPurchExtText(Rec);
-        end;
-        if TransferExtendedText.MakeUpdate() then
-            UpdateForm(true);
-    end;
-
-    internal procedure ShowTracking()
-    var
-        TrackingForm: Page "Order Tracking";
-    begin
-        TrackingForm.SetPurchLine(Rec);
-        TrackingForm.RunModal();
-    end;
-
-    local procedure OpenSpecOrderSalesOrderForm()
-    var
-        SalesHeader: Record "Sales Header";
-        SalesOrder: Page "Sales Order";
-    begin
-        Rec.TestField("Special Order Sales No.");
-        SalesHeader.SetRange("No.", Rec."Special Order Sales No.");
-        SalesOrder.SetTableView(SalesHeader);
-        SalesOrder.Editable := false;
-        SalesOrder.Run();
-    end;
-
-    internal procedure UpdateForm(SetSaveRecord: Boolean)
-    begin
-        CurrPage.Update(SetSaveRecord);
-    end;
-
-    internal procedure SetUpdateAllowed(UpdateAllowed: Boolean)
-    begin
-        UpdateAllowedVar := UpdateAllowed;
-    end;
-
-    local procedure UpdateAllowed(): Boolean
-    begin
-        if UpdateAllowedVar = false then begin
-            Message(Text000);
-            exit(false);
-        end;
-        exit(true);
-    end;
-
-    local procedure ShowPrices()
-    begin
-        Rec.PickPrice();
-        CurrPage.update();
-    end;
-
-    local procedure ShowLineDisc()
-    begin
-        Rec.PickDiscount();
-        Currpage.Update();
-    end;
-
-    local procedure NoOnAfterValidate()
-    begin
-        InsertExtendedText(false);
-        if (Rec.Type = Rec.Type::"Charge (Item)") and (Rec."No." <> xRec."No.") and
-           (xRec."No." <> '')
-        then
-            CurrPage.SaveRecord();
-    end;
-
-    local procedure CrossReferenceNoOnAfterValidat()
-    begin
-        InsertExtendedText(false);
-    end;
-
-    local procedure RedistributeTotalsOnAfterValidate()
-    begin
-        CurrPage.SaveRecord();
-
-        PurchHeader.Get(Rec."Document Type", Rec."Document No.");
-        if DocumentTotals.PurchaseCheckNumberOfLinesLimit(PurchHeader) then
-            DocumentTotals.PurchaseRedistributeInvoiceDiscountAmounts(Rec, VATAmount, TotalPurchaseLine);
-        CurrPage.Update();
-    end;
-
-    local procedure ValidateSaveShortcutDimCode(FieldNumber: Integer; var ShortcutDimCode: Code[20])
-    begin
-        Rec.ValidateShortcutDimCode(FieldNumber, ShortcutDimCode);
-        CurrPage.SaveRecord();
-    end;
-
     internal procedure _KFWF_()
     begin
     end;
 
-    // local procedure ShowSubcontrTracking()
-    // var
-    //     FormSubcontrTrackingLoc: Page "Subcontracting Tracking";
+    // local procedure DescriptionOnFormat()
     // begin
-    //     // start kfw02.usc, kfw08.MS
-    //     // displaying part providing tracking lines
-
-    //     Clear(FormSubcontrTrackingLoc);
-    //     FormSubcontrTrackingLoc.SetPurchLine(Rec);
-    //     FormSubcontrTrackingLoc.RunModal;
-    //     // stop kfw02.usc, kfw08.MS
+    //     // Start kfw04.MS
+    //     if Indentation > 0 then begin
+    //         DescriptionIndent := Indentation - 1;
+    //     end;
+    //     // Stop kfw04.MS
     // end;
 
-    local procedure ShowPurchDocText(positionPar: Enum KVSKBATextPosition)
+    internal procedure _PSAF_()
     begin
-        PurchaseProc.ShowPurchDocTextLines(
-          Rec."Document Type", Rec."Document No.", Rec."Line No.",
-          positionPar)
     end;
 
-    local procedure ShowPurchPriceDiscCalc(lineTypePar: Option Price,"Line Discount")
+    internal procedure ApproveCalcInvDisc()
     begin
-        PurchasePrice.ShowPurchPriceDiscCalcLines(
-          Rec,
-          lineTypePar);
-    end;
-
-    local procedure CreatePurchOrderConfirmations()
-    var
-        purchLineLoc: Record "Purchase Line";
-    begin
-        CurrPage.SetSelectionFilter(purchLineLoc);
-        PurchaseProc.CreatePurchOrderConfLines(
-          purchLineLoc);
-    end;
-
-    local procedure ShowPurchOrderConfirmations()
-    begin
-        PurchaseProc.ShowPurchOrderConfLines(
-          Rec."Document Type", Rec."Document No.", Rec."Line No.");
-    end;
-
-    local procedure NewCalcDUnitCostLineDisc()
-    var
-        purchLineLoc: Record "Purchase Line";
-        C_PSA001Loc: Label 'Do you want to update the Unit Price and Line Discount of marked lines?';
-    begin
-        if not Confirm(C_PSA001Loc, false) then
-            exit;
-
-        CurrPage.SetSelectionFilter(purchLineLoc);
-        NewCalcDUCostLDiscPurchLines(purchLineLoc);
-
-        // stop TKFW15.MS
+        Codeunit.Run(Codeunit::"Purch.-Disc. (Yes/No)", Rec);
     end;
 
     internal procedure NewCalcDUCostLDiscPurchLines(var purchLineVar: Record "Purchase Line")
@@ -967,49 +809,22 @@ page 50076 "HISPurch. Order Lines HLG"
         end; // IF purchLineVar.FindSet()  THEN
     end;
 
-    local procedure NewCalcDUCostLDiscPurchLine(var purchLineVar: Record "Purchase Line"; OldPurchLinePar: Record "Purchase Line")
-    var
-        purchLineLoc: Record "Purchase Line";
+    internal procedure SetUpdateAllowed(UpdateAllowed: Boolean)
     begin
-        // This function starts a new calculation of the fields "Direct Unit Cost" and "Line Discount %" of purchLineVar.
-        // Note: The function does not depend if the line is unposted or already posted (like T39."No."-OnValidate).
-        // It is used in function NewCalcDUCostLDiscPurchLines (and can also be used on other places).
-
-        purchLineLoc := purchLineVar;
-
-        purchLineLoc.KVSKBAPriceOrigin := purchLineLoc.KVSKBAPriceOrigin::" ";
-        purchLineLoc.KVSKBALineDiscountOrigin := purchLineLoc.KVSKBALineDiscountOrigin::" ";
-
-        UpdateDUnitCostByExternCall(purchLineLoc, OldPurchLinePar); // In function, xRec is temporarily set to OldPurchLinePar
-
-        purchLineVar := purchLineLoc;
+        UpdateAllowedVar := UpdateAllowed;
     end;
 
-    local procedure UpdateDUnitCostByExternCall(PurchaseLine: Record "Purchase Line"; OldPurchLinePar: Record "Purchase Line")
+    internal procedure ShowTracking()
     var
-        OriginalRecLoc: Record "Purchase Line";
-        OriginalXRecLoc: Record "Purchase Line";
+        TrackingForm: Page "Order Tracking";
     begin
-        // This function updates the fields "Direct Unit Cost" and "Line Discount %" by an external call
-
-        OriginalRecLoc := PurchaseLine;
-        OriginalXRecLoc := xRec;
-        xRec := OldPurchLinePar;
-        PurchaseLine.UpdateDirectUnitCost(PurchaseLine.FieldNo("No."));
-
-        xRec := OriginalXRecLoc;
-
-        PurchaseLine.Description := OriginalRecLoc.Description;
-        PurchaseLine."Description 2" := OriginalRecLoc."Description 2";
+        TrackingForm.SetPurchLine(Rec);
+        TrackingForm.RunModal();
     end;
 
-    local procedure PreviousTextOnPush()
+    internal procedure UpdateForm(SetSaveRecord: Boolean)
     begin
-        // start kfw12.sm
-        //ShowPurchDocText(0);
-        ShowPurchDocText(Enum::KVSKBATextPosition::"Previous Text");
-        CurrPage.Update();
-        // stop kfw12.sm
+        CurrPage.Update(SetSaveRecord);
     end;
 
     local procedure AfterTextOnPush()
@@ -1021,17 +836,30 @@ page 50076 "HISPurch. Order Lines HLG"
         // stop kfw12.sm
     end;
 
-    // local procedure DescriptionOnFormat()
-    // begin
-    //     // Start kfw04.MS
-    //     if Indentation > 0 then begin
-    //         DescriptionIndent := Indentation - 1;
-    //     end;
-    //     // Stop kfw04.MS
-    // end;
-
-    internal procedure _PSAF_()
+    local procedure CalcInvDisc()
     begin
+        Codeunit.Run(Codeunit::"Purch.-Calc.Discount", Rec);
+    end;
+
+    local procedure CreatePurchOrderConfirmations()
+    var
+        purchLineLoc: Record "Purchase Line";
+    begin
+        CurrPage.SetSelectionFilter(purchLineLoc);
+        PurchaseProc.CreatePurchOrderConfLines(
+          purchLineLoc);
+    end;
+
+    local procedure CrossReferenceNoOnAfterValidat()
+    begin
+        InsertExtendedText(false);
+    end;
+
+    local procedure ExplodeBOM()
+    begin
+        if Rec."Prepmt. Amt. Inv." <> 0 then
+            Error(Text001);
+        Codeunit.Run(Codeunit::"Purch.-Explode BOM", Rec);
     end;
 
     // local procedure GetActivity()
@@ -1053,8 +881,6 @@ page 50076 "HISPurch. Order Lines HLG"
     //     // Stop psa14.ms
     // end;
 
-
-
     local procedure GetVendorName(): Text[100]
     var
         irVend: Record Vendor;
@@ -1063,5 +889,177 @@ page 50076 "HISPurch. Order Lines HLG"
             exit(irVend.Name)
         else
             exit('');
+    end;
+
+    local procedure InsertExtendedText(Unconditionally: Boolean)
+    begin
+        if TransferExtendedText.PurchCheckIfAnyExtText(Rec, Unconditionally) then begin
+            CurrPage.SaveRecord();
+            TransferExtendedText.InsertPurchExtText(Rec);
+        end;
+        if TransferExtendedText.MakeUpdate() then
+            UpdateForm(true);
+    end;
+
+    local procedure NewCalcDUCostLDiscPurchLine(var purchLineVar: Record "Purchase Line"; OldPurchLinePar: Record "Purchase Line")
+    var
+        purchLineLoc: Record "Purchase Line";
+    begin
+        // This function starts a new calculation of the fields "Direct Unit Cost" and "Line Discount %" of purchLineVar.
+        // Note: The function does not depend if the line is unposted or already posted (like T39."No."-OnValidate).
+        // It is used in function NewCalcDUCostLDiscPurchLines (and can also be used on other places).
+
+        purchLineLoc := purchLineVar;
+
+        purchLineLoc.KVSKBAPriceOrigin := purchLineLoc.KVSKBAPriceOrigin::" ";
+        purchLineLoc.KVSKBALineDiscountOrigin := purchLineLoc.KVSKBALineDiscountOrigin::" ";
+
+        UpdateDUnitCostByExternCall(purchLineLoc, OldPurchLinePar); // In function, xRec is temporarily set to OldPurchLinePar
+
+        purchLineVar := purchLineLoc;
+    end;
+
+    local procedure NewCalcDUnitCostLineDisc()
+    var
+        purchLineLoc: Record "Purchase Line";
+        C_PSA001Loc: Label 'Do you want to update the Unit Price and Line Discount of marked lines?';
+    begin
+        if not Confirm(C_PSA001Loc, false) then
+            exit;
+
+        CurrPage.SetSelectionFilter(purchLineLoc);
+        NewCalcDUCostLDiscPurchLines(purchLineLoc);
+
+        // stop TKFW15.MS
+    end;
+
+    local procedure NoOnAfterValidate()
+    begin
+        InsertExtendedText(false);
+        if (Rec.Type = Rec.Type::"Charge (Item)") and (Rec."No." <> xRec."No.") and
+           (xRec."No." <> '')
+        then
+            CurrPage.SaveRecord();
+    end;
+
+    local procedure OpenSalesOrderForm()
+    var
+        SalesHeader: Record "Sales Header";
+        SalesOrder: Page "Sales Order";
+    begin
+        Rec.TestField("Sales Order No.");
+        SalesHeader.SetRange("No.", Rec."Sales Order No.");
+        SalesOrder.SetTableView(SalesHeader);
+        SalesOrder.Editable := false;
+        SalesOrder.Run();
+    end;
+
+    local procedure OpenSpecOrderSalesOrderForm()
+    var
+        SalesHeader: Record "Sales Header";
+        SalesOrder: Page "Sales Order";
+    begin
+        Rec.TestField("Special Order Sales No.");
+        SalesHeader.SetRange("No.", Rec."Special Order Sales No.");
+        SalesOrder.SetTableView(SalesHeader);
+        SalesOrder.Editable := false;
+        SalesOrder.Run();
+    end;
+
+    local procedure PreviousTextOnPush()
+    begin
+        // start kfw12.sm
+        //ShowPurchDocText(0);
+        ShowPurchDocText(Enum::KVSKBATextPosition::"Previous Text");
+        CurrPage.Update();
+        // stop kfw12.sm
+    end;
+
+    local procedure RedistributeTotalsOnAfterValidate()
+    begin
+        CurrPage.SaveRecord();
+
+        PurchHeader.Get(Rec."Document Type", Rec."Document No.");
+        if DocumentTotals.PurchaseCheckNumberOfLinesLimit(PurchHeader) then
+            DocumentTotals.PurchaseRedistributeInvoiceDiscountAmounts(Rec, VATAmount, TotalPurchaseLine);
+        CurrPage.Update();
+    end;
+
+    local procedure ShowLineDisc()
+    begin
+        Rec.PickDiscount();
+        CurrPage.Update();
+    end;
+
+    local procedure ShowPrices()
+    begin
+        Rec.PickPrice();
+        CurrPage.Update();
+    end;
+
+    // local procedure ShowSubcontrTracking()
+    // var
+    //     FormSubcontrTrackingLoc: Page "Subcontracting Tracking";
+    // begin
+    //     // start kfw02.usc, kfw08.MS
+    //     // displaying part providing tracking lines
+
+    //     Clear(FormSubcontrTrackingLoc);
+    //     FormSubcontrTrackingLoc.SetPurchLine(Rec);
+    //     FormSubcontrTrackingLoc.RunModal;
+    //     // stop kfw02.usc, kfw08.MS
+    // end;
+
+    local procedure ShowPurchDocText(positionPar: Enum KVSKBATextPosition)
+    begin
+        PurchaseProc.ShowPurchDocTextLines(
+          Rec."Document Type", Rec."Document No.", Rec."Line No.",
+          positionPar)
+    end;
+
+    local procedure ShowPurchOrderConfirmations()
+    begin
+        PurchaseProc.ShowPurchOrderConfLines(
+          Rec."Document Type", Rec."Document No.", Rec."Line No.");
+    end;
+
+    local procedure ShowPurchPriceDiscCalc(lineTypePar: Option Price,"Line Discount")
+    begin
+        PurchasePrice.ShowPurchPriceDiscCalcLines(
+          Rec,
+          lineTypePar);
+    end;
+
+    local procedure UpdateAllowed(): Boolean
+    begin
+        if UpdateAllowedVar = false then begin
+            Message(Text000);
+            exit(false);
+        end;
+        exit(true);
+    end;
+
+    local procedure UpdateDUnitCostByExternCall(PurchaseLine: Record "Purchase Line"; OldPurchLinePar: Record "Purchase Line")
+    var
+        OriginalRecLoc: Record "Purchase Line";
+        OriginalXRecLoc: Record "Purchase Line";
+    begin
+        // This function updates the fields "Direct Unit Cost" and "Line Discount %" by an external call
+
+        OriginalRecLoc := PurchaseLine;
+        OriginalXRecLoc := xRec;
+        xRec := OldPurchLinePar;
+        PurchaseLine.UpdateDirectUnitCost(PurchaseLine.FieldNo("No."));
+
+        xRec := OriginalXRecLoc;
+
+        PurchaseLine.Description := OriginalRecLoc.Description;
+        PurchaseLine."Description 2" := OriginalRecLoc."Description 2";
+    end;
+
+    local procedure ValidateSaveShortcutDimCode(FieldNumber: Integer; var ShortcutDimCode: Code[20])
+    begin
+        Rec.ValidateShortcutDimCode(FieldNumber, ShortcutDimCode);
+        CurrPage.SaveRecord();
     end;
 }

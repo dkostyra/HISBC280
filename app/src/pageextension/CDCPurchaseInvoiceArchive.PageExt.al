@@ -1,4 +1,4 @@
-pageextension 50648 "HISCDCPurchaseInvoiceArchive" extends "CDC Purchase Invoice Archive"
+pageextension 50648 HISCDCPurchaseInvoiceArchive extends "CDC Purchase Invoice Archive"
 {
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
@@ -16,12 +16,10 @@ pageextension 50648 "HISCDCPurchaseInvoiceArchive" extends "CDC Purchase Invoice
             field("HISaWF - Project No."; Rec."HISaWF - Project No.")
             {
                 ApplicationArea = All;
-
             }
             field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
             {
                 ApplicationArea = All;
-
             }
         }
         addafter("Interaction Exist")
@@ -33,18 +31,18 @@ pageextension 50648 "HISCDCPurchaseInvoiceArchive" extends "CDC Purchase Invoice
             }
             field(HISSystemCreatedAt; Rec.SystemCreatedAt)
             {
-                Caption = 'Created On';
                 ApplicationArea = All;
+                Caption = 'Created On';
             }
             field(HISSystemModifiedBy; UserManagement.GetUserByID(Rec.SystemModifiedBy))
             {
-                Caption = 'Last Modification By';
                 ApplicationArea = All;
+                Caption = 'Last Modification By';
             }
             field(HISSystemModifiedAt; Rec.SystemModifiedAt)
             {
-                Caption = 'Last Modification On';
                 ApplicationArea = All;
+                Caption = 'Last Modification On';
             }
         }
         addfirst(factboxes)
@@ -66,11 +64,11 @@ pageextension 50648 "HISCDCPurchaseInvoiceArchive" extends "CDC Purchase Invoice
         {
             part(HISCDCCaptureUI; HISCDCClientAddinPostInv)
             {
-                Caption = 'Document';
-                SubPageLink = "Pre-Assigned No." = FIELD("No.");
-                SubPageView = SORTING("No.");
-                ApplicationArea = All;
                 AccessByPermission = tabledata "CDC Document Capture Setup" = R;
+                ApplicationArea = All;
+                Caption = 'Document';
+                SubPageLink = "Pre-Assigned No." = field("No.");
+                SubPageView = sorting("No.");
                 Visible = false;
             }
         }
@@ -79,4 +77,3 @@ pageextension 50648 "HISCDCPurchaseInvoiceArchive" extends "CDC Purchase Invoice
     var
         UserManagement: Codeunit HISUserManagement;
 }
-

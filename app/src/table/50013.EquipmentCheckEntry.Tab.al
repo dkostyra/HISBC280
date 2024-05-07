@@ -329,12 +329,8 @@ table 50013 "HISEquipment Check Entry"
         {
             Clustered = true;
         }
-        key(Key2; "Entry Date")
-        {
-        }
-        key(Key3; Date)
-        {
-        }
+        key(Key2; "Entry Date") { }
+        key(Key3; Date) { }
     }
 
     trigger OnInsert()

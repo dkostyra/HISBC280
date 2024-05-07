@@ -102,9 +102,7 @@ report 50052 "HISSalary Import"
         end;
     }
 
-    labels
-    {
-    }
+    labels { }
 
     var
         ExcelBuf: Record "Excel Buffer" temporary;
@@ -134,10 +132,119 @@ report 50052 "HISSalary Import"
         ParameterValueCaption: Text[100];
         MyFileName: Text[250];
 
-    local procedure SetPrimaryKeys(pTemplateName: Code[20]; pTemplateBatch: Code[20])
+    internal procedure GetFilterString(FileType: Option " ",Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt): Text[255]
     begin
-        TemplateName := pTemplateName;
-        TemplateBatch := pTemplateBatch;
+        case FileType of
+            FileType::Text:
+                exit(Text003);
+            FileType::Excel:
+                exit(Text004);
+            FileType::Word:
+                exit(Text005);
+            FileType::Xml:
+                exit(Text006);
+            FileType::Htm:
+                exit(Text007);
+            FileType::Xsd:
+                exit(Text008);
+            FileType::Xslt:
+                exit(Text009);
+            FileType::Custom:
+                exit('');
+        end;
+    end;
+
+    local procedure "--Helper--"()
+    begin
+    end;
+
+    local procedure CheckFileNameForFileType(DefaultFileName: Text; FileExtension: Text[5]): Boolean
+    var
+        Position: Integer;
+    begin
+        Position := StrPos(UpperCase(DefaultFileName), FileExtension);
+        exit((Position > 0) and (Position - 1 = StrLen(DefaultFileName) - StrLen(FileExtension)));
+    end;
+
+    local procedure ExcelBufHasKey(pExcelBuf: Record "Excel Buffer"): Boolean
+    begin
+        if not pExcelBuf.Get(pExcelBuf."Row No.", 1) then
+            exit(false);
+
+        exit(true);
+    end;
+
+    // internal procedure OpenFile(WindowTitle: Text[50]; DefaultFileName: Text; DefaultFileType: Option " ",Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt; FilterString: Text[250]; "Action": Option Open,Save): Text
+    // var
+    //     [RunOnClient]
+    //     FileDialog: DotNet FileDialog;
+    //     [RunOnClient]
+    //     OpenFileDialog: DotNet OpenFileDialog;
+    //     [RunOnClient]
+    //     SaveFileDialog: DotNet SaveFileDialog;
+    //     "Filter": Text[255];
+    //     DefaultFolder: Text;
+    // begin
+    //     if DefaultFileType = DefaultFileType::Custom then begin
+    //         GetDefaultFileType(DefaultFileName, DefaultFileType);
+    //         Filter := FilterString;
+    //     end else
+    //         Filter := GetFilterString(DefaultFileType);
+
+    //     if Action = Action::Open then begin
+    //         OpenFileDialog := OpenFileDialog.OpenFileDialog;
+    //         OpenFileDialog.ShowReadOnly := false;
+    //         FileDialog := OpenFileDialog;
+    //     end else begin
+    //         SaveFileDialog := SaveFileDialog.SaveFileDialog;
+    //         SaveFileDialog.CheckPathExists := true;
+    //         SaveFileDialog.OverwritePrompt := true;
+    //         FileDialog := SaveFileDialog;
+    //     end;
+
+    //     SplitFileName(DefaultFolder, DefaultFileName);
+    //     FileDialog.FileName := DefaultFileName;
+    //     FileDialog.Title := WindowTitle;
+    //     FileDialog.Filter := Filter;
+    //     FileDialog.InitialDirectory := DefaultFolder;
+
+    //     FileDialog.ShowDialog;
+
+    //     exit(FileDialog.FileName);
+    // end;
+
+    local procedure GetDefaultFileType(DefaultFileName: Text; var DefaultFileType: Option " ",Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt)
+    begin
+        case true of
+            CheckFileNameForFileType(DefaultFileName, '.DOC'):
+                DefaultFileType := DefaultFileType::Word;
+            CheckFileNameForFileType(DefaultFileName, '.XLS'):
+                DefaultFileType := DefaultFileType::Excel;
+            CheckFileNameForFileType(DefaultFileName, '.TXT'):
+                DefaultFileType := DefaultFileType::Custom;
+            CheckFileNameForFileType(DefaultFileName, '.XML'):
+                DefaultFileType := DefaultFileType::Xml;
+            CheckFileNameForFileType(DefaultFileName, '.HTM'):
+                DefaultFileType := DefaultFileType::Htm;
+            CheckFileNameForFileType(DefaultFileName, '.XSD'):
+                DefaultFileType := DefaultFileType::Xsd;
+            CheckFileNameForFileType(DefaultFileName, '.XSLT'):
+                DefaultFileType := DefaultFileType::Xslt;
+            else
+                DefaultFileType := DefaultFileType::Custom;
+        end;
+    end;
+
+    local procedure GetNextLineNo(): Integer
+    var
+        GLLine: Record "Gen. Journal Line";
+    begin
+        GLLine.SetRange("Journal Template Name", TemplateName);
+        GLLine.SetRange("Journal Batch Name", TemplateBatch);
+        if GLLine.FindLast() then
+            exit(GLLine."Line No." + 10000)
+        else
+            exit(10000);
     end;
 
     local procedure ImportOnlyFields()
@@ -268,103 +375,10 @@ report 50052 "HISSalary Import"
         Message(Text010, NoOfChangedFields);
     end;
 
-    local procedure GetNextLineNo(): Integer
-    var
-        GLLine: Record "Gen. Journal Line";
+    local procedure SetPrimaryKeys(pTemplateName: Code[20]; pTemplateBatch: Code[20])
     begin
-        GLLine.SetRange("Journal Template Name", TemplateName);
-        GLLine.SetRange("Journal Batch Name", TemplateBatch);
-        if GLLine.FindLast() then
-            exit(GLLine."Line No." + 10000)
-        else
-            exit(10000);
-    end;
-
-    local procedure "--Helper--"()
-    begin
-    end;
-
-    // internal procedure OpenFile(WindowTitle: Text[50]; DefaultFileName: Text; DefaultFileType: Option " ",Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt; FilterString: Text[250]; "Action": Option Open,Save): Text
-    // var
-    //     [RunOnClient]
-    //     FileDialog: DotNet FileDialog;
-    //     [RunOnClient]
-    //     OpenFileDialog: DotNet OpenFileDialog;
-    //     [RunOnClient]
-    //     SaveFileDialog: DotNet SaveFileDialog;
-    //     "Filter": Text[255];
-    //     DefaultFolder: Text;
-    // begin
-    //     if DefaultFileType = DefaultFileType::Custom then begin
-    //         GetDefaultFileType(DefaultFileName, DefaultFileType);
-    //         Filter := FilterString;
-    //     end else
-    //         Filter := GetFilterString(DefaultFileType);
-
-    //     if Action = Action::Open then begin
-    //         OpenFileDialog := OpenFileDialog.OpenFileDialog;
-    //         OpenFileDialog.ShowReadOnly := false;
-    //         FileDialog := OpenFileDialog;
-    //     end else begin
-    //         SaveFileDialog := SaveFileDialog.SaveFileDialog;
-    //         SaveFileDialog.CheckPathExists := true;
-    //         SaveFileDialog.OverwritePrompt := true;
-    //         FileDialog := SaveFileDialog;
-    //     end;
-
-    //     SplitFileName(DefaultFolder, DefaultFileName);
-    //     FileDialog.FileName := DefaultFileName;
-    //     FileDialog.Title := WindowTitle;
-    //     FileDialog.Filter := Filter;
-    //     FileDialog.InitialDirectory := DefaultFolder;
-
-    //     FileDialog.ShowDialog;
-
-    //     exit(FileDialog.FileName);
-    // end;
-
-    local procedure GetDefaultFileType(DefaultFileName: Text; var DefaultFileType: Option " ",Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt)
-    begin
-        case true of
-            CheckFileNameForFileType(DefaultFileName, '.DOC'):
-                DefaultFileType := DefaultFileType::Word;
-            CheckFileNameForFileType(DefaultFileName, '.XLS'):
-                DefaultFileType := DefaultFileType::Excel;
-            CheckFileNameForFileType(DefaultFileName, '.TXT'):
-                DefaultFileType := DefaultFileType::Custom;
-            CheckFileNameForFileType(DefaultFileName, '.XML'):
-                DefaultFileType := DefaultFileType::Xml;
-            CheckFileNameForFileType(DefaultFileName, '.HTM'):
-                DefaultFileType := DefaultFileType::Htm;
-            CheckFileNameForFileType(DefaultFileName, '.XSD'):
-                DefaultFileType := DefaultFileType::Xsd;
-            CheckFileNameForFileType(DefaultFileName, '.XSLT'):
-                DefaultFileType := DefaultFileType::Xslt;
-            else
-                DefaultFileType := DefaultFileType::Custom;
-        end;
-    end;
-
-    internal procedure GetFilterString(FileType: Option " ",Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt): Text[255]
-    begin
-        case FileType of
-            FileType::Text:
-                exit(Text003);
-            FileType::Excel:
-                exit(Text004);
-            FileType::Word:
-                exit(Text005);
-            FileType::Xml:
-                exit(Text006);
-            FileType::Htm:
-                exit(Text007);
-            FileType::Xsd:
-                exit(Text008);
-            FileType::Xslt:
-                exit(Text009);
-            FileType::Custom:
-                exit('');
-        end;
+        TemplateName := pTemplateName;
+        TemplateBatch := pTemplateBatch;
     end;
 
     local procedure SplitFileName(var Path: Text; var FileName: Text)
@@ -377,22 +391,6 @@ report 50052 "HISSalary Import"
                 FileName := CopyStr(FileName, i + 1);
                 exit
             end
-    end;
-
-    local procedure CheckFileNameForFileType(DefaultFileName: Text; FileExtension: Text[5]): Boolean
-    var
-        Position: Integer;
-    begin
-        Position := StrPos(UpperCase(DefaultFileName), FileExtension);
-        exit((Position > 0) and (Position - 1 = StrLen(DefaultFileName) - StrLen(FileExtension)));
-    end;
-
-    local procedure ExcelBufHasKey(pExcelBuf: Record "Excel Buffer"): Boolean
-    begin
-        if not pExcelBuf.Get(pExcelBuf."Row No.", 1) then
-            exit(false);
-
-        exit(true);
     end;
 
     // internal procedure GetSheetsNames(FileName: Text)

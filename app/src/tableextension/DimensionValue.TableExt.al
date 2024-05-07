@@ -63,7 +63,6 @@ tableextension 50056 "HISDimension Value" extends "Dimension Value"
             CalcFormula = count("Dimension Set Entry" where("Dimension Code" = field("Dimension Code"),
                                                              "Dimension Value Code" = field(Code)));
             Caption = 'No. of Sets Used';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -72,7 +71,6 @@ tableextension 50056 "HISDimension Value" extends "Dimension Value"
             Caption = 'Admin. Project Code';
             DataClassification = CustomerContent;
 
-
             trigger OnValidate()
             begin
                 if "Global Dimension No." <> 2 then
@@ -80,7 +78,6 @@ tableextension 50056 "HISDimension Value" extends "Dimension Value"
             end;
         }
     }
-
 
     var
         AdminProjCodeErr: Label '%1 can only be set for Global Dimension 2.';

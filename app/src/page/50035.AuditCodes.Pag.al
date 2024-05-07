@@ -45,4 +45,3 @@ page 50035 "HISAudit Codes"
         Rec."Relevant to Assessment" := true;
     end;
 }
-

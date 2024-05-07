@@ -1,13 +1,11 @@
 tableextension 50087 "HISHuman Resources Setup" extends "Human Resources Setup"
 {
-
     fields
     {
         field(50000; "HISUse Agiles Workflow"; Boolean)
         {
             Caption = 'Use Agiles Workflow';
             DataClassification = CustomerContent;
-
 
             trigger OnValidate()
             begin
@@ -16,10 +14,6 @@ tableextension 50087 "HISHuman Resources Setup" extends "Human Resources Setup"
             end;
         }
     }
-
-    local procedure _KVSF_()
-    begin
-    end;
 
     procedure CheckAWFSetup()
     var
@@ -42,5 +36,9 @@ tableextension 50087 "HISHuman Resources Setup" extends "Human Resources Setup"
           WorkflowSetupLoc."Update on Rename of Table 91"
         then
             Error(C_WflIsActivErr, WorkflowSetupLoc.TableCaption, Rec.FieldCaption("HISUse Agiles Workflow"), Rec.TableCaption, Rec."HISUse Agiles Workflow");
+    end;
+
+    local procedure _KVSF_()
+    begin
     end;
 }

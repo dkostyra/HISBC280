@@ -1,4 +1,4 @@
-pageextension 50068 "HISIncomingDocAttachFactBox" extends "Incoming Doc. Attach. FactBox"
+pageextension 50068 HISIncomingDocAttachFactBox extends "Incoming Doc. Attach. FactBox"
 {
     actions
     {

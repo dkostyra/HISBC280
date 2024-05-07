@@ -1,7 +1,7 @@
 page 50115 HISFields
 {
-    ApplicationArea = All;
     AdditionalSearchTerms = 'Development';
+    ApplicationArea = All;
     Caption = ' Fields';
     PageType = List;
     SourceTable = "Field";
@@ -34,4 +34,3 @@ page 50115 HISFields
         }
     }
 }
-

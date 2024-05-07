@@ -11,7 +11,7 @@ table 50039 HISInsuranceTextLine
         field(2; "Code"; Code[20])
         {
             Caption = 'Code';
-            TableRelation = if ("Table No." = const(Database::insurance)) Insurance;
+            TableRelation = if ("Table No." = const(Database::Insurance)) Insurance;
         }
         field(3; "Line No."; Integer)
         {
@@ -24,7 +24,6 @@ table 50039 HISInsuranceTextLine
         field(6; "Formatted Text"; Blob)
         {
             Caption = 'Formatted Text';
-            DataClassification = CustomerContent;
         }
         field(11; Separator; Enum KVSKBASeparator)
         {
@@ -55,6 +54,11 @@ table 50039 HISInsuranceTextLine
         exit(ReturnText);
     end;
 
+    procedure GetPlainBlobText(): Text
+    begin
+        exit(EditorMgt.GetPlainBlobText(GetBlobText()));
+    end;
+
     procedure SetBlobText(WriteTextPar: Text)
     var
         OutStreamLoc: OutStream;
@@ -63,10 +67,4 @@ table 50039 HISInsuranceTextLine
         "Formatted Text".CreateOutStream(OutStreamLoc, TextEncoding::UTF8);
         OutStreamLoc.Write(WriteTextPar);
     end;
-
-    procedure GetPlainBlobText(): Text
-    begin
-        exit(EditorMgt.GetPlainBlobText(GetBlobText()));
-    end;
-
 }

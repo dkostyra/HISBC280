@@ -99,7 +99,6 @@ table 50020 "HISEPlan Item Im-/Export"
         field(100; Direction; Enum HISEplanDirections)
         {
             Caption = 'Direction';
-
         }
         field(101; Treated; Boolean)
         {

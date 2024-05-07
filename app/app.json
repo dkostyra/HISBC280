@@ -3,7 +3,7 @@
   "name": "HIS_AddOn",
   
   "publisher": "Hörmann Informationssysteme",
-  "version": "23.1.0.20240403",
+  "version": "23.1.0.20240507",
   "brief": "",
   "description": "",
   "privacyStatement": "",
@@ -84,14 +84,12 @@
       "publisher": "Kumavision AG",
       "version": "23.1.79.0"
     },
-    
     {
       "id": "2349b8a7-c9a9-49b2-b2ad-bc74a3377652",
       "name": "Jet Library for Business Central",
       "publisher": "insightsoftware",
       "version": "1.0.16.26"
     },
-
     {
       "id": "8109c482-d5a0-4243-985c-6d7865f1ed01",
       "name": "KUMAVISION Advance Payment Doc. Capture Bridge",

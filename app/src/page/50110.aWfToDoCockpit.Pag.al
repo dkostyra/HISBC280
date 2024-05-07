@@ -90,4 +90,3 @@ page 50110 "HISaWf To-Do Cockpit"
             until Comp.Next() = 0;
     end;
 }
-

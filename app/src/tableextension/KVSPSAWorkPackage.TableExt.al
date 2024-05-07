@@ -57,9 +57,7 @@ tableextension 50207 HISKVSPSAWorkPackage extends "KVSPSAWork Package"
     }
     keys
     {
-        key(HISKey1; "HISCheckUsageOnClosing Invoice")
-        {
-        }
+        key(HISKey1; "HISCheckUsageOnClosing Invoice") { }
     }
 
     internal procedure GetGeneralProductPostingGroup(): Code[20]

@@ -43,7 +43,10 @@ page 50010 "HISAssigned Attributes"
         Rec.FilterGroup(2);
     end;
 
-
+    var
+        GlobalReference: Code[20];
+        GlobalSubReference: Integer;
+        GlobalTableNo: Integer;
 
     procedure SetReference(pTableNo: Integer; pReference: Code[20]; pSubReference: Integer)
     begin
@@ -121,9 +124,4 @@ page 50010 "HISAssigned Attributes"
         end;
         exit('');
     end;
-
-    var
-        GlobalReference: Code[20];
-        GlobalSubReference: Integer;
-        GlobalTableNo: Integer;
 }

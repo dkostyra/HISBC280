@@ -16,7 +16,6 @@ pageextension 50022 "HISSales Invoice" extends "Sales Invoice"
             field("HISFinish Entry"; Rec."HISFinish Entry")
             {
                 ApplicationArea = All;
-
             }
         }
         addafter("EU 3-Party Trade")
@@ -41,10 +40,9 @@ pageextension 50022 "HISSales Invoice" extends "Sales Invoice"
                 var
                     NewAuditManagement: Codeunit "HISNew Audit Management";
                 begin
-                    NewAuditManagement.CreateAudit(Enum::HISAuditTypes::Customer, Rec."Sell-to Customer No.", enum::HISAuditdocumenttypes::"Sales Invoice", Rec."No.", '', Rec."Document Date", Rec."KVSPSAJob No.");
+                    NewAuditManagement.CreateAudit(Enum::HISAuditTypes::Customer, Rec."Sell-to Customer No.", Enum::HISAuditDocumentTypes::"Sales Invoice", Rec."No.", '', Rec."Document Date", Rec."KVSPSAJob No.");
                 end;
             }
         }
     }
 }
-

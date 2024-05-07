@@ -7,7 +7,6 @@ pageextension 50219 HISKVSPSAJobShipmentList extends "KVSPSAJob Shipment List"
             field("HISJob Description"; Rec."Job Description")
             {
                 ApplicationArea = All;
-
                 DrillDown = false;
             }
         }
@@ -21,7 +20,6 @@ pageextension 50219 HISKVSPSAJobShipmentList extends "KVSPSAJob Shipment List"
             {
                 ApplicationArea = All;
                 Caption = 'Print Shipment';
-
                 Ellipsis = true;
                 Image = Print;
                 Promoted = true;
@@ -37,7 +35,6 @@ pageextension 50219 HISKVSPSAJobShipmentList extends "KVSPSAJob Shipment List"
             {
                 ApplicationArea = All;
                 Caption = 'Print Finishing Message';
-
                 Ellipsis = true;
                 Image = Print;
                 Promoted = true;
@@ -54,7 +51,6 @@ pageextension 50219 HISKVSPSAJobShipmentList extends "KVSPSAJob Shipment List"
             {
                 ApplicationArea = All;
                 Caption = 'Print Order Confirmation';
-
                 Ellipsis = true;
                 Image = Print;
                 Promoted = true;

@@ -96,4 +96,3 @@ pageextension 50162 "HISPurchase Order List" extends "Purchase Order List"
     var
         GlobalUserManagement: Codeunit HISUserManagement;
 }
-

@@ -53,109 +53,43 @@ xmlport 50007 "Excel Mapping Definition ImEx"
                     LinkFields = "Report No." = field("Nr.");
                     LinkTable = "Excel Mapping Header";
                     XmlName = 'ExMapLine';
-                    fieldelement(ReportNo; "Excel Mapping"."Report No.")
-                    {
-                    }
-                    fieldelement(Position; "Excel Mapping".Position)
-                    {
-                    }
-                    fieldelement(Headline; "Excel Mapping".Headline)
-                    {
-                    }
-                    fieldelement(FieldType; "Excel Mapping"."Field Type")
-                    {
-                    }
-                    fieldelement(Formula; "Excel Mapping".Formula)
-                    {
-                    }
-                    fieldelement(Bold; "Excel Mapping".Bold)
-                    {
-                    }
-                    fieldelement(Itallci; "Excel Mapping".Itallic)
-                    {
-                    }
-                    fieldelement(Underline; "Excel Mapping".Underline)
-                    {
-                    }
-                    fieldelement(ChangeSign; "Excel Mapping"."Change Sign")
-                    {
-                    }
-                    fieldelement(AddTotals; "Excel Mapping"."Add Totals")
-                    {
-                    }
-                    fieldelement(HideColumn; "Excel Mapping"."Hide Column")
-                    {
-                    }
-                    fieldelement(SourceTableNo; "Excel Mapping"."Source Table No.")
-                    {
-                    }
+                    fieldelement(ReportNo; "Excel Mapping"."Report No.") { }
+                    fieldelement(Position; "Excel Mapping".Position) { }
+                    fieldelement(Headline; "Excel Mapping".Headline) { }
+                    fieldelement(FieldType; "Excel Mapping"."Field Type") { }
+                    fieldelement(Formula; "Excel Mapping".Formula) { }
+                    fieldelement(Bold; "Excel Mapping".Bold) { }
+                    fieldelement(Itallci; "Excel Mapping".Itallic) { }
+                    fieldelement(Underline; "Excel Mapping".Underline) { }
+                    fieldelement(ChangeSign; "Excel Mapping"."Change Sign") { }
+                    fieldelement(AddTotals; "Excel Mapping"."Add Totals") { }
+                    fieldelement(HideColumn; "Excel Mapping"."Hide Column") { }
+                    fieldelement(SourceTableNo; "Excel Mapping"."Source Table No.") { }
                     fieldelement(SourceFieldNo; "Excel Mapping"."Source Field No.")
                     {
                         FieldValidate = No;
                     }
-                    fieldelement(DestTableNo; "Excel Mapping"."Destination Table No.")
-                    {
-                    }
-                    fieldelement(SestFieldNo; "Excel Mapping"."Destination Field No.")
-                    {
-                    }
-                    fieldelement(Validation; "Excel Mapping".Validation)
-                    {
-                    }
-                    fieldelement(DetailTotal; "Excel Mapping"."Detail Total")
-                    {
-                    }
-                    fieldelement(LineViewFormula; "Excel Mapping"."View Formula")
-                    {
-                    }
-                    fieldelement(TelToPos; "Excel Mapping"."Related to Position")
-                    {
-                    }
-                    fieldelement(RelToField; "Excel Mapping"."Related to Field No.")
-                    {
-                    }
-                    fieldelement(RelToField2; "Excel Mapping"."Related to Field No. 2")
-                    {
-                    }
-                    fieldelement(RelToField3; "Excel Mapping"."Related to Field No. 3")
-                    {
-                    }
-                    fieldelement(RelToField4; "Excel Mapping"."Related to Field No. 4")
-                    {
-                    }
-                    fieldelement(RelToField5; "Excel Mapping"."Related to Field No. 5")
-                    {
-                    }
-                    fieldelement(RelToField6; "Excel Mapping"."Related to Field No. 6")
-                    {
-                    }
-                    fieldelement(RelToField7; "Excel Mapping"."Related to Field No. 7")
-                    {
-                    }
-                    fieldelement(ImportOrder; "Excel Mapping"."Import Order")
-                    {
-                    }
-                    fieldelement(ImportDeletion; "Excel Mapping"."Import Deletion")
-                    {
-                    }
-                    fieldelement(ImportNoSeries; "Excel Mapping"."Import No. Series Code")
-                    {
-                    }
-                    fieldelement(Count; "Excel Mapping".Count)
-                    {
-                    }
-                    fieldelement(FindFirstRec; "Excel Mapping"."Find first Record")
-                    {
-                    }
-                    fieldelement(FindLastRec; "Excel Mapping"."Find last Record")
-                    {
-                    }
-                    fieldelement(RelToTableNo; "Excel Mapping"."Related to Table No.")
-                    {
-                    }
-                    fieldelement(Indent; "Excel Mapping".Indent)
-                    {
-                    }
+                    fieldelement(DestTableNo; "Excel Mapping"."Destination Table No.") { }
+                    fieldelement(SestFieldNo; "Excel Mapping"."Destination Field No.") { }
+                    fieldelement(Validation; "Excel Mapping".Validation) { }
+                    fieldelement(DetailTotal; "Excel Mapping"."Detail Total") { }
+                    fieldelement(LineViewFormula; "Excel Mapping"."View Formula") { }
+                    fieldelement(TelToPos; "Excel Mapping"."Related to Position") { }
+                    fieldelement(RelToField; "Excel Mapping"."Related to Field No.") { }
+                    fieldelement(RelToField2; "Excel Mapping"."Related to Field No. 2") { }
+                    fieldelement(RelToField3; "Excel Mapping"."Related to Field No. 3") { }
+                    fieldelement(RelToField4; "Excel Mapping"."Related to Field No. 4") { }
+                    fieldelement(RelToField5; "Excel Mapping"."Related to Field No. 5") { }
+                    fieldelement(RelToField6; "Excel Mapping"."Related to Field No. 6") { }
+                    fieldelement(RelToField7; "Excel Mapping"."Related to Field No. 7") { }
+                    fieldelement(ImportOrder; "Excel Mapping"."Import Order") { }
+                    fieldelement(ImportDeletion; "Excel Mapping"."Import Deletion") { }
+                    fieldelement(ImportNoSeries; "Excel Mapping"."Import No. Series Code") { }
+                    fieldelement(Count; "Excel Mapping".Count) { }
+                    fieldelement(FindFirstRec; "Excel Mapping"."Find first Record") { }
+                    fieldelement(FindLastRec; "Excel Mapping"."Find last Record") { }
+                    fieldelement(RelToTableNo; "Excel Mapping"."Related to Table No.") { }
+                    fieldelement(Indent; "Excel Mapping".Indent) { }
                 }
             }
         }
@@ -163,8 +97,5 @@ xmlport 50007 "Excel Mapping Definition ImEx"
 
     requestpage
     {
-        actions
-        {
-        }
     }
 }

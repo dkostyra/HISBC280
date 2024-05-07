@@ -28,7 +28,6 @@ page 50067 "HISGuarantor Card"
                 field("Online Url"; Rec."Online Url") { }
                 field("E-Mail"; Rec."E-Mail") { }
             }
-
         }
         area(FactBoxes)
         {
@@ -38,10 +37,7 @@ page 50067 "HISGuarantor Card"
             {
                 Visible = false;
             }
-            systempart(Notes; Notes)
-            {
-            }
+            systempart(Notes; Notes) { }
         }
     }
 }
-

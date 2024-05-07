@@ -1,4 +1,4 @@
-pageextension 50082 "HISPurchCreditMemoStatistics" extends "Purch. Credit Memo Statistics"
+pageextension 50082 HISPurchCreditMemoStatistics extends "Purch. Credit Memo Statistics"
 {
     trigger OnOpenPage()
     var

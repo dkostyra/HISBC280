@@ -1,4 +1,4 @@
-tableextension 50223 "HISKBADocumentTextTranslation" extends KVSKBADocumentTextTranslation
+tableextension 50223 HISKBADocumentTextTranslation extends KVSKBADocumentTextTranslation
 {
     fields
     {

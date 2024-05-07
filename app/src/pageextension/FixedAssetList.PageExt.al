@@ -67,4 +67,3 @@ pageextension 50124 "HISFixed Asset List" extends "Fixed Asset List"
     var
         ExtFixedAsset: Codeunit "HISExt. Fixed Asset";
 }
-

@@ -1,4 +1,4 @@
-pageextension 50141 "HISPhysInventoryRecordingList" extends "Phys. Inventory Recording List"
+pageextension 50141 HISPhysInventoryRecordingList extends "Phys. Inventory Recording List"
 {
     layout
     {
@@ -34,4 +34,3 @@ pageextension 50141 "HISPhysInventoryRecordingList" extends "Phys. Inventory Rec
         }
     }
 }
-

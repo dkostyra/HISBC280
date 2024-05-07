@@ -1,4 +1,4 @@
-tableextension 50277 "HISCRKSetup" extends "CRK Setup"
+tableextension 50277 HISCRKSetup extends "CRK Setup"
 {
     fields
     {

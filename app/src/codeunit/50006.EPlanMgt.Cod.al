@@ -34,59 +34,6 @@ codeunit 50006 "HISEPlan Mgt"
         //txtBOMModified: Label 'BOM %1 modified.';
         CurrMainName: Text[250];
 
-    procedure CreateEplanItemXMLFile(pFilename: Text[150])
-    begin
-        BuildEPlanItemXMLFile(pFilename);
-    end;
-
-    local procedure BuildEPlanItemXMLFile(pFilename: Text[150])
-    var
-        //xmlWriter: DotNet XmlTextWriter;
-        //EncodingText: DotNet Encoding;
-        rEplanImEx: Record "HISEPlan Item Im-/Export";
-        rItem: Record Item;
-        rItemTrans: Record "Item Translation";
-        rVendor: Record Vendor;
-    begin
-        rEplanImEx.SetRange(Direction, rEplanImEx.Direction::Export);
-        rEplanImEx.DeleteAll();
-        rEplanImEx.Reset();
-        if rEplanImEx.FindLast() then
-            NextEplanNo := rEplanImEx."Entry No." + 1
-        else
-            NextEplanNo := 1;
-
-        rItem.Reset();
-        rItem.SetFilter("HISEPlan No.", '<>%1', '');
-
-        if rItem.FindSet() then
-            repeat
-                rEplanImEx.Init();
-                rEplanImEx."Entry No." := NextEplanNo;
-                NextEplanNo += 1;
-                rEplanImEx."EPlan No." := rItem."HISEPlan No.";
-                rEplanImEx."Item No." := rItem."No.";
-                rEplanImEx."Vendor Item No." := rItem."Vendor Item No.";
-                rEplanImEx."EPlan Description" := rItem.Description;
-                rEplanImEx."Eplan Description 2" := rItem."Description 2";
-                rEplanImEx."Description 2" := rItem."Description 2";
-                rItemTrans.Reset();
-                rItemTrans.SetRange("Item No.", rItem."No.");
-                rItemTrans.SetRange("Language Code", 'ENU');
-                if rItemTrans.FindFirst() then begin
-                    rEplanImEx."EPlan Description ENU" := rItemTrans.Description;
-                    rEplanImEx."Eplan Description 2 ENU" := rItemTrans."Description 2";
-                end;
-                rEplanImEx."Vendor Short" := rItem."Vendor No.";
-                if rVendor.Get(rItem."Vendor No.") then
-                    rEplanImEx.Vendor := rVendor.Name;
-                rEplanImEx."Unit of Measure" := rItem."Base Unit of Measure";
-                rEplanImEx.Blocked := rItem.Blocked;
-                rEplanImEx.Direction := rEplanImEx.Direction::Export;
-                rEplanImEx.Insert(true);
-            until rItem.Next() = 0;
-    end;
-
     procedure BuildChangedEPlanItemXMLFile(pFilename: Text[150])
     var
         //xmlWriter: DotNet XmlTextWriter;
@@ -146,504 +93,127 @@ codeunit 50006 "HISEPlan Mgt"
             until rItem.Next() = 0;
     end;
 
-    procedure WriteEplanXmlFile(pFilename: Text[150])
-    var
-        // xmlWriter: DotNet XmlTextWriter;
-        // EncodingText: DotNet Encoding;
-        rEplanImEx: Record "HISEPlan Item Im-/Export";
-        TmpBlob: Codeunit "Temp Blob";
-        InS: InStream;
-        OutS: OutStream;
-        WriteTxt: Text;
-        XMLDec: XmlDeclaration;
-        XMLDoc: XmlDocument;
-        ChildNode: XmlElement;
-        ParentNode: XmlElement;
-        RootNode: XmlElement;
-        XMLTxt: XmlText;
+    procedure CheckBOM(CheckTreated: Boolean)
     begin
-        rEplanImEx.Reset();
-        rEplanImEx.SetRange(Direction, rEplanImEx.Direction::Export);
-        rEplanImEx.SetRange(Treated, false);
-        if rEplanImEx.FindSet() then begin
-            // if pFilename = '' then
-            //     pFilename := 'C:\Users\HIADKADM\Desktop\EPlan\Request2.xml';
-
-            CurrFileName := pFilename;
-            // if IsNull(xmlWriter) then
-            //     xmlWriter := xmlWriter.XmlTextWriter(pFilename, EncodingText.Unicode);
-            XMLDoc := XmlDocument.Create();
-            XMLDec := XmlDeclaration.Create('1.0', 'UTF-16', '');
-            XMLDoc.SetDeclaration(XMLDec);
-            RootNode := XmlElement.Create('Parts');
-            XMLDoc.Add(RootNode);
-            // xmlWriter.Formatting(1);
-            // xmlWriter.WriteStartDocument();
-            // xmlWriter.WriteStartElement('Parts', '');
-
-            repeat
-                ChildNode := XmlElement.Create('Part');
-                RootNode.Add(ChildNode);
-                ParentNode := ChildNode;
-                ChildNode := XmlElement.Create('Properties');
-                ParentNode.Add(ChildNode);
-                ParentNode := ChildNode;
-
-                ChildNode := XmlElement.Create('PartProperty');
-                ChildNode.SetAttribute('PropertyIndex', '1');
-                XMLTxt := XmlText.Create(MapExportValue(rEplanImEx."EPlan No.", rEplanImEx.FieldNo("EPlan No.")));
-                ChildNode.Add(XMLTxt);
-                ParentNode.Add(ChildNode);
-
-                ChildNode := XmlElement.Create('PartProperty');
-                ChildNode.SetAttribute('PropertyIndex', '2');
-                XMLTxt := XmlText.Create(MapExportValue(rEplanImEx."Item No.", rEplanImEx.FieldNo("Item No.")));
-                ChildNode.Add(XMLTxt);
-                ParentNode.Add(ChildNode);
-                // xmlWriter.WriteStartElement('PartProperty', '');
-                // xmlWriter.WriteAttributeString('PropertyIndex', '1');
-                // xmlWriter.WriteString(MapExportValue(rEplanImEx."EPlan No.", rEplanImEx.FieldNo("EPlan No.")));
-                // xmlWriter.WriteEndElement;
-
-                // xmlWriter.WriteStartElement('PartProperty', '');
-                // xmlWriter.WriteAttributeString('PropertyIndex', '2');
-                // xmlWriter.WriteString(MapExportValue(rEplanImEx."Item No.", rEplanImEx.FieldNo("Item No.")));
-                // xmlWriter.WriteEndElement;
-
-                //xmlWriter.WriteStartElement('PartProperty','');
-                //xmlWriter.WriteAttributeString('PropertyIndex','3');
-                //xmlWriter.WriteString(MapExportValue(rEplanImEx."Vendor Item No.",rEplanImEx.FIELDNO("Vendor Item No.")));
-                //xmlWriter.WriteEndElement;
-
-                //xmlWriter.WriteStartElement('PartProperty','');
-                //xmlWriter.WriteAttributeString('PropertyIndex','4');
-                //xmlWriter.WriteString(MapExportValue(rEplanImEx."Description 2",rEplanImEx.FIELDNO("Description 2")));
-                //xmlWriter.WriteEndElement;
-                ChildNode := XmlElement.Create('PartProperty');
-                ChildNode.SetAttribute('PropertyIndex', '13');
-                if rEplanImEx.Blocked then
-                    XMLTxt := XmlText.Create('1')
-                else
-                    XMLTxt := XmlText.Create('0');
-                ChildNode.Add(XMLTxt);
-                ParentNode.Add(ChildNode);
-
-                // xmlWriter.WriteStartElement('PartProperty', '');
-                // xmlWriter.WriteAttributeString('PropertyIndex', '13');
-                // if rEplanImEx.Blocked then
-                //     xmlWriter.WriteString('1')
-                // else
-                //     xmlWriter.WriteString('0');
-                // xmlWriter.WriteEndElement;
-
-                // xmlWriter.WriteEndElement;
-                // xmlWriter.WriteEndElement;
-                InsertLog(2, rEplanImEx."Item No.", CopyStr(CurrFileName, 1, 250), 0, rEplanImEx."EPlan No.", '', false);
-                rEplanImEx.Treated := true;
-                rEplanImEx.Modify();
-            until rEplanImEx.Next() = 0;
-            // xmlWriter.WriteEndElement;
-            // xmlWriter.WriteEndDocument;
-            // xmlWriter.Close;
-            TmpBlob.CreateInStream(InS);
-            TmpBlob.CreateOutStream(OutS);
-            XMLDoc.WriteTo(OutS);
-            OutS.WriteText(WriteTxt);
-            InS.ReadText(WriteTxt);
-            DownloadFromStream(InS, '', '', '', pFilename);
-        end;
-    end;
-
-    procedure ImportEPlanItemXMLFile(pFilename: Text[150])
-    var
-        // ItemXMLFile: File;
-        // InStream: InStream;
-        // XMLDomDoc: Automation;
-        // //XMLDomDocDN: DotNet XmlDocument;
-        // XMLDomDocDN: XmlDocument;
-        // XMLNodeList: Automation;
-        // XMLNodeListDN: DotNet XmlNodeList;
-        // XMLNodeList2: Automation;
-        // XMLNodeList2DN: DotNet XmlNodeList;
-        // XMLNodeList3: Automation;
-        // XMLNodeList3DN: DotNet XmlNodeList;
-        // i: Integer;
-        // j: Integer;
-        // XMLDomElem: Automation;
-        // XMLDomElemDN: DotNet XmlElement;
-        // XMLDomElem2: Automation;
-        // XMLDomElem2DN: DotNet XmlElement;
-        // XMLDomElem3: Automation;
-        // XMLDomElem3DN: DotNet XmlElement;
-        // XMLNodeDN: DotNet XmlNode;
-        // txtOut1: Text[100];
-        // txtOut2: Text[100];
-        // XMLReaderDN: DotNet XmlReader;
-        InStream: InStream;
-        XMLDoc: XmlDocument;
-        e: XmlElement;
-        Root: XmlElement;
-        Node: XmlNode;
-        Records: XmlNodeList;
-    begin
-        rEPlan.SetRange(rEPlan.Direction, rEPlan.Direction::Import);
-        rEPlan.SetRange(Treated, true);
-        rEPlan.DeleteAll();
-        rEPlan.SetRange(Treated, false);
-        if rEPlan.FindSet() then
-            if Confirm('Es sind unbehandelte Importdaten vorhanden. Möchten Sie diese beibehalten?', true) then
-                rEPlan.DeleteAll();
-        Commit();
-        rEPlan.Reset();
-        if rEPlan.FindLast() then
-            NextEplanNo := rEPlan."Entry No."
-        else
-            NextEplanNo := 0;
-        //XMLDomDocDN := XMLDomDocDN.XmlDocument;
-        // if pFilename = '' then
-        //     CurrFileName := 'C:\Users\HIADKADM\Desktop\EPlan\Artikel.xml'
-        // else
-        //     CurrFileName := pFilename;
-        // if GuiAllowed then
-        //f.Open('Reading xml File ########1#');
-        if UploadIntoStream('Upload XML Document', '', '', pFilename, InStream) then
-            if XmlDocument.ReadFrom(InStream, XMLDoc) then begin
-                XMLDoc.GetRoot(Root);
-                Records := Root.GetChildElements();
-                foreach Node in Records do begin
-                    e := Node.AsXmlElement();
-                    ReadChildNode(Node);
-                end;
-                CheckItems();
-            end;
-
-        // XMLNodeListDN := XMLDomDocDN.ChildNodes;
-        // //MESSAGE(FORMAT(XMLNodeListDN.Count));
-        // for i := 0 to XMLNodeListDN.Count - 1 do begin
-
-        //     XMLNodeDN := XMLNodeListDN.Item(i);
-        //     if GuiAllowed then
-        //         f.Update(1, XMLNodeDN);
-        //     ReadChildNode(XMLNodeDN);
-        // end;
-        // if GuiAllowed then
-        //     f.Close;
-    end;
-
-    procedure ImportEPlanItemBOMFile(pFilename: Text[150])
-    var
-        InStream: InStream;
-        //XMLDomDoc: Automation;
-        XMLDoc: XmlDocument;
-        e: XmlElement;
-        //XMLNodeList: Automation;
-        //XMLNodeListDN: XmlNodeList;
-        //XMLNodeList2: Automation;
-        //XMLNodeList2DN: XmlNodeList;
-        //XMLNodeList3: Automation;
-        //XMLNodeList3DN: XmlNodeList;
-        //i: Integer;
-        //j: Integer;
-        //XMLDomElem: Automation;
-        //XMLDomElemDN:  XmlElement;
-        //XMLDomElem2: Automation;
-        //XMLDomElem2DN: XmlElement;
-        //XMLDomElem3: Automation;
-        //XMLDomElem3DN:  XmlElement;
-        //XMLNodeDN:  XmlNode;
-        //txtOut1: Text[100];
-        //txtOut2: Text[100];
-        Root: XmlElement;
-        Node: XmlNode;
-        Records: XmlNodeList;
-    //XMLReaderDN: DotNet XmlReader;
-    begin
-        rEPlanBOM.SetRange(rEPlanBOM.Direction, rEPlanBOM.Direction::Import);
-        rEPlanBOM.SetRange(Treated, true);
-        if rEPlanBOM.FindSet() then
-            rEPlanBOM.DeleteAll();
-        rEPlanBOM.SetRange(Treated, false);
-        if rEPlanBOM.FindSet() then
-            if not Confirm('Es sind unbehandelte Importdaten vorhanden. Möchten Sie diese beibehalten?', true) then
-                rEPlanBOM.DeleteAll();
-        Commit();
         rEPlanBOM.Reset();
-        if rEPlanBOM.FindLast() then
-            NextEplanNo := rEPlanBOM."Entry No."
-        else
-            NextEplanNo := 0;
-        //XMLDomDocDN := XMLDomDocDN.XmlDocument;
-        // if pFilename = '' then
-        //     //CurrFileName := 'C:\Users\HIADKADM\Desktop\EPlan\new eplan files\2.8_202764_BUK_FT01_RI.xml'
-        //     Error('No Filename')
-        // else
-        //     CurrFileName := pFilename;
+        DeleteLog(1);
+        //rEPlanBOM.SETRANGE(Treated,FALSE);
+        rEPlanBOM.SetRange(Direction, rEPlan.Direction::Import);
+        if GuiAllowed then
+            f.Open('Import Prüfung ############################1#');
+        if rEPlanBOM.FindSet(true) then
+            repeat
+                GlobalEntryNo := rEPlanBOM."Entry No.";
+                if (rEPlanBOM.Treated = false) or (CheckTreated) then begin
+                    /*
+                    IF NOT rJob.GET(rEPlanBOM.ExternalMainName) THEN BEGIN
+                      InsertLog(9,rEPlanBOM.ErpNumber,CurrFileName,0,rEPlanBOM.ExternalMainName,
+                          COPYSTR(STRSUBSTNO('Projekt %1 konnte nicht gefunden werden!',rEPlanBOM.ExternalMainName),1,250));
+                    END ELSE BEGIN
+                      rEPlanBOM."Work Package Mapped" := MapBOMImportValue(rEPlanBOM."Work Package Code",rEPlanBOM.FIELDNO("Work Package Code"));
+                      rPSPline.SETRANGE("Job No.",rEPlanBOM.ExternalMainName);
+                      rPSPline.SETRANGE(Type,rPSPline.Type::"Work Package");
+                      //rPSPline.SETRANGE("No.",STRSUBSTNO('MECH %1',rEPlanBOM.ExternalGroupName));  //MECH FT
+                      rPSPline.SETRANGE("No.",MapBOMImportValue(rEPlanBOM."Work Package Code",rEPlanBOM.FIELDNO("Work Package Code")));
+                      IF NOT rPSPline.FINDLAST THEN
+                        InsertLog(9,rEPlanBOM.ErpNumber,CurrFileName,0,rEPlanBOM.ExternalMainName,
+                            COPYSTR(STRSUBSTNO('Arbeitspaket %1 zu Projekt %2 konnte nicht gefunden werden!',MapBOMImportValue(rEPlanBOM."Work Package Code",rEPlanBOM.FIELDNO("Work Package Code")),rEPlanBOM.ExternalMainName),1,250))
+                      ELSE BEGIN
+                        rEPlanBOM."PSP RecordID" := rPSPline.RECORDID;
+                        IF rEPlanBOM.ErpNumber = '' THEN
+                          InsertLog(9,rEPlanBOM.ErpNumber,CurrFileName,0,rEPlanBOM.ExternalMainName,
+                            COPYSTR(STRSUBSTNO('Artikel %1 (%2) konnte nicht gefunden werden!',rEPlanBOM.ErpNumber,rEPlanBOM.PartNumber),1,250))
+                        ELSE
+                          IF NOT rItem.GET(rEPlanBOM.ErpNumber) THEN BEGIN
+                            InsertLog(9,rEPlanBOM.ErpNumber,CurrFileName,0,rEPlanBOM.ExternalMainName,
+                              COPYSTR(STRSUBSTNO('Artikel %1 (%2) konnte nicht gefunden werden!',rEPlanBOM.ErpNumber,rEPlanBOM.PartNumber),1,250));
+                          END ELSE BEGIN
+                            rEPlanBOM."Item Description" := rItem.Description;
+                          END;
+                        QtyAvail := 0;
+                        rBudgetLine.SETRANGE("Job No.",rPSPline."Job No.");
+                        rBudgetLine.SETRANGE("Job Budget Name",rPSPline."Job Budget Name");
+                        rBudgetLine.SETRANGE("Version No.",rPSPline."Version No.");
+                        rBudgetLine.SETRANGE("PSP Line No.",rPSPline."Line No.");
+                        rBudgetLine.SETRANGE(Type,rBudgetLine.Type::Item);
+                        rBudgetLine.SETRANGE("No.",rEPlanBOM.ErpNumber);
+                        rBudgetLine.SETRANGE("Variant Code",rEPlanBOM."Variant Code");
+                        IF rBudgetLine.FINDSET THEN REPEAT
+                          rBudgetLine.CALCFIELDS(Quantity);
+                          QtyAvail += rBudgetLine.Quantity;
+                        UNTIL rBudgetLine.NEXT = 0;
+                        rEPlanBOM."Qty. Available" := QtyAvail;
+                        rEPlanBOM."Take Over Qty." := rEPlanBOM.Amount - QtyAvail;
+                        rEPlanBOM.MODIFY;
+                      END;
+                    END;
+                    */
+                    CheckBOMforLine(rEPlanBOM);
+                    rEPlanBOM.Modify();
+                    if GuiAllowed then
+                        f.Update(1, rEPlanBOM.ErpNumber);
+                end;
+            until rEPlanBOM.Next() = 0;
+        if GuiAllowed then
+            f.Close();
+    end;
 
-        if UploadIntoStream('Upload XML Document', '', '', pFilename, InStream) then
-            if XmlDocument.ReadFrom(InStream, XMLDoc) then begin
-                XMLDoc.GetRoot(Root);
-                Records := Root.GetChildElements();
-                foreach Node in Records do begin
-                    e := Node.AsXmlElement();
-                    ReadBOMChildNode(Node);
+    procedure CheckBOMforLine(var pEplanBOM: Record "HISEPlan BOM Import"): Decimal
+    var
+        rItem: Record Item;
+        rJob: Record Job;
+        rBudgetLine: Record "KVSPSA Job Budget Line";
+        rPSPline: Record KVSPSAJobPSPLine;
+        QtyAvail: Decimal;
+    begin
+        DeleteBOMLineLog(pEplanBOM);
+        pEplanBOM.SetRange(Direction, rEPlan.Direction::Import);
+        GlobalEntryNo := pEplanBOM."Entry No.";
+        if (pEplanBOM.Treated = false) then
+            if not rJob.Get(pEplanBOM.ExternalMainName) then
+                InsertLog(9, '!' + pEplanBOM.ExternalMainName, CurrFileName, 0, pEplanBOM.ExternalMainName,
+                    CopyStr(StrSubstNo('Projekt %1 konnte nicht gefunden werden!', pEplanBOM.ExternalMainName), 1, 250), true)
+            else begin
+                pEplanBOM."Work Package Mapped" := MapBOMImportValue(pEplanBOM."Work Package Code", pEplanBOM.FieldNo("Work Package Code"));
+                rPSPline.SetRange("Job No.", pEplanBOM.ExternalMainName);
+                rPSPline.SetRange(Type, rPSPline.Type::"Work Package");
+                rPSPline.SetRange("No.", MapBOMImportValue(pEplanBOM."Work Package Code", pEplanBOM.FieldNo("Work Package Code")));
+                if not rPSPline.FindLast() then
+                    InsertLog(9, pEplanBOM.ExternalMainName, CurrFileName, 0, pEplanBOM.ExternalMainName,
+                      CopyStr(StrSubstNo('Arbeitspaket %1 zu Projekt %2 konnte nicht gefunden werden!', MapBOMImportValue(pEplanBOM."Work Package Code", pEplanBOM.FieldNo("Work Package Code")), pEplanBOM.ExternalMainName), 1, 250), true)
+                else begin
+                    pEplanBOM."PSP RecordID" := rPSPline.RecordId;
+                    if pEplanBOM.ErpNumber = '' then
+                        InsertLog(9, pEplanBOM.ExternalMainName, CurrFileName, 0, pEplanBOM.ExternalMainName,
+                          CopyStr(StrSubstNo('Artikel %1 (%2) konnte nicht gefunden werden!', pEplanBOM.ErpNumber, pEplanBOM.PartNumber), 1, 250), true)
+                    else
+                        if not rItem.Get(pEplanBOM.ErpNumber) then
+                            InsertLog(9, pEplanBOM.ExternalMainName, CurrFileName, 0, pEplanBOM.ExternalMainName,
+                              CopyStr(StrSubstNo('Artikel %1 (%2) konnte nicht gefunden werden!', pEplanBOM.ErpNumber, pEplanBOM.PartNumber), 1, 250), true)
+                        else
+                            pEplanBOM."Item Description" := rItem.Description;
+                    QtyAvail := 0;
+                    rBudgetLine.SetRange("Job No.", rPSPline."Job No.");
+                    rBudgetLine.SetRange("Job Budget Name", rPSPline."Job Budget Name");
+                    rBudgetLine.SetRange("Version No.", rPSPline."Version No.");
+                    rBudgetLine.SetRange("PSP Line No.", rPSPline."Line No.");
+                    rBudgetLine.SetRange(Type, rBudgetLine.Type::Item);
+                    rBudgetLine.SetRange("No.", pEplanBOM.ErpNumber);
+                    rBudgetLine.SetRange("Variant Code", pEplanBOM."Variant Code");
+                    if rBudgetLine.FindSet() then
+                        repeat
+                            rBudgetLine.CalcFields(Quantity);
+                            QtyAvail += rBudgetLine.Quantity;
+                        until rBudgetLine.Next() = 0;
+                    pEplanBOM."Qty. Available" := QtyAvail;
+                    pEplanBOM."Total Group Quantity" := pEplanBOM.Amount * pEplanBOM."Group Amount";
+                    //pEplanBOM."Take Over Qty." := pEplanBOM.Amount - QtyAvail;
+                    pEplanBOM."Take Over Qty." := pEplanBOM."Total Group Quantity" - QtyAvail;
+                    if pEplanBOM."Take Over Qty." < 0 then
+                        pEplanBOM."Take Over Qty." := 0;
+                    CheckBOMShipTo(pEplanBOM);
                 end;
             end;
-
-        // if GuiAllowed then
-        //     f.Open('Reading xml File ########1#');
-        // XMLDomDocDN.Load(CurrFileName);
-        // XMLNodeListDN := XMLDomDocDN.ChildNodes;
-        // //MESSAGE(FORMAT(XMLNodeListDN.Count));
-        // for i := 0 to XMLNodeListDN.Count - 1 do begin
-
-        //     XMLNodeDN := XMLNodeListDN.Item(i);
-        //     if GuiAllowed then
-        //         f.Update(1, XMLNodeDN);
-        //     ReadBOMChildNode(XMLNodeDN);
-        // end;
-        InsertLog(3, '', CopyStr(CurrFileName, 1, 250), 0, rEPlanBOM.ExternalMainName, 'BOM eingelesen.', true);
-        // if GuiAllowed then
-        //     f.Close;
-        //CheckItems;
-    end;
-
-    local procedure ReadChildNode(CurrXMLNode: XmlNode)
-    var
-        //DotNet XmlNode;
-        CurrElementName: Text[50];
-        XMLAttrib: XmlAttribute;
-        //DotNet XmlNodeList;
-        TempXMLAttribList: XmlAttributeCollection;
-        e: XmlElement;
-        CurrXMLNode1: XmlNode;
-        XMLNode1: XmlNode;
-        TempXMLNodeList: XmlNodeList;
-    begin
-        e := CurrXMLNode.AsXmlElement();
-        CurrXMLNode1 := CurrXMLNode;
-        if CurrXMLNode1.IsXmlElement then
-        // case Format(CurrXMLNode1.NodeType) of
-        //     'Element':
-                begin
-            CurrElementName := e.Name; //CurrXMLNode1.Name;
-            if CurrElementName = 'Properties' then begin
-                NextEplanNo += 1;
-                rEPlan.Init();
-                rEPlan."Entry No." := NextEplanNo;
-                rEPlan.Direction := rEPlan.Direction::Import;
-                rEPlan.Treated := false;
-                rEPlan.Insert(true);
-                GlobalEntryNo := rEPlan."Entry No.";
-            end;
-            // TempXMLAttribList := CurrXMLElement.Attributes();  //CurrXMLNode1.Attributes;
-            // for k := 0 to TempXMLAttribList.Count - 1 do begin
-            //     //ReadChildNode(TempXMLAttribList.Item(k));
-
-            //     ReadChildNode(CurrXMLElement, CurrXMLNode1);
-            // end;
-            // TempXMLNodeList := CurrXMLElement.GetChildNodes(); //CurrXMLNode1.ChildNodes;
-            // for j := 0 to TempXMLNodeList.Count - 1 do BEGIN
-
-            //     //ReadChildNode(TempXMLNodeList.Item(j));
-            //     TempXMLNodeList.Get(j,CurrXMLNode1);
-            //     ReadChildNode(CurrXMLElement, CurrXMLNode1);
-            // end;
-            TempXMLAttribList := e.Attributes();
-            // for k := 0 to TempXMLAttribList.Count - 1 do
-            //     // ReadChildNode(TempXMLAttribList.Item(k));
-            //     ReadChildNode(CurrXMLElement, CurrXMLNode1);
-            foreach XMLAttrib in TempXMLAttribList do begin
-                CurrXMLNode1 := XMLAttrib.AsXmlNode();
-                ReadChildNode(CurrXMLNode1);
-            end;
-            TempXMLNodeList := e.GetChildNodes();
-            foreach XMLNode1 in TempXMLNodeList do
-                ReadChildNode(XMLNode1);
-        end;
-        // Attribute':
-        if CurrXMLNode1.IsXmlAttribute then
-            Evaluate(CurrAttrib, CurrXMLNode1.AsXmlElement().InnerText);
-        //'Text':
-        if CurrXMLNode1.IsXmlText then begin
-            case CurrAttrib of
-                1:
-
-                    rEPlan."EPlan No." := CurrXMLNode1.AsXmlElement().InnerText;
-                //InsertLog(1,rEPlan."Item No.",COPYSTR(CurrFileName,1,250),0,rEPlan."EPlan No.",'Record temp. stored');
-                2:
-                    rEPlan."Item No." := CurrXMLNode1.AsXmlElement().InnerText;
-                3:
-                    rEPlan."Vendor Item No." := CurrXMLNode1.AsXmlElement().InnerText;
-                4:
-                    rEPlan."Description 2" := CurrXMLNode1.AsXmlElement().InnerText;
-                5:
-                    rEPlan."Vendor Short" := CurrXMLNode1.AsXmlElement().InnerText;
-                6:
-                    rEPlan.Vendor := CurrXMLNode1.AsXmlElement().InnerText;
-                7:
-                    rEPlan."EPlan Description" := CurrXMLNode1.AsXmlElement().InnerText;
-                8:
-                    rEPlan."EPlan Description ENU" := CurrXMLNode1.AsXmlElement().InnerText;
-                9:
-                    rEPlan."Eplan Description 2" := CurrXMLNode1.AsXmlElement().InnerText;
-                10:
-                    rEPlan."Eplan Description 2 ENU" := CurrXMLNode1.AsXmlElement().InnerText;
-                11:
-                    rEPlan."Spare Part" := CurrXMLNode1.AsXmlElement().InnerText;
-                12:
-                    rEPlan."Unit of Measure" := CurrXMLNode1.AsXmlElement().InnerText;
-                13:
-
-                    if CurrXMLNode1.AsXmlElement().InnerText = '0' then
-                        rEPlan.Blocked := false
-                    else
-                        rEPlan.Blocked := true;
-            end; //CASE
-            rEPlan.Modify();
-        end;
-        //end;  //CASE
-        Commit();
-    end;
-
-    local procedure ReadBOMChildNode(CurrXMLNode: XmlNode)
-    var
-        CurrBOMAttrib: XmlAttribute;
-        XMLAttrib: XmlAttribute;
-        //DotNet XmlNodeList;
-        TempXMLAttribList: XmlAttributeCollection;
-        e: XmlElement;
-        CurrXMLNode1: XmlNode;
-        XMLNode1: XmlNode;
-        TempXMLNodeList: XmlNodeList;
-        CurrAttribName: XmlText;
-    begin
-        CurrXMLNode1 := CurrXMLNode;
-        //case Format(CurrXMLNode1.NodeType) of
-        e := CurrXMLNode1.AsXmlElement();
-        if CurrXMLNode1.IsXmlElement then
-
-                //'Element':
-                begin
-            CurrBOMElementName := e.Name; //CurrXMLNode1.Name;
-            if CurrBOMElementName = 'Part' then begin
-                NextEplanNo += 1;
-                rEPlanBOM.Init();
-                rEPlanBOM."Entry No." := NextEplanNo;
-                rEPlanBOM.Direction := Enum::HISEplanDirections::Import;
-                rEPlanBOM.Treated := false;
-                rEPlanBOM.ExternalMainName := CurrMainName;
-                rEPlanBOM.ExternalGroupName := CurrGroupName;
-                rEPlanBOM."Group Amount" := CurrGroupAmount;
-                rEPlanBOM."Starting Date" := WorkDate();
-                rEPlanBOM."Ship-to Job Address" := true;
-                rEPlanBOM.Insert(true);
-                GlobalEntryNo := rEPlanBOM."Entry No.";
-            end;
-
-            // for k := 0 to TempXMLAttribList.Count - 1 do
-            //     ReadBOMChildNode(TempXMLAttribList.Item(k));
-            // TempXMLNodeList := CurrXMLNode1.ChildNodes;
-            // for j := 0 to TempXMLNodeList.Count - 1 do
-            //     ReadBOMChildNode(TempXMLNodeList.Item(j));
-            // TempXMLAttribList := e.Attributes();  //CurrXMLNode1.Attributes;
-            // for k := 0 to TempXMLAttribList.Count - 1 do begin
-            //     //ReadTempXMLAttribList.Get(k,a)
-            //     TempXMLAttribList.Get(k, a);
-            //     CurrXMLNode := a.AsXmlNode();
-            //     ReadBOMChildNode(CurrXMLNode);
-            // end;
-            // TempXMLNodeList := e.GetChildNodes(); //CurrXMLNode1.ChildNodes;
-            // for j := 0 to TempXMLNodeList.Count - 1 do BEGIN
-
-            //     //ReadChildNode(TempXMLNodeList.Item(j));
-            //     TempXMLNodeList.GET(j, n);
-            //     ReadBOMChildNode(n);
-            // end;
-            TempXMLAttribList := e.Attributes();
-            foreach XMLAttrib in TempXMLAttribList do begin
-                XMLNode1 := XMLAttrib.AsXmlNode();
-                ReadBOMChildNode(XMLNode1);
-            end;
-            TempXMLNodeList := e.GetChildNodes();
-            foreach XMLNode1 in TempXMLNodeList do
-                ReadBOMChildNode(XMLNode1);
-        end;
-        if CurrXMLNode1.IsXmlAttribute then begin
-            CurrBOMAttrib := CurrXMLNode1.AsXmlAttribute();
-            CurrAttribName := CurrXMLNode1.AsXmlText(); //Name;
-            case Format(CurrAttribName) of
-                'PartNumber':
-                    begin
-                        rEPlanBOM.PartNumber := CurrXMLNode1.AsXmlElement().InnerText; //Value;
-                        rEPlanBOM.Modify();
-                    end;
-                'ErpNumber':
-                    begin
-                        rEPlanBOM.ErpNumber := CurrXMLNode1.AsXmlElement().InnerText; //Value;
-                        rEPlanBOM.Modify();
-                    end;
-                'Amount':
-                    begin
-                        Evaluate(rEPlanBOM.Amount, CurrXMLNode1.AsXmlElement().InnerText); //Value);
-                        rEPlanBOM.Modify();
-                    end;
-                'Length':
-                    begin
-                        Evaluate(rEPlanBOM.Length, CurrXMLNode1.AsXmlElement().InnerText);
-                        rEPlanBOM.Modify();
-                    end;
-                'DeviceName':
-                    begin
-                        rEPlanBOM.DeviceName := CurrXMLNode1.AsXmlElement().InnerText;
-                        rEPlanBOM.Modify();
-                    end;
-                'EplanPropertyDescriptor':
-                    begin
-                        rEPlanBOM.EplanPropDescr := CurrXMLNode1.AsXmlElement().InnerText;
-                        rEPlanBOM.Modify();
-                    end;
-                'UserPropertyName':
-                    begin
-                        rEPlanBOM.UserPropName := CurrXMLNode1.AsXmlElement().InnerText;
-                        rEPlanBOM.Modify();
-                    end;
-                'PropertyType':
-                    begin
-                        rEPlanBOM.PropertyType := CurrXMLNode1.AsXmlElement().InnerText;
-                        rEPlanBOM.Modify();
-                    end;
-                'EplanPropertyValue':
-                    begin
-                        if rEPlanBOM.EplanPropDescr = '22026' then begin
-                            rEPlanBOM."Function Group" := CurrXMLNode1.AsXmlElement().InnerText;
-                            rEPlanBOM."Work Package Code" := StrSubstNo('%1-%2', rEPlanBOM.ExternalGroupName, rEPlanBOM."Function Group");
-                        end else
-                            Evaluate(rEPlanBOM.Discontinued, CurrXMLNode1.AsXmlElement().InnerText);
-                        rEPlanBOM.Modify();
-                    end;
-                'value':
-                    begin
-                        if CurrBOMElementName = 'ExternalMainName' then
-                            CurrMainName := CurrXMLNode1.AsXmlElement().InnerText;
-                        if CurrBOMElementName = 'ExternalGroupName' then
-                            CurrGroupName := CurrXMLNode1.AsXmlElement().InnerText;
-                    end;
-                'amount':
-                    begin
-                        Evaluate(CurrGroupAmount, CurrXMLNode1.AsXmlElement().InnerText);
-                        rEPlanBOM.SetRange(ExternalMainName, CurrMainName);
-                        rEPlanBOM.SetRange(ExternalGroupName, CurrGroupName);
-                        if rEPlanBOM.FindSet(true) then
-                            rEPlanBOM.ModifyAll("Group Amount", CurrGroupAmount);
-                        rEPlanBOM.Reset();
-                    end;
-            end; //CASE
-        end;
-        if CurrXMLNode1.IsXmlText then
-            case CurrBOMAttrib of
-            end; //CASE
-
-        Commit();
     end;
 
     procedure CheckItems()
@@ -787,292 +357,6 @@ codeunit 50006 "HISEPlan Mgt"
         end;
     end;
 
-    procedure CheckBOM(CheckTreated: Boolean)
-    begin
-        rEPlanBOM.Reset();
-        DeleteLog(1);
-        //rEPlanBOM.SETRANGE(Treated,FALSE);
-        rEPlanBOM.SetRange(Direction, rEPlan.Direction::Import);
-        if GuiAllowed then
-            f.Open('Import Prüfung ############################1#');
-        if rEPlanBOM.FindSet(true) then
-            repeat
-                GlobalEntryNo := rEPlanBOM."Entry No.";
-                if (rEPlanBOM.Treated = false) or (CheckTreated) then begin
-                    /*
-                    IF NOT rJob.GET(rEPlanBOM.ExternalMainName) THEN BEGIN
-                      InsertLog(9,rEPlanBOM.ErpNumber,CurrFileName,0,rEPlanBOM.ExternalMainName,
-                          COPYSTR(STRSUBSTNO('Projekt %1 konnte nicht gefunden werden!',rEPlanBOM.ExternalMainName),1,250));
-                    END ELSE BEGIN
-                      rEPlanBOM."Work Package Mapped" := MapBOMImportValue(rEPlanBOM."Work Package Code",rEPlanBOM.FIELDNO("Work Package Code"));
-                      rPSPline.SETRANGE("Job No.",rEPlanBOM.ExternalMainName);
-                      rPSPline.SETRANGE(Type,rPSPline.Type::"Work Package");
-                      //rPSPline.SETRANGE("No.",STRSUBSTNO('MECH %1',rEPlanBOM.ExternalGroupName));  //MECH FT
-                      rPSPline.SETRANGE("No.",MapBOMImportValue(rEPlanBOM."Work Package Code",rEPlanBOM.FIELDNO("Work Package Code")));
-                      IF NOT rPSPline.FINDLAST THEN
-                        InsertLog(9,rEPlanBOM.ErpNumber,CurrFileName,0,rEPlanBOM.ExternalMainName,
-                            COPYSTR(STRSUBSTNO('Arbeitspaket %1 zu Projekt %2 konnte nicht gefunden werden!',MapBOMImportValue(rEPlanBOM."Work Package Code",rEPlanBOM.FIELDNO("Work Package Code")),rEPlanBOM.ExternalMainName),1,250))
-                      ELSE BEGIN
-                        rEPlanBOM."PSP RecordID" := rPSPline.RECORDID;
-                        IF rEPlanBOM.ErpNumber = '' THEN
-                          InsertLog(9,rEPlanBOM.ErpNumber,CurrFileName,0,rEPlanBOM.ExternalMainName,
-                            COPYSTR(STRSUBSTNO('Artikel %1 (%2) konnte nicht gefunden werden!',rEPlanBOM.ErpNumber,rEPlanBOM.PartNumber),1,250))
-                        ELSE
-                          IF NOT rItem.GET(rEPlanBOM.ErpNumber) THEN BEGIN
-                            InsertLog(9,rEPlanBOM.ErpNumber,CurrFileName,0,rEPlanBOM.ExternalMainName,
-                              COPYSTR(STRSUBSTNO('Artikel %1 (%2) konnte nicht gefunden werden!',rEPlanBOM.ErpNumber,rEPlanBOM.PartNumber),1,250));
-                          END ELSE BEGIN
-                            rEPlanBOM."Item Description" := rItem.Description;
-                          END;
-                        QtyAvail := 0;
-                        rBudgetLine.SETRANGE("Job No.",rPSPline."Job No.");
-                        rBudgetLine.SETRANGE("Job Budget Name",rPSPline."Job Budget Name");
-                        rBudgetLine.SETRANGE("Version No.",rPSPline."Version No.");
-                        rBudgetLine.SETRANGE("PSP Line No.",rPSPline."Line No.");
-                        rBudgetLine.SETRANGE(Type,rBudgetLine.Type::Item);
-                        rBudgetLine.SETRANGE("No.",rEPlanBOM.ErpNumber);
-                        rBudgetLine.SETRANGE("Variant Code",rEPlanBOM."Variant Code");
-                        IF rBudgetLine.FINDSET THEN REPEAT
-                          rBudgetLine.CALCFIELDS(Quantity);
-                          QtyAvail += rBudgetLine.Quantity;
-                        UNTIL rBudgetLine.NEXT = 0;
-                        rEPlanBOM."Qty. Available" := QtyAvail;
-                        rEPlanBOM."Take Over Qty." := rEPlanBOM.Amount - QtyAvail;
-                        rEPlanBOM.MODIFY;
-                      END;
-                    END;
-                    */
-                    CheckBOMforLine(rEPlanBOM);
-                    rEPlanBOM.Modify();
-                    if GuiAllowed then
-                        f.Update(1, rEPlanBOM.ErpNumber);
-                end;
-            until rEPlanBOM.Next() = 0;
-        if GuiAllowed then
-            f.Close();
-    end;
-
-    procedure CheckBOMforLine(var pEplanBOM: Record "HISEPlan BOM Import"): Decimal
-    var
-        rItem: Record Item;
-        rJob: Record Job;
-        rBudgetLine: Record "KVSPSA Job Budget Line";
-        rPSPline: Record KVSPSAJobPSPLine;
-        QtyAvail: Decimal;
-    begin
-        DeleteBOMLineLog(pEplanBOM);
-        pEplanBOM.SetRange(Direction, rEPlan.Direction::Import);
-        GlobalEntryNo := pEplanBOM."Entry No.";
-        if (pEplanBOM.Treated = false) then
-            if not rJob.Get(pEplanBOM.ExternalMainName) then
-                InsertLog(9, '!' + pEplanBOM.ExternalMainName, CurrFileName, 0, pEplanBOM.ExternalMainName,
-                    CopyStr(StrSubstNo('Projekt %1 konnte nicht gefunden werden!', pEplanBOM.ExternalMainName), 1, 250), true)
-            else begin
-                pEplanBOM."Work Package Mapped" := MapBOMImportValue(pEplanBOM."Work Package Code", pEplanBOM.FieldNo("Work Package Code"));
-                rPSPline.SetRange("Job No.", pEplanBOM.ExternalMainName);
-                rPSPline.SetRange(Type, rPSPline.Type::"Work Package");
-                rPSPline.SetRange("No.", MapBOMImportValue(pEplanBOM."Work Package Code", pEplanBOM.FieldNo("Work Package Code")));
-                if not rPSPline.FindLast() then
-                    InsertLog(9, pEplanBOM.ExternalMainName, CurrFileName, 0, pEplanBOM.ExternalMainName,
-                      CopyStr(StrSubstNo('Arbeitspaket %1 zu Projekt %2 konnte nicht gefunden werden!', MapBOMImportValue(pEplanBOM."Work Package Code", pEplanBOM.FieldNo("Work Package Code")), pEplanBOM.ExternalMainName), 1, 250), true)
-                else begin
-                    pEplanBOM."PSP RecordID" := rPSPline.RecordId;
-                    if pEplanBOM.ErpNumber = '' then
-                        InsertLog(9, pEplanBOM.ExternalMainName, CurrFileName, 0, pEplanBOM.ExternalMainName,
-                          CopyStr(StrSubstNo('Artikel %1 (%2) konnte nicht gefunden werden!', pEplanBOM.ErpNumber, pEplanBOM.PartNumber), 1, 250), true)
-                    else
-                        if not rItem.Get(pEplanBOM.ErpNumber) then
-                            InsertLog(9, pEplanBOM.ExternalMainName, CurrFileName, 0, pEplanBOM.ExternalMainName,
-                              CopyStr(StrSubstNo('Artikel %1 (%2) konnte nicht gefunden werden!', pEplanBOM.ErpNumber, pEplanBOM.PartNumber), 1, 250), true)
-                        else
-                            pEplanBOM."Item Description" := rItem.Description;
-                    QtyAvail := 0;
-                    rBudgetLine.SetRange("Job No.", rPSPline."Job No.");
-                    rBudgetLine.SetRange("Job Budget Name", rPSPline."Job Budget Name");
-                    rBudgetLine.SetRange("Version No.", rPSPline."Version No.");
-                    rBudgetLine.SetRange("PSP Line No.", rPSPline."Line No.");
-                    rBudgetLine.SetRange(Type, rBudgetLine.Type::Item);
-                    rBudgetLine.SetRange("No.", pEplanBOM.ErpNumber);
-                    rBudgetLine.SetRange("Variant Code", pEplanBOM."Variant Code");
-                    if rBudgetLine.FindSet() then
-                        repeat
-                            rBudgetLine.CalcFields(Quantity);
-                            QtyAvail += rBudgetLine.Quantity;
-                        until rBudgetLine.Next() = 0;
-                    pEplanBOM."Qty. Available" := QtyAvail;
-                    pEplanBOM."Total Group Quantity" := pEplanBOM.Amount * pEplanBOM."Group Amount";
-                    //pEplanBOM."Take Over Qty." := pEplanBOM.Amount - QtyAvail;
-                    pEplanBOM."Take Over Qty." := pEplanBOM."Total Group Quantity" - QtyAvail;
-                    if pEplanBOM."Take Over Qty." < 0 then
-                        pEplanBOM."Take Over Qty." := 0;
-                    CheckBOMShipTo(pEplanBOM);
-                end;
-            end;
-    end;
-
-    local procedure CheckBOMShipTo(var pEPlanBOM: Record "HISEPlan BOM Import")
-    var
-        rBudgetLine: Record "KVSPSA Job Budget Line";
-        rPSPLine: Record KVSPSAJobPSPLine;
-        RecRef: RecordRef;
-    begin
-        if RecRef.Get(pEPlanBOM."PSP RecordID") then
-            rPSPLine.SetPosition(RecRef.GetPosition())
-        else
-            exit;
-        rBudgetLine.SetRange("Job No.", rPSPLine."Job No.");
-        rBudgetLine.SetRange("Job Budget Name", rPSPLine."Job Budget Name");
-        rBudgetLine.SetRange("Version No.", rPSPLine."Version No.");
-        rBudgetLine.SetRange("PSP Line No.", rPSPLine."Line No.");
-        rBudgetLine.SetRange(Type, rBudgetLine.Type::Item);
-        rBudgetLine.SetRange("No.", pEPlanBOM.ErpNumber);
-        rBudgetLine.SetRange("Variant Code", pEPlanBOM."Variant Code");
-        rBudgetLine.SetRange("HISShip-to Customer No.", pEPlanBOM."Ship-to Customer No.");
-        rBudgetLine.SetRange("HISShip-to Customer Address", pEPlanBOM."Ship-to Customer Address");
-        rBudgetLine.SetRange("HISShip-to Vendor No.", pEPlanBOM."Ship-to Vendor No.");
-        rBudgetLine.SetRange("HISShip-to Vendor Address", pEPlanBOM."Ship-to Vendor Address");
-        rBudgetLine.SetRange("HISShip-to Job Address", pEPlanBOM."Ship-to Job Address");
-        if not rBudgetLine.FindLast() then
-            pEPlanBOM."Matching Budget Line found" := false
-        else
-            pEPlanBOM."Matching Budget Line found" := true;
-    end;
-
-    procedure CreateItems()
-    var
-        rItem: Record Item;
-        rUnitOfMeasure: Record "Unit of Measure";
-        rVendor: Record Vendor;
-        RecRef: RecordRef;
-        bCreateItem: Boolean;
-        bUpdateItem: Boolean;
-        CurrValue: Text[250];
-    begin
-        DeleteLog(0);
-        rEPlan.Reset();
-        rEPlan.SetRange(Treated, false);
-        rEPlan.SetRange(Direction, rEPlan.Direction::Import);
-        if GuiAllowed then
-            f.Open('Import Verarbeitung ############################1#');
-        if rEPlan.FindSet(true) then
-            repeat
-                GlobalTreat := true;
-                GlobalEntryNo := rEPlan."Entry No.";
-                rEPlan.CalcFields("No. of Errors");
-                if (rEPlan.Treated = false) then begin // AND (rEPlan."No. of Errors" = 0)
-                    bCreateItem := false;
-                    bUpdateItem := false;
-                    if rEPlan."Item No." = '' then begin
-                        rItem.SetRange("HISEPlan No.", rEPlan."EPlan No.");
-                        if not rItem.FindFirst() then
-                            bCreateItem := true
-                        else
-                            bUpdateItem := true;
-                    end else
-                        if not rItem.Get(rEPlan."Item No.") then begin
-                            InsertLog(9, rItem."No.", CurrFileName, 0, rEPlan."EPlan No.",
-                              CopyStr(StrSubstNo('Artikel %1 (%2) konnte nicht gefunden werden!', rItem."No.", rEPlan."EPlan No."), 1, 250), false);
-                            bUpdateItem := false;
-                            bCreateItem := false;
-                        end else
-                            bUpdateItem := true;
-
-                    if bCreateItem then begin
-                        ConfTemplHeader.Get('A_EPLAN');
-                        rItem.Init();
-                        rItem."No." := '';
-                        rItem.Insert(true);
-                        rItem."HISEPlan No." := CopyStr(rEPlan."EPlan No.", 1, MaxStrLen(rItem."HISEPlan No."));
-                        rItem.Description := CopyStr(rEPlan."EPlan Description", 1, 50);
-                        rItem."Description 2" := CopyStr(rEPlan."Eplan Description 2", 1, 50);
-                        rItem."Manufacturer Code" := CopyStr(rEPlan."Vendor Short", 1, MaxStrLen(rItem."Manufacturer Code"));
-                        rItem."HISEPlan Manufacturer Item No." := CopyStr(rEPlan."Vendor Item No.", 1, MaxStrLen(rItem."HISEPlan Manufacturer Item No."));
-                        // UOM
-                        CurrValue := UpperCase(MapImportValue(rEPlan."Unit of Measure", rEPlan.FieldNo("Unit of Measure")));
-                        if not rUnitOfMeasure.Get(CopyStr(CurrValue, 1, 10)) then begin
-                            if not rEPlan."Ignore Error" then
-                                InsertLog(9, rItem."No.", CurrFileName, 0, rEPlan."EPlan No.",
-                                  CopyStr(StrSubstNo('Artikelanlage: Einheit %1 konnte nicht gefunden werden!', CurrValue), 1, 250), false)
-                        end else
-                            rItem.Validate("Base Unit of Measure", CurrValue);
-                        // Vendor
-                        CurrValue := MapImportValue(rEPlan."Vendor Short", rEPlan.FieldNo("Vendor Short"));
-                        if bLastMapWasFound then
-                            if not rVendor.Get(CurrValue) then begin
-                                if not rEPlan."Ignore Error" then
-                                    InsertLog(9, rItem."No.", CurrFileName, 0, rEPlan."EPlan No.",
-                                      CopyStr(StrSubstNo('Artikelanlage: Kreditor %1 konnte nicht gefunden werden!', CurrValue), 1, 250), false)
-                            end else
-                                rItem.Validate("Vendor No.", CurrValue);
-
-                        rItem.Validate("Vendor Item No.", CopyStr(rEPlan."Vendor Item No.", 1, MaxStrLen(rItem."Vendor Item No.")));
-                        rItem.Blocked := rEPlan.Blocked;
-                        rItem.Modify(true);
-                        ImportItemTranslation(rItem."No.", rEPlan."EPlan Description ENU", rEPlan."Eplan Description 2 ENU");
-                        RecRef.Get(rItem.RecordId);
-                        ConfTemplMgt.UpdateRecord(ConfTemplHeader, RecRef);
-                        RecRef.Modify();
-                        rEPlan."Item No." := rItem."No.";
-                        rEPlan.Treated := GlobalTreat;
-                        rEPlan.Modify();
-                        if GlobalTreat then
-                            InsertLog(5, rItem."No.", CopyStr(CurrFileName, 1, 250), 0, rEPlan."EPlan No.", 'Artikel in ERP eingefügt', false)
-                        else
-                            InsertLog(5, rItem."No.", CopyStr(CurrFileName, 1, 250), 0, rEPlan."EPlan No.", 'Artikel mit Fehlern in ERP eingefügt', false);
-                    end;
-                    if bUpdateItem then begin
-                        // update Item
-                        if rItem.Description = '' then
-                            rItem.Description := CopyStr(rEPlan."EPlan Description", 1, 50);
-                        rItem."Description 2" := CopyStr(rEPlan."Eplan Description 2", 1, 50);
-                        rItem."Manufacturer Code" := rEPlan."Vendor Short";
-                        rItem."HISEPlan Manufacturer Item No." := CopyStr(rEPlan."Vendor Item No.", 1, maxstrlen(rItem."HISEPlan Manufacturer Item No."));
-                        if rItem."HISEPlan No." = '' then
-                            rItem."HISEPlan No." := CopyStr(rEPlan."EPlan No.", 1, MaxStrLen(rItem."HISEPlan No."));
-
-                        // UOM
-                        CurrValue := UpperCase(MapImportValue(rEPlan."Unit of Measure", rEPlan.FieldNo("Unit of Measure")));
-                        if rItem."Base Unit of Measure" = '' then
-                            if not rUnitOfMeasure.Get(CopyStr(CurrValue, 1, 10)) then begin
-                                if not rEPlan."Ignore Error" then
-                                    InsertLog(9, rItem."No.", CurrFileName, 0, rEPlan."EPlan No.",
-                                      CopyStr(StrSubstNo('Artikel Update: Einheit %1 konnte nicht gefunden werden!', CurrValue), 1, 250), false)
-                            end else
-                                rItem.Validate("Base Unit of Measure", CopyStr(CurrValue, 1, 10));
-                        // Vendor
-                        CurrValue := MapImportValue(rEPlan."Vendor Short", rEPlan.FieldNo("Vendor Short"));
-                        if rItem."Vendor No." = '' then
-                            if bLastMapWasFound then
-                                if not rVendor.Get(CurrValue) then begin
-                                    if not rEPlan."Ignore Error" then
-                                        InsertLog(9, rItem."No.", CurrFileName, 0, rEPlan."EPlan No.",
-                                          CopyStr(StrSubstNo('Artikel Update: Kreditor %1 konnte nicht gefunden werden!', CurrValue), 1, 250), false)
-                                end else
-                                    rItem.Validate("Vendor No.", CopyStr(CurrValue, 1, 20));
-
-                        if (rItem."Vendor Item No." = '') and (rItem."Vendor No." <> '') and (rItem."Vendor No." = CurrValue) then
-                            if rEPlan."Vendor Item No." <> '' then
-                                rItem.Validate("Vendor Item No.", CopyStr(rEPlan."Vendor Item No.", 1, MaxStrLen(Ritem."Vendor Item No.")));
-
-                        if GlobalTreat then
-                            rItem.Modify(true);
-                        ImportItemTranslation(rItem."No.", rEPlan."EPlan Description ENU", rEPlan."Eplan Description 2 ENU");
-                        rEPlan."Item No." := rItem."No.";
-                        rEPlan.Treated := GlobalTreat;
-                        rEPlan.Modify();
-                        if GlobalTreat then
-                            InsertLog(7, rItem."No.", CopyStr(CurrFileName, 1, 250), 0, rEPlan."EPlan No.", 'Artikel in ERP aktualisiert', false)
-                        else
-                            InsertLog(7, rItem."No.", CopyStr(CurrFileName, 1, 250), 0, rEPlan."EPlan No.", 'Artikel in ERP nicht vollständig aktualisiert', false);
-                    end;
-                end;
-                if GuiAllowed then
-                    f.Update(1, rItem."No.");
-            until rEPlan.Next() = 0;
-        if GuiAllowed then
-            f.Close();
-    end;
-
     procedure CreateBOM()
     var
         JobBudgetEntryLoc: Record "KVSPSA Job Budget Entry";
@@ -1120,18 +404,17 @@ codeunit 50006 "HISEPlan Mgt"
                         else
                             bUpdateItem := true;
 
-                        IF bUpdateItem THEN BEGIN
-                            IF (rBudgetLine."HISShip-to Customer No." <> rEPlanBOM."Ship-to Customer No.") OR
-                               (rBudgetLine."HISShip-to Customer Address" <> rEPlanBOM."Ship-to Customer Address") OR
-                               (rBudgetLine."HISShip-to Vendor No." <> rEPlanBOM."Ship-to Vendor No.") OR
-                               (rBudgetLine."HISShip-to Vendor Address" <> rEPlanBOM."Ship-to Vendor Address") OR
-                               (rBudgetLine."HISShip-to Job Address" <> rEPlanBOM."Ship-to Job Address") OR
+                        if bUpdateItem then
+                            if (rBudgetLine."HISShip-to Customer No." <> rEPlanBOM."Ship-to Customer No.") or
+                               (rBudgetLine."HISShip-to Customer Address" <> rEPlanBOM."Ship-to Customer Address") or
+                               (rBudgetLine."HISShip-to Vendor No." <> rEPlanBOM."Ship-to Vendor No.") or
+                               (rBudgetLine."HISShip-to Vendor Address" <> rEPlanBOM."Ship-to Vendor Address") or
+                               (rBudgetLine."HISShip-to Job Address" <> rEPlanBOM."Ship-to Job Address") or
                                (rBudgetLine."Variant Code" <> rEPlanBOM."Variant Code")
-                              THEN BEGIN
-                                bUpdateItem := FALSE;
-                                bCreateItem := TRUE;
-                            END;
-                        END;
+                              then begin
+                                bUpdateItem := false;
+                                bCreateItem := true;
+                            end;
 
                         if bUpdateItem then begin
                             JobBudgetEntryLoc.Reset();
@@ -1252,20 +535,481 @@ codeunit 50006 "HISEPlan Mgt"
             f.Close();
     end;
 
-    local procedure ImportItemTranslation(pItemNo: Code[20]; pDescr1: Text[80]; pDescr2: Text[80])
-    var
-        rItemTrans: Record "Item Translation";
+    procedure CreateEplanItemXMLFile(pFilename: Text[150])
     begin
-        rItemTrans.SetRange("Item No.", pItemNo);
-        rItemTrans.SetRange("Language Code", 'ENU');
-        if not rItemTrans.FindFirst() then begin
-            rItemTrans.Init();
-            rItemTrans."Item No." := pItemNo;
-            rItemTrans."Language Code" := 'ENU';
-            rItemTrans.Description := CopyStr(pDescr1, 1, 50);
-            rItemTrans."Description 2" := CopyStr(pDescr2, 1, 50);
-            rItemTrans.Insert();
+        BuildEPlanItemXMLFile(pFilename);
+    end;
+
+    procedure CreateItems()
+    var
+        rItem: Record Item;
+        rUnitOfMeasure: Record "Unit of Measure";
+        rVendor: Record Vendor;
+        RecRef: RecordRef;
+        bCreateItem: Boolean;
+        bUpdateItem: Boolean;
+        CurrValue: Text[250];
+    begin
+        DeleteLog(0);
+        rEPlan.Reset();
+        rEPlan.SetRange(Treated, false);
+        rEPlan.SetRange(Direction, rEPlan.Direction::Import);
+        if GuiAllowed then
+            f.Open('Import Verarbeitung ############################1#');
+        if rEPlan.FindSet(true) then
+            repeat
+                GlobalTreat := true;
+                GlobalEntryNo := rEPlan."Entry No.";
+                rEPlan.CalcFields("No. of Errors");
+                if (rEPlan.Treated = false) then begin // AND (rEPlan."No. of Errors" = 0)
+                    bCreateItem := false;
+                    bUpdateItem := false;
+                    if rEPlan."Item No." = '' then begin
+                        rItem.SetRange("HISEPlan No.", rEPlan."EPlan No.");
+                        if not rItem.FindFirst() then
+                            bCreateItem := true
+                        else
+                            bUpdateItem := true;
+                    end else
+                        if not rItem.Get(rEPlan."Item No.") then begin
+                            InsertLog(9, rItem."No.", CurrFileName, 0, rEPlan."EPlan No.",
+                              CopyStr(StrSubstNo('Artikel %1 (%2) konnte nicht gefunden werden!', rItem."No.", rEPlan."EPlan No."), 1, 250), false);
+                            bUpdateItem := false;
+                            bCreateItem := false;
+                        end else
+                            bUpdateItem := true;
+
+                    if bCreateItem then begin
+                        ConfTemplHeader.Get('A_EPLAN');
+                        rItem.Init();
+                        rItem."No." := '';
+                        rItem.Insert(true);
+                        rItem."HISEPlan No." := CopyStr(rEPlan."EPlan No.", 1, MaxStrLen(rItem."HISEPlan No."));
+                        rItem.Description := CopyStr(rEPlan."EPlan Description", 1, 50);
+                        rItem."Description 2" := CopyStr(rEPlan."Eplan Description 2", 1, 50);
+                        rItem."Manufacturer Code" := CopyStr(rEPlan."Vendor Short", 1, MaxStrLen(rItem."Manufacturer Code"));
+                        rItem."HISEPlan Manufacturer Item No." := CopyStr(rEPlan."Vendor Item No.", 1, MaxStrLen(rItem."HISEPlan Manufacturer Item No."));
+                        // UOM
+                        CurrValue := UpperCase(MapImportValue(rEPlan."Unit of Measure", rEPlan.FieldNo("Unit of Measure")));
+                        if not rUnitOfMeasure.Get(CopyStr(CurrValue, 1, 10)) then begin
+                            if not rEPlan."Ignore Error" then
+                                InsertLog(9, rItem."No.", CurrFileName, 0, rEPlan."EPlan No.",
+                                  CopyStr(StrSubstNo('Artikelanlage: Einheit %1 konnte nicht gefunden werden!', CurrValue), 1, 250), false)
+                        end else
+                            rItem.Validate("Base Unit of Measure", CurrValue);
+                        // Vendor
+                        CurrValue := MapImportValue(rEPlan."Vendor Short", rEPlan.FieldNo("Vendor Short"));
+                        if bLastMapWasFound then
+                            if not rVendor.Get(CurrValue) then begin
+                                if not rEPlan."Ignore Error" then
+                                    InsertLog(9, rItem."No.", CurrFileName, 0, rEPlan."EPlan No.",
+                                      CopyStr(StrSubstNo('Artikelanlage: Kreditor %1 konnte nicht gefunden werden!', CurrValue), 1, 250), false)
+                            end else
+                                rItem.Validate("Vendor No.", CurrValue);
+
+                        rItem.Validate("Vendor Item No.", CopyStr(rEPlan."Vendor Item No.", 1, MaxStrLen(rItem."Vendor Item No.")));
+                        rItem.Blocked := rEPlan.Blocked;
+                        rItem.Modify(true);
+                        ImportItemTranslation(rItem."No.", rEPlan."EPlan Description ENU", rEPlan."Eplan Description 2 ENU");
+                        RecRef.Get(rItem.RecordId);
+                        ConfTemplMgt.UpdateRecord(ConfTemplHeader, RecRef);
+                        RecRef.Modify();
+                        rEPlan."Item No." := rItem."No.";
+                        rEPlan.Treated := GlobalTreat;
+                        rEPlan.Modify();
+                        if GlobalTreat then
+                            InsertLog(5, rItem."No.", CopyStr(CurrFileName, 1, 250), 0, rEPlan."EPlan No.", 'Artikel in ERP eingefügt', false)
+                        else
+                            InsertLog(5, rItem."No.", CopyStr(CurrFileName, 1, 250), 0, rEPlan."EPlan No.", 'Artikel mit Fehlern in ERP eingefügt', false);
+                    end;
+                    if bUpdateItem then begin
+                        // update Item
+                        if rItem.Description = '' then
+                            rItem.Description := CopyStr(rEPlan."EPlan Description", 1, 50);
+                        rItem."Description 2" := CopyStr(rEPlan."Eplan Description 2", 1, 50);
+                        rItem."Manufacturer Code" := rEPlan."Vendor Short";
+                        rItem."HISEPlan Manufacturer Item No." := CopyStr(rEPlan."Vendor Item No.", 1, MaxStrLen(rItem."HISEPlan Manufacturer Item No."));
+                        if rItem."HISEPlan No." = '' then
+                            rItem."HISEPlan No." := CopyStr(rEPlan."EPlan No.", 1, MaxStrLen(rItem."HISEPlan No."));
+
+                        // UOM
+                        CurrValue := UpperCase(MapImportValue(rEPlan."Unit of Measure", rEPlan.FieldNo("Unit of Measure")));
+                        if rItem."Base Unit of Measure" = '' then
+                            if not rUnitOfMeasure.Get(CopyStr(CurrValue, 1, 10)) then begin
+                                if not rEPlan."Ignore Error" then
+                                    InsertLog(9, rItem."No.", CurrFileName, 0, rEPlan."EPlan No.",
+                                      CopyStr(StrSubstNo('Artikel Update: Einheit %1 konnte nicht gefunden werden!', CurrValue), 1, 250), false)
+                            end else
+                                rItem.Validate("Base Unit of Measure", CopyStr(CurrValue, 1, 10));
+                        // Vendor
+                        CurrValue := MapImportValue(rEPlan."Vendor Short", rEPlan.FieldNo("Vendor Short"));
+                        if rItem."Vendor No." = '' then
+                            if bLastMapWasFound then
+                                if not rVendor.Get(CurrValue) then begin
+                                    if not rEPlan."Ignore Error" then
+                                        InsertLog(9, rItem."No.", CurrFileName, 0, rEPlan."EPlan No.",
+                                          CopyStr(StrSubstNo('Artikel Update: Kreditor %1 konnte nicht gefunden werden!', CurrValue), 1, 250), false)
+                                end else
+                                    rItem.Validate("Vendor No.", CopyStr(CurrValue, 1, 20));
+
+                        if (rItem."Vendor Item No." = '') and (rItem."Vendor No." <> '') and (rItem."Vendor No." = CurrValue) then
+                            if rEPlan."Vendor Item No." <> '' then
+                                rItem.Validate("Vendor Item No.", CopyStr(rEPlan."Vendor Item No.", 1, MaxStrLen(rItem."Vendor Item No.")));
+
+                        if GlobalTreat then
+                            rItem.Modify(true);
+                        ImportItemTranslation(rItem."No.", rEPlan."EPlan Description ENU", rEPlan."Eplan Description 2 ENU");
+                        rEPlan."Item No." := rItem."No.";
+                        rEPlan.Treated := GlobalTreat;
+                        rEPlan.Modify();
+                        if GlobalTreat then
+                            InsertLog(7, rItem."No.", CopyStr(CurrFileName, 1, 250), 0, rEPlan."EPlan No.", 'Artikel in ERP aktualisiert', false)
+                        else
+                            InsertLog(7, rItem."No.", CopyStr(CurrFileName, 1, 250), 0, rEPlan."EPlan No.", 'Artikel in ERP nicht vollständig aktualisiert', false);
+                    end;
+                end;
+                if GuiAllowed then
+                    f.Update(1, rItem."No.");
+            until rEPlan.Next() = 0;
+        if GuiAllowed then
+            f.Close();
+    end;
+
+    procedure ImportEPlanItemBOMFile(pFilename: Text[150])
+    var
+        InStream: InStream;
+        //XMLDomDoc: Automation;
+        XMLDoc: XmlDocument;
+        e: XmlElement;
+        //XMLNodeList: Automation;
+        //XMLNodeListDN: XmlNodeList;
+        //XMLNodeList2: Automation;
+        //XMLNodeList2DN: XmlNodeList;
+        //XMLNodeList3: Automation;
+        //XMLNodeList3DN: XmlNodeList;
+        //i: Integer;
+        //j: Integer;
+        //XMLDomElem: Automation;
+        //XMLDomElemDN:  XmlElement;
+        //XMLDomElem2: Automation;
+        //XMLDomElem2DN: XmlElement;
+        //XMLDomElem3: Automation;
+        //XMLDomElem3DN:  XmlElement;
+        //XMLNodeDN:  XmlNode;
+        //txtOut1: Text[100];
+        //txtOut2: Text[100];
+        Root: XmlElement;
+        Node: XmlNode;
+        Records: XmlNodeList;
+    //XMLReaderDN: DotNet XmlReader;
+    begin
+        rEPlanBOM.SetRange(rEPlanBOM.Direction, rEPlanBOM.Direction::Import);
+        rEPlanBOM.SetRange(Treated, true);
+        if rEPlanBOM.FindSet() then
+            rEPlanBOM.DeleteAll();
+        rEPlanBOM.SetRange(Treated, false);
+        if rEPlanBOM.FindSet() then
+            if not Confirm('Es sind unbehandelte Importdaten vorhanden. Möchten Sie diese beibehalten?', true) then
+                rEPlanBOM.DeleteAll();
+        Commit();
+        rEPlanBOM.Reset();
+        if rEPlanBOM.FindLast() then
+            NextEplanNo := rEPlanBOM."Entry No."
+        else
+            NextEplanNo := 0;
+        //XMLDomDocDN := XMLDomDocDN.XmlDocument;
+        // if pFilename = '' then
+        //     //CurrFileName := 'C:\Users\HIADKADM\Desktop\EPlan\new eplan files\2.8_202764_BUK_FT01_RI.xml'
+        //     Error('No Filename')
+        // else
+        //     CurrFileName := pFilename;
+
+        if UploadIntoStream('Upload XML Document', '', '', pFilename, InStream) then
+            if XmlDocument.ReadFrom(InStream, XMLDoc) then begin
+                XMLDoc.GetRoot(Root);
+                Records := Root.GetChildElements();
+                foreach Node in Records do begin
+                    e := Node.AsXmlElement();
+                    ReadBOMChildNode(Node);
+                end;
+            end;
+
+        // if GuiAllowed then
+        //     f.Open('Reading xml File ########1#');
+        // XMLDomDocDN.Load(CurrFileName);
+        // XMLNodeListDN := XMLDomDocDN.ChildNodes;
+        // //MESSAGE(FORMAT(XMLNodeListDN.Count));
+        // for i := 0 to XMLNodeListDN.Count - 1 do begin
+
+        //     XMLNodeDN := XMLNodeListDN.Item(i);
+        //     if GuiAllowed then
+        //         f.Update(1, XMLNodeDN);
+        //     ReadBOMChildNode(XMLNodeDN);
+        // end;
+        InsertLog(3, '', CopyStr(CurrFileName, 1, 250), 0, rEPlanBOM.ExternalMainName, 'BOM eingelesen.', true);
+        // if GuiAllowed then
+        //     f.Close;
+        //CheckItems;
+    end;
+
+    procedure ImportEPlanItemXMLFile(pFilename: Text[150])
+    var
+        // ItemXMLFile: File;
+        // InStream: InStream;
+        // XMLDomDoc: Automation;
+        // //XMLDomDocDN: DotNet XmlDocument;
+        // XMLDomDocDN: XmlDocument;
+        // XMLNodeList: Automation;
+        // XMLNodeListDN: DotNet XmlNodeList;
+        // XMLNodeList2: Automation;
+        // XMLNodeList2DN: DotNet XmlNodeList;
+        // XMLNodeList3: Automation;
+        // XMLNodeList3DN: DotNet XmlNodeList;
+        // i: Integer;
+        // j: Integer;
+        // XMLDomElem: Automation;
+        // XMLDomElemDN: DotNet XmlElement;
+        // XMLDomElem2: Automation;
+        // XMLDomElem2DN: DotNet XmlElement;
+        // XMLDomElem3: Automation;
+        // XMLDomElem3DN: DotNet XmlElement;
+        // XMLNodeDN: DotNet XmlNode;
+        // txtOut1: Text[100];
+        // txtOut2: Text[100];
+        // XMLReaderDN: DotNet XmlReader;
+        InStream: InStream;
+        XMLDoc: XmlDocument;
+        e: XmlElement;
+        Root: XmlElement;
+        Node: XmlNode;
+        Records: XmlNodeList;
+    begin
+        rEPlan.SetRange(rEPlan.Direction, rEPlan.Direction::Import);
+        rEPlan.SetRange(Treated, true);
+        rEPlan.DeleteAll();
+        rEPlan.SetRange(Treated, false);
+        if rEPlan.FindSet() then
+            if Confirm('Es sind unbehandelte Importdaten vorhanden. Möchten Sie diese beibehalten?', true) then
+                rEPlan.DeleteAll();
+        Commit();
+        rEPlan.Reset();
+        if rEPlan.FindLast() then
+            NextEplanNo := rEPlan."Entry No."
+        else
+            NextEplanNo := 0;
+        //XMLDomDocDN := XMLDomDocDN.XmlDocument;
+        // if pFilename = '' then
+        //     CurrFileName := 'C:\Users\HIADKADM\Desktop\EPlan\Artikel.xml'
+        // else
+        //     CurrFileName := pFilename;
+        // if GuiAllowed then
+        //f.Open('Reading xml File ########1#');
+        if UploadIntoStream('Upload XML Document', '', '', pFilename, InStream) then
+            if XmlDocument.ReadFrom(InStream, XMLDoc) then begin
+                XMLDoc.GetRoot(Root);
+                Records := Root.GetChildElements();
+                foreach Node in Records do begin
+                    e := Node.AsXmlElement();
+                    ReadChildNode(Node);
+                end;
+                CheckItems();
+            end;
+
+        // XMLNodeListDN := XMLDomDocDN.ChildNodes;
+        // //MESSAGE(FORMAT(XMLNodeListDN.Count));
+        // for i := 0 to XMLNodeListDN.Count - 1 do begin
+
+        //     XMLNodeDN := XMLNodeListDN.Item(i);
+        //     if GuiAllowed then
+        //         f.Update(1, XMLNodeDN);
+        //     ReadChildNode(XMLNodeDN);
+        // end;
+        // if GuiAllowed then
+        //     f.Close;
+    end;
+
+    procedure WriteEplanXmlFile(pFilename: Text[150])
+    var
+        // xmlWriter: DotNet XmlTextWriter;
+        // EncodingText: DotNet Encoding;
+        rEplanImEx: Record "HISEPlan Item Im-/Export";
+        TmpBlob: Codeunit "Temp Blob";
+        InS: InStream;
+        OutS: OutStream;
+        WriteTxt: Text;
+        XMLDec: XmlDeclaration;
+        XMLDoc: XmlDocument;
+        ChildNode: XmlElement;
+        ParentNode: XmlElement;
+        RootNode: XmlElement;
+        XMLTxt: XmlText;
+    begin
+        rEplanImEx.Reset();
+        rEplanImEx.SetRange(Direction, rEplanImEx.Direction::Export);
+        rEplanImEx.SetRange(Treated, false);
+        if rEplanImEx.FindSet() then begin
+            // if pFilename = '' then
+            //     pFilename := 'C:\Users\HIADKADM\Desktop\EPlan\Request2.xml';
+
+            CurrFileName := pFilename;
+            // if IsNull(xmlWriter) then
+            //     xmlWriter := xmlWriter.XmlTextWriter(pFilename, EncodingText.Unicode);
+            XMLDoc := XmlDocument.Create();
+            XMLDec := XmlDeclaration.Create('1.0', 'UTF-16', '');
+            XMLDoc.SetDeclaration(XMLDec);
+            RootNode := XmlElement.Create('Parts');
+            XMLDoc.Add(RootNode);
+            // xmlWriter.Formatting(1);
+            // xmlWriter.WriteStartDocument();
+            // xmlWriter.WriteStartElement('Parts', '');
+
+            repeat
+                ChildNode := XmlElement.Create('Part');
+                RootNode.Add(ChildNode);
+                ParentNode := ChildNode;
+                ChildNode := XmlElement.Create('Properties');
+                ParentNode.Add(ChildNode);
+                ParentNode := ChildNode;
+
+                ChildNode := XmlElement.Create('PartProperty');
+                ChildNode.SetAttribute('PropertyIndex', '1');
+                XMLTxt := XmlText.Create(MapExportValue(rEplanImEx."EPlan No.", rEplanImEx.FieldNo("EPlan No.")));
+                ChildNode.Add(XMLTxt);
+                ParentNode.Add(ChildNode);
+
+                ChildNode := XmlElement.Create('PartProperty');
+                ChildNode.SetAttribute('PropertyIndex', '2');
+                XMLTxt := XmlText.Create(MapExportValue(rEplanImEx."Item No.", rEplanImEx.FieldNo("Item No.")));
+                ChildNode.Add(XMLTxt);
+                ParentNode.Add(ChildNode);
+                // xmlWriter.WriteStartElement('PartProperty', '');
+                // xmlWriter.WriteAttributeString('PropertyIndex', '1');
+                // xmlWriter.WriteString(MapExportValue(rEplanImEx."EPlan No.", rEplanImEx.FieldNo("EPlan No.")));
+                // xmlWriter.WriteEndElement;
+
+                // xmlWriter.WriteStartElement('PartProperty', '');
+                // xmlWriter.WriteAttributeString('PropertyIndex', '2');
+                // xmlWriter.WriteString(MapExportValue(rEplanImEx."Item No.", rEplanImEx.FieldNo("Item No.")));
+                // xmlWriter.WriteEndElement;
+
+                //xmlWriter.WriteStartElement('PartProperty','');
+                //xmlWriter.WriteAttributeString('PropertyIndex','3');
+                //xmlWriter.WriteString(MapExportValue(rEplanImEx."Vendor Item No.",rEplanImEx.FIELDNO("Vendor Item No.")));
+                //xmlWriter.WriteEndElement;
+
+                //xmlWriter.WriteStartElement('PartProperty','');
+                //xmlWriter.WriteAttributeString('PropertyIndex','4');
+                //xmlWriter.WriteString(MapExportValue(rEplanImEx."Description 2",rEplanImEx.FIELDNO("Description 2")));
+                //xmlWriter.WriteEndElement;
+                ChildNode := XmlElement.Create('PartProperty');
+                ChildNode.SetAttribute('PropertyIndex', '13');
+                if rEplanImEx.Blocked then
+                    XMLTxt := XmlText.Create('1')
+                else
+                    XMLTxt := XmlText.Create('0');
+                ChildNode.Add(XMLTxt);
+                ParentNode.Add(ChildNode);
+
+                // xmlWriter.WriteStartElement('PartProperty', '');
+                // xmlWriter.WriteAttributeString('PropertyIndex', '13');
+                // if rEplanImEx.Blocked then
+                //     xmlWriter.WriteString('1')
+                // else
+                //     xmlWriter.WriteString('0');
+                // xmlWriter.WriteEndElement;
+
+                // xmlWriter.WriteEndElement;
+                // xmlWriter.WriteEndElement;
+                InsertLog(2, rEplanImEx."Item No.", CopyStr(CurrFileName, 1, 250), 0, rEplanImEx."EPlan No.", '', false);
+                rEplanImEx.Treated := true;
+                rEplanImEx.Modify();
+            until rEplanImEx.Next() = 0;
+            // xmlWriter.WriteEndElement;
+            // xmlWriter.WriteEndDocument;
+            // xmlWriter.Close;
+            TmpBlob.CreateInStream(InS);
+            TmpBlob.CreateOutStream(OutS);
+            XMLDoc.WriteTo(OutS);
+            OutS.WriteText(WriteTxt);
+            InS.ReadText(WriteTxt);
+            DownloadFromStream(InS, '', '', '', pFilename);
         end;
+    end;
+
+    local procedure BuildEPlanItemXMLFile(pFilename: Text[150])
+    var
+        //xmlWriter: DotNet XmlTextWriter;
+        //EncodingText: DotNet Encoding;
+        rEplanImEx: Record "HISEPlan Item Im-/Export";
+        rItem: Record Item;
+        rItemTrans: Record "Item Translation";
+        rVendor: Record Vendor;
+    begin
+        rEplanImEx.SetRange(Direction, rEplanImEx.Direction::Export);
+        rEplanImEx.DeleteAll();
+        rEplanImEx.Reset();
+        if rEplanImEx.FindLast() then
+            NextEplanNo := rEplanImEx."Entry No." + 1
+        else
+            NextEplanNo := 1;
+
+        rItem.Reset();
+        rItem.SetFilter("HISEPlan No.", '<>%1', '');
+
+        if rItem.FindSet() then
+            repeat
+                rEplanImEx.Init();
+                rEplanImEx."Entry No." := NextEplanNo;
+                NextEplanNo += 1;
+                rEplanImEx."EPlan No." := rItem."HISEPlan No.";
+                rEplanImEx."Item No." := rItem."No.";
+                rEplanImEx."Vendor Item No." := rItem."Vendor Item No.";
+                rEplanImEx."EPlan Description" := rItem.Description;
+                rEplanImEx."Eplan Description 2" := rItem."Description 2";
+                rEplanImEx."Description 2" := rItem."Description 2";
+                rItemTrans.Reset();
+                rItemTrans.SetRange("Item No.", rItem."No.");
+                rItemTrans.SetRange("Language Code", 'ENU');
+                if rItemTrans.FindFirst() then begin
+                    rEplanImEx."EPlan Description ENU" := rItemTrans.Description;
+                    rEplanImEx."Eplan Description 2 ENU" := rItemTrans."Description 2";
+                end;
+                rEplanImEx."Vendor Short" := rItem."Vendor No.";
+                if rVendor.Get(rItem."Vendor No.") then
+                    rEplanImEx.Vendor := rVendor.Name;
+                rEplanImEx."Unit of Measure" := rItem."Base Unit of Measure";
+                rEplanImEx.Blocked := rItem.Blocked;
+                rEplanImEx.Direction := rEplanImEx.Direction::Export;
+                rEplanImEx.Insert(true);
+            until rItem.Next() = 0;
+    end;
+
+    local procedure CheckBOMShipTo(var pEPlanBOM: Record "HISEPlan BOM Import")
+    var
+        rBudgetLine: Record "KVSPSA Job Budget Line";
+        rPSPLine: Record KVSPSAJobPSPLine;
+        RecRef: RecordRef;
+    begin
+        if RecRef.Get(pEPlanBOM."PSP RecordID") then
+            rPSPLine.SetPosition(RecRef.GetPosition())
+        else
+            exit;
+        rBudgetLine.SetRange("Job No.", rPSPLine."Job No.");
+        rBudgetLine.SetRange("Job Budget Name", rPSPLine."Job Budget Name");
+        rBudgetLine.SetRange("Version No.", rPSPLine."Version No.");
+        rBudgetLine.SetRange("PSP Line No.", rPSPLine."Line No.");
+        rBudgetLine.SetRange(Type, rBudgetLine.Type::Item);
+        rBudgetLine.SetRange("No.", pEPlanBOM.ErpNumber);
+        rBudgetLine.SetRange("Variant Code", pEPlanBOM."Variant Code");
+        rBudgetLine.SetRange("HISShip-to Customer No.", pEPlanBOM."Ship-to Customer No.");
+        rBudgetLine.SetRange("HISShip-to Customer Address", pEPlanBOM."Ship-to Customer Address");
+        rBudgetLine.SetRange("HISShip-to Vendor No.", pEPlanBOM."Ship-to Vendor No.");
+        rBudgetLine.SetRange("HISShip-to Vendor Address", pEPlanBOM."Ship-to Vendor Address");
+        rBudgetLine.SetRange("HISShip-to Job Address", pEPlanBOM."Ship-to Job Address");
+        if not rBudgetLine.FindLast() then
+            pEPlanBOM."Matching Budget Line found" := false
+        else
+            pEPlanBOM."Matching Budget Line found" := true;
     end;
 
     local procedure CreateEPlanItemXMLFile_old(var pItem: Record Item)
@@ -1282,6 +1026,157 @@ codeunit 50006 "HISEPlan Mgt"
         FileMgtLoc.SelectFolderDialog('Save Request XML',FolderLoc);
         XMLFileNameLoc := FileMgtLoc.MoveAndRenameClientFile(FileMgtLoc.DownloadTempFile(XMLFileNameLoc),'Request.xml',FolderLoc);
         */
+    end;
+
+    local procedure DeleteBOMLineLog(pEPlanBOM: Record "HISEPlan BOM Import")
+    var
+        rLog: Record "HISEPlan Log";
+    begin
+        rLog.SetRange(Type, rLog.Type::"BOM Import");
+        rLog.SetRange("Import Entry No.", pEPlanBOM."Entry No.");
+        rLog.SetRange(Type, rLog.Type::Error);
+        rLog.DeleteAll();
+    end;
+
+    local procedure DeleteItemLineLog(var pEplan: Record "HISEPlan Item Im-/Export")
+    var
+        rLog: Record "HISEPlan Log";
+    begin
+        rLog.SetRange(Type, rLog.Type::"Item Import");
+        rLog.SetRange("Import Entry No.", pEplan."Entry No.");
+        rLog.SetRange(Type, rLog.Type::Error);
+        rLog.DeleteAll();
+    end;
+
+    local procedure DeleteLog(pType: Option Item,BOM)
+    var
+        rLog: Record "HISEPlan Log";
+    begin
+        if pType = pType::BOM then begin
+            rLog.SetFilter(Type, '%1|%2', rLog.Type::"BOM Import", rLog.Type::Error);
+            rLog.SetFilter("BOM No.", '<>%1', '');
+        end else
+            rLog.SetFilter(Type, '%1|%2', rLog.Type::"Item Import", rLog.Type::Error);
+        //rLog.SETFILTER("Item No.",'<>%1','');
+        rLog.DeleteAll();
+    end;
+
+    local procedure ImportItemTranslation(pItemNo: Code[20]; pDescr1: Text[80]; pDescr2: Text[80])
+    var
+        rItemTrans: Record "Item Translation";
+    begin
+        rItemTrans.SetRange("Item No.", pItemNo);
+        rItemTrans.SetRange("Language Code", 'ENU');
+        if not rItemTrans.FindFirst() then begin
+            rItemTrans.Init();
+            rItemTrans."Item No." := pItemNo;
+            rItemTrans."Language Code" := 'ENU';
+            rItemTrans.Description := CopyStr(pDescr1, 1, 50);
+            rItemTrans."Description 2" := CopyStr(pDescr2, 1, 50);
+            rItemTrans.Insert();
+        end;
+    end;
+
+    local procedure InsertLog(pType: Option " ","Item Import","Item Export","BOM Import","BOM Export","Item Created","BOM Created","Item modified","BOM modified",Error; "pNo.": Text[250]; pFilename: Text; pBOMFactor: Decimal; pEPlanNo: Text[100]; pDescription: Text[250]; IsBOM: Boolean)
+    var
+        rLog: Record "HISEPlan Log";
+    begin
+        rLog.Init();
+        rLog.Type := pType;
+        rLog."EPlan No." := pEPlanNo;
+        rLog."BOM Factor" := pBOMFactor;
+        rLog.Filename := pFilename;
+        rLog.Description := pDescription;
+        rLog."Import Entry No." := GlobalEntryNo;
+        case pType of
+            pType::"Item Import":
+                begin
+                    rLog."Item No." := "pNo.";
+                    if pDescription = '' then
+                        rLog.Description := StrSubstNo(txtItemImport, "pNo.");
+                end;
+            pType::"Item Export":
+                begin
+                    rLog."Item No." := "pNo.";
+                    if pDescription = '' then
+                        rLog.Description := StrSubstNo(txtItemExport, "pNo.");
+                end;
+            pType::"BOM Import":
+                begin
+                    rLog."BOM No." := "pNo.";
+                    if pDescription = '' then
+                        rLog.Description := StrSubstNo(txtBOMImport, "pNo.");
+                end;
+            pType::"BOM Export":
+                begin
+                    rLog."BOM No." := "pNo.";
+                    if pDescription = '' then
+                        rLog.Description := StrSubstNo(txtBOMExport, "pNo.");
+                end;
+            pType::"Item Created":
+                begin
+                    rLog."Item No." := "pNo.";
+                    if pDescription = '' then
+                        rLog.Description := StrSubstNo(txtItemCreated, "pNo.");
+                end;
+            pType::"BOM Created":
+                begin
+                    rLog."BOM No." := "pNo.";
+                    if pDescription = '' then
+                        rLog.Description := StrSubstNo(txtBOMCreted, "pNo.");
+                end;
+            pType::"Item modified":
+                begin
+                    rLog."Item No." := "pNo.";
+                    if pDescription = '' then
+                        rLog.Description := StrSubstNo(txtItemCreated, "pNo.");
+                end;
+            pType::"BOM modified":
+                begin
+                    rLog."BOM No." := "pNo.";
+                    if pDescription = '' then
+                        rLog.Description := StrSubstNo(txtBOMCreted, "pNo.");
+                end;
+            pType::Error:
+                begin
+                    if IsBOM then
+                        rLog."BOM No." := "pNo."
+                    else
+                        rLog."Item No." := "pNo.";
+                    rLog."EPlan No." := pEPlanNo;
+                    rLog.Description := pDescription;
+                    GlobalTreat := false;
+                end;
+        end;
+        rLog.Insert(true);
+    end;
+
+    local procedure MapBOMImportValue(SourceValue: Text[250]; Index: Integer) DestinationValue: Text[250]
+    var
+        EPlanMap: Record "HISEPlan Mapping";
+    begin
+        bLastMapWasFound := false;
+        EPlanMap.SetRange(Type, EPlanMap.Type::BOM);
+        EPlanMap.SetRange("Field Index", Index);
+        EPlanMap.SetRange("Field Value", UpperCase(SourceValue));
+        if EPlanMap.FindFirst() then begin
+            DestinationValue := EPlanMap."New Field Value";
+            bLastMapWasFound := true;
+        end else
+            DestinationValue := SourceValue;
+    end;
+
+    local procedure MapExportValue(SourceValue: Text[250]; Index: Integer) DestinationValue: Text[250]
+    var
+        EPlanMap: Record "HISEPlan Mapping";
+    begin
+        EPlanMap.SetRange(Type, EPlanMap.Type::Item);
+        EPlanMap.SetRange("Field Index", Index);
+        EPlanMap.SetRange("New Field Value", SourceValue);
+        if EPlanMap.FindFirst() then
+            DestinationValue := EPlanMap."Field Value"
+        else
+            DestinationValue := SourceValue;
     end;
     /*
         local procedure BuildEPlanItemXMLFile_old(var TempBlobVar: Record TempBlob; var pItem: Record Item)
@@ -1378,138 +1273,242 @@ codeunit 50006 "HISEPlan Mgt"
             DestinationValue := SourceValue;
     end;
 
-    local procedure MapBOMImportValue(SourceValue: Text[250]; Index: Integer) DestinationValue: Text[250]
+    local procedure ReadBOMChildNode(CurrXMLNode: XmlNode)
     var
-        EPlanMap: Record "HISEPlan Mapping";
+        CurrBOMAttrib: XmlAttribute;
+        XMLAttrib: XmlAttribute;
+        //DotNet XmlNodeList;
+        TempXMLAttribList: XmlAttributeCollection;
+        e: XmlElement;
+        CurrXMLNode1: XmlNode;
+        XMLNode1: XmlNode;
+        TempXMLNodeList: XmlNodeList;
+        CurrAttribName: XmlText;
     begin
-        bLastMapWasFound := false;
-        EPlanMap.SetRange(Type, EPlanMap.Type::BOM);
-        EPlanMap.SetRange("Field Index", Index);
-        EPlanMap.SetRange("Field Value", UpperCase(SourceValue));
-        if EPlanMap.FindFirst() then begin
-            DestinationValue := EPlanMap."New Field Value";
-            bLastMapWasFound := true;
-        end else
-            DestinationValue := SourceValue;
-    end;
+        CurrXMLNode1 := CurrXMLNode;
+        //case Format(CurrXMLNode1.NodeType) of
+        e := CurrXMLNode1.AsXmlElement();
+        if CurrXMLNode1.IsXmlElement then
 
-    local procedure MapExportValue(SourceValue: Text[250]; Index: Integer) DestinationValue: Text[250]
-    var
-        EPlanMap: Record "HISEPlan Mapping";
-    begin
-        EPlanMap.SetRange(Type, EPlanMap.Type::Item);
-        EPlanMap.SetRange("Field Index", Index);
-        EPlanMap.SetRange("New Field Value", SourceValue);
-        if EPlanMap.FindFirst() then
-            DestinationValue := EPlanMap."Field Value"
-        else
-            DestinationValue := SourceValue;
-    end;
+                //'Element':
+                begin
+            CurrBOMElementName := e.Name; //CurrXMLNode1.Name;
+            if CurrBOMElementName = 'Part' then begin
+                NextEplanNo += 1;
+                rEPlanBOM.Init();
+                rEPlanBOM."Entry No." := NextEplanNo;
+                rEPlanBOM.Direction := Enum::HISEplanDirections::Import;
+                rEPlanBOM.Treated := false;
+                rEPlanBOM.ExternalMainName := CurrMainName;
+                rEPlanBOM.ExternalGroupName := CurrGroupName;
+                rEPlanBOM."Group Amount" := CurrGroupAmount;
+                rEPlanBOM."Starting Date" := WorkDate();
+                rEPlanBOM."Ship-to Job Address" := true;
+                rEPlanBOM.Insert(true);
+                GlobalEntryNo := rEPlanBOM."Entry No.";
+            end;
 
-    local procedure InsertLog(pType: Option " ","Item Import","Item Export","BOM Import","BOM Export","Item Created","BOM Created","Item modified","BOM modified",Error; "pNo.": Text[250]; pFilename: Text; pBOMFactor: Decimal; pEPlanNo: Text[100]; pDescription: Text[250]; IsBOM: Boolean)
-    var
-        rLog: Record "HISEPlan Log";
-    begin
-        rLog.Init();
-        rLog.Type := pType;
-        rLog."EPlan No." := pEPlanNo;
-        rLog."BOM Factor" := pBOMFactor;
-        rLog.Filename := pFilename;
-        rLog.Description := pDescription;
-        rLog."Import Entry No." := GlobalEntryNo;
-        case pType of
-            pType::"Item Import":
-                begin
-                    rLog."Item No." := "pNo.";
-                    if pDescription = '' then
-                        rLog.Description := StrSubstNo(txtItemImport, "pNo.");
-                end;
-            pType::"Item Export":
-                begin
-                    rLog."Item No." := "pNo.";
-                    if pDescription = '' then
-                        rLog.Description := StrSubstNo(txtItemExport, "pNo.");
-                end;
-            pType::"BOM Import":
-                begin
-                    rLog."BOM No." := "pNo.";
-                    if pDescription = '' then
-                        rLog.Description := StrSubstNo(txtBOMImport, "pNo.");
-                end;
-            pType::"BOM Export":
-                begin
-                    rLog."BOM No." := "pNo.";
-                    if pDescription = '' then
-                        rLog.Description := StrSubstNo(txtBOMExport, "pNo.");
-                end;
-            pType::"Item Created":
-                begin
-                    rLog."Item No." := "pNo.";
-                    if pDescription = '' then
-                        rLog.Description := StrSubstNo(txtItemCreated, "pNo.");
-                end;
-            pType::"BOM Created":
-                begin
-                    rLog."BOM No." := "pNo.";
-                    if pDescription = '' then
-                        rLog.Description := StrSubstNo(txtBOMCreted, "pNo.");
-                end;
-            pType::"Item modified":
-                begin
-                    rLog."Item No." := "pNo.";
-                    if pDescription = '' then
-                        rLog.Description := StrSubstNo(txtItemCreated, "pNo.");
-                end;
-            pType::"BOM modified":
-                begin
-                    rLog."BOM No." := "pNo.";
-                    if pDescription = '' then
-                        rLog.Description := StrSubstNo(txtBOMCreted, "pNo.");
-                end;
-            pType::Error:
-                begin
-                    if IsBOM then
-                        rLog."BOM No." := "pNo."
-                    else
-                        rLog."Item No." := "pNo.";
-                    rLog."EPlan No." := pEPlanNo;
-                    rLog.Description := pDescription;
-                    GlobalTreat := false;
-                end;
+            // for k := 0 to TempXMLAttribList.Count - 1 do
+            //     ReadBOMChildNode(TempXMLAttribList.Item(k));
+            // TempXMLNodeList := CurrXMLNode1.ChildNodes;
+            // for j := 0 to TempXMLNodeList.Count - 1 do
+            //     ReadBOMChildNode(TempXMLNodeList.Item(j));
+            // TempXMLAttribList := e.Attributes();  //CurrXMLNode1.Attributes;
+            // for k := 0 to TempXMLAttribList.Count - 1 do begin
+            //     //ReadTempXMLAttribList.Get(k,a)
+            //     TempXMLAttribList.Get(k, a);
+            //     CurrXMLNode := a.AsXmlNode();
+            //     ReadBOMChildNode(CurrXMLNode);
+            // end;
+            // TempXMLNodeList := e.GetChildNodes(); //CurrXMLNode1.ChildNodes;
+            // for j := 0 to TempXMLNodeList.Count - 1 do BEGIN
+
+            //     //ReadChildNode(TempXMLNodeList.Item(j));
+            //     TempXMLNodeList.GET(j, n);
+            //     ReadBOMChildNode(n);
+            // end;
+            TempXMLAttribList := e.Attributes();
+            foreach XMLAttrib in TempXMLAttribList do begin
+                XMLNode1 := XMLAttrib.AsXmlNode();
+                ReadBOMChildNode(XMLNode1);
+            end;
+            TempXMLNodeList := e.GetChildNodes();
+            foreach XMLNode1 in TempXMLNodeList do
+                ReadBOMChildNode(XMLNode1);
         end;
-        rLog.Insert(true);
+        if CurrXMLNode1.IsXmlAttribute then begin
+            CurrBOMAttrib := CurrXMLNode1.AsXmlAttribute();
+            CurrAttribName := CurrXMLNode1.AsXmlText(); //Name;
+            case Format(CurrAttribName) of
+                'PartNumber':
+                    begin
+                        rEPlanBOM.PartNumber := CurrXMLNode1.AsXmlElement().InnerText; //Value;
+                        rEPlanBOM.Modify();
+                    end;
+                'ErpNumber':
+                    begin
+                        rEPlanBOM.ErpNumber := CurrXMLNode1.AsXmlElement().InnerText; //Value;
+                        rEPlanBOM.Modify();
+                    end;
+                'Amount':
+                    begin
+                        Evaluate(rEPlanBOM.Amount, CurrXMLNode1.AsXmlElement().InnerText); //Value);
+                        rEPlanBOM.Modify();
+                    end;
+                'Length':
+                    begin
+                        Evaluate(rEPlanBOM.Length, CurrXMLNode1.AsXmlElement().InnerText);
+                        rEPlanBOM.Modify();
+                    end;
+                'DeviceName':
+                    begin
+                        rEPlanBOM.DeviceName := CurrXMLNode1.AsXmlElement().InnerText;
+                        rEPlanBOM.Modify();
+                    end;
+                'EplanPropertyDescriptor':
+                    begin
+                        rEPlanBOM.EplanPropDescr := CurrXMLNode1.AsXmlElement().InnerText;
+                        rEPlanBOM.Modify();
+                    end;
+                'UserPropertyName':
+                    begin
+                        rEPlanBOM.UserPropName := CurrXMLNode1.AsXmlElement().InnerText;
+                        rEPlanBOM.Modify();
+                    end;
+                'PropertyType':
+                    begin
+                        rEPlanBOM.PropertyType := CurrXMLNode1.AsXmlElement().InnerText;
+                        rEPlanBOM.Modify();
+                    end;
+                'EplanPropertyValue':
+                    begin
+                        if rEPlanBOM.EplanPropDescr = '22026' then begin
+                            rEPlanBOM."Function Group" := CurrXMLNode1.AsXmlElement().InnerText;
+                            rEPlanBOM."Work Package Code" := StrSubstNo('%1-%2', rEPlanBOM.ExternalGroupName, rEPlanBOM."Function Group");
+                        end else
+                            Evaluate(rEPlanBOM.Discontinued, CurrXMLNode1.AsXmlElement().InnerText);
+                        rEPlanBOM.Modify();
+                    end;
+                'value':
+                    begin
+                        if CurrBOMElementName = 'ExternalMainName' then
+                            CurrMainName := CurrXMLNode1.AsXmlElement().InnerText;
+                        if CurrBOMElementName = 'ExternalGroupName' then
+                            CurrGroupName := CurrXMLNode1.AsXmlElement().InnerText;
+                    end;
+                'amount':
+                    begin
+                        Evaluate(CurrGroupAmount, CurrXMLNode1.AsXmlElement().InnerText);
+                        rEPlanBOM.SetRange(ExternalMainName, CurrMainName);
+                        rEPlanBOM.SetRange(ExternalGroupName, CurrGroupName);
+                        if rEPlanBOM.FindSet(true) then
+                            rEPlanBOM.ModifyAll("Group Amount", CurrGroupAmount);
+                        rEPlanBOM.Reset();
+                    end;
+            end; //CASE
+        end;
+        if CurrXMLNode1.IsXmlText then
+            case CurrBOMAttrib of
+            end; //CASE
+
+        Commit();
     end;
 
-    local procedure DeleteLog(pType: Option Item,BOM)
+    local procedure ReadChildNode(CurrXMLNode: XmlNode)
     var
-        rLog: Record "HISEPlan Log";
+        //DotNet XmlNode;
+        CurrElementName: Text[50];
+        XMLAttrib: XmlAttribute;
+        //DotNet XmlNodeList;
+        TempXMLAttribList: XmlAttributeCollection;
+        e: XmlElement;
+        CurrXMLNode1: XmlNode;
+        XMLNode1: XmlNode;
+        TempXMLNodeList: XmlNodeList;
     begin
-        if pType = pType::BOM then begin
-            rLog.SetFilter(Type, '%1|%2', rLog.Type::"BOM Import", rLog.Type::Error);
-            rLog.SetFilter("BOM No.", '<>%1', '');
-        end else
-            rLog.SetFilter(Type, '%1|%2', rLog.Type::"Item Import", rLog.Type::Error);
-        //rLog.SETFILTER("Item No.",'<>%1','');
-        rLog.DeleteAll();
-    end;
+        e := CurrXMLNode.AsXmlElement();
+        CurrXMLNode1 := CurrXMLNode;
+        if CurrXMLNode1.IsXmlElement then
+        // case Format(CurrXMLNode1.NodeType) of
+        //     'Element':
+                begin
+            CurrElementName := e.Name; //CurrXMLNode1.Name;
+            if CurrElementName = 'Properties' then begin
+                NextEplanNo += 1;
+                rEPlan.Init();
+                rEPlan."Entry No." := NextEplanNo;
+                rEPlan.Direction := rEPlan.Direction::Import;
+                rEPlan.Treated := false;
+                rEPlan.Insert(true);
+                GlobalEntryNo := rEPlan."Entry No.";
+            end;
+            // TempXMLAttribList := CurrXMLElement.Attributes();  //CurrXMLNode1.Attributes;
+            // for k := 0 to TempXMLAttribList.Count - 1 do begin
+            //     //ReadChildNode(TempXMLAttribList.Item(k));
 
-    local procedure DeleteBOMLineLog(pEPlanBOM: Record "HISEPlan BOM Import")
-    var
-        rLog: Record "HISEPlan Log";
-    begin
-        rLog.SetRange(Type, rLog.Type::"BOM Import");
-        rLog.SetRange("Import Entry No.", pEPlanBOM."Entry No.");
-        rLog.SetRange(Type, rLog.Type::Error);
-        rLog.DeleteAll();
-    end;
+            //     ReadChildNode(CurrXMLElement, CurrXMLNode1);
+            // end;
+            // TempXMLNodeList := CurrXMLElement.GetChildNodes(); //CurrXMLNode1.ChildNodes;
+            // for j := 0 to TempXMLNodeList.Count - 1 do BEGIN
 
-    local procedure DeleteItemLineLog(var pEplan: Record "HISEPlan Item Im-/Export")
-    var
-        rLog: Record "HISEPlan Log";
-    begin
-        rLog.SetRange(Type, rLog.Type::"Item Import");
-        rLog.SetRange("Import Entry No.", pEplan."Entry No.");
-        rLog.SetRange(Type, rLog.Type::Error);
-        rLog.DeleteAll();
+            //     //ReadChildNode(TempXMLNodeList.Item(j));
+            //     TempXMLNodeList.Get(j,CurrXMLNode1);
+            //     ReadChildNode(CurrXMLElement, CurrXMLNode1);
+            // end;
+            TempXMLAttribList := e.Attributes();
+            // for k := 0 to TempXMLAttribList.Count - 1 do
+            //     // ReadChildNode(TempXMLAttribList.Item(k));
+            //     ReadChildNode(CurrXMLElement, CurrXMLNode1);
+            foreach XMLAttrib in TempXMLAttribList do begin
+                CurrXMLNode1 := XMLAttrib.AsXmlNode();
+                ReadChildNode(CurrXMLNode1);
+            end;
+            TempXMLNodeList := e.GetChildNodes();
+            foreach XMLNode1 in TempXMLNodeList do
+                ReadChildNode(XMLNode1);
+        end;
+        // Attribute':
+        if CurrXMLNode1.IsXmlAttribute then
+            Evaluate(CurrAttrib, CurrXMLNode1.AsXmlElement().InnerText);
+        //'Text':
+        if CurrXMLNode1.IsXmlText then begin
+            case CurrAttrib of
+                1:
+
+                    rEPlan."EPlan No." := CurrXMLNode1.AsXmlElement().InnerText;
+                //InsertLog(1,rEPlan."Item No.",COPYSTR(CurrFileName,1,250),0,rEPlan."EPlan No.",'Record temp. stored');
+                2:
+                    rEPlan."Item No." := CurrXMLNode1.AsXmlElement().InnerText;
+                3:
+                    rEPlan."Vendor Item No." := CurrXMLNode1.AsXmlElement().InnerText;
+                4:
+                    rEPlan."Description 2" := CurrXMLNode1.AsXmlElement().InnerText;
+                5:
+                    rEPlan."Vendor Short" := CurrXMLNode1.AsXmlElement().InnerText;
+                6:
+                    rEPlan.Vendor := CurrXMLNode1.AsXmlElement().InnerText;
+                7:
+                    rEPlan."EPlan Description" := CurrXMLNode1.AsXmlElement().InnerText;
+                8:
+                    rEPlan."EPlan Description ENU" := CurrXMLNode1.AsXmlElement().InnerText;
+                9:
+                    rEPlan."Eplan Description 2" := CurrXMLNode1.AsXmlElement().InnerText;
+                10:
+                    rEPlan."Eplan Description 2 ENU" := CurrXMLNode1.AsXmlElement().InnerText;
+                11:
+                    rEPlan."Spare Part" := CurrXMLNode1.AsXmlElement().InnerText;
+                12:
+                    rEPlan."Unit of Measure" := CurrXMLNode1.AsXmlElement().InnerText;
+                13:
+
+                    if CurrXMLNode1.AsXmlElement().InnerText = '0' then
+                        rEPlan.Blocked := false
+                    else
+                        rEPlan.Blocked := true;
+            end; //CASE
+            rEPlan.Modify();
+        end;
+        //end;  //CASE
+        Commit();
     end;
 }

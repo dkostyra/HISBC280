@@ -118,9 +118,6 @@ xmlport 50000 "HISImport TE Accounting"
 
     requestpage
     {
-        actions
-        {
-        }
     }
 
     trigger OnPreXmlPort()

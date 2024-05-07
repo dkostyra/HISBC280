@@ -25,40 +25,24 @@ xmlport 50012 "HISEPLAN BOM"
                         {
                             textelement(property)
                             {
-                                textattribute(EplanPropertyDescriptor)
-                                {
-                                }
-                                textattribute(UserPropertyName)
-                                {
-                                }
-                                textattribute(PropertyType)
-                                {
-                                }
-                                textattribute(EplanPropertyValue)
-                                {
-                                }
+                                textattribute(EplanPropertyDescriptor) { }
+                                textattribute(UserPropertyName) { }
+                                textattribute(PropertyType) { }
+                                textattribute(EplanPropertyValue) { }
                             }
                         }
                         textelement(DTs)
                         {
                             textelement(DT)
                             {
-                                textattribute(DeviceName)
-                                {
-                                }
-                                textattribute(PartNumber)
-                                {
-                                }
-                                textattribute(ErpNumber)
-                                {
-                                }
+                                textattribute(DeviceName) { }
+                                textattribute(PartNumber) { }
+                                textattribute(ErpNumber) { }
                                 textattribute(amount2)
                                 {
                                     XmlName = 'Amount';
                                 }
-                                textattribute(Length)
-                                {
-                                }
+                                textattribute(Length) { }
                                 textattribute(devicename2)
                                 {
                                     XmlName = 'DeviceName';
@@ -68,9 +52,7 @@ xmlport 50012 "HISEPLAN BOM"
                     }
                     textelement(Group)
                     {
-                        textattribute(amount)
-                        {
-                        }
+                        textattribute(amount) { }
                         textattribute(value2)
                         {
                             XmlName = 'value';
@@ -87,8 +69,5 @@ xmlport 50012 "HISEPLAN BOM"
 
     requestpage
     {
-        actions
-        {
-        }
     }
 }

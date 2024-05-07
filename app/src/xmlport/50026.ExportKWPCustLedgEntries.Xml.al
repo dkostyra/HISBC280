@@ -182,14 +182,28 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
 
     requestpage
     {
-        actions
-        {
-        }
     }
 
     var
         GlobalExportID: Integer;
         EmptyText: Label '""';
+
+    internal procedure SetExportID(ExportID: Integer)
+    begin
+        GlobalExportID := ExportID;
+    end;
+
+    local procedure ClearDummies()
+    begin
+        txtdummy1 := '';
+        txtdummy2 := '';
+        txtdummy3 := '';
+        txtdummy4 := '';
+        txtdummy5 := '';
+        txtdummy6 := '';
+        txtdummy7 := '';
+        txtdummy8 := '';
+    end;
 
     local procedure DateFormat(pDate: Date): Text[10]
     begin
@@ -207,22 +221,5 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
                 pInput := CopyStr(pInput, 1, 48);
             exit(GF + pInput + GF);
         end;
-    end;
-
-    local procedure ClearDummies()
-    begin
-        txtdummy1 := '';
-        txtdummy2 := '';
-        txtdummy3 := '';
-        txtdummy4 := '';
-        txtdummy5 := '';
-        txtdummy6 := '';
-        txtdummy7 := '';
-        txtdummy8 := '';
-    end;
-
-    internal procedure SetExportID(ExportID: Integer)
-    begin
-        GlobalExportID := ExportID;
     end;
 }

@@ -72,9 +72,6 @@ xmlport 50013 "HISEquipment Import 2 TempTab"
 
     requestpage
     {
-        actions
-        {
-        }
     }
 
     trigger OnPostXmlPort()

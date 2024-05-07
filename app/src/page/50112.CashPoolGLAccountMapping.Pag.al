@@ -42,17 +42,9 @@ page 50112 "CashPool G/L Account Mapping"
     var
         tDateFilter: Text[30];
 
-    local procedure CalcRequestBalance(): Decimal
-    var
-        GLAcc: Record "G/L Account";
+    local procedure CalcBalance(): Decimal
     begin
-        if GLAcc.Get(Rec."G/L Account Request") then begin
-            if tDateFilter <> '' then
-                GLAcc.SetFilter("Date Filter", tDateFilter);
-            GLAcc.CalcFields("Balance at Date");
-            exit(GLAcc."Balance at Date");
-        end else
-            exit(0);
+        exit(CalcRequestBalance() + CalcLiabilityBalance());
     end;
 
     local procedure CalcLiabilityBalance(): Decimal
@@ -68,9 +60,16 @@ page 50112 "CashPool G/L Account Mapping"
             exit(0);
     end;
 
-    local procedure CalcBalance(): Decimal
+    local procedure CalcRequestBalance(): Decimal
+    var
+        GLAcc: Record "G/L Account";
     begin
-        exit(CalcRequestBalance() + CalcLiabilityBalance());
+        if GLAcc.Get(Rec."G/L Account Request") then begin
+            if tDateFilter <> '' then
+                GLAcc.SetFilter("Date Filter", tDateFilter);
+            GLAcc.CalcFields("Balance at Date");
+            exit(GLAcc."Balance at Date");
+        end else
+            exit(0);
     end;
 }
-

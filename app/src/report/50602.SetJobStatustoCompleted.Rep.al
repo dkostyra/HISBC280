@@ -91,9 +91,7 @@ report 50602 "HISSet Job Status to Completed"
         }
     }
 
-    labels
-    {
-    }
+    labels { }
 
     trigger OnInitReport()
     begin

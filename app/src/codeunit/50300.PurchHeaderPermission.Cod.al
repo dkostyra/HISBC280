@@ -14,6 +14,51 @@ codeunit 50300 "HISPurch. Header Permission"
         C_KVS_NoPostingWithDummyVendorErr: Label 'The dummy vendor must not be posted.';
         C_KVS_PurchHeaderCrErr: Label 'You are only allowed to create a purchase %1 as a SUPER-User or as a member of group %2.';
 
+    local procedure UserHasPermission(PermSetPar: Code[20]): Boolean
+    begin
+        if PermSetPar = '' then
+            exit(true);
+
+        if UserIsSuper() then
+            exit(true);
+
+        if UserIsInRole(PermSetPar) then
+            exit(true);
+
+        exit(false);
+    end;
+
+    local procedure UserIsInRole(PermSetPar: Code[20]): Boolean
+    var
+        AccessControlLoc: Record "Access Control";
+    begin
+        AccessControlLoc.Reset();
+        AccessControlLoc.SetRange("User Security ID", UserSecurityId());
+        AccessControlLoc.SetRange("Role ID", PermSetPar);
+        AccessControlLoc.SetFilter("Company Name", '%1|%2', '', CompanyName);
+        exit(not AccessControlLoc.IsEmpty);
+    end;
+
+    local procedure UserIsSuper(): Boolean
+    begin
+        exit(UserIsInRole('SUPER'));
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnBeforePostPurchaseDoc, '', false, false)]
+    local procedure CheckForDummyVendorBeforePostPurch(var PurchaseHeader: Record "Purchase Header")
+    var
+        PurchSetupLoc: Record "Purchases & Payables Setup";
+    begin
+        PurchSetupLoc.Get();
+        if PurchSetupLoc."HISDummy Vendor No." = '' then
+            exit;
+        PurchSetupLoc.TestField("HISDummy Vendor No.");
+        if (PurchaseHeader."Buy-from Vendor No." = PurchSetupLoc."HISDummy Vendor No.") or
+           (PurchaseHeader."Pay-to Vendor No." = PurchSetupLoc."HISDummy Vendor No.")
+        then
+            Error(C_KVS_NoPostingWithDummyVendorErr);
+    end;
+
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnBeforeInsertEvent, '', false, false)]
     local procedure CheckPermissionBeforeInsertPurchHeaderOrder(var Rec: Record "Purchase Header"; RunTrigger: Boolean)
     var
@@ -45,52 +90,5 @@ codeunit 50300 "HISPurch. Header Permission"
         end;
         if not UserHasPermission(PermSetLoc) then
             Error(C_KVS_PurchHeaderCrErr, Rec."Document Type", PurchSetupLoc.HISCrPurchQuoPermRoleID);
-    end;
-
-    local procedure UserHasPermission(PermSetPar: Code[20]): Boolean
-    begin
-        if PermSetPar = '' then
-            exit(true);
-
-        if UserIsSuper() then
-            exit(true);
-
-        if UserIsInRole(PermSetPar) then
-            exit(true);
-
-        exit(false);
-    end;
-
-    local procedure UserIsSuper(): Boolean
-    begin
-        exit(UserIsInRole('SUPER'));
-    end;
-
-    local procedure UserIsInRole(PermSetPar: Code[20]): Boolean
-    var
-        AccessControlLoc: Record "Access Control";
-    begin
-        AccessControlLoc.Reset();
-        AccessControlLoc.SetRange("User Security ID", UserSecurityId());
-        AccessControlLoc.SetRange("Role ID", PermSetPar);
-        AccessControlLoc.SetFilter("Company Name", '%1|%2', '', CompanyName);
-        exit(not AccessControlLoc.IsEmpty);
-    end;
-
-
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnBeforePostPurchaseDoc, '', false, false)]
-    local procedure CheckForDummyVendorBeforePostPurch(var PurchaseHeader: Record "Purchase Header")
-    var
-        PurchSetupLoc: Record "Purchases & Payables Setup";
-    begin
-        PurchSetupLoc.Get();
-        if PurchSetupLoc."HISDummy Vendor No." = '' then
-            exit;
-        PurchSetupLoc.TestField("HISDummy Vendor No.");
-        if (PurchaseHeader."Buy-from Vendor No." = PurchSetupLoc."HISDummy Vendor No.") or
-           (PurchaseHeader."Pay-to Vendor No." = PurchSetupLoc."HISDummy Vendor No.")
-        then
-            Error(C_KVS_NoPostingWithDummyVendorErr);
     end;
 }

@@ -1,6 +1,5 @@
 table 50018 "HISExcel Mapping"
 {
-
     Caption = 'Excel Mapping';
     DataClassification = CustomerContent;
 
@@ -372,9 +371,7 @@ table 50018 "HISExcel Mapping"
         {
             Clustered = true;
         }
-        key(Key2; "Import Order")
-        {
-        }
+        key(Key2; "Import Order") { }
     }
 
     local procedure LookUpRelated(): Integer

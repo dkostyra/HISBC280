@@ -32,10 +32,7 @@ pageextension 50247 "HISKVSPSAZDE-Lines Subform" extends "KVSPSAZDE-Lines Subfor
     }
     actions
     {
-        addafter(Getlastactivity)
-        {
-
-        }
+        addafter(Getlastactivity) { }
     }
 
     var
@@ -47,12 +44,12 @@ pageextension 50247 "HISKVSPSAZDE-Lines Subform" extends "KVSPSAZDE-Lines Subfor
         Rec."Job No." := xRec."Job No.";
         Rec.Description := xRec.Description;
         Rec."Work Package Code" := xRec."Work Package Code";
-        rec."Phase Code" := xrec."Phase Code";
-        rec."Task Code" := xrec."Task Code";
-        rec."Step Code" := xrec."Step Code";
-        rec."Dimension Set ID" := xrec."Dimension Set ID";
-        rec."Shortcut Dimension 1 Code" := xRec."Shortcut Dimension 1 Code";
-        rec."Shortcut Dimension 2 Code" := xrec."Shortcut Dimension 2 Code";
+        Rec."Phase Code" := xRec."Phase Code";
+        Rec."Task Code" := xRec."Task Code";
+        Rec."Step Code" := xRec."Step Code";
+        Rec."Dimension Set ID" := xRec."Dimension Set ID";
+        Rec."Shortcut Dimension 1 Code" := xRec."Shortcut Dimension 1 Code";
+        Rec."Shortcut Dimension 2 Code" := xRec."Shortcut Dimension 2 Code";
         Rec."To-Do No." := xRec."To-Do No.";
     end;
 
@@ -64,4 +61,3 @@ pageextension 50247 "HISKVSPSAZDE-Lines Subform" extends "KVSPSAZDE-Lines Subfor
         ShowStartEndTime := JobsSetupLoc."KVSPSA ZDEWithFromToTime";
     end;
 }
-

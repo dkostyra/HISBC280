@@ -41,9 +41,7 @@ report 50800 "Create Job Accrual Suggestion"
         }
     }
 
-    labels
-    {
-    }
+    labels { }
 
     var
         OutlineAgreementAccrualMgt: Codeunit "Outline Agreement Accrual Mgt.";

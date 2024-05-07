@@ -1,4 +1,4 @@
-codeunit 50049 "HISGenConsistencyChecks"
+codeunit 50049 HISGenConsistencyChecks
 {
     var
         GLSetup: Record "General Ledger Setup";

@@ -1,4 +1,4 @@
-tableextension 50151 "HISKVSPSAPostedJobDocumentLine" extends "KVSPSAPosted Job Document Line"
+tableextension 50151 HISKVSPSAPostedJobDocumentLine extends "KVSPSAPosted Job Document Line"
 {
     fields
     {
@@ -6,8 +6,8 @@ tableextension 50151 "HISKVSPSAPostedJobDocumentLine" extends "KVSPSAPosted Job 
         {
             Caption = 'Total gross weight';
             DataClassification = CustomerContent;
-            Editable = false;
             DecimalPlaces = 0 : 5;
+            Editable = false;
         }
     }
 }

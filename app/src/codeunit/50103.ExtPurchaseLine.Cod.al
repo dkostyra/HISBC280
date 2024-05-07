@@ -3,28 +3,16 @@ codeunit 50103 HISExtPurchaseLine
     var
         KeepDescrAnswerQst: Label 'Do you want to keep your decision for further Document Lines? You will not be asked again until you restart BC.';
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnValidateNoOnCopyFromTempPurchLine, '', false, false)]
-    local procedure KeepPriceOriginValidateNoOnCopyFromTempPurchLine(var PurchLine: Record "Purchase Line"; TempPurchaseLine: Record "Purchase Line" temporary)
-    begin
-        PurchLine.KVSKBAPriceOrigin := TempPurchaseLine.KVSKBAPriceOrigin;
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterAssignHeaderValues, '', false, false)]
-    local procedure FillReceiptNotLasterThanAfterAssignHeaderValues(var PurchLine: Record "Purchase Line"; PurchHeader: Record "Purchase Header")
-    begin
-        PurchLine."HISReceipt not later than" := PurchHeader."HISReceipt not later than";
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterAssignItemValues, '', false, false)]
     local procedure FillNo2OnAfterAssignItemValues(var PurchLine: Record "Purchase Line"; Item: Record Item)
     begin
         PurchLine."HISNo. 2" := Item."No. 2";
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnBeforeUpdateUOMQtyPerStockQty, '', false, false)]
-    local procedure SetInitOutstandingAmountOnBeforeUpdateUOMQtyPerStockQty(var PurchaseLine: Record "Purchase Line")
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterAssignHeaderValues, '', false, false)]
+    local procedure FillReceiptNotLasterThanAfterAssignHeaderValues(var PurchLine: Record "Purchase Line"; PurchHeader: Record "Purchase Header")
     begin
-        PurchaseLine.SetInitOutstandingAmounts(true);
+        PurchLine."HISReceipt not later than" := PurchHeader."HISReceipt not later than";
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterUpdateDirectUnitCost, '', false, false)]
@@ -46,12 +34,6 @@ codeunit 50103 HISExtPurchaseLine
     local procedure InitOutStdAmtWithGKAfterInitOutStandingAmount(var PurchLine: Record "Purchase Line")
     begin
         PurchLine.HISInitOutStandingAmountWithOverhead();
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateShortcutDimCode, '', false, false)]
-    local procedure ValidateJobNoToPurchLineOnAfterValidateShortcutDimCode(var PurchaseLine: Record "Purchase Line"; FieldNumber: Integer; var ShortcutDimCode: Code[20])
-    begin
-        PurchaseLine.ValidateJobNoToPurchLine(FieldNumber, ShortcutDimCode);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterModifyEvent, '', false, false)]
@@ -102,21 +84,10 @@ codeunit 50103 HISExtPurchaseLine
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnBeforeTestStatusOpen, '', false, false)]
-    local procedure TestFinishEntry(var PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header")
-    var
-        PurchasesPayablesSetup: Record "Purchases & Payables Setup";
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnValidateNoOnCopyFromTempPurchLine, '', false, false)]
+    local procedure KeepPriceOriginValidateNoOnCopyFromTempPurchLine(var PurchLine: Record "Purchase Line"; TempPurchaseLine: Record "Purchase Line" temporary)
     begin
-        if PurchaseLine."System-Created Entry" then
-            exit;
-        if PurchaseLine.Type = Enum::"Purchase Line Type"::" " then
-            exit;
-
-        PurchaseHeader.TestField(Status, Enum::"Purchase Document Status"::Open);
-        PurchasesPayablesSetup.SetLoadFields("HISUse Finish Entry");
-        PurchasesPayablesSetup.Get();
-        if PurchasesPayablesSetup."HISUse Finish Entry" then
-            PurchaseHeader.TestField(HISFinishEntry, false);
+        PurchLine.KVSKBAPriceOrigin := TempPurchaseLine.KVSKBAPriceOrigin;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterModifyEvent, '', false, false)]
@@ -158,5 +129,34 @@ codeunit 50103 HISExtPurchaseLine
                         cMail.Send(MailMessage);
                     end;
                 end;
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnBeforeUpdateUOMQtyPerStockQty, '', false, false)]
+    local procedure SetInitOutstandingAmountOnBeforeUpdateUOMQtyPerStockQty(var PurchaseLine: Record "Purchase Line")
+    begin
+        PurchaseLine.SetInitOutstandingAmounts(true);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnBeforeTestStatusOpen, '', false, false)]
+    local procedure TestFinishEntry(var PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header")
+    var
+        PurchasesPayablesSetup: Record "Purchases & Payables Setup";
+    begin
+        if PurchaseLine."System-Created Entry" then
+            exit;
+        if PurchaseLine.Type = Enum::"Purchase Line Type"::" " then
+            exit;
+
+        PurchaseHeader.TestField(Status, Enum::"Purchase Document Status"::Open);
+        PurchasesPayablesSetup.SetLoadFields("HISUse Finish Entry");
+        PurchasesPayablesSetup.Get();
+        if PurchasesPayablesSetup."HISUse Finish Entry" then
+            PurchaseHeader.TestField(HISFinishEntry, false);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateShortcutDimCode, '', false, false)]
+    local procedure ValidateJobNoToPurchLineOnAfterValidateShortcutDimCode(var PurchaseLine: Record "Purchase Line"; FieldNumber: Integer; var ShortcutDimCode: Code[20])
+    begin
+        PurchaseLine.ValidateJobNoToPurchLine(FieldNumber, ShortcutDimCode);
     end;
 }

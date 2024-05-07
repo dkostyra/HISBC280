@@ -45,4 +45,3 @@ pageextension 50120 "HISEmployee List" extends "Employee List"
         }
     }
 }
-

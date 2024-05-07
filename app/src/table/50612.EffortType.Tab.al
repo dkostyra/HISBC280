@@ -93,9 +93,7 @@ table 50612 "HISEffort Type"
 
     fieldgroups
     {
-        fieldgroup(DropDown; "Code", Description, "Effort Source", Sequence)
-        {
-        }
+        fieldgroup(DropDown; "Code", Description, "Effort Source", Sequence) { }
     }
 
     trigger OnDelete()

@@ -33,7 +33,5 @@ pageextension 50179 "HISKVSPSAJob-Time Journal" extends "KVSPSAJob-Time Journal"
                 end;
             }
         }
-
     }
 }
-

@@ -6,7 +6,7 @@ tableextension 50143 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
         {
             trigger OnBeforeValidate()
             begin
-                IF Rec.KVSPSATVVacationExpiredDays > 0 THEN
+                if Rec.KVSPSATVVacationExpiredDays > 0 then
                     Rec.KVSPSATVVacationExpiredDays := -Rec.KVSPSATVVacationExpiredDays;
             end;
         }
@@ -25,7 +25,6 @@ tableextension 50143 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
         {
             Caption = 'Company Location Code';
             DataClassification = CustomerContent;
-
             TableRelation = "HISCompany Location";
         }
         field(50010; "HISVendor Background Release"; Boolean)
@@ -37,11 +36,11 @@ tableextension 50143 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
         {
             Caption = 'Employee Type';
             DataClassification = CustomerContent;
+            ObsoleteReason = 'New Logic for external resources needed.';
+            ObsoleteState = Pending;
+            ObsoleteTag = '23.1';
             OptionCaption = 'Internal,External';
             OptionMembers = Internal,External;
-            ObsoleteState = Pending;
-            ObsoleteReason = 'New Logic for external resources needed.';
-            ObsoleteTag = '23.1';
         }
         field(50110; "HISAdministration Project No."; Code[20])
         {
@@ -82,21 +81,9 @@ tableextension 50143 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
         CheckSAPInterfaceActive();
     end;
 
-    local procedure CheckSAPInterfaceActive()
     var
-        SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
-    begin
-        if InsertFromSAP then
-            exit;
-        SAPInterfaceSetupLoc.Get();
-        if SAPInterfaceSetupLoc."SAP Interface active" then
-            Error(C_KVS_NotAllowedToInsertRec);
-    end;
-
-    internal procedure SetInsertFromSAP(NewInsertFromSAP: Boolean)
-    begin
-        InsertFromSAP := NewInsertFromSAP;
-    end;
+        InsertFromSAP: Boolean;
+        C_KVS_NotAllowedToInsertRec: Label 'You cannot insert records because the SAP interface is active.';
 
     internal procedure GetInsertFromSAP(): Boolean
     begin
@@ -105,8 +92,8 @@ tableextension 50143 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
 
     internal procedure HISAssistEdit(HRCockpit: Record "KVSPSAHR Cockpit"): Boolean
     var
-        HRCockpit2: Record "KVSPSAHR Cockpit";
         HumanResourcesSetup: Record "Human Resources Setup";
+        HRCockpit2: Record "KVSPSAHR Cockpit";
         NoSeriesManagement: Codeunit NoSeriesManagement;
     begin
         HRCockpit2 := Rec;
@@ -119,7 +106,19 @@ tableextension 50143 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
         end;
     end;
 
+    internal procedure SetInsertFromSAP(NewInsertFromSAP: Boolean)
+    begin
+        InsertFromSAP := NewInsertFromSAP;
+    end;
+
+    local procedure CheckSAPInterfaceActive()
     var
-        C_KVS_NotAllowedToInsertRec: Label 'You cannot insert records because the SAP interface is active.';
-        InsertFromSAP: Boolean;
+        SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
+    begin
+        if InsertFromSAP then
+            exit;
+        SAPInterfaceSetupLoc.Get();
+        if SAPInterfaceSetupLoc."SAP Interface active" then
+            Error(C_KVS_NotAllowedToInsertRec);
+    end;
 }

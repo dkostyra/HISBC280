@@ -35,9 +35,7 @@ report 50511 "Update Blocked on finish. Jobs"
         }
     }
 
-    labels
-    {
-    }
+    labels { }
 
     local procedure PurchLinesExist(JobNoPar: Code[20]): Boolean
     var

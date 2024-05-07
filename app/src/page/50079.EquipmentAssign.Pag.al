@@ -111,89 +111,10 @@ page 50079 "HISEquipment Assign"
         LastEquipmentNumber: Code[20];
         MainEquipmentNumber: Code[20];
         NoCreated: Integer;
-        MsgEquipmentCreatedLabel: Label '%1 Equipment Cards created.';
-        ErrQuantityEnterLabel: Label 'You cannot create more than %1 Equipment Cards for %2.';
         ErrNoLinesForEquipmentFoundLabel: Label 'No Lines found for Equipment Creation';
+        ErrQuantityEnterLabel: Label 'You cannot create more than %1 Equipment Cards for %2.';
+        MsgEquipmentCreatedLabel: Label '%1 Equipment Cards created.';
         DocumentType: Option "Order",Invoice,"Posted Invoice";
-
-    local procedure CreateTmpEquipment()
-    var
-        NoStr: Code[20];
-    begin
-        Rec.DeleteAll();
-        NoStr := '1';
-        if DocumentType <> DocumentType::"Posted Invoice" then begin
-            if GlobalPurchaseLine.FindSet() then
-                repeat
-                    Rec.Init();
-                    Rec."Equipment No." := NoStr;
-                    NoStr := IncStr(NoStr);
-                    case GlobalPurchaseLine.Type of
-                        GlobalPurchaseLine.Type::"Fixed Asset":
-                            begin
-                                Rec.Type := Rec.Type::Equipment;
-                                Rec."No." := GlobalPurchaseLine."No.";
-                            end;
-                        GlobalPurchaseLine.Type::Resource:
-                            begin
-                                Rec.Type := Rec.Type::Resource;
-                                Rec."No." := GlobalPurchaseLine."No.";
-                            end;
-                        else begin
-                            Rec.Type := Rec.Type::Equipment;
-                            Rec."No." := GlobalPurchaseLine."No.";
-                        end;
-                    end;  //CASE
-
-                    Rec.Description := GlobalPurchaseLine.Description;
-                    if DocumentType = DocumentType::Order then begin
-                        Rec.Validate("Order No.", GlobalPurchaseLine."Document No.");
-                        Rec.Validate("Order Line No.", GlobalPurchaseLine."Line No.");
-                    end else begin
-                        Rec.Validate("Order No.", GlobalPurchaseLine."Order No.");
-                        Rec.Validate("Order Line No.", GlobalPurchaseLine."Order Line No.");
-                        Rec."Posted Purchase Invoice No." := GlobalPurchaseLine."Document No.";
-                        Rec."Posted Purch. Invoice Line No." := GlobalPurchaseLine."Line No.";
-                    end;
-                    Rec.Status_old := Rec.Status_old::new;
-                    Rec.ID := GetRemainingQty(Rec."Order No.", Rec."Order Line No.", Round(GlobalPurchaseLine."Quantity (Base)", 1));
-                    Rec.Insert();
-                    Commit();
-                until GlobalPurchaseLine.Next() = 0;
-        end else
-            if GlobalPurchInvLine.FindSet() then
-                repeat
-                    Rec.Init();
-                    Rec."Equipment No." := NoStr;
-                    NoStr := IncStr(NoStr);
-                    case GlobalPurchInvLine.Type of
-                        GlobalPurchInvLine.Type::"Fixed Asset":
-                            begin
-                                Rec.Type := Rec.Type::Equipment;
-                                Rec."No." := GlobalPurchInvLine."No.";
-                            end;
-                        GlobalPurchInvLine.Type::Resource:
-                            begin
-                                Rec.Type := Rec.Type::Resource;
-                                Rec."No." := GlobalPurchInvLine."No.";
-                            end;
-                        else begin
-                            Rec.Type := Rec.Type::Equipment;
-                            Rec."No." := GlobalPurchInvLine."No.";
-                        end;
-                    end;  //CASE
-
-                    Rec.Description := GlobalPurchInvLine.Description;
-                    Rec.Validate("Order No.", GlobalPurchInvLine."Order No.");
-                    Rec.Validate("Order Line No.", GlobalPurchInvLine."Order Line No.");
-                    Rec."Posted Purchase Invoice No." := GlobalPurchInvLine."Document No.";
-                    Rec."Posted Purch. Invoice Line No." := GlobalPurchInvLine."Line No.";
-                    Rec.Status_old := Rec.Status_old::new;
-                    Rec.ID := GetRemainingQty(Rec."Order No.", Rec."Order Line No.", Round(GlobalPurchInvLine."Quantity (Base)", 1));
-                    Rec.Insert();
-                    Commit();
-                until GlobalPurchInvLine.Next() = 0;
-    end;
 
     internal procedure InsertFromTempRecords()
     var
@@ -335,6 +256,91 @@ page 50079 "HISEquipment Assign"
         end;
     end;
 
+    internal procedure SetSourceDocument(pDocType: Option "Order",Invoice,"Posted Invoice"; pDocNo: Code[20])
+    begin
+        DocumentType := pDocType;
+        DocumentNumber := pDocNo;
+    end;
+
+    local procedure CreateTmpEquipment()
+    var
+        NoStr: Code[20];
+    begin
+        Rec.DeleteAll();
+        NoStr := '1';
+        if DocumentType <> DocumentType::"Posted Invoice" then begin
+            if GlobalPurchaseLine.FindSet() then
+                repeat
+                    Rec.Init();
+                    Rec."Equipment No." := NoStr;
+                    NoStr := IncStr(NoStr);
+                    case GlobalPurchaseLine.Type of
+                        GlobalPurchaseLine.Type::"Fixed Asset":
+                            begin
+                                Rec.Type := Rec.Type::Equipment;
+                                Rec."No." := GlobalPurchaseLine."No.";
+                            end;
+                        GlobalPurchaseLine.Type::Resource:
+                            begin
+                                Rec.Type := Rec.Type::Resource;
+                                Rec."No." := GlobalPurchaseLine."No.";
+                            end;
+                        else begin
+                            Rec.Type := Rec.Type::Equipment;
+                            Rec."No." := GlobalPurchaseLine."No.";
+                        end;
+                    end;  //CASE
+
+                    Rec.Description := GlobalPurchaseLine.Description;
+                    if DocumentType = DocumentType::Order then begin
+                        Rec.Validate("Order No.", GlobalPurchaseLine."Document No.");
+                        Rec.Validate("Order Line No.", GlobalPurchaseLine."Line No.");
+                    end else begin
+                        Rec.Validate("Order No.", GlobalPurchaseLine."Order No.");
+                        Rec.Validate("Order Line No.", GlobalPurchaseLine."Order Line No.");
+                        Rec."Posted Purchase Invoice No." := GlobalPurchaseLine."Document No.";
+                        Rec."Posted Purch. Invoice Line No." := GlobalPurchaseLine."Line No.";
+                    end;
+                    Rec.Status_old := Rec.Status_old::new;
+                    Rec.ID := GetRemainingQty(Rec."Order No.", Rec."Order Line No.", Round(GlobalPurchaseLine."Quantity (Base)", 1));
+                    Rec.Insert();
+                    Commit();
+                until GlobalPurchaseLine.Next() = 0;
+        end else
+            if GlobalPurchInvLine.FindSet() then
+                repeat
+                    Rec.Init();
+                    Rec."Equipment No." := NoStr;
+                    NoStr := IncStr(NoStr);
+                    case GlobalPurchInvLine.Type of
+                        GlobalPurchInvLine.Type::"Fixed Asset":
+                            begin
+                                Rec.Type := Rec.Type::Equipment;
+                                Rec."No." := GlobalPurchInvLine."No.";
+                            end;
+                        GlobalPurchInvLine.Type::Resource:
+                            begin
+                                Rec.Type := Rec.Type::Resource;
+                                Rec."No." := GlobalPurchInvLine."No.";
+                            end;
+                        else begin
+                            Rec.Type := Rec.Type::Equipment;
+                            Rec."No." := GlobalPurchInvLine."No.";
+                        end;
+                    end;  //CASE
+
+                    Rec.Description := GlobalPurchInvLine.Description;
+                    Rec.Validate("Order No.", GlobalPurchInvLine."Order No.");
+                    Rec.Validate("Order Line No.", GlobalPurchInvLine."Order Line No.");
+                    Rec."Posted Purchase Invoice No." := GlobalPurchInvLine."Document No.";
+                    Rec."Posted Purch. Invoice Line No." := GlobalPurchInvLine."Line No.";
+                    Rec.Status_old := Rec.Status_old::new;
+                    Rec.ID := GetRemainingQty(Rec."Order No.", Rec."Order Line No.", Round(GlobalPurchInvLine."Quantity (Base)", 1));
+                    Rec.Insert();
+                    Commit();
+                until GlobalPurchInvLine.Next() = 0;
+    end;
+
     local procedure GetRemainingQty(pOrderNo: Code[20]; pOrderLineNo: Integer; pQuantity: Integer): Integer
     var
         Equipment: Record HISEquipment;
@@ -342,12 +348,6 @@ page 50079 "HISEquipment Assign"
         Equipment.SetRange("Order No.", pOrderNo);
         Equipment.SetRange("Order Line No.", pOrderLineNo);
         exit(pQuantity - Equipment.Count);
-    end;
-
-    internal procedure SetSourceDocument(pDocType: Option "Order",Invoice,"Posted Invoice"; pDocNo: Code[20])
-    begin
-        DocumentType := pDocType;
-        DocumentNumber := pDocNo;
     end;
 
     local procedure GetSourceRecords()
@@ -372,4 +372,3 @@ page 50079 "HISEquipment Assign"
         end;
     end;
 }
-

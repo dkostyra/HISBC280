@@ -45,6 +45,10 @@ pageextension 50039 "HISJob Ledger Entries" extends "Job Ledger Entries"
                 ApplicationArea = All;
                 Caption = 'Job Ledger Addition Entry';
                 Image = AdjustEntries;
+                // Idee
+                // die aktuellen Filter emitterln, und auf die ADd-Tabelle anwenden, und dann die add-Page aufrufen?
+                // statt direkt nur den einen Posten, sozusagen die Ansicht kopieren.
+
                 RunObject = page HISJobLedgerEntryAdd;
                 RunPageLink = EntryNo = field("Entry No.");
             }

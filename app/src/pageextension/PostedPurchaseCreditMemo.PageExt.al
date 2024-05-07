@@ -2,7 +2,6 @@ pageextension 50057 "HISPosted Purchase Credit Memo" extends "Posted Purchase Cr
 {
     layout
     {
-
         addafter("Document Date")
         {
             field("HISPosting Description"; Rec."Posting Description")
@@ -13,7 +12,7 @@ pageextension 50057 "HISPosted Purchase Credit Memo" extends "Posted Purchase Cr
         }
         addafter(KVSKBAPurchaseOrderType)
         {
-            field("Campaign No."; Rec."Campaign No.")
+            field("HISCampaign No."; Rec."Campaign No.")
             {
                 ApplicationArea = All;
                 Editable = false;
@@ -72,7 +71,6 @@ pageextension 50057 "HISPosted Purchase Credit Memo" extends "Posted Purchase Cr
             field("HISPayment Terms Code"; Rec."Payment Terms Code")
             {
                 ApplicationArea = All;
-
                 Editable = false;
             }
             field("HISOPP Mandate ID"; Rec."OPP Mandate ID")
@@ -85,9 +83,8 @@ pageextension 50057 "HISPosted Purchase Credit Memo" extends "Posted Purchase Cr
 
     trigger OnOpenPage()
     var
-        VendorFilter: codeunit HISVendorFilter;
+        VendorFilter: Codeunit HISVendorFilter;
     begin
         VendorFilter.SetVendorFilter(Rec);
     end;
 }
-

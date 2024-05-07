@@ -65,7 +65,7 @@ tableextension 50060 "HISAssembly Header" extends "Assembly Header"
             trigger OnAfterValidate()
 
             begin
-                InitSparePartQuantity;
+                InitSparePartQuantity();
             end;
         }
         modify("Quantity to Assemble")
@@ -73,7 +73,7 @@ tableextension 50060 "HISAssembly Header" extends "Assembly Header"
             trigger OnAfterValidate()
 
             begin
-                InitSparePartQuantity;
+                InitSparePartQuantity();
             end;
         }
         field(50000; "HISTotal Cost Amount"; Decimal)
@@ -82,7 +82,6 @@ tableextension 50060 "HISAssembly Header" extends "Assembly Header"
             CalcFormula = sum("Assembly Line"."Cost Amount" where("Document Type" = field("Document Type"),
                                                                    "Document No." = field("No.")));
             Caption = 'Total Cost Amount';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -92,7 +91,6 @@ tableextension 50060 "HISAssembly Header" extends "Assembly Header"
                                                                     "Document No." = field("No.")));
             Caption = 'Total Weight';
             DecimalPlaces = 0 : 5;
-
             Editable = false;
             FieldClass = FlowField;
         }

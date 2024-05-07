@@ -13,9 +13,7 @@ pageextension 50637 "HISCDC Document Category Card" extends "CDC Document Catego
             field("HISDocument Type"; Rec."HISDocument Type")
             {
                 ApplicationArea = All;
-
             }
         }
     }
 }
-

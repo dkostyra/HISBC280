@@ -6,7 +6,6 @@ tableextension 50091 "HISFA Ledger Entry" extends "FA Ledger Entry"
         {
             Caption = 'FA Posting Type Dim. Value';
             DataClassification = CustomerContent;
-
         }
     }
 }

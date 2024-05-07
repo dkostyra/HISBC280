@@ -103,4 +103,3 @@ pageextension 50047 "HISUser Setup" extends "User Setup"
         }
     }
 }
-

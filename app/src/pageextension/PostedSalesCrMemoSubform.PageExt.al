@@ -1,4 +1,4 @@
-pageextension 50052 "HISPostedSalesCrMemoSubform" extends "Posted Sales Cr. Memo Subform"
+pageextension 50052 HISPostedSalesCrMemoSubform extends "Posted Sales Cr. Memo Subform"
 {
     layout
     {
@@ -15,4 +15,3 @@ pageextension 50052 "HISPostedSalesCrMemoSubform" extends "Posted Sales Cr. Memo
         }
     }
 }
-

@@ -72,4 +72,3 @@ page 50031 "HISEquipment Entry List"
     var
         AttentionFlag: Boolean;
 }
-

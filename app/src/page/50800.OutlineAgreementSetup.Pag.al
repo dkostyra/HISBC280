@@ -81,4 +81,3 @@ page 50800 "HISOutline Agreement Setup"
         end;
     end;
 }
-

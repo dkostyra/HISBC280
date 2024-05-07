@@ -49,8 +49,6 @@ table 50028 "HISEquipment Spare Part"
         {
             Clustered = true;
         }
-        key(Key2; "Equipment No.", "Code")
-        {
-        }
+        key(Key2; "Equipment No.", "Code") { }
     }
 }

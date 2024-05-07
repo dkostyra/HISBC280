@@ -198,15 +198,12 @@ xmlport 50200 "HISImport HR Cockpit Data"
 
     requestpage
     {
-        actions
-        {
-        }
     }
 
     trigger OnInitXmlPort()
     begin
         //HIS028.dako++
-        HISMgt.InsertSAPProtocol('HRDATA', Enum::HISSAPDirection::Incoming, enum::HISSAPActionType::Transfer, 'Incoming Request', 0);
+        HISMgt.InsertSAPProtocol('HRDATA', Enum::HISSAPDirection::Incoming, Enum::HISSAPActionType::Transfer, 'Incoming Request', 0);
         Commit();
         iCounter := 0;
         //HIS028.dako--
@@ -215,17 +212,22 @@ xmlport 50200 "HISImport HR Cockpit Data"
     trigger OnPostXmlPort()
     begin
         //HIS028.dako++
-        HISMgt.InsertSAPProtocol('HRDATA', Enum::HISSAPDirection::Incoming, enum::HISSAPActionType::Transfer, StrSubstNo('%1 Records received', iCounter), IncHRHeaderNo);
+        HISMgt.InsertSAPProtocol('HRDATA', Enum::HISSAPDirection::Incoming, Enum::HISSAPActionType::Transfer, StrSubstNo('%1 Records received', iCounter), IncHRHeaderNo);
         //HIS028.dako--
     end;
 
     var
-        SAPInterfaceSetup: Record "HISSAP Interface Setup";
         IncHRDataHeader: Record HISSAPIncomingHRCockpitDataHdr;
+        SAPInterfaceSetup: Record "HISSAP Interface Setup";
         HISMgt: Codeunit "HIS Management";
         iCounter: Integer;
         IncHRHeaderNo: Integer;
         LastLineNo: Integer;
+
+    internal procedure ReturnNewEntryNo(): Integer
+    begin
+        exit(IncHRDataHeader."Entry No.");
+    end;
 
     local procedure ConvertDate(InputDatePar: Text): Date
     var
@@ -240,11 +242,6 @@ xmlport 50200 "HISImport HR Cockpit Data"
         Evaluate(MonthLoc, CopyStr(InputDatePar, 5, 2));
         Evaluate(YearLoc, CopyStr(InputDatePar, 1, 4));
         exit(DMY2Date(DayLoc, MonthLoc, YearLoc));
-    end;
-
-    internal procedure ReturnNewEntryNo(): Integer
-    begin
-        exit(IncHRDataHeader."Entry No.");
     end;
 
     local procedure IsEmptyDate(DateInput: Text): Boolean

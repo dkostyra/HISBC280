@@ -9,34 +9,32 @@ report 50090 "HISItem Label"
     {
         dataitem(EmptyLabels; "Integer")
         {
-            DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+            DataItemTableView = sorting(Number) where(Number = filter(1 ..));
 
             trigger OnAfterGetRecord()
             begin
                 if (ColumnNo = StartColumn) and
                    (RowNo = StartRow)
-                then begin
-                    CurrReport.Break;
-                end;
+                then
+                    CurrReport.Break();
 
                 TempItem."No." := SuffixTok + Format(Number);
-                TempItem.Insert;
+                TempItem.Insert();
 
-                if ColumnNo < MaxColumnPerPage then begin
-                    ColumnNo := ColumnNo + 1;
-                end else begin
+                if ColumnNo < MaxColumnPerPage then
+                    ColumnNo := ColumnNo + 1
+                else begin
                     ColumnNo := 1;
-                    if RowNo < MaxRowPerPage then begin
-                        RowNo := RowNo + 1;
-                    end else begin
+                    if RowNo < MaxRowPerPage then
+                        RowNo := RowNo + 1
+                    else
                         RowNo := 1;
-                    end;
                 end;
             end;
         }
         dataitem(Item; Item)
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             RequestFilterFields = "No.";
 
             trigger OnAfterGetRecord()
@@ -50,39 +48,36 @@ report 50090 "HISItem Label"
         }
         dataitem(OutputLoop; "Integer")
         {
-            DataItemTableView = SORTING(Number);
+            DataItemTableView = sorting(Number);
             dataitem(PrintLoop; "Integer")
             {
-                DataItemTableView = SORTING(Number);
-                column(OutputNo; Number) { }
-                column(No_Item; TempItem."No.") { }
-                column(Description_Item; TempItem.Description) { }
-                column(Description2_Item; TempItem."Description 2") { }
+                DataItemTableView = sorting(Number);
                 column(BinCode; BinContent."Bin Code") { }
-                column(NoBarcode; BarCodeAsText) { }
                 column(ColumnNo; ColumnNo) { }
-                column(RowNo; RowNo) { }
+                column(Description2_Item; TempItem."Description 2") { }
+                column(Description_Item; TempItem.Description) { }
                 column(GroupNo; GroupNo) { }
+                column(No_Item; TempItem."No.") { }
+                column(NoBarcode; BarCodeAsText) { }
+                column(OutputNo; Number) { }
+                column(RowNo; RowNo) { }
 
                 trigger OnAfterGetRecord()
                 begin
-                    if (CopyStr(TempItem."No.", 1, 6) = SuffixTok) and (Number > 1) then begin
-                        CurrReport.Skip;
-                    end;
+                    if (CopyStr(TempItem."No.", 1, 6) = SuffixTok) and (Number > 1) then
+                        CurrReport.Skip();
 
-                    if ColumnNo < MaxColumnPerPage then begin
-                        ColumnNo := ColumnNo + 1;
-                    end else begin
+                    if ColumnNo < MaxColumnPerPage then
+                        ColumnNo := ColumnNo + 1
+                    else begin
                         ColumnNo := 1;
-                        if RowNo < MaxRowPerPage then begin
-                            RowNo := RowNo + 1;
-                        end else begin
+                        if RowNo < MaxRowPerPage then
+                            RowNo := RowNo + 1
+                        else
                             RowNo := 1;
-                        end;
                     end;
-                    if (RowNo = 1) and (ColumnNo = 1) then begin
+                    if (RowNo = 1) and (ColumnNo = 1) then
                         GroupNo := GroupNo + 1;
-                    end;
 
                     TempItem.CalcFields("Identifier Code");
                     NoBarcode := TempItem."Identifier Code";
@@ -91,15 +86,15 @@ report 50090 "HISItem Label"
 
                     BinContent.SetRange("Item No.", TempItem."No.");
                     BinContent.SetRange("Bin Code", TempItem."Shelf No.");
-                    if not BinContent.FindFirst then begin
+                    if not BinContent.FindFirst() then begin
                         BinContent.SetRange("Bin Code");
                         BinContent.SetRange(Default, true);
-                        if not BinContent.FindFirst then begin
-                            BinContent.Reset;
+                        if not BinContent.FindFirst() then begin
+                            BinContent.Reset();
                             BinContent.SetRange("Item No.", TempItem."No.");
-                            if not BinContent.FindFirst then begin
-                                BinContent.Reset;
-                                BinContent.Init;
+                            if not BinContent.FindFirst() then begin
+                                BinContent.Reset();
+                                BinContent.Init();
                                 BinContent."Bin Code" := TempItem."Shelf No.";
                             end;
                         end;
@@ -115,11 +110,10 @@ report 50090 "HISItem Label"
 
             trigger OnAfterGetRecord()
             begin
-                if Number = 1 then begin
-                    TempItem.FindFirst;
-                end else begin
-                    TempItem.Next;
-                end;
+                if Number = 1 then
+                    TempItem.FindFirst()
+                else
+                    TempItem.Next();
             end;
 
             trigger OnPreDataItem()
@@ -135,23 +129,26 @@ report 50090 "HISItem Label"
     {
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
                     Caption = 'Options';
                     field(NoOfLabels; NoOfLabels)
                     {
+                        ApplicationArea = All;
                         Caption = 'No of Labels per item';
                     }
                     field(StartColumn; StartColumn)
                     {
+                        ApplicationArea = All;
                         Caption = 'Start in column';
                         MaxValue = 3;
                         MinValue = 1;
                     }
                     field(StartRow; StartRow)
                     {
+                        ApplicationArea = All;
                         Caption = 'Start in row';
                         MaxValue = 8;
                         MinValue = 1;
@@ -159,15 +156,9 @@ report 50090 "HISItem Label"
                 }
             }
         }
-
-        actions
-        {
-        }
     }
 
-    labels
-    {
-    }
+    labels { }
 
     trigger OnInitReport()
     begin
@@ -188,10 +179,10 @@ report 50090 "HISItem Label"
     var
         BinContent: Record "Bin Content";
         TempItem: Record Item temporary;
-        NoBarcode: Text[30];
-        NoOfLabels, NoOfLoops, StartColumn, StartRow, ColumnNo, RowNo, MaxRowPerPage, MaxColumnPerPage, GroupNo : Integer;
-        BarCodeAsText: Text;
+        ColumnNo, GroupNo, MaxColumnPerPage, MaxRowPerPage, NoOfLabels, NoOfLoops, RowNo, StartColumn, StartRow : Integer;
         SuffixTok: Label '___$EL', Locked = true;
+        BarCodeAsText: Text;
+        NoBarcode: Text[30];
 
     local procedure CreateBarCodeAsText(BarCodeBase: Text) BarCodeText: Text
     var
@@ -204,6 +195,6 @@ report 50090 "HISItem Label"
         BarcodeSymbology := Enum::"Barcode Symbology"::Code128;
         BarcodeString := BarCodeBase;
         BarcodeFontProvider.ValidateInput(BarcodeString, BarcodeSymbology);
-        BarcodeText := BarcodeFontProvider.EncodeFont(BarcodeString, BarcodeSymbology);
+        BarCodeText := BarcodeFontProvider.EncodeFont(BarcodeString, BarcodeSymbology);
     end;
 }

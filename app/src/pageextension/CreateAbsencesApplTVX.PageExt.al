@@ -41,4 +41,3 @@ pageextension 50472 HISCreateAbsencesApplTVX extends CreateAbsencesApplTVX
     var
         GbAgiles: Boolean;
 }
-

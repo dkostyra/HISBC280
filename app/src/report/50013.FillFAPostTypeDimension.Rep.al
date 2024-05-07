@@ -18,9 +18,7 @@ report 50013 "Fill FA Post. Type Dimension"
         {
             DataItemTableView = sorting("G/L Account No.", "Posting Date");
             RequestFilterFields = "G/L Account No.", "Posting Date", "FA Entry No.";
-            column(COMPANYNAME; CompanyName)
-            {
-            }
+            column(COMPANYNAME; CompanyName) { }
             column(Descr_GLE; Description)
             {
                 IncludeCaption = true;
@@ -29,25 +27,15 @@ report 50013 "Fill FA Post. Type Dimension"
             {
                 IncludeCaption = true;
             }
-            column(EntryNoFALedg; FALedgerEntry."Entry No.")
-            {
-            }
-            column(FillingTypeText; FillingTypeText)
-            {
-            }
+            column(EntryNoFALedg; FALedgerEntry."Entry No.") { }
+            column(FillingTypeText; FillingTypeText) { }
             column(GLAccNo_GLE; "G/L Account No.")
             {
                 IncludeCaption = true;
             }
-            column(GLEntryFilters; "G/L Entry".GetFilters)
-            {
-            }
-            column(NewCode; NewCode)
-            {
-            }
-            column(OldCode; OldCode)
-            {
-            }
+            column(GLEntryFilters; "G/L Entry".GetFilters) { }
+            column(NewCode; NewCode) { }
+            column(OldCode; OldCode) { }
             column(PostingDate_GLE; "Posting Date")
             {
                 IncludeCaption = true;

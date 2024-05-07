@@ -19,6 +19,21 @@ codeunit 50000 HISConvertEnum
         end;
     end;
 
+    internal procedure ConvertFromPurchaseLineTypeToKVSPSAActType(PurchaseLineType: Enum "Purchase Line Type"): Enum KVSPSAActType
+    begin
+        // PurchlineLoc.Type::"G/L Account",          PurchlineLoc.Type::Resource);
+        case PurchaseLineType of
+            Enum::"Purchase Line Type"::"G/L Account":
+                exit(Enum::KVSPSAActType::"G/L Account");
+            Enum::"Purchase Line Type"::Item:
+                exit(Enum::KVSPSAActType::Item);
+            Enum::"Purchase Line Type"::Resource:
+                exit(Enum::KVSPSAActType::Resource);
+            else
+                Error(NoConvertErr, 'Purchase Line Type"', 'KVSPSAActType');
+        end;
+    end;
+
     internal procedure ConvertFromPurchDocTypeToDocCAptDocTypeOption(PurchaseDoctyp: Enum "Purchase Document Type"): Integer
     var
         CDCPurchaseLineRelationship: Record "CDC Purchase Line Relationship";
@@ -38,21 +53,6 @@ codeunit 50000 HISConvertEnum
                 exit(CDCPurchaseLineRelationship."Document Type"::"Return Order");
             else
                 Error(NoConvertErr, 'Purchase Document Type"', 'DocCaptureDocType');
-        end;
-    end;
-
-    internal procedure ConvertFromPurchaseLineTypeToKVSPSAActType(PurchaseLineType: Enum "Purchase Line Type"): Enum KVSPSAActType
-    begin
-        // PurchlineLoc.Type::"G/L Account",          PurchlineLoc.Type::Resource);
-        case PurchaseLineType of
-            Enum::"Purchase Line Type"::"G/L Account":
-                exit(enum::KVSPSAActType::"G/L Account");
-            enum::"Purchase Line Type"::Item:
-                exit(enum::KVSPSAActType::Item);
-            enum::"Purchase Line Type"::Resource:
-                exit(enum::KVSPSAActType::Resource);
-            else
-                Error(NoConvertErr, 'Purchase Line Type"', 'KVSPSAActType');
         end;
     end;
 }

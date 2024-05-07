@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:cl="http://schemas.microsoft.com/sqlserver/reporting/2010/01/componentdefinition" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -11,594 +11,6 @@
       <rd:DataSourceID>eb732002-7cb6-4bbc-bb5d-dd69bc805918</rd:DataSourceID>
     </DataSource>
   </DataSources>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-      <Fields>
-        <Field Name="GroupPageBreak">
-          <DataField>GroupPageBreak</DataField>
-        </Field>
-        <Field Name="CompanyName">
-          <DataField>CompanyName</DataField>
-        </Field>
-        <Field Name="DateFilter">
-          <DataField>DateFilter</DataField>
-        </Field>
-        <Field Name="IsBigReport">
-          <DataField>IsBigReport</DataField>
-        </Field>
-        <Field Name="No_Job">
-          <DataField>No_Job</DataField>
-        </Field>
-        <Field Name="Desc_Job">
-          <DataField>Desc_Job</DataField>
-        </Field>
-        <Field Name="SellToName_Job">
-          <DataField>SellToName_Job</DataField>
-        </Field>
-        <Field Name="StartDate_Job">
-          <DataField>StartDate_Job</DataField>
-        </Field>
-        <Field Name="EndDate_Job">
-          <DataField>EndDate_Job</DataField>
-        </Field>
-        <Field Name="OutLineAgreementNo_Job">
-          <DataField>OutLineAgreementNo_Job</DataField>
-        </Field>
-        <Field Name="ResponsibleName_Job">
-          <DataField>ResponsibleName_Job</DataField>
-        </Field>
-        <Field Name="ShiptoContact_Job">
-          <DataField>ShiptoContact_Job</DataField>
-        </Field>
-        <Field Name="IndivField1Caption_Job">
-          <DataField>IndivField1Caption_Job</DataField>
-        </Field>
-        <Field Name="IndivField2Caption_Job">
-          <DataField>IndivField2Caption_Job</DataField>
-        </Field>
-        <Field Name="IndivField3Caption_Job">
-          <DataField>IndivField3Caption_Job</DataField>
-        </Field>
-        <Field Name="IndivField4Caption_Job">
-          <DataField>IndivField4Caption_Job</DataField>
-        </Field>
-        <Field Name="IndivField5Caption_Job">
-          <DataField>IndivField5Caption_Job</DataField>
-        </Field>
-        <Field Name="IndivField6Caption_Job">
-          <DataField>IndivField6Caption_Job</DataField>
-        </Field>
-        <Field Name="IndivField1Value_Job">
-          <DataField>IndivField1Value_Job</DataField>
-        </Field>
-        <Field Name="IndivField2Value_Job">
-          <DataField>IndivField2Value_Job</DataField>
-        </Field>
-        <Field Name="IndivField3Value_Job">
-          <DataField>IndivField3Value_Job</DataField>
-        </Field>
-        <Field Name="IndivField4Value_Job">
-          <DataField>IndivField4Value_Job</DataField>
-        </Field>
-        <Field Name="IndivField5Value_Job">
-          <DataField>IndivField5Value_Job</DataField>
-        </Field>
-        <Field Name="IndivField6Value_Job">
-          <DataField>IndivField6Value_Job</DataField>
-        </Field>
-        <Field Name="QuoteValueLCY_Job">
-          <DataField>QuoteValueLCY_Job</DataField>
-        </Field>
-        <Field Name="QuoteValueLCY_JobFormat">
-          <DataField>QuoteValueLCY_JobFormat</DataField>
-        </Field>
-        <Field Name="OrderValueLCY_Job">
-          <DataField>OrderValueLCY_Job</DataField>
-        </Field>
-        <Field Name="OrderValueLCY_JobFormat">
-          <DataField>OrderValueLCY_JobFormat</DataField>
-        </Field>
-        <Field Name="AddendumValueLCY_Job">
-          <DataField>AddendumValueLCY_Job</DataField>
-        </Field>
-        <Field Name="AddendumValueLCY_JobFormat">
-          <DataField>AddendumValueLCY_JobFormat</DataField>
-        </Field>
-        <Field Name="ForecastTxt_Job">
-          <DataField>ForecastTxt_Job</DataField>
-        </Field>
-        <Field Name="PlanOrderValue_JobStat">
-          <DataField>PlanOrderValue_JobStat</DataField>
-        </Field>
-        <Field Name="PlanOrderValue_JobStatFormat">
-          <DataField>PlanOrderValue_JobStatFormat</DataField>
-        </Field>
-        <Field Name="PlanCosts_JobStat">
-          <DataField>PlanCosts_JobStat</DataField>
-        </Field>
-        <Field Name="PlanCosts_JobStatFormat">
-          <DataField>PlanCosts_JobStatFormat</DataField>
-        </Field>
-        <Field Name="PlanResult_JobStat">
-          <DataField>PlanResult_JobStat</DataField>
-        </Field>
-        <Field Name="PlanResult_JobStatFormat">
-          <DataField>PlanResult_JobStatFormat</DataField>
-        </Field>
-        <Field Name="PlanResultPerc_JobStat">
-          <DataField>PlanResultPerc_JobStat</DataField>
-        </Field>
-        <Field Name="PlanBonusValue_JobStat">
-          <DataField>PlanBonusValue_JobStat</DataField>
-        </Field>
-        <Field Name="PlanBonusValue_JobStatFormat">
-          <DataField>PlanBonusValue_JobStatFormat</DataField>
-        </Field>
-        <Field Name="ActualOrderValue_JobStat">
-          <DataField>ActualOrderValue_JobStat</DataField>
-        </Field>
-        <Field Name="ActualOrderValue_JobStatFormat">
-          <DataField>ActualOrderValue_JobStatFormat</DataField>
-        </Field>
-        <Field Name="ActualCosts_JobStat">
-          <DataField>ActualCosts_JobStat</DataField>
-        </Field>
-        <Field Name="ActualCosts_JobStatFormat">
-          <DataField>ActualCosts_JobStatFormat</DataField>
-        </Field>
-        <Field Name="ActualResult_JobStat">
-          <DataField>ActualResult_JobStat</DataField>
-        </Field>
-        <Field Name="ActualResult_JobStatFormat">
-          <DataField>ActualResult_JobStatFormat</DataField>
-        </Field>
-        <Field Name="ActualResultPerc_JobStat">
-          <DataField>ActualResultPerc_JobStat</DataField>
-        </Field>
-        <Field Name="ActualBonusValue_JobStat">
-          <DataField>ActualBonusValue_JobStat</DataField>
-        </Field>
-        <Field Name="ActualBonusValue_JobStatFormat">
-          <DataField>ActualBonusValue_JobStatFormat</DataField>
-        </Field>
-        <Field Name="ForecastOrderValue_JobStat">
-          <DataField>ForecastOrderValue_JobStat</DataField>
-        </Field>
-        <Field Name="ForecastOrderValue_JobStatFormat">
-          <DataField>ForecastOrderValue_JobStatFormat</DataField>
-        </Field>
-        <Field Name="ForecastCosts_JobStat">
-          <DataField>ForecastCosts_JobStat</DataField>
-        </Field>
-        <Field Name="ForecastCosts_JobStatFormat">
-          <DataField>ForecastCosts_JobStatFormat</DataField>
-        </Field>
-        <Field Name="ForecastResult_JobStat">
-          <DataField>ForecastResult_JobStat</DataField>
-        </Field>
-        <Field Name="ForecastResult_JobStatFormat">
-          <DataField>ForecastResult_JobStatFormat</DataField>
-        </Field>
-        <Field Name="ForecastResultPerc_JobStat">
-          <DataField>ForecastResultPerc_JobStat</DataField>
-        </Field>
-        <Field Name="Commitment_JobStat">
-          <DataField>Commitment_JobStat</DataField>
-        </Field>
-        <Field Name="Commitment_JobStatFormat">
-          <DataField>Commitment_JobStatFormat</DataField>
-        </Field>
-        <Field Name="PlannedCommitment_JobStat">
-          <DataField>PlannedCommitment_JobStat</DataField>
-        </Field>
-        <Field Name="PlannedCommitment_JobStatFormat">
-          <DataField>PlannedCommitment_JobStatFormat</DataField>
-        </Field>
-        <Field Name="MaxRemBudgetFilter">
-          <DataField>MaxRemBudgetFilter</DataField>
-        </Field>
-        <Field Name="MaxRemBudgetFilterFormat">
-          <DataField>MaxRemBudgetFilterFormat</DataField>
-        </Field>
-        <Field Name="MinRemBudgetFilter">
-          <DataField>MinRemBudgetFilter</DataField>
-        </Field>
-        <Field Name="MinRemBudgetFilterFormat">
-          <DataField>MinRemBudgetFilterFormat</DataField>
-        </Field>
-        <Field Name="ReportIsSlim">
-          <DataField>ReportIsSlim</DataField>
-        </Field>
-        <Field Name="ShowIntAcc">
-          <DataField>ShowIntAcc</DataField>
-        </Field>
-        <Field Name="ActualIntAccCredit">
-          <DataField>ActualIntAccCredit</DataField>
-        </Field>
-        <Field Name="ActualIntAccCreditFormat">
-          <DataField>ActualIntAccCreditFormat</DataField>
-        </Field>
-        <Field Name="ActualIntAccDebit">
-          <DataField>ActualIntAccDebit</DataField>
-        </Field>
-        <Field Name="ActualIntAccDebitFormat">
-          <DataField>ActualIntAccDebitFormat</DataField>
-        </Field>
-        <Field Name="PlanIntAccCredit">
-          <DataField>PlanIntAccCredit</DataField>
-        </Field>
-        <Field Name="PlanIntAccCreditFormat">
-          <DataField>PlanIntAccCreditFormat</DataField>
-        </Field>
-        <Field Name="PlanIntAccDebit">
-          <DataField>PlanIntAccDebit</DataField>
-        </Field>
-        <Field Name="PlanIntAccDebitFormat">
-          <DataField>PlanIntAccDebitFormat</DataField>
-        </Field>
-        <Field Name="ForecastIntAccCredit">
-          <DataField>ForecastIntAccCredit</DataField>
-        </Field>
-        <Field Name="ForecastIntAccCreditFormat">
-          <DataField>ForecastIntAccCreditFormat</DataField>
-        </Field>
-        <Field Name="ForecastIntAccDebit">
-          <DataField>ForecastIntAccDebit</DataField>
-        </Field>
-        <Field Name="ForecastIntAccDebitFormat">
-          <DataField>ForecastIntAccDebitFormat</DataField>
-        </Field>
-        <Field Name="Description_SoP">
-          <DataField>Description_SoP</DataField>
-        </Field>
-        <Field Name="PlanQty_SoP">
-          <DataField>PlanQty_SoP</DataField>
-        </Field>
-        <Field Name="PlanQty_SoPFormat">
-          <DataField>PlanQty_SoPFormat</DataField>
-        </Field>
-        <Field Name="PlanUnitPriceLCY_SoP">
-          <DataField>PlanUnitPriceLCY_SoP</DataField>
-        </Field>
-        <Field Name="PlanUnitPriceLCY_SoPFormat">
-          <DataField>PlanUnitPriceLCY_SoPFormat</DataField>
-        </Field>
-        <Field Name="PlanTotalPriceLCY_SoP">
-          <DataField>PlanTotalPriceLCY_SoP</DataField>
-        </Field>
-        <Field Name="PlanTotalPriceLCY_SoPFormat">
-          <DataField>PlanTotalPriceLCY_SoPFormat</DataField>
-        </Field>
-        <Field Name="ActualQty_SoP">
-          <DataField>ActualQty_SoP</DataField>
-        </Field>
-        <Field Name="ActualQty_SoPFormat">
-          <DataField>ActualQty_SoPFormat</DataField>
-        </Field>
-        <Field Name="ActualUnitPriceLCY_SoP">
-          <DataField>ActualUnitPriceLCY_SoP</DataField>
-        </Field>
-        <Field Name="ActualUnitPriceLCY_SoPFormat">
-          <DataField>ActualUnitPriceLCY_SoPFormat</DataField>
-        </Field>
-        <Field Name="ActualTotalPriceLCY_SoP">
-          <DataField>ActualTotalPriceLCY_SoP</DataField>
-        </Field>
-        <Field Name="ActualTotalPriceLCY_SoPFormat">
-          <DataField>ActualTotalPriceLCY_SoPFormat</DataField>
-        </Field>
-        <Field Name="ForecastQty_SoP">
-          <DataField>ForecastQty_SoP</DataField>
-        </Field>
-        <Field Name="ForecastQty_SoPFormat">
-          <DataField>ForecastQty_SoPFormat</DataField>
-        </Field>
-        <Field Name="ForecastUnitPriceLCY_SoP">
-          <DataField>ForecastUnitPriceLCY_SoP</DataField>
-        </Field>
-        <Field Name="ForecastUnitPriceLCY_SoPFormat">
-          <DataField>ForecastUnitPriceLCY_SoPFormat</DataField>
-        </Field>
-        <Field Name="ForecastTotalPriceLCY_SoP">
-          <DataField>ForecastTotalPriceLCY_SoP</DataField>
-        </Field>
-        <Field Name="ForecastTotalPriceLCY_SoPFormat">
-          <DataField>ForecastTotalPriceLCY_SoPFormat</DataField>
-        </Field>
-        <Field Name="EntryNo_SoP">
-          <DataField>EntryNo_SoP</DataField>
-        </Field>
-        <Field Name="Description_IntEff">
-          <DataField>Description_IntEff</DataField>
-        </Field>
-        <Field Name="PlanQty_IntEff">
-          <DataField>PlanQty_IntEff</DataField>
-        </Field>
-        <Field Name="PlanQty_IntEffFormat">
-          <DataField>PlanQty_IntEffFormat</DataField>
-        </Field>
-        <Field Name="PlanUnitPriceLCY_IntEff">
-          <DataField>PlanUnitPriceLCY_IntEff</DataField>
-        </Field>
-        <Field Name="PlanUnitPriceLCY_IntEffFormat">
-          <DataField>PlanUnitPriceLCY_IntEffFormat</DataField>
-        </Field>
-        <Field Name="PlanTotalPriceLCY_IntEff">
-          <DataField>PlanTotalPriceLCY_IntEff</DataField>
-        </Field>
-        <Field Name="PlanTotalPriceLCY_IntEffFormat">
-          <DataField>PlanTotalPriceLCY_IntEffFormat</DataField>
-        </Field>
-        <Field Name="ActualQty_IntEff">
-          <DataField>ActualQty_IntEff</DataField>
-        </Field>
-        <Field Name="ActualQty_IntEffFormat">
-          <DataField>ActualQty_IntEffFormat</DataField>
-        </Field>
-        <Field Name="ActualUnitPriceLCY_IntEff">
-          <DataField>ActualUnitPriceLCY_IntEff</DataField>
-        </Field>
-        <Field Name="ActualUnitPriceLCY_IntEffFormat">
-          <DataField>ActualUnitPriceLCY_IntEffFormat</DataField>
-        </Field>
-        <Field Name="ActualTotalPriceLCY_IntEff">
-          <DataField>ActualTotalPriceLCY_IntEff</DataField>
-        </Field>
-        <Field Name="ActualTotalPriceLCY_IntEffFormat">
-          <DataField>ActualTotalPriceLCY_IntEffFormat</DataField>
-        </Field>
-        <Field Name="ForecastQty_IntEff">
-          <DataField>ForecastQty_IntEff</DataField>
-        </Field>
-        <Field Name="ForecastQty_IntEffFormat">
-          <DataField>ForecastQty_IntEffFormat</DataField>
-        </Field>
-        <Field Name="ForecastUnitPriceLCY_IntEff">
-          <DataField>ForecastUnitPriceLCY_IntEff</DataField>
-        </Field>
-        <Field Name="ForecastUnitPriceLCY_IntEffFormat">
-          <DataField>ForecastUnitPriceLCY_IntEffFormat</DataField>
-        </Field>
-        <Field Name="ForecastTotalPriceLCY_IntEff">
-          <DataField>ForecastTotalPriceLCY_IntEff</DataField>
-        </Field>
-        <Field Name="ForecastTotalPriceLCY_IntEffFormat">
-          <DataField>ForecastTotalPriceLCY_IntEffFormat</DataField>
-        </Field>
-        <Field Name="EntryNo_IntEff">
-          <DataField>EntryNo_IntEff</DataField>
-        </Field>
-        <Field Name="Description_ExtEff">
-          <DataField>Description_ExtEff</DataField>
-        </Field>
-        <Field Name="ForeignPlanLCY_ExtEff">
-          <DataField>ForeignPlanLCY_ExtEff</DataField>
-        </Field>
-        <Field Name="ForeignPlanLCY_ExtEffFormat">
-          <DataField>ForeignPlanLCY_ExtEffFormat</DataField>
-        </Field>
-        <Field Name="ForeignActualLCY_ExtEff">
-          <DataField>ForeignActualLCY_ExtEff</DataField>
-        </Field>
-        <Field Name="ForeignActualLCY_ExtEffFormat">
-          <DataField>ForeignActualLCY_ExtEffFormat</DataField>
-        </Field>
-        <Field Name="ForecastLCY_ExtEff">
-          <DataField>ForecastLCY_ExtEff</DataField>
-        </Field>
-        <Field Name="ForecastLCY_ExtEffFormat">
-          <DataField>ForecastLCY_ExtEffFormat</DataField>
-        </Field>
-        <Field Name="EntryNo_ExtEff">
-          <DataField>EntryNo_ExtEff</DataField>
-        </Field>
-        <Field Name="DifferenceLCY_ExtEff">
-          <DataField>DifferenceLCY_ExtEff</DataField>
-        </Field>
-        <Field Name="DifferenceLCY_ExtEffFormat">
-          <DataField>DifferenceLCY_ExtEffFormat</DataField>
-        </Field>
-        <Field Name="Description_TravCost">
-          <DataField>Description_TravCost</DataField>
-        </Field>
-        <Field Name="PlanQty_TravCost">
-          <DataField>PlanQty_TravCost</DataField>
-        </Field>
-        <Field Name="PlanQty_TravCostFormat">
-          <DataField>PlanQty_TravCostFormat</DataField>
-        </Field>
-        <Field Name="PlanUnitPriceLCY_TravCost">
-          <DataField>PlanUnitPriceLCY_TravCost</DataField>
-        </Field>
-        <Field Name="PlanUnitPriceLCY_TravCostFormat">
-          <DataField>PlanUnitPriceLCY_TravCostFormat</DataField>
-        </Field>
-        <Field Name="PlanTotalPriceLCY_TravCost">
-          <DataField>PlanTotalPriceLCY_TravCost</DataField>
-        </Field>
-        <Field Name="PlanTotalPriceLCY_TravCostFormat">
-          <DataField>PlanTotalPriceLCY_TravCostFormat</DataField>
-        </Field>
-        <Field Name="ActualQty_TravCost">
-          <DataField>ActualQty_TravCost</DataField>
-        </Field>
-        <Field Name="ActualQty_TravCostFormat">
-          <DataField>ActualQty_TravCostFormat</DataField>
-        </Field>
-        <Field Name="ActualUnitPriceLCY_TravCost">
-          <DataField>ActualUnitPriceLCY_TravCost</DataField>
-        </Field>
-        <Field Name="ActualUnitPriceLCY_TravCostFormat">
-          <DataField>ActualUnitPriceLCY_TravCostFormat</DataField>
-        </Field>
-        <Field Name="ActualTotalPriceLCY_TravCost">
-          <DataField>ActualTotalPriceLCY_TravCost</DataField>
-        </Field>
-        <Field Name="ActualTotalPriceLCY_TravCostFormat">
-          <DataField>ActualTotalPriceLCY_TravCostFormat</DataField>
-        </Field>
-        <Field Name="ForecastQty_TravCost">
-          <DataField>ForecastQty_TravCost</DataField>
-        </Field>
-        <Field Name="ForecastQty_TravCostFormat">
-          <DataField>ForecastQty_TravCostFormat</DataField>
-        </Field>
-        <Field Name="ForecastUnitPriceLCY_TravCost">
-          <DataField>ForecastUnitPriceLCY_TravCost</DataField>
-        </Field>
-        <Field Name="ForecastUnitPriceLCY_TravCostFormat">
-          <DataField>ForecastUnitPriceLCY_TravCostFormat</DataField>
-        </Field>
-        <Field Name="ForecastTotalPriceLCY_TravCost">
-          <DataField>ForecastTotalPriceLCY_TravCost</DataField>
-        </Field>
-        <Field Name="ForecastTotalPriceLCY_TravCostFormat">
-          <DataField>ForecastTotalPriceLCY_TravCostFormat</DataField>
-        </Field>
-        <Field Name="EntryNo_TravCost">
-          <DataField>EntryNo_TravCost</DataField>
-        </Field>
-        <Field Name="DocNo_PH">
-          <DataField>DocNo_PH</DataField>
-        </Field>
-        <Field Name="VendorNo_PH">
-          <DataField>VendorNo_PH</DataField>
-        </Field>
-        <Field Name="VendorName_PH">
-          <DataField>VendorName_PH</DataField>
-        </Field>
-        <Field Name="OrderDate_PH">
-          <DataField>OrderDate_PH</DataField>
-        </Field>
-        <Field Name="ShortcutDimension1Code_PH">
-          <DataField>ShortcutDimension1Code_PH</DataField>
-        </Field>
-        <Field Name="Amt_PH">
-          <DataField>Amt_PH</DataField>
-        </Field>
-        <Field Name="Amt_PHFormat">
-          <DataField>Amt_PHFormat</DataField>
-        </Field>
-        <Field Name="OutStAmtexVATLCY_PH">
-          <DataField>OutStAmtexVATLCY_PH</DataField>
-        </Field>
-        <Field Name="OutStAmtexVATLCY_PHFormat">
-          <DataField>OutStAmtexVATLCY_PHFormat</DataField>
-        </Field>
-        <Field Name="OutstAmtwOHLvl2LCY_PurchaseHeader">
-          <DataField>OutstAmtwOHLvl2LCY_PurchaseHeader</DataField>
-        </Field>
-        <Field Name="OutstAmtwOHLvl2LCY_PurchaseHeaderFormat">
-          <DataField>OutstAmtwOHLvl2LCY_PurchaseHeaderFormat</DataField>
-        </Field>
-        <Field Name="InvStatusCap_CLE">
-          <DataField>InvStatusCap_CLE</DataField>
-        </Field>
-        <Field Name="DocNo_CLE">
-          <DataField>DocNo_CLE</DataField>
-        </Field>
-        <Field Name="DocDate_CLE">
-          <DataField>DocDate_CLE</DataField>
-        </Field>
-        <Field Name="AmountLCY_CLE">
-          <DataField>AmountLCY_CLE</DataField>
-        </Field>
-        <Field Name="AmountLCY_CLEFormat">
-          <DataField>AmountLCY_CLEFormat</DataField>
-        </Field>
-        <Field Name="DueDate_CLE">
-          <DataField>DueDate_CLE</DataField>
-        </Field>
-        <Field Name="ClosedbyAmount_CLE">
-          <DataField>ClosedbyAmount_CLE</DataField>
-        </Field>
-        <Field Name="ClosedbyAmount_CLEFormat">
-          <DataField>ClosedbyAmount_CLEFormat</DataField>
-        </Field>
-        <Field Name="ClosedatDate_CLE">
-          <DataField>ClosedatDate_CLE</DataField>
-        </Field>
-        <Field Name="RemainingAmtLCY_CLE">
-          <DataField>RemainingAmtLCY_CLE</DataField>
-        </Field>
-        <Field Name="RemainingAmtLCY_CLEFormat">
-          <DataField>RemainingAmtLCY_CLEFormat</DataField>
-        </Field>
-        <Field Name="LastIssuedReminderLevel_CLE">
-          <DataField>LastIssuedReminderLevel_CLE</DataField>
-        </Field>
-        <Field Name="EntryNo_CLE">
-          <DataField>EntryNo_CLE</DataField>
-        </Field>
-        <Field Name="AccScheduleName_Name">
-          <DataField>AccScheduleName_Name</DataField>
-        </Field>
-        <Field Name="NextPageGroupNo">
-          <DataField>NextPageGroupNo</DataField>
-        </Field>
-        <Field Name="Descr_JASL">
-          <DataField>Descr_JASL</DataField>
-        </Field>
-        <Field Name="LineNo_JASL">
-          <DataField>LineNo_JASL</DataField>
-        </Field>
-        <Field Name="Bold_JASL">
-          <DataField>Bold_JASL</DataField>
-        </Field>
-        <Field Name="Italic_JASL">
-          <DataField>Italic_JASL</DataField>
-        </Field>
-        <Field Name="Underline_JASL">
-          <DataField>Underline_JASL</DataField>
-        </Field>
-        <Field Name="DoubleUnderline_JASL">
-          <DataField>DoubleUnderline_JASL</DataField>
-        </Field>
-        <Field Name="LineShadowed_JASL">
-          <DataField>LineShadowed_JASL</DataField>
-        </Field>
-        <Field Name="ColumnNo_JCL">
-          <DataField>ColumnNo_JCL</DataField>
-        </Field>
-        <Field Name="Header_JCL">
-          <DataField>Header_JCL</DataField>
-        </Field>
-        <Field Name="RoundingHeader_JCL">
-          <DataField>RoundingHeader_JCL</DataField>
-        </Field>
-        <Field Name="ColumnValuesAsText_JCL">
-          <DataField>ColumnValuesAsText_JCL</DataField>
-        </Field>
-        <Field Name="LineSkipped_JCL">
-          <DataField>LineSkipped_JCL</DataField>
-        </Field>
-        <Field Name="LineNo_JCL">
-          <DataField>LineNo_JCL</DataField>
-        </Field>
-        <Field Name="Code_GLInt">
-          <DataField>Code_GLInt</DataField>
-        </Field>
-        <Field Name="Description_GLInt">
-          <DataField>Description_GLInt</DataField>
-        </Field>
-        <Field Name="GLValue_GLInt">
-          <DataField>GLValue_GLInt</DataField>
-        </Field>
-        <Field Name="GLValue_GLIntFormat">
-          <DataField>GLValue_GLIntFormat</DataField>
-        </Field>
-      </Fields>
-      <rd:DataSetInfo>
-        <rd:DataSetName>DataSet</rd:DataSetName>
-        <rd:SchemaPath>Report.xsd</rd:SchemaPath>
-        <rd:TableName>Result</rd:TableName>
-      </rd:DataSetInfo>
-    </DataSet>
-  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -15242,60 +14654,6 @@ Fields!ActualIntAccCredit.Value-Fields!PlanIntAccCredit.Value)</Value>
     </ReportSection>
   </ReportSections>
   <ReportParameters>
-    <ReportParameter Name="DocNo_CLECaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>DocNo_CLECaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>DocNo_CLECaption</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="DocDate_CLECaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>DocDate_CLECaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>DocDate_CLECaption</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="AmountLCY_CLECaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>AmountLCY_CLECaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>AmountLCY_CLECaption</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="DueDate_CLECaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>DueDate_CLECaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>DueDate_CLECaption</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="RemainingAmtLCY_CLECaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>RemainingAmtLCY_CLECaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>RemainingAmtLCY_CLECaption</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="LastIssuedReminderLevel_CLECaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>LastIssuedReminderLevel_CLECaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>LastIssuedReminderLevel_CLECaption</Prompt>
-    </ReportParameter>
     <ReportParameter Name="ReportCaptionLbl">
       <DataType>String</DataType>
       <DefaultValue>
@@ -15917,6 +15275,60 @@ Fields!ActualIntAccCredit.Value-Fields!PlanIntAccCredit.Value)</Value>
       </DefaultValue>
       <Prompt>InternalAccCreditLbl</Prompt>
     </ReportParameter>
+    <ReportParameter Name="DocNo_CLECaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>DocNo_CLECaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>DocNo_CLECaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="DocDate_CLECaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>DocDate_CLECaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>DocDate_CLECaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="AmountLCY_CLECaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>AmountLCY_CLECaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>AmountLCY_CLECaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="DueDate_CLECaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>DueDate_CLECaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>DueDate_CLECaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="RemainingAmtLCY_CLECaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>RemainingAmtLCY_CLECaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>RemainingAmtLCY_CLECaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="LastIssuedReminderLevel_CLECaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>LastIssuedReminderLevel_CLECaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>LastIssuedReminderLevel_CLECaption</Prompt>
+    </ReportParameter>
   </ReportParameters>
   <Code>Public Function BlankZero(ByVal Value As Decimal)
     if Value = 0 then
@@ -15958,4 +15370,587 @@ End Function
   <DataElementName>DataSet_Result</DataElementName>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
   <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="ActualBonusValue_JobStat">
+          <DataField>ActualBonusValue_JobStat</DataField>
+        </Field>
+        <Field Name="ActualBonusValue_JobStatFormat">
+          <DataField>ActualBonusValue_JobStatFormat</DataField>
+        </Field>
+        <Field Name="ActualCosts_JobStat">
+          <DataField>ActualCosts_JobStat</DataField>
+        </Field>
+        <Field Name="ActualCosts_JobStatFormat">
+          <DataField>ActualCosts_JobStatFormat</DataField>
+        </Field>
+        <Field Name="ActualIntAccCredit">
+          <DataField>ActualIntAccCredit</DataField>
+        </Field>
+        <Field Name="ActualIntAccCreditFormat">
+          <DataField>ActualIntAccCreditFormat</DataField>
+        </Field>
+        <Field Name="ActualIntAccDebit">
+          <DataField>ActualIntAccDebit</DataField>
+        </Field>
+        <Field Name="ActualIntAccDebitFormat">
+          <DataField>ActualIntAccDebitFormat</DataField>
+        </Field>
+        <Field Name="ActualOrderValue_JobStat">
+          <DataField>ActualOrderValue_JobStat</DataField>
+        </Field>
+        <Field Name="ActualOrderValue_JobStatFormat">
+          <DataField>ActualOrderValue_JobStatFormat</DataField>
+        </Field>
+        <Field Name="ActualResult_JobStat">
+          <DataField>ActualResult_JobStat</DataField>
+        </Field>
+        <Field Name="ActualResult_JobStatFormat">
+          <DataField>ActualResult_JobStatFormat</DataField>
+        </Field>
+        <Field Name="ActualResultPerc_JobStat">
+          <DataField>ActualResultPerc_JobStat</DataField>
+        </Field>
+        <Field Name="AddendumValueLCY_Job">
+          <DataField>AddendumValueLCY_Job</DataField>
+        </Field>
+        <Field Name="AddendumValueLCY_JobFormat">
+          <DataField>AddendumValueLCY_JobFormat</DataField>
+        </Field>
+        <Field Name="Commitment_JobStat">
+          <DataField>Commitment_JobStat</DataField>
+        </Field>
+        <Field Name="Commitment_JobStatFormat">
+          <DataField>Commitment_JobStatFormat</DataField>
+        </Field>
+        <Field Name="CompanyName">
+          <DataField>CompanyName</DataField>
+        </Field>
+        <Field Name="DateFilter">
+          <DataField>DateFilter</DataField>
+        </Field>
+        <Field Name="Desc_Job">
+          <DataField>Desc_Job</DataField>
+        </Field>
+        <Field Name="EndDate_Job">
+          <DataField>EndDate_Job</DataField>
+        </Field>
+        <Field Name="ForecastCosts_JobStat">
+          <DataField>ForecastCosts_JobStat</DataField>
+        </Field>
+        <Field Name="ForecastCosts_JobStatFormat">
+          <DataField>ForecastCosts_JobStatFormat</DataField>
+        </Field>
+        <Field Name="ForecastIntAccCredit">
+          <DataField>ForecastIntAccCredit</DataField>
+        </Field>
+        <Field Name="ForecastIntAccCreditFormat">
+          <DataField>ForecastIntAccCreditFormat</DataField>
+        </Field>
+        <Field Name="ForecastIntAccDebit">
+          <DataField>ForecastIntAccDebit</DataField>
+        </Field>
+        <Field Name="ForecastIntAccDebitFormat">
+          <DataField>ForecastIntAccDebitFormat</DataField>
+        </Field>
+        <Field Name="ForecastOrderValue_JobStat">
+          <DataField>ForecastOrderValue_JobStat</DataField>
+        </Field>
+        <Field Name="ForecastOrderValue_JobStatFormat">
+          <DataField>ForecastOrderValue_JobStatFormat</DataField>
+        </Field>
+        <Field Name="ForecastResult_JobStat">
+          <DataField>ForecastResult_JobStat</DataField>
+        </Field>
+        <Field Name="ForecastResult_JobStatFormat">
+          <DataField>ForecastResult_JobStatFormat</DataField>
+        </Field>
+        <Field Name="ForecastResultPerc_JobStat">
+          <DataField>ForecastResultPerc_JobStat</DataField>
+        </Field>
+        <Field Name="ForecastTxt_Job">
+          <DataField>ForecastTxt_Job</DataField>
+        </Field>
+        <Field Name="GroupPageBreak">
+          <DataField>GroupPageBreak</DataField>
+        </Field>
+        <Field Name="IndivField1Caption_Job">
+          <DataField>IndivField1Caption_Job</DataField>
+        </Field>
+        <Field Name="IndivField1Value_Job">
+          <DataField>IndivField1Value_Job</DataField>
+        </Field>
+        <Field Name="IndivField2Caption_Job">
+          <DataField>IndivField2Caption_Job</DataField>
+        </Field>
+        <Field Name="IndivField2Value_Job">
+          <DataField>IndivField2Value_Job</DataField>
+        </Field>
+        <Field Name="IndivField3Caption_Job">
+          <DataField>IndivField3Caption_Job</DataField>
+        </Field>
+        <Field Name="IndivField3Value_Job">
+          <DataField>IndivField3Value_Job</DataField>
+        </Field>
+        <Field Name="IndivField4Caption_Job">
+          <DataField>IndivField4Caption_Job</DataField>
+        </Field>
+        <Field Name="IndivField4Value_Job">
+          <DataField>IndivField4Value_Job</DataField>
+        </Field>
+        <Field Name="IndivField5Caption_Job">
+          <DataField>IndivField5Caption_Job</DataField>
+        </Field>
+        <Field Name="IndivField5Value_Job">
+          <DataField>IndivField5Value_Job</DataField>
+        </Field>
+        <Field Name="IndivField6Caption_Job">
+          <DataField>IndivField6Caption_Job</DataField>
+        </Field>
+        <Field Name="IndivField6Value_Job">
+          <DataField>IndivField6Value_Job</DataField>
+        </Field>
+        <Field Name="IsBigReport">
+          <DataField>IsBigReport</DataField>
+        </Field>
+        <Field Name="MaxRemBudgetFilter">
+          <DataField>MaxRemBudgetFilter</DataField>
+        </Field>
+        <Field Name="MaxRemBudgetFilterFormat">
+          <DataField>MaxRemBudgetFilterFormat</DataField>
+        </Field>
+        <Field Name="MinRemBudgetFilter">
+          <DataField>MinRemBudgetFilter</DataField>
+        </Field>
+        <Field Name="MinRemBudgetFilterFormat">
+          <DataField>MinRemBudgetFilterFormat</DataField>
+        </Field>
+        <Field Name="No_Job">
+          <DataField>No_Job</DataField>
+        </Field>
+        <Field Name="OrderValueLCY_Job">
+          <DataField>OrderValueLCY_Job</DataField>
+        </Field>
+        <Field Name="OrderValueLCY_JobFormat">
+          <DataField>OrderValueLCY_JobFormat</DataField>
+        </Field>
+        <Field Name="OutLineAgreementNo_Job">
+          <DataField>OutLineAgreementNo_Job</DataField>
+        </Field>
+        <Field Name="PlanBonusValue_JobStat">
+          <DataField>PlanBonusValue_JobStat</DataField>
+        </Field>
+        <Field Name="PlanBonusValue_JobStatFormat">
+          <DataField>PlanBonusValue_JobStatFormat</DataField>
+        </Field>
+        <Field Name="PlanCosts_JobStat">
+          <DataField>PlanCosts_JobStat</DataField>
+        </Field>
+        <Field Name="PlanCosts_JobStatFormat">
+          <DataField>PlanCosts_JobStatFormat</DataField>
+        </Field>
+        <Field Name="PlanIntAccCredit">
+          <DataField>PlanIntAccCredit</DataField>
+        </Field>
+        <Field Name="PlanIntAccCreditFormat">
+          <DataField>PlanIntAccCreditFormat</DataField>
+        </Field>
+        <Field Name="PlanIntAccDebit">
+          <DataField>PlanIntAccDebit</DataField>
+        </Field>
+        <Field Name="PlanIntAccDebitFormat">
+          <DataField>PlanIntAccDebitFormat</DataField>
+        </Field>
+        <Field Name="PlannedCommitment_JobStat">
+          <DataField>PlannedCommitment_JobStat</DataField>
+        </Field>
+        <Field Name="PlannedCommitment_JobStatFormat">
+          <DataField>PlannedCommitment_JobStatFormat</DataField>
+        </Field>
+        <Field Name="PlanOrderValue_JobStat">
+          <DataField>PlanOrderValue_JobStat</DataField>
+        </Field>
+        <Field Name="PlanOrderValue_JobStatFormat">
+          <DataField>PlanOrderValue_JobStatFormat</DataField>
+        </Field>
+        <Field Name="PlanResult_JobStat">
+          <DataField>PlanResult_JobStat</DataField>
+        </Field>
+        <Field Name="PlanResult_JobStatFormat">
+          <DataField>PlanResult_JobStatFormat</DataField>
+        </Field>
+        <Field Name="PlanResultPerc_JobStat">
+          <DataField>PlanResultPerc_JobStat</DataField>
+        </Field>
+        <Field Name="QuoteValueLCY_Job">
+          <DataField>QuoteValueLCY_Job</DataField>
+        </Field>
+        <Field Name="QuoteValueLCY_JobFormat">
+          <DataField>QuoteValueLCY_JobFormat</DataField>
+        </Field>
+        <Field Name="ReportIsSlim">
+          <DataField>ReportIsSlim</DataField>
+        </Field>
+        <Field Name="ResponsibleName_Job">
+          <DataField>ResponsibleName_Job</DataField>
+        </Field>
+        <Field Name="SellToName_Job">
+          <DataField>SellToName_Job</DataField>
+        </Field>
+        <Field Name="ShiptoContact_Job">
+          <DataField>ShiptoContact_Job</DataField>
+        </Field>
+        <Field Name="ShowIntAcc">
+          <DataField>ShowIntAcc</DataField>
+        </Field>
+        <Field Name="StartDate_Job">
+          <DataField>StartDate_Job</DataField>
+        </Field>
+        <Field Name="ActualQty_SoP">
+          <DataField>ActualQty_SoP</DataField>
+        </Field>
+        <Field Name="ActualQty_SoPFormat">
+          <DataField>ActualQty_SoPFormat</DataField>
+        </Field>
+        <Field Name="ActualTotalPriceLCY_SoP">
+          <DataField>ActualTotalPriceLCY_SoP</DataField>
+        </Field>
+        <Field Name="ActualTotalPriceLCY_SoPFormat">
+          <DataField>ActualTotalPriceLCY_SoPFormat</DataField>
+        </Field>
+        <Field Name="ActualUnitPriceLCY_SoP">
+          <DataField>ActualUnitPriceLCY_SoP</DataField>
+        </Field>
+        <Field Name="ActualUnitPriceLCY_SoPFormat">
+          <DataField>ActualUnitPriceLCY_SoPFormat</DataField>
+        </Field>
+        <Field Name="Description_SoP">
+          <DataField>Description_SoP</DataField>
+        </Field>
+        <Field Name="EntryNo_SoP">
+          <DataField>EntryNo_SoP</DataField>
+        </Field>
+        <Field Name="ForecastQty_SoP">
+          <DataField>ForecastQty_SoP</DataField>
+        </Field>
+        <Field Name="ForecastQty_SoPFormat">
+          <DataField>ForecastQty_SoPFormat</DataField>
+        </Field>
+        <Field Name="ForecastTotalPriceLCY_SoP">
+          <DataField>ForecastTotalPriceLCY_SoP</DataField>
+        </Field>
+        <Field Name="ForecastTotalPriceLCY_SoPFormat">
+          <DataField>ForecastTotalPriceLCY_SoPFormat</DataField>
+        </Field>
+        <Field Name="ForecastUnitPriceLCY_SoP">
+          <DataField>ForecastUnitPriceLCY_SoP</DataField>
+        </Field>
+        <Field Name="ForecastUnitPriceLCY_SoPFormat">
+          <DataField>ForecastUnitPriceLCY_SoPFormat</DataField>
+        </Field>
+        <Field Name="PlanQty_SoP">
+          <DataField>PlanQty_SoP</DataField>
+        </Field>
+        <Field Name="PlanQty_SoPFormat">
+          <DataField>PlanQty_SoPFormat</DataField>
+        </Field>
+        <Field Name="PlanTotalPriceLCY_SoP">
+          <DataField>PlanTotalPriceLCY_SoP</DataField>
+        </Field>
+        <Field Name="PlanTotalPriceLCY_SoPFormat">
+          <DataField>PlanTotalPriceLCY_SoPFormat</DataField>
+        </Field>
+        <Field Name="PlanUnitPriceLCY_SoP">
+          <DataField>PlanUnitPriceLCY_SoP</DataField>
+        </Field>
+        <Field Name="PlanUnitPriceLCY_SoPFormat">
+          <DataField>PlanUnitPriceLCY_SoPFormat</DataField>
+        </Field>
+        <Field Name="ActualQty_IntEff">
+          <DataField>ActualQty_IntEff</DataField>
+        </Field>
+        <Field Name="ActualQty_IntEffFormat">
+          <DataField>ActualQty_IntEffFormat</DataField>
+        </Field>
+        <Field Name="ActualTotalPriceLCY_IntEff">
+          <DataField>ActualTotalPriceLCY_IntEff</DataField>
+        </Field>
+        <Field Name="ActualTotalPriceLCY_IntEffFormat">
+          <DataField>ActualTotalPriceLCY_IntEffFormat</DataField>
+        </Field>
+        <Field Name="ActualUnitPriceLCY_IntEff">
+          <DataField>ActualUnitPriceLCY_IntEff</DataField>
+        </Field>
+        <Field Name="ActualUnitPriceLCY_IntEffFormat">
+          <DataField>ActualUnitPriceLCY_IntEffFormat</DataField>
+        </Field>
+        <Field Name="Description_IntEff">
+          <DataField>Description_IntEff</DataField>
+        </Field>
+        <Field Name="EntryNo_IntEff">
+          <DataField>EntryNo_IntEff</DataField>
+        </Field>
+        <Field Name="ForecastQty_IntEff">
+          <DataField>ForecastQty_IntEff</DataField>
+        </Field>
+        <Field Name="ForecastQty_IntEffFormat">
+          <DataField>ForecastQty_IntEffFormat</DataField>
+        </Field>
+        <Field Name="ForecastTotalPriceLCY_IntEff">
+          <DataField>ForecastTotalPriceLCY_IntEff</DataField>
+        </Field>
+        <Field Name="ForecastTotalPriceLCY_IntEffFormat">
+          <DataField>ForecastTotalPriceLCY_IntEffFormat</DataField>
+        </Field>
+        <Field Name="ForecastUnitPriceLCY_IntEff">
+          <DataField>ForecastUnitPriceLCY_IntEff</DataField>
+        </Field>
+        <Field Name="ForecastUnitPriceLCY_IntEffFormat">
+          <DataField>ForecastUnitPriceLCY_IntEffFormat</DataField>
+        </Field>
+        <Field Name="PlanQty_IntEff">
+          <DataField>PlanQty_IntEff</DataField>
+        </Field>
+        <Field Name="PlanQty_IntEffFormat">
+          <DataField>PlanQty_IntEffFormat</DataField>
+        </Field>
+        <Field Name="PlanTotalPriceLCY_IntEff">
+          <DataField>PlanTotalPriceLCY_IntEff</DataField>
+        </Field>
+        <Field Name="PlanTotalPriceLCY_IntEffFormat">
+          <DataField>PlanTotalPriceLCY_IntEffFormat</DataField>
+        </Field>
+        <Field Name="PlanUnitPriceLCY_IntEff">
+          <DataField>PlanUnitPriceLCY_IntEff</DataField>
+        </Field>
+        <Field Name="PlanUnitPriceLCY_IntEffFormat">
+          <DataField>PlanUnitPriceLCY_IntEffFormat</DataField>
+        </Field>
+        <Field Name="Description_ExtEff">
+          <DataField>Description_ExtEff</DataField>
+        </Field>
+        <Field Name="DifferenceLCY_ExtEff">
+          <DataField>DifferenceLCY_ExtEff</DataField>
+        </Field>
+        <Field Name="DifferenceLCY_ExtEffFormat">
+          <DataField>DifferenceLCY_ExtEffFormat</DataField>
+        </Field>
+        <Field Name="EntryNo_ExtEff">
+          <DataField>EntryNo_ExtEff</DataField>
+        </Field>
+        <Field Name="ForecastLCY_ExtEff">
+          <DataField>ForecastLCY_ExtEff</DataField>
+        </Field>
+        <Field Name="ForecastLCY_ExtEffFormat">
+          <DataField>ForecastLCY_ExtEffFormat</DataField>
+        </Field>
+        <Field Name="ForeignActualLCY_ExtEff">
+          <DataField>ForeignActualLCY_ExtEff</DataField>
+        </Field>
+        <Field Name="ForeignActualLCY_ExtEffFormat">
+          <DataField>ForeignActualLCY_ExtEffFormat</DataField>
+        </Field>
+        <Field Name="ForeignPlanLCY_ExtEff">
+          <DataField>ForeignPlanLCY_ExtEff</DataField>
+        </Field>
+        <Field Name="ForeignPlanLCY_ExtEffFormat">
+          <DataField>ForeignPlanLCY_ExtEffFormat</DataField>
+        </Field>
+        <Field Name="ActualQty_TravCost">
+          <DataField>ActualQty_TravCost</DataField>
+        </Field>
+        <Field Name="ActualQty_TravCostFormat">
+          <DataField>ActualQty_TravCostFormat</DataField>
+        </Field>
+        <Field Name="ActualTotalPriceLCY_TravCost">
+          <DataField>ActualTotalPriceLCY_TravCost</DataField>
+        </Field>
+        <Field Name="ActualTotalPriceLCY_TravCostFormat">
+          <DataField>ActualTotalPriceLCY_TravCostFormat</DataField>
+        </Field>
+        <Field Name="ActualUnitPriceLCY_TravCost">
+          <DataField>ActualUnitPriceLCY_TravCost</DataField>
+        </Field>
+        <Field Name="ActualUnitPriceLCY_TravCostFormat">
+          <DataField>ActualUnitPriceLCY_TravCostFormat</DataField>
+        </Field>
+        <Field Name="Description_TravCost">
+          <DataField>Description_TravCost</DataField>
+        </Field>
+        <Field Name="EntryNo_TravCost">
+          <DataField>EntryNo_TravCost</DataField>
+        </Field>
+        <Field Name="ForecastQty_TravCost">
+          <DataField>ForecastQty_TravCost</DataField>
+        </Field>
+        <Field Name="ForecastQty_TravCostFormat">
+          <DataField>ForecastQty_TravCostFormat</DataField>
+        </Field>
+        <Field Name="ForecastTotalPriceLCY_TravCost">
+          <DataField>ForecastTotalPriceLCY_TravCost</DataField>
+        </Field>
+        <Field Name="ForecastTotalPriceLCY_TravCostFormat">
+          <DataField>ForecastTotalPriceLCY_TravCostFormat</DataField>
+        </Field>
+        <Field Name="ForecastUnitPriceLCY_TravCost">
+          <DataField>ForecastUnitPriceLCY_TravCost</DataField>
+        </Field>
+        <Field Name="ForecastUnitPriceLCY_TravCostFormat">
+          <DataField>ForecastUnitPriceLCY_TravCostFormat</DataField>
+        </Field>
+        <Field Name="PlanQty_TravCost">
+          <DataField>PlanQty_TravCost</DataField>
+        </Field>
+        <Field Name="PlanQty_TravCostFormat">
+          <DataField>PlanQty_TravCostFormat</DataField>
+        </Field>
+        <Field Name="PlanTotalPriceLCY_TravCost">
+          <DataField>PlanTotalPriceLCY_TravCost</DataField>
+        </Field>
+        <Field Name="PlanTotalPriceLCY_TravCostFormat">
+          <DataField>PlanTotalPriceLCY_TravCostFormat</DataField>
+        </Field>
+        <Field Name="PlanUnitPriceLCY_TravCost">
+          <DataField>PlanUnitPriceLCY_TravCost</DataField>
+        </Field>
+        <Field Name="PlanUnitPriceLCY_TravCostFormat">
+          <DataField>PlanUnitPriceLCY_TravCostFormat</DataField>
+        </Field>
+        <Field Name="Amt_PH">
+          <DataField>Amt_PH</DataField>
+        </Field>
+        <Field Name="Amt_PHFormat">
+          <DataField>Amt_PHFormat</DataField>
+        </Field>
+        <Field Name="DocNo_PH">
+          <DataField>DocNo_PH</DataField>
+        </Field>
+        <Field Name="OrderDate_PH">
+          <DataField>OrderDate_PH</DataField>
+        </Field>
+        <Field Name="OutStAmtexVATLCY_PH">
+          <DataField>OutStAmtexVATLCY_PH</DataField>
+        </Field>
+        <Field Name="OutStAmtexVATLCY_PHFormat">
+          <DataField>OutStAmtexVATLCY_PHFormat</DataField>
+        </Field>
+        <Field Name="OutstAmtwOHLvl2LCY_PurchaseHeader">
+          <DataField>OutstAmtwOHLvl2LCY_PurchaseHeader</DataField>
+        </Field>
+        <Field Name="OutstAmtwOHLvl2LCY_PurchaseHeaderFormat">
+          <DataField>OutstAmtwOHLvl2LCY_PurchaseHeaderFormat</DataField>
+        </Field>
+        <Field Name="ShortcutDimension1Code_PH">
+          <DataField>ShortcutDimension1Code_PH</DataField>
+        </Field>
+        <Field Name="VendorName_PH">
+          <DataField>VendorName_PH</DataField>
+        </Field>
+        <Field Name="VendorNo_PH">
+          <DataField>VendorNo_PH</DataField>
+        </Field>
+        <Field Name="InvStatusCap_CLE">
+          <DataField>InvStatusCap_CLE</DataField>
+        </Field>
+        <Field Name="DocNo_CLE">
+          <DataField>DocNo_CLE</DataField>
+        </Field>
+        <Field Name="DocDate_CLE">
+          <DataField>DocDate_CLE</DataField>
+        </Field>
+        <Field Name="AmountLCY_CLE">
+          <DataField>AmountLCY_CLE</DataField>
+        </Field>
+        <Field Name="AmountLCY_CLEFormat">
+          <DataField>AmountLCY_CLEFormat</DataField>
+        </Field>
+        <Field Name="DueDate_CLE">
+          <DataField>DueDate_CLE</DataField>
+        </Field>
+        <Field Name="ClosedbyAmount_CLE">
+          <DataField>ClosedbyAmount_CLE</DataField>
+        </Field>
+        <Field Name="ClosedbyAmount_CLEFormat">
+          <DataField>ClosedbyAmount_CLEFormat</DataField>
+        </Field>
+        <Field Name="ClosedatDate_CLE">
+          <DataField>ClosedatDate_CLE</DataField>
+        </Field>
+        <Field Name="RemainingAmtLCY_CLE">
+          <DataField>RemainingAmtLCY_CLE</DataField>
+        </Field>
+        <Field Name="RemainingAmtLCY_CLEFormat">
+          <DataField>RemainingAmtLCY_CLEFormat</DataField>
+        </Field>
+        <Field Name="LastIssuedReminderLevel_CLE">
+          <DataField>LastIssuedReminderLevel_CLE</DataField>
+        </Field>
+        <Field Name="EntryNo_CLE">
+          <DataField>EntryNo_CLE</DataField>
+        </Field>
+        <Field Name="AccScheduleName_Name">
+          <DataField>AccScheduleName_Name</DataField>
+        </Field>
+        <Field Name="Bold_JASL">
+          <DataField>Bold_JASL</DataField>
+        </Field>
+        <Field Name="Descr_JASL">
+          <DataField>Descr_JASL</DataField>
+        </Field>
+        <Field Name="DoubleUnderline_JASL">
+          <DataField>DoubleUnderline_JASL</DataField>
+        </Field>
+        <Field Name="Italic_JASL">
+          <DataField>Italic_JASL</DataField>
+        </Field>
+        <Field Name="LineNo_JASL">
+          <DataField>LineNo_JASL</DataField>
+        </Field>
+        <Field Name="LineShadowed_JASL">
+          <DataField>LineShadowed_JASL</DataField>
+        </Field>
+        <Field Name="NextPageGroupNo">
+          <DataField>NextPageGroupNo</DataField>
+        </Field>
+        <Field Name="Underline_JASL">
+          <DataField>Underline_JASL</DataField>
+        </Field>
+        <Field Name="ColumnNo_JCL">
+          <DataField>ColumnNo_JCL</DataField>
+        </Field>
+        <Field Name="ColumnValuesAsText_JCL">
+          <DataField>ColumnValuesAsText_JCL</DataField>
+        </Field>
+        <Field Name="Header_JCL">
+          <DataField>Header_JCL</DataField>
+        </Field>
+        <Field Name="LineNo_JCL">
+          <DataField>LineNo_JCL</DataField>
+        </Field>
+        <Field Name="LineSkipped_JCL">
+          <DataField>LineSkipped_JCL</DataField>
+        </Field>
+        <Field Name="RoundingHeader_JCL">
+          <DataField>RoundingHeader_JCL</DataField>
+        </Field>
+        <Field Name="Code_GLInt">
+          <DataField>Code_GLInt</DataField>
+        </Field>
+        <Field Name="Description_GLInt">
+          <DataField>Description_GLInt</DataField>
+        </Field>
+        <Field Name="GLValue_GLInt">
+          <DataField>GLValue_GLInt</DataField>
+        </Field>
+        <Field Name="GLValue_GLIntFormat">
+          <DataField>GLValue_GLIntFormat</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
 </Report>

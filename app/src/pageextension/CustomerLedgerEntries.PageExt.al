@@ -38,4 +38,3 @@ pageextension 50010 "HISCustomer Ledger Entries" extends "Customer Ledger Entrie
         }
     }
 }
-

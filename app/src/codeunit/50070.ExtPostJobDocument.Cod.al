@@ -2,12 +2,6 @@ codeunit 50070 "HISExt. Post Job Document"
 {
     Permissions = tabledata "Post. Job Shipment Pallet Line" = ri;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAPost Job Document", KVSPSAOnAfterInsertedPostedLines, '', false, false)]
-    local procedure TransferJobShipmentPalletLinesAfterInsertedPostedLines(var JobDocumentHeader: Record "KVSPSAJob Document Header"; var PostedJobDocumentHeader: Record KVSPSAPostedJobDocumentHeader; PerformAll: Boolean)
-    begin
-        TransferJobShipmentPalletLines(JobDocumentHeader, PostedJobDocumentHeader, PerformAll);
-    end;
-
     local procedure TransferJobShipmentPalletLines(var JobDocumentHeaderVar: Record "KVSPSAJob Document Header"; var PostedJobDocumentHeaderVar: Record KVSPSAPostedJobDocumentHeader; PerformAllPar: Boolean)
     var
         JobShipmentPalletLine: Record "HISJob Shipment Pallet Line";
@@ -29,5 +23,11 @@ codeunit 50070 "HISExt. Post Job Document"
 
         if PerformAllPar then
             JobShipmentPalletLine.DeleteAll();
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAPost Job Document", KVSPSAOnAfterInsertedPostedLines, '', false, false)]
+    local procedure TransferJobShipmentPalletLinesAfterInsertedPostedLines(var JobDocumentHeader: Record "KVSPSAJob Document Header"; var PostedJobDocumentHeader: Record KVSPSAPostedJobDocumentHeader; PerformAll: Boolean)
+    begin
+        TransferJobShipmentPalletLines(JobDocumentHeader, PostedJobDocumentHeader, PerformAll);
     end;
 }

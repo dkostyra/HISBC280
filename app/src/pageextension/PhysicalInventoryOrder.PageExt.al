@@ -25,4 +25,3 @@ pageextension 50138 "HISPhysical Inventory Order" extends "Physical Inventory Or
         }
     }
 }
-

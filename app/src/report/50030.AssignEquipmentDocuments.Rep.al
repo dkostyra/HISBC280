@@ -73,9 +73,7 @@ report 50030 "HISAssign Equipment Documents"
         //     }
     }
 
-    labels
-    {
-    }
+    labels { }
 
     trigger OnPostReport()
     begin
@@ -87,6 +85,11 @@ report 50030 "HISAssign Equipment Documents"
         FileMgt: Codeunit "File Management";
         //ECMBridge: Codeunit HISECMBridge;
         InitModus: Boolean;
+
+    internal procedure SetInitModus()
+    begin
+        InitModus := true;
+    end;
 
     local procedure GetRecordNo(pFilename: Text[250]): Integer
     var
@@ -107,11 +110,6 @@ report 50030 "HISAssign Equipment Documents"
             exit(MyInt);
         end;
         exit(0);
-    end;
-
-    internal procedure SetInitModus()
-    begin
-        InitModus := true;
     end;
 
     local procedure ImportFromData(pID: Text[10]; pPath: Text[250]; pFilename: Text[250])

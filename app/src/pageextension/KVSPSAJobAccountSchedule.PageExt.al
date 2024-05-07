@@ -4,15 +4,14 @@ pageextension 50182 HISKVSPSAJobAccountSchedule extends "KVSPSAJob Account Sched
     {
         addafter("Schedule Type")
         {
-            field("HISAdditionType"; Rec."HISAddition Type")
+            field(HISAdditionType; Rec."HISAddition Type")
             {
                 ApplicationArea = All;
             }
-            field("HISIncludeInProjectControl"; Rec."HISInclude in Project Control")
+            field(HISIncludeInProjectControl; Rec."HISInclude in Project Control")
             {
                 ApplicationArea = All;
             }
         }
     }
 }
-

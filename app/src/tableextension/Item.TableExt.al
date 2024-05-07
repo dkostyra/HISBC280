@@ -130,42 +130,6 @@ tableextension 50009 HISItem extends Item
         CreateNo2();
     end;
 
-    internal procedure UpdateNo2(UpdateAllItems: Boolean)
-    var
-        InventorySetup: Record "Inventory Setup";
-        Item: Record Item;
-        ItemCategory: Record "Item Category";
-        NewNo2: Code[20];
-        i: Integer;
-        NoItemsFoundMsg: Label 'No Items updated.';
-        NumberOfUpdatedItemsMsg: Label '%1 Items updated.';
-    begin
-        InventorySetup.Get();
-        if not InventorySetup."HISCalculate No.2" then
-            exit;
-        if not UpdateAllItems then
-            Item.SetRange("No.", Rec."No.");
-        Item.SetRange(Blocked, false);
-        if not Item.FindSet(true) then begin
-            Message(NoItemsFoundMsg);
-            exit;
-        end;
-
-        repeat
-            if Item."Item Category Code" <> '' then
-                if ItemCategory.Get(Item."Item Category Code") then
-                    if ItemCategory."Parent Category" <> '' then begin
-                        NewNo2 := CopyStr(ItemCategory.Code, 2, 1) + CopyStr(ItemCategory.Code, 1, 1) + Item."No.";
-                        if Item."No. 2" <> NewNo2 then begin
-                            Item."No. 2" := NewNo2;
-                            Item.Modify();
-                            i += 1;
-                        end;
-                    end;
-        until Item.Next() = 0;
-        Message(NumberOfUpdatedItemsMsg, i);
-    end;
-
     procedure CalcDuplicates(): Integer
     var
         Item: Record Item;
@@ -213,8 +177,26 @@ tableextension 50009 HISItem extends Item
         exit(OutstandingQty);
     end;
 
+    internal procedure CreateItemBarcode()
+    var
+        InventorySetup: Record "Inventory Setup";
+        rItemIdentifier: Record "Item Identifier";
+    begin
+        InventorySetup.Get();
+        if not InventorySetup."HISAuto-create Item Barcode" then
+            exit;
+        rItemIdentifier.SetRange(Code, Rec."No.");
+        rItemIdentifier.SetRange("Item No.", Rec."No.");
+        if not rItemIdentifier.FindFirst() then begin
+            rItemIdentifier.Init();
+            rItemIdentifier.Code := Rec."No.";
+            rItemIdentifier."Item No." := Rec."No.";
+            rItemIdentifier.Insert();
+        end;
+    end;
+
     [Obsolete('In PSA 23.5 obsolete', '23.1')]
-    local procedure HISSetJobBudgetFilter(var JobBudgetLine: Record "KVSPSA Job Budget Line")
+    internal procedure HISSetJobBudgetFilter(var JobBudgetLine: Record "KVSPSA Job Budget Line")
     begin
         JobBudgetLine.Reset();
         JobBudgetLine.SetRange(Type, Enum::KVSPSAJobBudgetLineType::Item);
@@ -257,6 +239,54 @@ tableextension 50009 HISItem extends Item
         end;
     end;
 
+    internal procedure UpdateNo2(UpdateAllItems: Boolean)
+    var
+        InventorySetup: Record "Inventory Setup";
+        Item: Record Item;
+        ItemCategory: Record "Item Category";
+        NewNo2: Code[20];
+        i: Integer;
+        NoItemsFoundMsg: Label 'No Items updated.';
+        NumberOfUpdatedItemsMsg: Label '%1 Items updated.';
+    begin
+        InventorySetup.Get();
+        if not InventorySetup."HISCalculate No.2" then
+            exit;
+        if not UpdateAllItems then
+            Item.SetRange("No.", Rec."No.");
+        Item.SetRange(Blocked, false);
+        if not Item.FindSet(true) then begin
+            Message(NoItemsFoundMsg);
+            exit;
+        end;
+
+        repeat
+            if Item."Item Category Code" <> '' then
+                if ItemCategory.Get(Item."Item Category Code") then
+                    if ItemCategory."Parent Category" <> '' then begin
+                        NewNo2 := CopyStr(ItemCategory.Code, 2, 1) + CopyStr(ItemCategory.Code, 1, 1) + Item."No.";
+                        if Item."No. 2" <> NewNo2 then begin
+                            Item."No. 2" := NewNo2;
+                            Item.Modify();
+                            i += 1;
+                        end;
+                    end;
+        until Item.Next() = 0;
+        Message(NumberOfUpdatedItemsMsg, i);
+    end;
+
+    local procedure CreateNo2()
+    var
+        MyNo2: Code[20];
+    begin
+        if Rec."Item Category Code" = '' then
+            exit;
+
+        MyNo2 := CopyStr(Rec."Item Category Code", 2, 1) + CopyStr(Rec."Item Category Code", 1, 1);
+        if StrLen(MyNo2) = 2 then
+            Rec."No. 2" := CopyStr(MyNo2 + Rec."No.", 1, 20);
+    end;
+
     local procedure UpdateVendorItemNoInItemVendor()
     var
         ItemRef: Record "Item Reference";
@@ -289,35 +319,5 @@ tableextension 50009 HISItem extends Item
                 ItemRef.Insert();
             end;
         end;
-    end;
-
-    internal procedure CreateItemBarcode()
-    var
-        InventorySetup: Record "Inventory Setup";
-        rItemIdentifier: Record "Item Identifier";
-    begin
-        InventorySetup.Get();
-        if not InventorySetup."HISAuto-create Item Barcode" then
-            exit;
-        rItemIdentifier.SetRange(Code, Rec."No.");
-        rItemIdentifier.SetRange("Item No.", Rec."No.");
-        if not rItemIdentifier.FindFirst() then begin
-            rItemIdentifier.Init();
-            rItemIdentifier.Code := Rec."No.";
-            rItemIdentifier."Item No." := Rec."No.";
-            rItemIdentifier.Insert();
-        end;
-    end;
-
-    local procedure CreateNo2()
-    var
-        MyNo2: Code[20];
-    begin
-        if Rec."Item Category Code" = '' then
-            exit;
-
-        MyNo2 := CopyStr(Rec."Item Category Code", 2, 1) + CopyStr(Rec."Item Category Code", 1, 1);
-        if StrLen(MyNo2) = 2 then
-            Rec."No. 2" := CopyStr(MyNo2 + Rec."No.", 1, 20);
     end;
 }

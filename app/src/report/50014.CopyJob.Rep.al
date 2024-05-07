@@ -68,9 +68,7 @@ report 50014 "HISCopy Job"
         }
     }
 
-    labels
-    {
-    }
+    labels { }
 
     trigger OnPreReport()
     begin

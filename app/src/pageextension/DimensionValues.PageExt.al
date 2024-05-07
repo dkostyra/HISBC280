@@ -62,7 +62,6 @@ pageextension 50093 "HISDimension Values" extends "Dimension Values"
             {
                 ApplicationArea = All;
                 Caption = 'Dimension Mapping';
-
                 Image = MapAccounts;
                 RunObject = page "HISDimension Mapping List";
                 RunPageLink = "Dimension Code" = field("Dimension Code");
@@ -81,4 +80,3 @@ pageextension 50093 "HISDimension Values" extends "Dimension Values"
         exit(rRes."Global Dimension 1 Code");
     end;
 }
-

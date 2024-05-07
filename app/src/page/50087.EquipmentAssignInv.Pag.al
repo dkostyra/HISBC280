@@ -108,49 +108,8 @@ page 50087 "HISEquipment Assign Inv"
         LastEquipmentNumber: Code[20];
         MainEquipmentNumber: Code[20];
         NoCreated: Integer;
-        MsgEquipmentCreatedLabel: Label '%1 Equipment Cards created.';
         ErrEquipmentQuantityLabel: Label 'You cannot create more than %1 Equipment Cards for %2.';
-
-    local procedure CreateTmpEquipment(pInvNo: Code[20])
-    var
-        PurchInvLine: Record "Purch. Inv. Line";
-        NoStr: Code[20];
-    begin
-        Rec.DeleteAll();
-        NoStr := '1';
-        PurchInvLine.SetRange("Document No.", pInvNo);
-        PurchInvLine.SetFilter(Type, '%1|%2|%3|%4', PurchInvLine.Type::Item, PurchInvLine.Type::"Fixed Asset", PurchInvLine.Type::Resource, PurchInvLine.Type::"G/L Account");
-        if PurchInvLine.FindSet() then
-            repeat
-                Rec.Init();
-                Rec."Equipment No." := NoStr;
-                NoStr := IncStr(NoStr);
-                case PurchInvLine.Type of
-                    PurchInvLine.Type::"Fixed Asset":
-                        begin
-                            Rec.Type := Rec.Type::Equipment;
-                            Rec."No." := PurchInvLine."No.";
-                        end;
-                    PurchInvLine.Type::Resource:
-                        begin
-                            Rec.Type := Rec.Type::Resource;
-                            Rec."No." := PurchInvLine."No.";
-                        end;
-                    else begin
-                        Rec.Type := Rec.Type::Equipment;
-                        Rec."No." := PurchInvLine."No.";
-                    end;
-                end;  //CASE
-
-                Rec.Description := PurchInvLine.Description;
-                Rec.Validate("Posted Purchase Invoice No.", PurchInvLine."Document No.");
-                Rec.Validate("Posted Purch. Invoice Line No.", PurchInvLine."Line No.");
-                Rec.Status_old := Rec.Status_old::new;
-                Rec.ID := GetRemainingQty(PurchInvLine."Document No.", PurchInvLine."Line No.", Round(PurchInvLine."Quantity (Base)", 1));
-                Rec.Insert();
-                Commit();
-            until PurchInvLine.Next() = 0;
-    end;
+        MsgEquipmentCreatedLabel: Label '%1 Equipment Cards created.';
 
     internal procedure InsertFromTempRecords(pPurchInvLine: Record "Purch. Inv. Line")
     var
@@ -215,6 +174,47 @@ page 50087 "HISEquipment Assign Inv"
         InvoiceNumber := pInvNo;
     end;
 
+    local procedure CreateTmpEquipment(pInvNo: Code[20])
+    var
+        PurchInvLine: Record "Purch. Inv. Line";
+        NoStr: Code[20];
+    begin
+        Rec.DeleteAll();
+        NoStr := '1';
+        PurchInvLine.SetRange("Document No.", pInvNo);
+        PurchInvLine.SetFilter(Type, '%1|%2|%3|%4', PurchInvLine.Type::Item, PurchInvLine.Type::"Fixed Asset", PurchInvLine.Type::Resource, PurchInvLine.Type::"G/L Account");
+        if PurchInvLine.FindSet() then
+            repeat
+                Rec.Init();
+                Rec."Equipment No." := NoStr;
+                NoStr := IncStr(NoStr);
+                case PurchInvLine.Type of
+                    PurchInvLine.Type::"Fixed Asset":
+                        begin
+                            Rec.Type := Rec.Type::Equipment;
+                            Rec."No." := PurchInvLine."No.";
+                        end;
+                    PurchInvLine.Type::Resource:
+                        begin
+                            Rec.Type := Rec.Type::Resource;
+                            Rec."No." := PurchInvLine."No.";
+                        end;
+                    else begin
+                        Rec.Type := Rec.Type::Equipment;
+                        Rec."No." := PurchInvLine."No.";
+                    end;
+                end;  //CASE
+
+                Rec.Description := PurchInvLine.Description;
+                Rec.Validate("Posted Purchase Invoice No.", PurchInvLine."Document No.");
+                Rec.Validate("Posted Purch. Invoice Line No.", PurchInvLine."Line No.");
+                Rec.Status_old := Rec.Status_old::new;
+                Rec.ID := GetRemainingQty(PurchInvLine."Document No.", PurchInvLine."Line No.", Round(PurchInvLine."Quantity (Base)", 1));
+                Rec.Insert();
+                Commit();
+            until PurchInvLine.Next() = 0;
+    end;
+
     local procedure GetRemainingQty(pInvNo: Code[20]; pInvLineNo: Integer; pQuantity: Integer): Integer
     var
         irEq: Record HISEquipment;
@@ -224,4 +224,3 @@ page 50087 "HISEquipment Assign Inv"
         exit(pQuantity - irEq.Count);
     end;
 }
-

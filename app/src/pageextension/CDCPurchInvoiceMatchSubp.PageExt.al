@@ -18,4 +18,3 @@ pageextension 50643 "HISCDCPurchInvoiceMatchSubp." extends "CDC Purch. Invoice M
         }
     }
 }
-

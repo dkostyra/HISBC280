@@ -135,4 +135,3 @@ page 50201 "HISIncoming SAP G/L Data List"
         }
     }
 }
-

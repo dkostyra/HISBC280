@@ -26,84 +26,71 @@ tableextension 50133 "HISKVSPSAJob Template" extends "KVSPSAJob Template"
             Caption = 'Individual Field Value 1';
             CaptionClass = HISGetIndividualFieldCaption(1);
             DataClassification = CustomerContent;
-
         }
         field(50502; "HISIndividual Field Caption 2"; Text[50])
         {
             Caption = 'Individual Field Caption 2';
             DataClassification = CustomerContent;
-
         }
         field(50503; "HISIndividual Field Value 2"; Text[50])
         {
             Caption = 'Individual Field Value 2';
             CaptionClass = HISGetIndividualFieldCaption(2);
             DataClassification = CustomerContent;
-
         }
         field(50504; "HISIndividual Field Caption 3"; Text[50])
         {
             Caption = 'Individual Field Caption 3';
             DataClassification = CustomerContent;
-
         }
         field(50505; "HISIndividual Field Value 3"; Text[50])
         {
             Caption = 'Individual Field Value 3';
             CaptionClass = HISGetIndividualFieldCaption(3);
             DataClassification = CustomerContent;
-
         }
         field(50506; "HISIndividual Field Caption 4"; Text[50])
         {
             Caption = 'Individual Field Caption 4';
             DataClassification = CustomerContent;
-
         }
         field(50507; "HISIndividual Field Value 4"; Text[50])
         {
             Caption = 'Individual Field Value 4';
             CaptionClass = HISGetIndividualFieldCaption(4);
             DataClassification = CustomerContent;
-
         }
         field(50508; "HISIndividual Field Caption 5"; Text[50])
         {
             Caption = 'Individual Field Caption 5';
             DataClassification = CustomerContent;
-
         }
         field(50509; "HISIndividual Field Value 5"; Text[50])
         {
             Caption = 'Individual Field Value 5';
             CaptionClass = HISGetIndividualFieldCaption(5);
             DataClassification = CustomerContent;
-
         }
         field(50510; "HISIndividual Field Caption 6"; Text[50])
         {
             Caption = 'Individual Field Caption 6';
             DataClassification = CustomerContent;
-
         }
         field(50512; "HISIndividual Field Value 6"; Text[50])
         {
             Caption = 'Individual Field Value 6';
             CaptionClass = HISGetIndividualFieldCaption(6);
             DataClassification = CustomerContent;
-
         }
         field(50513; "HISAdministration Job"; Boolean)
         {
             Caption = 'Administration Job';
             DataClassification = CustomerContent;
-
         }
         field(50800; "HISOutline Agreement No."; Code[20])
         {
             Caption = 'Outline Agreement No.';
             DataClassification = CustomerContent;
-
             TableRelation = "HISOutline Agreement";
         }
     }

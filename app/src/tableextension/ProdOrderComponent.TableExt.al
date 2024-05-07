@@ -6,7 +6,6 @@ tableextension 50089 "HISProd.Order Component" extends "Prod. Order Component"
         {
             Caption = 'Total Net Weight';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
     }

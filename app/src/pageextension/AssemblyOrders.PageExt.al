@@ -12,4 +12,3 @@ pageextension 50102 "HISAssembly Orders" extends "Assembly Orders"
         }
     }
 }
-

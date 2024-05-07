@@ -6,6 +6,4 @@ pageextension 50065 "HISVendor Purchases" extends "Vendor Purchases"
     begin
         HISVendorFilter.SetVendorFilter(Rec);
     end;
-
 }
-

@@ -9,33 +9,15 @@ report 50106 "HISAbgleich Rueckstellungen"
         dataitem(Job; Job)
         {
             RequestFilterFields = "No.", "HISFinal Invoice Created", "HISPostings Allowed Until";
-            column(GlobalActAmt; GlobalActAmt)
-            {
-            }
-            column(GlobalDeActAmt; GlobalDeActAmt)
-            {
-            }
-            column(Job_Description; Job.Description)
-            {
-            }
-            column(Job_Description_2; Job."Description 2")
-            {
-            }
-            column(Job_FinalInv; Job."HISFinal Invoice Created")
-            {
-            }
-            column(Job_No; Job."No.")
-            {
-            }
-            column(JobFilterText; JobFilter)
-            {
-            }
-            column(TotalAmt; TotalAmt)
-            {
-            }
-            column(TotalDiff; TotalDiff)
-            {
-            }
+            column(GlobalActAmt; GlobalActAmt) { }
+            column(GlobalDeActAmt; GlobalDeActAmt) { }
+            column(Job_Description; Job.Description) { }
+            column(Job_Description_2; Job."Description 2") { }
+            column(Job_FinalInv; Job."HISFinal Invoice Created") { }
+            column(Job_No; Job."No.") { }
+            column(JobFilterText; JobFilter) { }
+            column(TotalAmt; TotalAmt) { }
+            column(TotalDiff; TotalDiff) { }
             dataitem("Purchase Line"; "Purchase Line")
             {
                 DataItemLink = "Job No." = field("No.");
@@ -107,9 +89,7 @@ report 50106 "HISAbgleich Rueckstellungen"
         }
     }
 
-    labels
-    {
-    }
+    labels { }
 
     var
 #pragma warning disable AL0432
@@ -125,6 +105,40 @@ report 50106 "HISAbgleich Rueckstellungen"
         TotalResAmt: Decimal;
         NextEntryNo: Integer;
         JobFilter: Text[250];
+
+    local procedure CalcAmtRcpt(JobNo: Code[20]): Decimal
+    var
+        PurchLine: Record "Purchase Line";
+    begin
+        TotalLineAmt := 0;
+        PurchLine.SetRange("Job No.", JobNo);
+        PurchLine.SetFilter("Amt. Rcd. Not Invoiced (LCY)", '<>0');
+        PurchLine.SetFilter("Qty. Received (Base)", '>0');
+        if PurchLine.FindSet() then
+            repeat
+                TotalLineAmt += PurchLine."Amt. Rcd. Not Invoiced (LCY)";
+            until PurchLine.Next() = 0;
+        exit(TotalLineAmt);
+    end;
+
+    local procedure CalcAmtResource(JobNo: Code[20]): Decimal
+    var
+        JobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
+        JobLedgerEntry: Record "Job Ledger Entry";
+        Resource: Record Resource;
+    begin
+        JobLedgerEntry.SetRange("Job No.", JobNo);
+        JobLedgerEntry.SetRange(Type, JobLedgerEntry.Type::Resource);
+        //JobLEntry.SETFILTER("Document No.",'%1','');
+        JobLedgerEntry.SetRange(JobLedgerEntry.KVSPSAPostPurchInvLedgEntry, 0);
+        if JobLedgerEntry.FindSet() then
+            repeat
+                JobLedgerEntry.GetAdditionEntry(JobLedgerEntryAdd);
+                Resource.Get(JobLedgerEntry."No.");
+                if Resource."KVSPSAUse Purch. Inv. Ledger" then
+                    TotalResAmt += JobLedgerEntry."Total Cost (LCY)" - JobLedgerEntryAdd.OverheadLevel1LCY;
+            until JobLedgerEntry.Next() = 0;
+    end;
 
     local procedure CalcTotalDiff(JobNo: Code[20]; var ActAmt: Decimal; var DeActAmt: Decimal): Decimal
     var
@@ -190,39 +204,5 @@ report 50106 "HISAbgleich Rueckstellungen"
             TempLedgerEntryMatchBuffer.SetRange("Document No.");
         end;
         exit(ActAmt - DeActAmt);
-    end;
-
-    local procedure CalcAmtRcpt(JobNo: Code[20]): Decimal
-    var
-        PurchLine: Record "Purchase Line";
-    begin
-        TotalLineAmt := 0;
-        PurchLine.SetRange("Job No.", JobNo);
-        PurchLine.SetFilter("Amt. Rcd. Not Invoiced (LCY)", '<>0');
-        PurchLine.SetFilter("Qty. Received (Base)", '>0');
-        if PurchLine.FindSet() then
-            repeat
-                TotalLineAmt += PurchLine."Amt. Rcd. Not Invoiced (LCY)";
-            until PurchLine.Next() = 0;
-        exit(TotalLineAmt);
-    end;
-
-    local procedure CalcAmtResource(JobNo: Code[20]): Decimal
-    var
-        JobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
-        JobLedgerEntry: Record "Job Ledger Entry";
-        Resource: Record Resource;
-    begin
-        JobLedgerEntry.SetRange("Job No.", JobNo);
-        JobLedgerEntry.SetRange(Type, JobLedgerEntry.Type::Resource);
-        //JobLEntry.SETFILTER("Document No.",'%1','');
-        JobLedgerEntry.SetRange(JobLedgerEntry.KVSPSAPostPurchInvLedgEntry, 0);
-        if JobLedgerEntry.FindSet() then
-            repeat
-                JobLedgerEntry.GetAdditionEntry(JobLedgerEntryAdd);
-                Resource.Get(JobLedgerEntry."No.");
-                if Resource."KVSPSAUse Purch. Inv. Ledger" then
-                    TotalResAmt += JobLedgerEntry."Total Cost (LCY)" - JobLedgerEntryAdd.OverheadLevel1LCY;
-            until JobLedgerEntry.Next() = 0;
     end;
 }

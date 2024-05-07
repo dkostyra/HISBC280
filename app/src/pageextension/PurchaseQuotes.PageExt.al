@@ -79,4 +79,3 @@ pageextension 50161 "HISPurchase Quotes" extends "Purchase Quotes"
         VendorFilter.SetVendorFilter(Rec);
     end;
 }
-

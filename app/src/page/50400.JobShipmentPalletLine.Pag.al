@@ -33,4 +33,3 @@ page 50400 "HISJob Shipment Pallet Line"
         }
     }
 }
-

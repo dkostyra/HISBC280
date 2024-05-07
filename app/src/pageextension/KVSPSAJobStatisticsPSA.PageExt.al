@@ -11,8 +11,8 @@ pageextension 50192 "HISKVSPSAJob Statistics PSA" extends "KVSPSAJob Statistics 
                 ApplicationArea = All;
                 AutoFormatType = 1;
                 Caption = 'Forecast Total Cost (LCY)';
-                ToolTip = 'This value will not be used in the progress calculation.';
                 Editable = false;
+                ToolTip = 'This value will not be used in the progress calculation.';
             }
         }
         addafter(Control5025970)
@@ -36,35 +36,32 @@ pageextension 50192 "HISKVSPSAJob Statistics PSA" extends "KVSPSAJob Statistics 
             field(HISControl50003; Text000)
             {
                 ApplicationArea = All;
-
                 Visible = false;
             }
         }
     }
     trigger OnAfterGetRecord()
     begin
-        HISJobProgress := GetJobProgressFromPSPLine;
+        HISJobProgress := GetJobProgressFromPSPLine();
     end;
 
     var
-        HISJobProgress, HISJobUsageTotalCost : Decimal;
         HISForecastTotalCostLCY: Decimal;
+        HISJobProgress, HISJobUsageTotalCost : Decimal;
         Text000: Label '--------------';
 
     local procedure GetJobProgressFromPSPLine(): Decimal
     var
         KVSPSAJobPSPLine: Record KVSPSAJobPSPLine;
     begin
-        KVSPSAJobPSPLine.Reset;
+        KVSPSAJobPSPLine.Reset();
         KVSPSAJobPSPLine.SetRange("Job No.", Rec."No.");
         KVSPSAJobPSPLine.SetRange(Active, true);
         KVSPSAJobPSPLine.SetRange(Type, KVSPSAJobPSPLine.Type::"Work Package");
         KVSPSAJobPSPLine.CalcSums(HISTotalCostLCYFC);
         HISForecastTotalCostLCY := KVSPSAJobPSPLine.HISTotalCostLCYFC;
-        if HISForecastTotalCostLCY = 0 then begin
+        if HISForecastTotalCostLCY = 0 then
             exit(0);
-        end;
         exit(HISJobUsageTotalCost / HISForecastTotalCostLCY * 100);
     end;
-
 }

@@ -22,7 +22,6 @@ pageextension 50650 "HISCDC Purch. Match Subpage" extends "CDC Purch. Match Subp
             field("HISLine No."; Rec."Line No.")
             {
                 ApplicationArea = All;
-
                 Editable = false;
                 Visible = false;
             }
@@ -40,7 +39,6 @@ pageextension 50650 "HISCDC Purch. Match Subpage" extends "CDC Purch. Match Subp
             field("HISVendor Item No."; Rec."Vendor Item No.")
             {
                 ApplicationArea = All;
-
             }
         }
         addafter("Job No.")
@@ -48,9 +46,7 @@ pageextension 50650 "HISCDC Purch. Match Subpage" extends "CDC Purch. Match Subp
             field("HISWork Package Code"; Rec."KVSPSAWork Package Code")
             {
                 ApplicationArea = All;
-
             }
         }
     }
 }
-

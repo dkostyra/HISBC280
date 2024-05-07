@@ -4,7 +4,7 @@ pageextension 50149 "HISPurchase Prices" extends "Purchase Prices"
 {
     actions
     {
-        addfirst(Processing)
+        addfirst(processing)
         {
             action("HISExcel Export/Import")
             {
@@ -19,9 +19,9 @@ pageextension 50149 "HISPurchase Prices" extends "Purchase Prices"
                 var
                     irExcelMapHeader: Record "HISExcel Mapping Header";
                 begin
-#pragma warning disable AL0432 // TODO: - New PreisLogic                    
+#pragma warning disable AL0432 // TODO: - New PreisLogic
                     irExcelMapHeader.RunExcelDefinition(Page::"Purchase Prices");
-#pragma warning restore AL0432 // TODO: - New PreisLogic                    
+#pragma warning restore AL0432 // TODO: - New PreisLogic
                 end;
             }
         }

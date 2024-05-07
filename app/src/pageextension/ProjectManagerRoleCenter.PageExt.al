@@ -8,9 +8,8 @@ pageextension 50206 HISProjectManagerRoleCenter extends "Project Manager Role Ce
             {
                 ApplicationArea = All;
                 Caption = 'Lost';
-
                 RunObject = page "Job List";
-                RunPageView = WHERE(HISLost = const(true));
+                RunPageView = where(HISLost = const(true));
             }
         }
     }

@@ -15,16 +15,12 @@ report 50057 "HISItem/Value Entry Correction"
             {
                 IncludeCaption = true;
             }
-            column(ApplEntryToAdjust_xItemLedgEntry; "Applied Entry to Adjust")
-            {
-            }
+            column(ApplEntryToAdjust_xItemLedgEntry; "Applied Entry to Adjust") { }
             column(ComplInvoiced_ItemLedgEntry; "Completely Invoiced")
             {
                 IncludeCaption = true;
             }
-            column(ComplInvoiced_xItemLedgEntry; "Completely Invoiced")
-            {
-            }
+            column(ComplInvoiced_xItemLedgEntry; "Completely Invoiced") { }
             column(DocNo_ItemLedgEntry; "Document No.")
             {
                 IncludeCaption = true;
@@ -37,23 +33,17 @@ report 50057 "HISItem/Value Entry Correction"
             {
                 IncludeCaption = true;
             }
-            column(InvQty_xItemLedgEntry; "Invoiced Quantity")
-            {
-            }
+            column(InvQty_xItemLedgEntry; "Invoiced Quantity") { }
             column(ItemNo_ItemLedgEntry; "Item No.")
             {
                 IncludeCaption = true;
             }
-            column(PrintRecord_ItemLedgEntry; PrintRecord)
-            {
-            }
+            column(PrintRecord_ItemLedgEntry; PrintRecord) { }
             column(ShipQtyNotReturned_ItemLedgEntry; "Shipped Qty. Not Returned")
             {
                 IncludeCaption = true;
             }
-            column(ShipQtyNotReturned_xItemLedgEntry; "Shipped Qty. Not Returned")
-            {
-            }
+            column(ShipQtyNotReturned_xItemLedgEntry; "Shipped Qty. Not Returned") { }
             dataitem("Value Entry"; "Value Entry")
             {
                 DataItemLink = "Item Ledger Entry No." = field("Entry No.");
@@ -177,9 +167,7 @@ report 50057 "HISItem/Value Entry Correction"
         }
     }
 
-    labels
-    {
-    }
+    labels { }
 
     trigger OnInitReport()
     begin

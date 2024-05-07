@@ -93,8 +93,6 @@ table 50026 "HISExport KWP"
         {
             Clustered = true;
         }
-        key(Key2; "Export No.", "Invoice No.")
-        {
-        }
+        key(Key2; "Export No.", "Invoice No.") { }
     }
 }

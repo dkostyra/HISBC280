@@ -30,4 +30,3 @@ page 50086 "HISUser Responsibilities"
         CurrPage.Editable(IsEditable);
     end;
 }
-

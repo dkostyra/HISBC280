@@ -18,4 +18,3 @@ pageextension 50004 "HISChart of Accounts" extends "Chart of Accounts"
         }
     }
 }
-

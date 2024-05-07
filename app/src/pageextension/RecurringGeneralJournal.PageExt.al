@@ -11,4 +11,3 @@ pageextension 50070 "HISRecurring General Journal" extends "Recurring General Jo
         }
     }
 }
-

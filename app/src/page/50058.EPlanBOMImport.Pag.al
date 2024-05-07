@@ -203,4 +203,3 @@ page 50058 "HISEPlan BOM Import"
     var
         EplanManagement: Codeunit "HISEPlan Mgt";
 }
-

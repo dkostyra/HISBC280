@@ -12,4 +12,3 @@ pageextension 50166 "HISFirm Planned Prod. Orders" extends "Firm Planned Prod. O
         }
     }
 }
-

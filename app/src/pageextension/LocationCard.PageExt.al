@@ -25,4 +25,3 @@ pageextension 50127 "HISLocation Card" extends "Location Card"
         }
     }
 }
-

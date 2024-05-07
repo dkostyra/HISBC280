@@ -6,15 +6,15 @@ tableextension 50033 "HISPurch.Cr.Memo Hdr." extends "Purch. Cr. Memo Hdr."
         {
             Caption = 'aWF - Project No.';
             DataClassification = CustomerContent;
-            TableRelation = Job;
             Editable = false;
+            TableRelation = Job;
         }
         field(50011; "HISaWF - Responsibility Center"; Code[10])
         {
             Caption = 'aWF - Responsibility Center';
             DataClassification = CustomerContent;
-            TableRelation = "Responsibility Center";
             Editable = false;
+            TableRelation = "Responsibility Center";
         }
         field(50012; "HISaWF Amount"; Decimal)
         {

@@ -181,9 +181,6 @@ xmlport 50008 "HISImport TE Accounting HLG"
 
     requestpage
     {
-        actions
-        {
-        }
     }
 
     trigger OnPreXmlPort()

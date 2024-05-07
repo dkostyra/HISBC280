@@ -20,7 +20,6 @@ pageextension 50257 HISKVSPSAJobHeader extends KVSPSAJobPSPHeader
                 {
                     ApplicationArea = All;
                     Caption = 'Job Reporting';
-
                     Image = "Report";
                     Promoted = true;
                     PromotedCategory = "Report";
@@ -28,8 +27,8 @@ pageextension 50257 HISKVSPSAJobHeader extends KVSPSAJobPSPHeader
 
                     trigger OnAction()
                     var
-                        Job: REcord Job;
-                        JobReportingSubscribers: codeunit "HISJob Reporting Subscribers";
+                        Job: Record Job;
+                        JobReportingSubscribers: Codeunit "HISJob Reporting Subscribers";
                     begin
                         Rec.TestField("Job No.");
                         Job.Get(Rec."Job No.");

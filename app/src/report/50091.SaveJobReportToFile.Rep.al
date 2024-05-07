@@ -15,14 +15,14 @@ report 50091 "HISSave Job Report To File"
                 JobLoc: Record Job;
                 JobReportingLoc: Report "HISJob Reporting";
                 TempBlob: Codeunit "Temp Blob";
-                ServerfileNameLoc: Text;
+                MyOutstream: OutStream;
                 ClientFileNameLoc: Text;
                 ExtensionLoc: Text;
-                MyOutstream: OutStream;
+                ServerfileNameLoc: Text;
             begin
 
                 JobLoc := Job;
-                JobLoc.SetRecFilter;
+                JobLoc.SetRecFilter();
 
                 JobReportingLoc.SetOptions(
                   DateFilter, ReportLayoutTypeChoice, ReportingTypeAmtChoice, ShowErrorKVSPSAJobAccSchCellCalcErrType, UpdateJobAccEntries,
@@ -42,9 +42,8 @@ report 50091 "HISSave Job Report To File"
                         JobReportingLoc.SaveAs('', ReportFormat::Word, MyOutstream);
                 end;
 
-
                 /* TODO - Speichern auf Dateisystem nicht mehr möglich. Speichern in Berichtstabelle, oder versand als Mail?
-                 oder speichern auf Azure File Storage / Azure Blob Storage? 
+                 oder speichern auf Azure File Storage / Azure Blob Storage?
                  Bereits erfolgt: TempBlob Codeunit wird verwendet, der Bericht wird hier gespeichert
 
                  */
@@ -57,7 +56,7 @@ report 50091 "HISSave Job Report To File"
     {
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Optionen)
                 {
@@ -65,14 +64,17 @@ report 50091 "HISSave Job Report To File"
 
                     field(FileType; SaveAsFileType)
                     {
+                        ApplicationArea = All;
                         Caption = 'File Format';
                     }
                     field(ReportingTypeChoice; ReportLayoutTypeChoice)
                     {
+                        ApplicationArea = All;
                         Caption = 'Manual Choice of Reporting Type';
                     }
                     field(ReportingTypeAmtChoice; ReportingTypeAmtChoice)
                     {
+                        ApplicationArea = All;
                         AutoFormatExpression = '';
                         AutoFormatType = 1;
                         Caption = 'Order Value (LCY) for Extended Reporting';
@@ -80,6 +82,7 @@ report 50091 "HISSave Job Report To File"
                     }
                     field(UpdateJobAccEntries; UpdateJobAccEntries)
                     {
+                        ApplicationArea = All;
                         Caption = 'Update Job Account Entries';
                     }
                     group(Projektkontenschema)
@@ -87,6 +90,7 @@ report 50091 "HISSave Job Report To File"
                         Caption = 'Job Account Schedule';
                         field(DateFilter; DateFilter)
                         {
+                            ApplicationArea = All;
                             Caption = 'Date Filter';
                             ShowMandatory = true;
 
@@ -99,26 +103,30 @@ report 50091 "HISSave Job Report To File"
                         }
                         field(ShowError; ShowErrorKVSPSAJobAccSchCellCalcErrType)
                         {
+                            ApplicationArea = All;
                             Caption = 'Show Error';
                         }
                         field(UseAlternativeLayout; UseAlternativeLayout)
                         {
+                            ApplicationArea = All;
                             Caption = 'Use Alternative Job Account Schedule';
                             Visible = AltLayoutVisible;
 
                             trigger OnValidate()
                             begin
-                                FillJobAccInfo;
+                                FillJobAccInfo();
                             end;
                         }
                         field(JobAccScheduleName; JobAccScheduleName)
                         {
+                            ApplicationArea = All;
                             Caption = 'Account Schedule Name';
                             Editable = false;
                             Visible = AltLayoutVisible;
                         }
                         field(JobColumnLayoutName; JobColumnLayoutName)
                         {
+                            ApplicationArea = All;
                             Caption = 'Column Layout Name';
                             Editable = false;
                             Visible = AltLayoutVisible;
@@ -129,11 +137,13 @@ report 50091 "HISSave Job Report To File"
                         Caption = 'Slim Job Reporting';
                         field(MinRemBudgetFilter; MinRemBudgetFilter)
                         {
+                            ApplicationArea = All;
                             BlankZero = true;
                             Caption = 'Min. Remaining Budget';
                         }
                         field(MaxRemBudgetFilter; MaxRemBudgetFilter)
                         {
+                            ApplicationArea = All;
                             BlankZero = true;
                             Caption = 'Max. Remaining Budget';
                         }
@@ -143,11 +153,13 @@ report 50091 "HISSave Job Report To File"
                         Caption = 'Extended Job Reporting';
                         field(MinJobResultFullCostFilter; MinJobResultFullCostFilter)
                         {
+                            ApplicationArea = All;
                             BlankZero = true;
                             Caption = 'Min. Job Result to Full Cost';
                         }
                         field(MaxJobResultFullCostFilter; MaxJobResultFullCostFilter)
                         {
+                            ApplicationArea = All;
                             BlankZero = true;
                             Caption = 'Max. Job Result to Full Cost';
                         }
@@ -156,56 +168,48 @@ report 50091 "HISSave Job Report To File"
             }
         }
 
-        actions
-        {
-        }
-
         trigger OnOpenPage()
         begin
             ReportLayoutTypeChoice := ReportLayoutTypeChoice::FromSetup;
             ReportingTypeAmtChoice := JobReportingSetup."Order Value (LCY) f. Ext.";
 
             AltLayoutVisible := JobReportingSetup."Alt. Job Column Layout Name" <> '';
-            if not AltLayoutVisible then begin
+            if not AltLayoutVisible then
                 UseAlternativeLayout := false;
-            end;
 
-            FillJobAccInfo;
+            FillJobAccInfo();
         end;
     }
 
-    labels
-    {
-    }
+    labels { }
 
     trigger OnPreReport()
     begin
-        if SaveToPath = '' then begin
+        if SaveToPath = '' then
             Error(C_EnterPathErr);
-        end;
     end;
 
     var
         JobReportingSetup: Record HISJobReportingSetup;
         FileManagement: Codeunit "File Management";
-        SaveToPath: Text;
-        C_FolderDlg: Label 'Save Job Reports to';
-        C_ClientPathErr: Label 'Path %1 cannot be found.';
-        SaveAsFileType: Enum HISSaveAsFileType;
-        DateFilter: Text;
-        ReportLayoutTypeChoice: Enum HISReportLayoutTypeChoice;
-        ReportingTypeAmtChoice: Decimal;
-        ShowErrorKVSPSAJobAccSchCellCalcErrType: enum KVSPSAJobAccSchCellCalcErrType;
-        UpdateJobAccEntries: Boolean;
-        MaxRemBudgetFilter: Decimal;
-        MinRemBudgetFilter: Decimal;
-        MinJobResultFullCostFilter: Decimal;
-        MaxJobResultFullCostFilter: Decimal;
-        UseAlternativeLayout: Boolean;
         AltLayoutVisible: Boolean;
-        JobColumnLayoutName: Code[10];
+        UpdateJobAccEntries: Boolean;
+        UseAlternativeLayout: Boolean;
         JobAccScheduleName: Code[10];
+        JobColumnLayoutName: Code[10];
+        MaxJobResultFullCostFilter: Decimal;
+        MaxRemBudgetFilter: Decimal;
+        MinJobResultFullCostFilter: Decimal;
+        MinRemBudgetFilter: Decimal;
+        ReportingTypeAmtChoice: Decimal;
+        ReportLayoutTypeChoice: Enum HISReportLayoutTypeChoice;
+        SaveAsFileType: Enum HISSaveAsFileType;
+        ShowErrorKVSPSAJobAccSchCellCalcErrType: Enum KVSPSAJobAccSchCellCalcErrType;
+        C_ClientPathErr: Label 'Path %1 cannot be found.';
         C_EnterPathErr: Label 'Please enter path.';
+        C_FolderDlg: Label 'Save Job Reports to';
+        DateFilter: Text;
+        SaveToPath: Text;
 
     local procedure FillJobAccInfo()
     begin

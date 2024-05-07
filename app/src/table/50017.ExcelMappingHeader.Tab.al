@@ -295,5 +295,4 @@ table 50017 "HISExcel Mapping Header"
         ExcelMappingList.SetTableView(Rec);
         ExcelMappingList.RunModal();
     end;
-
 }

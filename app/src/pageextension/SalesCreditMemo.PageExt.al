@@ -7,7 +7,6 @@ pageextension 50023 "HISSales Credit Memo" extends "Sales Credit Memo"
             field(HISCorrection; Rec.Correction)
             {
                 ApplicationArea = All;
-
             }
         }
         addafter("EU 3-Party Trade")
@@ -30,7 +29,6 @@ pageextension 50023 "HISSales Credit Memo" extends "Sales Credit Memo"
                 {
                     ApplicationArea = All;
                     Caption = 'Proforma-Credit Memo';
-
                     Image = Print;
                     Promoted = true;
                     PromotedCategory = "Report";
@@ -47,4 +45,3 @@ pageextension 50023 "HISSales Credit Memo" extends "Sales Credit Memo"
         }
     }
 }
-

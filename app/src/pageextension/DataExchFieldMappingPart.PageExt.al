@@ -1,4 +1,4 @@
-pageextension 50108 "HISDataExchFieldMappingPart" extends "Data Exch Field Mapping Part"
+pageextension 50108 HISDataExchFieldMappingPart extends "Data Exch Field Mapping Part"
 {
     layout
     {
@@ -15,4 +15,3 @@ pageextension 50108 "HISDataExchFieldMappingPart" extends "Data Exch Field Mappi
         }
     }
 }
-

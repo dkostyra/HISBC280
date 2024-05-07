@@ -4,8 +4,8 @@ tableextension 50012 "HISSales Line" extends "Sales Line"
     {
         modify("Job No.")
         {
-            TableRelation = Job."No." WHERE(Blocked = FILTER(" "),
-                                             Status = FILTER(<> Completed));
+            TableRelation = Job."No." where(Blocked = filter(" "),
+                                             Status = filter(<> Completed));
         }
 
         // TODO: HIS Check if still necessary HIS025.dako
@@ -42,7 +42,7 @@ tableextension 50012 "HISSales Line" extends "Sales Line"
         end;
         //HIS025.dako--
         */
-        //end;        
+        //end;
 
         field(50000; "HISCustomer Reference"; Code[30])
         {
@@ -69,7 +69,6 @@ tableextension 50012 "HISSales Line" extends "Sales Line"
                 end;
             end;
         }
-
     }
 
     // TODO: HIS Check if Rec.TestField("Line No."); still necessary (HIS.DAKO)

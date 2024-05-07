@@ -72,7 +72,6 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
                 ApplicationArea = All;
-
             }
         }
         addafter("Promised Receipt Date")
@@ -84,39 +83,32 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
             group(HISWorkflow)
             {
                 Caption = 'Workflow';
-
                 Editable = not Rec.HISFinishEntry or not GlobalUseFinishEntry;
                 field("HISaWF - Project No."; Rec."HISaWF - Project No.")
                 {
                     ApplicationArea = All;
-
                     Editable = false;
                 }
                 field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
                 {
                     ApplicationArea = All;
-
                     Editable = false;
                 }
                 field("HISaWF Amount"; Rec."HISaWF Amount")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISaWF Status Code"; Rec."HISaWF Status Code")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISaWF Status Name"; Rec."HISaWF Status Name")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader")
                 {
@@ -145,13 +137,11 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
             field("HISShip-to Customer No."; Rec."HISShip-to Customer No.")
             {
                 ApplicationArea = All;
-
                 Visible = false;
             }
             field(HISShiptoCustomerAddressCode; Rec."HISShip-toCustomerAddress Code")
             {
                 ApplicationArea = All;
-
                 Visible = false;
             }
         }
@@ -172,7 +162,6 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
             {
                 ApplicationArea = All;
                 Caption = 'Workflow Notes';
-
             }
         }
     }
@@ -273,7 +262,7 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
                 begin
                     if Rec."HISaWF - Project No." = '' then
                         Rec."HISaWF - Project No." := Rec."KVSPSAJob No.";
-                    AuditMgt.CreateAudit(enum::HISAuditTypes::Vendor, Rec."Buy-from Vendor No.", Enum::HISAuditDocumentTypes::"Purchase Order", Rec."No.", '', Rec."Document Date", Rec."HISaWF - Project No.")
+                    AuditMgt.CreateAudit(Enum::HISAuditTypes::Vendor, Rec."Buy-from Vendor No.", Enum::HISAuditDocumentTypes::"Purchase Order", Rec."No.", '', Rec."Document Date", Rec."HISaWF - Project No.")
                 end;
             }
             action(HISEquipment)
@@ -300,7 +289,7 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
                                     Equipment.Mark(true);
                                 until Equipment.Next() = 0;
                         until PurchaseLine.Next() = 0;
-                    Equipment.setrange("Order No.");
+                    Equipment.SetRange("Order No.");
                     Equipment.SetRange("Order Line No.");
                     Equipment.SetCurrentKey("Equipment No.");
                     Equipment.MarkedOnly(true);
@@ -334,7 +323,7 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
         VendorFilter: Codeunit HISVendorFilter;
     begin
         VendorFilter.SetVendorFilter(Rec);
-        PurchasesPayablesSetup.GET();
+        PurchasesPayablesSetup.Get();
         GlobalUseFinishEntry := PurchasesPayablesSetup."HISUse Finish Entry";
         GlobalToDoGrpEnabled := PurchasesPayablesSetup."HISShow Workflows Order";
     end;
@@ -346,13 +335,13 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
 
     trigger OnAfterGetCurrRecord()
     begin
-        CurrPage.HISWorkflowNotes.PAGE.Loadrec(Rec);
-        CurrPage.HISWorkflowNotes.PAGE.UPDATE(FALSE);
+        CurrPage.HISWorkflowNotes.Page.Loadrec(Rec);
+        CurrPage.HISWorkflowNotes.Page.Update(false);
     end;
 
     var
-        GlobalUseFinishEntry: Boolean;
         GlobalToDoGrpEnabled: Boolean;
+        GlobalUseFinishEntry: Boolean;
         GlobalLastEntryNo: Integer;
 
     local procedure LoadExpandedView()
@@ -380,4 +369,3 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
         CurrPage.HISTodoGrpExpandedViewSubf.Page.DummyOnTimer();
     end;
 }
-

@@ -1,4 +1,4 @@
-tableextension 50230 "HISKVSKBACommissionJournalLine" extends KVSKBACommissionJournalLine
+tableextension 50230 HISKVSKBACommissionJournalLine extends KVSKBACommissionJournalLine
 {
     fields
     {

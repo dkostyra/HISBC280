@@ -26,9 +26,9 @@ page 50503 HISJobAdditionRates
                 field(AdditionCode; Rec.AdditionCode) { }
                 field(GeneralProductPostingGroup; Rec.GeneralProductPostingGroup) { }
                 field(StartingDate; Rec.StartingDate) { }
-                field(EndingDate; Rec."EndingDate") { }
-                field(AdditionPercentage; Rec."AdditionPercentage") { }
-                field(DefaultAdditionPercentage; Rec."DefaultAdditionPercentage") { }
+                field(EndingDate; Rec.EndingDate) { }
+                field(AdditionPercentage; Rec.AdditionPercentage) { }
+                field(DefaultAdditionPercentage; Rec.DefaultAdditionPercentage) { }
             }
         }
         area(FactBoxes)
@@ -77,7 +77,4 @@ page 50503 HISJobAdditionRates
         Rec.SetFilter(JobNo, JobNoCodeFilter);
         Rec.FilterGroup(0);
     end;
-
-
 }
-

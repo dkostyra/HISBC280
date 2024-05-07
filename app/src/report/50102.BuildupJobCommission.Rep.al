@@ -11,18 +11,18 @@ report 50102 "HISBuild up Job Commission"
             RequestFilterFields = "Code";
             dataitem("User Setup"; "User Setup")
             {
-                DataItemLink = "Salespers./Purch. Code" = FIELD(Code);
-                DataItemTableView = SORTING("Salespers./Purch. Code") WHERE("KVSPSAResource No." = FILTER(<> ''));
+                DataItemLink = "Salespers./Purch. Code" = field(Code);
+                DataItemTableView = sorting("Salespers./Purch. Code") where("KVSPSAResource No." = filter(<> ''));
                 dataitem(Resource; Resource)
                 {
-                    DataItemLink = "No." = FIELD("KVSPSAResource No.");
-                    DataItemTableView = SORTING("No.");
+                    DataItemLink = "No." = field("KVSPSAResource No.");
+                    DataItemTableView = sorting("No.");
                     dataitem(CalculationForSPLoop; "Integer")
                     {
-                        DataItemTableView = SORTING(Number);
+                        DataItemTableView = sorting(Number);
                         dataitem(Job; Job)
                         {
-                            DataItemTableView = SORTING("No.") WHERE("KVSPSAClosing Invoice created" = CONST(true));
+                            DataItemTableView = sorting("No.") where("KVSPSAClosing Invoice created" = const(true));
                             RequestFilterFields = "No.", "Person Responsible", Status, "KVSPSAClosing Date";
 
                             trigger OnAfterGetRecord()
@@ -36,12 +36,12 @@ report 50102 "HISBuild up Job Commission"
                                     1:
                                         begin
                                             if "HISCommission Posted (SP)" then
-                                                CurrReport.Skip;
+                                                CurrReport.Skip();
                                             if not ComLib.CreateNewJnlLineToJob(
                                               comJnlLineLoc,
                                               KVSKBACommissionJournalBatch."Journal Template Name", KVSKBACommissionJournalBatch.Name, NextLineNo,
                                               Job) then
-                                                CurrReport.Skip;
+                                                CurrReport.Skip();
                                             comJnlLineLoc."Calculation For" := comJnlLineLoc."Calculation For"::Salesperson;
                                             comJnlLineLoc."Salesperson Code" := "Salesperson/Purchaser".Code;
                                             comJnlLineLoc."Posting Date" := PostDate;
@@ -51,12 +51,12 @@ report 50102 "HISBuild up Job Commission"
                                     2:
                                         begin
                                             if "HISCommission Posted (SP2)" then
-                                                CurrReport.Skip;
+                                                CurrReport.Skip();
                                             if not ComLib.CreateNewJnlLineToJob(
                                               comJnlLineLoc,
                                               KVSKBACommissionJournalBatch."Journal Template Name", KVSKBACommissionJournalBatch.Name, NextLineNo,
                                               Job) then
-                                                CurrReport.Skip;
+                                                CurrReport.Skip();
                                             comJnlLineLoc."Calculation For" := comJnlLineLoc."Calculation For"::"2. Salesperson";
                                             comJnlLineLoc."Salesperson Code" := "Salesperson/Purchaser".Code;
                                             comJnlLineLoc."Posting Date" := PostDate;
@@ -72,16 +72,15 @@ report 50102 "HISBuild up Job Commission"
                                   comJnlLineLoc."Document Date",
                                   comRateTempLoc) > 0
                                 then begin
-                                    comRateTempLoc.Reset;
+                                    comRateTempLoc.Reset();
                                     comRateTempLoc.SetCurrentKey("Level of Detail", "Starting Date");
-                                    comRateTempLoc.FindLast;
+                                    comRateTempLoc.FindLast();
                                     comJnlLineLoc."Product Commission Group" := Job."HISProduct Comm. Grp. Code";
                                     comJnlLineLoc.Validate("Commission Base", comRateTempLoc."Commission Base");
                                     comJnlLineLoc.Validate("Commission %", comRateTempLoc."Commission %");
                                     comJnlLineLoc."Count of valid Comm.-Rates" := comRateTempLoc.Count;
-                                end else begin
+                                end else
                                     comJnlLineLoc."Count of valid Comm.-Rates" := 0;
-                                end;
                                 if comJnlLineLoc."Commission %" <> 0 then begin
                                     comJnlLineLoc.Insert(true);
                                     NextLineNo := NextLineNo + 10000;
@@ -117,20 +116,15 @@ report 50102 "HISBuild up Job Commission"
                         begin
                             case Number of
                                 1:
-                                    begin
-                                        if not (CalculationForSP in [CalculationForSP::Both, CalculationForSP::SP]) then begin
-                                            CurrReport.Skip;
-                                        end;
-                                    end;
+
+                                    if not (CalculationForSP in [CalculationForSP::Both, CalculationForSP::SP]) then
+                                        CurrReport.Skip();
                                 2:
-                                    begin
-                                        if not (CalculationForSP in [CalculationForSP::Both, CalculationForSP::SP2]) then begin
-                                            CurrReport.Skip;
-                                        end;
-                                    end;
-                                else begin
-                                    CurrReport.Skip;
-                                end;
+
+                                    if not (CalculationForSP in [CalculationForSP::Both, CalculationForSP::SP2]) then
+                                        CurrReport.Skip();
+                                else
+                                    CurrReport.Skip();
                             end;
                         end;
 
@@ -162,7 +156,7 @@ report 50102 "HISBuild up Job Commission"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Optionen)
                 {
@@ -220,10 +214,6 @@ report 50102 "HISBuild up Job Commission"
             }
         }
 
-        actions
-        {
-        }
-
         trigger OnOpenPage()
         begin
             if KVSKBACommissionJournalBatch.Name = '' then
@@ -231,13 +221,11 @@ report 50102 "HISBuild up Job Commission"
         end;
     }
 
-    labels
-    {
-    }
+    labels { }
 
     trigger OnPostReport()
     begin
-        Window.Close;
+        Window.Close();
     end;
 
     trigger OnPreReport()
@@ -250,11 +238,11 @@ report 50102 "HISBuild up Job Commission"
         if PostDate = 0D then
             Error(Text003);
 
-        comJnlLineLoc.LockTable;
-        comJnlLineLoc.Reset;
+        comJnlLineLoc.LockTable();
+        comJnlLineLoc.Reset();
         comJnlLineLoc.SetRange("Journal Template Name", KVSKBACommissionJournalBatch."Journal Template Name");
         comJnlLineLoc.SetRange("Journal Batch Name", KVSKBACommissionJournalBatch.Name);
-        if comJnlLineLoc.FindLast then
+        if comJnlLineLoc.FindLast() then
             NextLineNo := comJnlLineLoc."Line No." + 10000
         else
             NextLineNo := 10000;
@@ -266,29 +254,29 @@ report 50102 "HISBuild up Job Commission"
     end;
 
     var
-        KVSKBACommissionJournalBatch: Record KVSKBACommissionJournalBatch;
         CustLedgEntry: Record "Cust. Ledger Entry";
+        KVSKBACommissionJournalBatch: Record KVSKBACommissionJournalBatch;
+        Salesperson: Record "Salesperson/Purchaser";
+        UserSetup: Record "User Setup";
         ComLib: Codeunit HISComLib;
-        Window: Dialog;
-        DocDateFilter: Text[250];
-        PostDescript: Text[30];
-        Text000: Label 'Calling the report is not valid on this place.';
-        NextLineNo: Integer;
         PostDate: Date;
+        Window: Dialog;
+        NextLineNo: Integer;
+        Text000: Label 'Calling the report is not valid on this place.';
         Text001: Label 'You must choose a Salesperson.';
         Text002: Label 'You must put in a Document Date Filter.';
         Text003: Label 'You must put in a Posting Date.';
-        CalculationForSP: Option Both,SP,SP2;
         Text010: Label 'Posted Sales Documents will be handeld ...';
         Text011: Label 'Invoices #1########';
         Text012: Label 'Cr. Memos #2########';
-        InvoiceStatusOnly: Option All,Open,Closed;
-        CreditMemoStatusOnly: Option All,Open,Closed;
+        Text19009275: Label 'Calculation for';
         Text19014806: Label 'Other document filters:';
         Text19051443: Label 'Data for Journal:';
-        Text19009275: Label 'Calculation for';
-        UserSetup: Record "User Setup";
-        Salesperson: Record "Salesperson/Purchaser";
+        CreditMemoStatusOnly: Option All,Open,Closed;
+        InvoiceStatusOnly: Option All,Open,Closed;
+        CalculationForSP: Option Both,SP,SP2;
+        PostDescript: Text[30];
+        DocDateFilter: Text[250];
 
     internal procedure SetCurrentJnlBatch(NewKVSKBACommissionJournalBatch: Record KVSKBACommissionJournalBatch)
     begin
@@ -297,8 +285,8 @@ report 50102 "HISBuild up Job Commission"
 
     internal procedure SetDate(DateFilterText: Text[250])
     var
-        FilterTokens: Codeunit "Filter Tokens";
         GLAccount: Record "G/L Account";
+        FilterTokens: Codeunit "Filter Tokens";
     begin
         FilterTokens.MakeDateFilter(DateFilterText);
         GLAccount.SetFilter("Date Filter", DateFilterText);

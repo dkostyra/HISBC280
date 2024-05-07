@@ -8,6 +8,5 @@ tableextension 50026 "HISSales Invoice Line" extends "Sales Invoice Line"
             DataClassification = CustomerContent;
             TableRelation = "HISCustomer Reference"."Customer Reference No.";
         }
-
     }
 }

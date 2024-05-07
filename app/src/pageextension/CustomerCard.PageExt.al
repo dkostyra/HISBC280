@@ -34,7 +34,6 @@ pageextension 50008 "HISCustomer Card" extends "Customer Card"
             field("HISCredit Booking"; Rec."HISCredit Booking")
             {
                 ApplicationArea = All;
-
             }
         }
         moveafter("Address 2"; "Post Code")
@@ -54,10 +53,9 @@ pageextension 50008 "HISCustomer Card" extends "Customer Card"
                 var
                     AuditMgt: Codeunit "HISNew Audit Management";
                 begin
-                    AuditMgt.CreateAudit(enum::HISAuditTypes::Customer, Rec."No.", Enum::HISAuditDocumentTypes::Empty, '', '', WorkDate(), '');
+                    AuditMgt.CreateAudit(Enum::HISAuditTypes::Customer, Rec."No.", Enum::HISAuditDocumentTypes::Empty, '', '', WorkDate(), '');
                 end;
             }
         }
     }
 }
-

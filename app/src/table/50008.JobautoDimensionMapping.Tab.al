@@ -115,24 +115,6 @@ table 50008 "HISJob auto. Dimension Mapping"
         Error(C_NotImplementedErr, "Field Name Job");
     end;
 
-    local procedure LookUpFieldNo()
-    var
-        Field: Record "Field";
-        FieldsLookUp: Page "Fields Lookup";
-
-    begin
-        Field.FilterGroup := 2;
-        Field.SetRange(TableNo, Database::Job);
-        Field.SetFilter("No.", GetFieldNoFilter());
-        Field.FilterGroup := 0;
-        FieldsLookUp.SetTableView(Field);
-        FieldsLookUp.LookupMode(true);
-        if FieldsLookUp.RunModal() = Action::LookupOK then begin
-            FieldsLookUp.GetRecord(Field);
-            "Field No. Job" := Field."No."
-        end;
-    end;
-
     local procedure GetFieldNoFilter(): Text
     var
         Job: Record Job;
@@ -149,5 +131,23 @@ table 50008 "HISJob auto. Dimension Mapping"
         end;
         FilterString := DelChr(FilterString, '>', '|');
         exit(FilterString);
+    end;
+
+    local procedure LookUpFieldNo()
+    var
+        Field: Record "Field";
+        FieldsLookUp: Page "Fields Lookup";
+
+    begin
+        Field.FilterGroup := 2;
+        Field.SetRange(TableNo, Database::Job);
+        Field.SetFilter("No.", GetFieldNoFilter());
+        Field.FilterGroup := 0;
+        FieldsLookUp.SetTableView(Field);
+        FieldsLookUp.LookupMode(true);
+        if FieldsLookUp.RunModal() = Action::LookupOK then begin
+            FieldsLookUp.GetRecord(Field);
+            "Field No. Job" := Field."No."
+        end;
     end;
 }

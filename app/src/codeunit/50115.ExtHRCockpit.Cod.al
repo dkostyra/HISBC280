@@ -8,16 +8,14 @@ codeunit 50115 "HISExt. HR Cockpit"
         C_KVS_ModuleDeactivatedErr: Label 'The usage of the module %2 is not defined in %1.';
         C_KVS_NameChangeQst: Label '%1 is different to the employee name. The employee name will be used as %1. Do you want to go on with your selection?';
 
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", OnAfterValidateEvent, "Resource Group No.", false, false)]
-    local procedure CheckEffortTypeCombinationAfterValidateResGroupNo(var Rec: Record "KVSPSAHR Cockpit"; var xRec: Record "KVSPSAHR Cockpit"; CurrFieldNo: Integer)
+    local procedure CheckAWFActivated()
+    var
+        HumanResourcesSetupLoc: Record "Human Resources Setup";
     begin
-        CheckEffortTypeCombination(Rec);
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", OnAfterValidateEvent, "HISEffort Type Code", false, false)]
-    local procedure CheckEffortTypeCombinationAfterValidateEffortType(var Rec: Record "KVSPSAHR Cockpit"; var xRec: Record "KVSPSAHR Cockpit"; CurrFieldNo: Integer)
-    begin
-        CheckEffortTypeCombination(Rec);
+        HumanResourcesSetupLoc.Get();
+        if not HumanResourcesSetupLoc."HISUse Agiles Workflow" then
+            Error(C_KVS_ModuleDeactivatedErr, HumanResourcesSetupLoc.TableCaption, C_KVS_ModuleAwF);
+        HumanResourcesSetupLoc.CheckAWFSetup();
     end;
 
     local procedure CheckEffortTypeCombination(var HRCockpitVar: Record "KVSPSAHR Cockpit")
@@ -39,198 +37,6 @@ codeunit 50115 "HISExt. HR Cockpit"
                   HRCockpitVar."HISEffort Type Code", HRCockpitVar.TableCaption, HRCockpitVar."Employee No.");
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnInitNewEmployee, '', false, false)]
-    local procedure FillEffortTypeOnInitNewEmployee(var HRCockpit: Record "KVSPSAHR Cockpit"; var HRCockpitSetup: Record "KVSPSAHR Cockpit Setup")
-    begin
-        HRCockpit."HISEffort Type Code" := HRCockpitSetup."HISDefault Effort Type Code";
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnFillFieldsFromResource, '', false, false)]
-    local procedure TransferOwnFieldsOnFillFieldsFromResource(var HRCockpit: Record "KVSPSAHR Cockpit"; Resource: Record Resource)
-    begin
-        HRCockpit."HISEffort Type Code" := Resource."HISEffort Type Code";
-        if HRCockpit."HISEmployee Type" = HRCockpit."HISEmployee Type"::External then begin
-            HRCockpit."First Name" := Resource.Name;
-            HRCockpit."Last Name" := Resource."Name 2";
-            HRCockpit.Address := Resource.Address;
-            HRCockpit."Address 2" := Resource."Address 2";
-            HRCockpit."Post Code" := Resource."Post Code";
-            HRCockpit.City := Resource.City;
-            HRCockpit."Country/Region Code" := Resource."Country/Region Code";
-            HRCockpit.County := Resource.County;
-        end;
-    end;
-
-    // Todo mit PSA 23.5 oder später, nutzung von  KVSPSATCOnFillFieldsFromVendorBeforeGetVendorBankAccount2 - mit VAR 
-    [EventSubscriber(ObjectType::Table, database::"KVSPSAHR Cockpit", KVSPSATCOnFillFieldsFromVendorBeforeGetVendorBankAccount, '', false, false)]
-    // local procedure TransferOwnFieldsOnFillFieldsFromVendor(Vendor: Record Vendor; var KVSPSAHRCockpit: Record "KVSPSAHR Cockpit")
-    local procedure TransferOwnFieldsOnFillFieldsFromVendor(Vendor: Record Vendor; KVSPSAHRCockpit: Record "KVSPSAHR Cockpit")
-    var
-        ContactLoc: Record Contact;
-    begin
-        if KVSPSAHRCockpit."HISEmployee Type" = KVSPSAHRCockpit."HISEmployee Type"::External then begin
-            if KVSPSAHRCockpit."E-Mail Business" = '' then
-                KVSPSAHRCockpit."E-Mail Business" := Vendor."E-Mail";
-            if KVSPSAHRCockpit."Phone No. Business" = '' then
-                KVSPSAHRCockpit."Phone No. Business" := Vendor."Phone No.";
-            if ContactLoc.Get(Vendor."Primary Contact No.") then begin
-                KVSPSAHRCockpit.Validate("First Name", ContactLoc."First Name");
-                KVSPSAHRCockpit.Validate("Last Name", ContactLoc.Surname);
-                KVSPSAHRCockpit.Abbreviation := ContactLoc.Initials;
-                KVSPSAHRCockpit."Phone No. Business" := ContactLoc."Phone No.";
-                KVSPSAHRCockpit.Address := ContactLoc.Address;
-                KVSPSAHRCockpit."Address 2" := ContactLoc."Address 2";
-                KVSPSAHRCockpit."Post Code" := ContactLoc."Post Code";
-                KVSPSAHRCockpit.City := ContactLoc.City;
-                KVSPSAHRCockpit."E-Mail Business" := ContactLoc."E-Mail";
-                KVSPSAHRCockpit."E-Mail Private" := ContactLoc."E-Mail 2";
-                KVSPSAHRCockpit."Country/Region Code" := ContactLoc."Country/Region Code";
-                KVSPSAHRCockpit."Mobile Phone No." := ContactLoc."Mobile Phone No.";
-            end;
-        end;
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnUpsertUserSetupAfterModifySetup, '', false, false)]
-    local procedure CopyCompanyLocationOnUpsertUserSetup(var HRCockpit: Record "KVSPSAHR Cockpit"; var UserSetup: Record "User Setup")
-    begin
-        if HRCockpit."HISEmployee Type" <> HRCockpit."HISEmployee Type"::Internal then
-            UserSetup."KVSPSAEmployee No." := '';
-        UserSetup."HISCompany Location Code" := HRCockpit."HISCompany Location Code";
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnUpsertResourceAfterModifyResource, '', false, false)]
-    local procedure TransferOwnFieldsOnUpsertResource(var HRCockpit: Record "KVSPSAHR Cockpit"; var Resource: Record Resource)
-    var
-        ShortCutDimArrLoc: array[8] of Code[20];
-    begin
-        Resource.Validate("HISEffort Type Code", HRCockpit."HISEffort Type Code");
-        Clear(ShortCutDimArrLoc);
-        HRCockpit.ShowShortcutDimCode(ShortCutDimArrLoc);
-        Resource.Validate("Global Dimension 1 Code", ShortCutDimArrLoc[1]);
-        Resource.Validate("Global Dimension 2 Code", ShortCutDimArrLoc[2]);
-        if HRCockpit."HISEmployee Type" = HRCockpit."HISEmployee Type"::External then
-            Resource.Type := Enum::"Resource Type"::KVSPSAExtern;
-        if HRCockpit."KVSPSATC Vendor No." <> '' then
-            Resource.Validate("Vendor No.", HRCockpit."KVSPSATC Vendor No.");
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnUpsertEmployeeAfterModifyEmployee, '', false, false)]
-    local procedure TransferOwnFieldsOnUpsertEmployee(var HRCockpit: Record "KVSPSAHR Cockpit"; var Employee: Record Employee)
-    var
-        ShortCutDimArrLoc: array[8] of Code[20];
-    begin
-        Clear(ShortCutDimArrLoc);
-        HRCockpit.ShowShortcutDimCode(ShortCutDimArrLoc);
-        Employee.Validate("Global Dimension 1 Code", ShortCutDimArrLoc[1]);
-        Employee.Validate("Global Dimension 2 Code", ShortCutDimArrLoc[2]);
-    end;
-
-    // Todo mit PSA 23.5 oder später, nutzung von  KVSPSATCOnFillFieldsAfterGetCRKEmployee2 - mit VAR 
-    [EventSubscriber(ObjectType::table, Database::"KVSPSAHR Cockpit", KVSPSATCOnFillFieldsAfterGetCRKEmployee, '', false, false)]
-    local procedure TransferOwnFieldsOnUpsertTEEmployee(KVSPSAHRCockpit: Record "KVSPSAHR Cockpit"; CRKEmployee: Record "CRK Employee");
-    var
-        ShortCutDimArrLoc: array[8] of Code[20];
-    begin
-        Clear(ShortCutDimArrLoc);
-        KVSPSAHRCockpit.ShowShortcutDimCode(ShortCutDimArrLoc);
-        CRKEmployee.Validate("Shortcut Dimension 1 Code", ShortCutDimArrLoc[1]);
-        CRKEmployee.Validate("Shortcut Dimension 2 Code", ShortCutDimArrLoc[2]);
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSATC HR Cockpit", KVSPSATCOnBeforeCheckCreateVendorAndTypeIsUpdateForValidatingVendorFields, '', false, false)]
-    local procedure UpdateContactOnUpsertVendor(var Vendor: Record Vendor; var KVSPSAHRCockpit: Record "KVSPSAHR Cockpit")
-    var
-        Contact: Record Contact;
-    begin
-        if KVSPSAHRCockpit."HISEmployee Type" = KVSPSAHRCockpit."HISEmployee Type"::External then
-            if KVSPSAHRCockpit."KVSPSATC Create Vendor" then begin
-                Vendor.Validate(Contact, KVSPSAHRCockpit.GetFullName(50));
-            end;
-        if Contact.Get(Vendor."Primary Contact No.") then begin
-            Contact.Validate("First Name", KVSPSAHRCockpit."First Name");
-            Contact.Validate(Surname, KVSPSAHRCockpit."Last Name");
-            Contact.Validate(Contact.Initials, KVSPSAHRCockpit.Abbreviation);
-            Contact."Phone No." := KVSPSAHRCockpit."Phone No. Business";
-            Contact.Address := KVSPSAHRCockpit.Address;
-            Contact."Address 2" := KVSPSAHRCockpit."Address 2";
-            Contact."Post Code" := KVSPSAHRCockpit."Post Code";
-            Contact.City := KVSPSAHRCockpit.City;
-            Contact."E-Mail" := KVSPSAHRCockpit."E-Mail Business";
-            Contact."E-Mail 2" := KVSPSAHRCockpit."E-Mail Private";
-            Contact."Country/Region Code" := KVSPSAHRCockpit."Country/Region Code";
-            Contact."Mobile Phone No." := KVSPSAHRCockpit."Mobile Phone No.";
-            Contact.Modify(true);
-        end;
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSATVHRCockpitMgt", KVSPSATVOnUpsertEmployeeT, '', false, false)]
-    local procedure FillOwnFieldsOnUpsertTVEmployee(var KVSPSAHRCockpit: Record "KVSPSAHR Cockpit"; var EmployeeTVX: Record EmployeeTVX)
-    begin
-        EmployeeTVX.Validate("Date of Birth", KVSPSAHRCockpit."Birth Date");
-        EmployeeTVX.Validate("Employment Date", KVSPSAHRCockpit."Employment Date");
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnInitExistingEmployee, '', false, false)]
-    local procedure GetAWfEmployeeOnInitExistingAWFEmployee(var HRCockpit: Record "KVSPSAHR Cockpit"; var HRCockpitSetup: Record "KVSPSAHR Cockpit Setup")
-    begin
-        GetAWfEmployee(HRCockpit);
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnUpsertData, '', false, false)]
-    local procedure UpsertAWFEmployeeOnUpsertData(var HRCockpit: Record "KVSPSAHR Cockpit"; Employee: Record Employee)
-    begin
-        UpsertAWFEmployee(HRCockpit);
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", OnBeforeValidateEvent, "HISCreate aWF Employee", false, false)]
-    local procedure CheckAWFActivatedOnBeforeValidateCreateAWFEmployee(var Rec: Record "KVSPSAHR Cockpit"; var xRec: Record "KVSPSAHR Cockpit"; CurrFieldNo: Integer)
-    begin
-        if Rec."HISCreate aWF Employee" then begin
-            CheckAWFActivated();
-            Rec."HISaWF Employee No." := Rec."Employee No.";
-        end;
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", OnBeforeValidateEvent, "HISaWF Employee No.", false, false)]
-    local procedure ValidationOfBeforeValidateAWFEmployeENo(var Rec: Record "KVSPSAHR Cockpit"; var xRec: Record "KVSPSAHR Cockpit"; CurrFieldNo: Integer)
-    begin
-        if Rec.Type = Rec.Type::New then begin
-            if Rec."HISaWF Employee No." <> '' then
-                CheckAWFActivated();
-            if not TestAWFEmployeeName(Rec) then
-                Rec."HISaWF Employee No." := '';
-        end else
-            if (Rec."HISaWF Employee No." = '') and
-               (xRec."HISaWF Employee No." <> '')
-            then begin
-                if not Confirm(C_KVS_ConnectionLossQst, false) then
-                    Rec."HISaWF Employee No." := xRec."HISaWF Employee No.";
-            end else
-                if Rec."HISaWF Employee No." <> '' then
-                    if not TestAWFEmployeeName(Rec) then
-                        Rec."HISaWF Employee No." := xRec."HISaWF Employee No.";
-    end;
-
-    local procedure CheckAWFActivated()
-    var
-        HumanResourcesSetupLoc: Record "Human Resources Setup";
-    begin
-        HumanResourcesSetupLoc.Get();
-        if not HumanResourcesSetupLoc."HISUse Agiles Workflow" then
-            Error(C_KVS_ModuleDeactivatedErr, HumanResourcesSetupLoc.TableCaption, C_KVS_ModuleAwF);
-        HumanResourcesSetupLoc.CheckAWFSetup();
-    end;
-
-    local procedure TestAWFEmployeeName(var HRCockpitVar: Record "KVSPSAHR Cockpit"): Boolean
-    var
-        AWFEmployeeLoc: Record "aWF - Employee";
-    begin
-        AWFEmployeeLoc.Get(HRCockpitVar."HISaWF Employee No.");
-        if AWFEmployeeLoc.Name <> HRCockpitVar.GetFullName(MaxStrLen(AWFEmployeeLoc.Name)) then
-            exit(Confirm(C_KVS_NameChangeQst, false, C_KVS_AwfEmployeeNameQst));
-        exit(true);
-    end;
-
     local procedure GetAWfEmployee(var HRCockpitVar: Record "KVSPSAHR Cockpit")
     var
         AWFEmployeeLoc: Record "aWF - Employee";
@@ -245,6 +51,16 @@ codeunit 50115 "HISExt. HR Cockpit"
             exit;
         end;
         HRCockpitVar."HISaWF Employee No." := HRCockpitVar."Employee No.";
+    end;
+
+    local procedure TestAWFEmployeeName(var HRCockpitVar: Record "KVSPSAHR Cockpit"): Boolean
+    var
+        AWFEmployeeLoc: Record "aWF - Employee";
+    begin
+        AWFEmployeeLoc.Get(HRCockpitVar."HISaWF Employee No.");
+        if AWFEmployeeLoc.Name <> HRCockpitVar.GetFullName(MaxStrLen(AWFEmployeeLoc.Name)) then
+            exit(Confirm(C_KVS_NameChangeQst, false, C_KVS_AwfEmployeeNameQst));
+        exit(true);
     end;
 
     local procedure UpsertAWFEmployee(var HRCockpitVar: Record "KVSPSAHR Cockpit")
@@ -285,5 +101,186 @@ codeunit 50115 "HISExt. HR Cockpit"
         HRCockpitVar.CopyDefaultDim(Database::"KVSPSAHR Cockpit", HRCockpitVar."Employee No.", Database::"aWF - Employee", HRCockpitVar."Employee No.");
     end;
 
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", OnBeforeValidateEvent, "HISCreate aWF Employee", false, false)]
+    local procedure CheckAWFActivatedOnBeforeValidateCreateAWFEmployee(var Rec: Record "KVSPSAHR Cockpit"; var xRec: Record "KVSPSAHR Cockpit"; CurrFieldNo: Integer)
+    begin
+        if Rec."HISCreate aWF Employee" then begin
+            CheckAWFActivated();
+            Rec."HISaWF Employee No." := Rec."Employee No.";
+        end;
+    end;
 
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", OnAfterValidateEvent, "HISEffort Type Code", false, false)]
+    local procedure CheckEffortTypeCombinationAfterValidateEffortType(var Rec: Record "KVSPSAHR Cockpit"; var xRec: Record "KVSPSAHR Cockpit"; CurrFieldNo: Integer)
+    begin
+        CheckEffortTypeCombination(Rec);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", OnAfterValidateEvent, "Resource Group No.", false, false)]
+    local procedure CheckEffortTypeCombinationAfterValidateResGroupNo(var Rec: Record "KVSPSAHR Cockpit"; var xRec: Record "KVSPSAHR Cockpit"; CurrFieldNo: Integer)
+    begin
+        CheckEffortTypeCombination(Rec);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnUpsertUserSetupAfterModifySetup, '', false, false)]
+    local procedure CopyCompanyLocationOnUpsertUserSetup(var HRCockpit: Record "KVSPSAHR Cockpit"; var UserSetup: Record "User Setup")
+    begin
+        if HRCockpit."HISEmployee Type" <> HRCockpit."HISEmployee Type"::Internal then
+            UserSetup."KVSPSAEmployee No." := '';
+        UserSetup."HISCompany Location Code" := HRCockpit."HISCompany Location Code";
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnInitNewEmployee, '', false, false)]
+    local procedure FillEffortTypeOnInitNewEmployee(var HRCockpit: Record "KVSPSAHR Cockpit"; var HRCockpitSetup: Record "KVSPSAHR Cockpit Setup")
+    begin
+        HRCockpit."HISEffort Type Code" := HRCockpitSetup."HISDefault Effort Type Code";
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSATVHRCockpitMgt, KVSPSATVOnUpsertEmployeeT, '', false, false)]
+    local procedure FillOwnFieldsOnUpsertTVEmployee(var KVSPSAHRCockpit: Record "KVSPSAHR Cockpit"; var EmployeeTVX: Record EmployeeTVX)
+    begin
+        EmployeeTVX.Validate("Date of Birth", KVSPSAHRCockpit."Birth Date");
+        EmployeeTVX.Validate("Employment Date", KVSPSAHRCockpit."Employment Date");
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnInitExistingEmployee, '', false, false)]
+    local procedure GetAWfEmployeeOnInitExistingAWFEmployee(var HRCockpit: Record "KVSPSAHR Cockpit"; var HRCockpitSetup: Record "KVSPSAHR Cockpit Setup")
+    begin
+        GetAWfEmployee(HRCockpit);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnFillFieldsFromResource, '', false, false)]
+    local procedure TransferOwnFieldsOnFillFieldsFromResource(var HRCockpit: Record "KVSPSAHR Cockpit"; Resource: Record Resource)
+    begin
+        HRCockpit."HISEffort Type Code" := Resource."HISEffort Type Code";
+        if HRCockpit."HISEmployee Type" = HRCockpit."HISEmployee Type"::External then begin
+            HRCockpit."First Name" := Resource.Name;
+            HRCockpit."Last Name" := Resource."Name 2";
+            HRCockpit.Address := Resource.Address;
+            HRCockpit."Address 2" := Resource."Address 2";
+            HRCockpit."Post Code" := Resource."Post Code";
+            HRCockpit.City := Resource.City;
+            HRCockpit."Country/Region Code" := Resource."Country/Region Code";
+            HRCockpit.County := Resource.County;
+        end;
+    end;
+
+    // Todo mit PSA 23.5 oder später, nutzung von  KVSPSATCOnFillFieldsFromVendorBeforeGetVendorBankAccount2 - mit VAR
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSATCOnFillFieldsFromVendorBeforeGetVendorBankAccount, '', false, false)]
+    // local procedure TransferOwnFieldsOnFillFieldsFromVendor(Vendor: Record Vendor; var KVSPSAHRCockpit: Record "KVSPSAHR Cockpit")
+    local procedure TransferOwnFieldsOnFillFieldsFromVendor(Vendor: Record Vendor; KVSPSAHRCockpit: Record "KVSPSAHR Cockpit")
+    var
+        ContactLoc: Record Contact;
+    begin
+        if KVSPSAHRCockpit."HISEmployee Type" = KVSPSAHRCockpit."HISEmployee Type"::External then begin
+            if KVSPSAHRCockpit."E-Mail Business" = '' then
+                KVSPSAHRCockpit."E-Mail Business" := Vendor."E-Mail";
+            if KVSPSAHRCockpit."Phone No. Business" = '' then
+                KVSPSAHRCockpit."Phone No. Business" := Vendor."Phone No.";
+            if ContactLoc.Get(Vendor."Primary Contact No.") then begin
+                KVSPSAHRCockpit.Validate("First Name", ContactLoc."First Name");
+                KVSPSAHRCockpit.Validate("Last Name", ContactLoc.Surname);
+                KVSPSAHRCockpit.Abbreviation := ContactLoc.Initials;
+                KVSPSAHRCockpit."Phone No. Business" := ContactLoc."Phone No.";
+                KVSPSAHRCockpit.Address := ContactLoc.Address;
+                KVSPSAHRCockpit."Address 2" := ContactLoc."Address 2";
+                KVSPSAHRCockpit."Post Code" := ContactLoc."Post Code";
+                KVSPSAHRCockpit.City := ContactLoc.City;
+                KVSPSAHRCockpit."E-Mail Business" := ContactLoc."E-Mail";
+                KVSPSAHRCockpit."E-Mail Private" := ContactLoc."E-Mail 2";
+                KVSPSAHRCockpit."Country/Region Code" := ContactLoc."Country/Region Code";
+                KVSPSAHRCockpit."Mobile Phone No." := ContactLoc."Mobile Phone No.";
+            end;
+        end;
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnUpsertEmployeeAfterModifyEmployee, '', false, false)]
+    local procedure TransferOwnFieldsOnUpsertEmployee(var HRCockpit: Record "KVSPSAHR Cockpit"; var Employee: Record Employee)
+    var
+        ShortCutDimArrLoc: array[8] of Code[20];
+    begin
+        Clear(ShortCutDimArrLoc);
+        HRCockpit.ShowShortcutDimCode(ShortCutDimArrLoc);
+        Employee.Validate("Global Dimension 1 Code", ShortCutDimArrLoc[1]);
+        Employee.Validate("Global Dimension 2 Code", ShortCutDimArrLoc[2]);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnUpsertResourceAfterModifyResource, '', false, false)]
+    local procedure TransferOwnFieldsOnUpsertResource(var HRCockpit: Record "KVSPSAHR Cockpit"; var Resource: Record Resource)
+    var
+        ShortCutDimArrLoc: array[8] of Code[20];
+    begin
+        Resource.Validate("HISEffort Type Code", HRCockpit."HISEffort Type Code");
+        Clear(ShortCutDimArrLoc);
+        HRCockpit.ShowShortcutDimCode(ShortCutDimArrLoc);
+        Resource.Validate("Global Dimension 1 Code", ShortCutDimArrLoc[1]);
+        Resource.Validate("Global Dimension 2 Code", ShortCutDimArrLoc[2]);
+        if HRCockpit."HISEmployee Type" = HRCockpit."HISEmployee Type"::External then
+            Resource.Type := Enum::"Resource Type"::KVSPSAExtern;
+        if HRCockpit."KVSPSATC Vendor No." <> '' then
+            Resource.Validate("Vendor No.", HRCockpit."KVSPSATC Vendor No.");
+    end;
+
+    // Todo mit PSA 23.5 oder später, nutzung von  KVSPSATCOnFillFieldsAfterGetCRKEmployee2 - mit VAR
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSATCOnFillFieldsAfterGetCRKEmployee, '', false, false)]
+    local procedure TransferOwnFieldsOnUpsertTEEmployee(KVSPSAHRCockpit: Record "KVSPSAHR Cockpit"; CRKEmployee: Record "CRK Employee");
+    var
+        ShortCutDimArrLoc: array[8] of Code[20];
+    begin
+        Clear(ShortCutDimArrLoc);
+        KVSPSAHRCockpit.ShowShortcutDimCode(ShortCutDimArrLoc);
+        CRKEmployee.Validate("Shortcut Dimension 1 Code", ShortCutDimArrLoc[1]);
+        CRKEmployee.Validate("Shortcut Dimension 2 Code", ShortCutDimArrLoc[2]);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSATC HR Cockpit", KVSPSATCOnBeforeCheckCreateVendorAndTypeIsUpdateForValidatingVendorFields, '', false, false)]
+    local procedure UpdateContactOnUpsertVendor(var Vendor: Record Vendor; var KVSPSAHRCockpit: Record "KVSPSAHR Cockpit")
+    var
+        Contact: Record Contact;
+    begin
+        if KVSPSAHRCockpit."HISEmployee Type" = KVSPSAHRCockpit."HISEmployee Type"::External then
+            if KVSPSAHRCockpit."KVSPSATC Create Vendor" then
+                Vendor.Validate(Contact, KVSPSAHRCockpit.GetFullName(50));
+        if Contact.Get(Vendor."Primary Contact No.") then begin
+            Contact.Validate("First Name", KVSPSAHRCockpit."First Name");
+            Contact.Validate(Surname, KVSPSAHRCockpit."Last Name");
+            Contact.Validate(Contact.Initials, KVSPSAHRCockpit.Abbreviation);
+            Contact."Phone No." := KVSPSAHRCockpit."Phone No. Business";
+            Contact.Address := KVSPSAHRCockpit.Address;
+            Contact."Address 2" := KVSPSAHRCockpit."Address 2";
+            Contact."Post Code" := KVSPSAHRCockpit."Post Code";
+            Contact.City := KVSPSAHRCockpit.City;
+            Contact."E-Mail" := KVSPSAHRCockpit."E-Mail Business";
+            Contact."E-Mail 2" := KVSPSAHRCockpit."E-Mail Private";
+            Contact."Country/Region Code" := KVSPSAHRCockpit."Country/Region Code";
+            Contact."Mobile Phone No." := KVSPSAHRCockpit."Mobile Phone No.";
+            Contact.Modify(true);
+        end;
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnUpsertData, '', false, false)]
+    local procedure UpsertAWFEmployeeOnUpsertData(var HRCockpit: Record "KVSPSAHR Cockpit"; Employee: Record Employee)
+    begin
+        UpsertAWFEmployee(HRCockpit);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", OnBeforeValidateEvent, "HISaWF Employee No.", false, false)]
+    local procedure ValidationOfBeforeValidateAWFEmployeENo(var Rec: Record "KVSPSAHR Cockpit"; var xRec: Record "KVSPSAHR Cockpit"; CurrFieldNo: Integer)
+    begin
+        if Rec.Type = Rec.Type::New then begin
+            if Rec."HISaWF Employee No." <> '' then
+                CheckAWFActivated();
+            if not TestAWFEmployeeName(Rec) then
+                Rec."HISaWF Employee No." := '';
+        end else
+            if (Rec."HISaWF Employee No." = '') and
+               (xRec."HISaWF Employee No." <> '')
+            then begin
+                if not Confirm(C_KVS_ConnectionLossQst, false) then
+                    Rec."HISaWF Employee No." := xRec."HISaWF Employee No.";
+            end else
+                if Rec."HISaWF Employee No." <> '' then
+                    if not TestAWFEmployeeName(Rec) then
+                        Rec."HISaWF Employee No." := xRec."HISaWF Employee No.";
+    end;
 }

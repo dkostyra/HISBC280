@@ -4,23 +4,24 @@ codeunit 50505 "Sub Job Transfer Posting Mgt."
         C_KVS_UsageDiffQst: Label 'The value in line %1 for the transfer posting has a planned value of %2, and an actual value of %3, which makes a difference of %4. Do you want to continue?';
         C_KVS_UsageMissingErr: Label 'In PSP Line %1 the usage from the other job is missing. To continue, post this usage or correct the budgeted total cost.';
 
-    [EventSubscriber(ObjectType::Table, Database::Job, OnBeforeValidateEvent, "KVSPSAClosing Invoice created", false, false)]
-    local procedure CheckPostingsFromSubJobsBeforeSetClosingIvoice(var Rec: Record Job; var xRec: Record Job; CurrFieldNo: Integer)
+    local procedure CheckUsageInPSPLine(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine)
     var
-        WorkPackageLoc: Record "KVSPSAWork Package";
+        DifferenceLoc: Decimal;
     begin
-        if not Rec."KVSPSAClosing Invoice created" then
-            exit;
+        if PSAJobPSPLineVar."Total Cost (LCY)" = 0 then
+            exit; // Yes, could also be used as a filter...
 
-        WorkPackageLoc.Reset();
-        WorkPackageLoc.SetCurrentKey("HISCheckUsageOnClosing Invoice");
-        WorkPackageLoc.SetRange("HISCheckUsageOnClosing Invoice", true);
-        if not WorkPackageLoc.FindSet(false) then
-            exit;
+        if PSAJobPSPLineVar."Usage Total Cost (LCY)" = 0 then
+            Error(C_KVS_UsageMissingErr, PSAJobPSPLineVar.GetLineNoAndUniquePos());
 
-        repeat
-            CheckWorkPackageInPSPLines(Rec."No.", WorkPackageLoc.Code);
-        until WorkPackageLoc.Next() = 0;
+        if PSAJobPSPLineVar."Usage Total Cost (LCY)" <> PSAJobPSPLineVar."Total Cost (LCY)" then begin
+            DifferenceLoc := PSAJobPSPLineVar."Total Cost (LCY)" - PSAJobPSPLineVar."Usage Total Cost (LCY)";
+
+            if DifferenceLoc = 0 then
+                exit;
+            if not Confirm(C_KVS_UsageDiffQst, false, PSAJobPSPLineVar.GetLineNoAndUniquePos(), PSAJobPSPLineVar."Total Cost (LCY)", PSAJobPSPLineVar."Usage Total Cost (LCY)", DifferenceLoc) then
+                Error('');
+        end;
     end;
 
     local procedure CheckWorkPackageInPSPLines(JobNoPar: Code[20]; WorkPackageCodePar: Code[20])
@@ -41,23 +42,22 @@ codeunit 50505 "Sub Job Transfer Posting Mgt."
         until PSAJobPSPLineLoc.Next() = 0;
     end;
 
-    local procedure CheckUsageInPSPLine(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine)
+    [EventSubscriber(ObjectType::Table, Database::Job, OnBeforeValidateEvent, "KVSPSAClosing Invoice created", false, false)]
+    local procedure CheckPostingsFromSubJobsBeforeSetClosingIvoice(var Rec: Record Job; var xRec: Record Job; CurrFieldNo: Integer)
     var
-        DifferenceLoc: Decimal;
+        WorkPackageLoc: Record "KVSPSAWork Package";
     begin
-        if PSAJobPSPLineVar."Total Cost (LCY)" = 0 then
-            exit; // Yes, could also be used as a filter...
+        if not Rec."KVSPSAClosing Invoice created" then
+            exit;
 
-        if PSAJobPSPLineVar."Usage Total Cost (LCY)" = 0 then
-            Error(C_KVS_UsageMissingErr, PSAJobPSPLineVar.GetLineNoAndUniquePos());
+        WorkPackageLoc.Reset();
+        WorkPackageLoc.SetCurrentKey("HISCheckUsageOnClosing Invoice");
+        WorkPackageLoc.SetRange("HISCheckUsageOnClosing Invoice", true);
+        if not WorkPackageLoc.FindSet(false) then
+            exit;
 
-        if PSAJobPSPLineVar."Usage Total Cost (LCY)" <> PSAJobPSPLineVar."Total Cost (LCY)" then begin
-            DifferenceLoc := PSAJobPSPLineVar."Total Cost (LCY)" - PSAJobPSPLineVar."Usage Total Cost (LCY)";
-
-            if DifferenceLoc = 0 then
-                exit;
-            if not Confirm(C_KVS_UsageDiffQst, false, PSAJobPSPLineVar.GetLineNoAndUniquePos(), PSAJobPSPLineVar."Total Cost (LCY)", PSAJobPSPLineVar."Usage Total Cost (LCY)", DifferenceLoc) then
-                Error('');
-        end;
+        repeat
+            CheckWorkPackageInPSPLines(Rec."No.", WorkPackageLoc.Code);
+        until WorkPackageLoc.Next() = 0;
     end;
 }

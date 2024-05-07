@@ -1,6 +1,5 @@
 pageextension 50214 "HISKVSPSAG/L Integration Codes" extends "KVSPSAG/L Integration Codes"
 {
-
     layout
     {
         addafter(Description)
@@ -8,12 +7,10 @@ pageextension 50214 "HISKVSPSAG/L Integration Codes" extends "KVSPSAG/L Integrat
             field("HISShow in Evaluation Template"; Rec."HISShow in Evaluation Template")
             {
                 ApplicationArea = All;
-
             }
             field(HISEvaluationafterClInvoice; Rec.HISEvaluationafterClInvoice)
             {
                 ApplicationArea = All;
-
             }
         }
         addafter(CreditAccountDeactivation)
@@ -21,7 +18,6 @@ pageextension 50214 "HISKVSPSAG/L Integration Codes" extends "KVSPSAG/L Integrat
             field("HISPrint in Job Reporting"; Rec."HISPrint in Job Reporting")
             {
                 ApplicationArea = All;
-
             }
             field("HISText for Job Reporting"; Rec."HISText for Job Reporting")
             {
@@ -31,9 +27,7 @@ pageextension 50214 "HISKVSPSAG/L Integration Codes" extends "KVSPSAG/L Integrat
             field("HISJob Reporting Order"; Rec."HISJob Reporting Order")
             {
                 ApplicationArea = All;
-
             }
         }
     }
 }
-

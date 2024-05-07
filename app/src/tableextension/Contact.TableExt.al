@@ -1,4 +1,4 @@
-tableextension 50079 "HISContact" extends Contact
+tableextension 50079 HISContact extends Contact
 {
     fields
     {

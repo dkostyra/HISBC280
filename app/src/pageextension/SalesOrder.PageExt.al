@@ -7,7 +7,6 @@ pageextension 50021 "HISSales Order" extends "Sales Order"
             field("HISPost ClosingInvoice"; Rec."KVSADVPost ClosingInvoice")
             {
                 ApplicationArea = All;
-
                 Visible = false;
             }
         }
@@ -32,4 +31,3 @@ pageextension 50021 "HISSales Order" extends "Sales Order"
         }
     }
 }
-

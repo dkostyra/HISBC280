@@ -18,6 +18,7 @@ pageextension 50043 "HISPurchase Quote Subform" extends "Purchase Quote Subform"
         {
             field("HISVendor Item No."; Rec."Vendor Item No.")
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -59,4 +60,3 @@ pageextension 50043 "HISPurchase Quote Subform" extends "Purchase Quote Subform"
         }
     }
 }
-

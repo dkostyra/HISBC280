@@ -12,4 +12,3 @@ pageextension 50177 "HISPurch. Return Order Subform" extends "Purchase Return Or
         }
     }
 }
-

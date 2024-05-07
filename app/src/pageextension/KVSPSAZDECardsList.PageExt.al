@@ -23,7 +23,7 @@ pageextension 50264 "HISKVSPSAZDE-Cards List" extends "KVSPSAZDE-Cards List"
 
                 trigger OnAction()
                 begin
-                    rec.PrintTVCard();
+                    Rec.PrintTVCard();
                 end;
             }
             // ToDo : Print JobEntryPerEmployee

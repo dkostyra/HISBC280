@@ -15,7 +15,7 @@ report 50062 "HISUpdate Nonstock Items"
                 trigger OnAfterGetRecord()
                 begin
                     NonstockItem."Item No." := Item."No.";
-                    NonstockItem.modify();
+                    NonstockItem.Modify();
                 end;
             }
         }

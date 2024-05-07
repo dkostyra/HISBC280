@@ -1,14 +1,12 @@
 codeunit 50610 "HISJob Reporting Subscribers"
 {
-    internal procedure PrintJobReporting(var JobVar: Record Job)
+    procedure PrintProjectLblConstrFolder(var JobVar: Record Job)
     var
         JobLoc: Record Job;
     begin
-        JobLoc := JobVar;
-        JobLoc.SetRecFilter();
-        Report.Run(Report::"HISJob Reporting", true, true, JobLoc);
+        JobLoc.SetRange("No.", JobVar."No.");
+        Report.Run(Report::"Project Label Constr. Folder", true, true, JobLoc);
     end;
-
 
     internal procedure PrintDirectoryConstrMgt(var JobVar: Record Job)
     var
@@ -16,6 +14,15 @@ codeunit 50610 "HISJob Reporting Subscribers"
     begin
         JobLoc.SetRange("No.", JobVar."No.");
         Report.Run(Report::"Directory Folder Constr. Mgt.", true, true, JobLoc);
+    end;
+
+    internal procedure PrintJobReporting(var JobVar: Record Job)
+    var
+        JobLoc: Record Job;
+    begin
+        JobLoc := JobVar;
+        JobLoc.SetRecFilter();
+        Report.Run(Report::"HISJob Reporting", true, true, JobLoc);
     end;
 
     [EventSubscriber(ObjectType::Page, Page::"Job Card", OnAfterActionEvent, HISProjectLabelConstr, false, false)]
@@ -28,13 +35,5 @@ codeunit 50610 "HISJob Reporting Subscribers"
     local procedure PrintProjectLblConstrFolderFromPageJobList(var Rec: Record Job)
     begin
         PrintProjectLblConstrFolder(Rec);
-    end;
-
-    procedure PrintProjectLblConstrFolder(var JobVar: Record Job)
-    var
-        JobLoc: Record Job;
-    begin
-        JobLoc.SetRange("No.", JobVar."No.");
-        Report.Run(Report::"Project Label Constr. Folder", true, true, JobLoc);
     end;
 }

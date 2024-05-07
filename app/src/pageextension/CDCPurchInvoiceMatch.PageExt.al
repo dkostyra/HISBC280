@@ -1,6 +1,5 @@
 pageextension 50642 "HISCDC Purch. Invoice Match" extends "CDC Purch. Invoice Match"
 {
-
     layout
     {
         modify(ReceiptLines)
@@ -15,10 +14,10 @@ pageextension 50642 "HISCDC Purch. Invoice Match" extends "CDC Purch. Invoice Ma
 
     trigger OnOpenPage()
     var
-        CDCDocumentCategory: record "CDC Document Category";
+        CDCDocumentCategory: Record "CDC Document Category";
     begin
         PurchReceiptLinesVisible :=
             not (CDCDocumentCategory.Get(Rec."Document Category Code") and
-                (CDCDocumentCategory."HISDocument Type" = Enum::HISCDCDocumentType::"OrderConfirmation"));
+                (CDCDocumentCategory."HISDocument Type" = Enum::HISCDCDocumentType::OrderConfirmation));
     end;
 }

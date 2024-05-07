@@ -78,9 +78,7 @@ report 50056 "HISCreate KWP Export"
         }
     }
 
-    labels
-    {
-    }
+    labels { }
 
     trigger OnPostReport()
     var
@@ -106,61 +104,36 @@ report 50056 "HISCreate KWP Export"
         Text001: Label 'Cust. Ledger Entry No. %1 was already exported. Do you want to skip already exportded Ledger Entries?';
         TextDialog: Label 'Export ########1 ########2';
 
-    local procedure GetBalAccNo(pCustLEntry: Record "Cust. Ledger Entry"): Code[20]
+    local procedure CheckAlreadyExported(pEntryNo: Integer): Boolean
     var
-        rGLEntry: Record "G/L Entry";
+        rExpKWP: Record "HISExport KWP";
+        bFound: Boolean;
     begin
-        if pCustLEntry."Document Type" = pCustLEntry."Document Type"::Payment then
-            exit(pCustLEntry."Bal. Account No.");
-        rGLEntry.SetRange("Document No.", pCustLEntry."Document No.");
-        rGLEntry.SetRange("Document Type", pCustLEntry."Document Type");  //DAKO++
-        rGLEntry.SetRange("Posting Date", pCustLEntry."Posting Date");
-        if rGLEntry.FindFirst() then
-            exit(rGLEntry."G/L Account No.");
-        exit('');
-    end;
-
-    local procedure GetEntryDescr(pCustLEntry: Record "Cust. Ledger Entry"): Text[50]
-    var
-        rGLEntry: Record "G/L Entry";
-    begin
-        rGLEntry.SetRange("Document No.", pCustLEntry."Document No.");
-        rGLEntry.SetRange("Posting Date", pCustLEntry."Posting Date");
-        rGLEntry.SetRange("Document Type", pCustLEntry."Document Type");
-        //rGLEntry.SETRANGE("Gen. Posting Type",rGLEntry."Gen. Posting Type"::Sale);
-        if rGLEntry.FindFirst() then
-            exit(rGLEntry.Description);
-        exit('');
-    end;
-
-    local procedure GetVatPrdGrp(pCustLEntry: Record "Cust. Ledger Entry"): Decimal
-    var
-        rGLEntry: Record "G/L Entry";
-        rVATPostingSetup: Record "VAT Posting Setup";
-    begin
-        rGLEntry.SetRange("Document No.", pCustLEntry."Document No.");
-        rGLEntry.SetRange("Posting Date", pCustLEntry."Posting Date");
-        rGLEntry.SetRange("Gen. Posting Type", rGLEntry."Gen. Posting Type"::Sale);
-        if rGLEntry.FindFirst() then begin
-            rVATPostingSetup.Get(rGLEntry."VAT Bus. Posting Group", rGLEntry."VAT Prod. Posting Group");
-            exit(rVATPostingSetup."VAT %");
+        rExpKWP.SetCurrentKey("Ledger Entry No.");
+        rExpKWP.SetRange("Ledger Entry No.", pEntryNo);
+        rExpKWP.SetRange(Exported, true);
+        bFound := false;
+        if rExpKWP.FindFirst() then begin
+            bFound := true;
+            if DoNotAskAgain = false then begin
+                if Confirm(Text001, true, pEntryNo) then
+                    SkipAlreadyExported := true;
+                DoNotAskAgain := true;
+            end;
         end;
-        exit(0);
+        exit(bFound);
     end;
 
-    local procedure GetNextExportNo()
+    local procedure CheckOpenInvoice(pInvNo: Code[20]): Boolean
     var
-        ExportLine: Record "HISExport KWP";
+        CustLEntry: Record "Cust. Ledger Entry";
     begin
-        if ExportLine.FindLast() then
-            ExportNo := ExportLine."Export No." + 1
-        else
-            ExportNo := 1;
-    end;
-
-    local procedure GetDocNoForPayment(pEntryNo: Integer; pCustNo: Code[20]): Code[20]
-    begin
-        exit(FindApplnEntriesDtldtLedgEntry("Cust. Ledger Entry"));
+        CustLEntry.SetCurrentKey("Document No.");
+        CustLEntry.SetRange("Document Type", CustLEntry."Document Type"::Invoice);
+        CustLEntry.SetRange("Document No.", pInvNo);
+        if CustLEntry.FindFirst() then
+            exit(CustLEntry.Open);
+        exit(false);
     end;
 
     local procedure FindApplnEntriesDtldtLedgEntry(pCustLEntry: Record "Cust. Ledger Entry"): Code[20]
@@ -202,35 +175,60 @@ report 50056 "HISCreate KWP Export"
             until DtldCustLedgEntry1.Next() = 0;
     end;
 
-    local procedure CheckAlreadyExported(pEntryNo: Integer): Boolean
+    local procedure GetBalAccNo(pCustLEntry: Record "Cust. Ledger Entry"): Code[20]
     var
-        rExpKWP: Record "HISExport KWP";
-        bFound: Boolean;
+        rGLEntry: Record "G/L Entry";
     begin
-        rExpKWP.SetCurrentKey("Ledger Entry No.");
-        rExpKWP.SetRange("Ledger Entry No.", pEntryNo);
-        rExpKWP.SetRange(Exported, true);
-        bFound := false;
-        if rExpKWP.FindFirst() then begin
-            bFound := true;
-            if DoNotAskAgain = false then begin
-                if Confirm(Text001, true, pEntryNo) then
-                    SkipAlreadyExported := true;
-                DoNotAskAgain := true;
-            end;
-        end;
-        exit(bFound);
+        if pCustLEntry."Document Type" = pCustLEntry."Document Type"::Payment then
+            exit(pCustLEntry."Bal. Account No.");
+        rGLEntry.SetRange("Document No.", pCustLEntry."Document No.");
+        rGLEntry.SetRange("Document Type", pCustLEntry."Document Type");  //DAKO++
+        rGLEntry.SetRange("Posting Date", pCustLEntry."Posting Date");
+        if rGLEntry.FindFirst() then
+            exit(rGLEntry."G/L Account No.");
+        exit('');
     end;
 
-    local procedure CheckOpenInvoice(pInvNo: Code[20]): Boolean
-    var
-        CustLEntry: Record "Cust. Ledger Entry";
+    local procedure GetDocNoForPayment(pEntryNo: Integer; pCustNo: Code[20]): Code[20]
     begin
-        CustLEntry.SetCurrentKey("Document No.");
-        CustLEntry.SetRange("Document Type", CustLEntry."Document Type"::Invoice);
-        CustLEntry.SetRange("Document No.", pInvNo);
-        if CustLEntry.FindFirst() then
-            exit(CustLEntry.Open);
-        exit(false);
+        exit(FindApplnEntriesDtldtLedgEntry("Cust. Ledger Entry"));
+    end;
+
+    local procedure GetEntryDescr(pCustLEntry: Record "Cust. Ledger Entry"): Text[50]
+    var
+        rGLEntry: Record "G/L Entry";
+    begin
+        rGLEntry.SetRange("Document No.", pCustLEntry."Document No.");
+        rGLEntry.SetRange("Posting Date", pCustLEntry."Posting Date");
+        rGLEntry.SetRange("Document Type", pCustLEntry."Document Type");
+        //rGLEntry.SETRANGE("Gen. Posting Type",rGLEntry."Gen. Posting Type"::Sale);
+        if rGLEntry.FindFirst() then
+            exit(rGLEntry.Description);
+        exit('');
+    end;
+
+    local procedure GetNextExportNo()
+    var
+        ExportLine: Record "HISExport KWP";
+    begin
+        if ExportLine.FindLast() then
+            ExportNo := ExportLine."Export No." + 1
+        else
+            ExportNo := 1;
+    end;
+
+    local procedure GetVatPrdGrp(pCustLEntry: Record "Cust. Ledger Entry"): Decimal
+    var
+        rGLEntry: Record "G/L Entry";
+        rVATPostingSetup: Record "VAT Posting Setup";
+    begin
+        rGLEntry.SetRange("Document No.", pCustLEntry."Document No.");
+        rGLEntry.SetRange("Posting Date", pCustLEntry."Posting Date");
+        rGLEntry.SetRange("Gen. Posting Type", rGLEntry."Gen. Posting Type"::Sale);
+        if rGLEntry.FindFirst() then begin
+            rVATPostingSetup.Get(rGLEntry."VAT Bus. Posting Group", rGLEntry."VAT Prod. Posting Group");
+            exit(rVATPostingSetup."VAT %");
+        end;
+        exit(0);
     end;
 }

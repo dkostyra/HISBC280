@@ -1,4 +1,4 @@
-pageextension 50640 "HISCDCDocumentListWithImage" extends "CDC Document List With Image"
+pageextension 50640 HISCDCDocumentListWithImage extends "CDC Document List With Image"
 {
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
@@ -13,14 +13,11 @@ pageextension 50640 "HISCDCDocumentListWithImage" extends "CDC Document List Wit
             field("HISE-Mail Date"; Rec."E-Mail Date")
             {
                 ApplicationArea = All;
-
             }
             field("HISE-Mail Subject"; Rec."E-Mail Subject")
             {
                 ApplicationArea = All;
-
             }
         }
     }
 }
-

@@ -1,22 +1,13 @@
-tableextension 50158 "HISPSAJobEvaluationTemplateLi" extends KVSPSAJobEvaluationTemplateLi
+tableextension 50158 HISPSAJobEvaluationTemplateLi extends KVSPSAJobEvaluationTemplateLi
 {
     fields
     {
-        field(50610; "HISAddition Type"; enum HISAdditionType)
+        field(50610; "HISAddition Type"; Enum HISAdditionType)
         {
             Caption = 'Addition Type';
             DataClassification = CustomerContent;
         }
     }
-
-    internal procedure GetPrevInputAmt(): Decimal
-    var
-        KVSPSAPostedJobEvalTemplateLi: Record KVSPSAPostedJobEvalTemplateLi;
-    begin
-        if FindLastInputLine(KVSPSAPostedJobEvalTemplateLi) then
-            exit(KVSPSAPostedJobEvalTemplateLi."Input Amount");
-        exit(0);
-    end;
 
     internal procedure GetPrevEvalAmount(): Decimal
     var
@@ -24,6 +15,15 @@ tableextension 50158 "HISPSAJobEvaluationTemplateLi" extends KVSPSAJobEvaluation
     begin
         if FindLastInputLine(KVSPSAPostedJobEvalTemplateLi) then
             exit(KVSPSAPostedJobEvalTemplateLi."Evaluation Amount");
+        exit(0);
+    end;
+
+    internal procedure GetPrevInputAmt(): Decimal
+    var
+        KVSPSAPostedJobEvalTemplateLi: Record KVSPSAPostedJobEvalTemplateLi;
+    begin
+        if FindLastInputLine(KVSPSAPostedJobEvalTemplateLi) then
+            exit(KVSPSAPostedJobEvalTemplateLi."Input Amount");
         exit(0);
     end;
 

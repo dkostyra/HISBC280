@@ -11,14 +11,14 @@ pageextension 50110 "HISContact List" extends "Contact List"
             }
             field(HISSystemCreatedAt; Rec.SystemCreatedAt)
             {
-                Caption = 'Created On';
                 ApplicationArea = All;
+                Caption = 'Created On';
             }
             field(HISBlocked; Rec.HISBlocked)
             {
                 ApplicationArea = All;
             }
-            field(KVSKBAEMailAllowed; Rec.KVSKBAEMailAllowed)
+            field(HISKVSKBAEMailAllowed; Rec.KVSKBAEMailAllowed)
             {
                 ApplicationArea = All;
             }
@@ -47,7 +47,7 @@ pageextension 50110 "HISContact List" extends "Contact List"
                 ApplicationArea = All;
                 Visible = false;
             }
-            field(KVSKBANoofPurchaseQuotes; Rec.KVSKBANoofPurchaseQuotes)
+            field(HISKVSKBANoofPurchaseQuotes; Rec.KVSKBANoofPurchaseQuotes)
             {
                 ApplicationArea = All;
             }
@@ -102,7 +102,6 @@ pageextension 50110 "HISContact List" extends "Contact List"
                 Visible = false;
             }
         }
-
     }
     actions
     {
@@ -118,7 +117,7 @@ pageextension 50110 "HISContact List" extends "Contact List"
                 var
                     NewAuditManagment: Codeunit "HISNew Audit Management";
                 begin
-                    NewAuditManagment.CreateAudit(enum::HISAuditTypes::Contact, Rec."No.", Enum::HISAuditDocumentTypes::Empty /**/, '', '', 0D, '');
+                    NewAuditManagment.CreateAudit(Enum::HISAuditTypes::Contact, Rec."No.", Enum::HISAuditDocumentTypes::Empty /**/, '', '', 0D, '');
                 end;
             }
         }
@@ -132,28 +131,15 @@ pageextension 50110 "HISContact List" extends "Contact List"
     end;
 
     var
+        UserManagement: Codeunit HISUserManagement;
         GlobalLastJobNo: Code[20];
         GlobalLastJobDescription: Text[100];
-        UserManagement: Codeunit HISUserManagement;
 
     trigger OnAfterGetRecord()
     begin
-        Rec.Calcfields("HISLast Purchase Invoice No.");
+        Rec.CalcFields("HISLast Purchase Invoice No.");
         GlobalLastJobNo := GetLastJobNoPurch();
         GlobalLastJobDescription := GetJobDescription();
-    end;
-
-    local procedure GetLastJobNoPurch(): Code[20]
-    var
-        PurchaseInvoice: Record "Purch. Inv. Header";
-    begin
-        if Rec."HISLast Purchase Invoice No." = '' then
-            exit('');
-
-        if not PurchaseInvoice.Get(Rec."HISLast Purchase Invoice No.") then
-            exit('');
-
-        exit(PurchaseInvoice."KVSPSAJob No.")
     end;
 
     local procedure GetJobDescription(): Text[100]
@@ -168,5 +154,17 @@ pageextension 50110 "HISContact List" extends "Contact List"
 
         exit(Job.Description)
     end;
-}
 
+    local procedure GetLastJobNoPurch(): Code[20]
+    var
+        PurchaseInvoice: Record "Purch. Inv. Header";
+    begin
+        if Rec."HISLast Purchase Invoice No." = '' then
+            exit('');
+
+        if not PurchaseInvoice.Get(Rec."HISLast Purchase Invoice No.") then
+            exit('');
+
+        exit(PurchaseInvoice."KVSPSAJob No.")
+    end;
+}

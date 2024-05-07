@@ -37,4 +37,3 @@ page 50054 "HISEquipment Spare Parts Sub"
         end;
     end;
 }
-

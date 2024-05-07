@@ -32,9 +32,7 @@ report 50012 "HISDelete Job Eval. Templates"
         }
     }
 
-    labels
-    {
-    }
+    labels { }
 
     var
         DeleteTemplatesQst: Label 'Do you want to delete the Job Evaluation Templates?';

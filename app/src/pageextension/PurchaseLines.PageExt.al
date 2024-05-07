@@ -22,4 +22,3 @@ pageextension 50091 "HISPurchase Lines" extends "Purchase Lines"
             exit('');
     end;
 }
-

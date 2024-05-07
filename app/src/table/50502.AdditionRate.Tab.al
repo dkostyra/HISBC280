@@ -43,7 +43,7 @@ table 50502 HISAdditionRate
         {
             Caption = 'Job No.';
             NotBlank = false;
-            tablerelation = Job;
+            TableRelation = Job;
 
             trigger OnValidate()
             var
@@ -62,7 +62,7 @@ table 50502 HISAdditionRate
             NotBlank = false;
             TableRelation = "Responsibility Center";
         }
-        field(10; "EndingDate"; Date)
+        field(10; EndingDate; Date)
         {
             Caption = 'Ending Date';
             Editable = false;
@@ -72,12 +72,12 @@ table 50502 HISAdditionRate
                 CheckDate();
             end;
         }
-        field(11; "AdditionPercentage"; Decimal)
+        field(11; AdditionPercentage; Decimal)
         {
             Caption = 'Addition %';
             DecimalPlaces = 2 : 5;
         }
-        field(12; "DefaultAdditionPercentage"; Decimal)
+        field(12; DefaultAdditionPercentage; Decimal)
         {
             Caption = 'Default Addition %';
             Editable = false;
@@ -111,16 +111,16 @@ table 50502 HISAdditionRate
 
     var
 
-    local procedure CheckDate()
+    internal procedure UpdateDefaultRate()
     var
-        StartingDateAfterEndingDateErr: Label 'Starting Date must not be after Ending Date.';
+        AdditionRate: Record HISAdditionRate;
     begin
-        if (Rec.StartingDate = 0D) or
-           (Rec."EndingDate" = 0D)
-        then
-            exit;
-        if Rec.StartingDate > Rec."EndingDate" then
-            Error(StartingDateAfterEndingDateErr);
+        if Rec.ResponsibilityCenter <> '' then begin
+            if not AdditionRate.Get(Rec.ResponsibilityCenter, '', Rec.AdditionCode, Rec.GeneralProductPostingGroup, Rec.StartingDate) then
+                if AdditionRate.Get('', '', Rec.AdditionCode, Rec.GeneralProductPostingGroup, Rec.StartingDate) then;
+        end else
+            if AdditionRate.Get('', '', Rec.AdditionCode, Rec.GeneralProductPostingGroup, Rec.StartingDate) then;
+        Rec.DefaultAdditionPercentage := AdditionRate.AdditionPercentage;
     end;
 
     local procedure AdaptOtherLines(FromInsertTrigger: Boolean)
@@ -136,7 +136,7 @@ table 50502 HISAdditionRate
         OldAdditionRate.SetFilter(StartingDate, '<%1', Rec.StartingDate);
         if OldAdditionRate.FindLast() then
             if FromInsertTrigger then begin
-                OldAdditionRate."EndingDate" := Rec.StartingDate - 1;
+                OldAdditionRate.EndingDate := Rec.StartingDate - 1;
                 OldAdditionRate.Modify(false);
             end;
 
@@ -149,29 +149,29 @@ table 50502 HISAdditionRate
         FutureAdditionRate.SetFilter(StartingDate, '>%1', Rec.StartingDate);
         if FutureAdditionRate.FindFirst() then begin
             if FromInsertTrigger then
-                Rec."EndingDate" := FutureAdditionRate.StartingDate - 1
+                Rec.EndingDate := FutureAdditionRate.StartingDate - 1
             else
                 if OldAdditionRate.StartingDate <> 0D then begin
-                    OldAdditionRate."EndingDate" := FutureAdditionRate.StartingDate - 1;
+                    OldAdditionRate.EndingDate := FutureAdditionRate.StartingDate - 1;
                     OldAdditionRate.Modify(false);
                 end;
         end else
             if not FromInsertTrigger then
                 if OldAdditionRate.StartingDate <> 0D then begin
-                    OldAdditionRate."EndingDate" := 0D;
+                    OldAdditionRate.EndingDate := 0D;
                     OldAdditionRate.Modify(false);
                 end;
     end;
 
-    internal procedure UpdateDefaultRate()
+    local procedure CheckDate()
     var
-        AdditionRate: Record HISAdditionRate;
+        StartingDateAfterEndingDateErr: Label 'Starting Date must not be after Ending Date.';
     begin
-        if Rec.ResponsibilityCenter <> '' then begin
-            if not AdditionRate.Get(Rec.ResponsibilityCenter, '', Rec.AdditionCode, Rec.GeneralProductPostingGroup, Rec.StartingDate) then
-                if AdditionRate.Get('', '', Rec.AdditionCode, Rec.GeneralProductPostingGroup, Rec.StartingDate) then;
-        end else
-            if AdditionRate.Get('', '', Rec.AdditionCode, Rec.GeneralProductPostingGroup, Rec.StartingDate) then;
-        Rec."DefaultAdditionPercentage" := AdditionRate."AdditionPercentage";
+        if (Rec.StartingDate = 0D) or
+           (Rec.EndingDate = 0D)
+        then
+            exit;
+        if Rec.StartingDate > Rec.EndingDate then
+            Error(StartingDateAfterEndingDateErr);
     end;
 }

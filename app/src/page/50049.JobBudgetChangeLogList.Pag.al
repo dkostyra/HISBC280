@@ -31,4 +31,3 @@ page 50049 "HISJob Budget Change Log List"
         }
     }
 }
-

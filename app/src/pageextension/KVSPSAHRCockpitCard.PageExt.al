@@ -76,7 +76,6 @@ pageextension 50238 "HISKVSPSAHR Cockpit Card" extends "KVSPSAHR Cockpit Card"
             field("HISCompany Location Code"; Rec."HISCompany Location Code")
             {
                 ApplicationArea = All;
-
             }
             field("HISAdministration Project No."; Rec."HISAdministration Project No.")
             {
@@ -156,7 +155,6 @@ pageextension 50238 "HISKVSPSAHR Cockpit Card" extends "KVSPSAHR Cockpit Card"
 
         EditSAPFields: Boolean;
         ShowAWFFields: Boolean;
-
 
     local procedure CheckSAPInterfaceActive()
     var

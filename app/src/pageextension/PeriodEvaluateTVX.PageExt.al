@@ -36,14 +36,14 @@ pageextension 50432 HISPeriodEvaluateTVX extends PeriodEvaluateTVX
         DatevAbsenceDescriptionTxt: Label 'Fill Absent Times', MaxLength = 50;
         DatevPaymentDescriptionTxt: Label 'Fill Datev Pay', MaxLength = 50;
         DatevPaymentTok: Label 'TV/F/DATEV', MaxLength = 10;
+        DatevPayTok: Label 'TV/S/PAY', MaxLength = 10;
         DialogTitleTxt: Label 'Summary of payroll data';
         NoPathFoundMsg: Label 'No destination path found.';
+        ProcessNumberMustBeASumErr: Label 'Process-Number has to be a sum';
+        ProcessNumberNotAvailableErr: Label 'Process-Number not avaible';
+        ProcessNumberNotCorrectErr: Label 'Process-Number not correct';
         Progress001Txt: Label 'Employee No. ##############1#\';
         Progress002Txt: Label 'Name           ##############2#\';
-        ProcessNumberNotCorrectErr: Label 'Process-Number not correct';
-        ProcessNumberNotAvailableErr: Label 'Process-Number not avaible';
-        ProcessNumberMustBeASumErr: Label 'Process-Number has to be a sum';
-        DatevPayTok: Label 'TV/S/PAY', MaxLength = 10;
         StartInterfaceQst: Label 'Do you want to start the Individual-Interface';
         TransfercompletedMsg: Label 'Transfer of the individual interface completed.';
 

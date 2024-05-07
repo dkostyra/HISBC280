@@ -4,6 +4,41 @@ codeunit 50008 "HISWorkflow Nofification Mgt."
         FieldExaminationTxt: Label '-- %1: %2: field examinatino completed by %3 --';
         ManualCompleteTxt: Label '-- %1: %2: manual completion by %3 --';
         UserNameTextLbl: Label '-- %1 --';
+
+    local procedure WriteNoteForPublicWorkflowComment(var ToDo: Record "aWF - To-do"; MyNoteText: Text)
+    var
+        Workflow: Record "aWF - Workflow";
+        UserLoc: Record User;
+        TargetAssgntURIMgt: Codeunit "aWF - Target Asgmt. URI Mgt.";
+        WKFLMiscManagement: Codeunit "aWF - WKFL Misc. Management";
+        AssignRecRef: RecordRef;
+        HideDialog: Boolean;
+        Notify: Boolean;
+        MyStringChar1: Text[1];
+        MyDescription: Text[250];
+        MyUrl: Text[1024];
+    begin
+        // Based on WriteNoteForPublicWorkflowComment in Codeunit 5128027
+        if not Workflow.Get(ToDo."Workflow Code") then
+            exit;
+
+        MyStringChar1[1] := 10;
+
+        UserLoc.Get(UserSecurityId());
+        MyNoteText :=
+          StrSubstNo(UserNameTextLbl, UserLoc."Full Name") + MyStringChar1 +
+          MyNoteText;
+
+        HideDialog := false;
+        Notify := false;
+        AssignRecRef.Get(Workflow."Assigned To RecordID");
+        MyUrl := TargetAssgntURIMgt.PickRecordAndBuildURI(AssignRecRef, HideDialog);
+        AssignRecRef.Get(Workflow."Assigned To RecordID");
+        MyDescription := Format(AssignRecRef.RecordId);
+        if ToDo."Copy Comment as Note to User" <> '' then
+            Notify := true;
+        WKFLMiscManagement.AddLinkNote(AssignRecRef, MyUrl, MyDescription, MyNoteText, Notify, ToDo."Copy Comment as Note to User");
+    end;
     // ToDo : Workflow Notification CustomizeMailSubject
     // [EventSubscriber(ObjectType::Codeunit, 5128411, 'OnSendMailBySMTPBeforeSMTPMailCreateMessage', '', false, false)]
     // local procedure CustomizeMailSubjectBeforeCreateSMTPMail(var SenderName: Text; var SenderAddress: Text; var RecipientAddress: Text; var Subject: Text; var Body: Text; var aWFNotifiBodyTextBufferKeywordTemp: Record "aWF - Notifi. Body Text Buffer" temporary; var aWFNotifiBodyTextBufferCommentTemp: Record "aWF - Notifi. Body Text Buffer" temporary; Todo: Record "aWF - To-do"; xTodo: Record "aWF - To-do"; TodoStatusName: Text[30]; xTodoStatusName: Text[30]; UrlRTCSource: Text; UrlRTCTodo: Text; UrlWebClientSource: Text; UrlWebClientTodo: Text; RepetitionofNotification: Integer)
@@ -85,40 +120,5 @@ codeunit 50008 "HISWorkflow Nofification Mgt."
 
                 WriteNoteForPublicWorkflowComment(Todo, StrSubstNo(FieldExaminationTxt, Todo."No.", Todo.Description, FinishedByLoc) + CommentTextLoc);
         end;
-    end;
-
-    local procedure WriteNoteForPublicWorkflowComment(var ToDo: Record "aWF - To-do"; MyNoteText: Text)
-    var
-        Workflow: Record "aWF - Workflow";
-        UserLoc: Record User;
-        TargetAssgntURIMgt: Codeunit "aWF - Target Asgmt. URI Mgt.";
-        WKFLMiscManagement: Codeunit "aWF - WKFL Misc. Management";
-        AssignRecRef: RecordRef;
-        HideDialog: Boolean;
-        Notify: Boolean;
-        MyStringChar1: Text[1];
-        MyDescription: Text[250];
-        MyUrl: Text[1024];
-    begin
-        // Based on WriteNoteForPublicWorkflowComment in Codeunit 5128027
-        if not Workflow.Get(ToDo."Workflow Code") then
-            exit;
-
-        MyStringChar1[1] := 10;
-
-        UserLoc.Get(UserSecurityId());
-        MyNoteText :=
-          StrSubstNo(UserNameTextLbl, UserLoc."Full Name") + MyStringChar1 +
-          MyNoteText;
-
-        HideDialog := false;
-        Notify := false;
-        AssignRecRef.Get(Workflow."Assigned To RecordID");
-        MyUrl := TargetAssgntURIMgt.PickRecordAndBuildURI(AssignRecRef, HideDialog);
-        AssignRecRef.Get(Workflow."Assigned To RecordID");
-        MyDescription := Format(AssignRecRef.RecordId);
-        if ToDo."Copy Comment as Note to User" <> '' then
-            Notify := true;
-        WKFLMiscManagement.AddLinkNote(AssignRecRef, MyUrl, MyDescription, MyNoteText, Notify, ToDo."Copy Comment as Note to User");
     end;
 }

@@ -212,7 +212,6 @@ ApplicationArea = KVSAZBase;
 }
 field("Customer Reference No."; Rec."Customer Reference No.")
 {
-
 }
 field("Date of Invoice"; Rec."Date of Invoice")
 {
@@ -267,7 +266,6 @@ ApplicationArea = KVSAZBase;
 }
 field("G/L Account No."; Rec."G/L Account No.")
 {
-
 }
 field(Description; Rec.Description)
 {
@@ -275,7 +273,6 @@ ApplicationArea = KVSAZBase;
 }
 field("Description 2"; Rec."Description 2")
 {
-
 }
 field("Cumulative Advance"; Rec."Cumulative Advance")
 {
@@ -299,12 +296,10 @@ ApplicationArea = KVSAZBase;
 }
 field("Posting Date"; Rec."Posting Date")
 {
-
 }
 field("Remaining Amount (LCY)"; CalcRemainingAmtLCY)
 {
 Caption = 'Remaining Amount (LCY)';
-
 
 trigger OnLookup(var Text: Text): Boolean
 var
@@ -318,7 +313,6 @@ end;
 field(CalcExpRcptDate; CalcExpRcptDate)
 {
 Caption = 'Expected Receipt of Payment';
-
 }
 field("Posted Closure Inv. No."; Rec."Posted Closure Inv. No.")
 {
@@ -335,7 +329,6 @@ Editable = "Job No.Editable";
 field(GetJobDescription; GetJobDescription)
 {
 Caption = 'Job Description';
-
 }
 field("Work Package Code"; Rec."KVSPSAADVWork Package Code")
 {
@@ -391,8 +384,6 @@ Visible = false;
 }
 FIELD("HISGuarantee Statement No."; Rec."Guarantee Statement No.")
 {
-
-
 trigger OnValidate()
 begin
 // Start KVS003.mfe
@@ -409,15 +400,12 @@ end;
 }
 FIELD("HISGuarantee Statement Status"; Rec."Guarantee Statement Status")
 {
-
 }
 field("Milestone Date"; Rec."Milestone Date")
 {
-
 }
 field("Milestone UserID"; Rec."Milestone UserID")
 {
-
 }
 field("Advance Credit Memo No."; Rec."Advance Credit Memo No.") { }
 }
@@ -1557,4 +1545,3 @@ end;
 end;
 */
 }
-

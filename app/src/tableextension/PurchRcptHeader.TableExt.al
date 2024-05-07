@@ -17,9 +17,7 @@ tableextension 50029 "HISPurch.Rcpt.Header" extends "Purch. Rcpt. Header"
     }
     keys
     {
-        key(HISKey1; "HISDocument Archived")
-        {
-        }
+        key(HISKey1; "HISDocument Archived") { }
         // TODO : Check with newer Version 24.0
     }
 }

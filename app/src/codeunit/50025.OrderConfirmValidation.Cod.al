@@ -53,89 +53,50 @@ codeunit 50025 "HISOrder Confirm. - Validation"
     var
         Template: Record "CDC Template";
 
-    local procedure CheckTemplate(var DocumentVar: Record "CDC Document")
+    internal procedure GetLineCaptions(var DocumentVar: Record "CDC Document"; var FieldCaptionsVar: array[20] of Text[250])
+    var
+        "Field": Record "CDC Template Field";
+        I: Integer;
     begin
-        if not Template.Get(DocumentVar."Template No.") then
-            exit;
+        // Code based on Function "GetCaptions" of Page "Document Lines ListPart 2"
+        Clear(FieldCaptionsVar);
 
-        Template.TestField("Purch. Inv. Reg. Step 1", Template."Purch. Inv. Reg. Step 1"::"Match & Update Order");
-        Template.TestField("Purch. Match Invoice", Template."Purch. Match Invoice"::"Order Only");
+        Field.SetCurrentKey("Template No.", Type, "Sort Order");
+        Field.SetRange("Template No.", DocumentVar."Template No.");
+        Field.SetRange(Type, Field.Type::Line);
+        if Field.FindSet() then
+            repeat
+                I := I + 1;
+                FieldCaptionsVar[I] := Field."Field Name";
+            until (Field.Next() = 0) or (I = 20);
+
+        for I := 1 to 20 do
+            if FieldCaptionsVar[I] = '' then
+                FieldCaptionsVar[I] := '-';
     end;
 
-    local procedure CheckMatching(var DocumentVar: Record "CDC Document"; OrderNoFilterPar: Text; var IsValidVar: Boolean): Boolean
+    local procedure CheckComparisionFieldsHeader(var DocumentVar: Record "CDC Document"; OrderNoFilterPar: Text; var IsValidVar: Boolean)
     var
-        TempDocumentLineLoc: Record "CDC Temp. Document Line" temporary;
-        FieldCaptionsLoc: array[20] of Text[250];
-    begin
-        DocumentVar.BuildTempLinesTable(TempDocumentLineLoc);
-        GetLineCaptions(DocumentVar, FieldCaptionsLoc);
-
-        CheckForUnmatchedDCLines(DocumentVar, TempDocumentLineLoc, FieldCaptionsLoc, IsValidVar);
-        CheckForUnmatchedOrderLines(DocumentVar, TempDocumentLineLoc, OrderNoFilterPar, IsValidVar);
-        CheckComparisionFieldsLine(DocumentVar, TempDocumentLineLoc, OrderNoFilterPar, IsValidVar);
-    end;
-
-    local procedure CheckForUnmatchedDCLines(var DocumentVar: Record "CDC Document"; var TempDocumentLineVar: Record "CDC Temp. Document Line" temporary; FieldCaptionsPar: array[20] of Text[250]; var IsValidVar: Boolean)
-    var
-        DocumentCommentLoc: Record "CDC Document Comment";
-        PurchDocMatchLoc: Record "CDC Purch. Doc. Match";
         TemplateFieldLoc: Record "CDC Template Field";
-        UnmatchedDCLineErrLoc: Label 'The captured document line %1 (%2: %3, %4: %5, %6: %7) could not be matched to any order position.';
+        PurchHeaderLoc: Record "Purchase Header";
     begin
-        if not TempDocumentLineVar.FindSet(false) then
-            exit;
+        TemplateFieldLoc.SetRange("Template No.", DocumentVar."Template No.");
+        TemplateFieldLoc.SetRange(Type, TemplateFieldLoc.Type::Header);
+        TemplateFieldLoc.SetFilter("HISComparewithHeaderFieldNo.", '<>%1', 0);
 
-        PurchDocMatchLoc.SetRange("Document No.", DocumentVar."No.");
+        PurchHeaderLoc.SetRange("Document Type", PurchHeaderLoc."Document Type"::Order);
+        PurchHeaderLoc.SetFilter("No.", OrderNoFilterPar);
+        if not PurchHeaderLoc.FindSet(false) then
+            exit;
 
         repeat
-            PurchDocMatchLoc.SetRange("Document Line No.", TempDocumentLineVar."Line No.");
-            if PurchDocMatchLoc.IsEmpty then begin
-                DocumentCommentLoc.Add(DocumentVar, TemplateFieldLoc, TempDocumentLineVar."Line No.", DocumentCommentLoc.Area::Validation, DocumentCommentLoc."Comment Type"::Error,
-                  StrSubstNo(UnmatchedDCLineErrLoc, TempDocumentLineVar."Line No.", FieldCaptionsPar[1], TempDocumentLineVar."Field Value 1", FieldCaptionsPar[2], TempDocumentLineVar."Field Value 2", FieldCaptionsPar[3], TempDocumentLineVar."Field Value 3"));
-                IsValidVar := false;
-            end;
-        until TempDocumentLineVar.Next() = 0;
-    end;
-
-    local procedure CheckForUnmatchedOrderLines(var DocumentVar: Record "CDC Document"; var TempDocumentLineVar: Record "CDC Temp. Document Line" temporary; OrderNoFilterPar: Text; var IsValidVar: Boolean)
-    var
-        DocumentCommentLoc: Record "CDC Document Comment";
-        PurchDocMatchLoc: Record "CDC Purch. Doc. Match";
-        TemplateFieldLoc: Record "CDC Template Field";
-        PurchaseLineLoc: Record "Purchase Line";
-        CommentTypeLoc: Integer;
-        UnmatchedOrderLineErrLoc: Label 'The order position %5 Pos. %1 %2 %3 %4 could not be matched to an OC line.';
-    begin
-        if OrderNoFilterPar = '' then
-            exit;
-
-        case Template.HISHintForUnmatchedOrderLines of
-            Template.HISHintForUnmatchedOrderLines::"No Hint":
+            if not TemplateFieldLoc.FindSet(false) then
                 exit;
-            Template.HISHintForUnmatchedOrderLines::Warning:
-                CommentTypeLoc := DocumentCommentLoc."Comment Type"::Warning;
-            Template.HISHintForUnmatchedOrderLines::Error:
-                CommentTypeLoc := DocumentCommentLoc."Comment Type"::Error;
-        end;
 
-        PurchaseLineLoc.SetRange("Document Type", PurchaseLineLoc."Document Type"::Order);
-        PurchaseLineLoc.SetFilter("Document No.", OrderNoFilterPar);
-        PurchaseLineLoc.SetFilter(Quantity, '<>%1', 0);
-        if not PurchaseLineLoc.FindSet(false) then
-            exit;
-
-        PurchDocMatchLoc.SetRange("Purch. Doc. Type", PurchDocMatchLoc."Purch. Doc. Type"::Order);
-
-        repeat
-            PurchDocMatchLoc.SetRange("Purch. Doc. No.", PurchaseLineLoc."Document No.");
-            PurchDocMatchLoc.SetRange("Purch. Line No.", PurchaseLineLoc."Line No.");
-            if PurchDocMatchLoc.IsEmpty then begin
-                DocumentCommentLoc.Add(DocumentVar, TemplateFieldLoc, TempDocumentLineVar."Line No.", DocumentCommentLoc.Area::Validation, CommentTypeLoc,
-                  StrSubstNo(UnmatchedOrderLineErrLoc, PurchaseLineLoc.KVSKBAPositionNo, PurchaseLineLoc.Type, PurchaseLineLoc."No.", PurchaseLineLoc.Description, PurchaseLineLoc."Document No."));
-                if CommentTypeLoc = DocumentCommentLoc."Comment Type"::Error then
-                    IsValidVar := false;
-            end;
-        until PurchaseLineLoc.Next() = 0;
+            repeat
+                CheckFieldValueMatchesWithinTolerance(DocumentVar, TemplateFieldLoc, 0, 0, false, PurchHeaderLoc."No.", IsValidVar);
+            until TemplateFieldLoc.Next() = 0;
+        until PurchHeaderLoc.Next() = 0;
     end;
 
     local procedure CheckComparisionFieldsLine(var DocumentVar: Record "CDC Document"; var TempDocumentLineVar: Record "CDC Temp. Document Line" temporary; OrderNoFilterPar: Text; var IsValidVar: Boolean)
@@ -162,30 +123,6 @@ codeunit 50025 "HISOrder Confirm. - Validation"
                 CheckFieldValueMatchesWithinTolerance(DocumentVar, TemplateFieldLoc, PurchDocMatchLoc."Document Line No.", PurchDocMatchLoc."Purch. Line No.", TemplateFieldLoc."HISCompare with Line Field No." <> 0, PurchDocMatchLoc."Purch. Doc. No.", IsValidVar);
             until TemplateFieldLoc.Next() = 0;
         until PurchDocMatchLoc.Next() = 0;
-    end;
-
-    local procedure CheckComparisionFieldsHeader(var DocumentVar: Record "CDC Document"; OrderNoFilterPar: Text; var IsValidVar: Boolean)
-    var
-        TemplateFieldLoc: Record "CDC Template Field";
-        PurchHeaderLoc: Record "Purchase Header";
-    begin
-        TemplateFieldLoc.SetRange("Template No.", DocumentVar."Template No.");
-        TemplateFieldLoc.SetRange(Type, TemplateFieldLoc.Type::Header);
-        TemplateFieldLoc.SetFilter("HISComparewithHeaderFieldNo.", '<>%1', 0);
-
-        PurchHeaderLoc.SetRange("Document Type", PurchHeaderLoc."Document Type"::Order);
-        PurchHeaderLoc.SetFilter("No.", OrderNoFilterPar);
-        if not PurchHeaderLoc.FindSet(false) then
-            exit;
-
-        repeat
-            if not TemplateFieldLoc.FindSet(false) then
-                exit;
-
-            repeat
-                CheckFieldValueMatchesWithinTolerance(DocumentVar, TemplateFieldLoc, 0, 0, false, PurchHeaderLoc."No.", IsValidVar);
-            until TemplateFieldLoc.Next() = 0;
-        until PurchHeaderLoc.Next() = 0;
     end;
 
     local procedure CheckFieldValueMatchesWithinTolerance(var DocumentVar: Record "CDC Document"; TemplateFieldPar: Record "CDC Template Field"; DCLineNoPar: Integer; PurchLineNoPar: Integer; CompareWithLineFieldPar: Boolean; OrderNoPar: Code[20]; var IsValidVar: Boolean)
@@ -353,23 +290,89 @@ codeunit 50025 "HISOrder Confirm. - Validation"
         exit(false);
     end;
 
-    local procedure DoNumberFieldsMatchWithinTolerance(TemplateFieldPar: Record "CDC Template Field"; BaseValuePar: Decimal; NewValuePar: Decimal): Integer
+    local procedure CheckForUnmatchedDCLines(var DocumentVar: Record "CDC Document"; var TempDocumentLineVar: Record "CDC Temp. Document Line" temporary; FieldCaptionsPar: array[20] of Text[250]; var IsValidVar: Boolean)
     var
-        ToleranceAmountLoc: Decimal;
-        ValuesMatchLoc: Option "Direct Match","In Tolerance","Out of Tolerance";
+        DocumentCommentLoc: Record "CDC Document Comment";
+        PurchDocMatchLoc: Record "CDC Purch. Doc. Match";
+        TemplateFieldLoc: Record "CDC Template Field";
+        UnmatchedDCLineErrLoc: Label 'The captured document line %1 (%2: %3, %4: %5, %6: %7) could not be matched to any order position.';
     begin
-        if BaseValuePar = NewValuePar then
-            exit(ValuesMatchLoc::"Direct Match");
-        if (TemplateFieldPar.HISToleranceallowedAbsolute = 0) and (TemplateFieldPar.HISToleranceallowedPercentage = 0) then
-            exit(ValuesMatchLoc::"Out of Tolerance");
+        if not TempDocumentLineVar.FindSet(false) then
+            exit;
 
-        ToleranceAmountLoc := Abs(TemplateFieldPar.HISToleranceallowedAbsolute);
-        if Abs(TemplateFieldPar.HISToleranceallowedPercentage * BaseValuePar / 100) > ToleranceAmountLoc then
-            ToleranceAmountLoc := Abs(TemplateFieldPar.HISToleranceallowedPercentage * BaseValuePar / 100);
+        PurchDocMatchLoc.SetRange("Document No.", DocumentVar."No.");
 
-        if Abs(BaseValuePar - NewValuePar) <= ToleranceAmountLoc then
-            exit(ValuesMatchLoc::"In Tolerance");
-        exit(ValuesMatchLoc::"Out of Tolerance");
+        repeat
+            PurchDocMatchLoc.SetRange("Document Line No.", TempDocumentLineVar."Line No.");
+            if PurchDocMatchLoc.IsEmpty then begin
+                DocumentCommentLoc.Add(DocumentVar, TemplateFieldLoc, TempDocumentLineVar."Line No.", DocumentCommentLoc.Area::Validation, DocumentCommentLoc."Comment Type"::Error,
+                  StrSubstNo(UnmatchedDCLineErrLoc, TempDocumentLineVar."Line No.", FieldCaptionsPar[1], TempDocumentLineVar."Field Value 1", FieldCaptionsPar[2], TempDocumentLineVar."Field Value 2", FieldCaptionsPar[3], TempDocumentLineVar."Field Value 3"));
+                IsValidVar := false;
+            end;
+        until TempDocumentLineVar.Next() = 0;
+    end;
+
+    local procedure CheckForUnmatchedOrderLines(var DocumentVar: Record "CDC Document"; var TempDocumentLineVar: Record "CDC Temp. Document Line" temporary; OrderNoFilterPar: Text; var IsValidVar: Boolean)
+    var
+        DocumentCommentLoc: Record "CDC Document Comment";
+        PurchDocMatchLoc: Record "CDC Purch. Doc. Match";
+        TemplateFieldLoc: Record "CDC Template Field";
+        PurchaseLineLoc: Record "Purchase Line";
+        CommentTypeLoc: Integer;
+        UnmatchedOrderLineErrLoc: Label 'The order position %5 Pos. %1 %2 %3 %4 could not be matched to an OC line.';
+    begin
+        if OrderNoFilterPar = '' then
+            exit;
+
+        case Template.HISHintForUnmatchedOrderLines of
+            Template.HISHintForUnmatchedOrderLines::"No Hint":
+                exit;
+            Template.HISHintForUnmatchedOrderLines::Warning:
+                CommentTypeLoc := DocumentCommentLoc."Comment Type"::Warning;
+            Template.HISHintForUnmatchedOrderLines::Error:
+                CommentTypeLoc := DocumentCommentLoc."Comment Type"::Error;
+        end;
+
+        PurchaseLineLoc.SetRange("Document Type", PurchaseLineLoc."Document Type"::Order);
+        PurchaseLineLoc.SetFilter("Document No.", OrderNoFilterPar);
+        PurchaseLineLoc.SetFilter(Quantity, '<>%1', 0);
+        if not PurchaseLineLoc.FindSet(false) then
+            exit;
+
+        PurchDocMatchLoc.SetRange("Purch. Doc. Type", PurchDocMatchLoc."Purch. Doc. Type"::Order);
+
+        repeat
+            PurchDocMatchLoc.SetRange("Purch. Doc. No.", PurchaseLineLoc."Document No.");
+            PurchDocMatchLoc.SetRange("Purch. Line No.", PurchaseLineLoc."Line No.");
+            if PurchDocMatchLoc.IsEmpty then begin
+                DocumentCommentLoc.Add(DocumentVar, TemplateFieldLoc, TempDocumentLineVar."Line No.", DocumentCommentLoc.Area::Validation, CommentTypeLoc,
+                  StrSubstNo(UnmatchedOrderLineErrLoc, PurchaseLineLoc.KVSKBAPositionNo, PurchaseLineLoc.Type, PurchaseLineLoc."No.", PurchaseLineLoc.Description, PurchaseLineLoc."Document No."));
+                if CommentTypeLoc = DocumentCommentLoc."Comment Type"::Error then
+                    IsValidVar := false;
+            end;
+        until PurchaseLineLoc.Next() = 0;
+    end;
+
+    local procedure CheckMatching(var DocumentVar: Record "CDC Document"; OrderNoFilterPar: Text; var IsValidVar: Boolean): Boolean
+    var
+        TempDocumentLineLoc: Record "CDC Temp. Document Line" temporary;
+        FieldCaptionsLoc: array[20] of Text[250];
+    begin
+        DocumentVar.BuildTempLinesTable(TempDocumentLineLoc);
+        GetLineCaptions(DocumentVar, FieldCaptionsLoc);
+
+        CheckForUnmatchedDCLines(DocumentVar, TempDocumentLineLoc, FieldCaptionsLoc, IsValidVar);
+        CheckForUnmatchedOrderLines(DocumentVar, TempDocumentLineLoc, OrderNoFilterPar, IsValidVar);
+        CheckComparisionFieldsLine(DocumentVar, TempDocumentLineLoc, OrderNoFilterPar, IsValidVar);
+    end;
+
+    local procedure CheckTemplate(var DocumentVar: Record "CDC Document")
+    begin
+        if not Template.Get(DocumentVar."Template No.") then
+            exit;
+
+        Template.TestField("Purch. Inv. Reg. Step 1", Template."Purch. Inv. Reg. Step 1"::"Match & Update Order");
+        Template.TestField("Purch. Match Invoice", Template."Purch. Match Invoice"::"Order Only");
     end;
 
     local procedure DoDateFieldsMatchWithinTolerance(TemplateFieldPar: Record "CDC Template Field"; BaseValuePar: Date; NewValuePar: Date): Integer
@@ -399,25 +402,22 @@ codeunit 50025 "HISOrder Confirm. - Validation"
         // exit(ValuesMatchLoc::"Out of Tolerance");
     end;
 
-    internal procedure GetLineCaptions(var DocumentVar: Record "CDC Document"; var FieldCaptionsVar: array[20] of Text[250])
+    local procedure DoNumberFieldsMatchWithinTolerance(TemplateFieldPar: Record "CDC Template Field"; BaseValuePar: Decimal; NewValuePar: Decimal): Integer
     var
-        "Field": Record "CDC Template Field";
-        I: Integer;
+        ToleranceAmountLoc: Decimal;
+        ValuesMatchLoc: Option "Direct Match","In Tolerance","Out of Tolerance";
     begin
-        // Code based on Function "GetCaptions" of Page "Document Lines ListPart 2"
-        Clear(FieldCaptionsVar);
+        if BaseValuePar = NewValuePar then
+            exit(ValuesMatchLoc::"Direct Match");
+        if (TemplateFieldPar.HISToleranceallowedAbsolute = 0) and (TemplateFieldPar.HISToleranceallowedPercentage = 0) then
+            exit(ValuesMatchLoc::"Out of Tolerance");
 
-        Field.SetCurrentKey("Template No.", Type, "Sort Order");
-        Field.SetRange("Template No.", DocumentVar."Template No.");
-        Field.SetRange(Type, Field.Type::Line);
-        if Field.FindSet() then
-            repeat
-                I := I + 1;
-                FieldCaptionsVar[I] := Field."Field Name";
-            until (Field.Next() = 0) or (I = 20);
+        ToleranceAmountLoc := Abs(TemplateFieldPar.HISToleranceallowedAbsolute);
+        if Abs(TemplateFieldPar.HISToleranceallowedPercentage * BaseValuePar / 100) > ToleranceAmountLoc then
+            ToleranceAmountLoc := Abs(TemplateFieldPar.HISToleranceallowedPercentage * BaseValuePar / 100);
 
-        for I := 1 to 20 do
-            if FieldCaptionsVar[I] = '' then
-                FieldCaptionsVar[I] := '-';
+        if Abs(BaseValuePar - NewValuePar) <= ToleranceAmountLoc then
+            exit(ValuesMatchLoc::"In Tolerance");
+        exit(ValuesMatchLoc::"Out of Tolerance");
     end;
 }

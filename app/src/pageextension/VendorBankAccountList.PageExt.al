@@ -8,4 +8,3 @@ pageextension 50083 "HISVendor Bank Account List" extends "Vendor Bank Account L
         Rec.SetRange("Vendor No.", Rec.GetFilter("Vendor No."));
     end;
 }
-

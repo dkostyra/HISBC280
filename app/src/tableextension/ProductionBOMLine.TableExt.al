@@ -2,9 +2,9 @@ tableextension 50169 HISProductionBOMLine extends "Production BOM Line"
 {
     fields
     {
-        modify("Quantity Per")
+        modify("Quantity per")
         {
-            Trigger Onaftervalidate()
+            trigger OnAfterValidate()
             begin
                 CalcCostAmountAndTotalWeight();
             end;
@@ -13,7 +13,7 @@ tableextension 50169 HISProductionBOMLine extends "Production BOM Line"
         {
             Caption = 'Unit Cost';
             DataClassification = CustomerContent;
-            Trigger Onvalidate()
+            trigger OnValidate()
             begin
                 CalcCostAmountAndTotalWeight();
             end;
@@ -27,7 +27,7 @@ tableextension 50169 HISProductionBOMLine extends "Production BOM Line"
         {
             Caption = 'Net Weight';
             DataClassification = CustomerContent;
-            Trigger Onvalidate()
+            trigger OnValidate()
             begin
                 CalcCostAmountAndTotalWeight();
             end;
@@ -47,7 +47,7 @@ tableextension 50169 HISProductionBOMLine extends "Production BOM Line"
             Caption = 'Gross Weight';
             DataClassification = CustomerContent;
 
-            Trigger Onvalidate()
+            trigger OnValidate()
             begin
                 CalcCostAmountAndTotalWeight();
             end;

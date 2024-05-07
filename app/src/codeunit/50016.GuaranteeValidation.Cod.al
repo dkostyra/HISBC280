@@ -49,4 +49,3 @@ codeunit 50016 "HISGuarantee - Validation"
     var
         Text007: Label '%1 cannot be ''%2'' on %3 %4';
 }
-

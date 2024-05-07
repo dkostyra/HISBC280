@@ -27,14 +27,11 @@ page 50064 HISGuarantors
                 field("Online Url"; Rec."Online Url") { }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             // ToDo : ECM File Plan Integration
 
-            systempart(Notes; Notes)
-            {
-            }
+            systempart(Notes; Notes) { }
         }
     }
 }
-

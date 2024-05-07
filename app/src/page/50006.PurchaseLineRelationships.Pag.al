@@ -48,4 +48,3 @@ page 50006 "HISPurchase Line Relationships"
         }
     }
 }
-

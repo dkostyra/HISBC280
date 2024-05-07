@@ -1,6 +1,5 @@
 table 50011 "HISLocation Document Text"
 {
-
     Caption = 'Location Document Text';
     DataClassification = CustomerContent;
 

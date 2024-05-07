@@ -125,4 +125,3 @@ page 50200 "HISSAP Interface Setup"
         end;
     end;
 }
-

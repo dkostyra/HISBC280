@@ -7,7 +7,6 @@ tableextension 50047 HISGenProductPostingGroup extends "Gen. Product Posting Gro
             Caption = 'Use Indirect Cost %';
             DataClassification = CustomerContent;
 
-
             trigger OnValidate()
             var
                 AdditionRate: Record HISAdditionRate;
@@ -39,7 +38,7 @@ tableextension 50047 HISGenProductPostingGroup extends "Gen. Product Posting Gro
 
     trigger OnBeforeRename()
     var
-        NewAdditionRate, ExistingAdditionRate : Record HISAdditionRate;
+        ExistingAdditionRate, NewAdditionRate : Record HISAdditionRate;
     begin
         ExistingAdditionRate.SetRange(GeneralProductPostingGroup, xRec.Code);
         if ExistingAdditionRate.FindSet(true) then

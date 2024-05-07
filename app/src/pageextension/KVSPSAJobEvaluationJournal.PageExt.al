@@ -1,4 +1,4 @@
-pageextension 50251 "HISKVSPSAJobEvaluationJournal" extends "KVSPSAJob Evaluation Journal"
+pageextension 50251 HISKVSPSAJobEvaluationJournal extends "KVSPSAJob Evaluation Journal"
 {
     layout
     {

@@ -125,7 +125,7 @@ table 50032 "HISHLG Sales Budget view"
         {
             Caption = 'PSP Line No.';
             Editable = false;
-            TableRelation = "KVSPSAJobPSPLine"."Line No." where("Job No." = field("Job No."),
+            TableRelation = KVSPSAJobPSPLine."Line No." where("Job No." = field("Job No."),
                                                                  "Job Budget Name" = field("Job Budget Name"),
                                                                  "Version No." = field("Version No."));
         }

@@ -1,4 +1,4 @@
-tableextension 50101 "HISPstdPhysInvtOrderHdr" extends "Pstd. Phys. Invt. Order Hdr"
+tableextension 50101 HISPstdPhysInvtOrderHdr extends "Pstd. Phys. Invt. Order Hdr"
 {
     fields
     {

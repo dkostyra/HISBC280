@@ -1,15 +1,15 @@
-tableextension 50149 "HISKVSPSAJobDocumentLine" extends "KVSPSAJob Document Line"
+tableextension 50149 HISKVSPSAJobDocumentLine extends "KVSPSAJob Document Line"
 {
     fields
     {
-        modify(Quantity)
+        modify("Gross Weight")
         {
             trigger OnAfterValidate()
             begin
                 CalcTotalGrossWeight();
             end;
         }
-        modify("Gross Weight")
+        modify(Quantity)
         {
             trigger OnAfterValidate()
             begin
@@ -20,8 +20,8 @@ tableextension 50149 "HISKVSPSAJobDocumentLine" extends "KVSPSAJob Document Line
         {
             Caption = 'Total gross weight';
             DataClassification = CustomerContent;
-            Editable = false;
             DecimalPlaces = 0 : 5;
+            Editable = false;
         }
     }
 

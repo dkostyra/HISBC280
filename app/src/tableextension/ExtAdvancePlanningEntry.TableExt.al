@@ -40,7 +40,7 @@ tableextension 50000 HISExtAdvancePlanningEntry extends "KVSADVAdvance Planning 
             Caption = 'Customer Reference No.';
             DataClassification = CustomerContent;
             Description = 'HIS126.DAKO';
-            TableRelation = "HISCustomer Reference"."Customer Reference No." WHERE("Job No." = FIELD("Job No."), Treated = CONST(false));
+            TableRelation = "HISCustomer Reference"."Customer Reference No." where("Job No." = field("Job No."), Treated = const(false));
             ValidateTableRelation = false;
 
             trigger OnLookup()
@@ -64,9 +64,9 @@ tableextension 50000 HISExtAdvancePlanningEntry extends "KVSADVAdvance Planning 
         }
         field(50004; "HISRemaining Amount"; Decimal)
         {
-            CalcFormula = Sum("Detailed Cust. Ledg. Entry"."KVSADVNet Amount (LCY)" WHERE("Document Type" = CONST(Invoice),
-                                                                                     "Document No." = FIELD("Advance Invoice No."),
-                                                                                    "KVSADVAdvance Chain No." = FIELD("Advance Chain Entry No.")));
+            CalcFormula = sum("Detailed Cust. Ledg. Entry"."KVSADVNet Amount (LCY)" where("Document Type" = const(Invoice),
+                                                                                     "Document No." = field("Advance Invoice No."),
+                                                                                    "KVSADVAdvance Chain No." = field("Advance Chain Entry No.")));
             Caption = 'Remaining Amount (net) Sales';
             Editable = false;
             FieldClass = FlowField;
@@ -87,12 +87,12 @@ tableextension 50000 HISExtAdvancePlanningEntry extends "KVSADVAdvance Planning 
         }
         field(50007; "HISPurchase Remaining Amount"; Decimal)
         {
+            CalcFormula = sum("Detailed Vendor Ledg. Entry"."KVSADVNet Amount (LCY)" where("Document Type" = const(Invoice),
+                                                                                      "Document No." = field("Advance Invoice No."),
+                                                                                      "KVSADVAdvance Chain No." = field("Advance Chain Entry No.")));
             Caption = 'Remaining Amunt (net) Purch.';
             Editable = false;
             FieldClass = FlowField;
-            CalcFormula = Sum("Detailed Vendor Ledg. Entry"."KVSADVNet Amount (LCY)" WHERE("Document Type" = CONST(Invoice),
-                                                                                      "Document No." = FIELD("Advance Invoice No."),
-                                                                                      "KVSADVAdvance Chain No." = FIELD("Advance Chain Entry No.")));
         }
         field(50010; "HISMilestone Date"; Date)
         {
@@ -110,19 +110,17 @@ tableextension 50000 HISExtAdvancePlanningEntry extends "KVSADVAdvance Planning 
         {
             Caption = 'Guarantee Statement No.';
             DataClassification = CustomerContent;
-
-            TableRelation = if ("Source Account Type" = CONST(Customer)) "HISGuarantee Statement"
-                WHERE(
-                    Type = CONST(HISPartnerType::Customer),
-                    "Cust. Vend. No." = FIELD("Source Account No."),
-                    "Job No." = FIELD("Job No."))
-            ELSE
-            if ("Source Account Type" = CONST(Vendor)) "HISGuarantee Statement"
-                    WHERE(
-                        Type = CONST(HISPartnerType::Vendor),
-                        "Cust. Vend. No." = FIELD("Source Account No."),
-                        "Job No." = FIELD("Job No."));
-
+            TableRelation = if ("Source Account Type" = const(Customer)) "HISGuarantee Statement"
+                where(
+                    Type = const(HISPartnerType::Customer),
+                    "Cust. Vend. No." = field("Source Account No."),
+                    "Job No." = field("Job No."))
+            else
+            if ("Source Account Type" = const(Vendor)) "HISGuarantee Statement"
+                    where(
+                        Type = const(HISPartnerType::Vendor),
+                        "Cust. Vend. No." = field("Source Account No."),
+                        "Job No." = field("Job No."));
         }
         field(50021; "HISGuarantee Statement Status"; Enum HISGuaranteeStatementStatus)
         {
@@ -134,7 +132,7 @@ tableextension 50000 HISExtAdvancePlanningEntry extends "KVSADVAdvance Planning 
     }
 
     // TODO KUMA AZ: Source relation is moved to fields "Source Account No." etc. in the adv. planning entry
-    // Function was called in Codeunit 5026220 Get Activity Management: PROCEDURE GetActForAdvancePlanEntrySource to transfer values from PSPLine to AdvPlanEntry   
+    // Function was called in Codeunit 5026220 Get Activity Management: PROCEDURE GetActForAdvancePlanEntrySource to transfer values from PSPLine to AdvPlanEntry
     /*
     PROCEDURE GetActForAdvancePlanEntrySource@5025878(VAR AdvancePlanningEntryVar@5025851 : Record 67420);
     VAR
@@ -163,9 +161,9 @@ tableextension 50000 HISExtAdvancePlanningEntry extends "KVSADVAdvance Planning 
     END;
     */
     local procedure SetCustRefForAdvPlanEntry(var AdvPlanEntry: Record "KVSADVAdvance Planning Entry"; Job: Record Job);
-    VAR
+    var
         KVSPSAJobPSPLine: Record KVSPSAJobPSPLine;
-    BEGIN
+    begin
         KVSPSAJobPSPLine.Reset();
         KVSPSAJobPSPLine.SetRange("Job No.", AdvPlanEntry."Job No.");
         KVSPSAJobPSPLine.SetRange(Active, true);

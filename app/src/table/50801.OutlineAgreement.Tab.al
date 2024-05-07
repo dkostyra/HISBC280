@@ -135,24 +135,15 @@ table 50801 "HISOutline Agreement"
         {
             Clustered = true;
         }
-        key(Key2; "AZ No.")
-        {
-        }
-        key(Key3; "BM No.")
-        {
-        }
-        key(Key4; "Customer No.")
-        {
-        }
+        key(Key2; "AZ No.") { }
+        key(Key3; "BM No.") { }
+        key(Key4; "Customer No.") { }
     }
 
     fieldgroups
     {
-        fieldgroup(DropDown; "No.", "AZ No.", "BM No.", "Customer No.", "Customer Name")
-        {
-        }
+        fieldgroup(DropDown; "No.", "AZ No.", "BM No.", "Customer No.", "Customer Name") { }
     }
-
 
     trigger OnInsert()
     begin
@@ -192,6 +183,13 @@ table 50801 "HISOutline Agreement"
         end;
     end;
 
+    procedure SetWorkPackageFilter()
+    begin
+        GetOutlineAgreementSetup();
+        if OutlineAgreementSetup."Work Package Accruals" <> '' then
+            SetFilter("Work Package Filter", OutlineAgreementSetup."Work Package Accruals");
+    end;
+
     local procedure CheckIfUsed() IsUsedRetVal: Boolean
     begin
         SetWorkPackageFilter();
@@ -200,13 +198,6 @@ table 50801 "HISOutline Agreement"
           ("Total Stock (LCY)" <> 0) or
           ("Invoiced (LCY)" <> 0) or
           ("Accruals (LCY)" <> 0);
-    end;
-
-    procedure SetWorkPackageFilter()
-    begin
-        GetOutlineAgreementSetup();
-        if OutlineAgreementSetup."Work Package Accruals" <> '' then
-            SetFilter("Work Package Filter", OutlineAgreementSetup."Work Package Accruals");
     end;
 
     local procedure GetOutlineAgreementSetup()

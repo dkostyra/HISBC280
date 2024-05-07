@@ -38,4 +38,3 @@ page 50207 "HISPayroll Data Buffer List"
         }
     }
 }
-

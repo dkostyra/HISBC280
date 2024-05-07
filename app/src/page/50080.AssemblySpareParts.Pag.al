@@ -20,9 +20,8 @@ page 50080 "HISAssembly Spare Parts"
                     var
                         AssHeader: Record "Assembly Header";
                     begin
-                        IF AssHeader.GET(Rec."No.") THEN BEGIN
+                        if AssHeader.Get(Rec."No.") then
                             Rec."Location Code" := AssHeader."Location Code";
-                        END;
                     end;
                 }
                 field("Bin Code"; Rec."Bin Code") { }
@@ -48,4 +47,3 @@ page 50080 "HISAssembly Spare Parts"
     var
         AssHeader: Record "Assembly Header";
 }
-

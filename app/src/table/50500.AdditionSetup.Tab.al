@@ -37,9 +37,9 @@ table 50500 HISAdditionSetup
 
             trigger OnValidate()
             var
-                UnsupportedErr: Label '%1 %2 must be false since business central.';
                 ConfirmOverheadQst: Label 'Do you really want to change the calculation method for additions?';
                 RunUpdateAdditionsMsg: Label 'You should run report "Update Additions" now without a filter.';
+                UnsupportedErr: Label '%1 %2 must be false since business central.';
             begin
                 if OverheadLevel1NotInUnitCost <> xRec.OverheadLevel1NotInUnitCost then begin
                     if not Confirm(ConfirmOverheadQst, false) then
@@ -61,7 +61,7 @@ table 50500 HISAdditionSetup
     }
 
     var
-        GlobalRecordHasBeenRead: boolean;
+        GlobalRecordHasBeenRead: Boolean;
 
     internal procedure GetRecordOnce()
     begin

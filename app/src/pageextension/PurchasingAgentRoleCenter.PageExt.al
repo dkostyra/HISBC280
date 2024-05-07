@@ -1,4 +1,4 @@
-pageextension 50153 "HISPurchasingAgentRoleCenter" extends "Purchasing Agent Role Center"
+pageextension 50153 HISPurchasingAgentRoleCenter extends "Purchasing Agent Role Center"
 {
     layout
     {

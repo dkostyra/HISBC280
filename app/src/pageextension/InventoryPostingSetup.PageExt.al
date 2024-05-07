@@ -38,4 +38,3 @@ pageextension 50136 "HISInventory Posting Setup" extends "Inventory Posting Setu
         PostInvAdjmtAccountsVisible := InventorySetup.HISPostInvAdjmtwithChanges;
     end;
 }
-

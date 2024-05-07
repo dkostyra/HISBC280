@@ -7,7 +7,6 @@ pageextension 50196 "HISKVSPSATime Sheet List PSA" extends "KVSPSATime Sheet Lis
             field("HISResource Name"; Rec."Resource Name")
             {
                 ApplicationArea = All;
-
                 DrillDown = false;
             }
         }
@@ -24,7 +23,6 @@ pageextension 50196 "HISKVSPSATime Sheet List PSA" extends "KVSPSATime Sheet Lis
                 {
                     ApplicationArea = All;
                     Caption = 'Create Travel Account';
-
                     Image = Travel;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -32,7 +30,7 @@ pageextension 50196 "HISKVSPSATime Sheet List PSA" extends "KVSPSATime Sheet Lis
 
                     trigger OnAction()
                     var
-                        TimeSheetTravelExpensesMgt: codeunit HISTimeSheetTravelExpensesMgt;
+                        TimeSheetTravelExpensesMgt: Codeunit HISTimeSheetTravelExpensesMgt;
                     begin
                         TimeSheetTravelExpensesMgt.CreateAndOpenTEAccount(Rec);
                     end;
@@ -55,4 +53,3 @@ pageextension 50196 "HISKVSPSATime Sheet List PSA" extends "KVSPSATime Sheet Lis
         }
     }
 }
-

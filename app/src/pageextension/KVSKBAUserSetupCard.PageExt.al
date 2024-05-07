@@ -107,4 +107,3 @@ pageextension 50280 HISKVSKBAUserSetupCard extends KVSKBAUserSetupCard
         }
     }
 }
-

@@ -15,10 +15,8 @@ pageextension 50633 "HISOPP Ext. G/L Account" extends "OPP Ext. G/L Account"
             field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
                 ApplicationArea = All;
-
                 Visible = false;
             }
         }
     }
 }
-

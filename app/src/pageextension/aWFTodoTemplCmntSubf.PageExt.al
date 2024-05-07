@@ -1,15 +1,13 @@
-pageextension 50621 "HISaWFTodoTemplCmntSubf" extends "aWF - To-do Templ Cmnt. Subf"
+pageextension 50621 HISaWFTodoTemplCmntSubf extends "aWF - To-do Templ Cmnt. Subf"
 {
-
     layout
     {
         addafter("Public Comment")
         {
             field("HISShow in Notes"; Rec."HISShow in Notes")
             {
-
-                ToolTip = 'If this check box is set, this comment will be transferred to the linked purchasing document when a task is completed.';
                 ApplicationArea = All;
+                ToolTip = 'If this check box is set, this comment will be transferred to the linked purchasing document when a task is completed.';
             }
         }
     }

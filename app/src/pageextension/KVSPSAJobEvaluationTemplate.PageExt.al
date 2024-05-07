@@ -4,7 +4,7 @@ pageextension 50209 HISKVSPSAJobEvaluationTemplate extends "KVSPSAJob Evaluation
     {
         addlast(General)
         {
-            field("HISResponsibilityCenter"; Rec."HISResponsibility Center")
+            field(HISResponsibilityCenter; Rec."HISResponsibility Center")
             {
                 ApplicationArea = All;
             }

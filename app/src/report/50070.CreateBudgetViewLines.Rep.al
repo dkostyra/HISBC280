@@ -28,7 +28,5 @@ report 50070 "HISCreate BudgetViewLines"
         }
     }
 
-    labels
-    {
-    }
+    labels { }
 }

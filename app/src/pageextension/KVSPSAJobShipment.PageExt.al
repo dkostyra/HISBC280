@@ -27,7 +27,6 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
             field("HISShip-to Contact No."; Rec."HISShip-to Contact No.")
             {
                 ApplicationArea = All;
-
             }
         }
         addafter(Shipment)
@@ -39,35 +38,29 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
                 field("HISPurchaser Code"; Rec."HISPurchaser Code")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISShipping Agent Code"; Rec."Shipping Agent Code")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISShipping Contact"; Rec."HISShipping Contact")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISYour order"; Rec."HISYour order")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISOrder No."; Rec."HISOrder No.")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISTotal Gross Weight"; Rec."HISTotal Gross Weight")
                 {
                     ApplicationArea = All;
-
                 }
             }
-            part("HISPalletallocation"; "HISJob Shipment Pallet Line")
+            part(HISPalletallocation; "HISJob Shipment Pallet Line")
             {
                 ApplicationArea = All;
                 Caption = 'Pallet allocation';
@@ -80,7 +73,7 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
     {
         addafter(CarryOutPositionNumbering)
         {
-            action("HISUpdateUnitCostandWeight")
+            action(HISUpdateUnitCostandWeight)
             {
                 ApplicationArea = All;
                 Caption = 'Update Unit Cost and Weight';
@@ -93,7 +86,7 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
                     Rec.UpdateUnitCostAndWeight(false);
                 end;
             }
-            action("HISUpdateJobBudgetLines")
+            action(HISUpdateJobBudgetLines)
             {
                 ApplicationArea = All;
                 Caption = 'Update Job Budget Lines';

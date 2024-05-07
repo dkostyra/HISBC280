@@ -1,4 +1,4 @@
-pageextension 50622 "HISaWFTimeOfAbsence" extends "aWF - Time of Absence"
+pageextension 50622 HISaWFTimeOfAbsence extends "aWF - Time of Absence"
 {
     layout
     {

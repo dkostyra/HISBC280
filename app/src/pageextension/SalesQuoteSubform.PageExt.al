@@ -16,4 +16,3 @@ pageextension 50041 "HISSales Quote Subform" extends "Sales Quote Subform"
         }
     }
 }
-

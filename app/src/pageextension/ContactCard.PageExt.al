@@ -1,9 +1,7 @@
 pageextension 50109 "HISContact Card" extends "Contact Card"
 {
-
     layout
     {
-
         addlast(General)
         {
             field(HISBlocked; Rec.HISBlocked)
@@ -17,8 +15,8 @@ pageextension 50109 "HISContact Card" extends "Contact Card"
             }
             field(HISSystemCreatedAt; Rec.SystemCreatedAt)
             {
-                Caption = 'Created On';
                 ApplicationArea = All;
+                Caption = 'Created On';
             }
         }
         addlast(content)
@@ -74,7 +72,7 @@ pageextension 50109 "HISContact Card" extends "Contact Card"
         }
         addbefore("Profile Questionnaire")
         {
-            part("HISContactIndustryGroupSub"; "HISContact Industry Group Sub")
+            part(HISContactIndustryGroupSub; "HISContact Industry Group Sub")
             {
                 ApplicationArea = All;
                 Caption = 'Industry Groups of Company';
@@ -96,7 +94,7 @@ pageextension 50109 "HISContact Card" extends "Contact Card"
                 var
                     AuditMgt: Codeunit "HISNew Audit Management";
                 begin
-                    AuditMgt.CreateAudit(enum::HISAuditTypes::Contact, Rec."No.", Enum::HISAuditDocumentTypes::Empty, '', '', WorkDate(), '');
+                    AuditMgt.CreateAudit(Enum::HISAuditTypes::Contact, Rec."No.", Enum::HISAuditDocumentTypes::Empty, '', '', WorkDate(), '');
                 end;
             }
         }
@@ -111,4 +109,3 @@ pageextension 50109 "HISContact Card" extends "Contact Card"
     var
         UserManagement: Codeunit HISUserManagement;
 }
-
