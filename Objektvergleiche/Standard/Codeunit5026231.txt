@@ -2,9 +2,9 @@ OBJECT Codeunit 5026231 HR Cockpit / Agiles Mgt.
 {
   OBJECT-PROPERTIES
   {
-    Date=05.06.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA13.00.10;
+    Version List=PSA13.00.10,HIS14.00;
   }
   PROPERTIES
   {
@@ -39,10 +39,16 @@ OBJECT Codeunit 5026231 HR Cockpit / Agiles Mgt.
       WITH HRCockpitVar DO BEGIN
         IF "User ID" <> '' THEN BEGIN
           NewRecordLoc := FALSE;
-          IF NOT AWFEmployeeLoc.GET("Salesperson Code") THEN BEGIN
+          // HIS.DAKO++
+          //IF NOT AWFEmployeeLoc.GET("Salesperson Code") THEN BEGIN
+          IF NOT AWFEmployeeLoc.GET("Employee No.") THEN BEGIN
+          // HIS.DAKO--
             NewRecordLoc := TRUE;
             AWFEmployeeLoc.INIT;
-            AWFEmployeeLoc.Code := "Salesperson Code";
+            // HIS.DAKO++
+            //AWFEmployeeLoc.Code := "Salesperson Code";
+            AWFEmployeeLoc.Code := "Employee No.";
+            // HIS.DAKO--
             AWFEmployeeLoc."Created By" := USERID;
             AWFEmployeeLoc."Created On" := TODAY;
             AWFEmployeeLoc."Created At" := TIME;
@@ -87,6 +93,8 @@ OBJECT Codeunit 5026231 HR Cockpit / Agiles Mgt.
       ---------------------------------------------------------------
       000 2018-10-29  stw  1851         created (Make Comparison PSA onPrem / PSA 365 easier.)
       001 2019-03-22  dm   2203         Function moved to PSA object
+
+      HIS.DAKO 2022-08-31  HIS          Create AWF Employee with Employee No not with Salesperson Code
     }
     END.
   }

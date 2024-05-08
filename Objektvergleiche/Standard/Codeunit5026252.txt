@@ -35,6 +35,8 @@ OBJECT Codeunit 5026252 Copy PSP Template Management
       NewStartDate@5025862 : Date;
       NewEndDate@5025863 : Date;
       HideMessage@5025867 : Boolean;
+      _KVSV_@50000 : Boolean;
+      ForceStartingDateFromJob@50001 : Boolean;
 
     [External]
     PROCEDURE InsertFirstPSPFromTemplate@5025907(VAR JobVar@5025851 : Record 167);
@@ -372,8 +374,11 @@ OBJECT Codeunit 5026252 Copy PSP Template Management
         // start psa002.mr
         IF NewStartDate = 0D THEN BEGIN
         // stop psa002.mr
+          // START KVS001.stw
+          // "Starting Date" := Job."Starting Date";
           // VALIDATE("Ending Date",Job."Ending Date"); // Duration Calculation
-          "Starting Date" := Job."Starting Date";
+          IF ForceStartingDateFromJob THEN BEGIN
+            "Starting Date" := Job."Starting Date";
           END ELSE BEGIN
             "Starting Date" := ExtPSAJobPSPLineLoc.GetStartingDate(NewPSPLineLoc);
           END;
@@ -834,6 +839,13 @@ OBJECT Codeunit 5026252 Copy PSP Template Management
     LOCAL PROCEDURE _KVSF_@50000();
     BEGIN
     END;
+
+    PROCEDURE SetForceStartingDateFromJob@50002(ValuePar@50000 : Boolean);
+    BEGIN
+      // Start KVS003.psc
+      // Stop KVS003.psc
+    END;
+
     LOCAL PROCEDURE _HISFNC_@60000();
     BEGIN
     END;
