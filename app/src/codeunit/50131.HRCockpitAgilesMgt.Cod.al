@@ -1,0 +1,56 @@
+codeunit 50131 HISHRCockpitAgilesMgt
+{
+    var
+        GeneralFunctionsPSA: Codeunit "KVSPSAGeneral Functions PSA";
+
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnUpsertData, '', false, false)]
+    local procedure UpdateAwfEmployeeOnUpsertData(var HRCockpit: Record "KVSPSAHR Cockpit"; Employee: Record Employee)
+    begin
+        if HRCockpit.IsTemporary then
+            exit;
+        UpsertAwfEmployee(HRCockpit);
+    end;
+
+    local procedure UpsertAwfEmployee(var HRCockpit: Record "KVSPSAHR Cockpit")
+    VAR
+        HumanResourcesSetup: Record "Human Resources Setup";
+        AWFEmployee: Record "aWF - Employee";
+        NewRecord: Boolean;
+    begin
+        HumanResourcesSetup.Get();
+        if not HumanResourcesSetup."HISUse Agiles Workflow" then
+            exit;
+
+        if HRCockpit."User ID" <> '' then begin
+            NewRecord := false;
+            if not AWFEmployee.Get(HRCockpit."Employee No.") then begin
+                NewRecord := true;
+                AWFEmployee.INIT;
+                AWFEmployee.Code := HRCockpit."Employee No.";
+                AWFEmployee."Created By" := UserId;
+                AWFEmployee."Created On" := Today;
+                AWFEmployee."Created At" := Time;
+                AWFEmployee.Insert();
+            end;
+            AWFEmployee.Name := HRCockpit."First Name" + ' ' + HRCockpit."Last Name";
+            AWFEmployee."Salesperson/Purchaser Code" := HRCockpit."Salesperson Code";
+            AWFEmployee."Employee No." := HRCockpit."Employee No.";
+            AWFEmployee."Resource No." := HRCockpit."Resource No.";
+            AWFEmployee."E-Mail" := HRCockpit."E-Mail Business";
+            AWFEmployee."User ID" := HRCockpit."User ID";
+            AWFEmployee."E-mail about Team To-do Chgs." := AWFEmployee."E-Mail" <> '';
+            if not NewRecord then begin
+                AWFEmployee."Changed By" := UserId;
+                AWFEmployee."Changed On" := Today;
+                AWFEmployee."Changed At" := Time;
+            end;
+            OnUpsertAwfEmployee(HRCockpit, AWFEmployee);
+            AWFEmployee.Modify();
+        end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnUpsertAwfEmployee(var HRCockpit: Record "KVSPSAHR Cockpit"; VAR AWFEmployee: Record "aWF - Employee")
+    begin
+    end;
+}
