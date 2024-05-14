@@ -1,0 +1,68 @@
+OBJECT Page 50100 HR Job Time Role Center
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Rollen Center;
+               ENU=Role Center];
+    PageType=RoleCenter;
+  }
+  CONTROLS
+  {
+    { 50006;0  ;Container ;
+                ContainerType=RoleCenterArea }
+
+    { 50005;1  ;Group      }
+
+    { 50004;2  ;Part      ;
+                PagePartID=Page50101;
+                PartType=Page }
+
+    { 50003;2  ;Part      ;
+                PartType=System;
+                SystemPartID=MyNotes }
+
+    { 50002;1  ;Group     ;
+                GroupType=Group }
+
+    { 50001;2  ;Part      ;
+                Name=LastMonth;
+                SubPageView=SORTING(Number)
+                            WHERE(Number=CONST(-1));
+                PagePartID=Page5025974;
+                PartType=Page }
+
+    { 50000;2  ;Part      ;
+                Name=CurrentMonth;
+                SubPageView=SORTING(Number)
+                            WHERE(Number=CONST(0));
+                PagePartID=Page5025974;
+                PartType=Page }
+
+    { 50007;2  ;Part      ;
+                PagePartID=Page5128095;
+                PartType=Page }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-29  stw     81           Created
+                              237          added <aWF - To-do Activities>
+    }
+    END.
+  }
+}
+

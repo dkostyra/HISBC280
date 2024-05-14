@@ -2,13 +2,6 @@ page 50007 "aWF Puchase Comments FactBox"
 {
     ApplicationArea = All;
     Caption = 'aWF Puchase Comments FactBox';
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 HIS019  2019-11-05  DAKO    100046326    created
-    // 001 HIS035  2019-12-05  DAKO                 Prevent Field Overflow
 
     Editable = false;
     PageType = ListPart;
@@ -68,11 +61,8 @@ page 50007 "aWF Puchase Comments FactBox"
                 Workflow.SetCurrentKey("Reference Type No.", "Assigned To Entry No.");
                 Workflow.SetRange("Reference Type No.", AssignedtoRecordIDRelation."Table ID");
                 Workflow.SetRange("Assigned To Entry No.", AssignedtoRecordIDRelation."Entry No.");
-                //Workflow.SETRANGE(Open,TRUE);
                 if Workflow.FindSet() then
                     repeat
-                        //IF TodoGroup.GET(Workflow."Main To-do Group") THEN
-                        //  MESSAGE('%1',Workflow."Main To-Do Group");
                         aWFTodo.SetRange("Workflow Code", Workflow.Code);
                         aWFTodo.SetRange(Open, true);
                         if aWFTodo.FindSet() then
@@ -90,7 +80,6 @@ page 50007 "aWF Puchase Comments FactBox"
                                         lRecordLink.Note.CreateInStream(iStream);
                                         while not iStream.EOS do begin
                                             iStream.Read(NoteText, 80);
-                                            //MESSAGE('%1',NoteText);
                                             Rec.Init();
                                             Rec."Line No." := iiNextLineNo;
                                             Rec.Date := DT2Date(lRecordLink.Created);
@@ -104,13 +93,7 @@ page 50007 "aWF Puchase Comments FactBox"
                     until Workflow.Next() = 0;
             end;
         end;
-        /*
-        IF FilterString <> '' THEN BEGIN
-          SETRANGE("Reference Type No.",TableIDLoc);
-          SETFILTER(Code,FilterString);
-        END ELSE
-          ERROR(Text001);
-        */
+
     end;
 
     internal procedure SetPurchHeader(pPurchHeader: Record "Purchase Header")

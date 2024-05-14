@@ -1,0 +1,2437 @@
+OBJECT Page 50013 Job Cockpit
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.23;
+    Time=15:13:48;
+    Version List=HIS14.00,KVS14.35;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projektcontrolling;
+               ENU=Job Controling];
+    SourceTable=Table167;
+    PageType=List;
+    OnOpenPage=VAR
+                 LicPermission@60000 : Record 2000000043;
+               BEGIN
+                 // START PSA032.stw
+                 SetSecurityFilterOnRespCenter;
+                 // STOP PSA032.stw
+
+                 // Start psa34.mr
+                 //LicPermission.GET(
+                 //  LicPermission."Object Type"::Codeunit,
+                 //  CODEUNIT::"Auto. Posting Sales");
+                 //ShowAZ := LicPermission."Execute Permission" = LicPermission."Execute Permission"::Yes;
+                 // Stop psa34.mr
+                 SETFILTER(Status,'<>%1&<>%2',Status::Completed,Status::Lost);
+                 IF UseDateFilter THEN
+                   SETFILTER("Posting Date Filter",'%1..%2',CALCDATE('<-1M>',TODAY),TODAY);
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       JobReportingSetup.GET;
+                       IF NOT UseDateFilter THEN
+                         SETFILTER("Posting Date Filter",'%1..%2',"Starting Date", "Ending Date")
+                       ELSE
+                         SETFILTER("Posting Date Filter",GETFILTER("Posting Date Filter"));
+                       IF GETRANGEMAX("Posting Date Filter") = 0D THEN
+                         SETFILTER("Posting Date Filter",FORMAT(GETRANGEMIN("Posting Date Filter")) + '..' + FORMAT(DMY2DATE(31,12,DATE2DMY(WORKDATE,3))));
+                       SetAddFilter; // DAKO New
+                       CalcBudgetIndicators;
+                       CalcProfitIndicators;
+
+                       EntryNo := 1;
+                       EffortRangeBuffer.DELETEALL(FALSE);
+                       EffortTypeInternalBuffer.DELETEALL(FALSE);
+                       EffortTypeExternalBuffer.DELETEALL(FALSE);
+                       EffortTypeTravelCostBuffer.DELETEALL(FALSE);
+
+                       // Auftragseingang
+                       OrderValueLCY := JobStatisticMgt.CalcOrderValueLCY(Rec,0 {Base},DateFilter);
+                       AddendumValueLCY := JobStatisticMgt.CalcOrderValueLCY(Rec,1{Addendum},DateFilter);
+
+                       // Offene Bestellungen
+                       // dako++
+                       OpenOrderValueLCY := CalcOpenOrderValueLCY("No.");
+                       // dako--
+                       // HIS081.dako++
+                       // Offener Rechnungsbetrag
+                       OpenSalesAmountLCY := CalcOpenSalesAmtLCY("No.");
+                       SalesAmountLCY := CalcSalesAmtLCY("No.");
+                       // HIS081.dako--
+
+                       // Kenngrî·en
+                       // - Plan
+                       // PlanOrderValueLCY := OrderValueLCY;
+                       PlanOrderValueLCY := OrderValueLCY + AddendumValueLCY;
+                       PlanBonusValueLCY := CalcBonusValuePlanLCY(Rec);
+                       PlanCostsLCY := - CalcPlanCosts(Rec);
+                       CalcResult(PlanOrderValueLCY,PlanCostsLCY,PlanResultLCY,PlanResultPerc);
+
+                       // - Ist
+                       ActualOrderValueLCY := - JobStatisticMgt.CalcActualOrderValue(Rec,DateFilter,TRUE);
+                       ActualBonusValueLCY := - CalcBonusValueActualLCY(Rec);
+                       ActualCostsLCY := - CalcActualCosts(Rec);
+                       // HIS062.dako++
+                       IF JobReportingSetup."Calc Actual Result from Plan" THEN
+                         CalcResult(PlanOrderValueLCY,ActualCostsLCY,ActualResultLCY,ActualResultPerc)
+                       ELSE
+                       // HIS062.dako--
+                         CalcResult(ActualOrderValueLCY,ActualCostsLCY,ActualResultLCY,ActualResultPerc);
+
+                       IF GetJobForecast(Rec) THEN BEGIN
+                         ForecastOrderValueLCY := CalcForecastOrderValue;
+                         ForecastCostsLCY := - CalcForecastCosts;
+                         CalcResult(ForecastOrderValueLCY,ForecastCostsLCY,ForecastResultLCY,ForecastResultPerc);
+                       END ELSE BEGIN
+                         ForecastCostsLCY := 0;
+                         ForecastOrderValueLCY := 0;
+                         ForecastResultLCY := 0;
+                         ForecastResultPerc := '';
+                       END;
+
+                       CreateSoPBuffer(Rec);
+                       CreateEffortBuffers(Rec);
+                       Commitment := - "Purch. Liability w. OH.L2(LCY)";
+                       PlannedCommitment := CalcPlannedCommitment(Rec);
+                       EffortRangeBuffer.SETRANGE(Type,EffortRangeBuffer.Type::"Section Of Performance");
+                       EffortRangeBuffer.CALCSUMS("Plan Qty.","Plan Unit Cost (LCY)",
+                                                  "Plan Total Cost (LCY)",
+                                                  "Actual Qty.",
+                                                  "Actual Unit Cost (LCY)",
+                                                  "Actual Total Cost (LCY)",
+                                                  "Forecast Qty.",
+                                                  "Forecast Unit Cost (LCY)",
+                                                  "Forecast Total Cost (LCY)");
+                         PlanQty_SoP := EffortRangeBuffer."Plan Qty.";
+                         PlanUnitPriceLCY_SoP := EffortRangeBuffer."Plan Unit Cost (LCY)";
+                         PlanTotalPriceLCY_SoP := EffortRangeBuffer."Plan Total Cost (LCY)";
+                         ActualQty_SoP := EffortRangeBuffer."Actual Qty.";
+                         ActualUnitPriceLCY_SoP := EffortRangeBuffer."Actual Unit Cost (LCY)";
+                         ActualTotalPriceLCY_SoP := EffortRangeBuffer."Actual Total Cost (LCY)";
+                         ForecastQty_SoP := EffortRangeBuffer."Forecast Qty.";
+                         ForecastUnitPriceLCY_SoP := EffortRangeBuffer."Forecast Unit Cost (LCY)";
+                         ForecastTotalPriceLCY_SoP := EffortRangeBuffer."Forecast Total Cost (LCY)";
+
+                       EffortTypeInternalBuffer.SETRANGE(Type,EffortTypeInternalBuffer.Type::"In House Effort");
+                       EffortTypeInternalBuffer.CALCSUMS("Plan Qty.","Plan Unit Cost (LCY)",
+                                                  "Plan Total Cost (LCY)",
+                                                  "Actual Qty.",
+                                                  "Actual Unit Cost (LCY)",
+                                                  "Actual Total Cost (LCY)",
+                                                  "Forecast Qty.",
+                                                  "Forecast Unit Cost (LCY)",
+                                                  "Forecast Total Cost (LCY)");
+                         PlanQty_IntEff := EffortTypeInternalBuffer."Plan Qty.";
+                         PlanUnitPriceLCY_IntEff := EffortTypeInternalBuffer."Plan Unit Cost (LCY)";
+                         PlanTotalPriceLCY_IntEff := EffortTypeInternalBuffer."Plan Total Cost (LCY)";
+                         ActualQty_IntEff := EffortTypeInternalBuffer."Actual Qty.";
+                         ActualUnitPriceLCY_IntEff := EffortTypeInternalBuffer."Actual Unit Cost (LCY)";
+                         ActualTotalPriceLCY_IntEff := EffortTypeInternalBuffer."Actual Total Cost (LCY)";
+                         ForecastQty_IntEff := EffortTypeInternalBuffer."Forecast Qty.";
+                         ForecastUnitPriceLCY_IntEff := EffortTypeInternalBuffer."Forecast Unit Cost (LCY)";
+                         ForecastTotalPriceLCY_IntEff := EffortTypeInternalBuffer."Forecast Total Cost (LCY)";
+
+                       EffortTypeExternalBuffer.SETRANGE(Type,EffortTypeExternalBuffer.Type::"External Effort");
+                       EffortTypeExternalBuffer.CALCSUMS("Plan Qty.","Plan Unit Cost (LCY)",
+                                                         "Plan Total Cost (LCY)",
+                                                         "Actual Total Cost (LCY)",
+                                                         "Forecast Total Cost (LCY)");
+                         ForeignPlanLCY_ExtEff := EffortTypeExternalBuffer."Plan Total Cost (LCY)";
+                         ForeignActualLCY_ExtEff := EffortTypeExternalBuffer."Actual Total Cost (LCY)";
+                         ForecastLCY_ExtEff := EffortTypeExternalBuffer."Forecast Total Cost (LCY)";
+
+                       EffortTypeTravelCostBuffer.SETRANGE(Type,EffortTypeTravelCostBuffer.Type::"Travel Costs");
+                       EffortTypeTravelCostBuffer.CALCSUMS("Plan Qty.","Plan Unit Cost (LCY)",
+                                                  "Plan Total Cost (LCY)",
+                                                  "Actual Qty.",
+                                                  "Actual Unit Cost (LCY)",
+                                                  "Actual Total Cost (LCY)",
+                                                  "Forecast Qty.",
+                                                  "Forecast Unit Cost (LCY)",
+                                                  "Forecast Total Cost (LCY)");
+                         PlanQty_TravCost := EffortTypeTravelCostBuffer."Plan Qty.";
+                         PlanUnitPriceLCY_TravCost := EffortTypeTravelCostBuffer."Plan Unit Cost (LCY)";
+                         PlanTotalPriceLCY_TravCost := EffortTypeTravelCostBuffer."Plan Total Cost (LCY)";
+                         ActualQty_TravCost := EffortTypeTravelCostBuffer."Actual Qty.";
+                         ActualUnitPriceLCY_TravCost := EffortTypeTravelCostBuffer."Actual Unit Cost (LCY)";
+                         ActualTotalPriceLCY_TravCost := EffortTypeTravelCostBuffer."Actual Total Cost (LCY)";
+                         ForecastQty_TravCost := EffortTypeTravelCostBuffer."Forecast Qty.";
+                         ForecastUnitPriceLCY_TravCost := EffortTypeTravelCostBuffer."Forecast Unit Cost (LCY)";
+                         ForecastTotalPriceLCY_TravCost := EffortTypeTravelCostBuffer."Forecast Total Cost (LCY)";
+
+                       CalcAccSchedule;
+                       // HIS081.DAKO++
+                       SetGLIntegration("No.");
+                       // HIS081.DAKO--
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           SetAddFilter;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 60194   ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 60090   ;1   ;ActionGroup;
+                      CaptionML=[DEU=Pro&jekt;
+                                 ENU=&Job];
+                      Image=Job }
+      { 60171   ;2   ;Action    ;
+                      Name=Excel Export;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Excel;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 JobLoc@60001 : Record 167;
+                               BEGIN
+                                 JobLoc.COPYFILTERS(Rec);
+                                 REPORT.RUNMODAL(REPORT::"Job Control 2 Excel",TRUE,FALSE,JobLoc);
+                               END;
+                                }
+      { 60089   ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      RunObject=Page 5025883;
+                      RunPageLink=No.=FIELD(No.),
+                                  Resource Filter=FIELD(Resource Filter),
+                                  Posting Date Filter=FIELD(Posting Date Filter),
+                                  Phase Filter=FIELD(Phase Filter),
+                                  Task Filter=FIELD(Task Filter),
+                                  Step Filter=FIELD(Step Filter),
+                                  Resource Gr. Filter=FIELD(Resource Gr. Filter);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 60088   ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 124;
+                      RunPageLink=Table Name=CONST(Job),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+      { 60087   ;2   ;Action    ;
+                      Name=<Action5025857>;
+                      CaptionML=[DEU=V&ortext;
+                                 ENU=&Beginning Text];
+                      Image=BeginningText;
+                      OnAction=BEGIN
+                                 // Start psa08.rd
+                                 ShowJOBTextLines(0);
+                                 // Stop psa08.rd
+                               END;
+                                }
+      { 60086   ;2   ;Action    ;
+                      Name=<Action5025858>;
+                      CaptionML=[DEU=N&achtext;
+                                 ENU=&Ending Text];
+                      Image=EndingText;
+                      OnAction=BEGIN
+                                 // Start psa08.rd
+                                 ShowJOBTextLines(1);
+                                 // Stop psa08.rd
+                               END;
+                                }
+      { 60085   ;2   ;ActionGroup;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      Image=Dimensions }
+      { 60084   ;3   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Zuordnung fÅr &aktuellen Datensatz;
+                                 ENU=Dimensions-Single];
+                      RunObject=Page 540;
+                      RunPageLink=Table ID=CONST(167),
+                                  No.=FIELD(No.);
+                      Image=Dimensions }
+      { 60083   ;3   ;Action    ;
+                      CaptionML=[DEU=Zuordnung fÅr &markierte DatensÑtze;
+                                 ENU=Dimensions-&Multiple];
+                      Image=DimensionSets;
+                      OnAction=VAR
+                                 Job@5025850 : Record 167;
+                                 DefaultDimensionsMultipleLoc@5025851 : Page 542;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(Job);
+                                 DefaultDimensionsMultipleLoc.SetMultiRecord(Job,FIELDNO("No."));
+                                 DefaultDimensionsMultipleLoc.RUNMODAL;
+                               END;
+                                }
+      { 60082   ;2   ;ActionGroup;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=E&ntries];
+                      Image=Entries }
+      { 60081   ;3   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Projektposten;
+                                 ENU=Ledger E&ntries];
+                      RunObject=Page 92;
+                      RunPageView=SORTING(Job No.,Posting Date);
+                      RunPageLink=Job No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=JobLedger;
+                      PromotedCategory=Process }
+      { 60080   ;3   ;Action    ;
+                      CaptionML=[DEU=&Zeitposten;
+                                 ENU=Time Ledger Entries];
+                      RunObject=Page 5025854;
+                      RunPageLink=Job No.=FIELD(No.);
+                      Image=JobLedger }
+      { 60079   ;3   ;Action    ;
+                      CaptionML=[DEU=Abrechnungsposten;
+                                 ENU=Invoice Ledger Entry];
+                      RunObject=Page 5026289;
+                      RunPageView=SORTING(Job No.);
+                      RunPageLink=Job No.=FIELD(No.);
+                      Image=Entry }
+      { 60078   ;3   ;Action    ;
+                      CaptionML=[DEU=Projektbewertungsposten;
+                                 ENU=Job Evaluation Entries];
+                      RunObject=Page 5026230;
+                      RunPageView=SORTING(Job No.,Posting Date);
+                      RunPageLink=Job No.=FIELD(No.);
+                      Image=WIPEntries }
+      { 60077   ;2   ;Action    ;
+                      CaptionML=[DEU=énderungsprotokoll;
+                                 ENU=Change Log];
+                      Image=ChangeLog;
+                      OnAction=BEGIN
+                                 // START PSA036.stw
+                                 ShowChangeLogEntries;
+                                 // STOP PSA036.stw
+                               END;
+                                }
+      { 60076   ;2   ;Action    ;
+                      CaptionML=[DEU=VK-Beleg-Proj.budget-énd.-protokoll;
+                                 ENU=Sales Doc - Job Budget-Changing Log];
+                      RunObject=Page 5025887;
+                      RunPageView=SORTING(Job No.,Changing Date);
+                      RunPageLink=Job No.=FIELD(No.);
+                      Image=ChangeLog;
+                      RunPageMode=View }
+      { 60075   ;2   ;Separator  }
+      { 60074   ;2   ;Action    ;
+                      CaptionML=[DEU=Aktivit&Ñtenprotokollposten;
+                                 ENU=Interaction Log E&ntries];
+                      RunObject=Page 5076;
+                      RunPageView=SORTING(Job No.,Date);
+                      RunPageLink=Job No.=FIELD(No.);
+                      Image=InteractionLog }
+      { 60073   ;2   ;Action    ;
+                      CaptionML=[DEU=B&elege;
+                                 ENU=D&ocuments];
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // START PSA038.stw
+                                 DocumentNavigate;
+                                 // STOP PSA038.stw
+                               END;
+                                }
+      { 60072   ;2   ;Action    ;
+                      CaptionML=[DEU=TeilaktivitÑten;
+                                 ENU=Steps];
+                      RunObject=Page 5025879;
+                      RunPageLink=Job No.=FIELD(No.);
+                      Image=1099Form }
+      { 60071   ;2   ;Action    ;
+                      CaptionML=[DEU=Lizenzen;
+                                 ENU=Licenses];
+                      Description=SUPS001;
+                      RunObject=Page 72033;
+                      RunPageView=SORTING(Field1,Field2);
+                      RunPageLink=Field2=FIELD(No.);
+                      Image=SerialNo;
+                      PromotedCategory=Process }
+      { 60070   ;2   ;ActionGroup;
+                      CaptionML=[DEU=Pro&jektbewertung;
+                                 ENU=&Job Evaluation];
+                      Image=WIP }
+      { 60069   ;3   ;Action    ;
+                      CaptionML=[DEU=&Fortschritt;
+                                 ENU=&Progress];
+                      RunObject=Page 5026239;
+                      RunPageLink=Job No.=FIELD(No.);
+                      Image=WIP }
+      { 60068   ;3   ;Action    ;
+                      CaptionML=[DEU=&BewertungsbÅcher;
+                                 ENU=Job &Evaluation Books];
+                      RunObject=Page 5026240;
+                      RunPageLink=Job No.=FIELD(No.);
+                      Image=DepreciationBooks }
+      { 60067   ;3   ;Action    ;
+                      CaptionML=[DEU=Be&wertung;
+                                 ENU=JobE&valuation];
+                      RunObject=Page 5026238;
+                      RunPageLink=No.=FIELD(No.);
+                      Image=WIP }
+      { 60066   ;3   ;Action    ;
+                      CaptionML=[DEU=Bewertungs&vorlagen;
+                                 ENU=Evaluation &Templates];
+                      RunObject=Page 5025986;
+                      RunPageView=SORTING(Job No.,Evaluation Book Code,Posting Period);
+                      RunPageLink=Job No.=FIELD(No.);
+                      Image=Template }
+      { 60065   ;3   ;Action    ;
+                      CaptionML=[DEU=&Geb. Bewertungsvorlagen;
+                                 ENU=&Posted Evaluation Templates];
+                      RunObject=Page 5025991;
+                      RunPageView=SORTING(Job No.,Evaluation Book Code,Posting Period);
+                      RunPageLink=Job No.=FIELD(No.);
+                      Image=PostingEntries }
+      { 60064   ;2   ;Separator  }
+      { 60063   ;2   ;Action    ;
+                      CaptionML=[DEU=Ko&ntakte;
+                                 ENU=C&ontacts];
+                      RunObject=Page 5025888;
+                      RunPageLink=Job No.=FIELD(No.);
+                      Image=ContactPerson }
+      { 60062   ;2   ;Action    ;
+                      CaptionML=[DEU=Projektteam;
+                                 ENU=Job-Team];
+                      RunObject=Page 5026088;
+                      RunPageLink=Job No.=FIELD(No.);
+                      Image=Users }
+      { 60061   ;2   ;Action    ;
+                      CaptionML=[DEU=Budgetaufgaben;
+                                 ENU=Budget To-dos];
+                      Image=TaskList;
+                      OnAction=VAR
+                                 PageBudgetLinesWithToDoLoc@5025850 : Page 5026114;
+                               BEGIN
+                                 // Start psa25.dde
+                                 CLEAR(PageBudgetLinesWithToDoLoc);
+                                 PageBudgetLinesWithToDoLoc.DefJobNo("No.");
+                                 PageBudgetLinesWithToDoLoc.RUNMODAL;
+                                 // Start psa25.dde
+                               END;
+                                }
+      { 60060   ;2   ;Action    ;
+                      CaptionML=[DEU=Projekt IC-Partner;
+                                 ENU=Job IC Partners];
+                      RunObject=Page 5025960;
+                      RunPageLink=Job No.=FIELD(No.);
+                      Image=IntercompanyOrder }
+      { 60059   ;2   ;Separator  }
+      { 60058   ;2   ;Action    ;
+                      CaptionML=[DEU=Anzahlungsplan;
+                                 ENU=Pre Payment Plan];
+                      Visible=ShowAZ;
+                      Image=PaymentDays;
+                      OnAction=VAR
+                                 AdvPlanEntry@5025850 : Page 67420;
+                               BEGIN
+                                 AdvPlanEntry.JobPlan(Rec);
+                                 AdvPlanEntry.RUN;
+                               END;
+                                }
+      { 60057   ;2   ;Action    ;
+                      CaptionML=[DEU=Anz. Debitorenposten;
+                                 ENU=Adv. Cust. Ledger Entries];
+                      RunObject=Page 67426;
+                      RunPageView=SORTING(Customer No.,Advance Document Type,Advance,Adv. Source Type,Adv. Source No.,Posting Date)
+                                  WHERE(Advance Document Type=FILTER(<>' '));
+                      RunPageLink=Customer No.=FIELD(Bill-to Customer No.),
+                                  Adv. Source Type=CONST(Job),
+                                  Adv. Source No.=FIELD(No.);
+                      Visible=ShowAZ;
+                      Image=CustomerLedger }
+      { 60056   ;2   ;Action    ;
+                      CaptionML=[DEU=An&z. Statistik;
+                                 ENU=Ad&v. Statistic];
+                      Visible=ShowAZ;
+                      Image=Statistics;
+                      OnAction=VAR
+                                 AdvStatistic@5025850 : Page 67421;
+                               BEGIN
+                                 CLEAR(AdvStatistic);
+                                 AdvStatistic.SetSource(1,"No.");
+                                 AdvStatistic.RUNMODAL;
+                               END;
+                                }
+      { 60055   ;2   ;Action    ;
+                      CaptionML=[DEU=&Zahlungsplan;
+                                 ENU=Payment Plan];
+                      Image=PaymentDays;
+                      OnAction=VAR
+                                 formJobPaymPlanChart@5025850 : Page 5025899;
+                               BEGIN
+                                 formJobPaymPlanChart.SetJob(Rec);
+                                 formJobPaymPlanChart.RUNMODAL;
+                                 CLEAR(formJobPaymPlanChart);
+                               END;
+                                }
+      { 60054   ;1   ;ActionGroup;
+                      CaptionML=[DEU=VK-&Preise;
+                                 ENU=&Prices];
+                      Image=Price }
+      { 60053   ;2   ;Action    ;
+                      CaptionML=[DEU=Ressource;
+                                 ENU=Resource];
+                      RunObject=Page 1011;
+                      RunPageLink=Job No.=FIELD(No.);
+                      Image=Resource }
+      { 60052   ;2   ;Action    ;
+                      CaptionML=[DEU=Artikel;
+                                 ENU=Item];
+                      RunObject=Page 1012;
+                      RunPageLink=Job No.=FIELD(No.);
+                      Image=Item }
+      { 60051   ;2   ;Action    ;
+                      CaptionML=[DEU=Sachkonto;
+                                 ENU=G/L Account];
+                      RunObject=Page 1013;
+                      RunPageLink=Job No.=FIELD(No.);
+                      Image=JobPrice }
+      { 60050   ;2   ;Action    ;
+                      CaptionML=[DEU=IC-Partner Ressourcenpreise;
+                                 ENU=IC Partner Resource Prices];
+                      RunObject=Page 5025964;
+                      RunPageLink=Job No.=FIELD(No.);
+                      Image=SalesPrices }
+      { 60049   ;1   ;ActionGroup;
+                      CaptionML=[DEU=Hîrmann;
+                                 ENU=Hîrmann];
+                      Visible=FALSE;
+                      Enabled=FALSE }
+      { 60048   ;2   ;Action    ;
+                      Name=JobAdditionRates;
+                      CaptionML=[DEU=ProjektzuschlagssÑtze;
+                                 ENU=Job Addition Rates];
+                      RunObject=Page 50503;
+                      RunPageView=SORTING(Job No.,Addition Code,Gen. Product Posting Group,Starting Date);
+                      RunPageLink=Job No.=FIELD(No.);
+                      Visible=FALSE;
+                      Enabled=FALSE;
+                      Image=LineDiscount;
+                      PromotedCategory=Process }
+      { 60047   ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 60046   ;1   ;ActionGroup;
+                      CaptionML=[DEU=P&lanung;
+                                 ENU=Plan&ning];
+                      Image=Planning }
+      { 60045   ;2   ;Action    ;
+                      ShortCutKey=Shift+F9;
+                      CaptionML=[DEU=Projektstrukturplan;
+                                 ENU=PSP];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ResourcePlanning;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // START PSA036.stw
+                                 ShowPSP;
+                                 // STOP PSA036.stw
+                               END;
+                                }
+      { 60044   ;2   ;Action    ;
+                      CaptionML=[DEU=Projektstrukturplan (Liste);
+                                 ENU=PSP (List)];
+                      RunObject=Page 5026263;
+                      RunPageLink=Job No.=FIELD(No.);
+                      Image=ResourcePlanning }
+      { 60043   ;2   ;Action    ;
+                      CaptionML=[DEU=PSP mit Budget&ansicht;
+                                 ENU=PSP with budget &view];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ProdBOMMatrixPerVersion;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // START PSA036.stw
+                                 ShowPSPWithBudget(FALSE);
+                                 // STOP PSA036.stw
+                               END;
+                                }
+      { 60042   ;2   ;Action    ;
+                      CaptionML=[DEU=PSP mit Budget (nur aktive Positionen);
+                                 ENU=PSP with budget (Active Positions only)];
+                      Image=ProdBOMMatrixPerVersion;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // START PSA036.stw
+                                 ShowPSPWithBudget(TRUE);
+                                 // STOP PSA036.stw
+                               END;
+                                }
+      { 60041   ;2   ;Action    ;
+                      CaptionML=[DEU=PSP Terminplanung;
+                                 ENU=PSP Scheduling];
+                      Image=CalculateSimulation;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // START PSA038.stw
+                                 StartPSPPlanning;
+                                 // STOP PSA038.stw
+                               END;
+                                }
+      { 60040   ;2   ;Action    ;
+                      CaptionML=[DEU=Projekt Soll / &Ist Vergleich;
+                                 ENU=&Job Budget / Actual Comparison];
+                      Promoted=Yes;
+                      Image=CalculatePlan;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // START PSA036.stw
+                                 ShowPSPCompare;
+                                 // STOP PSA036.stw
+                               END;
+                                }
+      { 60039   ;2   ;Action    ;
+                      CaptionML=[DEU=BudgetaufgabenÅbersicht;
+                                 ENU=Budget To-Dos Overview];
+                      Image=TaskList;
+                      OnAction=VAR
+                                 PagePSPJobBudToDoOverviewLoc@5025850 : Page 5026115;
+                               BEGIN
+                                 // Start psa25.dde
+                                 CLEAR(PagePSPJobBudToDoOverviewLoc);
+                                 PagePSPJobBudToDoOverviewLoc.DefJobNo("No.");
+                                 PagePSPJobBudToDoOverviewLoc.RUNMODAL;
+                                 // Stop psa25.dde
+                               END;
+                                }
+      { 60038   ;2   ;Action    ;
+                      CaptionML=[DEU=Budg. Ressourcen;
+                                 ENU=Budg. Resources];
+                      Image=ListPage;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 BudgetOverviewLoc@5025850 : Record 5025906;
+                                 BudgetOverviewPageLoc@5025851 : Page 5025906;
+                                 PSAJobPSPHeaderLoc@5025852 : Record 5026266;
+                               BEGIN
+                                 // Start PSA056.dde
+                                 TESTFIELD("No.");
+                                 PSAJobPSPHeaderLoc.RESET;
+                                 PSAJobPSPHeaderLoc.SETRANGE("Job No.","No.");
+                                 PSAJobPSPHeaderLoc.SETRANGE(Active,TRUE);
+                                 IF PSAJobPSPHeaderLoc.ISEMPTY THEN BEGIN
+                                   ERROR(C_PSA_NoActivePSPErr);
+                                 END;
+
+                                 CALCFIELDS("Active Job Budget Name","Active Version No.");
+                                 BudgetOverviewLoc.RESET;
+                                 BudgetOverviewLoc.SETRANGE("Job No.","No.");
+                                 BudgetOverviewLoc.SETRANGE("Job Budget Name","Active Job Budget Name");
+                                 BudgetOverviewLoc.SETRANGE("Version No.","Active Version No.");
+                                 BudgetOverviewPageLoc.SETTABLEVIEW(BudgetOverviewLoc);
+                                 BudgetOverviewPageLoc.RUNMODAL;
+                                 // Stop PSA056.dde
+                               END;
+                                }
+      { 60037   ;2   ;Action    ;
+                      CaptionML=[DEU=PSP aus Projekt&vorlage erstellen;
+                                 ENU=Create PSP from job &template];
+                      Image=NewSparkle;
+                      OnAction=BEGIN
+                                 InsertPSPFromTemplatePages;
+                               END;
+                                }
+      { 60036   ;2   ;Action    ;
+                      CaptionML=[DEU=Projektbudgetkalkulationsv&orgaben;
+                                 ENU=Job Budget Calc. Defaults];
+                      RunObject=Page 5026079;
+                      RunPageLink=Job No.=FIELD(No.);
+                      Image=CalculatePlanChange }
+      { 60035   ;2   ;Action    ;
+                      Name=<Action5025889>;
+                      CaptionML=[DEU=MS Project E&xport;
+                                 ENU=MS Project E&xport];
+                      Image=Export;
+                      OnAction=BEGIN
+                                 // START PSA036.stw
+                                 MSProjectExport;
+                                 // STOP PSA036.stw
+                               END;
+                                }
+      { 60034   ;2   ;Action    ;
+                      CaptionML=[DEU=KapazitÑtsplan;
+                                 ENU=Capacity Plan];
+                      RunObject=Page 5026283;
+                      Image=WorkCenterLoad }
+      { 60033   ;2   ;Action    ;
+                      CaptionML=[DEU=Projekte abschlie·en/Schlussrechnung erstellen;
+                                 ENU=Complete Jobs/Create Closing Invoice];
+                      RunObject=Report 50512;
+                      RunPageOnRec=Yes;
+                      Image=ChangeStatus }
+      { 60032   ;0   ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 60031   ;1   ;Action    ;
+                      CaptionML=[DEU=Projektstammblatt;
+                                 ENU=Job Master Data List];
+                      Image=Report;
+                      OnAction=BEGIN
+                                 // START PSA036.stw
+                                 PrintMasterData;
+                                 // STOP PSA036.stw
+                               END;
+                                }
+      { 60030   ;1   ;Action    ;
+                      Name=<Action1903103106>;
+                      CaptionML=[DEU=Nicht abgerechnete Projektleistung;
+                                 ENU=Not invoiced Job Ledger Entry];
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 // START PSA036.stw
+                                 PrintEffortToInvoice;
+                                 // STOP PSA036.stw
+                               END;
+                                }
+      { 60028   ;1   ;Action    ;
+                      CaptionML=[DEU=ArtikelbedarfsÅbersicht;
+                                 ENU=Item Requirements];
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 // START PSA036.stw
+                                 PrintItemRequirements;
+                                 // STOP PSA036.stw
+                               END;
+                                }
+      { 60025   ;1   ;Action    ;
+                      CaptionML=[DEU=Projekt - Abweichende Mengen;
+                                 ENU=Job - Differing Quantities];
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 // START PSA036.stw
+                                 PrintJobNotReleased;
+                                 // STOP PSA036.stw
+                               END;
+                                }
+      { 60022   ;1   ;Action    ;
+                      CaptionML=[DEU=Projekt Plan / Ist Vergleich;
+                                 ENU=Job Plan / Actual Comparison];
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 // START PSA036.stw
+                                 PrintJobComparison;
+                                 // STOP PSA036.stw
+                               END;
+                                }
+      { 60016   ;1   ;Action    ;
+                      Name=<Action5025876>;
+                      CaptionML=[DEU=Projektcontrolling öbersicht;
+                                 ENU=Job Controlling Overview];
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 // START PSA036.stw
+                                 PrintJobControllingOverview;
+                                 // STOP PSA036.stw
+                               END;
+                                }
+      { 60091   ;1   ;Action    ;
+                      CaptionML=DEU=Projektauswertung;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 JobLoc@60000 : Record 167;
+                               BEGIN
+                                 TESTFIELD("No.");
+                                 JobLoc := Rec;
+                                 JobLoc.SETRECFILTER;
+                                 REPORT.RUNMODAL(REPORT::"Job Reporting",TRUE,FALSE,JobLoc);
+                               END;
+                                }
+      { 60013   ;1   ;ActionGroup;
+                      CaptionML=[DEU=Hîrmann;
+                                 ENU=Hîrmann] }
+      { 60007   ;2   ;Action    ;
+                      Name=DirectoryContrMgt;
+                      CaptionML=[DEU=Inhaltsverzeichnis Ordner Bauleitung;
+                                 ENU=Directory Folder Construction Management];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 60004   ;2   ;Action    ;
+                      Name=ProjectLabelConstr;
+                      CaptionML=[DEU=Projekt-Etikett Baumappe;
+                                 ENU=Project label construction folder];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 60001   ;2   ;Action    ;
+                      Name=OrderOpening;
+                      CaptionML=[DEU=Auftragserîffnung;
+                                 ENU=Order opening];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 JobLoc@50000 : Record 167;
+                               BEGIN
+                                 // start kvs007.nu
+                                 TESTFIELD("No.");
+                                 JobLoc := Rec;
+                                 JobLoc.SETRECFILTER;
+                                 REPORT.RUNMODAL(REPORT::"Order Opening",TRUE,FALSE,JobLoc);
+                                 // stop kvs007.nu
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 60211;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50000;1  ;Group     ;
+                GroupType=Group }
+
+    { 50001;2  ;Field     ;
+                CaptionML=[DEU=Datumsfilter aktiv;
+                           ENU=Use Date Filter];
+                SourceExpr=UseDateFilter;
+                OnValidate=BEGIN
+                             IF UseDateFilter THEN
+                               SETFILTER("Posting Date Filter",'%1..%2',CALCDATE('<-1M>',TODAY),TODAY)
+                             ELSE
+                               SETFILTER("Posting Date Filter",'%1..%2',"Starting Date", "Ending Date");
+                             SetAddFilter;
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 60210;1  ;Group     ;
+                Name=Group;
+                Editable=FALSE;
+                GroupType=Repeater }
+
+    { 60209;2  ;Field     ;
+                SourceExpr="No.";
+                TableRelation=Job.No.;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 60208;2  ;Field     ;
+                SourceExpr=Description;
+                ImplicitType=Text100 }
+
+    { 60207;2  ;Field     ;
+                SourceExpr="Description 2";
+                Visible=False;
+                ImplicitType=Text50 }
+
+    { 60206;2  ;Field     ;
+                SourceExpr="Creation Date";
+                Visible=False;
+                ImplicitType=Date }
+
+    { 60205;2  ;Field     ;
+                SourceExpr=Status;
+                ImplicitType=Option }
+
+    { 60204;2  ;Field     ;
+                SourceExpr="Starting Date";
+                ImplicitType=Date }
+
+    { 60203;2  ;Field     ;
+                SourceExpr="Ending Date";
+                ImplicitType=Date }
+
+    { 60201;2  ;Field     ;
+                SourceExpr="Global Dimension 1 Code";
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 60200;2  ;Field     ;
+                SourceExpr="Global Dimension 2 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 60199;2  ;Field     ;
+                SourceExpr=Blocked;
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 60198;2  ;Field     ;
+                SourceExpr="Last Date Modified";
+                Visible=FALSE;
+                ImplicitType=Date }
+
+    { 60197;2  ;Field     ;
+                SourceExpr="Sell-to Customer No.";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 60196;2  ;Field     ;
+                SourceExpr="Sell-to Name";
+                Visible=FALSE;
+                ImplicitType=Text100 }
+
+    { 60202;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Quote Value (LCY)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 60191;2  ;Field     ;
+                Name=Order Value LCY;
+                CaptionML=[DEU=Auftragswert (MW);
+                           ENU=Order Value (LCY)];
+                BlankZero=Yes;
+                SourceExpr=OrderValueLCY;
+                ImplicitType=Decimal }
+
+    { 60188;2  ;Field     ;
+                Name=Plan Order Value LCY;
+                CaptionML=[DEU=Plan Auftragswert (MW);
+                           ENU=Plan Order Value (LCY)];
+                BlankZero=Yes;
+                SourceExpr=PlanOrderValueLCY;
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 60182;2  ;Field     ;
+                Name=Actual Order Value LCY;
+                CaptionML=[DEU=Ist Auftragswert (MW);
+                           ENU=Actual Order Value (LCY)];
+                BlankZero=Yes;
+                SourceExpr=ActualOrderValueLCY;
+                ImplicitType=Decimal }
+
+    { 60177;2  ;Field     ;
+                Name=FC Order Value LCY;
+                CaptionML=[DEU=FC Auftragswert (MW);
+                           ENU=FC Order Value (LCY)];
+                BlankZero=Yes;
+                SourceExpr=ForecastOrderValueLCY;
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 60212;2  ;Field     ;
+                Name=Open Order Value LCY;
+                CaptionML=[DEU=Offene Bestellungen (MW);
+                           ENU=Open Order Value (LCY)];
+                SourceExpr=OpenOrderValueLCY;
+                ImplicitType=Decimal }
+
+    { 60223;2  ;Field     ;
+                Name=Open Sales Amount LCY;
+                CaptionML=[DEU=Offener Rechnungsbetrag (MW);
+                           ENU=Open Sales Amount (LCY)];
+                SourceExpr=OpenSalesAmountLCY;
+                ImplicitType=Decimal }
+
+    { 60224;2  ;Field     ;
+                Name=Sales Amount LCY;
+                CaptionML=[DEU=Rechnungsbetrag (MW);
+                           ENU=Sales Amount (LCY)];
+                SourceExpr=SalesAmountLCY;
+                ImplicitType=Decimal }
+
+    { 60189;2  ;Field     ;
+                Name=Addendum Value LCY;
+                CaptionML=[DEU=Nachtranswert (MW);
+                           ENU=Addendum Value (LCY)];
+                BlankZero=Yes;
+                SourceExpr=AddendumValueLCY;
+                ImplicitType=Decimal }
+
+    { 60186;2  ;Field     ;
+                Name=Plan Bonus Value LCY;
+                CaptionML=[DEU=Plan Bonuswert (MW);
+                           ENU=Plan Bonus Value (LCY)];
+                BlankZero=Yes;
+                SourceExpr=PlanBonusValueLCY;
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 60181;2  ;Field     ;
+                Name=Actual Bonus Value LCY;
+                CaptionML=[DEU=Ist Bonuswert (MW);
+                           ENU=Actual Bonus Value (LCY)];
+                BlankZero=Yes;
+                SourceExpr=ActualBonusValueLCY;
+                ImplicitType=Decimal }
+
+    { 60185;2  ;Field     ;
+                Name=Plany Cost LCY;
+                CaptionML=[DEU=Plan Kosten (MW);
+                           ENU=Plany Cost (LCY)];
+                BlankZero=Yes;
+                SourceExpr=PlanCostsLCY;
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 60180;2  ;Field     ;
+                Name=Actual Costs LCY;
+                CaptionML=[DEU=Ist Kosten (MW);
+                           ENU=Actual Costs (LCY)];
+                BlankZero=Yes;
+                SourceExpr=ActualCostsLCY;
+                ImplicitType=Decimal }
+
+    { 60176;2  ;Field     ;
+                Name=FC Costs LCY;
+                CaptionML=[DEU=FC Kosten (MW);
+                           ENU=FC Costs (LCY)];
+                BlankZero=Yes;
+                SourceExpr=ForecastCostsLCY;
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 60184;2  ;Field     ;
+                Name=Plan Result LCY;
+                CaptionML=[DEU=Plan Ergebnis (MW);
+                           ENU=Plan Result (LCY)];
+                BlankZero=Yes;
+                SourceExpr=PlanResultLCY;
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 60179;2  ;Field     ;
+                Name=Actual Result LCY;
+                CaptionML=[DEU=Ist Ergebnis (MW);
+                           ENU=Actual Result (LCY)];
+                BlankZero=Yes;
+                SourceExpr=ActualResultLCY;
+                ImplicitType=Decimal }
+
+    { 60175;2  ;Field     ;
+                Name=FC Result LCY;
+                CaptionML=[DEU=FC Ergebnis (MW);
+                           ENU=FC Result (LCY)];
+                BlankZero=Yes;
+                SourceExpr=ForecastResultLCY;
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 60183;2  ;Field     ;
+                Name=Plan Result %;
+                CaptionML=[DEU=Plan Ergebnis (%);
+                           ENU=Plan Result (%)];
+                BlankZero=Yes;
+                SourceExpr=PlanResultPerc;
+                Visible=FALSE;
+                ImplicitType=Text }
+
+    { 60178;2  ;Field     ;
+                Name=Actual Result %;
+                CaptionML=[DEU=Ist Ergebnis (%);
+                           ENU=Actual Result (%)];
+                BlankZero=Yes;
+                SourceExpr=ActualResultPerc;
+                ImplicitType=Text }
+
+    { 60174;2  ;Field     ;
+                Name=FC Result %;
+                CaptionML=[DEU=FC Ergebnis (%);
+                           ENU=FC Result (%)];
+                BlankZero=Yes;
+                SourceExpr=ForecastResultPerc;
+                Visible=FALSE;
+                ImplicitType=Text }
+
+    { 60173;2  ;Field     ;
+                Name=Commitment;
+                CaptionML=[DEU=Obligo;
+                           ENU=Commitment];
+                BlankZero=Yes;
+                SourceExpr=Commitment;
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 60172;2  ;Field     ;
+                Name=Planned Commitment;
+                CaptionML=[DEU=Gepl. Obligo;
+                           ENU=Planned Commitment];
+                BlankZero=Yes;
+                SourceExpr=PlannedCommitment;
+                ImplicitType=Decimal }
+
+    { 60000;2  ;Field     ;
+                Name=Plan Qty. SoP;
+                CaptionML=[DEU=Plan Menge Leistungen;
+                           ENU=Plan Qty. SoP];
+                BlankZero=Yes;
+                SourceExpr=PlanQty_SoP;
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 60002;2  ;Field     ;
+                Name=Plan Total Price SoP;
+                CaptionML=[DEU=Plan Betrag Leistungen;
+                           ENU=Plan Total Price SoP];
+                BlankZero=Yes;
+                SourceExpr=PlanTotalPriceLCY_SoP;
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 60003;2  ;Field     ;
+                Name=Actual Qty. SoP;
+                CaptionML=[DEU=Ist Menge Leistungen;
+                           ENU=Actual Qty. SoP];
+                BlankZero=Yes;
+                SourceExpr=ActualQty_SoP;
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 60005;2  ;Field     ;
+                Name=Actual Total Price SoP;
+                CaptionML=[DEU=Ist Betrag Leistungen;
+                           ENU=Actual Total Price SoP];
+                BlankZero=Yes;
+                SourceExpr=ActualTotalPriceLCY_SoP;
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 60006;2  ;Field     ;
+                Name=Forecast Qty. SoP;
+                CaptionML=[DEU=FC Menge Leistungen;
+                           ENU=Forecast Qty. SoP];
+                BlankZero=Yes;
+                SourceExpr=ForecastQty_SoP;
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 60008;2  ;Field     ;
+                Name=Forecast Total Price SoP;
+                CaptionML=[DEU=FC Betrag Leistungen;
+                           ENU=Forecast Total Price SoP];
+                BlankZero=Yes;
+                SourceExpr=ForecastTotalPriceLCY_SoP;
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 60009;2  ;Field     ;
+                Name=Plan Qty. Internal Effort;
+                CaptionML=[DEU=Plan Menge Eigenleistung;
+                           ENU=Plan Qty. Internal Effort];
+                BlankZero=Yes;
+                SourceExpr=PlanQty_IntEff;
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 60011;2  ;Field     ;
+                Name=Plan Total Price Internal Effort;
+                CaptionML=[DEU=Plan Betrag Eigenleistungen;
+                           ENU=Plan Total Price Internal Effort];
+                BlankZero=Yes;
+                SourceExpr=PlanTotalPriceLCY_IntEff;
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 60012;2  ;Field     ;
+                Name=Actual Qty. Internal Effort;
+                CaptionML=[DEU=Ist Menge Eigenleistungen;
+                           ENU=Actual Qty. Internal Effort];
+                BlankZero=Yes;
+                SourceExpr=ActualQty_IntEff;
+                ImplicitType=Decimal }
+
+    { 60014;2  ;Field     ;
+                Name=Actual Total Price Int. Effort;
+                CaptionML=[DEU=Ist Betrag Eigenleistungen;
+                           ENU=Actual Total Price Int. Effort];
+                BlankZero=Yes;
+                SourceExpr=ActualTotalPriceLCY_IntEff;
+                ImplicitType=Decimal }
+
+    { 60015;2  ;Field     ;
+                Name=Forecats Qty. Internal Effort;
+                CaptionML=[DEU=FC Menge Eigenleistungen;
+                           ENU=Forecats Qty. Internal Effort];
+                BlankZero=Yes;
+                SourceExpr=ForecastQty_IntEff;
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 60017;2  ;Field     ;
+                Name=Forecats Total Price Int. Effort;
+                CaptionML=[DEU=FC Betrag Eigenleistungen;
+                           ENU=Forecats Total Price Int. Effort];
+                BlankZero=Yes;
+                SourceExpr=ForecastTotalPriceLCY_IntEff;
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 60018;2  ;Field     ;
+                Name=Foreign Plan External Effort;
+                CaptionML=[DEU=Plan Betrag Fremdleistungen;
+                           ENU=Foreign Plan External Effort];
+                BlankZero=Yes;
+                SourceExpr=ForeignPlanLCY_ExtEff;
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 60019;2  ;Field     ;
+                Name=Foreign Actual External Effort;
+                CaptionML=[DEU=Ist Betrag Fremdleistungen;
+                           ENU=Foreign Actual External Effort];
+                BlankZero=Yes;
+                SourceExpr=ForeignActualLCY_ExtEff;
+                ImplicitType=Decimal }
+
+    { 60020;2  ;Field     ;
+                Name=Forecast External Effort;
+                CaptionML=[DEU=FC Betrag Fremdleistungen;
+                           ENU=Forecast External Effort];
+                BlankZero=Yes;
+                SourceExpr=ForecastLCY_ExtEff;
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 60021;2  ;Field     ;
+                Name=Plan Qty. Travel Cost;
+                CaptionML=[DEU=Plan Menge Reisekosten;
+                           ENU=Plan Qty. Travel Cost];
+                BlankZero=Yes;
+                SourceExpr=PlanQty_TravCost;
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 60023;2  ;Field     ;
+                Name=Plan Total Price Travel Cost;
+                CaptionML=[DEU=Plan Betrag Reisekosten;
+                           ENU=Plan Total Price Travel Cost];
+                BlankZero=Yes;
+                SourceExpr=PlanTotalPriceLCY_TravCost;
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 60024;2  ;Field     ;
+                Name=Actual Qty. Travel Cost;
+                CaptionML=[DEU=Ist Menge Reisekosten;
+                           ENU=Actual Qty. Travel Cost];
+                BlankZero=Yes;
+                SourceExpr=ActualQty_TravCost;
+                ImplicitType=Decimal }
+
+    { 60026;2  ;Field     ;
+                Name=Actual Total Price Travel Cost;
+                CaptionML=[DEU=Ist Betrag Reisekosten;
+                           ENU=Actual Total Price Travel Cost];
+                BlankZero=Yes;
+                SourceExpr=ActualTotalPriceLCY_TravCost;
+                ImplicitType=Decimal }
+
+    { 60027;2  ;Field     ;
+                Name=Forecats Qty. Travel Cost;
+                CaptionML=[DEU=FC Menge Reisekosten;
+                           ENU=Forecats Qty. Travel Cost];
+                BlankZero=Yes;
+                SourceExpr=ForecastQty_TravCost;
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 60029;2  ;Field     ;
+                Name=Forecast Total Price Travel Cost;
+                CaptionML=[DEU=FC Betrag Reisekosten;
+                           ENU=Forecast Total Price Travel Cost];
+                BlankZero=Yes;
+                SourceExpr=ForecastTotalPriceLCY_TravCost;
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 60010;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[1,1];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[1,1] }
+
+    { 60092;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[2,1];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[2,1] }
+
+    { 60093;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[3,1];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[3,1] }
+
+    { 60109;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[4,1];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[4,1] }
+
+    { 60110;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[5,1];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[5,1] }
+
+    { 60111;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[6,1];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[6,1] }
+
+    { 60112;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[7,1];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[7,1] }
+
+    { 60113;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[8,1];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[8,1] }
+
+    { 60114;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[9,1];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[9,1] }
+
+    { 60115;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[10,1];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[10,1] }
+
+    { 60094;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[1,2];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[1,2] }
+
+    { 60095;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[2,2];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[2,2] }
+
+    { 60096;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[3,2];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[3,2] }
+
+    { 60116;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[4,2];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[4,2] }
+
+    { 60117;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[5,2];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[5,2] }
+
+    { 60118;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[6,2];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[6,2] }
+
+    { 60119;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[7,2];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[7,2] }
+
+    { 60120;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[8,2];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[8,2] }
+
+    { 60121;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[9,2];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[9,2] }
+
+    { 60122;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[10,2];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[10,2] }
+
+    { 60097;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[1,3];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[1,3] }
+
+    { 60098;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[2,3];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[2,3] }
+
+    { 60099;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[3,3];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[3,3] }
+
+    { 60123;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[4,3];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[4,3] }
+
+    { 60124;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[5,3];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[5,3] }
+
+    { 60125;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[6,3];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[6,3] }
+
+    { 60126;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[7,3];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[7,3] }
+
+    { 60127;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[8,3];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[8,3] }
+
+    { 60128;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[9,3];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[9,3] }
+
+    { 60129;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[10,3];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[10,3] }
+
+    { 60100;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[1,4];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[1,4] }
+
+    { 60101;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[2,4];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[2,4] }
+
+    { 60102;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[3,4];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[3,4] }
+
+    { 60130;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[4,4];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[4,4] }
+
+    { 60131;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[5,4];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[5,4] }
+
+    { 60132;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[6,4];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[6,4] }
+
+    { 60133;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[7,4];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[7,4] }
+
+    { 60134;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[8,4];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[8,4] }
+
+    { 60135;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[9,4];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[9,4] }
+
+    { 60136;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[10,4];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[10,4] }
+
+    { 60140;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[1,5];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[1,5] }
+
+    { 60139;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[2,5];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[2,5] }
+
+    { 60138;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[3,5];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[3,5] }
+
+    { 60137;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[4,5];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[4,5] }
+
+    { 60108;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[5,5];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[5,5] }
+
+    { 60107;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[6,5];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[6,5] }
+
+    { 60106;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[7,5];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[7,5] }
+
+    { 60105;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[8,5];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[8,5] }
+
+    { 60104;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[9,5];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[9,5] }
+
+    { 60103;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[10,5];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[10,5] }
+
+    { 60150;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[1,6];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[1,6] }
+
+    { 60149;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[2,6];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[2,6] }
+
+    { 60148;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[3,6];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[3,6] }
+
+    { 60147;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[4,6];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[4,6] }
+
+    { 60146;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[5,6];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[5,6] }
+
+    { 60145;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[6,6];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[6,6] }
+
+    { 60144;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[7,6];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[7,6] }
+
+    { 60143;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[8,6];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[8,6] }
+
+    { 60142;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[9,6];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[9,6] }
+
+    { 60141;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[10,6];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[10,6] }
+
+    { 60160;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[1,7];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[1,7] }
+
+    { 60159;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[2,7];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[2,7] }
+
+    { 60158;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[3,7];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[3,7] }
+
+    { 60157;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[4,7];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[4,7] }
+
+    { 60156;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[5,7];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[5,7] }
+
+    { 60155;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[6,7];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[6,7] }
+
+    { 60154;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[7,7];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[7,7] }
+
+    { 60153;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[8,7];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[8,7] }
+
+    { 60152;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[9,7];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[9,7] }
+
+    { 60151;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[10,7];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[10,7] }
+
+    { 60170;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[1,8];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[1,8] }
+
+    { 60169;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[2,8];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[2,8] }
+
+    { 60168;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[3,8];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[3,8] }
+
+    { 60167;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[4,8];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[4,8] }
+
+    { 60166;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[5,8];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[5,8] }
+
+    { 60165;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[6,8];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[6,8] }
+
+    { 60164;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[7,8];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[7,8] }
+
+    { 60163;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[8,8];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[8,8] }
+
+    { 60162;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[9,8];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[9,8] }
+
+    { 60161;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[10,8];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[10,8] }
+
+    { 60222;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[1,9];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[1,9] }
+
+    { 60221;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[2,9];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[2,9] }
+
+    { 60220;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[3,9];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[3,9] }
+
+    { 60219;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[4,9];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[4,9] }
+
+    { 60218;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[5,9];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[5,9] }
+
+    { 60217;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[6,9];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[6,9] }
+
+    { 60216;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[7,9];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[7,9] }
+
+    { 60215;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[8,9];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[8,9] }
+
+    { 60214;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[9,9];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[9,9] }
+
+    { 60213;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=ColumnValuesDisplayed[10,9];
+                CaptionClass='1,5,,'+ColumnTextDisplayed[10,9] }
+
+    { 60195;0  ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 60187;1  ;Part      ;
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page5025980;
+                PartType=Page }
+
+    { 60190;1  ;Part      ;
+                SubPageLink=Job No.=FIELD(No.);
+                PagePartID=Page67440;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 60193;1  ;Part      ;
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page9098;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 60192;1  ;Part      ;
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page9099;
+                Visible=FALSE;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      JobReportingSetup@60046 : Record 50610;
+      JobForecastHeader@60047 : Record 5026100;
+      AnalysisView@60048 : Record 363;
+      GLSetup@60049 : Record 98;
+      OutlineAgreementSetup@60050 : Record 50800;
+      AccSchedManagement@60051 : Codeunit 5025869;
+      JobStatisticMgt@60053 : Codeunit 50550;
+      DateFilter@60054 : Text;
+      DateFilterWoStartingDate@60055 : Text;
+      EntryNo@60056 : Integer;
+      OrderValueLCY@60057 : Decimal;
+      OpenOrderValueLCY@60089 : Decimal;
+      OpenSalesAmountLCY@60092 : Decimal;
+      SalesAmountLCY@60093 : Decimal;
+      AddendumValueLCY@60058 : Decimal;
+      PlanOrderValueLCY@60059 : Decimal;
+      PlanBonusValueLCY@60060 : Decimal;
+      PlanCostsLCY@60061 : Decimal;
+      PlanResultLCY@60062 : Decimal;
+      PlanResultPerc@60063 : Text;
+      ActualOrderValueLCY@60064 : Decimal;
+      ActualBonusValueLCY@60065 : Decimal;
+      ActualCostsLCY@60066 : Decimal;
+      ActualResultLCY@60067 : Decimal;
+      ActualResultPerc@60068 : Text;
+      ForecastOrderValueLCY@60069 : Decimal;
+      ForecastCostsLCY@60070 : Decimal;
+      ForecastResultLCY@60071 : Decimal;
+      ForecastResultPerc@60072 : Text;
+      Commitment@60073 : Decimal;
+      PlannedCommitment@60074 : Decimal;
+      ForeCastTxt@60075 : Text;
+      LastClosingDate@60076 : Date;
+      LastClosingAmount@60077 : Decimal;
+      Dim1Filter@60078 : Text;
+      Dim2Filter@60079 : Text;
+      Dim3Filter@60080 : Text;
+      Dim4Filter@60081 : Text;
+      UpdateJobAccEntries@60082 : Boolean;
+      GLIntegrationValue@60083 : Decimal;
+      MaxRemBudgetFilter@60084 : Decimal;
+      MinRemBudgetFilter@60085 : Decimal;
+      MinJobResultFullCostFilter@60086 : Decimal;
+      MaxJobResultFullCostFilter@60087 : Decimal;
+      JobAccScheduleName@60088 : Code[10];
+      EffortRangeBuffer@60045 : TEMPORARY Record 50611;
+      EffortTypeInternalBuffer@60044 : TEMPORARY Record 50611;
+      EffortTypeExternalBuffer@60043 : TEMPORARY Record 50611;
+      EffortTypeTravelCostBuffer@60042 : TEMPORARY Record 50611;
+      StartingDateFilter@60000 : Date;
+      SellToFilter@60001 : Code[20];
+      ShortcutDim1Filter@60002 : Code[20];
+      ShortcutDim2Filter@60003 : Code[20];
+      Shown@60004 : Boolean;
+      PlanQty_SoP@60035 : Decimal;
+      PlanUnitPriceLCY_SoP@60034 : Decimal;
+      PlanTotalPriceLCY_SoP@60033 : Decimal;
+      ActualQty_SoP@60032 : Decimal;
+      ActualUnitPriceLCY_SoP@60031 : Decimal;
+      ActualTotalPriceLCY_SoP@60030 : Decimal;
+      ForecastQty_SoP@60029 : Decimal;
+      ForecastUnitPriceLCY_SoP@60028 : Decimal;
+      ForecastTotalPriceLCY_SoP@60027 : Decimal;
+      PlanQty_IntEff@60026 : Decimal;
+      PlanUnitPriceLCY_IntEff@60025 : Decimal;
+      PlanTotalPriceLCY_IntEff@60024 : Decimal;
+      ActualQty_IntEff@60023 : Decimal;
+      ActualUnitPriceLCY_IntEff@60022 : Decimal;
+      ActualTotalPriceLCY_IntEff@60021 : Decimal;
+      ForecastQty_IntEff@60020 : Decimal;
+      ForecastUnitPriceLCY_IntEff@60019 : Decimal;
+      ForecastTotalPriceLCY_IntEff@60018 : Decimal;
+      ForeignPlanLCY_ExtEff@60017 : Decimal;
+      ForeignActualLCY_ExtEff@60016 : Decimal;
+      ForecastLCY_ExtEff@60015 : Decimal;
+      DifferenceLCY_ExtEff@60014 : Decimal;
+      PlanQty_TravCost@60013 : Decimal;
+      PlanUnitPriceLCY_TravCost@60012 : Decimal;
+      PlanTotalPriceLCY_TravCost@60011 : Decimal;
+      ActualQty_TravCost@60010 : Decimal;
+      ActualUnitPriceLCY_TravCost@60009 : Decimal;
+      ActualTotalPriceLCY_TravCost@60008 : Decimal;
+      ForecastQty_TravCost@60007 : Decimal;
+      ForecastUnitPriceLCY_TravCost@60006 : Decimal;
+      ForecastTotalPriceLCY_TravCost@60005 : Decimal;
+      ShowAZ@60036 : Boolean;
+      C_PSA_NoActivePSPErr@60037 : TextConst 'DEU=Kein aktiver PSP vorhanden.;ENU=There is no active PSP.';
+      C_KVS_ValuePercTxt@60038 : TextConst 'DEU=%1%;ENU=%1%';
+      SelectionFilterManagement@60039 : Codeunit 46;
+      ColumnValuesDisplayed@60040 : ARRAY [10,10] OF Decimal;
+      ColumnTextDisplayed@60041 : ARRAY [10,10] OF Text;
+      i_Global@60090 : Integer;
+      j_Global@60091 : Integer;
+      UseDateFilter@50000 : Boolean;
+
+    LOCAL PROCEDURE GetJobForecast@50010(JobPar@50000 : Record 167) : Boolean;
+    BEGIN
+      WITH JobForecastHeader DO BEGIN
+        CLEAR(JobForecastHeader);
+        RESET;
+        SETCURRENTKEY("Job No.","Forecast Status","Release Date");
+        SETRANGE("Job No.",JobPar."No.");
+        SETRANGE("Forecast Status","Forecast Status"::Released);
+        EXIT(FINDLAST);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateSoPBuffer@50016(JobPar@50001 : Record 167);
+    VAR
+      EffortRangeLoc@50002 : Record 50613;
+      PSPLinesPerEffortRangeLoc@50000 : Query 50611;
+    BEGIN
+      CLEAR(PSPLinesPerEffortRangeLoc);
+      PSPLinesPerEffortRangeLoc.SETFILTER(JobNoFilter,JobPar."No.");
+      // START KVS007.stw + KVS014.stw
+      PSPLinesPerEffortRangeLoc.SETFILTER(DateFilter,DateFilter);
+      PSPLinesPerEffortRangeLoc.SETFILTER(StartingDateFilter,DateFilterWoStartingDate);
+      // STOP KVS007.stw + KVS014.stw
+      PSPLinesPerEffortRangeLoc.OPEN;
+      WHILE PSPLinesPerEffortRangeLoc.READ DO BEGIN
+        EffortRangeLoc.GET(PSPLinesPerEffortRangeLoc.Effort_Range_Code);
+        AddSoP(
+          EffortRangeLoc,
+          PSPLinesPerEffortRangeLoc.Sum_Quantity,PSPLinesPerEffortRangeLoc.Sum_PSP_Total_Cost_with_Oh_LCY,
+          PSPLinesPerEffortRangeLoc.Sum_Usage_Quantity_Base,PSPLinesPerEffortRangeLoc.Sum_Usg_Total_Cost_with_Oh_LCY);
+        EntryNo := EntryNo + 1;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateEffortBuffers@50008(JobPar@50001 : Record 167);
+    VAR
+      EffortTypeLoc@50002 : Record 50612;
+      BudgetLinesPerEffortTypeLoc@50000 : Query 50610;
+    BEGIN
+      CLEAR(BudgetLinesPerEffortTypeLoc);
+      BudgetLinesPerEffortTypeLoc.SETFILTER(JobNoFilter,JobPar."No.");
+      // START KVS007.stw
+      BudgetLinesPerEffortTypeLoc.SETFILTER(DateFilter,DateFilter);
+      BudgetLinesPerEffortTypeLoc.SETFILTER(StartingDateFilter,DateFilterWoStartingDate);
+      // STOP KVS007.stw
+      BudgetLinesPerEffortTypeLoc.OPEN;
+      WHILE BudgetLinesPerEffortTypeLoc.READ DO BEGIN
+        EffortTypeLoc.GET(BudgetLinesPerEffortTypeLoc.Effort_Type_Code);
+        CASE EffortTypeLoc."Effort Source" OF
+          EffortTypeLoc."Effort Source"::Internal:
+            AddInHouseEffort(
+              EffortTypeLoc,
+              BudgetLinesPerEffortTypeLoc.Sum_Quantity_Base,BudgetLinesPerEffortTypeLoc.Sum_Budget_Total_Cost_w_Oh_LCY,  // PlanMenge und PlanEK Betrag
+              BudgetLinesPerEffortTypeLoc.Sum_Usage_Qty_Base,BudgetLinesPerEffortTypeLoc.Sum_Usg_Total_Cost_with_Oh_LCY); // Verbrauch zu Verkaufsbetrag
+          EffortTypeLoc."Effort Source"::External:
+            AddExtEffort(EffortTypeLoc,
+              BudgetLinesPerEffortTypeLoc.Sum_Budget_Total_Cost_w_Oh_LCY,  // PlanEK Betrag
+              BudgetLinesPerEffortTypeLoc.Sum_Usg_Total_Cost_with_Oh_LCY); // Verbrauch zu EK Betrag
+          // START KVS013.stw
+          EffortTypeLoc."Effort Source"::"Travel Costs":
+            AddTravelCosts(EffortTypeLoc,
+              BudgetLinesPerEffortTypeLoc.Sum_Quantity_Base,BudgetLinesPerEffortTypeLoc.Sum_Budget_Total_Cost_w_Oh_LCY,  // PlanMenge und PlanEK Betrag
+              BudgetLinesPerEffortTypeLoc.Sum_Usage_Qty_Base,BudgetLinesPerEffortTypeLoc.Sum_Usg_Total_Cost_with_Oh_LCY); // Verbrauch zu Verkaufsbetrag
+          // STOP KVS013.stw
+          ELSE
+            EffortTypeLoc.TESTFIELD("Effort Source");
+        END;
+        EntryNo := EntryNo + 1;
+      END;
+    END;
+
+    LOCAL PROCEDURE AddSoP@50027(EffortRangePar@50005 : Record 50613;PlanQtyPar@50004 : Decimal;PlanAmtPar@50003 : Decimal;ActualQtyPar@50002 : Decimal;ActualAmtPar@50001 : Decimal);
+    BEGIN
+      WITH EffortRangeBuffer DO BEGIN
+
+        INIT;
+        "Entry No." := EntryNo;
+        VALIDATE("Effort Range Code",EffortRangePar.Code);
+
+        "Plan Qty." := PlanQtyPar;
+        "Plan Total Cost (LCY)" := PlanAmtPar;
+        CalcPriceByQtyTotal("Plan Qty.","Plan Total Cost (LCY)","Plan Unit Cost (LCY)");
+
+        "Actual Qty." := ActualQtyPar;
+        "Actual Total Cost (LCY)" := ActualAmtPar;
+        CalcPriceByQtyTotal("Actual Qty.","Actual Total Cost (LCY)","Actual Unit Cost (LCY)");
+
+        CalcForeCastSOP(EffortRangePar,"Forecast Qty.","Forecast Unit Cost (LCY)","Forecast Total Cost (LCY)");
+        INSERT(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE AddInHouseEffort@50015(EffortTypePar@50000 : Record 50612;PlanQtyPar@50001 : Decimal;PlanAmtPar@50002 : Decimal;ActualQtyPar@50003 : Decimal;ActualAmtPar@50004 : Decimal);
+    BEGIN
+      WITH EffortTypeInternalBuffer DO BEGIN
+        INIT;
+        "Entry No." := EntryNo;
+        VALIDATE("Effort Type Code",EffortTypePar.Code);
+
+        "Plan Qty." := PlanQtyPar;
+        "Plan Total Cost (LCY)" := PlanAmtPar;
+        CalcPriceByQtyTotal("Plan Qty.","Plan Total Cost (LCY)","Plan Unit Cost (LCY)");
+
+        "Actual Qty." := ActualQtyPar;
+        "Actual Total Cost (LCY)" := ActualAmtPar;
+        CalcPriceByQtyTotal("Actual Qty.","Actual Total Cost (LCY)","Actual Unit Cost (LCY)");
+
+        CalcForeCastByEffortType(EffortTypePar,"Forecast Qty.","Forecast Unit Cost (LCY)","Forecast Total Cost (LCY)");
+        INSERT(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE AddExtEffort@50017(EffortTypePar@50001 : Record 50612;PlanAmtPar@50002 : Decimal;ActualAmtPar@50000 : Decimal);
+    BEGIN
+      WITH EffortTypeExternalBuffer DO BEGIN
+        INIT;
+        "Entry No." := EntryNo;
+        VALIDATE("Effort Type Code",EffortTypePar.Code);
+
+        "Plan Total Cost (LCY)" := PlanAmtPar;
+        CalcPriceByQtyTotal("Plan Qty.","Plan Total Cost (LCY)","Plan Unit Cost (LCY)");
+
+        "Actual Total Cost (LCY)" := ActualAmtPar;
+        CalcPriceByQtyTotal("Actual Qty.","Actual Total Cost (LCY)","Actual Unit Cost (LCY)");
+
+        CalcForeCastByEffortType(EffortTypePar,"Forecast Qty.","Forecast Unit Cost (LCY)","Forecast Total Cost (LCY)");
+
+        // START KVS016.stw
+        IF EffortTypePar."Use Diff. in Rem Budget" THEN BEGIN
+          "Difference (LCY)" := "Plan Total Cost (LCY)" -"Actual Total Cost (LCY)";
+        END ELSE BEGIN
+          "Difference (LCY)" := 0;
+        END;
+        // STOP KVS016.stw
+
+        INSERT(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE AddTravelCosts@50003(EffortTypePar@50004 : Record 50612;PlanQtyPar@50003 : Decimal;PlanAmtPar@50002 : Decimal;ActualQtyPar@50001 : Decimal;ActualAmtPar@50000 : Decimal);
+    BEGIN
+      // START KVS013.stw
+      WITH EffortTypeTravelCostBuffer DO BEGIN
+        INIT;
+        "Entry No." := EntryNo;
+        VALIDATE("Effort Type Code",EffortTypePar.Code);
+        IF NOT EffortTypePar."Print Amount Only" THEN BEGIN
+          "Plan Qty." := PlanQtyPar;
+        END;
+        "Plan Total Cost (LCY)" := PlanAmtPar;
+        CalcPriceByQtyTotal("Plan Qty.","Plan Total Cost (LCY)","Plan Unit Cost (LCY)");
+
+        IF NOT EffortTypePar."Print Amount Only" THEN BEGIN
+          "Actual Qty." := ActualQtyPar;
+        END;
+        "Actual Total Cost (LCY)" := ActualAmtPar;
+        CalcPriceByQtyTotal("Actual Qty.","Actual Total Cost (LCY)","Actual Unit Cost (LCY)");
+
+        CalcForeCastByEffortType(EffortTypePar,"Forecast Qty.","Forecast Unit Cost (LCY)","Forecast Total Cost (LCY)");
+        INSERT(TRUE);
+      END;
+      // STOP KVS013.stw
+    END;
+
+    LOCAL PROCEDURE CalcResult@50007(SalePar@50000 : Decimal;CostPar@50001 : Decimal;VAR ResultVar@50002 : Decimal;VAR ResultPercVar@50003 : Text);
+    VAR
+      ResultPercLoc@50004 : Decimal;
+    BEGIN
+      ResultVar := SalePar + CostPar;
+      IF SalePar <> 0 THEN BEGIN
+        ResultPercLoc := ROUND(ResultVar / SalePar * 100,0.1);
+      END ELSE BEGIN
+        ResultPercLoc := 0;
+      END;
+      ResultPercVar := STRSUBSTNO(C_KVS_ValuePercTxt,FORMAT(ResultPercLoc,0,'<Sign><Integer Thousand><Decimals,2>'));
+    END;
+
+    LOCAL PROCEDURE CalcPriceByQtyTotal@50014(QtyPar@50000 : Decimal;TotalPar@50001 : Decimal;VAR UnitVar@50002 : Decimal);
+    BEGIN
+      IF QtyPar <> 0 THEN BEGIN
+        UnitVar := TotalPar / QtyPar;
+      END ELSE BEGIN
+        UnitVar := 0;
+      END;
+      UnitVar := ROUND(UnitVar,0.01);
+    END;
+
+    LOCAL PROCEDURE CalcPlanCosts@50001(JobPar@50000 : Record 167) TotalRetVal : Decimal;
+    VAR
+      PSAJobPSPLineLoc@50001 : Record 5026264;
+    BEGIN
+      WITH PSAJobPSPLineLoc DO BEGIN
+        RESET;
+        SETRANGE("Job No.",JobPar."No.");
+        SETRANGE(Active,TRUE);
+        SETRANGE(Type,Type::"Work Package");
+        // START KVS014.stw
+        SETFILTER("Starting Date",DateFilterWoStartingDate);
+        // STOP KVS014.stw
+        // START KVS012.stw
+        SETFILTER("Date Filter",DateFilter);
+        SETAUTOCALCFIELDS("Budget Total Cost w. Oh. (LCY)");
+        IF FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            TotalRetVal := TotalRetVal + "Budget Total Cost w. Oh. (LCY)";
+          UNTIL NEXT = 0;
+        END;
+        // STOP KVS012.stw
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcActualCosts@50002(JobPar@50000 : Record 167) : Decimal;
+    VAR
+      JobLedgerEntryLoc@50001 : Record 169;
+    BEGIN
+      WITH JobLedgerEntryLoc DO BEGIN
+        RESET;
+        SETRANGE("Job No.",JobPar."No.");
+        SETRANGE("Entry Type","Entry Type"::Usage);
+        // START KVS007.stw
+        SETFILTER("Posting Date",DateFilter);
+        // STOP KVS007.stw
+        // START KVS004.stw
+        // CALCSUMS("Total Cost (LCY)");
+        // EXIT("Total Cost (LCY)");
+        CALCSUMS("Total Cost with Overhead (LCY)");
+        EXIT("Total Cost with Overhead (LCY)");
+        // STOP KVS004.stw
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcForecastOrderValue@50012() : Decimal;
+    VAR
+      JobForecastLineLoc@50001 : Record 5026101;
+    BEGIN
+      WITH JobForecastLineLoc DO BEGIN
+        RESET;
+        SETRANGE("Job Forecast No.",JobForecastHeader."No.");
+        SETRANGE(Type,Type::"Work Package");
+        CALCSUMS("Sales Profit EAC");
+        EXIT("Sales Profit EAC");
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcForecastCosts@50011() : Decimal;
+    VAR
+      JobForecastLineLoc@50000 : Record 5026101;
+    BEGIN
+      WITH JobForecastLineLoc DO BEGIN
+        RESET;
+        SETRANGE("Job Forecast No.",JobForecastHeader."No.");
+        SETRANGE(Type,Type::"Work Package");
+        // START KVS007.stw
+        // START KVS014.stw
+        SETFILTER("Starting Date",DateFilterWoStartingDate);
+        // STOP KVS014.stw
+        CALCSUMS("FC Total Cost with Oh. (LCY)");
+        EXIT("FC Total Cost with Oh. (LCY)");
+        // STOP KVS007.stw
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcForeCastSOP@50005(EffortRangePar@50001 : Record 50613;VAR QtyVar@50000 : Decimal;VAR UnitCostVar@50002 : Decimal;VAR TotalCostVar@50003 : Decimal);
+    VAR
+      JobForecastLineLoc@50004 : Record 5026101;
+    BEGIN
+      QtyVar := 0;
+      UnitCostVar := 0;
+      TotalCostVar := 0;
+      IF JobForecastHeader."No." = '' THEN BEGIN
+        EXIT;
+      END;
+
+      WITH JobForecastLineLoc DO BEGIN
+        RESET;
+        SETRANGE("Job Forecast No.",JobForecastHeader."No.");
+        SETRANGE("Effort Range Code",EffortRangePar.Code);
+        // START KVS014.stw
+        SETFILTER("Starting Date",DateFilterWoStartingDate);
+        // STOP KVS014.stw
+        // START KVS007.stw
+        CALCSUMS("H EAC","FC Total Cost with Oh. (LCY)");
+
+        QtyVar := "H EAC";
+        TotalCostVar := "FC Total Cost with Oh. (LCY)";
+        // STOP KVS007.stw
+        CalcPriceByQtyTotal(QtyVar,TotalCostVar,UnitCostVar);
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcForeCastByEffortType@50020(EffortTypePar@50003 : Record 50612;VAR QtyVar@50002 : Decimal;VAR UnitCostVar@50001 : Decimal;VAR TotalCostVar@50000 : Decimal);
+    VAR
+      JobForecastDetailLineLoc@50004 : Record 50600;
+    BEGIN
+      QtyVar := 0;
+      UnitCostVar := 0;
+      TotalCostVar := 0;
+      IF JobForecastHeader."No." = '' THEN BEGIN
+        EXIT;
+      END;
+
+      WITH JobForecastDetailLineLoc DO BEGIN
+        RESET;
+        SETRANGE("Job Forecast No.",JobForecastHeader."No.");
+        SETRANGE("Effort Type Code",EffortTypePar.Code);
+        // START KVS014.stw
+        SETFILTER("Starting Date",DateFilterWoStartingDate);
+        // STOP KVS014.stw
+        // START KVS007.stw
+        CALCSUMS("H EAC","FC Total Cost with Oh. (LCY)");
+        QtyVar := "H EAC";
+        TotalCostVar := "FC Total Cost with Oh. (LCY)";
+        // STOP KVS007.stw
+        CalcPriceByQtyTotal(QtyVar,TotalCostVar,UnitCostVar);
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcPlannedCommitment@50000(JobPar@50002 : Record 167) PlannedCommitRetVal : Decimal;
+    VAR
+      EffortTypeLoc@50000 : Record 50612;
+      PSAJobBudgetLineLoc@50001 : Record 5026261;
+      PlannedAmtLoc@50003 : Decimal;
+    BEGIN
+      EffortTypeLoc.RESET;
+      EffortTypeLoc.SETRANGE("Effort Source",EffortTypeLoc."Effort Source"::External);
+      IF NOT EffortTypeLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        EXIT(0);
+      END;
+
+      REPEAT
+        WITH PSAJobBudgetLineLoc DO BEGIN
+          RESET;
+          SETRANGE("Job No.",JobPar."No.");
+          SETRANGE(Active,TRUE);
+          SETRANGE("Effort Type Code",EffortTypeLoc.Code);
+          // START KVS014.stw
+          SETFILTER("Starting Date",DateFilterWoStartingDate);
+          // STOP KVS014.stw
+          // START KVS005.stw + KVS007.stw
+          SETAUTOCALCFIELDS("Budget Total Cost w. Oh. (LCY)","Usg. Total Cost with Oh. (LCY)","Commitment w. OH Lvl 2 (LCY)");
+          IF FINDSET(FALSE,FALSE) THEN BEGIN
+            REPEAT
+              PlannedAmtLoc :=
+                 "Budget Total Cost w. Oh. (LCY)" - "Usg. Total Cost with Oh. (LCY)"
+               // START KVS005.stw
+                 - "Commitment w. OH Lvl 2 (LCY)";
+               // - PSAJobBudgetLineLoc."Qty. in Purchase Order (Base)" * PSAJobBudgetLineLoc."Unit Cost (LCY)";
+               // STOP KVS005.stw + KVS007.stw
+              // START KVS005.stw
+              IF PlannedAmtLoc > 0 THEN BEGIN
+                PlannedCommitRetVal := PlannedCommitRetVal + PlannedAmtLoc;
+              END;
+            // STOP KVS005.stw
+            UNTIL NEXT = 0;
+          END;
+        END;
+      UNTIL EffortTypeLoc.NEXT = 0;
+      EXIT(PlannedCommitRetVal);
+    END;
+
+    LOCAL PROCEDURE CalcBonusValuePlanLCY@50023(JobPar@50000 : Record 167) : Decimal;
+    VAR
+      PSAJobPSPLineLoc@50001 : Record 5026264;
+    BEGIN
+      IF OutlineAgreementSetup."Work Package Accruals" = '' THEN BEGIN
+        EXIT(0);
+      END;
+      WITH PSAJobPSPLineLoc DO BEGIN
+        RESET;
+        SETRANGE("Job No.",JobPar."No.");
+        SETRANGE(Active,TRUE);
+        SETRANGE("No.",OutlineAgreementSetup."Work Package Accruals");
+        // START KVS014.stw
+        SETFILTER("Starting Date",DateFilterWoStartingDate);
+        // STOP KVS014.stw
+        CALCSUMS("Total Price (LCY)");
+        EXIT("Total Price (LCY)");
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcBonusValueActualLCY@50024(JobPar@50000 : Record 167) : Decimal;
+    VAR
+      JobLedgerEntryLoc@50001 : Record 169;
+    BEGIN
+      IF OutlineAgreementSetup."Work Package Accruals" = '' THEN BEGIN
+        EXIT(0);
+      END;
+
+      WITH JobLedgerEntryLoc DO BEGIN
+        RESET;
+        SETRANGE("Job No.",JobPar."No.");
+        SETRANGE("Work Package Code",OutlineAgreementSetup."Work Package Accruals");
+        // START KVS007.stw
+        SETFILTER("Posting Date",DateFilter);
+        CALCSUMS("Total Cost with Overhead (LCY)");
+        EXIT("Total Cost with Overhead (LCY)");
+        // STOP KVS007.stw
+      END;
+    END;
+
+    LOCAL PROCEDURE GetValueFromJobEvaluationEntry@50018(VAR JobVar@50000 : Record 167;GLIntegrationCodeFilterPar@50002 : Text) : Decimal;
+    VAR
+      JobEvaluationEntryLoc@50001 : Record 5026230;
+      ActivationAmtLoc@50003 : Decimal;
+      i@50004 : Integer;
+    BEGIN
+      // START KVS003.stw
+      IF GLIntegrationCodeFilterPar = '' THEN BEGIN
+        EXIT(0);
+      END;
+
+      WITH JobEvaluationEntryLoc DO BEGIN
+        // START KVS019.stw
+        FOR i := 0 TO 1 DO BEGIN
+          RESET;
+        // STOP KVS019.stw
+          SETRANGE("Job No.",JobVar."No.");
+          SETFILTER("G/L Integration",GLIntegrationCodeFilterPar);
+          // START KVS007.stw
+          SETFILTER("Posting Date",DateFilter);
+          // STOP KVS007.stw
+          // START KVS019.stw
+          SETRANGE("Evaluation Type",i);
+          // STOP KVS019.stw
+          CALCSUMS("Post. Evaluation Amount");
+        // START KVS019.stw
+          IF i = 0 THEN BEGIN
+            ActivationAmtLoc := "Post. Evaluation Amount";
+          END ELSE BEGIN
+            ActivationAmtLoc := ActivationAmtLoc - "Post. Evaluation Amount";
+          END;
+        END;
+        // STOP KVS019.stw
+        // START KVS019.stw
+        EXIT(ActivationAmtLoc);
+        // STOP KVS019.stw
+      END;
+      // STOP KVS003.stw
+    END;
+
+    LOCAL PROCEDURE CalcOpenSalesAmtLCY@60009(pJobNo@60000 : Code[20]) : Decimal;
+    VAR
+      lCustLEntry@60001 : Record 21;
+      OpenAmt@60002 : Decimal;
+    BEGIN
+      // HIS081.dako++
+      lCustLEntry.SETRANGE("Job No.",pJobNo);
+      lCustLEntry.SETRANGE(Open,TRUE);
+      lCustLEntry.SETAUTOCALCFIELDS("Remaining Amt. (LCY)");
+      IF lCustLEntry.FINDSET THEN REPEAT
+        OpenAmt += lCustLEntry."Remaining Amt. (LCY)";
+      UNTIL lCustLEntry.NEXT = 0;
+      EXIT(OpenAmt);
+      // HIS081.dako--
+    END;
+
+    LOCAL PROCEDURE CalcSalesAmtLCY@60003(pJobNo@60000 : Code[20]) : Decimal;
+    VAR
+      lCustLEntry@60001 : Record 21;
+      SalesAmt@60002 : Decimal;
+    BEGIN
+      // HIS081.dako++
+      lCustLEntry.SETRANGE("Job No.",pJobNo);
+      //lCustLEntry.SETRANGE(Open,TRUE);
+      lCustLEntry.SETAUTOCALCFIELDS("Amount (LCY)");
+      IF lCustLEntry.FINDSET THEN REPEAT
+        SalesAmt += lCustLEntry."Amount (LCY)";
+      UNTIL lCustLEntry.NEXT = 0;
+      EXIT(SalesAmt);
+      // HIS081.dako--
+    END;
+
+    LOCAL PROCEDURE SetAddFilter@60004();
+    BEGIN
+      IF NOT UseDateFilter THEN
+        DateFilter := GETFILTER("Starting Date")
+      ELSE
+        DateFilter := GETFILTER("Posting Date Filter");
+      IF GETRANGEMAX("Posting Date Filter") = 0D THEN
+        DateFilter := FORMAT(GETRANGEMIN("Posting Date Filter")) + '..' + FORMAT(DMY2DATE(31,12,DATE2DMY(WORKDATE,3)));
+      IF GETRANGEMAX("Posting Date Filter") <> 0D THEN
+        DateFilterWoStartingDate := '..' + FORMAT(GETRANGEMAX("Posting Date Filter"))
+      ELSE
+        DateFilterWoStartingDate := '';
+    END;
+
+    PROCEDURE SetSelection@5025850(VAR JobPar@5025850 : Record 167);
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(JobPar);
+    END;
+
+    PROCEDURE GetSelectionFilter@5025851() : Text;
+    VAR
+      RecRefLoc@50000 : RecordRef;
+      JobLoc@5025850 : Record 167;
+    BEGIN
+      // START PSA038.stw
+      CurrPage.SETSELECTIONFILTER(JobLoc);
+      RecRefLoc.GETTABLE(JobLoc);
+      EXIT(SelectionFilterManagement.GetSelectionFilter(RecRefLoc,JobLoc.FIELDNO("No.")));
+      // STOP PSA038.stw
+    END;
+
+    LOCAL PROCEDURE CalcAccSchedule@60000();
+    VAR
+      JobReportingSetup@60000 : Record 50610;
+      AccScheduleName@60001 : Record 5025867;
+      JobAccScheduleLine@60002 : Record 5025866;
+      JobColumnLayout@60003 : Record 5025864;
+      GLSetup@60004 : Record 98;
+      AnalysisView@60005 : Record 363;
+      i@60006 : Integer;
+      j@60007 : Integer;
+    BEGIN
+      JobReportingSetup.GET;
+      IF JobReportingSetup."Job Control Schedule Usage" = JobReportingSetup."Job Control Schedule Usage"::Standard THEN
+        AccScheduleName.SETRANGE(Name,JobReportingSetup."Job Acc. Schedule Name")
+      ELSE
+        AccScheduleName.SETRANGE(Name,JobReportingSetup."Alt. Job Acc. Schedule Name");
+
+      IF NOT AccScheduleName.FINDFIRST THEN
+        EXIT;
+        //ERROR('No Job Account Schedule Name found');
+      GLSetup.GET();
+      IF AccScheduleName."Analysis View Name" <> '' THEN
+        AnalysisView.GET(AccScheduleName."Analysis View Name")
+      ELSE BEGIN
+        AnalysisView.INIT;
+        AnalysisView."Dimension 1 Code" := GLSetup."Global Dimension 1 Code";
+        AnalysisView."Dimension 2 Code" := GLSetup."Global Dimension 2 Code";
+      END;
+      JobAccScheduleLine.SETRANGE("Schedule Name",AccScheduleName.Name);
+      JobAccScheduleLine.SETFILTER("Date Filter",GETFILTER("Posting Date Filter"));
+      JobAccScheduleLine.SETRANGE("Include in Project Control",TRUE);
+      JobAccScheduleLine.SETFILTER("Job Filter","No.");
+      i:= 1;
+      j:= 1;
+      IF JobAccScheduleLine.FINDSET(FALSE,FALSE) THEN REPEAT
+        IF JobReportingSetup."Job Control Schedule Usage" = JobReportingSetup."Job Control Schedule Usage"::Standard THEN
+          JobColumnLayout.SETRANGE("Column Layout Name",JobReportingSetup."Job Column Layout Name")
+        ELSE
+          JobColumnLayout.SETRANGE("Column Layout Name",JobReportingSetup."Alt. Job Column Layout Name");
+        JobColumnLayout.SETRANGE("Include in Project Control",TRUE);
+        IF NOT JobColumnLayout.FINDFIRST THEN
+          JobColumnLayout.SETRANGE("Include in Project Control");
+        IF JobColumnLayout.FINDSET(FALSE,FALSE) THEN REPEAT
+          ColumnValuesDisplayed[i,j] := AccSchedManagement.CalcCell(JobAccScheduleLine,JobColumnLayout,FALSE);
+          ColumnTextDisplayed[i,j] := JobAccScheduleLine.Description + ' ' + JobColumnLayout."Column Header";
+          IF i = 10 THEN BEGIN
+            j+=1;
+            i:=1;
+          END ELSE
+            i+=1;
+        UNTIL (JobColumnLayout.NEXT = 0);
+      UNTIL (JobAccScheduleLine.NEXT = 0);
+      i_Global := i;
+      j_Global := j;
+    END;
+
+    LOCAL PROCEDURE CalcOpenOrderValueLCY@60001(pJobNo@60000 : Code[20]) : Decimal;
+    VAR
+      rPurchLine@60001 : Record 39;
+    BEGIN
+
+      rPurchLine.SETRANGE("Document Type",rPurchLine."Document Type"::Order);
+      rPurchLine.SETRANGE("Job No.",pJobNo);
+      rPurchLine.SETFILTER("Outstanding Qty. (Base)",'<>%1',0);
+      rPurchLine.SETFILTER(Type,'<>%1',0);
+      rPurchLine.CALCSUMS("Outstanding Amt. Ex. VAT (LCY)");
+      EXIT(rPurchLine."Outstanding Amt. Ex. VAT (LCY)");
+    END;
+
+    LOCAL PROCEDURE SetGLIntegration@60002(pJobNo@60000 : Code[20]);
+    VAR
+      GLIntegration@60001 : Record 5025991;
+      i@60002 : Integer;
+      j@60003 : Integer;
+      Job@60004 : Record 167;
+    BEGIN
+      // HIS081.DAKO++
+      IF NOT Job.GET(pJobNo) THEN
+        EXIT;
+      i:= i_Global;
+      j := j_Global;
+
+      GLIntegration.SETCURRENTKEY("Job Reporting Order");
+      GLIntegration.SETRANGE("Print in Job Reporting",TRUE);
+      IF GLIntegration.FINDSET THEN REPEAT
+        ColumnValuesDisplayed[i,j] := GetValueFromJobEvaluationEntry(Job,GLIntegration.Code);
+        ColumnTextDisplayed[i,j] := GLIntegration.Description;
+          IF i = 10 THEN BEGIN
+            j+=1;
+            i:=1;
+          END ELSE
+            i+=1;
+      UNTIL GLIntegration.NEXT = 0;
+      // HIS081.DAKO--
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS033  2019-12-03  DAKO                 Object created.
+      002 HIS062  2020-02-12  DAKO                 Calc. Actual Result optional with Plan value
+    }
+    END.
+  }
+}
+

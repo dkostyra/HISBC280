@@ -1,0 +1,65 @@
+OBJECT Page 50085 Equipment  Picture FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bild;
+               ENU=Picture];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table50012;
+    PageType=CardPart;
+    OnOpenPage=BEGIN
+                 CameraAvailable := CameraProvider.IsAvailable;
+                 IF CameraAvailable THEN
+                   CameraProvider := CameraProvider.Create;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Field     ;
+                SourceExpr=Picture;
+                ShowCaption=No;
+                ImplicitType=BLOB }
+
+  }
+  CODE
+  {
+    VAR
+      CameraAvailable@1002 : Boolean;
+      CameraProvider@50000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraProvider" WITHEVENTS RUNONCLIENT;
+
+    EVENT CameraProvider@50000::PictureAvailable@10(PictureName@50001 : Text;PictureFilePath@50000 : Text);
+    VAR
+      File@50002 : File;
+      Outstream@50003 : OutStream;
+      Instream@50004 : InStream;
+    BEGIN
+      IF (PictureName = '') OR (PictureFilePath = '') THEN
+        EXIT;
+      File.OPEN(PictureFilePath);
+      File.CREATEINSTREAM(Instream);
+
+      Picture.CREATEOUTSTREAM(Outstream);
+      COPYSTREAM(Outstream,Instream);
+      MODIFY(TRUE);
+
+      File.CLOSE;
+      IF ERASE(PictureFilePath) THEN;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -2,9 +2,9 @@ OBJECT Page 9191 Delete User Personalization
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
-    Time=12:00:00;
-    Version List=NAVW114.00;
+    Date=22.11.22;
+    Time=13:47:57;
+    Version List=NAVW114.00,KVS14.11;
   }
   PROPERTIES
   {
@@ -84,6 +84,19 @@ OBJECT Page 9191 Delete User Personalization
                      CurrPage.UPDATE(TRUE);
                    END;
 
+    ActionList=ACTIONS
+    {
+      { 50000   ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 50001   ;1   ;Action    ;
+                      Name=Copy User Metadata;
+                      CaptionML=[DEU=Benutzeranpassung kopieren...;
+                                 ENU=Copy User Metadata...];
+                      RunObject=Report 50093;
+                      PromotedIsBig=Yes;
+                      Image=Copy;
+                      PromotedCategory=Process }
+    }
   }
   CONTROLS
   {
