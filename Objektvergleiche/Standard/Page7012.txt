@@ -2,9 +2,9 @@ OBJECT Page 7012 Purchase Prices
 {
   OBJECT-PROPERTIES
   {
-    Date=28.08.20;
-    Time=12:00:00;
-    Version List=NAVW114.17,KFW10.10.00;
+    Date=28.04.23;
+    Time=12:34:01;
+    Version List=NAVW114.17,KFW10.10.00,KVS14.30;
   }
   PROPERTIES
   {
@@ -38,6 +38,31 @@ OBJECT Page 7012 Purchase Prices
                       OnAction=BEGIN
                                  CopyPrices;
                                  CurrPage.UPDATE;
+                               END;
+                                }
+      { 50000   ;1   ;Action    ;
+                      Name=Excel Export/Import;
+                      CaptionML=[DEU=Excel Import/Export;
+                                 ENU=Excel Import/Export];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Excel;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 irExcelMapHeader@50000 : Record 50017;
+                                 iExcelMapList@50001 : Page 50022;
+                                 TextErrExcelMap@50002 : TextConst 'DEU=Es konnte keine Excel Schnittstellendefinition gefunden werden;ENU=No Excel Import/Export Definition found';
+                               BEGIN
+                                 // HIS200.DAKO++
+                                 irExcelMapHeader.FILTERGROUP(2);
+                                 irExcelMapHeader.SETRANGE("Page ID",PAGE::"Purchase Prices");
+                                 irExcelMapHeader.SETRANGE(Status,irExcelMapHeader.Status::Released);
+                                 irExcelMapHeader.FILTERGROUP(0);
+                                 IF NOT irExcelMapHeader.FINDFIRST THEN
+                                   ERROR(TextErrExcelMap);
+                                 iExcelMapList.SETTABLEVIEW(irExcelMapHeader);
+                                 iExcelMapList.RUNMODAL;
+                                 // HIS200.DAKO--
                                END;
                                 }
     }

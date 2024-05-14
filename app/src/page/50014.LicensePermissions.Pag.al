@@ -1,13 +1,6 @@
 page 50014 "HISLicense Permissions"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-30  stw     1594         created
-
     Caption = 'License Permissions';
     Editable = false;
     PageType = List;

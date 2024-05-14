@@ -1,12 +1,6 @@
 page 50006 "HISPurchase Line Relationships"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS012  2019-10-04  DAKO                 Created.
 
     Caption = 'Related Document Lines';
     Editable = false;

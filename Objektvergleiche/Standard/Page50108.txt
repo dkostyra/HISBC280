@@ -1,0 +1,102 @@
+OBJECT Page 50108 Ref. Unit Posting Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bezugsgr”áen Kontierungseinrichtung;
+               ENU=Ref. Unit Posting Setup];
+    SourceTable=Table50100;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Reference Unit Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Starting Date";
+                ImplicitType=Date }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Resource Group No.";
+                ImplicitType=Code20 }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Resp. Center identical";
+                ImplicitType=Boolean }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Admin. Project Code";
+                ImplicitType=Boolean }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Proj. Acc. Direct Cost";
+                ImplicitType=Code20 }
+
+    { 50011;2  ;Field     ;
+                SourceExpr="Cost Type Direct Cost";
+                ImplicitType=Option }
+
+    { 50012;2  ;Field     ;
+                SourceExpr="Fix % Direct Cost";
+                ImplicitType=Integer }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Proj. Acc. Overhead Cost";
+                ImplicitType=Code20 }
+
+    { 50013;2  ;Field     ;
+                SourceExpr="Cost Type Overhead Cost";
+                ImplicitType=Option }
+
+    { 50014;2  ;Field     ;
+                SourceExpr="Fix % Overhead Cost";
+                ImplicitType=Integer }
+
+    { 50009;2  ;Field     ;
+                SourceExpr="Car Share";
+                ImplicitType=Decimal }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="Proj. Acc. Car Share";
+                ImplicitType=Code20 }
+
+    { 50015;2  ;Field     ;
+                SourceExpr="Cost Type Car Share";
+                ImplicitType=Option }
+
+    { 50016;2  ;Field     ;
+                SourceExpr="Fix % Car Share";
+                ImplicitType=Integer }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-29  stw     1015         Created
+    }
+    END.
+  }
+}
+

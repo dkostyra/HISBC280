@@ -12,8 +12,16 @@ OBJECT Page 971 Activity Details FactBox
                ENU=Activity Details];
     SourceTable=Table951;
     PageType=CardPart;
-    OnAfterGetRecord=BEGIN
+    OnAfterGetRecord=VAR
+                       Job@50001 : Record 167;
+                     BEGIN
                        TimeSheetMgt.GetActivityInfo(Rec,ActivityCaption,ActivitiID,ActivitySubCaption,ActivitySubID);
+                       // HIS.DAKO++
+                       IF Job.GET(ActivitiID) THEN
+                         JobName := Job.Description
+                       ELSE
+                         JobName := '';
+                       // HIS.DAKO--
                      END;
 
   }
