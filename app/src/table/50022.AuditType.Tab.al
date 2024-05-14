@@ -127,6 +127,11 @@ table 50022 "HISAudit Type"
             Caption = 'Purchase Order Type';
             TableRelation = KVSKBAPurchaseOrderType;
         }
+        field(55; "Job Type Filter"; Code[20])
+        {
+            Caption = 'Job Type Filter';
+            TableRelation = "KVSPSAJob Type";
+        }
         field(100; "No. of Audts"; Integer)
         {
             CalcFormula = count("HISAudit Header" where("Audit Type Code" = field(Code)));
