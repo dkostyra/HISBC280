@@ -2,15 +2,26 @@ codeunit 50057 "HISImport PSP with Budget"
 {
     trigger OnRun()
     begin
+        DoImport := false;
+        SortImport();
+        Commit();
+        ImpSheet.LookupMode(true);
+        IF ImpSheet.RunModal() = Action::LookupOK then
+            DoImport := true;
 
+        IF NOT DoImport THEN begin
+            Imp.DeleteAll();
+            Commit();
+            Error(ErrCancelLabel);
+        end;
+        f.Open(PspProcessingLabel);
         SortImport();
         NextPSPLineNo := 10000;
-        //NextBudgetLineNo := 10000;
         Imp.Reset();
-        Imp.SetCurrentKey("Parent Sorting", Sorting);
+        Imp.SetCurrentKey(IntSortH1, IntSortH2);
         Imp.SetFilter(Arbeitspaketcode, '<>%1&<>%2', '', '~');
-        //Imp.SETFILTER("LV-Nr.",'..%1','99');
         Imp.SetFilter(DecSort, '<100');
+        Imp.SetFilter(IntSortH1, '>0');
 
         if Imp.FindSet() then begin
             Job.Get(Imp.Projektnummer);
@@ -28,39 +39,43 @@ codeunit 50057 "HISImport PSP with Budget"
             PSPHeader.Validate(Active, true);
             PSPHeader.Modify();
             CurrAPCode := Imp."Hierarchy1 Description";
-            CurrH1 := Imp."Parent Sorting";
-            CurrH2 := Imp.Sorting;
+            CurrH1 := Imp.IntSortH1;
+            CurrH2 := Imp.IntSortH2;
             NextPSPPosNo := 1;
-            InsertPSPSumBegin(1);
-            InsertPSPSumBegin(2);
+            if CurrH1 <> 0 then
+                InsertPSPSumBegin(1);
+            if CurrH2 <> 0 then
+                InsertPSPSumBegin(2);
+
             repeat
+                f.Update(1, StrSubstNo('%1..%2', CurrH1, CurrH2));
                 if not WorkPackage.Get(Imp.Arbeitspaketcode) then
-                    Message('Arbeitspaket %1 nicht gefunden', Imp.Arbeitspaketcode);
+                    Message(WorkPackageNotFoundLabel, Imp.Arbeitspaketcode);
                 NewAPCode := Imp."Hierarchy1 Description";
-                NewH1 := Imp."Parent Sorting";
-                NewH2 := Imp.Sorting;
-                if (NewH1 <> CurrH1) and
-                    (NewH1 <> '') then begin
-                    InsertPSPSumEnd(1);
-                    CurrAPCode := Imp."Hierarchy1 Description";
-                    CurrH1 := Imp."Parent Sorting";
-                    CurrH2 := Imp.Sorting;
+                NewH1 := Imp.IntSortH1;
+                NewH2 := Imp.IntSortH2;
+                IF (NewH1 <> CurrH1) AND (NewH2 <> CurrH2) THEN BEGIN
+                    InsertPSPSumEnd(CurrLevel);
+                    IF CurrLevel > 0 THEN
+                        InsertPSPSumEnd(CurrLevel);
                     InsertPSPSumBegin(1);
-                    if WorkPackage."HISHierarchy 2" <> '' then
+                    IF NewH2 <> 0 THEN
                         InsertPSPSumBegin(2);
-                    NextPSPPosNo := 1;
-                end else
-                    if (NewH2 <> CurrH2) and
-                        (NewH2 <> '') then begin
-                        if CurrLevel = 2 then
-                            InsertPSPSumEnd(2);
-                        CurrAPCode := Imp."Hierarchy2 Description";
-                        CurrH2 := Imp.Sorting;
-                        if WorkPackage."HISHierarchy 2" <> '' then begin
-                            InsertPSPSumBegin(2);
-                            NextPSPPosNo := 1;
-                        end;
-                    end;
+                END ELSE
+                    IF (NewH1 = CurrH1) AND (NewH2 <> CurrH2) THEN BEGIN
+                        InsertPSPSumEnd(2);
+                        InsertPSPSumBegin(2);
+                    END ELSE
+                        IF (NewH1 <> CurrH1) AND (NewH2 = CurrH2) THEN BEGIN
+                            InsertPSPSumEnd(CurrLevel);
+                            IF CurrLevel > 0 THEN
+                                InsertPSPSumEnd(CurrLevel);
+                            InsertPSPSumBegin(1);
+                            IF NewH2 <> 0 THEN
+                                InsertPSPSumBegin(2);
+                        END;
+                CurrH1 := NewH1;
+                CurrH2 := NewH2;
                 if not PSPLineExists(Imp.Projektnummer, Imp.Arbeitspaketcode) then
                     InsertPSPLine(Imp.Projektnummer, Imp.Arbeitspaketcode);
                 InsertBudgetLine();
@@ -71,17 +86,19 @@ codeunit 50057 "HISImport PSP with Budget"
                   PSPLine."Total Cost (Budget LCY)", PSPLine."Total Price (Budget LCY)", PSPLine."Budget Line Disc. Amount (LCY)",
                   PSPLine."Total Price Budget (ICY)", PSPLine."Budget Line Disc. Amount (ICY)");
             until Imp.Next() = 0;
-            if CurrLevel = 2 then
+            if CurrH2 <> 0 then
                 InsertPSPSumEnd(2);
             InsertPSPSumEnd(1);
-
+            f.Close();
+            Commit();
+            Numbering.FillTotallingAndPositionNumberingForPSPHeader(PSPHeader, true);
+            PSPHeader.KVSPSACalculatePrecursor();
             Job."KVSPSAActive Version No." := NextVersionNo;
             Job.Modify();
             Commit();
         end;
 
         Imp.DeleteAll();
-        //PSPHeader.RenumberPSPLines;
     end;
 
     var
@@ -91,10 +108,10 @@ codeunit 50057 "HISImport PSP with Budget"
         PSPLine: Record KVSPSAJobPSPLine;
         WorkPackage: Record "KVSPSAWork Package";
         DifferBudget: Boolean;
-        CurrH1: Code[10];
-        CurrH2: Code[10];
-        NewH1: Code[10];
-        NewH2: Code[10];
+        CurrH1: Integer;
+        CurrH2: Integer;
+        NewH1: Integer;
+        NewH2: Integer;
         NextVersionNo: Code[10];
         CurrLevel: Integer;
         NextBudgetEntryLineNo: Integer;
@@ -105,8 +122,17 @@ codeunit 50057 "HISImport PSP with Budget"
         DescrEndSum1: Text[50];
         DescrEndSum2: Text[50];
         NewAPCode: Text[50];
+        DoImport: Boolean;
+        ImpSheet: Page "K-NAV PSP Import Sheet";
+        ErrCancelLabel: Label 'Import cancelled by user';
+        PspProcessingLabel: Label 'Creating PSP #####1';
+        WorkPackageNotFoundLabel: Label 'Workpackage %1 not found';
+        f: Dialog;
+        subtotals: Codeunit "KVSPSAGeneral Functions PSA";
+        Numbering: Codeunit KVSPSATotallingPosNumberingMgt;
 
-    local procedure GetBudgetLineType(): Enum KVSPSAJobBudgetLineType //Integer
+
+    local procedure GetBudgetLineType(): Enum KVSPSAJobBudgetLineType
     var
         Item: Record Item;
         BudgetLine: Record "KVSPSA Job Budget Line";
@@ -174,9 +200,10 @@ codeunit 50057 "HISImport PSP with Budget"
             KVSPSAJobBudgetLine.SetRange("Version No.", PSPHeader."Version No.");
             KVSPSAJobBudgetLine.SetRange("PSP Line No.", PSPLine."Line No.");
             KVSPSAJobBudgetLine.SetRange("Work Package Code", PSPLine."No.");
-            //BudgetLine.SETRANGE(Type,GetBudgetLineType);
             KVSPSAJobBudgetLine.SetRange(Type, Imp.Budgetart);
             KVSPSAJobBudgetLine.SetRange("No.", Imp.Budgetzeile);
+            IF (Imp.Nachtragsnummer <> '0') AND (Imp.Nachtragsnummer <> '') THEN
+                KVSPSAJobBudgetLine.SETRANGE("HISSupplement Number", Imp.Nachtragsnummer);
             if not KVSPSAJobBudgetLine.FindFirst() then begin
                 KVSPSAJobBudgetLine.Init();
                 KVSPSAJobBudgetLine.Validate("Job No.", Imp.Projektnummer);
@@ -186,9 +213,10 @@ codeunit 50057 "HISImport PSP with Budget"
                 KVSPSAJobBudgetLine.Validate(Type, Imp.Budgetart);
                 KVSPSAJobBudgetLine.Validate("No.", Imp.Budgetzeile);
                 KVSPSAJobBudgetLine."Line No." := GetNextBudgetLineNo();
+                IF (Imp.Nachtragsnummer <> '0') AND (Imp.Nachtragsnummer <> '') THEN
+                    KVSPSAJobBudgetLine."HISSupplement Number" := Imp.Nachtragsnummer;
                 KVSPSAJobBudgetLine.Insert(true);
                 KVSPSAJobBudgetLine.Validate("Work Package Code", PSPLine."No.");
-                //NextBudgetLineNo += 10000;
                 if Imp.Startdatum = 0D then
                     KVSPSAJobBudgetLine."Starting Date" := WorkDate()
                 else
@@ -210,18 +238,16 @@ codeunit 50057 "HISImport PSP with Budget"
             KVSPSAJobBudgetLine."Version No." := PSPHeader."Version No.";
             KVSPSAJobBudgetLine."PSP Line No." := PSPLine."Line No.";
             KVSPSAJobBudgetLine.Validate(Type, Imp.Budgetart);
-            //BudgetLine.SetCurrentFieldNo(BudgetLine.FieldNo("No."));
+            //KVSPSAJobBudgetLine.SetCurrentFieldNo(BudgetLine.FieldNo("No."));
             KVSPSAJobBudgetLine.Validate("No.", Imp.Budgetzeile);
             KVSPSAJobBudgetLine."Line No." := GetNextBudgetLineNo();
             KVSPSAJobBudgetLine.Insert(true);
             KVSPSAJobBudgetLine.Validate("Work Package Code", PSPLine."No.");
-            //NextBudgetLineNo += 10000;
             if Imp.Startdatum = 0D then
                 KVSPSAJobBudgetLine."Starting Date" := WorkDate()
             else
                 KVSPSAJobBudgetLine."Starting Date" := Imp.Startdatum;
 
-            //BudgetEntry."No." := Imp.Budgetzeile;
             KVSPSAJobBudgetLine.Description := CopyStr(Imp.Beschreibung, 1, MaxStrLen(KVSPSAJobBudgetLine.Description));
             KVSPSAJobBudgetLine.Validate("HISBudget Calculation", WorkPackage."HISDiffer. Budget Calculation");
 
@@ -229,90 +255,46 @@ codeunit 50057 "HISImport PSP with Budget"
             KVSPSAJobBudgetLine.Modify();
         end;
         //
-        if PSPLine."No." = 'ERLÖSE' then begin
-            // Budget Entry for Erlöse
-            KVSPSAJobBudgetEntry.SetRange("Job No.", KVSPSAJobBudgetLine."Job No.");
-            KVSPSAJobBudgetEntry.SetRange("Work Package Code", KVSPSAJobBudgetLine."Work Package Code");
-            KVSPSAJobBudgetEntry.SetRange(Type, KVSPSAJobBudgetLine.Type);
-            KVSPSAJobBudgetEntry.SetRange("No.", KVSPSAJobBudgetLine."No.");
-            KVSPSAJobBudgetEntry.SetRange("Job Budget Name", KVSPSAJobBudgetLine."Job Budget Name");
-            KVSPSAJobBudgetEntry.SetRange("Version No.", KVSPSAJobBudgetLine."Version No.");
-            KVSPSAJobBudgetEntry.SetRange("PSP Line No.", PSPLine."Line No.");
-            KVSPSAJobBudgetEntry.SetRange("Line No.", KVSPSAJobBudgetLine."Line No.");
-            if KVSPSAJobBudgetEntry.FindFirst() then begin
-                KVSPSAJobBudgetEntry.Validate("Total Price (LCY)", KVSPSAJobBudgetEntry."Total Price (LCY)" + Imp."Verkaufsbetrag adjust");
-                KVSPSAJobBudgetEntry.Validate(Quantity, 1);
-                KVSPSAJobBudgetEntry.Modify(true);
 
-                KVSPSAJobBudgetLine.Validate("Unit Price (LCY)", KVSPSAJobBudgetLine."Unit Price (LCY)" + Imp."Verkaufsbetrag adjust");
-                KVSPSAJobBudgetLine.Validate(Quantity, 1);
-                KVSPSAJobBudgetLine.Modify(true);
-            end else begin
-                KVSPSAJobBudgetEntry.Reset();
-                KVSPSAJobBudgetEntry.FindLast();
-                NextBudgetEntryNo := KVSPSAJobBudgetEntry."Entry No." + 1;
-                KVSPSAJobBudgetEntry.Init();
-                KVSPSAJobBudgetEntry."Entry No." := NextBudgetEntryNo;
-                NextBudgetEntryLineNo += 10000;
-                KVSPSAJobBudgetEntry."Job No." := KVSPSAJobBudgetLine."Job No.";
-                KVSPSAJobBudgetEntry.Validate("Work Package Code", KVSPSAJobBudgetLine."Work Package Code");
-                KVSPSAJobBudgetEntry.Type := KVSPSAJobBudgetLine.Type;
-                KVSPSAJobBudgetEntry."No." := KVSPSAJobBudgetLine."No.";
-                KVSPSAJobBudgetEntry."Job Budget Name" := KVSPSAJobBudgetLine."Job Budget Name";
-                KVSPSAJobBudgetEntry."Version No." := KVSPSAJobBudgetLine."Version No.";
-                KVSPSAJobBudgetEntry."PSP Line No." := PSPLine."Line No.";
-                KVSPSAJobBudgetEntry."Line No." := KVSPSAJobBudgetLine."Line No.";
-                KVSPSAJobBudgetEntry."Sales Budget" := true;
-                KVSPSAJobBudgetEntry.Insert(true);
-                KVSPSAJobBudgetEntry.Validate("Job No.");
-                KVSPSAJobBudgetEntry.Validate("Total Price (LCY)", Imp."Verkaufsbetrag adjust");
-                KVSPSAJobBudgetEntry.Validate(Quantity, 1);
-                KVSPSAJobBudgetEntry.Modify(true);
-                KVSPSAJobBudgetLine.Validate("Unit Price (LCY)", KVSPSAJobBudgetLine."Unit Price (LCY)" + Imp."Verkaufsbetrag adjust");
-                KVSPSAJobBudgetLine.Validate(Quantity, 1);
-                KVSPSAJobBudgetLine.Modify(true);
-            end;
-        end else
 
-            if PSPLine."No." <> 'ERLÖSE' then begin
-                KVSPSAJobBudgetEntry.Reset();
-                KVSPSAJobBudgetEntry.FindLast();
-                NextBudgetEntryNo := KVSPSAJobBudgetEntry."Entry No." + 1;
-                KVSPSAJobBudgetEntry.Init();
-                KVSPSAJobBudgetEntry."Entry No." := NextBudgetEntryNo;
-                NextBudgetEntryLineNo += 10000;
+        if PSPLine."No." <> 'ERLÖSE' then begin
+            KVSPSAJobBudgetEntry.Reset();
+            KVSPSAJobBudgetEntry.FindLast();
+            NextBudgetEntryNo := KVSPSAJobBudgetEntry."Entry No." + 1;
+            KVSPSAJobBudgetEntry.Init();
+            KVSPSAJobBudgetEntry."Entry No." := NextBudgetEntryNo;
+            NextBudgetEntryLineNo += 10000;
 
-                KVSPSAJobBudgetEntry."Job No." := KVSPSAJobBudgetLine."Job No.";
-                KVSPSAJobBudgetEntry.Validate("Work Package Code", KVSPSAJobBudgetLine."Work Package Code");
-                KVSPSAJobBudgetEntry.Type := KVSPSAJobBudgetLine.Type;
-                KVSPSAJobBudgetEntry."No." := KVSPSAJobBudgetLine."No.";
-                KVSPSAJobBudgetEntry."Job Budget Name" := KVSPSAJobBudgetLine."Job Budget Name";
-                KVSPSAJobBudgetEntry."Version No." := KVSPSAJobBudgetLine."Version No.";
-                KVSPSAJobBudgetEntry."PSP Line No." := PSPLine."Line No.";
-                KVSPSAJobBudgetEntry."Line No." := KVSPSAJobBudgetLine."Line No.";
-                KVSPSAJobBudgetEntry.Insert(true);
-                KVSPSAJobBudgetEntry.Validate("Job No.");
-                KVSPSAJobBudgetEntry.Validate("Total Cost (LCY)", Imp.Einstandspreis);
+            KVSPSAJobBudgetEntry."Job No." := KVSPSAJobBudgetLine."Job No.";
+            KVSPSAJobBudgetEntry.Validate("Work Package Code", KVSPSAJobBudgetLine."Work Package Code");
+            KVSPSAJobBudgetEntry.Type := KVSPSAJobBudgetLine.Type;
+            KVSPSAJobBudgetEntry."No." := KVSPSAJobBudgetLine."No.";
+            KVSPSAJobBudgetEntry."Job Budget Name" := KVSPSAJobBudgetLine."Job Budget Name";
+            KVSPSAJobBudgetEntry."Version No." := KVSPSAJobBudgetLine."Version No.";
+            KVSPSAJobBudgetEntry."PSP Line No." := PSPLine."Line No.";
+            KVSPSAJobBudgetEntry."Line No." := KVSPSAJobBudgetLine."Line No.";
+            KVSPSAJobBudgetEntry.Insert(true);
+            KVSPSAJobBudgetEntry.Validate("Job No.");
+            KVSPSAJobBudgetEntry.Validate("Total Cost (LCY)", ROUND(Imp.Einstandspreis, 0.01));
 
-                KVSPSAJobBudgetEntry.Validate(Quantity, Imp.Menge);
-                if PSPLine."Unit of Measure Code" = 'STD' then
-                    KVSPSAJobBudgetEntry.Validate(Quantity, Round(KVSPSAJobBudgetEntry.Quantity, 1));
-                KVSPSAJobBudgetEntry.Modify(true);
-                KVSPSAJobBudgetLine.Validate("Direct Unit Cost (LCY)", Imp.Einstandspreis);
-                KVSPSAJobBudgetLine.Modify(true);
-                if KVSPSAJobBudgetLine.Type = KVSPSAJobBudgetLine.Type::"Group (Resource)" then
-                    if ResourceGroup.Get(KVSPSAJobBudgetLine."No.") then begin
-                        ResourceCost.SetRange(Type, ResourceCost.Type::"Group(Resource)");
-                        ResourceCost.SetRange(Code, ResourceGroup."No.");
-                        if ResourceCost.FindLast() then begin
-                            KVSPSAJobBudgetEntry.Validate("Total Cost (LCY)", ResourceCost."Direct Unit Cost");
-                            KVSPSAJobBudgetLine.Modify();
-                            KVSPSAJobBudgetLine.Validate("Direct Unit Cost (LCY)", ResourceCost."Direct Unit Cost");
-                            KVSPSAJobBudgetLine.Modify(true);
-                        end;
+            KVSPSAJobBudgetEntry.Validate(Quantity, Imp.Menge);
+            if PSPLine."Unit of Measure Code" = 'STD' then
+                KVSPSAJobBudgetEntry.Validate(Quantity, Round(KVSPSAJobBudgetEntry.Quantity, 1));
+            KVSPSAJobBudgetEntry.Modify(true);
+            KVSPSAJobBudgetLine.Validate("Direct Unit Cost (LCY)", Imp.Einstandspreis);
+            KVSPSAJobBudgetLine.Modify(true);
+            if KVSPSAJobBudgetLine.Type = KVSPSAJobBudgetLine.Type::"Group (Resource)" then
+                if ResourceGroup.Get(KVSPSAJobBudgetLine."No.") then begin
+                    ResourceCost.SetRange(Type, ResourceCost.Type::"Group(Resource)");
+                    ResourceCost.SetRange(Code, ResourceGroup."No.");
+                    if ResourceCost.FindLast() then begin
+                        KVSPSAJobBudgetEntry.Validate("Total Cost (LCY)", ResourceCost."Direct Unit Cost");
+                        KVSPSAJobBudgetLine.Modify();
+                        KVSPSAJobBudgetLine.Validate("Direct Unit Cost (LCY)", ResourceCost."Direct Unit Cost");
+                        KVSPSAJobBudgetLine.Modify(true);
                     end;
-            end;
-        //Sum("PSA Job Budget Entry".Quantity WHERE (Job No.=FIELD(Job No.),Job Budget Name=FIELD(Job Budget Name),Version No.=FIELD(Version No.),PSP Line No.=FIELD(PSP Line No.),Line No.=FIELD(Line No.),Date=FIELD(Date Filter),Sales Budget=CONST(No)))
+                end;
+        end;
     end;
 
     local procedure InsertPSPLine(Projektnummer: Code[10]; Arbeitspaketcode: Code[20])
@@ -325,7 +307,6 @@ codeunit 50057 "HISImport PSP with Budget"
         NextPSPLineNo += 10000;
         PSPLine.Type := PSPLine.Type::"Work Package";
         PSPLine.Validate("No.", Imp.Arbeitspaketcode);
-        //GetHierarchy(PSPLine."No.",DummyCode,DummyText,PSPLine."Position No.",PSPLine.Description);
         if WorkPackage."HISHierarchy 2" <> '' then
             PSPLine."Position No." := Imp.Sorting + '.' + Format(NextPSPPosNo)
         else
@@ -335,7 +316,7 @@ codeunit 50057 "HISImport PSP with Budget"
         PSPLine."Starting Date" := Job."Starting Date";
         if PSPLine."Starting Date" = 0D then
             PSPLine."Starting Date" := WorkDate();
-        if WorkPackage.BudgetCalculation = WorkPackage.BudgetCalculation then
+        if WorkPackage.BudgetCalculation = true then
             PSPLine.Validate("Budget calculation", true);
         PSPLine.Validate("HISDiffer. Budget Calculation", WorkPackage."HISDiffer. Budget Calculation");
         if Job.Status = Enum::"Job Status"::Quote then
@@ -346,7 +327,6 @@ codeunit 50057 "HISImport PSP with Budget"
             PSPLine.Validate(Quantity, Round(PSPLine.Quantity, 1));
         PSPLine.Indentation := CurrLevel + 1;
         PSPLine.Insert(true);
-        //NextBudgetLineNo := 10000;
         NextBudgetEntryLineNo := 10000;
         NextPSPPosNo += 1;
     end;
@@ -363,17 +343,16 @@ codeunit 50057 "HISImport PSP with Budget"
         PSPLine.Type := PSPLine.Type::"Begin-Total";
         if pType = 1 then begin
             PSPLine."Position No." := Imp."Parent Sorting";
-            PSPLine."Description 2" := WorkPackage.Description;
             PSPLine.Description := Imp."Hierarchy1 Description";
             DescrEndSum1 := PSPLine.Description;
         end else begin
             PSPLine."Position No." := Imp.Sorting;
-            PSPLine."Description 2" := WorkPackage.Description;
             PSPLine.Description := CopyStr(Imp."Hierarchy2 Description", 1, MaxStrLen(PSPLine.Description));
             DescrEndSum2 := PSPLine.Description;
         end;
         PSPLine.Indentation := pType;
         PSPLine.Insert(true);
+        NextPSPPosNo := 1;
 
         DifferBudget := false;
         if (StrPos(PSPLine.Description, 'AT-FT') <> 0) or
@@ -392,11 +371,9 @@ codeunit 50057 "HISImport PSP with Budget"
         NextPSPLineNo += 10000;
         PSPLine.Type := PSPLine.Type::"End-Total";
         if pType = 1 then
-            //PSPLine."Position No." := Imp."Parent Sorting";
-            PSPLine.Description := DescrEndSum1
+            PSPLine.Description := 'Summe ' + DescrEndSum1
         else
-            //PSPLine."Position No." := Imp.Sorting;
-            PSPLine.Description := DescrEndSum2;
+            PSPLine.Description := 'Summe ' + DescrEndSum2;
         PSPLine.Indentation := pType;
         PSPLine.Insert(true);
     end;
@@ -418,16 +395,13 @@ codeunit 50057 "HISImport PSP with Budget"
     begin
         Imp.SetCurrentKey(Arbeitspaketcode, Budgetzeile);
         Imp.SetFilter(Arbeitspaketcode, '<>%1&<>%2', '', '~');
-        //Imp.SETFILTER("LV-Nr.",'..%1','99');
         if Imp.FindSet(true) then
             repeat
                 if not Evaluate(Imp.DecSort, Imp."LV-Nr.") then
                     Imp.DecSort := 1000;
-                //IF Imp.DecSort <> 0 THEN BEGIN
                 if WorkPackage.Get(Imp.Arbeitspaketcode) then
                     if WorkPackage."HISHierarchy 1" <> '' then begin
                         if StrPos(WorkPackage."HISHierarchy 1", ' ') <> 0 then begin
-                            //pH1 := COPYSTR(WorkPackage."Hierarchy 1",1,STRPOS(WorkPackage."Hierarchy 1",' ') -1);
                             Imp."Hierarchy1 Description" := CopyStr(WorkPackage."HISHierarchy 1", StrPos(WorkPackage."HISHierarchy 1", ' ') + 1);
                             Imp."Parent Sorting" := CopyStr(WorkPackage."HISHierarchy 1", 1, StrPos(WorkPackage."HISHierarchy 1", ' ') - 1);
                             if CurrParentSort <> Imp."Parent Sorting" then
@@ -446,10 +420,6 @@ codeunit 50057 "HISImport PSP with Budget"
                         CurrSort := Imp.Sorting;
                         Imp.Modify();
                     end;
-            //END ELSE BEGIN
-            //  Imp.Sorting := '-1';
-            //  Imp.MODIFY;
-            //END;
             until Imp.Next() = 0;
     end;
 }

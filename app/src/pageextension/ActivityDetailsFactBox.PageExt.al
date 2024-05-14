@@ -14,35 +14,22 @@ pageextension 50105 "HISActivity Details FactBox" extends "Activity Details Fact
 
     var
         JobName: Text[100];
+        TimeSheetMgt: Codeunit "Time Sheet Management";
 
-    //Unsupported feature: Code Insertion (VariableCollection) on "OnAfterGetRecord".
+    trigger OnAfterGetRecord()
+    var
+        ActivityCaption: Text[30];
+        ActivitySubCaption: Text;
+        ActivityID: Code[20];
+        ActivitySubID: Code[20];
+        Job: Record Job;
+    begin
 
-    //trigger (Variable: Job)()
-    //Parameters and return type have not been exported.
-    //begin
-    /*
-    */
-    //end;
+        TimeSheetMgt.GetActivityInfo(Rec, ActivityCaption, ActivityID, ActivitySubCaption, ActivitySubID);
 
-    //Unsupported feature: Code Modification on "OnAfterGetRecord".
-
-    //trigger OnAfterGetRecord()
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    TimeSheetMgt.GetActivityInfo(Rec,ActivityCaption,ActivitiID,ActivitySubCaption,ActivitySubID);
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    TimeSheetMgt.GetActivityInfo(Rec,ActivityCaption,ActivitiID,ActivitySubCaption,ActivitySubID);
-    // HIS.DAKO++
-    if Job.Get(ActivitiID) then
-      JobName := Job.Description
-    else
-      JobName := '';
-    // HIS.DAKO--
-    */
-    //end;
+        if Job.Get(ActivityID) then
+            JobName := Job.Description
+        else
+            JobName := '';
+    end;
 }

@@ -1,13 +1,6 @@
 page 50108 "HISRef. Unit Posting Setup"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-29  stw     1015         Created
-
     Caption = 'Ref. Unit Posting Setup';
     PageType = List;
     SourceTable = HISRefUnitPostingSetup;

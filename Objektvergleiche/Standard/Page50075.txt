@@ -1,0 +1,57 @@
+OBJECT Page 50075 Assembly Comment Sub
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table906;
+    SourceTableView=SORTING(Document Type,Document No.,Document Line No.,Line No.)
+                    WHERE(Document Line No.=CONST(0));
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnNewRecord=BEGIN
+                  SetupNewLine;
+                END;
+
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Line No.";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 50003;2  ;Field     ;
+                SourceExpr=Date;
+                Visible=FALSE;
+                ImplicitType=Date }
+
+    { 50004;2  ;Field     ;
+                SourceExpr=Code;
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50005;2  ;Field     ;
+                SourceExpr=Comment;
+                ImplicitType=Text80 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

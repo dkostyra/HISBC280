@@ -1,0 +1,43 @@
+OBJECT Page 50077 Insurance Scope of Cov. Sub
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.10.22;
+    Time=15:46:05;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Deckumgsumfang;
+               ENU=Insurance Scope of Cov. Sub];
+    SourceTable=Table50038;
+    SourceTableView=SORTING(Code,Line No.);
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50004;2  ;Field     ;
+                SourceExpr=Description;
+                ImplicitType=Text250 }
+
+    { 50002;2  ;Field     ;
+                SourceExpr=Sum;
+                ImplicitType=Decimal }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

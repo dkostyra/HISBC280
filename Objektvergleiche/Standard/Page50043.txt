@@ -1,0 +1,482 @@
+OBJECT Page 50043 ZDE-Lines slim
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=ZDE-Zeilen;
+               ENU=ZDE-Lines];
+    SourceTable=Table5026243;
+    PageType=Card;
+    OnInit=BEGIN
+             // START PSA055.stw
+             NoTimeFieldsEditable := TRUE;
+             // STOP PSA033.stw
+           END;
+
+    OnOpenPage=VAR
+                 _KVS_@50001 : Decimal;
+                 JobSetup@50000 : Record 315;
+               BEGIN
+                 // START PSA055.stw
+                 NoTimeFieldsEditable := NOT IsTVTimeNecessary;
+                 // STOP PSA033.stw
+                 // START PSA059.stw
+                 getJobSetup;
+                 TeamFilterActivated := JobSetup."Job-Team Filter On Time-Post.";
+                 TeamFilterDeActivated := NOT TeamFilterActivated;
+                 // STOP PSA059.stw
+                 // START KVS002.slu
+                 IF JobSetup.GET THEN BEGIN
+                   IF JobSetup."TempVision Integration" = JobSetup."TempVision Integration"::Quantities THEN BEGIN
+                     ShowStartEndTime := FALSE;
+                   END ELSE BEGIN
+                     ShowStartEndTime := TRUE;
+                   END;
+                 END;
+                 // STOP KVS002.SLU
+               END;
+
+    OnNewRecord=BEGIN
+                  // START PSA080.stw
+                  NoTimeFieldsEditable := NOT IsTVTimeNecessary;
+                  // STOP PSA080.stw
+                END;
+
+    OnDeleteRecord=BEGIN
+                     // START PSA060.stw
+                     "Start Time" := 0T;
+                     "End Time" := 0T;
+                     CLEAR("Break Time");
+                     "Break Minutes" := 0;
+                     Quantity := 0;
+                     CurrPage.SAVERECORD;
+                     CurrPage.UPDATE(FALSE);
+                     // STOP PSA060.stw
+                   END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           // START PSA055.stw
+                           TimeMandatory := IsTVTimeNecessary;
+                           JobMandatory := IsJobMandatory;
+                           // STOP PSA055.stw
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 5025859 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5025858 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 5025857 ;2   ;Action    ;
+                      CaptionML=[DEU=&Bemerkungen;
+                                 ENU=Co&mments];
+                      Image=ViewComments;
+                      OnAction=BEGIN
+                                 ZDEComments;
+                                 // START PSA052.stw
+                                 CurrPage.UPDATE;
+                                 // STOP PSA052.stw
+                               END;
+                                }
+      { 5025856 ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=&Dimensionen;
+                                 ENU=&Dimensions];
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 // START PSA048.stw
+                                 ShowDimensions;
+                                 CurrPage.SAVERECORD;
+                                 // STOP PSA048.stw
+                               END;
+                                }
+      { 5025855 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 5025854 ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&Arbeitspaket holen;
+                                 ENU=Get &Work Package];
+                      Image=TransferToLines;
+                      OnAction=BEGIN
+                                 GetActivity;
+                                 // START PSA052.stw
+                                 CurrPage.UPDATE;
+                                 // STOP PSA052.stw
+                               END;
+                                }
+      { 5025853 ;2   ;Action    ;
+                      CaptionML=[DEU=&Letzte T„tigkeit holen;
+                                 ENU=Get last activity];
+                      Image=ServiceCode;
+                      OnAction=BEGIN
+                                 CopyLine;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5025860;0;Container ;
+                ContainerType=ContentArea }
+
+    { 50000;1  ;Group     ;
+                GroupType=Group }
+
+    { 50001;2  ;Group     ;
+                GroupType=FixedLayout }
+
+    { 50002;3  ;Group     ;
+                GroupType=Group }
+
+    { 5025862;4;Field     ;
+                Name=JobNoFilterActivated;
+                SourceExpr="Job No.";
+                Visible=TeamFilterActivated;
+                LookupPageID=Job List - Choice;
+                OnValidate=BEGIN
+                             // START PSA059.stw
+                             jobNoOnvalidate;
+                             // STOP PSA059.stw
+                           END;
+
+                OnLookup=BEGIN
+                           // START PSA059.stw
+                           PSATimeMgt.JobNoOnLookup("Res.-No.","Job No.");
+                           IF xRec."Job No." <> "Job No." THEN BEGIN
+                             VALIDATE("Job No.");
+                             COMMIT;  // A Dimension Set could have been created, Commit is necessary unfortunatelly
+                             GetActivity;
+                           END;
+                           // STOP PSA059.stw
+                         END;
+
+                ShowMandatory=JobMandatory;
+                ImplicitType=Code20 }
+
+    { 5025889;4;Field     ;
+                Name=JobNoFilterDeActivated;
+                SourceExpr="Job No.";
+                Visible=TeamFilterDeActivated;
+                LookupPageID=Job List - Choice;
+                OnValidate=BEGIN
+                             // START PSA059.stw
+                             jobNoOnvalidate;
+                             // STOP PSA059.stw
+                           END;
+
+                ShowMandatory=JobMandatory;
+                ImplicitType=Code20 }
+
+    { 5025888;4;Field     ;
+                DrillDown=No;
+                SourceExpr="Job Description";
+                ImplicitType=Text100 }
+
+    { 5025851;4;Field     ;
+                SourceExpr="To-Do No.";
+                OnLookup=BEGIN
+                           GetActivity;
+                         END;
+
+                ImplicitType=Code10 }
+
+    { 5025863;4;Field     ;
+                SourceExpr="Service Document No.";
+                Visible=FALSE;
+                OnLookup=VAR
+                           ServiceItemLine@5025850 : Record 5901;
+                           ServiceItemLineForm@5025851 : Page 5903;
+                         BEGIN
+                           ServiceItemLine.SETRANGE("Document Type",ServiceItemLine."Document Type"::Order);
+                           IF "Job No." <> '' THEN
+                             ServiceItemLine.SETRANGE("Job No.","Job No.");
+                           IF ("Service Document No." <> '') AND ("Service Line No." <> 0) THEN
+                             IF ServiceItemLine.GET(1,"Service Document No.", "Service Line No.") THEN;
+
+                           CLEAR(ServiceItemLineForm);
+                           ServiceItemLineForm.SETTABLEVIEW(ServiceItemLine);
+                           ServiceItemLineForm.SETRECORD(ServiceItemLine);
+                           ServiceItemLineForm.LOOKUPMODE(TRUE);
+                           IF ServiceItemLineForm.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             ServiceItemLineForm.GETRECORD(ServiceItemLine);
+                             "Service Document No." := ServiceItemLine."Document No.";
+                             "Service Line No." := ServiceItemLine."Line No.";
+                             IF "Job No." <> ServiceItemLine."Job No." THEN BEGIN
+                               VALIDATE("Job No.", ServiceItemLine."Job No.");
+                               IF ServiceItemLine."Work Package Code" <> '' THEN BEGIN
+                                 VALIDATE("Work Package Code",ServiceItemLine."Work Package Code");
+                                 "Phase Code" := ServiceItemLine."Phase Code";
+                                 "Task Code" := ServiceItemLine."Task Code";
+                                 "Step Code" := ServiceItemLine."Step Code";
+                                 "Work Type Code" := ServiceItemLine."Work Type Code";
+                               END ELSE BEGIN
+                                 COMMIT;
+                                 GetActivity;
+                               END;
+                             END;
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 5025864;4;Field     ;
+                SourceExpr="Service Line No.";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 5025865;4;Field     ;
+                SourceExpr="Work Package Code";
+                Editable=FALSE;
+                OnLookup=BEGIN
+                           GetActivity;
+                         END;
+
+                ShowMandatory=JobMandatory;
+                ImplicitType=Code20 }
+
+    { 5025866;4;Field     ;
+                SourceExpr="Phase Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025867;4;Field     ;
+                SourceExpr="Task Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025868;4;Field     ;
+                SourceExpr="Step Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025869;4;Field     ;
+                SourceExpr=Description;
+                ImplicitType=Text100 }
+
+    { 5025870;4;Field     ;
+                SourceExpr="Description 2";
+                Visible=FALSE;
+                ImplicitType=Text50 }
+
+    { 5025871;4;Field     ;
+                SourceExpr=Comment;
+                OnDrillDown=BEGIN
+                              // start psa056.m
+                              CurrPage.SAVERECORD;
+                              COMMIT;
+                              ZDEComments;
+                              CurrPage.UPDATE;
+                              // stop psa056.mr
+                            END;
+
+                ImplicitType=Boolean }
+
+    { 5025872;4;Field     ;
+                SourceExpr="Reason Absence Code";
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             // START PSA055.stw
+                             TimeMandatory := IsTVTimeNecessary;
+                             JobMandatory := IsJobMandatory;
+                             // STOP PSA055.stw
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 5025873;4;Field     ;
+                SourceExpr="Start Time";
+                Visible=ShowStartEndTime;
+                OnValidate=BEGIN
+                             // START PSA060.stw
+                             CurrPage.UPDATE;
+                             // STOP PSA060.stw
+                           END;
+
+                ShowMandatory=TimeMandatory;
+                ImplicitType=Time }
+
+    { 5025874;4;Field     ;
+                SourceExpr="End Time";
+                Visible=ShowStartEndTime;
+                OnValidate=BEGIN
+                             // START PSA060.stw
+                             CurrPage.UPDATE;
+                             // STOP PSA060.stw
+                           END;
+
+                ShowMandatory=TimeMandatory;
+                ImplicitType=Time }
+
+    { 5025875;4;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Break Minutes";
+                Visible=FALSE;
+                Editable=NoTimeFieldsEditable;
+                ImplicitType=Integer }
+
+    { 5025850;4;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Quantity in Minutes";
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             // START PSA060.stw
+                             CurrPage.UPDATE;
+                             // STOP PSA060.stw
+                           END;
+
+                ShowMandatory=TRUE;
+                ImplicitType=Decimal }
+
+    { 5025876;4;Field     ;
+                SourceExpr="Break Time";
+                Visible=ShowStartEndTime;
+                Editable=NoTimeFieldsEditable;
+                OnValidate=BEGIN
+                             // START PSA060.stw
+                             CurrPage.UPDATE;
+                             // STOP PSA060.stw
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 5025877;4;Field     ;
+                BlankZero=Yes;
+                SourceExpr=Quantity;
+                Editable=NoTimeFieldsEditable;
+                OnValidate=BEGIN
+                             // START PSA060.stw
+                             CurrPage.UPDATE;
+                             // STOP PSA060.stw
+                           END;
+
+                ShowMandatory=TRUE;
+                ImplicitType=Decimal }
+
+    { 5025852;4;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Qty. to Complete";
+                OnValidate=BEGIN
+                             // START PSA060.stw
+                             CurrPage.UPDATE;
+                             // STOP PSA060.stw
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 5025878;4;Field     ;
+                BlankZero=Yes;
+                SourceExpr="To-Do Progress";
+                ImplicitType=Integer }
+
+    { 5025879;4;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Invoicing Quantity";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025880;4;Field     ;
+                SourceExpr=Chargeable;
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 5025881;4;Field     ;
+                SourceExpr="Invoicing Type";
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 5025882;4;Field     ;
+                SourceExpr="To-Do Invoicing %";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025883;4;Field     ;
+                SourceExpr="To-Do Chargeable";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 5025884;4;Field     ;
+                SourceExpr="Job Document No.";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025885;4;Field     ;
+                SourceExpr="Job Document Line No.";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 5025886;4;Field     ;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025887;4;Field     ;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+  }
+  CODE
+  {
+    VAR
+      Job@5025850 : Record 167;
+      JobSetup@5025857 : Record 315;
+      PSATimeMgt@5025858 : Codeunit 5025870;
+      JobMandatory@5025851 : Boolean;
+      TimeMandatory@5025852 : Boolean;
+      NoTimeFieldsEditable@5025853 : Boolean INDATASET;
+      TeamFilterActivated@5025856 : Boolean INDATASET;
+      TeamFilterDeActivated@5025855 : Boolean INDATASET;
+      HasGotJobSetup@5025854 : Boolean;
+      _KVS_@50000 : Boolean;
+      ShowStartEndTime@50001 : Boolean;
+
+    LOCAL PROCEDURE getJobSetup@5025853();
+    BEGIN
+      // START PSA059.stw
+      IF HasGotJobSetup THEN BEGIN
+        EXIT;
+      END;
+      JobSetup.GET;
+      HasGotJobSetup := TRUE;
+      // STOP PSA059.stw
+    END;
+
+    LOCAL PROCEDURE jobNoOnvalidate@5025852();
+    BEGIN
+      // START PSA059.stw
+      COMMIT;
+      IF Job.GET("Job No.") AND
+         (Job."Posting Level for Time Posting" > 0)
+      THEN
+        GetActivity;
+
+      TimeMandatory := IsTVTimeNecessary;
+      JobMandatory := IsJobMandatory;
+      // STOP PSA059.stw
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 ?       ?           DAKO    ?            ?
+    }
+    END.
+  }
+}
+

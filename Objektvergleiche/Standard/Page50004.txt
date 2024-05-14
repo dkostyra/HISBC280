@@ -1,0 +1,90 @@
+OBJECT Page 50004 JQ Status Log
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Aufgabenwarteschlangen Protokoll;
+               ENU=Job Queue Status Log];
+    SourceTable=Table50004;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1000000011;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1000000012;1 ;Action    ;
+                      Name=Status neu abfragen;
+                      CaptionML=[DEU=Status neu abfragen;
+                                 ENU=Get current Status];
+                      RunObject=Report 50017;
+                      Promoted=Yes;
+                      Image=RefreshLines }
+    }
+  }
+  CONTROLS
+  {
+    { 1000000000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1000000002;2;Field  ;
+                SourceExpr="Company Name";
+                ImplicitType=Text50 }
+
+    { 1000000003;2;Field  ;
+                SourceExpr="Object Type";
+                ImplicitType=Option }
+
+    { 1000000004;2;Field  ;
+                SourceExpr="Object ID";
+                ImplicitType=Integer }
+
+    { 1000000005;2;Field  ;
+                SourceExpr="Job Queue Description";
+                ImplicitType=Text50 }
+
+    { 1000000006;2;Field  ;
+                SourceExpr=Status;
+                ImplicitType=Option }
+
+    { 1000000007;2;Field  ;
+                SourceExpr="Entry Date";
+                ImplicitType=Date }
+
+    { 1000000008;2;Field  ;
+                SourceExpr="Entry Time";
+                ImplicitType=Time }
+
+    { 1000000009;2;Field  ;
+                SourceExpr="Earliest Start Date/Time";
+                ImplicitType=DateTime }
+
+    { 1000000010;2;Field  ;
+                SourceExpr="Error Text";
+                ImplicitType=Text250 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 ?       ?           DAKO    ?            ?
+    }
+    END.
+  }
+}
+
