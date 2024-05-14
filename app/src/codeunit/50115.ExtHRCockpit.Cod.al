@@ -283,4 +283,32 @@ codeunit 50115 "HISExt. HR Cockpit"
                     if not TestAWFEmployeeName(Rec) then
                         Rec."HISaWF Employee No." := xRec."HISaWF Employee No.";
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSATVHRCockpitMgt, KVSPSATVOnUpsertEmployeeT, '', false, false)]
+    local procedure ValidateSearchItemDateOfBirthOnUpsertEmployeeT(var EmployeeTVX: Record EmployeeTVX; var KVSPSAHRCockpit: Record "KVSPSAHR Cockpit")
+    begin
+        IF EmployeeTVX."Search Item" <> KVSPSAHRCockpit.GetFullName(MAXSTRLEN(EmployeeTVX."Search Item")) THEN BEGIN
+            EmployeeTVX.ValidateHistory(KVSPSAHRCockpit."KVSPSATVEmployee No. TVX", EmployeeTVX.FIELDNAME("Search Item"), KVSPSAHRCockpit.GetFullName(MAXSTRLEN(EmployeeTVX."Search Item")), '', 0D, 0);
+        END;
+        EmployeeTVX.VALIDATE("Search Item", KVSPSAHRCockpit.GetFullName(MAXSTRLEN(EmployeeTVX."Search Item")));
+
+        IF EmployeeTVX."Date of Birth" <> KVSPSAHRCockpit."Birth Date" THEN BEGIN
+            EmployeeTVX.ValidateHistory(KVSPSAHRCockpit."KVSPSATVEmployee No. TVX", EmployeeTVX.FIELDNAME("Date of Birth"), '', '', KVSPSAHRCockpit."Birth Date", 0);
+        END;
+        EmployeeTVX.VALIDATE("Date of Birth", KVSPSAHRCockpit."Birth Date");
+    end;
+
+    // TODO - New PSA
+    // [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSATVHRCockpitMgt, KVSPSATVOnBeforeModifyEmployeeFieldLineInInitTVEmpWorkTimes, '', false, false)]
+    local procedure ChangeValidationSequencenBeforeModifyEmployeeFieldLineInInitTVEmpWorkTimes(var KVSPSAHRCockpit: Record "KVSPSAHR Cockpit"; var EmployeeFieldLineTVX: Record EmployeeFieldLineTVX)
+    begin
+        EmployeeFieldLineTVX."Superior No. 1 mandatory" := FALSE;
+        EmployeeFieldLineTVX."Superior No. 1 optional" := TRUE;
+
+        EmployeeFieldLineTVX.VALIDATE("Superior No. 1", KVSPSAHRCockpit."kvspsatvSuperiorNo.1");
+
+        EmployeeFieldLineTVX."Superior No. 2 mandatory" := FALSE;
+        EmployeeFieldLineTVX."Superior No. 2 optional" := TRUE;
+        EmployeeFieldLineTVX.VALIDATE("Superior No. 2", KVSPSAHRCockpit."kvspsatvSuperiorNo.2");
+    end;
 }
