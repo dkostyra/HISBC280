@@ -2,6 +2,55 @@ tableextension 50143 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
 {
     fields
     {
+        modify("KVSPSATC Create Vendor")
+        {
+            trigger OnAfterValidate()
+            var
+                EmployeeCRKRec: Record "CRK Employee";
+                ResourceLoc: Record Resource;
+                VendorRec: Record Vendor;
+                NoSeriesMgt: Codeunit NoSeriesManagement;
+                VendorExists: Boolean;
+            begin
+                GetCreateHRCockpitSetups();
+                VendorExists := false;
+                if Rec."KVSPSATC Create Vendor" then
+                    if Rec."HISEmployee Type" = Rec."HISEmployee Type"::Internal then begin
+                        if GlobalHRCockpitSetup.HISUseNofromEmployeeVendor then begin
+                            Rec."KVSPSATC Vendor No." := Rec."Employee No.";
+                            if VendorRec.Get(Rec."Employee No.") then
+                                VendorExists := true;
+                        end else
+                            if EmployeeCRKRec.Get(Rec."Employee No.") then
+                                if EmployeeCRKRec."Vendor No." <> '' then begin
+                                    Rec.Validate("KVSPSATC Vendor No.", EmployeeCRKRec."Vendor No.");
+                                    VendorExists := true;
+                                end;
+                        if not VendorExists then begin
+                            GlobalHRCockpitSetup.TestField("KVSPSATC No. Series Vendor");
+                            Rec."KVSPSATC Vendor No." := NoSeriesMgt.GetNextNo(GlobalHRCockpitSetup."KVSPSATC No. Series Vendor", 0D, false);
+                        end else
+                            Rec."KVSPSATC Create Vendor" := false;
+                    end else begin
+                        Rec."KVSPSATC Vendor No." := '';
+                        if ResourceLoc.Get(Rec."Employee No.") then
+                            Rec.Validate("KVSPSATC Vendor No.", ResourceLoc."Vendor No.");
+                    end;
+            end;
+        }
+        modify("KVSPSATC Vendor No.")
+        {
+            trigger OnAfterValidate()
+            var
+                KVSPSATCHRCockpit: Codeunit "KVSPSATC HR Cockpit";
+            begin
+                if Rec.Type <> Rec.Type::New then
+                    if Rec."KVSPSATC Vendor No." <> '' then
+                        // TODO New Version
+                        // KVSPSATCHRCockpit.FillFieldsFromVendor(Rec);
+                        ;
+            end;
+        }
         modify(KVSPSATVVacationExpiredDays)
         {
             trigger OnBeforeValidate()
@@ -82,6 +131,7 @@ tableextension 50143 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
     end;
 
     var
+        GlobalHRCockpitSetup: Record "KVSPSAHR Cockpit Setup";
         InsertFromSAP: Boolean;
         C_KVS_NotAllowedToInsertRec: Label 'You cannot insert records because the SAP interface is active.';
 
@@ -120,5 +170,14 @@ tableextension 50143 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
         SAPInterfaceSetupLoc.Get();
         if SAPInterfaceSetupLoc."SAP Interface active" then
             Error(C_KVS_NotAllowedToInsertRec);
+    end;
+
+    local procedure GetCreateHRCockpitSetups();
+    var
+        SetupMissingErr: Label 'No %1 for USER-ID %2 has been found. No general setting exists, too.';
+    begin
+        if not GlobalHRCockpitSetup.Get(UserId) then
+            if not GlobalHRCockpitSetup.Get('') then
+                Error(SetupMissingErr, GlobalHRCockpitSetup.TableCaption, UserId);
     end;
 }

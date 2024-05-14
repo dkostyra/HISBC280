@@ -183,7 +183,7 @@ codeunit 50094 HISComLib
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSKBAComLib, OnAfterCreateNewJnlLineToEntryCancel, '', false, false)]
-    local procedure MyProcedure(var CommissionJournalLine: Record KVSKBACommissionJournalLine; CommissionEntry: Record KVSKBACommissionEntry)
+    local procedure TransferHISAfterCreateNewJnlLineToEntryCancel(var CommissionJournalLine: Record KVSKBACommissionJournalLine; CommissionEntry: Record KVSKBACommissionEntry)
     begin
         TransferJobFieldsonCreateJnlLine(CommissionJournalLine, CommissionEntry);
     end;

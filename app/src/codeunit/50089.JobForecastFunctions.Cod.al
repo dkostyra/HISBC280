@@ -9,7 +9,9 @@ codeunit 50089 HISJobForecastFunctions
 
     // TODO new PSA
     //[EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions",     KVSPSAOnAfterCalculateForecastLineHours,'', false, false)]
+#pragma warning disable AL0432
     local procedure CalculateHForecastAfterCalculateForecastLineHours(var JobForecastLine: Record "KVSPSAJob Forecast Line")
+#pragma warning restore AL0432
     begin
         if JobForecastLine."H EAC Prev. Version" = 0 then
             JobForecastLine."H Forecast" := JobForecastLine."H Expected" - JobForecastLine."H Confirmation"
@@ -19,7 +21,9 @@ codeunit 50089 HISJobForecastFunctions
 
     // TODO new PSA
     //[EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions",     KVSPSAOnAfterCalculateForecastLinePC,'', false, false)]
+#pragma warning disable AL0432
     local procedure CalculateHForecastAfterCalculateForecastLinePC(var JobForecastLine: Record "KVSPSAJob Forecast Line")
+#pragma warning restore AL0432
     begin
         if JobForecastLine."PC EAC Prev. Version" = 0 then
             JobForecastLine."PC Forecast" := JobForecastLine."PC Expected" - JobForecastLine."PC Confirmation"
@@ -29,7 +33,9 @@ codeunit 50089 HISJobForecastFunctions
 
     // TODO new PSA
     //[EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions",     KVSPSAOnAfterCalculateForecastLineMC,'', false, false)]
+#pragma warning disable AL0432
     local procedure CalculateHForecastAfterCalculateForecastLineMC(var JobForecastLine: Record "KVSPSAJob Forecast Line")
+#pragma warning restore AL0432
     begin
         if JobForecastLine."MC EAC Prev. Version" = 0 then
             JobForecastLine."MC Forecast" := JobForecastLine."MC Expected" - JobForecastLine."MC Confirmation"
@@ -55,7 +61,9 @@ codeunit 50089 HISJobForecastFunctions
 
     // TODO new PSA
     //[EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions",   KVSPSAOnAfterJobBudgetLineSetFilterInLookupExpected, '',false,false)]
+#pragma warning disable AL0432
     local procedure HandleBudgetCalculationAfterJobBudgetLineSetFilterInLookupExpected(var JobBudgetLine: Record "KVSPSA Job Budget Line"; JobForecastLine: Record "KVSPSAJob Forecast Line"; FieldNo: Integer)
+#pragma warning restore AL0432
     var
         KVSPSAJobPSPLine: Record KVSPSAJobPSPLine;
     begin
@@ -67,7 +75,9 @@ codeunit 50089 HISJobForecastFunctions
 
     // TODO new PSA
     //[EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions",   KVSPSAOnAfterJobBudgetLineSetFilterInGetUnitCostLcyHForecast, '',false,false)]
+#pragma warning disable AL0432
     local procedure HandleBudgetCalculationAfterJobBudgetLineSetFilterInGetUnitCostLcyHForecast(var JobBudgetLine: Record "KVSPSA Job Budget Line"; JobForecastLine: Record "KVSPSAJob Forecast Line");
+#pragma warning restore AL0432
     var
         KVSPSAJobPSPLine: Record KVSPSAJobPSPLine;
     begin

@@ -1,3 +1,8 @@
+// ANmerkung STW:
+// denke das kann komplett entfallen - Masterbelege sollten mittlerweile anders gelöst sein,
+// 
+// neu ist hier wahrscheinlich
+// Proforma Gutschriften?
 OBJECT Codeunit 5048891 Report Utilities
 {
   OBJECT-PROPERTIES
