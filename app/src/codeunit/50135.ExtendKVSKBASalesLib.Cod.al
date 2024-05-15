@@ -1,36 +1,8 @@
 codeunit 50135 HISExtendKVSKBASalesLib
 {
     // New KBA
-    // [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSKBASalesLib, OnBeforeTransferProductCommissionGroupCodeFromGLAccount, '', false, false)]
-    local procedure CheckJobGroupBeforeTransferProductCommissionGroupCodeFromGLAccount(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
-    begin
-        IsHandled := UseCommissionGroupFromJob(SalesLine);
-    end;
-
-    // New KBA
-    // [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSKBASalesLib, OnBeforeTransferProductCommissionGroupCodeFromItem, '', false, false)]
-    local procedure CheckJobGroupBeforeTransferProductCommissionGroupCodeFromItem(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
-    begin
-        IsHandled := UseCommissionGroupFromJob(SalesLine);
-    end;
-
-    // New KBA
-    // [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSKBASalesLib, OnBeforeTransferProductCommissionGroupCodeFromResource, '', false, false)]
-    local procedure CheckJobGroupBeforeTransferProductCommissionGroupCodeFromResource(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
-    begin
-        IsHandled := UseCommissionGroupFromJob(SalesLine);
-    end;
-
-    // New KBA
-    // [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSKBASalesLib, OnBeforeTransferProductCommissionGroupCodeFromItemCharge, '', false, false)]
-    local procedure CheckJobGroupBeforeTransferProductCommissionGroupCodeFromItemCharge(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
-    begin
-        IsHandled := UseCommissionGroupFromJob(SalesLine);
-    end;
-
-    // New KBA
-    // [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSKBASalesLib, OnBeforeTransferProductCommissionGroupCodeFromFixedAsset, '', false, false)]
-    local procedure CheckJobGroupBeforeTransferProductCommissionGroupCodeFromFixedAsset(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    // [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSKBASalesLib, OnBeforeTransferProductCommissionGroup, '', false, false)]
+    local procedure CheckJobGroupBeforeOnBeforeTransferProductCommissionGroup(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     begin
         IsHandled := UseCommissionGroupFromJob(SalesLine);
     end;
