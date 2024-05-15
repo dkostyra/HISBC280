@@ -797,6 +797,7 @@ OBJECT Table 67421 Advance Closing Cred.M. Entry
       AdvInvCustLedgEntry@67423 : Record 21;
       Currency@67424 : Record 4;
       SalesSetup@67425 : Record 311;
+      CumulatedSalesLineLoc@67426 : Record 37;
     BEGIN
       // start az02.mz
       IF SalesLine."Advance Document Type" <> SalesLine."Advance Document Type"::"AdvClos. Credit Memo" THEN
@@ -868,8 +869,16 @@ OBJECT Table 67421 Advance Closing Cred.M. Entry
         GetFactorOfAdvLine(1,AdvInvCustLedgEntry,AdvInvVendLedgEntry2,SalesLine."Adv.Invoice Line No.");
         AdvInvCustLedgEntry.Amount := AdvInvCustLedgEntry.Amount * AdvInvRemAmtinclVATFactor;
         // stop az12.mz
-        IF SalesLine."Line Amount" > AdvInvCustLedgEntry.Amount THEN
-          ERROR(Text67421,AdvInvCustLedgEntry.Amount);
+        // Start AZ020.ahz
+        // IF SalesLine."Line Amount" > AdvInvCustLedgEntry.Amount THEN BEGIN
+        CumulatedSalesLineLoc.SETRANGE("Document Type",SalesLine."Document Type");
+        CumulatedSalesLineLoc.SETRANGE("Document No.",SalesLine."Document No.");
+        CumulatedSalesLineLoc.SETFILTER("Line No.",'<>%1',SalesLine."Line No.");
+        CumulatedSalesLineLoc.SETRANGE("Entry No. Advance Entry", SalesLine."Entry No. Advance Entry");
+        CumulatedSalesLineLoc.CALCSUMS("Line Amount");
+          IF CumulatedSalesLineLoc."Line Amount" + SalesLine."Line Amount" > AdvInvCustLedgEntry.Amount THEN
+        // Stop AZ020.ahz
+            ERROR(Text67421,AdvInvCustLedgEntry.Amount);
         AdvInvCustLedgEntry.Amount := SalesLine."Line Amount";
         CreateClCMEntryFromSalesLine(AdvInvCustLedgEntry,SalesLine,SalesHeader."Currency Factor");
       END;
@@ -882,6 +891,7 @@ OBJECT Table 67421 Advance Closing Cred.M. Entry
       AdvInvVendLedgEntry@67423 : Record 25;
       Currency@67424 : Record 4;
       PurchSetup@67425 : Record 312;
+      CumulatedPurchLineLoc@67426 : Record 39;
     BEGIN
       // start az02.mz
       IF PurchLine."Advance Document Type" <> PurchLine."Advance Document Type"::"AdvClos. Credit Memo" THEN
@@ -951,8 +961,17 @@ OBJECT Table 67421 Advance Closing Cred.M. Entry
         GetFactorOfAdvLine(1,AdvInvCustLedgEntry2,AdvInvVendLedgEntry,PurchLine."Adv.Invoice Line No.");
         AdvInvVendLedgEntry.Amount := AdvInvVendLedgEntry.Amount * AdvInvRemAmtinclVATFactor;
         // stop az12.mz
-        IF PurchLine."Line Amount" > AdvInvVendLedgEntry.Amount THEN
-          ERROR(Text67421,AdvInvVendLedgEntry.Amount);
+        // Start AZ020.ahz
+        // IF PurchLine."Line Amount" > AdvInvVendLedgEntry.Amount THEN
+        CumulatedPurchLineLoc.SETRANGE("Document Type",PurchLine."Document Type");
+        CumulatedPurchLineLoc.SETRANGE("Document No.",PurchLine."Document No.");
+        CumulatedPurchLineLoc.SETFILTER("Line No.",'<>%1',PurchLine."Line No.");
+        CumulatedPurchLineLoc.SETRANGE("Entry No. Advance Entry", PurchLine."Entry No. Advance Entry");
+        CumulatedPurchLineLoc.CALCSUMS("Line Amount");
+        // Start kvs001.sk
+          IF CumulatedPurchLineLoc."Line Amount" + PurchLine."Line Amount" > AdvInvVendLedgEntry.Amount THEN
+          // Stop AZ020.ahz
+            ERROR(Text67421,AdvInvVendLedgEntry.Amount);
 
         AdvInvVendLedgEntry.Amount := PurchLine."Line Amount";
         CreateClCMEntryFromPurchLine(AdvInvVendLedgEntry,PurchLine,PurchHeader."Currency Factor");
@@ -1135,6 +1154,11 @@ OBJECT Table 67421 Advance Closing Cred.M. Entry
                           Automatic Line Breaking..
                           English Captions adapted to FieldNames
       019 2016-04-22  mz  Correction UpdateClCMEntryFromSalesLine consider Real.Inv
+      020 2023-03-31  ahz Add CumulatedPurchLineAmount (HOER46-76)
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
     }
     END.
   }
