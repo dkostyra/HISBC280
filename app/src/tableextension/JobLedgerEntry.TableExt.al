@@ -45,7 +45,7 @@ tableextension 50039 "HISJob Ledger Entry" extends "Job Ledger Entry"
     end;
 
     [InherentPermissions(PermissionObjectType::TableData, Database::HISJobLedgerEntryAdd, 'IM')]
-    internal procedure GetAdditionEntry(var JobLedgerEntryAdd: Record HISJobLedgerEntryAdd);
+    procedure GetAdditionEntry(var JobLedgerEntryAdd: Record HISJobLedgerEntryAdd);
     begin
         if not JobLedgerEntryAdd.Get(Rec."Entry No.") then begin
             JobLedgerEntryAdd.Init();

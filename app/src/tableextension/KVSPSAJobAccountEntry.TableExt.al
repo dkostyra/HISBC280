@@ -11,7 +11,7 @@ tableextension 50208 "HISKVSPSA Job Account Entry" extends "KVSPSA Job Account E
     end;
 
     [InherentPermissions(PermissionObjectType::TableData, Database::HISJobAccountEntryAdd, 'IM')]
-    internal procedure GetAdditionEntry(var JobAccountEntryAdd: Record HISJobAccountEntryAdd);
+    procedure GetAdditionEntry(var JobAccountEntryAdd: Record HISJobAccountEntryAdd);
     begin
         if not JobAccountEntryAdd.Get(Rec."Entry No.") then begin
             JobAccountEntryAdd.Init();

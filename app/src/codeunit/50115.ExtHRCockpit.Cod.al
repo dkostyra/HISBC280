@@ -1,12 +1,27 @@
 codeunit 50115 "HISExt. HR Cockpit"
 {
     var
+        GlobalHRCockpitSetup: Record "KVSPSAHR Cockpit Setup";
         C_KVS_AwfEmployeeNameQst: Label 'AWF employee name';
         C_KVS_ConnectionLossQst: Label 'If you delete this field the corresponding data will not be updated any more. The connection will be deleted with the data update function. Are you sure to do so?';
         C_KVS_EffortTypesDifferingMsg: Label 'In %1 %2 %3 %4 is entered, this differs from %3 %5 from %6 %7.';
         C_KVS_ModuleAwF: Label 'Agiles Workflow';
         C_KVS_ModuleDeactivatedErr: Label 'The usage of the module %2 is not defined in %1.';
         C_KVS_NameChangeQst: Label '%1 is different to the employee name. The employee name will be used as %1. Do you want to go on with your selection?';
+
+    // TODO - New PSA
+    // [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSATVHRCockpitMgt, KVSPSATVOnBeforeModifyEmployeeFieldLineTVXInInitTempVisionEmployeeWorkTimes, '', false, false)]
+    local procedure ChangeValidationSequencenBeforeModifyEmployeeFieldLineTVXInInitTempVisionEmployeeWorkTimes(var KVSPSAHRCockpit: Record "KVSPSAHR Cockpit"; var EmployeeFieldLineTVX: Record EmployeeFieldLineTVX)
+    begin
+        EmployeeFieldLineTVX."Superior No. 1 mandatory" := false;
+        EmployeeFieldLineTVX."Superior No. 1 optional" := true;
+
+        EmployeeFieldLineTVX.Validate("Superior No. 1", KVSPSAHRCockpit."KVSPSATVSuperiorNo.1");
+
+        EmployeeFieldLineTVX."Superior No. 2 mandatory" := false;
+        EmployeeFieldLineTVX."Superior No. 2 optional" := true;
+        EmployeeFieldLineTVX.Validate("Superior No. 2", KVSPSAHRCockpit."KVSPSATVSuperiorNo.2");
+    end;
 
     local procedure CheckAWFActivated()
     var
@@ -51,6 +66,23 @@ codeunit 50115 "HISExt. HR Cockpit"
             exit;
         end;
         HRCockpitVar."HISaWF Employee No." := HRCockpitVar."Employee No.";
+    end;
+
+    local procedure GetCreateHRCockpitSetups();
+    var
+        SetupMissingErr: Label 'No %1 for USER-ID %2 has been found. No general setting exists, too.';
+    begin
+        if not GlobalHRCockpitSetup.Get(UserId) then
+            if not GlobalHRCockpitSetup.Get('') then
+                Error(SetupMissingErr, GlobalHRCockpitSetup.TableCaption, UserId);
+    end;
+
+    // TODO - New PSA
+    // [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSATC HR Cockpit", KVSPSATCOnAfterUpsertCRKEmployee, '', false, false)]
+    local procedure KVSPSATCOnAfterUpsertCRKEmployee(var CRKEmployee: Record "CRK Employee"; var KVSPSAHRCockpit: Record "KVSPSAHR Cockpit")
+    begin
+        if KVSPSAHRCockpit."Country/Region Code" <> '' then
+            CRKEmployee.Validate("Country Code", KVSPSAHRCockpit."Country/Region Code");
     end;
 
     local procedure TestAWFEmployeeName(var HRCockpitVar: Record "KVSPSAHR Cockpit"): Boolean
@@ -264,6 +296,18 @@ codeunit 50115 "HISExt. HR Cockpit"
         UpsertAWFEmployee(HRCockpit);
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSATVHRCockpitMgt, KVSPSATVOnUpsertEmployeeT, '', false, false)]
+    local procedure ValidateSearchItemDateOfBirthOnUpsertEmployeeT(var EmployeeTVX: Record EmployeeTVX; var KVSPSAHRCockpit: Record "KVSPSAHR Cockpit")
+    begin
+        if EmployeeTVX."Search Item" <> KVSPSAHRCockpit.GetFullName(MaxStrLen(EmployeeTVX."Search Item")) then
+            EmployeeTVX.ValidateHistory(KVSPSAHRCockpit."KVSPSATVEmployee No. TVX", EmployeeTVX.FieldName("Search Item"), KVSPSAHRCockpit.GetFullName(MaxStrLen(EmployeeTVX."Search Item")), '', 0D, 0);
+        EmployeeTVX.Validate("Search Item", KVSPSAHRCockpit.GetFullName(MaxStrLen(EmployeeTVX."Search Item")));
+
+        if EmployeeTVX."Date of Birth" <> KVSPSAHRCockpit."Birth Date" then
+            EmployeeTVX.ValidateHistory(KVSPSAHRCockpit."KVSPSATVEmployee No. TVX", EmployeeTVX.FieldName("Date of Birth"), '', '', KVSPSAHRCockpit."Birth Date", 0);
+        EmployeeTVX.Validate("Date of Birth", KVSPSAHRCockpit."Birth Date");
+    end;
+
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", OnBeforeValidateEvent, "HISaWF Employee No.", false, false)]
     local procedure ValidationOfBeforeValidateAWFEmployeENo(var Rec: Record "KVSPSAHR Cockpit"; var xRec: Record "KVSPSAHR Cockpit"; CurrFieldNo: Integer)
     begin
@@ -282,5 +326,30 @@ codeunit 50115 "HISExt. HR Cockpit"
                 if Rec."HISaWF Employee No." <> '' then
                     if not TestAWFEmployeeName(Rec) then
                         Rec."HISaWF Employee No." := xRec."HISaWF Employee No.";
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSATC HR Cockpit", KVSPSATCOnAfterInitVendorInInitAndInsertVendor, '', false, false)]
+    local procedure CreateVendorWithEmployeeNo(var Vendor: Record Vendor; var KVSPSAHRCockpit: Record "KVSPSAHR Cockpit"; var IsHandled: Boolean)
+    begin
+        GetCreateHRCockpitSetups();
+        if not GlobalHRCockpitSetup.HISUseNofromEmployeeVendor then
+            exit;
+        Vendor."No." := KVSPSAHRCockpit."Employee No.";
+        Vendor.Insert(true);
+        IsHandled := true;
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSATCOnUpsertVendorBeforeModifyVendor, '', false, false)]
+    local procedure WriteVendorNoToResource(var Vendor: Record Vendor; var KVSPSAHRCockpit: Record "KVSPSAHR Cockpit")
+    var
+        Resource: Record Resource;
+    begin
+        KVSPSAHRCockpit."KVSPSATC Vendor No." := Vendor."No.";
+        if not Resource.Get(KVSPSAHRCockpit."Resource No.") then
+            exit;
+        if Resource."Vendor No." = Vendor."No." then
+            exit;
+        Resource."Vendor No." := Vendor."No.";
+        Resource.Modify(false)
     end;
 }

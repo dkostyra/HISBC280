@@ -29,7 +29,7 @@ tableextension 50166 "HISKVSPSAFC Hist. Data" extends "KVSPSAFC Hist. Data"
     end;
 
     [InherentPermissions(PermissionObjectType::TableData, Database::HISFCHistDataAdd, 'IM')]
-    internal procedure GetAdditionEntry(var FCHistDataAdd: Record HISFCHistDataAdd);
+    procedure GetAdditionEntry(var FCHistDataAdd: Record HISFCHistDataAdd);
     begin
         if not FCHistDataAdd.Get(Rec."Entry No.") then begin
             FCHistDataAdd.Init();

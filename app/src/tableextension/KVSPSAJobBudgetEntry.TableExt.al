@@ -11,7 +11,7 @@ tableextension 50204 "HISKVSPSA Job Budget Entry" extends "KVSPSA Job Budget Ent
     end;
 
     [InherentPermissions(PermissionObjectType::TableData, Database::HISJobBudgetEntryAdd, 'IM')]
-    internal procedure GetAdditionEntry(var JobBudgetEntryAdd: Record HISJobBudgetEntryAdd);
+    procedure GetAdditionEntry(var JobBudgetEntryAdd: Record HISJobBudgetEntryAdd);
     begin
         if not JobBudgetEntryAdd.Get(Rec."Entry No.") then begin
             JobBudgetEntryAdd.Init();

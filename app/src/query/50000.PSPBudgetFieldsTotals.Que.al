@@ -1,7 +1,6 @@
-query 50000 HISPSPBudgetFieldsTotals
+query 50000 HISPSPFieldsTotals
 {
-    Caption = 'WBS Budget Field Totals with HIS Fields';
-    Description = 'copy of Query 5025850, with HIS Fields extended';
+    Caption = 'WBS Field Totals with HIS Fields';
 
     elements
     {
@@ -15,30 +14,14 @@ query 50000 HISPSPBudgetFieldsTotals
             filter(Version_No; "Version No.") { }
             filter(Line_No; "Line No.") { }
             filter(Date_Filter; "Date Filter") { }
-            column(KVS_Sum_PSP_Total_Cost_wOh_LCY; HISPSPTotalCostWithOhLCY)
-            {
-                Method = Sum;
-            }
-            column(KVS_Sum_Budg_Total_Cost_wO_LCY; HISBudgetTotalCostWithOhLCY)
-            {
-                Method = Sum;
-            }
-            column(KVS_Sum_Usg_Total_Cost_wOh_LCY; HISUsageTotalCostWithOhLCY)
-            {
-                Method = Sum;
-            }
-            column(KVS_Sum_FC_Total_Cost_wOh_LCY; HISFCTotalCostWithOverheadLCY)
-            {
-                Method = Sum;
-            }
-            column(KVS_Sum_Quantity_FC; HISQuantityFC)
-            {
-                Method = Sum;
-            }
-            column(KVS_Sum_Total_Cost_LCY_FC; HISTotalCostLCYFC)
-            {
-                Method = Sum;
-            }
+            column(HIS_Sum_PSPTotalCostWithOhLCY; HISPSPTotalCostWithOhLCY) { Method = Sum; }
+            column(HIS_Sum_BudgetTotalCostWithOhLCY; HISBudgetTotalCostWithOhLCY) { Method = Sum; }
+            column(HIS_Sum_UsageTotalCostWithOhLCY; HISUsageTotalCostWithOhLCY) { Method = Sum; }
+            column(HIS_Sum_FCTotalCostWithOverheadLCY; HISFCTotalCostWithOverheadLCY) { Method = Sum; }
+            column(HIS_Sum_QuantityFC; HISQuantityFC) { Method = Sum; }
+            column(HIS_Sum_TotalCostLCYFC; HISTotalCostLCYFC) { Method = Sum; }
+            column(HIS_Sum_CommitmentWithOHLvl1LCY; HISCommitmentWithOHLvl1LCY) { Method = Sum; }
+            column(HIS_Sum_CommitmentWithOHLvl2LCY; HISCommitmentWithOHLvl2LCY) { Method = Sum; }
         }
     }
 }

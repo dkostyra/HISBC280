@@ -5,6 +5,7 @@ codeunit 50503 HISSingleInstanceManagement
     var
         AllowUserJobStatusBudgetChange: Boolean;
         CheckAdvOnRecreateSalesLines: Boolean;
+        GlobalSanctionStatusIsPending: Boolean;
         SkipDCRecreationPurchLines: Boolean;
         SkipJobChecksForAdditionCalculation: Boolean;
         GlobalGeneralProductPostingGroup: Code[20];
@@ -99,5 +100,15 @@ codeunit 50503 HISSingleInstanceManagement
             SkipJobChecksForAdditionCalculationDateTime := CurrentDateTime
         else
             SkipJobChecksForAdditionCalculationDateTime := 0DT;
+    end;
+
+    internal procedure SetSanctionCheckSTatusPending(NewStatusIsPending: Boolean)
+    begin
+        GlobalSanctionStatusIsPending := NewStatusIsPending;
+    end;
+
+    internal procedure GetSanctionCheckSTatusPending(): Boolean;
+    begin
+        exit(GlobalSanctionStatusIsPending);
     end;
 }
