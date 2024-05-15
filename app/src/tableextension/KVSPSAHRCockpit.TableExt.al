@@ -15,27 +15,23 @@ tableextension 50143 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
                 GetCreateHRCockpitSetups();
                 VendorExists := false;
                 if Rec."KVSPSATC Create Vendor" then
-                    if Rec."HISEmployee Type" = Rec."HISEmployee Type"::Internal then begin
-                        if GlobalHRCockpitSetup.HISUseNofromEmployeeVendor then begin
-                            Rec."KVSPSATC Vendor No." := Rec."Employee No.";
-                            if VendorRec.Get(Rec."Employee No.") then
+                    if GlobalHRCockpitSetup.HISUseNofromEmployeeVendor then begin
+                        Rec."KVSPSATC Vendor No." := Rec."Employee No.";
+                        if VendorRec.Get(Rec."Employee No.") then
+                            VendorExists := true;
+                    end else
+                        if EmployeeCRKRec.Get(Rec."Employee No.") then
+                            if EmployeeCRKRec."Vendor No." <> '' then begin
+                                Rec.Validate("KVSPSATC Vendor No.", EmployeeCRKRec."Vendor No.");
                                 VendorExists := true;
-                        end else
-                            if EmployeeCRKRec.Get(Rec."Employee No.") then
-                                if EmployeeCRKRec."Vendor No." <> '' then begin
-                                    Rec.Validate("KVSPSATC Vendor No.", EmployeeCRKRec."Vendor No.");
-                                    VendorExists := true;
-                                end;
-                        if not VendorExists then begin
-                            GlobalHRCockpitSetup.TestField("KVSPSATC No. Series Vendor");
-                            Rec."KVSPSATC Vendor No." := NoSeriesMgt.GetNextNo(GlobalHRCockpitSetup."KVSPSATC No. Series Vendor", 0D, false);
-                        end else
-                            Rec."KVSPSATC Create Vendor" := false;
-                    end else begin
-                        Rec."KVSPSATC Vendor No." := '';
-                        if ResourceLoc.Get(Rec."Employee No.") then
-                            Rec.Validate("KVSPSATC Vendor No.", ResourceLoc."Vendor No.");
-                    end;
+                            end;
+                if not VendorExists then begin
+                    GlobalHRCockpitSetup.TestField("KVSPSATC No. Series Vendor");
+                    Rec."KVSPSATC Vendor No." := NoSeriesMgt.GetNextNo(GlobalHRCockpitSetup."KVSPSATC No. Series Vendor", 0D, false);
+                end else
+                    Rec."KVSPSATC Create Vendor" := false;
+
+
             end;
         }
         modify("KVSPSATC Vendor No.")

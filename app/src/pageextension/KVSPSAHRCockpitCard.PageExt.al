@@ -57,13 +57,7 @@ pageextension 50238 "HISKVSPSAHR Cockpit Card" extends "KVSPSAHR Cockpit Card"
                 CheckSAPInterfaceActive();
             end;
         }
-        addafter(Type)
-        {
-            field("HISEmployee Type"; Rec."HISEmployee Type")
-            {
-                ApplicationArea = All;
-            }
-        }
+
         addafter("E-Mail Business")
         {
             field("HISE-Mail Purchaser/Salespers."; Rec."HISE-Mail Purchaser/Salespers.")

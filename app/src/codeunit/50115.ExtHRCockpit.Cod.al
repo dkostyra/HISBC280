@@ -157,8 +157,6 @@ codeunit 50115 "HISExt. HR Cockpit"
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnUpsertUserSetupAfterModifySetup, '', false, false)]
     local procedure CopyCompanyLocationOnUpsertUserSetup(var HRCockpit: Record "KVSPSAHR Cockpit"; var UserSetup: Record "User Setup")
     begin
-        if HRCockpit."HISEmployee Type" <> HRCockpit."HISEmployee Type"::Internal then
-            UserSetup."KVSPSAEmployee No." := '';
         UserSetup."HISCompany Location Code" := HRCockpit."HISCompany Location Code";
     end;
 
@@ -185,46 +183,10 @@ codeunit 50115 "HISExt. HR Cockpit"
     local procedure TransferOwnFieldsOnFillFieldsFromResource(var HRCockpit: Record "KVSPSAHR Cockpit"; Resource: Record Resource)
     begin
         HRCockpit."HISEffort Type Code" := Resource."HISEffort Type Code";
-        if HRCockpit."HISEmployee Type" = HRCockpit."HISEmployee Type"::External then begin
-            HRCockpit."First Name" := Resource.Name;
-            HRCockpit."Last Name" := Resource."Name 2";
-            HRCockpit.Address := Resource.Address;
-            HRCockpit."Address 2" := Resource."Address 2";
-            HRCockpit."Post Code" := Resource."Post Code";
-            HRCockpit.City := Resource.City;
-            HRCockpit."Country/Region Code" := Resource."Country/Region Code";
-            HRCockpit.County := Resource.County;
-        end;
+
     end;
 
-    // Todo mit PSA 23.5 oder später, nutzung von  KVSPSATCOnFillFieldsFromVendorBeforeGetVendorBankAccount2 - mit VAR
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSATCOnFillFieldsFromVendorBeforeGetVendorBankAccount, '', false, false)]
-    // local procedure TransferOwnFieldsOnFillFieldsFromVendor(Vendor: Record Vendor; var KVSPSAHRCockpit: Record "KVSPSAHR Cockpit")
-    local procedure TransferOwnFieldsOnFillFieldsFromVendor(Vendor: Record Vendor; KVSPSAHRCockpit: Record "KVSPSAHR Cockpit")
-    var
-        ContactLoc: Record Contact;
-    begin
-        if KVSPSAHRCockpit."HISEmployee Type" = KVSPSAHRCockpit."HISEmployee Type"::External then begin
-            if KVSPSAHRCockpit."E-Mail Business" = '' then
-                KVSPSAHRCockpit."E-Mail Business" := Vendor."E-Mail";
-            if KVSPSAHRCockpit."Phone No. Business" = '' then
-                KVSPSAHRCockpit."Phone No. Business" := Vendor."Phone No.";
-            if ContactLoc.Get(Vendor."Primary Contact No.") then begin
-                KVSPSAHRCockpit.Validate("First Name", ContactLoc."First Name");
-                KVSPSAHRCockpit.Validate("Last Name", ContactLoc.Surname);
-                KVSPSAHRCockpit.Abbreviation := ContactLoc.Initials;
-                KVSPSAHRCockpit."Phone No. Business" := ContactLoc."Phone No.";
-                KVSPSAHRCockpit.Address := ContactLoc.Address;
-                KVSPSAHRCockpit."Address 2" := ContactLoc."Address 2";
-                KVSPSAHRCockpit."Post Code" := ContactLoc."Post Code";
-                KVSPSAHRCockpit.City := ContactLoc.City;
-                KVSPSAHRCockpit."E-Mail Business" := ContactLoc."E-Mail";
-                KVSPSAHRCockpit."E-Mail Private" := ContactLoc."E-Mail 2";
-                KVSPSAHRCockpit."Country/Region Code" := ContactLoc."Country/Region Code";
-                KVSPSAHRCockpit."Mobile Phone No." := ContactLoc."Mobile Phone No.";
-            end;
-        end;
-    end;
+
 
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnUpsertEmployeeAfterModifyEmployee, '', false, false)]
     local procedure TransferOwnFieldsOnUpsertEmployee(var HRCockpit: Record "KVSPSAHR Cockpit"; var Employee: Record Employee)
@@ -247,8 +209,7 @@ codeunit 50115 "HISExt. HR Cockpit"
         HRCockpit.ShowShortcutDimCode(ShortCutDimArrLoc);
         Resource.Validate("Global Dimension 1 Code", ShortCutDimArrLoc[1]);
         Resource.Validate("Global Dimension 2 Code", ShortCutDimArrLoc[2]);
-        if HRCockpit."HISEmployee Type" = HRCockpit."HISEmployee Type"::External then
-            Resource.Type := Enum::"Resource Type"::KVSPSAExtern;
+
         if HRCockpit."KVSPSATC Vendor No." <> '' then
             Resource.Validate("Vendor No.", HRCockpit."KVSPSATC Vendor No.");
     end;
@@ -270,9 +231,7 @@ codeunit 50115 "HISExt. HR Cockpit"
     var
         Contact: Record Contact;
     begin
-        if KVSPSAHRCockpit."HISEmployee Type" = KVSPSAHRCockpit."HISEmployee Type"::External then
-            if KVSPSAHRCockpit."KVSPSATC Create Vendor" then
-                Vendor.Validate(Contact, KVSPSAHRCockpit.GetFullName(50));
+
         if Contact.Get(Vendor."Primary Contact No.") then begin
             Contact.Validate("First Name", KVSPSAHRCockpit."First Name");
             Contact.Validate(Surname, KVSPSAHRCockpit."Last Name");
