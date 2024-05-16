@@ -2,23 +2,42 @@ OBJECT Table 67420 Advance Planning Entry
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.18;
-    Time=12:00:00;
-    Version List=AZ9.00.10,PSA11.00.20;
+    Date=08.12.23;
+    Time=11:33:44;
+    Version List=AZ9.00.10,PSA11.00.20,HIS14.00,KVS14.39;
   }
   PROPERTIES
   {
     OnInsert=BEGIN
                CreateDim;
+               // Start KVS002.mfe
+               UpdateECMDocsOnInsert("Job No.","Entry No.","Customer Reference No.");
+               // Stop KVS002.mfe
              END;
 
     OnModify=BEGIN
+               // HIS011.DAKO++
+               IF xRec."Milestone Passed" = "Milestone Passed" THEN
+               // HIS.DAKO--
                // START PSA026.stw
-               TESTFIELD("Advance Invoice No.",''); // Was funktioniert jetzt nicht mehr?
+                 TESTFIELD("Advance Invoice No.",''); // Was funktioniert jetzt nicht mehr?
                // STOP PSA026.stw
                // start psa03.ms
                CheckSourceSubtype;
                // stop psa03.ms
+
+               // Start KVS002.mfe
+               IF ("Customer Reference No." = '') AND (xRec."Customer Reference No." <> '') THEN BEGIN
+                 UpdateECMDocsOnDelete("Job No.","Entry No.",xRec."Customer Reference No.");
+               END ELSE BEGIN
+                 IF xRec."Customer Reference No." <> "Customer Reference No." THEN BEGIN
+                   UpdateECMDocsOnModify("Job No.","Entry No.","Customer Reference No.");
+                   IF xRec."Customer Reference No." <> '' THEN BEGIN
+                     UpdateECMDocsOnModify("Job No.","Entry No.",xRec."Customer Reference No.");
+                   END;
+                 END;
+               END;
+               // Stop KVS002.mfe
              END;
 
     OnDelete=VAR
@@ -45,6 +64,13 @@ OBJECT Table 67420 Advance Planning Entry
                  PurchLineLoc.DELETEALL(TRUE);
                END;
                // stop az12.mz
+
+               // Start KVS002.mfe
+               UpdateECMDocsOnDelete("Job No.","Entry No.","Customer Reference No.");
+               // Start KVS001.mfe
+               //  EcmRemoveJobNoFromDocs("Job No.", "Entry No.");
+               // Stop KVS001.mfe
+               // Stop KVS002.mfe
              END;
 
     CaptionML=[DEU=Anzahlungsplanposten;
@@ -96,40 +122,78 @@ OBJECT Table 67420 Advance Planning Entry
                                                    OnValidate=VAR
                                                                 JobLoc@67420 : Record 167;
                                                               BEGIN
+                                                                // HIS.DAKO++
+                                                                JobsSetup.GET;
+                                                                CASE "Source Type" OF
+                                                                  "Source Type"::Sales,
+                                                                  "Source Type"::Job:
+                                                                    BEGIN
+                                                                      IF Cust.GET("Source Account No.") THEN BEGIN
+                                                                        "Cumulative Advance" := Cust."Cumulative Advance";
+                                                                        "Payment Terms Code" := Cust."Payment Terms Code";
+                                                                        "Currency Code" := Cust."Currency Code";
+                                                                      END ELSE
+                                                                        "Cumulative Advance" := FALSE;
+
+                                                                      IF JobLoc.GET("Source No.") THEN BEGIN
+                                                                        "Currency Code" := JobLoc."Invoice Currency Code";
+                                                                        IF JobsSetup."Adv. Payment Term from Job" THEN
+                                                                          "Payment Terms Code" := JobLoc."Payment Terms Code";
+                                                                      END;
+                                                                    END;
+                                                                  "Source Type"::Purchase:
+                                                                    BEGIN
+                                                                      IF Vendor.GET("Source Account No.") THEN BEGIN
+                                                                        "Cumulative Advance" := Vendor."Cumulative Advance";
+                                                                        "Payment Terms Code" := Vendor."Payment Terms Code";
+                                                                        "Currency Code" := Vendor."Currency Code";
+                                                                      END ELSE
+                                                                        "Cumulative Advance" := FALSE;
+                                                                      IF JobLoc.GET("Source No.") THEN BEGIN
+                                                                        "Currency Code" := JobLoc."Invoice Currency Code";
+                                                                        IF JobsSetup."Adv. Payment Term from Job" THEN
+                                                                          "Payment Terms Code" := JobLoc."Payment Terms Code";
+                                                                      END;
+                                                                    END;
+                                                                END;
+
+                                                                // HIS.DAKO--
+                                                                // HIS.DAKO++/--
                                                                 // start az015.mz
                                                                 // IF "Source Account No." <> xRec."Source Account No." THEN BEGIN
                                                                 // stop az015.mz
-                                                                  CASE "Source Type" OF
-                                                                    "Source Type"::Sales,
-                                                                    "Source Type"::Job:
-                                                                      BEGIN
-                                                                        IF Cust.GET("Source Account No.") THEN
-                                                                          "Cumulative Advance" := Cust."Cumulative Advance"
-                                                                        ELSE
-                                                                          "Cumulative Advance" := FALSE;
-                                                                        // start az06.mz + az10.mz
-                                                                        IF JobLoc.GET("Source No.") THEN
-                                                                          "Currency Code" := JobLoc."Invoice Currency Code"
-                                                                        ELSE
-                                                                          "Currency Code" := Cust."Currency Code";
-                                                                        "Payment Terms Code" := Cust."Payment Terms Code";
-                                                                        // stop az06.mz + az10.mz
-                                                                      END;
-                                                                    "Source Type"::Purchase:
-                                                                      BEGIN
-                                                                        IF Vendor.GET("Source Account No.") THEN
-                                                                          "Cumulative Advance" := Vendor."Cumulative Advance"
-                                                                        ELSE
-                                                                          "Cumulative Advance" := FALSE;
-                                                                        // start az06.mz + az025.mz
-                                                                        // "Payment Terms Code" := Cust."Payment Terms Code";
-                                                                        "Payment Terms Code" := Vendor."Payment Terms Code";
-                                                                        // stop az06.mz + az025.mz
-                                                                      END;
-                                                                  END;
-                                                                // start az015.mz
-                                                                // END;
-                                                                // stop az015.mz
+                                                                //  CASE "Source Type" OF
+                                                                //    "Source Type"::Sales,
+                                                                //    "Source Type"::Job:
+                                                                //      BEGIN
+                                                                //        IF Cust.GET("Source Account No.") THEN
+                                                                //          "Cumulative Advance" := Cust."Cumulative Advance"
+                                                                //        ELSE
+                                                                //          "Cumulative Advance" := FALSE;
+                                                                //        // start az06.mz + az10.mz
+                                                                //        IF JobLoc.GET("Source No.") THEN
+                                                                //          "Currency Code" := JobLoc."Invoice Currency Code"
+                                                                //        ELSE
+                                                                //          "Currency Code" := Cust."Currency Code";
+                                                                //        "Payment Terms Code" := Cust."Payment Terms Code";
+                                                                //         stop az06.mz + az10.mz
+                                                                //      END;
+                                                                //    "Source Type"::Purchase:
+                                                                //      BEGIN
+                                                                //        IF Vendor.GET("Source Account No.") THEN
+                                                                //          "Cumulative Advance" := Vendor."Cumulative Advance"
+                                                                //        ELSE
+                                                                //          "Cumulative Advance" := FALSE;
+                                                                //        // start az06.mz + az025.mz
+                                                                //        // "Payment Terms Code" := Cust."Payment Terms Code";
+                                                                //        "Payment Terms Code" := Vendor."Payment Terms Code";
+                                                                //        // stop az06.mz + az025.mz
+                                                                //      END;
+                                                                //  END;
+                                                                //// start az015.mz
+                                                                //// END;
+                                                                //// stop az015.mz
+                                                                // HIS.DAKO--/--
                                                               END;
 
                                                    ValidateTableRelation=No;
@@ -554,6 +618,8 @@ OBJECT Table 67420 Advance Planning Entry
       C_PSA_LastLineInvoicedTxt@5025861 : TextConst 'DEU=%1 %2 wurde als letzte Zeile gefunden, ist aber bereits fakturiert. Bitte prÅfen Sie %3 der zu diesem Projekt/PSPZeile gehîrenden Planzeilen.;ENU=%1 %2 has been found as last line, but is already invoiced. Please check %3 of the planning lines of this job/pspline.';
       SkipMessage@5025850 : Boolean;
       AutoUpdatePlanAmt@5025852 : Boolean;
+      C_HIS_GLAccNotForPlanningTypeAdvanceErr@50000 : TextConst 'DEU=Das Feld Sachkontonr. darf fÅr Anzahlungsrechnung nicht verwendet werden.;ENU=You can''t use G/L Account No. for Planing Type Advance Invoice.';
+      JobsSetup@50001 : Record 315;
 
     PROCEDURE GetBaseAmount@67420(VAR ActBaseAmount@67420 : Decimal);
     VAR
@@ -1105,7 +1171,7 @@ OBJECT Table 67420 Advance Planning Entry
     BEGIN
       // START PSA026.stw
       IF "Currency Code" = '' THEN BEGIN
-        Currency.InitRoundingPrecision
+        Currency.InitRoundingPrecision;
       END ELSE BEGIN
         Currency.GET("Currency Code");
         Currency.TESTFIELD("Amount Rounding Precision");
@@ -1140,7 +1206,7 @@ OBJECT Table 67420 Advance Planning Entry
     BEGIN
       // Start PSA029.psc
       CorrectingAdvPayEntryLoc.SETCURRENTKEY("Correction for Entry No.");
-      CorrectingAdvPayEntryLoc.SETRANGE("Correction for Entry No.", "Entry No.");
+      CorrectingAdvPayEntryLoc.SETRANGE("Correction for Entry No.","Entry No.");
       IF CorrectingAdvPayEntryLoc.FINDFIRST THEN
         EXIT(CorrectingAdvPayEntryLoc."Entry No.");
       EXIT(0);
@@ -1157,6 +1223,567 @@ OBJECT Table 67420 Advance Planning Entry
     LOCAL PROCEDURE OnAfterCreatedDimensionSet@5025879(VAR AdvancePlanningEntryVar@5025852 : Record 67420;CurrfieldNoPar@5025851 : Integer);
     BEGIN
       // PSA030.stw: New Event: Only used with Type Job...
+    END;
+
+    LOCAL PROCEDURE _ECM_@50010();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE EcmAddJobNoToDocs@50011(JobNoPar@50000 : Code[20];EntrytNrPar@50027 : Integer) : Boolean;
+    VAR
+      ECMBridgeLoc@50001 : Codeunit 5408907;
+      QueryLoc@50002 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.Query" RUNONCLIENT;
+      ParameterBuilderLoc@50007 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.ParameterBuilder";
+      ECMFieldList@50006 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array" RUNONCLIENT;
+      ECMField@50004 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.NavParameter.Configuration.Field" RUNONCLIENT;
+      ParamaterLoc@50003 : Text;
+      EntryNoText@50029 : Text[30];
+      ParameterLoc2@50012 : Text;
+      ParameterUpdLoc@50011 : Text;
+      ParameterNewLoc@50010 : Text;
+      arrayCurrVorgangsNrLoc@50009 : ARRAY [1000] OF Text;
+      QueryCategoryLoc@50008 : Text;
+      HitCountLoc@50005 : Integer;
+      jLoc@50023 : Integer;
+      kLoc@50022 : Integer;
+      countMaxLoc@50020 : Integer;
+      AnzPlanLfdNrFouncLoc@50019 : Boolean;
+      UpdateOkLoc@50017 : Boolean;
+      ERROR001@50033 : TextConst 'DEU=Mehr als ein Dokument gefunden.;ENU=More then one document found.';
+      ERROR002@50032 : TextConst 'DEU=Fehler beim Update des Dokuments.;ENU=Error while updating the document.';
+      ERROR003@50031 : TextConst 'DEU=Fehler bei Verbindung zur ECMBridge;ENU=No connection to ECMBridge';
+      ERROR004@50030 : TextConst 'DEU=Fehlender Parameter fÅr Funktion CheckNUpdateBarcodeDoc;ENU=Missing parameter while calling function EcmAddGuaranteeNoToDocs';
+    BEGIN
+      // Start KVS001.mfe
+      ECMBridgeLoc.InitECMBridge;
+      QueryLoc := QueryLoc.Query(ECMBridgeLoc.GetClientSession);
+      ParameterBuilderLoc := ParameterBuilderLoc.ParameterBuilder;
+
+      EntryNoText := FORMAT(EntrytNrPar);
+      ParameterBuilderLoc.Category := 'PSA/Verkauf/Vertrag';
+      ParameterBuilderLoc.AddField('Projektnummer',"Job No.",TRUE,TRUE,60000,FALSE,'String');
+      ParamaterLoc := ParameterBuilderLoc.GetParameterString;
+
+      QueryLoc.SetFieldValues(ParamaterLoc);
+      HitCountLoc := QueryLoc.Search;
+      IF HitCountLoc > 0 THEN BEGIN
+        REPEAT
+          QueryCategoryLoc := QueryLoc.GetValue('$Category');
+          IF QueryCategoryLoc = 'PSA/Verkauf/Vertrag' THEN BEGIN
+            ParameterLoc2 := QueryLoc.GetIndexValues;
+            ParameterBuilderLoc.Clear;
+            countMaxLoc := ParameterBuilderLoc.ParseParameterString(ParameterLoc2);
+            //Read field list from parameterstring 'ParameterLoc2'
+            kLoc := 0;
+            AnzPlanLfdNrFouncLoc := FALSE;
+            //Get all fields by name from parameter 'Projektnummer' and build the current array of process numbers
+            FOREACH ECMField IN ParameterBuilderLoc.Fields DO BEGIN
+              IF ECMField.Name = 'AnzahlPlanLfdNr' THEN BEGIN
+                kLoc += 1;
+                arrayCurrVorgangsNrLoc[kLoc] := FORMAT(ECMField.Value);
+                IF arrayCurrVorgangsNrLoc[kLoc] = EntryNoText THEN
+                  AnzPlanLfdNrFouncLoc := TRUE;
+              END;
+            END;
+            // AnzPlanLfdNr already exists, then do not add multiple times
+            IF AnzPlanLfdNrFouncLoc = FALSE THEN BEGIN
+
+              // Add AnzPlanLfdNr in value table 'arrayCurrVorgangsNrLoc'
+              kLoc += 1;
+              SetValuetoArray(arrayCurrVorgangsNrLoc,kLoc,EntryNoText);
+
+              //Building a new parameter string with all fields in the array of AnzahlPlanLfdNrText
+              ParameterBuilderLoc.Clear;
+              FOR jLoc := 1 TO kLoc DO BEGIN
+                ParameterBuilderLoc.AddField('AnzahlPlanLfdNr',arrayCurrVorgangsNrLoc[jLoc],TRUE,TRUE,0,FALSE,'String');
+              END;
+              //Get the new parameter string from the paramBuilder
+              ParameterUpdLoc := ParameterBuilderLoc.GetParameterString;
+              //Merge the new parameter string to the parameter string from the found document.
+              //  Existing fields and field values were ignored.
+              ParameterNewLoc := ParameterBuilderLoc.Update(ParameterLoc2,ParameterUpdLoc,TRUE);
+
+              //Set the expanded field list and update the document
+              IF QueryLoc.SetIndexValues(ParameterNewLoc) THEN BEGIN
+                UpdateOkLoc := QueryLoc.Update;
+                IF NOT UpdateOkLoc THEN BEGIN
+                  ERROR(ERROR002);
+                  EXIT(FALSE);
+                END;
+              END;
+            END;
+          END;
+        UNTIL QueryLoc.Next = FALSE;
+
+      END;
+      // Stop KVS001.mfe
+    END;
+
+    LOCAL PROCEDURE EcmRemoveJobNoFromDocs@50012(JobNoPar@50000 : Code[20];EntrytNrPar@50001 : Integer) : Boolean;
+    VAR
+      ERROR001@50033 : TextConst 'DEU=Mehr als ein Dokument gefunden.;ENU=More then one document found.';
+      ERROR002@50032 : TextConst 'DEU=Fehler beim Update des Dokuments.;ENU=Error while updating the document.';
+      ERROR003@50031 : TextConst 'DEU=Fehler bei Verbindung zur ECMBridge;ENU=No connection to ECMBridge';
+      ERROR004@50030 : TextConst 'DEU=Fehlender Parameter fÅr Funktion CheckNUpdateBarcodeDoc;ENU=Missing parameter while calling function EcmAddGuaranteeNoToDocs';
+      ECMBridgeLoc@50029 : Codeunit 5408907;
+      QueryLoc@50028 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.Query" RUNONCLIENT;
+      ParameterBuilderLoc@50005 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.ParameterBuilder";
+      ParameterBuilderNewLoc@50004 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.ParameterBuilder";
+      ECMFieldList@50003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array" RUNONCLIENT;
+      ECMField@50002 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.NavParameter.Configuration.Field" RUNONCLIENT;
+      MyFieldValueLoc@50007 : Variant;
+      ParamaterLoc@50027 : Text;
+      EntryNoText@50024 : Text[30];
+      ParameterLoc2@50012 : Text;
+      ParameterNewLoc@50011 : Text;
+      QueryCategoryLoc@50010 : Text;
+      MyFieldNameLoc@50009 : Text;
+      MyFieldTypeLoc@50008 : Text;
+      kLoc@50018 : Integer;
+      countMaxLoc@50016 : Integer;
+      SequenceNoLoc@60005 : Integer;
+      HitCountLoc@50006 : Integer;
+      AnzPlanLfdNrFouncLoc@50014 : Boolean;
+      UpdateOkLoc@50013 : Boolean;
+    BEGIN
+      // Start KVS001.mfe
+      ECMBridgeLoc.InitECMBridge;
+      QueryLoc := QueryLoc.Query(ECMBridgeLoc.GetClientSession);
+      ParameterBuilderLoc := ParameterBuilderLoc.ParameterBuilder;
+
+      EntryNoText := FORMAT(EntrytNrPar);
+      ParameterBuilderLoc.Category := 'PSA/Verkauf/Vertrag';
+      ParameterBuilderLoc.AddField('Projektnummer',JobNoPar,TRUE,TRUE,60000,FALSE,'String');
+      ParamaterLoc := ParameterBuilderLoc.GetParameterString;
+
+      QueryLoc.SetFieldValues(ParamaterLoc);
+      HitCountLoc := QueryLoc.Search;
+      IF HitCountLoc > 0 THEN BEGIN
+        REPEAT
+          QueryCategoryLoc := QueryLoc.GetValue('$Category');
+          IF QueryCategoryLoc = 'PSA/Verkauf/Vertrag' THEN BEGIN
+            ParameterLoc2 := QueryLoc.GetIndexValues;
+            ParameterBuilderLoc.Clear;
+            countMaxLoc := ParameterBuilderLoc.ParseParameterString(ParameterLoc2);
+          //Read field list from parameterstring 'ParameterLoc2'
+            kLoc := 0;
+            AnzPlanLfdNrFouncLoc := FALSE;
+          //Get all fields by name from parameter 'AnzahlPlanLfdNr' and build the current array of process numbers
+            ParameterBuilderNewLoc := ParameterBuilderNewLoc.ParameterBuilder;
+            FOREACH ECMField IN ParameterBuilderLoc.Fields DO BEGIN
+              MyFieldValueLoc := ECMField.Value;
+              MyFieldNameLoc := FORMAT(ECMField.Name);
+              MyFieldTypeLoc := FORMAT(ECMField.DataType);
+              IF MyFieldNameLoc <> 'AnzahlPlanLfdNr' THEN BEGIN
+                IF FORMAT(MyFieldValueLoc) = EntryNoText THEN BEGIN
+                  AnzPlanLfdNrFouncLoc := TRUE;
+                END ELSE BEGIN
+                  SequenceNoLoc := 10000 + kLoc;
+                  ParameterBuilderNewLoc.AddField(MyFieldNameLoc,MyFieldValueLoc,TRUE,TRUE,SequenceNoLoc,FALSE,MyFieldTypeLoc);
+                  kLoc += 1;
+                END;
+              END ELSE BEGIN
+                SequenceNoLoc := 10000 + kLoc;
+                ParameterBuilderNewLoc.AddField(MyFieldNameLoc,MyFieldValueLoc,TRUE,TRUE,SequenceNoLoc,FALSE,MyFieldTypeLoc);
+                kLoc += 1;
+              END;
+            END;
+          // AnzPlanLfdNr already exists, then update without AnzPlanLfdNr
+            IF AnzPlanLfdNrFouncLoc THEN BEGIN
+              ParameterNewLoc := ParameterBuilderNewLoc.GetParameterString;
+      //        MESSAGE(ParameterNewLoc);
+            //Set the new field list and update the document
+              IF QueryLoc.SetIndexValues(ParameterNewLoc) THEN BEGIN
+                UpdateOkLoc := QueryLoc.Update;
+                IF NOT UpdateOkLoc THEN BEGIN
+                  ERROR(ERROR002);
+                  EXIT(FALSE);
+                END;
+              END;
+            END;
+          END;
+        UNTIL QueryLoc.Next = FALSE;
+
+      END;
+       // Stop KVS001.mfe
+    END;
+
+    LOCAL PROCEDURE SetValuetoArray@1000000005(VAR ReturnValueVar@1000000000 : ARRAY [1000] OF Text;VAR iVar@1000000002 : Integer;NewValuePar@1000000001 : Text);
+    VAR
+      jLoc@1000000003 : Integer;
+      ValueExistsLoc@1000000004 : Boolean;
+    BEGIN
+      // Start KVS001.mfe
+      // Filled Returnvaluearray from function GetAlternativeValue
+      IF NewValuePar = '' THEN BEGIN
+        EXIT;
+      END;
+      ValueExistsLoc := FALSE;
+      FOR jLoc := 1 TO iVar DO BEGIN
+        IF ReturnValueVar[jLoc] = NewValuePar THEN BEGIN
+          ValueExistsLoc := TRUE;
+        END;
+      END;
+      IF ValueExistsLoc = FALSE THEN BEGIN
+        iVar += 1;
+        ReturnValueVar[iVar] := NewValuePar;
+      END;
+      // Stop KVS001.mfe
+    END;
+
+    LOCAL PROCEDURE UpdateECMDocsOnJobValidate@50000();
+    BEGIN
+      // Start KVS001.mfe
+      IF (xRec."Customer Reference No." = '') AND ("Customer Reference No." <> '') THEN
+        EcmAddJobNoToDocs("Job No.","Entry No.");
+      IF (xRec."Customer Reference No." <> '') AND ("Customer Reference No." = '') THEN
+        EcmRemoveJobNoFromDocs(xRec."Job No.","Entry No.");
+      IF xRec."Customer Reference No." <> "Customer Reference No." THEN BEGIN
+        EcmRemoveJobNoFromDocs(xRec."Job No.","Entry No.");
+        EcmAddJobNoToDocs("Job No.","Entry No.");
+      END;
+      // Stop KVS001.mfe
+    END;
+
+    LOCAL PROCEDURE UpdateECMDocsOnInsert@50001(JobNoPar@50001 : Code[20];EntrytNrPar@50000 : Integer;CustomerReferenceNoPar@50020 : Code[30]) : Boolean;
+    VAR
+      ECMBridgeLoc@50019 : Codeunit 5408907;
+      QueryLoc@50018 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.Query" RUNONCLIENT;
+      ParameterBuilderLoc@50017 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.ParameterBuilder";
+      ECMFieldList@50016 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array" RUNONCLIENT;
+      ECMField@50015 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.NavParameter.Configuration.Field" RUNONCLIENT;
+      ParamaterLoc@50014 : Text;
+      EntryNoText@50013 : Text[30];
+      ParameterLoc2@50012 : Text;
+      ParameterUpdLoc@50011 : Text;
+      ParameterNewLoc@50010 : Text;
+      arrayCurrVorgangsNrLoc@50009 : ARRAY [1000] OF Text;
+      QueryCategoryLoc@50008 : Text;
+      HitCountLoc@50007 : Integer;
+      jLoc@50006 : Integer;
+      kLoc@50005 : Integer;
+      countMaxLoc@50004 : Integer;
+      AnzPlanLfdNrFouncLoc@50003 : Boolean;
+      UpdateOkLoc@50002 : Boolean;
+      AdvancePlanningEntryLoc@50021 : Record 67420;
+      iLoc@50022 : Integer;
+      EntyNoArrayLoc@50023 : ARRAY [1000] OF Text;
+      ParameterBuilderNewLoc@50024 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.ParameterBuilder";
+      MyFieldValueLoc@50027 : Variant;
+      MyFieldNameLoc@50026 : Text;
+      MyFieldTypeLoc@50025 : Text;
+      SequenceNoLoc@50028 : Integer;
+      ERROR001@50032 : TextConst 'DEU=Mehr als ein Dokument gefunden.;ENU=More then one document found.';
+      ERROR002@50031 : TextConst 'DEU=Fehler beim Update des Dokuments.;ENU=Error while updating the document.';
+      ERROR003@50030 : TextConst 'DEU=Fehler bei Verbindung zur ECMBridge;ENU=No connection to ECMBridge';
+      ERROR004@50029 : TextConst 'DEU=Fehlender Parameter fÅr Funktion CheckNUpdateBarcodeDoc;ENU=Missing parameter while calling function EcmAddGuaranteeNoToDocs';
+    BEGIN
+      // Start KVS001.mfe
+      ECMBridgeLoc.InitECMBridge;
+      QueryLoc := QueryLoc.Query(ECMBridgeLoc.GetClientSession);
+      ParameterBuilderLoc := ParameterBuilderLoc.ParameterBuilder;
+      ParameterBuilderNewLoc := ParameterBuilderNewLoc.ParameterBuilder;
+
+      AdvancePlanningEntryLoc.RESET;
+      AdvancePlanningEntryLoc.SETRANGE("Job No.",JobNoPar);
+      AdvancePlanningEntryLoc.SETRANGE("Customer Reference No.",CustomerReferenceNoPar);
+      IF AdvancePlanningEntryLoc.FINDFIRST THEN BEGIN
+        iLoc := 0;
+        REPEAT
+          SetValuetoArray(EntyNoArrayLoc,iLoc,FORMAT(AdvancePlanningEntryLoc."Entry No."));
+        UNTIL (AdvancePlanningEntryLoc.NEXT = 0) OR (iLoc >= 1000);
+        SetValuetoArray(EntyNoArrayLoc,iLoc,FORMAT("Entry No."));
+      END ELSE BEGIN
+        EXIT(TRUE);
+      END;
+
+      ParameterBuilderLoc.Category := 'PSA/Verkauf/Vertrag';
+      ParameterBuilderLoc.AddField('Projektnummer',JobNoPar,TRUE,TRUE,10000,FALSE,'String');
+      ParameterBuilderLoc.AddField('ExBelegNr',CustomerReferenceNoPar,TRUE,TRUE,10100,FALSE,'String');
+      ParamaterLoc := ParameterBuilderLoc.GetParameterString;
+
+      QueryLoc.SetFieldValues(ParamaterLoc);
+      HitCountLoc := QueryLoc.Search;
+      IF HitCountLoc > 0 THEN BEGIN
+        REPEAT
+          QueryCategoryLoc := QueryLoc.GetValue('$Category');
+          IF QueryCategoryLoc = 'PSA/Verkauf/Vertrag' THEN BEGIN
+            ParameterLoc2 := QueryLoc.GetIndexValues;
+            ParameterBuilderLoc.Clear;
+            countMaxLoc := ParameterBuilderLoc.ParseParameterString(ParameterLoc2);
+            //Read field list from parameterstring 'ParameterLoc2'
+            kLoc := 0;
+            AnzPlanLfdNrFouncLoc := FALSE;
+            FOREACH ECMField IN ParameterBuilderLoc.Fields DO BEGIN
+              IF ECMField.Name <> 'AnzahlPlanLfdNr' THEN BEGIN
+                MyFieldValueLoc := ECMField.Value;
+                MyFieldNameLoc := FORMAT(ECMField.Name);
+                MyFieldTypeLoc := FORMAT(ECMField.DataType);
+                SequenceNoLoc := 10000 + kLoc;
+                ParameterBuilderNewLoc.AddField(MyFieldNameLoc,MyFieldValueLoc,TRUE,TRUE,SequenceNoLoc,FALSE,MyFieldTypeLoc);
+                kLoc += 1;
+              END;
+            END;
+            // Add current EntryNos from array EntyNoArrayLoc
+            FOR jLoc := 1 TO iLoc DO BEGIN
+              SequenceNoLoc := 10000 + kLoc;
+              ParameterBuilderNewLoc.AddField('AnzahlPlanLfdNr',EntyNoArrayLoc[jLoc],TRUE,TRUE,SequenceNoLoc,FALSE,'String');
+              kLoc += 1;
+            END;
+            //Get the new parameter string from the paramBuilder
+            ParameterNewLoc := ParameterBuilderNewLoc.GetParameterString;
+            //Set the expanded field list and update the document
+            IF QueryLoc.SetIndexValues(ParameterNewLoc) THEN BEGIN
+              UpdateOkLoc := QueryLoc.Update;
+              IF NOT UpdateOkLoc THEN BEGIN
+                ERROR(ERROR002);
+                EXIT(FALSE);
+              END;
+            END;
+          END;
+        UNTIL QueryLoc.Next = FALSE;
+
+      END;
+      // Stop KVS001.mfe
+    END;
+
+    LOCAL PROCEDURE UpdateECMDocsOnModify@50009(JobNoPar@50001 : Code[20];EntrytNrPar@50000 : Integer;CustomerReferenceNoPar@50020 : Code[30]) : Boolean;
+    VAR
+      ECMBridgeLoc@50019 : Codeunit 5408907;
+      QueryLoc@50018 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.Query" RUNONCLIENT;
+      ParameterBuilderLoc@50017 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.ParameterBuilder";
+      ECMFieldList@50016 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array" RUNONCLIENT;
+      ECMField@50015 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.NavParameter.Configuration.Field" RUNONCLIENT;
+      ParamaterLoc@50014 : Text;
+      EntryNoText@50013 : Text[30];
+      ParameterLoc2@50012 : Text;
+      ParameterUpdLoc@50011 : Text;
+      ParameterNewLoc@50010 : Text;
+      arrayCurrVorgangsNrLoc@50009 : ARRAY [1000] OF Text;
+      QueryCategoryLoc@50008 : Text;
+      HitCountLoc@50007 : Integer;
+      jLoc@50006 : Integer;
+      kLoc@50005 : Integer;
+      countMaxLoc@50004 : Integer;
+      AnzPlanLfdNrFouncLoc@50003 : Boolean;
+      UpdateOkLoc@50002 : Boolean;
+      AdvancePlanningEntryLoc@50021 : Record 67420;
+      iLoc@50022 : Integer;
+      EntyNoArrayLoc@50023 : ARRAY [1000] OF Text;
+      ParameterBuilderNewLoc@50024 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.ParameterBuilder";
+      MyFieldValueLoc@50027 : Variant;
+      MyFieldNameLoc@50026 : Text;
+      MyFieldTypeLoc@50025 : Text;
+      SequenceNoLoc@50028 : Integer;
+      ERROR001@50032 : TextConst 'DEU=Mehr als ein Dokument gefunden.;ENU=More then one document found.';
+      ERROR002@50031 : TextConst 'DEU=Fehler beim Update des Dokuments.;ENU=Error while updating the document.';
+      ERROR003@50030 : TextConst 'DEU=Fehler bei Verbindung zur ECMBridge;ENU=No connection to ECMBridge';
+      ERROR004@50029 : TextConst 'DEU=Fehlender Parameter fÅr Funktion CheckNUpdateBarcodeDoc;ENU=Missing parameter while calling function EcmAddGuaranteeNoToDocs';
+    BEGIN
+      // Start KVS001.mfe
+      ECMBridgeLoc.InitECMBridge;
+      QueryLoc := QueryLoc.Query(ECMBridgeLoc.GetClientSession);
+      ParameterBuilderLoc := ParameterBuilderLoc.ParameterBuilder;
+      ParameterBuilderNewLoc := ParameterBuilderNewLoc.ParameterBuilder;
+
+      AdvancePlanningEntryLoc.RESET;
+      AdvancePlanningEntryLoc.SETRANGE("Job No.",JobNoPar);
+      AdvancePlanningEntryLoc.SETRANGE("Customer Reference No.",CustomerReferenceNoPar);
+      IF AdvancePlanningEntryLoc.FINDFIRST THEN BEGIN
+        iLoc := 0;
+        REPEAT
+          SetValuetoArray(EntyNoArrayLoc,iLoc,FORMAT(AdvancePlanningEntryLoc."Entry No."));
+        UNTIL (AdvancePlanningEntryLoc.NEXT = 0) OR (iLoc >= 1000);
+        SetValuetoArray(EntyNoArrayLoc,iLoc,FORMAT("Entry No."));
+      END ELSE BEGIN
+        EXIT(TRUE);
+      END;
+
+      ParameterBuilderLoc.Category := 'PSA/Verkauf/Vertrag';
+      ParameterBuilderLoc.AddField('Projektnummer',JobNoPar,TRUE,TRUE,10000,FALSE,'String');
+      ParameterBuilderLoc.AddField('ExBelegNr',CustomerReferenceNoPar,TRUE,TRUE,10100,FALSE,'String');
+      ParamaterLoc := ParameterBuilderLoc.GetParameterString;
+
+      QueryLoc.SetFieldValues(ParamaterLoc);
+      HitCountLoc := QueryLoc.Search;
+      IF HitCountLoc > 0 THEN BEGIN
+        REPEAT
+          QueryCategoryLoc := QueryLoc.GetValue('$Category');
+          IF QueryCategoryLoc = 'PSA/Verkauf/Vertrag' THEN BEGIN
+            ParameterLoc2 := QueryLoc.GetIndexValues;
+            ParameterBuilderLoc.Clear;
+            countMaxLoc := ParameterBuilderLoc.ParseParameterString(ParameterLoc2);
+            //Read field list from parameterstring 'ParameterLoc2'
+            kLoc := 0;
+            AnzPlanLfdNrFouncLoc := FALSE;
+            FOREACH ECMField IN ParameterBuilderLoc.Fields DO BEGIN
+              IF ECMField.Name <> 'AnzahlPlanLfdNr' THEN BEGIN
+                MyFieldValueLoc := ECMField.Value;
+                MyFieldNameLoc := FORMAT(ECMField.Name);
+                MyFieldTypeLoc := FORMAT(ECMField.DataType);
+                SequenceNoLoc := 10000 + kLoc;
+                ParameterBuilderNewLoc.AddField(MyFieldNameLoc,MyFieldValueLoc,TRUE,TRUE,SequenceNoLoc,FALSE,MyFieldTypeLoc);
+                kLoc += 1;
+              END;
+            END;
+            // Add current EntryNos from array EntyNoArrayLoc
+            FOR jLoc := 1 TO iLoc DO BEGIN
+              SequenceNoLoc := 10000 + kLoc;
+              ParameterBuilderNewLoc.AddField('AnzahlPlanLfdNr',EntyNoArrayLoc[jLoc],TRUE,TRUE,SequenceNoLoc,FALSE,'String');
+              kLoc += 1;
+            END;
+            //Get the new parameter string from the paramBuilder
+            ParameterNewLoc := ParameterBuilderNewLoc.GetParameterString;
+            //Set the expanded field list and update the document
+            IF QueryLoc.SetIndexValues(ParameterNewLoc) THEN BEGIN
+              UpdateOkLoc := QueryLoc.Update;
+              IF NOT UpdateOkLoc THEN BEGIN
+                ERROR(ERROR002);
+                EXIT(FALSE);
+              END;
+            END;
+          END;
+        UNTIL QueryLoc.Next = FALSE;
+
+      END;
+      // Stop KVS001.mfe
+    END;
+
+    LOCAL PROCEDURE UpdateECMDocsOnDelete@50013(JobNoPar@50001 : Code[20];EntrytNrPar@50000 : Integer;CustomerReferenceNoPar@50020 : Code[30]) : Boolean;
+    VAR
+      ECMBridgeLoc@50019 : Codeunit 5408907;
+      QueryLoc@50018 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.Query" RUNONCLIENT;
+      ParameterBuilderLoc@50017 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.ParameterBuilder";
+      ECMFieldList@50016 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array" RUNONCLIENT;
+      ECMField@50015 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.NavParameter.Configuration.Field" RUNONCLIENT;
+      ParamaterLoc@50014 : Text;
+      EntryNoText@50013 : Text[30];
+      ParameterLoc2@50012 : Text;
+      ParameterUpdLoc@50011 : Text;
+      ParameterNewLoc@50010 : Text;
+      arrayCurrVorgangsNrLoc@50009 : ARRAY [1000] OF Text;
+      QueryCategoryLoc@50008 : Text;
+      HitCountLoc@50007 : Integer;
+      jLoc@50006 : Integer;
+      kLoc@50005 : Integer;
+      countMaxLoc@50004 : Integer;
+      AnzPlanLfdNrFouncLoc@50003 : Boolean;
+      UpdateOkLoc@50002 : Boolean;
+      AdvancePlanningEntryLoc@50021 : Record 67420;
+      iLoc@50022 : Integer;
+      EntyNoArrayLoc@50023 : ARRAY [1000] OF Text;
+      ParameterBuilderNewLoc@50024 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.ParameterBuilder";
+      MyFieldValueLoc@50027 : Variant;
+      MyFieldNameLoc@50026 : Text;
+      MyFieldTypeLoc@50025 : Text;
+      SequenceNoLoc@50028 : Integer;
+      ERROR001@50032 : TextConst 'DEU=Mehr als ein Dokument gefunden.;ENU=More then one document found.';
+      ERROR002@50031 : TextConst 'DEU=Fehler beim Update des Dokuments.;ENU=Error while updating the document.';
+      ERROR003@50030 : TextConst 'DEU=Fehler bei Verbindung zur ECMBridge;ENU=No connection to ECMBridge';
+      ERROR004@50029 : TextConst 'DEU=Fehlender Parameter fÅr Funktion CheckNUpdateBarcodeDoc;ENU=Missing parameter while calling function EcmAddGuaranteeNoToDocs';
+      MyFieldNamePrevLoc@60000 : Text;
+      MyFieldValuePrevLoc@60001 : Variant;
+    BEGIN
+      // Start KVS001.mfe
+      ECMBridgeLoc.InitECMBridge;
+      QueryLoc := QueryLoc.Query(ECMBridgeLoc.GetClientSession);
+      ParameterBuilderLoc := ParameterBuilderLoc.ParameterBuilder;
+      ParameterBuilderNewLoc := ParameterBuilderNewLoc.ParameterBuilder;
+
+      AdvancePlanningEntryLoc.RESET;
+      AdvancePlanningEntryLoc.SETRANGE("Job No.",JobNoPar);
+      AdvancePlanningEntryLoc.SETRANGE("Customer Reference No.",CustomerReferenceNoPar);
+      IF AdvancePlanningEntryLoc.FINDFIRST THEN BEGIN
+        iLoc := 0;
+        REPEAT
+          IF AdvancePlanningEntryLoc."Entry No." <> EntrytNrPar THEN BEGIN
+            SetValuetoArray(EntyNoArrayLoc,iLoc,FORMAT(AdvancePlanningEntryLoc."Entry No."));
+          END;
+        UNTIL (AdvancePlanningEntryLoc.NEXT = 0) OR (iLoc >= 1000);
+      END ELSE BEGIN
+        EXIT(TRUE);
+      END;
+
+      ParameterBuilderLoc.Category := 'PSA/Verkauf/Vertrag';
+      ParameterBuilderLoc.AddField('Projektnummer',JobNoPar,TRUE,TRUE,10000,FALSE,'String');
+      //ParameterBuilderLoc.AddField('ExBelegNr', CustomerReferenceNoPar, TRUE, TRUE, 10100, FALSE, 'String');
+      ParameterBuilderLoc.AddField('AnzahlPlanLfdNr',EntrytNrPar,TRUE,TRUE,10200,FALSE,'String');
+      ParamaterLoc := ParameterBuilderLoc.GetParameterString;
+
+      QueryLoc.SetFieldValues(ParamaterLoc);
+      HitCountLoc := QueryLoc.Search;
+      IF HitCountLoc > 0 THEN BEGIN
+        REPEAT
+          QueryCategoryLoc := QueryLoc.GetValue('$Category');
+          IF QueryCategoryLoc = 'PSA/Verkauf/Vertrag' THEN BEGIN
+            ParameterLoc2 := QueryLoc.GetIndexValues;
+            //start kvs004.kha
+            //ParameterBuilderLoc.Clear;
+            ParameterBuilderLoc := ParameterBuilderLoc.ParameterBuilder;
+            ParameterBuilderNewLoc := ParameterBuilderNewLoc.ParameterBuilder;
+            //stop kvs004.kha
+            countMaxLoc := ParameterBuilderLoc.ParseParameterString(ParameterLoc2);
+            //Read field list from parameterstring 'ParameterLoc2'
+            kLoc := 0;
+            AnzPlanLfdNrFouncLoc := FALSE;
+            FOREACH ECMField IN ParameterBuilderLoc.Fields DO BEGIN
+              IF ECMField.Name <> 'AnzahlPlanLfdNr' THEN BEGIN
+                MyFieldValueLoc := ECMField.Value;
+                MyFieldNameLoc := FORMAT(ECMField.Name);
+                MyFieldTypeLoc := FORMAT(ECMField.DataType);
+                //start kvs004.kha
+                IF (MyFieldNameLoc <> MyFieldNamePrevLoc) OR (FORMAT(MyFieldValueLoc) <> FORMAT(MyFieldValuePrevLoc)) THEN BEGIN
+                  SequenceNoLoc := 10000 + kLoc;
+                  ParameterBuilderNewLoc.AddField(MyFieldNameLoc,MyFieldValueLoc,TRUE,TRUE,SequenceNoLoc,FALSE,MyFieldTypeLoc);
+                  kLoc += 1;
+                END;
+                //stop kvs004.kha
+              END;
+            END;
+            // Add current EntryNos from array EntyNoArrayLoc
+            FOR jLoc := 1 TO iLoc DO BEGIN
+              SequenceNoLoc := 10000 + kLoc;
+              ParameterBuilderNewLoc.AddField('AnzahlPlanLfdNr',EntyNoArrayLoc[jLoc],TRUE,TRUE,SequenceNoLoc,FALSE,'String');
+              kLoc += 1;
+            END;
+            //Get the new parameter string from the paramBuilder
+            ParameterNewLoc := ParameterBuilderNewLoc.GetParameterString;
+            //Set the expanded field list and update the document
+            IF QueryLoc.SetIndexValues(ParameterNewLoc) THEN BEGIN
+              UpdateOkLoc := QueryLoc.Update;
+              IF NOT UpdateOkLoc THEN BEGIN
+                ERROR(ERROR002);
+                EXIT(FALSE);
+              END;
+            END;
+          END;
+        UNTIL QueryLoc.Next = FALSE;
+
+      END;
+      // Stop KVS001.mfe
+    END;
+
+    LOCAL PROCEDURE _KVSF_@50002();
+    BEGIN
+    END;
+
+    PROCEDURE FromAdvancePlanningEntryToAdvancePlanningEntry@50003(FromAdvancePlanningEntry@50000 : Record 67420;WithValidation@50001 : Boolean);
+    BEGIN
+      // START KVS003.stw
+      IF WithValidation THEN BEGIN
+        VALIDATE("Job No.",FromAdvancePlanningEntry."Job No.");
+        VALIDATE("Work Package Code",FromAdvancePlanningEntry."Work Package Code");
+        VALIDATE("Phase Code",FromAdvancePlanningEntry."Phase Code");
+        VALIDATE("Task Code",FromAdvancePlanningEntry."Task Code");
+        VALIDATE("Step Code",FromAdvancePlanningEntry."Step Code");
+      END ELSE BEGIN
+        "Job No." := FromAdvancePlanningEntry."Job No.";
+        "Work Package Code" := FromAdvancePlanningEntry."Work Package Code";
+        "Phase Code" := FromAdvancePlanningEntry."Phase Code";
+        "Task Code" := FromAdvancePlanningEntry."Task Code";
+        "Step Code" := FromAdvancePlanningEntry."Step Code";
+      END;
+      // STOP KVS003.stw
     END;
 
     BEGIN
@@ -1260,6 +1887,35 @@ OBJECT Table 67420 Advance Planning Entry
                                         Function added: IsCorrectedBy
       030 2018-08-17  mz                Perpare code for deactivate auto. Calculation of Adv.Amount to 100 %
       031 2018-09-26  stw  2079         Add Publishers to CreateDim
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-11  stw     195          New Field 90000 "Job No. Filter" Code20, Code for HIS005
+      001 2022-11-09  mfe     HOER46-38    Assign/Remove project-contracts to all Entrys with same "Job No."
+      002 2023-02-17  hhx24   HOER46-38    Trigger OnInsert, OnModify and OnDelete and change project-contracts to "Job No."
+      003 2023-10-06  stw     HOER99-1763  New Function FromAdvancePlanningEntryToAdvancePlanningEntry
+      004 2023-12-08  kha     HOER46-38    Avoid duplkicate field entries in Contract
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS126  2020-09-17  DAKO    HIS126       New Field "G/L Account No.", "Posting Date" (FlowField), "Condition", "Customer Reference No."
+      002 HIS126  2020-09-23  DAKO    HIS126       New Option "Sales Invoice" in Field "Planing Type"
+      003 HIS126  2020-10-01  DAKO    HIS126_2     Field Condition renamed to Description 2
+      004 HIS126  2020-10-22  DAKO    HIS126_2     New Fields "Milestone Date", "Milestone UserID"
+      005 HIS146  2020-10-29  DAKO    HIS146       Open Posted Sales Invoices for Sales Invoices
+      006 HIS146  2020-11-05  DAKO    HIS146       New Field "Remaining Amount"
+      007 HIS317  2021-09-01  DAKO    200053195    New Fields "Guarantee Statement No.", "Guarantee Statement Status"
+      008 HIS448  2022-07-13  DAKO    HIS200073651 New Field "Advance Credit Memo No."
+      009 HIS     2022-10-27  DAKO                 Option Guaratee Statement Status Corrected
+      010 HIS     2022-12-05  DAKO                 Get Description from Work Package Code
+      011 HIS     2023-05-26  DAKO                 Skip Testfiled on Adv Inv. No. when Milestone passed is changed
+      012 HIS     2023-10-18  DAKO                 New Fields "Purch. Inv. Posting Date", "Purchase Remaining Amount"
     }
     END.
   }

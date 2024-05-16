@@ -1,18 +1,10 @@
-/*
-// ToDo : Advance
 codeunit 50111 "HISExt. Advance Planning Entry"
 {
-    trigger OnRun()
+    [EventSubscriber(ObjectType::Table, Database::"KVSADVAdvance Planning Entry", OnBeforeTestFieldAdvanceInvoiceNo, '', false, false)]
+    local procedure SkipTestFieldOnBeforeTestFieldAdvanceInvoiceNo(var KVSADVAdvancePlanningEntry: Record "KVSADVAdvance Planning Entry"; xKVSADVAdvancePlanningEntry: Record "KVSADVAdvance Planning Entry"; var IsHandled: Boolean)
     begin
-    end;
-
-    [EventSubscriber(ObjectType::Table, 67420, 'OnAfterValidateEvent', 'Milestone Passed', false, false)]
-    local procedure FillMileStoneInfoFieldsAfterValidateMilestonePassed(var Rec: "KVSADVAdvance Planning Entry"; var xRec: Record "KVSADVAdvance Planning Entry"; CurrFieldNo: Integer)
-    begin
-        // HIS126.DAKO++
-        Rec."Milestone Date" := Today;
-        Rec."Milestone UserID" := UserId;
-        // HIS126.DAKO--
+        if xKVSADVAdvancePlanningEntry."KVSPSAADVMilestone passed" <> KVSADVAdvancePlanningEntry."KVSPSAADVMilestone passed" then
+            IsHandled := true;
     end;
 }
-*/
+

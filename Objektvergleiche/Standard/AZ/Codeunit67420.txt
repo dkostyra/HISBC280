@@ -2,9 +2,9 @@ OBJECT Codeunit 67420 Management Advance
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.18;
-    Time=12:00:00;
-    Version List=AZ11.00,PSA11.00.20;
+    Date=20.10.23;
+    Time=08:39:30;
+    Version List=AZ11.00,PSA11.00.20,HIS14.00,KVS14.37;
   }
   PROPERTIES
   {
@@ -1013,6 +1013,7 @@ OBJECT Codeunit 67420 Management Advance
       CumTotalAmtLoc@67430 : Decimal;
       CreateSalesHeaderLoc@67432 : Boolean;
       firstCumulateLineLoc@67433 : Boolean;
+      HisMgt@50000 : Codeunit 50005;
     BEGIN
       // start az13.mz
       salesHeaderLoc.INIT;  //New SalesHeader, blank it for testing if it has been created
@@ -1045,6 +1046,7 @@ OBJECT Codeunit 67420 Management Advance
       advPlanLineLoc.MARKEDONLY(TRUE);
 
       IF advPlanLineLoc.FINDSET THEN REPEAT
+
         advPlanLineLoc.CALCFIELDS("Refer to Sales");
         advPlanLineLoc.TESTFIELD("Refer to Sales", FALSE);
         advPlanLineLoc.TESTFIELD("Advance Invoice No.", '');
@@ -1104,12 +1106,19 @@ OBJECT Codeunit 67420 Management Advance
             // start az018.mz
             salesHeaderLoc.VALIDATE("Posting Date");
             // stop az018.mz
+            // dako++
+            //salesHeaderLoc.VALIDATE("Document Date",salesHeaderLoc."Posting Date");
+            salesHeaderLoc."Efficiency Period" := FORMAT(advPlanLineLoc."Date of Invoice");      //HIS387.DAKO++
+            // dako--
 
             IF salesHeaderLoc."Payment Terms Code" <> advPlanLineLoc."Payment Terms Code" THEN
               salesHeaderLoc.VALIDATE("Payment Terms Code", advPlanLineLoc."Payment Terms Code");
             IF advPlanLineLoc."Prices Including VAT" <> salesHeaderLoc."Prices Including VAT" THEN
               salesHeaderLoc."Prices Including VAT" := advPlanLineLoc."Prices Including VAT";
-
+            // HIS126.DAKO++
+            IF advPlanLineLoc."Customer Reference No." <> '' THEN
+              salesHeaderLoc."Your Reference" := advPlanLineLoc."Customer Reference No.";
+            // HIS126.DAKO--
             salesHeaderLoc.MODIFY(TRUE);
             NextLineNoLoc := 10000;
             AdvInvoicesCounter := AdvInvoicesCounter + 1;
@@ -1117,7 +1126,9 @@ OBJECT Codeunit 67420 Management Advance
           END;
         // start az021.mz
         END;
-
+        // HIS139.DAKO++
+        HisMgt.CopyLinkfromAdvToSalesInvoice(advPlanLineLoc,salesHeaderLoc);
+        // HIS139.DAKO--
         IF advPlanLineLoc."Cumulative Advance" THEN BEGIN
           CumTotalAmtLoc := advPlanLineLoc."Adv. Amount";
           custLedgEntryLoc.SETCURRENTKEY(
@@ -1184,6 +1195,10 @@ OBJECT Codeunit 67420 Management Advance
         SaveLastEntryNo := NextLineNoVar;
         VALIDATE(Type, Type::"G/L Account");   // this is incl. finding SalesLineLoc."No."
         Description := COPYSTR(AdvPlanLinePar.Description, 1, MAXSTRLEN(Description));
+        // HIS126_2.DAKO++
+        "Description 2" := COPYSTR(AdvPlanLinePar."Description 2", 1, MAXSTRLEN("Description 2"));
+        "Customer Reference" := AdvPlanLinePar."Customer Reference No.";
+        // HIS126_2.DAKO--
         IF NOT TotalLinePar THEN BEGIN
           // Start PSA002.psc
           "Cum. Adv. Pl. Entry No." := CumAdvPlanEntry."Entry No.";
@@ -1354,7 +1369,7 @@ OBJECT Codeunit 67420 Management Advance
       // stop az13.mz
     END;
 
-    LOCAL PROCEDURE TransferAdvPlanToPurchLine@67445(PurchHeaderPar@67420 : Record 38;AdvPlanLinePar@67423 : Record 67420;VAR NextLineNoVar@67421 : Integer;TotalLinePar@67422 : Boolean);
+    PROCEDURE TransferAdvPlanToPurchLine@67445(PurchHeaderPar@67420 : Record 38;AdvPlanLinePar@67423 : Record 67420;VAR NextLineNoVar@67421 : Integer;TotalLinePar@67422 : Boolean);
     VAR
       purchLineLoc@67424 : Record 39;
     BEGIN
@@ -1386,6 +1401,9 @@ OBJECT Codeunit 67420 Management Advance
         "Step Code" := AdvPlanLinePar."Step Code";
         VALIDATE("Work Package Code", AdvPlanLinePar."Work Package Code");
         //stop psa001.mr
+        // HIS.DAKO++
+        "Guarantee Statement No." := AdvPlanLinePar."Guarantee Statement No.";
+        //HIS.DAKO--
         // Todo Task No
         IF AdvPlanLinePar."Dimension Set ID" <> 0 THEN BEGIN
           "Shortcut Dimension 1 Code" := AdvPlanLinePar."Shortcut Dimension 1 Code";
@@ -1784,6 +1802,7 @@ OBJECT Codeunit 67420 Management Advance
       // Stop PSA002.psc
     END;
 
+
     BEGIN
     {
       ----------------------------------------------
@@ -1835,6 +1854,27 @@ OBJECT Codeunit 67420 Management Advance
                                         Code added in Functions: CreateSalesInvoicesForAdvPlan, TransferAdvPlanToSalesLine
                                         Functions added: IncludeCumulativeAdvPlEntryInSalesInvoice, CreateSalesLinesForCorrectedAdvPayments
                                         Global Variable added: CumulatedAdvPlEntryNo
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS126  2020-10-01  DAKO    HIS126_2     Transfer Description 2 to Document Line
+      002 HIS126  2020-10-01  DAKO    HIS126_2     Adv Sales Invoice: Transfer Customer Reference to SalesHeader.Your Reference
+      003 HIS139  2020-10-20  DAKO    HIS139       Copy Links of AdvPlan to new Documents
+      004 HIS198  2021-02-02  DAKO    HIS198       Consider Job No. when finding Customer Reference
+      005 HIS387  2022-02-03  DAKO    HIS387       Fill Efficiency Date with Invoice Date for Sales Documents
+      006 HIS422  2022-03-30  DAKO    HIS422       New Function "CheckPlanEntryNo" Called from Sales-Post (Yes No);
+      007 HIS     2023-10-17  DAKO                 Skip Transfer Dimensins for Line out of Prepayment Line
+      008 HIS     2023-10-20  DAKO                 Transfer Guarantee Statement No. from AdvPlanLine to PurchLine
+
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2023-10-06  stw  HOER99-1763  Make TransferAdvPlanToPurchLine global
     }
     END.
   }

@@ -81,6 +81,10 @@ OBJECT Page 67420 Advance Planning Chart
                   UpdateBalance;
                   Balance := Balance + xRec."Adv. Amount";
                   TotalBalance := TotalBalance + xRec."Adv. Amount";
+                  // HIS126.DAKO++
+                  TotalSalesAmount := CalcSalesAmountPSP;
+                  RemainingAmount := TotalSalesAmount - TotalBalance;
+                  // HIS126.DAKO--
                 END;
 
     OnInsertRecord=BEGIN
@@ -90,8 +94,36 @@ OBJECT Page 67420 Advance Planning Chart
                        PlanSumTotal;
                    END;
 
+    OnModifyRecord=BEGIN
+                     // HIS422.DAKO++
+                     IF "Advance Invoice No." <> '' THEN
+                       IF (Description = xRec.Description) AND ("Description 2" = xRec."Description 2") AND
+                          ("Milestone Passed" = xRec."Milestone Passed") THEN
+                         ERROR(HISNoModificationAllowedErr);
+                     // HIS422.DAKO--
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     // HIS422.DAKO++
+                     TESTFIELD("Advance Invoice No.",'');
+                     // HIS422.DAKO--
+                   END;
+
     OnAfterGetCurrRecord=BEGIN
+                           // HIS126.DAKO++
+                           TotalSalesAmount := CalcSalesAmountPSP;
+                           // HIS126.DAKO--
                            UpdateBalance;
+                           // HIS126.DAKO++
+                           RemainingAmount := TotalSalesAmount - TotalBalance;
+                           // HIS126.DAKO--
+
+                           // START ECM001.stw
+                           IF FilePlanActive THEN BEGIN
+                             CurrPage.FilePlan.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE),0,0,TRUE,CurrPage.OBJECTID);
+                             CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+                           END;
+                           // STOP ECM001.stw
                          END;
 
     ActionList=ACTIONS
@@ -671,6 +703,7 @@ OBJECT Page 67420 Advance Planning Chart
       WarningText@5025855 : Text[250];
       ShowHOAI@5026320 : Boolean INDATASET;
       FeeChangeNecessary@5026322 : ' ,Update Amount,Create Correction Entry,Delete unposted Inv.';
+      HISNoModificationAllowedErr@50003 : TextConst 'DEU=Dieser Datensatz kann nicht mehr ver„ndert werden.;ENU=It is not allowed to modify this record.';
 
     PROCEDURE SalesPlan@67420(SalesHeader@67420 : Record 36);
     BEGIN
