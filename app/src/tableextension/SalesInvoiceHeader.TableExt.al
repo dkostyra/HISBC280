@@ -25,6 +25,6 @@ tableextension 50025 "HISSales Invoice Header" extends "Sales Invoice Header"
     keys
     {
         key(HISKey1; "HISDocument Archived") { }
-        //key(HISKey2; "KVSPSAJob No."){} TODO - Check with Later Versions 24.0
+        key(HISKey2; "KVSPSAJob No.") { }
     }
 }

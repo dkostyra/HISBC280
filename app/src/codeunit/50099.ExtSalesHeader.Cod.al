@@ -29,15 +29,14 @@ codeunit 50099 HISExtSalesHeader
             exit;
         SalesLine."HISCustomer Reference" := TempSalesLine."HISCustomer Reference";
 
-        // HIS445.DAKO++
-        // TODO : Kuma Advance
-        // SalesLine."Entry No. Advance Entry" := TempSalesLine."Entry No. Advance Entry";
-        // SalesLine."Entry No. Planning Entry" := TempSalesLine."Entry No. Planning Entry";
-        // if (SalesLine."Entry No. Planning Entry" <> 0) or (SalesLine."Entry No. Advance Entry" <> 0) then begin
-        //     SalesLine.Description := TempSalesLine.Description;
-        //     SalesLine."Description 2" := TempSalesLine."Description 2";
-        // end;
-        // HIS445.DAKO--
+        SalesLine."KVSADVEntry No. Advance Entry" := TempSalesLine."KVSADVEntry No. Advance Entry";
+        SalesLine."KVSADVEntry No. Planning Entry" := TempSalesLine."KVSADVEntry No. Planning Entry";
+        if (SalesLine."KVSADVEntry No. Planning Entry" <> 0) or
+            (SalesLine."KVSADVEntry No. Advance Entry" <> 0)
+        then begin
+            SalesLine.Description := TempSalesLine.Description;
+            SalesLine."Description 2" := TempSalesLine."Description 2";
+        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterUpdateSellToCust, '', false, false)]

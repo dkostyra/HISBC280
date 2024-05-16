@@ -214,9 +214,8 @@ codeunit 50115 "HISExt. HR Cockpit"
             Resource.Validate("Vendor No.", HRCockpit."KVSPSATC Vendor No.");
     end;
 
-    // Todo mit PSA 23.5 oder später, nutzung von  KVSPSATCOnFillFieldsAfterGetCRKEmployee2 - mit VAR
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSATCOnFillFieldsAfterGetCRKEmployee, '', false, false)]
-    local procedure TransferOwnFieldsOnUpsertTEEmployee(KVSPSAHRCockpit: Record "KVSPSAHR Cockpit"; CRKEmployee: Record "CRK Employee");
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSATCOnFillFieldsAfterGetCRKEmployee2, '', false, false)]
+    local procedure TransferOwnFieldsOnUpsertTEEmployee(var KVSPSAHRCockpit: Record "KVSPSAHR Cockpit"; CRKEmployee: Record "CRK Employee");
     var
         ShortCutDimArrLoc: array[8] of Code[20];
     begin

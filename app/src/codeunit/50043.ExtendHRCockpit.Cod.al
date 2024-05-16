@@ -1,6 +1,6 @@
 codeunit 50043 HISExtendHRCockpit
 {
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnBeforeHandleConfirm, '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnBeforeConfirmAfterSuccessfulTransfer, '', false, false)]
     local procedure DeleteAfterSAPInsert(var HRCockpit: Record "KVSPSAHR Cockpit"; var Confirmed: Boolean; var IsHandled: Boolean)
     begin
         if not HRCockpit.GetInsertFromSAP() then

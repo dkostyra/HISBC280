@@ -380,7 +380,7 @@ page 50600 "HISJob Forecast Detail Subform"
 
     var
         JobForecastHeader: Record "KVSPSAJob Forecast Header";
-        JobForecastFunc: Codeunit "Job Forecast Functions Detail";
+        JobForecastFunc: Codeunit HISJobForecastFunctionsDetail;
         EditableForUnreleasedFC: Boolean;
         UsgTotalCostwoOh: Decimal;
 

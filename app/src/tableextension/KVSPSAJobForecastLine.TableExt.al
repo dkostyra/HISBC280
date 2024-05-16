@@ -1,5 +1,6 @@
-#pragma warning disable AL0432 // TODO: - // ToDo : Forecast
-tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Line"
+#pragma warning disable AL0432 // RollingPlanning
+tableextension 50165 HISKVSPSAJobForecastLine extends "KVSPSAJob Forecast Line"
+#pragma warning restore AL0432
 {
     fields
     {
@@ -279,6 +280,10 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             TableRelation = HISEffortRange;
         }
     }
+    keys
+    {
+        key(HISKey1; "Job No.") { }
+    }
 
     internal procedure GetGeneralProductPostingGroup(): Code[20]
     var
@@ -291,5 +296,5 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
         WorkPackage.Get(Rec."Work Package Code");
         exit(WorkPackage.GetGeneralProductPostingGroup());
     end;
+
 }
-#pragma warning restore AL0432 // TODO: - // ToDo : Forecast

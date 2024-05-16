@@ -11,21 +11,26 @@ codeunit 50009 "HISZDE Release Management"
         NoTimeAccountFoundErr: Label 'No approval account was found.  This is required for the activated vacation approval.';
         PostingNotApprovedErr: Label 'Time posting on a Sunday or holiday without approval is not allowed. Please make a request via soft terminal!';
 
-    internal procedure CheckBaseCalenderChange(PostingDatePar: Date): Boolean
+    internal procedure CheckBaseCalenderChange(PostingDate: Date): Boolean
     var
-        DateLoc: Record Date;
+        Date: Record Date;
         ResourcesSetupLoc: Record "Resources Setup";
-        CalendarMgtLoc: Codeunit "Calendar Management";
+        BaseCalendar: record "Base Calendar";
+        CustomizedCalendarChange: Record "Customized Calendar Change";
+        CalendarManagement: Codeunit "Calendar Management";
         TempText: Text;
     begin
         ResourcesSetupLoc.Get();
 
-        DateLoc.Get(DateLoc."Period Type"::Date, PostingDatePar);
-        // TODO CalendarMgt
-        // if (CalendarMgtLoc.CheckCustomizedDateStatus(0, '', '', ResourcesSetupLoc."KVSPSABase Calendar Code", PostingDatePar, TempText)) and
-        //    (DateLoc."Period No." <> 6) // Saturday
-        // then
-        //     exit(true);
+        Date.Get(Date."Period Type"::Date, PostingDate);
+        if Date."Period No." = 6 then // Saturday
+            exit(false);
+
+        ResourcesSetupLoc.TestField("KVSPSABase Calendar Code");
+        BaseCalendar.Get(ResourcesSetupLoc."KVSPSABase Calendar Code");
+        CalendarManagement.SetSource(BaseCalendar, CustomizedCalendarChange);
+        if (CalendarManagement.IsNonworkingDay(PostingDate, CustomizedCalendarChange)) then
+            exit(true);
         exit(false);
     end;
 
@@ -61,34 +66,32 @@ codeunit 50009 "HISZDE Release Management"
 
     local procedure CheckTimeEntry(PostingDatePar: Date; ResourceNoPar: Code[20])
     var
-        EmployeeFieldLineLoc: Record EmployeeFieldLineTVX;
-        EmployeeLoc: Record EmployeeTVX;
-        TimeAccountLoc: Record TimeAccountTVX;
-        UserSetupLoc: Record "User Setup";
-        FoundLoc: Boolean;
+        EmployeeFieldLineTVX: Record EmployeeFieldLineTVX;
+        EmployeeTVX: Record EmployeeTVX;
+        TimeAccountTVX: Record TimeAccountTVX;
+        UserSetup: Record "User Setup";
     begin
-        FoundLoc := false;
-
         // Find User and tempvision employee
-        UserSetupLoc.SetRange("KVSPSAResource No.", ResourceNoPar);
-        UserSetupLoc.FindFirst();
-        EmployeeLoc.SetRange("Employee User ID", UserSetupLoc."User ID");
-        EmployeeLoc.FindFirst();
+        UserSetup.SetRange("KVSPSAResource No.", ResourceNoPar);
+        UserSetup.FindFirst();
+        EmployeeTVX.SetRange("Employee User ID", UserSetup."User ID");
+        EmployeeTVX.FindFirst();
 
         // filter time acocunts according to new setup field
-        TimeAccountLoc.SetRange("Class (Individual)", TempVisionSetupVol3T."HIS/TAClassIndividual");
-        if TimeAccountLoc.FindSet(false) then begin
-            EmployeeFieldLineLoc.SetRange("W/Employee No.", EmployeeLoc."No.");
-            EmployeeFieldLineLoc.SetRange("W/From Date", PostingDatePar);
-            EmployeeFieldLineLoc.SetRange("W/Status Appl. Management", EmployeeFieldLineLoc."W/Status Appl. Management"::Approved);
-            repeat
-                // find time entry for time account
-                EmployeeFieldLineLoc.SetRange("W/Time Acc. No. - Miss. Day 1", TimeAccountLoc."No.");
-                if not EmployeeFieldLineLoc.IsEmpty then
-                    exit; // found = approved
-            until (TimeAccountLoc.Next() = 0);
-        end else
+        TimeAccountTVX.SetRange("Class (Individual)", TempVisionSetupVol3T."HIS/TAClassIndividual");
+        if not TimeAccountTVX.FindSet(false) then
             Error(NoTimeAccountFoundErr);
+
+        repeat
+            // find time entry for time account
+            EmployeeFieldLineTVX.Reset();
+            EmployeeFieldLineTVX.SetRange("W/Employee No.", EmployeeTVX."No.");
+            EmployeeFieldLineTVX.SetRange("W/From Date", PostingDatePar);
+            EmployeeFieldLineTVX.SetRange("W/Status Appl. Management", EmployeeFieldLineTVX."W/Status Appl. Management"::Approved);
+            EmployeeFieldLineTVX.SetRange("W/Time Acc. No. - Miss. Day 1", TimeAccountTVX."No.");
+            if not EmployeeFieldLineTVX.IsEmpty then
+                exit; // found = approved
+        until (TimeAccountTVX.Next() = 0);
 
         Error(PostingNotApprovedErr); // not found = not approved
     end;
@@ -102,8 +105,8 @@ codeunit 50009 "HISZDE Release Management"
             Error(AccountClassInvalidErr, TempVisionSetupVol3T.FieldCaption("HIS/PubHolApproval"), TempVisionSetupVol3T.TableCaption);
         exit(TempVisionSetupVol3T."HIS/PubHolApproval");
     end;
-    // TODO New PSA
-    // [EventSubscriber(ObjectType::Codeunit,  Codeunit::"KVSPSARelease ZDE Card", KVSPSAOnBeforeTestQuantity, '', false, false)]
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSARelease ZDE Card", KVSPSAOnBeforeTestQuantity, '', false, false)]
     local procedure SkipLinesWithEmptyQuantity(var IsHandled: Boolean)
     begin
         IsHandled := true;

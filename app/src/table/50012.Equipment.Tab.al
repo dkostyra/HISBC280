@@ -785,11 +785,12 @@ table 50012 HISEquipment
     trigger OnInsert()
     var
         GLSetup: Record "General Ledger Setup";
+        NoSeries: codeunit "No. Series";
     begin
         if "Equipment No." = '' then begin
             GLSetup.Get();
             GLSetup.TestField("HISEquipment Nos.");
-            NoSeriesManagement.InitSeries(GLSetup."HISEquipment Nos.", xRec."No. Series", 0D, "Equipment No.", "No. Series");
+            Rec."Equipment No." := NoSeries.GetNextNo(GLSetup."HISEquipment Nos.", 0D);
         end;
         SetRecordID();
         "Insert Date" := CurrentDateTime;
@@ -804,7 +805,6 @@ table 50012 HISEquipment
     end;
 
     var
-        NoSeriesManagement: Codeunit NoSeriesManagement;
         QuantityEnter: Page "HISQuantity Enter";
         EmptyDateFormula: DateFormula;
         BreakLabel: Label 'Processing has been interrupted.';
@@ -823,14 +823,13 @@ table 50012 HISEquipment
     var
         GeneralLedgerSetup: Record "General Ledger Setup";
         Equipment: Record HISEquipment;
+        NoSeries: Codeunit "No. Series";
     begin
         Equipment := Rec;
         GeneralLedgerSetup.Get();
         GeneralLedgerSetup.TestField("HISEquipment Nos.");
-        if NoSeriesManagement.SelectSeries(GeneralLedgerSetup."HISEquipment Nos.", OldEquipment."No. Series", Equipment."No. Series") then begin
-            GeneralLedgerSetup.Get();
-            GeneralLedgerSetup.TestField("HISEquipment Nos.");
-            NoSeriesManagement.SetSeries(Equipment."Equipment No.");
+        if NoSeries.LookupRelatedNoSeries(GeneralLedgerSetup."HISEquipment Nos.", Equipment."No. Series") then begin
+            Equipment."No." := NoSeries.GetNextNo(Equipment."No. Series");
             Rec := Equipment;
             exit(true);
         end;

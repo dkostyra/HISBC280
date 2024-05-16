@@ -516,7 +516,7 @@ report 50053 HISX2Excel
     local procedure AssignKeyValuesToRecRef(var pRecRef: RecordRef; pCurrRow: Integer): Boolean
     var
         ExMap: Record "HISExcel Mapping";
-        NoSerMgt: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         lRecRef: RecordRef;
         FieldRef: FieldRef;
         KeyValues: array[7] of Code[20];
@@ -557,7 +557,7 @@ report 50053 HISX2Excel
                     if ExMap."Field Type" = ExMap."Field Type"::Export then begin
                         if FieldType <> 'Integer' then begin
                             if ExMap."Import No. Series Code" <> '' then
-                                CurrValueText := NoSerMgt.GetNextNo(ExMap."Import No. Series Code", WorkDate(), true)
+                                CurrValueText := NoSeries.GetNextNo(ExMap."Import No. Series Code", WorkDate())
                             else
                                 if ExMap.Formula <> '' then begin
                                     if CopyStr(ExMap.Formula, 1, 2) = '%1' then

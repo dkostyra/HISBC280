@@ -14,3 +14,4 @@ appAgiles/.vscode/.altemplates/*.json
 appAgiles/*.app
 appAgiles/.vscode/rad.json
 appAgiles/Translations/*.g.xlf
+Dependencies/*.app

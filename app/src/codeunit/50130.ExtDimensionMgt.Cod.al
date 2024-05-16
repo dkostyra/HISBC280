@@ -67,7 +67,7 @@ codeunit 50130 HISExtDimensionMgt
         exit(DimVal."HISJob No.");
     end;
 
-    // TODO new PSA
+    // TODO 24.1/24.2
     //[EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob&Resource Subscribers", KVSPSAOnBeforeInsertDimValueOnUpsertIntegrationDim, '', false, false)]
     local procedure AddAdministrationOnBeforeInsertDimValueOnUpsertIntegrationDim(var DimensionValue: Record "Dimension Value"; TableID: Integer; DimNo: Code[20])
     var

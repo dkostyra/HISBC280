@@ -1,32 +1,7 @@
 codeunit 50059 HISTimeManagement
 {
-    // TODO: HIS Change didn't work in BC14. Lookup filter was always set on Open. Current decision: Use standard based on Job Setup field
-    /*
-    procedure JobNoOnLookup(ResNo: Code[20]; var JobNo: Code[20])
-
-    -> internal procedure FilterJobsForResource(ResNo: Code[20]; var Job: Record Job)
-    // START KVS001.stw
-    // IF NOT JobSetup."Job Posting in Quote" THEN BEGIN
-    IF NOT "Job Posting in Quote" THEN BEGIN // From JOB!
-    // STOP KVS001.stw
-      SETRANGE(Status,Status::Open);
-    END ELSE BEGIN
-      SETRANGE(Status,Status::Quote,Status::Open);
-    END;
-
-    -> procedure FilterJobs(ResNo: Code[20]; var Job: Record Job)
-    // START KVS001.stw
-    // IF NOT JobSetup."Job Posting in Quote" THEN BEGIN
-    IF NOT JobVar."Job Posting in Quote" THEN BEGIN
-    // STOP KVS001.stw
-        SETRANGE("Job Status","Job Status"::Open);
-    END ELSE BEGIN
-        SETRANGE("Job Status","Job Status"::Quote,"Job Status"::Open);
-    END;
-    */
-
-    // TODO New PSA
-    // [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSATimeManagement, KVSPSAOnBeforeTestJobStatus, '', false, false)]
+    // TODO 24.1/24.2
+    //[EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSATimeManagement, KVSPSAOnBeforeTestJobStatus, '', false, false)]
     local procedure CheckJobStatusBasedOnJobOnBeforeTestJobStatus(var Job: Record Job; IsHandled: Boolean)
     var
         JobStatusInvalidErr: Label 'Project %1 is in Status %2. Times cannot be posted in this status.', Comment = '%1 = ,%2 = ';
@@ -53,7 +28,7 @@ codeunit 50059 HISTimeManagement
             Error(NoTimeEntryErr, ResNo);
     end;
 
-    // TODO New PSA
+    // TODO 24.1/24.2
     // [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSATimeManagement, KVSPSAOnBeforeValidateResNoWithResAdministration, '', false, false)]
     local procedure CheckOtherResourceDimFilterOnBeforeValidateResNoWithResAdministration(var ResNo: Code[20]; var UserSetup: Record "User Setup"; IsHandled: Boolean)
     begin

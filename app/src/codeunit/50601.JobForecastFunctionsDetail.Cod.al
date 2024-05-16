@@ -1,5 +1,4 @@
-#pragma warning disable AL0432 // TODO: - // ToDo : Forecast
-codeunit 50601 "Job Forecast Functions Detail"
+codeunit 50601 HISJobForecastFunctionsDetail
 {
     var
         JobsSetup: Record "Jobs Setup";
@@ -53,103 +52,111 @@ codeunit 50601 "Job Forecast Functions Detail"
 
     internal procedure LookupActual(JobForecastDetailLinePar: Record HISJobForecastDetailLine; FieldNoPar: Integer)
     var
-        FCHistDataLoc: Record "KVSPSAFC Hist. Data";
+#pragma warning disable AL0432 // RollingPlanning
+        KVSPSAFCHistData: Record "KVSPSAFC Hist. Data";
+#pragma warning restore AL0432
     begin
-        Clear(FCHistDataLoc);
-        FCHistDataLoc.SetCurrentKey(FCHistDataLoc."Job Forecast No.", FCHistDataLoc."Job Forecast Line No.", FCHistDataLoc."Table No.");
-        FCHistDataLoc.SetRange(FCHistDataLoc."Job Forecast No.", JobForecastDetailLinePar."Job Forecast No.");
-        FCHistDataLoc.SetRange(FCHistDataLoc."Pre Payment", false);
-        FCHistDataLoc.SetRange(FCHistDataLoc."Job Forecast Line No.", JobForecastDetailLinePar."Job Forecast Line No.");
-        FCHistDataLoc.SetRange(FCHistDataLoc.HISJobForecastDetailLineNo, JobForecastDetailLinePar."Detail Line No.");
-        FCHistDataLoc.SetRange(FCHistDataLoc."Table No.", Database::"Job Ledger Entry");
+        Clear(KVSPSAFCHistData);
+        KVSPSAFCHistData.SetCurrentKey(KVSPSAFCHistData."Job Forecast No.", KVSPSAFCHistData."Job Forecast Line No.", KVSPSAFCHistData."Table No.");
+        KVSPSAFCHistData.SetRange(KVSPSAFCHistData."Job Forecast No.", JobForecastDetailLinePar."Job Forecast No.");
+        KVSPSAFCHistData.SetRange(KVSPSAFCHistData."Pre Payment", false);
+        KVSPSAFCHistData.SetRange(KVSPSAFCHistData."Job Forecast Line No.", JobForecastDetailLinePar."Job Forecast Line No.");
+#pragma warning disable AL0432 // RollingPlanning        
+        KVSPSAFCHistData.SetRange(KVSPSAFCHistData.HISJobForecastDetailLineNo, JobForecastDetailLinePar."Detail Line No.");
+#pragma warning restore AL0432        
+        KVSPSAFCHistData.SetRange(KVSPSAFCHistData."Table No.", Database::"Job Ledger Entry");
 
         case FieldNoPar of
             JobForecastDetailLinePar.FieldNo("H Actual"),
             JobForecastDetailLinePar.FieldNo("PC Actual"):
 
-                FCHistDataLoc.SetRange(FCHistDataLoc.Type, FCHistDataLoc.Type::Resource);
+                KVSPSAFCHistData.SetRange(KVSPSAFCHistData.Type, KVSPSAFCHistData.Type::Resource);
             JobForecastDetailLinePar.FieldNo("MC Actual"):
 
-                FCHistDataLoc.SetFilter(
-                  FCHistDataLoc.Type, '%1|%2',
-                  FCHistDataLoc.Type::"G/L Account", FCHistDataLoc.Type::Item);
+                KVSPSAFCHistData.SetFilter(
+                  KVSPSAFCHistData.Type, '%1|%2',
+                  KVSPSAFCHistData.Type::"G/L Account", KVSPSAFCHistData.Type::Item);
             JobForecastDetailLinePar.FieldNo("MC PrePayment"):
                 begin
-                    FCHistDataLoc.SetFilter(FCHistDataLoc.Type, '%1', FCHistDataLoc.Type::"G/L Account");
-                    FCHistDataLoc.SetRange(FCHistDataLoc."Pre Payment", true);
+                    KVSPSAFCHistData.SetFilter(KVSPSAFCHistData.Type, '%1', KVSPSAFCHistData.Type::"G/L Account");
+                    KVSPSAFCHistData.SetRange(KVSPSAFCHistData."Pre Payment", true);
                 end;
         end;
 
-        Page.RunModal(0, FCHistDataLoc);
+        Page.RunModal(0, KVSPSAFCHistData);
     end;
 
     internal procedure LookupCommitment(JobForecastDetailLinePar: Record HISJobForecastDetailLine; FieldNoPar: Integer)
     var
-        FCHistDataLoc: Record "KVSPSAFC Hist. Data";
+#pragma warning disable AL0432 // RollingPlanning        
+        KVSPSAFCHistData: Record "KVSPSAFC Hist. Data";
+#pragma warning restore AL0432    
     begin
-        Clear(FCHistDataLoc);
-        FCHistDataLoc.SetCurrentKey("Job Forecast No.", "Job Forecast Line No.");
-        FCHistDataLoc.SetRange("Job Forecast No.", JobForecastDetailLinePar."Job Forecast No.");
-        FCHistDataLoc.SetRange("Job Forecast Line No.", JobForecastDetailLinePar."Job Forecast Line No.");
-        FCHistDataLoc.SetRange(HISJobForecastDetailLineNo, JobForecastDetailLinePar."Detail Line No.");
+        Clear(KVSPSAFCHistData);
+        KVSPSAFCHistData.SetCurrentKey("Job Forecast No.", "Job Forecast Line No.");
+        KVSPSAFCHistData.SetRange("Job Forecast No.", JobForecastDetailLinePar."Job Forecast No.");
+        KVSPSAFCHistData.SetRange("Job Forecast Line No.", JobForecastDetailLinePar."Job Forecast Line No.");
+#pragma warning disable AL0432 // RollingPlanning        
+        KVSPSAFCHistData.SetRange(HISJobForecastDetailLineNo, JobForecastDetailLinePar."Detail Line No.");
+#pragma warning restore AL0432        
         case FieldNoPar of
             JobForecastDetailLinePar.FieldNo("PC Purch. Comm."):
                 begin
-                    FCHistDataLoc.SetRange(FCHistDataLoc."Table No.", Database::"Purchase Line");
-                    FCHistDataLoc.SetRange(FCHistDataLoc.Type, FCHistDataLoc.Type::Resource);
+                    KVSPSAFCHistData.SetRange(KVSPSAFCHistData."Table No.", Database::"Purchase Line");
+                    KVSPSAFCHistData.SetRange(KVSPSAFCHistData.Type, KVSPSAFCHistData.Type::Resource);
                 end;
 
             JobForecastDetailLinePar.FieldNo("MC Commitment"):
                 begin
-                    FCHistDataLoc.SetRange(FCHistDataLoc."Table No.", Database::"Purchase Line");
-                    FCHistDataLoc.SetFilter(
-                      FCHistDataLoc.Type, '%1|%2',
-                      FCHistDataLoc.Type::"G/L Account", FCHistDataLoc.Type::Item);
+                    KVSPSAFCHistData.SetRange(KVSPSAFCHistData."Table No.", Database::"Purchase Line");
+                    KVSPSAFCHistData.SetFilter(
+                      KVSPSAFCHistData.Type, '%1|%2',
+                      KVSPSAFCHistData.Type::"G/L Account", KVSPSAFCHistData.Type::Item);
                 end;
 
             JobForecastDetailLinePar.FieldNo("H Commitment"):
 
-                FCHistDataLoc.SetRange(FCHistDataLoc."Table No.", Database::KVSPSAJobTimeLedgerEntry);
+                KVSPSAFCHistData.SetRange(KVSPSAFCHistData."Table No.", Database::KVSPSAJobTimeLedgerEntry);
 
             JobForecastDetailLinePar.FieldNo("PC Commitment"):
 
-                FCHistDataLoc.SetRange(FCHistDataLoc."Table No.", Database::KVSPSAJobTimeLedgerEntry);
+                KVSPSAFCHistData.SetRange(KVSPSAFCHistData."Table No.", Database::KVSPSAJobTimeLedgerEntry);
 
             JobForecastDetailLinePar.FieldNo("MC Stock Commitment"):
 
-                FCHistDataLoc.SetRange(FCHistDataLoc."Table No.", Database::"Item Ledger Entry");
+                KVSPSAFCHistData.SetRange(KVSPSAFCHistData."Table No.", Database::"Item Ledger Entry");
 
             else
                 exit;
         end;
 
-        Page.RunModal(0, FCHistDataLoc);
+        Page.RunModal(0, KVSPSAFCHistData);
     end;
 
     internal procedure LookupExpected(JobForecastDetailLinePar: Record HISJobForecastDetailLine)
     var
-        PSAJobBudgetLineLoc: Record "KVSPSA Job Budget Line";
+        KVSPSAJobBudgetLine: Record "KVSPSA Job Budget Line";
     begin
         GetBudgetLine(JobForecastDetailLinePar);
-        PSAJobBudgetLineLoc := PSAJobBudgetLine;
-        PSAJobBudgetLineLoc.SetRecFilter();
-        Page.RunModal(0, PSAJobBudgetLineLoc);
+        KVSPSAJobBudgetLine := PSAJobBudgetLine;
+        KVSPSAJobBudgetLine.SetRecFilter();
+        Page.RunModal(0, KVSPSAJobBudgetLine);
     end;
 
     internal procedure OnValidateHForecast(var JobForecastDetailLineVar: Record HISJobForecastDetailLine)
     var
-        GLSetupLoc: Record "General Ledger Setup";
-        UnitCostsLcyLoc: Decimal;
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        UnitCostsLCY: Decimal;
     begin
-        UnitCostsLcyLoc := GetUnitCostLcyHForecast(JobForecastDetailLineVar);
+        UnitCostsLCY := GetUnitCostLcyHForecast(JobForecastDetailLineVar);
 
-        GLSetupLoc.Get();
+        GeneralLedgerSetup.Get();
 
         JobForecastDetailLineVar.Validate(
           "PC Forecast",
           Round(
-            UnitCostsLcyLoc * JobForecastDetailLineVar."H Forecast",
-            GLSetupLoc."Amount Rounding Precision"));
+            UnitCostsLCY * JobForecastDetailLineVar."H Forecast",
+            GeneralLedgerSetup."Amount Rounding Precision"));
     end;
 
     local procedure CalculateEarnedValue(var JobForecastDetailLineVar: Record HISJobForecastDetailLine)
@@ -235,7 +242,9 @@ codeunit 50601 "Job Forecast Functions Detail"
         JobForecastDetailLineVar."MC Commitment" := GetPurchaseCommitment(JobForecastDetailLineVar, JobForecastDetailLineVar.FieldNo("MC Confirmation"));
         JobForecastDetailLineVar."MC Stock Commitment" := GetPurchaseCommitment(JobForecastDetailLineVar, JobForecastDetailLineVar.FieldNo("MC Stock Commitment"));
         JobForecastDetailLineVar."MC EAC Prev. Version" := GetEACPreVersion(JobForecastDetailLineVar, JobForecastDetailLineVar.FieldNo("MC Expected"));
+#pragma warning disable AL0432 // RollingPlanning        
         if JobsSetup."KVSPSAPP in FC IC" then begin
+#pragma warning restore AL0432        
             JobForecastDetailLineVar."MC Commitment" := JobForecastDetailLineVar."MC Commitment" - JobForecastDetailLineVar."MC PrePayment";
             JobForecastDetailLineVar."MC Confirmation" := JobForecastDetailLineVar."MC Actual" + JobForecastDetailLineVar."MC Commitment" + JobForecastDetailLineVar."MC Stock Commitment" + JobForecastDetailLineVar."MC PrePayment";
         end else
@@ -277,7 +286,9 @@ codeunit 50601 "Job Forecast Functions Detail"
         FCHistDataAdd: Record HISFCHistDataAdd;
         JobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
         JobLedgerEntry: Record "Job Ledger Entry";
+#pragma warning disable AL0432 // RollingPlanning        
         KVSPSAFCHistData: Record "KVSPSAFC Hist. Data";
+#pragma warning restore AL0432        
         NextEntryNo: Integer;
     begin
         NextEntryNo := GetFCHistDataEntryNo();
@@ -302,22 +313,26 @@ codeunit 50601 "Job Forecast Functions Detail"
             KVSPSAFCHistData."Job No." := JobForecastDetailLine."Job No.";
             KVSPSAFCHistData."PSP Version No." := JobForecastDetailLine."PSP Version No.";
             KVSPSAFCHistData."Job Forecast Line No." := JobForecastDetailLine."Job Forecast Line No.";
+#pragma warning disable AL0432 // RollingPlanning        
             KVSPSAFCHistData.HISJobForecastDetailLineNo := JobForecastDetailLine."Detail Line No.";
+#pragma warning restore AL0432
             KVSPSAFCHistData."Work Package Code" := JobForecastDetailLine."Work Package Code";
             KVSPSAFCHistData."Phase Code" := JobForecastDetailLine."Phase Code";
             KVSPSAFCHistData."Task Code" := JobForecastDetailLine."Task Code";
             KVSPSAFCHistData."Step Code" := JobForecastDetailLine."Step Code";
+#pragma warning disable AL0432 // RollingPlanning        
             KVSPSAFCHistData."HISBudget Line No." := JobForecastDetailLine."Budget Line No.";
+#pragma warning restore AL0432            
             KVSPSAFCHistData."Document No." := JobLedgerEntry."Document No.";
             KVSPSAFCHistData."Document Line No." := 0;
             KVSPSAFCHistData."Hist. Entry No." := JobLedgerEntry."Entry No.";
             KVSPSAFCHistData.Quantity := JobLedgerEntry.Quantity;
             case JobLedgerEntry.Type of
-                JobLedgerEntry.Type::Resource:
+                Enum::"Job Journal Line Type"::Resource:
                     KVSPSAFCHistData.Type := KVSPSAFCHistData.Type::Resource;
-                JobLedgerEntry.Type::Item:
+                Enum::"Job Journal Line Type"::Item:
                     KVSPSAFCHistData.Type := KVSPSAFCHistData.Type::Item;
-                JobLedgerEntry.Type::"G/L Account":
+                Enum::"Job Journal Line Type"::"G/L Account":
                     KVSPSAFCHistData.Type := KVSPSAFCHistData.Type::"G/L Account";
             end;
             KVSPSAFCHistData."No." := JobLedgerEntry."No.";
@@ -343,218 +358,232 @@ codeunit 50601 "Job Forecast Functions Detail"
 
     local procedure CreatePurchaseCommitment(var JobForecastDetailLineVar: Record HISJobForecastDetailLine)
     var
-        FCHistDataLoc: Record "KVSPSAFC Hist. Data";
-        PurchlineLoc: Record "Purchase Line";
+#pragma warning disable AL0432 // RollingPlanning        
+        KVSPSAFCHistData: Record "KVSPSAFC Hist. Data";
+#pragma warning restore AL0432        
+        PurchaseLine: Record "Purchase Line";
         ConvertEnum: Codeunit HISConvertEnum;
-        NextNoLoc: Integer;
+        NexEntryNo: Integer;
     begin
         // create Commitment Lines on create Forecast and Reopen from Forecast
-        NextNoLoc := GetFCHistDataEntryNo();
+        NexEntryNo := GetFCHistDataEntryNo();
         // NAV Purchase Lines Type Order
-        PurchlineLoc.Reset();
-        PurchlineLoc.SetCurrentKey(PurchlineLoc."Job No.", PurchlineLoc."KVSPSAWork Package Code", PurchlineLoc.Type, PurchlineLoc."No.", PurchlineLoc."Document Type");
-        PurchlineLoc.SetRange(PurchlineLoc."Document Type", PurchlineLoc."Document Type"::Order);
-        PurchlineLoc.SetFilter(PurchlineLoc.Type, '%1..%2', PurchlineLoc.Type::"G/L Account",
-          PurchlineLoc.Type::Resource);
-        PurchlineLoc.SetRange(PurchlineLoc."Job No.", JobForecastDetailLineVar."Job No.");
-        PurchlineLoc.SetRange(PurchlineLoc."KVSPSAWork Package Code", JobForecastDetailLineVar."Work Package Code");
-        PurchlineLoc.SetRange(PurchlineLoc."KVSPSAPhase Code", JobForecastDetailLineVar."Phase Code");
-        PurchlineLoc.SetRange(PurchlineLoc."KVSPSATask Code", JobForecastDetailLineVar."Task Code");
-        PurchlineLoc.SetRange(PurchlineLoc."KVSPSAStep Code", JobForecastDetailLineVar."Step Code");
-        PurchlineLoc.SetRange(PurchlineLoc."KVSPSABudget Line No.", JobForecastDetailLineVar."Budget Line No.");
-        PurchlineLoc.SetFilter(PurchlineLoc."Outstanding Qty. (Base)", '<>0');
-        if not PurchlineLoc.FindSet() then
+        PurchaseLine.Reset();
+        PurchaseLine.SetCurrentKey(PurchaseLine."Job No.", PurchaseLine."KVSPSAWork Package Code", PurchaseLine.Type, PurchaseLine."No.", PurchaseLine."Document Type");
+        PurchaseLine.SetRange(PurchaseLine."Document Type", PurchaseLine."Document Type"::Order);
+        PurchaseLine.SetFilter(PurchaseLine.Type, '%1..%2', PurchaseLine.Type::"G/L Account",
+          PurchaseLine.Type::Resource);
+        PurchaseLine.SetRange(PurchaseLine."Job No.", JobForecastDetailLineVar."Job No.");
+        PurchaseLine.SetRange(PurchaseLine."KVSPSAWork Package Code", JobForecastDetailLineVar."Work Package Code");
+        PurchaseLine.SetRange(PurchaseLine."KVSPSAPhase Code", JobForecastDetailLineVar."Phase Code");
+        PurchaseLine.SetRange(PurchaseLine."KVSPSATask Code", JobForecastDetailLineVar."Task Code");
+        PurchaseLine.SetRange(PurchaseLine."KVSPSAStep Code", JobForecastDetailLineVar."Step Code");
+        PurchaseLine.SetRange(PurchaseLine."KVSPSABudget Line No.", JobForecastDetailLineVar."Budget Line No.");
+        PurchaseLine.SetFilter(PurchaseLine."Outstanding Qty. (Base)", '<>0');
+        if not PurchaseLine.FindSet() then
             exit;
 
         repeat
-            FCHistDataLoc.Init();
-            FCHistDataLoc."Entry No." := NextNoLoc;
-            FCHistDataLoc."Table No." := Database::"Purchase Line";
-            FCHistDataLoc."Job Forecast No." := JobForecastDetailLineVar."Job Forecast No.";
-            FCHistDataLoc."Job Budget Name" := JobForecastDetailLineVar."Job Budget Name";
-            FCHistDataLoc."Job No." := JobForecastDetailLineVar."Job No.";
-            FCHistDataLoc."PSP Version No." := JobForecastDetailLineVar."PSP Version No.";
-            FCHistDataLoc."Job Forecast Line No." := JobForecastDetailLineVar."Job Forecast Line No.";
-            FCHistDataLoc.HISJobForecastDetailLineNo := JobForecastDetailLineVar."Detail Line No.";
-            FCHistDataLoc."Work Package Code" := JobForecastDetailLineVar."Work Package Code";
-            FCHistDataLoc."Phase Code" := JobForecastDetailLineVar."Phase Code";
-            FCHistDataLoc."Task Code" := JobForecastDetailLineVar."Task Code";
-            FCHistDataLoc."Step Code" := JobForecastDetailLineVar."Step Code";
-            FCHistDataLoc."HISBudget Line No." := JobForecastDetailLineVar."Budget Line No.";
-            FCHistDataLoc."Document No." := PurchlineLoc."Document No.";
-            FCHistDataLoc."Document Line No." := PurchlineLoc."Line No.";
-            FCHistDataLoc.Quantity := PurchlineLoc."Outstanding Qty. (Base)";
-            FCHistDataLoc.Type := ConvertEnum.ConvertFromPurchaseLineTypeToKVSPSAActType(PurchlineLoc.Type);
-            FCHistDataLoc."No." := PurchlineLoc."No.";
-            FCHistDataLoc."Amount (LCY)" := PurchlineLoc.HISOutstAmtWithOHLvl1LCY;
-            FCHistDataLoc."Planned Receipt Date" := PurchlineLoc."Planned Receipt Date";
-            FCHistDataLoc.Description := PurchlineLoc.Description;
-            FCHistDataLoc."Description 2" := PurchlineLoc."Description 2";
-            FCHistDataLoc.Insert(false);
-            NextNoLoc := NextNoLoc + 1;
-        until PurchlineLoc.Next() = 0;
+            KVSPSAFCHistData.Init();
+            KVSPSAFCHistData."Entry No." := NexEntryNo;
+            KVSPSAFCHistData."Table No." := Database::"Purchase Line";
+            KVSPSAFCHistData."Job Forecast No." := JobForecastDetailLineVar."Job Forecast No.";
+            KVSPSAFCHistData."Job Budget Name" := JobForecastDetailLineVar."Job Budget Name";
+            KVSPSAFCHistData."Job No." := JobForecastDetailLineVar."Job No.";
+            KVSPSAFCHistData."PSP Version No." := JobForecastDetailLineVar."PSP Version No.";
+            KVSPSAFCHistData."Job Forecast Line No." := JobForecastDetailLineVar."Job Forecast Line No.";
+#pragma warning disable AL0432 // RollingPlanning        
+            KVSPSAFCHistData.HISJobForecastDetailLineNo := JobForecastDetailLineVar."Detail Line No.";
+#pragma warning restore AL0432            
+            KVSPSAFCHistData."Work Package Code" := JobForecastDetailLineVar."Work Package Code";
+            KVSPSAFCHistData."Phase Code" := JobForecastDetailLineVar."Phase Code";
+            KVSPSAFCHistData."Task Code" := JobForecastDetailLineVar."Task Code";
+            KVSPSAFCHistData."Step Code" := JobForecastDetailLineVar."Step Code";
+#pragma warning disable AL0432 // RollingPlanning        
+            KVSPSAFCHistData."HISBudget Line No." := JobForecastDetailLineVar."Budget Line No.";
+#pragma warning restore AL0432
+            KVSPSAFCHistData."Document No." := PurchaseLine."Document No.";
+            KVSPSAFCHistData."Document Line No." := PurchaseLine."Line No.";
+            KVSPSAFCHistData.Quantity := PurchaseLine."Outstanding Qty. (Base)";
+            KVSPSAFCHistData.Type := ConvertEnum.ConvertFromPurchaseLineTypeToKVSPSAActType(PurchaseLine.Type);
+            KVSPSAFCHistData."No." := PurchaseLine."No.";
+            KVSPSAFCHistData."Amount (LCY)" := PurchaseLine.HISOutstAmtWithOHLvl1LCY;
+            KVSPSAFCHistData."Planned Receipt Date" := PurchaseLine."Planned Receipt Date";
+            KVSPSAFCHistData.Description := PurchaseLine.Description;
+            KVSPSAFCHistData."Description 2" := PurchaseLine."Description 2";
+            KVSPSAFCHistData.Insert(false);
+            NexEntryNo := NexEntryNo + 1;
+        until PurchaseLine.Next() = 0;
     end;
 
     local procedure CreateStockCommitment(var JobForecastDetailLineVar: Record HISJobForecastDetailLine)
     var
-        ItemLedgerEntryLoc: Record "Item Ledger Entry";
-        FCHistDataLoc: Record "KVSPSAFC Hist. Data";
-        NextNoLoc: Integer;
+        ItemLedgerEntry: Record "Item Ledger Entry";
+#pragma warning disable AL0432 // RollingPlanning        
+        KVSPSAFCHistData: Record "KVSPSAFC Hist. Data";
+#pragma warning restore AL0432
+        NextEntryNo: Integer;
     begin
         // create Commitment Lines on create Forecast and Reopen form Forecast
-        NextNoLoc := GetFCHistDataEntryNo();
+        NextEntryNo := GetFCHistDataEntryNo();
 
-        ItemLedgerEntryLoc.SetCurrentKey("Job No.", "KVSPSAWork Package Code", "KVSPSAPhase Code", "KVSPSATask Code", "KVSPSAStep Code", "KVSPSABudget Line No.", ItemLedgerEntryLoc.Open, ItemLedgerEntryLoc."Entry Type");
-        ItemLedgerEntryLoc.SetRange(ItemLedgerEntryLoc."Job No.", JobForecastDetailLineVar."Job No.");
-        ItemLedgerEntryLoc.SetRange(ItemLedgerEntryLoc."KVSPSAWork Package Code", JobForecastDetailLineVar."Work Package Code");
-        ItemLedgerEntryLoc.SetRange(ItemLedgerEntryLoc."KVSPSAPhase Code", JobForecastDetailLineVar."Phase Code");
-        ItemLedgerEntryLoc.SetRange(ItemLedgerEntryLoc."KVSPSATask Code", JobForecastDetailLineVar."Task Code");
-        ItemLedgerEntryLoc.SetRange(ItemLedgerEntryLoc."KVSPSAStep Code", JobForecastDetailLineVar."Step Code");
-        ItemLedgerEntryLoc.SetRange(ItemLedgerEntryLoc.Open, true);
-        ItemLedgerEntryLoc.SetRange(ItemLedgerEntryLoc."Entry Type", ItemLedgerEntryLoc."Entry Type"::Purchase);
-        ItemLedgerEntryLoc.SetAutoCalcFields(ItemLedgerEntryLoc."Cost Amount (Expected)", ItemLedgerEntryLoc."Cost Amount (Actual)");
-        if not ItemLedgerEntryLoc.FindSet(false) then
+        ItemLedgerEntry.SetCurrentKey("Job No.", "KVSPSAWork Package Code", "KVSPSAPhase Code", "KVSPSATask Code", "KVSPSAStep Code", "KVSPSABudget Line No.", ItemLedgerEntry.Open, ItemLedgerEntry."Entry Type");
+        ItemLedgerEntry.SetRange(ItemLedgerEntry."Job No.", JobForecastDetailLineVar."Job No.");
+        ItemLedgerEntry.SetRange(ItemLedgerEntry."KVSPSAWork Package Code", JobForecastDetailLineVar."Work Package Code");
+        ItemLedgerEntry.SetRange(ItemLedgerEntry."KVSPSAPhase Code", JobForecastDetailLineVar."Phase Code");
+        ItemLedgerEntry.SetRange(ItemLedgerEntry."KVSPSATask Code", JobForecastDetailLineVar."Task Code");
+        ItemLedgerEntry.SetRange(ItemLedgerEntry."KVSPSAStep Code", JobForecastDetailLineVar."Step Code");
+        ItemLedgerEntry.SetRange(ItemLedgerEntry.Open, true);
+        ItemLedgerEntry.SetRange(ItemLedgerEntry."Entry Type", ItemLedgerEntry."Entry Type"::Purchase);
+        ItemLedgerEntry.SetAutoCalcFields(ItemLedgerEntry."Cost Amount (Expected)", ItemLedgerEntry."Cost Amount (Actual)");
+        if not ItemLedgerEntry.FindSet(false) then
             exit;
         repeat
-            FCHistDataLoc.Init();
-            FCHistDataLoc."Entry No." := NextNoLoc;
-            FCHistDataLoc."Table No." := Database::"Item Ledger Entry";
-            FCHistDataLoc."Job Forecast No." := JobForecastDetailLineVar."Job Forecast No.";
-            FCHistDataLoc."Job Budget Name" := JobForecastDetailLineVar."Job Budget Name";
-            FCHistDataLoc."Job No." := JobForecastDetailLineVar."Job No.";
-            FCHistDataLoc."PSP Version No." := JobForecastDetailLineVar."PSP Version No.";
-            FCHistDataLoc."Job Forecast Line No." := JobForecastDetailLineVar."Job Forecast Line No.";
-            FCHistDataLoc.HISJobForecastDetailLineNo := JobForecastDetailLineVar."Detail Line No.";
-            FCHistDataLoc."Work Package Code" := JobForecastDetailLineVar."Work Package Code";
-            FCHistDataLoc."Phase Code" := JobForecastDetailLineVar."Phase Code";
-            FCHistDataLoc."Task Code" := JobForecastDetailLineVar."Task Code";
-            FCHistDataLoc."Step Code" := JobForecastDetailLineVar."Step Code";
-            FCHistDataLoc."HISBudget Line No." := JobForecastDetailLineVar."Budget Line No.";
-            FCHistDataLoc."Document No." := ItemLedgerEntryLoc."Document No.";
-            FCHistDataLoc."Document Line No." := 0;
-            FCHistDataLoc."Hist. Entry No." := ItemLedgerEntryLoc."Entry No.";
-            FCHistDataLoc.Quantity := ItemLedgerEntryLoc."Remaining Quantity";
-            FCHistDataLoc.Type := FCHistDataLoc.Type::Item;
-            FCHistDataLoc."No." := ItemLedgerEntryLoc."Item No.";
-            FCHistDataLoc."Amount (LCY)" :=
-              (ItemLedgerEntryLoc."Cost Amount (Expected)" + ItemLedgerEntryLoc."Cost Amount (Actual)") /
-                ItemLedgerEntryLoc.Quantity * ItemLedgerEntryLoc."Remaining Quantity";
+            KVSPSAFCHistData.Init();
+            KVSPSAFCHistData."Entry No." := NextEntryNo;
+            KVSPSAFCHistData."Table No." := Database::"Item Ledger Entry";
+            KVSPSAFCHistData."Job Forecast No." := JobForecastDetailLineVar."Job Forecast No.";
+            KVSPSAFCHistData."Job Budget Name" := JobForecastDetailLineVar."Job Budget Name";
+            KVSPSAFCHistData."Job No." := JobForecastDetailLineVar."Job No.";
+            KVSPSAFCHistData."PSP Version No." := JobForecastDetailLineVar."PSP Version No.";
+            KVSPSAFCHistData."Job Forecast Line No." := JobForecastDetailLineVar."Job Forecast Line No.";
+#pragma warning disable AL0432 // RollingPlanning        
+            KVSPSAFCHistData.HISJobForecastDetailLineNo := JobForecastDetailLineVar."Detail Line No.";
+#pragma warning restore AL0432            
+            KVSPSAFCHistData."Work Package Code" := JobForecastDetailLineVar."Work Package Code";
+            KVSPSAFCHistData."Phase Code" := JobForecastDetailLineVar."Phase Code";
+            KVSPSAFCHistData."Task Code" := JobForecastDetailLineVar."Task Code";
+            KVSPSAFCHistData."Step Code" := JobForecastDetailLineVar."Step Code";
+#pragma warning disable AL0432 // RollingPlanning        
+            KVSPSAFCHistData."HISBudget Line No." := JobForecastDetailLineVar."Budget Line No.";
+#pragma warning restore AL0432
+            KVSPSAFCHistData."Document No." := ItemLedgerEntry."Document No.";
+            KVSPSAFCHistData."Document Line No." := 0;
+            KVSPSAFCHistData."Hist. Entry No." := ItemLedgerEntry."Entry No.";
+            KVSPSAFCHistData.Quantity := ItemLedgerEntry."Remaining Quantity";
+            KVSPSAFCHistData.Type := KVSPSAFCHistData.Type::Item;
+            KVSPSAFCHistData."No." := ItemLedgerEntry."Item No.";
+            KVSPSAFCHistData."Amount (LCY)" :=
+              (ItemLedgerEntry."Cost Amount (Expected)" + ItemLedgerEntry."Cost Amount (Actual)") /
+                ItemLedgerEntry.Quantity * ItemLedgerEntry."Remaining Quantity";
 
-            FCHistDataLoc."Planned Receipt Date" := 0D;
-            FCHistDataLoc.Description := ItemLedgerEntryLoc.Description;
-            FCHistDataLoc."Description 2" := '';
-            FCHistDataLoc.Insert();
-            NextNoLoc := NextNoLoc + 1;
-        until ItemLedgerEntryLoc.Next() = 0;
+            KVSPSAFCHistData."Planned Receipt Date" := 0D;
+            KVSPSAFCHistData.Description := ItemLedgerEntry.Description;
+            KVSPSAFCHistData."Description 2" := '';
+            KVSPSAFCHistData.Insert();
+            NextEntryNo := NextEntryNo + 1;
+        until ItemLedgerEntry.Next() = 0;
     end;
 
     local procedure CreateTimeCommitment(var JobForecastDetailLineVar: Record HISJobForecastDetailLine)
     var
-        FCHistDataLoc: Record "KVSPSAFC Hist. Data";
-        JobTimeLedgerEntryLoc: Record KVSPSAJobTimeLedgerEntry;
-        NextNoLoc: Integer;
+#pragma warning disable AL0432 // RollingPlanning        
+        KVSPSAFCHistData: Record "KVSPSAFC Hist. Data";
+#pragma warning restore AL0432    
+        JobTimeLedgerEntry: Record KVSPSAJobTimeLedgerEntry;
+        NextEntryNo: Integer;
     begin
         // create Commitment Lines on create Forecast and Reopen form Forecast
-        NextNoLoc := GetFCHistDataEntryNo();
+        NextEntryNo := GetFCHistDataEntryNo();
 
-        JobTimeLedgerEntryLoc.Reset();
-        JobTimeLedgerEntryLoc.SetCurrentKey(
-          JobTimeLedgerEntryLoc."Job No.", JobTimeLedgerEntryLoc."Work Package Code", JobTimeLedgerEntryLoc."Phase Code", JobTimeLedgerEntryLoc."Task Code", JobTimeLedgerEntryLoc."Step Code", JobTimeLedgerEntryLoc."Transfered into Job", JobTimeLedgerEntryLoc."Correction of Entry No.");
-        JobTimeLedgerEntryLoc.SetRange(JobTimeLedgerEntryLoc."Job No.", JobForecastDetailLineVar."Job No.");
-        JobTimeLedgerEntryLoc.SetRange(JobTimeLedgerEntryLoc."Work Package Code", JobForecastDetailLineVar."Work Package Code");
-        JobTimeLedgerEntryLoc.SetRange(JobTimeLedgerEntryLoc."Phase Code", JobForecastDetailLineVar."Phase Code");
-        JobTimeLedgerEntryLoc.SetRange(JobTimeLedgerEntryLoc."Task Code", JobForecastDetailLineVar."Task Code");
-        JobTimeLedgerEntryLoc.SetRange(JobTimeLedgerEntryLoc."Step Code", JobForecastDetailLineVar."Step Code");
-        JobTimeLedgerEntryLoc.SetRange(JobTimeLedgerEntryLoc."Budget Line No.", JobForecastDetailLineVar."Budget Line No.");
-        JobTimeLedgerEntryLoc.SetRange(JobTimeLedgerEntryLoc."Transfered into Job", false);
-        JobTimeLedgerEntryLoc.SetRange(JobTimeLedgerEntryLoc."Correction of Entry No.", 0);
-        if not JobTimeLedgerEntryLoc.FindSet(false) then
+        JobTimeLedgerEntry.Reset();
+        JobTimeLedgerEntry.SetCurrentKey(
+          JobTimeLedgerEntry."Job No.", JobTimeLedgerEntry."Work Package Code", JobTimeLedgerEntry."Phase Code", JobTimeLedgerEntry."Task Code", JobTimeLedgerEntry."Step Code", JobTimeLedgerEntry."Transfered into Job", JobTimeLedgerEntry."Correction of Entry No.");
+        JobTimeLedgerEntry.SetRange(JobTimeLedgerEntry."Job No.", JobForecastDetailLineVar."Job No.");
+        JobTimeLedgerEntry.SetRange(JobTimeLedgerEntry."Work Package Code", JobForecastDetailLineVar."Work Package Code");
+        JobTimeLedgerEntry.SetRange(JobTimeLedgerEntry."Phase Code", JobForecastDetailLineVar."Phase Code");
+        JobTimeLedgerEntry.SetRange(JobTimeLedgerEntry."Task Code", JobForecastDetailLineVar."Task Code");
+        JobTimeLedgerEntry.SetRange(JobTimeLedgerEntry."Step Code", JobForecastDetailLineVar."Step Code");
+        JobTimeLedgerEntry.SetRange(JobTimeLedgerEntry."Budget Line No.", JobForecastDetailLineVar."Budget Line No.");
+        JobTimeLedgerEntry.SetRange(JobTimeLedgerEntry."Transfered into Job", false);
+        JobTimeLedgerEntry.SetRange(JobTimeLedgerEntry."Correction of Entry No.", 0);
+        if not JobTimeLedgerEntry.FindSet(false) then
             exit;
 
         repeat
-            FCHistDataLoc.Init();
-            FCHistDataLoc."Entry No." := NextNoLoc;
-            FCHistDataLoc."Table No." := Database::KVSPSAJobTimeLedgerEntry;
-            FCHistDataLoc."Job Forecast No." := JobForecastDetailLineVar."Job Forecast No.";
-            FCHistDataLoc."Job Budget Name" := JobForecastDetailLineVar."Job Budget Name";
-            FCHistDataLoc."Job No." := JobForecastDetailLineVar."Job No.";
-            FCHistDataLoc."PSP Version No." := JobForecastDetailLineVar."PSP Version No.";
-            FCHistDataLoc."Job Forecast Line No." := JobForecastDetailLineVar."Job Forecast Line No.";
-            FCHistDataLoc.HISJobForecastDetailLineNo := JobForecastDetailLineVar."Detail Line No.";
-            FCHistDataLoc."Work Package Code" := JobForecastDetailLineVar."Work Package Code";
-            FCHistDataLoc."Phase Code" := JobForecastDetailLineVar."Phase Code";
-            FCHistDataLoc."Task Code" := JobForecastDetailLineVar."Task Code";
-            FCHistDataLoc."Step Code" := JobForecastDetailLineVar."Step Code";
-            FCHistDataLoc."HISBudget Line No." := JobForecastDetailLineVar."Budget Line No.";
-            FCHistDataLoc."Document No." := '';
-            FCHistDataLoc."Document Line No." := 0;
-            FCHistDataLoc."Hist. Entry No." := JobTimeLedgerEntryLoc."Entry No.";
-            FCHistDataLoc.Quantity := JobTimeLedgerEntryLoc."Quantity (Base)";
-            FCHistDataLoc.Type := FCHistDataLoc.Type::Resource;
-            FCHistDataLoc."No." := JobTimeLedgerEntryLoc."Resource No.";
-            FCHistDataLoc."Amount (LCY)" := JobTimeLedgerEntryLoc."Total Cost (LCY)";
-            FCHistDataLoc."Planned Receipt Date" := 0D;
-            FCHistDataLoc.Description := JobTimeLedgerEntryLoc.Description;
-            FCHistDataLoc."Description 2" := JobTimeLedgerEntryLoc."Description 2";
-            FCHistDataLoc.Insert(false);
-            NextNoLoc := NextNoLoc + 1;
-        until JobTimeLedgerEntryLoc.Next() = 0;
+            KVSPSAFCHistData.Init();
+            KVSPSAFCHistData."Entry No." := NextEntryNo;
+            KVSPSAFCHistData."Table No." := Database::KVSPSAJobTimeLedgerEntry;
+            KVSPSAFCHistData."Job Forecast No." := JobForecastDetailLineVar."Job Forecast No.";
+            KVSPSAFCHistData."Job Budget Name" := JobForecastDetailLineVar."Job Budget Name";
+            KVSPSAFCHistData."Job No." := JobForecastDetailLineVar."Job No.";
+            KVSPSAFCHistData."PSP Version No." := JobForecastDetailLineVar."PSP Version No.";
+            KVSPSAFCHistData."Job Forecast Line No." := JobForecastDetailLineVar."Job Forecast Line No.";
+#pragma warning disable AL0432 // RollingPlanning        
+            KVSPSAFCHistData.HISJobForecastDetailLineNo := JobForecastDetailLineVar."Detail Line No.";
+#pragma warning restore AL0432            
+            KVSPSAFCHistData."Work Package Code" := JobForecastDetailLineVar."Work Package Code";
+            KVSPSAFCHistData."Phase Code" := JobForecastDetailLineVar."Phase Code";
+            KVSPSAFCHistData."Task Code" := JobForecastDetailLineVar."Task Code";
+            KVSPSAFCHistData."Step Code" := JobForecastDetailLineVar."Step Code";
+#pragma warning disable AL0432 // RollingPlanning        
+            KVSPSAFCHistData."HISBudget Line No." := JobForecastDetailLineVar."Budget Line No.";
+#pragma warning restore AL0432
+            KVSPSAFCHistData."Document No." := '';
+            KVSPSAFCHistData."Document Line No." := 0;
+            KVSPSAFCHistData."Hist. Entry No." := JobTimeLedgerEntry."Entry No.";
+            KVSPSAFCHistData.Quantity := JobTimeLedgerEntry."Quantity (Base)";
+            KVSPSAFCHistData.Type := KVSPSAFCHistData.Type::Resource;
+            KVSPSAFCHistData."No." := JobTimeLedgerEntry."Resource No.";
+            KVSPSAFCHistData."Amount (LCY)" := JobTimeLedgerEntry."Total Cost (LCY)";
+            KVSPSAFCHistData."Planned Receipt Date" := 0D;
+            KVSPSAFCHistData.Description := JobTimeLedgerEntry.Description;
+            KVSPSAFCHistData."Description 2" := JobTimeLedgerEntry."Description 2";
+            KVSPSAFCHistData.Insert(false);
+            NextEntryNo := NextEntryNo + 1;
+        until JobTimeLedgerEntry.Next() = 0;
     end;
 
     local procedure GetActualValuesJobLedgerEntry(FieldNoPar: Integer): Decimal
     var
-        JobForecastDetailLineLoc: Record HISJobForecastDetailLine;
-        JobLedgerEntryLoc: Record "Job Ledger Entry";
+        JobForecastDetailLine: Record HISJobForecastDetailLine;
+        JobLedgerEntry: Record "Job Ledger Entry";
     begin
         // Definitions of Parameter:
         // FieldNoPar = Field ID for the calculated Value
-        Clear(JobLedgerEntryLoc);
-
-        JobLedgerEntryLoc.SetCurrentKey("Job No.", "KVSPSAWork Package Code", "KVSPSAPhase Code", "KVSPSATask Code", "KVSPSAStep Code", "Posting Date");
-        JobLedgerEntryLoc.SetRange("Job No.", PSAJobBudgetLine."Job No.");
-        JobLedgerEntryLoc.SetRange("KVSPSAWork Package Code", PSAJobBudgetLine."Work Package Code");
-        JobLedgerEntryLoc.SetRange("KVSPSAPhase Code", PSAJobBudgetLine."Phase Code");
-        JobLedgerEntryLoc.SetRange("KVSPSATask Code", PSAJobBudgetLine."Task Code");
-        JobLedgerEntryLoc.SetRange("KVSPSAStep Code", PSAJobBudgetLine."Step Code");
-        JobLedgerEntryLoc.SetRange("KVSPSABudget Line No.", PSAJobBudgetLine."Line No.");
-        // ToDo : Advanve
-        //JobLedgerEntryLoc.SetRange(Advance, false);
+        JobLedgerEntry.SetCurrentKey("Job No.", "KVSPSAWork Package Code", "KVSPSAPhase Code", "KVSPSATask Code", "KVSPSAStep Code", "Posting Date");
+        JobLedgerEntry.SetRange("Job No.", PSAJobBudgetLine."Job No.");
+        JobLedgerEntry.SetRange("KVSPSAWork Package Code", PSAJobBudgetLine."Work Package Code");
+        JobLedgerEntry.SetRange("KVSPSAPhase Code", PSAJobBudgetLine."Phase Code");
+        JobLedgerEntry.SetRange("KVSPSATask Code", PSAJobBudgetLine."Task Code");
+        JobLedgerEntry.SetRange("KVSPSAStep Code", PSAJobBudgetLine."Step Code");
+        JobLedgerEntry.SetRange("KVSPSABudget Line No.", PSAJobBudgetLine."Line No.");
         case FieldNoPar of
-            JobForecastDetailLineLoc.FieldNo("H Confirmation"):
+            JobForecastDetailLine.FieldNo("H Confirmation"):
                 begin
-                    JobLedgerEntryLoc.SetRange(Type, JobLedgerEntryLoc.Type::Resource);
-                    JobLedgerEntryLoc.SetRange("Entry Type", JobLedgerEntryLoc."Entry Type"::Usage);
-                    JobLedgerEntryLoc.CalcSums("Quantity (Base)");
-                    exit(JobLedgerEntryLoc."Quantity (Base)");
+                    JobLedgerEntry.SetRange(Type, Enum::"Job Journal Line Type"::Resource);
+                    JobLedgerEntry.SetRange("Entry Type", Enum::"Job Journal Line Entry Type"::Usage);
+                    JobLedgerEntry.CalcSums("Quantity (Base)");
+                    exit(JobLedgerEntry."Quantity (Base)");
                 end;
-            JobForecastDetailLineLoc.FieldNo("PC Confirmation"):
+            JobForecastDetailLine.FieldNo("PC Confirmation"):
                 begin
-                    JobLedgerEntryLoc.SetRange(Type, JobLedgerEntryLoc.Type::Resource);
-                    JobLedgerEntryLoc.SetRange("Entry Type", JobLedgerEntryLoc."Entry Type"::Usage);
-                    JobLedgerEntryLoc.CalcSums("Total Cost (LCY)");
-                    exit(JobLedgerEntryLoc."Total Cost (LCY)");
+                    JobLedgerEntry.SetRange(Type, Enum::"Job Journal Line Type"::Resource);
+                    JobLedgerEntry.SetRange("Entry Type", Enum::"Job Journal Line Entry Type"::Usage);
+                    JobLedgerEntry.CalcSums("Total Cost (LCY)");
+                    exit(JobLedgerEntry."Total Cost (LCY)");
                 end;
-            JobForecastDetailLineLoc.FieldNo("MC Confirmation"):
+            JobForecastDetailLine.FieldNo("MC Confirmation"):
                 begin
-                    JobLedgerEntryLoc.SetFilter(Type, '%1|%2', JobLedgerEntryLoc.Type::Item, JobLedgerEntryLoc.Type::"G/L Account");
-                    JobLedgerEntryLoc.SetRange("Entry Type", JobLedgerEntryLoc."Entry Type"::Usage);
-                    JobLedgerEntryLoc.CalcSums("Total Cost (LCY)");
-                    exit(JobLedgerEntryLoc."Total Cost (LCY)");
+                    JobLedgerEntry.SetFilter(Type, '%1|%2', Enum::"Job Journal Line Type"::Item, Enum::"Job Journal Line Type"::"G/L Account");
+                    JobLedgerEntry.SetRange("Entry Type", Enum::"Job Journal Line Entry Type"::Usage);
+                    JobLedgerEntry.CalcSums("Total Cost (LCY)");
+                    exit(JobLedgerEntry."Total Cost (LCY)");
                 end;
-            JobForecastDetailLineLoc.FieldNo("MC PrePayment"):
+            JobForecastDetailLine.FieldNo("MC PrePayment"):
                 begin
-                    JobLedgerEntryLoc.SetFilter(Type, '%1', JobLedgerEntryLoc.Type::"G/L Account");
-                    JobLedgerEntryLoc.SetRange("Entry Type", JobLedgerEntryLoc."Entry Type"::Usage);
+                    JobLedgerEntry.SetFilter(Type, '%1', Enum::"Job Journal Line Type"::"G/L Account");
+                    JobLedgerEntry.SetRange("Entry Type", Enum::"Job Journal Line Entry Type"::Usage);
                     // ToDo : Advance
                     //JobLedgerEntryLoc.SetRange(Advance, true);
-                    JobLedgerEntryLoc.CalcSums("Total Cost (LCY)");
-                    exit(JobLedgerEntryLoc."Total Cost (LCY)");
+                    JobLedgerEntry.CalcSums("Total Cost (LCY)");
+                    exit(JobLedgerEntry."Total Cost (LCY)");
                 end;
-            JobForecastDetailLineLoc.FieldNo("Sales Profit Actual"):
+            JobForecastDetailLine.FieldNo("Sales Profit Actual"):
                 begin
-                    JobLedgerEntryLoc.SetRange("Entry Type", JobLedgerEntryLoc."Entry Type"::Sale);
-                    JobLedgerEntryLoc.CalcSums("Total Price (LCY)");
-                    exit(-JobLedgerEntryLoc."Total Price (LCY)");
+                    JobLedgerEntry.SetRange("Entry Type", Enum::"Job Journal Line Entry Type"::Sale);
+                    JobLedgerEntry.CalcSums("Total Price (LCY)");
+                    exit(-JobLedgerEntry."Total Price (LCY)");
                 end;
         end;
     end;
@@ -572,40 +601,46 @@ codeunit 50601 "Job Forecast Functions Detail"
               JobForecastDetailLinePar."PSP Line No.", JobForecastDetailLinePar."Budget Line No.");
     end;
 
-    local procedure GetEACPreVersion(JobForecastDetailLinePar: Record HISJobForecastDetailLine; FieldNoPar: Integer): Decimal
+    local procedure GetEACPreVersion(ActualJobForecastDetailLine: Record HISJobForecastDetailLine; FieldNoPar: Integer): Decimal
     var
-        JobForecastDetailLineLoc: Record HISJobForecastDetailLine;
-        JobFCastHdrLoc: Record "KVSPSAJob Forecast Header";
+        JobForecastDetailLine: Record HISJobForecastDetailLine;
+#pragma warning disable AL0432 // RollingPlanning        
+        KVSPSAJobForecastHeader: Record "KVSPSAJob Forecast Header";
+#pragma warning restore AL0432        
     begin
-        JobFCastHdrLoc.Get(JobForecastDetailLinePar."Job Forecast No.");
-        if JobFCastHdrLoc."Based on Forecast No." = '' then
+        KVSPSAJobForecastHeader.Get(ActualJobForecastDetailLine."Job Forecast No.");
+#pragma warning disable AL0432 // RollingPlanning        
+        if KVSPSAJobForecastHeader."Based on Forecast No." = '' then
+#pragma warning restore AL0432
             exit;
 
         // expected values are based on previous forecast
-        JobForecastDetailLineLoc.Reset();
-        JobForecastDetailLineLoc.SetRange("Job Forecast No.", JobFCastHdrLoc."Based on Forecast No.");
-        JobForecastDetailLineLoc.SetRange("Job No.", JobForecastDetailLinePar."Job No.");
-        JobForecastDetailLineLoc.SetRange("Job Budget Name", JobForecastDetailLinePar."Job Budget Name");
-        JobForecastDetailLineLoc.SetRange("PSP Version No.", JobForecastDetailLinePar."PSP Version No.");
-        JobForecastDetailLineLoc.SetRange("PSP Line No.", JobForecastDetailLinePar."PSP Line No.");
-        JobForecastDetailLineLoc.SetRange("Budget Line No.", JobForecastDetailLinePar."Budget Line No.");
-        JobForecastDetailLineLoc.SetRange("Phase Code", JobForecastDetailLinePar."Phase Code");
-        JobForecastDetailLineLoc.SetRange("Task Code", JobForecastDetailLinePar."Task Code");
-        JobForecastDetailLineLoc.SetRange("Step Code", JobForecastDetailLinePar."Step Code");
-        JobForecastDetailLineLoc.SetRange("Work Package Code", JobForecastDetailLinePar."Work Package Code");
-        if not JobForecastDetailLineLoc.FindFirst() then
+        JobForecastDetailLine.Reset();
+#pragma warning disable AL0432 // RollingPlanning        
+        JobForecastDetailLine.SetRange("Job Forecast No.", KVSPSAJobForecastHeader."Based on Forecast No.");
+#pragma warning restore AL0432        
+        JobForecastDetailLine.SetRange("Job No.", ActualJobForecastDetailLine."Job No.");
+        JobForecastDetailLine.SetRange("Job Budget Name", ActualJobForecastDetailLine."Job Budget Name");
+        JobForecastDetailLine.SetRange("PSP Version No.", ActualJobForecastDetailLine."PSP Version No.");
+        JobForecastDetailLine.SetRange("PSP Line No.", ActualJobForecastDetailLine."PSP Line No.");
+        JobForecastDetailLine.SetRange("Budget Line No.", ActualJobForecastDetailLine."Budget Line No.");
+        JobForecastDetailLine.SetRange("Phase Code", ActualJobForecastDetailLine."Phase Code");
+        JobForecastDetailLine.SetRange("Task Code", ActualJobForecastDetailLine."Task Code");
+        JobForecastDetailLine.SetRange("Step Code", ActualJobForecastDetailLine."Step Code");
+        JobForecastDetailLine.SetRange("Work Package Code", ActualJobForecastDetailLine."Work Package Code");
+        if not JobForecastDetailLine.FindFirst() then
             exit;
         case FieldNoPar of
-            JobForecastDetailLineLoc.FieldNo("H Expected"):
-                exit(JobForecastDetailLineLoc."H EAC");
-            JobForecastDetailLineLoc.FieldNo("PC Expected"):
-                exit(JobForecastDetailLineLoc."PC EAC");
-            JobForecastDetailLineLoc.FieldNo("MC Expected"):
-                exit(JobForecastDetailLineLoc."MC EAC");
-            JobForecastDetailLineLoc.FieldNo("Total Cost Expected"):
-                exit(JobForecastDetailLineLoc."PC EAC" + JobForecastDetailLineLoc."MC EAC");
-            JobForecastDetailLineLoc.FieldNo("Sales Profit Expected"):
-                exit(JobForecastDetailLineLoc."Sales Profit EAC");
+            JobForecastDetailLine.FieldNo("H Expected"):
+                exit(JobForecastDetailLine."H EAC");
+            JobForecastDetailLine.FieldNo("PC Expected"):
+                exit(JobForecastDetailLine."PC EAC");
+            JobForecastDetailLine.FieldNo("MC Expected"):
+                exit(JobForecastDetailLine."MC EAC");
+            JobForecastDetailLine.FieldNo("Total Cost Expected"):
+                exit(JobForecastDetailLine."PC EAC" + JobForecastDetailLine."MC EAC");
+            JobForecastDetailLine.FieldNo("Sales Profit Expected"):
+                exit(JobForecastDetailLine."Sales Profit EAC");
             else
                 Error(C_KVS_InternalError);
         end;
@@ -650,14 +685,16 @@ codeunit 50601 "Job Forecast Functions Detail"
 
     local procedure GetFCHistDataEntryNo(): Integer
     var
-        FCHistDataLoc: Record "KVSPSAFC Hist. Data";
+#pragma warning disable AL0432 // RollingPlanning        
+        KVSPSAFCHistData: Record "KVSPSAFC Hist. Data";
+#pragma warning restore AL0432    
     begin
-        FCHistDataLoc.Reset();
-        FCHistDataLoc.LockTable();
-        if not FCHistDataLoc.FindLast() then
+        KVSPSAFCHistData.Reset();
+        KVSPSAFCHistData.LockTable();
+        if not KVSPSAFCHistData.FindLast() then
             exit(1);
 
-        exit(FCHistDataLoc."Entry No." + 1);
+        exit(KVSPSAFCHistData."Entry No." + 1);
     end;
 
     local procedure GetJobSetup()
@@ -670,63 +707,67 @@ codeunit 50601 "Job Forecast Functions Detail"
 
     local procedure GetPurchaseCommitment(JobForecastDetailLinePar: Record HISJobForecastDetailLine; FieldNoPar: Integer): Decimal
     var
-        JobForecastDetailLineLoc: Record HISJobForecastDetailLine;
-        FCHistDataLoc: Record "KVSPSAFC Hist. Data";
-        JobTimeLedgerEntryLoc: Record KVSPSAJobTimeLedgerEntry;
-        ExtPSAJobBudgetLineLoc: Codeunit "HISExt. PSA Job Budget Line";
+        JobForecastDetailLine: Record HISJobForecastDetailLine;
+#pragma warning disable AL0432 // RollingPlanning        
+        KVSPSAFCHistData: Record "KVSPSAFC Hist. Data";
+#pragma warning restore AL0432    
+        JobTimeLedgerEntry: Record KVSPSAJobTimeLedgerEntry;
+        ExtPSAJobBudgetLine: Codeunit "HISExt. PSA Job Budget Line";
     begin
         //Definitions of Parameter:
         //FieldNoPar = Field ID for the calculated Value
-        if FieldNoPar = JobForecastDetailLineLoc.FieldNo("MC Stock Commitment") then
-            exit(ExtPSAJobBudgetLineLoc.CalcStockLiability(PSAJobBudgetLine));
+        if FieldNoPar = JobForecastDetailLine.FieldNo("MC Stock Commitment") then
+            exit(ExtPSAJobBudgetLine.CalcStockLiability(PSAJobBudgetLine));
 
-        if (FieldNoPar = JobForecastDetailLineLoc.FieldNo("H Confirmation")) or
-            (FieldNoPar = JobForecastDetailLineLoc.FieldNo("PC Confirmation"))
+        if (FieldNoPar = JobForecastDetailLine.FieldNo("H Confirmation")) or
+            (FieldNoPar = JobForecastDetailLine.FieldNo("PC Confirmation"))
         then begin
-            Clear(JobTimeLedgerEntryLoc);
-            JobTimeLedgerEntryLoc.SetCurrentKey(
+            Clear(JobTimeLedgerEntry);
+            JobTimeLedgerEntry.SetCurrentKey(
               "Job No.", "Work Package Code", "Phase Code", "Task Code", "Step Code", "Resource No.", "Posting Date", "Budget Line No.");
-            JobTimeLedgerEntryLoc.SetRange("Job No.", JobForecastDetailLinePar."Job No.");
-            JobTimeLedgerEntryLoc.SetRange("Work Package Code", JobForecastDetailLinePar."Work Package Code");
-            JobTimeLedgerEntryLoc.SetRange("Phase Code", JobForecastDetailLinePar."Phase Code");
-            JobTimeLedgerEntryLoc.SetRange("Task Code", JobForecastDetailLinePar."Task Code");
-            JobTimeLedgerEntryLoc.SetRange("Step Code", JobForecastDetailLinePar."Step Code");
-            JobTimeLedgerEntryLoc.SetRange("Budget Line No.", JobForecastDetailLinePar."Budget Line No.");
-            JobTimeLedgerEntryLoc.SetRange("Transfered into Job", false);
+            JobTimeLedgerEntry.SetRange("Job No.", JobForecastDetailLinePar."Job No.");
+            JobTimeLedgerEntry.SetRange("Work Package Code", JobForecastDetailLinePar."Work Package Code");
+            JobTimeLedgerEntry.SetRange("Phase Code", JobForecastDetailLinePar."Phase Code");
+            JobTimeLedgerEntry.SetRange("Task Code", JobForecastDetailLinePar."Task Code");
+            JobTimeLedgerEntry.SetRange("Step Code", JobForecastDetailLinePar."Step Code");
+            JobTimeLedgerEntry.SetRange("Budget Line No.", JobForecastDetailLinePar."Budget Line No.");
+            JobTimeLedgerEntry.SetRange("Transfered into Job", false);
             case FieldNoPar of
-                JobForecastDetailLineLoc.FieldNo("H Confirmation"):
+                JobForecastDetailLine.FieldNo("H Confirmation"):
                     begin
-                        JobTimeLedgerEntryLoc.CalcSums("Quantity (Base)");
-                        exit(JobTimeLedgerEntryLoc."Quantity (Base)");
+                        JobTimeLedgerEntry.CalcSums("Quantity (Base)");
+                        exit(JobTimeLedgerEntry."Quantity (Base)");
                     end;
-                JobForecastDetailLineLoc.FieldNo("PC Confirmation"):
+                JobForecastDetailLine.FieldNo("PC Confirmation"):
                     begin
-                        JobTimeLedgerEntryLoc.CalcSums("Total Cost (LCY)");
-                        exit(JobTimeLedgerEntryLoc."Total Cost (LCY)");
+                        JobTimeLedgerEntry.CalcSums("Total Cost (LCY)");
+                        exit(JobTimeLedgerEntry."Total Cost (LCY)");
                     end;
                 else
                     Error(C_KVS_InternalError);
             end;
         end;
 
-        FCHistDataLoc.Reset();
-        FCHistDataLoc.SetCurrentKey("Job Forecast No.", "Job Forecast Line No.", "Table No.");
-        FCHistDataLoc.SetRange("Job Forecast No.", JobForecastDetailLinePar."Job Forecast No.");
-        FCHistDataLoc.SetRange("Job Forecast Line No.", JobForecastDetailLinePar."Job Forecast Line No.");
-        FCHistDataLoc.SetRange(HISJobForecastDetailLineNo, JobForecastDetailLinePar."Detail Line No.");
-        FCHistDataLoc.SetRange("Table No.", Database::"Purchase Line");
+        KVSPSAFCHistData.Reset();
+        KVSPSAFCHistData.SetCurrentKey("Job Forecast No.", "Job Forecast Line No.", "Table No.");
+        KVSPSAFCHistData.SetRange("Job Forecast No.", JobForecastDetailLinePar."Job Forecast No.");
+        KVSPSAFCHistData.SetRange("Job Forecast Line No.", JobForecastDetailLinePar."Job Forecast Line No.");
+#pragma warning disable AL0432 // RollingPlanning        
+        KVSPSAFCHistData.SetRange(HISJobForecastDetailLineNo, JobForecastDetailLinePar."Detail Line No.");
+#pragma warning restore AL0432        
+        KVSPSAFCHistData.SetRange("Table No.", Database::"Purchase Line");
         case FieldNoPar of
-            JobForecastDetailLineLoc.FieldNo("PC Purch. Comm."):
-                FCHistDataLoc.SetRange(Type, FCHistDataLoc.Type::Resource);
-            JobForecastDetailLineLoc.FieldNo("MC Confirmation"):
+            JobForecastDetailLine.FieldNo("PC Purch. Comm."):
+                KVSPSAFCHistData.SetRange(Type, KVSPSAFCHistData.Type::Resource);
+            JobForecastDetailLine.FieldNo("MC Confirmation"):
 
-                FCHistDataLoc.SetFilter(Type, '%1|%2', FCHistDataLoc.Type::Item, FCHistDataLoc.Type::"G/L Account");
+                KVSPSAFCHistData.SetFilter(Type, '%1|%2', KVSPSAFCHistData.Type::Item, KVSPSAFCHistData.Type::"G/L Account");
             else
                 Error(C_KVS_InternalError);
         end;
 
-        FCHistDataLoc.CalcSums("Amount (LCY)");
-        exit(FCHistDataLoc."Amount (LCY)");
+        KVSPSAFCHistData.CalcSums("Amount (LCY)");
+        exit(KVSPSAFCHistData."Amount (LCY)");
     end;
 
     local procedure GetTotalPriceActualValuesJLE(FieldNoPar: Integer): Decimal
@@ -760,11 +801,15 @@ codeunit 50601 "Job Forecast Functions Detail"
             ValueVar := 0;
     end;
 
+#pragma warning disable AL0432 // RollingPlanning        
     local procedure TransferBudgetLines(var KVSPSAJobPSPLine: Record KVSPSAJobPSPLine; var KVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line")
+#pragma warning restore AL0432
     var
         JobForecastDetailLine: Record HISJobForecastDetailLine;
         KVSPSAJobBudgetLine: Record "KVSPSA Job Budget Line";
+#pragma warning disable AL0432 // RollingPlanning        
         KVSPSAJobForecastHeader: Record "KVSPSAJob Forecast Header";
+#pragma warning restore AL0432        
         LineNo: Integer;
     begin
         KVSPSAJobForecastLine.TestField("Job Forecast No.");
@@ -836,8 +881,10 @@ codeunit 50601 "Job Forecast Functions Detail"
         until KVSPSAJobBudgetLine.Next() = 0;
     end;
 
+#pragma warning disable AL0432 // RollingPlanning        
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions", KVSPSAOnBeforeInsertFCHistDataFromJobLedgerEntry, '', false, false)]
     local procedure CopyAdditionFieldsBeforeInsertFCHistDataFromJobLedgerEntry(var FCHistData: Record "KVSPSAFC Hist. Data"; var JobLedgerEntry: Record "Job Ledger Entry")
+#pragma warning restore AL0432
     var
         FCHIstdataAdd: Record HISFCHistDataAdd;
         JobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
@@ -854,28 +901,35 @@ codeunit 50601 "Job Forecast Functions Detail"
         FCHIstdataAdd.Modify(false);
     end;
 
+#pragma warning disable AL0432 // RollingPlanning        
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions", KVSPSAOnAfterTransferedAllDataForJobForecastLineFromPSPLine, '', false, false)]
     local procedure CreateBudgetlinesOnAfterTransferedAllDataForJobForecastLineFromPSPLine(var JobForecastLine: Record "KVSPSAJob Forecast Line"; var JobPSPLine: Record KVSPSAJobPSPLine)
+#pragma warning restore AL0432
     begin
         TransferBudgetLines(JobPSPLine, JobForecastLine);
     end;
 
+#pragma warning disable AL0432 // RollingPlanning        
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions", KVSPSAOnBeforeInsertFCHistDataFromPurchLine, '', false, false)]
     local procedure FillAmtWithOHFieldBeforeInsertFCHistDataFromPurchLine(var FCHistData: Record "KVSPSAFC Hist. Data"; var PurchaseLine: Record "Purchase Line")
+#pragma warning restore AL0432
     begin
         FCHistData."Amount (LCY)" := PurchaseLine.HISOutstAmtWithOHLvl1LCY;
     end;
 
+#pragma warning disable AL0432 // RollingPlanning        
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions", KVSPSAOnSetFilterHistData, '', false, false)]
     local procedure SetDetailLineNoFilterOnSetFilterHistData(var FCHistData: Record "KVSPSAFC Hist. Data")
     begin
         FCHistData.SetRange(HISJobForecastDetailLineNo, 0);
     end;
+#pragma warning restore AL0432
 
+#pragma warning disable AL0432 // RollingPlanning        
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions", KVSPSAOnBeforeInsertJobForecastLineFromPSPLine, '', false, false)]
     local procedure TransferEffortRangeOnBeforeInsertJobForecastLineFromPSPLine(var JobForecastLine: Record "KVSPSAJob Forecast Line"; var JobPSPLine: Record KVSPSAJobPSPLine)
     begin
         JobForecastLine."HISEffort Range Code" := JobPSPLine."HISEffort Range Code";
     end;
-}
 #pragma warning restore AL0432
+}

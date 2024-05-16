@@ -13,10 +13,12 @@ table 50801 "HISOutline Agreement"
             Caption = 'No.';
 
             trigger OnValidate()
+            var
+                NoSeries: Codeunit "No. Series";
             begin
                 if "No." <> xRec."No." then begin
                     OutlineAgreementSetup.Get();
-                    NoSeriesMgt.TestManual(OutlineAgreementSetup."Outline Agreement Nos.");
+                    NoSeries.TestManual(OutlineAgreementSetup."Outline Agreement Nos.");
                     "No. Series" := '';
                 end;
             end;
@@ -146,11 +148,16 @@ table 50801 "HISOutline Agreement"
     }
 
     trigger OnInsert()
+    var
+        NoSeries: Codeunit "No. Series";
     begin
-        if "No." = '' then begin
+        if Rec."No." = '' then begin
             OutlineAgreementSetup.Get();
             OutlineAgreementSetup.TestField("Outline Agreement Nos.");
-            NoSeriesMgt.InitSeries(OutlineAgreementSetup."Outline Agreement Nos.", xRec."No. Series", 0D, "No.", "No. Series");
+            Rec."No. Series" := OutlineAgreementSetup."Outline Agreement Nos.";
+            if NoSeries.AreRelated(Rec."No. Series", xrec."No. Series") then
+                Rec."No. Series" := xrec."No. Series";
+            Rec."No." := NoSeries.GetNextNo(Rec."No. Series", 0D);
         end;
     end;
 
@@ -162,23 +169,22 @@ table 50801 "HISOutline Agreement"
 
     var
         OutlineAgreementSetup: Record "HISOutline Agreement Setup";
-        NoSeriesMgt: Codeunit NoSeriesManagement;
         HasGotOutlineAgreementSetup: Boolean;
         C_KVS_ConfirmCustomerChangeIfUsedQst: Label '%1 %2 has been used in job planning or posting, do you want to change the customer anyway?';
         C_KVS_UsedDeleteErr: Label 'You cannot delete %1 %2 because the record is used.', Comment = 'You cannot delete Outline Agreement ABC001 because the record is used.';
 
     procedure AssistEdit(OldOutlineAgreementPar: Record "HISOutline Agreement"): Boolean
     var
-        OutlineAgreementLoc: Record "HISOutline Agreement";
+        OutlineAgreement: Record "HISOutline Agreement";
+        NoSeries: Codeunit "No. Series";
+        x: Record "Sales Header";
     begin
-        OutlineAgreementLoc := Rec;
+        OutlineAgreement := Rec;
         OutlineAgreementSetup.Get();
         OutlineAgreementSetup.TestField("Outline Agreement Nos.");
-        if NoSeriesMgt.SelectSeries(OutlineAgreementSetup."Outline Agreement Nos.", OldOutlineAgreementPar."No. Series", OutlineAgreementLoc."No. Series") then begin
-            OutlineAgreementSetup.Get();
-            OutlineAgreementSetup.TestField("Outline Agreement Nos.");
-            NoSeriesMgt.SetSeries(OutlineAgreementLoc."No.");
-            Rec := OutlineAgreementLoc;
+        if NoSeries.LookupRelatedNoSeries(OutlineAgreementSetup."Outline Agreement Nos.", Rec."No. Series") then begin
+            OutlineAgreement."No." := NoSeries.GetNextNo(Rec."No. Series");
+            Rec := OutlineAgreement;
             exit(true);
         end;
     end;
