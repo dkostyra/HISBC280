@@ -104,7 +104,7 @@ table 50031 "HISEPlan BOM Import"
         {
             Caption = 'Work Package Code';
         }
-        field(100; Direction; Enum HISEplanDirections)
+        field(100; Direction; Enum HISEplanDirection)
 
         {
             Caption = 'Direction';

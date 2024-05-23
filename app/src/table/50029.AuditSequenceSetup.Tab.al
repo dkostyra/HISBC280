@@ -59,7 +59,7 @@ table 50029 "HISAudit Sequence Setup"
         {
             Caption = 'Reference Name';
         }
-        field(10; "Audit Period"; Enum HISAuditPeriods)
+        field(10; "Audit Period"; Enum HISAuditPeriod)
         {
             Caption = 'Audit Period';
         }

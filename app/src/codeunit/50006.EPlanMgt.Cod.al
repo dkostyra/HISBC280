@@ -1297,7 +1297,7 @@ codeunit 50006 "HISEPlan Mgt"
                 NextEplanNo += 1;
                 rEPlanBOM.Init();
                 rEPlanBOM."Entry No." := NextEplanNo;
-                rEPlanBOM.Direction := Enum::HISEplanDirections::Import;
+                rEPlanBOM.Direction := Enum::HISEplanDirection::Import;
                 rEPlanBOM.Treated := false;
                 rEPlanBOM.ExternalMainName := CurrMainName;
                 rEPlanBOM.ExternalGroupName := CurrGroupName;

@@ -13,7 +13,7 @@ table 50012 HISEquipment
             AutoIncrement = true;
             Caption = 'ID';
         }
-        field(2; Type; Enum HISEquipmentTypes)
+        field(2; Type; Enum HISEquipmentType)
         {
             Caption = 'Type';
 
@@ -337,7 +337,7 @@ table 50012 HISEquipment
             Editable = false;
             FieldClass = FlowField;
         }
-        field(35; "Latest Test Result"; Enum HISEquipmentTestResults)
+        field(35; "Latest Test Result"; Enum HISEquipmentTestResult)
         {
             CalcFormula = lookup("HISEquipment Check Entry"."Test Result" where("Equipment No." = field("Equipment No."),
                                                                               "Entry Type" = const(Test),

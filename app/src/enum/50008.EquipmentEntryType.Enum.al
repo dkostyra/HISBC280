@@ -1,4 +1,4 @@
-enum 50008 HISEquipmentEntryTypes
+enum 50008 HISEquipmentEntryType
 {
     value(0; "") { Caption = ''; }
     value(1; Handover) { Caption = 'Handover'; }

@@ -32,7 +32,7 @@ report 50051 "HISSet Audit Mandatory"
                 dDateBegin := CalculateBeginDate(AuditSeq);
 
                 CalcFields(Amount);
-                if AuditSeq."Audit Period" <> Enum::HISAuditPeriods::Always then begin
+                if AuditSeq."Audit Period" <> Enum::HISAuditPeriod::Always then begin
                     AuditHeader.SetRange("Audit Type", AuditHeader."Audit Type"::Vendor);
                     AuditHeader.SetRange("Audit Reference", "Buy-from Vendor No.");
                     if "HISaWF - Project No." <> '' then
@@ -74,23 +74,23 @@ report 50051 "HISSet Audit Mandatory"
         dDateBegin: Date;
     begin
         case AuditSeq."Audit Period" of
-            Enum::HISAuditPeriods::Year:
+            Enum::HISAuditPeriod::Year:
 
                 dDateBegin := DMY2Date(1, 1, Date2DMY(WorkDate(), 3));
-            Enum::HISAuditPeriods::Month:
+            Enum::HISAuditPeriod::Month:
 
                 dDateBegin := DMY2Date(1, Date2DMY(WorkDate(), 2), Date2DMY(WorkDate(), 3));
-            Enum::HISAuditPeriods::Week:
+            Enum::HISAuditPeriod::Week:
                 begin
                     rCalendar.SetRange("Period Type", rCalendar."Period Type"::Week);
                     rCalendar.SetFilter("Period Start", '<=%1', WorkDate());
                     rCalendar.FindLast();
                     dDateBegin := rCalendar."Period Start";
                 end;
-            Enum::HISAuditPeriods::Always:
+            Enum::HISAuditPeriod::Always:
 
                 dDateBegin := 0D;
-            Enum::HISAuditPeriods::Quarter:
+            Enum::HISAuditPeriod::Quarter:
                 begin
                     rCalendar.SetRange("Period Type", rCalendar."Period Type"::Quarter);
                     rCalendar.SetFilter("Period Start", '<=%1', WorkDate());
