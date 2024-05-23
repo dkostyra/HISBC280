@@ -732,12 +732,6 @@ report 50084 "HIS Unposted Job - Shipment"
                         OutputNo += 1;
                 end;
 
-                trigger OnPostDataItem()
-                begin
-                    //IF NOT CurrReport.PREVIEW THEN
-                    //  ShptCountPrinted.RUN("Sales Shipment Header");
-                end;
-
                 trigger OnPreDataItem()
                 begin
                     NoOfLoops := 1 + Abs(NoOfCopies);
@@ -768,16 +762,13 @@ report 50084 "HIS Unposted Job - Shipment"
 
                                 FormatAddress.Company(CompanyAddrLeft, CompanyInfo);
                         end;
-                    // DAKO++
                 end else begin
                     Clear(CompanyInfoLeft.Picture);
                     Clear(CompanyInfoCenter.Picture);
                     Clear(CompanyInfoRight.Picture);
                 end;
-                // start psa011.tmi
                 if PrintOnNotePaper then
                     Clear(CompanyInfo.Picture);
-                // stop psa010.tmi, psa011.tmi
 
                 if "Salesperson Code" = '' then begin
                     SalesPurchPerson.Init();
@@ -786,12 +777,14 @@ report 50084 "HIS Unposted Job - Shipment"
                     SalesPurchPerson.Get("Salesperson Code");
                     SalesPersonText := Text000;
                 end;
-                if "Your Reference" = '' then
+#pragma warning disable AL0432 // TODO Remove Pragma with 24.2
+                if "Job Document Header"."Your Reference" = '' then
                     ReferenceText := ''
                 else
-                    ReferenceText := FieldCaption("Your Reference");
-                // TODO Function Accessible in Next PSA
-                // KVSPSAFormatAddress.JobShptShipTo(ShipToAddr, "Job Document Header");
+                    ReferenceText := "Job Document Header".FieldCaption("Your Reference");
+#pragma warning restore AL0432
+
+                KVSPSAFormatAddress.JobShptShipTo(ShipToAddr, "Job Document Header");
 
                 if not Job.Get("Job No.") then
                     Job.Init();

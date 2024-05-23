@@ -81,7 +81,7 @@
       "id": "8bb96677-5112-4566-b742-12eebbb9a058",
       "name": "EOS Administration Library",
       "publisher": "EOS Solutions",
-      "version": "24.0.21.0"
+      "version": "24.0.24.0"
     },
     {
       "id": "2a860a43-0051-47d8-bdcc-c2130b8c2ce1",
@@ -135,7 +135,7 @@
       "id": "bff07a0c-ab47-4ad9-ba73-aceb7366d1a7",
       "name": "Advance Payment",
       "publisher": "Kumavision AG",
-      "version": "24.0.520.0"
+      "version": "24.1.592.0"
     },
     {
       "id": "8109c482-d5a0-4243-985c-6d7865f1ed01",
@@ -147,7 +147,7 @@
       "id": "2c03e548-534c-4aaa-9127-c190168991a0",
       "name": "KUMAVISION base",
       "publisher": "Kumavision AG",
-      "version": "24.0.1397.0"
+      "version": "24.1.1695.0"
     },
     {
       "id": "2b6ee9f5-d5ac-4624-beee-d0c03606b396",
@@ -159,7 +159,7 @@
       "id": "6003a675-2260-430c-9145-66701a1cf8e3",
       "name": "KUMAVISION project",
       "publisher": "Kumavision AG",
-      "version": "24.0.1099.0"
+      "version": "24.1.1345.0"
     },
     {
       "id": "ca605aca-d6df-42aa-9297-5c8300eb3ba1",
@@ -231,7 +231,7 @@
       "id": "69c504c7-97fb-475c-a8a4-8772f9fe0d99",
       "name": "KUMAVISION Sharepoint Interface Post Indexing",
       "publisher": "Kumavision AG",
-      "version": "23.3.18.0"
+      "version": "24.1.24.0"
     },
     {
       "id": "598290e2-a4b7-4545-9b5e-cd2e9b19d9db",

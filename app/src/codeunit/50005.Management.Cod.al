@@ -304,7 +304,9 @@ codeunit 50005 "HIS Management"
         KVSPSAJobDocumentHeader.Insert(true);
         KVSPSAJobDocumentHeader.Validate("Sell-to Customer No.", pSalesOrderHeader."Sell-to Customer No.");
 
-        KVSPSAJobDocumentHeader."Your Reference" := CopyStr(pSalesOrderHeader."Your Reference", 1, 30);
+#pragma warning disable AL0432 // TODO: - 24.2
+        KVSPSAJobDocumentHeader."Your Reference" := CopyStr(pSalesOrderHeader."Your Reference", 1, Maxstrlen(KVSPSAJobDocumentHeader."Your Reference"));
+#pragma warning restore AL0432 // TODO: - 24.2
         KVSPSAJobDocumentHeader.Validate("Order Date", pSalesOrderHeader."Order Date");
         KVSPSAJobDocumentHeader.Validate("Posting Date", pSalesOrderHeader."Posting Date");
         KVSPSAJobDocumentHeader.Validate("Shipment Date", pSalesOrderHeader."Shipment Date");
