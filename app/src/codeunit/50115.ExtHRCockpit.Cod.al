@@ -1,4 +1,4 @@
-codeunit 50115 "HISExt. HR Cockpit"
+codeunit 50115 HISExtHRCockpit
 {
     var
         GlobalHRCockpitSetup: Record "KVSPSAHR Cockpit Setup";
@@ -9,8 +9,7 @@ codeunit 50115 "HISExt. HR Cockpit"
         C_KVS_ModuleDeactivatedErr: Label 'The usage of the module %2 is not defined in %1.';
         C_KVS_NameChangeQst: Label '%1 is different to the employee name. The employee name will be used as %1. Do you want to go on with your selection?';
 
-    // TODO - New PSA
-    // [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSATVHRCockpitMgt, KVSPSATVOnBeforeModifyEmployeeFieldLineTVXInInitTempVisionEmployeeWorkTimes, '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSATVHRCockpitMgt, KVSPSATVOnBeforeModifyEmployeeFieldLineTVXInInitTempVisionEmployeeWorkTimes, '', false, false)]
     local procedure ChangeValidationSequencenBeforeModifyEmployeeFieldLineTVXInInitTempVisionEmployeeWorkTimes(var KVSPSAHRCockpit: Record "KVSPSAHR Cockpit"; var EmployeeFieldLineTVX: Record EmployeeFieldLineTVX)
     begin
         EmployeeFieldLineTVX."Superior No. 1 mandatory" := false;
@@ -183,10 +182,7 @@ codeunit 50115 "HISExt. HR Cockpit"
     local procedure TransferOwnFieldsOnFillFieldsFromResource(var HRCockpit: Record "KVSPSAHR Cockpit"; Resource: Record Resource)
     begin
         HRCockpit."HISEffort Type Code" := Resource."HISEffort Type Code";
-
     end;
-
-
 
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnUpsertEmployeeAfterModifyEmployee, '', false, false)]
     local procedure TransferOwnFieldsOnUpsertEmployee(var HRCockpit: Record "KVSPSAHR Cockpit"; var Employee: Record Employee)

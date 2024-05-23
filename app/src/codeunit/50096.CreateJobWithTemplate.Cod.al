@@ -1,7 +1,6 @@
 codeunit 50096 HISCreateJobWithTemplate
 {
-    // TODO PSA NEW
-    //[EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSACreate Job With Template", KVSPSAOnBeforeInitNoSeries, '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSACreate Job With Template", KVSPSAOnBeforeInitNoSeries, '', false, false)]
     local procedure GetJobNoOnBeforeInitNoSeries(var JobTemplate: Record "KVSPSAJob Template"; var Job: Record Job; xJob: Record Job; var IsHandled: Boolean)
     var
         JobSetup: Record "Jobs Setup";

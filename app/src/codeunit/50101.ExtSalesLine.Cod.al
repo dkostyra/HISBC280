@@ -41,11 +41,8 @@ codeunit 50101 "HISExt. Sales Line"
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnValidateTypeOnCopyFromTempSalesLine, '', false, false)]
     local procedure KeepAdvanceEntryNoOnValidateTypeOnCopyFromTempSalesLine(var SalesLine: Record "Sales Line"; var TempSalesLine: Record "Sales Line" temporary)
     begin
-        // HIS445.DAKO++
-        // TODO : KUMA Advance
-        // SalesLine."Entry No. Advance Entry" := TempSalesLine."Entry No. Advance Entry";
-        // SalesLine."Entry No. Planning Entry" := TempSalesLine."Entry No. Planning Entry";
-        // HIS445.DAKO--
+        SalesLine."KVSADVEntry No. Advance Entry" := TempSalesLine."KVSADVEntry No. Advance Entry";
+        SalesLine."KVSADVEntry No. Planning Entry" := TempSalesLine."KVSADVEntry No. Planning Entry";
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSKBASalesLib, OnBeforeCheckPrintLineInTabSalesLine, '', false, false)]

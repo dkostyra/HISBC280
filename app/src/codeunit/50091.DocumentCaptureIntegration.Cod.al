@@ -179,67 +179,68 @@ codeunit 50091 HISDocumentCaptureIntegration
         ShowPOFullyReceivedAndInvoiMsg := false;
     end;
 
-    // ToDo : Missing Event
-    // [EventSubscriber(ObjectType::Codeunit, 6085709, 'OnFindOpenPurchLinesCalcAvailableQty', '', true, false)]
-    // local procedure MatchFullQtyPurchDocMgtOnFindOpenPurchLinesCalcAvailableQty(DocumentNo: Code[20]; var PurchLine: Record "Purchase Line"; var AvailableQty: Decimal)
-    // begin
-    //     if not IsDocumentOrderConfirmation(DocumentNo) then
-    //         exit;
+    // TODO - 24.2
+    // [EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Purch. Doc. - Management", OnFindOpenPurchLinesCalcAvailableQty, '', true, false)]
+    local procedure MatchFullQtyPurchDocMgtOnFindOpenPurchLinesCalcAvailableQty(DocumentNo: Code[20]; var PurchLine: Record "Purchase Line"; var AvailableQty: Decimal)
+    begin
+        if not IsDocumentOrderConfirmation(DocumentNo) then
+            exit;
 
-    //     AvailableQty := AvailableQty - PurchLine."Outstanding Quantity" + PurchLine.Quantity;
-    // end;
-    // ToDo : Missing Event
+        AvailableQty := AvailableQty - PurchLine."Outstanding Quantity" + PurchLine.Quantity;
+    end;
 
-    // [EventSubscriber(ObjectType::Codeunit, 6085709, 'OnAfterSetFiltersAutoMatchOpenPurchDoc', '', true, false)]
-    // local procedure AllowMatchForReceivedPurchLinesPurchDocMgtOnAfterSetFiltersAutoMatchOpenPurchDoc(Document: Record "CDC Document"; DocumentLine: Record "CDC Temp. Document Line" temporary; Template: Record "CDC Template"; OrderNo: Code[20]; PurchDocType: Option Receipt,"Return Shipment","Order","Return Order"; var PurchLine: Record "Purchase Line"; var Stop: Boolean)
-    // begin
-    //     if not IsDocumentOrderConfirmation(Document."No.") then
-    //         exit;
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Purch. Doc. - Management", OnAfterSetFiltersAutoMatchOpenPurchDocument, '', true, false)]
+    local procedure AllowMatchForReceivedPurchLinesPurchDocMgtOnAfterSetFiltersAutoMatchOpenPurchDoc(Document: Record "CDC Document"; DocumentLine: Record "CDC Temp. Document Line" temporary; Template: Record "CDC Template"; PurchDocType: Option Receipt,"Return Shipment","Order","Return Order"; var PurchLine: Record "Purchase Line"; var Stop: Boolean)
+    begin
+        if not IsDocumentOrderConfirmation(Document."No.") then
+            exit;
 
-    //     PurchLine.SetRange("Outstanding Quantity");
-    // end;
+        PurchLine.SetRange("Outstanding Quantity");
+    end;
 
-    // ToDo : GetPurchLinesMatchedQty
-    // [EventSubscriber(ObjectType::Codeunit, 6085709, 'OnAfterCalcAvailMatchQtyAutoMatchOpenPurchDoc', '', true, false)]
-    // local procedure MatchFullQtyPurchDocMgtOnAfterCalcAvailMatchQtyAutoMatchOpenPurchDoc(Document: Record "CDC Document"; DocumentLine: Record "CDC Temp. Document Line" temporary; Template: Record "CDC Template"; PurchLine: Record "Purchase Line"; var AvailableMatchQty: Decimal)
-    // var
-    //     PurchDocManagementLoc: Codeunit "CDC Purch. Doc. - Management";
-    // begin
-    //     if not IsDocumentOrderConfirmationByDoc(Document) then
-    //         exit;
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Purch. Doc. - Management", OnAfterCalcAvailMatchQtyAutoMatchOpenPurchDoc, '', true, false)]
+    local procedure MatchFullQtyPurchDocMgtOnAfterCalcAvailMatchQtyAutoMatchOpenPurchDoc(Document: Record "CDC Document"; DocumentLine: Record "CDC Temp. Document Line" temporary; Template: Record "CDC Template"; PurchLine: Record "Purchase Line"; var AvailableMatchQty: Decimal)
+    var
+        CDCPurchDocManagement: Codeunit "CDC Purch. Doc. - Management";
+    begin
+        if not IsDocumentOrderConfirmationByDoc(Document) then
+            exit;
 
-    //     if PurchDocManagementLoc.GetPurchLineMatchedQty(PurchLine) = 0 then begin
-    //         // First match -> we'll allow overdelivery undefinetely
-    //         AvailableMatchQty := 2000000000;
-    //     end else begin
-    //         // Successive match -> we'll allod match till the fully original order qty is reached
-    //         AvailableMatchQty := AvailableMatchQty - PurchLine."Outstanding Quantity" + PurchLine.Quantity;
-    //     end;
-    // end;
-    // ToDo : Missing Event
-    // [EventSubscriber(ObjectType::Codeunit, 6085709, 'OnUpdateMatchedQuantityBeforeCheckOvermatch', '', true, false)]
-    // local procedure AllowManualOverMatchPurchDocMgtOnUpdateMatchedQuantityBeforeCheckOvermatch(var Document: Record "CDC Document"; PurchLine: Record "Purchase Line"; MatchedToQuantity: Decimal; QtyAvailableOnMatchedToLine: Decimal; TotalMatchedQty: Decimal; PrevMatchedQty: Decimal; var Handled: Boolean)
-    // begin
-    //     if MatchedToQuantity = 0 then
-    //         exit;
-    //     if not IsDocumentOrderConfirmationByDoc(Document) then
-    //         exit;
+        // TODO 24.2
+        /*
+        if CDCPurchDocManagement.GetPurchLineMatchedQty(PurchLine) = 0 then begin
+            // First match -> we'll allow overdelivery undefinetely
+            AvailableMatchQty := 2000000000;
+        end else begin
+            // Successive match -> we'll allod match till the fully original order qty is reached
+            AvailableMatchQty := AvailableMatchQty - PurchLine."Outstanding Quantity" + PurchLine.Quantity;
+        end;
+        */
+    end;
 
-    //     Handled := true;
+    // TODO 24.2
+    //[EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Purch. Doc. - Management", OnUpdateMatchedQuantityBeforeCheckOvermatch, '', true, false)]
+    local procedure AllowManualOverMatchPurchDocMgtOnUpdateMatchedQuantityBeforeCheckOvermatch(var Document: Record "CDC Document"; PurchLine: Record "Purchase Line"; MatchedToQuantity: Decimal; QtyAvailableOnMatchedToLine: Decimal; TotalMatchedQty: Decimal; PrevMatchedQty: Decimal; var Handled: Boolean)
+    begin
+        if MatchedToQuantity = 0 then
+            exit;
+        if not IsDocumentOrderConfirmationByDoc(Document) then
+            exit;
 
-    //     SelectLineNoForManualOrderMatch(Document, PurchLine);
-    // end;
+        Handled := true;
 
-    // ToDo : Missing Event Parameter
-    // [EventSubscriber(ObjectType::Codeunit, 6085705, 'OnBeforeValidateAmtAccounts', '', true, false)]
-    // local procedure SupressAmtAccountValidationPurchDocValidationOnBeforeValidateAmtAccounts(var Document: Record "CDC Document"; Template: Record "CDC Template"; var IsValid: Boolean; var IsHandled: Boolean)
-    // begin
-    //     if not IsDocumentOrderConfirmationByDoc(Document) then
-    //         exit;
+        SelectLineNoForManualOrderMatch(Document, PurchLine);
+    end;
 
-    //     IsValid := true;
-    //     IsHandled := true;
-    // end;
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Purch. - Validation", OnBeforeValidateAmtAccounts, '', true, false)]
+    local procedure SupressAmtAccountValidationPurchDocValidationOnBeforeValidateAmtAccounts(var Document: Record "CDC Document"; Template: Record "CDC Template"; var IsInvalid: Boolean; var IsHandled: Boolean)
+    begin
+        if not IsDocumentOrderConfirmationByDoc(Document) then
+            exit;
+
+        IsInValid := false;
+        IsHandled := true;
+    end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Purch. Doc. - Management", OnAfterAutoMatch, '', true, false)]
     local procedure UpdateSingleInstanceVariablesPurchDocManagementOnAfterAutoMatch(var Document: Record "CDC Document")
@@ -248,10 +249,11 @@ codeunit 50091 HISDocumentCaptureIntegration
     begin
         HISOrderConfirmMgt.SetIsAutoMatchForOrderConfirmation(false);
     end;
-    // ToDo : Missing Event
-    // [EventSubscriber(ObjectType::Codeunit, 6085709, 'OnCheckMatchedToQtyAfterSetFilterPurchDocMatch', '', true, false)]
-    // local procedure ExcludeOrderConfirmationMatchPurchDocManagementOnCheckMatchedToQtyAfterSetFilterPurchDocMatch(PurchaseLine: Record "Purchase Line"; OnTrigger: Option OnDelete,OnValidateQty; var PurchDocMatch: Record "CDC Purch. Doc. Match")
-    // begin
-    //     PurchDocMatch.SetRange("HISDocument Type", PurchDocMatch."HISDocument Type"::Default);
-    // end;
+
+    // TODO 24.2
+    // [EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Purch. Doc. - Management", OnCheckMatchedToQtyAfterSetFilterPurchDocMatch, '', true, false)]
+    local procedure ExcludeOrderConfirmationMatchPurchDocManagementOnCheckMatchedToQtyAfterSetFilterPurchDocMatch(PurchaseLine: Record "Purchase Line"; OnTrigger: Option OnDelete,OnValidateQty; var PurchDocMatch: Record "CDC Purch. Doc. Match")
+    begin
+        PurchDocMatch.SetRange("HISDocument Type", PurchDocMatch."HISDocument Type"::Default);
+    end;
 }

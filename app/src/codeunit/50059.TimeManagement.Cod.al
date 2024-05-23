@@ -1,7 +1,6 @@
 codeunit 50059 HISTimeManagement
 {
-    // TODO 24.1/24.2
-    //[EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSATimeManagement, KVSPSAOnBeforeTestJobStatus, '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSATimeManagement, KVSPSAOnBeforeTestJobStatus, '', false, false)]
     local procedure CheckJobStatusBasedOnJobOnBeforeTestJobStatus(var Job: Record Job; IsHandled: Boolean)
     var
         JobStatusInvalidErr: Label 'Project %1 is in Status %2. Times cannot be posted in this status.', Comment = '%1 = ,%2 = ';
@@ -28,8 +27,7 @@ codeunit 50059 HISTimeManagement
             Error(NoTimeEntryErr, ResNo);
     end;
 
-    // TODO 24.1/24.2
-    // [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSATimeManagement, KVSPSAOnBeforeValidateResNoWithResAdministration, '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSATimeManagement, KVSPSAOnBeforeValidateResNoWithResAdministration, '', false, false)]
     local procedure CheckOtherResourceDimFilterOnBeforeValidateResNoWithResAdministration(var ResNo: Code[20]; var UserSetup: Record "User Setup"; IsHandled: Boolean)
     begin
         CheckOtherResourceDimFilter(UserSetup, ResNo);

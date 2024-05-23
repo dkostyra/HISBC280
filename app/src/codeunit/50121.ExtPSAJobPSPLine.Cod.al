@@ -103,8 +103,7 @@ codeunit 50121 HISExtPSAJobPSPLine
         end;
     end;
 
-    // TODO New PSA
-    //[EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, KVSPSAOnAfterInitNewRecord, '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, KVSPSAOnAfterInitNewRecord, '', false, false)]
     local procedure FillHISStartingDate(var JobPSPLine: Record KVSPSAJobPSPLine)
     var
         EndingDate: Date;
