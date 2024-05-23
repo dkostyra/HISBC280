@@ -16,7 +16,7 @@ table 50022 "HISAudit Type"
         {
             Caption = 'Description';
         }
-        field(3; Type; Enum HISAuditTypes)
+        field(3; Type; Enum HISAuditType)
         {
             Caption = 'Type';
 
@@ -71,11 +71,9 @@ table 50022 "HISAudit Type"
         {
             Caption = 'Job Status';
         }
-        field(42; "Area"; Option)
+        field(42; "Area"; Enum HISAuditTypeArea)
         {
             Caption = 'Area';
-            OptionCaption = ' ,Purchase,Sales,Job';
-            OptionMembers = " ",Purchase,Sales,Job;
         }
         field(43; "Job Audit"; Boolean)
         {
@@ -110,7 +108,7 @@ table 50022 "HISAudit Type"
         {
             Caption = 'Job Date Reference';
         }
-        field(51; "Document Type"; Enum HISAuditDocumentTypes)
+        field(51; "Document Type"; Enum HISAuditDocumentType)
         {
             Caption = 'Document Type';
         }

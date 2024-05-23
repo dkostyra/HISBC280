@@ -5,7 +5,7 @@ table 50029 "HISAudit Sequence Setup"
 
     fields
     {
-        field(1; "Audit Type"; Enum HISAuditTypes)
+        field(1; "Audit Type"; Enum HISAuditType)
         {
             Caption = 'Audit Type';
         }

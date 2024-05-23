@@ -32,7 +32,7 @@ report 50051 "HISSet Audit Mandatory"
                 dDateBegin := CalculateBeginDate(AuditSeq);
 
                 CalcFields(Amount);
-                if AuditSeq."Audit Period" <> AuditSeq."Audit Period"::Always then begin
+                if AuditSeq."Audit Period" <> Enum::HISAuditPeriods::Always then begin
                     AuditHeader.SetRange("Audit Type", AuditHeader."Audit Type"::Vendor);
                     AuditHeader.SetRange("Audit Reference", "Buy-from Vendor No.");
                     if "HISaWF - Project No." <> '' then
@@ -44,13 +44,13 @@ report 50051 "HISSet Audit Mandatory"
                         if Amount >= AuditSeq."Min. Net Amount" then begin
                             Validate("HISAudit mandatory", true);
                             Modify();
-                            NewAuditManagement.CreateAudit(Enum::HISAuditTypes::Vendor, "Buy-from Vendor No.", Enum::HISAuditDocumentTypes::"Purchase Invoice", "No.", AuditSeq."Audit Type Code", dDateBegin, "HISaWF - Project No.");
+                            NewAuditManagement.CreateAudit(Enum::HISAuditType::Vendor, "Buy-from Vendor No.", Enum::HISAuditDocumentType::"Purchase Invoice", "No.", AuditSeq."Audit Type Code", dDateBegin, "HISaWF - Project No.");
                         end;
                 end else
                     if Amount >= AuditSeq."Min. Net Amount" then begin
                         Validate("HISAudit mandatory", true);
                         Modify();
-                        NewAuditManagement.CreateAudit(Enum::HISAuditTypes::Vendor, "Buy-from Vendor No.", Enum::HISAuditDocumentTypes::"Purchase Invoice", "No.", AuditSeq."Audit Type Code", dDateBegin, "HISaWF - Project No.");
+                        NewAuditManagement.CreateAudit(Enum::HISAuditType::Vendor, "Buy-from Vendor No.", Enum::HISAuditDocumentType::"Purchase Invoice", "No.", AuditSeq."Audit Type Code", dDateBegin, "HISaWF - Project No.");
                     end;
             end;
 
@@ -74,23 +74,23 @@ report 50051 "HISSet Audit Mandatory"
         dDateBegin: Date;
     begin
         case AuditSeq."Audit Period" of
-            AuditSeq."Audit Period"::Year:
+            Enum::HISAuditPeriods::Year:
 
                 dDateBegin := DMY2Date(1, 1, Date2DMY(WorkDate(), 3));
-            AuditSeq."Audit Period"::Month:
+            Enum::HISAuditPeriods::Month:
 
                 dDateBegin := DMY2Date(1, Date2DMY(WorkDate(), 2), Date2DMY(WorkDate(), 3));
-            AuditSeq."Audit Period"::Week:
+            Enum::HISAuditPeriods::Week:
                 begin
                     rCalendar.SetRange("Period Type", rCalendar."Period Type"::Week);
                     rCalendar.SetFilter("Period Start", '<=%1', WorkDate());
                     rCalendar.FindLast();
                     dDateBegin := rCalendar."Period Start";
                 end;
-            AuditSeq."Audit Period"::Always:
+            Enum::HISAuditPeriods::Always:
 
                 dDateBegin := 0D;
-            AuditSeq."Audit Period"::Quarter:
+            Enum::HISAuditPeriods::Quarter:
                 begin
                     rCalendar.SetRange("Period Type", rCalendar."Period Type"::Quarter);
                     rCalendar.SetFilter("Period Start", '<=%1', WorkDate());

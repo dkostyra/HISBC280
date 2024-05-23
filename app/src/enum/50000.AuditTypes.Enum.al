@@ -1,4 +1,4 @@
-enum 50000 HISAuditTypes
+enum 50000 HISAuditType
 {
     // ,Vendor,Customer,Job,Contact
     value(0; "") { Caption = ''; }
