@@ -1,6 +1,7 @@
 page 50029 "HISEquipment Test Types"
 {
     ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Equipment Test Types';
     PageType = List;
     SourceTable = "HISEquipment Test Type";

@@ -1,6 +1,7 @@
 page 50082 "HISAssembly Packing"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     AutoSplitKey = true;
     Caption = 'Assembly Packing';
     PageType = ListPart;

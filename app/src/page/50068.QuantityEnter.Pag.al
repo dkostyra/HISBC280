@@ -1,6 +1,7 @@
 page 50068 "HISQuantity Enter"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Quantity Enter';
 
     layout

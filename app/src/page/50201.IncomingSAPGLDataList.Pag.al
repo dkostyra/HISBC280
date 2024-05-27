@@ -1,13 +1,7 @@
 page 50201 "HISIncoming SAP G/L Data List"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-29  stw     134         Created
-
+    UsageCategory = Lists;
     Caption = 'Incoming SAP G/L Data List';
     DeleteAllowed = false;
     InsertAllowed = false;
@@ -127,9 +121,7 @@ page 50201 "HISIncoming SAP G/L Data List"
                 var
                     SAPIncomingGLDataMgtLoc: Codeunit "HISSAP Incoming G/L Data Mgt.";
                 begin
-                    // Start KVS001.LUDU
                     SAPIncomingGLDataMgtLoc.IgnoreErrorLog(Rec);
-                    // Stop KVS001.LUDU
                 end;
             }
         }

@@ -5,7 +5,7 @@ page 50044 "K-NAV PSP Import Sheet"
     PageType = List;
     SourceTable = "HISK-NAV Import PSP";
     SourceTableView = sorting(IntSortH1, IntSortH2);
-    UsageCategory = None;
+    UsageCategory = Tasks;
     InsertAllowed = false;
 
 

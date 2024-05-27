@@ -1,6 +1,7 @@
 page 50019 "HISDimension Mapping Card"
 {
     ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Dimension Mapping Card';
     PageType = Card;
     SourceTable = "HISDimension Mapping";

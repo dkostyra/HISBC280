@@ -1,6 +1,7 @@
 page 50089 "HISAudit To-Dos"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Audit To-Dos';
     Editable = false;
     PageType = List;

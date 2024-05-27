@@ -1,13 +1,7 @@
 page 50206 "HISSAP Inc. G/L Data Error Log"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-29  stw     134          Created
-
+    UsageCategory = ReportsAndAnalysis;
     AutoSplitKey = true;
     Caption = 'SAP Inc. G/L Data Error Log';
     DeleteAllowed = false;

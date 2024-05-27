@@ -1,6 +1,7 @@
 page 50061 "HISPurchase Order List Edit"
 {
     ApplicationArea = All;
+    UsageCategory = Lists;
     Caption = 'Purchase Orders';
     CardPageId = "Purchase Order";
     DeleteAllowed = false;

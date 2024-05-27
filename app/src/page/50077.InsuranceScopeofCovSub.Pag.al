@@ -1,6 +1,7 @@
 page 50077 "HISInsurance Scope of Cov. Sub"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     AutoSplitKey = true;
     Caption = 'Insurance Scope of Cov. Sub';
     PageType = ListPart;

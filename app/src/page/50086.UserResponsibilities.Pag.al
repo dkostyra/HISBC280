@@ -1,6 +1,7 @@
 page 50086 "HISUser Responsibilities"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'User Responsibilities';
     PageType = List;
     SourceTable = "HISUser Responsibility";

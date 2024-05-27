@@ -1,6 +1,7 @@
 page 50064 HISGuarantors
 {
     ApplicationArea = All;
+    UsageCategory = Lists;
     Caption = 'Guarantors';
     CardPageId = "HISGuarantor Card";
     DeleteAllowed = false;

@@ -1,6 +1,7 @@
 page 50001 HISCostCenterResponsibilities
 {
     ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Cost Center Responsibilities';
     PageType = List;
     SourceTable = "HISCost Center Responsibility";

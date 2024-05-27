@@ -1,6 +1,7 @@
 page 50060 "HISArch. Purch. Order Lines"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Arch. Purch. Order Lines';
     DeleteAllowed = false;
     Editable = false;

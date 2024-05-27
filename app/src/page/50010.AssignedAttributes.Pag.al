@@ -1,6 +1,7 @@
 page 50010 "HISAssigned Attributes"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Assigned Attributes';
     PageType = List;
     SourceTable = "HISAssigned Attribute";
