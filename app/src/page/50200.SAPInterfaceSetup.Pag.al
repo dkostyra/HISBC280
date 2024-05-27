@@ -1,28 +1,7 @@
 page 50200 "HISSAP Interface Setup"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-29  stw     131          Created
-    //                         209          New Group: "Zerberus Sanction Check"
-    //                                      New Action: Sanction Data Protocol
-    //                         134          New Fields:
-    //                                       - "Inc. G/L Acc. for TE Postings"
-    //                                       - "Clearing account for TE Post."
-    //                         296          New Action: Payroll Data Buffer
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS030  2020-01-02  DAKO                 New Page Action "Interface Protocol"
-    // 002 HIS030  2020-01-07  DAKO                 Mask Password field..
-    // 003 HIS     2022-10-17  DAKO                 New Field "S. Check Endpoint Address 2"
-
+    UsageCategory = Administration;
     Caption = 'SAP Interface Setup';
     DeleteAllowed = false;
     InsertAllowed = false;
