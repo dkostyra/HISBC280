@@ -1,6 +1,7 @@
 page 50074 "HISContact Industry Group Sub"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Contact Industry Group Sub';
     Editable = true;
     PageType = ListPart;

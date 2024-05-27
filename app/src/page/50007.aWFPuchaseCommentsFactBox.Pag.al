@@ -1,6 +1,7 @@
 page 50007 "aWF Puchase Comments FactBox"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'aWF Puchase Comments FactBox';
 
     Editable = false;

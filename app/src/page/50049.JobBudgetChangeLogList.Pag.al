@@ -1,6 +1,7 @@
 page 50049 "HISJob Budget Change Log List"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Job Budget Change Log List';
     Editable = false;
     PageType = List;

@@ -1,6 +1,7 @@
 page 50087 "HISEquipment Assign Inv"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Equipment Assign';
     DeleteAllowed = true;
     InsertAllowed = false;

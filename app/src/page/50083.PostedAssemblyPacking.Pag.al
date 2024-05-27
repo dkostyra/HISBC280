@@ -1,6 +1,7 @@
 page 50083 HISPostedAssemblyPacking
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Posted Assembly Packing';
     DeleteAllowed = false;
     InsertAllowed = false;

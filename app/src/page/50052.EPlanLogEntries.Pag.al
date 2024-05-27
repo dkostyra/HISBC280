@@ -1,6 +1,7 @@
 page 50052 "HISEPlan Log Entries"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'EPlan Log Entries';
     Editable = false;
     PageType = List;

@@ -1,6 +1,7 @@
 page 50032 "HISAudit Subpage"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Audit Lines';
     DeleteAllowed = false;
     InsertAllowed = false;

@@ -1,6 +1,7 @@
 page 50062 "HISGuarantee Statement Card"
 {
     ApplicationArea = All;
+    UsageCategory = Documents;
     Caption = 'Guarantee Statement Card';
     CardPageId = "HISGuarantee Statement Card";
     PageType = Card;

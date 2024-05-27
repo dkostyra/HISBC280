@@ -1,30 +1,7 @@
 page 50098 "HISJob Time Activities HBP"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION AG
-    // Module : KUMAVISION project (PSA)
-    // ---------------------------------------------------------------
-    // Job Time Activities (Based on Resource Cue Table)
-    // ---------------------------------------------------------------
-    // Dev  Name
-    // ---------------------------------------------------------------
-    // mr   Michael Romano
-    // pko  Philipp Kotthoff
-    // stw  Stephan Weidmann
-    // ---------------------------------------------------------------
-    // No. Date        Dev  ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2014-03-11  pko  395          created
-    // 001 2014-11-26  mr   622          New Stacks for TimePostingInfo
-    // 002 2015-11-05  stw  QA           PSA Ids
-    // 003 2015-12-23  stw  974          Drilldown = No on Stacks
-    // 004 2016-06-07  stw  1236         Replace Job Time Record by ZDE Time Recording
-    // 005 2016-11-02  stw  1331         AccessByPermissions
-    // 006 2016-11-02  mr                003 deactivated, Drilldown is allowed again
-    //                                   Start TimeControll-Reports incl RequestPage (for selecting Printer, or use Priview Only)
-    // 007 2016-11-15  stw  1355         DrillDown by Code
-
+    UsageCategory = History;
     Caption = 'Aktivitäten';
     PageType = CardPart;
     SourceTable = "KVSPSAResource Cue";

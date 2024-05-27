@@ -5,6 +5,7 @@ page 50033 "HISAudit Card"
     Caption = 'Audit Card';
     PageType = Card;
     SourceTable = "HISAudit Header";
+    UsageCategory = Documents;
 
     layout
     {

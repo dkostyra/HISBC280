@@ -1,6 +1,7 @@
 page 50054 "HISEquipment Spare Parts Sub"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Spare Parts';
     PageType = ListPart;
     SourceTable = "HISEquipment Spare Part";

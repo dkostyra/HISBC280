@@ -1,6 +1,7 @@
 page 50058 "HISEPlan BOM Import"
 {
     ApplicationArea = All;
+    UsageCategory = Tasks;
     Caption = 'EPlan BOM Import';
     PageType = List;
     SourceTable = "HISEPlan BOM Import";

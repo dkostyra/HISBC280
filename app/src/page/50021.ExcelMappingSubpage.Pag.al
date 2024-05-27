@@ -1,6 +1,7 @@
 page 50021 "HISExcel Mapping Subpage"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Excel Mapping Subpage';
     DelayedInsert = true;
     PageType = ListPart;

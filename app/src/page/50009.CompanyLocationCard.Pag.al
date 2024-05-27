@@ -1,6 +1,7 @@
 page 50009 "HISCompany Location Card"
 {
     ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Company Location Card';
     PageType = Card;
     SourceTable = "HISCompany Location";

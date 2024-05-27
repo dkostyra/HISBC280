@@ -1,6 +1,7 @@
 page 50011 HISAttributes
 {
     ApplicationArea = All;
+    UsageCategory = Lists;
     Caption = 'Attributes';
     PageType = List;
     SourceTable = HISAttribute;

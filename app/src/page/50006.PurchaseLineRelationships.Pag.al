@@ -1,7 +1,7 @@
 page 50006 "HISPurchase Line Relationships"
 {
     ApplicationArea = All;
-
+    UsageCategory = None;
     Caption = 'Related Document Lines';
     Editable = false;
     PageType = List;

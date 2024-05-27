@@ -1,6 +1,7 @@
 page 50002 "HISFA Posting Type Dimensions"
 {
     ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'FA Posting Type Dimensions';
     PageType = List;
     SourceTable = "HISFA Posting Type Dimensions";

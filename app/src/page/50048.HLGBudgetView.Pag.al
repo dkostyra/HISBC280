@@ -4,6 +4,7 @@ page 50048 "HISHLG Budget View"
     Caption = 'HLG Budget View';
     PageType = List;
     SourceTable = "HISHLG Sales Budget view";
+    UsageCategory = Lists;
     layout
     {
         area(Content)

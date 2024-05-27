@@ -1,6 +1,7 @@
 page 50056 "HISAudit Sequence"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Audit Sequence Setup';
     PageType = List;
     SourceTable = "HISAudit Sequence Setup";

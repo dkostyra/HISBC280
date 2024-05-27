@@ -1,6 +1,7 @@
 page 50078 HISInsuranceTextPart
 {
     ApplicationArea = All;
+    UsageCategory = None;
     AutoSplitKey = true;
     Caption = 'Insurance Text';
     PageType = ListPart;

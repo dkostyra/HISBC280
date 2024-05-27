@@ -1,6 +1,7 @@
 page 50024 "HISPurchase Invoice Archives"
 {
     ApplicationArea = All;
+    UsageCategory = History;
     Caption = 'Purchase Invoice Archives';
     CardPageId = "CDC Purchase Invoice Archive";
     Editable = false;

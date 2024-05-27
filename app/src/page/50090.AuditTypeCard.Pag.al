@@ -1,6 +1,7 @@
 page 50090 "HISAudit Type Card"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Audit Type Card';
     PageType = Card;
     SourceTable = "HISAudit Type";
