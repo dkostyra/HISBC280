@@ -87,7 +87,7 @@
       "id": "2a860a43-0051-47d8-bdcc-c2130b8c2ce1",
       "name": "MDI Master Data Intercompany",
       "publisher": "EOS Solutions",
-      "version": "24.0.16.0"
+      "version": "24.0.17.0"
     },
     {
       "id": "cf5c4d97-3996-469d-8ac6-63ce932429b2",
@@ -129,7 +129,7 @@
       "id": "7440ceed-cac8-4919-9058-abf1b289e521",
       "name": "DMS and ECM Interface",
       "publisher": "Kumavision AG",
-      "version": "24.0.254.0"
+      "version": "24.1.340.0"
     },
     {
       "id": "bff07a0c-ab47-4ad9-ba73-aceb7366d1a7",
@@ -159,7 +159,7 @@
       "id": "6003a675-2260-430c-9145-66701a1cf8e3",
       "name": "KUMAVISION project",
       "publisher": "Kumavision AG",
-      "version": "24.1.1345.0"
+      "version": "24.1.1402.0"
     },
     {
       "id": "ca605aca-d6df-42aa-9297-5c8300eb3ba1",
@@ -171,7 +171,7 @@
       "id": "455dece7-1d10-4cb0-aca9-ceb124d5b9d8",
       "name": "KUMAVISION project Document Capture Bridge",
       "publisher": "Kumavision AG",
-      "version": "24.0.69.0"
+      "version": "24.1.80.0"
     },
     {
       "id": "7c6c5234-656e-4b15-97ff-25a31122a19c",
@@ -225,13 +225,13 @@
       "id": "a30634de-865b-48ed-9a95-81ad68e0a7db",
       "name": "KUMAVISION MDI Add-On - Inherited Target Companies",
       "publisher": "Kumavision AG",
-      "version": "24.0.25.0"
+      "version": "24.1.30.0"
     },
     {
       "id": "69c504c7-97fb-475c-a8a4-8772f9fe0d99",
       "name": "KUMAVISION Sharepoint Interface Post Indexing",
       "publisher": "Kumavision AG",
-      "version": "24.1.24.0"
+      "version": "24.1.29.0"
     },
     {
       "id": "598290e2-a4b7-4545-9b5e-cd2e9b19d9db",

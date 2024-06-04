@@ -81,7 +81,8 @@ codeunit 50091 HISDocumentCaptureIntegration
         if not TempDocumentLineLoc.FINDSET(TRUE) then
             exit;
         repeat
-            TempDocumentLineLoc.UpdateTranslInfo;
+            // TODO Document Capture
+            // TempDocumentLineLoc.UpdateTranslInfo;
             TempDocumentLineLoc.Modify(false);
         until TempDocumentLineLoc.Next = 0;
 

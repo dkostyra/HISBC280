@@ -76,8 +76,7 @@ codeunit 50115 HISExtHRCockpit
                 Error(SetupMissingErr, GlobalHRCockpitSetup.TableCaption, UserId);
     end;
 
-    // TODO - New PSA
-    // [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSATC HR Cockpit", KVSPSATCOnAfterUpsertCRKEmployee, '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSATC HR Cockpit", KVSPSATCOnAfterFillGlobalDimensionsBeforeModifyCRKEmployee, '', false, false)]
     local procedure KVSPSATCOnAfterUpsertCRKEmployee(var CRKEmployee: Record "CRK Employee"; var KVSPSAHRCockpit: Record "KVSPSAHR Cockpit")
     begin
         if KVSPSAHRCockpit."Country/Region Code" <> '' then
