@@ -1,6 +1,7 @@
 page 50015 "HISSAP Interface Protocol"
 {
     ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'SAP Interface Protocol';
     Editable = false;
     PageType = List;

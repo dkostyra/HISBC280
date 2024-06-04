@@ -1,6 +1,7 @@
 page 50080 "HISAssembly Spare Parts"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     AutoSplitKey = true;
     Caption = 'Assembly Spare Parts';
     PageType = ListPart;

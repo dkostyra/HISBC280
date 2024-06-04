@@ -1,6 +1,7 @@
 page 50073 "HISSelect Doc. Capt. Line"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Select Doc. Capt. Line';
     Editable = false;
     ShowFilter = false;

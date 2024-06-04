@@ -1,6 +1,7 @@
 page 50070 "Insurance Scopes of Coverage"
 {
     ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Insurance Scopes of Coverage';
     PageType = List;
     SourceTable = "HISInsurance Scope of Coverage";

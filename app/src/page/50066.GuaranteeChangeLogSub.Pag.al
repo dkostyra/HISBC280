@@ -1,6 +1,7 @@
 page 50066 "HISGuarantee ChangeLog Sub"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Change Log';
     PageType = ListPart;
     SourceTable = "Change Log Entry";

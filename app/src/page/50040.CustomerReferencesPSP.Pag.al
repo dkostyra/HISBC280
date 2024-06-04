@@ -1,6 +1,7 @@
 page 50040 "HISCustomer References PSP"
 {
     ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Customer Reference Numbers';
     PageType = List;
     SourceTable = "HISCustomer Reference";

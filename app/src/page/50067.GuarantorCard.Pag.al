@@ -1,6 +1,7 @@
 page 50067 "HISGuarantor Card"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Guarantor Card';
     PageType = Card;
     SourceTable = HISGuarantor;

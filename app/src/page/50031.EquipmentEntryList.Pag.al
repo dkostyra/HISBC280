@@ -1,6 +1,7 @@
 page 50031 "HISEquipment Entry List"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Equipment Entry List';
     DeleteAllowed = false;
     InsertAllowed = false;

@@ -1,6 +1,7 @@
 page 50008 "HISCompany Location List"
 {
     ApplicationArea = All;
+    UsageCategory = Lists;
     Caption = 'Company Location List';
     CardPageId = "HISCompany Location Card";
     Editable = false;

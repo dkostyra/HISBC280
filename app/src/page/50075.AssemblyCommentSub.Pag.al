@@ -1,6 +1,7 @@
 page 50075 "HISAssembly Comment Sub"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     AutoSplitKey = true;
     Caption = 'Assembly Comment Sub';
     PageType = ListPart;

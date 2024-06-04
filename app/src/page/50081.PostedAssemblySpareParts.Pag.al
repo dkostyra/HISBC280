@@ -1,6 +1,7 @@
 page 50081 HISPostedAssemblySpareParts
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Posted Assembly Spare Parts';
     DeleteAllowed = false;
     Editable = false;

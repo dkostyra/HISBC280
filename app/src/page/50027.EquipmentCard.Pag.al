@@ -1,6 +1,7 @@
 page 50027 "HISEquipment Card"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Equipment Card';
     PageType = Card;
     SourceTable = HISEquipment;

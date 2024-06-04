@@ -1,6 +1,7 @@
 page 50028 "HISEquipment Entry SubPage"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Equipment Entry SubPage';
     PageType = ListPart;
     SourceTable = "HISEquipment Check Entry";

@@ -4,6 +4,7 @@ page 50051 "HISEPlan Mapping Entries"
     Caption = 'EPlan Mapping Entries';
     PageType = List;
     SourceTable = "HISEPlan Mapping";
+    UsageCategory = None;
     layout
     {
         area(Content)

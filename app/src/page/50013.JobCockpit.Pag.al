@@ -1,6 +1,7 @@
 page 50013 "HISJob Cockpit"
 {
     ApplicationArea = All;
+    UsageCategory = Lists;
     Caption = 'Job Controling';
     PageType = List;
     SourceTable = Job;

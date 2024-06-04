@@ -1,14 +1,7 @@
 page 50000 "HISTravel Expenses fix rate"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-30  stw     217          Copied from Page 5050298
-    //                         0217         Logic added to optimize fix rate
-    // 001 2023-04-17  YZH     HOER46-21    use differen rate for "Arrival Date", "Departure Date" and "during the travel"
+    UsageCategory = Administration;
 
     Caption = 'Travel Expenses fix rate Freileitung';
     DeleteAllowed = false;

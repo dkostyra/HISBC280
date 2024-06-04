@@ -1,6 +1,7 @@
 page 50026 "HISLocation Document Texts"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Location Document Texts';
     PageType = List;
     SourceTable = "HISLocation Document Text";
