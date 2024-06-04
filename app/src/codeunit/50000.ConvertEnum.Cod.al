@@ -21,7 +21,6 @@ codeunit 50000 HISConvertEnum
 
     internal procedure ConvertFromPurchaseLineTypeToKVSPSAActType(PurchaseLineType: Enum "Purchase Line Type"): Enum KVSPSAActType
     begin
-        // PurchlineLoc.Type::"G/L Account",          PurchlineLoc.Type::Resource);
         case PurchaseLineType of
             Enum::"Purchase Line Type"::"G/L Account":
                 exit(Enum::KVSPSAActType::"G/L Account");

@@ -8,7 +8,7 @@ page 50080 "HISAssembly Spare Parts"
     SourceTable = "HISAssembly Spare Part";
     SourceTableView = sorting("No.", Type, "Line No.")
                       order(ascending)
-                      where(Type = const("Spare Part"));
+                      where(Type = const(SparePart));
     layout
     {
         area(Content)
@@ -32,7 +32,7 @@ page 50080 "HISAssembly Spare Parts"
                 {
                     trigger OnValidate()
                     begin
-                        if Rec.Type = Rec.Type::"Spare Part" then
+                        if Rec.Type = Enum::HISAssemblySparePartType::SparePart then
                             if AssHeader.Get(AssHeader."Document Type"::Order, Rec."No.") then
                                 Rec."Total Quantity" := AssHeader."Quantity to Assemble (Base)" * Rec.Quantity;
                     end;

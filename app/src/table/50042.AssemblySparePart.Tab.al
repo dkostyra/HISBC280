@@ -9,11 +9,9 @@ table 50042 "HISAssembly Spare Part"
         {
             Caption = 'No.';
         }
-        field(2; Type; Option)
+        field(2; Type; Enum HISAssemblySparePartType)
         {
             Caption = 'Type';
-            OptionCaption = 'Spare Part,Coverage';
-            OptionMembers = "Spare Part",Coverage;
         }
         field(3; "Line No."; Integer)
         {
@@ -28,7 +26,7 @@ table 50042 "HISAssembly Spare Part"
             var
                 Item: Record Item;
             begin
-                if Type = Type::"Spare Part" then
+                if Rec.Type = Enum::HISAssemblySparePartType::SparePart then
                     if Item.Get("Item No.") then begin
                         "Item Description" := Item.Description;
                         "Item Description 2" := Item."Description 2";
