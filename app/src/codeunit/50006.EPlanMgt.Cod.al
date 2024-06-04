@@ -103,7 +103,7 @@ codeunit 50006 "HISEPlan Mgt"
         if rEPlanBOM.FindSet(true) then
             repeat
                 GlobalEntryNo := rEPlanBOM."Entry No.";
-                if (rEPlanBOM.Treated = false) or (CheckTreated) then begin
+                if (not rEPlanBOM.Treated) or (CheckTreated) then begin
                     /*
                     IF NOT rJob.GET(rEPlanBOM.ExternalMainName) THEN BEGIN
                       InsertLog(Enum::HIsEplanType::error,rEPlanBOM.ErpNumber,CurrFileName,0,rEPlanBOM.ExternalMainName,
@@ -157,62 +157,64 @@ codeunit 50006 "HISEPlan Mgt"
             f.Close();
     end;
 
-    procedure CheckBOMforLine(var pEplanBOM: Record "HISEPlan BOM Import"): Decimal
+    procedure CheckBOMforLine(var EPlanBOMImport: Record "HISEPlan BOM Import"): Decimal
     var
-        rItem: Record Item;
-        rJob: Record Job;
-        rBudgetLine: Record "KVSPSA Job Budget Line";
-        rPSPline: Record KVSPSAJobPSPLine;
+        Item: Record Item;
+        Job: Record Job;
+        KVSPSAJobBudgetLine: Record "KVSPSA Job Budget Line";
+        KVSPSAJobPSPline: Record KVSPSAJobPSPLine;
         QtyAvail: Decimal;
     begin
-        DeleteBOMLineLog(pEplanBOM);
-        pEplanBOM.SetRange(Direction, rEPlan.Direction::Import);
-        GlobalEntryNo := pEplanBOM."Entry No.";
-        if (pEplanBOM.Treated = false) then
-            if not rJob.Get(pEplanBOM.ExternalMainName) then
-                InsertLog(Enum::HISEPlanLogType::error, '!' + pEplanBOM.ExternalMainName, CurrFileName, 0, pEplanBOM.ExternalMainName,
-                    CopyStr(StrSubstNo('Projekt %1 konnte nicht gefunden werden!', pEplanBOM.ExternalMainName), 1, 250), true)
+        DeleteBOMLineLog(EPlanBOMImport);
+        EPlanBOMImport.SetRange(Direction, rEPlan.Direction::Import);
+        GlobalEntryNo := EPlanBOMImport."Entry No.";
+        if EPlanBOMImport.Treated then
+            exit;
+
+        if not Job.Get(EPlanBOMImport.ExternalMainName) then
+            InsertLog(Enum::HISEPlanLogType::error, '!' + EPlanBOMImport.ExternalMainName, CurrFileName, 0, EPlanBOMImport.ExternalMainName,
+                CopyStr(StrSubstNo('Projekt %1 konnte nicht gefunden werden!', EPlanBOMImport.ExternalMainName), 1, 250), true)
+        else begin
+            EPlanBOMImport."Work Package Mapped" := MapBOMImportValue(EPlanBOMImport."Work Package Code", EPlanBOMImport.FieldNo("Work Package Code"));
+            KVSPSAJobPSPline.SetRange("Job No.", EPlanBOMImport.ExternalMainName);
+            KVSPSAJobPSPline.SetRange(Type, KVSPSAJobPSPline.Type::"Work Package");
+            KVSPSAJobPSPline.SetRange("No.", MapBOMImportValue(EPlanBOMImport."Work Package Code", EPlanBOMImport.FieldNo("Work Package Code")));
+            if not KVSPSAJobPSPline.FindLast() then
+                InsertLog(Enum::HISEPlanLogType::error, EPlanBOMImport.ExternalMainName, CurrFileName, 0, EPlanBOMImport.ExternalMainName,
+                  CopyStr(StrSubstNo('Arbeitspaket %1 zu Projekt %2 konnte nicht gefunden werden!', MapBOMImportValue(EPlanBOMImport."Work Package Code", EPlanBOMImport.FieldNo("Work Package Code")), EPlanBOMImport.ExternalMainName), 1, 250), true)
             else begin
-                pEplanBOM."Work Package Mapped" := MapBOMImportValue(pEplanBOM."Work Package Code", pEplanBOM.FieldNo("Work Package Code"));
-                rPSPline.SetRange("Job No.", pEplanBOM.ExternalMainName);
-                rPSPline.SetRange(Type, rPSPline.Type::"Work Package");
-                rPSPline.SetRange("No.", MapBOMImportValue(pEplanBOM."Work Package Code", pEplanBOM.FieldNo("Work Package Code")));
-                if not rPSPline.FindLast() then
-                    InsertLog(Enum::HISEPlanLogType::error, pEplanBOM.ExternalMainName, CurrFileName, 0, pEplanBOM.ExternalMainName,
-                      CopyStr(StrSubstNo('Arbeitspaket %1 zu Projekt %2 konnte nicht gefunden werden!', MapBOMImportValue(pEplanBOM."Work Package Code", pEplanBOM.FieldNo("Work Package Code")), pEplanBOM.ExternalMainName), 1, 250), true)
-                else begin
-                    pEplanBOM."PSP RecordID" := rPSPline.RecordId;
-                    if pEplanBOM.ErpNumber = '' then
-                        InsertLog(Enum::HISEPlanLogType::error, pEplanBOM.ExternalMainName, CurrFileName, 0, pEplanBOM.ExternalMainName,
-                          CopyStr(StrSubstNo('Artikel %1 (%2) konnte nicht gefunden werden!', pEplanBOM.ErpNumber, pEplanBOM.PartNumber), 1, 250), true)
+                EPlanBOMImport."PSP RecordID" := KVSPSAJobPSPline.RecordId;
+                if EPlanBOMImport.ErpNumber = '' then
+                    InsertLog(Enum::HISEPlanLogType::error, EPlanBOMImport.ExternalMainName, CurrFileName, 0, EPlanBOMImport.ExternalMainName,
+                      CopyStr(StrSubstNo('Artikel %1 (%2) konnte nicht gefunden werden!', EPlanBOMImport.ErpNumber, EPlanBOMImport.PartNumber), 1, 250), true)
+                else
+                    if not Item.Get(EPlanBOMImport.ErpNumber) then
+                        InsertLog(Enum::HISEPlanLogType::error, EPlanBOMImport.ExternalMainName, CurrFileName, 0, EPlanBOMImport.ExternalMainName,
+                          CopyStr(StrSubstNo('Artikel %1 (%2) konnte nicht gefunden werden!', EPlanBOMImport.ErpNumber, EPlanBOMImport.PartNumber), 1, 250), true)
                     else
-                        if not rItem.Get(pEplanBOM.ErpNumber) then
-                            InsertLog(Enum::HISEPlanLogType::error, pEplanBOM.ExternalMainName, CurrFileName, 0, pEplanBOM.ExternalMainName,
-                              CopyStr(StrSubstNo('Artikel %1 (%2) konnte nicht gefunden werden!', pEplanBOM.ErpNumber, pEplanBOM.PartNumber), 1, 250), true)
-                        else
-                            pEplanBOM."Item Description" := rItem.Description;
-                    QtyAvail := 0;
-                    rBudgetLine.SetRange("Job No.", rPSPline."Job No.");
-                    rBudgetLine.SetRange("Job Budget Name", rPSPline."Job Budget Name");
-                    rBudgetLine.SetRange("Version No.", rPSPline."Version No.");
-                    rBudgetLine.SetRange("PSP Line No.", rPSPline."Line No.");
-                    rBudgetLine.SetRange(Type, rBudgetLine.Type::Item);
-                    rBudgetLine.SetRange("No.", pEplanBOM.ErpNumber);
-                    rBudgetLine.SetRange("Variant Code", pEplanBOM."Variant Code");
-                    if rBudgetLine.FindSet() then
-                        repeat
-                            rBudgetLine.CalcFields(Quantity);
-                            QtyAvail += rBudgetLine.Quantity;
-                        until rBudgetLine.Next() = 0;
-                    pEplanBOM."Qty. Available" := QtyAvail;
-                    pEplanBOM."Total Group Quantity" := pEplanBOM.Amount * pEplanBOM."Group Amount";
-                    //pEplanBOM."Take Over Qty." := pEplanBOM.Amount - QtyAvail;
-                    pEplanBOM."Take Over Qty." := pEplanBOM."Total Group Quantity" - QtyAvail;
-                    if pEplanBOM."Take Over Qty." < 0 then
-                        pEplanBOM."Take Over Qty." := 0;
-                    CheckBOMShipTo(pEplanBOM);
-                end;
+                        EPlanBOMImport."Item Description" := Item.Description;
+                QtyAvail := 0;
+                KVSPSAJobBudgetLine.SetRange("Job No.", KVSPSAJobPSPline."Job No.");
+                KVSPSAJobBudgetLine.SetRange("Job Budget Name", KVSPSAJobPSPline."Job Budget Name");
+                KVSPSAJobBudgetLine.SetRange("Version No.", KVSPSAJobPSPline."Version No.");
+                KVSPSAJobBudgetLine.SetRange("PSP Line No.", KVSPSAJobPSPline."Line No.");
+                KVSPSAJobBudgetLine.SetRange(Type, KVSPSAJobBudgetLine.Type::Item);
+                KVSPSAJobBudgetLine.SetRange("No.", EPlanBOMImport.ErpNumber);
+                KVSPSAJobBudgetLine.SetRange("Variant Code", EPlanBOMImport."Variant Code");
+                if KVSPSAJobBudgetLine.FindSet() then
+                    repeat
+                        KVSPSAJobBudgetLine.CalcFields(Quantity);
+                        QtyAvail += KVSPSAJobBudgetLine.Quantity;
+                    until KVSPSAJobBudgetLine.Next() = 0;
+                EPlanBOMImport."Qty. Available" := QtyAvail;
+                EPlanBOMImport."Total Group Quantity" := EPlanBOMImport.Amount * EPlanBOMImport."Group Amount";
+                //pEplanBOM."Take Over Qty." := pEplanBOM.Amount - QtyAvail;
+                EPlanBOMImport."Take Over Qty." := EPlanBOMImport."Total Group Quantity" - QtyAvail;
+                if EPlanBOMImport."Take Over Qty." < 0 then
+                    EPlanBOMImport."Take Over Qty." := 0;
+                CheckBOMShipTo(EPlanBOMImport);
             end;
+        end;
     end;
 
     procedure CheckItems()
