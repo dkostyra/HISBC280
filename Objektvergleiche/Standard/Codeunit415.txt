@@ -2,9 +2,9 @@ OBJECT Codeunit 415 Release Purchase Document
 {
   OBJECT-PROPERTIES
   {
-    Date=29.01.21;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.22,ZPE13.00.31;
+    Version List=NAVW114.22,ZPE13.00.31,KVS14.00;
   }
   PROPERTIES
   {
@@ -443,13 +443,22 @@ OBJECT Codeunit 415 Release Purchase Document
           // Stop kfw010.wme + zpe002.wme
 
 
-          // Start KFW007.dde + kfw012.dm
-          IF NOT MandFieldLib.CheckMandatoryFieldsPurchDoc(
-            PurchHeaderVar,
-            TRUE) // TRUE: Show found fields in a page
-          THEN
-            ERROR(C_KFW001);
-          // Stop KFW007.dde  + kfw012.dm
+          // START KVS001.stw
+          PurchSetup.GET;
+          IF PurchSetup."Check Mandatory Fields Vendor" AND
+             NOT PurchHeaderVar."Finish Entry"
+          THEN BEGIN
+          // STOP KVS001.stw
+            // Start KFW007.dde + kfw012.dm
+            IF NOT MandFieldLib.CheckMandatoryFieldsPurchDoc(
+              PurchHeaderVar,
+              TRUE) // TRUE: Show found fields in a page
+            THEN
+              ERROR(C_KFW001);
+            // Stop KFW007.dde  + kfw012.dm
+          // START KVS001.stw
+          END;
+          // STOP KVS001.stw
 
           // Start ZPE003.tme
           OnAfterManualReleaseOrSendForApproval(PurchHeaderVar);
@@ -534,6 +543,13 @@ OBJECT Codeunit 415 Release Purchase Document
       004 2019-02-08  tme  0489         On sending approval request for purchase document, first part of OnRun trigger
                                         is run including all checks, but without modifying document.
       005 2019-02-22  tme  0562         Set SkipCheckReleaseRestrictions at Setting CalledOnSendingApprovalRequest, because CheckPurchaseReleaseRestrictions
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-13  stw     619          check mandatory fields on validate "Finish Entry"
     }
     END.
   }

@@ -2,9 +2,9 @@ OBJECT Codeunit 570 G/L Account Category Mgt.
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
-    Time=12:00:00;
-    Version List=NAVW114.01;
+    Date=17.05.23;
+    Time=13:01:11;
+    Version List=NAVW114.01,KVS14.32;
   }
   PROPERTIES
   {
@@ -664,7 +664,12 @@ OBJECT Codeunit 570 G/L Account Category Mgt.
         GLAcc.TESTFIELD("Gen. Prod. Posting Group");
       IF CheckDirectPosting THEN
         GLAcc.TESTFIELD("Direct Posting",TRUE);
-      IF GLAcc."Account Category" = 0 THEN BEGIN
+      // START KVS001.stw
+      // IF (GLAcc."Account Category" = 0) THEN BEGIN
+      IF (GLAcc."Account Category" = 0) AND
+         (AccountCategory <> -1)
+      THEN BEGIN
+      // STOP KVS001.stw
         GLAcc.VALIDATE("Account Category",AccountCategory);
         IF AccountSubcategory <> '' THEN
           GLAcc.VALIDATE("Account Subcategory Entry No.",GetSubcategoryEntryNo(AccountCategory,AccountSubcategory));
@@ -732,6 +737,14 @@ OBJECT Codeunit 570 G/L Account Category Mgt.
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2023-05-17  stw     HOER46-95    Implement Inventory Change Posting (Ignore Validation of Account Categories)
+    }
     END.
   }
 }

@@ -59,6 +59,7 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
             trigger OnValidate()
             var
                 ReleasePurchaseDocumentLoc: Codeunit "Release Purchase Document";
+                KVSKBAMandatoryFieldsLib: Codeunit KVSKBAMandatoryFieldsLib;
             begin
                 if HISFinishEntry then begin
                     HISFinishEntry := false;
@@ -67,9 +68,10 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
                         EvaluateJobNoPurch(Rec);
                         ReleasePurchaseDocumentLoc.PerformManualCheckAndRelease(Rec);
                     end else begin
-                        // ToDo : Check Mandatory Fields
-                        // if not MandFieldsLibLoc.CheckMandatoryFieldsPurchDoc(Rec, true) then begin
-                        //      HISFinishEntry := xRec.HISFinishEntry;  // HIS375.DAKO+
+                        // TODO: KUMA: Funktion angefragt auf nicht Internal zu setzen
+                        //if not KVSKBAMandatoryFieldsLib.CheckMandatoryFieldsPurchDoc(Rec, true) then begin
+                        //     HISFinishEntry := xRec.HISFinishEntry;  
+                        //        exit;
                         // end;
                         EvaluateJobNoPurch(Rec);
                         PurchSetup.Get();
