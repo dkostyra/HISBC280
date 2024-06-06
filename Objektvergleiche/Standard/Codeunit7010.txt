@@ -1666,6 +1666,8 @@ OBJECT Codeunit 7010 Purch. Price Calc. Mgt.
       Vend@5025851 : Record 23;
       CurrExchRate@5025852 : Record 330;
       currFactorLoc@5025853 : Decimal;
+      _KVSLoc_@50000 : Boolean;
+      ExtPSAJobBudgetLineLoc@50001 : Codeunit 50120;
     BEGIN
       // START PSA028.stw
       WITH JobBudgetLineVar DO BEGIN
@@ -1685,30 +1687,35 @@ OBJECT Codeunit 7010 Purch. Price Calc. Mgt.
               // STOP PSA021.stw
 
               Item.GET("No.");
-              PriceInSKU := SKU.GET('',"No.","Variant Code");
-              // start psa22.mr
-              //JTHeader.GET("Job No.");
-              // stop psa22.mr
+                PriceInSKU := SKU.GET('',"No.","Variant Code");
+                // start psa22.mr
+                //JTHeader.GET("Job No.");
+                // stop psa22.mr
 
-              FindPurchPrice(
-                TempPurchPrice,"Purchase By Vendor","No.","Variant Code",
-                "Unit of Measure Code",'',"Starting Date",FALSE
-                , '',               // "Responsibility Center"
-                TempPurchCondLinePrice,Item."Purch. Price Group");
+                FindPurchPrice(
+                  TempPurchPrice,"Purchase By Vendor","No.","Variant Code",
+                  "Unit of Measure Code",'',"Starting Date",FALSE
+                  , '',               // "Responsibility Center"
+                  TempPurchCondLinePrice,Item."Purch. Price Group");
 
-              CalcBestDirectUnitCost(TempPurchPrice);
-              IF (TempPurchPrice."Direct Unit Cost" = 0) AND
-                 ("Unit of Measure Code" = Item."Base Unit of Measure") THEN
-                TempPurchPrice."Direct Unit Cost" := Item."Unit Cost";
-              IF FoundPurchPrice OR
-                 NOT ((CalledByFieldNoPar = FIELDNO("Quantity (Base)")) OR
-                      (((CalledByFieldNoPar = FIELDNO("Variant Code")) AND NOT PriceInSKU)))
-              THEN
-                "Direct Unit Cost (LCY)" := TempPurchPrice."Direct Unit Cost";
-                IF Item."Costing Method" = Item."Costing Method"::Standard THEN
-                  "Unit Cost (LCY)" := Item."Standard Cost" * "Qty. per Unit of Measure"
-                ELSE
-                  "Unit Cost (LCY)" := TempPurchPrice."Direct Unit Cost";
+                CalcBestDirectUnitCost(TempPurchPrice);
+                // START KVS001.stw
+                // IF (TempPurchPrice."Direct Unit Cost" = 0) AND
+                //   ("Unit of Measure Code" = Item."Base Unit of Measure") THEN
+                //  TempPurchPrice."Direct Unit Cost" := Item."Unit Cost";
+                // STOP KVS001.stw
+                IF FoundPurchPrice OR
+                   NOT ((CalledByFieldNoPar = FIELDNO("Quantity (Base)")) OR
+                        (((CalledByFieldNoPar = FIELDNO("Variant Code")) AND NOT PriceInSKU)))
+                THEN
+                  "Direct Unit Cost (LCY)" := TempPurchPrice."Direct Unit Cost";
+                  IF Item."Costing Method" = Item."Costing Method"::Standard THEN
+                    "Unit Cost (LCY)" := Item."Standard Cost" * "Qty. per Unit of Measure"
+                  ELSE
+                    // START KVS001.stw
+                    // "Unit Cost (LCY)" := TempPurchPrice."Direct Unit Cost";
+                    "Direct Unit Cost (LCY)" := TempPurchPrice."Direct Unit Cost";
+                    // STOP KVS001.stw
             END;
 
           Type::Resource:
@@ -1757,7 +1764,11 @@ OBJECT Codeunit 7010 Purch. Price Calc. Mgt.
               ResCost."Unit Cost" := ResCost."Unit Cost" * "Qty. per Unit of Measure" ;
 
               "Direct Unit Cost (LCY)" := ResCost."Direct Unit Cost";
-              VALIDATE("Unit Cost (LCY)",ResCost."Unit Cost");
+              // START KVS001.stw
+              // VALIDATE("Unit Cost (LCY)",ResCost."Unit Cost");
+              VALIDATE("Unit Cost (LCY)",AdditionMgt.CalculateUnitCostFromDirectCostWithAddition(
+                "Direct Unit Cost (LCY)",0,"Job No.",ExtPSAJobBudgetLineLoc.GetGenProdPostingGrp(JobBudgetLineVar),"Starting Date"));
+              // STOP KVS001.stw
             END;
           Type::"Group (Resource)":
             BEGIN
@@ -1775,7 +1786,11 @@ OBJECT Codeunit 7010 Purch. Price Calc. Mgt.
               ResCost."Unit Cost" := ResCost."Unit Cost" * "Qty. per Unit of Measure" ;
 
               "Direct Unit Cost (LCY)" := ResCost."Direct Unit Cost";
-              VALIDATE("Unit Cost (LCY)",ResCost."Unit Cost");
+              // START KVS001.stw
+              // VALIDATE("Unit Cost (LCY)",ResCost."Unit Cost");
+              VALIDATE("Unit Cost (LCY)",AdditionMgt.CalculateUnitCostFromDirectCostWithAddition(
+                "Direct Unit Cost (LCY)",0,"Job No.",ExtPSAJobBudgetLineLoc.GetGenProdPostingGrp(JobBudgetLineVar),"Starting Date"));
+              // STOP KVS001.stw
             END;
         END;
         VALIDATE("Unit Cost (LCY)");
