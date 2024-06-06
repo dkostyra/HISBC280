@@ -2,9 +2,9 @@ OBJECT Codeunit 343 Dimension CaptionClass Mgmt
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -31,10 +31,10 @@ OBJECT Codeunit 343 Dimension CaptionClass Mgmt
     LOCAL PROCEDURE DimCaptionClassTranslate@2(Language@1000 : Integer;CaptionExpr@1001 : Text) : Text;
     VAR
       Dim@1002 : Record 348;
-      DimCaptionType@1003 : Text[80];
-      DimCaptionRef@1004 : Text[80];
-      DimOptionalParam1@1005 : Text[80];
-      DimOptionalParam2@1006 : Text[80];
+      DimCaptionType@1003 : Text[90];
+      DimCaptionRef@1004 : Text[90];
+      DimOptionalParam1@1005 : Text[90];
+      DimOptionalParam2@1006 : Text[90];
       CommaPosition@1007 : Integer;
     BEGIN
       // DIMCAPTIONTYPE
@@ -274,6 +274,13 @@ OBJECT Codeunit 343 Dimension CaptionClass Mgmt
     END;
 
     BEGIN
+    {
+      HIS: Length of several Variables increased from 80 to 90.(in DimCationClassTranslate)
+        DimCaptionType
+        DimCaptionRef
+        DimOptionalParam1
+        DimOptionalParam2
+    }
     END.
   }
 }

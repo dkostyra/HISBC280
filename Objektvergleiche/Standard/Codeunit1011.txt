@@ -2,9 +2,9 @@ OBJECT Codeunit 1011 Job Jnl.-Check Line
 {
   OBJECT-PROPERTIES
   {
-    Date=29.01.21;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.22,PSA14.00;
+    Version List=NAVW114.22,PSA14.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -126,7 +126,10 @@ OBJECT Codeunit 1011 Job Jnl.-Check Line
 
         //start psa10.mr + psa014.mr
         JobSetup.GET;
-        IF NOT JobSetup."Job Posting in Quote" THEN
+        // START KVS001.stw
+        // IF NOT JobSetup."Job Posting in Quote" THEN
+        IF NOT Job."Job Posting in Quote" THEN
+        // STOP KVS001.stw
           Job.TESTFIELD(Status,Job.Status::Open)
         ELSE BEGIN
           IF NOT (Job.Status IN [Job.Status::Quote, Job.Status::Open]) THEN
@@ -316,6 +319,13 @@ OBJECT Codeunit 1011 Job Jnl.-Check Line
       014 2016-10-04  mr                CodeReview: Test Job.Status
       015 2017-04-05  stw  1524         Bugfix: Standard Job Status Test deactivated
       016 2019-06-13  dm                Upgrade to NAV14 CU1
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-13  stw     102          Setup "Posting in Quote per Job"
     }
     END.
   }

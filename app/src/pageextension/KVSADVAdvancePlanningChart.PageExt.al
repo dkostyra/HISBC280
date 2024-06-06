@@ -2,12 +2,140 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
 {
     layout
     {
-        // Add changes to page layout here
+        modify(DateofInvoice)
+        {
+            Caption = 'Date of Invoice', Comment = 'Liefer- / Leistungsdatum';
+        }
+        modify("Description 2")
+        {
+            Visible = true;
+        }
+        addafter(PlaningType)
+        {
+            field(HISSourceAccountNo; Rec."Source Account No.")
+            {
+                ApplicationArea = All;
+            }
+            field(HISSourceAccountName; GetSourceAccountName())
+            {
+                Caption = 'Source Account Name', Comment = 'Herkunfsname';
+                ApplicationArea = All;
+                Editable = false;
+            }
+            field("HISCustomer Reference No."; Rec."HISCustomer Reference No.")
+            {
+                ApplicationArea = All;
+            }
+        }
+        addafter(PaymentTermsCode)
+        {
+            field("HISG/L Account No."; Rec."HISG/L Account No.")
+            {
+                ApplicationArea = All;
+            }
+        }
+        addafter(AdvanceInvoiceNo)
+        {
+            field(HISExpectedReceiptOfPayment; CalcExpRcptDate())
+            {
+                Caption = 'Expected Receipt of Payment', Comment = 'Erwarteter Zahlungseingang';
+                ApplicationArea = All;
+                Editable = false;
+            }
+            field("HISPosting Date"; Rec."HISPosting Date")
+            {
+                ApplicationArea = All;
+            }
+            field(HISRemainingAmountLCY; CalcRemainingAmtLCY())
+            {
+                Caption = 'Remaining Amount Sales (LCY)', Comment = 'Restbetrag Verkauf (MW)';
+                ApplicationArea = All;
+
+                trigger OnLookup(var Text: Text): Boolean
+                var
+                    CustLedgerEntry: Record "Cust. Ledger Entry";
+                begin
+                    CustLedgerEntry.SetRange("Document No.", Rec."Advance Invoice No.");
+                    CustLedgerEntry.SetRange("Posting Date", Rec."HISPosting Date");
+                    Page.RunModal(Page::"Customer Ledger Entries", CustLedgerEntry);
+                end;
+            }
+            field("HISPurch. Inv. Posting Date"; Rec."HISPurch. Inv. Posting Date")
+            {
+                ApplicationArea = All;
+            }
+            field(HISRemainingAmountLCYPurch; CalcRemainingAmtLCYPurch())
+            {
+                Caption = 'Remaining Amount Purchase (LCY)', Comment = 'Restbetrag Einkauf (MW)';
+                ApplicationArea = All;
+
+                trigger OnLookup(var Text: Text): Boolean
+                var
+                    VendorLedgerEntry: Record "Vendor Ledger Entry";
+                begin
+                    VendorLedgerEntry.SetRange("Document No.", Rec."Advance Invoice No.");
+                    VendorLedgerEntry.SetRange("Posting Date", Rec."HISPosting Date");
+                    Page.RunModal(Page::"Vendor Ledger Entries", VendorLedgerEntry);
+                end;
+            }
+        }
     }
 
     actions
     {
-        // Add changes to page actions here
+        addlast(Processing)
+        {
+
+            // TODO: AZ: Funktion zum Kopieren von Zeilen weiterhin notwendig? Zeilen können storniert werden und eine neue Anzahlungsrechnung erstellt werden
+            action(HISCopySelectedLines)
+            {
+                Caption = 'Copy selected Lines', Comment = 'Ausgewählte Zeilen kopieren';
+                Image = Copy;
+                trigger OnAction()
+                var
+                    KVSADVAdvancePlanningEntry: Record "KVSADVAdvance Planning Entry";
+                    NewKVSADVAdvancePlanningEntry: Record "KVSADVAdvance Planning Entry";
+                    QuantityEnter: Page "HISQuantity Enter";
+                    CopyQty: Decimal;
+                    i: Integer;
+                    CopyQtyInt: Integer;
+                    NextEntryNo: Integer;
+                begin
+                    CurrPage.SetSelectionFilter(KVSADVAdvancePlanningEntry);
+                    QuantityEnter.SetQuantity(1, HISEnterNoOfCopiesTxt);
+                    if QuantityEnter.RunModal() = Action::OK then begin
+                        CopyQty := QuantityEnter.GetQuantity;
+                        if CopyQty = 0 then
+                            exit;
+                        CopyQtyInt := ROUND(CopyQty, 1);
+
+                        NewKVSADVAdvancePlanningEntry.SetRange("Advance Chain Entry No.", KVSADVAdvancePlanningEntry."Advance Chain Entry No.");
+                        if NewKVSADVAdvancePlanningEntry.FindLast() then
+                            NextEntryNo := NewKVSADVAdvancePlanningEntry."Entry No." + 1
+                        else
+                            NextEntryNo := 1;
+
+                        for i := 1 to CopyQtyInt do
+                            if KVSADVAdvancePlanningEntry.FindSet(false) then
+                                repeat
+                                    NewKVSADVAdvancePlanningEntry.Init();
+                                    NewKVSADVAdvancePlanningEntry.TransferFields(KVSADVAdvancePlanningEntry);
+                                    NewKVSADVAdvancePlanningEntry."Entry No." := NextEntryNo;
+                                    NewKVSADVAdvancePlanningEntry."Advance Invoice No." := '';
+                                    NewKVSADVAdvancePlanningEntry."Cr. Memo Adv.Amount" := 0;
+                                    NewKVSADVAdvancePlanningEntry."Cr. Memo Adv.Amount (LCY)" := 0;
+                                    NewKVSADVAdvancePlanningEntry."HISMilestone Date" := 0D;
+                                    NewKVSADVAdvancePlanningEntry."KVSPSAADVMilestone passed" := false;
+                                    NewKVSADVAdvancePlanningEntry."HISMilestone UserID" := '';
+                                    NewKVSADVAdvancePlanningEntry."Advance Invoice No." := '';
+                                    NewKVSADVAdvancePlanningEntry."HISPosting Date" := 0D;
+                                    NewKVSADVAdvancePlanningEntry.Insert(true);
+                                    NextEntryNo += 1;
+                                until KVSADVAdvancePlanningEntry.Next = 0;
+                    end;
+                end;
+            }
+        }
     }
 
     var
@@ -53,10 +181,10 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
             RemainingAmount := TotalSalesAmount - SumAdvancePlanningEntries;
 
         // TODO: ECM
-        //IF FilePlanActive THEN BEGIN
+        //if FilePlanActive then begin
         //    CurrPage.FilePlan.PAGE.InitECMBridge(TABLENAME, GETPOSITION(FALSE), 0, 0, TRUE, CurrPage.OBJECTID);
         //    CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-        //END;
+        //end;
     end;
 
     local procedure CalcSalesAmountPSP(): Decimal;
@@ -72,5 +200,85 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
             exit(0);
         Job.CalcFields("HISJob Proceeds");
         exit(Job."HISJob Proceeds");
+    end;
+
+    local procedure GetSourceAccountName(): Text;
+    var
+        Customer: Record Customer;
+        Vendor: Record Vendor;
+    begin
+        if Rec."Source Account Type" = Rec."Source Account Type"::Customer then
+            if Customer.Get(Rec."Source Account No.") then
+                exit(Customer.Name);
+        if Rec."Source Account Type" = Rec."Source Account Type"::Vendor then
+            if Vendor.Get(Rec."Source Account No.") then
+                exit(Vendor.Name);
+
+        exit('');
+    end;
+
+    local procedure CalcExpRcptDate(): Date;
+    var
+        PaymentTerms: Record "Payment Terms";
+    begin
+        if Rec."Payment Terms Code" = '' then
+            exit(0D);
+
+        if not PaymentTerms.Get(Rec."Payment Terms Code") then
+            exit(0D);
+
+        if Rec."HISPosting Date" <> 0D then
+            exit(CalcDate(PaymentTerms."Due Date Calculation", Rec."HISPosting Date"));
+        if Rec."Date of Invoice" <> 0D then
+            exit(CalcDate(PaymentTerms."Due Date Calculation", Rec."Date of Invoice"));
+        exit(0D);
+    end;
+
+    local procedure CalcRemainingAmtLCY(): Decimal;
+    var
+        CustLedgerEntry: Record "Cust. Ledger Entry";
+    begin
+        if Rec."Advance Invoice No." = '' then
+            exit(0);
+        CustLedgerEntry.SetRange("Document No.", Rec."Advance Invoice No.");
+        CustLedgerEntry.SetRange("Posting Date", Rec."HISPosting Date");
+        if not CustLedgerEntry.FindFirst() then
+            exit(0);
+        if not CustLedgerEntry.Open then
+            exit(0);
+        CustLedgerEntry.CalcFields("Remaining Amt. (LCY)");
+        exit(CustLedgerEntry."Remaining Amt. (LCY)");
+    end;
+
+    local procedure CalcRemainingAmtLCYPurch(): Decimal;
+    var
+        VendorLedgerEntry: Record "Vendor Ledger Entry";
+    begin
+        if Rec."Advance Invoice No." = '' then
+            exit(0);
+        VendorLedgerEntry.SetRange("Document No.", Rec."Advance Invoice No.");
+        VendorLedgerEntry.SetRange("Posting Date", Rec."HISPosting Date");
+        if not VendorLedgerEntry.FindFirst() then
+            exit(0);
+        if not VendorLedgerEntry.Open then
+            exit(0);
+        VendorLedgerEntry.CalcFields("Remaining Amt. (LCY)");
+        exit(VendorLedgerEntry."Remaining Amt. (LCY)");
+    end;
+
+    local procedure CalcExpRcptDatePurch(): Date;
+    var
+        PaymentTerms: Record "Payment Terms";
+    begin
+        if Rec."Payment Terms Code" = '' then
+            exit(0D);
+
+        if not PaymentTerms.Get(Rec."Payment Terms Code") then
+            exit(0D);
+        if Rec."HISPosting Date" <> 0D then
+            exit(CalcDate(PaymentTerms."Due Date Calculation", Rec."HISPosting Date"));
+        if Rec."Date of Invoice" <> 0D then
+            exit(CalcDate(PaymentTerms."Due Date Calculation", Rec."Date of Invoice"));
+        exit(0D);
     end;
 }
