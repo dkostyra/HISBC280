@@ -445,6 +445,13 @@ OBJECT Page 67420 Advance Planning Chart
                 Editable="Source Account No.Editable";
                 ImplicitType=Code20 }
 
+    { 50011;2  ;Field     ;
+                CaptionML=[DEU=Herkunftsname;
+                           ENU=Source Account Name];
+                Description=KVS NEw;
+                SourceExpr=GetSourceAccountName;
+                Editable=FALSE }
+
     { 5026331;2;Field     ;
                 ToolTipML=[DEU=Gibt an, ob es sich um eine HOAI-Anzahlung-/Schlussrechnung handelt. HOAI-Anzahlungen-/Schlussrechnungen basieren auf dem Honoar nach HOAI, das in den Leistungsbildern des Projektes enthalten ist. Anzahlungen werden dabei durch die Zuordnung von bestimmten HOAI-Leistungen definiert.;
                            ENU=Specifies if the current adv. payment is a HOAI-adv. payment/-closure invoice. These are based on the fee contained in the HOAI service scopes of the job. In this case adv. payments are being defined by assigning them certain HOAI services.];
@@ -459,7 +466,14 @@ OBJECT Page 67420 Advance Planning Chart
                 SourceExpr="Planing Type";
                 ImplicitType=Option }
 
+    { 50012;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Customer Reference No.";
+                ImplicitType=Code30 }
+
     { 67437;2  ;Field     ;
+                CaptionML=[DEU=Liefer- / Leistungsdatum;
+                           ENU=Date of Invoice];
                 ApplicationArea=#KVSAZBase;
                 SourceExpr="Date of Invoice";
                 ImplicitType=Date }
@@ -523,9 +537,17 @@ OBJECT Page 67420 Advance Planning Chart
                 SourceExpr="Payment Terms Code";
                 ImplicitType=Code10 }
 
+    { 50008;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="G/L Account No.";
+                ImplicitType=Code20 }
+
     { 67443;2  ;Field     ;
                 ApplicationArea=#KVSAZBase;
                 SourceExpr=Description;
+    { 50013;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Description 2";
                 ImplicitType=Text50 }
 
     { 67444;2  ;Field     ;
@@ -552,6 +574,51 @@ OBJECT Page 67420 Advance Planning Chart
                 ApplicationArea=#KVSAZBase;
                 SourceExpr="Advance Invoice No.";
                 ImplicitType=Code20 }
+
+    { 50004;2  ;Field     ;
+                CaptionML=[DEU=Erwarteter Zahlungseingang;
+                           ENU=Expected Receipt of Payment];
+                Description=HIS New;
+                SourceExpr=CalcExpRcptDate }
+
+    { 50007;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Posting Date";
+                ImplicitType=Date }
+
+    { 50005;2  ;Field     ;
+                Name=Remaining Amount (LCY);
+                CaptionML=[DEU=Restbetrag Verkauf (MW);
+                           ENU=Remaining Amount Sales (LCY)];
+                Description=HIS New;
+                SourceExpr=CalcRemainingAmtLCY;
+                OnLookup=VAR
+                           CustLEntry@50000 : Record 21;
+                         BEGIN
+                           CustLEntry.SETRANGE("Document No.","Advance Invoice No.");
+                           CustLEntry.SETRANGE("Posting Date","Posting Date");
+                           PAGE.RUNMODAL(PAGE::"Customer Ledger Entries",CustLEntry);
+                         END;
+                          }
+
+    { 50019;2  ;Field     ;
+                SourceExpr="Purch. Inv. Posting Date";
+                ImplicitType=Date }
+
+    { 50021;2  ;Field     ;
+                Name=Remaining Amount (LCY) Purch;
+                CaptionML=[DEU=Restbetrag Einkauf (MW);
+                           ENU=Remaining Amount Purchase (LCY)];
+                Description=HIS New;
+                SourceExpr=CalcRemainingAmtLCYPurch;
+                OnLookup=VAR
+                           VendLEntry@50000 : Record 25;
+                         BEGIN
+                           VendLEntry.SETRANGE("Document No.","Advance Invoice No.");
+                           VendLEntry.SETRANGE("Posting Date","Posting Date");
+                           PAGE.RUNMODAL(PAGE::"Vendor Ledger Entries",VendLEntry);
+                         END;
+                          }
 
     { 5026324;2;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der gebuchten Schlussrechnung an.;
@@ -909,6 +976,99 @@ OBJECT Page 67420 Advance Planning Chart
         FeeChangeNecessary := HOAIInvoiceMgtLoc.CalcFeeChangeNecessaryForAdvPlEntry(Rec);
       END;
       // Stop PSA015.psc
+    LOCAL PROCEDURE CalcExpRcptDate@50002() : Date;
+    VAR
+      rPaymentTerms@50000 : Record 3;
+    BEGIN
+      // HIS126.DAKO++
+      IF "Payment Terms Code" = '' THEN
+        EXIT(0D);
+
+      IF NOT rPaymentTerms.GET("Payment Terms Code") THEN BEGIN
+        EXIT(0D);
+      END;
+      IF "Posting Date" <> 0D THEN
+        EXIT(CALCDATE(rPaymentTerms."Due Date Calculation","Posting Date"));
+      IF "Date of Invoice" <> 0D THEN
+        EXIT(CALCDATE(rPaymentTerms."Due Date Calculation","Date of Invoice"));
+      EXIT(0D);
+      // HIS126.DAKO--
+    END;
+
+    LOCAL PROCEDURE GetSourceAccountName@50003() : Text;
+    VAR
+      Customer@50000 : Record 18;
+      Vendor@50001 : Record 23;
+    BEGIN
+      // HIS183.DAKO++
+      IF "Source Type" IN ["Source Type"::Sales,"Source Type"::Job] THEN
+        IF Customer.GET("Source Account No.") THEN
+          EXIT(Customer.Name);
+      IF "Source Type" = "Source Type"::Purchase THEN
+        IF Vendor.GET("Source Account No.") THEN
+          EXIT(Vendor.Name);
+
+      EXIT('');
+      // HIS183.DAKO--
+    END;
+    LOCAL PROCEDURE CalcRemainingAmtLCY@50004() : Decimal;
+    VAR
+      CustLEntry@50000 : Record 21;
+    BEGIN
+      // HIS191.DAKO++
+      IF "Advance Invoice No." = '' THEN
+        EXIT(0);
+      CustLEntry.SETRANGE("Document No.","Advance Invoice No.");
+      CustLEntry.SETRANGE("Posting Date","Posting Date");
+      IF NOT CustLEntry.FINDFIRST THEN BEGIN
+        EXIT(0);
+      END;
+      IF NOT CustLEntry.Open THEN BEGIN
+        EXIT(0);
+      END;
+      CustLEntry.CALCFIELDS("Remaining Amt. (LCY)");
+      EXIT(CustLEntry."Remaining Amt. (LCY)");
+      // HIS191.DAKO--
+    END;
+
+    LOCAL PROCEDURE CalcRemainingAmtLCYPurch@50000() : Decimal;
+    VAR
+      VendLEntry@50000 : Record 25;
+    BEGIN
+      // HIS191.DAKO++
+      IF "Advance Invoice No." = '' THEN
+        EXIT(0);
+      VendLEntry.SETRANGE("Document No.","Advance Invoice No.");
+      VendLEntry.SETRANGE("Posting Date","Posting Date");
+      IF NOT VendLEntry.FINDFIRST THEN BEGIN
+        EXIT(0);
+      END;
+      IF NOT VendLEntry.Open THEN BEGIN
+        EXIT(0);
+      END;
+      VendLEntry.CALCFIELDS("Remaining Amt. (LCY)");
+      EXIT(VendLEntry."Remaining Amt. (LCY)");
+      // HIS191.DAKO--
+    END;
+
+    LOCAL PROCEDURE CalcExpRcptDatePurch@50015() : Date;
+    VAR
+      rPaymentTerms@50000 : Record 3;
+    BEGIN
+      // HIS126.DAKO++
+      IF "Payment Terms Code" = '' THEN
+        EXIT(0D);
+
+      IF NOT rPaymentTerms.GET("Payment Terms Code") THEN BEGIN
+        EXIT(0D);
+      END;
+      IF "Posting Date" <> 0D THEN
+        EXIT(CALCDATE(rPaymentTerms."Due Date Calculation","Posting Date"));
+      IF "Date of Invoice" <> 0D THEN
+        EXIT(CALCDATE(rPaymentTerms."Due Date Calculation","Date of Invoice"));
+      EXIT(0D);
+      // HIS126.DAKO--
+    END;
     END;
 
     BEGIN

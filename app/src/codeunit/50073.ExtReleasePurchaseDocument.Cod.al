@@ -80,4 +80,22 @@ codeunit 50073 "Ext. Release Purchase Document"
         PurchaseHeader."HISaWF Amount" := PurchaseHeader.Amount;
         // HIS060.dako--
     end;
+
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSKBAMandatoryFieldsLib", OnBeforeCheckMandatoryFields, '', false, false)]
+    local procedure SkipCheckOnBeforeCheckMandatoryFields(RecRef: RecordRef; DocType: Enum KVSKBAIntegerAsEnum; DocNo: Code[20]; var Handled: Boolean; var ReturnValue: Boolean)
+    var
+        PurchaseHeader: Record "Purchase Header";
+        EnumAssignmentManagement: Codeunit KVSKBAEnumAssignmentManagement;
+    begin
+        if RecRef.Number in [Database::"Purchase Header", Database::"Purchase Line"] then begin
+            PurchaseHeader.SetLoadFields(HISFinishEntry);
+            if PurchaseHeader.Get(EnumAssignmentManagement.GetPurchaseDocumentTypefromIntegerAsEnum(DocType), DocNo) then
+                if PurchaseHeader.HISFinishEntry then begin
+                    Handled := true;
+                    ReturnValue := true;
+                end;
+        end;
+    end;
+
 }

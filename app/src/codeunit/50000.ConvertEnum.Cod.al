@@ -54,4 +54,28 @@ codeunit 50000 HISConvertEnum
                 Error(NoConvertErr, 'Purchase Document Type"', 'DocCaptureDocType');
         end;
     end;
+
+    internal procedure ConvertFromFALedgerEntryFAPostintTypeToGenJournalLineFAPostingType(FALedgerEntryFAPostingType: Enum "FA Ledger Entry FA Posting Type"): Enum "Gen. Journal Line FA Posting Type"
+    begin
+        case FALedgerEntryFAPostingType of
+            Enum::"FA Ledger Entry FA Posting Type"::"Acquisition Cost":
+                exit(Enum::"Gen. Journal Line FA Posting Type"::"Acquisition Cost");
+            Enum::"FA Ledger Entry FA Posting Type"::Depreciation:
+                exit(Enum::"Gen. Journal Line FA Posting Type"::Depreciation);
+            Enum::"FA Ledger Entry FA Posting Type"::"Write-Down":
+                exit(Enum::"Gen. Journal Line FA Posting Type"::"Write-Down");
+            Enum::"FA Ledger Entry FA Posting Type"::Appreciation:
+                exit(Enum::"Gen. Journal Line FA Posting Type"::Appreciation);
+            Enum::"FA Ledger Entry FA Posting Type"::"Custom 1":
+                exit(Enum::"Gen. Journal Line FA Posting Type"::"Custom 1");
+            Enum::"FA Ledger Entry FA Posting Type"::"Custom 2":
+                exit(Enum::"Gen. Journal Line FA Posting Type"::"Custom 2");
+            Enum::"FA Ledger Entry FA Posting Type"::"Proceeds on Disposal",
+            Enum::"FA Ledger Entry FA Posting Type"::"Salvage Value",
+            Enum::"FA Ledger Entry FA Posting Type"::"Gain/Loss",
+            Enum::"FA Ledger Entry FA Posting Type"::"Book Value on Disposal":
+                exit(Enum::"Gen. Journal Line FA Posting Type"::Disposal);
+        end;
+        Error(NoConvertErr, 'FA Ledger Entry FA Posting Type', 'Gen. Journal Line FA Posting Type');
+    end;
 }
