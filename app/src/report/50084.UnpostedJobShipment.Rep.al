@@ -777,12 +777,6 @@ report 50084 "HIS Unposted Job - Shipment"
                     SalesPurchPerson.Get("Salesperson Code");
                     SalesPersonText := Text000;
                 end;
-#pragma warning disable AL0432 // TODO Remove Pragma with 24.2
-                if "Job Document Header"."Your Reference" = '' then
-                    ReferenceText := ''
-                else
-                    ReferenceText := "Job Document Header".FieldCaption("Your Reference");
-#pragma warning restore AL0432
 
                 KVSPSAFormatAddress.JobShptShipTo(ShipToAddr, "Job Document Header");
 
@@ -981,7 +975,6 @@ report 50084 "HIS Unposted Job - Shipment"
         CopyText: Text[30];
         IndentStr: Text[30];
         ManagementText: array[3] of Text[30];
-        ReferenceText: Text[30];
         CompanyAddrLeft: array[10] of Text[50];
         CompanyAddrRight: array[10] of Text[50];
         OldDimText: Text[75];

@@ -13,10 +13,8 @@ codeunit 50127 HISKVSKBAComLib
 
         if KVSKBACommissionEntry.FindSet(false) then
             repeat
-            // TODO 24.1/24.2
-            // KVSKBAComLib.CreateNewJnlLineToEntryCancel(KVSKBACommissionJournalLine, KVSKBACommissionEntry, '', '', 0);
-            // TODO 24.1/24.2
-            // KVSKBAComJnlPostLine.RunWithCheck(KVSKBACommissionJournalLine);
+                KVSKBAComLib.CreateNewJnlLineToEntryCancel(KVSKBACommissionJournalLine, KVSKBACommissionEntry, '', '', 0);
+                KVSKBAComJnlPostLine.RunWithCheck(KVSKBACommissionJournalLine);
             until KVSKBACommissionEntry.Next() = 0;
 
         Message(HISSelectedEntriesCanceledMsg);

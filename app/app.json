@@ -2,7 +2,7 @@
   "id": "954ddd8a-6323-427b-ac03-ff6169d83c6f",
   "name": "HIS_AddOn",
   "publisher": "Hörmann Informationssysteme",
-  "version": "24.1.0.20240607",
+  "version": "24.2.0.20240607",
   "brief": "",
   "description": "",
   "privacyStatement": "",
@@ -237,7 +237,7 @@
       "id": "598290e2-a4b7-4545-9b5e-cd2e9b19d9db",
       "name": "HIS_AddOn Agiles",
       "publisher": "Hörmann Informationssysteme",
-      "version": "23.1.0.0"
+      "version": "24.2.0.0"
     }
   ],
   "idRanges": [
@@ -248,7 +248,7 @@
   ],
   "screenshots": [],
   "platform": "24.0.0.0",
-  "application": "24.1.0.0",
+  "application": "24.2.0.0",
   "features": [
     "TranslationFile",
     "NoImplicitWith"
