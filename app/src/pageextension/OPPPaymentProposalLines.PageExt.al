@@ -1,8 +1,5 @@
 pageextension 50635 "HISOPP Payment Proposal Lines" extends "OPP Payment Proposal Lines"
 {
-    // #1..8
-    //
-    // HIS.DAKO CaptureUI Part Page integrated, Guarantee Statement No, Status
     layout
     {
         addafter("Shortcut Dimension 2 Code")
@@ -20,27 +17,20 @@ pageextension 50635 "HISOPP Payment Proposal Lines" extends "OPP Payment Proposa
                 Visible = false;
             }
         }
-        // addfirst(FactBoxes)
-        // {
-        //     part(CaptureUI; "DC Client Addin - Post.-Inv.")
-        //     {
-        //         Caption = 'Document';
-        //
-        //         SubPageLink = "No." = FIELD("Applies-to Doc. No.");
-        //         SubPageView = SORTING("No.");
-        //         Visible = false;
-        //     }
-        // }
+        addfirst(FactBoxes)
+        {
+            part(CaptureUI; HISCDCClientAddinPostInv)
+            {
+                Caption = 'Document';
+                SubPageLink = "No." = FIELD("Applies-to Doc. No.");
+                SubPageView = SORTING("No.");
+                Visible = false;
+            }
+        }
     }
 
-    //Unsupported feature: Code Insertion on "OnAfterGetCurrRecord".
-
-    //trigger OnAfterGetCurrRecord()
-    //begin
-    /*
-    // HIS.DAKO++
-    CurrPage.CaptureUI.PAGE.ClearImage;
-    // HIS.DAKO--
-    */
-    //end;
+    trigger OnAfterGetCurrRecord()
+    begin
+        CurrPage.CaptureUI.Page.ClearImage;
+    end;
 }

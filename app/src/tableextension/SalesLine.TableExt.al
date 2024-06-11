@@ -71,6 +71,23 @@ tableextension 50012 "HISSales Line" extends "Sales Line"
         }
     }
 
+    procedure HISSetOrigSalesLine(SalesLine: Record "Sales Line")
+    begin
+        OrigSalesLine := SalesLine;
+        OrigSalesLineSet := true;
+    end;
+
+    procedure HISResetOrigSalesLine()
+    begin
+        Clear(OrigSalesLine);
+        OrigSalesLineSet := false;
+    end;
+
+    procedure HISGetOrigSalesLine(var SalesLine: Record "Sales Line"): Boolean
+    begin
+        SalesLine := OrigSalesLine;
+        exit(OrigSalesLineSet);
+    end;
     // TODO: HIS Check if Rec.TestField("Line No."); still necessary (HIS.DAKO)
     //Unsupported feature: Code Modification on "GetActivitySingleLine(PROCEDURE 5025852)".
 
@@ -101,4 +118,8 @@ tableextension 50012 "HISSales Line" extends "Sales Line"
     #3..12
     */
     //end;
+
+    var
+        OrigSalesLine: Record "Sales Line";
+        OrigSalesLineSet: Boolean;
 }

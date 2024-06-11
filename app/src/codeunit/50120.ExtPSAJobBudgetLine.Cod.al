@@ -59,4 +59,20 @@ codeunit 50120 "HISExt. PSA Job Budget Line"
         Rec."HISCauser of Demand" := UserId;
         // HIS259.DAKO--
     end;
+
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Line", KVSPSAOnBeforeUpdateDirectUnitCost, '', false, false)]
+    local procedure SkipUpdateUnitCostOnBeforeUpdateDirectUnitCost(var JobBudgetLine: Record "KVSPSA Job Budget Line"; var Handled: Boolean)
+    var
+        Item: Record Item;
+    begin
+        if Handled then
+            exit;
+
+        if (JobBudgetLine.Type = JobBudgetLine.Type::Item) and (JobBudgetLine."No." <> '') then begin
+            Item.Get(JobBudgetLine."No.");
+            if Item."HISDisableJobBudPrice Finding" then
+                Handled := true;
+        end;
+    end;
+
 }

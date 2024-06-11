@@ -1,13 +1,5 @@
 pageextension 50264 "HISKVSPSAZDE-Cards List" extends "KVSPSAZDE-Cards List"
 {
-    // #1..23
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-23  stw     79           New Report-Printing Action
     actions
     {
         addfirst(Reporting)
@@ -26,41 +18,28 @@ pageextension 50264 "HISKVSPSAZDE-Cards List" extends "KVSPSAZDE-Cards List"
                     Rec.PrintTVCard();
                 end;
             }
-            // ToDo : Print JobEntryPerEmployee
-            // action("HISJob Time Entries")
-            // {
-            //     Caption = 'Job Time Entries';
-            //     Image = "Report";
-            //     Promoted = true;
-            //     PromotedCategory = "Report";
-            //     PromotedIsBig = true;
+            action(HISPrintJobLedgerEntries)
+            {
+                ApplicationArea = All;
+                Caption = 'Job Ledger Entries';
+                Image = "Report";
 
-            //     trigger OnAction()
-            //     var
-            //         ExtZDEHeaderLoc: Codeunit "HISExt. ZDE-Header";
-            //     begin
-            //         // START KVS001.stw
-            //         ExtZDEHeaderLoc.PrintJobEntryPerEmployee(Rec);
-            //         // STOP KVS001.stw
-            //     end;
-            // }
-            // action(HISAction50000)
-            // {
-            //     Caption = 'Job Time Entries';
-            //     Image = "Report";
-            //     Promoted = true;
-            //     PromotedCategory = "Report";
-            //     PromotedIsBig = true;
+                trigger OnAction()
+                begin
+                    Rec.PrintJobEntryPerEmployee();
+                end;
+            }
+            action(HISPrintJobTimeEntries)
+            {
+                ApplicationArea = All;
+                Caption = 'Job Time Entries';
+                Image = "Report";
 
-            //     trigger OnAction()
-            //     var
-            //         ExtZDEHeaderLoc: Codeunit "HISExt. ZDE-Header";
-            //     begin
-            //         // START KVS001.stw
-            //         ExtZDEHeaderLoc.PrintJobTimeEntryPerEmployee(Rec);
-            //         // STOP KVS001.stw
-            //     end;
-            // }
+                trigger OnAction()
+                begin
+                    Rec.PrintJobTimeEntryPerEmployee();
+                end;
+            }
         }
     }
 }

@@ -1,13 +1,5 @@
 pageextension 50630 "HISOPP General Ledger Entries" extends "OPP General Ledger Entries"
 {
-    // #1..8
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-23  stw     51           New Field Effort Type
     layout
     {
         addafter("Default IC Partner G/L Acc. No")

@@ -2,9 +2,9 @@ OBJECT Page 5157876 OPP Vendor Ledger Entries
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.20;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=OPP365.17.00,INS,MP;
+    Version List=OPP365.17.00,INS,MP,HIS14.00;
   }
   PROPERTIES
   {
@@ -829,6 +829,14 @@ OBJECT Page 5157876 OPP Vendor Ledger Entries
                 Editable=FALSE;
                 ImplicitType=Boolean }
 
+    { 50000;2  ;Field     ;
+                CaptionML=[DEU=Einkauf (MW);
+                           ENU=Purchase (LCY)];
+                Description=HIS;
+                SourceExpr="Purchase (LCY)";
+                Editable=False;
+                ImplicitType=Decimal }
+
     { 5157883;2;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
                            ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
@@ -1182,6 +1190,13 @@ OBJECT Page 5157876 OPP Vendor Ledger Entries
       INS  24.11.16   OPplus Installments
       MP   24.11.16   Multiple Payment Discount
       -----------------------------------------------------
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS099  2020-07-27  DAKO    100057295    New Field "Purchases (LCY)"
     }
     END.
   }

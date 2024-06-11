@@ -221,7 +221,8 @@ tableextension 50014 "HISPurchase Line" extends "Purchase Line"
     end;
 
     var
-        InitOutstandingAmounts: Boolean;
+        OrigPurchaseLine: Record "Purchase Line";
+        InitOutstandingAmounts, OrigPurchaseLineSet : Boolean;
 
     internal procedure GetFAPostingDim(var PurchaseLineVar: Record "Purchase Line")
     var
@@ -300,5 +301,23 @@ tableextension 50014 "HISPurchase Line" extends "Purchase Line"
 
         Rec.Validate("Job No.", JobNoDimValue);
         Rec.Modify();
+    end;
+
+    procedure HISSetOrigPurchaseLine(PurchaseLine: Record "Purchase Line")
+    begin
+        OrigPurchaseLine := PurchaseLine;
+        OrigPurchaseLineSet := true;
+    end;
+
+    procedure HISResetOrigPurchaseLine()
+    begin
+        Clear(OrigPurchaseLine);
+        OrigPurchaseLineSet := false;
+    end;
+
+    procedure HISGetOrigPurchaseLine(var PurchaseLine: Record "Purchase Line"): Boolean
+    begin
+        PurchaseLine := OrigPurchaseLine;
+        exit(OrigPurchaseLineSet);
     end;
 }

@@ -2,9 +2,9 @@ OBJECT Codeunit 5813 Undo Purchase Receipt Line
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
-    Time=12:00:00;
-    Version List=NAVW114.03,QME1.06.12,KFW11.00.10,PSA8.00.30;
+    Date=07.11.22;
+    Time=14:17:14;
+    Version List=NAVW114.03,QME1.06.12,KFW11.00.10,PSA8.00.30,KVS14.06;
   }
   PROPERTIES
   {
@@ -218,7 +218,11 @@ OBJECT Codeunit 5813 Undo Purchase Receipt Line
         EXIT;
 
       WITH PurchRcptLine DO BEGIN
-        TESTFIELD(Type,Type::Item);
+        // START KVS002.stw
+        IF NOT (Type IN [Type::Item,Type::"G/L Account"]) THEN
+          FIELDERROR(Type);
+        //TESTFIELD(Type,Type::Item);
+        // STOP KVS002.stw
         IF Correction THEN
           ERROR(AlreadyReversedErr);
         IF "Qty. Rcd. Not Invoiced" <> Quantity THEN
@@ -359,29 +363,33 @@ OBJECT Codeunit 5813 Undo Purchase Receipt Line
         IF "Item Rcpt. Entry No." <> 0 THEN BEGIN
           // start psa012.mr
           // standard:
-          //IF "Job No." <> '' THEN
-          //  UndoPostingMgt.TransferSourceValues(ItemJnlLine,"Item Rcpt. Entry No.");
+          // START KVS001.stw Uncomment standard code
+          IF "Job No." <> '' THEN
+            UndoPostingMgt.TransferSourceValues(ItemJnlLine,"Item Rcpt. Entry No.");
+          // STOP KVS001.stw
           // stop psa012.mr
           UndoPostingMgt.PostItemJnlLine(ItemJnlLine);
           // start psa012.mr
           // standard:
-          //IF "Job No." <> '' THEN BEGIN
-          //  Item.GET("No.");
-          //  IF Item.Type = Item.Type::Inventory THEN BEGIN
-          //    UndoPostingMgt.FindItemReceiptApplication(ItemApplicationEntry,"Item Rcpt. Entry No.");
-          //    ItemJnlPostLine.UndoValuePostingWithJob(
-          //      "Item Rcpt. Entry No.",ItemApplicationEntry."Outbound Item Entry No.");
-          //    IsHandled := FALSE;
-          //    OnPostItemJournalInboundItemEntryPostingWithJob(ItemJnlLine,ItemApplicationEntry,IsHandled);
-          //    IF NOT IsHandled THEN BEGIN
-          //    UndoPostingMgt.FindItemShipmentApplication(ItemApplicationEntry,ItemJnlLine."Item Shpt. Entry No.");
-          //    ItemJnlPostLine.UndoValuePostingWithJob(
-          //      ItemApplicationEntry."Inbound Item Entry No.",ItemJnlLine."Item Shpt. Entry No.");
-          //    END;
-          //    CLEAR(UndoPostingMgt);
-          //    UndoPostingMgt.ReapplyJobConsumption("Item Rcpt. Entry No.");
-          //  END;
-          //END;
+          // START KVS001.stw  Uncomment standard code
+          IF "Job No." <> '' THEN BEGIN
+            Item.GET("No.");
+            IF Item.Type = Item.Type::Inventory THEN BEGIN
+              UndoPostingMgt.FindItemReceiptApplication(ItemApplicationEntry,"Item Rcpt. Entry No.");
+              ItemJnlPostLine.UndoValuePostingWithJob(
+                "Item Rcpt. Entry No.",ItemApplicationEntry."Outbound Item Entry No.");
+              IsHandled := FALSE;
+              OnPostItemJournalInboundItemEntryPostingWithJob(ItemJnlLine,ItemApplicationEntry,IsHandled);
+              IF NOT IsHandled THEN BEGIN
+              UndoPostingMgt.FindItemShipmentApplication(ItemApplicationEntry,ItemJnlLine."Item Shpt. Entry No.");
+              ItemJnlPostLine.UndoValuePostingWithJob(
+                ItemApplicationEntry."Inbound Item Entry No.",ItemJnlLine."Item Shpt. Entry No.");
+            END;
+              CLEAR(UndoPostingMgt);
+              UndoPostingMgt.ReapplyJobConsumption("Item Rcpt. Entry No.");
+            END;
+          END;
+          // STOP KVS001.stw
           // stop psa012.mr
           // START PSA09.stw
           // Case: Only 1 Item Ledger Entry, without Serial No.?
@@ -695,6 +703,14 @@ OBJECT Codeunit 5813 Undo Purchase Receipt Line
       010 2013-07-24  mr   213          LineNo for G/L Lines
       011 2013-08-16  mr                Standard-BugFix: ItemPosting with Dim from wrong PurchaseLine
       012 2015-07-08  mr                Upgrade to NAV2015 CU8, deactivate Standard JobPosting
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-13  stw     1426         Bugfix PSA regarding actual costs in value entries
+      002 2022-11-07  stw                  Allow Cancelation of g/l account lines
     }
     END.
   }

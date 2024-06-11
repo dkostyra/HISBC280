@@ -2,9 +2,9 @@ OBJECT Codeunit 7010 Purch. Price Calc. Mgt.
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.03,ZPE13.00.31,PSA14.00;
+    Version List=NAVW114.03,ZPE13.00.31,PSA14.00,KVS14.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -54,6 +54,8 @@ OBJECT Codeunit 7010 Purch. Price Calc. Mgt.
       _PSA_@5025850 : Boolean;
       Resource@5025851 : Record 156;
       TempResPurchPrice@5025852 : TEMPORARY Record 5025888;
+      _KVSV_@50000 : Boolean;
+      AdditionMgt@50001 : Codeunit 50501;
 
     [External]
     PROCEDURE FindPurchLinePrice@2(VAR PurchHeader@1001 : Record 38;VAR PurchLine@1000 : Record 39;CalledByFieldNo@1002 : Integer);
@@ -1687,6 +1689,7 @@ OBJECT Codeunit 7010 Purch. Price Calc. Mgt.
               // STOP PSA021.stw
 
               Item.GET("No.");
+              IF NOT Item."Disable Job Bud. Price Finding" THEN BEGIN  // HIS276.DAKO++
                 PriceInSKU := SKU.GET('',"No.","Variant Code");
                 // start psa22.mr
                 //JTHeader.GET("Job No.");
@@ -1716,6 +1719,7 @@ OBJECT Codeunit 7010 Purch. Price Calc. Mgt.
                     // "Unit Cost (LCY)" := TempPurchPrice."Direct Unit Cost";
                     "Direct Unit Cost (LCY)" := TempPurchPrice."Direct Unit Cost";
                     // STOP KVS001.stw
+              END;  // HIS276.DAKO++
             END;
 
           Type::Resource:
@@ -2127,6 +2131,23 @@ OBJECT Codeunit 7010 Purch. Price Calc. Mgt.
       28  2015-04-24  stw  710          Job Document Line Posting DAte, Cleanup Var-Names, Ids
       29  2015-05-20  mr   669          Enlarge the StartingDate in JobBudgetLine
       30  2019-06-27  mr                BugFix: ResPrice, PurchHeader not existing, no Date for ResPriceFinding
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-13  stw     54           Prevent Item Unit Cost, always use Direct Unit Cost
+                              156          Since a Price can have a job or Resp center specific addition, calculate it immediatly
+                              957          Add Indirect Cost % to calculation
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      HIS.DAKO: Item."Disable Job Bud. Price Finding"
+      MISSING: HIS213 21-02-24 DAKO involve Description in GetPurchLinesSameItemInDoc -> Codeunit 5048888
     }
     END.
   }

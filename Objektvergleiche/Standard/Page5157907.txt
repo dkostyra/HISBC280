@@ -2,9 +2,9 @@ OBJECT Page 5157907 OPP Payment Proposal Lines
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.20;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=OPP365.17.00;
+    Version List=OPP365.17.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -69,6 +69,12 @@ OBJECT Page 5157907 OPP Payment Proposal Lines
                        PmtHead.CreatePurpose;
                      CurrPage.UPDATE(FALSE);
                    END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           // HIS.DAKO++
+                           CurrPage.CaptureUI.PAGE.ClearImage;
+                           // HIS.DAKO--
+                         END;
 
     ActionList=ACTIONS
     {
@@ -541,6 +547,20 @@ OBJECT Page 5157907 OPP Payment Proposal Lines
                 Editable=FALSE;
                 ImplicitType=Code20 }
 
+    { 50002;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Guarantee Statement No.";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 50000;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Guarantee Statement Status";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Option }
+
     { 5157808;2;Field     ;
                 ToolTipML=[DEU=Dieses Feld beinhaltet das Skontodatum des Zahlungsvorschlagspostens. Es wird durch die Stapelverarbeitung Zahlungsvorschlag gefÅllt und kann hier nicht geÑndert werden.;
                            ENU=This field contains the payment discount date of the payment proposal entry. It is filled by the Pmt. Proposal batch job and cannot be changed.];
@@ -733,6 +753,16 @@ OBJECT Page 5157907 OPP Payment Proposal Lines
     { 5157857;0;Container ;
                 ContainerType=FactBoxArea }
 
+    { 50001;1  ;Part      ;
+                Name=CaptureUI;
+                CaptionML=[DEU=Dokument;
+                           ENU=Document];
+                Description=HIS New;
+                SubPageView=SORTING(No.);
+                SubPageLink=No.=FIELD(Applies-to Doc. No.);
+                PagePartID=Page50039;
+                Visible=FALSE }
+
     { 5157856;1;Part      ;
                 ApplicationArea=#All;
                 Visible=FALSE;
@@ -813,6 +843,8 @@ OBJECT Page 5157907 OPP Payment Proposal Lines
       PMT  01.11.08   OPplus Payment
                       - Object created
       -----------------------------------------------------
+
+      HIS.DAKO CaptureUI Part Page integrated, Guarantee Statement No, Status
     }
     END.
   }
