@@ -2,9 +2,9 @@ OBJECT Page 5157805 OPP Apply Vend. Ledger Entries
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.20;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=OPP365.17.00;
+    Version List=OPP365.17.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -499,6 +499,14 @@ OBJECT Page 5157805 OPP Apply Vend. Ledger Entries
                 Editable=FALSE;
                 StyleExpr=ColouredLineStyleExpr;
                 ImplicitType=Integer }
+
+    { 50000;2  ;Field     ;
+                Name=Purchase (LCY);
+                Description=KVS New;
+                SourceExpr="Purchase (LCY)";
+                Editable=FALSE;
+                StyleExpr=ColouredLineStyleExpr;
+                ImplicitType=Decimal }
 
   }
   CODE
@@ -1362,6 +1370,13 @@ OBJECT Page 5157805 OPP Apply Vend. Ledger Entries
                       - Object created
       VAL  01.11.08   Views and Lists
       -----------------------------------------------------
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS099  2020-07-27  DAKO    100057295    New Field "Purchases (LCY)"
     }
     END.
   }

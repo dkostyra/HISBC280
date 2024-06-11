@@ -2,9 +2,9 @@ OBJECT Codeunit 5702 Dist. Integration
 {
   OBJECT-PROPERTIES
   {
-    Date=29.01.21;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.22,KFW10.10.00;
+    Version List=NAVW114.22,KFW10.10.00,KVS14.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -60,16 +60,18 @@ OBJECT Codeunit 5702 Dist. Integration
             "Cross-Reference No." := '';
             "Cross-Reference Type" := "Cross-Reference Type"::" ";
             "Cross-Reference Type No." := '';
-            IF "Variant Code" <> '' THEN BEGIN
-              ItemVariant.GET("No.","Variant Code");
-              Description := ItemVariant.Description;
-              "Description 2" := ItemVariant."Description 2";
-            END ELSE BEGIN
-              Item.GET("No.");
-              Description := Item.Description;
-              "Description 2" := Item."Description 2";
-            END;
-            GetItemTranslation;
+            // START KVS001.stw
+            // IF "Variant Code" <> '' THEN BEGIN
+            //  ItemVariant.GET("No.","Variant Code");
+            //  Description := ItemVariant.Description;
+            //  "Description 2" := ItemVariant."Description 2";
+            // END ELSE BEGIN
+            //  Item.GET("No.");
+            //  Description := Item.Description;
+            //  "Description 2" := Item."Description 2";
+            // END;
+            // GetItemTranslation;
+            // STOP KVS001.stw
             OnAfterSalesItemCrossRefNotFound(SalesLine2,ItemVariant);
           END;
         END;
@@ -94,7 +96,13 @@ OBJECT Codeunit 5702 Dist. Integration
 
     [External]
     PROCEDURE EnterPurchaseItemCrossRef@3(VAR PurchLine2@1000 : Record 39);
+    VAR
+      _HISLoc_@50001 : Boolean;
+      PurchSetupLoc@50000 : Record 312;
     BEGIN
+      // HIS141.DAKO++
+      PurchSetupLoc.GET;
+      // HIS141.DAKO--
       WITH PurchLine2 DO
         IF Type = Type::Item THEN BEGIN
           ItemCrossReference.RESET;
@@ -116,25 +124,30 @@ OBJECT Codeunit 5702 Dist. Integration
             "Unit of Measure (Cross Ref.)" := ItemCrossReference."Unit of Measure";
             "Cross-Reference Type" := ItemCrossReference."Cross-Reference Type";
             "Cross-Reference Type No." := ItemCrossReference."Cross-Reference Type No.";
-            IF ItemCrossReference.Description <> '' THEN BEGIN
-              Description := ItemCrossReference.Description;
-              "Description 2" := ItemCrossReference."Description 2";
-            END;
+            // HIS141.DAKO++
+            IF NOT PurchSetupLoc."Use Item Descr. for CrossRef" THEN
+            // HIS141.DAKO--
+              IF ItemCrossReference.Description <> '' THEN BEGIN
+                Description := ItemCrossReference.Description;
+                "Description 2" := ItemCrossReference."Description 2";
+              END;
             OnAfterPurchItemCrossRefFound(PurchLine2,ItemCrossReference);
           END ELSE BEGIN
             "Cross-Reference No." := '';
             "Cross-Reference Type" := "Cross-Reference Type"::" ";
             "Cross-Reference Type No." := '';
-            IF "Variant Code" <> '' THEN BEGIN
-              ItemVariant.GET("No.","Variant Code");
-              Description := ItemVariant.Description;
-              "Description 2" := ItemVariant."Description 2";
-            END ELSE BEGIN
-              Item.GET("No.");
-              Description := Item.Description;
-              "Description 2" := Item."Description 2";
-            END;
-            GetItemTranslation;
+            // START KVS001.stw
+            // IF "Variant Code" <> '' THEN BEGIN
+            //  ItemVariant.GET("No.","Variant Code");
+            //  Description := ItemVariant.Description;
+            //  "Description 2" := ItemVariant."Description 2";
+            // END ELSE BEGIN
+            //  Item.GET("No.");
+            //  Description := Item.Description;
+            //  "Description 2" := Item."Description 2";
+            // END;
+            // GetItemTranslation;
+            // STOP KVS001.stw
             OnAfterPurchItemCrossRefNotFound(PurchLine2,ItemVariant);
           END;
         END;
@@ -625,6 +638,20 @@ OBJECT Codeunit 5702 Dist. Integration
       01  2007-05-21  MKL  43-01        Enable multiple use for calling from kfw codeunit
       002 2015-08-18  mr   823          Transfer Dokumentprocess-ID from SalesLine
       003 2017-12-05  dm   50200        Extraction of KFW from TRD
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-13  stw     Mail/SLU     Do Not change description of sales or purch. line
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS141  2020-10-22  DAKO    HIS141       Check Purchases Setup to keep Item Description for Cross Ref.
     }
     END.
   }

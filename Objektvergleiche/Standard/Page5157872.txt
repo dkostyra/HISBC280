@@ -2,9 +2,9 @@ OBJECT Page 5157872 OPP General Ledger Entries
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.20;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=OPP365.17.00;
+    Version List=OPP365.17.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -216,6 +216,12 @@ OBJECT Page 5157872 OPP General Ledger Entries
                 Visible=FALSE;
                 ImplicitType=Code20 }
 
+    { 50000;2  ;Field     ;
+                Description=[KVS ];
+                SourceExpr="Effort Type Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
     { 5157802;1;Part      ;
                 Name=Entries;
                 CaptionML=[DEU=Posten;
@@ -278,6 +284,13 @@ OBJECT Page 5157872 OPP General Ledger Entries
       VAL  01.11.08   Views and Lists
                       - Object created
       -----------------------------------------------------
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-23  stw     51           New Field Effort Type
     }
     END.
   }

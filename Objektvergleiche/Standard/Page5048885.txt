@@ -2,9 +2,9 @@ OBJECT Page 5048885 Commission Journal
 {
   OBJECT-PROPERTIES
   {
-    Date=11.06.19;
-    Time=01:00:00;
-    Version List=ZPE14.00.00;
+    Date=14.06.23;
+    Time=09:34:25;
+    Version List=ZPE14.00.00,KVS14.34;
   }
   PROPERTIES
   {
@@ -66,6 +66,56 @@ OBJECT Page 5048885 Commission Journal
                                  comJnlBatchLoc@1140001 : Record 5048886;
                                  salesPersonLoc@1140002 : Record 13;
                                  buildUpCommissionLoc@1140003 : Report 5048880;
+                               BEGIN
+                                 comJnlBatchLoc.GET("Journal Template Name", "Journal Batch Name");
+
+                                 IF salesPersonLoc.GET(comJnlBatchLoc."Salesperson Code") THEN BEGIN
+                                   salesPersonLoc.SETRECFILTER;
+                                   buildUpCommissionLoc.SETTABLEVIEW(salesPersonLoc);
+                                 END;
+
+                                 buildUpCommissionLoc.SetCurrentJnlBatch(comJnlBatchLoc);
+                                 buildUpCommissionLoc.RUNMODAL;
+                                 CLEAR(buildUpCommissionLoc);
+                               END;
+                                }
+      { 50000   ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Projektprovision aufbauen;
+                                 ENU=Build up Job Commission];
+                      ApplicationArea=#KVSComm;
+                      Promoted=Yes;
+                      Image=Setup;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 comJnlBatchLoc@1140001 : Record 5048886;
+                                 salesPersonLoc@1140002 : Record 13;
+                                 buildUpCommissionLoc@1140003 : Report 50102;
+                               BEGIN
+                                 comJnlBatchLoc.GET("Journal Template Name", "Journal Batch Name");
+
+                                 IF salesPersonLoc.GET(comJnlBatchLoc."Salesperson Code") THEN BEGIN
+                                   salesPersonLoc.SETRECFILTER;
+                                   buildUpCommissionLoc.SETTABLEVIEW(salesPersonLoc);
+                                 END;
+
+                                 buildUpCommissionLoc.SetCurrentJnlBatch(comJnlBatchLoc);
+                                 buildUpCommissionLoc.RUNMODAL;
+                                 CLEAR(buildUpCommissionLoc);
+                               END;
+                                }
+      { 50004   ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Individuelle Provision aufbauen;
+                                 ENU=Build up Individual Commission];
+                      ApplicationArea=#KVSComm;
+                      Promoted=Yes;
+                      Image=Setup;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 comJnlBatchLoc@1140001 : Record 5048886;
+                                 salesPersonLoc@1140002 : Record 13;
+                                 buildUpCommissionLoc@1140003 : Report 50105;
                                BEGIN
                                  comJnlBatchLoc.GET("Journal Template Name", "Journal Batch Name");
 
@@ -253,6 +303,22 @@ OBJECT Page 5048885 Commission Journal
                 BlankZero=Yes;
                 SourceExpr="Commission Amount (LCY)";
                 ImplicitType=Decimal }
+
+    { 50001;2  ;Field     ;
+                SourceExpr="Job Commission";
+                ImplicitType=Boolean }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Job No.";
+                ImplicitType=Code20 }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Job Ledger Entry No.";
+                ImplicitType=Integer }
+
+    { 60000;2  ;Field     ;
+                SourceExpr="Job Postings Allowed Until";
+                ImplicitType=Date }
 
     { 5048776;2;Field     ;
                 ApplicationArea=#KVSComm;

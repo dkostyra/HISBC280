@@ -2,9 +2,9 @@ OBJECT Page 5026293 ZDE-Cards List
 {
   OBJECT-PROPERTIES
   {
-    Date=26.02.20;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA14.00.20;
+    Version List=PSA14.00.20,KVS14.00;
   }
   PROPERTIES
   {
@@ -149,6 +149,53 @@ OBJECT Page 5026293 ZDE-Cards List
                       RunPageView=SORTING(No.,Date);
                       RunPageLink=No.=FIELD(No.);
                       Image=PostedTimeSheet }
+      { 50003   ;    ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 50002   ;1   ;Action    ;
+                      CaptionML=[DEU=Stempelkarte;
+                                 ENU=Time Card];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 ExtZDEHeaderLoc@50000 : Codeunit 50119;
+                               BEGIN
+                                 // START KVS001.stw
+                                 ExtZDEHeaderLoc.PrintTVCard(Rec);
+                                 // STOP KVS001.stw
+                               END;
+                                }
+      { 50001   ;1   ;Action    ;
+                      CaptionML=[DEU=Projektposten / Ressource;
+                                 ENU=Job Time Entries];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 ExtZDEHeaderLoc@50000 : Codeunit 50119;
+                               BEGIN
+                                 // START KVS001.stw
+                                 ExtZDEHeaderLoc.PrintJobEntryPerEmployee(Rec);
+                                 // STOP KVS001.stw
+                               END;
+                                }
+      { 50000   ;1   ;Action    ;
+                      CaptionML=[DEU=Projektzeitposten / Ressource;
+                                 ENU=Job Time Entries];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 ExtZDEHeaderLoc@50000 : Codeunit 50119;
+                               BEGIN
+                                 // START KVS001.stw
+                                 ExtZDEHeaderLoc.PrintJobTimeEntryPerEmployee(Rec);
+                                 // STOP KVS001.stw
+                               END;
+                                }
     }
   }
   CONTROLS
@@ -246,6 +293,13 @@ OBJECT Page 5026293 ZDE-Cards List
       008 2015-11-17  stw  QA           Filter for Release
       009 2018-08-16  stw  2016         Add tooltips
       010 2019-11-29  mr                BugFix: Mission function in "Release Act. ZDE-Card"
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-23  stw     79           New Report-Printing Action
     }
     END.
   }

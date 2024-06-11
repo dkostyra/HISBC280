@@ -2,9 +2,9 @@ OBJECT Page 5157831 OPP Cash Book Journal
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.20;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=OPP365.17.00;
+    Version List=OPP365.17.00,KVS14.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -723,6 +723,31 @@ OBJECT Page 5157831 OPP Cash Book Journal
                                        ApprovalsMgmt.GetApprovalComment(GenJournalBatch);
                                END;
                                 }
+      { 50000   ;2   ;Action    ;
+                      Name=Excel Export/Import;
+                      CaptionML=[DEU=Excel Export/Import;
+                                 ENU=Excel Export/Import];
+                      Description=HIS New;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Excel;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 irExcelMappingHeader@50000 : Record 50017;
+                                 iExcelMappingList@50001 : Page 50022;
+                               BEGIN
+                                 // HIS200.DAKO++
+                                 irExcelMappingHeader.FILTERGROUP(0);
+                                 irExcelMappingHeader.SETRANGE("Page ID",PAGE::"General Journal");
+                                 irExcelMappingHeader.SETRANGE(Status,irExcelMappingHeader.Status::Released);
+                                 irExcelMappingHeader.FILTERGROUP(2);
+                                 IF NOT irExcelMappingHeader.FINDFIRST THEN
+                                   ERROR(C_HIS_NoExcelMapSetupFoundErr);
+                                 iExcelMappingList.SETTABLEVIEW(irExcelMappingHeader);
+                                 iExcelMappingList.RUNMODAL;
+                                 // HIS200.DAKO--
+                               END;
+                                }
       { 5157822 ;1   ;ActionGroup;
                       CaptionML=[DEU=Seite;
                                  ENU=Page] }
@@ -1135,6 +1160,11 @@ OBJECT Page 5157831 OPP Cash Book Journal
                 Visible=FALSE;
                 ImplicitType=Code20 }
 
+    { 50001;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Line No.";
+                ImplicitType=Integer }
+
     { 5157886;2;Field     ;
                 ToolTipML=[DEU=Gibt den "Verk. an/Eink. von Adresscode" an, mit dem der Posten verknÅpft ist.;
                            ENU=Specifies the address code of the ship-to customer or order-from vendor that the entry is linked to.];
@@ -1538,6 +1568,7 @@ OBJECT Page 5157831 OPP Cash Book Journal
       CanCancelFlowApprovalForLine@5157880 : Boolean;
       VALEnabled@515740 : Boolean;
       OPPLicInfo@515741 : Codeunit 5158000;
+      C_HIS_NoExcelMapSetupFoundErr@50000 : TextConst 'DEU=Es konnte keine Excel Schnittstellendefinition gefunden werden.;ENU=No Excel Import/Export Definition found.';
 
     LOCAL PROCEDURE UpdateBalance@5157805();
     BEGIN
@@ -1804,6 +1835,20 @@ OBJECT Page 5157831 OPP Cash Book Journal
       EA   01.11.08   Extended Application
                       - Object created
       -----------------------------------------------------
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-23  stw     767          Feld "Budget Line No." inserted (by Customer)
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSTECHNIK GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS266  2021-05-25  DAKO    200050621    New Page Action "Exel Import/Export"
     }
     END.
   }

@@ -2,10 +2,9 @@ OBJECT Page 5483233 OPP Treasury Pmt. Prop. Card
 {
   OBJECT-PROPERTIES
   {
-    Date=30.09.21;
-    Time=16:03:42;
-    Modified=Yes;
-    Version List=OPP365.17.00,TRE;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=OPP365.17.00,TRE,KVS14.00;
   }
   PROPERTIES
   {

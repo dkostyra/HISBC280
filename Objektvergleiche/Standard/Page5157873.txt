@@ -2,9 +2,9 @@ OBJECT Page 5157873 OPP Customer List
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.20;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=OPP365.17.00;
+    Version List=OPP365.17.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -144,12 +144,13 @@ OBJECT Page 5157873 OPP Customer List
                                   Account No.=FIELD(No.);
                       Image=MakeAgreement }
       { 5157863 ;2   ;Action    ;
-                      Name=ShipToAddresses;
+                      Name=Ship-&to Addresses;
                       CaptionML=[DEU=Lief. an Adressen;
                                  ENU=Ship-to Addresses];
                       ToolTipML=[DEU=Zeigt die alternative Versandadresse an oder bearbeitet sie, an die der Debitor die Artikel liefern lassen m”chte, falls diese von der regul„ren Adresse abweicht.;
                                  ENU=View or edit alternate shipping addresses where the customer wants items delivered if different from the regular address.];
                       ApplicationArea=#All;
+                      Description=KVS: Use Old Name, for compatiblity Issues;
                       RunObject=Page 301;
                       RunPageLink=Customer No.=FIELD(No.);
                       Image=ShipAddress }
@@ -623,12 +624,13 @@ OBJECT Page 5157873 OPP Customer List
                       RunPageLink=Customer No.=FIELD(No.);
                       Image=FinChargeMemo }
       { 5157868 ;2   ;Action    ;
-                      Name=BlanketOrders;
+                      Name=Blanket Orders;
                       CaptionML=[DEU=Rahmenauftr„ge;
                                  ENU=Blanket Orders];
                       ToolTipML=[DEU=™ffnet die Liste laufender Rahmenauftr„ge.;
                                  ENU=Open the list of ongoing blanket orders.];
                       ApplicationArea=#All;
+                      Description=KVS Use Old Actionname for Compatibility Issues;
                       RunObject=Page 9303;
                       RunPageView=SORTING(Document Type,Sell-to Customer No.);
                       RunPageLink=Sell-to Customer No.=FIELD(No.);
@@ -1814,6 +1816,13 @@ OBJECT Page 5157873 OPP Customer List
                       - Object created
       EXT  01.11.08   Extended Application (Extension)
       -----------------------------------------------------
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-06  stw     1594         Rename 2 Actions, to be compatible to PSA Page Extension
     }
     END.
   }
