@@ -2,7 +2,7 @@
   "id": "598290e2-a4b7-4545-9b5e-cd2e9b19d9db",
   "name": "HIS_AddOn Agiles",
   "publisher": "Hörmann Informationssysteme",
-  "version": "24.2.0.0",
+  "version": "24.2.0.1",
   "brief": "Agiles Fields",
   "description": "Fields in Agiles, App as Runtime",
   "privacyStatement": "",
@@ -49,6 +49,6 @@
       "allowDebugging": true, 
       "allowDownloadingSource": true, 
       "includeSourceInSymbolFile": true},
-  "runtime": "12.0",
+  "runtime": "13.0",
   "target": "Cloud"
 }
