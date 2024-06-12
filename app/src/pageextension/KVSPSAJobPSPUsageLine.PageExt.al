@@ -1,17 +1,5 @@
-pageextension 50261 "HISKVSPSA Job PSP Usage Line" extends "KVSPSA Job PSP Usage Line"
+pageextension 50261 HISKVSPSAJobPSPUsageLine extends "KVSPSA Job PSP Usage Line"
 {
-    // #1..63
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-25  stw     39           Add "Outline Agreement No.", Outline Agreement Performance
-    //                         51           New Fields Addendum, Effort Range Code
-    //                         50           Show New Forecasts Fields Quantity FC, Total Cost (LCY) FC, Total Price (LCY) FC
-    //                         54           Add New Fields for Additions
-    //                         76           Subtotals for Forecast- and Total OVerhead-Values - Bold
     layout
     {
         addafter(Description)
@@ -22,9 +10,7 @@ pageextension 50261 "HISKVSPSA Job PSP Usage Line" extends "KVSPSA Job PSP Usage
 
                 trigger OnValidate()
                 begin
-                    // START KVS001.stw
                     CurrPage.SaveRecord();
-                    // STOP KVS001.stw
                 end;
             }
             field("HISOutline Agreement No."; Rec."HISOutline Agreement No.")
@@ -61,8 +47,7 @@ pageextension 50261 "HISKVSPSA Job PSP Usage Line" extends "KVSPSA Job PSP Usage
             field("HISPSP Total Cost with Oh. (LCY)"; Rec.HISPSPTotalCostWithOhLCY)
             {
                 ApplicationArea = All;
-
-                //StyleExpr = MySumStyle;
+                StyleExpr = GlobalMySumStyle;
             }
             field("HISBudget Overhead Level 1 (LCY)"; Rec.HISBudgetOverheadLevel1LCY)
             {
@@ -92,7 +77,7 @@ pageextension 50261 "HISKVSPSA Job PSP Usage Line" extends "KVSPSA Job PSP Usage
             {
                 ApplicationArea = All;
 
-                //StyleExpr = MySumStyle;
+                StyleExpr = GlobalMySumStyle;
             }
         }
         addafter(UsageTotalCostLCY)
@@ -125,7 +110,7 @@ pageextension 50261 "HISKVSPSA Job PSP Usage Line" extends "KVSPSA Job PSP Usage
             {
                 ApplicationArea = All;
 
-                //StyleExpr = MySumStyle;
+                StyleExpr = GlobalMySumStyle;
             }
         }
         addafter(CommitmentLCY)
@@ -134,13 +119,11 @@ pageextension 50261 "HISKVSPSA Job PSP Usage Line" extends "KVSPSA Job PSP Usage
             {
                 ApplicationArea = All;
 
-                //StyleExpr = MySumStyle;
+                StyleExpr = GlobalMySumStyle;
 
                 trigger OnDrillDown()
                 begin
-                    // START KVS001.stw
                     Rec.DrillDownCommitment();
-                    // STOP KVS001.stw
                 end;
             }
 
@@ -158,14 +141,14 @@ pageextension 50261 "HISKVSPSA Job PSP Usage Line" extends "KVSPSA Job PSP Usage
             {
                 ApplicationArea = All;
 
-                //StyleExpr = MySumStyle;
+                StyleExpr = GlobalMySumStyle;
                 Visible = false;
             }
             field(HISTotalCostLCYFC; Rec.HISTotalCostLCYFC)
             {
                 ApplicationArea = All;
 
-                //StyleExpr = MySumStyle;
+                StyleExpr = GlobalMySumStyle;
                 Visible = false;
             }
             field(HISTotalPriceLCYFC; Rec.HISTotalPriceLCYFC)
@@ -201,10 +184,15 @@ pageextension 50261 "HISKVSPSA Job PSP Usage Line" extends "KVSPSA Job PSP Usage
             {
                 ApplicationArea = All;
 
-                //                StyleExpr = MySumStyle;
+                StyleExpr = GlobalMySumStyle;
             }
         }
     }
+
+    var
+        GlobalMySumStyle: Text;  // TODO PSA 24.3 (?) - Delete Variable, Variable from PSA should be accessible then.
+
+
 
     //Unsupported feature: Code Modification on "TransferTotalsInSumLines(PROCEDURE 5025850)".
 

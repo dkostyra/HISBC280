@@ -2,9 +2,9 @@ OBJECT Page 5026278 PSA Job PSP Usage Line
 {
   OBJECT-PROPERTIES
   {
-    Date=11.10.17;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA10.00.40;
+    Version List=PSA10.00.40,KVS14.00;
   }
   PROPERTIES
   {
@@ -152,6 +152,22 @@ OBJECT Page 5026278 PSA Job PSP Usage Line
                 StyleExpr=MySumStyle;
                 ImplicitType=Text100 }
 
+    { 50000;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Outline Agreement Performance";
+                OnValidate=BEGIN
+                             // START KVS001.stw
+                             CurrPage.SAVERECORD;
+                             // STOP KVS001.stw
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 50001;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Outline Agreement No.";
+                ImplicitType=Code20 }
+
     { 5025865;2;Field     ;
                 CaptionML=[DEU=Budgetmenge;
                            ENU=Budget Quantity];
@@ -205,6 +221,78 @@ OBJECT Page 5026278 PSA Job PSP Usage Line
                 StyleExpr=MySumStyle;
                 ImplicitType=Decimal }
 
+    { 50015;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50014;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50013;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Administration Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50012;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50011;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50010;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50009;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Total Cost with Oh. (LCY)";
+                StyleExpr=MySumStyle;
+                ImplicitType=Decimal }
+
+    { 50008;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50007;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50006;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Administr. Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50005;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50004;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50003;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50002;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Total Cost w. Oh. (LCY)";
+                StyleExpr=MySumStyle;
+                ImplicitType=Decimal }
+
     { 5025868;2;Field     ;
                 ApplicationArea=#KVSPSABasic;
                 SourceExpr="Usage Total Cost (LCY)";
@@ -217,6 +305,42 @@ OBJECT Page 5026278 PSA Job PSP Usage Line
 
                 ImplicitType=Decimal }
 
+    { 50022;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50021;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50020;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Administration Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50019;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50018;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50017;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50016;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Total Cost with Oh. (LCY)";
+                StyleExpr=MySumStyle;
+                ImplicitType=Decimal }
+
     { 5025878;2;Field     ;
                 ApplicationArea=#KVSPSABasic;
                 Description=PSA034.stw;
@@ -226,6 +350,18 @@ OBJECT Page 5026278 PSA Job PSP Usage Line
                               // START PSA024.stw
                               DrillDownCommitment;
                               // STOP PSA024.stw
+                            END;
+
+                ImplicitType=Decimal }
+
+    { 50023;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Commitment w. OH Lvl 1 (LCY)";
+                StyleExpr=MySumStyle;
+                OnDrillDown=BEGIN
+                              // START KVS001.stw
+                              DrillDownCommitment;
+                              // STOP KVS001.stw
                             END;
 
                 ImplicitType=Decimal }
@@ -373,6 +509,74 @@ OBJECT Page 5026278 PSA Job PSP Usage Line
                 SourceExpr="No Transfer To TempVision";
                 Visible=FALSE;
                 ImplicitType=Boolean }
+
+    { 50035;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr=Addendum;
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 50034;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Effort Range Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 50033;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Quantity FC";
+                Visible=FALSE;
+                StyleExpr=MySumStyle;
+                ImplicitType=Decimal }
+
+    { 50032;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Total Cost (LCY) FC";
+                Visible=FALSE;
+                StyleExpr=MySumStyle;
+                ImplicitType=Decimal }
+
+    { 50031;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Total Price (LCY) FC";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50030;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="FC Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50029;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="FC Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50028;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="FC Administration Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50027;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="FC Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50026;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="FC Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50025;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="FC Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50024;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="FC Total Cost with Oh. (LCY)";
+                StyleExpr=MySumStyle;
+                ImplicitType=Decimal }
 
   }
   CODE
