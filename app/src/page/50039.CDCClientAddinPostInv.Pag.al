@@ -386,52 +386,56 @@ page 50039 HISCDCClientAddinPostInv
         begin
             Evaluate(ParentPage, CopyStr(ParentPageID, 6, StrLen(ParentPageID) - 5));
         end;
+        */
 
-        internal procedure ClearImage()
-        begin
-            CaptureAddinLib.BuildClearImageCommand(CaptureXmlDoc);
-            UpdateCurrPageNo(0);
-            SendCommand(CaptureXmlDoc);
-            CurrPage.Update(false);
-        end;
+    internal procedure ClearImage()
+    begin
+        // TODO: DC
+        //CaptureAddinLib.BuildClearImageCommand(CaptureXmlDoc);
+        //UpdateCurrPageNo(0);
+        //SendCommand(CaptureXmlDoc);
+        CurrPage.Update(false);
+    end;
 
-        internal procedure UpdatePage()
-        begin
-            UpdateImage();
-            CaptureAddinLib.BuildCaptureEnabledCommand(false, CaptureXmlDoc);
-            SendCommand(CaptureXmlDoc);
-            CurrPage.Update(false);
-        end;
+    // TODO: DC
+    /*
+    internal procedure UpdatePage()
+    begin
+        UpdateImage();
+        CaptureAddinLib.BuildCaptureEnabledCommand(false, CaptureXmlDoc);
+        SendCommand(CaptureXmlDoc);
+        CurrPage.Update(false);
+    end;
 
-        local procedure SetDropdownMenu()
-        begin
-            DocAttachMgt.GetAttachments(Document, TempDoc);
-            CaptureAddinLib.BuildSetDropdownOptionValuesCommand(TempDoc, CaptureXmlDoc);
-        end;
+    local procedure SetDropdownMenu()
+    begin
+        DocAttachMgt.GetAttachments(Document, TempDoc);
+        CaptureAddinLib.BuildSetDropdownOptionValuesCommand(TempDoc, CaptureXmlDoc);
+    end;
 
-        internal procedure Reload()
-        begin
-            SetDropdownMenu();
-            UpdateImage();
-            SendCommand(CaptureXmlDoc);
-        end;
+    internal procedure Reload()
+    begin
+        SetDropdownMenu();
+        UpdateImage();
+        SendCommand(CaptureXmlDoc);
+    end;
 
-        local procedure OnControlAddInEvent(Index: Integer; Data: Variant)
-        var
-            XmlLib: Codeunit "CDC Xml Library";
-            InXmlDoc: Codeunit "CSC XML Document";
-            DocumentElement: Codeunit "CSC XML Node";
-        begin
-            if Index = 0 then
-                HandleSimpleCommand(Data)
-            else begin
-                CaptureAddinLib.TextToXml(InXmlDoc, Data);
-                InXmlDoc.GetDocumentElement(DocumentElement);
-                if WebClientMgt.IsWebClient() then
-                    HandleXmlCommand(XmlLib.GetNodeText(DocumentElement, 'Event'), InXmlDoc)
-                else
-                    HandleXmlCommand(XmlLib.GetNodeText(DocumentElement, 'Command'), InXmlDoc);
-            end;
+    local procedure OnControlAddInEvent(Index: Integer; Data: Variant)
+    var
+        XmlLib: Codeunit "CDC Xml Library";
+        InXmlDoc: Codeunit "CSC XML Document";
+        DocumentElement: Codeunit "CSC XML Node";
+    begin
+        if Index = 0 then
+            HandleSimpleCommand(Data)
+        else begin
+            CaptureAddinLib.TextToXml(InXmlDoc, Data);
+            InXmlDoc.GetDocumentElement(DocumentElement);
+            if WebClientMgt.IsWebClient() then
+                HandleXmlCommand(XmlLib.GetNodeText(DocumentElement, 'Event'), InXmlDoc)
+            else
+                HandleXmlCommand(XmlLib.GetNodeText(DocumentElement, 'Command'), InXmlDoc);
         end;
-    */
+    end;
+*/
 }
