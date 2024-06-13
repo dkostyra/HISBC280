@@ -15,7 +15,7 @@
       "id": "b0c41a2d-9ebe-4773-a22f-86bd69e75949",
       "name": "ELSTER VAT Localization for Germany",
       "publisher": "Microsoft",
-      "version": "24.1.18927.19498"
+      "version": "24.2.20227.20424"
     },
     {
       "id": "e08603bf-f8b6-47f6-8e48-2443bbf4a8ea",
@@ -39,25 +39,25 @@
       "id": "bbb72c8a-3abf-478f-9239-a34dbc252d07",
       "name": "Continia Business Foundation",
       "publisher": "Continia Software",
-      "version": "24.0.0.568456"
+      "version": "24.1.0.0"
     },
     {
       "id": "4b915d7e-c02a-435f-85ab-649086c1e002",
       "name": "Continia Core",
       "publisher": "Continia Software",
-      "version": "24.0.0.194493"
+      "version": "24.1.0.0"
     },
     {
       "id": "0745e76d-0b72-4641-87c2-ee45db5d2c32",
       "name": "Continia Delivery Network",
       "publisher": "Continia Software",
-      "version": "24.0.0.181839"
+      "version": "24.1.0.0"
     },
     {
       "id": "6da8dd2f-e698-461f-9147-8e404244dd85",
       "name": "Continia Document Capture",
       "publisher": "Continia Software",
-      "version": "24.0.0.190414"
+      "version": "24.1.0.0"
     },
     {
       "id": "424886e9-d07d-47b1-848a-cf87921a2b2b",
@@ -75,13 +75,13 @@
       "id": "2349b8a7-c9a9-49b2-b2ad-bc74a3377652",
       "name": "Jet Library for Business Central",
       "publisher": "insightsoftware",
-      "version": "1.24.2.751"
+      "version": "1.24.5.1361"
     },
     {
       "id": "8bb96677-5112-4566-b742-12eebbb9a058",
       "name": "EOS Administration Library",
       "publisher": "EOS Solutions",
-      "version": "24.0.24.0"
+      "version": "24.0.31.0"
     },
     {
       "id": "2a860a43-0051-47d8-bdcc-c2130b8c2ce1",
@@ -123,19 +123,19 @@
       "id": "50ebf609-7f57-460a-8d79-da404ff2d330",
       "name": "Travel Expenses",
       "publisher": "Comsol Unternehmenslösungen AG",
-      "version": "24.13.4.19"
+      "version": "24.13.4.20"
     },
     {
       "id": "7440ceed-cac8-4919-9058-abf1b289e521",
       "name": "DMS and ECM Interface",
       "publisher": "Kumavision AG",
-      "version": "24.1.340.0"
+      "version": "24.1.351.0"
     },
     {
       "id": "bff07a0c-ab47-4ad9-ba73-aceb7366d1a7",
       "name": "Advance Payment",
       "publisher": "Kumavision AG",
-      "version": "24.1.592.0"
+      "version": "24.2.655.0"
     },
     {
       "id": "8109c482-d5a0-4243-985c-6d7865f1ed01",
@@ -147,7 +147,7 @@
       "id": "2c03e548-534c-4aaa-9127-c190168991a0",
       "name": "KUMAVISION base",
       "publisher": "Kumavision AG",
-      "version": "24.1.1695.0"
+      "version": "24.1.1773.0"
     },
     {
       "id": "2b6ee9f5-d5ac-4624-beee-d0c03606b396",
@@ -165,7 +165,7 @@
       "id": "ca605aca-d6df-42aa-9297-5c8300eb3ba1",
       "name": "KUMAVISION project Advance Payment Bridge",
       "publisher": "Kumavision AG",
-      "version": "24.0.172.0"
+      "version": "24.0.196.0"
     },
     {
       "id": "455dece7-1d10-4cb0-aca9-ceb124d5b9d8",
@@ -177,7 +177,7 @@
       "id": "7c6c5234-656e-4b15-97ff-25a31122a19c",
       "name": "KUMAVISION project OPplus Bridge",
       "publisher": "Kumavision AG",
-      "version": "24.1.190.0"
+      "version": "24.1.200.0"
     },
     {
       "id": "6e258a6f-aa1e-4fd9-b93d-562e46607731",
@@ -189,7 +189,7 @@
       "id": "aa9a123c-f9c5-44aa-bbd8-3dbb3f01d048",
       "name": "KUMAVISION project Travel Expenses Bridge",
       "publisher": "Kumavision AG",
-      "version": "24.1.170.0"
+      "version": "24.1.174.0"
     },
     {
       "id": "3b340856-8721-4bf4-b088-f84791f1d0e5",
@@ -207,7 +207,7 @@
       "id": "fcd94503-aeea-4360-a97b-d2f18cdf0be2",
       "name": "DMS and ECM Interface OPplus Bridge",
       "publisher": "Kumavision AG",
-      "version": "24.0.0.0"
+      "version": "24.0.21.0"
     },
     {
       "id": "9e2bd259-5426-44a8-a46b-e8fcd3e10b89",
