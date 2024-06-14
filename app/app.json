@@ -2,7 +2,7 @@
   "id": "954ddd8a-6323-427b-ac03-ff6169d83c6f",
   "name": "HIS_AddOn",
   "publisher": "Hörmann Informationssysteme",
-  "version": "24.2.0.20240613",
+  "version": "24.2.0.20240614",
   "brief": "Hörmann Functionality",
   "description": "All functionality needed by Hörmann Group.",
   "privacyStatement": "https://www.hoermann-gruppe.com/de/datenschutz",
@@ -159,7 +159,7 @@
       "id": "6003a675-2260-430c-9145-66701a1cf8e3",
       "name": "KUMAVISION project",
       "publisher": "Kumavision AG",
-      "version": "24.1.1402.0"
+      "version": "24.2.1485.0"
     },
     {
       "id": "ca605aca-d6df-42aa-9297-5c8300eb3ba1",
