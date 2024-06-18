@@ -8,8 +8,6 @@ codeunit 50005 "HIS Management"
         ConfChangeDimSales: Label 'Do you want to update Dimensions in Sales Documents ?';
         ConfirmWorkflowQst: Label 'Do you want to continue the Workflow with Job No.?';
         ConfUpdateBudget: Label 'Do you want to create new Job Budget Lines for unassigned Job Document Lines?';
-        ErrPrintLine: Label 'The total Amount of not printed Document Lines must be zero!';
-        ErrPrintLine2: Label 'The total Amount of printed Document Lines must be %1!';
         NoOrderFoundMsg: Label 'No Purchase Order found for %1 Line %2.';
 
     procedure CheckBudgetLineForJobShipment(pJobDocHdr: Record "KVSPSAJob Document Header")
@@ -184,32 +182,32 @@ codeunit 50005 "HIS Management"
     procedure CheckSalesLinePrinting(pSalesHeader: Record "Sales Header")
     var
         rSalesLine: Record "Sales Line";
-        TotalAmt: Decimal;
+        DifferingAmtTextErr: Label 'The total amount of printed document lines must be %1.', Comment = '%1 Amount incl. VAT of lines to print';
+        UnprintedLinesWithAmtErr: Label 'The total amount of not printed document lines must be zero.';
     begin
-        if pSalesHeader."Document Type" <> pSalesHeader."Document Type"::Invoice then
+        if pSalesHeader."Document Type" <> Enum::"Sales Document Type"::Invoice then
             exit;
+
         rSalesLine.SetRange("Document Type", pSalesHeader."Document Type");
         rSalesLine.SetRange("Document No.", pSalesHeader."No.");
         rSalesLine.SetRange(KVSKBAPrintLine, false);
-        if not rSalesLine.FindSet() then
+        if rSalesLine.IsEmpty() then
             exit;
-        repeat
-            TotalAmt += rSalesLine."Amount Including VAT";
-        until rSalesLine.Next() = 0;
-        if TotalAmt <> 0 then
-            Error(ErrPrintLine);
-        TotalAmt := 0;
+
+        rSalesLine.CalcSums("Amount Including VAT");
+
+        if rSalesLine."Amount Including VAT" <> 0 then
+            Error(UnprintedLinesWithAmtErr);
+
         rSalesLine.Reset();
         rSalesLine.SetRange("Document Type", pSalesHeader."Document Type");
         rSalesLine.SetRange("Document No.", pSalesHeader."No.");
         rSalesLine.SetRange(KVSKBAPrintLine, true);
-        if rSalesLine.FindSet() then
-            repeat
-                TotalAmt += rSalesLine."Amount Including VAT";
-            until rSalesLine.Next() = 0;
+        rSalesLine.CalcSums("Amount Including VAT");
+
         pSalesHeader.CalcFields("Amount Including VAT");
-        if TotalAmt <> pSalesHeader."Amount Including VAT" then
-            Error(ErrPrintLine2, TotalAmt);
+        if rSalesLine."Amount Including VAT" <> pSalesHeader."Amount Including VAT" then
+            Error(DifferingAmtTextErr, rSalesLine."Amount Including VAT");
     end;
 
     procedure CopyLinkfromAdvToSalesInvoice(AdvPlan: Record "KVSADVAdvance Planning Entry"; SalesHeader: Record "Sales Header")

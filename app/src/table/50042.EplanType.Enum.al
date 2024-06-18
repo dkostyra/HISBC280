@@ -11,5 +11,5 @@ enum 50041 HISEPlanLogType
     value(6; BOMCreated) { Caption = 'BOM Created'; }
     value(7; ItemModified) { Caption = 'Item modified'; }
     value(8; BOMModified) { Caption = 'BOM modified'; }
-    value(9; Error) { Caption = 'Error;'; }
+    value(9; Error) { Caption = 'Error'; }
 }

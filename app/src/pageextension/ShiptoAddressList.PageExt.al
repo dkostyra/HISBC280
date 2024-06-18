@@ -1,29 +1,29 @@
-pageextension 50075 "HISShip-to Address List" extends "Ship-to Address List"
+pageextension 50075 HISShipToAddressList extends "Ship-to Address List"
 {
     var
-        CustFilter: Code[20];
-        HIS_CopyAdressQst: Label 'Ship-to Address does not exist for Customer %2. Do you want to copy this Address?';
+        GlobalCustNo: Code[20];
 
     trigger OnClosePage()
     var
-        ShiptoAddressLoc: Record "Ship-to Address";
+        ShipToAddress: Record "Ship-to Address";
+        CopyAdressQst: Label 'Ship-to Address does not exist for Customer %1. Do you want to copy this address?', Comment = '%1 = Customer No.';
     begin
-        if CustFilter = '' then
+        if GlobalCustNo = '' then
             exit;
 
-        if Rec."Customer No." <> CustFilter then
-            if Confirm(HIS_CopyAdressQst, true, Rec."Customer No.", CustFilter) then begin
-                ShiptoAddressLoc.Init();
-                ShiptoAddressLoc.TransferFields(Rec);
-                ShiptoAddressLoc."Customer No." := CustFilter;
-                ShiptoAddressLoc.Code := CopyStr(StrSubstNo('%1%2', Rec.Code, CustFilter), 1, 10);
-                if ShiptoAddressLoc.Insert() then
-                    Rec := ShiptoAddressLoc;
+        if Rec."Customer No." <> GlobalCustNo then
+            if Confirm(CopyAdressQst, true, Rec."Customer No.", GlobalCustNo) then begin
+                ShipToAddress.Init();
+                ShipToAddress.TransferFields(Rec);
+                ShipToAddress."Customer No." := GlobalCustNo;
+                ShipToAddress.Code := CopyStr(StrSubstNo('%1%2', Rec.Code, GlobalCustNo), 1, 10);
+                if ShipToAddress.Insert() then
+                    Rec := ShipToAddress;
             end;
     end;
 
     trigger OnOpenPage()
     begin
-        CustFilter := Rec.GetFilter("Customer No.");
+        GlobalCustNo := Rec.GetFilter("Customer No.");
     end;
 }

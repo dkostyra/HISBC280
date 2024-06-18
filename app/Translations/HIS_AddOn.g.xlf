@@ -1298,15 +1298,15 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISCustomer Reference - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 3265901135 - NamedType 3114637384" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The Combination of %1 %1 already exists for %3 %4</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISCustomer Reference - NamedType Text001</note>
-        </trans-unit>
         <trans-unit id="Table 3265901135 - Method 1783271440 - NamedType 444370513" size-unit="char" translate="yes" xml:space="preserve">
           <source>Customer Reference is already used in %1 %2.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISCustomer Reference - Method CheckCustomerReferenceIsUsed - NamedType CustomerReferenceAlreadyExistsLabel</note>
+        </trans-unit>
+        <trans-unit id="Table 3265901135 - Method 1961438380 - NamedType 1916581830" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Combination of %1 %2 already exists for %3 %4</source>
+          <note from="Developer" annotates="general" priority="2">%1 Reference No, %2 Job No., %3 Fieldcaption Customer No., %4 Customer No.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISCustomer Reference - Method CheckIfCustomerReferenceAlreadyExists - NamedType CustomerReferenceExistsErr</note>
         </trans-unit>
         <trans-unit id="Table 3265901135 - Field 1171137197 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Customer Name</source>
@@ -7488,16 +7488,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HIS Management - NamedType ConfUpdateBudget</note>
         </trans-unit>
-        <trans-unit id="Codeunit 884933931 - NamedType 630061398" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The total Amount of not printed Document Lines must be zero!</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HIS Management - NamedType ErrPrintLine</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 884933931 - NamedType 14642284" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The total Amount of printed Document Lines must be %1!</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HIS Management - NamedType ErrPrintLine2</note>
-        </trans-unit>
         <trans-unit id="Codeunit 884933931 - NamedType 3582334524" size-unit="char" translate="yes" xml:space="preserve">
           <source>No Purchase Order found for %1 Line %2.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -7527,6 +7517,16 @@
           <source>Process was stopped by User.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HIS Management - Method CheckSalesAmtwithPSP - NamedType txtEndProcess</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 884933931 - Method 3147202635 - NamedType 3331268062" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The total amount of printed document lines must be %1.</source>
+          <note from="Developer" annotates="general" priority="2">%1 Amount incl. VAT of lines to print</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HIS Management - Method CheckSalesLinePrinting - NamedType DifferingAmtTextErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 884933931 - Method 3147202635 - NamedType 2680355107" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The total amount of not printed document lines must be zero.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HIS Management - Method CheckSalesLinePrinting - NamedType UnprintedLinesWithAmtErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 884933931 - Method 4089819029 - NamedType 260359020" size-unit="char" translate="yes" xml:space="preserve">
           <source>No Sales Lines Type Item with Quantity found. It was not possible to create a Job Shipment.</source>
@@ -16198,15 +16198,15 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSales Order - Action HISCreateJobShipment - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 501140422 - NamedType 711912600" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 501140422">
-          <source>Ship-to Address does not exist for Customer %2. Do you want to copy this Address?</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISShip-to Address List - NamedType HIS_CopyAdressQst</note>
-        </trans-unit>
         <trans-unit id="PageExtension 4014226378 - Control 1961926995 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1636789000">
           <source>Do not print Shipping Address</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISShipment Methods - Control HISDo not print Shipping Address - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2769808049 - Method 4128543304 - NamedType 2394590667" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 2769808049">
+          <source>Ship-to Address does not exist for Customer %1. Do you want to copy this address?</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Customer No.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISShipToAddressList - Method OnClosePage - NamedType CopyAdressQst</note>
         </trans-unit>
         <trans-unit id="PageExtension 2268635761 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3686299615">
           <source>Time Grid List</source>
@@ -20558,11 +20558,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISAuditDocumentType - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Enum 648943796 - EnumValue 1365275863 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source></source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Enum HISAuditDocumentType - EnumValue Empty - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Enum 648943796 - EnumValue 2471668430 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posted Purch. Invoice</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -20602,11 +20597,6 @@
           <source>Sales Shipment</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISAuditDocumentType - EnumValue Sales Shipment - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Enum 3069294193 - EnumValue 1371923692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source> </source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Enum HISAuditJobDateReference - EnumValue   - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 3069294193 - EnumValue 573373209 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Closing Date</source>
@@ -20747,11 +20737,6 @@
           <source>Sales</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISAuditTypeArea - EnumValue Sales - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Enum 112464716 - EnumValue 1371923692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source> </source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Enum HISCDCCalendarWeekConversion - EnumValue   - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 112464716 - EnumValue 419800318 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>First Weekday</source>
@@ -20899,7 +20884,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISEPlanLogType - EnumValue BOMModified - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2424053500 - EnumValue 2248886284 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Error;</source>
+          <source>Error</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISEPlanLogType - EnumValue Error - Property Caption</note>
         </trans-unit>
@@ -20933,11 +20918,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISEquipmentBlockReason - EnumValue disposed - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Enum 3863997975 - EnumValue 1365275863 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source></source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Enum HISEquipmentBlockReason - EnumValue Empty - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Enum 3863997975 - EnumValue 490072229 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Loss</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -20952,11 +20932,6 @@
           <source>spare parts dispenser</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISEquipmentBlockReason - EnumValue spare parts dispenser - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Enum 3830781848 - EnumValue 18652612 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source></source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Enum HISEquipmentEntryType - EnumValue  - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 3830781848 - EnumValue 1376382783 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Handover</source>
@@ -21012,11 +20987,6 @@
           <source>blocked</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISEquipmentTestResult - EnumValue Blocked - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Enum 3802099433 - EnumValue 1365275863 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source></source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Enum HISEquipmentTestResult - EnumValue Empty - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 3802099433 - EnumValue 2206494148 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>not applicable</source>
@@ -21128,11 +21098,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISForecastEntryType - EnumValue WorkPackage - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Enum 3384838131 - EnumValue 1371923692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source> </source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Enum HISGuaranteeStatementStatus - EnumValue   - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Enum 3384838131 - EnumValue 2394826289 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>At the customer (charged)</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -21172,11 +21137,6 @@
           <source>Sent via courier</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISGuaranteeStatementStatus - EnumValue Sent via courier - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Enum 233565241 - EnumValue 1371923692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source> </source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Enum HISInvoiceDeletion - EnumValue   - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 233565241 - EnumValue 2414990744 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Deletion</source>

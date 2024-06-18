@@ -2,7 +2,7 @@ enum 50002 HISAuditDocumentType
 {
     Caption = 'Audit Document Type';
 
-    value(0; Empty) { Caption = ''; }
+    value(0; Empty) { Caption = '', Locked = true; }
     value(1; "Purchase Rcpt.") { Caption = 'Purchase Rcpt.'; }
     value(2; "Purchase Invoice") { Caption = 'Purchase Invoice'; }
     value(3; "Sales Shipment") { Caption = 'Sales Shipment'; }
