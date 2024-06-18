@@ -1,4 +1,4 @@
-codeunit 50210 "Zerberus Sanction Check Mgt."
+codeunit 50210 "HISZerberusSanctionCheckMgt"
 {
     TableNo = "Job Queue Entry";
 
@@ -24,7 +24,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
     var
         SAPInterfaceSetup: Record "HISSAP Interface Setup";
         TempXMLBuffer: Record "XML Buffer" temporary;
-        SOAPWebServiceMgt: Codeunit "SOAP Web Service Request Mgt.";
+        SOAPWebServiceRequestMgt: Codeunit HISSOAPWebServiceRequestMgt;
         HasSetup: Boolean;
         HideXMLBufferError: Boolean;
         CurrTransactionNo: Code[20];
@@ -305,70 +305,48 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         Base64TextVar := Base64Convert.ToBase64(TextPar);
     end;
 
-    local procedure BuildRequestBody(var TempBlobVar: Codeunit "Temp Blob"; var SanctionDataProtocolVar: Record "HISSanction Data Protocol")
+    local procedure BuildRequestBody(var CurrXmlDocument: XmlDocument; var SanctionDataProtocol: Record "HISSanction Data Protocol"; var BodyXmlNode: XmlNode)
     var
-        XMLMgtLoc: Codeunit "XML DOM Management";
-        XMLOutStreamLoc: OutStream;
-        XMLDocLoc: XmlDocument;
-        CurrNodeLoc: XmlNode;
-        CurrNodeLoc1: XmlNode;
-        CurrNodeLoc2: XmlNode;
-        NewChildLoc: XmlNode;
+        XMLDOMManagement: Codeunit "XML DOM Management";
+        CurrXmlNode: XmlNode;
+        CurrXmlNode1: XmlNode;
+        CurrXmlNode2: XmlNode;
+        NewChildXmlNode: XmlNode;
     begin
-        // https://blogs.msdn.microsoft.com/nav/2010/03/24/how-to-createread-xml-file-from-microsoft-dynamics-nav-without-using-xmlports/
-        // Create XML with DotNet
-
-        /* TODO
-        XMLDocLoc := XMLDocLoc.XmlDocument;
-
         // Inclusion 1
-        XMLMgtLoc.AddRootElementWithPrefix(XMLDocLoc, '_-DIG_-CS_RFC_XADR_CHECK', '', 'urn:sap-com:document:sap:rfc:functions', CurrNodeLoc);
+        XMLDOMManagement.AddElement(BodyXmlNode, '_-DIG_-CS_RFC_XADR_CHECK', '', 'urn:sap-com:document:sap:rfc:functions', CurrXmlNode);
 
         // Inclusion 2
-        XMLMgtLoc.AddElement(CurrNodeLoc, 'IT_XADR', '', '', NewChildLoc);
-        CurrNodeLoc1 := CurrNodeLoc;
+        XMLDOMManagement.AddElement(CurrXmlNode, 'IT_XADR', '', '', NewChildXmlNode);
+        CurrXmlNode1 := CurrXmlNode;
         // Inclusion 3
-        CurrNodeLoc := NewChildLoc;
-        if SanctionDataProtocolVar.FINDSET(FALSE) then begin
+        CurrXmlNode := NewChildXmlNode;
+        if SanctionDataProtocol.FindSet(false) then begin
             repeat
-                XMLMgtLoc.AddElement(CurrNodeLoc, 'item', '', '', NewChildLoc);
+                XMLDOMManagement.AddElement(CurrXmlNode, 'item', '', '', NewChildXmlNode);
                 // Inclusion 4
-                CurrNodeLoc2 := NewChildLoc;
+                CurrXmlNode2 := NewChildXmlNode;
                 // Inclusion 5
-                XMLMgtLoc.AddElement(CurrNodeLoc2, 'ADDRNUMBER', SanctionDataProtocolVar."No.", '', NewChildLoc);
-                XMLMgtLoc.AddElement(CurrNodeLoc2, 'NAME', SanctionDataProtocolVar."Out. Name", '', NewChildLoc);
-                XMLMgtLoc.AddElement(CurrNodeLoc2, 'ORT', SanctionDataProtocolVar."Out. City", '', NewChildLoc);
-                XMLMgtLoc.AddElement(CurrNodeLoc2, 'LAND', SanctionDataProtocolVar."Out. Country Code", '', NewChildLoc);
-                XMLMgtLoc.AddElement(CurrNodeLoc2, 'STRASSE', SanctionDataProtocolVar."Out. Address", '', NewChildLoc);
-            until SanctionDataProtocolVar.Next = 0;
-            XMLMgtLoc.AddElement(CurrNodeLoc1, 'I_ACID', 'RFCFUBA', '', NewChildLoc); // RFCFUBA
-            XMLMgtLoc.AddElement(CurrNodeLoc1, 'I_CHECKTYPE', 'INIT', '', NewChildLoc); // INIT
-            case SanctionDataProtocolVar.Type of
-                SanctionDataProtocolVar.Type::Customer:
-                    begin
-                        XMLMgtLoc.AddElement(CurrNodeLoc1, 'I_XADRGR', 'RFCCUST', '', NewChildLoc);
-                    end;
-                SanctionDataProtocolVar.Type::Vendor:
-                    begin
-                        XMLMgtLoc.AddElement(CurrNodeLoc1, 'I_XADRGR', 'RFCVEND', '', NewChildLoc);
-                    end;
-                SanctionDataProtocolVar.Type::Contact:
-                    begin
-                        XMLMgtLoc.AddElement(CurrNodeLoc1, 'I_XADRGR', 'RFCCONT', '', NewChildLoc);
-                    end;
-                SanctionDataProtocolVar.Type::"Shipment Address",
-                SanctionDataProtocolVar.Type::Manual:
-                    begin
-                        XMLMgtLoc.AddElement(CurrNodeLoc1, 'I_XADRGR', 'RFCSHIP', '', NewChildLoc);
-                    end;
-                else begin
-                end;
+                XMLDOMManagement.AddElement(CurrXmlNode2, 'ADDRNUMBER', SanctionDataProtocol."No.", '', NewChildXmlNode);
+                XMLDOMManagement.AddElement(CurrXmlNode2, 'NAME', SanctionDataProtocol."Out. Name", '', NewChildXmlNode);
+                XMLDOMManagement.AddElement(CurrXmlNode2, 'ORT', SanctionDataProtocol."Out. City", '', NewChildXmlNode);
+                XMLDOMManagement.AddElement(CurrXmlNode2, 'LAND', SanctionDataProtocol."Out. Country Code", '', NewChildXmlNode);
+                XMLDOMManagement.AddElement(CurrXmlNode2, 'STRASSE', SanctionDataProtocol."Out. Address", '', NewChildXmlNode);
+            until SanctionDataProtocol.Next() = 0;
+            XMLDOMManagement.AddElement(CurrXmlNode1, 'I_ACID', 'RFCFUBA', '', NewChildXmlNode); // RFCFUBA
+            XMLDOMManagement.AddElement(CurrXmlNode1, 'I_CHECKTYPE', 'INIT', '', NewChildXmlNode); // INIT
+            case SanctionDataProtocol.Type of
+                SanctionDataProtocol.Type::Customer:
+                    XMLDOMManagement.AddElement(CurrXmlNode1, 'I_XADRGR', 'RFCCUST', '', NewChildXmlNode);
+                SanctionDataProtocol.Type::Vendor:
+                    XMLDOMManagement.AddElement(CurrXmlNode1, 'I_XADRGR', 'RFCVEND', '', NewChildXmlNode);
+                SanctionDataProtocol.Type::Contact:
+                    XMLDOMManagement.AddElement(CurrXmlNode1, 'I_XADRGR', 'RFCCONT', '', NewChildXmlNode);
+                SanctionDataProtocol.Type::"Shipment Address",
+                SanctionDataProtocol.Type::Manual:
+                    XMLDOMManagement.AddElement(CurrXmlNode1, 'I_XADRGR', 'RFCSHIP', '', NewChildXmlNode);
             end;
-            TempBlobVar.CreateOutStream(XMLOutStreamLoc);
-            XMLDocLoc.WriteTo(XMLOutStreamLoc);
         end;
-        // TODO
-        */
     end;
 
     local procedure CheckAddressSetHasChanged(SanctionDataProtocolPar: Record "HISSanction Data Protocol"): Boolean
@@ -385,13 +363,10 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
 
         case SanctionDataProtocolPar.Type of
             SanctionDataProtocolPar.Type::Customer:
-
                 RecRefLoc.Open(Database::Customer);
             SanctionDataProtocolPar.Type::Vendor:
-
                 RecRefLoc.Open(Database::Vendor);
             SanctionDataProtocolPar.Type::Contact:
-
                 RecRefLoc.Open(Database::Contact);
             else
                 exit(false);
@@ -411,19 +386,15 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
             if (FieldRefValueLoc <> '') and not AddressHasChangedLoc then
                 case FieldNoToCheckLoc[ILoc] of
                     2:
-
                         if Format(FieldRefLoc.Value) <> SanctionDataProtocolPar."Out. Name" then
                             AddressHasChangedLoc := true;
                     5:
-
                         if Format(FieldRefLoc.Value) <> SanctionDataProtocolPar."Out. Address" then
                             AddressHasChangedLoc := true;
                     7:
-
                         if Format(FieldRefLoc.Value) <> SanctionDataProtocolPar."Out. City" then
                             AddressHasChangedLoc := true;
                     35:
-
                         if Format(FieldRefLoc.Value) <> SanctionDataProtocolPar."Out. Country Code" then
                             AddressHasChangedLoc := true;
                 end;
@@ -496,35 +467,6 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         exit(DMY2Date(DayLoc, MonthLoc, YearLoc));
     end;
 
-    local procedure CreateRequest(var SanctionDataVar: Record "HISSanction Data Protocol")
-    var
-        FileMgtLoc: Codeunit "File Management";
-        XMLOutStreamLoc: OutStream;
-        FolderLoc: Text;
-
-        XMLFileNameLoc: Text;
-    begin
-        Clear(XMLInStream);
-        Clear(XMLOutStreamLoc);
-        /* TODO
-        TempBlob.DeleteAll(false);
-        TempBlob.Init;
-        // Create XML with DotNet
-        BuildRequestBody(TempBlob, SanctionDataVar);
-        TempBlob.Blob.CreateInStream(XMLInStream);
-*/ // TODO
-        // Save File from XML DotNet - only for tests TODO
-
-        // IF (STRPOS(USERID,'KVD') = 1) OR (STRPOS(USERID,'HIADK') <> 0) THEN BEGIN
-        //   IF CONFIRM('Save xml Request?',TRUE) THEN BEGIN
-        //     XMLFileNameLoc := FileMgtLoc.ServerTempFileName('xml');
-        //     FileMgtLoc.BLOBExportToServerFile(TempBlob,XMLFileNameLoc);
-        //     FileMgtLoc.SelectFolderDialog('Save Request XML',FolderLoc);
-        //     XMLFileNameLoc := FileMgtLoc.MoveAndRenameClientFile(FileMgtLoc.DownloadTempFile(XMLFileNameLoc),'Request.xml',FolderLoc);
-        //   END;
-        // END;
-    end;
-
     local procedure FillProtocolFromCust(CustomerPar: Record Customer; FullCheckPar: Boolean) NewRecordsInserted: Boolean
     var
         SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
@@ -557,9 +499,8 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
                 // set sanction status
                 CustomerPar."HISSanction Check Status" := CustomerPar."HISSanction Check Status"::Pending;
                 CustomerPar.Modify(false);
-                ;
                 BlockCounterLoc += 1;
-            end;     //HIS043.dako++
+            end;
         until CustomerPar.Next() = 0;
     end;
 
@@ -702,19 +643,13 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
             AddressGroupLoc := DelStr(AddressGroupLoc, 1, StrPos(AddressGroupLoc, '/'));
             case AddressGroupLoc of
                 'RFCCUST':
-
                     SanctionDataProtocolLoc.SetRange(Type, SanctionDataProtocolLoc.Type::Customer);
                 'RFCVEND':
-
                     SanctionDataProtocolLoc.SetRange(Type, SanctionDataProtocolLoc.Type::Vendor);
                 'RFCCONT':
-
                     SanctionDataProtocolLoc.SetRange(Type, SanctionDataProtocolLoc.Type::Contact);
                 'RFCSHIP':
-
                     SanctionDataProtocolLoc.SetRange(Type, SanctionDataProtocolLoc.Type::"Shipment Address", SanctionDataProtocolLoc.Type::Manual);
-                else
-                    ;
             end;
             SanctionDataProtocolLoc.SetRange("Transaction No.", TransactionNoPar);
             SanctionDataProtocolLoc.SetRange("No.", GetValueFromBuffer(TempAuditItemElementXMLBufferLoc, 'ADDRNUMBER'));
@@ -738,8 +673,6 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
                         // ProcessNegativeResponse(SanctionDataProtocolLoc."Transaction No.",SanctionDataProtocolLoc.Type,SanctionDataProtocolLoc."No.")
                         ProcessNegativeResponse(SanctionDataProtocolLoc);
                     end;
-                else
-                    ;
             end;
 
             // Handle Hits
@@ -812,46 +745,32 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         RecRefLoc.Modify();
     end;
 
-    local procedure RunCheck(var SanctionDataVar: Record "HISSanction Data Protocol")
+    local procedure RunCheck(var SanctionDataProtocol: Record "HISSanction Data Protocol")
     var
-        ResponseInStreamLoc: InStream;
-        ResponseOutStreamLoc: OutStream;
+        ResponseInStream: InStream;
+        ResponseOutStream: OutStream;
+        CurrXmlDocument: XmlDocument;
+        BodyXmlNode: XmlNode;
+        RequestXmlText: Text;
     begin
-        // Get Data for Request
-        CreateRequest(SanctionDataVar);
-
         // Build Request
         StartDateTime := CreateDateTime(Today, Time);
-        Clear(SOAPWebServiceMgt);
-        SOAPWebServiceMgt.SetGlobals(XMLInStream, SAPInterfaceSetup."S. Check Endpoint Address" + SAPInterfaceSetup."S. Check Endpoint Address 2", SAPInterfaceSetup."Sanction Check Username", SAPInterfaceSetup."Sanction Check Password");
-        SOAPWebServiceMgt.SetTraceMode(false);
-        if StrPos(SAPInterfaceSetup."S. Check Endpoint Address", 'http://') = 1 then
-            SOAPWebServiceMgt.DisableHttpsCheck(); // Uncomment for https TODO
+        Clear(SOAPWebServiceRequestMgt);
+        SOAPWebServiceRequestMgt.Initialize(SAPInterfaceSetup."S. Check Endpoint Address" + SAPInterfaceSetup."S. Check Endpoint Address 2", SAPInterfaceSetup."Sanction Check Username", true, 'http://sap.com/xi/WebService/soap1.1', true, SAPInterfaceSetup."Sanction Check Password", 'application/xml');
+        SOAPWebServiceRequestMgt.CreateEnvelope(CurrXmlDocument, BodyXmlNode, SAPInterfaceSetup."Sanction Check Username", SAPInterfaceSetup."Sanction Check Password");
+        BuildRequestBody(CurrXmlDocument, SanctionDataProtocol, BodyXmlNode);
+        CurrXmlDocument.WriteTo(RequestXmlText);
+        SOAPWebServiceRequestMgt.AddBody(RequestXmlText);
+        SOAPWebServiceRequestMgt.Send(false, 600000);
+        SOAPWebServiceRequestMgt.GetResponseContentAsStream(ResponseInStream);
+        TempXMLBuffer.DeleteAll();
+        TempXMLBuffer.LoadFromStream(ResponseInStream);
 
-        /* TODO - HTTP Client?
-                SOAPWebServiceMgt.SetZerberusTransaction(true);
-                SOAPWebServiceMgt.SetSoapAction('http://sap.com/xi/WebService/soap1.1');
-                SOAPWebServiceMgt.SetTimeout(600000);
-                SOAPWebServiceMgt.SetContentType('application/xml');
-
-                // Send and get response
-
-                if SOAPWebServiceMgt.SendRequestToWebService() then begin // Send Request
-                    SOAPWebServiceMgt.GetResponseContent(ResponseInStreamLoc); // Get Response as InStream
-                                                                               // Save Response in Temp XML Buffer
-                    TempXMLBuffer.DeleteAll(false);
-                    TempXMLBuffer.Load(ResponseInStreamLoc);
-
-                    if SAPInterfaceSetup."Save Response in Database" then begin
-                        SanctionDataVar."Sanction Check Response".CreateOutStream(ResponseOutStreamLoc);// := TempBlob.Blob;
-                        CopyStream(ResponseOutStreamLoc, ResponseInStreamLoc);
-                        SanctionDataVar.Modify(false);
-                    end;
-                end else begin
-                    // Run Error Massage
-                    SOAPWebServiceMgt.ProcessFaultResponse('');
-                end;
-        */  // TODO - HTTP Client?
+        if SAPInterfaceSetup."Save Response in Database" then begin
+            SanctionDataProtocol."Sanction Check Response".CreateOutStream(ResponseOutStream);// := TempBlob.Blob;
+            CopyStream(ResponseOutStream, ResponseInStream);
+            SanctionDataProtocol.Modify();
+        end;
     end;
 
     local procedure SkipSanctionCheckForSuspectRecord(var DataProtocolVar: Record "HISSanction Data Protocol"): Boolean

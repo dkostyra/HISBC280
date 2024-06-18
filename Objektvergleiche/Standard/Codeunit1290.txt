@@ -2,9 +2,9 @@ OBJECT Codeunit 1290 SOAP Web Service Request Mgt.
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -43,6 +43,9 @@ OBJECT Codeunit 1290 SOAP Web Service Request Mgt.
       GlobalSkipCheckHttps@1018 : Boolean;
       GlobalProgressDialogEnabled@1023 : Boolean;
       InvalidTokenFormatErr@1025 : TextConst 'DEU=Das Token muss im kompakten Serialisierungsformat JWS oder JWE vorliegen.;ENU=The token must be in JWS or JWE Compact Serialization Format.';
+      _KVSV_@50000 : Boolean;
+      SOAPAction@50001 : Text;
+      IsZerberusTransaction@50003 : Boolean;
 
     [TryFunction]
     [Internal]
@@ -80,6 +83,10 @@ OBJECT Codeunit 1290 SOAP Web Service Request Mgt.
         GlobalTimeout := 600000;
       HttpWebRequest.Timeout := GlobalTimeout;
       HttpWebRequest.AutomaticDecompression := DecompressionMethods.GZip;
+
+      // START KVS001.stw
+      BuildWebRequestZerberus(HttpWebRequest);
+      // STOP KVS001.stw
     END;
 
     LOCAL PROCEDURE CreateSoapRequest@2(RequestOutStream@1000 : OutStream;BodyContentInStream@1004 : InStream;Username@1003 : Text;Password@1005 : Text);
@@ -340,7 +347,58 @@ OBJECT Codeunit 1290 SOAP Web Service Request Mgt.
       WebTokenAsJson := JObject.ToString;
     END;
 
+    LOCAL PROCEDURE _KVSF_@50002();
     BEGIN
+    END;
+
+    PROCEDURE SetSoapAction@50005(SOAPActionPar@50000 : Text);
+    BEGIN
+      // START KVS001.stw
+      SOAPAction := SOAPActionPar;
+      // STOP KVS001.stw
+    END;
+
+    PROCEDURE SetZerberusTransaction@50006(SetTransactionPar@50000 : Boolean);
+    BEGIN
+      // START KVS001.stw
+      IsZerberusTransaction := SetTransactionPar;
+      // STOP KVS001.stw
+    END;
+
+    LOCAL PROCEDURE BuildWebRequestZerberus@50003(VAR HttpWebRequest@50004 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpWebRequest");
+    VAR
+      _KVSLoc_@50003 : Boolean;
+      SAPInterfaceSetupLoc@50002 : Record 50200;
+      ZerberusSanctionCheckMgtLoc@50001 : Codeunit 50210;
+      HttpBasicAuthStrLoc@50000 : Text;
+    BEGIN
+      // START KVS001.stw
+      SAPInterfaceSetupLoc.GET;
+      IF SAPInterfaceSetupLoc."Sanction check active" AND IsZerberusTransaction THEN BEGIN
+        IF GlobalContentType <> '' THEN BEGIN
+          HttpWebRequest.ContentType := GlobalContentType;
+        END;
+
+        ZerberusSanctionCheckMgtLoc.TextToBase64(GlobalUsername + ':' + GlobalPassword,HttpBasicAuthStrLoc);
+        HttpWebRequest.Headers.Add('Authorization','Basic ' + HttpBasicAuthStrLoc);
+
+        IF SOAPAction <> '' THEN BEGIN
+          HttpWebRequest.Headers.Add('SOAPAction',SOAPAction);
+        END;
+      END;
+      // STOP KVS001.stw
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     209          Function implemented
+                              1344         implemented Code to get Zerberus transaction flag
+    }
     END.
   }
 }

@@ -1,13 +1,6 @@
 page 50207 "HISPayroll Data Buffer List"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-29  stw     296          Created
-
     Caption = 'Payroll Data Buffer List';
     DeleteAllowed = false;
     InsertAllowed = false;
