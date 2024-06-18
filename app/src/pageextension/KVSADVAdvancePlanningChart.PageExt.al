@@ -190,13 +190,10 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
     local procedure CalcSalesAmountPSP(): Decimal;
     var
         Job: Record Job;
-        AdvanceChain: Record KVSADVAdvanceChain;
     begin
-        AdvanceChain.SetLoadFields("Source Table ID", "Source Record SystemID");
-        AdvanceChain.Get(Rec."Advance Chain Entry No.");
-        if AdvanceChain."Source Table ID" = Database::Job then
+        if ParentAdvanceChain."Source Table ID" = Database::Job then
             exit(0);
-        if not Job.GetBySystemId(AdvanceChain."Source Record SystemID") then
+        if not Job.GetBySystemId(ParentAdvanceChain."Source Record SystemID") then
             exit(0);
         Job.CalcFields("HISJob Proceeds");
         exit(Job."HISJob Proceeds");
