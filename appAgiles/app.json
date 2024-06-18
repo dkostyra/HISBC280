@@ -5,11 +5,11 @@
   "version": "23.1.0.0",
   "brief": "Agiles Fields",
   "description": "Fields in Agiles, App as Runtime",
-  "privacyStatement": "",
-  "EULA": "",
-  "help": "",
-  "url": "",
-  "logo": "",
+  "privacyStatement": "https://www.hoermann-gruppe.com/de/datenschutz",
+  "EULA": "https://www.hoermann-gruppe.com/de",
+  "help": "https://www.hoermann-gruppe.com/de",
+  "url": "https://www.hoermann-gruppe.com/de",
+  "logo": "./Media/Logo/HörmannGruppe.png",  
   "dependencies": [
     {
       "id": "e08603bf-f8b6-47f6-8e48-2443bbf4a8ea",
