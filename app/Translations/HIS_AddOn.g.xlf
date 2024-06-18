@@ -8543,10 +8543,10 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISAudit Card - Control GetPostedDocNo - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 3256996757 - Action 1785602185 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 3256996757 - Action 4217089305 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Change Relenance</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISAudit Card - Action Change Relenance - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAudit Card - Action ChangeRelevance - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3256996757 - Action 3218716635 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Excel Export/Import</source>
@@ -8754,7 +8754,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page HISaWf To-Do Cockpit - Action ControlAssignto - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3492853138 - Action 2405657199 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Show Source</source>
+          <source>Show Source</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISaWf To-Do Cockpit - Action ControlAssignto - Property Caption</note>
         </trans-unit>
@@ -10728,48 +10728,63 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Control Sales Amount LCY - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2407518768 - Action 1343998147 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Job</source>
+        <trans-unit id="Page 2407518768 - Action 954668148 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Prices</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action &amp;Job - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action &amp;Prices - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2407518768 - Action 2391648004 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>IC Partner Resource Prices</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action IC Partner Resource Prices - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2407518768 - Action 1510238358 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Addition Rates</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action JobAdditionRates - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2407518768 - Action 2818324089 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action Job - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2407518768 - Action 152111201 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Job Evaluation</source>
+          <source>Job Evaluation</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action &amp;Job Evaluation - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2407518768 - Action 3963210846 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Posted Evaluation Templates</source>
+          <source>Posted Evaluation Templates</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action &amp;Posted Evaluation Templates - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2407518768 - Action 2506277149 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Progress</source>
+          <source>Progress</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action &amp;Progress - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2407518768 - Action 672394781 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Evaluation &amp;Templates</source>
+          <source>Evaluation Templates</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action Evaluation &amp;Templates - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2407518768 - Action 246884143 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Job &amp;Evaluation Books</source>
+          <source>Job Evaluation Books</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action Job &amp;Evaluation Books - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2407518768 - Action 2334514545 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>JobE&amp;valuation</source>
+          <source>Job Evaluation</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action JobE&amp;valuation - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2407518768 - Action 2320142456 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Beginning Text</source>
+          <source>Beginning Text</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action &lt;Action5025857&gt; - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2407518768 - Action 1659099541 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Ending Text</source>
+          <source>Ending Text</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action &lt;Action5025858&gt; - Property Caption</note>
         </trans-unit>
@@ -10779,7 +10794,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action Budget To-dos - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2407518768 - Action 2025789799 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>C&amp;ontacts</source>
+          <source>Contacts</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action C&amp;ontacts - Property Caption</note>
         </trans-unit>
@@ -10789,12 +10804,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action Change Log - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2407518768 - Action 3000180178 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Co&amp;mments</source>
+          <source>Comments</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action Co&amp;mments - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2407518768 - Action 3726916310 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>D&amp;ocuments</source>
+          <source>Documents</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action D&amp;ocuments - Property Caption</note>
         </trans-unit>
@@ -10804,7 +10819,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action Dimensions - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2407518768 - Action 1990766644 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Dimensions-&amp;Multiple</source>
+          <source>Dimensions-Multiple</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action Dimensions-&amp;Multiple - Property Caption</note>
         </trans-unit>
@@ -10814,7 +10829,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action Dimensions-Single - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2407518768 - Action 956727360 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>E&amp;ntries</source>
+          <source>Entries</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action E&amp;ntries - Property Caption</note>
         </trans-unit>
@@ -10829,7 +10844,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action Job Evaluation Entries - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2407518768 - Action 1111476699 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Ledger E&amp;ntries</source>
+          <source>Ledger Entries</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action Ledger E&amp;ntries - Property Caption</note>
         </trans-unit>
@@ -10844,7 +10859,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action Excel Export - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2407518768 - Action 1642473822 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Interaction Log E&amp;ntries</source>
+          <source>Interaction Log Entries</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action Interaction Log E&amp;ntries - Property Caption</note>
         </trans-unit>
@@ -10888,28 +10903,13 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action Steps - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2407518768 - Action 954668148 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Prices</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action &amp;Prices - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2407518768 - Action 2391648004 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>IC Partner Resource Prices</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action IC Partner Resource Prices - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2407518768 - Action 1510238358 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Job Addition Rates</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action JobAdditionRates - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 2407518768 - Action 1354768061 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Plan&amp;ning</source>
+          <source>Planning</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action Plan&amp;ning - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2407518768 - Action 3009501936 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Job Budget / Actual Comparison</source>
+          <source>Job Budget / Actual Comparison</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action &amp;Job Budget / Actual Comparison - Property Caption</note>
         </trans-unit>
@@ -10954,7 +10954,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action PSP Scheduling - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2407518768 - Action 1760775481 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>PSP with budget &amp;view</source>
+          <source>PSP with budget view</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action PSP with budget &amp;view - Property Caption</note>
         </trans-unit>
@@ -11029,12 +11029,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Forecast Detail Subform - Control Usg. Total Cost wo. Oh - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4074585527 - Action 1402615620 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Line</source>
+          <source>Line</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Forecast Detail Subform - Action &amp;Line - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4074585527 - Action 3000180178 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Co&amp;mments</source>
+          <source>Comments</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Forecast Detail Subform - Action Co&amp;mments - Property Caption</note>
         </trans-unit>
@@ -11264,7 +11264,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Setup - Control Numbering - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1935574309 - Action 3774115603 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Startup Order &amp;Flow Statistic</source>
+          <source>Startup Order Flow Statistic</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Setup - Action Startup Order &amp;Flow Statistic - Property Caption</note>
         </trans-unit>
@@ -11344,22 +11344,22 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Control Buy-from Vendor Name - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2382584332 - Action 1402615620 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Line</source>
+          <source>Line</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action &amp;Line - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2382584332 - Action 1501981670 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Beginning Text</source>
+          <source>Beginning Text</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action &amp;Beginning Text - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2382584332 - Action 2685732528 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Ending Text</source>
+          <source>Ending Text</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action &amp;Ending Text - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2382584332 - Action 3000180178 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Co&amp;mments</source>
+          <source>Comments</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action Co&amp;mments - Property Caption</note>
         </trans-unit>
@@ -11409,32 +11409,32 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action Variant - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2382584332 - Action 4023405129 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item &amp;Tracking Lines</source>
+          <source>Item Tracking Lines</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action Item Tracking Lines - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2382584332 - Action 3829216432 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item Charge &amp;Assignment</source>
+          <source>Item Charge Assignment</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action ItemChargeAssignment - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2382584332 - Action 667976520 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Order C&amp;onfirmations</source>
+          <source>Order Confirmations</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action Order C&amp;onfirmations - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2382584332 - Action 3995147700 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Price/Dis&amp;count Calculation</source>
+          <source>Price/Discount Calculation</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action Price/Dis&amp;count Calculation - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2382584332 - Action 982804759 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Line Discount</source>
+          <source>Line Discount</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action &amp;Line Discount - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2382584332 - Action 2284392541 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Price</source>
+          <source>Price</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action &amp;Price - Property Caption</note>
         </trans-unit>
@@ -11444,57 +11444,57 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action Reservation Entries - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2382584332 - Action 3106002577 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>F&amp;unctions</source>
+          <source>Functions</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action F&amp;unctions - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2382584332 - Action 1744385710 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create Purch. Order C&amp;onfirmations</source>
+        <trans-unit id="Page 2382584332 - Action 4198996472 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Explode BOM</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action Create Purch. Order C&amp;onfirmations - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action ExplodeBOMs - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2382584332 - Action 4271580451 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>E&amp;xplode BOM</source>
+        <trans-unit id="Page 2382584332 - Action 4076534308 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Purch. Order Confirmations</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action E&amp;xplode BOM - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action HISCreatePurchOrderConfirmations - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2382584332 - Action 166497642 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Insert &amp;Ext. Texts</source>
+        <trans-unit id="Page 2382584332 - Action 3787205588 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Insert Extended Texts</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action Insert Ext. Texts - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action InsertExtTexts - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2382584332 - Action 1661329771 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Order &amp;Tracking</source>
+          <source>Order Tracking</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action OrderTracking - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2382584332 - Action 825293260 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Reserve</source>
+          <source>Reserve</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action Reserve - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2382584332 - Action 4051756668 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>O&amp;rder</source>
+          <source>Order</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action O&amp;rder - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2382584332 - Action 1680165625 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Dr&amp;op Shipment</source>
+          <source>Drop Shipment</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action Dr&amp;op Shipment - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2382584332 - Action 1333397436 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Sales &amp;Order</source>
+          <source>Sales Order</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action Sales &amp;Order - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2382584332 - Action 2668226155 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Speci&amp;al Order</source>
+          <source>Special Order</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action Speci&amp;al Order - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2382584332 - Action 4274104546 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Sales &amp;Order</source>
+          <source>Sales Order</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action Action50063 - Property Caption</note>
         </trans-unit>
@@ -11549,12 +11549,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurchase Order List Edit - Action PostedPurchaseInvoices - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2832267819 - Action 631521978 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Prepa&amp;yment Invoices</source>
+          <source>Prepayment Invoices</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurchase Order List Edit - Action PostedPurchasePrepmtInvoices - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2832267819 - Action 4201453209 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Prepayment Credi&amp;t Memos</source>
+          <source>Prepayment Credit Memos</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurchase Order List Edit - Action Prepayment Credi&amp;t Memos - Property Caption</note>
         </trans-unit>
@@ -11564,7 +11564,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurchase Order List Edit - Action Receipts - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2832267819 - Action 4051756668 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>O&amp;rder</source>
+          <source>Order</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurchase Order List Edit - Action O&amp;rder - Property Caption</note>
         </trans-unit>
@@ -11574,7 +11574,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurchase Order List Edit - Action Approvals - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2832267819 - Action 3000180178 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Co&amp;mments</source>
+          <source>Comments</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurchase Order List Edit - Action Co&amp;mments - Property Caption</note>
         </trans-unit>
@@ -11594,7 +11594,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurchase Order List Edit - Action Warehouse - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2832267819 - Action 626952520 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>In&amp;vt. Put-away/Pick Lines</source>
+          <source>Invt. Put-away/Pick Lines</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurchase Order List Edit - Action In&amp;vt. Put-away/Pick Lines - Property Caption</note>
         </trans-unit>
@@ -11609,12 +11609,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurchase Order List Edit - Action Action10 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2832267819 - Action 4032263875 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Re&amp;lease</source>
+          <source>Release</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurchase Order List Edit - Action Release - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2832267819 - Action 2071937805 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Re&amp;open</source>
+          <source>Reopen</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurchase Order List Edit - Action Reopen - Property Caption</note>
         </trans-unit>
@@ -11624,17 +11624,17 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurchase Order List Edit - Action Action12 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2832267819 - Action 1845035571 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create &amp;Whse. Receipt</source>
+          <source>Create Whse. Receipt</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurchase Order List Edit - Action Create &amp;Whse. Receipt - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2832267819 - Action 875193488 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create Inventor&amp;y Put-away/Pick</source>
+          <source>Create Inventory Put-away/Pick</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurchase Order List Edit - Action Create Inventor&amp;y Put-away/Pick - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2832267819 - Action 3106002577 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>F&amp;unctions</source>
+          <source>Functions</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurchase Order List Edit - Action F&amp;unctions - Property Caption</note>
         </trans-unit>
@@ -11649,27 +11649,27 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurchase Order List Edit - Action General - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2832267819 - Action 1002420131 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Print</source>
+          <source>Print</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurchase Order List Edit - Action Print - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2832267819 - Action 2245087378 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>P&amp;osting</source>
+          <source>Posting</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurchase Order List Edit - Action P&amp;osting - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2832267819 - Action 2282416948 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>P&amp;ost</source>
+          <source>Post</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurchase Order List Edit - Action Post - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2832267819 - Action 513012614 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Post and &amp;Print</source>
+          <source>Post and Print</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurchase Order List Edit - Action PostAndPrint - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2832267819 - Action 3618967696 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Post &amp;Batch</source>
+          <source>Post Batch</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurchase Order List Edit - Action PostBatch - Property Caption</note>
         </trans-unit>
@@ -11694,12 +11694,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurchase Order List Edit - Action Request Approval - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2832267819 - Action 858296388 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Cancel Approval Re&amp;quest</source>
+          <source>Cancel Approval Request</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurchase Order List Edit - Action CancelApprovalRequest - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2832267819 - Action 383335270 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Send A&amp;pproval Request</source>
+          <source>Send Approval Request</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurchase Order List Edit - Action SendApprovalRequest - Property Caption</note>
         </trans-unit>
@@ -11894,12 +11894,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page HISTravel Expenses fix rate - Control Flat Rate Accomodation - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2469648720 - Action 3106002577 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>F&amp;unctions</source>
+          <source>Functions</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISTravel Expenses fix rate - Action F&amp;unctions - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2469648720 - Action 95596778 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>&amp;Flat rate Accommodation Allocate</source>
+          <source>Flat rate Accommodation Allocate</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISTravel Expenses fix rate - Action &amp;Flat rate Accommodation Allocate - Property Caption</note>
         </trans-unit>
@@ -11909,7 +11909,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page HISTravel Expenses fix rate - Action Dimensions - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2469648720 - Action 2228443815 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Form &amp;empty</source>
+          <source>Clear Page</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISTravel Expenses fix rate - Action Form &amp;empty - Property Caption</note>
         </trans-unit>
@@ -15039,7 +15039,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJob Journal - NamedType HISNoInventoryMsg</note>
         </trans-unit>
         <trans-unit id="PageExtension 1491155344 - Action 2768950191 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1703860994">
-          <source>E&amp;xplode BOM</source>
+          <source>Explode BOM</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJob Journal - Action HISCodeunit BOM-Explode Job Journal - Property Caption</note>
         </trans-unit>

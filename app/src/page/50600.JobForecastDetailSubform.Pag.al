@@ -333,11 +333,11 @@ page 50600 "HISJob Forecast Detail Subform"
         {
             group("&Line")
             {
-                Caption = '&Line';
+                Caption = 'Line';
                 Image = Line;
                 action("Co&mments")
                 {
-                    Caption = 'Co&mments';
+                    Caption = 'Comments';
                     Image = ViewComments;
 
                     trigger OnAction()

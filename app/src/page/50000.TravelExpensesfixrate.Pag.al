@@ -47,10 +47,10 @@ page 50000 "HISTravel Expenses fix rate"
         {
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 action("&Flat rate Accommodation Allocate")
                 {
-                    Caption = '&Flat rate Accommodation Allocate';
+                    Caption = 'Flat rate Accommodation Allocate';
                     Image = AddToHome;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -69,7 +69,7 @@ page 50000 "HISTravel Expenses fix rate"
                 }
                 action("Form &empty")
                 {
-                    Caption = 'Form &empty';
+                    Caption = 'Clear Page';
                     Image = Cancel;
                     Promoted = true;
                     PromotedCategory = Process;
