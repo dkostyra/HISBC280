@@ -12,10 +12,8 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
             Param := CopyStr(Rec."Parameter String", 1, StrPos(Rec."Parameter String", ';') - 1);
             case Param of
                 'OpenEntries':
-
                     CheckOpenEntriesWithJobQueue();
                 'FullCheck':
-
                     FullCheck();
                 else
                     CheckOpenEntriesWithJobQueue();
@@ -47,7 +45,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
                 CustVar.KVSKBABlockedBy := CustVar.KVSKBABlockedBy::" ";
                 CustVar."HISSanction Check Status" := CustVar."HISSanction Check Status"::Pending;
                 CustVar.Blocked := CustVar.Blocked::" ";
-                CustVar.Modify(false);
+                CustVar.Modify();
             end;
         end;
     end;
@@ -64,7 +62,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
                 VendVar.KVSKBABlockedBy := VendVar.KVSKBABlockedBy::" ";
                 VendVar."HISSanction Check Status" := VendVar."HISSanction Check Status"::Pending;
                 VendVar.Blocked := VendVar.Blocked::" ";
-                VendVar.Modify(false);
+                VendVar.Modify();
             end;
         end;
     end;
@@ -74,11 +72,9 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
         RecRefLoc: RecordRef;
         FieldRefLoc: FieldRef;
-        BlockedByValueLoc: Integer;
     begin
         // Field No.  Name                    DataType    Value
-        // 5048782    Blocked By              Option      (0),Checking Mandatory Fields (1),User (2),Sanction Check (3),
-        //                                                Mandat. Fields & Sanction Check (4),Sanction Check (Document) (5)
+        // 91002    HISSanctionBlocked        Boolean     
         // 91001    Skip Sanction Check     Boolean
         // 91000    Sanction Check Status   Option      Pending,Failed,Passed,Not Required,Skipped
         // IF NOT SanctionDataProtocolLoc.GET(TransationNoPar,TypePar,NoPar) THEN BEGIN
@@ -86,13 +82,12 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
             exit;
         case SanctionDataProtocolLoc.Type of
             SanctionDataProtocolLoc.Type::Customer:
-
                 RecRefLoc.Open(Database::Customer);
             SanctionDataProtocolLoc.Type::Vendor:
-
                 RecRefLoc.Open(Database::Vendor);
+            // TODO: HIS: Kontakt ist scheinbar aktuell nicht umgesetzt. Felder Skip Sanction Check etc. existieren dort nicht. 
+            // Darum würde diese Funktion für einen Kontakt vermutlich auf einen Fehler laufen?
             SanctionDataProtocolLoc.Type::Contact:
-
                 RecRefLoc.Open(Database::Contact);
             else
                 exit;
@@ -100,59 +95,31 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
 
         FieldRefLoc := RecRefLoc.Field(1);
         FieldRefLoc.SetRange(SanctionDataProtocolLoc."No.");
-        //RecRefLoc.FINDFIRST;
-        // HIS123.DAKO++
         if not RecRefLoc.FindFirst() then
             exit;
-        // HIS123.DAKO--
         FieldRefLoc := RecRefLoc.Field(91000); // Sanction Check Status
 
         if SkipSanctionCheckForSuspectRecord(DataProtocolVar) then begin
             FieldRefLoc.Value := 4; // Skipped
-            FieldRefLoc := RecRefLoc.Field(5048782); // Blocked by
-
-            BlockedByValueLoc := FieldRefLoc.Value;
-            case BlockedByValueLoc of
-                3:
-                    begin
-                        FieldRefLoc.Value := 0;
-                        FieldRefLoc := RecRefLoc.Field(39); // Blocked Option of ",Payment,All"
-                        FieldRefLoc.Value := 0;
-                    end;
-                4:
-
-                    FieldRefLoc.Value := 1;
-                else
-                    ;
-            end;
-            RecRefLoc.Modify(false);
+            FieldRefLoc := RecRefLoc.Field(91002); // HISSanctionBlocked
+            FieldRefLoc.Value := false;
+            RecRefLoc.Modify();
             exit;
         end;
         FieldRefLoc.Value := 1; // Failed
-        FieldRefLoc := RecRefLoc.Field(5048782); // Blocked by
-        BlockedByValueLoc := FieldRefLoc.Value;
-        case BlockedByValueLoc of
-            0:
+        FieldRefLoc := RecRefLoc.Field(91002); // HISSanctionBlocked
+        FieldRefLoc.Value := true;
 
-                FieldRefLoc.Value := 3;
-            1:
-
-                FieldRefLoc.Value := 4;
-            else
-                ;
-        end;
         FieldRefLoc := RecRefLoc.Field(39); // Blocked
         case SanctionDataProtocolLoc.Type of
             SanctionDataProtocolLoc.Type::Customer:
-
                 FieldRefLoc.Value := 3; //  ,Ship,Invoice,All
             SanctionDataProtocolLoc.Type::Vendor:
-
                 FieldRefLoc.Value := 2; //  ,Payment,All
             else
                 ;
         end;
-        RecRefLoc.Modify(false);
+        RecRefLoc.Modify();
     end;
 
     internal procedure ReleaseRecordFromLog(var SanctionDataProtocolVar: Record "HISSanction Data Protocol")
@@ -181,6 +148,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
     var
         CompInfoLoc: Record "Company Information";
         TempEmailItemLoc: Record "Email Item" temporary;
+        TempExtendedTextLine: Record "Extended Text Line" temporary;
         SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
         FileMgtLoc: Codeunit "File Management";
         KBATransferExtendedText: Codeunit KVSKBATransferExtendedText;
@@ -189,9 +157,10 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         TransferExtendedTextLoc: Codeunit "Transfer Extended Text";
         SanctionCheckRecordRef: RecordRef;
         MyInStream: InStream;
-        C_AttachmentName: Label 'Overview of Sanction Check of %1 %2';
         MyOutStream: OutStream;
         BodyTextLoc: Text;
+        C_AttachmentName: Label 'Overview of Sanction Check of %1 %2';
+        TransferFiltersErr: Label 'Transfer Filters';
     begin
         CheckSetup();
         CompInfoLoc.Get();
@@ -206,18 +175,16 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
             TempEmailItemLoc."From Address" := CompInfoLoc."E-Mail";
             TempEmailItemLoc."Send to" := SAPInterfaceSetup."S. Check E-Mail Recipient";
             TempEmailItemLoc.Subject := SAPInterfaceSetup."E-Mail Subject";
-            /* TODO
-            if KBATransferExtendedText.StandardTxtCheckifAnyText(SAPInterfaceSetup."E-Mail Body Text Code", CompInfoLoc."Country/Region Code", Today) then begin
-                KBATransferExtendedText.GetExtText(BodyTextLoc);
+            if StandardTxtCheckifAnyText(TempExtendedTextLine, SAPInterfaceSetup."E-Mail Body Text Code", CompInfoLoc."Country/Region Code", Today) then begin
+                GetExtText(TempExtendedTextLine, BodyTextLoc);
                 TempEmailItemLoc.SetBodyText(BodyTextLoc);
             end;
-            */
             TempBlob.CreateOutStream(MyOutStream);
 
             SanctionCheckRecordRef.GetTable(SanctionDataProtocolLoc);
 
             if SanctionCheckRecordRef.GetFilters() = '' then
-                Error('Transfer Filters');
+                Error(TransferFiltersErr);
 
             Report.SaveAs(Report::"HISZerberus Sanction Check Log", '', ReportFormat::Pdf, MyOutStream, SanctionCheckRecordRef);
             TempBlob.CreateInStream(MyInStream);
@@ -226,6 +193,82 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
             TempEmailItemLoc.Insert(false);
             MailMgtLoc.SendMailOrDownload(TempEmailItemLoc, true, Enum::"Email Scenario"::HISSanctionCheck);
         end;
+    end;
+
+    procedure StandardTxtCheckifAnyText(var TempExtendedTextLine: Record "Extended Text Line" temporary; StandardTextCode: Code[20]; LanguageCode: Code[20]; Date: Date): Boolean
+    var
+        ExtendedTextHeader: Record "Extended Text Header";
+    begin
+        ExtendedTextHeader.Reset();
+        ExtendedTextHeader.SetRange("Table Name", ExtendedTextHeader."Table Name"::"Standard Text");
+        ExtendedTextHeader.SetRange("No.", StandardTextCode);
+        EXIT(ReadLines(TempExtendedTextLine, ExtendedTextHeader, Date, LanguageCode));
+    end;
+
+    internal procedure ReadLines(var TempExtendedTextLine: Record "Extended Text Line" temporary; var ExtendedTextHeader: Record "Extended Text Header"; DocDate: Date; LanguageCode: Code[10]): Boolean
+    var
+        ExtendedTextLine: Record "Extended Text Line";
+        Result: Boolean;
+    begin
+        Result := false;
+        ExtendedTextHeader.SetCurrentKey("Table Name", "No.", "Language Code", "All Language Codes", "Starting Date", "Ending Date");
+        ExtendedTextHeader.SetRange("Starting Date", 0D, DocDate);
+        ExtendedTextHeader.SetFilter("Ending Date", '%1..|%2', DocDate, 0D);
+        if LanguageCode = '' then begin
+            ExtendedTextHeader.SetRange("Language Code", '');
+            if not ExtendedTextHeader.FindSet() then
+                exit;
+        end else begin
+            ExtendedTextHeader.SetRange("Language Code", LanguageCode);
+            if not ExtendedTextHeader.FindSet() then begin
+                ExtendedTextHeader.SetRange("All Language Codes", true);
+                ExtendedTextHeader.SetRange("Language Code", '');
+                if not ExtendedTextHeader.FindSet() then
+                    exit;
+            end;
+        end;
+        TempExtendedTextLine.DeleteAll();
+        repeat
+            ExtendedTextLine.SetRange("Table Name", ExtendedTextHeader."Table Name");
+            ExtendedTextLine.SetRange("No.", ExtendedTextHeader."No.");
+            ExtendedTextLine.SetRange("Language Code", ExtendedTextHeader."Language Code");
+            ExtendedTextLine.SetRange("Text No.", ExtendedTextHeader."Text No.");
+            ExtendedTextLine.SetAutoCalcFields(KVSKBAFormattedText);
+            if ExtendedTextLine.FindSet() then begin
+                repeat
+                    TempExtendedTextLine := ExtendedTextLine;
+                    TempExtendedTextLine.Insert();
+                until ExtendedTextLine.Next() = 0;
+                Result := true;
+            end;
+        until ExtendedTextHeader.Next() = 0;
+        exit(Result);
+    end;
+
+    procedure GetExtText(var TempExtendedTextLine: Record "Extended Text Line" temporary; var oneText: Text)
+    var
+        Cr: Char;
+        Lf: Char;
+    begin
+        oneText := '';
+        Cr := 13;
+        Lf := 10;
+
+        TempExtendedTextLine.Reset();
+        if TempExtendedTextLine.FindSet() then begin
+            if TempExtendedTextLine.KVSKBAFormattedText.HasValue then begin
+                oneText := TempExtendedTextLine.KVSKBAGetBlobText();
+                exit;
+            end;
+
+            repeat
+                oneText += TempExtendedTextLine.Text;
+                if TempExtendedTextLine.KVSKBASeparator = TempExtendedTextLine.KVSKBASeparator::"Carriage Return" then
+                    oneText := oneText + Format(Cr) + Format(Lf);
+
+            until TempExtendedTextLine.Next = 0;
+        END;
+        TempExtendedTextLine.DeleteAll();
     end;
 
     internal procedure SetSanctionCheckStatusPendingOnCust(var CustVar: Record Customer; EditRecordPar: Boolean)
@@ -260,10 +303,6 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         Base64Convert: Codeunit "Base64 Convert";
     begin
         Base64TextVar := Base64Convert.ToBase64(TextPar);
-    end;
-
-    local procedure __HandleWebservice__()
-    begin
     end;
 
     local procedure BuildRequestBody(var TempBlobVar: Codeunit "Temp Blob"; var SanctionDataProtocolVar: Record "HISSanction Data Protocol")
@@ -540,9 +579,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
                 CurrTransactionNo := GetNextTransactionNo();
                 BlockCounterLoc := 0;
             end;
-            //HIS043.dako++
             if not SkipFullCheck(VendorPar) then begin
-                //HIS043.dako--
                 SanctionDataProtocolLoc.Init();
                 SanctionDataProtocolLoc."Transaction No." := CurrTransactionNo;
                 SanctionDataProtocolLoc.Type := SanctionDataProtocolLoc.Type::Vendor;
@@ -560,7 +597,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
                 VendorPar."HISSanction Check Status" := VendorPar."HISSanction Check Status"::Pending;
                 VendorPar.Modify(false);
                 BlockCounterLoc += 1;
-            end;     //HIS043.dako++
+            end;
         until VendorPar.Next() = 0;
     end;
 
@@ -737,8 +774,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         FieldRefValueLoc: Integer;
     begin
         // Field No.  Name                    DataType    Value
-        // 5048782    Blocked By              Option      (0),Checking Mandatory Fields (1),User (2),Sanction Check (3),
-        //                                                Mandat. Fields & Sanction Check (4),Sanction Check (Document) (5)
+        // 91002    HISSanctionBlocked      Boolean      
         // 91001    Skip Sanction Check     Boolean
         // 91000    Sanction Check Status   Option      Pending,Failed,Passed,Not Required,Skipped
 
@@ -747,13 +783,10 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
 
         case SanctionDataProtocolLoc.Type of
             SanctionDataProtocolLoc.Type::Customer:
-
                 RecRefLoc.Open(Database::Customer);
             SanctionDataProtocolLoc.Type::Vendor:
-
                 RecRefLoc.Open(Database::Vendor);
             SanctionDataProtocolLoc.Type::Contact:
-
                 RecRefLoc.Open(Database::Contact);
             else
                 exit;
@@ -761,39 +794,22 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
 
         FieldRefLoc := RecRefLoc.Field(1);
         FieldRefLoc.SetRange(SanctionDataProtocolLoc."No.");
-        //RecRefLoc.FINDFIRST;
-        // HIS123.DAKO++
         if not RecRefLoc.FindFirst() then
             exit;
-        // HIS123.DAKO--
 
-        FieldRefLoc := RecRefLoc.Field(5048782); // Blocked by
-        FieldRefValueLoc := FieldRefLoc.Value;
-        case FieldRefValueLoc of
-            3:
-                begin
-                    FieldRefLoc.Value := 0;
-                    FieldRefLoc := RecRefLoc.Field(39); // Blocked Option of ",Payment,All"
-                    FieldRefLoc.Value := 0;
-                end;
-            4:
-
-                FieldRefLoc.Value := 1;
-            else
-                ;
-        end;
+        FieldRefLoc := RecRefLoc.Field(91002); // HISSanctionBlocked
+        FieldRefLoc.Value := false;
 
         FieldRefLoc := RecRefLoc.Field(91000); // Sanction Check Status
         FieldRefValueLoc := FieldRefLoc.Value;
         case FieldRefValueLoc of
             1: // Failed
-
                 FieldRefLoc.Value := 4; // Skipped
             else
                 FieldRefLoc.Value := 2; // Passed
         end;
 
-        RecRefLoc.Modify(false);
+        RecRefLoc.Modify();
     end;
 
     local procedure RunCheck(var SanctionDataVar: Record "HISSanction Data Protocol")
@@ -807,10 +823,7 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
         // Build Request
         StartDateTime := CreateDateTime(Today, Time);
         Clear(SOAPWebServiceMgt);
-        // HIS.dako ++
-        //SOAPWebServiceMgt.SetGlobals(XMLInStream,SAPInterfaceSetup."S. Check Endpoint Address",SAPInterfaceSetup."Sanction Check Username",SAPInterfaceSetup."Sanction Check Password");
         SOAPWebServiceMgt.SetGlobals(XMLInStream, SAPInterfaceSetup."S. Check Endpoint Address" + SAPInterfaceSetup."S. Check Endpoint Address 2", SAPInterfaceSetup."Sanction Check Username", SAPInterfaceSetup."Sanction Check Password");
-        // HIS.dako--
         SOAPWebServiceMgt.SetTraceMode(false);
         if StrPos(SAPInterfaceSetup."S. Check Endpoint Address", 'http://') = 1 then
             SOAPWebServiceMgt.DisableHttpsCheck(); // Uncomment for https TODO
@@ -913,7 +926,6 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
     end;
 
     #region Customer
-
     local procedure SkipFullCheck(Customer: Record Customer): Boolean
     begin
         if (Customer.Blocked = Customer.Blocked::All) and
@@ -940,7 +952,6 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
     #endregion
 
     #region Vendor
-
     local procedure SkipFullCheck(Vendor: Record Vendor): Boolean
     begin
         if (Vendor.Blocked = Vendor.Blocked::All) and

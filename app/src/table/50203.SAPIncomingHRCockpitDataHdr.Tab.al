@@ -1,14 +1,5 @@
 table 50203 HISSAPIncomingHRCockpitDataHdr
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-11  stw     0131         Created
-    //                         0256         New Status option "Ignored"
-    //                                      Check user setup on modify
-
     Caption = 'Incoming HR Cockpit Data Header';
     DataClassification = CustomerContent;
     LookupPageId = "Incoming HR Cockpit Data Card";
