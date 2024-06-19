@@ -164,7 +164,7 @@ page 50033 "HISAudit Card"
                 RunPageOnRec = true;
                 RunPageView = sorting("Audit Type Code", "Audit Type", "Audit Reference");
             }
-            action("Change Relenance")
+            action(ChangeRelevance)
             {
                 Caption = 'Change Relenance';
 

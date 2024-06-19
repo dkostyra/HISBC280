@@ -18,42 +18,43 @@ tableextension 50199 "HISKVSPSAZDE-Header" extends "KVSPSAZDE-Header"
 
     internal procedure PrintJobEntryPerEmployee()
     var
-        JobLedgerEntryLoc: Record "Job Ledger Entry";
+        JobLedgerEntry: Record "Job Ledger Entry";
     begin
-        Rec.TestField("Res.-No.");
+        Rec.TestField("No.");
         Rec.TestField(Date);
-        JobLedgerEntryLoc.Reset();
-        JobLedgerEntryLoc.SetRange(Type, JobLedgerEntryLoc.Type::Resource);
-        JobLedgerEntryLoc.SetRange("No.", Rec."Res.-No.");
-        JobLedgerEntryLoc.SetRange("Posting Date", CalcDate('<-CM>', Rec.Date), CalcDate('<+CM>', Rec.Date));
-        JobLedgerEntryLoc.SetRange("Entry Type", JobLedgerEntryLoc."Entry Type"::Usage);
-        Report.Run(Report::KVSPSAJobEntriesPerEmployeeJ, true, true, JobLedgerEntryLoc);
+        JobLedgerEntry.Reset();
+        JobLedgerEntry.SetRange(Type, Enum::"Job Journal Line Type"::Resource);
+        JobLedgerEntry.SetRange("No.", Rec."No.");
+        JobLedgerEntry.SetRange("Posting Date", CalcDate('<-CM>', Rec.Date), CalcDate('<+CM>', Rec.Date));
+        JobLedgerEntry.SetRange("Entry Type", Enum::"Job Journal Line Entry Type"::Usage);
+        Report.Run(Report::KVSPSAJobEntriesPerEmployeeJ, true, true, JobLedgerEntry);
     end;
 
     internal procedure PrintJobTimeEntryPerEmployee()
     var
-        JobTimeLedgerEntryLoc: Record KVSPSAJobTimeLedgerEntry;
+        KVSPSAJobTimeLedgerEntry: Record KVSPSAJobTimeLedgerEntry;
     begin
-        Rec.TestField("Res.-No.");
+        Rec.TestField("No.");
         Rec.TestField(Date);
-        JobTimeLedgerEntryLoc.Reset();
-        JobTimeLedgerEntryLoc.SetRange("Resource No.", Rec."Res.-No.");
-        JobTimeLedgerEntryLoc.SetRange("Posting Date", CalcDate('<-CM>', Rec.Date), CalcDate('<+CM>', Rec.Date));
-        Report.Run(Report::KVSPSAJobTimeEntrPerEmployeeJ, true, true, JobTimeLedgerEntryLoc);
+        KVSPSAJobTimeLedgerEntry.Reset();
+        KVSPSAJobTimeLedgerEntry.SetRange("Resource No.", Rec."No.");
+        KVSPSAJobTimeLedgerEntry.SetRange("Posting Date", CalcDate('<-CM>', Rec.Date), CalcDate('<+CM>', Rec.Date));
+        Report.Run(Report::KVSPSAJobTimeEntrPerEmployeeJ, true, true, KVSPSAJobTimeLedgerEntry);
     end;
 
     internal procedure PrintTVCard()
     var
-        EmployeeTLoc: Record EmployeeTVX;
+        EmployeeTVX: Record EmployeeTVX;
         TimeCardTVX: Report TimeCardTVX;
     begin
         Rec.TestField("No.");
         Rec.TestField(Date);
 
-        EmployeeTLoc.SetRange("Employee No. - Resource", Rec."No.");
-        EmployeeTLoc.FindFirst();
-        TimeCardTVX.Def(EmployeeTLoc."No.");
-        TimeCardTVX.SetTableView(EmployeeTLoc);
+        EmployeeTVX.SetRange("Employee No. - Resource", Rec."No.");
+        EmployeeTVX.FindFirst();
+        EmployeeTVX.SetRecFilter();
+        TimeCardTVX.Def(EmployeeTVX."No.");
+        TimeCardTVX.SetTableView(EmployeeTVX);
         TimeCardTVX.RunModal();
     end;
 }

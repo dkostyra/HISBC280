@@ -99,7 +99,7 @@ page 50028 "HISEquipment Entry SubPage"
 
                     trigger OnAction()
                     begin
-                        Rec.Validate("Test Result", Rec."Test Result"::okay);
+                        Rec.Validate("Test Result", Rec."Test Result"::Okay);
                         Rec.Modify();
                     end;
                 }
@@ -110,7 +110,7 @@ page 50028 "HISEquipment Entry SubPage"
 
                     trigger OnAction()
                     begin
-                        Rec.Validate("Test Result", Rec."Test Result"::"not okay");
+                        Rec.Validate("Test Result", Rec."Test Result"::NotOkay);
                         Rec.Modify();
                     end;
                 }
@@ -121,7 +121,7 @@ page 50028 "HISEquipment Entry SubPage"
 
                     trigger OnAction()
                     begin
-                        Rec.Validate("Test Result", Rec."Test Result"::"not applicable");
+                        Rec.Validate("Test Result", Rec."Test Result"::NotApplicable);
                         Rec.Modify();
                     end;
                 }

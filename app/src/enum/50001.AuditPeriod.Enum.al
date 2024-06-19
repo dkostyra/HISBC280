@@ -1,6 +1,7 @@
-enum 50001 HISAuditPeriods
+enum 50001 HISAuditPeriod
 {
-    //'Year,Month,Week,Always,Quarter,Once'
+    Caption = 'Audit Period';
+
     value(0; Year) { Caption = 'Year'; }
     value(1; Month) { Caption = 'Month'; }
     value(2; Week) { Caption = 'Week'; }

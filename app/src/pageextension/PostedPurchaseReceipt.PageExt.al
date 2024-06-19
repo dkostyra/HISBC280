@@ -14,7 +14,7 @@ pageextension 50053 "HISPosted Purchase Receipt" extends "Posted Purchase Receip
                 var
                     NewAuditManagement: Codeunit "HISNew Audit Management";
                 begin
-                    NewAuditManagement.CreateAudit(Enum::HISAuditTypes::Vendor, Rec."Buy-from Vendor No.", Enum::HISAuditDocumentTypes::"Purchase Rcpt.", Rec."No.", '', Rec."Document Date", Rec."KVSPSAJob No.");
+                    NewAuditManagement.CreateAudit(Enum::HISAuditType::Vendor, Rec."Buy-from Vendor No.", Enum::HISAuditDocumentType::"Purchase Rcpt.", Rec."No.", '', Rec."Document Date", Rec."KVSPSAJob No.");
                 end;
             }
         }

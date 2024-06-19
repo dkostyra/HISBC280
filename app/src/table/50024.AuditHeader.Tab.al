@@ -71,7 +71,7 @@ table 50024 "HISAudit Header"
                 end;
             end;
         }
-        field(4; "Audit Type"; Enum HISAuditTypes)
+        field(4; "Audit Type"; Enum HISAuditType)
         {
             Caption = 'Audit Type';
 
@@ -132,7 +132,7 @@ table 50024 "HISAudit Header"
                     end; //CASE
             end;
         }
-        field(6; "Document Type"; Enum HISAuditDocumentTypes)
+        field(6; "Document Type"; Enum HISAuditDocumentType)
         {
             Caption = 'Document Type';
             trigger OnValidate()

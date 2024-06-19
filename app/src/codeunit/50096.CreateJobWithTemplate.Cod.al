@@ -1,12 +1,11 @@
 codeunit 50096 HISCreateJobWithTemplate
 {
-    // TODO PSA NEW
-    //[EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSACreate Job With Template", KVSPSAOnBeforeInitNoSeries, '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSACreate Job With Template", KVSPSAOnBeforeInitNoSeries, '', false, false)]
     local procedure GetJobNoOnBeforeInitNoSeries(var JobTemplate: Record "KVSPSAJob Template"; var Job: Record Job; xJob: Record Job; var IsHandled: Boolean)
     var
         JobSetup: Record "Jobs Setup";
         SingleInstanceMgt: Codeunit HISSingleInstanceManagement;
-        NoSeriesMgt: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         NoSeriesCode: Code[20];
     begin
         JobSetup.LoadFields("HISIgnoreNoSeries Job Template", "Job Nos.");
@@ -15,14 +14,15 @@ codeunit 50096 HISCreateJobWithTemplate
             exit;
 
         NoSeriesCode := SingleInstanceMgt.GetJobNoSeries();
-        if NoSeriesCode <> '' then
-            NoSeriesMgt.InitSeries(JobSetup."Job Nos.", NoSeriesCode, 0D, Job."No.", Job."No. Series")
-        else
+        if NoSeriesCode <> '' then begin
+            NoSeries.TestAreRelated(JobSetup."Job Nos.", NoSeriesCode);
+            Job."No." := NoSeries.GetNextNo(NoSeriesCode, 0D);
+        end else
             if Job."No." = '' then
-                if NoSeriesMgt.SelectSeries(JobSetup."Job Nos.", '', Job."No. Series") then
-                    NoSeriesMgt.SetSeries(Job."No.")
+                if NoSeries.LookupRelatedNoSeries(JobSetup."Job Nos.", Job."No. Series") then
+                    Job."No." := NoSeries.GetNextNo(Job."No. Series")
                 else
-                    NoSeriesMgt.InitSeries(JobSetup."Job Nos.", JobTemplate."No. Series", 0D, Job."No.", Job."No. Series");
+                    Job."No." := NoSeries.GetNextNo(JobTemplate."No. Series");
         Job.HISSetNoSeriesForNewJob(Job."No. Series");
     end;
 

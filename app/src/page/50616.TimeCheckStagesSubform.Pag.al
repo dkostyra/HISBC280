@@ -11,7 +11,7 @@ page 50616 "HISTime Check Stages Subform"
     Caption = 'Lines';
     PageType = ListPart;
     ShowFilter = false;
-    SourceTable = "HISTime Check Stage";
+    SourceTable = HISTimeCheckStage;
 
     layout
     {

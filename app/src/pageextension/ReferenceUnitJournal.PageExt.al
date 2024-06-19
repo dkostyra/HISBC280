@@ -14,7 +14,7 @@ pageextension 50175 "HISReference Unit Journal" extends "Reference Unit Journal"
         {
             action(HISTransferResPerfFromJobLedgEntry)
             {
-                Caption = 'Transfer Resource Performance from &Job Ledger Entries';
+                Caption = 'Transfer Resource Performance from Job Ledger Entries';
                 Ellipsis = true;
                 Image = TransferToLines;
                 Promoted = true;

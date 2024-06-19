@@ -573,7 +573,7 @@ codeunit 50032 HISAZDCBridgeLib
         Result := false;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 6085705, 'OnBeforeValidateAmtAccounts', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Purch. - Validation", 'OnBeforeValidateAmtAccounts', '', false, false)]
     local procedure SupressAccountCheckForAdvanceDocumentsPurchDocValidateOnBeforeValidateAmtAccounts(var Document: Record "CDC Document"; Template: Record "CDC Template"; var IsValid: Boolean; var IsHandled: Boolean)
     begin
         if not GetDocumentIsAdvanceDocument(Document) then

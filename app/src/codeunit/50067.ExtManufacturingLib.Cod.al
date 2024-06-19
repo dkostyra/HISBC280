@@ -1,12 +1,10 @@
-codeunit 50067 "HISExt. Manufacturing Lib"
+codeunit 50067 HISExtProductionBOMLine
 {
-    // ToDo : Missing Event OnAfterTransferAddItemFieldsToProdBOM
-
-    // [EventSubscriber(ObjectType::Codeunit, 5048765, 'OnAfterTransferAddItemFieldsToProdBOM', '', false, false)]
-    // local procedure FillCostAndWeightAfterTransferAddItemFieldsToProdBOM(var ProductionBOMLine: Record "Production BOM Line"; Item: Record Item)
-    // begin
-    //     ProductionBOMLine.Validate("Unit Cost", Item."Unit Cost");
-    //     ProductionBOMLine.Validate("Net Weight", Item."Net Weight");
-    //     ProductionBOMLine.Validate("Gross Weight", Item."Gross Weight");
-    // end;
+    [EventSubscriber(ObjectType::table, database::"Production BOM Line", OnValidateNoOnAfterAssignItemFields, '', false, false)]
+    local procedure FillCostAndWeightAfterTransferAddItemFieldsToProdBOM(var ProductionBOMLine: Record "Production BOM Line"; Item: Record Item)
+    begin
+        ProductionBOMLine.Validate("HISUnit Cost", Item."Unit Cost");
+        ProductionBOMLine.Validate("HISNet Weight", Item."Net Weight");
+        ProductionBOMLine.Validate("HISGross Weight", Item."Gross Weight");
+    end;
 }

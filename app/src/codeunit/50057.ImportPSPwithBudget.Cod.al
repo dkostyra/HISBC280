@@ -187,8 +187,8 @@ codeunit 50057 "HISImport PSP with Budget"
     var
         KVSPSAJobBudgetEntry: Record "KVSPSA Job Budget Entry";
         KVSPSAJobBudgetLine: Record "KVSPSA Job Budget Line";
-#pragma warning disable AL0432
-        ResourceCost: Record "Resource Cost"; // TODO NewPriceLogic
+#pragma warning disable AL0432 
+        ResourceCost: Record "Resource Cost"; // NewPriceLogic
 #pragma warning restore AL0432
         ResourceGroup: Record "Resource Group";
     begin

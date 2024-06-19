@@ -270,7 +270,7 @@ page 50076 "HISPurch. Order Lines HLG"
             }
             group("&Line")
             {
-                Caption = '&Line';
+                Caption = 'Line';
                 Image = Line;
                 group("Item Availability by")
                 {
@@ -341,7 +341,7 @@ page 50076 "HISPurch. Order Lines HLG"
                 }
                 action("Item Tracking Lines")
                 {
-                    Caption = 'Item &Tracking Lines';
+                    Caption = 'Item Tracking Lines';
                     Image = ItemTrackingLines;
                     ShortcutKey = 'Shift+Ctrl+I';
 
@@ -364,7 +364,7 @@ page 50076 "HISPurch. Order Lines HLG"
                 }
                 action("Co&mments")
                 {
-                    Caption = 'Co&mments';
+                    Caption = 'Comments';
                     Image = ViewComments;
 
                     trigger OnAction()
@@ -375,7 +375,7 @@ page 50076 "HISPurch. Order Lines HLG"
                 action(ItemChargeAssignment)
                 {
                     AccessByPermission = tabledata "Item Charge" = R;
-                    Caption = 'Item Charge &Assignment';
+                    Caption = 'Item Charge Assignment';
                     Image = ItemCosts;
 
                     trigger OnAction()
@@ -407,7 +407,7 @@ page 50076 "HISPurch. Order Lines HLG"
                 // }
                 // action("S&ubcontracting Tracking")
                 // {
-                //     Caption = 'S&ubcontracting Tracking';
+                //     Caption = 'Subcontracting Tracking';
                 //     Image = SubcontractingWorksheet;
                 //     Visible = false;
 
@@ -420,7 +420,7 @@ page 50076 "HISPurch. Order Lines HLG"
                 // }
                 action("Order C&onfirmations")
                 {
-                    Caption = 'Order C&onfirmations';
+                    Caption = 'Order Confirmations';
                     Image = Documents;
 
                     trigger OnAction()
@@ -432,7 +432,7 @@ page 50076 "HISPurch. Order Lines HLG"
                 }
                 action("&Beginning Text")
                 {
-                    Caption = '&Beginning Text';
+                    Caption = 'Beginning Text';
                     Image = BeginningText;
 
                     trigger OnAction()
@@ -445,7 +445,7 @@ page 50076 "HISPurch. Order Lines HLG"
                 }
                 action("&Ending Text")
                 {
-                    Caption = '&Ending Text';
+                    Caption = 'Ending Text';
                     Image = EndingText;
 
                     trigger OnAction()
@@ -472,11 +472,11 @@ page 50076 "HISPurch. Order Lines HLG"
                 }
                 group("Price/Dis&count Calculation")
                 {
-                    Caption = 'Price/Dis&count Calculation';
+                    Caption = 'Price/Discount Calculation';
                     Image = LineDiscount;
                     action("&Price")
                     {
-                        Caption = '&Price';
+                        Caption = 'Price';
                         Image = Price;
 
                         trigger OnAction()
@@ -488,7 +488,7 @@ page 50076 "HISPurch. Order Lines HLG"
                     }
                     action("&Line Discount")
                     {
-                        Caption = '&Line Discount';
+                        Caption = 'Line Discount';
                         Image = Discount;
 
                         trigger OnAction()
@@ -524,11 +524,11 @@ page 50076 "HISPurch. Order Lines HLG"
             }
             group("F&unctions")
             {
-                Caption = 'F&unctions';
+                Caption = 'Functions';
                 Image = "Action";
                 // action("&Update Direct Unit Costs and Line Discounts")
                 // {
-                //     Caption = '&Update Direct Unit Costs and Line Discounts';
+                //     Caption = 'Update Direct Unit Costs and Line Discounts';
                 //     Image = RefreshDiscount;
 
                 //     trigger OnAction()
@@ -538,10 +538,10 @@ page 50076 "HISPurch. Order Lines HLG"
                 //         // stop TKFW15.MS
                 //     end;
                 // }
-                action("E&xplode BOM")
+                action(ExplodeBOMs)
                 {
                     AccessByPermission = tabledata "BOM Component" = R;
-                    Caption = 'E&xplode BOM';
+                    Caption = 'Explode BOM';
                     Image = ExplodeBOM;
 
                     trigger OnAction()
@@ -549,10 +549,10 @@ page 50076 "HISPurch. Order Lines HLG"
                         ExplodeBOM();
                     end;
                 }
-                action("Insert Ext. Texts")
+                action(InsertExtTexts)
                 {
                     AccessByPermission = tabledata "Extended Text Header" = R;
-                    Caption = 'Insert &Ext. Texts';
+                    Caption = 'Insert Extended Texts';
                     Image = Text;
 
                     trigger OnAction()
@@ -562,7 +562,7 @@ page 50076 "HISPurch. Order Lines HLG"
                 }
                 action(Reserve)
                 {
-                    Caption = '&Reserve';
+                    Caption = 'Reserve';
                     Ellipsis = true;
                     Image = Reserve;
 
@@ -574,7 +574,7 @@ page 50076 "HISPurch. Order Lines HLG"
                 }
                 action(OrderTracking)
                 {
-                    Caption = 'Order &Tracking';
+                    Caption = 'Order Tracking';
                     Image = OrderTracking;
 
                     trigger OnAction()
@@ -582,9 +582,9 @@ page 50076 "HISPurch. Order Lines HLG"
                         ShowTracking();
                     end;
                 }
-                action("Create Purch. Order C&onfirmations")
+                action(HISCreatePurchOrderConfirmations)
                 {
-                    Caption = 'Create Purch. Order C&onfirmations';
+                    Caption = 'Create Purch. Order Confirmations';
                     Ellipsis = true;
                     Image = CreateDocument;
 
@@ -597,11 +597,11 @@ page 50076 "HISPurch. Order Lines HLG"
                 }
                 // group("Get &Work Package")
                 // {
-                //     Caption = 'Get &Work Package';
+                //     Caption = 'Get Work Package';
                 //     Image = TransferToLines;
                 //     action("For &current Line")
                 //     {
-                //         Caption = 'For &current Line';
+                //         Caption = 'For current Line';
                 //         Ellipsis = true;
                 //         Image = TransferToLines;
 
@@ -612,7 +612,7 @@ page 50076 "HISPurch. Order Lines HLG"
                 //     }
                 //     action("For &marked Lines")
                 //     {
-                //         Caption = 'For &marked Lines';
+                //         Caption = 'For marked Lines';
                 //         Ellipsis = true;
                 //         Image = TransferToLines;
 
@@ -625,16 +625,16 @@ page 50076 "HISPurch. Order Lines HLG"
             }
             group("O&rder")
             {
-                Caption = 'O&rder';
+                Caption = 'Order';
                 Image = "Order";
                 group("Dr&op Shipment")
                 {
-                    Caption = 'Dr&op Shipment';
+                    Caption = 'Drop Shipment';
                     Image = Delivery;
                     action("Sales &Order")
                     {
                         AccessByPermission = tabledata "Sales Shipment Header" = R;
-                        Caption = 'Sales &Order';
+                        Caption = 'Sales Order';
                         Image = Document;
 
                         trigger OnAction()
@@ -645,12 +645,12 @@ page 50076 "HISPurch. Order Lines HLG"
                 }
                 group("Speci&al Order")
                 {
-                    Caption = 'Speci&al Order';
+                    Caption = 'Special Order';
                     Image = SpecialOrder;
                     action(Action50063)
                     {
                         AccessByPermission = tabledata "Sales Shipment Header" = R;
-                        Caption = 'Sales &Order';
+                        Caption = 'Sales Order';
                         Image = Document;
 
                         trigger OnAction()
