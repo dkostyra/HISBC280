@@ -1,12 +1,5 @@
 table 50201 "HISSAP G/L Data Buffer"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-10  stw      0134         Created
-
     Caption = 'SAP G/L Data Buffer';
     DataClassification = CustomerContent;
 
