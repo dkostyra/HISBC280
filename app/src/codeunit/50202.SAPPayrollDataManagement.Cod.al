@@ -1,5 +1,16 @@
 codeunit 50202 "HISSAP Payroll Data Management"
 {
+    // ---------------------------------------------------------------
+    // KUMAVISION
+    // ---------------------------------------------------------------
+    // No. Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 000 2021-12-10  stw     132          Created
+    //                         218          Added new Functions
+    //                         296          Handle "Record Origin"
+    //                         534          Bugfix
+    // 001 2022-03-31  stw     HOER46-15    SuppressCommit in GenJnlLine
+
     Permissions = tabledata "Vendor Ledger Entry" = rimd;
 
     var
@@ -34,7 +45,9 @@ codeunit 50202 "HISSAP Payroll Data Management"
         VendorLedgerEntryLoc.SetAutoCalcFields(Amount, "Amount (LCY)");
         if VendorLedgerEntryLoc.FindFirst() then begin
             GenJournalLineLoc.Init();
+            // START KVS001.stw
             GenJournalLineLoc.SetSuppressCommit := true;
+            // STOP KVS001.stw
             GenJournalLineLoc."Journal Template Name" := SAPInterfaceSetupLoc."Jnl. Tmp. Name f. bal. Vend.";
             GenJournalLineLoc."Journal Batch Name" := SAPInterfaceSetupLoc."Jnl. Batch f. bal. Vend";
             GenJournalLineLoc."Line No." := LineNoLoc;
@@ -66,7 +79,9 @@ codeunit 50202 "HISSAP Payroll Data Management"
             GenJournalLineLoc.Validate("Shortcut Dimension 1 Code", VendorLedgerEntryLoc."Global Dimension 1 Code");
             GenJournalLineLoc.Validate("Shortcut Dimension 2 Code", VendorLedgerEntryLoc."Global Dimension 2 Code");
             GenJournalLineLoc.Insert(true);
+            // START KVS001.stw
             GenJournalLineLoc.SetSuppressCommit := false;
+            // STOP KVS001.stw
             PostGenJnlLine(GenJournalLineLoc."Document No.");
         end;
     end;
@@ -178,6 +193,10 @@ codeunit 50202 "HISSAP Payroll Data Management"
                     if GenJournalLineLoc2.Get(GenJournalLineLoc."Journal Template Name", GenJournalLineLoc."Journal Batch Name", GenJournalLineLoc."Line No.") then
                         GenJournalLineLoc2.Delete(false);
                 until GenJournalLineLoc.Next() = 0;
+    end;
+
+    local procedure _Subscriber_()
+    begin
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"CRK Part Account", OnAfterValidateEvent, "Arrival Date", false, false)]
