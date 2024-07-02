@@ -1,6 +1,13 @@
 page 50210 "HISSanction Data Protocol"
 {
     ApplicationArea = All;
+    // ---------------------------------------------------------------
+    // KUMAVISION
+    // ---------------------------------------------------------------
+    // No. Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 000 2021-11-29  stw     209          Created
+
     Caption = 'Sanction Data Protocol';
     PageType = List;
     SourceTable = "HISSanction Data Protocol";
@@ -120,10 +127,9 @@ page 50210 "HISSanction Data Protocol"
                 PromotedIsBig = true;
 
                 trigger OnAction()
-                var
-                    ZerberusSanctionCheckMgt: Codeunit HISZerberusSanctionCheckMgt;
                 begin
-                    ZerberusSanctionCheckMgt.SendMailToSCheckOfficer(Rec."Transaction No.");
+                    // ToDo : Zerberus Send Mail
+                    //ZerberusSanctionCheckMgtLoc.SendMailToSCheckOfficer(Rec."Transaction No.");
                 end;
             }
             action(CheckCurrTansaction)
@@ -135,10 +141,9 @@ page 50210 "HISSanction Data Protocol"
                 PromotedIsBig = true;
 
                 trigger OnAction()
-                var
-                    ZerberusSanctionCheckMgt: Codeunit HISZerberusSanctionCheckMgt;
                 begin
-                    ZerberusSanctionCheckMgt.RunSingleCheckFromLog(Rec."Transaction No.");
+                    // ToDo : Zerberus Single Check
+                    //ZerberusSanctionCheckMgtLoc.RunSingleCheckFromLog(Rec."Transaction No.");
                 end;
             }
         }

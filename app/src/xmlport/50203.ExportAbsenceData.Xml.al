@@ -1,5 +1,19 @@
 xmlport 50203 "HISExport Absence Data"
 {
+    // ---------------------------------------------------------------
+    // KUMAVISION
+    // ---------------------------------------------------------------
+    // No. Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 2021-12-09  stw     133          Created
+    //
+    // ---------------------------------------------------------------
+    // HÖRMANN INFORMATIONSSYSTEME GmbH
+    // ---------------------------------------------------------------
+    // No. Update  Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 HIS028  2019-11-22  DAKO    948          Write Protocol Record
+
     Caption = 'Export Absence Data';
     UseDefaultNamespace = true;
 
@@ -34,7 +48,9 @@ xmlport 50203 "HISExport Absence Data"
 
                 trigger OnAfterGetRecord()
                 begin
+                    //HIS028.dako++
                     iCounter += 1;
+                    //HIS028.dako--
                 end;
             }
         }

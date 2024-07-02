@@ -85,6 +85,8 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
     {
         addlast(Processing)
         {
+
+            // TODO: AZ: Funktion zum Kopieren von Zeilen weiterhin notwendig? Zeilen können storniert werden und eine neue Anzahlungsrechnung erstellt werden
             action(HISCopySelectedLines)
             {
                 Caption = 'Copy selected Lines', Comment = 'Ausgewählte Zeilen kopieren';
