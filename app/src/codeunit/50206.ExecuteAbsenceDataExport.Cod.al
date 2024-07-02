@@ -50,14 +50,12 @@ codeunit 50206 "HISExecute Absence Data Export"
 
             exit(false);
         end;
-        //dako++
         if DateRangePar = '' then begin
             HISMgt.InsertSAPProtocol('ABSDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, 'DateRangePar missing', 0);  //HIS030.dako++
             Commit();
             Error(D_ParameterError);
             exit(false);
         end;
-        //dako--
 
         // Convert StartDatePar from DataType text to date
         // Format value for StartDatePar = YYYYMMDD
@@ -75,13 +73,10 @@ codeunit 50206 "HISExecute Absence Data Export"
         DateTo := GetLastDayOfMonth(DateLoc);
         HISMgt.InsertSAPProtocol('ABSDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, StrSubstNo('Serving Request in Range %1..%2', DateFrom, DateTo), 0);  //HIS030.dako++
         Commit();
-        //dako--
-        //HIS030.Dako--
         if EmployeeNoPar <> '' then begin
             EmployeeNoPar := DelChr(EmployeeNoPar, '<', '0');
             SAPAbsenceExportBufferLoc.SetRange("Employee No.", EmployeeNoPar);
         end;
-        //HIS030.dako++
         SAPAbsenceExportBufferLoc.SetFilter("To Date", '%1..', DateFrom);
         SAPAbsenceExportBufferLoc.SetFilter("From Date", '..%1', DateTo);
         //HIS030.dako--
@@ -109,13 +104,11 @@ codeunit 50206 "HISExecute Absence Data Export"
     var
         rDate: Record Date;
     begin
-        //HIS030.dako++
         rDate.SetRange("Period Type", rDate."Period Type"::Month);
         rDate.SetRange("Period Start", pDate);
         if rDate.FindFirst() then
             exit(rDate."Period End")
         else
             Error(Text001);
-        //HIS030.dako--
     end;
 }

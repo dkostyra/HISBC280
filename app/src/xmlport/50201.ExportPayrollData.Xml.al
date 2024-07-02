@@ -1,19 +1,5 @@
 xmlport 50201 "HISExport Payroll Data"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-12-09  stw     132          Created
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS028  2019-11-22  DAKO    948          Write Protocol Record
-
     Caption = 'Export Payroll Data';
     Direction = Export;
     FieldDelimiter = '<none>';
@@ -67,9 +53,7 @@ xmlport 50201 "HISExport Payroll Data"
 
                 trigger OnAfterGetRecord()
                 begin
-                    //HIS028.dako++
                     iCounter += 1;
-                    //HIS028.dako--
                 end;
             }
         }
@@ -81,17 +65,13 @@ xmlport 50201 "HISExport Payroll Data"
 
     trigger OnInitXmlPort()
     begin
-        //HIS028.dako++
         HISMgt.InsertSAPProtocol('PAYDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, 'Incoming Request', 0);
         iTransNo := HISMgt.GetNextSAPTransNo('PAYDATA');
-        //HIS028.dako--
     end;
 
     trigger OnPostXmlPort()
     begin
-        //HIS028.dako++
         HISMgt.InsertSAPProtocol('PAYDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, StrSubstNo('%1 Records sent', iCounter), iTransNo);  //dako++
-        //HIS028.dako--
     end;
 
     var

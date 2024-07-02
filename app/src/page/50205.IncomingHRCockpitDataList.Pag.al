@@ -1,14 +1,6 @@
 page 50205 "Incoming HR Cockpit Data List"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-29  stw     131         Created
-    //                         256         New Action "Ignore Error Log"
-
     Caption = 'Incoming HR Cockpit Data List';
     CardPageId = "Incoming HR Cockpit Data Card";
     DeleteAllowed = false;
@@ -37,7 +29,7 @@ page 50205 "Incoming HR Cockpit Data List"
     {
         area(Navigation)
         {
-            action("Incoming HR Data Error List")
+            action(IncomingHRDataErrorList)
             {
                 Caption = 'Incoming HR Data Error List';
                 Image = Log;
@@ -50,7 +42,7 @@ page 50205 "Incoming HR Cockpit Data List"
         }
         area(Processing)
         {
-            action("Transfer HR Data")
+            action(TransferHRData)
             {
                 Caption = 'Transfer HR Data';
                 Image = TransferToLines;
@@ -59,13 +51,14 @@ page 50205 "Incoming HR Cockpit Data List"
                 PromotedIsBig = true;
 
                 trigger OnAction()
+                var
+                    SAPIncomingHRCockpitData: Codeunit "SAP Incoming HR Cockpit Data";
                 begin
-                    // ToDo : Missing Fuction SAP Incoming HR Data: TransferData
-                    //IncomingHRCockpitDataLoc.TransferData(Rec."Entry No.");
+                    SAPIncomingHRCockpitData.TransferData(Rec."Entry No.");
                     CurrPage.Update(false);
                 end;
             }
-            action("Ignore Error Log")
+            action(IgnoreErrorLog)
             {
                 Caption = 'Ignore Error Log';
                 Image = ClearLog;
@@ -74,11 +67,10 @@ page 50205 "Incoming HR Cockpit Data List"
                 PromotedIsBig = true;
 
                 trigger OnAction()
+                var
+                    SAPIncomingHRCockpitData: Codeunit "SAP Incoming HR Cockpit Data";
                 begin
-                    // Start KVS001.LUDU
-                    // ToDo : Missing Fuction SAP Incoming HR Data: IgnoreErrorLog
-                    //SAPIncomingHRCockpitDataLoc.IgnoreErrorLog(Rec);
-                    // Stop KVS001.LUDU
+                    SAPIncomingHRCockpitData.IgnoreErrorLog(Rec);
                 end;
             }
         }
