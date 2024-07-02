@@ -1,6 +1,13 @@
 page 50203 "Incoming HR Cockpit Data Subf."
 {
     ApplicationArea = All;
+    // ---------------------------------------------------------------
+    // KUMAVISION
+    // ---------------------------------------------------------------
+    // No. Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 000 2021-11-29  stw     131          Created
+
     AutoSplitKey = true;
     Caption = 'Incoming HR Cockpit Data Subform';
     DelayedInsert = false;
