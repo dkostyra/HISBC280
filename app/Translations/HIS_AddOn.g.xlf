@@ -8198,16 +8198,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSingleInstDocCaptOrderConf - Method GetOrderNoFilter - NamedType NoOrderCouldBeenFoundErrLoc</note>
         </trans-unit>
-        <trans-unit id="Codeunit 4097864191 - NamedType 3308982499" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Request to %1 could not be sent by HttpClient.Send</source>
-          <note from="Developer" annotates="general" priority="2">Der Request an %1 konnten mit HttpClient.Send nicht gesendet werden.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSOAPWebServiceRequestMgt - NamedType CannotSendRequestErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4097864191 - NamedType 1695660489" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Request to %1 failed with status code %2 and ReasonPhrase %3. Json Response: %4</source>
-          <note from="Developer" annotates="general" priority="2">Der Request an %1 schlug fehl mit dem Status Code %2 und ReasonPhrase %3. Json Response: %4</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSOAPWebServiceRequestMgt - NamedType HttpRequestFailedErr</note>
-        </trans-unit>
         <trans-unit id="Codeunit 2697761689 - Method 3680397912 - NamedType 3227649586" size-unit="char" translate="yes" xml:space="preserve">
           <source>From a working time of %1 hrs., you must make at least %2 hrs. break. You are missing a break of %3 hrs on %4.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -8298,26 +8288,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISZDE Release Management - NamedType PostingNotApprovedErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1870739785 - NamedType 129821618" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The SAP interface setup is not correct.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISZerberusSanctionCheckMgt - NamedType C_InterfaceSetupError</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1870739785 - Method 243931309 - NamedType 1122491151" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The XML-Tag %1 could not be found in supplied XML</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISZerberusSanctionCheckMgt - Method GetValueFromBuffer - NamedType XMLTagNotFoundErrLoc</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1870739785 - Method 64362683 - NamedType 3203612094" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Overview of Sanction Check of %1 %2</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISZerberusSanctionCheckMgt - Method SendMailToSCheckOfficer - NamedType C_AttachmentName</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1870739785 - Method 64362683 - NamedType 1479409927" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Transfer Filters</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISZerberusSanctionCheckMgt - Method SendMailToSCheckOfficer - NamedType TransferFiltersErr</note>
-        </trans-unit>
         <trans-unit id="Codeunit 2445496031 - NamedType 187812032" size-unit="char" translate="yes" xml:space="preserve">
           <source>For Job %1 accrual postings (%2) exist. Do you want to complete the job nonetheless?</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -8407,6 +8377,21 @@
           <source>In PSP Line %1 the usage from the other job is missing. To continue, post this usage or correct the budgeted total cost.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Job Transfer Posting Mgt. - NamedType C_KVS_UsageMissingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 743010493 - NamedType 129821618" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The SAP interface setup is not correct.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Zerberus Sanction Check Mgt. - NamedType C_InterfaceSetupError</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 743010493 - Method 243931309 - NamedType 1122491151" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The XML-Tag %1 could not be found in supplied XML</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Zerberus Sanction Check Mgt. - Method GetValueFromBuffer - NamedType XMLTagNotFoundErrLoc</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 743010493 - Method 64362683 - NamedType 3203612094" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Overview of Sanction Check of %1 %2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Zerberus Sanction Check Mgt. - Method SendMailToSCheckOfficer - NamedType C_AttachmentName</note>
         </trans-unit>
         <trans-unit id="Page 3436730465 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Add Contacts to Mailing Group</source>
@@ -11788,11 +11773,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISSAP Interface Setup - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 1062103446 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>General</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISSAP Interface Setup - Control General - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 1062103446 - Control 1051169107 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Import G/L Data</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -11807,11 +11787,6 @@
           <source>Zerberus Sanction Check</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISSAP Interface Setup - Control Zerberus Sanction Check - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1062103446 - Action 1231451357 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>County Code Mapping</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISSAP Interface Setup - Action County Code Mapping - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1062103446 - Action 934215983 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payroll Data Buffer</source>
@@ -11968,11 +11943,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Incoming HR Cockpit Data Card - NamedType C_TrasferDataQst</note>
         </trans-unit>
-        <trans-unit id="Page 2277508155 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>General</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Incoming HR Cockpit Data Card - Control General - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 2277508155 - Action 403410066 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Incoming HR Data Error List</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -11983,35 +11953,35 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Incoming HR Cockpit Data Card - Action CheckHRData - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2277508155 - Action 1862373752 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 2277508155 - Action 4190590232 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ignore Error Log</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Incoming HR Cockpit Data Card - Action IgnoreErrorLog - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Incoming HR Cockpit Data Card - Action Ignore Error Log - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2277508155 - Action 293937283 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 2277508155 - Action 1022786771 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Transfer HR Data</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Incoming HR Cockpit Data Card - Action TransferHRData - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Incoming HR Cockpit Data Card - Action Transfer HR Data - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1364457097 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Incoming HR Cockpit Data List</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Incoming HR Cockpit Data List - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 1364457097 - Action 2762431586 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1364457097 - Action 403410066 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Incoming HR Data Error List</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Incoming HR Cockpit Data List - Action IncomingHRDataErrorList - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Incoming HR Cockpit Data List - Action Incoming HR Data Error List - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 1364457097 - Action 1862373752 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1364457097 - Action 4190590232 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ignore Error Log</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Incoming HR Cockpit Data List - Action IgnoreErrorLog - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Incoming HR Cockpit Data List - Action Ignore Error Log - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 1364457097 - Action 293937283 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1364457097 - Action 1022786771 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Transfer HR Data</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Incoming HR Cockpit Data List - Action TransferHRData - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Incoming HR Cockpit Data List - Action Transfer HR Data - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1176959411 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Incoming HR Cockpit Data Subform</source>
@@ -14212,21 +14182,6 @@
           <source>Zerberus Sanction Check Log</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISZerberus Sanction Check Log - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Report 653138759 - ReportLabel 2151103769" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Information: Found hits</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISZerberus Sanction Check Log - ReportLabel C_HitInformationLbl</note>
-        </trans-unit>
-        <trans-unit id="Report 653138759 - ReportLabel 501693335" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Page {0} of {1}</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISZerberus Sanction Check Log - ReportLabel PageCaption</note>
-        </trans-unit>
-        <trans-unit id="Report 653138759 - ReportLabel 2824040130" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Zerberus Sanction Check Log</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISZerberus Sanction Check Log - ReportLabel TitleCaption</note>
         </trans-unit>
         <trans-unit id="Report 4256935887 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>HWS - Job Shipment Pack List</source>
