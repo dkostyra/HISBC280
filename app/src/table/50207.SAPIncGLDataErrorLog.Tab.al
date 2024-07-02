@@ -1,12 +1,5 @@
 table 50207 "HISSAP Inc. G/L Data Error Log"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-11  stw     0134         Created
-
     Caption = 'SAP Incoming G/L Data Error Log';
     DataClassification = CustomerContent;
     DrillDownPageId = "HISSAP Inc. G/L Data Error Log";

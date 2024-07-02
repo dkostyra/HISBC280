@@ -1,15 +1,5 @@
 table 50202 "SAP Payroll Data Exp. Buffer"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-11  stw     0131         Created
-    //                         0296         New Fields:
-    //                                       - "Record Origin"
-    //                                       - "Comment"
-
     Caption = 'SAP Pmt. Relevant Exp. Buffer';
     DataClassification = CustomerContent;
 

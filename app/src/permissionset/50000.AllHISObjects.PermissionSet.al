@@ -251,7 +251,7 @@ permissionset 50000 HISAllHISObjects
         codeunit "SAP Incoming HR Cockpit Data" = X,
         codeunit "Sub Job Transfer Posting Mgt." = X,
         codeunit "Update Ending Purchase Prices" = X,
-        codeunit "Zerberus Sanction Check Mgt." = X,
+        codeunit HISZerberusSanctionCheckMgt = X,
         page "Add Contacts to Mailing Group" = X,
         page "aWF Puchase Comments FactBox" = X,
         page "CashPool G/L Account Mapping" = X,

@@ -12,8 +12,9 @@ page 50200 "HISSAP Interface Setup"
     {
         area(Content)
         {
-            group(Allgemein)
+            group(General)
             {
+                Caption = 'General';
                 field("SAP Interface active"; Rec."SAP Interface active") { }
                 field("Accounting Unit"; Rec."Accounting Unit") { }
             }
@@ -58,16 +59,15 @@ page 50200 "HISSAP Interface Setup"
     {
         area(Navigation)
         {
-            // ToDo : Calendar Setup
-            // action("County Code Mapping")
-            // {
-            //     Caption = 'County Code Mapping';
-            //     Image = MapSetup;
-            //     Promoted = true;
-            //     PromotedCategory = Process;
-            //     PromotedIsBig = true;
-            //     RunObject = Page "Calendar Setup";
-            // }
+            action("County Code Mapping")
+            {
+                Caption = 'County Code Mapping';
+                Image = MapSetup;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                RunObject = Page KVSPSATVACalendarSetup;
+            }
             action("Sanction Data Protocol")
             {
                 Caption = 'Sanction Data Protocol';
