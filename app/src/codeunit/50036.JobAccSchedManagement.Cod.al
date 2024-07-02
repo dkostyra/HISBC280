@@ -3,8 +3,9 @@ codeunit 50036 HISJobAccSchedManagement
     var
         KVSPSAJobAccSchedManagement: Codeunit KVSPSAJobAccSchedManagement;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAJobAccSchedManagement, KVSPSAOnAfterAmountTypeCommitmentWithoutAnalysisViewInCalcJobAcc, '', false, false)]
-    local procedure CalcJobAccCommitmentWithAddition(var JobColumnLayout: Record "KVSPSAJob Column Layout"; var JobAccScheduleLine: Record "KVSPSAJob Acc. Schedule Line"; var ColValue: Decimal)
+    // TODO NEW PSA
+    //    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAJobAccSchedManagement, KVSPSAOnAfterAmountTypeCommitmentWithoutAnalysisViewInCalcJobAcc, '', false, false)]
+    local procedure CalcJobAccCommitmentWithAddition(var JobAccScheduleLine: Record "KVSPSAJob Acc. Schedule Line"; var JobColumnLayout: Record "KVSPSAJob Column Layout"; var JobAccountEntry: Record "KVSPSA Job Account Entry"; AmountType: Option Quantity,Amount; var ColValue: Decimal)
     begin
         if JobColumnLayout."Amount Type" <> JobColumnLayout."Amount Type"::Amount then
             exit;
@@ -14,8 +15,9 @@ codeunit 50036 HISJobAccSchedManagement
             ColValue := 0;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAJobAccSchedManagement, KVSPSAOnAfterAmountTypeJobAccountEntriesWithoutAnalysisViewInCalcJobAcc, '', false, false)]
-    local procedure CalcJobAccJobAccountEntryWithAddition(AmountType: Option Quantity,Amount; var JobAccScheduleLine: Record "KVSPSAJob Acc. Schedule Line"; var JobAccountEntry: Record "KVSPSA Job Account Entry"; var ColValue: Decimal)
+    // TODO NEW PSA
+    // [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAJobAccSchedManagement, KVSPSAOnAfterAmountTypeJobAccountEntriesWithoutAnalysisViewInCalcJobAcc, '', false, false)]
+    local procedure CalcJobAccJobAccountEntryWithAddition(var JobAccScheduleLine: Record "KVSPSAJob Acc. Schedule Line"; var JobColumnLayout: Record "KVSPSAJob Column Layout"; var JobAccountEntry: Record "KVSPSA Job Account Entry"; AmountType: Option Quantity,Amount; var ColValue: Decimal)
     begin
         case AmountType of
             AmountType::Amount:
@@ -28,26 +30,28 @@ codeunit 50036 HISJobAccSchedManagement
         end;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAJobAccSchedManagement, KVSPSAOnAfterAmountTypeJobEntriesWithoutAnalysisViewInCalcJobAcc, '', false, false)]
-    local procedure CalcJobAccJobLedgerEntryWithAddition(AmountType: Option Quantity,Amount; var JobColumnLayout: Record "KVSPSAJob Column Layout"; var JobAccScheduleLine: Record "KVSPSAJob Acc. Schedule Line"; var JobLedgerEntry: Record "Job Ledger Entry"; var ColValue: Decimal)
+    // TODO NEW PSA
+    // [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAJobAccSchedManagement, KVSPSAOnAfterAmountTypeJobEntriesWithoutAnalysisViewInCalcJobAcc, '', false, false)]
+    local procedure CalcJobAccJobLedgerEntryWithAddition(var AccSchedLine: Record "KVSPSAJob Acc. Schedule Line"; var JobColumnLayout: Record "KVSPSAJob Column Layout"; var JobLedgerEntry: Record "Job Ledger Entry"; AmountType: option Quantity,Amount; var ColValue: Decimal)
     begin
         case AmountType of
             AmountType::Amount:
                 begin
-                    if (JobAccScheduleLine."Schedule Type" = JobAccScheduleLine."Schedule Type"::"Total Cost") then begin
-                        ColValue := GetTotalCostWithAdditionTypeJobLedgerEntry(JobAccScheduleLine, JobLedgerEntry);
+                    if (AccSchedLine."Schedule Type" = AccSchedLine."Schedule Type"::"Total Cost") then begin
+                        ColValue := GetTotalCostWithAdditionTypeJobLedgerEntry(AccSchedLine, JobLedgerEntry);
                         if JobColumnLayout."Include FA Total Cost" then begin
                             JobLedgerEntry.CalcSums("KVSPSAFA Total Cost (LCY)");
                             ColValue := ColValue + JobLedgerEntry."KVSPSAFA Total Cost (LCY)";
                         end;
                     end;
-                    if (JobAccScheduleLine."Schedule Type" = JobAccScheduleLine."Schedule Type"::"Total Price") then
-                        ColValue := GetTotalPriceWithAdditionTypeJobLedgerEntry(JobAccScheduleLine, JobLedgerEntry);
+                    if (AccSchedLine."Schedule Type" = AccSchedLine."Schedule Type"::"Total Price") then
+                        ColValue := GetTotalPriceWithAdditionTypeJobLedgerEntry(AccSchedLine, JobLedgerEntry);
                 end;
         end;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAJobAccSchedManagement, KVSPSAOnAfterAmountTypeTimeCommitmentWithoutAnalysisViewInCalcJobAcc, '', false, false)]
+    // TODO NEW PSA
+    // [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAJobAccSchedManagement, KVSPSAOnAfterAmountTypeTimeCommitmentWithoutAnalysisViewInCalcJobAcc, '', false, false)]
     local procedure CalcJobAccTimeCommitmentWithAddition(var JobAccScheduleLine: Record "KVSPSAJob Acc. Schedule Line"; var JobColumnLayout: Record "KVSPSAJob Column Layout"; var JobTimeLedgerEntry: Record KVSPSAJobTimeLedgerEntry; AmountType: Option Quantity,Amount; var ColValue: Decimal)
     begin
         if JobColumnLayout."Amount Type" <> JobColumnLayout."Amount Type"::Amount then
@@ -109,7 +113,9 @@ codeunit 50036 HISJobAccSchedManagement
 
     local procedure GetInfosFromForecastEntries(var JobAccountVar: Record "KVSPSAJob Account"; var JobAccScheduleLineVar: Record "KVSPSAJob Acc. Schedule Line"; var JobColumnLayoutVar: Record "KVSPSAJob Column Layout"; AccSchedName: Record "KVSPSAJob Acc. Schedule Name"): Decimal;
     var
+#pragma warning disable AL0432 // TODO: - replace with rolling planning
         ForecastEntry: Record HISJobForecastEntry;
+#pragma warning restore AL0432 // TODO: - replace with rolling planning
         C_KVS_UnsupportedCombErr: Label 'Forecast can only be calculated by column layout %1 = %2.';
     begin
         if AccSchedName."Analysis View Name" <> '' then
@@ -417,7 +423,9 @@ codeunit 50036 HISJobAccSchedManagement
         AccSchedName: Record "KVSPSAJob Acc. Schedule Name";
     begin
         AccSchedName.Get(JobAccScheduleLine."Schedule Name");
+#pragma warning disable AL0432 // TODO: - replace with rolling planning
         if JobColumnLayout."Ledger Entry Type" = Enum::KVSPSAJobAccSchedColEntryType::HISJobForecastEntries then
+#pragma warning restore AL0432 // TODO: - replace with rolling planning
             ColValue := GetInfosFromForecastEntries(JobAccount, JobAccScheduleLine, JobColumnLayout, AccSchedName);
     end;
 }

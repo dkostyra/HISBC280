@@ -1,7 +1,5 @@
-enum 50003 HISEplanDirection
+enum 50003 HISEplanDirections
 {
-    Caption = 'Eplan Direction';
-
     value(0; Import) { Caption = 'Import'; }
     value(1; Export) { Caption = 'Export'; }
 }

@@ -1,7 +1,7 @@
 enum 50006 HISEquipmentBlockReason
 {
     // ' ,disposed,Loss,back to owner,sold,spare parts dispenser'
-    value(0; Empty) { Caption = '', Locked = true; }
+    value(0; Empty) { Caption = ''; }
     value(1; disposed) { Caption = 'disposed'; }
     value(2; Loss) { Caption = 'Loss'; }
     value(3; "back to owner") { Caption = 'back to owner'; }

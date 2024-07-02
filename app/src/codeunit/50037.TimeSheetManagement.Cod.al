@@ -1,6 +1,7 @@
 codeunit 50037 HISTimeSheetManagement
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSATime Sheet Management", KVSPSAOnBeforeCheckPostingInStatus, '', false, false)]
+    // TODO New PSA
+    // [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSATime Sheet Management", KVSPSAOnBeforeCheckPostingInStatus, '', false, false)]
     local procedure OnCopyPrevTimeSheetLinesOnBeforeCopyLineTimeSheetManagement(var TimeSheetLine: Record "Time Sheet Line"; Job: Record Job; var SkipPostingInQuoteStatusCheck: Boolean; var IsHandled: Boolean)
     begin
         SkipPostingInQuoteStatusCheck := true;

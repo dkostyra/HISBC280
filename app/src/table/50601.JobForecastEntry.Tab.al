@@ -1,9 +1,13 @@
+#pragma warning disable AL0432 // TODO:  Forecast
 table 50601 HISJobForecastEntry
 {
     Caption = 'Job Forecast Entry';
     DataClassification = CustomerContent;
     DrillDownPageId = "HISJob Forecast Entries";
     LookupPageId = "HISJob Forecast Entries";
+    ObsoleteReason = 'Will be replaced by Rolling Planning.';
+    ObsoleteState = Pending;
+    ObsoleteTag = '20.3';
 
     fields
     {
@@ -16,9 +20,7 @@ table 50601 HISJobForecastEntry
         {
             Caption = 'Forecast No.';
             Editable = false;
-#pragma warning disable AL0432 // RollingPlanning
             TableRelation = "KVSPSAJob Forecast Header";
-#pragma warning restore AL0432
         }
         field(15; "Job No."; Code[20])
         {
@@ -244,3 +246,4 @@ table 50601 HISJobForecastEntry
         DimMgt.ShowDimensionSet("Dimension Set ID", StrSubstNo('%1 %2', TableCaption, "Entry No."));
     end;
 }
+#pragma warning restore AL0432

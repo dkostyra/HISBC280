@@ -101,7 +101,7 @@ tableextension 50060 "HISAssembly Header" extends "Assembly Header"
         AssemblySparePart: Record "HISAssembly Spare Part";
     begin
         AssemblySparePart.SetRange("No.", "No.");
-        AssemblySparePart.SetRange(Type, Enum::HISAssemblySparePartType::SparePart);
+        AssemblySparePart.SetRange(Type, AssemblySparePart.Type::"Spare Part");
         if AssemblySparePart.FindSet(true) then
             repeat
                 AssemblySparePart."Total Quantity" := "Quantity to Assemble (Base)" * AssemblySparePart.Quantity;

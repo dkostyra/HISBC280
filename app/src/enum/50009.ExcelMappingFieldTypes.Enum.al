@@ -1,4 +1,4 @@
-enum 50009 HISExcelMappingFieldType
+enum 50009 HISExcelMappingFieldTypes
 {
     //'Export,Input,Formula'
     value(0; Export) { Caption = 'Export'; }

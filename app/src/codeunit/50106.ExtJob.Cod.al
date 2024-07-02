@@ -16,16 +16,19 @@ codeunit 50106 "HISExt. Job"
             until PSAJobPSPHeaderLoc.Next() = 0;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Jobs Setup", KVSPSAOnGetEnableStateChangeAfterClosingInvoice, '', false, false)]
-    local procedure HandleUserSpecificEditJobsWithClosingInvoices(var EnableStateChangeAfterClosingInvoice: Boolean; var JobsSetup: Record "Jobs Setup")
+    // TODO new PSA
+    // [EventSubscriber(ObjectType::Table, Database::"Jobs Setup", KVSPSAOnGetEnableStateChangeAfterClosingInvoice, '', false, false)]
+    local procedure HandleUserSpecificEditJobsWithClosingInvoices(var EnableStateChangeAfterClosingInvoice: Boolean)
     var
         UserSetup: Record "User Setup";
     begin
         UserSetup.Get(UserId());
         EnableStateChangeAfterClosingInvoice := UserSetup."HISEdit Job Closing";
+        // TODO - Ggfs. Projekt einrichtung mit abfragen? JobsSetup Parameter hinzufügen :)
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Job, KVSPSAOnAfterSetFilterPurchaseLineInCheckToFinish, '', false, false)]
+    // TODO new PSA
+    //  [EventSubscriber(ObjectType::Table, Database::Job, KVSPSAOnAfterSetFilterPurchaseLineInCheckToFinish, '', false, false)]
     local procedure SetFilterOnDocumentTypeOnAfterSetFilterPurchaseLineInCheckToFinish(Job: Record Job; var PurchaseLine: Record "Purchase Line")
     var
         JobsSetup: Record "Jobs Setup";
@@ -35,14 +38,16 @@ codeunit 50106 "HISExt. Job"
             PurchaseLine.SetFilter("Document Type", '<>%1', Enum::"Purchase Document Type"::Quote);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAValidateJobStatusProc, KVSPSAOnBeforeTestClosingInvoiveCreated, '', false, false)]
+    // TODO new PSA
+    //  [EventSubscriber(ObjectType::Table, Database::Job, KVSPSAOnBeforeTestClosingInvoiveCreated, '', false, false)]
     local procedure SkipCheckOnBeforeTestClosingInvoiveCreated(var Job: Record Job; var IsHandled: Boolean)
     begin
         if not Job.JobLedgEntryExist() then
             IsHandled := true;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAEntryChangingManagement, KVSPSAOnAfterUpdatePSPLineFromJob, '', false, false)]
+    // TODO new PSA
+    // [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAEntryChangingManagement, KVSPSAOnAfterUpdatePSPLineFromJob, '', false, false)]
     local procedure UpdateDocsAfterUpdatePSPLineFromJob(Job: Record Job; FromDelete: Boolean; DefaultDimension: Record "Default Dimension"; UserQuestion: Boolean; ExistingData: Boolean; ChangePSPDim: Boolean)
     var
         HISManagement: Codeunit "HIS Management";
@@ -71,6 +76,7 @@ codeunit 50106 "HISExt. Job"
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSACreate Job With Template", KVSPSAOnCopyFieldsFromTemplate, '', false, false)]
     local procedure CopyFieldsFromTemplateOnJobCreation(var Job: Record Job; var JobTemplate: Record "KVSPSAJob Template")
+
     begin
         Job."HISIndividual Field Caption 1" := JobTemplate."HISIndividual Field Caption 1";
         Job."HISIndividual Field Value 1" := JobTemplate."HISIndividual Field Value 1";

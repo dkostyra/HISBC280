@@ -18,7 +18,7 @@ table 50018 "HISExcel Mapping"
         {
             Caption = 'Headline';
         }
-        field(4; "Field Type"; Enum HISExcelMappingFieldType)
+        field(4; "Field Type"; Enum HISExcelMappingFieldTypes)
         {
             Caption = 'Field Type';
 
@@ -196,7 +196,7 @@ table 50018 "HISExcel Mapping"
         {
             Caption = 'Import Order';
         }
-        field(130; "Import Deletion"; Enum HISExcelMappingDeleteOption)
+        field(130; "Import Deletion"; Enum HISExcelMappingDeleteOptions)
         {
             Caption = 'Import Deletion';
         }

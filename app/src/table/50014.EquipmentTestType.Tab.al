@@ -69,7 +69,7 @@ table 50014 "HISEquipment Test Type"
             else
             if ("Internal Test" = const(true)) Resource."No.";
         }
-        field(70; Type; Enum HISEquipmentType)
+        field(70; Type; Enum HISEquipmentTypes)
         {
             Caption = 'Type';
         }

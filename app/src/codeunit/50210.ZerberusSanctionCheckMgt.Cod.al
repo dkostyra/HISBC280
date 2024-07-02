@@ -621,9 +621,9 @@ codeunit 50210 "Zerberus Sanction Check Mgt."
 
     local procedure GetNextTransactionNo(): Code[20]
     var
-        NoSeries: Codeunit "No. Series";
+        NoSeriesMgtLoc: Codeunit NoSeriesManagement;
     begin
-        exit(NoSeries.GetNextNo(SAPInterfaceSetup."Transation Nos.", Today));
+        exit(NoSeriesMgtLoc.GetNextNo(SAPInterfaceSetup."Transation Nos.", Today, true));
     end;
 
     local procedure GetValueFromBuffer(var XMLBufferVar: Record "XML Buffer"; NamePar: Text): Text

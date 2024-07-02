@@ -115,7 +115,7 @@ page 50089 "HISAudit To-Dos"
                 var
                     AuditMgt: Codeunit "HISNew Audit Management";
                 begin
-                    AuditMgt.SaveNewAuditAndShow(Rec);
+                    AuditMgt.SaveNewAuditFormToDo(Rec);
                     AuditMgt.CreateTempAudit(Rec, AuditTypeCode);
                 end;
             }

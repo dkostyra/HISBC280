@@ -12,7 +12,7 @@ pageextension 50103 HISPostedAssemblyOrder extends "Posted Assembly Order"
                 SubPageLink = "No." = field("No.");
                 SubPageView = sorting("No.", Type, "Line No.")
                               order(ascending)
-                              where(Type = const(HISAssemblySparePartType::SparePart));
+                              where(Type = const("Spare Part"));
             }
             part(HISAssemblyPackage; HISPostedAssemblyPacking)
             {

@@ -1,21 +1,31 @@
-codeunit 50072 HISExtKVSPSAJobTransferLine
+codeunit 50072 "HISExt. Job Transfer Line"
 {
+    // ToDo : Missing Events
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAJobTransferLine, KVSPSAOnAfterFoundActivePsplineInCopyFieldsFromJnlLineToLedgEntry, '', false, false)]
-    local procedure TransferOutlineAgreementNo(var JobLedgerEntry: Record "Job Ledger Entry"; var JobPSPLine: Record KVSPSAJobPSPLine)
-    begin
-        JobLedgerEntry."HISOutline Agreement No." := JobPSPLine."HISOutline Agreement No.";
-    end;
+    // [EventSubscriber(ObjectType::Codeunit, 1004, 'OnAfterFoundActivePsplineInCopyFieldsFromJnlLineToLedgEntry', '', false, false)]
+    // local procedure TransferOutlineAgreementNo(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine; var JobLedgerEntryVar: Record "Job Ledger Entry")
+    // begin
+    //     // Fill on Posting only, not in Job Journal Line.
+    //     // This Search will be made regardless of other info;
+    //     // But so a lot of filling in job journal line does not have to be made, with many more changes
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAJobTransferLine, KVSPSAOnAfterCopyFieldsFromZDELineToJobJnlLine, '', false, false)]
-    local procedure TransferGenProdPostGrpFromWorkPackageToJournalLine(var JobJournalLine: Record "Job Journal Line")
-    var
-        WorkPackage: Record "KVSPSAWork Package";
-    begin
-        IF not WorkPackage.GET(JobJournalLine."KVSPSAWork Package Code") Then
-            exit;
+    //     JobLedgerEntryVar."HISOutline Agreement No." := PSAJobPSPLineVar."HISOutline Agreement No.";
+    // end;
 
-        IF WorkPackage."HISGen. Prod. Posting Group" <> '' THEN
-            JobJournalLine."Gen. Prod. Posting Group" := WorkPackage."HISGen. Prod. Posting Group";
-    end;
+    // [EventSubscriber(ObjectType::Codeunit, 1004, 'OnAfterCopyFieldsFromZDELineToJobJnlLine', '', false, false)]
+    // local procedure TransferGenProdPostGrpFromWorkPackageToJournalLine(ZDELinePar: Record "KVSPSAZDE-Line"; ZDEHeaderPar: Record "KVSPSAZDE-Header"; var JobJournalLineVar: Record "Job Journal Line")
+    // var
+    //     WorkPackage: Record "KVSPSAWork Package";
+    // begin
+    //     // HIS.DAKO++
+
+    //     // Get Gen. Prod. Posting Group from Work Package.
+    //     // Try to skip Addition for JobTime Transfer to Tempvision in Case of "Spesen"
+
+    //     //IF WorkPackage.GET(JobJournalLineVar."Work Package Code") THEN
+    //     //  IF WorkPackage."Gen. Prod. Posting Group" <> '' THEN
+    //     //    JobJournalLineVar."Gen. Prod. Posting Group" := WorkPackage."Gen. Prod. Posting Group" ;
+
+    //     // HIS.DAKO--
+    // end;
 }

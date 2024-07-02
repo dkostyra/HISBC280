@@ -61,7 +61,7 @@ page 50101 "HISHR Job Time Activities"
                     {
                         Caption = 'Soft-Terminal Full-Client';
                         Image = TileCamera;
-                        RunObject = page SoftTerminalAbsenceTVX;
+                        RunObject = page SoftTerminalTVX;
                     }
                 }
             }

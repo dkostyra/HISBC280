@@ -2,9 +2,9 @@ pageextension 50152 "HISBookkeeper Role Center" extends "Bookkeeper Role Center"
 {
     layout
     {
-        addfirst(rolecenter)
+        addfirst(Control1900724708)
         {
-            part(HISAWFToDoActivities; "aWF - To-do Activities")
+            part(Control50000; "aWF - To-do Activities")
             {
                 ApplicationArea = All;
             }

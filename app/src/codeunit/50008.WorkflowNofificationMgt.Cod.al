@@ -1,121 +1,124 @@
 codeunit 50008 "HISWorkflow Nofification Mgt."
 {
+    var
+        FieldExaminationTxt: Label '-- %1: %2: field examinatino completed by %3 --';
+        ManualCompleteTxt: Label '-- %1: %2: manual completion by %3 --';
+        UserNameTextLbl: Label '-- %1 --';
+
     local procedure WriteNoteForPublicWorkflowComment(var ToDo: Record "aWF - To-do"; MyNoteText: Text)
     var
-        AWFWorkflow: Record "aWF - Workflow";
-        User: Record User;
-        AWFTargetAssgntURIMgt: Codeunit "aWF - Target Asgmt. URI Mgt.";
-        AWFWKFLMiscManagement: Codeunit "aWF - WKFL Misc. Management";
+        Workflow: Record "aWF - Workflow";
+        UserLoc: Record User;
+        TargetAssgntURIMgt: Codeunit "aWF - Target Asgmt. URI Mgt.";
+        WKFLMiscManagement: Codeunit "aWF - WKFL Misc. Management";
         AssignRecRef: RecordRef;
-        HideDialog, Notify : Boolean;
-        UserNameTextLbl: Label '-- %1 --', Locked = true;
+        HideDialog: Boolean;
+        Notify: Boolean;
         MyStringChar1: Text[1];
         MyDescription: Text[250];
         MyUrl: Text[1024];
     begin
         // Based on WriteNoteForPublicWorkflowComment in Codeunit 5128027
-        if not AWFWorkflow.Get(ToDo."Workflow Code") then
+        if not Workflow.Get(ToDo."Workflow Code") then
             exit;
 
         MyStringChar1[1] := 10;
 
-        User.Get(UserSecurityId());
+        UserLoc.Get(UserSecurityId());
         MyNoteText :=
-          StrSubstNo(UserNameTextLbl, User."Full Name") + MyStringChar1 +
+          StrSubstNo(UserNameTextLbl, UserLoc."Full Name") + MyStringChar1 +
           MyNoteText;
 
         HideDialog := false;
         Notify := false;
-        AssignRecRef.Get(AWFWorkflow."Assigned To RecordID");
-        MyUrl := AWFTargetAssgntURIMgt.PickRecordAndBuildURI(AssignRecRef, HideDialog);
-        AssignRecRef.Get(AWFWorkflow."Assigned To RecordID");
+        AssignRecRef.Get(Workflow."Assigned To RecordID");
+        MyUrl := TargetAssgntURIMgt.PickRecordAndBuildURI(AssignRecRef, HideDialog);
+        AssignRecRef.Get(Workflow."Assigned To RecordID");
         MyDescription := Format(AssignRecRef.RecordId);
         if ToDo."Copy Comment as Note to User" <> '' then
             Notify := true;
-        AWFWKFLMiscManagement.AddLinkNote(AssignRecRef, MyUrl, MyDescription, MyNoteText, Notify, ToDo."Copy Comment as Note to User");
+        WKFLMiscManagement.AddLinkNote(AssignRecRef, MyUrl, MyDescription, MyNoteText, Notify, ToDo."Copy Comment as Note to User");
     end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"aWF - Wkfl Notification Mgt.", OnSendMailBySMTPBeforeSMTPMailCreateMessage, '', false, false)]
-    local procedure CustomizeMailSubjectBeforeCreateSMTPMail(Todo: Record "aWF - To-do"; var Subject: Text)
-    var
-        AWFToDoTemplate: Record "aWF - To-do Template";
-        PurchaseHeader: Record "Purchase Header";
-        SalesHeader: Record "Sales Header";
-        RecordRef: RecordRef;
-        FieldRef: FieldRef;
-        DocumentNo: Code[20];
-        PurchaseDocumentType: Enum "Purchase Document Type";
-        SalesDocumentType: Enum "Sales Document Type";
-        DocumentType: Text;
-    begin
-        AWFToDoTemplate.Get(Todo."Reference Type No.", Todo."Template Code");
-        if AWFToDoTemplate."HISE-Mail Subject" <> '' then begin
-            DocumentNo := '';
-            DocumentType := '';
-            if Todo."Reference Type No." in [Database::"Sales Header", Database::"Purchase Header"] then begin
-                RecordRef.Get(Todo."Assigned To RecordID");
-                FieldRef := RecordRef.Field(3); // Document No.
-                DocumentNo := FieldRef.Value;
-                FieldRef := RecordRef.Field(1); // Document Type
-                if Todo."Reference Type No." = Database::"Sales Header" then begin
-                    Evaluate(SalesDocumentType, FieldRef.Value);
-                    SalesHeader.Get(SalesDocumentType, DocumentNo);
-                    DocumentType := Format(SalesHeader."Document Type");
-                end else begin
-                    Evaluate(PurchaseDocumentType, FieldRef.Value);
-                    PurchaseHeader.Get(PurchaseDocumentType, DocumentNo);
-                    DocumentType := Format(PurchaseHeader."Document Type");
-                end;
-            end;
-            Subject := StrSubstNo(AWFToDoTemplate."HISE-Mail Subject", Todo."Workflow Code", DocumentType, DocumentNo);
-        end;
-    end;
+    // ToDo : Workflow Notification CustomizeMailSubject
+    // [EventSubscriber(ObjectType::Codeunit, 5128411, 'OnSendMailBySMTPBeforeSMTPMailCreateMessage', '', false, false)]
+    // local procedure CustomizeMailSubjectBeforeCreateSMTPMail(var SenderName: Text; var SenderAddress: Text; var RecipientAddress: Text; var Subject: Text; var Body: Text; var aWFNotifiBodyTextBufferKeywordTemp: Record "aWF - Notifi. Body Text Buffer" temporary; var aWFNotifiBodyTextBufferCommentTemp: Record "aWF - Notifi. Body Text Buffer" temporary; Todo: Record "aWF - To-do"; xTodo: Record "aWF - To-do"; TodoStatusName: Text[30]; xTodoStatusName: Text[30]; UrlRTCSource: Text; UrlRTCTodo: Text; UrlWebClientSource: Text; UrlWebClientTodo: Text; RepetitionofNotification: Integer)
+    // var
+    //     TemplateLoc: Record "aWF - To-do Template";
+    //     RecRefLoc: RecordRef;
+    //     FieldRefLoc: FieldRef;
+    //     DocumentNoLoc: Code[20];
+    //     DocTypeLoc: Text;
+    //     SalesHeaderLoc: Record "Sales Header";
+    //     PurchaseHeaderLoc: Record "Purchase Header";
+    // begin
+    //     TemplateLoc.Get(Todo."Reference Type No.", Todo."Template Code");
+    //     if TemplateLoc."HISE-Mail Subject" <> '' then begin
+    //         DocumentNoLoc := '';
+    //         DocTypeLoc := '';
+    //         if Todo."Reference Type No." in [DATABASE::"Sales Header", DATABASE::"Purchase Header"] then begin
+    //             RecRefLoc.Get(Todo."Assigned To RecordID");
+    //             FieldRefLoc := RecRefLoc.Field(3); // Document No.
+    //             DocumentNoLoc := FieldRefLoc.Value;
+    //             FieldRefLoc := RecRefLoc.Field(1); // Document Type
+    //             if Todo."Reference Type No." = DATABASE::"Sales Header" then begin
+    //                 SalesHeaderLoc.Get(FieldRefLoc.Value, DocumentNoLoc);
+    //                 DocTypeLoc := Format(SalesHeaderLoc."Document Type");
+    //             end else begin
+    //                 PurchaseHeaderLoc.Get(FieldRefLoc.Value, DocumentNoLoc);
+    //                 DocTypeLoc := Format(PurchaseHeaderLoc."Document Type");
+    //             end;
+    //         end;
+    //         Subject := StrSubstNo(TemplateLoc."HISE-Mail Subject", Todo."Workflow Code", DocTypeLoc, DocumentNoLoc);
+    //     end;
+    // end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"aWF - To-do Management", OnCalcWorkflowStatusEnd, '', false, false)]
     local procedure CreateRecordNotesOnAfterCalcWorkflowStatus(var Todo: Record "aWF - To-do")
     var
-        AWFToDoTemplate: Record "aWF - To-do Template";
-        AWFWorkflowCommentLine: Record "aWF - Workflow Comment Line";
-        User: Record User;
-        FieldExaminationTxt: Label '-- %1: %2: field examination completed by %3 --';
-        ManualCompleteTxt: Label '-- %1: %2: manual completion by %3 --';
-        CommentText, FinishedBy : Text;
-        CRStringChar, LFStringChar : Text[1];
+        TodoTemplateLoc: Record "aWF - To-do Template";
+        CommentLineLoc: Record "aWF - Workflow Comment Line";
+        UserLoc: Record User;
+        CommentTextLoc: Text;
+        FinishedByLoc: Text;
+        CRStringChar: Text[1];
+        LFStringChar: Text[1];
     begin
         if not Todo.Closed or
            not GuiAllowed or
            not (Todo."To-do Type" in [Todo."To-do Type"::"Manual Completion", Todo."To-do Type"::"Field Examination"])
         then
             exit;
-        AWFToDoTemplate.Get(Todo."Reference Type No.", Todo."Template Code");
-        if not AWFToDoTemplate."HISShow in Notes" then
-            exit;
+        TodoTemplateLoc.Get(Todo."Reference Type No.", Todo."Template Code");
+        // ToDo : Nott allowed by License
+        //if not TodoTemplateLoc."HISShow in Notes" then
+        exit;
 
         CRStringChar[1] := 13;
         LFStringChar[1] := 10;
 
-        AWFWorkflowCommentLine.SetRange(Type, AWFWorkflowCommentLine.Type::"To-do Template");
-        AWFWorkflowCommentLine.SetRange("Reference Type No.", AWFToDoTemplate."Reference Type No.");
-        AWFWorkflowCommentLine.SetRange(Code, AWFToDoTemplate.Code);
-        AWFWorkflowCommentLine.SetRange("Text Type", AWFWorkflowCommentLine."Text Type"::Comment);
-        AWFWorkflowCommentLine.SetRange("HISShow in Notes", true);
-        if AWFWorkflowCommentLine.FindSet(false) then begin
-            CommentText += CRStringChar + LFStringChar;
+        CommentLineLoc.SetRange(Type, CommentLineLoc.Type::"To-do Template");
+        CommentLineLoc.SetRange("Reference Type No.", TodoTemplateLoc."Reference Type No.");
+        CommentLineLoc.SetRange(Code, TodoTemplateLoc.Code);
+        CommentLineLoc.SetRange("Text Type", CommentLineLoc."Text Type"::Comment);
+        // ToDo : Not in License
+        //CommentLineLoc.SetRange("HISShow in Notes", true);
+        if CommentLineLoc.FindSet(false) then begin
+            CommentTextLoc += CRStringChar + LFStringChar;
             repeat
-                CommentText += AWFWorkflowCommentLine.Text + CRStringChar + LFStringChar;
-            until AWFWorkflowCommentLine.Next() = 0;
+                CommentTextLoc += CommentLineLoc.Text + CRStringChar + LFStringChar;
+            until CommentLineLoc.Next() = 0;
         end;
 
-        User.Get(UserSecurityId());
-        FinishedBy := User."Full Name";
+        UserLoc.Get(UserSecurityId());
+        FinishedByLoc := UserLoc."Full Name";
 
         case Todo."To-do Type" of
             Todo."To-do Type"::"Manual Completion":
 
-                WriteNoteForPublicWorkflowComment(Todo, StrSubstNo(ManualCompleteTxt, Todo."No.", Todo.Description, FinishedBy) + CommentText);
+                WriteNoteForPublicWorkflowComment(Todo, StrSubstNo(ManualCompleteTxt, Todo."No.", Todo.Description, FinishedByLoc) + CommentTextLoc);
             Todo."To-do Type"::"Field Examination":
 
-                WriteNoteForPublicWorkflowComment(Todo, StrSubstNo(FieldExaminationTxt, Todo."No.", Todo.Description, FinishedBy) + CommentText);
+                WriteNoteForPublicWorkflowComment(Todo, StrSubstNo(FieldExaminationTxt, Todo."No.", Todo.Description, FinishedByLoc) + CommentTextLoc);
         end;
     end;
 }

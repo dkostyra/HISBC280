@@ -245,30 +245,29 @@ table 50034 "HISGuarantee Statement"
     }
 
     trigger OnInsert()
-    var
-        NoSeries: Codeunit "No. Series";
     begin
         if Rec."No." = '' then begin
             GeneralLedgerSetup.Get();
             GeneralLedgerSetup.TestField("HISGuarantee Statement Nos.");
-            Rec."No." := NoSeries.GetNextNo(GeneralLedgerSetup."HISGuarantee Statement Nos.", 0D);
+            NoSeriesManagement.InitSeries(GeneralLedgerSetup."HISGuarantee Statement Nos.", xRec."No. Series", 0D, Rec."No.", Rec."No. Series");
         end;
     end;
 
     var
         GeneralLedgerSetup: Record "General Ledger Setup";
-
+        NoSeriesManagement: Codeunit NoSeriesManagement;
 
     internal procedure AssistEdit(OldGStatement: Record "HISGuarantee Statement"): Boolean
     var
         GuaranteeStatement: Record "HISGuarantee Statement";
-        NoSeries: Codeunit "No. Series";
     begin
         GuaranteeStatement := Rec;
         GeneralLedgerSetup.Get();
         GeneralLedgerSetup.TestField("HISGuarantee Statement Nos.");
-        if NoSeries.LookupRelatedNoSeries(GeneralLedgerSetup."HISGuarantee Statement Nos.", GuaranteeStatement."No. Series") then begin
-            GuaranteeStatement."No." := NoSeries.GetNextNo(GuaranteeStatement."No. Series");
+        if NoSeriesManagement.SelectSeries(GeneralLedgerSetup."HISGuarantee Statement Nos.", OldGStatement."No. Series", GuaranteeStatement."No. Series") then begin
+            GeneralLedgerSetup.Get();
+            GeneralLedgerSetup.TestField("HISGuarantee Statement Nos.");
+            NoSeriesManagement.SetSeries(GuaranteeStatement."No.");
             Rec := GuaranteeStatement;
             exit(true);
         end;

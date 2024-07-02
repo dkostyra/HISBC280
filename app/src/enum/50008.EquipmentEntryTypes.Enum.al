@@ -1,6 +1,6 @@
-enum 50008 HISEquipmentEntryType
+enum 50008 HISEquipmentEntryTypes
 {
-    value(0; "") { Caption = '', Locked = true; }
+    value(0; "") { Caption = ''; }
     value(1; Handover) { Caption = 'Handover'; }
     value(2; Test) { Caption = 'Test'; }
     value(3; Return) { Caption = 'Return'; }

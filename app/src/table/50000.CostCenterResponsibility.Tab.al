@@ -18,7 +18,7 @@ table 50000 "HISCost Center Responsibility"
         {
             Caption = 'Person Responsible';
             TableRelation = Resource where(Blocked = const(false),
-                                            Type = filter(Person),
+                                            Type = filter(Person | KVSPSAExtern),
                                             "KVSPSABilling Resource" = const(false));
 
             trigger OnValidate()
@@ -37,7 +37,7 @@ table 50000 "HISCost Center Responsibility"
         {
             Caption = 'Person Responsible Substitute';
             TableRelation = Resource where(Blocked = const(false),
-                                            Type = filter(Person),
+                                            Type = filter(Person | KVSPSAExtern),
                                             "KVSPSABilling Resource" = const(false));
 
             trigger OnValidate()

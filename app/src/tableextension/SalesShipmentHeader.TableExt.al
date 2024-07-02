@@ -20,5 +20,6 @@ tableextension 50023 "HISSales Shipment Header" extends "Sales Shipment Header"
     keys
     {
         key(HISKey1; "HISDocument Archived") { }
+        // TODO : Check with later Version 24.0
     }
 }

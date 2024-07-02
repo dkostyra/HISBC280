@@ -1,15 +1,15 @@
 codeunit 50089 HISJobForecastFunctions
 {
-#pragma warning disable AL0432 // RollingPlanning
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions", KVSPSAOnBeforeTransferPSPLines, '', false, false)]
-#pragma warning restore AL0432
+    // TODO new PSA
+    //[EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions", KVSPSAOnBeforeTransferPSPLines, '', false, false)]
     local procedure SetFilterOnBeforeTransferPSPLines(var JobPSPLine: Record KVSPSAJobPSPLine)
     begin
         JobPSPLine.SetFilter("No.", '<>%1', '');
     end;
 
-#pragma warning disable AL0432 // RollingPlanning
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions", KVSPSAOnAfterCalculateJobForecastLineHoursBeforeSetZeroIfNegative, '', false, false)]
+    // TODO new PSA
+    //[EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions",     KVSPSAOnAfterCalculateForecastLineHours,'', false, false)]
+#pragma warning disable AL0432
     local procedure CalculateHForecastAfterCalculateForecastLineHours(var JobForecastLine: Record "KVSPSAJob Forecast Line")
 #pragma warning restore AL0432
     begin
@@ -19,8 +19,9 @@ codeunit 50089 HISJobForecastFunctions
             JobForecastLine."H Forecast" := JobForecastLine."H EAC Prev. Version" - JobForecastLine."H Confirmation"
     end;
 
-#pragma warning disable AL0432 // RollingPlanning
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions", KVSPSAOnAfterCalculateJobForecastLinePCBeforeSetZeroIfNegative, '', false, false)]
+    // TODO new PSA
+    //[EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions",     KVSPSAOnAfterCalculateForecastLinePC,'', false, false)]
+#pragma warning disable AL0432
     local procedure CalculateHForecastAfterCalculateForecastLinePC(var JobForecastLine: Record "KVSPSAJob Forecast Line")
 #pragma warning restore AL0432
     begin
@@ -30,8 +31,9 @@ codeunit 50089 HISJobForecastFunctions
             JobForecastLine."PC Forecast" := JobForecastLine."PC EAC Prev. Version" - JobForecastLine."PC Confirmation"
     end;
 
-#pragma warning disable AL0432 // RollingPlanning
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions", KVSPSAOnAfterCalculateJobForecastLineMCBeforeSetZeroIfNegative, '', false, false)]
+    // TODO new PSA
+    //[EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions",     KVSPSAOnAfterCalculateForecastLineMC,'', false, false)]
+#pragma warning disable AL0432
     local procedure CalculateHForecastAfterCalculateForecastLineMC(var JobForecastLine: Record "KVSPSAJob Forecast Line")
 #pragma warning restore AL0432
     begin
@@ -40,26 +42,26 @@ codeunit 50089 HISJobForecastFunctions
         else
             JobForecastLine."MC Forecast" := JobForecastLine."MC EAC Prev. Version" - JobForecastLine."MC Confirmation"
     end;
-#pragma warning disable AL0432 // RollingPlanning
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions", KVSPSAOnAfterJobBudgetLineSetFilterInGetExpectedValuesBudgetLines, '', false, false)]
-#pragma warning restore AL0432
+
+    // TODO new PSA
+    //[EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions",   KVSPSAOnAfterJobBudgetLineSetFilterInGetExpectedValuesBudgetlines, '',false,false)]
     local procedure HandleBudgetCalculationAfterJobBudgetLineSetFilterInGetExpectedValuesBudgetlines(var JobBudgetLine: Record "KVSPSA Job Budget Line"; JobPSPLine: Record KVSPSAJobPSPLine; FieldNo: Integer)
     begin
         if JobPSPLine."HISDiffer. Budget Calculation" then
             JobBudgetLine.SetRange("HISBudget Calculation", true);
     end;
 
-#pragma warning disable AL0432 // RollingPlanning
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions", KVSPSAOnAfterJobBudgetLineSetFilterInGetTotalPriceExpectedBudget, '', false, false)]
-#pragma warning restore AL0432
+    // TODO new PSA
+    //[EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions",   KVSPSAOnAfterJobBudgetLineSetFilterInGetTotalPriceExpectedBudget, '',false,false)]
     local procedure HandleBudgetCalculationAfterJobBudgetLineSetFilterInGetTotalPriceExpectedBudget(var JobBudgetLine: Record "KVSPSA Job Budget Line"; JobPSPLine: Record KVSPSAJobPSPLine; FieldNo: Integer)
     begin
         if JobPSPLine."HISDiffer. Budget Calculation" then
             JobBudgetLine.SetRange("HISBudget Calculation", true);
     end;
 
-#pragma warning disable AL0432 // RollingPlanning
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions", KVSPSAOnAfterJobBudgetLineSetFilterInLookupExpected, '', false, false)]
+    // TODO new PSA
+    //[EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions",   KVSPSAOnAfterJobBudgetLineSetFilterInLookupExpected, '',false,false)]
+#pragma warning disable AL0432
     local procedure HandleBudgetCalculationAfterJobBudgetLineSetFilterInLookupExpected(var JobBudgetLine: Record "KVSPSA Job Budget Line"; JobForecastLine: Record "KVSPSAJob Forecast Line"; FieldNo: Integer)
 #pragma warning restore AL0432
     var
@@ -71,8 +73,9 @@ codeunit 50089 HISJobForecastFunctions
             JobBudgetLine.SetRange("HISBudget Calculation", true);
     end;
 
-#pragma warning disable AL0432 // RollingPlanning
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions", KVSPSAOnAfterJobBudgetLineSetFilterInGetUnitCostLcyHForecast, '', false, false)]
+    // TODO new PSA
+    //[EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions",   KVSPSAOnAfterJobBudgetLineSetFilterInGetUnitCostLcyHForecast, '',false,false)]
+#pragma warning disable AL0432
     local procedure HandleBudgetCalculationAfterJobBudgetLineSetFilterInGetUnitCostLcyHForecast(var JobBudgetLine: Record "KVSPSA Job Budget Line"; JobForecastLine: Record "KVSPSAJob Forecast Line");
 #pragma warning restore AL0432
     var

@@ -1323,7 +1323,7 @@ page 50095 "HISSales Order with Image"
         {
             group("O&rder")
             {
-                Caption = 'Order';
+                Caption = 'O&rder';
                 Image = "Order";
                 action("OPP Card")
                 {
@@ -1423,7 +1423,7 @@ page 50095 "HISSales Order with Image"
                 action("Co&mments")
                 {
                     ApplicationArea = Comments;
-                    Caption = 'Comments';
+                    Caption = 'Co&mments';
                     Image = ViewComments;
                     Promoted = true;
                     PromotedCategory = Category8;
@@ -1436,7 +1436,7 @@ page 50095 "HISSales Order with Image"
                 action("Order &Flow Entries")
                 {
                     ApplicationArea = KVSOFlow;
-                    Caption = 'Order Flow Entries';
+                    Caption = 'Order &Flow Entries';
                     Description = 'TRD Promoted';
                     Image = LedgerEntries;
                     Promoted = true;
@@ -1482,7 +1482,7 @@ page 50095 "HISSales Order with Image"
                     action(SalesDocBeginningText)
                     {
                         ApplicationArea = KVSBasic;
-                        Caption = 'Beginning Text';
+                        Caption = '&Beginning Text';
                         Image = BeginningText;
                         Promoted = true;
                         PromotedCategory = Process;
@@ -1495,7 +1495,7 @@ page 50095 "HISSales Order with Image"
                     action(SalesDocEndingText)
                     {
                         ApplicationArea = KVSBasic;
-                        Caption = 'Ending Text';
+                        Caption = '&Ending Text';
                         Image = EndingText;
                         Promoted = true;
                         PromotedCategory = Process;
@@ -1553,7 +1553,7 @@ page 50095 "HISSales Order with Image"
                 action("S&hipments")
                 {
                     ApplicationArea = Basic, Suite;
-                    Caption = 'Shipments';
+                    Caption = 'S&hipments';
                     Image = Shipment;
                     Promoted = true;
                     PromotedCategory = Category12;
@@ -1582,7 +1582,7 @@ page 50095 "HISSales Order with Image"
                 action("In&vt. Put-away/Pick Lines")
                 {
                     ApplicationArea = Warehouse;
-                    Caption = 'Invt. Put-away/Pick Lines';
+                    Caption = 'In&vt. Put-away/Pick Lines';
                     Image = PickLines;
                     RunObject = Page "Warehouse Activity List";
                     RunPageLink = "Source Document" = CONST("Sales Order"),
@@ -1622,7 +1622,7 @@ page 50095 "HISSales Order with Image"
                 action(PagePostedSalesPrepaymentInvoices)
                 {
                     ApplicationArea = Prepayments;
-                    Caption = 'Prepayment Invoices';
+                    Caption = 'Prepa&yment Invoices';
                     Image = PrepaymentInvoice;
                     RunObject = Page "Posted Sales Invoices";
                     RunPageLink = "Prepayment Order No." = FIELD("No.");
@@ -1632,7 +1632,7 @@ page 50095 "HISSales Order with Image"
                 action(PagePostedSalesPrepaymentCrMemos)
                 {
                     ApplicationArea = Prepayments;
-                    Caption = 'Prepayment Credit Memos';
+                    Caption = 'Prepayment Credi&t Memos';
                     Image = PrepaymentCreditMemo;
                     RunObject = Page "Posted Sales Credit Memos";
                     RunPageLink = "Prepayment Order No." = FIELD("No.");
@@ -1671,7 +1671,7 @@ page 50095 "HISSales Order with Image"
                 action("Ad&v. Statistic")
                 {
                     ApplicationArea = KVSAZBase;
-                    Caption = 'Adv. Statistic';
+                    Caption = 'Ad&v. Statistic';
                     Image = Statistics;
 
                     trigger OnAction()
@@ -1690,7 +1690,7 @@ page 50095 "HISSales Order with Image"
                 action(PageInteractionLogEntries)
                 {
                     ApplicationArea = Suite;
-                    Caption = 'Interaction Log Entries';
+                    Caption = 'Interaction Log E&ntries';
                     Image = InteractionLog;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedCategory = Category10;
@@ -1791,7 +1791,7 @@ page 50095 "HISSales Order with Image"
                 action(Release)
                 {
                     ApplicationArea = Suite;
-                    Caption = 'Release';
+                    Caption = 'Re&lease';
                     Image = ReleaseDoc;
                     Promoted = true;
                     PromotedCategory = Category5;
@@ -1810,7 +1810,7 @@ page 50095 "HISSales Order with Image"
                 action(Reopen)
                 {
                     ApplicationArea = Basic, Suite;
-                    Caption = 'Reopen';
+                    Caption = 'Re&open';
                     Enabled = Status <> Status::Open;
                     Image = ReOpen;
                     Promoted = true;
@@ -1829,7 +1829,7 @@ page 50095 "HISSales Order with Image"
             }
             group("F&unctions")
             {
-                Caption = 'Functions';
+                Caption = 'F&unctions';
                 Image = "Action";
                 group("Create Purchase Document")
                 {
@@ -1880,7 +1880,7 @@ page 50095 "HISSales Order with Image"
                 action(UpdateBlockPricing)
                 {
                     ApplicationArea = KVSBasic;
-                    Caption = 'Update Block Pricing';
+                    Caption = 'Update &Block Pricing';
                     Image = CalculateLines;
                     ToolTip = 'Update prices and line discounts which depend on the quantity of other lines.';
 
@@ -1898,7 +1898,7 @@ page 50095 "HISSales Order with Image"
                 {
                     AccessByPermission = TableData "Cust. Invoice Disc." = R;
                     ApplicationArea = Basic, Suite;
-                    Caption = 'Calculate Invoice Discount';
+                    Caption = 'Calculate &Invoice Discount';
                     Image = CalculateInvoiceDiscount;
                     ToolTip = 'Calculate the invoice discount that applies to the sales order.';
 
@@ -1964,7 +1964,7 @@ page 50095 "HISSales Order with Image"
                 action("Archive Document")
                 {
                     ApplicationArea = Suite;
-                    Caption = 'Archive Document';
+                    Caption = 'Archi&ve Document';
                     Image = Archive;
                     ToolTip = 'Send the document to the archive, for example because it is too soon to delete it. Later, you delete or reprocess the archived document.';
 
@@ -2009,7 +2009,7 @@ page 50095 "HISSales Order with Image"
                 action("E&valuate Subtotals")
                 {
                     ApplicationArea = KVSBasic;
-                    Caption = 'Evaluate Subtotals';
+                    Caption = 'E&valuate Subtotals';
                     Image = NewSum;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -2024,7 +2024,7 @@ page 50095 "HISSales Order with Image"
                 action("Carry Out Po&sition Numbering")
                 {
                     ApplicationArea = KVSBasic;
-                    Caption = 'Carry Out Position Numbering';
+                    Caption = 'Carry Out Po&sition Numbering';
                     Image = Indent;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -2114,7 +2114,7 @@ page 50095 "HISSales Order with Image"
                 {
                     AccessByPermission = TableData "Order Promising Line" = R;
                     ApplicationArea = OrderPromising;
-                    Caption = 'Order Promising';
+                    Caption = 'Order &Promising';
                     Image = OrderPromising;
                     ToolTip = 'Calculate the shipment and delivery dates based on the item''s known and expected availability dates, and then promise the dates to the customer.';
 
@@ -2130,7 +2130,7 @@ page 50095 "HISSales Order with Image"
                 action("Create Dr&op Shipment")
                 {
                     ApplicationArea = KVSBasic;
-                    Caption = 'Create Drop Shipment';
+                    Caption = 'Create Dr&op Shipment';
                     Ellipsis = true;
                     Image = Delivery;
 
@@ -2149,7 +2149,7 @@ page 50095 "HISSales Order with Image"
                 action("Create &Special Order")
                 {
                     ApplicationArea = KVSBasic;
-                    Caption = 'Create Special Order';
+                    Caption = 'Create &Special Order';
                     Ellipsis = true;
                     Image = SpecialOrder;
 
@@ -2184,7 +2184,7 @@ page 50095 "HISSales Order with Image"
                 action("Pla&nning")
                 {
                     ApplicationArea = Planning;
-                    Caption = 'Planning';
+                    Caption = 'Pla&nning';
                     Image = Planning;
                     ToolTip = 'Open a tool for manual supply planning that displays all new demand along with availability information and suggestions for supply. It provides the visibility and tools needed to plan for demand from sales lines and component lines and then create different types of supply orders directly.';
 
@@ -2204,7 +2204,7 @@ page 50095 "HISSales Order with Image"
                 action(SendApprovalRequest)
                 {
                     ApplicationArea = Basic, Suite;
-                    Caption = 'Send Approval Request';
+                    Caption = 'Send A&pproval Request';
                     Enabled = NOT OpenApprovalEntriesExist AND CanRequestApprovalForFlow;
                     Image = SendApprovalRequest;
                     Promoted = true;
@@ -2228,7 +2228,7 @@ page 50095 "HISSales Order with Image"
                 action(CancelApprovalRequest)
                 {
                     ApplicationArea = Basic, Suite;
-                    Caption = 'Cancel Approval Request';
+                    Caption = 'Cancel Approval Re&quest';
                     Enabled = CanCancelApprovalForRecord OR CanCancelApprovalForFlow;
                     Image = CancelApprovalRequest;
                     Promoted = true;
@@ -2288,7 +2288,7 @@ page 50095 "HISSales Order with Image"
                 {
                     AccessByPermission = TableData "Posted Invt. Pick Header" = R;
                     ApplicationArea = Warehouse;
-                    Caption = 'Create Inventory Put-away/Pick';
+                    Caption = 'Create Inventor&y Put-away/Pick';
                     Ellipsis = true;
                     Image = CreateInventoryPickup;
                     Promoted = true;
@@ -2307,7 +2307,7 @@ page 50095 "HISSales Order with Image"
                 {
                     AccessByPermission = TableData "Warehouse Shipment Header" = R;
                     ApplicationArea = Warehouse;
-                    Caption = 'Create Warehouse Shipment';
+                    Caption = 'Create &Warehouse Shipment';
                     Image = NewShipment;
                     ToolTip = 'Create a warehouse shipment to start a pick a ship process according to an advanced warehouse configuration.';
 
@@ -2324,12 +2324,12 @@ page 50095 "HISSales Order with Image"
             }
             group("P&osting")
             {
-                Caption = 'Posting';
+                Caption = 'P&osting';
                 Image = Post;
                 action(Post)
                 {
                     ApplicationArea = Basic, Suite;
-                    Caption = 'Post';
+                    Caption = 'P&ost';
                     Ellipsis = true;
                     Image = PostOrder;
                     Promoted = true;
@@ -2433,12 +2433,12 @@ page 50095 "HISSales Order with Image"
                 }
                 group("Prepa&yment")
                 {
-                    Caption = 'Prepayment';
+                    Caption = 'Prepa&yment';
                     Image = Prepayment;
                     action("Prepayment &Test Report")
                     {
                         ApplicationArea = Prepayments;
-                        Caption = 'Prepayment Test Report';
+                        Caption = 'Prepayment &Test Report';
                         Ellipsis = true;
                         Image = PrepaymentSimulation;
                         ToolTip = 'Preview the prepayment transactions that will results from posting the sales document as invoiced. ';
@@ -2451,7 +2451,7 @@ page 50095 "HISSales Order with Image"
                     action(PostPrepaymentInvoice)
                     {
                         ApplicationArea = Prepayments;
-                        Caption = 'Post Prepayment Invoice';
+                        Caption = 'Post Prepayment &Invoice';
                         Ellipsis = true;
                         Image = PrepaymentPost;
                         ToolTip = 'Post the specified prepayment information. ';
@@ -2467,7 +2467,7 @@ page 50095 "HISSales Order with Image"
                     action("Post and Print Prepmt. Invoic&e")
                     {
                         ApplicationArea = Prepayments;
-                        Caption = 'Post and Print Prepmt. Invoice';
+                        Caption = 'Post and Print Prepmt. Invoic&e';
                         Ellipsis = true;
                         Image = PrepaymentPostPrint;
                         ToolTip = 'Post the specified prepayment information and print the related report. ';
@@ -2495,7 +2495,7 @@ page 50095 "HISSales Order with Image"
                     action(PostPrepaymentCreditMemo)
                     {
                         ApplicationArea = Prepayments;
-                        Caption = 'Post Prepayment Credit Memo';
+                        Caption = 'Post Prepayment &Credit Memo';
                         Ellipsis = true;
                         Image = PrepaymentPost;
                         ToolTip = 'Create and post a credit memo for the specified prepayment information.';
@@ -2511,7 +2511,7 @@ page 50095 "HISSales Order with Image"
                     action("Post and Print Prepmt. Cr. Mem&o")
                     {
                         ApplicationArea = Prepayments;
-                        Caption = 'Post and Print Prepmt. Cr. Memo';
+                        Caption = 'Post and Print Prepmt. Cr. Mem&o';
                         Ellipsis = true;
                         Image = PrepaymentPostPrint;
                         ToolTip = 'Create and post a credit memo for the specified prepayment information and print the related report.';
@@ -2540,7 +2540,7 @@ page 50095 "HISSales Order with Image"
             }
             group("&Print")
             {
-                Caption = 'Print';
+                Caption = '&Print';
                 Image = Print;
                 action("Work Order")
                 {
@@ -2586,7 +2586,7 @@ page 50095 "HISSales Order with Image"
             }
             group("&Order Confirmation")
             {
-                Caption = 'Order Confirmation';
+                Caption = '&Order Confirmation';
                 Image = Email;
                 action(SendEmailConfirmation)
                 {

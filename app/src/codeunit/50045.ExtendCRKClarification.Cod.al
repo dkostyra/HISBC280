@@ -1,9 +1,10 @@
 codeunit 50045 HISExtendCRKClarification
 {
-    [Eventsubscriber(ObjectType::Codeunit, Codeunit::"CRK Integration Events", Clarification_OnBeforeVoucherTypeIsRelevantForClarification, '', false, false)]
-    local procedure HandleMoreVoucherTypes(CRKVoucherTyppe: Record "CRK Voucher Type"; var IsRelevant: Boolean; var IsHandled: Boolean)
+    // TODO New CRK App
+    // [EventSubscriber(ObjectType::Report, Report::"CRK Clarification", OnBeforeVoucherTypeisrelevantForClarification, '', false, false)]
+    local procedure HandleMoreVoucherTypes(var CRKVoucherType: Record "CRK Voucher Type"; var Result: Boolean; var IsHandled: Boolean)
     begin
         IsHandled := true;
-        IsRelevant := CRKVoucherTyppe.Certifiable;
+        Result := CRKVoucherType.Certifiable;
     end;
 }

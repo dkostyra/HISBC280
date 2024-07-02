@@ -333,11 +333,11 @@ page 50600 "HISJob Forecast Detail Subform"
         {
             group("&Line")
             {
-                Caption = 'Line';
+                Caption = '&Line';
                 Image = Line;
                 action("Co&mments")
                 {
-                    Caption = 'Comments';
+                    Caption = 'Co&mments';
                     Image = ViewComments;
 
                     trigger OnAction()
@@ -380,7 +380,7 @@ page 50600 "HISJob Forecast Detail Subform"
 
     var
         JobForecastHeader: Record "KVSPSAJob Forecast Header";
-        JobForecastFunc: Codeunit HISJobForecastFunctionsDetail;
+        JobForecastFunc: Codeunit "Job Forecast Functions Detail";
         EditableForUnreleasedFC: Boolean;
         UsgTotalCostwoOh: Decimal;
 

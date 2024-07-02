@@ -2,9 +2,8 @@ codeunit 50127 HISKVSKBAComLib
 {
     procedure CancelJobComEntries(var KVSKBACommissionEntry: Record KVSKBACommissionEntry);
     var
-        KVSKBACommissionJournalLine: Record KVSKBACommissionJournalLine;
-        KVSKBAComJnlPostLine: Codeunit KVSKBAComJnlPostLine;
-        KVSKBAComLib: Codeunit KVSKBAComLib;
+        comJnlLineLoc: Record KVSKBACommissionJournalLine;
+        ComJnlPostLine: Codeunit KVSKBAComJnlPostLine;
         HISSelectedEntriesCanceledMsg: Label 'The marked entries were canceled.', Comment = 'Die markierten Posten wurden storniert.';
         HISSelectEntriesQst: Label 'Do you want to cancel the marked entries?', Comment = 'Möchten Sie die markierten Posten stornieren?';
     begin
@@ -13,8 +12,11 @@ codeunit 50127 HISKVSKBAComLib
 
         if KVSKBACommissionEntry.FindSet(false) then
             repeat
-                KVSKBAComLib.CreateNewJnlLineToEntryCancel(KVSKBACommissionJournalLine, KVSKBACommissionEntry, '', '', 0);
-                KVSKBAComJnlPostLine.RunWithCheck(KVSKBACommissionJournalLine);
+            // TODO NEW KBA not internal
+            //CreateNewJnlLineToEntryCancel(
+            //comJnlLineLoc, comEntryVar,
+            //  '', '', 0);
+            //ComJnlPostLine.RunWithCheck(comJnlLineLoc);
             until KVSKBACommissionEntry.Next() = 0;
 
         Message(HISSelectedEntriesCanceledMsg);
