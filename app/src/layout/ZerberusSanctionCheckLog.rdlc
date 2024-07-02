@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -11,87 +11,6 @@
       <rd:DataSourceID>19d32d8f-cb82-4caf-9880-251636f93d57</rd:DataSourceID>
     </DataSource>
   </DataSources>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-      <Fields>
-        <Field Name="COMPANYNAME">
-          <DataField>COMPANYNAME</DataField>
-        </Field>
-        <Field Name="DataItemsFilters">
-          <DataField>DataItemsFilters</DataField>
-        </Field>
-        <Field Name="TransactionNo_SanctionDataProtocol">
-          <DataField>TransactionNo_SanctionDataProtocol</DataField>
-        </Field>
-        <Field Name="Type_SanctionDataProtocol">
-          <DataField>Type_SanctionDataProtocol</DataField>
-        </Field>
-        <Field Name="No_SanctionDataProtocol">
-          <DataField>No_SanctionDataProtocol</DataField>
-        </Field>
-        <Field Name="OutName_SanctionDataProtocol">
-          <DataField>OutName_SanctionDataProtocol</DataField>
-        </Field>
-        <Field Name="OutCity_SanctionDataProtocol">
-          <DataField>OutCity_SanctionDataProtocol</DataField>
-        </Field>
-        <Field Name="OutCountryCode_SanctionDataProtocol">
-          <DataField>OutCountryCode_SanctionDataProtocol</DataField>
-        </Field>
-        <Field Name="OutAddress_SanctionDataProtocol">
-          <DataField>OutAddress_SanctionDataProtocol</DataField>
-        </Field>
-        <Field Name="PosOfAuditLogID_SanctionDataProtocol">
-          <DataField>PosOfAuditLogID_SanctionDataProtocol</DataField>
-        </Field>
-        <Field Name="DateOfCheck_SanctionDataProtocol">
-          <DataField>DateOfCheck_SanctionDataProtocol</DataField>
-        </Field>
-        <Field Name="TimeOfTest_SanctionDataProtocol">
-          <DataField>TimeOfTest_SanctionDataProtocol</DataField>
-        </Field>
-        <Field Name="SAPUserID_SanctionDataProtocol">
-          <DataField>SAPUserID_SanctionDataProtocol</DataField>
-        </Field>
-        <Field Name="StatusAddrCheck_SanctionDataProtocol">
-          <DataField>StatusAddrCheck_SanctionDataProtocol</DataField>
-        </Field>
-        <Field Name="VersionNoSCheck_SanctionDataProtocol">
-          <DataField>VersionNoSCheck_SanctionDataProtocol</DataField>
-        </Field>
-        <Field Name="IDOfAuditLog_SanctionDataProtocol">
-          <DataField>IDOfAuditLog_SanctionDataProtocol</DataField>
-        </Field>
-        <Field Name="EntryNoOfSuspectEntries_SanctionDataProtocol">
-          <DataField>EntryNoOfSuspectEntries_SanctionDataProtocol</DataField>
-        </Field>
-        <Field Name="TypeOfSuspectedCase_SanctionDataProtocol">
-          <DataField>TypeOfSuspectedCase_SanctionDataProtocol</DataField>
-        </Field>
-        <Field Name="IDOfListEntry_SanctionDataProtocol">
-          <DataField>IDOfListEntry_SanctionDataProtocol</DataField>
-        </Field>
-        <Field Name="PercenatgeValueOfMatch_SanctionDataProtocol">
-          <DataField>PercenatgeValueOfMatch_SanctionDataProtocol</DataField>
-        </Field>
-        <Field Name="PercenatgeValueOfMatch_SanctionDataProtocolFormat">
-          <DataField>PercenatgeValueOfMatch_SanctionDataProtocolFormat</DataField>
-        </Field>
-        <Field Name="RankOfListEntriesbyPct_SanctionDataProtocol">
-          <DataField>RankOfListEntriesbyPct_SanctionDataProtocol</DataField>
-        </Field>
-      </Fields>
-      <rd:DataSetInfo>
-        <rd:DataSetName>DataSet</rd:DataSetName>
-        <rd:SchemaPath>Report.xsd</rd:SchemaPath>
-        <rd:TableName>Result</rd:TableName>
-      </rd:DataSetInfo>
-    </DataSet>
-  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -2814,6 +2733,33 @@
     </ReportSection>
   </ReportSections>
   <ReportParameters>
+    <ReportParameter Name="TitleCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>TitleCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>TitleCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="PageCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>PageCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>PageCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="C_HitInformationLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>C_HitInformationLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>C_HitInformationLbl</Prompt>
+    </ReportParameter>
     <ReportParameter Name="TransactionNo_SanctionDataProtocolCaption">
       <DataType>String</DataType>
       <DefaultValue>
@@ -2985,148 +2931,121 @@
       </DefaultValue>
       <Prompt>RankOfListEntriesbyPct_SanctionDataProtocolCaption</Prompt>
     </ReportParameter>
-    <ReportParameter Name="TitleCaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>TitleCaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>TitleCaption</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="PageCaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>PageCaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>PageCaption</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="C_HitInformationLbl">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>C_HitInformationLbl</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>C_HitInformationLbl</Prompt>
-    </ReportParameter>
   </ReportParameters>
   <ReportParametersLayout>
     <GridLayoutDefinition>
-      <NumberOfColumns>2</NumberOfColumns>
-      <NumberOfRows>11</NumberOfRows>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>22</NumberOfRows>
       <CellDefinitions>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>0</RowIndex>
-          <ParameterName>TransactionNo_SanctionDataProtocolCaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>1</ColumnIndex>
-          <RowIndex>0</RowIndex>
-          <ParameterName>Type_SanctionDataProtocolCaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>0</ColumnIndex>
-          <RowIndex>1</RowIndex>
-          <ParameterName>No_SanctionDataProtocolCaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>1</ColumnIndex>
-          <RowIndex>1</RowIndex>
-          <ParameterName>OutName_SanctionDataProtocolCaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>0</ColumnIndex>
-          <RowIndex>2</RowIndex>
-          <ParameterName>OutCity_SanctionDataProtocolCaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>1</ColumnIndex>
-          <RowIndex>2</RowIndex>
-          <ParameterName>OutCountryCode_SanctionDataProtocolCaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>0</ColumnIndex>
-          <RowIndex>3</RowIndex>
-          <ParameterName>OutAddress_SanctionDataProtocolCaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>1</ColumnIndex>
-          <RowIndex>3</RowIndex>
-          <ParameterName>PosOfAuditLogID_SanctionDataProtocolCaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>0</ColumnIndex>
-          <RowIndex>4</RowIndex>
-          <ParameterName>DateOfCheck_SanctionDataProtocolCaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>1</ColumnIndex>
-          <RowIndex>4</RowIndex>
-          <ParameterName>TimeOfTest_SanctionDataProtocolCaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>0</ColumnIndex>
-          <RowIndex>5</RowIndex>
-          <ParameterName>SAPUserID_SanctionDataProtocolCaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>1</ColumnIndex>
-          <RowIndex>5</RowIndex>
-          <ParameterName>StatusAddrCheck_SanctionDataProtocolCaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>0</ColumnIndex>
-          <RowIndex>6</RowIndex>
-          <ParameterName>VersionNoSCheck_SanctionDataProtocolCaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>1</ColumnIndex>
-          <RowIndex>6</RowIndex>
-          <ParameterName>IDOfAuditLog_SanctionDataProtocolCaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>0</ColumnIndex>
-          <RowIndex>7</RowIndex>
-          <ParameterName>EntryNoOfSuspectEntries_SanctionDataProtocolCaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>1</ColumnIndex>
-          <RowIndex>7</RowIndex>
-          <ParameterName>TypeOfSuspectedCase_SanctionDataProtocolCaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>0</ColumnIndex>
-          <RowIndex>8</RowIndex>
-          <ParameterName>IDOfListEntry_SanctionDataProtocolCaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>1</ColumnIndex>
-          <RowIndex>8</RowIndex>
-          <ParameterName>PercenatgeValueOfMatch_SanctionDataProtocolCaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>0</ColumnIndex>
-          <RowIndex>9</RowIndex>
-          <ParameterName>RankOfListEntriesbyPct_SanctionDataProtocolCaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>1</ColumnIndex>
-          <RowIndex>9</RowIndex>
           <ParameterName>TitleCaption</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
-          <RowIndex>10</RowIndex>
+          <RowIndex>1</RowIndex>
           <ParameterName>PageCaption</ParameterName>
         </CellDefinition>
         <CellDefinition>
-          <ColumnIndex>1</ColumnIndex>
-          <RowIndex>10</RowIndex>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>2</RowIndex>
           <ParameterName>C_HitInformationLbl</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>3</RowIndex>
+          <ParameterName>TransactionNo_SanctionDataProtocolCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>4</RowIndex>
+          <ParameterName>Type_SanctionDataProtocolCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>5</RowIndex>
+          <ParameterName>No_SanctionDataProtocolCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>6</RowIndex>
+          <ParameterName>OutName_SanctionDataProtocolCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>7</RowIndex>
+          <ParameterName>OutCity_SanctionDataProtocolCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>8</RowIndex>
+          <ParameterName>OutCountryCode_SanctionDataProtocolCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>9</RowIndex>
+          <ParameterName>OutAddress_SanctionDataProtocolCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>10</RowIndex>
+          <ParameterName>PosOfAuditLogID_SanctionDataProtocolCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>11</RowIndex>
+          <ParameterName>DateOfCheck_SanctionDataProtocolCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>12</RowIndex>
+          <ParameterName>TimeOfTest_SanctionDataProtocolCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>13</RowIndex>
+          <ParameterName>SAPUserID_SanctionDataProtocolCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>14</RowIndex>
+          <ParameterName>StatusAddrCheck_SanctionDataProtocolCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>15</RowIndex>
+          <ParameterName>VersionNoSCheck_SanctionDataProtocolCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>16</RowIndex>
+          <ParameterName>IDOfAuditLog_SanctionDataProtocolCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>17</RowIndex>
+          <ParameterName>EntryNoOfSuspectEntries_SanctionDataProtocolCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>18</RowIndex>
+          <ParameterName>TypeOfSuspectedCase_SanctionDataProtocolCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>19</RowIndex>
+          <ParameterName>IDOfListEntry_SanctionDataProtocolCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>20</RowIndex>
+          <ParameterName>PercenatgeValueOfMatch_SanctionDataProtocolCaption</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>21</RowIndex>
+          <ParameterName>RankOfListEntriesbyPct_SanctionDataProtocolCaption</ParameterName>
         </CellDefinition>
       </CellDefinitions>
     </GridLayoutDefinition>
@@ -3188,4 +3107,80 @@ End Function
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
   <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="COMPANYNAME">
+          <DataField>COMPANYNAME</DataField>
+        </Field>
+        <Field Name="DataItemsFilters">
+          <DataField>DataItemsFilters</DataField>
+        </Field>
+        <Field Name="TransactionNo_SanctionDataProtocol">
+          <DataField>TransactionNo_SanctionDataProtocol</DataField>
+        </Field>
+        <Field Name="Type_SanctionDataProtocol">
+          <DataField>Type_SanctionDataProtocol</DataField>
+        </Field>
+        <Field Name="No_SanctionDataProtocol">
+          <DataField>No_SanctionDataProtocol</DataField>
+        </Field>
+        <Field Name="OutName_SanctionDataProtocol">
+          <DataField>OutName_SanctionDataProtocol</DataField>
+        </Field>
+        <Field Name="OutCity_SanctionDataProtocol">
+          <DataField>OutCity_SanctionDataProtocol</DataField>
+        </Field>
+        <Field Name="OutCountryCode_SanctionDataProtocol">
+          <DataField>OutCountryCode_SanctionDataProtocol</DataField>
+        </Field>
+        <Field Name="OutAddress_SanctionDataProtocol">
+          <DataField>OutAddress_SanctionDataProtocol</DataField>
+        </Field>
+        <Field Name="PosOfAuditLogID_SanctionDataProtocol">
+          <DataField>PosOfAuditLogID_SanctionDataProtocol</DataField>
+        </Field>
+        <Field Name="DateOfCheck_SanctionDataProtocol">
+          <DataField>DateOfCheck_SanctionDataProtocol</DataField>
+        </Field>
+        <Field Name="TimeOfTest_SanctionDataProtocol">
+          <DataField>TimeOfTest_SanctionDataProtocol</DataField>
+        </Field>
+        <Field Name="SAPUserID_SanctionDataProtocol">
+          <DataField>SAPUserID_SanctionDataProtocol</DataField>
+        </Field>
+        <Field Name="StatusAddrCheck_SanctionDataProtocol">
+          <DataField>StatusAddrCheck_SanctionDataProtocol</DataField>
+        </Field>
+        <Field Name="VersionNoSCheck_SanctionDataProtocol">
+          <DataField>VersionNoSCheck_SanctionDataProtocol</DataField>
+        </Field>
+        <Field Name="IDOfAuditLog_SanctionDataProtocol">
+          <DataField>IDOfAuditLog_SanctionDataProtocol</DataField>
+        </Field>
+        <Field Name="EntryNoOfSuspectEntries_SanctionDataProtocol">
+          <DataField>EntryNoOfSuspectEntries_SanctionDataProtocol</DataField>
+        </Field>
+        <Field Name="TypeOfSuspectedCase_SanctionDataProtocol">
+          <DataField>TypeOfSuspectedCase_SanctionDataProtocol</DataField>
+        </Field>
+        <Field Name="IDOfListEntry_SanctionDataProtocol">
+          <DataField>IDOfListEntry_SanctionDataProtocol</DataField>
+        </Field>
+        <Field Name="PercenatgeValueOfMatch_SanctionDataProtocol">
+          <DataField>PercenatgeValueOfMatch_SanctionDataProtocol</DataField>
+        </Field>
+        <Field Name="PercenatgeValueOfMatch_SanctionDataProtocolFormat">
+          <DataField>PercenatgeValueOfMatch_SanctionDataProtocolFormat</DataField>
+        </Field>
+        <Field Name="RankOfListEntriesbyPct_SanctionDataProtocol">
+          <DataField>RankOfListEntriesbyPct_SanctionDataProtocol</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
 </Report>

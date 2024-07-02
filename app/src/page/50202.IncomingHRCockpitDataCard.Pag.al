@@ -1,14 +1,6 @@
 page 50202 "Incoming HR Cockpit Data Card"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-29  stw     131          Created
-    //                         256          New Action "Ignore Error Log"
-
     Caption = 'Incoming HR Cockpit Data Card';
     DelayedInsert = false;
     DeleteAllowed = false;
@@ -22,8 +14,9 @@ page 50202 "Incoming HR Cockpit Data Card"
     {
         area(Content)
         {
-            group(Allgemein)
+            group(General)
             {
+                Caption = 'General';
                 field("Entry No."; Rec."Entry No.") { }
                 field(Description; Rec.Description) { }
                 field(Status; Rec.Status) { }
@@ -55,7 +48,7 @@ page 50202 "Incoming HR Cockpit Data Card"
         }
         area(Processing)
         {
-            action("Transfer HR Data")
+            action(TransferHRData)
             {
                 Caption = 'Transfer HR Data';
                 Image = TransferToLines;
@@ -64,11 +57,12 @@ page 50202 "Incoming HR Cockpit Data Card"
                 PromotedIsBig = true;
 
                 trigger OnAction()
+                var
+                    SAPIncomingHRCockpitData: Codeunit "SAP Incoming HR Cockpit Data";
                 begin
                     if Confirm(C_TrasferDataQst, false) then
-                        // ToDo : Missing Fuction SAP Incoming HR Data: TransferData
-                        //IncomingHRCockpitDataLoc.TransferData(Rec."Entry No.");
-                        CurrPage.Update(false);
+                        SAPIncomingHRCockpitData.TransferData(Rec."Entry No.");
+                    CurrPage.Update(false);
                 end;
             }
             action(CheckHRData)
@@ -80,25 +74,25 @@ page 50202 "Incoming HR Cockpit Data Card"
                 PromotedIsBig = true;
 
                 trigger OnAction()
+                var
+                    SAPIncomingHRCockpitData: Codeunit "SAP Incoming HR Cockpit Data";
                 begin
-                    // ToDo : Missing Fuction SAP Incoming HR Data: CheckHRData
-                    //SAPIncomingHRCockpitDataLoc.CheckHRData(Rec."Entry No.");
+                    SAPIncomingHRCockpitData.CheckHRData(Rec."Entry No.");
                     CurrPage.Update(false);
                 end;
             }
-            action("Ignore Error Log")
+            action(IgnoreErrorLog)
             {
                 Caption = 'Ignore Error Log';
                 Image = ClearLog;
-                //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                //PromotedCategory = Process;
+                Promoted = true;
+                PromotedCategory = Process;
 
                 trigger OnAction()
+                var
+                    SAPIncomingHRCockpitData: Codeunit "SAP Incoming HR Cockpit Data";
                 begin
-                    // Start KVS001.LUDU
-                    // ToDo : Missing Fuction SAP Incoming HR Data: IgnoreErrorLog
-                    //SAPIncomingHRCockpitDataLoc.IgnoreErrorLog(Rec);
-                    // Stop KVS001.LUDU
+                    SAPIncomingHRCockpitData.IgnoreErrorLog(Rec);
                 end;
             }
         }
