@@ -1,4 +1,4 @@
-table 50616 HISTimeCheckStage
+table 50616 "HISTime Check Stage"
 {
     // ---------------------------------------------------------------
     // KUMAVISION

@@ -1,6 +1,6 @@
-#pragma warning disable AL0432 // RollingPlanning
+#pragma warning disable AL0432 // TODO: - // ToDo : Forecast
 tableextension 50164 "HISKVSPSAJob Forecast Header" extends "KVSPSAJob Forecast Header"
-#pragma warning restore AL0432 // RollingPlanning
+#pragma warning restore AL0432 // TODO: - // ToDo : Forecast
 {
     fields
     {

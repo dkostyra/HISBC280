@@ -65,7 +65,7 @@ page 50800 "HISOutline Agreement Setup"
         {
             action("Startup Order &Flow Statistic")
             {
-                Caption = 'Startup Order Flow Statistic';
+                Caption = 'Startup Order &Flow Statistic';
                 Image = Setup;
                 RunObject = codeunit KVSKBAStartupOrderFlowStatistc;
             }

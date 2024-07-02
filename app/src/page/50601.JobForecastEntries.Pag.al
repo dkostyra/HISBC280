@@ -1,8 +1,19 @@
+#pragma warning disable AL0432 // TODO: - // ToDo : Forecast
 page 50601 "HISJob Forecast Entries"
 {
     ApplicationArea = All;
+    // ---------------------------------------------------------------
+    // KUMAVISION
+    // ---------------------------------------------------------------
+    // No. Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 000 2021-11-29  stw     54           created
+
     Caption = 'Job Forecast Entries';
     Editable = false;
+    ObsoleteReason = 'Will be replaced by Rolling Planning.';
+    ObsoleteState = Pending;
+    ObsoleteTag = '20.3';
     PageType = List;
     SourceTable = HISJobForecastEntry;
 
@@ -69,3 +80,4 @@ page 50601 "HISJob Forecast Entries"
         }
     }
 }
+#pragma warning restore AL0432 // TODO: - // ToDo : Forecast

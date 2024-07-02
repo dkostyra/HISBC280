@@ -1,6 +1,7 @@
 codeunit 50116 "HISExt. Job Document Header"
 {
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Document Header", KVSPSAOnBeforePrintDocument, '', false, false)]
+    // TODO New PSA
+    // [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Document Header", OnBeforePrint, '', false, false)]
     local procedure UpdateUnitCostAndWeightBeforePrint(var JobDocumentHeader: Record "KVSPSAJob Document Header")
     begin
         JobDocumentHeader.UpdateUnitCostAndWeight(true);

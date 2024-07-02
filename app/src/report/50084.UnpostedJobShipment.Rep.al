@@ -51,9 +51,7 @@ report 50084 "HIS Unposted Job - Shipment"
                     column(CompanyInfo__E_Mail_Caption; CompanyInfo__E_Mail_CaptionLbl) { }
                     column(CompanyInfo__Fax_No__; CompanyInfo."Fax No.") { }
                     column(CompanyInfo__Fax_No__Caption; CompanyInfo__Fax_No__CaptionLbl) { }
-#pragma warning disable AL0432
                     column(CompanyInfo__Home_Page_; CompanyInfo."Home Page") { }
-#pragma warning restore AL0432
                     column(CompanyInfo__Home_Page_Caption; CompanyInfo__Home_Page_CaptionLbl) { }
                     column(CompanyInfo__Phone_No__; CompanyInfo."Phone No.") { }
                     column(CompanyInfo__Phone_No__Caption; CompanyInfo__Phone_No__CaptionLbl) { }
@@ -111,6 +109,7 @@ report 50084 "HIS Unposted Job - Shipment"
                     column(OutputNo; OutputNo) { }
                     column(PageCaption; PageCaptionLbl) { }
                     column(PageLoop_Number; Number) { }
+                    column(PageNo; StrSubstNo(Text003, Format(CurrReport.PageNo()))) { }
                     column(PlaceOfPerformance; PlaceOfPerformance) { }
                     column(PrintOnNote; Format(PrintOnNotePaper)) { }
                     column(PrintOnNotePaper; Format(PrintOnNotePaper)) { }
@@ -726,10 +725,17 @@ report 50084 "HIS Unposted Job - Shipment"
                 begin
                     if Number > 1 then
                         CopyText := Text001;
+                    CurrReport.PageNo := 1;
 
                     FirstPage := true;
                     if Number > 1 then
                         OutputNo += 1;
+                end;
+
+                trigger OnPostDataItem()
+                begin
+                    //IF NOT CurrReport.PREVIEW THEN
+                    //  ShptCountPrinted.RUN("Sales Shipment Header");
                 end;
 
                 trigger OnPreDataItem()
@@ -762,13 +768,16 @@ report 50084 "HIS Unposted Job - Shipment"
 
                                 FormatAddress.Company(CompanyAddrLeft, CompanyInfo);
                         end;
+                    // DAKO++
                 end else begin
                     Clear(CompanyInfoLeft.Picture);
                     Clear(CompanyInfoCenter.Picture);
                     Clear(CompanyInfoRight.Picture);
                 end;
+                // start psa011.tmi
                 if PrintOnNotePaper then
                     Clear(CompanyInfo.Picture);
+                // stop psa010.tmi, psa011.tmi
 
                 if "Salesperson Code" = '' then begin
                     SalesPurchPerson.Init();
@@ -777,8 +786,12 @@ report 50084 "HIS Unposted Job - Shipment"
                     SalesPurchPerson.Get("Salesperson Code");
                     SalesPersonText := Text000;
                 end;
-
-                KVSPSAFormatAddress.JobShptShipTo(ShipToAddr, "Job Document Header");
+                if "Your Reference" = '' then
+                    ReferenceText := ''
+                else
+                    ReferenceText := FieldCaption("Your Reference");
+                // TODO Function Accessible in Next PSA
+                // KVSPSAFormatAddress.JobShptShipTo(ShipToAddr, "Job Document Header");
 
                 if not Job.Get("Job No.") then
                     Job.Init();
@@ -975,6 +988,7 @@ report 50084 "HIS Unposted Job - Shipment"
         CopyText: Text[30];
         IndentStr: Text[30];
         ManagementText: array[3] of Text[30];
+        ReferenceText: Text[30];
         CompanyAddrLeft: array[10] of Text[50];
         CompanyAddrRight: array[10] of Text[50];
         OldDimText: Text[75];

@@ -193,7 +193,7 @@ page 50061 "HISPurchase Order List Edit"
         {
             group("O&rder")
             {
-                Caption = 'Order';
+                Caption = 'O&rder';
                 Image = "Order";
                 action(Dimensions)
                 {
@@ -238,7 +238,7 @@ page 50061 "HISPurchase Order List Edit"
                 }
                 action("Co&mments")
                 {
-                    Caption = 'Comments';
+                    Caption = 'Co&mments';
                     Image = ViewComments;
                     RunObject = page "Purch. Comment Sheet";
                     RunPageLink = "Document Type" = field("Document Type"),
@@ -270,7 +270,7 @@ page 50061 "HISPurchase Order List Edit"
                 }
                 action(PostedPurchasePrepmtInvoices)
                 {
-                    Caption = 'Prepayment Invoices';
+                    Caption = 'Prepa&yment Invoices';
                     Image = PrepaymentInvoice;
                     RunObject = page "Posted Purchase Invoices";
                     RunPageLink = "Prepayment Order No." = field("No.");
@@ -278,7 +278,7 @@ page 50061 "HISPurchase Order List Edit"
                 }
                 action("Prepayment Credi&t Memos")
                 {
-                    Caption = 'Prepayment Credit Memos';
+                    Caption = 'Prepayment Credi&t Memos';
                     Image = PrepaymentCreditMemo;
                     RunObject = page "Posted Purchase Credit Memos";
                     RunPageLink = "Prepayment Order No." = field("No.");
@@ -292,7 +292,7 @@ page 50061 "HISPurchase Order List Edit"
                 Image = Warehouse;
                 action("In&vt. Put-away/Pick Lines")
                 {
-                    Caption = 'Invt. Put-away/Pick Lines';
+                    Caption = 'In&vt. Put-away/Pick Lines';
                     Image = PickLines;
                     RunObject = page "Warehouse Activity List";
                     RunPageLink = "Source Document" = const("Purchase Order"),
@@ -321,7 +321,7 @@ page 50061 "HISPurchase Order List Edit"
                 Image = Print;
                 action(Print)
                 {
-                    Caption = 'Print';
+                    Caption = '&Print';
                     Ellipsis = true;
                     Image = Print;
                     Promoted = true;
@@ -343,7 +343,7 @@ page 50061 "HISPurchase Order List Edit"
                 Image = ReleaseDoc;
                 action(Release)
                 {
-                    Caption = 'Release';
+                    Caption = 'Re&lease';
                     Image = ReleaseDoc;
                     ShortcutKey = 'Ctrl+F9';
 
@@ -356,7 +356,7 @@ page 50061 "HISPurchase Order List Edit"
                 }
                 action(Reopen)
                 {
-                    Caption = 'Reopen';
+                    Caption = 'Re&open';
                     Image = ReOpen;
                     ShortcutKey = 'Ctrl+F8';
 
@@ -371,7 +371,7 @@ page 50061 "HISPurchase Order List Edit"
             }
             group("F&unctions")
             {
-                Caption = 'Functions';
+                Caption = 'F&unctions';
                 Image = "Action";
                 action("Send IC Purchase Order")
                 {
@@ -394,7 +394,7 @@ page 50061 "HISPurchase Order List Edit"
                 Caption = 'Request Approval';
                 action(SendApprovalRequest)
                 {
-                    Caption = 'Send Approval Request';
+                    Caption = 'Send A&pproval Request';
                     Enabled = not OpenApprovalEntriesExist;
                     Image = SendApprovalRequest;
 
@@ -408,7 +408,7 @@ page 50061 "HISPurchase Order List Edit"
                 }
                 action(CancelApprovalRequest)
                 {
-                    Caption = 'Cancel Approval Request';
+                    Caption = 'Cancel Approval Re&quest';
                     Enabled = OpenApprovalEntriesExist;
                     Image = Cancel;
 
@@ -427,7 +427,7 @@ page 50061 "HISPurchase Order List Edit"
                 action("Create &Whse. Receipt")
                 {
                     AccessByPermission = tabledata "Warehouse Receipt Header" = R;
-                    Caption = 'Create Whse. Receipt';
+                    Caption = 'Create &Whse. Receipt';
                     Image = NewReceipt;
 
                     trigger OnAction()
@@ -443,7 +443,7 @@ page 50061 "HISPurchase Order List Edit"
                 action("Create Inventor&y Put-away/Pick")
                 {
                     AccessByPermission = tabledata "Posted Invt. Put-away Header" = R;
-                    Caption = 'Create Inventory Put-away/Pick';
+                    Caption = 'Create Inventor&y Put-away/Pick';
                     Ellipsis = true;
                     Image = CreatePutawayPick;
 
@@ -459,7 +459,7 @@ page 50061 "HISPurchase Order List Edit"
             }
             group("P&osting")
             {
-                Caption = 'Posting';
+                Caption = 'P&osting';
                 Image = Post;
                 action(TestReport)
                 {
@@ -474,7 +474,7 @@ page 50061 "HISPurchase Order List Edit"
                 }
                 action(Post)
                 {
-                    Caption = 'Post';
+                    Caption = 'P&ost';
                     Ellipsis = true;
                     Image = PostOrder;
                     Promoted = true;
@@ -501,7 +501,7 @@ page 50061 "HISPurchase Order List Edit"
                 }
                 action(PostAndPrint)
                 {
-                    Caption = 'Post and Print';
+                    Caption = 'Post and &Print';
                     Ellipsis = true;
                     Image = PostPrint;
                     Promoted = true;
@@ -516,7 +516,7 @@ page 50061 "HISPurchase Order List Edit"
                 }
                 action(PostBatch)
                 {
-                    Caption = 'Post Batch';
+                    Caption = 'Post &Batch';
                     Ellipsis = true;
                     Image = PostBatch;
                     Promoted = true;

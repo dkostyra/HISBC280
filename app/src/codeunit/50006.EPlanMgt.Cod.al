@@ -58,7 +58,8 @@ codeunit 50006 "HISEPlan Mgt"
 
         if rItem.FindSet() then
             repeat
-                rLog.SetRange(Type, rLog.Type::ItemExport);
+                rLog.SetRange(Type, rLog.Type::"Item Export");
+                //rLog.SETRANGE("Item No.",rItem."No.");
                 if rLog.FindLast() then
                     ExportBeginDate := rLog."Log Date"
                 else
@@ -103,10 +104,10 @@ codeunit 50006 "HISEPlan Mgt"
         if rEPlanBOM.FindSet(true) then
             repeat
                 GlobalEntryNo := rEPlanBOM."Entry No.";
-                if (not rEPlanBOM.Treated) or (CheckTreated) then begin
+                if (rEPlanBOM.Treated = false) or (CheckTreated) then begin
                     /*
                     IF NOT rJob.GET(rEPlanBOM.ExternalMainName) THEN BEGIN
-                      InsertLog(Enum::HIsEplanType::error,rEPlanBOM.ErpNumber,CurrFileName,0,rEPlanBOM.ExternalMainName,
+                      InsertLog(9,rEPlanBOM.ErpNumber,CurrFileName,0,rEPlanBOM.ExternalMainName,
                           COPYSTR(STRSUBSTNO('Projekt %1 konnte nicht gefunden werden!',rEPlanBOM.ExternalMainName),1,250));
                     END ELSE BEGIN
                       rEPlanBOM."Work Package Mapped" := MapBOMImportValue(rEPlanBOM."Work Package Code",rEPlanBOM.FIELDNO("Work Package Code"));
@@ -115,16 +116,16 @@ codeunit 50006 "HISEPlan Mgt"
                       //rPSPline.SETRANGE("No.",STRSUBSTNO('MECH %1',rEPlanBOM.ExternalGroupName));  //MECH FT
                       rPSPline.SETRANGE("No.",MapBOMImportValue(rEPlanBOM."Work Package Code",rEPlanBOM.FIELDNO("Work Package Code")));
                       IF NOT rPSPline.FINDLAST THEN
-                        InsertLog(Enum::HIsEplanType::error,rEPlanBOM.ErpNumber,CurrFileName,0,rEPlanBOM.ExternalMainName,
+                        InsertLog(9,rEPlanBOM.ErpNumber,CurrFileName,0,rEPlanBOM.ExternalMainName,
                             COPYSTR(STRSUBSTNO('Arbeitspaket %1 zu Projekt %2 konnte nicht gefunden werden!',MapBOMImportValue(rEPlanBOM."Work Package Code",rEPlanBOM.FIELDNO("Work Package Code")),rEPlanBOM.ExternalMainName),1,250))
                       ELSE BEGIN
                         rEPlanBOM."PSP RecordID" := rPSPline.RECORDID;
                         IF rEPlanBOM.ErpNumber = '' THEN
-                          InsertLog(Enum::HIsEplanType::error,rEPlanBOM.ErpNumber,CurrFileName,0,rEPlanBOM.ExternalMainName,
+                          InsertLog(9,rEPlanBOM.ErpNumber,CurrFileName,0,rEPlanBOM.ExternalMainName,
                             COPYSTR(STRSUBSTNO('Artikel %1 (%2) konnte nicht gefunden werden!',rEPlanBOM.ErpNumber,rEPlanBOM.PartNumber),1,250))
                         ELSE
                           IF NOT rItem.GET(rEPlanBOM.ErpNumber) THEN BEGIN
-                            InsertLog(Enum::HIsEplanType::error,rEPlanBOM.ErpNumber,CurrFileName,0,rEPlanBOM.ExternalMainName,
+                            InsertLog(9,rEPlanBOM.ErpNumber,CurrFileName,0,rEPlanBOM.ExternalMainName,
                               COPYSTR(STRSUBSTNO('Artikel %1 (%2) konnte nicht gefunden werden!',rEPlanBOM.ErpNumber,rEPlanBOM.PartNumber),1,250));
                           END ELSE BEGIN
                             rEPlanBOM."Item Description" := rItem.Description;
@@ -157,64 +158,62 @@ codeunit 50006 "HISEPlan Mgt"
             f.Close();
     end;
 
-    procedure CheckBOMforLine(var EPlanBOMImport: Record "HISEPlan BOM Import"): Decimal
+    procedure CheckBOMforLine(var pEplanBOM: Record "HISEPlan BOM Import"): Decimal
     var
-        Item: Record Item;
-        Job: Record Job;
-        KVSPSAJobBudgetLine: Record "KVSPSA Job Budget Line";
-        KVSPSAJobPSPline: Record KVSPSAJobPSPLine;
+        rItem: Record Item;
+        rJob: Record Job;
+        rBudgetLine: Record "KVSPSA Job Budget Line";
+        rPSPline: Record KVSPSAJobPSPLine;
         QtyAvail: Decimal;
     begin
-        DeleteBOMLineLog(EPlanBOMImport);
-        EPlanBOMImport.SetRange(Direction, rEPlan.Direction::Import);
-        GlobalEntryNo := EPlanBOMImport."Entry No.";
-        if EPlanBOMImport.Treated then
-            exit;
-
-        if not Job.Get(EPlanBOMImport.ExternalMainName) then
-            InsertLog(Enum::HISEPlanLogType::error, '!' + EPlanBOMImport.ExternalMainName, CurrFileName, 0, EPlanBOMImport.ExternalMainName,
-                CopyStr(StrSubstNo('Projekt %1 konnte nicht gefunden werden!', EPlanBOMImport.ExternalMainName), 1, 250), true)
-        else begin
-            EPlanBOMImport."Work Package Mapped" := MapBOMImportValue(EPlanBOMImport."Work Package Code", EPlanBOMImport.FieldNo("Work Package Code"));
-            KVSPSAJobPSPline.SetRange("Job No.", EPlanBOMImport.ExternalMainName);
-            KVSPSAJobPSPline.SetRange(Type, KVSPSAJobPSPline.Type::"Work Package");
-            KVSPSAJobPSPline.SetRange("No.", MapBOMImportValue(EPlanBOMImport."Work Package Code", EPlanBOMImport.FieldNo("Work Package Code")));
-            if not KVSPSAJobPSPline.FindLast() then
-                InsertLog(Enum::HISEPlanLogType::error, EPlanBOMImport.ExternalMainName, CurrFileName, 0, EPlanBOMImport.ExternalMainName,
-                  CopyStr(StrSubstNo('Arbeitspaket %1 zu Projekt %2 konnte nicht gefunden werden!', MapBOMImportValue(EPlanBOMImport."Work Package Code", EPlanBOMImport.FieldNo("Work Package Code")), EPlanBOMImport.ExternalMainName), 1, 250), true)
+        DeleteBOMLineLog(pEplanBOM);
+        pEplanBOM.SetRange(Direction, rEPlan.Direction::Import);
+        GlobalEntryNo := pEplanBOM."Entry No.";
+        if (pEplanBOM.Treated = false) then
+            if not rJob.Get(pEplanBOM.ExternalMainName) then
+                InsertLog(9, '!' + pEplanBOM.ExternalMainName, CurrFileName, 0, pEplanBOM.ExternalMainName,
+                    CopyStr(StrSubstNo('Projekt %1 konnte nicht gefunden werden!', pEplanBOM.ExternalMainName), 1, 250), true)
             else begin
-                EPlanBOMImport."PSP RecordID" := KVSPSAJobPSPline.RecordId;
-                if EPlanBOMImport.ErpNumber = '' then
-                    InsertLog(Enum::HISEPlanLogType::error, EPlanBOMImport.ExternalMainName, CurrFileName, 0, EPlanBOMImport.ExternalMainName,
-                      CopyStr(StrSubstNo('Artikel %1 (%2) konnte nicht gefunden werden!', EPlanBOMImport.ErpNumber, EPlanBOMImport.PartNumber), 1, 250), true)
-                else
-                    if not Item.Get(EPlanBOMImport.ErpNumber) then
-                        InsertLog(Enum::HISEPlanLogType::error, EPlanBOMImport.ExternalMainName, CurrFileName, 0, EPlanBOMImport.ExternalMainName,
-                          CopyStr(StrSubstNo('Artikel %1 (%2) konnte nicht gefunden werden!', EPlanBOMImport.ErpNumber, EPlanBOMImport.PartNumber), 1, 250), true)
+                pEplanBOM."Work Package Mapped" := MapBOMImportValue(pEplanBOM."Work Package Code", pEplanBOM.FieldNo("Work Package Code"));
+                rPSPline.SetRange("Job No.", pEplanBOM.ExternalMainName);
+                rPSPline.SetRange(Type, rPSPline.Type::"Work Package");
+                rPSPline.SetRange("No.", MapBOMImportValue(pEplanBOM."Work Package Code", pEplanBOM.FieldNo("Work Package Code")));
+                if not rPSPline.FindLast() then
+                    InsertLog(9, pEplanBOM.ExternalMainName, CurrFileName, 0, pEplanBOM.ExternalMainName,
+                      CopyStr(StrSubstNo('Arbeitspaket %1 zu Projekt %2 konnte nicht gefunden werden!', MapBOMImportValue(pEplanBOM."Work Package Code", pEplanBOM.FieldNo("Work Package Code")), pEplanBOM.ExternalMainName), 1, 250), true)
+                else begin
+                    pEplanBOM."PSP RecordID" := rPSPline.RecordId;
+                    if pEplanBOM.ErpNumber = '' then
+                        InsertLog(9, pEplanBOM.ExternalMainName, CurrFileName, 0, pEplanBOM.ExternalMainName,
+                          CopyStr(StrSubstNo('Artikel %1 (%2) konnte nicht gefunden werden!', pEplanBOM.ErpNumber, pEplanBOM.PartNumber), 1, 250), true)
                     else
-                        EPlanBOMImport."Item Description" := Item.Description;
-                QtyAvail := 0;
-                KVSPSAJobBudgetLine.SetRange("Job No.", KVSPSAJobPSPline."Job No.");
-                KVSPSAJobBudgetLine.SetRange("Job Budget Name", KVSPSAJobPSPline."Job Budget Name");
-                KVSPSAJobBudgetLine.SetRange("Version No.", KVSPSAJobPSPline."Version No.");
-                KVSPSAJobBudgetLine.SetRange("PSP Line No.", KVSPSAJobPSPline."Line No.");
-                KVSPSAJobBudgetLine.SetRange(Type, KVSPSAJobBudgetLine.Type::Item);
-                KVSPSAJobBudgetLine.SetRange("No.", EPlanBOMImport.ErpNumber);
-                KVSPSAJobBudgetLine.SetRange("Variant Code", EPlanBOMImport."Variant Code");
-                if KVSPSAJobBudgetLine.FindSet() then
-                    repeat
-                        KVSPSAJobBudgetLine.CalcFields(Quantity);
-                        QtyAvail += KVSPSAJobBudgetLine.Quantity;
-                    until KVSPSAJobBudgetLine.Next() = 0;
-                EPlanBOMImport."Qty. Available" := QtyAvail;
-                EPlanBOMImport."Total Group Quantity" := EPlanBOMImport.Amount * EPlanBOMImport."Group Amount";
-                //pEplanBOM."Take Over Qty." := pEplanBOM.Amount - QtyAvail;
-                EPlanBOMImport."Take Over Qty." := EPlanBOMImport."Total Group Quantity" - QtyAvail;
-                if EPlanBOMImport."Take Over Qty." < 0 then
-                    EPlanBOMImport."Take Over Qty." := 0;
-                CheckBOMShipTo(EPlanBOMImport);
+                        if not rItem.Get(pEplanBOM.ErpNumber) then
+                            InsertLog(9, pEplanBOM.ExternalMainName, CurrFileName, 0, pEplanBOM.ExternalMainName,
+                              CopyStr(StrSubstNo('Artikel %1 (%2) konnte nicht gefunden werden!', pEplanBOM.ErpNumber, pEplanBOM.PartNumber), 1, 250), true)
+                        else
+                            pEplanBOM."Item Description" := rItem.Description;
+                    QtyAvail := 0;
+                    rBudgetLine.SetRange("Job No.", rPSPline."Job No.");
+                    rBudgetLine.SetRange("Job Budget Name", rPSPline."Job Budget Name");
+                    rBudgetLine.SetRange("Version No.", rPSPline."Version No.");
+                    rBudgetLine.SetRange("PSP Line No.", rPSPline."Line No.");
+                    rBudgetLine.SetRange(Type, rBudgetLine.Type::Item);
+                    rBudgetLine.SetRange("No.", pEplanBOM.ErpNumber);
+                    rBudgetLine.SetRange("Variant Code", pEplanBOM."Variant Code");
+                    if rBudgetLine.FindSet() then
+                        repeat
+                            rBudgetLine.CalcFields(Quantity);
+                            QtyAvail += rBudgetLine.Quantity;
+                        until rBudgetLine.Next() = 0;
+                    pEplanBOM."Qty. Available" := QtyAvail;
+                    pEplanBOM."Total Group Quantity" := pEplanBOM.Amount * pEplanBOM."Group Amount";
+                    //pEplanBOM."Take Over Qty." := pEplanBOM.Amount - QtyAvail;
+                    pEplanBOM."Take Over Qty." := pEplanBOM."Total Group Quantity" - QtyAvail;
+                    if pEplanBOM."Take Over Qty." < 0 then
+                        pEplanBOM."Take Over Qty." := 0;
+                    CheckBOMShipTo(pEplanBOM);
+                end;
             end;
-        end;
     end;
 
     procedure CheckItems()
@@ -261,7 +260,7 @@ codeunit 50006 "HISEPlan Mgt"
                     bUpdateItem := true;
             end else
                 if not rItem.Get(pEplan."Item No.") then begin
-                    InsertLog(Enum::HISEPlanLogType::error, rItem."No.", CurrFileName, 0, pEplan."EPlan No.",
+                    InsertLog(9, rItem."No.", CurrFileName, 0, pEplan."EPlan No.",
                       CopyStr(StrSubstNo('Artikel %1 (%2) konnte nicht gefunden werden!', rItem."No.", pEplan."EPlan No."), 1, 250), false);
                     bUpdateItem := false;
                     bCreateItem := false;
@@ -272,13 +271,13 @@ codeunit 50006 "HISEPlan Mgt"
                 ConfTemplHeader.Get('A_EPLAN');
                 CurrValue := MapImportValue(pEplan."Unit of Measure", pEplan.FieldNo("Unit of Measure"));
                 if not rUnitOfMeasure.Get(CopyStr(UpperCase(CurrValue), 1, 10)) then
-                    InsertLog(Enum::HISEPlanLogType::error, rItem."No.", CurrFileName, 0, pEplan."EPlan No.",
+                    InsertLog(9, rItem."No.", CurrFileName, 0, pEplan."EPlan No.",
                       CopyStr(StrSubstNo('Artikelanlage: Einheit %1 konnte nicht gefunden werden!', CurrValue), 1, 250), false);
                 CurrValue := MapImportValue(pEplan."Vendor Short", pEplan.FieldNo("Vendor Short"));
                 CurrValue := CopyStr(CurrValue, 1, 10);
                 if bLastMapWasFound then begin
                     if not rVendor.Get(CurrValue) then
-                        InsertLog(Enum::HISEPlanLogType::error, rItem."No.", CurrFileName, 0, pEplan."EPlan No.",
+                        InsertLog(9, rItem."No.", CurrFileName, 0, pEplan."EPlan No.",
                           CopyStr(StrSubstNo('Artikelanlage: Kreditor %1 konnte nicht gefunden werden!', CurrValue), 1, 250), false)
                     else
                         if pEplan."Vendor Short" <> '' then begin
@@ -288,13 +287,13 @@ codeunit 50006 "HISEPlan Mgt"
                                 rManufacturer.Code := CurrValue;
                                 rManufacturer.Name := pEplan.Vendor;
                                 rManufacturer.Insert();
-                                InsertLog(Enum::HISEPlanLogType::ItemImport, rItem."No.", CurrFileName, 0, pEplan."EPlan No.",
+                                InsertLog(1, rItem."No.", CurrFileName, 0, pEplan."EPlan No.",
                                   CopyStr(StrSubstNo('Artikelanlage: Hersteller %1 wurde neu angelegt.', CurrValue), 1, 250), false);
                             end;
                         end;
                 end else
                     if not rVendor.Get(CurrValue) then
-                        InsertLog(Enum::HISEPlanLogType::error, rItem."No.", CurrFileName, 0, pEplan."EPlan No.",
+                        InsertLog(9, rItem."No.", CurrFileName, 0, pEplan."EPlan No.",
                           CopyStr(StrSubstNo('Artikelanlage: Kreditor %1 konnte nicht gefunden werden!', CurrValue), 1, 250), false)
             end;
             if bUpdateItem then begin
@@ -302,23 +301,23 @@ codeunit 50006 "HISEPlan Mgt"
                 // Check Item no.
                 if pEplan."Item No." <> '' then
                     if rItem."No." <> pEplan."Item No." then
-                        InsertLog(Enum::HISEPlanLogType::error, rItem."No.", CurrFileName, 0, pEplan."EPlan No.",
+                        InsertLog(9, rItem."No.", CurrFileName, 0, pEplan."EPlan No.",
                           CopyStr(StrSubstNo('Artikel Update: ERP Artikelnr. %1 stimmt nicht überein!', pEplan."Item No."), 1, 250), false);
                 // Check Description 2
                 if ((rItem."Description 2" <> '') and (rItem."Description 2" <> CopyStr(pEplan."Description 2", 1, 50))) then
-                    InsertLog(Enum::HISEPlanLogType::ItemImport, rItem."No.", CurrFileName, 0, pEplan."EPlan No.",
+                    InsertLog(1, rItem."No.", CurrFileName, 0, pEplan."EPlan No.",
                       CopyStr(StrSubstNo('Artikel Update: Beschreibung 2 wird geändert', CurrValue), 1, 250), false);
 
                 // Check Base UOM
                 CurrValue := MapImportValue(pEplan."Unit of Measure", pEplan.FieldNo("Unit of Measure"));
                 if rItem."Base Unit of Measure" = '' then
                     if not rUnitOfMeasure.Get(CopyStr(UpperCase(CurrValue), 1, 10)) then
-                        InsertLog(Enum::HISEPlanLogType::error, rItem."No.", CurrFileName, 0, pEplan."EPlan No.",
+                        InsertLog(9, rItem."No.", CurrFileName, 0, pEplan."EPlan No.",
                           CopyStr(StrSubstNo('Artikel Update: Einheit %1 konnte nicht gefunden werden!', CurrValue), 1, 250), false)
                     else
                         if CurrValue <> '' then
                             if (rItem."Base Unit of Measure" <> '') and (CurrValue <> rItem."Base Unit of Measure") then
-                                InsertLog(Enum::HISEPlanLogType::ItemImport, rItem."No.", CurrFileName, 0, pEplan."EPlan No.",
+                                InsertLog(1, rItem."No.", CurrFileName, 0, pEplan."EPlan No.",
                                   CopyStr(StrSubstNo('Artikel Update: Einheit %1 wird geändert auf %2', rItem."Base Unit of Measure", CurrValue), 1, 250), false);
 
                 // Check Vendor
@@ -326,20 +325,20 @@ codeunit 50006 "HISEPlan Mgt"
                 if rItem."Vendor No." = '' then
                     if bLastMapWasFound then
                         if not rVendor.Get(CurrValue) then
-                            InsertLog(Enum::HISEPlanLogType::error, rItem."No.", CurrFileName, 0, pEplan."EPlan No.",
+                            InsertLog(9, rItem."No.", CurrFileName, 0, pEplan."EPlan No.",
                               CopyStr(StrSubstNo('Artikelanlage: Kreditor %1 konnte nicht gefunden werden!', CurrValue), 1, 250), false);
                 //ELSE
                 //  IF ((rItem."Vendor No." <> '') AND (rItem."Vendor No." <> CurrValue)) THEN
-                //    InsertLog(Enum::HIsEplanType::ItemImport,rItem."No.",CurrFileName,0,pEplan."EPlan No.",
+                //    InsertLog(1,rItem."No.",CurrFileName,0,pEplan."EPlan No.",
                 //              COPYSTR(STRSUBSTNO('Artikel Update: Kreditor %1 wird geändert auf %2',rItem."Vendor No.",CurrValue),1,250));
                 //CurrValue := pEplan."Vendor Item No.";
                 //IF rItem."Vendor Item No." = '' THEN
                 //  IF ((rItem."Vendor Item No." <> '') AND (rItem."Vendor Item No." <> pEplan."Vendor Item No.")) THEN
-                //    InsertLog(Enum::HIsEplanType::ItemImport,rItem."No.",CurrFileName,0,pEplan."EPlan No.",
+                //    InsertLog(1,rItem."No.",CurrFileName,0,pEplan."EPlan No.",
                 //      COPYSTR(STRSUBSTNO('Artikel Update: Kreditor Artikelnr. %1 wird geändert auf %2',rItem."Vendor Item No.",CurrValue),1,250));
                 //END ELSE
                 //  IF NOT rVendor.GET(CurrValue) THEN
-                //    InsertLog(Enum::HIsEplanType::error,rItem."No.",CurrFileName,0,pEplan."EPlan No.",
+                //    InsertLog(9,rItem."No.",CurrFileName,0,pEplan."EPlan No.",
                 //      COPYSTR(STRSUBSTNO('Artikelanlage: Kreditor %1 konnte nicht gefunden werden!',CurrValue),1,250));
                 if pEplan."Vendor Short" <> '' then begin
                     CurrValue := CopyStr(pEplan."Vendor Short", 1, 10);
@@ -348,7 +347,7 @@ codeunit 50006 "HISEPlan Mgt"
                         rManufacturer.Code := CurrValue;
                         rManufacturer.Name := CopyStr(MapImportValue(pEplan.Vendor, pEplan.FieldNo(Vendor)), 1, 50);
                         rManufacturer.Insert();
-                        InsertLog(Enum::HISEPlanLogType::ItemImport, rItem."No.", CurrFileName, 0, pEplan."EPlan No.",
+                        InsertLog(1, rItem."No.", CurrFileName, 0, pEplan."EPlan No.",
                           CopyStr(StrSubstNo('Artikelanlage: Hersteller %1 wurde neu angelegt.', CurrValue), 1, 250), false);
                     end;
                 end;
@@ -527,9 +526,9 @@ codeunit 50006 "HISEPlan Mgt"
                         end;
                         rEPlanBOM.Treated := true;
                         rEPlanBOM.Modify();
-                        InsertLog(Enum::HISEPlanLogType::BOMModified, rEPlanBOM.ExternalMainName, CopyStr(CurrFileName, 1, 250), 0, rEPlanBOM.ExternalMainName, StrSubstNo('Projektbudget Aufgabe %1 aktualisiert', rBudgetLine."To-Do No."), true);
+                        InsertLog(8, rEPlanBOM.ExternalMainName, CopyStr(CurrFileName, 1, 250), 0, rEPlanBOM.ExternalMainName, StrSubstNo('Projektbudget Aufgabe %1 aktualisiert', rBudgetLine."To-Do No."), true);
                     end else
-                        InsertLog(Enum::HISEPlanLogType::error, rEPlanBOM.ExternalMainName, CurrFileName, 0, rEPlanBOM.ExternalMainName,
+                        InsertLog(9, rEPlanBOM.ExternalMainName, CurrFileName, 0, rEPlanBOM.ExternalMainName,
                             CopyStr(StrSubstNo('PSP-Zeile zu Projekt %1 mit Arbeitspaket %2 konnte nicht gefunden werden!', rEPlanBOM.ExternalMainName, rEPlanBOM."Work Package Code"), 1, 250), true);
             until rEPlanBOM.Next() = 0;
         if GuiAllowed then
@@ -573,7 +572,7 @@ codeunit 50006 "HISEPlan Mgt"
                             bUpdateItem := true;
                     end else
                         if not rItem.Get(rEPlan."Item No.") then begin
-                            InsertLog(Enum::HISEPlanLogType::error, rItem."No.", CurrFileName, 0, rEPlan."EPlan No.",
+                            InsertLog(9, rItem."No.", CurrFileName, 0, rEPlan."EPlan No.",
                               CopyStr(StrSubstNo('Artikel %1 (%2) konnte nicht gefunden werden!', rItem."No.", rEPlan."EPlan No."), 1, 250), false);
                             bUpdateItem := false;
                             bCreateItem := false;
@@ -594,7 +593,7 @@ codeunit 50006 "HISEPlan Mgt"
                         CurrValue := UpperCase(MapImportValue(rEPlan."Unit of Measure", rEPlan.FieldNo("Unit of Measure")));
                         if not rUnitOfMeasure.Get(CopyStr(CurrValue, 1, 10)) then begin
                             if not rEPlan."Ignore Error" then
-                                InsertLog(Enum::HISEPlanLogType::error, rItem."No.", CurrFileName, 0, rEPlan."EPlan No.",
+                                InsertLog(9, rItem."No.", CurrFileName, 0, rEPlan."EPlan No.",
                                   CopyStr(StrSubstNo('Artikelanlage: Einheit %1 konnte nicht gefunden werden!', CurrValue), 1, 250), false)
                         end else
                             rItem.Validate("Base Unit of Measure", CurrValue);
@@ -603,7 +602,7 @@ codeunit 50006 "HISEPlan Mgt"
                         if bLastMapWasFound then
                             if not rVendor.Get(CurrValue) then begin
                                 if not rEPlan."Ignore Error" then
-                                    InsertLog(Enum::HISEPlanLogType::error, rItem."No.", CurrFileName, 0, rEPlan."EPlan No.",
+                                    InsertLog(9, rItem."No.", CurrFileName, 0, rEPlan."EPlan No.",
                                       CopyStr(StrSubstNo('Artikelanlage: Kreditor %1 konnte nicht gefunden werden!', CurrValue), 1, 250), false)
                             end else
                                 rItem.Validate("Vendor No.", CurrValue);
@@ -619,9 +618,9 @@ codeunit 50006 "HISEPlan Mgt"
                         rEPlan.Treated := GlobalTreat;
                         rEPlan.Modify();
                         if GlobalTreat then
-                            InsertLog(Enum::HISEPlanLogType::ItemCreated, rItem."No.", CopyStr(CurrFileName, 1, 250), 0, rEPlan."EPlan No.", 'Artikel in ERP eingefügt', false)
+                            InsertLog(5, rItem."No.", CopyStr(CurrFileName, 1, 250), 0, rEPlan."EPlan No.", 'Artikel in ERP eingefügt', false)
                         else
-                            InsertLog(Enum::HISEPlanLogType::ItemCreated, rItem."No.", CopyStr(CurrFileName, 1, 250), 0, rEPlan."EPlan No.", 'Artikel mit Fehlern in ERP eingefügt', false);
+                            InsertLog(5, rItem."No.", CopyStr(CurrFileName, 1, 250), 0, rEPlan."EPlan No.", 'Artikel mit Fehlern in ERP eingefügt', false);
                     end;
                     if bUpdateItem then begin
                         // update Item
@@ -638,7 +637,7 @@ codeunit 50006 "HISEPlan Mgt"
                         if rItem."Base Unit of Measure" = '' then
                             if not rUnitOfMeasure.Get(CopyStr(CurrValue, 1, 10)) then begin
                                 if not rEPlan."Ignore Error" then
-                                    InsertLog(Enum::HISEPlanLogType::error, rItem."No.", CurrFileName, 0, rEPlan."EPlan No.",
+                                    InsertLog(9, rItem."No.", CurrFileName, 0, rEPlan."EPlan No.",
                                       CopyStr(StrSubstNo('Artikel Update: Einheit %1 konnte nicht gefunden werden!', CurrValue), 1, 250), false)
                             end else
                                 rItem.Validate("Base Unit of Measure", CopyStr(CurrValue, 1, 10));
@@ -648,7 +647,7 @@ codeunit 50006 "HISEPlan Mgt"
                             if bLastMapWasFound then
                                 if not rVendor.Get(CurrValue) then begin
                                     if not rEPlan."Ignore Error" then
-                                        InsertLog(Enum::HISEPlanLogType::error, rItem."No.", CurrFileName, 0, rEPlan."EPlan No.",
+                                        InsertLog(9, rItem."No.", CurrFileName, 0, rEPlan."EPlan No.",
                                           CopyStr(StrSubstNo('Artikel Update: Kreditor %1 konnte nicht gefunden werden!', CurrValue), 1, 250), false)
                                 end else
                                     rItem.Validate("Vendor No.", CopyStr(CurrValue, 1, 20));
@@ -664,9 +663,9 @@ codeunit 50006 "HISEPlan Mgt"
                         rEPlan.Treated := GlobalTreat;
                         rEPlan.Modify();
                         if GlobalTreat then
-                            InsertLog(Enum::HISEPlanLogType::ItemModified, rItem."No.", CopyStr(CurrFileName, 1, 250), 0, rEPlan."EPlan No.", 'Artikel in ERP aktualisiert', false)
+                            InsertLog(7, rItem."No.", CopyStr(CurrFileName, 1, 250), 0, rEPlan."EPlan No.", 'Artikel in ERP aktualisiert', false)
                         else
-                            InsertLog(Enum::HISEPlanLogType::ItemModified, rItem."No.", CopyStr(CurrFileName, 1, 250), 0, rEPlan."EPlan No.", 'Artikel in ERP nicht vollständig aktualisiert', false);
+                            InsertLog(7, rItem."No.", CopyStr(CurrFileName, 1, 250), 0, rEPlan."EPlan No.", 'Artikel in ERP nicht vollständig aktualisiert', false);
                     end;
                 end;
                 if GuiAllowed then
@@ -747,7 +746,7 @@ codeunit 50006 "HISEPlan Mgt"
         //         f.Update(1, XMLNodeDN);
         //     ReadBOMChildNode(XMLNodeDN);
         // end;
-        InsertLog(Enum::HISEPlanLogType::BOMImport, '', CopyStr(CurrFileName, 1, 250), 0, rEPlanBOM.ExternalMainName, 'BOM eingelesen.', true);
+        InsertLog(3, '', CopyStr(CurrFileName, 1, 250), 0, rEPlanBOM.ExternalMainName, 'BOM eingelesen.', true);
         // if GuiAllowed then
         //     f.Close;
         //CheckItems;
@@ -921,7 +920,7 @@ codeunit 50006 "HISEPlan Mgt"
 
                 // xmlWriter.WriteEndElement;
                 // xmlWriter.WriteEndElement;
-                InsertLog(Enum::HISEPlanLogType::ItemExport, rEplanImEx."Item No.", CopyStr(CurrFileName, 1, 250), 0, rEplanImEx."EPlan No.", '', false);
+                InsertLog(2, rEplanImEx."Item No.", CopyStr(CurrFileName, 1, 250), 0, rEplanImEx."EPlan No.", '', false);
                 rEplanImEx.Treated := true;
                 rEplanImEx.Modify();
             until rEplanImEx.Next() = 0;
@@ -1033,7 +1032,7 @@ codeunit 50006 "HISEPlan Mgt"
     var
         rLog: Record "HISEPlan Log";
     begin
-        rLog.SetRange(Type, rLog.Type::BOMImport);
+        rLog.SetRange(Type, rLog.Type::"BOM Import");
         rLog.SetRange("Import Entry No.", pEPlanBOM."Entry No.");
         rLog.SetRange(Type, rLog.Type::Error);
         rLog.DeleteAll();
@@ -1043,7 +1042,7 @@ codeunit 50006 "HISEPlan Mgt"
     var
         rLog: Record "HISEPlan Log";
     begin
-        rLog.SetRange(Type, rLog.Type::ItemImport);
+        rLog.SetRange(Type, rLog.Type::"Item Import");
         rLog.SetRange("Import Entry No.", pEplan."Entry No.");
         rLog.SetRange(Type, rLog.Type::Error);
         rLog.DeleteAll();
@@ -1054,10 +1053,10 @@ codeunit 50006 "HISEPlan Mgt"
         rLog: Record "HISEPlan Log";
     begin
         if pType = pType::BOM then begin
-            rLog.SetFilter(Type, '%1|%2', rLog.Type::BOMImport, rLog.Type::Error);
+            rLog.SetFilter(Type, '%1|%2', rLog.Type::"BOM Import", rLog.Type::Error);
             rLog.SetFilter("BOM No.", '<>%1', '');
         end else
-            rLog.SetFilter(Type, '%1|%2', rLog.Type::ItemImport, rLog.Type::Error);
+            rLog.SetFilter(Type, '%1|%2', rLog.Type::"Item Import", rLog.Type::Error);
         //rLog.SETFILTER("Item No.",'<>%1','');
         rLog.DeleteAll();
     end;
@@ -1078,67 +1077,67 @@ codeunit 50006 "HISEPlan Mgt"
         end;
     end;
 
-    local procedure InsertLog(EplanType: enum HISEPlanLogType; "pNo.": Text[250]; pFilename: Text; pBOMFactor: Decimal; pEPlanNo: Text[100]; pDescription: Text[250]; IsBOM: Boolean)
+    local procedure InsertLog(pType: Option " ","Item Import","Item Export","BOM Import","BOM Export","Item Created","BOM Created","Item modified","BOM modified",Error; "pNo.": Text[250]; pFilename: Text; pBOMFactor: Decimal; pEPlanNo: Text[100]; pDescription: Text[250]; IsBOM: Boolean)
     var
         rLog: Record "HISEPlan Log";
     begin
         rLog.Init();
-        rLog.Type := EplanType;
+        rLog.Type := pType;
         rLog."EPlan No." := pEPlanNo;
         rLog."BOM Factor" := pBOMFactor;
         rLog.Filename := pFilename;
         rLog.Description := pDescription;
         rLog."Import Entry No." := GlobalEntryNo;
-        case EplanType of
-            Enum::HISEPlanLogType::ItemImport:
+        case pType of
+            pType::"Item Import":
                 begin
                     rLog."Item No." := "pNo.";
                     if pDescription = '' then
                         rLog.Description := StrSubstNo(txtItemImport, "pNo.");
                 end;
-            Enum::HISEPlanLogType::ItemExport:
+            pType::"Item Export":
                 begin
                     rLog."Item No." := "pNo.";
                     if pDescription = '' then
                         rLog.Description := StrSubstNo(txtItemExport, "pNo.");
                 end;
-            Enum::HISEPlanLogType::BOMImport:
+            pType::"BOM Import":
                 begin
                     rLog."BOM No." := "pNo.";
                     if pDescription = '' then
                         rLog.Description := StrSubstNo(txtBOMImport, "pNo.");
                 end;
-            Enum::HISEPlanLogType::BOMExport:
+            pType::"BOM Export":
                 begin
                     rLog."BOM No." := "pNo.";
                     if pDescription = '' then
                         rLog.Description := StrSubstNo(txtBOMExport, "pNo.");
                 end;
-            Enum::HISEPlanLogType::ItemCreated:
+            pType::"Item Created":
                 begin
                     rLog."Item No." := "pNo.";
                     if pDescription = '' then
                         rLog.Description := StrSubstNo(txtItemCreated, "pNo.");
                 end;
-            Enum::HISEPlanLogType::BOMCreated:
+            pType::"BOM Created":
                 begin
                     rLog."BOM No." := "pNo.";
                     if pDescription = '' then
                         rLog.Description := StrSubstNo(txtBOMCreted, "pNo.");
                 end;
-            Enum::HISEPlanLogType::ItemModified:
+            pType::"Item modified":
                 begin
                     rLog."Item No." := "pNo.";
                     if pDescription = '' then
                         rLog.Description := StrSubstNo(txtItemCreated, "pNo.");
                 end;
-            Enum::HISEPlanLogType::BOMmodified:
+            pType::"BOM modified":
                 begin
                     rLog."BOM No." := "pNo.";
                     if pDescription = '' then
                         rLog.Description := StrSubstNo(txtBOMCreted, "pNo.");
                 end;
-            Enum::HISEPlanLogType::Error:
+            pType::Error:
                 begin
                     if IsBOM then
                         rLog."BOM No." := "pNo."
@@ -1298,7 +1297,7 @@ codeunit 50006 "HISEPlan Mgt"
                 NextEplanNo += 1;
                 rEPlanBOM.Init();
                 rEPlanBOM."Entry No." := NextEplanNo;
-                rEPlanBOM.Direction := Enum::HISEplanDirection::Import;
+                rEPlanBOM.Direction := Enum::HISEplanDirections::Import;
                 rEPlanBOM.Treated := false;
                 rEPlanBOM.ExternalMainName := CurrMainName;
                 rEPlanBOM.ExternalGroupName := CurrGroupName;
@@ -1477,7 +1476,7 @@ codeunit 50006 "HISEPlan Mgt"
                 1:
 
                     rEPlan."EPlan No." := CurrXMLNode1.AsXmlElement().InnerText;
-                //InsertLog(Enum::HIsEplanType::ItemImport,rEPlan."Item No.",COPYSTR(CurrFileName,1,250),0,rEPlan."EPlan No.",'Record temp. stored');
+                //InsertLog(1,rEPlan."Item No.",COPYSTR(CurrFileName,1,250),0,rEPlan."EPlan No.",'Record temp. stored');
                 2:
                     rEPlan."Item No." := CurrXMLNode1.AsXmlElement().InnerText;
                 3:

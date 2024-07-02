@@ -1,32 +1,29 @@
-#pragma warning disable AL0432 // RollingPlanning
+#pragma warning disable AL0432 // TODO: - // ToDo : Forecast
 codeunit 50600 "ForeCast Budgetline Management"
-#pragma warning restore AL0432
 {
     var
         C_KVS_ForecastsExistErr: Label 'Budget Line %1 is linked with forecasts, this line must not be deleted.';
         C_KVS_NoActivePSPMsg: Label 'There is no active PSP for job %1.';
+        C_KVS_NoPSPLineFoundMsg: Label 'For Work Package %1, Phase Code %2, Task Code %3, Step Code %4 no active pspline could be found.';
+        C_KVS_NoUpdateDetailLine: Label 'There exists related forecast detail lines, which will not be updated manually on change of field %1. Please check manually.';
 
-#pragma warning disable AL0432 // RollingPlanning
-    local procedure CheckLevelOfCalculationInJobForecastLine(var KVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line"; CurrFieldNumber: Integer)
-#pragma warning restore AL0432
+    local procedure CheckLevelOfCalculationInJobForecastLine(var JobForecastLineVar: Record "KVSPSAJob Forecast Line"; CurrFieldNoPar: Integer)
     var
-        Field: Record "Field";
-        JobForecastDetailLine: Record HISJobForecastDetailLine;
-        NoUpdateDetailLineMsg: Label 'There exists related forecast detail lines, which will not be updated manually on change of field %1. Please check manually.';
+        FieldLoc: Record "Field";
+        JobForecastDetailLineLoc: Record HISJobForecastDetailLine;
     begin
-        if CurrFieldNumber = 0 then
+        if CurrFieldNoPar = 0 then
             exit;
 
-        JobForecastDetailLine.Reset();
-        JobForecastDetailLine.SetRange("Job Forecast No.", KVSPSAJobForecastLine."Job Forecast No.");
-        JobForecastDetailLine.SetRange("Job Forecast Line No.", KVSPSAJobForecastLine."Line No.");
-        if JobForecastDetailLine.IsEmpty then
+        JobForecastDetailLineLoc.Reset();
+        JobForecastDetailLineLoc.SetRange("Job Forecast No.", JobForecastLineVar."Job Forecast No.");
+        JobForecastDetailLineLoc.SetRange("Job Forecast Line No.", JobForecastLineVar."Line No.");
+        if JobForecastDetailLineLoc.IsEmpty then
             exit;
 
-#pragma warning disable AL0432 // RollingPlanning
-        Field.Get(Database::"KVSPSAJob Forecast Line", CurrFieldNumber);
-#pragma warning restore AL0432
-        Message(NoUpdateDetailLineMsg, Field."Field Caption");
+        FieldLoc.Get(Database::"KVSPSAJob Forecast Line", CurrFieldNoPar);
+
+        Message(C_KVS_NoUpdateDetailLine, FieldLoc."Field Caption");
     end;
 
     local procedure CheckNegativeValue()
@@ -49,9 +46,7 @@ codeunit 50600 "ForeCast Budgetline Management"
         exit(not KVSPSAJobPSPHeader.IsEmpty);
     end;
 
-#pragma warning disable AL0432 // RollingPlanning
     local procedure FindPSPLineForForeCastLine(KVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line"; var KVSPSAJobPSPLine: Record KVSPSAJobPSPLine): Boolean
-#pragma warning restore AL0432
     begin
         KVSPSAJobPSPLine.Reset();
         KVSPSAJobPSPLine.SetAutoCalcFields(KVSPSAJobPSPLine."Usage Total Cost (LCY)");
@@ -65,15 +60,12 @@ codeunit 50600 "ForeCast Budgetline Management"
         exit(KVSPSAJobPSPLine.FindFirst());
     end;
 
-#pragma warning disable AL0432 // RollingPlanning
     local procedure UpdatePSPLineFromReleasedForecastLine(KVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line")
-#pragma warning restore AL0432    
     var
         KVSPSAJobPSPLine: Record KVSPSAJobPSPLine;
-        NoPSPLineFoundMsg: Label 'For Work Package %1, Phase Code %2, Task Code %3, Step Code %4 no active pspline could be found.';
     begin
         if not FindPSPLineForForeCastLine(KVSPSAJobForecastLine, KVSPSAJobPSPLine) then begin
-            Message(NoPSPLineFoundMsg, KVSPSAJobForecastLine."Work Package Code", KVSPSAJobForecastLine."Phase Code", KVSPSAJobForecastLine."Task Code", KVSPSAJobForecastLine."Step Code");
+            Message(C_KVS_NoPSPLineFoundMsg, KVSPSAJobForecastLine."Work Package Code", KVSPSAJobForecastLine."Phase Code", KVSPSAJobForecastLine."Task Code", KVSPSAJobForecastLine."Step Code");
             exit;
         end;
 
@@ -84,7 +76,6 @@ codeunit 50600 "ForeCast Budgetline Management"
             KVSPSAJobPSPLine."Job Progress %" := 0
         else
             KVSPSAJobPSPLine."Job Progress %" := Round(KVSPSAJobPSPLine."Usage Total Cost (LCY)" / KVSPSAJobPSPLine.HISTotalCostLCYFC * 100, 0.01);
-#pragma warning disable AL0432 // RollingPlanning
         KVSPSAJobPSPLine.HISFCOverheadLevel1LCY := KVSPSAJobForecastLine.HISFCOverheadLevel1LCY;
         KVSPSAJobPSPLine.HISFCOverheadLevel2LCY := KVSPSAJobForecastLine.HISFCOverheadLevel2LCY;
         KVSPSAJobPSPLine.HISFCAdministrationOhLCY := KVSPSAJobForecastLine.HISFCAdministrationOhLCY;
@@ -92,7 +83,7 @@ codeunit 50600 "ForeCast Budgetline Management"
         KVSPSAJobPSPLine.HISFCRiskOverheadLCY := KVSPSAJobForecastLine.HISFCRiskOverheadLCY;
         KVSPSAJobPSPLine.HISFCInterestOverheadLCY := KVSPSAJobForecastLine.HISFCInterestOverheadLCY;
         KVSPSAJobPSPLine.HISFCTotalCostWithOverheadLCY := KVSPSAJobForecastLine.HISFCTotalCostWithOhLCY;
-#pragma warning restore AL0432
+
         KVSPSAJobPSPLine.Modify(false);
     end;
 
@@ -113,25 +104,20 @@ codeunit 50600 "ForeCast Budgetline Management"
         end;
     end;
 
-#pragma warning disable AL0432 // RollingPlanning
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Line", OnBeforeValidateEvent, "H Forecast", false, false)]
     local procedure CheckLevelOfCalculationBeforeValidateHForecastInJobForecastLine(var Rec: Record "KVSPSAJob Forecast Line"; var xRec: Record "KVSPSAJob Forecast Line"; CurrFieldNo: Integer)
-#pragma warning restore AL0432    
     begin
         CheckLevelOfCalculationInJobForecastLine(Rec, CurrFieldNo);
     end;
 
-#pragma warning disable AL0432 // RollingPlanning
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Line", OnBeforeValidateEvent, "MC Forecast", false, false)]
     local procedure CheckLevelOfCalculationBeforeValidateMCForecastInJobForecastLine(var Rec: Record "KVSPSAJob Forecast Line"; var xRec: Record "KVSPSAJob Forecast Line"; CurrFieldNo: Integer)
-#pragma warning restore AL0432
     begin
         CheckLevelOfCalculationInJobForecastLine(Rec, CurrFieldNo);
     end;
-#pragma warning disable AL0432 // RollingPlanning
+
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Line", OnBeforeValidateEvent, "Sales Profit Forecast", false, false)]
     local procedure CheckLevelOfCalculationBeforeValidateSalesProfitForecastInJobForecastLine(var Rec: Record "KVSPSAJob Forecast Line"; var xRec: Record "KVSPSAJob Forecast Line"; CurrFieldNo: Integer)
-#pragma warning restore AL0432
     begin
         CheckLevelOfCalculationInJobForecastLine(Rec, CurrFieldNo);
     end;
@@ -162,27 +148,24 @@ codeunit 50600 "ForeCast Budgetline Management"
         if Rec."Sales Profit Forecast" < 0 then
             CheckNegativeValue();
     end;
-#pragma warning disable AL0432 // RollingPlanning
+
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Header", OnAfterDeleteEvent, '', false, false)]
     local procedure DeleteJobForecastDetailLinesAfterDeleteJobForecastHeader(var Rec: Record "KVSPSAJob Forecast Header"; RunTrigger: Boolean)
-#pragma warning restore AL0432
     var
-        JobForecastDetailLine: Record HISJobForecastDetailLine;
+        JobForecastDetailLineLoc: Record HISJobForecastDetailLine;
     begin
         if Rec.IsTemporary or
            not RunTrigger
         then
             exit;
 
-        JobForecastDetailLine.Reset();
-        JobForecastDetailLine.SetRange("Job Forecast No.", Rec."No.");
-        JobForecastDetailLine.DeleteAll(true);
+        JobForecastDetailLineLoc.Reset();
+        JobForecastDetailLineLoc.SetRange("Job Forecast No.", Rec."No.");
+        JobForecastDetailLineLoc.DeleteAll(true);
     end;
 
-#pragma warning disable AL0432 // RollingPlanning
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Line", OnAfterDeleteEvent, '', false, false)]
     local procedure DeleteJobForecastDetailLinesAfterDeleteJobForecastLine(var Rec: Record "KVSPSAJob Forecast Line"; RunTrigger: Boolean)
-#pragma warning restore AL0432
     var
         JobForecastDetailLineLoc: Record HISJobForecastDetailLine;
     begin
@@ -195,42 +178,36 @@ codeunit 50600 "ForeCast Budgetline Management"
         JobForecastDetailLineLoc.DeleteAll(true);
     end;
 
-#pragma warning disable AL0432 // RollingPlanning
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions", KVSPSAOnBeforeInsertJobForecastLineFromPSPLine, '', false, false)]
     local procedure FillDimensionsBeforeInsertJobForecastLineFromPSPLine(var JobForecastLine: Record "KVSPSAJob Forecast Line"; var JobPSPLine: Record KVSPSAJobPSPLine)
     begin
         JobForecastLine."HISShortcut Dimension 1 Code" := JobPSPLine."Shortcut Dimension 1 Code";
         JobForecastLine."HISShortcut Dimension 2 Code" := JobPSPLine."Shortcut Dimension 2 Code";
     end;
-#pragma warning restore AL0432
 
-#pragma warning disable AL0432 // RollingPlanning
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Header", OnAfterValidateEvent, "Job No.", false, false)]
     local procedure FillJobInfosInForecastHeaderOnValidateJobNo(var Rec: Record "KVSPSAJob Forecast Header"; var xRec: Record "KVSPSAJob Forecast Header"; CurrFieldNo: Integer)
     var
-        Job: Record Job;
+        JobLoc: Record Job;
     begin
         if Rec."Job No." = '' then begin
             Rec.HISJobResponsibilityCenter := '';
             Rec.HISJobPersonResponsible := '';
             Rec.HISJobPersonResponsibleSubst := '';
         end else begin
-            Job.Get(Rec."Job No.");
-            Rec.HISJobResponsibilityCenter := Job."KVSPSAResponsibility Center";
-            Rec.HISJobPersonResponsible := Job."Person Responsible";
-            Rec.HISJobPersonResponsibleSubst := Job.KVSPSAPersonResponsibleSubstit;
+            JobLoc.Get(Rec."Job No.");
+            Rec.HISJobResponsibilityCenter := JobLoc."KVSPSAResponsibility Center";
+            Rec.HISJobPersonResponsible := JobLoc."Person Responsible";
+            Rec.HISJobPersonResponsibleSubst := JobLoc.KVSPSAPersonResponsibleSubstit;
         end;
         Rec.CalcFields(Rec.HISJobResponsibleName, Rec."HISJob Responsible Subst. Name");
     end;
-#pragma warning restore AL0432
 
-#pragma warning disable AL0432 // RollingPlanning
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions", KVSPSAOnAfterReOpenedForecast, '', false, false)]
     local procedure UpdateLastVersionPSPLinesOnReopen(var JobForecastHeader: Record "KVSPSAJob Forecast Header")
     var
         LastReleasedVersionKVSPSAJobForecastHeader: Record "KVSPSAJob Forecast Header";
         KVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line";
-#pragma warning restore AL0432 
         KVSPSAJobPSPLine: Record KVSPSAJobPSPLine;
     begin
         if not ExistsActiveJobPSP(JobForecastHeader."Job No.") then begin
@@ -274,26 +251,25 @@ codeunit 50600 "ForeCast Budgetline Management"
         end;
     end;
 
-#pragma warning disable AL0432 // RollingPlanning
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions", KVSPSAOnAfterReleasedForecast, '', false, false)]
     local procedure UpdatePSPLinesOnRelease(var JobForecastHeader: Record "KVSPSAJob Forecast Header")
     var
-        KVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line";
-#pragma warning restore AL0432
+        JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
     begin
         if not ExistsActiveJobPSP(JobForecastHeader."Job No.") then begin
             Message(C_KVS_NoActivePSPMsg, JobForecastHeader."Job No.");
             exit;
         end;
 
-        KVSPSAJobForecastLine.Reset();
-        KVSPSAJobForecastLine.SetRange("Job Forecast No.", JobForecastHeader."No.");
-        KVSPSAJobForecastLine.SetRange(Type, KVSPSAJobForecastLine.Type::"Work Package");
-        if not KVSPSAJobForecastLine.FindSet(false) then
+        JobForecastLineLoc.Reset();
+        JobForecastLineLoc.SetRange("Job Forecast No.", JobForecastHeader."No.");
+        JobForecastLineLoc.SetRange(Type, JobForecastLineLoc.Type::"Work Package");
+        if not JobForecastLineLoc.FindSet(false) then
             exit;
 
         repeat
-            UpdatePSPLineFromReleasedForecastLine(KVSPSAJobForecastLine);
-        until KVSPSAJobForecastLine.Next() = 0;
+            UpdatePSPLineFromReleasedForecastLine(JobForecastLineLoc);
+        until JobForecastLineLoc.Next() = 0;
     end;
 }
+#pragma warning restore AL0432

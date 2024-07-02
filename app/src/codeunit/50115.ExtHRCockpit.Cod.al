@@ -1,4 +1,4 @@
-codeunit 50115 HISExtHRCockpit
+codeunit 50115 "HISExt. HR Cockpit"
 {
     var
         GlobalHRCockpitSetup: Record "KVSPSAHR Cockpit Setup";
@@ -9,7 +9,8 @@ codeunit 50115 HISExtHRCockpit
         C_KVS_ModuleDeactivatedErr: Label 'The usage of the module %2 is not defined in %1.';
         C_KVS_NameChangeQst: Label '%1 is different to the employee name. The employee name will be used as %1. Do you want to go on with your selection?';
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSATVHRCockpitMgt, KVSPSATVOnBeforeModifyEmployeeFieldLineTVXInInitTempVisionEmployeeWorkTimes, '', false, false)]
+    // TODO - New PSA
+    // [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSATVHRCockpitMgt, KVSPSATVOnBeforeModifyEmployeeFieldLineTVXInInitTempVisionEmployeeWorkTimes, '', false, false)]
     local procedure ChangeValidationSequencenBeforeModifyEmployeeFieldLineTVXInInitTempVisionEmployeeWorkTimes(var KVSPSAHRCockpit: Record "KVSPSAHR Cockpit"; var EmployeeFieldLineTVX: Record EmployeeFieldLineTVX)
     begin
         EmployeeFieldLineTVX."Superior No. 1 mandatory" := false;
@@ -76,7 +77,8 @@ codeunit 50115 HISExtHRCockpit
                 Error(SetupMissingErr, GlobalHRCockpitSetup.TableCaption, UserId);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSATC HR Cockpit", KVSPSATCOnAfterFillGlobalDimensionsBeforeModifyCRKEmployee, '', false, false)]
+    // TODO - New PSA
+    // [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSATC HR Cockpit", KVSPSATCOnAfterUpsertCRKEmployee, '', false, false)]
     local procedure KVSPSATCOnAfterUpsertCRKEmployee(var CRKEmployee: Record "CRK Employee"; var KVSPSAHRCockpit: Record "KVSPSAHR Cockpit")
     begin
         if KVSPSAHRCockpit."Country/Region Code" <> '' then
@@ -181,7 +183,10 @@ codeunit 50115 HISExtHRCockpit
     local procedure TransferOwnFieldsOnFillFieldsFromResource(var HRCockpit: Record "KVSPSAHR Cockpit"; Resource: Record Resource)
     begin
         HRCockpit."HISEffort Type Code" := Resource."HISEffort Type Code";
+
     end;
+
+
 
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnUpsertEmployeeAfterModifyEmployee, '', false, false)]
     local procedure TransferOwnFieldsOnUpsertEmployee(var HRCockpit: Record "KVSPSAHR Cockpit"; var Employee: Record Employee)
@@ -209,8 +214,9 @@ codeunit 50115 HISExtHRCockpit
             Resource.Validate("Vendor No.", HRCockpit."KVSPSATC Vendor No.");
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSATCOnFillFieldsAfterGetCRKEmployee2, '', false, false)]
-    local procedure TransferOwnFieldsOnUpsertTEEmployee(var KVSPSAHRCockpit: Record "KVSPSAHR Cockpit"; CRKEmployee: Record "CRK Employee");
+    // Todo mit PSA 23.5 oder später, nutzung von  KVSPSATCOnFillFieldsAfterGetCRKEmployee2 - mit VAR
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSATCOnFillFieldsAfterGetCRKEmployee, '', false, false)]
+    local procedure TransferOwnFieldsOnUpsertTEEmployee(KVSPSAHRCockpit: Record "KVSPSAHR Cockpit"; CRKEmployee: Record "CRK Employee");
     var
         ShortCutDimArrLoc: array[8] of Code[20];
     begin

@@ -1,6 +1,7 @@
 codeunit 50135 HISExtendKVSKBASalesLib
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSKBASalesLib, OnBeforeTransferProductCommissionGroup, '', false, false)]
+    // New KBA
+    // [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSKBASalesLib, OnBeforeTransferProductCommissionGroup, '', false, false)]
     local procedure CheckJobGroupBeforeOnBeforeTransferProductCommissionGroup(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     begin
         IsHandled := UseCommissionGroupFromJob(SalesLine);

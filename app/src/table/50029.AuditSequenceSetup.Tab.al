@@ -5,7 +5,7 @@ table 50029 "HISAudit Sequence Setup"
 
     fields
     {
-        field(1; "Audit Type"; Enum HISAuditType)
+        field(1; "Audit Type"; Enum HISAuditTypes)
         {
             Caption = 'Audit Type';
         }
@@ -59,7 +59,7 @@ table 50029 "HISAudit Sequence Setup"
         {
             Caption = 'Reference Name';
         }
-        field(10; "Audit Period"; Enum HISAuditPeriod)
+        field(10; "Audit Period"; Enum HISAuditPeriods)
         {
             Caption = 'Audit Period';
         }

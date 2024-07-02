@@ -4,9 +4,9 @@ report 50500 HISUpdateAddition
     Caption = 'Update Addition';
     Permissions = tabledata "Job Ledger Entry" = rm,
                   tabledata HISJobForecastDetailLine = rm,
-#pragma warning disable AL0432 // RollingPlanning
+#pragma warning disable AL0432 // TODO: - Replace with Rolling Planning
                   tabledata "KVSPSAJob Forecast Line" = rm,
-#pragma warning restore AL0432
+#pragma warning restore AL0432 // TODO: - Replace with Rolling Planning
                   tabledata "KVSPSA Job Budget Entry" = rm,
                   tabledata KVSPSAJobPSPLine = rm,
                   tabledata "KVSPSA Job Account Entry" = rm;
@@ -130,12 +130,14 @@ report 50500 HISUpdateAddition
                 end;
             }
 
-#pragma warning disable AL0432 // RollingPlanning
+#pragma warning disable AL0432 // TODO: - Forecast Redesign on Rolling Planning
             dataitem("Job Forecast Line"; "KVSPSAJob Forecast Line")
-#pragma warning restore AL0432
+#pragma warning restore AL0432 // TODO: - Forecast Redesign on Rolling Planning
             {
                 DataItemLink = "Job No." = field("No.");
+#pragma warning disable AL0254 // TODO: - Rolling Planning
                 DataItemTableView = sorting("Job No.");
+#pragma warning restore AL0254 // TODO: - Rolling Planning
 
                 trigger OnAfterGetRecord()
                 begin

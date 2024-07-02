@@ -768,21 +768,21 @@ page 50013 "HISJob Cockpit"
         }
         area(FactBoxes)
         {
-            part(KVSPSAJobFactBox; "KVSPSAJob FactBox")
+            part(Control60187; "KVSPSAJob FactBox")
             {
                 SubPageLink = "No." = field("No.");
             }
-            part(PSAADVJobAdvanceFactbox; KVSPSAADVJobAdvanceFactbox)
+            part(Control60190; KVSPSAADVJobAdvanceFactbox)
             {
                 SubPageLink = "HISVT Job No." = field("No.");
                 Visible = false;
             }
-            part(JobNoOfPricesFactbox; "Job No. of Prices FactBox")
+            part(Control60193; "Job No. of Prices FactBox")
             {
                 SubPageLink = "No." = field("No.");
                 Visible = false;
             }
-            part(JobWIPRecognitionFactbox; "Job WIP/Recognition FactBox")
+            part(Control60192; "Job WIP/Recognition FactBox")
             {
                 SubPageLink = "No." = field("No.");
                 Visible = false;
@@ -794,9 +794,9 @@ page 50013 "HISJob Cockpit"
     {
         area(Navigation)
         {
-            group("Job")
+            group("&Job")
             {
-                Caption = 'Job';
+                Caption = '&Job';
                 Image = Job;
                 action("Excel Export")
                 {
@@ -832,7 +832,7 @@ page 50013 "HISJob Cockpit"
                 }
                 action("Co&mments")
                 {
-                    Caption = 'Comments';
+                    Caption = 'Co&mments';
                     Image = ViewComments;
                     RunObject = page "Comment Sheet";
                     RunPageLink =
@@ -841,22 +841,24 @@ page 50013 "HISJob Cockpit"
                 }
                 action("<Action5025857>")
                 {
-                    Caption = 'Beginning Text';
+                    Caption = '&Beginning Text';
                     Image = BeginningText;
 
                     trigger OnAction()
                     begin
-                        Rec.KVSPSAShowPSPTextLinesForJob(Enum::KVSKBATextPosition::"Previous Text");
+                        // TODO next Project
+                        // Rec.KVSPSAShowPSPTextLinesForJob(Enum::KVSKBATextPosition::"Previous Text");
                     end;
                 }
                 action("<Action5025858>")
                 {
-                    Caption = 'Ending Text';
+                    Caption = '&Ending Text';
                     Image = EndingText;
 
                     trigger OnAction()
                     begin
-                        Rec.KVSPSAShowPSPTextLinesForJob(Enum::KVSKBATextPosition::"After Text");
+                        // TODO next Project
+                        // Rec.KVSPSAShowPSPTextLinesForJob(Enum::KVSKBATextPosition::"After Text");
                     end;
                 }
                 group(Dimensions)
@@ -874,7 +876,7 @@ page 50013 "HISJob Cockpit"
                     }
                     action("Dimensions-&Multiple")
                     {
-                        Caption = 'Dimensions-Multiple';
+                        Caption = 'Dimensions-&Multiple';
                         Image = DimensionSets;
 
                         trigger OnAction()
@@ -890,11 +892,11 @@ page 50013 "HISJob Cockpit"
                 }
                 group("E&ntries")
                 {
-                    Caption = 'Entries';
+                    Caption = 'E&ntries';
                     Image = Entries;
                     action("Ledger E&ntries")
                     {
-                        Caption = 'Ledger Entries';
+                        Caption = 'Ledger E&ntries';
                         Image = JobLedger;
                         Promoted = true;
                         PromotedCategory = Process;
@@ -948,7 +950,7 @@ page 50013 "HISJob Cockpit"
                 }
                 action("Interaction Log E&ntries")
                 {
-                    Caption = 'Interaction Log Entries';
+                    Caption = 'Interaction Log E&ntries';
                     Image = InteractionLog;
                     RunObject = page "Interaction Log Entries";
                     RunPageLink = "KVSPSAJob No." = field("No.");
@@ -958,7 +960,7 @@ page 50013 "HISJob Cockpit"
                 }
                 action("D&ocuments")
                 {
-                    Caption = 'Documents';
+                    Caption = 'D&ocuments';
                     Image = Navigate;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -978,32 +980,32 @@ page 50013 "HISJob Cockpit"
                 }
                 group("&Job Evaluation")
                 {
-                    Caption = 'Job Evaluation';
+                    Caption = '&Job Evaluation';
                     Image = WIP;
                     action("&Progress")
                     {
-                        Caption = 'Progress';
+                        Caption = '&Progress';
                         Image = WIP;
                         RunObject = page "KVSPSAJob Progress";
                         RunPageLink = "Job No." = field("No.");
                     }
                     action("Job &Evaluation Books")
                     {
-                        Caption = 'Job Evaluation Books';
+                        Caption = 'Job &Evaluation Books';
                         Image = DepreciationBooks;
                         RunObject = page "KVSPSAJob Evaluation Books";
                         RunPageLink = "Job No." = field("No.");
                     }
                     action("JobE&valuation")
                     {
-                        Caption = 'Job Evaluation';
+                        Caption = 'JobE&valuation';
                         Image = WIP;
                         RunObject = page "KVSPSAJob Evaluation";
                         RunPageLink = "No." = field("No.");
                     }
                     action("Evaluation &Templates")
                     {
-                        Caption = 'Evaluation Templates';
+                        Caption = 'Evaluation &Templates';
                         Image = Template;
                         RunObject = page "KVSPSAJob Evaluation Template";
                         RunPageLink = "Job No." = field("No.");
@@ -1011,7 +1013,7 @@ page 50013 "HISJob Cockpit"
                     }
                     action("&Posted Evaluation Templates")
                     {
-                        Caption = 'Posted Evaluation Templates';
+                        Caption = '&Posted Evaluation Templates';
                         Image = PostingEntries;
                         RunObject = page KVSPSAPostedJobEvalTemplatList;
                         RunPageLink = "Job No." = field("No.");
@@ -1021,7 +1023,7 @@ page 50013 "HISJob Cockpit"
                 separator(Action60064) { }
                 action("C&ontacts")
                 {
-                    Caption = 'Contacts';
+                    Caption = 'C&ontacts';
                     Image = ContactPerson;
                     RunObject = page "KVSPSAJob Contacts";
                     RunPageLink = "Job No." = field("No.");
@@ -1091,7 +1093,7 @@ page 50013 "HISJob Cockpit"
             }
             group("&Prices")
             {
-                Caption = 'Prices';
+                Caption = '&Prices';
                 Image = Price;
                 action("IC Partner Resource Prices")
                 {
@@ -1122,7 +1124,7 @@ page 50013 "HISJob Cockpit"
         {
             group("Plan&ning")
             {
-                Caption = 'Planning';
+                Caption = 'Plan&ning';
                 Image = Planning;
                 action(PSP)
                 {
@@ -1147,7 +1149,7 @@ page 50013 "HISJob Cockpit"
                 }
                 action("PSP with budget &view")
                 {
-                    Caption = 'PSP with budget view';
+                    Caption = 'PSP with budget &view';
                     Image = ProdBOMMatrixPerVersion;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -1179,7 +1181,7 @@ page 50013 "HISJob Cockpit"
                 }
                 action("&Job Budget / Actual Comparison")
                 {
-                    Caption = 'Job Budget / Actual Comparison';
+                    Caption = '&Job Budget / Actual Comparison';
                     Image = CalculatePlan;
                     Promoted = true;
                     PromotedCategory = Process;

@@ -393,7 +393,7 @@ page 50102 "HISHR Job Role Center"
             {
                 Caption = 'Soft-Terminal Full-Client (Vacation...)';
                 Image = History;
-                RunObject = page SoftTerminalAbsenceTVX;
+                RunObject = page SoftTerminalTVX;
             }
             action("Job G/L Journal")
             {

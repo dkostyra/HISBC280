@@ -1,8 +1,7 @@
-enum 50002 HISAuditDocumentType
+enum 50002 HISAuditDocumentTypes
 {
-    Caption = 'Audit Document Type';
-
-    value(0; Empty) { Caption = '', Locked = true; }
+    //OptionCaption = ' ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice,Quote';
+    value(0; Empty) { Caption = ''; }
     value(1; "Purchase Rcpt.") { Caption = 'Purchase Rcpt.'; }
     value(2; "Purchase Invoice") { Caption = 'Purchase Invoice'; }
     value(3; "Sales Shipment") { Caption = 'Sales Shipment'; }

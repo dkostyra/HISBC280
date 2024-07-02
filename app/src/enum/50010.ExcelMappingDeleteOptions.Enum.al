@@ -1,4 +1,4 @@
-enum 50010 HISExcelMappingDeleteOption
+enum 50010 HISExcelMappingDeleteOptions
 {
     //No,"Field Value","Record";
     value(0; "No.") { Caption = 'No.'; }

@@ -19,9 +19,10 @@ table 50021 "HISEPlan Log"
         {
             Caption = 'Time';
         }
-        field(4; Type; Enum HISEPlanLogType)
+        field(4; Type; Option)
         {
             Caption = 'Type';
+            OptionMembers = " ","Item Import","Item Export","BOM Import","BOM Export","Item Created","BOM Created","Item modified","BOM modified",Error;
         }
         field(5; "User ID"; Text[30])
         {

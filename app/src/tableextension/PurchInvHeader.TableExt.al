@@ -116,5 +116,6 @@ tableextension 50031 "HISPurch.Inv.Header" extends "Purch. Inv. Header"
     keys
     {
         key(HISKey1; "HISDocument Archived") { }
+        // TODO : Check with newer Version 24.0
     }
 }

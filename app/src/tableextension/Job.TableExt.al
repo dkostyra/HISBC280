@@ -613,21 +613,20 @@ tableextension 50038 HISJob extends Job
         C_KVS_IndFieldCaptionTxt: Label 'Individual Field %1';
         InternalErrorErr: Label 'Internal Error. Parameter is not valid.';
 
-    internal procedure AssistEditWithoutWriting(JobVar: Record Job): Boolean
+    procedure AssistEditWithoutWriting(JobVar: Record Job): Boolean
     var
         JobsSetup: Record "Jobs Setup";
         SingleInstanceMgtLoc: Codeunit HISSingleInstanceManagement;
-        SelectedNumberSeries: Boolean;
-        NoSeries: Codeunit "No. Series";
+        SelectedLoc: Boolean;
     begin
         JobsSetup.Get();
         JobsSetup.TestField("Job Nos.");
-        SelectedNumberSeries := NoSeries.LookupRelatedNoSeries(JobsSetup."Job Nos.", Rec."No. Series");
-        if SelectedNumberSeries then
-            SingleInstanceMgtLoc.SetJobNoSeries(Rec."No. Series")
+        SelectedLoc := NoSeriesMgt.SelectSeries(JobsSetup."Job Nos.", JobVar."No. Series", "No. Series");
+        if SelectedLoc then
+            SingleInstanceMgtLoc.SetJobNoSeries("No. Series")
         else
             SingleInstanceMgtLoc.SetJobNoSeries('');
-        exit(SelectedNumberSeries);
+        exit(SelectedLoc);
     end;
 
     procedure GetIndividualFieldCaption2(IndividualFieldNumber: Integer): Text

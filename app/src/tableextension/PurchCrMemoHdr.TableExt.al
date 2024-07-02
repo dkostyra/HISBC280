@@ -80,6 +80,9 @@ tableextension 50033 "HISPurch.Cr.Memo Hdr." extends "Purch. Cr. Memo Hdr."
     }
     keys
     {
-        key(HISKey1; "HISDocument Archived") { }
+        key(HISKey1; "HISDocument Archived")
+        {
+            // TODO : Check with Next Version
+        }
     }
 }

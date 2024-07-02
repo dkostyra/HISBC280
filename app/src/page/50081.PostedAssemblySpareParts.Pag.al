@@ -11,7 +11,7 @@ page 50081 HISPostedAssemblySpareParts
     SourceTable = "HISPosted Assembly Spare Part";
     SourceTableView = sorting("No.", Type, "Line No.")
                       order(ascending)
-                      where(Type = const(HISAssemblySparePartType::SparePart));
+                      where(Type = const("Spare Part"));
 
     layout
     {
@@ -29,7 +29,7 @@ page 50081 HISPostedAssemblySpareParts
                     var
                         AssemblyHeader: Record "Assembly Header";
                     begin
-                        if Rec.Type = Enum::HISAssemblySparePartType::SparePart then
+                        if Rec.Type = Rec.Type::"Spare Part" then
                             if AssemblyHeader.Get(AssemblyHeader."Document Type"::Order, Rec."No.") then
                                 Rec."Total Quantity" := AssemblyHeader."Quantity to Assemble (Base)" * Rec.Quantity;
                     end;

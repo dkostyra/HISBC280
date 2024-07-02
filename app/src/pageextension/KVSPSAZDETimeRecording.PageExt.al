@@ -43,7 +43,7 @@ pageextension 50241 "HISKVSPSAZDE Time Recording" extends "KVSPSAZDE Time Record
 
                     trigger OnAction()
                     var
-                        TimeCheckMgt: Codeunit HISTimeCheckMgt;
+                        TimeCheckMgt: Codeunit "HISTime Check Mgt.";
                     begin
                         TimeCheckMgt.CopyLastZDEtoZDE(HISGlobalResourceNo, Rec."Period Start");
                         CurrPage.Update(false);

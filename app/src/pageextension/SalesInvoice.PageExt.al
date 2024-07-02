@@ -40,7 +40,7 @@ pageextension 50022 "HISSales Invoice" extends "Sales Invoice"
                 var
                     NewAuditManagement: Codeunit "HISNew Audit Management";
                 begin
-                    NewAuditManagement.CreateAudit(Enum::HISAuditType::Customer, Rec."Sell-to Customer No.", Enum::HISAuditDocumentType::"Sales Invoice", Rec."No.", '', Rec."Document Date", Rec."KVSPSAJob No.");
+                    NewAuditManagement.CreateAudit(Enum::HISAuditTypes::Customer, Rec."Sell-to Customer No.", Enum::HISAuditDocumentTypes::"Sales Invoice", Rec."No.", '', Rec."Document Date", Rec."KVSPSAJob No.");
                 end;
             }
         }

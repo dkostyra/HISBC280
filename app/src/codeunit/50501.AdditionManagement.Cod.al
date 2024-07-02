@@ -70,16 +70,15 @@ codeunit 50501 HISAdditionManagement
           JobForecastDetailLine.FCSalesOverheadLCY, JobForecastDetailLine.FCAdministrationOhLCY, JobForecastDetailLine.FCRiskOverheadLCY, JobForecastDetailLine.FCInterestOverheadLCY);
     end;
 
-#pragma warning disable AL0432 // RollingPlanning
+    [Obsolete('Move to Rolling Planning', '23.1')]
+#pragma warning disable AL0432 // TODO: - Rolling Planning
     local procedure CalculateAdditionsInJobForecastLine(var KVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line")
-#pragma warning restore AL0432
+#pragma warning restore AL0432 // TODO: - Rolling Planning
     begin
         CalculateFields(
           KVSPSAJobForecastLine."Job No.", KVSPSAJobForecastLine.GetGeneralProductPostingGroup(), KVSPSAJobForecastLine."Starting Date", KVSPSAJobForecastLine."Total EAC", 0,
-#pragma warning disable AL0432 // RollingPlanning          
           KVSPSAJobForecastLine.HISFCOverheadLevel1LCY, KVSPSAJobForecastLine.HISFCOverheadLevel2LCY, KVSPSAJobForecastLine.HISFCTotalCostWithOhLCY,
           KVSPSAJobForecastLine.HISFCSalesOverheadLCY, KVSPSAJobForecastLine.HISFCAdministrationOhLCY, KVSPSAJobForecastLine.HISFCRiskOverheadLCY, KVSPSAJobForecastLine.HISFCInterestOverheadLCY);
-#pragma warning restore AL0432
     end;
 
     local procedure CalculateAdditionsInPSAJobPSPLine(var KVSPSAJobPSPLine: Record KVSPSAJobPSPLine)
@@ -232,18 +231,21 @@ codeunit 50501 HISAdditionManagement
     begin
         exit(Round(BaseValue, GlobalGeneralLedgerSetup."Amount Rounding Precision"));
     end;
-
-#pragma warning disable AL0432 // RollingPlanning
+    // ToDo : Forecast
+    [Obsolete('Move to Rolling Planning', '23.1')]
+#pragma warning disable AL0432 // TODO: -  Rolling Planning
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Line", OnBeforeInsertEvent, '', false, false)]
     local procedure CalculateAdditionsBeforeInsertJobForecastLine(var Rec: Record "KVSPSAJob Forecast Line")
-#pragma warning restore AL0432 
+#pragma warning restore AL0432 // TODO: -  Rolling Planning
     begin
         if Rec.IsTemporary then
             exit;
 
         if Rec.CurrentCompany <> CompanyName then
             Error(CompanyNotHandledErr);
+#pragma warning disable AL0432 // TODO: -  Rolling Planning
         CalculateAdditionsInJobForecastLine(Rec);
+#pragma warning restore AL0432 // TODO: -  Rolling Planning
     end;
 
     [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeInsertEvent, '', false, false)]
@@ -268,17 +270,19 @@ codeunit 50501 HISAdditionManagement
         CalculateAdditionsInForecastDetailLine(Rec);
     end;
 
-#pragma warning disable AL0432 // RollingPlanning
+#pragma warning disable AL0432 // TODO: -  Rolling Planning
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Line", OnBeforeModifyEvent, '', false, false)]
     local procedure CalculateAdditionsBeforeModifyJobForecastLine(var Rec: Record "KVSPSAJob Forecast Line"; var xRec: Record "KVSPSAJob Forecast Line")
-#pragma warning restore AL0432
+#pragma warning restore AL0432 // TODO: -  Rolling Planning
     begin
         if Rec.IsTemporary then
             exit;
 
         if Rec.CurrentCompany <> CompanyName then
             Error(CompanyNotHandledErr);
+#pragma warning disable AL0432 // TODO: -  Rolling Planning
         CalculateAdditionsInJobForecastLine(Rec);
+#pragma warning restore AL0432 // TODO: -  Rolling Planning
     end;
 
     [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeModifyEvent, '', false, false)]

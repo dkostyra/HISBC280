@@ -188,4 +188,7 @@ pageextension 50261 HISKVSPSAJobPSPUsageLine extends "KVSPSA Job PSP Usage Line"
             }
         }
     }
+
+    var
+        GlobalMySumStyle: Text;  // TODO PSA 24.3 (?) - Delete Variable, Variable from PSA should be accessible then.
 }

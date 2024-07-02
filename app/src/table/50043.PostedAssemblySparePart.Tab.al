@@ -9,9 +9,11 @@ table 50043 "HISPosted Assembly Spare Part"
         {
             Caption = 'No.';
         }
-        field(2; Type; Enum HISAssemblySparePartType)
+        field(2; Type; Option)
         {
             Caption = 'Type';
+            OptionCaption = 'Spare Part,Coverage';
+            OptionMembers = "Spare Part",Coverage;
         }
         field(3; "Line No."; Integer)
         {

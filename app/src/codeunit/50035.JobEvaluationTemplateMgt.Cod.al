@@ -39,26 +39,28 @@ codeunit 50035 HISJobEvaluationTemplateMgt
     local procedure CalcNotInvRes(var JobAcc: Record "KVSPSAJob Account"; var JobEvalTemplLine: Record KVSPSAJobEvaluationTemplateLi; StartDate: Date; EndDate: Date) ColValue: Decimal;
     var
         JobLedgerEntry: Record "Job Ledger Entry";
-        Resource: Record Resource;
+        Res: Record Resource;
         i: Integer;
-        ResFilter: TextBuilder;
+        ResFilter: Text;
     begin
         ColValue := 0;
 
+        ResFilter := '';
         i := 1;
-        Resource.Reset();
-        Resource.SetRange(KVSPSAExternal, true);
-        Resource.SetRange("KVSPSAUse Purch. Inv. Ledger", true);
-        if Resource.FindFirst() then
+        Res.Reset();
+        Res.SetRange(Type, Enum::"Resource Type"::KVSPSAExtern);
+        Res.SetRange("KVSPSAUse Purch. Inv. Ledger", true);
+        if Res.FindFirst() then
             repeat
                 if i = 1 then
-                    ResFilter.Append(Resource."No.")
+                    ResFilter := Res."No."
                 else
-                    ResFilter.Append('|' + Resource."No.");
+                    ResFilter := ResFilter + '|' + Res."No.";
                 i := i + 1;
-            until Resource.Next() = 0;
+            until Res.Next() = 0;
 
-        JobLedgerEntry.SetCurrentKey("Job No.", "Entry Type", "KVSPSAJob Account No.", Type, "Posting Date");
+        JobLedgerEntry.SetCurrentKey(
+  "Job No.", "Entry Type", "KVSPSAJob Account No.", Type, "Posting Date");
         JobLedgerEntry.FilterGroup(2);
         JobLedgerEntry.SetFilter("Job No.", JobEvalTemplLine."Job No.");
         JobLedgerEntry.FilterGroup(0);
@@ -69,7 +71,7 @@ codeunit 50035 HISJobEvaluationTemplateMgt
             JobLedgerEntry.SetFilter("KVSPSAJob Account No.", JobAcc.Totaling);
         JobLedgerEntry.SetRange(JobLedgerEntry."Posting Date", StartDate, EndDate);
         JobLedgerEntry.SetRange(Type, JobLedgerEntry.Type::Resource);
-        JobLedgerEntry.SetFilter("No.", ResFilter.ToText());
+        JobLedgerEntry.SetFilter("No.", ResFilter);
         JobLedgerEntry.SetRange(KVSPSAPostPurchInvLedgEntry, 0);
         JobLedgerEntry.SetRange("KVSPSAAdd. Purch. Entry Link", 0);
         JobLedgerEntry.SetRange(KVSPSAAddPurchValueEntryLink, 0);
@@ -97,7 +99,8 @@ codeunit 50035 HISJobEvaluationTemplateMgt
         exit(ColValue);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAJobEvaluationTemplateMgt, KVSPSAOnAfterCalculatedColValueBeforeTraceCalculationInCalcJob, '', false, false)]
+    // TODO - NEXT PSA
+    // [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAJobEvaluationTemplateMgt, KVSPSAOnAfterCalculatedColValueBeforeTraceCalculationInCalcJob, '', false, false)]
     local procedure CalcWithAdditionOnCalcJob(var JobEvaluationTemplateLine: Record KVSPSAJobEvaluationTemplateLi; var JobLedgerEntry: Record "Job Ledger Entry"; EvaluationBook: Record "KVSPSAEvaluation Book"; var AmountFieldNo: Integer; var ColValue: Decimal)
     begin
         if JobEvaluationTemplateLine.Costline then begin
@@ -116,7 +119,8 @@ codeunit 50035 HISJobEvaluationTemplateMgt
             ColValue := -GetTotalPriceWithAdditionTypeJobLedgerEntry(JobEvaluationTemplateLine, JobLedgerEntry);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAJobEvaluationTemplateMgt, KVSPSAOnAfterCalculatedColValueBeforeTraceCalculationInCalcJobAcc, '', false, false)]
+    // TODO - NEXT PSA
+    //  [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAJobEvaluationTemplateMgt, KVSPSAOnAfterCalculatedColValueBeforeTraceCalculationInCalcJobAcc, '', false, false)]
     local procedure CalcWithAdditionOnCalcJobAcc(var JobEvaluationTemplateLine: Record KVSPSAJobEvaluationTemplateLi; var JobAccountEntry: Record "KVSPSA Job Account Entry"; EvaluationBook: Record "KVSPSAEvaluation Book"; var AmountFieldNo: Integer; var ColValue: Decimal)
     begin
         if JobEvaluationTemplateLine."Use Unit Costs" then

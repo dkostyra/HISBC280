@@ -17,7 +17,7 @@ table 50013 "HISEquipment Check Entry"
             Caption = 'Entry No.';
             Editable = false;
         }
-        field(3; "Entry Type"; Enum HISEquipmentEntryType)
+        field(3; "Entry Type"; Enum HISEquipmentEntryTypes)
         {
             Caption = 'Entry Type';
         }
@@ -86,7 +86,7 @@ table 50013 "HISEquipment Check Entry"
                 end;
             end;
         }
-        field(7; "Test Result"; Enum HISEquipmentTestResult)
+        field(7; "Test Result"; Enum HISEquipmentTestResults)
         {
             Caption = 'Test Result';
 
@@ -94,12 +94,12 @@ table 50013 "HISEquipment Check Entry"
             begin
                 TestField("Entry Type", "Entry Type"::Test);
                 if "Test Result" <> "Test Result"::Empty then begin
-                    if "Test Result" in ["Test Result"::Okay, "Test Result"::NotOkay, "Test Result"::NotApplicable] then
+                    if "Test Result" in ["Test Result"::okay, "Test Result"::"not okay", "Test Result"::"not applicable"] then
                         if Date > Today then begin
                             if Confirm(txtConfResult) then
                                 Validate(Open, false)
                             else
-                                "Test Result" := HISEquipmentTestResult::Empty;
+                                "Test Result" := HISEquipmentTestResults::Empty;
                         end else begin
                             Open := false;
                             Validate(Open);
@@ -138,7 +138,7 @@ table 50013 "HISEquipment Check Entry"
                         TestField(Date);
                         CreateNewTestEntry();
                     end else
-                        "Test Result" := HISEquipmentTestResult::Empty;
+                        "Test Result" := HISEquipmentTestResults::Empty;
             end;
         }
         field(11; "Equipment No."; Code[20])
@@ -198,7 +198,7 @@ table 50013 "HISEquipment Check Entry"
         {
             Caption = 'Promised Test Date';
         }
-        field(102; Type; Enum HISEquipmentType)
+        field(102; Type; Enum HISEquipmentTypes)
         {
             CalcFormula = lookup(HISEquipment.Type where("Equipment No." = field("Equipment No.")));
             Caption = 'Type';
@@ -374,7 +374,7 @@ table 50013 "HISEquipment Check Entry"
                 EquipmentCheckEntry."Entry Type" := Rec."Entry Type";
                 EquipmentCheckEntry."Entry Date" := Today;
                 EquipmentCheckEntry."Test Type" := EquipmentTestType.Code;
-                if "Test Result" = "Test Result"::NotOkay then
+                if "Test Result" = "Test Result"::"not okay" then
                     EquipmentCheckEntry.Date := Today
                 else
                     EquipmentCheckEntry.Date := CalcDate(EquipmentTestType."Test Interval", Rec.Date);

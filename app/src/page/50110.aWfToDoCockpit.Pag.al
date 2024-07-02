@@ -33,7 +33,7 @@ page 50110 "HISaWf To-Do Cockpit"
         {
             action(ControlAssignto)
             {
-                Caption = 'Show Source';
+                Caption = '&Show Source';
                 Gesture = LeftSwipe;
                 Image = Delegate;
                 Promoted = true;
