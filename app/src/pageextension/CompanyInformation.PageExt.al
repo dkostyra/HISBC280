@@ -9,6 +9,26 @@ pageextension 50001 "HISCompany Information" extends "Company Information"
                 ApplicationArea = All;
             }
         }
+        addlast(KVSKBADocumentsGroup)
+        {
+            group(HISDocumentSettings)
+            {
+                Caption = 'HIS Document Settings', Comment = 'HIS Belegeinstellungen';
+
+                field(HISMasterDocLayoutVariant; Rec.HISMasterDocLayoutVariant)
+                {
+                    ApplicationArea = All;
+                }
+                field(HISMasterDocFooterVariant; Rec.HISMasterDocFooterVariant)
+                {
+                    ApplicationArea = All;
+                }
+                field(HISMasterDocLogoPaddingLeft; Rec.HISMasterDocLogoPaddingLeft)
+                {
+                    ApplicationArea = All;
+                }
+            }
+        }
     }
     actions
     {
