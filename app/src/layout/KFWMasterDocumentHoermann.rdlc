@@ -14775,7 +14775,6 @@
                                               <PaddingBottom>1pt</PaddingBottom>
                                             </Style>
                                           </Textbox>
-                                          <rd:Selected>true</rd:Selected>
                                         </CellContents>
                                       </TablixCell>
                                       <TablixCell>
@@ -38092,7 +38091,7 @@
         <Height>132.9cm</Height>
         <Style />
       </Body>
-      <Width>19.7cm</Width>
+      <Width>19.8cm</Width>
       <Page>
         <PageHeader>
           <Height>4cm</Height>
@@ -38144,7 +38143,9 @@
                 <Hidden>=iif(Code.GetStaticData("LogoPos") = "3",false,true)</Hidden>
               </Visibility>
               <DataElementOutput>NoOutput</DataElementOutput>
-              <Style />
+              <Style>
+                <PaddingLeft>=Code.GetHISMasterDocLogoPaddingLeft(Last(Fields!LineFields.Value, "DataSet_Result"))</PaddingLeft>
+              </Style>
             </Image>
             <Textbox Name="CompanyAddrLeft1">
               <CanGrow>true</CanGrow>
@@ -38618,7 +38619,7 @@
           <Style />
         </PageHeader>
         <PageFooter>
-          <Height>2.228cm</Height>
+          <Height>3.1cm</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
@@ -38810,468 +38811,12 @@
 	 "WhiteSmoke")</BackgroundColor>
               </Style>
             </Textbox>
-            <Textbox Name="FooterText_Left1">
-              <CanGrow>true</CanGrow>
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>=Code.GetDocumentData("FooterText_Left1")</Value>
-                      <Style>
-                        <FontFamily>=Code.GetDefaultFont()</FontFamily>
-                        <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style />
-                </Paragraph>
-              </Paragraphs>
-              <Top>0.3cm</Top>
-              <Left>1.588cm</Left>
-              <Height>0.25cm</Height>
-              <Width>4.6cm</Width>
-              <ZIndex>6</ZIndex>
-              <Visibility>
-                <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
-              </Visibility>
-              <DataElementOutput>NoOutput</DataElementOutput>
-              <Style>
-                <PaddingLeft>2pt</PaddingLeft>
-              </Style>
-            </Textbox>
-            <Textbox Name="FooterText_Left2">
-              <CanGrow>true</CanGrow>
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>=Code.GetDocumentData("FooterText_Left2")</Value>
-                      <Style>
-                        <FontFamily>=Code.GetDefaultFont()</FontFamily>
-                        <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style />
-                </Paragraph>
-              </Paragraphs>
-              <Top>0.6cm</Top>
-              <Left>1.588cm</Left>
-              <Height>0.25cm</Height>
-              <Width>4.6cm</Width>
-              <ZIndex>7</ZIndex>
-              <Visibility>
-                <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
-              </Visibility>
-              <DataElementOutput>NoOutput</DataElementOutput>
-              <Style>
-                <PaddingLeft>2pt</PaddingLeft>
-              </Style>
-            </Textbox>
-            <Textbox Name="FooterText_Left3">
-              <CanGrow>true</CanGrow>
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>=Code.GetDocumentData("FooterText_Left3")</Value>
-                      <Style>
-                        <FontFamily>=Code.GetDefaultFont()</FontFamily>
-                        <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style />
-                </Paragraph>
-              </Paragraphs>
-              <Top>0.9cm</Top>
-              <Left>1.588cm</Left>
-              <Height>0.25cm</Height>
-              <Width>4.6cm</Width>
-              <ZIndex>8</ZIndex>
-              <Visibility>
-                <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
-              </Visibility>
-              <DataElementOutput>NoOutput</DataElementOutput>
-              <Style>
-                <PaddingLeft>2pt</PaddingLeft>
-              </Style>
-            </Textbox>
-            <Textbox Name="FooterText_Left4">
-              <CanGrow>true</CanGrow>
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>=Code.GetDocumentData("FooterText_Left4")</Value>
-                      <Style>
-                        <FontFamily>=Code.GetDefaultFont()</FontFamily>
-                        <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style />
-                </Paragraph>
-              </Paragraphs>
-              <Top>1.2cm</Top>
-              <Left>1.588cm</Left>
-              <Height>0.25cm</Height>
-              <Width>4.6cm</Width>
-              <ZIndex>9</ZIndex>
-              <Visibility>
-                <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
-              </Visibility>
-              <DataElementOutput>NoOutput</DataElementOutput>
-              <Style>
-                <PaddingLeft>2pt</PaddingLeft>
-              </Style>
-            </Textbox>
-            <Textbox Name="FooterText_Center_Left1">
-              <CanGrow>true</CanGrow>
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>=Code.GetDocumentData("FooterText_Center_Left1")</Value>
-                      <Style>
-                        <FontFamily>=Code.GetDefaultFont()</FontFamily>
-                        <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style />
-                </Paragraph>
-              </Paragraphs>
-              <Top>0.3cm</Top>
-              <Left>6.35cm</Left>
-              <Height>0.25cm</Height>
-              <Width>4.6cm</Width>
-              <ZIndex>10</ZIndex>
-              <Visibility>
-                <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
-              </Visibility>
-              <DataElementOutput>NoOutput</DataElementOutput>
-              <Style />
-            </Textbox>
-            <Textbox Name="FooterText_Center_Left2">
-              <CanGrow>true</CanGrow>
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>=Code.GetDocumentData("FooterText_Center_Left2")</Value>
-                      <Style>
-                        <FontFamily>=Code.GetDefaultFont()</FontFamily>
-                        <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style />
-                </Paragraph>
-              </Paragraphs>
-              <Top>0.6cm</Top>
-              <Left>6.35cm</Left>
-              <Height>0.25cm</Height>
-              <Width>4.6cm</Width>
-              <ZIndex>11</ZIndex>
-              <Visibility>
-                <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
-              </Visibility>
-              <DataElementOutput>NoOutput</DataElementOutput>
-              <Style />
-            </Textbox>
-            <Textbox Name="FooterText_Center_Left3">
-              <CanGrow>true</CanGrow>
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>=Code.GetDocumentData("FooterText_Center_Left3")</Value>
-                      <Style>
-                        <FontFamily>=Code.GetDefaultFont()</FontFamily>
-                        <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style />
-                </Paragraph>
-              </Paragraphs>
-              <Top>0.9cm</Top>
-              <Left>6.35cm</Left>
-              <Height>0.25cm</Height>
-              <Width>4.6cm</Width>
-              <ZIndex>12</ZIndex>
-              <Visibility>
-                <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
-              </Visibility>
-              <DataElementOutput>NoOutput</DataElementOutput>
-              <Style />
-            </Textbox>
-            <Textbox Name="FooterText_Center_Left4">
-              <CanGrow>true</CanGrow>
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>=Code.GetDocumentData("FooterText_Center_Left4")</Value>
-                      <Style>
-                        <FontFamily>=Code.GetDefaultFont()</FontFamily>
-                        <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style />
-                </Paragraph>
-              </Paragraphs>
-              <Top>1.2cm</Top>
-              <Left>6.35cm</Left>
-              <Height>0.25cm</Height>
-              <Width>4.6cm</Width>
-              <ZIndex>13</ZIndex>
-              <Visibility>
-                <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
-              </Visibility>
-              <DataElementOutput>NoOutput</DataElementOutput>
-              <Style />
-            </Textbox>
-            <Textbox Name="FooterText_Center_Right1">
-              <CanGrow>true</CanGrow>
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>=Code.GetDocumentData("FooterText_Center_Right1")</Value>
-                      <Style>
-                        <FontFamily>=Code.GetDefaultFont()</FontFamily>
-                        <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style />
-                </Paragraph>
-              </Paragraphs>
-              <Top>0.3cm</Top>
-              <Left>11.1cm</Left>
-              <Height>0.25cm</Height>
-              <Width>4.6cm</Width>
-              <ZIndex>14</ZIndex>
-              <Visibility>
-                <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
-              </Visibility>
-              <DataElementOutput>NoOutput</DataElementOutput>
-              <Style />
-            </Textbox>
-            <Textbox Name="FooterText_Center_Right2">
-              <CanGrow>true</CanGrow>
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>=Code.GetDocumentData("FooterText_Center_Right2")</Value>
-                      <Style>
-                        <FontFamily>=Code.GetDefaultFont()</FontFamily>
-                        <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style />
-                </Paragraph>
-              </Paragraphs>
-              <Top>0.6cm</Top>
-              <Left>11.1cm</Left>
-              <Height>0.25cm</Height>
-              <Width>4.6cm</Width>
-              <ZIndex>15</ZIndex>
-              <Visibility>
-                <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
-              </Visibility>
-              <DataElementOutput>NoOutput</DataElementOutput>
-              <Style />
-            </Textbox>
-            <Textbox Name="FooterText_Center_Right3">
-              <CanGrow>true</CanGrow>
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>=Code.GetDocumentData("FooterText_Center_Right3")</Value>
-                      <Style>
-                        <FontFamily>=Code.GetDefaultFont()</FontFamily>
-                        <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style />
-                </Paragraph>
-              </Paragraphs>
-              <Top>0.9cm</Top>
-              <Left>11.1cm</Left>
-              <Height>0.25cm</Height>
-              <Width>4.6cm</Width>
-              <ZIndex>16</ZIndex>
-              <Visibility>
-                <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
-              </Visibility>
-              <DataElementOutput>NoOutput</DataElementOutput>
-              <Style />
-            </Textbox>
-            <Textbox Name="FooterText_Center_Right4">
-              <CanGrow>true</CanGrow>
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>=Code.GetDocumentData("FooterText_Center_Right4")</Value>
-                      <Style>
-                        <FontFamily>=Code.GetDefaultFont()</FontFamily>
-                        <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style />
-                </Paragraph>
-              </Paragraphs>
-              <Top>1.2cm</Top>
-              <Left>11.1cm</Left>
-              <Height>0.25cm</Height>
-              <Width>4.6cm</Width>
-              <ZIndex>17</ZIndex>
-              <Visibility>
-                <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
-              </Visibility>
-              <DataElementOutput>NoOutput</DataElementOutput>
-              <Style />
-            </Textbox>
-            <Textbox Name="FooterText_Right1">
-              <CanGrow>true</CanGrow>
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>=Code.GetDocumentData("FooterText_Right1")</Value>
-                      <Style>
-                        <FontFamily>=Code.GetDefaultFont()</FontFamily>
-                        <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style />
-                </Paragraph>
-              </Paragraphs>
-              <Top>0.3cm</Top>
-              <Left>15.9cm</Left>
-              <Height>0.25cm</Height>
-              <Width>3.7cm</Width>
-              <ZIndex>18</ZIndex>
-              <Visibility>
-                <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
-              </Visibility>
-              <DataElementOutput>NoOutput</DataElementOutput>
-              <Style />
-            </Textbox>
-            <Textbox Name="FooterText_Right2">
-              <CanGrow>true</CanGrow>
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>=Code.GetDocumentData("FooterText_Right2")</Value>
-                      <Style>
-                        <FontFamily>=Code.GetDefaultFont()</FontFamily>
-                        <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style />
-                </Paragraph>
-              </Paragraphs>
-              <Top>0.6cm</Top>
-              <Left>15.9cm</Left>
-              <Height>0.25cm</Height>
-              <Width>3.7cm</Width>
-              <ZIndex>19</ZIndex>
-              <Visibility>
-                <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
-              </Visibility>
-              <DataElementOutput>NoOutput</DataElementOutput>
-              <Style />
-            </Textbox>
-            <Textbox Name="FooterText_Right3">
-              <CanGrow>true</CanGrow>
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>=Code.GetDocumentData("FooterText_Right3")</Value>
-                      <Style>
-                        <FontFamily>=Code.GetDefaultFont()</FontFamily>
-                        <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style />
-                </Paragraph>
-              </Paragraphs>
-              <Top>0.9cm</Top>
-              <Left>15.9cm</Left>
-              <Height>0.25cm</Height>
-              <Width>3.7cm</Width>
-              <ZIndex>20</ZIndex>
-              <Visibility>
-                <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
-              </Visibility>
-              <DataElementOutput>NoOutput</DataElementOutput>
-              <Style />
-            </Textbox>
-            <Textbox Name="FooterText_Right4">
-              <CanGrow>true</CanGrow>
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>=Code.GetDocumentData("FooterText_Right4")</Value>
-                      <Style>
-                        <FontFamily>=Code.GetDefaultFont()</FontFamily>
-                        <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style />
-                </Paragraph>
-              </Paragraphs>
-              <Top>1.2cm</Top>
-              <Left>15.9cm</Left>
-              <Height>0.25cm</Height>
-              <Width>3.7cm</Width>
-              <ZIndex>21</ZIndex>
-              <Visibility>
-                <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
-              </Visibility>
-              <DataElementOutput>NoOutput</DataElementOutput>
-              <Style />
-            </Textbox>
             <Rectangle Name="FooterSpacerRect">
               <KeepTogether>true</KeepTogether>
               <Top>0.2cm</Top>
               <Height>1.8cm</Height>
               <Width>1.5cm</Width>
-              <ZIndex>22</ZIndex>
+              <ZIndex>6</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -39295,7 +38840,7 @@
               <Left>0.8cm</Left>
               <Height>0.1cm</Height>
               <Width>0.3cm</Width>
-              <ZIndex>23</ZIndex>
+              <ZIndex>7</ZIndex>
               <Visibility>
                 <Hidden>=Code.SetRunningTotal2(Sum(ReportItems!MT_CarryAmount2.Value), Globals!PageNumber)</Hidden>
               </Visibility>
@@ -39326,7 +38871,7 @@
               <Left>1.2cm</Left>
               <Height>0.1cm</Height>
               <Width>0.3cm</Width>
-              <ZIndex>24</ZIndex>
+              <ZIndex>8</ZIndex>
               <Visibility>
                 <Hidden>=Code.ClearRunningTotal2(Globals!PageNumber, ReportItems!LastPageControl.Value)</Hidden>
               </Visibility>
@@ -39340,6 +38885,1378 @@
                 <PaddingBottom>2pt</PaddingBottom>
               </Style>
             </Textbox>
+            <Rectangle Name="FooterStdRect">
+              <ReportItems>
+                <Textbox Name="FooterText_Left1">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("FooterText_Left1")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Height>0.09cm</Height>
+                  <Width>4.6cm</Width>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style>
+                    <PaddingLeft>2pt</PaddingLeft>
+                  </Style>
+                </Textbox>
+                <Textbox Name="FooterText_Left2">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("FooterText_Left2")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.1cm</Top>
+                  <Height>0.09cm</Height>
+                  <Width>4.6cm</Width>
+                  <ZIndex>1</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style>
+                    <PaddingLeft>2pt</PaddingLeft>
+                  </Style>
+                </Textbox>
+                <Textbox Name="FooterText_Left3">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("FooterText_Left3")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.2cm</Top>
+                  <Height>0.09cm</Height>
+                  <Width>4.6cm</Width>
+                  <ZIndex>2</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style>
+                    <PaddingLeft>2pt</PaddingLeft>
+                  </Style>
+                </Textbox>
+                <Textbox Name="FooterText_Left4">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("FooterText_Left4")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.3cm</Top>
+                  <Height>0.09cm</Height>
+                  <Width>4.6cm</Width>
+                  <ZIndex>3</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style>
+                    <PaddingLeft>2pt</PaddingLeft>
+                  </Style>
+                </Textbox>
+                <Textbox Name="FooterText_Center_Left1">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("FooterText_Center_Left1")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Left>4.7cm</Left>
+                  <Height>0.09cm</Height>
+                  <Width>4.7cm</Width>
+                  <ZIndex>4</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style />
+                </Textbox>
+                <Textbox Name="FooterText_Center_Left2">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("FooterText_Center_Left2")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.1cm</Top>
+                  <Left>4.7cm</Left>
+                  <Height>0.09cm</Height>
+                  <Width>4.7cm</Width>
+                  <ZIndex>5</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style />
+                </Textbox>
+                <Textbox Name="FooterText_Center_Left3">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("FooterText_Center_Left3")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.2cm</Top>
+                  <Left>4.7cm</Left>
+                  <Height>0.09cm</Height>
+                  <Width>4.7cm</Width>
+                  <ZIndex>6</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style />
+                </Textbox>
+                <Textbox Name="FooterText_Center_Left4">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("FooterText_Center_Left4")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.3cm</Top>
+                  <Left>4.7cm</Left>
+                  <Height>0.09cm</Height>
+                  <Width>4.7cm</Width>
+                  <ZIndex>7</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style />
+                </Textbox>
+                <Textbox Name="FooterText_Center_Right1">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("FooterText_Center_Right1")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Left>9.5cm</Left>
+                  <Height>0.09cm</Height>
+                  <Width>4.7cm</Width>
+                  <ZIndex>8</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style />
+                </Textbox>
+                <Textbox Name="FooterText_Center_Right2">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("FooterText_Center_Right2")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.1cm</Top>
+                  <Left>9.5cm</Left>
+                  <Height>0.09cm</Height>
+                  <Width>4.7cm</Width>
+                  <ZIndex>9</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style />
+                </Textbox>
+                <Textbox Name="FooterText_Center_Right3">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("FooterText_Center_Right3")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.2cm</Top>
+                  <Left>9.5cm</Left>
+                  <Height>0.09cm</Height>
+                  <Width>4.7cm</Width>
+                  <ZIndex>10</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style />
+                </Textbox>
+                <Textbox Name="FooterText_Center_Right4">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("FooterText_Center_Right4")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.3cm</Top>
+                  <Left>9.5cm</Left>
+                  <Height>0.09cm</Height>
+                  <Width>4.7cm</Width>
+                  <ZIndex>11</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style />
+                </Textbox>
+                <Textbox Name="FooterText_Right1">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("FooterText_Right1")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Left>14.3cm</Left>
+                  <Height>0.09cm</Height>
+                  <Width>3.8cm</Width>
+                  <ZIndex>12</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style />
+                </Textbox>
+                <Textbox Name="FooterText_Right2">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("FooterText_Right2")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.1cm</Top>
+                  <Left>14.3cm</Left>
+                  <Height>0.09cm</Height>
+                  <Width>3.8cm</Width>
+                  <ZIndex>13</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style />
+                </Textbox>
+                <Textbox Name="FooterText_Right3">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("FooterText_Right3")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.2cm</Top>
+                  <Left>14.3cm</Left>
+                  <Height>0.09cm</Height>
+                  <Width>3.8cm</Width>
+                  <ZIndex>14</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style />
+                </Textbox>
+                <Textbox Name="FooterText_Right4">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("FooterText_Right4")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.3cm</Top>
+                  <Left>14.3cm</Left>
+                  <Height>0.09cm</Height>
+                  <Width>3.8cm</Width>
+                  <ZIndex>15</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style />
+                </Textbox>
+              </ReportItems>
+              <KeepTogether>true</KeepTogether>
+              <Top>0.3cm</Top>
+              <Left>1.55cm</Left>
+              <Height>0.39cm</Height>
+              <Width>18.2cm</Width>
+              <ZIndex>9</ZIndex>
+              <Visibility>
+                <Hidden>=IIF(Code.GetStaticData("HISFooterVariant") &lt; "2", False, True)</Hidden>
+              </Visibility>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+              </Style>
+            </Rectangle>
+            <Rectangle Name="Footer2ColFirst4Lines">
+              <ReportItems>
+                <Textbox Name="FooterText24_Left1">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("FooterText_Left1")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Height>0.09cm</Height>
+                  <Width>5.3cm</Width>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style>
+                    <PaddingLeft>2pt</PaddingLeft>
+                  </Style>
+                </Textbox>
+                <Textbox Name="FooterText24_Left2">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("FooterText_Left2")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.1cm</Top>
+                  <Height>0.09cm</Height>
+                  <Width>5.3cm</Width>
+                  <ZIndex>1</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style>
+                    <PaddingLeft>2pt</PaddingLeft>
+                  </Style>
+                </Textbox>
+                <Textbox Name="FooterText24_Left3">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("FooterText_Left3")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.2cm</Top>
+                  <Height>0.09cm</Height>
+                  <Width>5.3cm</Width>
+                  <ZIndex>2</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style>
+                    <PaddingLeft>2pt</PaddingLeft>
+                  </Style>
+                </Textbox>
+                <Textbox Name="FooterText24_Left4">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("FooterText_Left4")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.3cm</Top>
+                  <Height>0.09cm</Height>
+                  <Width>5.3cm</Width>
+                  <ZIndex>3</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style>
+                    <PaddingLeft>2pt</PaddingLeft>
+                  </Style>
+                </Textbox>
+                <Textbox Name="FooterText24_Center1">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("HISFooterText_Center1")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Left>5.4cm</Left>
+                  <Height>0.09cm</Height>
+                  <Width>12.7cm</Width>
+                  <ZIndex>4</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style />
+                </Textbox>
+                <Textbox Name="FooterText24_Center2">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("HISFooterText_Center2")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.1cm</Top>
+                  <Left>5.4cm</Left>
+                  <Height>0.09cm</Height>
+                  <Width>12.7cm</Width>
+                  <ZIndex>5</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style />
+                </Textbox>
+                <Textbox Name="FooterText24_Center3">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("HISFooterText_Center3")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.2cm</Top>
+                  <Left>5.4cm</Left>
+                  <Height>0.09cm</Height>
+                  <Width>12.7cm</Width>
+                  <ZIndex>6</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style />
+                </Textbox>
+                <Textbox Name="FooterText24_Center4">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("HISFooterText_Center4")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.3cm</Top>
+                  <Left>5.4cm</Left>
+                  <Height>0.09cm</Height>
+                  <Width>12.7cm</Width>
+                  <ZIndex>7</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style />
+                </Textbox>
+              </ReportItems>
+              <KeepTogether>true</KeepTogether>
+              <Top>0.7cm</Top>
+              <Left>1.55cm</Left>
+              <Height>0.39cm</Height>
+              <Width>18.2cm</Width>
+              <ZIndex>10</ZIndex>
+              <Visibility>
+                <Hidden>=IIF(Code.GetStaticData("HISFooterVariant") &gt; "1", False, True)</Hidden>
+              </Visibility>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+              </Style>
+            </Rectangle>
+            <Rectangle Name="Footer2ColLast5Lines">
+              <ReportItems>
+                <Textbox Name="FooterText29_Left5">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("HISFooterText_Left5")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Height>0.09cm</Height>
+                  <Width>5.3cm</Width>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style>
+                    <PaddingLeft>2pt</PaddingLeft>
+                  </Style>
+                </Textbox>
+                <Textbox Name="FooterText29_Left6">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("HISFooterText_Left6")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.1cm</Top>
+                  <Height>0.09cm</Height>
+                  <Width>5.3cm</Width>
+                  <ZIndex>1</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style>
+                    <PaddingLeft>2pt</PaddingLeft>
+                  </Style>
+                </Textbox>
+                <Textbox Name="FooterText29_Left7">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("HISFooterText_Left7")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.2cm</Top>
+                  <Height>0.09cm</Height>
+                  <Width>5.3cm</Width>
+                  <ZIndex>2</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style>
+                    <PaddingLeft>2pt</PaddingLeft>
+                  </Style>
+                </Textbox>
+                <Textbox Name="FooterText29_Left8">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("HISFooterText_Left8")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.3cm</Top>
+                  <Height>0.09cm</Height>
+                  <Width>5.3cm</Width>
+                  <ZIndex>3</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style>
+                    <PaddingLeft>2pt</PaddingLeft>
+                  </Style>
+                </Textbox>
+                <Textbox Name="FooterText29_Left9">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("HISFooterText_Left9")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.4cm</Top>
+                  <Height>0.09cm</Height>
+                  <Width>5.3cm</Width>
+                  <ZIndex>4</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style>
+                    <PaddingLeft>2pt</PaddingLeft>
+                  </Style>
+                </Textbox>
+                <Textbox Name="HISFooterText29_Center5">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("HISFooterText_Center5")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Left>5.4cm</Left>
+                  <Height>0.09cm</Height>
+                  <Width>12.7cm</Width>
+                  <ZIndex>5</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style />
+                </Textbox>
+                <Textbox Name="FooterText29_Center6">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("HISFooterText_Center6")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.1cm</Top>
+                  <Left>5.4cm</Left>
+                  <Height>0.09cm</Height>
+                  <Width>12.7cm</Width>
+                  <ZIndex>6</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style />
+                </Textbox>
+                <Textbox Name="FooterText29_Center7">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("HISFooterText_Center7")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.2cm</Top>
+                  <Left>5.4cm</Left>
+                  <Height>0.09cm</Height>
+                  <Width>12.7cm</Width>
+                  <ZIndex>7</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style />
+                </Textbox>
+                <Textbox Name="FooterText29_Center8">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("HISFooterText_Center8")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.3cm</Top>
+                  <Left>5.4cm</Left>
+                  <Height>0.09cm</Height>
+                  <Width>12.7cm</Width>
+                  <ZIndex>8</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style />
+                </Textbox>
+                <Textbox Name="FooterText29_Center9">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("HISFooterText_Center9")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.4cm</Top>
+                  <Left>5.4cm</Left>
+                  <Height>0.09cm</Height>
+                  <Width>12.7cm</Width>
+                  <ZIndex>9</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style />
+                </Textbox>
+              </ReportItems>
+              <KeepTogether>true</KeepTogether>
+              <Top>1.1cm</Top>
+              <Left>1.55cm</Left>
+              <Height>0.49cm</Height>
+              <Width>18.2cm</Width>
+              <ZIndex>11</ZIndex>
+              <Visibility>
+                <Hidden>=IIF(Code.GetStaticData("HISFooterVariant") = "2", False, True)</Hidden>
+              </Visibility>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+              </Style>
+            </Rectangle>
+            <Rectangle Name="Footer2ColLast5LinesLogo">
+              <ReportItems>
+                <Textbox Name="FooterText29Logo_Left5">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("HISFooterText_Left5")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Height>0.09cm</Height>
+                  <Width>5.3cm</Width>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style>
+                    <PaddingLeft>2pt</PaddingLeft>
+                  </Style>
+                </Textbox>
+                <Textbox Name="FooterText29Logo_Left6">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("HISFooterText_Left6")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.1cm</Top>
+                  <Height>0.09cm</Height>
+                  <Width>5.3cm</Width>
+                  <ZIndex>1</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style>
+                    <PaddingLeft>2pt</PaddingLeft>
+                  </Style>
+                </Textbox>
+                <Textbox Name="FooterText29Logo_Left7">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("HISFooterText_Left7")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.2cm</Top>
+                  <Height>0.09cm</Height>
+                  <Width>5.3cm</Width>
+                  <ZIndex>2</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style>
+                    <PaddingLeft>2pt</PaddingLeft>
+                  </Style>
+                </Textbox>
+                <Textbox Name="FooterText29Logo_Left8">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("HISFooterText_Left8")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.3cm</Top>
+                  <Height>0.09cm</Height>
+                  <Width>5.3cm</Width>
+                  <ZIndex>3</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style>
+                    <PaddingLeft>2pt</PaddingLeft>
+                  </Style>
+                </Textbox>
+                <Textbox Name="FooterText29Logo_Left9">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("HISFooterText_Left9")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.4cm</Top>
+                  <Height>0.09cm</Height>
+                  <Width>5.3cm</Width>
+                  <ZIndex>4</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style>
+                    <PaddingLeft>2pt</PaddingLeft>
+                  </Style>
+                </Textbox>
+                <Textbox Name="HISFooterText29Logo_Center5">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("HISFooterText_Center5")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Left>5.4cm</Left>
+                  <Height>0.09cm</Height>
+                  <Width>9.3cm</Width>
+                  <ZIndex>5</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style />
+                </Textbox>
+                <Textbox Name="FooterText29Logo_Center6">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("HISFooterText_Center6")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.1cm</Top>
+                  <Left>5.4cm</Left>
+                  <Height>0.09cm</Height>
+                  <Width>9.3cm</Width>
+                  <ZIndex>6</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style />
+                </Textbox>
+                <Textbox Name="FooterText29Logo_Center7">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("HISFooterText_Center7")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.2cm</Top>
+                  <Left>5.4cm</Left>
+                  <Height>0.09cm</Height>
+                  <Width>9.3cm</Width>
+                  <ZIndex>7</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style />
+                </Textbox>
+                <Textbox Name="FooterText29Logo_Center8">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("HISFooterText_Center8")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.3cm</Top>
+                  <Left>5.4cm</Left>
+                  <Height>0.09cm</Height>
+                  <Width>9.3cm</Width>
+                  <ZIndex>8</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style />
+                </Textbox>
+                <Textbox Name="FooterText29Logo_Center9">
+                  <CanGrow>true</CanGrow>
+                  <KeepTogether>true</KeepTogether>
+                  <Paragraphs>
+                    <Paragraph>
+                      <TextRuns>
+                        <TextRun>
+                          <Value>=Code.GetDocumentData("HISFooterText_Center9")</Value>
+                          <MarkupType>HTML</MarkupType>
+                          <Style>
+                            <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                            <FontSize>=Code.GetDefaultFooterFontSize(Last(Fields!LineFields.Value, "DataSet_Result"))</FontSize>
+                          </Style>
+                        </TextRun>
+                      </TextRuns>
+                      <Style />
+                    </Paragraph>
+                  </Paragraphs>
+                  <Top>0.4cm</Top>
+                  <Left>5.4cm</Left>
+                  <Height>0.09cm</Height>
+                  <Width>9.3cm</Width>
+                  <ZIndex>9</ZIndex>
+                  <Visibility>
+                    <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0",TRUE,FALSE)</Hidden>
+                  </Visibility>
+                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <Style />
+                </Textbox>
+                <Image Name="Footer29_Logo">
+                  <Source>Database</Source>
+                  <Value>=Fields!Picture3.Value</Value>
+                  <MIMEType>image/jpeg</MIMEType>
+                  <Sizing>FitProportional</Sizing>
+                  <Left>14.8cm</Left>
+                  <Height>1.4cm</Height>
+                  <Width>3.3cm</Width>
+                  <ZIndex>10</ZIndex>
+                  <Style>
+                    <Border>
+                      <Style>None</Style>
+                    </Border>
+                    <BottomBorder>
+                      <Color>Black</Color>
+                      <Style>Solid</Style>
+                      <Width>0.25pt</Width>
+                    </BottomBorder>
+                  </Style>
+                </Image>
+              </ReportItems>
+              <KeepTogether>true</KeepTogether>
+              <Top>1.6cm</Top>
+              <Left>1.55cm</Left>
+              <Height>1.4cm</Height>
+              <Width>18.2cm</Width>
+              <ZIndex>12</ZIndex>
+              <Visibility>
+                <Hidden>=IIF(Code.GetStaticData("HISFooterVariant") = "3", False, True)</Hidden>
+              </Visibility>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+              </Style>
+            </Rectangle>
           </ReportItems>
           <Style />
         </PageFooter>
@@ -39916,6 +40833,18 @@ Public Function GetFieldValueFromFieldsEntry(ByVal Value As String, Key As Strin
       Return Right(Value,Len(Value) - Len(Key) - 1)
    End If
    Return ""
+End Function
+
+' HIS Extensions:
+
+Public Function GetHISMasterDocLogoPaddingLeft (StaticFieldData as String) as String
+  Dim HISMasterDocLogoPaddingLeft as String
+  HISMasterDocLogoPaddingLeft= GetLineDataDirect(StaticFieldData , "HISMasterDocLogoPaddingLeft") 
+  If HISMasterDocLogoPaddingLeft &lt;&gt; ""
+     Return Replace(HISMasterDocLogoPaddingLeft, ",", ".")
+  Else 
+    Return "0mm"
+  End If
 End Function
 
 </Code>
