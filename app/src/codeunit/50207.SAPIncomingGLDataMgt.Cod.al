@@ -1,13 +1,5 @@
 codeunit 50207 "HISSAP Incoming G/L Data Mgt."
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-12-10  stw     134         Created
-    //                         134         added functionality for status = ignored
-
     trigger OnRun()
     var
         SAPGLDataBufferLoc: Record "HISSAP G/L Data Buffer";
@@ -216,21 +208,16 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
         SAPIncGLDataErrorLogLoc."Line No." := LineNoLoc;
         case ErrorTypePar of
             0:
-
                 SAPIncGLDataErrorLogLoc.Description := StrSubstNo(C_AccUnitErr, SAPGLDataBufferVar."Accounting Unit", TableNamePar);
             1:
-
                 SAPIncGLDataErrorLogLoc.Description := StrSubstNo(C_ValuenotExistsErr, SAPGLDataBufferVar."G/L Account", SAPGLDataBufferVar.FieldCaption("G/L Account"), TableNamePar);
             2:
-
                 SAPIncGLDataErrorLogLoc.Description := StrSubstNo(C_ValuenotExistsErr, SAPGLDataBufferVar."Cost Center", SAPGLDataBufferVar.FieldCaption("Cost Center"), TableNamePar);
             3: // Error from function FillGenJnlLine
-
                 SAPIncGLDataErrorLogLoc.Description := StrSubstNo(C_GenJnlLineFillErr, TableNamePar);
             4: // Error from function PostGenJnlLine
-
                 SAPIncGLDataErrorLogLoc.Description := StrSubstNo(C_PostingErr, TableNamePar);
         end;
-        SAPIncGLDataErrorLogLoc.Insert(false);
+        SAPIncGLDataErrorLogLoc.Insert();
     end;
 }

@@ -171,7 +171,7 @@ table 50210 "HISSanction Data Protocol"
             trigger OnValidate()
             var
                 usersetuploc: Record "User Setup";
-                ZerberusSanctionCheckMgt: Codeunit "Zerberus Sanction Check Mgt.";
+                ZerberusSanctionCheckMgt: Codeunit "HISZerberusSanctionCheckMgt";
                 ReleaseCurrRecQst: Label 'Do you want to release the current record?';
             begin
                 TestField("Release Reason");
