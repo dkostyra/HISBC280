@@ -121,10 +121,10 @@ codeunit 50081 "HISKWP Mgt"
         rLog: Record "HISEPlan Log";
     begin
         if pType = pType::BOM then begin
-            rLog.SetFilter(Type, '%1|%2', rLog.Type::"BOM Import", rLog.Type::Error);
+            rLog.SetFilter(Type, '%1|%2', rLog.Type::BOMImport, rLog.Type::Error);
             rLog.SetFilter("BOM No.", '<>%1', '');
         end else
-            rLog.SetFilter(Type, '%1|%2', rLog.Type::"Item Import", rLog.Type::Error);
+            rLog.SetFilter(Type, '%1|%2', rLog.Type::ItemImport, rLog.Type::Error);
         //rLog.SETFILTER("Item No.",'<>%1','');
         rLog.DeleteAll();
     end;
@@ -210,7 +210,7 @@ codeunit 50081 "HISKWP Mgt"
         DocCount += 1;
     end;
 
-    local procedure InsertLog(pType: Option " ","Item Import","Item Export","BOM Import","BOM Export","Item Created","BOM Created","Item modified","BOM modified",Error; "pNo.": Text[250]; pFilename: Text; pBOMFactor: Decimal; pEPlanNo: Text[100]; pDescription: Text[250]; IsBOM: Boolean)
+    local procedure InsertLog(pType: Enum HISEPlanLogType; "pNo.": Text[250]; pFilename: Text; pBOMFactor: Decimal; pEPlanNo: Text[100]; pDescription: Text[250]; IsBOM: Boolean)
     var
         rLog: Record "HISEPlan Log";
     begin
@@ -222,55 +222,55 @@ codeunit 50081 "HISKWP Mgt"
         rLog.Description := pDescription;
         rLog."Import Entry No." := GlobalEntryNo;
         case pType of
-            pType::"Item Import":
+            Enum::HISEPlanLogType::ItemImport:
                 begin
                     rLog."Item No." := "pNo.";
                     if pDescription = '' then
                         rLog.Description := StrSubstNo(txtItemImport, "pNo.");
                 end;
-            pType::"Item Export":
+            Enum::HISEPlanLogType::ItemExport:
                 begin
                     rLog."Item No." := "pNo.";
                     if pDescription = '' then
                         rLog.Description := StrSubstNo(txtItemExport, "pNo.");
                 end;
-            pType::"BOM Import":
+            Enum::HISEPlanLogType::BOMImport:
                 begin
                     rLog."BOM No." := "pNo.";
                     if pDescription = '' then
                         rLog.Description := StrSubstNo(txtBOMImport, "pNo.");
                 end;
-            pType::"BOM Export":
+            Enum::HISEPlanLogType::BOMExport:
                 begin
                     rLog."BOM No." := "pNo.";
                     if pDescription = '' then
                         rLog.Description := StrSubstNo(txtBOMExport, "pNo.");
                 end;
-            pType::"Item Created":
+            Enum::HISEPlanLogType::ItemCreated:
                 begin
                     rLog."Item No." := "pNo.";
                     if pDescription = '' then
                         rLog.Description := StrSubstNo(txtItemCreated, "pNo.");
                 end;
-            pType::"BOM Created":
+            Enum::HISEPlanLogType::BOMCreated:
                 begin
                     rLog."BOM No." := "pNo.";
                     if pDescription = '' then
                         rLog.Description := StrSubstNo(txtBOMCreted, "pNo.");
                 end;
-            pType::"Item modified":
+            Enum::HISEPlanLogType::ItemModified:
                 begin
                     rLog."Item No." := "pNo.";
                     if pDescription = '' then
                         rLog.Description := StrSubstNo(txtItemCreated, "pNo.");
                 end;
-            pType::"BOM modified":
+            Enum::HISEPlanLogType::BOMModified:
                 begin
                     rLog."BOM No." := "pNo.";
                     if pDescription = '' then
                         rLog.Description := StrSubstNo(txtBOMCreted, "pNo.");
                 end;
-            pType::Error:
+            Enum::HISEPlanLogType::Error:
                 begin
                     if IsBOM then
                         rLog."BOM No." := "pNo."
@@ -296,8 +296,6 @@ codeunit 50081 "HISKWP Mgt"
         TempXMLNodeList: XmlNodeList;
     begin
         CurrXMLNode1 := CurrXMLNode;
-        // case Format(CurrXMLNode1.NodeType) of
-        //     'Element':
         if CurrXMLNode1.IsXmlElement then begin
             CurrElementName := e.Name;
             CurrElementValue := CurrXMLNode1.AsXmlElement().InnerText;
@@ -308,9 +306,6 @@ codeunit 50081 "HISKWP Mgt"
             InsertDataField(1, CurrLineNo, CurrColNo, Format(CurrXMLNode1.AsXmlElement().InnerText), CurrElementName);
             GlobalEntryNo := rData."Line No.";
             TempXMLAttribList := e.Attributes();
-            // for k := 0 to TempXMLAttribList.Count - 1 do
-            //     // ReadChildNode(TempXMLAttribList.Item(k));
-            //     ReadChildNode(CurrXMLElement, CurrXMLNode1);
             foreach XMLAttrib in TempXMLAttribList do begin
                 XMLNode1 := XMLAttrib.AsXmlNode();
                 ReadChildNode(XMLNode1);
@@ -318,12 +313,7 @@ codeunit 50081 "HISKWP Mgt"
             TempXMLNodeList := e.GetChildNodes();
             foreach XMLNode1 in TempXMLNodeList do
                 ReadChildNode(XMLNode1);
-            // for j := 0 to TempXMLNodeList.Count - 1 do
-            //     // ReadChildNode(TempXMLNodeList.Item(j));
-            //     TempXMLNodeList.Get(j,CurrXMLNode1);
-            //     ReadChildNode(CurrXMLElement, CurrXMLNode1);
         end;
-        // 'Attribute':
         if CurrXMLNode1.IsXmlAttribute then begin
             CurrElementName := e.Name;
             CurrElementValue := CurrXMLNode1.AsXmlElement().InnerText;
@@ -334,21 +324,16 @@ codeunit 50081 "HISKWP Mgt"
         if CurrXMLNode1.IsXmlText then begin
             CurrElementName := e.Name;
             CurrElementValue := CurrXMLNode1.AsXmlElement().InnerText;
-            //IF CurrElementName = 'document guid' THEN BEGIN
             CurrColNo += 1;
             InsertDataField(1, CurrLineNo, CurrColNo, Format(CurrXMLNode1.AsXmlElement().InnerText), CurrElementName);
             GlobalEntryNo := rData."Line No.";
-            //END;
         end;
     end;  //CASE
 
     local procedure UploadPDF(pGUID: Text[250]; pFileName: Text[250]; pLineNo: Integer)
     var
-#pragma warning disable AL0432
         IncDocAttOverview: Record "Inc. Doc. Attachment Overview" temporary;
         TempIncDocAtt: Record "Inc. Doc. Attachment Overview" temporary;
-# pragma warning restore AL0432
-
         IncomingDocument: Record "Incoming Document";
         IncomingDocumentAttachment: Record "Incoming Document Attachment";
         ImpAtt: Codeunit "Import Attachment - Inc. Doc.";
@@ -356,16 +341,14 @@ codeunit 50081 "HISKWP Mgt"
         Success: Boolean;
 
     begin
-        //IncomingDocumentAttachment.INIT;
+        IncomingDocumentAttachment.INIT;
         IncomingDocumentAttachment.SetRange("Journal Template Name Filter", GenJnlTemplateName);
         IncomingDocumentAttachment.SetRange("Journal Batch Name Filter", GenJnlBatchName);
         IncomingDocumentAttachment.SetRange("Journal Line No. Filter", pLineNo);
-        //IncomingDocumentAttachment.Name := pFileName;
         Success := ImpAtt.ImportAttachment(IncomingDocumentAttachment, pFileName, TempBlob);
 
         if IncomingDocumentAttachment.Import() then
             if IncomingDocument.Get(IncomingDocumentAttachment."Incoming Document Entry No.") then
                 IncDocAttOverview.InsertFromIncomingDocument(IncomingDocument, TempIncDocAtt);
-        //LoadDataFromIncomingDocument(IncomingDocument);
     end;
 }

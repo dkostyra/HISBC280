@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
+  <file datatype="xml" source-language="en-US" target-language="de-DE" original="HIS_AddOn Agiles" tool-id="MultilingualAppToolkit" product-name="n/a" product-version="n/a" build-num="n/a">
+    <header>
+      <tool tool-id="MultilingualAppToolkit" tool-name="Multilingual App Toolkit" tool-version="4.0.1915.0" tool-company="Microsoft" />
+    </header>
+    <body>
+      <group id="body" datatype="resx">
+        <trans-unit id="TableExtension 996992209 - Field 187326322 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mandatory Comment</source>
+          <target state="translated">Bemerkung notwendig</target>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISaWF - Decision Option Value - Field HISMandatory Comment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1393890866 - Field 2911961385 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Manually Changed</source>
+          <target state="translated">Manuell geändert</target>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISaWF - Time of Absence - Field HISManually Changed - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1393890866 - Field 1969367233 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Replacement by</source>
+          <target state="translated">Vertretung durch</target>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISaWF - Time of Absence - Field HISReplacement by - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2303745422 - Field 1284322073 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>E-Mail Subject</source>
+          <target state="translated">E-Mail Betreff</target>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISaWF - To-do Template - Field HISE-Mail Subject - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2303745422 - Field 3079612751 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show in Notes</source>
+          <target state="translated">In Notiz anzeigen</target>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISaWF - To-do Template - Field HISShow in Notes - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3601572328 - Field 3079612751 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show in Notes</source>
+          <target state="translated">In Notiz anzeigen</target>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISaWFWorkflowCommentLine - Field HISShow in Notes - Property Caption</note>
+        </trans-unit>
+      </group>
+    </body>
+  </file>
+</xliff>

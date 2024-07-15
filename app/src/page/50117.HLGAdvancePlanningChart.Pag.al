@@ -240,7 +240,7 @@ ApplicationArea = KVSPSAHOAI;
 Caption = 'Fee change necessary';
 Editable = false;
 Enabled = ShowHOAI;
-OptionCaption = ' ,Update Amount,Create Correction Invoice,Delete unposted Inv. & update amount';
+OptionCaption = ' ,Update Amount,Create Correction Invoice,Delete unposted Inv.  update amount';
 Style = Unfavorable;
 ToolTip = 'Specifies if a HOAI advance payment is affected by a fee change and hence needs certain steps to deal with that. The necessary steps are based on whether there was already an invoice created/posted for this advance payment. These steps can be executed with the function "Process Fee Change".';
 Visible = ShowHOAI;
@@ -472,7 +472,7 @@ area(navigation)
 {
 group("&Line")
 {
-Caption = '&Line';
+Caption = 'Line';
 Image = Line;
 action(Dimensions)
 {
@@ -515,7 +515,7 @@ end;
 }
 group("&Function")
 {
-Caption = '&Function';
+Caption = 'Function';
 action("Create Adv. Inv. (f. marked)")
 {
 ApplicationArea = KVSAZBase;
@@ -679,7 +679,7 @@ end;
 }
 group("&Documents")
 {
-Caption = '&Documents';
+Caption = 'Documents';
 action("Sales Adv.Inv. View")
 {
 ApplicationArea = KVSAZBase;

@@ -661,10 +661,8 @@ codeunit 50026 "HISOrder Confirm. - Register"
         TransferPurchHeader(PurchHeader, Document);
         PurchHeader.Modify(true);
 
-        // Start KVS003.psc
-        // IF UpdateMode = UpdateMode::"Yes - Update Order Positions incl. Prices" THEN BEGIN
+
         if UpdateMode in [UpdateMode::"Yes - Update Order Positions incl. Prices", UpdateMode::"Yes - Update Order Positions without Prices"] then begin
-            // Stop KVS003.psc
             PurchDocMatch.LockTable(); // Added to prevent deadlocks on Purch. Doc. Match
             PurchDocMatch.SetRange("Document No.", Document."No.");
             PurchDocMatch.SetRange("Purch. Doc. No.", PurchHeader."No.");

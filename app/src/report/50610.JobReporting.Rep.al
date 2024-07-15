@@ -1060,18 +1060,18 @@ report 50610 "HISJob Reporting"
 
     local procedure CalcForecastCosts(): Decimal
     var
-#pragma warning disable AL0432 // TODO: - Rolling Planning
+#pragma warning disable AL0432 // RollingPlanning
         KVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line";
-#pragma warning restore AL0432 // TODO: - Rolling Planning
+#pragma warning restore AL0432
     begin
         KVSPSAJobForecastLine.Reset();
         KVSPSAJobForecastLine.SetRange("Job Forecast No.", GlobalKVSPSAJobForecastHeader."No.");
         KVSPSAJobForecastLine.SetRange(Type, KVSPSAJobForecastLine.Type::"Work Package");
         KVSPSAJobForecastLine.SetFilter("Starting Date", DateFilterWoStartingDate);
-#pragma warning disable AL0432 // TODO: - Rolling Planning
+#pragma warning disable AL0432 // RollingPlanning
         KVSPSAJobForecastLine.CalcSums(HISFCTotalCostWithOhLCY);
         exit(KVSPSAJobForecastLine.HISFCTotalCostWithOhLCY);
-#pragma warning restore AL0432 // TODO: - Rolling Planning
+#pragma warning restore AL0432
     end;
 
     local procedure CalcForecastOrderValue(): Decimal

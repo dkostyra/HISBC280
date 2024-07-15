@@ -2,8 +2,7 @@ codeunit 50042 HISTransferREsPerfToProjAcc
 {
     Permissions = tabledata HISRefUnitPostingSetup = r;
 
-    // TODO New COA
-    //[EventSubscriber(ObjectType::Report, 5000231, OnBeforeInsertProjAccJnlLine, '', false, false)]
+    [EventSubscriber(ObjectType::Report, 5000231, OnBeforeInsertProjAccJnlLine, '', false, false)]
     local procedure DoNotInsertLinesWithNoAmount(var ProjAccJnlLine: Record "Project Account Jnl. Line COA"; var SkipInsert: Boolean)
     begin
         SkipInsert := ProjAccJnlLine."Operational Amount" + ProjAccJnlLine."Tax Amount" = 0;
@@ -145,10 +144,10 @@ codeunit 50042 HISTransferREsPerfToProjAcc
 
         exit(true);
     end;
-    // TODO New COA
-    // [EventSubscriber(ObjectType::Report, 5000231, OnBeforeInsertPerformanceSourceValuesCOA, '', false, false)]
-    local procedure InsertProjAccJnlLineBasedOnRefUnitpostSetup(var ProjAccJnlLine: Record "Project Account Jnl. Line COA"; var "Res. Ledger Entry": Record "Res. Ledger Entry"; var LastData: Integer; var SkipInsert: Boolean)
+
+    [EventSubscriber(ObjectType::Report, 5000231, OnBeforeInsertPerformanceSourceValuesCOA, '', false, false)]
+    local procedure InsertProjAccJnlLineBasedOnRefUnitpostSetup(var ProjAccJnlLine: Record "Project Account Jnl. Line COA"; var ResLedgerEntry: Record "Res. Ledger Entry"; var LastData: Integer; var SkipInsert: Boolean)
     begin
-        SkipInsert := InsertPerformanceRefUnitPostSetup(ProjAccJnlLine, "Res. Ledger Entry", LastData);
+        SkipInsert := InsertPerformanceRefUnitPostSetup(ProjAccJnlLine, ResLedgerEntry, LastData);
     end;
 }

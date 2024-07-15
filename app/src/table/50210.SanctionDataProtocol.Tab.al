@@ -273,7 +273,7 @@ table 50210 "HISSanction Data Protocol"
     trigger OnInsert()
     var
         SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
-        NoSeriesMgtLoc: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
     begin
         SAPInterfaceSetupLoc.Get();
         SAPInterfaceSetupLoc.TestField("Sanction check active");
@@ -282,9 +282,9 @@ table 50210 "HISSanction Data Protocol"
         if GuiAllowed and
            ("Transaction No." = '')
         then begin
-            Type := Type::Manual;
-            "Transaction No." := NoSeriesMgtLoc.GetNextNo(SAPInterfaceSetupLoc."Transation Nos.", Today, true);
-            "No." := "Transaction No.";
+            Rec.Type := Rec.Type::Manual;
+            Rec."Transaction No." := NoSeries.GetNextNo(SAPInterfaceSetupLoc."Transation Nos.", Today);
+            Rec."No." := Rec."Transaction No.";
         end;
     end;
 

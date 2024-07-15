@@ -232,7 +232,7 @@ page 50037 "HISAdvance Planning List"
         {
             group("&Line")
             {
-                Caption = '&Line';
+                Caption = 'Line';
                 Image = Line;
                 action(Dimensions)
                 {
@@ -250,7 +250,7 @@ page 50037 "HISAdvance Planning List"
             }
             group("&Function")
             {
-                Caption = '&Function';
+                Caption = 'Function';
                 action("Create Adv. Inv. (f. marked)")
                 {
                     Caption = 'Create Adv. Inv. (f. marked)';
@@ -367,7 +367,7 @@ page 50037 "HISAdvance Planning List"
             }
             group("&Documents")
             {
-                Caption = '&Documents';
+                Caption = 'Documents';
                 action("Sales Adv.Inv. View")
                 {
                     Caption = 'Sales Adv.Inv. View';

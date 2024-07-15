@@ -78,7 +78,7 @@ report 50020 "HISAssembly Disposition List"
             dataitem(SparePart; "HISAssembly Spare Part")
             {
                 DataItemLink = "No." = field("No.");
-                DataItemTableView = sorting("No.", Type, "Line No.") order(ascending) where(Type = const("Spare Part"));
+                DataItemTableView = sorting("No.", Type, "Line No.") order(ascending) where(Type = const(HISAssemblySparePartType::SparePart));
                 column(SP_ItemDescr; "Item Description") { }
                 column(SP_ItemDescr2; "Item Description 2") { }
                 column(SP_ItemNo; "Item No.") { }

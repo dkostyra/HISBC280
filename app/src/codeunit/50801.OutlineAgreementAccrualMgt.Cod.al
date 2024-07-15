@@ -7,7 +7,6 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
         JobJournalBatch: Record "Job Journal Batch";
         JobJournalTemplate: Record "Job Journal Template";
         PSAJobPSPLine: Record KVSPSAJobPSPLine;
-        NoSeriesMgt: Codeunit NoSeriesManagement;
         C_KVS_DeAccrualBeforeCompletingQst: Label 'For Job %1 accrual postings (%2) exist. Do you want to complete the job nonetheless?';
         C_KVS_JnlLineExistsErr: Label 'There is already a line with the accrual work package code for job %1 in the job journal. Please delete or post this line first.';
         C_KVS_NoAccrualWorkPackageFoundErr: Label 'In Job %1 no active PSP line has been found, which could be used for accrual postings. The used filter was %2.';
@@ -137,6 +136,7 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
     local procedure CreateJobJnlLine(AmtToAccrualPar: Decimal)
     var
         JobJournalLineLoc: Record "Job Journal Line";
+        NoSeries: Codeunit "No. Series";
     begin
         if AccrualJobJnlLineExists() then
             Error(C_KVS_JnlLineExistsErr, Job."No.");
@@ -146,8 +146,7 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
         JobJournalLineLoc."Line No." := GetNextLineNo();
         JobJournalLineLoc.Insert(true);
         if JobJournalBatch."No. Series" <> '' then begin
-            Clear(NoSeriesMgt);
-            JobJournalLineLoc."Document No." := NoSeriesMgt.TryGetNextNo(JobJournalBatch."No. Series", JobJournalLineLoc."Posting Date");
+            JobJournalLineLoc."Document No." := NoSeries.GetNextNo(JobJournalBatch."No. Series", JobJournalLineLoc."Posting Date");
         end;
         JobJournalLineLoc."Entry Type" := JobJournalLineLoc."Entry Type"::Usage;
         JobJournalLineLoc.Validate(JobJournalLineLoc."Posting Date", WorkDate());

@@ -62,29 +62,32 @@ table 50035 HISGuarantor
     }
 
     trigger OnInsert()
+    var
+        NoSeries: Codeunit "No. Series";
     begin
         if "No." = '' then begin
             GeneralLedgerSetup.Get();
             GeneralLedgerSetup.TestField("HISGuarantor Nos.");
-            NoSeriesManagement.InitSeries(GeneralLedgerSetup."HISGuarantor Nos.", xRec."No. Series", 0D, "No.", "No. Series");
+            "No. Series" := GeneralLedgerSetup."HISGuarantor Nos.";
+            if NoSeries.AreRelated("No. Series", xRec."No. Series") then
+                "No. Series" := xRec."No. Series";
+            "No." := NoSeries.GetNextNo("No. Series", 0D);
         end;
     end;
 
     var
         GeneralLedgerSetup: Record "General Ledger Setup";
-        NoSeriesManagement: Codeunit NoSeriesManagement;
 
     internal procedure AssistEdit(OldGuarantor: Record HISGuarantor): Boolean
     var
         Guarantor: Record HISGuarantor;
+        NoSeries: codeunit "No. Series";
     begin
         Guarantor := Rec;
         GeneralLedgerSetup.Get();
         GeneralLedgerSetup.TestField("HISGuarantor Nos.");
-        if NoSeriesManagement.SelectSeries(GeneralLedgerSetup."HISGuarantor Nos.", OldGuarantor."No. Series", Guarantor."No. Series") then begin
-            GeneralLedgerSetup.Get();
-            GeneralLedgerSetup.TestField("HISGuarantor Nos.");
-            NoSeriesManagement.SetSeries(Guarantor."No.");
+        if NoSeries.LookupRelatedNoSeries(GeneralLedgerSetup."HISGuarantor Nos.", Guarantor."No. Series") then begin
+            Guarantor."No." := NoSeries.GetNextNo(Guarantor."No. Series");
             Rec := Guarantor;
             exit(true);
         end;

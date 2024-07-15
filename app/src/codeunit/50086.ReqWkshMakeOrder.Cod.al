@@ -53,7 +53,6 @@ codeunit 50086 HISReqWkshMakeOrder
     var
         PurchasesPayablesSetup: Record "Purchases & Payables Setup";
     begin
-        // TODO - Ergibt das Sinn? OneOrderPerBlanketOrder kann auch nicht abgefragt werden
         if IsHandled then
             exit;
 
