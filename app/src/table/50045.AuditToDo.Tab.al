@@ -17,7 +17,7 @@ table 50045 "HISAudit To-Do"
             Caption = 'Audit Type Code';
             TableRelation = "HISAudit Type".Code;
         }
-        field(4; "Audit Type"; Enum HISAuditTypes)
+        field(4; "Audit Type"; Enum HISAuditType)
         {
             Caption = 'Type';
         }
@@ -69,7 +69,7 @@ table 50045 "HISAudit To-Do"
                     end; //CASE
             end;
         }
-        field(6; "Document Type"; Enum HISAuditDocumentTypes)
+        field(6; "Document Type"; Enum HISAuditDocumentType)
         {
             Caption = 'Document Type';
         }

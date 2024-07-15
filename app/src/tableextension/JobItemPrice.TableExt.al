@@ -1,6 +1,6 @@
-#pragma warning disable AL0432 // TODO: - Delete after New Price Logic is activated
+#pragma warning disable AL0432 // NewPrices
 tableextension 50097 HISJobItemPrice extends "Job Item Price"
-#pragma warning restore AL0432 // TODO: - Delete after New Price Logic is activated
+#pragma warning restore AL0432
 {
     fields
     {

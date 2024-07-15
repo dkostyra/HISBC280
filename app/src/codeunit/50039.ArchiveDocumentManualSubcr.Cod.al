@@ -2,8 +2,7 @@ codeunit 50039 HISArchiveDocumentManualSubcr
 {
     EventSubscriberInstance = Manual;
 
-    // TODO NEW KBA
-    // [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSKBAArchiveManagement, KVSKBAOnBeforePurchHeaderArchiveInsert, '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSKBAArchiveManagement, KVSKBAOnBeforePurchHeaderArchiveInsert, '', false, false)]
     local procedure SkipStructureCheck(var IsHandled: Boolean)
     begin
         IsHandled := true;

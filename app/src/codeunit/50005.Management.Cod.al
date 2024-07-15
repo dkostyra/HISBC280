@@ -8,8 +8,6 @@ codeunit 50005 "HIS Management"
         ConfChangeDimSales: Label 'Do you want to update Dimensions in Sales Documents ?';
         ConfirmWorkflowQst: Label 'Do you want to continue the Workflow with Job No.?';
         ConfUpdateBudget: Label 'Do you want to create new Job Budget Lines for unassigned Job Document Lines?';
-        ErrPrintLine: Label 'The total Amount of not printed Document Lines must be zero!';
-        ErrPrintLine2: Label 'The total Amount of printed Document Lines must be %1!';
         NoOrderFoundMsg: Label 'No Purchase Order found for %1 Line %2.';
 
     procedure CheckBudgetLineForJobShipment(pJobDocHdr: Record "KVSPSAJob Document Header")
@@ -95,7 +93,7 @@ codeunit 50005 "HIS Management"
                 if AuditType."Purchase Order Type" <> '' then
                     if pPurchHeader.KVSKBAPurchaseOrderType <> AuditType."Purchase Order Type" then
                         exit;
-                NewAuditMgt.CreateAudit(Enum::HISAuditTypes::Vendor, pPurchHeader."Buy-from Vendor No.", Enum::HISAuditDocumentTypes::"Purchase Order", pPurchHeader."No.", AuditType.Code, pPurchHeader."Document Date", pPurchHeader."HISaWF - Project No.");
+                NewAuditMgt.CreateAudit(Enum::HISAuditType::Vendor, pPurchHeader."Buy-from Vendor No.", Enum::HISAuditDocumentType::"Purchase Order", pPurchHeader."No.", AuditType.Code, pPurchHeader."Document Date", pPurchHeader."HISaWF - Project No.");
             end;
         end;
 
@@ -106,7 +104,7 @@ codeunit 50005 "HIS Management"
                 if AuditType."Purchase Order Type" <> '' then
                     if pPurchHeader.KVSKBAPurchaseOrderType <> AuditType."Purchase Order Type" then
                         exit;
-                NewAuditMgt.CreateAudit(Enum::HISAuditTypes::Vendor, pPurchHeader."Buy-from Vendor No.", Enum::HISAuditDocumentTypes::"Purchase Invoice", pPurchHeader."No.", AuditType.Code, pPurchHeader."Document Date", pPurchHeader."HISaWF - Project No.");
+                NewAuditMgt.CreateAudit(Enum::HISAuditType::Vendor, pPurchHeader."Buy-from Vendor No.", Enum::HISAuditDocumentType::"Purchase Invoice", pPurchHeader."No.", AuditType.Code, pPurchHeader."Document Date", pPurchHeader."HISaWF - Project No.");
             end;
         end;
     end;
@@ -184,32 +182,32 @@ codeunit 50005 "HIS Management"
     procedure CheckSalesLinePrinting(pSalesHeader: Record "Sales Header")
     var
         rSalesLine: Record "Sales Line";
-        TotalAmt: Decimal;
+        DifferingAmtTextErr: Label 'The total amount of printed document lines must be %1.', Comment = '%1 Amount incl. VAT of lines to print';
+        UnprintedLinesWithAmtErr: Label 'The total amount of not printed document lines must be zero.';
     begin
-        if pSalesHeader."Document Type" <> pSalesHeader."Document Type"::Invoice then
+        if pSalesHeader."Document Type" <> Enum::"Sales Document Type"::Invoice then
             exit;
+
         rSalesLine.SetRange("Document Type", pSalesHeader."Document Type");
         rSalesLine.SetRange("Document No.", pSalesHeader."No.");
         rSalesLine.SetRange(KVSKBAPrintLine, false);
-        if not rSalesLine.FindSet() then
+        if rSalesLine.IsEmpty() then
             exit;
-        repeat
-            TotalAmt += rSalesLine."Amount Including VAT";
-        until rSalesLine.Next() = 0;
-        if TotalAmt <> 0 then
-            Error(ErrPrintLine);
-        TotalAmt := 0;
+
+        rSalesLine.CalcSums("Amount Including VAT");
+
+        if rSalesLine."Amount Including VAT" <> 0 then
+            Error(UnprintedLinesWithAmtErr);
+
         rSalesLine.Reset();
         rSalesLine.SetRange("Document Type", pSalesHeader."Document Type");
         rSalesLine.SetRange("Document No.", pSalesHeader."No.");
         rSalesLine.SetRange(KVSKBAPrintLine, true);
-        if rSalesLine.FindSet() then
-            repeat
-                TotalAmt += rSalesLine."Amount Including VAT";
-            until rSalesLine.Next() = 0;
+        rSalesLine.CalcSums("Amount Including VAT");
+
         pSalesHeader.CalcFields("Amount Including VAT");
-        if TotalAmt <> pSalesHeader."Amount Including VAT" then
-            Error(ErrPrintLine2, TotalAmt);
+        if rSalesLine."Amount Including VAT" <> pSalesHeader."Amount Including VAT" then
+            Error(DifferingAmtTextErr, rSalesLine."Amount Including VAT");
     end;
 
     procedure CopyLinkfromAdvToSalesInvoice(AdvPlan: Record "KVSADVAdvance Planning Entry"; SalesHeader: Record "Sales Header")
@@ -272,99 +270,96 @@ codeunit 50005 "HIS Management"
     procedure CreateJobShipmentFromSalesOrder(pSalesOrderHeader: Record "Sales Header"): Boolean
     var
         JobsSetup: Record "Jobs Setup";
-        lJobDocHeader: Record "KVSPSAJob Document Header";
-        lJobDocLine: Record "KVSPSAJob Document Line";
-        lSalesLine: Record "Sales Line";
-        pJobShipment: Page "KVSPSAJob Shipment";
-        lText001: Label 'No Sales Lines Type Item with Quantity found. It was not possible to create a Job Shipment.';
+        KVSPSAJobDocumentHeader: Record "KVSPSAJob Document Header";
+        KVSPSAJobDocumentLine: Record "KVSPSAJob Document Line";
+        SalesLine: Record "Sales Line";
+        KVSPSAJobShipment: Page "KVSPSAJob Shipment";
+        NoSalesLineFoundMsg: Label 'No Sales Lines Type Item with Quantity found. It was not possible to create a Job Shipment.';
     begin
         pSalesOrderHeader.TestField(Status, pSalesOrderHeader.Status::Released);
         pSalesOrderHeader.TestField("KVSPSAJob No.");
         JobsSetup.Get();
-        lSalesLine.SetRange("Document Type", pSalesOrderHeader."Document Type");
-        lSalesLine.SetRange("Document No.", pSalesOrderHeader."No.");
-        lSalesLine.SetRange(Type, lSalesLine.Type::Item);
-        lSalesLine.SetFilter(Quantity, '<>%1', 0);
-        if not lSalesLine.FindSet() then begin
-            Message(lText001);
+        SalesLine.SetRange("Document Type", pSalesOrderHeader."Document Type");
+        SalesLine.SetRange("Document No.", pSalesOrderHeader."No.");
+        SalesLine.SetRange(Type, Enum::"Sales Line Type"::Item);
+        SalesLine.SetFilter(Quantity, '<>%1', 0);
+        if not SalesLine.FindSet() then begin
+            Message(NoSalesLineFoundMsg);
             exit(false);
         end;
-        lJobDocHeader.SetRange("Document Type", lJobDocHeader."Document Type"::"Job Shipment");
-        lJobDocHeader.SetRange("HISOrder No.", pSalesOrderHeader."No.");
-        if lJobDocHeader.FindFirst() then begin
-            pJobShipment.SetRecord(lJobDocHeader);
-            pJobShipment.RunModal();
+        KVSPSAJobDocumentHeader.SetRange("Document Type", Enum::"KVSPSAJob Document Type"::"Job Shipment");
+        KVSPSAJobDocumentHeader.SetRange("HISOrder No.", pSalesOrderHeader."No.");
+        if KVSPSAJobDocumentHeader.FindFirst() then begin
+            KVSPSAJobShipment.SetRecord(KVSPSAJobDocumentHeader);
+            KVSPSAJobShipment.RunModal();
             exit(false);
         end;
 
-        lJobDocHeader.Init();
-        lJobDocHeader."Document Type" := lJobDocHeader."Document Type"::"Job Shipment";
+        KVSPSAJobDocumentHeader.Init();
+        KVSPSAJobDocumentHeader."Document Type" := KVSPSAJobDocumentHeader."Document Type"::"Job Shipment";
         if JobsSetup."HISNoSerJob Shipment from SO" <> '' then
-            lJobDocHeader."No. Series" := JobsSetup."HISNoSerJob Shipment from SO";
-        lJobDocHeader.Insert(true);
-        lJobDocHeader.Validate("Sell-to Customer No.", pSalesOrderHeader."Sell-to Customer No.");
+            KVSPSAJobDocumentHeader."No. Series" := JobsSetup."HISNoSerJob Shipment from SO";
+        KVSPSAJobDocumentHeader.Insert(true);
+        KVSPSAJobDocumentHeader.Validate("Sell-to Customer No.", pSalesOrderHeader."Sell-to Customer No.");
 
-        lJobDocHeader."Your Reference" := CopyStr(pSalesOrderHeader."Your Reference", 1, 30);
-        lJobDocHeader.Validate("Order Date", pSalesOrderHeader."Order Date");
-        lJobDocHeader.Validate("Posting Date", pSalesOrderHeader."Posting Date");
-        lJobDocHeader.Validate("Shipment Date", pSalesOrderHeader."Shipment Date");
-        lJobDocHeader.Validate("Shipment Method Code", pSalesOrderHeader."Shipment Method Code");
-        lJobDocHeader.Validate("Location Code", pSalesOrderHeader."Location Code");
-        lJobDocHeader."Salesperson Code" := pSalesOrderHeader."Salesperson Code";
-        lJobDocHeader."Order Class" := pSalesOrderHeader."Order Class";
-        lJobDocHeader.Validate("Job No.", pSalesOrderHeader."KVSPSAJob No.");
-        lJobDocHeader.Validate("Ship-to Code", pSalesOrderHeader."Ship-to Code");
-        lJobDocHeader.Validate("Reason Code", pSalesOrderHeader."Reason Code");
-        lJobDocHeader."Document Date" := Today;
-        lJobDocHeader.Validate(KVSPSAArea, pSalesOrderHeader.Area);
-        lJobDocHeader.Validate("Transaction Specification", pSalesOrderHeader."Transaction Specification");
-        lJobDocHeader.Validate("Shipping Agent Code", pSalesOrderHeader."Shipping Agent Code");
-        lJobDocHeader.Validate("Package Tracking No.", pSalesOrderHeader."Package Tracking No.");
-        lJobDocHeader.Validate("HISOrder No.", pSalesOrderHeader."No.");
-        lJobDocHeader."Ship-to Name" := pSalesOrderHeader."Ship-to Name";
-        lJobDocHeader."Ship-to Name 2" := pSalesOrderHeader."Ship-to Name 2";
-        lJobDocHeader."Ship-to Address" := pSalesOrderHeader."Ship-to Address";
-        lJobDocHeader."Ship-to Address 2" := pSalesOrderHeader."Ship-to Address 2";
-        lJobDocHeader."Ship-to City" := pSalesOrderHeader."Ship-to City";
-        lJobDocHeader."Ship-to Contact" := pSalesOrderHeader."Ship-to Contact";
-        lJobDocHeader."Ship-to Post Code" := pSalesOrderHeader."Ship-to Post Code";
-        lJobDocHeader."Ship-to County" := pSalesOrderHeader."Ship-to County";
-        lJobDocHeader."Ship-to Country/Region Code" := pSalesOrderHeader."Ship-to Country/Region Code";
-        lJobDocHeader."HISShip-to Contact No." := pSalesOrderHeader.KVSKBAShiptoContactNo;
-
-        lJobDocHeader.Modify(true);
+        KVSPSAJobDocumentHeader.Validate("Order Date", pSalesOrderHeader."Order Date");
+        KVSPSAJobDocumentHeader.Validate("Posting Date", pSalesOrderHeader."Posting Date");
+        KVSPSAJobDocumentHeader.Validate("Shipment Date", pSalesOrderHeader."Shipment Date");
+        KVSPSAJobDocumentHeader.Validate("Shipment Method Code", pSalesOrderHeader."Shipment Method Code");
+        KVSPSAJobDocumentHeader.Validate("Location Code", pSalesOrderHeader."Location Code");
+        KVSPSAJobDocumentHeader."Salesperson Code" := pSalesOrderHeader."Salesperson Code";
+        KVSPSAJobDocumentHeader."Order Class" := pSalesOrderHeader."Order Class";
+        KVSPSAJobDocumentHeader.Validate("Job No.", pSalesOrderHeader."KVSPSAJob No.");
+        KVSPSAJobDocumentHeader.Validate("Ship-to Code", pSalesOrderHeader."Ship-to Code");
+        KVSPSAJobDocumentHeader.Validate("Reason Code", pSalesOrderHeader."Reason Code");
+        KVSPSAJobDocumentHeader."Document Date" := Today;
+        KVSPSAJobDocumentHeader.Validate(KVSPSAArea, pSalesOrderHeader.Area);
+        KVSPSAJobDocumentHeader.Validate("Transaction Specification", pSalesOrderHeader."Transaction Specification");
+        KVSPSAJobDocumentHeader.Validate("Shipping Agent Code", pSalesOrderHeader."Shipping Agent Code");
+        KVSPSAJobDocumentHeader.Validate("HISOrder No.", pSalesOrderHeader."No.");
+        KVSPSAJobDocumentHeader."Ship-to Name" := pSalesOrderHeader."Ship-to Name";
+        KVSPSAJobDocumentHeader."Ship-to Name 2" := pSalesOrderHeader."Ship-to Name 2";
+        KVSPSAJobDocumentHeader."Ship-to Address" := pSalesOrderHeader."Ship-to Address";
+        KVSPSAJobDocumentHeader."Ship-to Address 2" := pSalesOrderHeader."Ship-to Address 2";
+        KVSPSAJobDocumentHeader."Ship-to City" := pSalesOrderHeader."Ship-to City";
+        KVSPSAJobDocumentHeader."Ship-to Contact" := pSalesOrderHeader."Ship-to Contact";
+        KVSPSAJobDocumentHeader."Ship-to Post Code" := pSalesOrderHeader."Ship-to Post Code";
+        KVSPSAJobDocumentHeader."Ship-to County" := pSalesOrderHeader."Ship-to County";
+        KVSPSAJobDocumentHeader."Ship-to Country/Region Code" := pSalesOrderHeader."Ship-to Country/Region Code";
+        KVSPSAJobDocumentHeader."HISShip-to Contact No." := pSalesOrderHeader.KVSKBAShiptoContactNo;
+        KVSPSAJobDocumentHeader.Modify(true);
 
         repeat
-            lJobDocLine.Init();
-            lJobDocLine."Document Type" := lJobDocHeader."Document Type";
-            lJobDocLine."Document No." := lJobDocHeader."No.";
-            lJobDocLine."Line No." := lSalesLine."Line No.";
-            lJobDocLine.Validate("Job No.", lSalesLine."Job No.");
-            lJobDocLine.Validate(Type, lJobDocLine.Type::Item);
-            lJobDocLine.Validate("No.", lSalesLine."No.");
-            lJobDocLine.Insert(true);
-            lJobDocLine.Validate("Variant Code", lSalesLine."Variant Code");
-            lJobDocLine.Validate(Quantity, lSalesLine.Quantity);
-            lJobDocLine.Validate("Unit Cost (LCY)", lSalesLine."Unit Cost (LCY)");
-            lJobDocLine.Validate("Unit of Measure Code", lSalesLine."Unit of Measure Code");
-            lJobDocLine.Validate("Location Code", lSalesLine."Location Code");
-            lJobDocLine.Validate("Work Package Code", lSalesLine."KVSPSAWork Package Code");
-            lJobDocLine.Validate("Work Type Code", lSalesLine."Work Type Code");
-            lJobDocLine.Validate("Phase Code", lSalesLine."KVSPSAPhase Code");
-            lJobDocLine.Validate("Task Code", lSalesLine."KVSPSATask Code");
-            lJobDocLine.Validate("Step Code", lSalesLine."KVSPSAStep Code");
-            lJobDocLine.Validate("Transaction Type", lSalesLine."Transaction Type");
-            lJobDocLine.Validate("Transport Method", lSalesLine."Transport Method");
-            lJobDocLine.Validate(KVSPSAArea, lSalesLine.Area);
-            lJobDocLine.Validate("Shipment Date", lSalesLine."Shipment Date");
-            lJobDocLine.Validate("Budget Line No.", lSalesLine."KVSPSABudget Line No.");
-            lJobDocLine.Modify(true);
-        until lSalesLine.Next() = 0;
+            KVSPSAJobDocumentLine.Init();
+            KVSPSAJobDocumentLine."Document Type" := KVSPSAJobDocumentHeader."Document Type";
+            KVSPSAJobDocumentLine."Document No." := KVSPSAJobDocumentHeader."No.";
+            KVSPSAJobDocumentLine."Line No." := SalesLine."Line No.";
+            KVSPSAJobDocumentLine.Validate("Job No.", SalesLine."Job No.");
+            KVSPSAJobDocumentLine.Validate(Type, KVSPSAJobDocumentLine.Type::Item);
+            KVSPSAJobDocumentLine.Validate("No.", SalesLine."No.");
+            KVSPSAJobDocumentLine.Insert(true);
+            KVSPSAJobDocumentLine.Validate("Variant Code", SalesLine."Variant Code");
+            KVSPSAJobDocumentLine.Validate(Quantity, SalesLine.Quantity);
+            KVSPSAJobDocumentLine.Validate("Unit Cost (LCY)", SalesLine."Unit Cost (LCY)");
+            KVSPSAJobDocumentLine.Validate("Unit of Measure Code", SalesLine."Unit of Measure Code");
+            KVSPSAJobDocumentLine.Validate("Location Code", SalesLine."Location Code");
+            KVSPSAJobDocumentLine.Validate("Work Package Code", SalesLine."KVSPSAWork Package Code");
+            KVSPSAJobDocumentLine.Validate("Work Type Code", SalesLine."Work Type Code");
+            KVSPSAJobDocumentLine.Validate("Phase Code", SalesLine."KVSPSAPhase Code");
+            KVSPSAJobDocumentLine.Validate("Task Code", SalesLine."KVSPSATask Code");
+            KVSPSAJobDocumentLine.Validate("Step Code", SalesLine."KVSPSAStep Code");
+            KVSPSAJobDocumentLine.Validate("Transaction Type", SalesLine."Transaction Type");
+            KVSPSAJobDocumentLine.Validate("Transport Method", SalesLine."Transport Method");
+            KVSPSAJobDocumentLine.Validate(KVSPSAArea, SalesLine.Area);
+            KVSPSAJobDocumentLine.Validate("Shipment Date", SalesLine."Shipment Date");
+            KVSPSAJobDocumentLine.Validate("Budget Line No.", SalesLine."KVSPSABudget Line No.");
+            KVSPSAJobDocumentLine.Modify(true);
+        until SalesLine.Next() = 0;
 
         Commit();
 
-        pJobShipment.SetRecord(lJobDocHeader);
-        pJobShipment.RunModal();
+        KVSPSAJobShipment.SetRecord(KVSPSAJobDocumentHeader);
+        KVSPSAJobShipment.RunModal();
     end;
 
     procedure GetNextSAPTransNo(pCode: Code[20]): Integer
@@ -393,20 +388,20 @@ codeunit 50005 "HIS Management"
 
     procedure InsertSAPProtocol(pInterfaceCode: Code[20]; SAPDirection: Enum HISSAPDirection; pType: Enum HISSAPActionType; pDescription: Text[250]; pTransactionNo: Integer)
     var
-        rSAPProtocol: Record "HISSAP Interface Protocol";
+        HISSAPInterfaceProtocol: Record "HISSAP Interface Protocol";
     begin
         if CompanyName = '' then
             exit;
-        rSAPProtocol.Init();
-        rSAPProtocol.Date := Today;
-        rSAPProtocol.Time := Time;
-        rSAPProtocol."User ID" := UserId;
-        rSAPProtocol.Interface := pInterfaceCode;
-        rSAPProtocol.Direction := SAPDirection;
-        rSAPProtocol.Type := pType;
-        rSAPProtocol.Description := pDescription;
-        rSAPProtocol."Transaction No." := pTransactionNo;
-        rSAPProtocol.Insert(true);
+        HISSAPInterfaceProtocol.Init();
+        HISSAPInterfaceProtocol.Date := Today;
+        HISSAPInterfaceProtocol.Time := Time;
+        HISSAPInterfaceProtocol."User ID" := UserId;
+        HISSAPInterfaceProtocol.Interface := pInterfaceCode;
+        HISSAPInterfaceProtocol.Direction := SAPDirection;
+        HISSAPInterfaceProtocol.Type := pType;
+        HISSAPInterfaceProtocol.Description := pDescription;
+        HISSAPInterfaceProtocol."Transaction No." := pTransactionNo;
+        HISSAPInterfaceProtocol.Insert(true);
     end;
 
     procedure OpenRelatedPurchOrder(pDocType: Option Invoice,"Posted Invoice"; pDocNo: Code[20]; pLineNo: Integer; pOrderNo: Code[20]; pOrderLineNo: Integer)

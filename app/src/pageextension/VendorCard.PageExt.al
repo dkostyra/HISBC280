@@ -76,7 +76,7 @@ pageextension 50011 "HISVendor Card" extends "Vendor Card"
                 var
                     NewAuditManagment: Codeunit "HISNew Audit Management";
                 begin
-                    NewAuditManagment.CreateAudit(Enum::HISAuditTypes::Vendor, Rec."No.", Enum::HISAuditDocumentTypes::Empty, '', '', WorkDate(), '');
+                    NewAuditManagment.CreateAudit(Enum::HISAuditType::Vendor, Rec."No.", Enum::HISAuditDocumentType::Empty, '', '', WorkDate(), '');
                 end;
             }
             action("HISAudit Sequence Setup")
@@ -88,7 +88,7 @@ pageextension 50011 "HISVendor Card" extends "Vendor Card"
                 var
                     NewAuditManagment: Codeunit "HISNew Audit Management";
                 begin
-                    NewAuditManagment.CreateSequence(Enum::HISAuditTypes::Vendor, Rec."No.");
+                    NewAuditManagment.CreateSequence(Enum::HISAuditType::Vendor);
                 end;
             }
         }

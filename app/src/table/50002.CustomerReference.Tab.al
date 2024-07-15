@@ -84,8 +84,6 @@ table 50002 "HISCustomer Reference"
         CheckCustomerReferenceIsUsed();
     end;
 
-    var
-        Text001: Label 'The Combination of %1 %1 already exists for %3 %4';
 
     local procedure CheckCustomerReferenceIsUsed() CustRefFound: Boolean
     var
@@ -112,12 +110,13 @@ table 50002 "HISCustomer Reference"
     local procedure CheckIfCustomerReferenceAlreadyExists()
     var
         CustomerReference: Record "HISCustomer Reference";
+        CustomerReferenceExistsErr: Label 'The Combination of %1 %2 already exists for %3 %4', Comment = '%1 Reference No, %2 Job No., %3 Fieldcaption Customer No., %4 Customer No.';
     begin
         TestField("Job No.");
         CustomerReference.SetRange("Customer Reference No.", "Customer Reference No.");
         CustomerReference.SetRange("Job No.", "Job No.");
         CustomerReference.SetFilter("Customer No.", '<>%1', "Customer No.");
         if CustomerReference.FindFirst() then
-            Error(Text001, "Customer Reference No.", "Job No.", FieldCaption("Customer No."), "Customer No.");
+            Error(CustomerReferenceExistsErr, "Customer Reference No.", "Job No.", FieldCaption("Customer No."), "Customer No.");
     end;
 }

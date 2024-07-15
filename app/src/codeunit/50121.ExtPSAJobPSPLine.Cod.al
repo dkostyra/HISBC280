@@ -1,42 +1,30 @@
 codeunit 50121 HISExtPSAJobPSPLine
 {
-    internal procedure DetailedBudgetIntoPSPLine(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine; var pCostSum: Decimal; var pPriceSum: Decimal; var pDiscountSum: Decimal; var pPriceSumFCY: Decimal; var pDiscountSumFCY: Decimal)
+    internal procedure DetailedBudgetIntoPSPLine(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine; var TotalCostLCY: Decimal; var TotalPriceLCY: Decimal; var TotalLineDiscountLCY: Decimal; var TotalPriceICY: Decimal; var TotalLineDiscountICY: Decimal)
     var
-        rBudgetEntry: Record "KVSPSA Job Budget Entry";
-        rBudgetLine: Record "KVSPSA Job Budget Line";
+        TotalValuesBudgetLine: Query HISTotalValuesBudgetLine;
     begin
-        // TODO Umbau auf Query.
-        pCostSum := 0;
-        pPriceSum := 0;
-        pDiscountSum := 0;
-        pPriceSumFCY := 0;
-        pDiscountSumFCY := 0;
+        TotalCostLCY := 0;
+        TotalPriceLCY := 0;
+        TotalPriceICY := 0;
+        TotalLineDiscountLCY := 0;
+        TotalLineDiscountICY := 0;
 
-        rBudgetLine.SetRange("Job No.", PSAJobPSPLineVar."Job No.");
-        rBudgetLine.SetRange("Job Budget Name", PSAJobPSPLineVar."Job Budget Name");
-        rBudgetLine.SetRange("Version No.", PSAJobPSPLineVar."Version No.");
-        rBudgetLine.SetRange("PSP Line No.", PSAJobPSPLineVar."Line No.");
-        rBudgetLine.SetRange("HISBudget Calculation", true);
-        if rBudgetLine.FindSet() then
-            repeat
-                rBudgetEntry.Reset();
-                rBudgetEntry.SetRange("Job No.", PSAJobPSPLineVar."Job No.");
-                rBudgetEntry.SetRange("Job Budget Name", PSAJobPSPLineVar."Job Budget Name");
-                rBudgetEntry.SetRange("Version No.", PSAJobPSPLineVar."Version No.");
-                rBudgetEntry.SetRange("PSP Line No.", PSAJobPSPLineVar."Line No.");
-                rBudgetEntry.SetRange("Line No.", rBudgetLine."Line No.");
-                rBudgetEntry.SetRange("Sales Budget", false);
-                if PSAJobPSPLineVar."Date Filter" <> 0D then
-                    rBudgetEntry.SetRange(Date, PSAJobPSPLineVar."Date Filter");
-                if rBudgetEntry.FindSet() then
-                    repeat
-                        pCostSum += rBudgetEntry."Total Cost (LCY)";
-                        pPriceSum += rBudgetEntry."Total Price (LCY)";
-                        pDiscountSum += rBudgetEntry."Line Discount Amount (LCY)";
-                        pPriceSumFCY += rBudgetEntry."Total Price (ICY)";
-                        pDiscountSumFCY += rBudgetEntry."Line Discount Amount (ICY)";
-                    until rBudgetEntry.Next() = 0;
-            until rBudgetLine.Next() = 0;
+        TotalValuesBudgetLine.SetRange(Job_No_, PSAJobPSPLineVar."Job No.");
+        TotalValuesBudgetLine.SetRange(Job_Budget_Name, PSAJobPSPLineVar."Job Budget Name");
+        TotalValuesBudgetLine.SetRange(Version_No_, PSAJobPSPLineVar."Version No.");
+        TotalValuesBudgetLine.SetRange(PSP_Line_No_, PSAJobPSPLineVar."Line No.");
+        if PSAJobPSPLineVar."Date Filter" <> 0D then
+            TotalValuesBudgetLine.SetRange(Date_Filter, PSAJobPSPLineVar."Date Filter");
+
+        TotalValuesBudgetLine.Open();
+        while TotalValuesBudgetLine.Read() do begin
+            TotalCostLCY += TotalValuesBudgetLine.Total_Cost__LCY_;
+            TotalPriceLCY += TotalValuesBudgetLine.Total_Price__LCY_;
+            TotalPriceICY += TotalValuesBudgetLine.Total_Price__ICY_;
+            TotalLineDiscountLCY += TotalValuesBudgetLine.Line_Discount_Amount__LCY_;
+            TotalLineDiscountICY += TotalValuesBudgetLine.Line_Discount_Amount__ICY_;
+        end;
     end;
 
     internal procedure GetEndingDate(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine) EndingDateRetValue: Date
@@ -115,8 +103,7 @@ codeunit 50121 HISExtPSAJobPSPLine
         end;
     end;
 
-    // TODO New PSA
-    //[EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, KVSPSAOnAfterInitNewRecord, '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, KVSPSAOnAfterInitNewRecord, '', false, false)]
     local procedure FillHISStartingDate(var JobPSPLine: Record KVSPSAJobPSPLine)
     var
         EndingDate: Date;

@@ -12,3 +12,4 @@ appAgiles/.vscode/.alcache/*.json
 appAgiles/.vscode/.altemplates/*.json
 appAgiles/*.app
 appAgiles/.vscode/rad.json
+Dependencies/*.app

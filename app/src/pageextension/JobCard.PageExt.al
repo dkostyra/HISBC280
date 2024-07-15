@@ -526,7 +526,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     var
                         AuditMgt: Codeunit "HISNew Audit Management";
                     begin
-                        AuditMgt.CreateAudit(Enum::HISAuditTypes::Job, Rec."No.", Enum::HISAuditDocumentTypes::Empty, '', '', Rec."Starting Date", Rec."No.");
+                        AuditMgt.CreateAudit(Enum::HISAuditType::Job, Rec."No.", Enum::HISAuditDocumentType::Empty, '', '', Rec."Starting Date", Rec."No.");
                     end;
                 }
                 action("HISExcel Export/Import")

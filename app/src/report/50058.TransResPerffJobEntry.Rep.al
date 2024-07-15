@@ -29,21 +29,19 @@ tabledata "Res. Ledger Entry" = r;
 
                 ProjAccLedgEntry.Reset();
                 ProjAccLedgEntry.SetCurrentKey("Performance Source Type", ProjAccLedgEntry."Entry No. Performance Source");
-                // TODO - Activatenext line with COA
-                // ProjAccLedgEntry.SetRange("Performance Source Type", Enum::PerformanceSourceTypeCOA::HISJobLedgerEntry);
+                ProjAccLedgEntry.SetRange("Performance Source Type", Enum::"Performance Source Type COA"::HISJobLedgerEntryType);
                 ProjAccLedgEntry.SetRange("Entry No. Performance Source", "Entry No.");
                 ProjAccLedgEntry.SetRange(Correction, false);
                 if not ProjAccLedgEntry.FindFirst() then begin
                     ProjAccJnlLine.Reset();
                     ProjAccJnlLine.SetCurrentKey("Performance Source Type", "Entry No. Performance Source");
-                    // TODO - Activatenext line with COA
-                    // ProjAccJnlLine.SetRange("Performance Source Type", Enum::PerformanceSourceTypeCOA::"Job Ledger Entry");
+                    ProjAccJnlLine.SetRange("Performance Source Type", Enum::"Performance Source Type COA"::HISJobLedgerEntryType);
                     ProjAccJnlLine.SetRange("Entry No. Performance Source", "Entry No.");
                     if not ProjAccJnlLine.FindFirst() then begin
                         Pointer2 := Pointer2 + 1;
                         if Pointer2 mod 100 = 0 then
                             Window.Update(3, Pointer2);
-                        SourceType := SourceType::"Job Ledger Entry";
+                        SourceType := Enum::"Performance Source Type COA"::HISJobLedgerEntryType;
                         InsertProjJournalLine(SourceType);
                     end;
                 end;
@@ -108,7 +106,7 @@ tabledata "Res. Ledger Entry" = r;
         Text1105000001: Label 'Transfer Performance Entries    #3###### \';
         Text1105000002: Label 'Post Lines                      #4###### @5@@@@@@@@@@@@@';
         Text1105000006: Label '%1 Journal';
-        SourceType: Option " ",Resource,"Machine Centers","Work Centers",,,,,,,,,,"Performance Type","Job Ledger Entry";
+        SourceType: enum "Performance Source Type COA";
 
     internal procedure ActJournal(var ProjAccJnlLine3: Record "Project Account Jnl. Line COA")
     begin
@@ -373,9 +371,10 @@ tabledata "Res. Ledger Entry" = r;
         end;
     end;
 
-    local procedure InsertProjJournalLine(var SourceType: Option " ",Resource,"Machine Centers","Work Centers",,,,,,,,,,"Performance Type","Job Ledger Entry")
+    local procedure InsertProjJournalLine(var SourceType: Enum "Performance Source Type COA")
     var
         WorkTypeCOA: Record "Work Type COA";
+        x: enum "Performance Source Type COA";
     begin
         ProjAccJnlLine.Init();
         ProjAccJnlLine."Line No." := LastData + 10000;

@@ -1,204 +1,195 @@
-codeunit 50615 "HISTime Check Mgt."
+codeunit 50615 HISTimeCheckMgt
 {
+    internal procedure CopyLastZDEtoZDE(ZDEResNo: Code[20]; ZDEDate: Date)
     var
-        C_KVS_FinishOldZDEFirstErr: Label 'On %1 a ZDE Card has been found, but without lines. Please finish the old ZDE-Card first, so that it can be used as a base.';
-        C_KVS_NoOldHeaderFoundErr: Label 'Neither a open nor a posted ZDE Card has been found for resource %1.';
-        C_KVS_NoZDELinesFoundErr: Label 'No old ZDE-Lines has been found.';
-        C_KVS_ResourceUnknownErr: Label 'Please enter Resource No. first.';
-        C_KVS_TVNotImplementedErr: Label 'TV Integration for Default Start/End Times is not yet implemented.';
-
-    internal procedure CopyLastZDEtoZDE(NoPar: Code[20]; DatePar: Date)
-    var
-        ZDEHeaderLoc: Record "KVSPSAZDE-Header";
-        TEMPZDELineLoc: Record "KVSPSAZDE-Line" temporary;
-        ZDELineLoc: Record "KVSPSAZDE-Line";
+        KVSPSAZDEHeader: Record "KVSPSAZDE-Header";
+        TempKVSPSAZDELine: Record "KVSPSAZDE-Line" temporary;
+        KVSPSAZDELine: Record "KVSPSAZDE-Line";
         NextLineNoLoc: Integer;
+        NoZDELinesFoundErr: Label 'No old ZDE-Lines has been found.';
+        ResourceUnknownErr: Label 'Please enter Resource No. first.';
     begin
-        if NoPar = '' then
-            Error(C_KVS_ResourceUnknownErr);
+        if ZDEResNo = '' then
+            Error(ResourceUnknownErr);
 
-        GetOldZDELines(TEMPZDELineLoc, NoPar, DatePar);
-        ZDEHeaderLoc.Get(NoPar, DatePar);
-        ZDEHeaderLoc.TestField(Status, ZDEHeaderLoc.Status::open);
+        GetOldZDELines(TempKVSPSAZDELine, ZDEResNo, ZDEDate);
+        KVSPSAZDEHeader.Get(ZDEResNo, ZDEDate);
+        KVSPSAZDEHeader.TestField(Status, KVSPSAZDEHeader.Status::open);
 
-        if TEMPZDELineLoc.IsEmpty then
-            Error(C_KVS_NoZDELinesFoundErr);
+        if TempKVSPSAZDELine.IsEmpty then
+            Error(NoZDELinesFoundErr);
 
-        ZDELineLoc.Reset();
-        ZDELineLoc.SetRange("ZDE No.", NoPar);
-        ZDELineLoc.SetRange(Date, DatePar);
-        if ZDELineLoc.FindLast() then
-            NextLineNoLoc := ZDELineLoc."Line No.";
+        KVSPSAZDELine.Reset();
+        KVSPSAZDELine.SetRange("ZDE No.", ZDEResNo);
+        KVSPSAZDELine.SetRange(Date, ZDEDate);
+        if KVSPSAZDELine.FindLast() then
+            NextLineNoLoc := KVSPSAZDELine."Line No.";
         NextLineNoLoc := NextLineNoLoc + 10000;
 
-        TEMPZDELineLoc.FindSet(false);
+        TempKVSPSAZDELine.FindSet(false);
         repeat
-            //HIS281.DAKO++
-            if TestJobNoForTimeRecording(TEMPZDELineLoc."Job No.") then begin
-                //HIS281.DAKO--
-                ZDELineLoc.Init();
-                ZDELineLoc.Validate("ZDE No.", NoPar);
-                ZDELineLoc.Validate(Date, DatePar);
-                ZDELineLoc."Line No." := NextLineNoLoc;
-                ZDELineLoc.Validate("Job No.", TEMPZDELineLoc."Job No.");
-                ZDELineLoc."Work Package Code" := TEMPZDELineLoc."Work Package Code";
-                ZDELineLoc."Phase Code" := TEMPZDELineLoc."Phase Code";
-                ZDELineLoc."Task Code" := TEMPZDELineLoc."Task Code";
-                ZDELineLoc."Step Code" := TEMPZDELineLoc."Step Code";
-                ZDELineLoc.Validate("Work Package Code");
-                if TEMPZDELineLoc."To-Do No." <> '' then
-                    ZDELineLoc.Validate("To-Do No.", TEMPZDELineLoc."To-Do No.");
-                ZDELineLoc.Validate(Quantity, 0);
-                ZDELineLoc.Description := TEMPZDELineLoc.Description;
-                ZDELineLoc."Description 2" := TEMPZDELineLoc."Description 2";
-                ZDELineLoc.Insert(true);
+            if ShouldLineBeCopied(TempKVSPSAZDELine."Job No.") then begin
+                KVSPSAZDELine.Init();
+                KVSPSAZDELine.Validate("ZDE No.", ZDEResNo);
+                KVSPSAZDELine.Validate(Date, ZDEDate);
+                KVSPSAZDELine."Line No." := NextLineNoLoc;
+                KVSPSAZDELine.Validate("Job No.", TempKVSPSAZDELine."Job No.");
+                KVSPSAZDELine."Work Package Code" := TempKVSPSAZDELine."Work Package Code";
+                KVSPSAZDELine."Phase Code" := TempKVSPSAZDELine."Phase Code";
+                KVSPSAZDELine."Task Code" := TempKVSPSAZDELine."Task Code";
+                KVSPSAZDELine."Step Code" := TempKVSPSAZDELine."Step Code";
+                KVSPSAZDELine.Validate("Work Package Code");
+                if TempKVSPSAZDELine."To-Do No." <> '' then
+                    KVSPSAZDELine.Validate("To-Do No.", TempKVSPSAZDELine."To-Do No.");
+                KVSPSAZDELine.Validate(Quantity, 0);
+                KVSPSAZDELine.Description := TempKVSPSAZDELine.Description;
+                KVSPSAZDELine."Description 2" := TempKVSPSAZDELine."Description 2";
+                KVSPSAZDELine.Insert(true);
                 NextLineNoLoc := NextLineNoLoc + 10000;
-                // HIS281.DAKO++
             end;
-        // HIS281.DAKO--
-        until TEMPZDELineLoc.Next() = 0;
+        until TempKVSPSAZDELine.Next() = 0;
     end;
 
-    internal procedure GetDefaultValues(ResNoPar: Code[20]; var StartTimeVar: Time; var EndTimeVar: Time; var BreakVar: Decimal)
+    internal procedure GetDefaultValues(ResourceNo: Code[20]; var DefaultStartTime: Time; var DefaultEndTime: Time; var DefaultBreak: Decimal)
     var
-        TimeCheckSetupLoc: Record HISTimeCheckSetup;
-        ResourceLoc: Record Resource;
+        TimeCheckSetup: Record HISTimeCheckSetup;
+        Resource: Record Resource;
         WorkHourTemplate: Record "Work-Hour Template";
     begin
-        if not TimeCheckSetupLoc.Get() then
+        if not TimeCheckSetup.Get() then
             exit;
 
-        case TimeCheckSetupLoc."Default Time Source" of
+        case TimeCheckSetup."Default Time Source" of
             Enum::HISTimeSource::None:
                 exit;
             Enum::HISTimeSource::Setup:
                 begin
-                    StartTimeVar := TimeCheckSetupLoc."Default Start Time ZDE";
-                    EndTimeVar := TimeCheckSetupLoc."Default End Time ZDE";
-                    BreakVar := TimeCheckSetupLoc."Default Break in hrs.";
+                    DefaultStartTime := TimeCheckSetup."Default Start Time ZDE";
+                    DefaultEndTime := TimeCheckSetup."Default End Time ZDE";
+                    DefaultBreak := TimeCheckSetup."Default Break in hrs.";
                 end;
             Enum::HISTimeSource::WorkTemplate:
-                if ResourceLoc.Get(ResNoPar) then
-                    if ResourceLoc."KVSPSAWorking Hour Template" <> '' then begin
-                        WorkHourTemplate.Get(ResourceLoc."KVSPSAWorking Hour Template");
-                        StartTimeVar := WorkHourTemplate."HISDefault Start Time ZDE";
-                        EndTimeVar := WorkHourTemplate."HISDefault End Time ZDE";
-                        BreakVar := WorkHourTemplate.KVSPSADefaultBreakTime;
+                if Resource.Get(ResourceNo) then
+                    if Resource."KVSPSAWorking Hour Template" <> '' then begin
+                        WorkHourTemplate.Get(Resource."KVSPSAWorking Hour Template");
+                        DefaultStartTime := WorkHourTemplate."HISDefault Start Time ZDE";
+                        DefaultEndTime := WorkHourTemplate."HISDefault End Time ZDE";
+                        DefaultBreak := WorkHourTemplate.KVSPSADefaultBreakTime;
                     end;
         end;
     end;
 
-    local procedure GetOldZDELines(var ZDELineBufferVar: Record "KVSPSAZDE-Line"; NoPar: Code[20]; DatePar: Date)
+    local procedure GetOldZDELines(var TempOldKVSPSAZDELine: Record "KVSPSAZDE-Line"; ResourceNo: Code[20]; Date: Date)
     var
-        LastPostedZDEHeaderLoc: Record "KVSPSAPost. ZDE-Header";
-        SourcePostedZDELineLoc: Record "KVSPSAPost. ZDE-Line";
-        LastZDEHeaderLoc: Record "KVSPSAZDE-Header";
-        SourceZDELineLoc: Record "KVSPSAZDE-Line";
-        SourcePostedLoc: Boolean;
+        LastPostedKVSPSAPostZDEHeader: Record "KVSPSAPost. ZDE-Header";
+        SourceKVSPSAPostZDELine: Record "KVSPSAPost. ZDE-Line";
+        LastKVSPSAZDEHeader: Record "KVSPSAZDE-Header";
+        SourceKVSPSAZDELine: Record "KVSPSAZDE-Line";
+        SourcePosted: Boolean;
+        FinishOldZDEFirstErr: Label 'On %1 a ZDE Card has been found, but without lines. Please finish the old ZDE-Card first, so that it can be used as a base.';
+        NoOldHeaderFoundErr: Label 'Neither a open nor a posted ZDE Card has been found for resource %1.';
     begin
-        LastZDEHeaderLoc.Reset();
-        LastZDEHeaderLoc.SetRange("No.", NoPar);
-        LastZDEHeaderLoc.SetFilter(Date, '<%1', DatePar);
-        if LastZDEHeaderLoc.FindLast() then;
+        LastKVSPSAZDEHeader.Reset();
+        LastKVSPSAZDEHeader.SetRange("No.", ResourceNo);
+        LastKVSPSAZDEHeader.SetFilter(Date, '<%1', Date);
+        if LastKVSPSAZDEHeader.FindLast() then;
 
-        LastPostedZDEHeaderLoc.Reset();
-        LastPostedZDEHeaderLoc.SetRange("No.", NoPar);
-        LastPostedZDEHeaderLoc.SetFilter(Date, '<%1', DatePar);
-        if LastPostedZDEHeaderLoc.FindLast() then;
+        LastPostedKVSPSAPostZDEHeader.Reset();
+        LastPostedKVSPSAPostZDEHeader.SetRange("No.", ResourceNo);
+        LastPostedKVSPSAPostZDEHeader.SetFilter(Date, '<%1', Date);
+        if LastPostedKVSPSAPostZDEHeader.FindLast() then;
 
-        if (LastPostedZDEHeaderLoc.Date = 0D) and
-           (LastZDEHeaderLoc.Date = 0D)
+        if (LastPostedKVSPSAPostZDEHeader.Date = 0D) and
+           (LastKVSPSAZDEHeader.Date = 0D)
         then
-            Error(C_KVS_NoOldHeaderFoundErr, NoPar);
+            Error(NoOldHeaderFoundErr, ResourceNo);
 
-        SourcePostedLoc :=
-          (LastZDEHeaderLoc.Date < LastPostedZDEHeaderLoc.Date) or
-          (LastZDEHeaderLoc.Date = 0D);
+        SourcePosted :=
+          (LastKVSPSAZDEHeader.Date < LastPostedKVSPSAPostZDEHeader.Date) or
+          (LastKVSPSAZDEHeader.Date = 0D);
 
-        if SourcePostedLoc then begin
-            SourcePostedZDELineLoc.Reset();
-            SourcePostedZDELineLoc.SetRange("ZDE No.", LastPostedZDEHeaderLoc."No.");
-            SourcePostedZDELineLoc.SetRange(Date, LastPostedZDEHeaderLoc.Date);
-            SourcePostedZDELineLoc.FindSet(false);
+        if SourcePosted then begin
+            SourceKVSPSAPostZDELine.Reset();
+            SourceKVSPSAPostZDELine.SetRange("ZDE No.", LastPostedKVSPSAPostZDEHeader."No.");
+            SourceKVSPSAPostZDELine.SetRange(Date, LastPostedKVSPSAPostZDEHeader.Date);
+            SourceKVSPSAPostZDELine.FindSet(false);
             repeat
-                ZDELineBufferVar.TransferFields(SourcePostedZDELineLoc);
-                ZDELineBufferVar."Job No." := SourcePostedZDELineLoc."Job No.";
-                ZDELineBufferVar.Insert(false);
-            until SourcePostedZDELineLoc.Next() = 0;
+                TempOldKVSPSAZDELine.TransferFields(SourceKVSPSAPostZDELine);
+                TempOldKVSPSAZDELine."Job No." := SourceKVSPSAPostZDELine."Job No.";
+                TempOldKVSPSAZDELine.Insert(false);
+            until SourceKVSPSAPostZDELine.Next() = 0;
         end else begin
-            SourceZDELineLoc.Reset();
-            SourceZDELineLoc.SetRange("ZDE No.", LastZDEHeaderLoc."No.");
-            SourceZDELineLoc.SetRange(Date, LastZDEHeaderLoc.Date);
-            if not SourceZDELineLoc.FindSet(false) then
-                Error(C_KVS_FinishOldZDEFirstErr, LastZDEHeaderLoc.Date);
+            SourceKVSPSAZDELine.Reset();
+            SourceKVSPSAZDELine.SetRange("ZDE No.", LastKVSPSAZDEHeader."No.");
+            SourceKVSPSAZDELine.SetRange(Date, LastKVSPSAZDEHeader.Date);
+            if not SourceKVSPSAZDELine.FindSet(false) then
+                Error(FinishOldZDEFirstErr, LastKVSPSAZDEHeader.Date);
             repeat
-                ZDELineBufferVar := SourceZDELineLoc;
-                ZDELineBufferVar.Insert(false);
-            until SourceZDELineLoc.Next() = 0;
+                TempOldKVSPSAZDELine := SourceKVSPSAZDELine;
+                TempOldKVSPSAZDELine.Insert(false);
+            until SourceKVSPSAZDELine.Next() = 0;
         end;
     end;
 
-    local procedure TestJobNoForTimeRecording(JobNoPar: Code[20]): Boolean
+    local procedure ShouldLineBeCopied(JobNo: Code[20]): Boolean
     var
         Job: Record Job;
     begin
-        // HIS281.DAKO++
-        if JobNoPar = '' then
+        if JobNo = '' then
             exit(true);
 
-        if not Job.Get(JobNoPar) then
+        if not Job.Get(JobNo) then
             exit(false);
-        if (Job.Status = Job.Status::Completed) or
-           (Job."KVSPSAClosing Invoice created")
+
+        if (Job.Status = Enum::"Job Status"::Completed) or
+            (Job."KVSPSAClosing Invoice created") or
+            (Job.Blocked <> Enum::"Job Blocked"::" ")
         then
             exit(false);
 
-        if (Job.Blocked <> Job.Blocked::" ") then
-            exit(false);
-        if (Job."HISJob Posting in Quote" and not (Job.Status in [Job.Status::Quote, Job.Status::Open])) or
-           (not Job."HISJob Posting in Quote" and not (Job.Status in [Job.Status::Open]))
+        if (Job."HISJob Posting in Quote" and not (Job.Status in [Enum::"Job Status"::Quote, Enum::"Job Status"::Open])) or
+           (not Job."HISJob Posting in Quote" and not (Job.Status in [Enum::"Job Status"::Open]))
         then
             exit(false);
         exit(true);
-        // HIS281.DAKO--
     end;
 
-    // ToDo : Missing Event
-    // [EventSubscriber(ObjectType::Codeunit, 5026225, 'OnBeforeReleaseZDEHeader', '', false, false)]
-    // local procedure CheckTimesZDEHeaderOnRelease(var ZDEHeaderVar: Record "KVSPSAZDE-Header")
-    // var
-    //     TimeCheckSetupLoc: Record "HISTime Check Setup";
-    //     TimeCheckStageLoc: Record "HISTime Check Stage";
-    // begin
-    //     //IF ZDEHeaderVar.Status <> ZDEHeaderVar.Status::released THEN BEGIN  // HIS.DAKO--
-    //     if ZDEHeaderVar.Status = ZDEHeaderVar.Status::released then begin     // HIS.DAKO++
-    //         exit;
-    //     end;
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSARelease ZDE Card", KVSPSAOnBeforeReleaseZDEHeader, '', false, false)]
+    local procedure CheckTimesZDEHeaderOnRelease(var ZDEHeader: Record "KVSPSAZDE-Header")
+    var
+        TimeCheckSetup: Record HISTimeCheckSetup;
+        TimeCheckStage: Record HISTimeCheckStage;
+        MakeMoreBreaksErr: Label 'From a working time of %1 hrs., you must make at least %2 hrs. break. You are missing a break of %3 hrs on %4.';
+        BurnOutErr: Label 'On %1, the maximum Work time of %2 has been reached.';
+    begin
+        if ZDEHeader.Status = ZDEHeader.Status::released then
+            exit;
 
-    //     if not TimeCheckSetupLoc.Get then begin
-    //         exit;
-    //     end;
-    //     if not TimeCheckSetupLoc."Time Check Activated" then begin
-    //         exit;
-    //     end;
+        if not TimeCheckSetup.Get then begin
+            exit;
+        end;
 
-    //     ZDEHeaderVar.CalcFields("Qty. Allocated");
-    //     TimeCheckStageLoc.SetFilter("From Minimum Working Time (H.)", '..%1', ZDEHeaderVar."Qty. Allocated");
+        if not TimeCheckSetup."Time Check Activated" then begin
+            exit;
+        end;
 
-    //     // Keine Einrichtung oder Menge noch nicht erreicht.
-    //     if not TimeCheckStageLoc.FindLast then begin
-    //         exit;
-    //     end;
+        ZDEHeader.CalcFields("Qty. Allocated");
+        TimeCheckStage.SetFilter("From Minimum Working Time (H.)", '..%1', ZDEHeader."Qty. Allocated");
 
-    //     if ZDEHeaderVar."Break Time" < TimeCheckStageLoc."Minimum Break (H.)" then begin
-    //         Error(C_KVS_MakeMoreBreaksErr,
-    //           TimeCheckStageLoc."From Minimum Working Time (H.)", TimeCheckStageLoc."Minimum Break (H.)",
-    //           TimeCheckStageLoc."Minimum Break (H.)" - ZDEHeaderVar."Break Time", ZDEHeaderVar.Date);
-    //     end;
-    //     if not TimeCheckStageLoc.Allowed then begin
-    //         Error(C_KVS_BurnOutErr, ZDEHeaderVar.Date, TimeCheckStageLoc."From Minimum Working Time (H.)");
-    //     end;
-    // end;
+        // Keine Einrichtung oder Menge noch nicht erreicht.
+        if not TimeCheckStage.FindLast then begin
+            exit;
+        end;
+
+        if ZDEHeader."Break Time" < TimeCheckStage."Minimum Break (H.)" then begin
+            Error(MakeMoreBreaksErr,
+              TimeCheckStage."From Minimum Working Time (H.)", TimeCheckStage."Minimum Break (H.)",
+              TimeCheckStage."Minimum Break (H.)" - ZDEHeader."Break Time", ZDEHeader.Date);
+        end;
+        if not TimeCheckStage.Allowed then begin
+            Error(BurnOutErr, ZDEHeader.Date, TimeCheckStage."From Minimum Working Time (H.)");
+        end;
+    end;
 
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAZDE-Header", OnBeforeInsertEvent, '', false, false)]
     local procedure SetDefaultValuesInZDEHeaderInsert(var Rec: Record "KVSPSAZDE-Header"; RunTrigger: Boolean)

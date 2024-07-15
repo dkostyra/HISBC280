@@ -9,7 +9,7 @@ tableextension 50143 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
                 EmployeeCRKRec: Record "CRK Employee";
                 ResourceLoc: Record Resource;
                 VendorRec: Record Vendor;
-                NoSeriesMgt: Codeunit NoSeriesManagement;
+                NoSeries: Codeunit "No. Series";
                 VendorExists: Boolean;
             begin
                 GetCreateHRCockpitSetups();
@@ -27,11 +27,9 @@ tableextension 50143 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
                             end;
                 if not VendorExists then begin
                     GlobalHRCockpitSetup.TestField("KVSPSATC No. Series Vendor");
-                    Rec."KVSPSATC Vendor No." := NoSeriesMgt.GetNextNo(GlobalHRCockpitSetup."KVSPSATC No. Series Vendor", 0D, false);
+                    Rec."KVSPSATC Vendor No." := NoSeries.GetNextNo(GlobalHRCockpitSetup."KVSPSATC No. Series Vendor", 0D);
                 end else
                     Rec."KVSPSATC Create Vendor" := false;
-
-
             end;
         }
         modify("KVSPSATC Vendor No.")
@@ -42,9 +40,7 @@ tableextension 50143 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
             begin
                 if Rec.Type <> Rec.Type::New then
                     if Rec."KVSPSATC Vendor No." <> '' then
-                        // TODO New Version
-                        // KVSPSATCHRCockpit.FillFieldsFromVendor(Rec);
-                        ;
+                        KVSPSATCHRCockpit.FillFieldsFromVendor(Rec);
             end;
         }
         modify(KVSPSATVVacationExpiredDays)
@@ -139,15 +135,14 @@ tableextension 50143 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
     internal procedure HISAssistEdit(HRCockpit: Record "KVSPSAHR Cockpit"): Boolean
     var
         HumanResourcesSetup: Record "Human Resources Setup";
-        HRCockpit2: Record "KVSPSAHR Cockpit";
-        NoSeriesManagement: Codeunit NoSeriesManagement;
+        KVSPSAHRCockpit: Record "KVSPSAHR Cockpit";
+        NoSeries: Codeunit "No. Series";
     begin
-        HRCockpit2 := Rec;
+        KVSPSAHRCockpit := Rec;
         HumanResourcesSetup.TestField("Employee Nos.");
-        if NoSeriesManagement.SelectSeries(HumanResourcesSetup."Employee Nos.", HRCockpit."No. Series", HRCockpit2."No. Series") then begin
-            HumanResourcesSetup.TestField("Employee Nos.");
-            NoSeriesManagement.SetSeries(HRCockpit2."Employee No.");
-            Rec := HRCockpit2;
+        if NoSeries.LookupRelatedNoSeries(HumanResourcesSetup."Employee Nos.", KVSPSAHRCockpit."No. Series") then begin
+            KVSPSAHRCockpit."Employee No." := NoSeries.GetNextNo(KVSPSAHRCockpit."No. Series");
+            Rec := KVSPSAHRCockpit;
             exit(true);
         end;
     end;

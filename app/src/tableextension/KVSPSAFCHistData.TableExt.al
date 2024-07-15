@@ -1,6 +1,6 @@
-#pragma warning disable AL0432 // TODO: - // ToDo : Forecast
+#pragma warning disable AL0432 // RollingPlanning
 tableextension 50166 "HISKVSPSAFC Hist. Data" extends "KVSPSAFC Hist. Data"
-#pragma warning restore AL0432 // TODO: - // ToDo : Forecast
+#pragma warning restore AL0432 
 {
     fields
     {

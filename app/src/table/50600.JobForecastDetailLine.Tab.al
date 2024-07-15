@@ -1,5 +1,5 @@
-#pragma warning disable AL0432 // TODO: - // ToDo : Forecast
 table 50600 HISJobForecastDetailLine
+
 {
     Caption = 'Job Forecast Detail Line';
     DataClassification = CustomerContent;
@@ -10,7 +10,9 @@ table 50600 HISJobForecastDetailLine
         {
             Caption = 'Job Forecast No.';
             Editable = false;
+#pragma warning disable AL0432 // RollingPlanning
             TableRelation = "KVSPSAJob Forecast Header";
+#pragma warning restore AL0432
         }
         field(2; "Job Forecast Line No."; Integer)
         {
@@ -98,7 +100,8 @@ table 50600 HISJobForecastDetailLine
             if (Type = const(Item)) Item
             else
             if (Type = const("G/L Account")) "G/L Account" where(
-                KVSKBADirectinPurchase = const(true))
+                "Direct Posting" = const(true),
+                Blocked = const(false))
             else
             if (Type = const("Group (Resource)")) "Resource Group";
         }
@@ -693,7 +696,9 @@ table 50600 HISJobForecastDetailLine
 
     trigger OnDelete()
     var
-        FCHistDataLoc: Record "KVSPSAFC Hist. Data";
+#pragma warning disable AL0432 // RollingPlanning
+        KVSPSAFCHistData: Record "KVSPSAFC Hist. Data";
+#pragma warning restore AL0432
         PSPJobCommentLineTextLoc: Record KVSPSAPSPJobCommentLineText;
     begin
         PSPJobCommentLineTextLoc.Reset();
@@ -703,12 +708,14 @@ table 50600 HISJobForecastDetailLine
         PSPJobCommentLineTextLoc.SetRange("Budget Line No.", "Detail Line No.");
         PSPJobCommentLineTextLoc.DeleteAll();
 
-        FCHistDataLoc.Reset();
-        FCHistDataLoc.SetCurrentKey("Job Forecast No.", "Job Forecast Line No.");
-        FCHistDataLoc.SetRange("Job Forecast No.", "Job Forecast No.");
-        FCHistDataLoc.SetRange("Job Forecast Line No.", "Job Forecast Line No.");
-        FCHistDataLoc.SetRange(HISJobForecastDetailLineNo, "Detail Line No.");
-        FCHistDataLoc.DeleteAll();
+        KVSPSAFCHistData.Reset();
+        KVSPSAFCHistData.SetCurrentKey("Job Forecast No.", "Job Forecast Line No.");
+        KVSPSAFCHistData.SetRange("Job Forecast No.", "Job Forecast No.");
+        KVSPSAFCHistData.SetRange("Job Forecast Line No.", "Job Forecast Line No.");
+#pragma warning disable AL0432 // RollingPlanning        
+        KVSPSAFCHistData.SetRange(HISJobForecastDetailLineNo, "Detail Line No.");
+#pragma warning restore AL0432
+        KVSPSAFCHistData.DeleteAll();
     end;
 
     trigger OnInsert()
@@ -722,8 +729,10 @@ table 50600 HISJobForecastDetailLine
     end;
 
     var
+#pragma warning disable AL0432 // RollingPlanning
         JobForecastHeader: Record "KVSPSAJob Forecast Header";
-        JobForecastFunc: Codeunit "Job Forecast Functions Detail";
+#pragma warning restore AL0432
+        JobForecastFunc: Codeunit HISJobForecastFunctionsDetail;
 
     procedure CalculateDifferenceFields()
     begin
@@ -760,11 +769,15 @@ table 50600 HISJobForecastDetailLine
     procedure CalcUsgTotalCostwoOH(): Decimal
     var
         FCHIstDataAdd: Record HISFCHistDataAdd;
+#pragma warning disable AL0432 // RollingPlanning        
         KVSPSAFCHistData: Record "KVSPSAFC Hist. Data";
+#pragma warning restore AL0432
     begin
         KVSPSAFCHistData.SetRange("Job Forecast No.", Rec."Job Forecast No.");
         KVSPSAFCHistData.SetRange("Job Forecast Line No.", Rec."Job Forecast Line No.");
+#pragma warning disable AL0432 // RollingPlanning        
         KVSPSAFCHistData.SetRange(HISJobForecastDetailLineNo, Rec."Detail Line No.");
+#pragma warning restore AL0432
         KVSPSAFCHistData.SetRange("Table No.", Database::"Job Ledger Entry");
         KVSPSAFCHistData.CalcSums("Amount (LCY)");
 
@@ -858,41 +871,42 @@ table 50600 HISJobForecastDetailLine
 
     local procedure UpdateForecastLine(SourcePar: Option All,"H Forecast","MC Forecast","Sales Profit Forecast")
     var
-        JobForecastDetailLineLoc: Record HISJobForecastDetailLine;
-        JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
+        JobForecastDetailLine: Record HISJobForecastDetailLine;
+#pragma warning disable AL0432 // RollingPlanning        
+        KVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line";
+#pragma warning restore AL0432
     begin
         // Sourcepar: 1: H Forecast, 2: MC Forecast, 3 Sales Profit Forecast
         TestField("Job Forecast No.");
         TestField("Job Forecast Line No.");
-        JobForecastLineLoc.Get("Job Forecast No.", "Job Forecast Line No.");
-        if JobForecastDetailLineLoc.Get("Job Forecast No.", "Job Forecast Line No.", "Detail Line No.") then
+        KVSPSAJobForecastLine.Get("Job Forecast No.", "Job Forecast Line No.");
+        if JobForecastDetailLine.Get("Job Forecast No.", "Job Forecast Line No.", "Detail Line No.") then
             Modify(true)
         else
             Insert(true);
 
-        JobForecastDetailLineLoc.Reset();
-        JobForecastDetailLineLoc.SetRange("Job Forecast No.", "Job Forecast No.");
-        JobForecastDetailLineLoc.SetRange("Job Forecast Line No.", "Job Forecast Line No.");
+        JobForecastDetailLine.Reset();
+        JobForecastDetailLine.SetRange("Job Forecast No.", "Job Forecast No.");
+        JobForecastDetailLine.SetRange("Job Forecast Line No.", "Job Forecast Line No.");
         case SourcePar of
             SourcePar::All:
-                JobForecastDetailLineLoc.CalcSums("H Forecast", "PC Forecast", "MC Forecast", "Sales Profit Forecast");
+                JobForecastDetailLine.CalcSums("H Forecast", "PC Forecast", "MC Forecast", "Sales Profit Forecast");
             SourcePar::"H Forecast":
-                JobForecastDetailLineLoc.CalcSums("H Forecast", "PC Forecast");
+                JobForecastDetailLine.CalcSums("H Forecast", "PC Forecast");
             SourcePar::"MC Forecast":
-                JobForecastDetailLineLoc.CalcSums("MC Forecast");
+                JobForecastDetailLine.CalcSums("MC Forecast");
             SourcePar::"Sales Profit Forecast":
-                JobForecastDetailLineLoc.CalcSums("Sales Profit Forecast");
+                JobForecastDetailLine.CalcSums("Sales Profit Forecast");
         end;
 
         if SourcePar in [SourcePar::All, SourcePar::"H Forecast"] then begin
-            JobForecastLineLoc.Validate("H Forecast", JobForecastDetailLineLoc."H Forecast");
-            JobForecastLineLoc.Validate("PC Forecast", JobForecastDetailLineLoc."PC Forecast");
+            KVSPSAJobForecastLine.Validate("H Forecast", JobForecastDetailLine."H Forecast");
+            KVSPSAJobForecastLine.Validate("PC Forecast", JobForecastDetailLine."PC Forecast");
         end;
         if SourcePar in [SourcePar::All, SourcePar::"MC Forecast"] then
-            JobForecastLineLoc.Validate("MC Forecast", JobForecastDetailLineLoc."MC Forecast");
+            KVSPSAJobForecastLine.Validate("MC Forecast", JobForecastDetailLine."MC Forecast");
         if SourcePar in [SourcePar::All, SourcePar::"Sales Profit Forecast"] then
-            JobForecastLineLoc.Validate("Sales Profit Forecast", JobForecastDetailLineLoc."Sales Profit Forecast");
-        JobForecastLineLoc.Modify(true);
+            KVSPSAJobForecastLine.Validate("Sales Profit Forecast", JobForecastDetailLine."Sales Profit Forecast");
+        KVSPSAJobForecastLine.Modify(true);
     end;
 }
-#pragma warning restore AL0432

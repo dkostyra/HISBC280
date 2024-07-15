@@ -49,7 +49,7 @@ pageextension 50069 "HISJob Journal" extends "Job Journal"
             action("HISCodeunit BOM-Explode Job Journal")
             {
                 ApplicationArea = All;
-                Caption = 'E&xplode BOM';
+                Caption = 'Explode BOM';
                 Image = ExplodeBOM;
                 Promoted = true;
                 PromotedCategory = Process;
