@@ -1,5 +1,12 @@
 table 50206 "HISSAP Absence Export Buffer"
 {
+    // ---------------------------------------------------------------
+    // KUMAVISION
+    // ---------------------------------------------------------------
+    // No. Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 000 2021-11-11  stw     0132         Created
+
     Caption = 'SAP Absence Export Buffer';
     DataClassification = CustomerContent;
 

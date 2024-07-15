@@ -1,5 +1,12 @@
 table 50204 HISSAPIncomingHRCockpitDataLin
 {
+    // ---------------------------------------------------------------
+    // KUMAVISION
+    // ---------------------------------------------------------------
+    // No. Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 000 2021-11-11  stw     0131         Created
+
     Caption = 'Incoming HR Cockpit Data Line';
     DataClassification = CustomerContent;
 
