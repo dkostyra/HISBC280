@@ -1,5 +1,21 @@
 xmlport 50202 "HISImport General Ledger Data"
 {
+    // ---------------------------------------------------------------
+    // KUMAVISION
+    // ---------------------------------------------------------------
+    // No. Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 000 2021-12-09  stw     0134         Created
+    //                         0696         Code changed, Format with XML.
+    //                         0898         Format Amounts
+    //
+    // ---------------------------------------------------------------
+    // HÖRMANN INFORMATIONSSYSTEME GmbH
+    // ---------------------------------------------------------------
+    // No. Update  Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 001 HIS028  2019-11-22  DAKO    948          Write Protocol Record
+
     Caption = 'Import General Ledger Data';
     FormatEvaluate = Xml;
     UseDefaultNamespace = true;
@@ -136,7 +152,9 @@ xmlport 50202 "HISImport General Ledger Data"
                     else
                         sapgldatabuffer."Line No." := LastLineNo + 10000;
                     LastLineNo := sapgldatabuffer."Line No.";
+                    //HIS028.dako++
                     iCounter += 1;
+                    //HIS028.dako--
                     docdateinput := '';
                     postingdateinput := '';
                     glaccinput := '';
@@ -155,7 +173,9 @@ xmlport 50202 "HISImport General Ledger Data"
 
     trigger OnInitXmlPort()
     begin
+        //HIS028.dako++
         HISMgt.InsertSAPProtocol('GLDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, 'Incoming Request', 0);  //dako++
+        //HIS028.dako--
     end;
 
     trigger OnPostXmlPort()
@@ -163,9 +183,11 @@ xmlport 50202 "HISImport General Ledger Data"
         iCounter: Integer;
         iTransNo: Integer;
     begin
+        //HIS028.dako++
         if not Evaluate(iTransNo, DelChr(transactionnoinput, '<', '0')) then
             iTransNo := -1;
         HISMgt.InsertSAPProtocol('GLDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, StrSubstNo('%1 Records sent', iCounter), iTransNo);  //dako++
+        //HIS028.dako--
     end;
 
     var

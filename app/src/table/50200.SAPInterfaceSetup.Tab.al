@@ -1,5 +1,27 @@
 table 50200 "HISSAP Interface Setup"
 {
+    // ---------------------------------------------------------------
+    // KUMAVISION
+    // ---------------------------------------------------------------
+    // No. Date        Dev     ToDo         Description
+    // ---------------------------------------------------------------
+    // 000 2021-11-11  stw     0131         Created
+    //                         0209         New Fields:
+    //                                       - "Sanction check active"
+    //                                       - "S. Check Endpoint Address"
+    //                                       - "Sanction Check Username"
+    //                                       - "Sanction Check Password"
+    //                                       - "Save Response in Database"
+    //                                       - "S. Check E-Mail Recipient"
+    //                                       - "E-Mail Subject"
+    //                                       - "E-Mail Body Text"
+    //                         0134         New Fields:
+    //                                       - "Clearing account for TE Post."
+    //                                       - "Inc. G/L Acc. for TE Postings"
+    //
+    // HIS:
+    // 001 2022-10-17  dako                 New Field "S. Check Endpoint Address 2"
+
     Caption = 'SAP Interface Setup';
     DataClassification = CustomerContent;
     DrillDownPageId = "HISSAP Interface Setup";
