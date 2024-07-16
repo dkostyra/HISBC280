@@ -1,0 +1,61 @@
+codeunit 50142 HISMasterDocReportMgt
+{
+    // General Report Functions/Utilities
+
+    var
+        CompanyInfo: Record "Company Information";
+
+    internal procedure CheckCompanyLocation(var CompanyInformation: Record "Company Information"; var HISCompanyLocation: Record "HISCompany Location"; LanguageCode: Code[10]): Boolean;
+    var
+        UserSetupLoc: Record "User Setup";
+        HISLocationDocumentText: Record "HISLocation Document Text";
+    begin
+        // Retrieve HISCompanyLocation and HISLocationDocumentText. Save values to CompanyInformation/HISCompanyLocation
+        UserSetupLoc.Get(UserId);
+        if HISCompanyLocation.GET(UserSetupLoc."HISCompany Location Code") then begin
+            CompanyInformation.Name := HISCompanyLocation.Name;
+            CompanyInformation."Name 2" := HISCompanyLocation."Name 2";
+            CompanyInformation.Address := HISCompanyLocation.Address;
+            CompanyInformation."Address 2" := HISCompanyLocation."Address 2";
+            CompanyInformation.City := HISCompanyLocation.City;
+            CompanyInformation."Post Code" := HISCompanyLocation."Post Code";
+            CompanyInformation."Phone No." := HISCompanyLocation."Phone No.";
+            CompanyInformation."Fax No." := HISCompanyLocation."Fax No.";
+            CompanyInformation."Country/Region Code" := HISCompanyLocation."Country/Region Code";
+            CompanyInformation."E-Mail" := HISCompanyLocation."E-Mail";
+            CompanyInformation."Home Page" := CopyStr(HISCompanyLocation."Home Page", 1, 80);
+            CompanyInformation.KVSKBALetterShortAddress := CopyStr(HISCompanyLocation."Letter Short Address", 1, 80);
+            HISCompanyLocation.CalcFields("Footer Logo");
+
+            if LanguageCode = '' then
+                exit(true);
+
+            HISLocationDocumentText.SETRANGE("Company Location Code", HISCompanyLocation.Code);
+            HISLocationDocumentText.SETRANGE("Language Code", LanguageCode);
+            if HISLocationDocumentText.FindFirst() then begin
+                HISCompanyLocation."Footer Text Left 1" := HISLocationDocumentText."Footer Text Left 1";
+                HISCompanyLocation."Footer Text Left 2" := HISLocationDocumentText."Footer Text Left 2";
+                HISCompanyLocation."Footer Text Left 3" := HISLocationDocumentText."Footer Text Left 3";
+                HISCompanyLocation."Footer Text Left 4" := HISLocationDocumentText."Footer Text Left 4";
+                HISCompanyLocation."Footer Text Left 5" := HISLocationDocumentText."Footer Text Left 5";
+                HISCompanyLocation."Footer Text Left 6" := HISLocationDocumentText."Footer Text Left 6";
+                HISCompanyLocation."Footer Text Left 7" := HISLocationDocumentText."Footer Text Left 7";
+                HISCompanyLocation."Footer Text Left 8" := HISLocationDocumentText."Footer Text Left 8";
+                HISCompanyLocation."Footer Text Left 9" := HISLocationDocumentText."Footer Text Left 9";
+                HISCompanyLocation."Footer Text Right 1" := HISLocationDocumentText."Footer Text Right 1";
+                HISCompanyLocation."Footer Text Right 2" := HISLocationDocumentText."Footer Text Right 2";
+                HISCompanyLocation."Footer Text Right 3" := HISLocationDocumentText."Footer Text Right 3";
+                HISCompanyLocation."Footer Text Right 4" := HISLocationDocumentText."Footer Text Right 4";
+                HISCompanyLocation."Footer Text Right 5" := HISLocationDocumentText."Footer Text Right 5";
+                HISCompanyLocation."Footer Text Right 6" := HISLocationDocumentText."Footer Text Right 6";
+                HISCompanyLocation."Footer Text Right 7" := HISLocationDocumentText."Footer Text Right 7";
+                HISCompanyLocation."Footer Text Right 8" := HISLocationDocumentText."Footer Text Right 8";
+                HISCompanyLocation."Footer Text Right 9" := HISLocationDocumentText."Footer Text Right 9";
+            end;
+            exit(true);
+        end else
+            clear(HISCompanyLocation);
+
+        exit(false);
+    end;
+}
