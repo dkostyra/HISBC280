@@ -538,6 +538,7 @@ codeunit 50601 HISJobForecastFunctionsDetail
     var
         JobForecastDetailLine: Record HISJobForecastDetailLine;
         JobLedgerEntry: Record "Job Ledger Entry";
+        AdvanceJobLedgerEntry: Record KVSADVAdvanceJobLedgerEntry;
     begin
         // Definitions of Parameter:
         // FieldNoPar = Field ID for the calculated Value
@@ -572,12 +573,15 @@ codeunit 50601 HISJobForecastFunctionsDetail
                 end;
             JobForecastDetailLine.FieldNo("MC PrePayment"):
                 begin
-                    JobLedgerEntry.SetFilter(Type, '%1', Enum::"Job Journal Line Type"::"G/L Account");
-                    JobLedgerEntry.SetRange("Entry Type", Enum::"Job Journal Line Entry Type"::Usage);
-                    // ToDo : Advance
-                    //JobLedgerEntryLoc.SetRange(Advance, true);
-                    JobLedgerEntry.CalcSums("Total Cost (LCY)");
-                    exit(JobLedgerEntry."Total Cost (LCY)");
+                    AdvanceJobLedgerEntry.SetRange("Job No.", PSAJobBudgetLine."Job No.");
+                    AdvanceJobLedgerEntry.SetRange("KVSPSAADVWork Package Code", PSAJobBudgetLine."Work Package Code");
+                    AdvanceJobLedgerEntry.SetRange("KVSPSAADVPhase Code", PSAJobBudgetLine."Phase Code");
+                    AdvanceJobLedgerEntry.SetRange("KVSPSAADVTask Code", PSAJobBudgetLine."Task Code");
+                    AdvanceJobLedgerEntry.SetRange("KVSPSAADVStep Code", PSAJobBudgetLine."Step Code");
+                    AdvanceJobLedgerEntry.SetRange("KVSPSAADVBudget Line No.", PSAJobBudgetLine."Line No.");
+                    AdvanceJobLedgerEntry.SetRange("Account Type", Enum::KVSADVSourceAccountType::Vendor);
+                    AdvanceJobLedgerEntry.CalcSums("Total Cost (LCY)");
+                    exit(AdvanceJobLedgerEntry."Total Cost (LCY)");
                 end;
             JobForecastDetailLine.FieldNo("Sales Profit Actual"):
                 begin

@@ -85,7 +85,7 @@ page 50073 "HISSelect Doc. Capt. Line"
     begin
         PurchaseLine := NewPurchaseLine;
         Document := NewDocument;
-        // TODO Document Capture
+        // TODO DC
         // CurrPage.DocLines.PAGE.SetDocument(Document);
     end;
 

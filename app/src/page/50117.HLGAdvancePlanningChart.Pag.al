@@ -1,3 +1,4 @@
+// TODO Anzahlung wird zunächst nicht migriert, ggf. abbildbar durch Bordmittel
 page 50117 "HISHLG Advance Planning Chart"
 {
     ApplicationArea = All;
@@ -454,7 +455,7 @@ Editable = false;
 }
 }
 }
-// ToDo ECM File Plan Integration
+// TODO ECM File Plan Integration
 // area(factboxes)
 // {
 //     part(FilePlan; FilePlan)

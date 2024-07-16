@@ -1,6 +1,6 @@
 codeunit 50027 "HISGuarantee Register Step1"
 {
-    // ToDo : ECM Archive Guarantee DotNet IndexArchiving
+    // ToDo ECM: ECM Archive Guarantee DotNet IndexArchiving
     TableNo = "CDC Document";
 
     trigger OnRun()

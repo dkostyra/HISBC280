@@ -1,6 +1,6 @@
 pageextension 50192 "HISKVSPSAJob Statistics PSA" extends "KVSPSAJob Statistics PSA"
 {
-    // TODO : Pberlegen, ob ein eigener Reiter Sinn ergibt, um die Werte mit Forecast abzubilden.
+    // TODO Forecast: Pberlegen, ob ein eigener Reiter Sinn ergibt, um die Werte mit Forecast abzubilden.
     // die Rollierende Planung ändert hier in der statistik vielleicht auch schon etwas und zeigt hochgerechneten Fortschritt an - dann wäre hier gar nichts mehr zu machen.
     layout
     {

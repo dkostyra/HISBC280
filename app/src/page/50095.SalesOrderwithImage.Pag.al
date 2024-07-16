@@ -1,5 +1,5 @@
 /*
-// ToDo : DC Sales Order with Image
+// TODO DC Sales Order with Image
 page 50095 "HISSales Order with Image"
 {
     // ---------------------------------------------------------------

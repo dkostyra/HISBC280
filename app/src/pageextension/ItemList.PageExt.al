@@ -22,9 +22,7 @@ pageextension 50015 "HISItem List" extends "Item List"
             {
                 ApplicationArea = All;
             }
-#pragma warning disable AL0432 // TODO: - Replace by KVSPSACalcJobBudgetOutstandingQuantity
-            field(HISCalcJobBudgetOutstQty; Rec.HISCalcJobBudgetOutstandingQuantity())
-#pragma warning restore AL0432 // TODO: - Replace by KVSPSACalcJobBudgetOutstandingQuantity
+            field(HISCalcJobBudgetOutstQty; Rec.KVSPSACalcJobBudgetOutstandingQuantity())
             {
                 ApplicationArea = All;
                 Caption = 'Qty. in Job Budget';

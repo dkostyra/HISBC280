@@ -1,5 +1,5 @@
 /*
-// ToDo : ECM Integration
+// TODO ECM : ECM Integration
 codeunit 50052 "HISECM Management"
 {
     // ---------------------------------------------------------------
@@ -19,7 +19,6 @@ codeunit 50052 "HISECM Management"
     //       HIS.DAKO:  2015-06-25  jp   682          new function Reindex
     //       HIS.DAKO   2022-03-07                    LicPermission Check removed
 
-    // TODO : DotNet, Page Barcode Flag
     trigger OnRun()
     begin
     end;

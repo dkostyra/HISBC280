@@ -1,3 +1,4 @@
+// TODO Reisekosten
 page 50000 "HISTravel Expenses fix rate"
 {
     ApplicationArea = All;
@@ -189,6 +190,7 @@ page 50000 "HISTravel Expenses fix rate"
         PayedByTable: array[150] of Option Privat,Arbeitgeber,"Kreditkarte 1","Kreditkarte 2";
         NextSeqVoucherNo: Integer;
         Errortext: Text[80];
+        IntegrationInterface: Codeunit "CRK Integration Interface";
 
     internal procedure Abspeichern()
     var
@@ -624,9 +626,7 @@ page 50000 "HISTravel Expenses fix rate"
         //CRK712143_25 Start
         AccountType := AccountType::Undefined;
         if TETravel.Get(Rec."Account No", Rec."Part Account No") then
-#pragma warning disable AL0432
-            TETravel.Automatism(TETravel, TETravel, 1); // TODO New Version of CRK, 23.13.4.18 or more (?)
-#pragma warning restore AL0432
+            IntegrationInterface.PartAccount_Automatism(TETravel, TETravel, 1);
         for "No." := 1 to No1 do
             if TEDay.FindFirst() then begin
                 repeat

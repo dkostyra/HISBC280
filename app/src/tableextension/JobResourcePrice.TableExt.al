@@ -1,6 +1,6 @@
-#pragma warning disable AL0432 // TODO: - Delete after New Price Logic is activated
+#pragma warning disable AL0432 // TODO DaKo: - Delete after New Price Logic is activated
 tableextension 50076 HISJobResourcePrice extends "Job Resource Price"
-#pragma warning restore AL0432 // TODO: - Delete after New Price Logic is activated
+#pragma warning restore AL0432 
 {
     fields
     {

@@ -8,7 +8,7 @@ tableextension 50012 "HISSales Line" extends "Sales Line"
                                              Status = filter(<> Completed));
         }
 
-        // TODO: HIS Check if still necessary HIS025.dako
+        // TODO JB Anzahlung HIS Check if still necessary HIS025.dako
         //Unsupported feature: Code Insertion on ""Entry No. Planning Entry"(Field 67424)".
 
         //trigger OnLookup(var Text: Text): Boolean
@@ -88,36 +88,6 @@ tableextension 50012 "HISSales Line" extends "Sales Line"
         SalesLine := OrigSalesLine;
         exit(OrigSalesLineSet);
     end;
-    // TODO: HIS Check if Rec.TestField("Line No."); still necessary (HIS.DAKO)
-    //Unsupported feature: Code Modification on "GetActivitySingleLine(PROCEDURE 5025852)".
-
-    //procedure GetActivitySingleLine();
-    //Parameters and return type have not been exported.
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    // START PSA117.stw
-    with SalesLineLoc do begin
-      SalesLineLoc := Rec;  //new
-      GetActivityLoc.GetActForSalesLine(SalesLineLoc);
-      CreateDim(
-    #6..9
-      Rec := SalesLineLoc;  //new
-    end;
-    // STOP PSA117.stw
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    // START PSA117.stw
-    with SalesLineLoc do begin
-      // HIS.DAKO++
-      Rec.TestField("Line No.");
-      // HIS.DAKO--
-    #3..12
-    */
-    //end;
 
     var
         OrigSalesLine: Record "Sales Line";

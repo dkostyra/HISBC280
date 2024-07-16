@@ -8,8 +8,7 @@ pageextension 50241 "HISKVSPSAZDE Time Recording" extends "KVSPSAZDE Time Record
             var
                 KVSPSATimeManagement: Codeunit KVSPSATimeManagement;
             begin
-                // TODO New PSA
-                // KVSPSATimeManagement.ValidateResNoWithResAdministration(GlobalResourceNo);
+                KVSPSATimeManagement.ValidateResNoWithResAdministration(GlobalResourceNo);
             end;
         }
 
@@ -38,14 +37,14 @@ pageextension 50241 "HISKVSPSAZDE Time Recording" extends "KVSPSAZDE Time Record
                 {
                     ApplicationArea = All;
                     Caption = 'Initialize from last ZDE-Card';
-                    Enabled = HISGlobalIsOpenZDE;
+                    Enabled = GlobalIsOpenZDE;
                     Image = CopyWorksheet;
 
                     trigger OnAction()
                     var
                         TimeCheckMgt: Codeunit HISTimeCheckMgt;
                     begin
-                        TimeCheckMgt.CopyLastZDEtoZDE(HISGlobalResourceNo, Rec."Period Start");
+                        TimeCheckMgt.CopyLastZDEtoZDE(GlobalResourceNo, Rec."Period Start");
                         CurrPage.Update(false);
                     end;
                 }
@@ -99,21 +98,19 @@ pageextension 50241 "HISKVSPSAZDE Time Recording" extends "KVSPSAZDE Time Record
     }
 
     var
-        HISGlobalIsOpenZDE: Boolean; // TODO: with Next PSA, delete variable and use Name without HIS
-        HISGlobalResourceNo: Code[20]; // TODO: with Next PSA, delete variable and use Name without HIS
         EnterResFirstErr: Label 'You need to select a resource first.';
 
     local procedure PrintJobEntryPerEmployee()
     var
         JobLedgerEntry: Record "Job Ledger Entry";
     begin
-        if HISGlobalResourceNo = '' then
+        if GlobalResourceNo = '' then
             Error(EnterResFirstErr);
 
         Rec.TestField("Period Start");
         JobLedgerEntry.Reset();
         JobLedgerEntry.SetRange(Type, Enum::"Job Journal Line Type"::Resource);
-        JobLedgerEntry.SetRange("No.", HISGlobalResourceNo);
+        JobLedgerEntry.SetRange("No.", GlobalResourceNo);
         JobLedgerEntry.SetRange("Posting Date", CalcDate('<-CM>', Rec."Period Start"), CalcDate('<+CM>', Rec."Period Start"));
         JobLedgerEntry.SetRange("Entry Type", JobLedgerEntry."Entry Type"::Usage);
         Report.Run(Report::KVSPSAJobEntriesPerEmployeeJ, true, true, JobLedgerEntry);
@@ -123,11 +120,11 @@ pageextension 50241 "HISKVSPSAZDE Time Recording" extends "KVSPSAZDE Time Record
     var
         KVSPSAJobTimeLedgerEntry: Record KVSPSAJobTimeLedgerEntry;
     begin
-        if HISGlobalResourceNo = '' then
+        if GlobalResourceNo = '' then
             Error(EnterResFirstErr);
         Rec.TestField("Period Start");
         KVSPSAJobTimeLedgerEntry.Reset();
-        KVSPSAJobTimeLedgerEntry.SetRange("Resource No.", HISGlobalResourceNo);
+        KVSPSAJobTimeLedgerEntry.SetRange("Resource No.", GlobalResourceNo);
         KVSPSAJobTimeLedgerEntry.SetRange("Posting Date", CalcDate('<-CM>', Rec."Period Start"), CalcDate('<+CM>', Rec."Period Start"));
         Report.Run(Report::KVSPSAJobTimeEntrPerEmployeeJ, true, true, KVSPSAJobTimeLedgerEntry);
     end;
@@ -137,11 +134,11 @@ pageextension 50241 "HISKVSPSAZDE Time Recording" extends "KVSPSAZDE Time Record
         EmployeeTVX: Record EmployeeTVX;
         TimeCardTVX: Report TimeCardTVX;
     begin
-        if HISGlobalResourceNo = '' then
+        if GlobalResourceNo = '' then
             Error(EnterResFirstErr);
         Rec.TestField("Period Start");
 
-        EmployeeTVX.SetRange("Employee No. - Resource", HISGlobalResourceNo);
+        EmployeeTVX.SetRange("Employee No. - Resource", GlobalResourceNo);
         EmployeeTVX.FindFirst();
 
         TimeCardTVX.Def(EmployeeTVX."No.");

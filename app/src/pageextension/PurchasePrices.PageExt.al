@@ -1,6 +1,6 @@
-#pragma warning disable AL0432 // TODO: - New PreisLogic
+#pragma warning disable AL0432 // TODO DaKo New PreisLogic move Action to new Page
 pageextension 50149 "HISPurchase Prices" extends "Purchase Prices"
-#pragma warning restore AL0432 // TODO: - New PreisLogic
+#pragma warning restore AL0432 
 {
     actions
     {
@@ -17,11 +17,11 @@ pageextension 50149 "HISPurchase Prices" extends "Purchase Prices"
 
                 trigger OnAction()
                 var
-                    irExcelMapHeader: Record "HISExcel Mapping Header";
+                    ExcelMapHeader: Record "HISExcel Mapping Header";
                 begin
-#pragma warning disable AL0432 // TODO: - New PreisLogic
-                    irExcelMapHeader.RunExcelDefinition(Page::"Purchase Prices");
-#pragma warning restore AL0432 // TODO: - New PreisLogic
+#pragma warning disable AL0432 
+                    ExcelMapHeader.RunExcelDefinition(Page::"Purchase Prices");
+#pragma warning restore AL0432 
                 end;
             }
         }

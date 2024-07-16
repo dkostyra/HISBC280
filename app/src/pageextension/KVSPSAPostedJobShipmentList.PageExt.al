@@ -4,12 +4,11 @@ pageextension 50220 HISKVSPSAPostedJobShipmentList extends "KVSPSAPosted Job Shi
     {
         addafter("Job No.")
         {
-            // TODO Next PSA
-            // field(HISJobDescription; Rec."Job Description")
-            // {
-            //     ApplicationArea = All;
-            //     DrillDown = false;
-            // }
+            field(HISJobDescription; Rec."Job Description")
+            {
+                ApplicationArea = All;
+                DrillDown = false;
+            }
         }
     }
     actions

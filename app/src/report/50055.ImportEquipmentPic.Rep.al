@@ -1,5 +1,5 @@
 /*
-// ToDo : Equipment Picture Import
+// TODO DaKo : Equipment Picture Import
 report 50055 "HISImport EquipmentPic"
 {
     // HIS

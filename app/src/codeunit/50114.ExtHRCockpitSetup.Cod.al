@@ -1,7 +1,5 @@
 codeunit 50114 "HISExt. HR Cockpit Setup"
 {
-    // ToDo : Missing Events
-
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit Setup", OnBeforeValidateEvent, "KVSPSATC No. Series Vendor", false, false)]
     local procedure CheckUseNoFromEmployeeVendorBeforeValidateNoSeries(var Rec: Record "KVSPSAHR Cockpit Setup"; var xRec: Record "KVSPSAHR Cockpit Setup"; CurrFieldNo: Integer)
     begin

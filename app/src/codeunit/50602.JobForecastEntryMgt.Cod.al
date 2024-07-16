@@ -1,4 +1,4 @@
-#pragma warning disable AL0432 // TODO: - // ToDo : Forecast
+#pragma warning disable AL0432 // TODO Forecast 
 codeunit 50602 "HISJob Forecast Entry Mgt."
 {
     // ---------------------------------------------------------------

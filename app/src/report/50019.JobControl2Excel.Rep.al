@@ -16,8 +16,7 @@ report 50019 "HISJob Control 2 Excel"
                 rRespCenter: Record "Responsibility Center";
                 RespCenterFilter: Text;
             begin
-                // TODO new project
-                // Job.KVSPSASetSecurityFilterOnRespCenter;
+                Job.KVSPSASetSecurityFilterOnRespCenter;
                 JobReportingSetup.Get();
                 SetFilter(Status, '<>%1&', Enum::"Job Status"::Completed);
                 Window.Open(
@@ -63,9 +62,8 @@ report 50019 "HISJob Control 2 Excel"
                 j: Integer;
                 FieldString: Text;
             begin
-                // TODO new project
-                // Job.KVSPSACalcBudgetIndicators;
-                // Job.KVSPSACalcProfitIndicators;
+                Job.KVSPSACalcBudgetIndicators;
+                Job.KVSPSACalcProfitIndicators;
 
                 EntryNo := 1;
                 EffortRangeBuffer.DeleteAll(false);
@@ -921,8 +919,7 @@ report 50019 "HISJob Control 2 Excel"
                         JobColumnLayout.SetRange("HISInclude in Project Control");
                     if JobColumnLayout.FindSet(false) then
                         repeat
-                            // TODO new project
-                            // ColumnValuesDisplayed[i, j] := AccSchedManagement.CalcCell(JobAccScheduleLine, JobColumnLayout, false);
+                            ColumnValuesDisplayed[i, j] := AccSchedManagement.CalcCell(JobAccScheduleLine, JobColumnLayout, false);
                             if (JobAccScheduleLine."Row No." = JobReportingSetup."Row No. Prime Costs") and
                                (JobColumnLayout."Column No." = JobReportingSetup."Line No. Actual Value") then begin
                                 RowSK := i;
@@ -932,8 +929,6 @@ report 50019 "HISJob Control 2 Excel"
                             if (JobAccScheduleLine."Row No." = JobReportingSetup."Row No. Invoiced") and
                                (JobColumnLayout."Column No." = JobReportingSetup."Line No. Actual Value") then
                                 InvoicedValue := ColumnValuesDisplayed[i, j];
-                            // dako--
-                            //ColumnTextDisplayed[i,j] := JobAccScheduleLine.Description + ' ' + JobColumnLayout."Column Header";
                             if i = 10 then begin
                                 j += 1;
                                 i := 1;
@@ -958,8 +953,7 @@ report 50019 "HISJob Control 2 Excel"
                     JobAccScheduleLine.SetFilter("Job Filter", Job."No.");
                     if JobAccScheduleLine.FindSet(false) then
                         repeat
-                            // TODO new project
-                            //ColumnValuesDisplayed[i, j] := AccSchedManagement.CalcCell(JobAccScheduleLine, JobColumnLayout, false);
+                            ColumnValuesDisplayed[i, j] := AccSchedManagement.CalcCell(JobAccScheduleLine, JobColumnLayout, false);
                             if (JobAccScheduleLine."Row No." = JobReportingSetup."Row No. Prime Costs") and
                                (JobColumnLayout."Column No." = JobReportingSetup."Line No. Actual Value") then begin
                                 RowSK := i;
@@ -969,8 +963,6 @@ report 50019 "HISJob Control 2 Excel"
                             if (JobAccScheduleLine."Row No." = JobReportingSetup."Row No. Invoiced") and
                                (JobColumnLayout."Column No." = JobReportingSetup."Line No. Actual Value") then
                                 InvoicedValue := ColumnValuesDisplayed[i, j];
-                            // dako--
-                            //ColumnTextDisplayed[i,j] := JobAccScheduleLine.Description + ' ' + JobColumnLayout."Column Header";
                             if i = 10 then begin
                                 j += 1;
                                 i := 1;

@@ -358,9 +358,8 @@ report 50610 "HISJob Reporting"
 
                             ColumnValuesAsText := '';
 
-                            // TODO Next PSA - for next lines Total block! (CalcCell, GetDivisionError, GetPeriodError, FormatCellasText)
-                            // ColumnValuesDisplayed := AccSchedManagement.CalcCell("Job Acc. Schedule Line", "Job Column Layout", false);
-                            /*
+                            ColumnValuesDisplayed := AccSchedManagement.CalcCell("Job Acc. Schedule Line", "Job Column Layout", false);
+
                             if AccSchedManagement.GetDivisionError then begin
                                 if ShowErrorKVSPSAJobAccSchCellCalcErrType in [ShowErrorKVSPSAJobAccSchCellCalcErrType::"Division by Zero", ShowErrorKVSPSAJobAccSchCellCalcErrType::Both] then begin
                                     ColumnValuesAsText := ERRORTxt;
@@ -398,7 +397,7 @@ report 50610 "HISJob Reporting"
                                     end;
                                 end;
                             end;
-                            */
+
                             if (ColumnValuesAsText <> '') or
                                ("Job Acc. Schedule Line".Show = "Job Acc. Schedule Line".Show::Yes)
                             then
@@ -1163,9 +1162,9 @@ report 50610 "HISJob Reporting"
 
     local procedure CalcInternalAccountingFromForecastEntry(JobNoPar: Code[20]; JobAccNoFilterPar: Text): Decimal
     var
-#pragma warning disable AL0432 // TODO: - Rolling Planning
+#pragma warning disable AL0432  // TODO Forecast: - Rolling Planning
         JobForecastEntry: Record HISJobForecastEntry;
-#pragma warning restore AL0432 // TODO: - Rolling Planning
+#pragma warning restore AL0432 
     begin
         JobForecastEntry.Reset();
         JobForecastEntry.SetCurrentKey("Job No.", "Job Account No.");
@@ -1344,8 +1343,7 @@ report 50610 "HISJob Reporting"
         JobAccScheduleLineLoc.Get(JobReportingSetup."Job Acc. Schedule Name", JobReportingSetup."Job Result Acc. Sch. Line No.");
         JobColumnLayoutLoc.Get(JobReportingSetup."Job Acc. Schedule Name", JobReportingSetup."Job Result Col. Lay. Line No.");
 
-        // TODO - Next PSA
-        // DecimalLoc := AccSchedManagement.CalcCell(JobAccScheduleLineLoc, JobColumnLayoutLoc, false);
+        DecimalLoc := AccSchedManagement.CalcCell(JobAccScheduleLineLoc, JobColumnLayoutLoc, false);
 
         if ((MinJobResultFullCostFilter <> 0) and (DecimalLoc < MinJobResultFullCostFilter)) or
            ((MaxJobResultFullCostFilter <> 0) and (DecimalLoc > MaxJobResultFullCostFilter)) then

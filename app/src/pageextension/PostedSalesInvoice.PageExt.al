@@ -1,4 +1,4 @@
-// ToDo : ECM File Plan integration, HitListByPart
+// TODO ECM File Plan integration, HitListByPart
 pageextension 50049 "HISPosted Sales Invoice" extends "Posted Sales Invoice"
 {
     layout

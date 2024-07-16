@@ -1,13 +1,6 @@
 report 50005 "HISCreate PSPs from Template"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-19  stw     128          Object created
-
     Caption = 'Create PSPs from Template';
     ProcessingOnly = true;
 
@@ -26,8 +19,6 @@ report 50005 "HISCreate PSPs from Template"
                 Window.Update(1, (Counter * 10000 / NoOfRecs) div 1);
 
                 CopyPSPTemplateManagementLoc.SetHideMessage(true);
-                // ToDo : Missing Function in CopyPSPManagement
-                //CopyPSPTemplateManagementLoc.SetForceStartingDateFromJob(true);
                 CopyPSPTemplateManagementLoc.InsertFirstPSPFromTemplate(Job);
             end;
 

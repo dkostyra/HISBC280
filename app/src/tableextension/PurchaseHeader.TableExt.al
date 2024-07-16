@@ -35,21 +35,21 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
             end;
         }
 
-        // TODO: HIS Check if still necessary
-        /*
-            { 5025856;;Job No.             ;Code20        ;TableRelation=Job.No. WHERE (Blocked=FILTER(' '|Times),
-                                                                                Status=FILTER(<>Completed&<>Lost));
-            ...
-                                                                // START PSA022.stw + PSA042.stw
-                                                                GetVend("Buy-from Vendor No.");
-                                                                PurchaseHeaderLoc := Rec;
-                                                                // HIS.DAKO++
-                                                                IF "Responsibility Center" <> UserSetupMgt.GetJobRespCenter(1,JobLoc."Responsibility Center",Vend."Responsibility Center") THEN
-                                                                // HIS.DAKO--
-                                                                  VALIDATE("Responsibility Center",UserSetupMgt.GetJobRespCenter(1,JobLoc."Responsibility Center",Vend."Responsibility Center"));
-                                                                // STOP PSA022.stw
-            ...
-        */
+        modify("KVSPSAJob No.")
+        {
+            trigger OnAfterValidate()
+            var
+                PurchaseHeaderLoc: Record "Purchase Header";
+                UserMgt: Codeunit HISUserManagement;
+                JobLoc: Record Job;
+                Vend: record Vendor;
+            begin
+                Vend.Get("Buy-from Vendor No.");
+                PurchaseHeaderLoc := Rec;
+                IF "Responsibility Center" <> UserMgt.GetJobRespCenter(Enum::DocumentTypesResponsible::Purchase, JobLoc."KVSPSAResponsibility Center", Vend."Responsibility Center") THEN
+                    Rec.VALIDATE("Responsibility Center", UserMgt.GetJobRespCenter(Enum::DocumentTypesResponsible::Purchase, JobLoc."KVSPSAResponsibility Center", Vend."Responsibility Center"));
+            end;
+        }
 
         field(50000; HISFinishEntry; Boolean)
         {
@@ -68,11 +68,10 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
                         EvaluateJobNoPurch(Rec);
                         ReleasePurchaseDocumentLoc.PerformManualCheckAndRelease(Rec);
                     end else begin
-                        // TODO: KUMA: Funktion angefragt auf nicht Internal zu setzen
-                        //if not KVSKBAMandatoryFieldsLib.CheckMandatoryFieldsPurchDoc(Rec, true) then begin
-                        //     HISFinishEntry := xRec.HISFinishEntry;  
-                        //        exit;
-                        // end;
+                        if not KVSKBAMandatoryFieldsLib.CheckMandatoryFieldsPurchDoc(Rec, true) then begin
+                            HISFinishEntry := xRec.HISFinishEntry;
+                            exit;
+                        end;
                         EvaluateJobNoPurch(Rec);
                         PurchSetup.Get();
                         if PurchSetup."HISCheck Min. Order Value" = PurchSetup."HISCheck Min. Order Value"::Finish then
@@ -431,7 +430,7 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
         }
     }
 
-    // TODO: HIS Solution not possible anymore. Has to be redesigned if necessary: HIS.DAKO++
+    // TODO DC HIS Solution not possible anymore. Has to be redesigned if necessary: HIS.DAKO++
     /*
     PROCEDURE RecreatePurchLines@4(ChangedFieldName@1000 : Text[100]);
     ...
@@ -455,7 +454,7 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
     ...
     */
 
-    // TODO: HIS Check if this code regarding Purchase Line Relation (DC) is still necessary, what was the problem these changes is done for.
+    // TODO DC: HIS Check if this code regarding Purchase Line Relation (DC) is still necessary, what was the problem these changes is done for.
     // Changes: ***MODIFICATION***: HIS210.DAKO++, KVS001.stw, HIS.DAKO
     /*
     PROCEDURE RecreatePurchLines@4(ChangedFieldName@1000 : Text[100]);

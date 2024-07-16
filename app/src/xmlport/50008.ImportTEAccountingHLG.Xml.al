@@ -127,7 +127,7 @@ xmlport 50008 "HISImport TE Accounting HLG"
                 begin
                     KFZCode := '';
                 end;
-                // ToDo : Check, if still necessary
+                // ToDo DaKo, ggf. Funktionalität auslagern: Check, if still necessary
                 // trigger OnAfterInsertRecord()
                 // var
                 //     GetActivityLoc: Codeunit "KVSPSAGet Activity Management";

@@ -85,10 +85,6 @@ codeunit 50210 "HISZerberusSanctionCheckMgt"
                 RecRefLoc.Open(Database::Customer);
             SanctionDataProtocolLoc.Type::Vendor:
                 RecRefLoc.Open(Database::Vendor);
-            // TODO: HIS: Kontakt ist scheinbar aktuell nicht umgesetzt. Felder Skip Sanction Check etc. existieren dort nicht. 
-            // Darum würde diese Funktion für einen Kontakt vermutlich auf einen Fehler laufen?
-            SanctionDataProtocolLoc.Type::Contact:
-                RecRefLoc.Open(Database::Contact);
             else
                 exit;
         end;

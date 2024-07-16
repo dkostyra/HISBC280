@@ -2,9 +2,9 @@ OBJECT Page 6085749 CDC Purch. Match Subpage
 {
   OBJECT-PROPERTIES
   {
-    Date=21.05.21;
-    Time=01:00:00;
-    Version List=DCW17.00.00.8.00;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=DCW17.00.00.8.00,KVS14.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -127,6 +127,13 @@ OBJECT Page 6085749 CDC Purch. Match Subpage
 
                 ImplicitType=Code20 }
 
+    { 50000;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Line No.";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Integer }
+
     { 1000000042;2;Field  ;
                 Name=Buy-from Vendor No.;
                 ToolTipML=[DEU=Gibt die Nummer des Kreditors an, der die Produkte liefert.;
@@ -200,6 +207,19 @@ OBJECT Page 6085749 CDC Purch. Match Subpage
                 Style=Strong;
                 StyleExpr=IsStrong;
                 ImplicitType=Decimal }
+
+    { 50003;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=Quantity;
+                Editable=false;
+                Style=Strong;
+                StyleExpr=IsStrong;
+                ImplicitType=Decimal }
+
+    { 50001;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Vendor Item No.";
+                ImplicitType=Text30 }
 
     { 1000000036;2;Field  ;
                 Name=Currency Code;
@@ -404,6 +424,11 @@ OBJECT Page 6085749 CDC Purch. Match Subpage
                 Editable=FALSE;
                 Style=Strong;
                 StyleExpr=IsStrong;
+                ImplicitType=Code20 }
+
+    { 50002;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Work Package Code";
                 ImplicitType=Code20 }
 
     { 1000000027;2;Field  ;
@@ -725,6 +750,23 @@ OBJECT Page 6085749 CDC Purch. Match Subpage
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-22  stw     803/HIS004   Work Package implemented
+                      PSC     HOER46-5     Added Column: Quantity
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS142  2020-10-27  DAKO    100061406    New Field "Vendor Item No."
+      002 HIS211  2021-02-24  DAKO    200046313    New Field "Line No."
+    }
     END.
   }
 }

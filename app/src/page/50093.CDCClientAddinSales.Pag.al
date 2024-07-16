@@ -1,5 +1,5 @@
 /*
-// ToDo : DC Client AddIn Sales
+// TODO DC Client AddIn Sales
 page 50093 "HISCDC Client Addin - Sales."
 {
     Caption = 'Document Capture Client Addin';

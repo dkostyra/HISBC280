@@ -201,7 +201,7 @@ codeunit 50014 "HIS Nonstock Item Mgt."
 
     local procedure UpdatePurchPrice(pNSItem: Record "Nonstock Item")
     begin
-        // ToDo : Update Purchase Prices from Nonstock Items
+        // ToDo DaKo : Update Purchase Prices from Nonstock Items
         // if not Item.Get(pNSItem."Item No.") then
         //     exit;
         // if (pNSItem."Vendor No." = '') or (pNSItem."Vendor Item No." = '') then

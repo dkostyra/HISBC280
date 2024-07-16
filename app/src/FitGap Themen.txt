@@ -1,0 +1,13 @@
+FitGap Themen 
+
+- Agiles Tempras Integration
+- Document Capture in Zusammenhang Anzahlung usw.
+- Reisekosten Moduländerung?
+- Forecast ersetzen durch Rollierende Planung
+- // TODO: HIS This function substitutes the modification on Field "KVSPSAPurch. Inv. Led. Entries" OnDrillDown (function KVSPSAShowPurchInvLederEntries)
+            // where the update of Work Package and Qty. (Base) is done before
+            // The function returns an error if update is not possible
+
+- internal resources are allocated to a vendor. This is not possible anymore as check is done in OnBeforeValidate of vendor no. and base unit of measure
+        // It seems like the vendor no. was only used in the HR cockpit, to allocate and create a vendor based on a resource. This has to be done manually in this case or a new solution has to be
+        // specified and implemented

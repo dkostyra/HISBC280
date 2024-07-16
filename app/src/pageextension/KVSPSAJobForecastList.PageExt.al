@@ -1,4 +1,4 @@
-#pragma warning disable AL0432 // TODO: - // ToDo : Forecast
+#pragma warning disable AL0432 // TODO Forecast
 pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast List"
 {
     layout
@@ -151,8 +151,7 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
                     if rFC.FindSet(true) then
                         repeat
                             Clear(JobForecastFunctionsLoc);
-                        // ToDo : Release / Open Forecasts
-                        // JobForecastFunctionsLoc.ReleaseForecast(rFC);
+                            JobForecastFunctionsLoc.ReleaseForecast(rFC);
                         until rFC.Next() = 0;
                     CurrPage.Update(false);
                 end;
@@ -174,8 +173,7 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
                     if rFC.FindSet(true) then
                         repeat
                             Clear(JobForecastFunctionsLoc);
-                        // TODO
-                        //JobForecastFunctionsLoc.ReopenForecast(rFC);
+                            JobForecastFunctionsLoc.ReopenForecast(rFC);
                         until rFC.Next() = 0;
                     CurrPage.Update(false);
                 end;

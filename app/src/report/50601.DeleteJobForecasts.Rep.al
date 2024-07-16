@@ -1,4 +1,4 @@
-#pragma warning disable AL0432 // TODO: - // ToDo : Forecast
+#pragma warning disable AL0432 // TODO Forecast
 report 50601 "HISDelete Job Forecasts"
 {
     ApplicationArea = All;

@@ -14,7 +14,8 @@ codeunit 50090 HISExtItemJnlPostLine
                (ItemLoc."Shelf No." <> ItemJournalLine."New Bin Code") and
                (ItemJournalLine."New Bin Code" <> '')
             then
-                if StrPos(ItemJournalLine."New Bin Code", InvtSetup.HISLocationFilterShelfUpdate) = 0 then   // 002.HIS066.DAKO
+                if StrPos(ItemJournalLine."New Bin Code", InvtSetup.HISLocationFilterShelfUpdate) = 0 then
+                    // TODO DaKo : Abfrage notwendig?
                     if Confirm(UpdShelfQst, true, ItemLoc."No.", ItemLoc."Shelf No.", ItemJournalLine."New Bin Code") then begin
                         // TODO DAKO
                         ItemLoc."Shelf No." := ItemJournalLine."New Bin Code";

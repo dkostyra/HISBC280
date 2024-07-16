@@ -9921,6 +9921,34 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISTVTimeCalculations - Method CheckDate - NamedType C_PSA_StartDateMissingErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3801623964 - Method 2964737010 - NamedType 2476940767" size-unit="char" translate="yes" xml:space="preserve">
+          <source>customer</source>
+          <target>[NAB: SUGGESTION]Debitor</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUserManagement - Method GetJobRespCenter - NamedType Text000</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3801623964 - Method 2964737010 - NamedType 3114637384" size-unit="char" translate="yes" xml:space="preserve">
+          <source>vendor</source>
+          <target>[NAB: SUGGESTION]Kreditor</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUserManagement - Method GetJobRespCenter - NamedType Text001</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3801623964 - Method 2964737010 - NamedType 95063322" size-unit="char" translate="yes" xml:space="preserve">
+          <source>This document will be processed in your %2.</source>
+          <target>[NAB: SUGGESTION]Dieser Beleg wird in Ihrer %2 bearbeitet.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUserManagement - Method GetJobRespCenter - NamedType Text003</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3801623964 - Method 2964737010 - NamedType 468386737" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 is related to %2 %3 and/or %5 is related to %2 %6. Your identification is setup to process from %2 %4.</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUserManagement - Method GetJobRespCenter - NamedType C_PSA001</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3023113722 - Method 1383041525 - NamedType 3708643466" size-unit="char" translate="yes" xml:space="preserve">
           <source>No Responsibility Centers assigned to your user.</source>
           <target>Ihrem Benutzer wurden keine Zuständigkeitseinheiten zugeordnet.</target>
@@ -15742,10 +15770,18 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Control 2 Excel - Control Show Job Fields - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2258188522 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Job Evaluation 2 Excel</source>
-          <target>Projektauswertung nach Excel</target>
+          <source>Job Evaluation To Excel</source>
+          <target>[NAB: REVIEW]Projektauswertung nach Excel</target>
           <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Source has been modified.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Evaluation 2 Excel - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2258188522 - NamedType 3252857422" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1%</source>
+          <target>[NAB: SUGGESTION]%1%</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Evaluation 2 Excel - NamedType C_KVS_ValuePercTxt</note>
         </trans-unit>
         <trans-unit id="Report 2148358533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Reporting</source>
@@ -17582,6 +17618,13 @@
           <target>Firmenstandorte</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISCompany Information - Action HISCompanyLocations - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3153959643 - Control 745887556 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3469146285">
+          <source>HIS Document Settings</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2">HIS Belegeinstellungen</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISCompany Information - Control HISDocumentSettings - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1001204490 - Action 3447363709 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3542408424">
           <source>New Audit</source>
@@ -19724,6 +19767,27 @@
           <target>Zertifikat Bild</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field HISCertificate Picture - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3153959643 - Field 123988408 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3469146285">
+          <source>MasterDoc Footer Variant</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2">Masterbeleg Footer Variante</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field HISMasterDocFooterVariant - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3153959643 - Field 2978695333 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3469146285">
+          <source>MasterDoc Layout Variant</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2">Masterbeleg Layout Variante</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field HISMasterDocLayoutVariant - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3153959643 - Field 3685807777 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3469146285">
+          <source>MasterDoc Logo Padding Left (mm)</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2">Masterbeleg Logo Rand links (mm)</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field HISMasterDocLogoPaddingLeft - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1648717998 - Field 414119474 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3993128796">
           <source>Audit Result</source>
@@ -24645,6 +24709,56 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISWorkHourTemplate - Field HISDefault Start Time ZDE - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Enum 2004835084 - EnumValue 3939861283 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source></source>
+          <target>[NAB: REVIEW]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Source contains only white-space, consider using 'Locked = true' to avoid translation of unnecessary texts. This note can be toggled with the setting 'NAB.PreferLockedTranslations'.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum DocumentTypesResponsible - EnumValue A - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2004835084 - EnumValue 1557983838 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source></source>
+          <target>[NAB: REVIEW]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Source contains only white-space, consider using 'Locked = true' to avoid translation of unnecessary texts. This note can be toggled with the setting 'NAB.PreferLockedTranslations'.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum DocumentTypesResponsible - EnumValue B - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2004835084 - EnumValue 920287221 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source></source>
+          <target>[NAB: REVIEW]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Source contains only white-space, consider using 'Locked = true' to avoid translation of unnecessary texts. This note can be toggled with the setting 'NAB.PreferLockedTranslations'.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum DocumentTypesResponsible - EnumValue C - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2004835084 - EnumValue 2818324089 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job</source>
+          <target>[NAB: SUGGESTION]Projekt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum DocumentTypesResponsible - EnumValue Job - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2004835084 - EnumValue 395510365 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase</source>
+          <target>[NAB: SUGGESTION]Einkauf</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum DocumentTypesResponsible - EnumValue Purchase - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2004835084 - EnumValue 1406942772 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales</source>
+          <target>[NAB: SUGGESTION]Verkauf</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum DocumentTypesResponsible - EnumValue Sales - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2004835084 - EnumValue 2187938695 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Service</source>
+          <target>[NAB: SUGGESTION]Dienst</target>
+          <target>[NAB: SUGGESTION]Service</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum DocumentTypesResponsible - EnumValue Service - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Enum 756155516 - EnumValue 3536212838 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Level 1</source>
           <target>Ebene 1</target>
@@ -25448,6 +25562,41 @@
           <target>Lieferung</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISJobDocumentPrintingVariant - EnumValue Shipment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 123988408 - EnumValue 18652612 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source></source>
+          <target>[NAB: REVIEW]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Source contains only white-space, consider using 'Locked = true' to avoid translation of unnecessary texts. This note can be toggled with the setting 'NAB.PreferLockedTranslations'.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISMasterDocFooterVariant - EnumValue  - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 123988408 - EnumValue 1657284978 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Footer with 2 volumns/9 lines</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2">Footer mit 2 Spalten/9 Zeilen</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISMasterDocFooterVariant - EnumValue Col2Lines9 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 123988408 - EnumValue 4286678423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Footer with 2 columns/9 lines with logo</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2">Footer mit 2 Spalten/9 Zeilen und Logo</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISMasterDocFooterVariant - EnumValue Col2Lines9Logo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 123988408 - EnumValue 2672704373 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Standard footer 4 columns/4 lines</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2">Standardfooter 4 Spalten/4 Zeilen</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISMasterDocFooterVariant - EnumValue Standard - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2978695333 - EnumValue 18652612 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source></source>
+          <target>[NAB: REVIEW]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Source contains only white-space, consider using 'Locked = true' to avoid translation of unnecessary texts. This note can be toggled with the setting 'NAB.PreferLockedTranslations'.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISMasterDocLayoutVariant - EnumValue  - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1922097829 - EnumValue 3610984946 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Addendum</source>

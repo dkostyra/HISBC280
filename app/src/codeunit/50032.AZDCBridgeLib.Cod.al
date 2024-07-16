@@ -1,6 +1,6 @@
 codeunit 50032 HISAZDCBridgeLib
 {
-    // ToDo : Check, if Codeunit still necessary
+    // ToDo DC: Wahrscheinlich in DC implementiert, Check, if Codeunit still necessary
     /*
     // ---------------------------------------------------------------
     // KUMAVISION AG

@@ -33,7 +33,7 @@ codeunit 50085 HISAdvanceManagement
         NextLineNoLoc: Integer;
         S: Integer;
     begin
-        /* // TODO
+        /* // TODO JB Anzahlung
     salesHeaderLoc.INIT;  //New SalesHeader, blank it for testing if it has been created
 
     KVSADVAdvancePlanningEntry.GET(CallingKVSADVAdvancePlanningEntry."Entry No.");

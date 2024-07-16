@@ -1,3 +1,4 @@
+// TODO DC
 page 50039 HISCDCClientAddinPostInv
 {
     ApplicationArea = All;
@@ -390,14 +391,13 @@ page 50039 HISCDCClientAddinPostInv
 
     internal procedure ClearImage()
     begin
-        // TODO: DC
+
         //CaptureAddinLib.BuildClearImageCommand(CaptureXmlDoc);
         //UpdateCurrPageNo(0);
         //SendCommand(CaptureXmlDoc);
         CurrPage.Update(false);
     end;
 
-    // TODO: DC
     /*
     internal procedure UpdatePage()
     begin

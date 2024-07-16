@@ -2,7 +2,7 @@ report 50060 "HWS - Job Shipment Pack List"
 {
     ApplicationArea = All;
     Caption = 'HWS - Job Shipment Pack List';
-    // ToDo : Check if Object still needed
+    // TODO MasterDoc? Check if Object still needed
     /*
     // ---------------------------------------------------------------
     // KUMAVISION AG

@@ -420,34 +420,18 @@ page 50027 "HISEquipment Card"
         }
         area(FactBoxes)
         {
-            // ToDo : ECM FilePlan for Equipment Card
+            // TODO ECM FilePlan for Equipment Card
             // part(FilePlan; HISFilePlan)
             // {
             //     Caption = 'File Plan';
             //     Description = 'KVS Visible TRUE';
             //     Visible = true;
             // }
-            // part(RecLinkDropBox; "File Repository TKFW CardPart")
-            // {
-            //     ApplicationArea = KVSBasic;
-            //     Description = 'KFW';
-            // }
-            // part(RecLinkList; "Record Links TKFW Factbox")
-            // {
-            //     ApplicationArea = KVSBasic;
-            //     Description = 'KFW';
-            // }
             systempart(Links; Links)
             {
                 Visible = false;
             }
             systempart(Notes; Notes) { }
-            // ToDo : Equipment Picture FactBox
-            // part(PictureFactBox; "HISEquipment  Picture FactBox")
-            // {
-            //     ShowFilter = false;
-            //     SubPageLink = "Equipment No." = FIELD("Equipment No.");
-            // }
         }
     }
 
@@ -1115,7 +1099,7 @@ page 50027 "HISEquipment Card"
     trigger OnOpenPage()
     begin
         Rec.SetDateFilter();
-        // ToDo : ECM Integration
+        // TODO ECM Integration
         // FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::HISEquipment, 2);
         // QueryActive := ECMManagementLoc.ECMActive(DATABASE::HISEquipment, 1);
 

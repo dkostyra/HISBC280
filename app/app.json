@@ -2,7 +2,7 @@
   "id": "954ddd8a-6323-427b-ac03-ff6169d83c6f",
   "name": "HIS_AddOn",
   "publisher": "Hörmann Informationssysteme",
-  "version": "24.2.0.20240618",
+  "version": "24.2.0.20240715",
   "brief": "Hörmann Functionality",
   "description": "All functionality needed by Hörmann Group.",
   "privacyStatement": "https://www.hoermann-gruppe.com/de/datenschutz",
@@ -76,24 +76,6 @@
       "name": "Jet Library for Business Central",
       "publisher": "insightsoftware",
       "version": "1.24.5.1361"
-    },
-    {
-      "id": "8bb96677-5112-4566-b742-12eebbb9a058",
-      "name": "EOS Administration Library",
-      "publisher": "EOS Solutions",
-      "version": "24.0.31.0"
-    },
-    {
-      "id": "2a860a43-0051-47d8-bdcc-c2130b8c2ce1",
-      "name": "MDI Master Data Intercompany",
-      "publisher": "EOS Solutions",
-      "version": "24.0.17.0"
-    },
-    {
-      "id": "cf5c4d97-3996-469d-8ac6-63ce932429b2",
-      "name": "GDPR Toolset",
-      "publisher": "EOS Solutions",
-      "version": "24.0.1.0"
     },
     {
       "id": "32a8e514-216f-487a-82ea-23709b370af9",
@@ -222,12 +204,6 @@
       "version": "24.0.10.0"
     },
     {
-      "id": "a30634de-865b-48ed-9a95-81ad68e0a7db",
-      "name": "KUMAVISION MDI Add-On - Inherited Target Companies",
-      "publisher": "Kumavision AG",
-      "version": "24.1.30.0"
-    },
-    {
       "id": "69c504c7-97fb-475c-a8a4-8772f9fe0d99",
       "name": "KUMAVISION Sharepoint Interface Post Indexing",
       "publisher": "Kumavision AG",
@@ -244,6 +220,10 @@
     {
       "from": 50000,
       "to": 59949
+    },
+    {
+      "from": 91000,
+      "to": 91003
     }
   ],
   "screenshots": [],

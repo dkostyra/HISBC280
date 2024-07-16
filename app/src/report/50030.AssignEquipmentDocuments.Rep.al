@@ -1,4 +1,4 @@
-// ToDo : Equipment Assign ECM Documents
+// TODO DaKo Equipment Assign ECM Documents
 report 50030 "HISAssign Equipment Documents"
 {
     ApplicationArea = All;
@@ -10,7 +10,7 @@ report 50030 "HISAssign Equipment Documents"
         dataitem("Integer"; "Integer")
         {
             DataItemTableView = sorting(Number) where(Number = const(1));
-            // ToDo : ECM File Management Integration
+            // 
             //     trigger OnAfterGetRecord()
             //     var
             //         File: File;

@@ -1,44 +1,27 @@
 report 50039 "HISJob Evaluation 2 Excel"
 {
     ApplicationArea = All;
-    Caption = 'Job Evaluation 2 Excel';
-    // ToDo : Check if Object still needed    ApplicationArea = All;
-
-    /*
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS086  2020-XX-XX  DAKO    HIS086       New Object
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION AG
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2020-06-15  stw     1223         HIS 001 Created
-
     Caption = 'Job Evaluation To Excel';
     ProcessingOnly = true;
 
     dataset
     {
-        dataitem("Job Evaluation Template Header"; "Job Evaluation Template Header")
+        dataitem("Job Evaluation Template Header"; KVSPSAJobEvaluationTemplateHdr)
         {
-            DataItemTableView = SORTING ("Job No.", "Evaluation Book Code", "Posting Period") ORDER(Ascending);
+            DataItemTableView = SORTING("Job No.", "Evaluation Book Code", "Posting Period") ORDER(Ascending);
             RequestFilterFields = "Evaluation Book Code", "Job No.";
 
             trigger OnAfterGetRecord()
             begin
                 Row += 1;
                 NextColumn := 1;
-                "Job Evaluation Template Header".CalcFields("Job Description");
+                "Job Evaluation Template Header".CalcFields("HISJob Description");
                 EnterCell(Row, NextColumn, Format("Job Evaluation Template Header"."Job No."), false, false, false, 1);
-                EnterCell(Row, NextColumn, Format("Job Evaluation Template Header"."Job Description"), false, false, false, 1);
+                EnterCell(Row, NextColumn, Format("Job Evaluation Template Header"."HISJob Description"), false, false, false, 1);
                 EnterCell(Row, NextColumn, Format("Job Evaluation Template Header"."Evaluation Book Code"), false, false, false, 1);
 
                 CalcJobEvalFields("Job Evaluation Template Header");
+
             end;
         }
     }
@@ -60,7 +43,9 @@ report 50039 "HISJob Evaluation 2 Excel"
 
     trigger OnPostReport()
     begin
-        ExcelBuf.CreateBookAndOpenExcel('', 'Projektauswertung', '', CompanyName, UserId);
+        // TODO DaKo CreateBookandOpenInExcel
+        // ExcelBuf.CreateBookAndOpenExcel('', 'Projektauswertung', '', CompanyName, UserId);
+
     end;
 
     trigger OnPreReport()
@@ -77,7 +62,7 @@ report 50039 "HISJob Evaluation 2 Excel"
         EvalTemplateCode: Code[20];
         i: Integer;
         j: Integer;
-        EvalTemplate: Record "Evaluation Template";
+        EvalTemplate: Record "KVSPSAEvaluation Template";
         ExcelBuf: Record "Excel Buffer" temporary;
         Row: Integer;
         NextColumn: Integer;
@@ -85,7 +70,7 @@ report 50039 "HISJob Evaluation 2 Excel"
 
     local procedure GetEvalBook()
     begin
-        EvalTemplate.SetRange("Show in Job Evaluation", true);
+        EvalTemplate.SetRange("HISShow in Job Evaluation", true);
         if EvalTemplate.FindFirst then
             EvalTemplateCode := EvalTemplate."Evaluation Book Code";
     end;
@@ -93,12 +78,12 @@ report 50039 "HISJob Evaluation 2 Excel"
     local procedure SetHeadlines()
     var
         k: Integer;
-        JobEvalTemplLine: Record "Job Evaluation Template Line";
+        JobEvalTemplLine: Record KVSPSAJobEvaluationTemplateLi;
     begin
         EvalTemplate.SetRange("Evaluation Book Code", EvalTemplateCode);
-        EvalTemplate.SetRange("Show in Job Evaluation", true);
+        EvalTemplate.SetRange("HISShow in Job Evaluation", true);
         EnterCell(Row, NextColumn, "Job Evaluation Template Header".FieldCaption("Job No."), true, false, false, 1);
-        EnterCell(Row, NextColumn, "Job Evaluation Template Header".FieldCaption("Job Description"), true, false, false, 1);
+        EnterCell(Row, NextColumn, "Job Evaluation Template Header".FieldCaption("HISJob Description"), true, false, false, 1);
         EnterCell(Row, NextColumn, "Job Evaluation Template Header".FieldCaption("Evaluation Book Code"), true, false, false, 1);
 
         if EvalTemplate.FindSet then begin
@@ -127,14 +112,14 @@ report 50039 "HISJob Evaluation 2 Excel"
         end;
     end;
 
-    local procedure CalcJobEvalFields(pJobEvalHeader: Record "Job Evaluation Template Header")
+    local procedure CalcJobEvalFields(pJobEvalHeader: Record KVSPSAJobEvaluationTemplateHdr)
     var
         k: Integer;
-        JobEvalTemplLine: Record "Job Evaluation Template Line";
+        JobEvalTemplLine: Record KVSPSAJobEvaluationTemplateLi;
     begin
         EvalTemplate.Reset;
         EvalTemplate.SetRange("Evaluation Book Code", EvalTemplateCode);
-        EvalTemplate.SetRange("Show in Job Evaluation", true);
+        EvalTemplate.SetRange("HISShow in Job Evaluation", true);
 
         if EvalTemplate.FindSet then begin
             i := 1;
@@ -192,5 +177,5 @@ report 50039 "HISJob Evaluation 2 Excel"
         ExcelBuf.Insert;
         ColumnNo += 1;
     end;
-    */
+
 }

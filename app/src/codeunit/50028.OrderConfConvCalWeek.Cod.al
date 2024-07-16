@@ -136,28 +136,25 @@ codeunit 50028 HISOrderConfConvCalWeek
     end;
 
     local procedure GetFirstWorkingDay(StartDatePar: Date; DirectionForwardPar: Boolean): Date
+    var
+        CompanyInfoLoc: Record "Company Information";
+        CalendarManagementLoc: Codeunit "Calendar Management";
+        CustomCalendarChange: Record "Customized Calendar Change";
+
     begin
-        // ToDo : Missing Function in CalendarManagement
-        // if StartDatePar = 0D then
-        //     exit(0D);
+        if StartDatePar = 0D then
+            exit(0D);
+        CompanyInfoLoc.Get;
+        CalendarManagementLoc.SetSource(CompanyInfoLoc, CustomCalendarChange);
 
-        // CompanyInfoLoc.Get;
-        // CalendarCustomizedLoc := CalendarManagementLoc.CustomizedChangesExist(CalChangeLoc."Source Type"::Company, '', '', CompanyInfoLoc."Base Calendar Code");
-
-        // while (true) do begin
-        //     if CalendarCustomizedLoc then begin
-        //         if not CalendarManagementLoc.CheckCustomizedDateStatus(CalChangeLoc."Source Type"::Company, '', '', CompanyInfoLoc."Base Calendar Code", StartDatePar, DescriptionLoc) then
-        //             exit(StartDatePar);
-        //     end else begin
-        //         if not CalendarManagementLoc.CheckDateStatus(CompanyInfoLoc."Base Calendar Code", StartDatePar, DescriptionLoc) then
-        //             exit(StartDatePar);
-        //     end;
-
-        //     if DirectionForwardPar then begin
-        //         StartDatePar := CalcDate('<+1D>', StartDatePar);
-        //     end else begin
-        //         StartDatePar := CalcDate('<-1D>', StartDatePar);
-        //     end;
-        // end;
+        while (true) do begin
+            IF not CalendarManagementLoc.IsNonworkingDay(StartDatePar, CustomCalendarChange) then
+                Exit(StartDatePar);
+            if DirectionForwardPar then begin
+                StartDatePar := CalcDate('<+1D>', StartDatePar);
+            end else begin
+                StartDatePar := CalcDate('<-1D>', StartDatePar);
+            end;
+        end;
     end;
 }

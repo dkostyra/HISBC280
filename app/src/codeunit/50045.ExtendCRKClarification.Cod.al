@@ -1,3 +1,4 @@
+// TODO Reisekosten
 codeunit 50045 HISExtendCRKClarification
 {
     [Eventsubscriber(ObjectType::Codeunit, Codeunit::"CRK Integration Events", Clarification_OnBeforeVoucherTypeIsRelevantForClarification, '', false, false)]

@@ -32,7 +32,7 @@ page 50067 "HISGuarantor Card"
         }
         area(FactBoxes)
         {
-            // ToDo :ECM File Plan Integration
+            // TODO ECM Integration Fileplan
 
             systempart(Links; Links)
             {

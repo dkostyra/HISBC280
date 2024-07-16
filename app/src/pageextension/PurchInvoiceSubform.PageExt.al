@@ -163,7 +163,7 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
         }
         addlast("F&unctions")
         {
-            // TODO: HIS This function substitutes the modification on Field "KVSPSAPurch. Inv. Led. Entries" OnDrillDown (function KVSPSAShowPurchInvLederEntries)
+            // This function substitutes the modification on Field "KVSPSAPurch. Inv. Led. Entries" OnDrillDown (function KVSPSAShowPurchInvLederEntries)
             // where the update of Work Package and Qty. (Base) is done before
             // The function returns an error if update is not possible
             action(HISUpdateWorkPackageAndQtyFromPurchInvLedgerEntry)

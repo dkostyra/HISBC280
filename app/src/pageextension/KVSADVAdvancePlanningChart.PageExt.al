@@ -172,13 +172,13 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
 
     trigger OnAfterGetCurrRecord()
     begin
-        // TODO: Abstimmung welche Summen in Anzahlungsplan angezeigt werden sollen. Ggf. Überarbeitung
+        // TODO AZ : Überarbeitung
         if SumClosingPlanningEntries <> 0 then
             RemainingAmount := TotalSalesAmount - SumClosingPlanningEntries
         else
             RemainingAmount := TotalSalesAmount - SumAdvancePlanningEntries;
 
-        // TODO: ECM
+        // TODO ECM
         //if FilePlanActive then begin
         //    CurrPage.FilePlan.PAGE.InitECMBridge(TABLENAME, GETPOSITION(FALSE), 0, 0, TRUE, CurrPage.OBJECTID);
         //    CurrPage.FilePlan.PAGE.ArchiveActionFileplan();

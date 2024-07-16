@@ -965,8 +965,7 @@ page 50013 "HISJob Cockpit"
 
                     trigger OnAction()
                     begin
-                        // TODO New Project
-                        // Rec.KVSPSADocumentNavigate();
+                        Rec.KVSPSADocumentNavigate();
                     end;
                 }
                 action(Steps)
@@ -1173,8 +1172,7 @@ page 50013 "HISJob Cockpit"
                     Image = CalculateSimulation;
                     trigger OnAction()
                     begin
-                        // TODO new PSA
-                        // Rec.KVSPSAStartPSPPlanning;
+                        Rec.KVSPSAStartPSPPlanning();
                     end;
                 }
                 action("&Job Budget / Actual Comparison")
@@ -1186,8 +1184,7 @@ page 50013 "HISJob Cockpit"
 
                     trigger OnAction()
                     begin
-                        // TODO new PSA
-                        // Rec.KVSPSAShowPSPCompare;
+                        Rec.KVSPSAShowPSPCompare();
                     end;
                 }
                 action("Budget To-Dos Overview")
@@ -1262,8 +1259,7 @@ page 50013 "HISJob Cockpit"
 
                 trigger OnAction()
                 begin
-                    // TODO new Psa
-                    // Rec.KVSPSAPrintMasterData;
+                    Rec.KVSPSAPrintMasterData();
                 end;
             }
             action("<Action1903103106>")
@@ -1275,8 +1271,7 @@ page 50013 "HISJob Cockpit"
 
                 trigger OnAction()
                 begin
-                    // TODO new Psa
-                    // Rec.KVSPSAPrintEffortToInvoice;
+                    Rec.KVSPSAPrintEffortToInvoice();
                 end;
             }
             action("Item Requirements")
@@ -1286,8 +1281,7 @@ page 50013 "HISJob Cockpit"
 
                 trigger OnAction()
                 begin
-                    // TODO new Psa
-                    // Rec.KVSPSAPrintItemRequirements;
+                    Rec.KVSPSAPrintItemRequirements();
                 end;
             }
             action("Job - Differing Quantities")
@@ -1299,8 +1293,7 @@ page 50013 "HISJob Cockpit"
 
                 trigger OnAction()
                 begin
-                    // TODO new Psa
-                    // Rec.KVSPSAPrintJobNotReleased;
+                    Rec.KVSPSAPrintJobNotReleased();
                 end;
             }
             action("Job Plan / Actual Comparison")
@@ -1312,8 +1305,7 @@ page 50013 "HISJob Cockpit"
 
                 trigger OnAction()
                 begin
-                    // TODO new Psa
-                    // Rec.KVSPSAPrintJobComparison;
+                    Rec.KVSPSAPrintJobComparison();
                 end;
             }
             action("<Action5025876>")
@@ -1325,8 +1317,7 @@ page 50013 "HISJob Cockpit"
 
                 trigger OnAction()
                 begin
-                    // TODO new Psa
-                    // Rec.KVSPSAPrintJobControllingOverview;
+                    Rec.KVSPSAPrintJobControllingOverview();
                 end;
             }
             action(Projektauswertung)
@@ -1403,9 +1394,8 @@ page 50013 "HISJob Cockpit"
         if Rec.GetRangeMax("Posting Date Filter") = 0D then
             Rec.SetFilter("Posting Date Filter", Format(Rec.GetRangeMin("Posting Date Filter")) + '..' + Format(DMY2Date(31, 12, Date2DMY(WorkDate(), 3))));
         SetAddFilter();
-        // TODO new Project
-        // Rec.KVSPSACalcBudgetIndicators;
-        // Rec.KVSPSACalcProfitIndicators;
+        Rec.KVSPSACalcBudgetIndicators();
+        Rec.KVSPSACalcProfitIndicators();
 
         EntryNo := 1;
         EffortRangeBuffer.DeleteAll(false);
@@ -1533,8 +1523,7 @@ page 50013 "HISJob Cockpit"
 
     trigger OnOpenPage()
     begin
-        // TODO new project
-        //Rec.KVSPSASetSecurityFilterOnRespCenter;
+        Rec.KVSPSASetSecurityFilterOnRespCenter();
         Rec.SetFilter(Status, '<>%1', Rec.Status::Completed);
         Rec.SetRange(HISLost, false);
         if UseDateFilter then
@@ -1544,9 +1533,9 @@ page 50013 "HISJob Cockpit"
     var
         EffortRangeBuffer, EffortTypeExternalBuffer, EffortTypeInternalBuffer, EffortTypeTravelCostBuffer : Record HISJobReportingBuffer;
         JobReportingSetup: Record HISJobReportingSetup;
-#pragma warning disable AL0432 // TODO: - Rolling Planning?
+#pragma warning disable AL0432 // TODO Forecast: - Rolling Planning?
         JobForecastHeader: Record "KVSPSAJob Forecast Header";
-#pragma warning restore AL0432 // TODO: - Rolling Planning?
+#pragma warning restore AL0432 // TODO Forecast: - Rolling Planning?
         OutlineAgreementSetup: Record "HISOutline Agreement Setup";
         AccSchedManagement: Codeunit KVSPSAJobAccSchedManagement;
         JobStatisticMgt: Codeunit "HISJob Statistic Mgt.";
@@ -2087,8 +2076,7 @@ page 50013 "HISJob Cockpit"
                     JobColumnLayout.SetRange("HISInclude in Project Control");
                 if JobColumnLayout.FindSet(false) then
                     repeat
-                        // TODO New Project
-                        // ColumnValuesDisplayed[i, j] := AccSchedManagement.CalcCell(JobAccScheduleLine, JobColumnLayout, false);
+                        ColumnValuesDisplayed[i, j] := AccSchedManagement.CalcCell(JobAccScheduleLine, JobColumnLayout, false);
                         ColumnTextDisplayed[i, j] := JobAccScheduleLine.Description + ' ' + JobColumnLayout."Column Header";
                         if i = 10 then begin
                             j += 1;

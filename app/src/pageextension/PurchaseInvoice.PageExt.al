@@ -127,7 +127,7 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
                     AWFPuchaseCommentsFactBox: Page "aWF Puchase Comments FactBox";
                 begin
                     AWFPuchaseCommentsFactBox.SetPurchHeader(Rec);
-                    AWFPuchaseCommentsFactBox.RunModal(); // TODO - ListPArt evt. eigene Page
+                    AWFPuchaseCommentsFactBox.RunModal();
                 end;
             }
         }

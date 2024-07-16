@@ -1,4 +1,4 @@
-#pragma warning disable AL0432 // TODO: - // ToDo : Forecast
+#pragma warning disable AL0432 // TODO Forecast
 report 50600 "HISCreate Job Forecast Batch"
 {
     ApplicationArea = All;
@@ -44,8 +44,7 @@ report 50600 "HISCreate Job Forecast Batch"
                     GlobalFirstNo := GlobalKVSPSAJobForecastHeader."No.";
 
                 Clear(KVSPSAJobForecastFunctions);
-                // ToDo : New PSA
-                // JobForecastFunctions.CreateForecast(JobForecastHeader);
+                kvspsaJobForecastFunctions.CreateForecast(kvspsaJobForecastHeader);
             end;
 
             trigger OnPostDataItem()

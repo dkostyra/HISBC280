@@ -170,7 +170,6 @@ permissionset 50000 HISAllHISObjects
         codeunit HISAssemblyPost = X,
         codeunit HISAttributeMgt = X,
         codeunit HISAZDCBridgeLib = X,
-        codeunit "HISAZ DC Install" = X,
         codeunit "HISBOM-Explode Job Journal" = X,
         codeunit "HISCheck Performance Date" = X,
         codeunit HISComLib = X,
