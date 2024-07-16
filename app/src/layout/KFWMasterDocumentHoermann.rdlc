@@ -39486,14 +39486,14 @@
                     <PaddingLeft>2pt</PaddingLeft>
                   </Style>
                 </Textbox>
-                <Textbox Name="FooterText24_Center1">
+                <Textbox Name="FooterText24_Right1">
                   <CanGrow>true</CanGrow>
                   <KeepTogether>true</KeepTogether>
                   <Paragraphs>
                     <Paragraph>
                       <TextRuns>
                         <TextRun>
-                          <Value>=Code.GetDocumentData("HISFooterText_Center1")</Value>
+                          <Value>=Code.GetDocumentData("FooterText_Right1")</Value>
                           <MarkupType>HTML</MarkupType>
                           <Style>
                             <FontFamily>=Code.GetDefaultFont()</FontFamily>
@@ -39514,14 +39514,14 @@
                   <DataElementOutput>NoOutput</DataElementOutput>
                   <Style />
                 </Textbox>
-                <Textbox Name="FooterText24_Center2">
+                <Textbox Name="FooterText24_Right2">
                   <CanGrow>true</CanGrow>
                   <KeepTogether>true</KeepTogether>
                   <Paragraphs>
                     <Paragraph>
                       <TextRuns>
                         <TextRun>
-                          <Value>=Code.GetDocumentData("HISFooterText_Center2")</Value>
+                          <Value>=Code.GetDocumentData("FooterText_Right2")</Value>
                           <MarkupType>HTML</MarkupType>
                           <Style>
                             <FontFamily>=Code.GetDefaultFont()</FontFamily>
@@ -39543,14 +39543,14 @@
                   <DataElementOutput>NoOutput</DataElementOutput>
                   <Style />
                 </Textbox>
-                <Textbox Name="FooterText24_Center3">
+                <Textbox Name="FooterText24_Right3">
                   <CanGrow>true</CanGrow>
                   <KeepTogether>true</KeepTogether>
                   <Paragraphs>
                     <Paragraph>
                       <TextRuns>
                         <TextRun>
-                          <Value>=Code.GetDocumentData("HISFooterText_Center3")</Value>
+                          <Value>=Code.GetDocumentData("FooterText_Right3")</Value>
                           <MarkupType>HTML</MarkupType>
                           <Style>
                             <FontFamily>=Code.GetDefaultFont()</FontFamily>
@@ -39572,14 +39572,14 @@
                   <DataElementOutput>NoOutput</DataElementOutput>
                   <Style />
                 </Textbox>
-                <Textbox Name="FooterText24_Center4">
+                <Textbox Name="FooterText24_Right4">
                   <CanGrow>true</CanGrow>
                   <KeepTogether>true</KeepTogether>
                   <Paragraphs>
                     <Paragraph>
                       <TextRuns>
                         <TextRun>
-                          <Value>=Code.GetDocumentData("HISFooterText_Center4")</Value>
+                          <Value>=Code.GetDocumentData("FooterText_Right4")</Value>
                           <MarkupType>HTML</MarkupType>
                           <Style>
                             <FontFamily>=Code.GetDefaultFont()</FontFamily>
@@ -39767,14 +39767,14 @@
                     <PaddingLeft>2pt</PaddingLeft>
                   </Style>
                 </Textbox>
-                <Textbox Name="HISFooterText29_Center5">
+                <Textbox Name="HISFooterText29_Right5">
                   <CanGrow>true</CanGrow>
                   <KeepTogether>true</KeepTogether>
                   <Paragraphs>
                     <Paragraph>
                       <TextRuns>
                         <TextRun>
-                          <Value>=Code.GetDocumentData("HISFooterText_Center5")</Value>
+                          <Value>=Code.GetDocumentData("HISFooterText_Right5")</Value>
                           <MarkupType>HTML</MarkupType>
                           <Style>
                             <FontFamily>=Code.GetDefaultFont()</FontFamily>
@@ -39795,14 +39795,14 @@
                   <DataElementOutput>NoOutput</DataElementOutput>
                   <Style />
                 </Textbox>
-                <Textbox Name="FooterText29_Center6">
+                <Textbox Name="FooterText29_Right6">
                   <CanGrow>true</CanGrow>
                   <KeepTogether>true</KeepTogether>
                   <Paragraphs>
                     <Paragraph>
                       <TextRuns>
                         <TextRun>
-                          <Value>=Code.GetDocumentData("HISFooterText_Center6")</Value>
+                          <Value>=Code.GetDocumentData("HISFooterText_Right6")</Value>
                           <MarkupType>HTML</MarkupType>
                           <Style>
                             <FontFamily>=Code.GetDefaultFont()</FontFamily>
@@ -39824,14 +39824,14 @@
                   <DataElementOutput>NoOutput</DataElementOutput>
                   <Style />
                 </Textbox>
-                <Textbox Name="FooterText29_Center7">
+                <Textbox Name="FooterText29_Right7">
                   <CanGrow>true</CanGrow>
                   <KeepTogether>true</KeepTogether>
                   <Paragraphs>
                     <Paragraph>
                       <TextRuns>
                         <TextRun>
-                          <Value>=Code.GetDocumentData("HISFooterText_Center7")</Value>
+                          <Value>=Code.GetDocumentData("HISFooterText_Right7")</Value>
                           <MarkupType>HTML</MarkupType>
                           <Style>
                             <FontFamily>=Code.GetDefaultFont()</FontFamily>
@@ -39853,14 +39853,14 @@
                   <DataElementOutput>NoOutput</DataElementOutput>
                   <Style />
                 </Textbox>
-                <Textbox Name="FooterText29_Center8">
+                <Textbox Name="FooterText29_Right8">
                   <CanGrow>true</CanGrow>
                   <KeepTogether>true</KeepTogether>
                   <Paragraphs>
                     <Paragraph>
                       <TextRuns>
                         <TextRun>
-                          <Value>=Code.GetDocumentData("HISFooterText_Center8")</Value>
+                          <Value>=Code.GetDocumentData("HISFooterText_Right8")</Value>
                           <MarkupType>HTML</MarkupType>
                           <Style>
                             <FontFamily>=Code.GetDefaultFont()</FontFamily>
@@ -39882,14 +39882,14 @@
                   <DataElementOutput>NoOutput</DataElementOutput>
                   <Style />
                 </Textbox>
-                <Textbox Name="FooterText29_Center9">
+                <Textbox Name="FooterText29_Right9">
                   <CanGrow>true</CanGrow>
                   <KeepTogether>true</KeepTogether>
                   <Paragraphs>
                     <Paragraph>
                       <TextRuns>
                         <TextRun>
-                          <Value>=Code.GetDocumentData("HISFooterText_Center9")</Value>
+                          <Value>=Code.GetDocumentData("HISFooterText_Right9")</Value>
                           <MarkupType>HTML</MarkupType>
                           <Style>
                             <FontFamily>=Code.GetDefaultFont()</FontFamily>
@@ -40077,14 +40077,14 @@
                     <PaddingLeft>2pt</PaddingLeft>
                   </Style>
                 </Textbox>
-                <Textbox Name="HISFooterText29Logo_Center5">
+                <Textbox Name="HISFooterText29Logo_Right5">
                   <CanGrow>true</CanGrow>
                   <KeepTogether>true</KeepTogether>
                   <Paragraphs>
                     <Paragraph>
                       <TextRuns>
                         <TextRun>
-                          <Value>=Code.GetDocumentData("HISFooterText_Center5")</Value>
+                          <Value>=Code.GetDocumentData("HISFooterText_Right5")</Value>
                           <MarkupType>HTML</MarkupType>
                           <Style>
                             <FontFamily>=Code.GetDefaultFont()</FontFamily>
@@ -40105,14 +40105,14 @@
                   <DataElementOutput>NoOutput</DataElementOutput>
                   <Style />
                 </Textbox>
-                <Textbox Name="FooterText29Logo_Center6">
+                <Textbox Name="FooterText29Logo_Right6">
                   <CanGrow>true</CanGrow>
                   <KeepTogether>true</KeepTogether>
                   <Paragraphs>
                     <Paragraph>
                       <TextRuns>
                         <TextRun>
-                          <Value>=Code.GetDocumentData("HISFooterText_Center6")</Value>
+                          <Value>=Code.GetDocumentData("HISFooterText_Right6")</Value>
                           <MarkupType>HTML</MarkupType>
                           <Style>
                             <FontFamily>=Code.GetDefaultFont()</FontFamily>
@@ -40134,14 +40134,14 @@
                   <DataElementOutput>NoOutput</DataElementOutput>
                   <Style />
                 </Textbox>
-                <Textbox Name="FooterText29Logo_Center7">
+                <Textbox Name="FooterText29Logo_Right7">
                   <CanGrow>true</CanGrow>
                   <KeepTogether>true</KeepTogether>
                   <Paragraphs>
                     <Paragraph>
                       <TextRuns>
                         <TextRun>
-                          <Value>=Code.GetDocumentData("HISFooterText_Center7")</Value>
+                          <Value>=Code.GetDocumentData("HISFooterText_Right7")</Value>
                           <MarkupType>HTML</MarkupType>
                           <Style>
                             <FontFamily>=Code.GetDefaultFont()</FontFamily>
@@ -40163,14 +40163,14 @@
                   <DataElementOutput>NoOutput</DataElementOutput>
                   <Style />
                 </Textbox>
-                <Textbox Name="FooterText29Logo_Center8">
+                <Textbox Name="FooterText29Logo_Right8">
                   <CanGrow>true</CanGrow>
                   <KeepTogether>true</KeepTogether>
                   <Paragraphs>
                     <Paragraph>
                       <TextRuns>
                         <TextRun>
-                          <Value>=Code.GetDocumentData("HISFooterText_Center8")</Value>
+                          <Value>=Code.GetDocumentData("HISFooterText_Right8")</Value>
                           <MarkupType>HTML</MarkupType>
                           <Style>
                             <FontFamily>=Code.GetDefaultFont()</FontFamily>
@@ -40192,14 +40192,14 @@
                   <DataElementOutput>NoOutput</DataElementOutput>
                   <Style />
                 </Textbox>
-                <Textbox Name="FooterText29Logo_Center9">
+                <Textbox Name="FooterText29Logo_Right9">
                   <CanGrow>true</CanGrow>
                   <KeepTogether>true</KeepTogether>
                   <Paragraphs>
                     <Paragraph>
                       <TextRuns>
                         <TextRun>
-                          <Value>=Code.GetDocumentData("HISFooterText_Center9")</Value>
+                          <Value>=Code.GetDocumentData("HISFooterText_Right9")</Value>
                           <MarkupType>HTML</MarkupType>
                           <Style>
                             <FontFamily>=Code.GetDefaultFont()</FontFamily>
