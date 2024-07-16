@@ -116,7 +116,9 @@ pageextension 50111 HISMailingGroupContacts extends "Mailing Group Contacts"
                 var
                     AddContactsToMailingGroup: Report HISAddContactsToMailingGroup;
                 begin
+#pragma warning disable AA0139        
                     AddContactsToMailingGroup.SetMailingList(Rec.GetFilter("Mailing Group Code"));
+#pragma warning restore AA0139                        
                     AddContactsToMailingGroup.RunModal();
                 end;
             }

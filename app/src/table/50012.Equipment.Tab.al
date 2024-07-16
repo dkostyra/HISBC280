@@ -593,6 +593,7 @@ table 50012 HISEquipment
             DataClassification = EndUserIdentifiableInformation;
             TableRelation = User."User Name";
             ValidateTableRelation = false;
+            Editable = false;
         }
         field(50010; "Trigger Test Type"; Code[10])
         {

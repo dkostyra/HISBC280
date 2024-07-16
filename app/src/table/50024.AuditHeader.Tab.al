@@ -496,6 +496,9 @@ table 50024 "HISAudit Header"
         {
             Caption = 'User ID';
             Editable = false;
+            DataClassification = EndUserIdentifiableInformation;
+            TableRelation = user."User Name";
+            ValidateTableRelation = false;
         }
         field(10; Status; Enum HISAuditStatus)
         {

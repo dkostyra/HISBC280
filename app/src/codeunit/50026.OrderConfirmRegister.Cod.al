@@ -156,7 +156,9 @@ codeunit 50026 "HISOrder Confirm. - Register"
     begin
         if Field."G/L Account Field Code" <> '' then
             if TemplField2.Get(Field."Template No.", Field.Type, Field."G/L Account Field Code") then
+#pragma warning disable AA0139        
                 AccountNo := CaptureMgt.GetValueAsText(Document."No.", 0, TemplField2);
+#pragma warning restore AA0139            
 
         DataTransl.Init();
         if DataTransl2.Get(Document."Template No.", Field.Type, Field.Code) then begin
@@ -188,7 +190,10 @@ codeunit 50026 "HISOrder Confirm. - Register"
             if PurchLine.FindLast() then
                 FirstLineNo := PurchLine."Line No.";
             Clear(EmptyPurchLine);
+            // TODO DAKO - Translate to No.   als StdAmtDistribCode ?    
+#pragma warning disable AA0139
             PurchDocMgt.ApplyAmountDistribution2(PurchHeader, EmptyPurchLine, DataTransl."Translate to No.", LineAction::KeepLines, Amount);
+#pragma warning restore AA0139                  
 
             IsHeadingLine := true;
             PurchLine.SetFilter("Line No.", '>%1', FirstLineNo);
@@ -245,9 +250,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
 
             TransferPurchLine(PurchLine, Document, 0);
             PurchLine.Modify(true);
-            // Start KVS001.psc
             CreateSingleOrderConfirmationLine(PurchLine);
-            // Stop KVS001.psc
             TransferLineDim(Document, 0, PurchLine, DataTransl);
         end;
     end;
@@ -403,7 +406,9 @@ codeunit 50026 "HISOrder Confirm. - Register"
         if Field.FindSet() then begin
             OldDimID := PurchLine."Dimension Set ID";
             repeat
+#pragma warning disable AA0139
                 DimValueCode := CaptureMgt.GetValueAsText(Document."No.", LineNo, Field);
+#pragma warning restore AA0139            
                 if (DimValueCode <> '') or Field."Transfer Blank Values" then
                     case true of
                         Field.Code = GLSetup."Global Dimension 1 Code":
@@ -558,7 +563,9 @@ codeunit 50026 "HISOrder Confirm. - Register"
         OrderConfDate := PurchDocMgt.GetDocumentDate(Document);
         if OrderConfDate = 0D then
             OrderConfDate := WorkDate();
+#pragma warning disable AA0139        
         OrderConfNo := PurchDocMgt.GetDocumentNo(Document);
+#pragma warning restore AA0139            
 
         repeat
             UpdateOrderWithMatch(Document, Template, UpdateMode, PurchHeader);

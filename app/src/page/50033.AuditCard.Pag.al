@@ -187,7 +187,9 @@ page 50033 "HISAudit Card"
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
+#pragma warning disable AA0139        
         Rec."User ID" := UserId;
+#pragma warning restore AA0139
         Rec.Date := WorkDate();
     end;
 

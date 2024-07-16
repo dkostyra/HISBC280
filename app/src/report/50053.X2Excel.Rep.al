@@ -689,7 +689,9 @@ report 50053 HISX2Excel
                                 else
                                     FieldRef.Value := Format(CurrValueText);
                                 NoOfChangedFields += 1;
+#pragma warning disable AA0139        
                                 KeyValues[KeyNo] := CurrValueText;
+#pragma warning restore AA0139                                    
                                 //END;
                             end;
                         end;//CASE

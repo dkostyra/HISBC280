@@ -17,7 +17,9 @@ codeunit 50023 "HISGuarantee - Lookup"
         Document.Get(Rec."Document No.");
         Template.Get(Document."Template No.");
 
+#pragma warning disable AA0139        
         SourceNo := Document.GetSourceID();
+#pragma warning restore AA0139
         GuaranteeStatement.FilterGroup(2);
         GuaranteeStatement.SetRange("Cust. Vend. No.", SourceNo);
         IsVendor := Template."Source Record Table ID" = Database::Vendor;

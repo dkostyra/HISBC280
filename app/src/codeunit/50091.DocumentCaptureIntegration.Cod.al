@@ -62,7 +62,7 @@ codeunit 50091 HISDocumentCaptureIntegration
         SelectDocCaptLineLoc: Page "HISSelect Doc. Capt. Line";
         MatchingLineNoLoc: Integer;
     begin
-        SingleInstDocCaptOrderConf.ClearManualMatchVariables;
+        SingleInstDocCaptOrderConf.ClearManualMatchVariables();
 
         // Is already matched?
         PurchDocMatchLoc.SetRange("Purch. Doc. Type", PurchDocMatchLoc."Purch. Doc. Type"::Order);
@@ -70,7 +70,7 @@ codeunit 50091 HISDocumentCaptureIntegration
         PurchDocMatchLoc.SetRange("Purch. Line No.", PurchLine."Line No.");
         PurchDocMatchLoc.SetRange("HISDocument Type", PurchDocMatchLoc."HISDocument Type"::"OrderConfirmation");
         PurchDocMatchLoc.SetRange("Document No.", Document."No.");
-        if PurchDocMatchLoc.FindFirst then begin
+        if PurchDocMatchLoc.FindFirst() then begin
             SingleInstDocCaptOrderConf.SetPurchLineForManuallMatch(PurchLine);
             SingleInstDocCaptOrderConf.setManualPurchDocMatchLineNo(PurchDocMatchLoc."Document Line No.");
             exit;
@@ -84,14 +84,14 @@ codeunit 50091 HISDocumentCaptureIntegration
             // TODO Document Capture
             // TempDocumentLineLoc.UpdateTranslInfo;
             TempDocumentLineLoc.Modify(false);
-        until TempDocumentLineLoc.Next = 0;
+        until TempDocumentLineLoc.Next() = 0;
 
         // Try to automatically identify the correct document line
         SingleInstDocCaptOrderConf.SetPurchLineForManuallMatch(PurchLine);
 
         // Only one line exists
         if TempDocumentLineLoc.Count = 1 then begin
-            TempDocumentLineLoc.FindFirst;
+            TempDocumentLineLoc.FindFirst();
             SingleInstDocCaptOrderConf.SetManualPurchDocMatchLineNo(TempDocumentLineLoc."Line No.");
             exit;
         end;
@@ -100,7 +100,7 @@ codeunit 50091 HISDocumentCaptureIntegration
         TempDocumentLineLoc.SetRange("Translate to Type", PurchLine.Type);
         TempDocumentLineLoc.SetRange("Translate to No.", PurchLine."No.");
         if TempDocumentLineLoc.Count = 1 then begin
-            TempDocumentLineLoc.FindFirst;
+            TempDocumentLineLoc.FindFirst();
             SingleInstDocCaptOrderConf.SetManualPurchDocMatchLineNo(TempDocumentLineLoc."Line No.");
             exit;
         end;
@@ -122,10 +122,10 @@ codeunit 50091 HISDocumentCaptureIntegration
         // Manually select line by user
         SelectDocCaptLineLoc.SetVariables(PurchLine, Document);
         SelectDocCaptLineLoc.LookupMode(true);
-        if SelectDocCaptLineLoc.RunModal <> ACTION::LookupOK then
+        if SelectDocCaptLineLoc.RunModal() <> ACTION::LookupOK then
             Error('');
 
-        SingleInstDocCaptOrderConf.SetManualPurchDocMatchLineNo(SelectDocCaptLineLoc.GetSelectedLineNo);
+        SingleInstDocCaptOrderConf.SetManualPurchDocMatchLineNo(SelectDocCaptLineLoc.GetSelectedLineNo());
     end;
 
     local procedure FindSingleTempDocLineWithoutMatch(DocumentNoPar: Code[20]; var TempDocumentLineVar: Record "CDC Temp. Document Line" temporary; var DocLineNoVar: Integer): Boolean

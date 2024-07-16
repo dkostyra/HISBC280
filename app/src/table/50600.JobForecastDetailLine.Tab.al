@@ -56,17 +56,17 @@ table 50600 HISJobForecastDetailLine
             Editable = false;
             TableRelation = "KVSPSAWork Package";
         }
-        field(21; "Phase Code"; Code[10])
+        field(21; "Phase Code"; Code[20])
         {
             Caption = 'Phase Code';
             Editable = false;
         }
-        field(22; "Task Code"; Code[10])
+        field(22; "Task Code"; Code[20])
         {
             Caption = 'Task Code';
             Editable = false;
         }
-        field(23; "Step Code"; Code[10])
+        field(23; "Step Code"; Code[20])
         {
             Caption = 'Step Code';
             Editable = false;

@@ -37,7 +37,7 @@ codeunit 50081 "HISKWP Mgt"
         CurrGUID: Text[250];
         PrevElementName: Text[250];
 
-    internal procedure ImportKWPDocXMLFile(pFilename: Text[150])
+    internal procedure ImportKWPDocXMLFile(pFilename: Text)
     var
         // ItemXMLFile: File;
         // InStream: InStream;
@@ -218,19 +218,25 @@ codeunit 50081 "HISKWP Mgt"
         rLog.Type := pType;
         rLog."EPlan No." := pEPlanNo;
         rLog."BOM Factor" := pBOMFactor;
+#pragma warning disable AA0139        
         rLog.Filename := pFilename;
+#pragma warning restore AA0139            
         rLog.Description := pDescription;
         rLog."Import Entry No." := GlobalEntryNo;
         case pType of
             Enum::HISEPlanLogType::ItemImport:
                 begin
+#pragma warning disable AA0139
                     rLog."Item No." := "pNo.";
+#pragma warning restore AA0139                    
                     if pDescription = '' then
                         rLog.Description := StrSubstNo(txtItemImport, "pNo.");
                 end;
             Enum::HISEPlanLogType::ItemExport:
                 begin
+#pragma warning disable AA0139
                     rLog."Item No." := "pNo.";
+#pragma warning restore AA0139                    
                     if pDescription = '' then
                         rLog.Description := StrSubstNo(txtItemExport, "pNo.");
                 end;
@@ -248,7 +254,9 @@ codeunit 50081 "HISKWP Mgt"
                 end;
             Enum::HISEPlanLogType::ItemCreated:
                 begin
+#pragma warning disable AA0139
                     rLog."Item No." := "pNo.";
+#pragma warning restore AA0139                    
                     if pDescription = '' then
                         rLog.Description := StrSubstNo(txtItemCreated, "pNo.");
                 end;
@@ -260,7 +268,9 @@ codeunit 50081 "HISKWP Mgt"
                 end;
             Enum::HISEPlanLogType::ItemModified:
                 begin
+#pragma warning disable AA0139
                     rLog."Item No." := "pNo.";
+#pragma warning restore AA0139                    
                     if pDescription = '' then
                         rLog.Description := StrSubstNo(txtItemCreated, "pNo.");
                 end;
@@ -286,8 +296,8 @@ codeunit 50081 "HISKWP Mgt"
 
     local procedure ReadChildNode(CurrXMLNode: XmlNode)
     var
-        CurrElementName: Text[50];
-        CurrElementValue: Text[250];
+        CurrElementName: Text;
+        CurrElementValue: Text;
         XMLAttrib: XmlAttribute;
         TempXMLAttribList: XmlAttributeCollection;
         e: XmlElement;
@@ -341,7 +351,7 @@ codeunit 50081 "HISKWP Mgt"
         Success: Boolean;
 
     begin
-        IncomingDocumentAttachment.INIT;
+        IncomingDocumentAttachment.INIT();
         IncomingDocumentAttachment.SetRange("Journal Template Name Filter", GenJnlTemplateName);
         IncomingDocumentAttachment.SetRange("Journal Batch Name Filter", GenJnlBatchName);
         IncomingDocumentAttachment.SetRange("Journal Line No. Filter", pLineNo);

@@ -111,6 +111,10 @@ table 50020 "HISEPlan Item Im-/Export"
         field(151; "Creation UserID"; Code[50])
         {
             Caption = 'Creation User ID';
+            DataClassification = EndUserIdentifiableInformation;
+            TableRelation = User."User Name";
+            ValidateTableRelation = false;
+            Editable = false;
         }
         field(152; "No. of Errors"; Integer)
         {
@@ -138,7 +142,9 @@ table 50020 "HISEPlan Item Im-/Export"
     trigger OnInsert()
     begin
         "Creation DateTime" := CurrentDateTime;
+#pragma warning disable AA0139        
         "Creation UserID" := UserId;
+#pragma warning restore AA0139        
     end;
 
     var

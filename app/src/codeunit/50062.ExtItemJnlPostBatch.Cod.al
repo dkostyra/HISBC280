@@ -17,6 +17,7 @@ codeunit 50062 "HISExt. Item Jnl.-Post Batch"
                 (ItemJournalLine."New Bin Code" <> '')
             then
                 if StrPos(ItemJournalLine."New Bin Code", InventorySetupLoc.HISLocationFilterShelfUpdate) = 0 then begin
+                    // TODO DAKO                    
                     ItemLoc."Shelf No." := ItemJournalLine."New Bin Code";
                     ItemLoc.Modify(false);
                     BinContent.Get(ItemJournalLine."New Bin Code");
@@ -53,6 +54,7 @@ codeunit 50062 "HISExt. Item Jnl.-Post Batch"
                 // TODO DKostyra: ggfs. während buchung - könnte prozesse blckieren, wenn frage nicht beantwortet wird.
                 // und abgleich mit logik oben (war auch in BC14 2mal)
                 if Confirm(UpdShelfQst, true, ItemLoc."No.", ItemLoc."Shelf No.", ItemJournalLine."New Bin Code") then begin
+                    // TODO DAKO
                     ItemLoc."Shelf No." := ItemJournalLine."New Bin Code";
                     ItemLoc.Modify(false);
                     BinContent.SetRange("Location Code", ItemJournalLine."Location Code");

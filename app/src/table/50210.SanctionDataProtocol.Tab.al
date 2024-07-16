@@ -181,7 +181,9 @@ table 50210 "HISSanction Data Protocol"
                     usersetuploc.Get(UserId);
                     usersetuploc.TestField("HISCompliance Officer", true);
                     ZerberusSanctionCheckMgt.ReleaseRecordFromLog(Rec);
+#pragma warning disable AA0139        
                     "Release given by" := UserId;
+#pragma warning restore AA0139                    
                     "Release given on/at" := CurrentDateTime;
                 end;
             end;
@@ -190,6 +192,9 @@ table 50210 "HISSanction Data Protocol"
         {
             Caption = 'Release given by';
             TableRelation = User."User Name";
+            ValidateTableRelation = false;
+            Editable = false;
+            DataClassification = EndUserIdentifiableInformation;
         }
         field(37; "Release given on/at"; DateTime)
         {

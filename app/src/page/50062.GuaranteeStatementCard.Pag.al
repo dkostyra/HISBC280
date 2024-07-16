@@ -137,9 +137,13 @@ page 50062 "HISGuarantee Statement Card"
             Rec.Type := PartnerType;
 
         Rec.Validate("Cust. Vend. No.", Rec.GetFilter("Cust. Vend. No."));
+#pragma warning disable AA0139        
         Rec."Job No." := Rec.GetFilter("Job No.");
+#pragma warning restore AA0139        
         if Rec.Type = Enum::HISPartnerType::Vendor then
+#pragma warning disable AA0139        
             Rec."Order No." := Rec.GetFilter("Order No.");
+#pragma warning restore AA0139        
         if Rec.Type = Enum::HISPartnerType::Customer then
             Rec.Status := Enum::HISGuaranteeStatementStatus::"Not yet applied";
     end;

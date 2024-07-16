@@ -112,7 +112,7 @@ codeunit 50057 "HISImport PSP with Budget"
         CurrH2: Integer;
         NewH1: Integer;
         NewH2: Integer;
-        NextVersionNo: Code[10];
+        NextVersionNo: Code[20];
         CurrLevel: Integer;
         NextBudgetEntryLineNo: Integer;
         NextBudgetEntryNo: Integer;
@@ -378,11 +378,11 @@ codeunit 50057 "HISImport PSP with Budget"
         PSPLine.Insert(true);
     end;
 
-    local procedure PSPLineExists(Projektnummer: Code[10]; Arbeitspaketcode: Code[20]): Boolean
+    local procedure PSPLineExists(JobNo: Code[20]; WorkPackageCode: Code[20]): Boolean
     begin
-        PSPLine.SetRange("Job No.", Projektnummer);
+        PSPLine.SetRange("Job No.", JobNo);
         PSPLine.SetRange(Type, PSPLine.Type::"Work Package");
-        PSPLine.SetRange("No.", Arbeitspaketcode);
+        PSPLine.SetRange("No.", WorkPackageCode);
         PSPLine.SetRange("Version No.", NextVersionNo);
         exit(PSPLine.FindFirst());
     end;

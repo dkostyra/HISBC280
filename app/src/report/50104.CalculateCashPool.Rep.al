@@ -26,15 +26,15 @@ report 50104 "HISCalculate CashPool"
                         GLAcc.Get("G/L Account Mapping CshPool"."G/L Account Liability");
                         GLAcc.SetFilter("Date Filter", "G/L Account".GetFilter("Date Filter"));
                         GLAcc.CalcFields("Balance at Date");
-                        AmtVerbindlichkeit := GLAcc."Balance at Date";
-                        PostFlag := (AmtForderung > 0) and (AmtVerbindlichkeit < 0);
-                        if (AmtForderung <> 0) and (AmtVerbindlichkeit <> 0) then begin
-                            Saldo := AmtForderung + AmtVerbindlichkeit;
+                        AmountPayables := GLAcc."Balance at Date";
+                        PostFlag := (AmountReceivables > 0) and (AmountPayables < 0);
+                        if (AmountReceivables <> 0) and (AmountPayables <> 0) then begin
+                            Saldo := AmountReceivables + AmountPayables;
                             if (PostFlag) and (Saldo < 0) then begin
-                                Amt := -AmtForderung;
+                                Amt := -AmountReceivables;
                                 CreateGLJournalLine("G/L Account"."No.", GLAcc."No.", Amt);
                             end else begin
-                                Amt := -AmtVerbindlichkeit;
+                                Amt := -AmountPayables;
                                 CreateGLJournalLine(GLAcc."No.", "G/L Account"."No.", Amt);
                             end;
                         end;
@@ -45,8 +45,8 @@ report 50104 "HISCalculate CashPool"
             trigger OnAfterGetRecord()
             begin
                 "G/L Account".CalcFields("G/L Account"."Balance at Date");
-                AmtForderung := "G/L Account"."Balance at Date";
-                AmtVerbindlichkeit := 0;
+                AmountReceivables := "G/L Account"."Balance at Date";
+                AmountPayables := 0;
             end;
         }
     }
@@ -56,8 +56,8 @@ report 50104 "HISCalculate CashPool"
     trigger OnPreReport()
     begin
         "G/L Account".SetFilter(Name, 'Cash Pool*');
-        GLJournal.SetRange("Journal Template Name", TemlateName);
-        GLJournal.SetRange("Journal Batch Name", BatchName);
+        GLJournal.SetRange("Journal Template Name", GlobalTemplateName);
+        GLJournal.SetRange("Journal Batch Name", GlobalBatchName);
         if GLJournal.FindLast() then
             NextLineNo := GLJournal."Line No." + 10000
         else
@@ -66,16 +66,14 @@ report 50104 "HISCalculate CashPool"
 
     var
         GLJournal: Record "Gen. Journal Line";
-        BatchName: Code[20];
-        TemlateName: Code[20];
-        AmtForderung: Decimal;
-        AmtVerbindlichkeit: Decimal;
+        GlobalBatchName, GlobalTemplateName : Code[10];
+        AmountReceivables, AmountPayables : Decimal;
         NextLineNo: Integer;
 
-    internal procedure SetJnlTemplateBatch(pTempateName: Code[20]; pBatchName: Code[20])
+    internal procedure SetJnlTemplateBatch(NewTempateName: Code[10]; NewBatchName: Code[10])
     begin
-        TemlateName := pTempateName;
-        BatchName := pBatchName;
+        GlobalTemplateName := NewTempateName;
+        GlobalBatchName := NewBatchName;
     end;
 
     local procedure CreateGLJournalLine(pFordKto: Code[20]; pVerbKto: Code[20]; pAmount: Decimal)
@@ -83,8 +81,8 @@ report 50104 "HISCalculate CashPool"
         dPostDate: Date;
     begin
         GLJournal.Init();
-        GLJournal."Journal Template Name" := TemlateName;
-        GLJournal."Journal Batch Name" := BatchName;
+        GLJournal."Journal Template Name" := GlobalTemplateName;
+        GLJournal."Journal Batch Name" := GlobalBatchName;
         GLJournal."Line No." := NextLineNo;
         GLJournal."Document No." := 'CASHPOOL';
 

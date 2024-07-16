@@ -28,7 +28,9 @@ codeunit 50018 "HISGuarantee Mgt."
                 GuaranteeStatement.SetRange("Order No.", GuaranteeOrderNo);
         end else
             GuaranteeStatement.SetRange(Type, Enum::HISPartnerType::Customer);
+#pragma warning disable AA0139        
         SourceNo := Document.GetSourceID();
+#pragma warning restore AA0139        
         GuaranteeStatement.SetRange("Cust. Vend. No.", SourceNo);
         GuaranteeType := GetGuaranteeType(Document);
         if GuaranteeType <> '' then

@@ -61,7 +61,9 @@ report 50056 "HISCreate KWP Export"
                         KWPExportLine.Description := GetEntryDescr("Cust. Ledger Entry");
 
                     KWPExportLine."VAT Percent" := GetVatPrdGrp("Cust. Ledger Entry");
+#pragma warning disable AA0139        
                     KWPExportLine."User ID" := UserId;
+#pragma warning restore AA0139                    
                     KWPExportLine."Export Date Time" := CurrentDateTime;
                     KWPExportLine.Insert(true);
                 end;

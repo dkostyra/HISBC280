@@ -31,7 +31,9 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
         JobForecastEntryLoc."Dimension Set ID" := JobForecastDetailLineVar."Dimension Set ID";
         JobForecastEntryLoc."Latest Version" := true;
         JobForecastEntryLoc.Date := JobForecastDetailLineVar."Starting Date";
+#pragma warning disable AA0139        
         JobForecastEntryLoc."User ID" := UserId;
+#pragma warning restore AA0139        
         JobForecastEntryLoc."Release Date" := JobForecastHeaderVar."Release Date";
         JobForecastEntryLoc."Sales Profit EAC" := JobForecastDetailLineVar."Sales Profit EAC";
         JobForecastEntryLoc."Total EAC" := JobForecastDetailLineVar."Total EAC";
@@ -63,7 +65,9 @@ codeunit 50602 "HISJob Forecast Entry Mgt."
         JobForecastEntryLoc."Shortcut Dimension 2 Code" := JobForecastLineVar."HISShortcut Dimension 2 Code";
         JobForecastEntryLoc."Latest Version" := true;
         JobForecastEntryLoc.Date := JobForecastLineVar."Starting Date";
+#pragma warning disable AA0139        
         JobForecastEntryLoc."User ID" := UserId;
+#pragma warning restore AA0139        
         JobForecastEntryLoc."Release Date" := JobForecastHeaderVar."Release Date";
         JobForecastEntryLoc."Sales Profit EAC" := JobForecastLineVar."Sales Profit EAC";
         JobForecastEntryLoc."Total EAC" := JobForecastLineVar."Total EAC";

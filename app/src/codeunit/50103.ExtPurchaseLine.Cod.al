@@ -91,7 +91,7 @@ codeunit 50103 HISExtPurchaseLine
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterModifyEvent, '', false, false)]
-    internal procedure SendPromisedReceiptMail(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line")
+    local procedure SendPromisedReceiptMail(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line")
     var
         ActiveSession: Record "Active Session";
         PurchHeader: Record "Purchase Header";

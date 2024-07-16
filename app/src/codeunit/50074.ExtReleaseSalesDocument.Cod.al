@@ -11,7 +11,7 @@ codeunit 50074 "HISExt. Release Sales Document"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", OnBeforeReleaseSalesDoc, '', false, false)]
-    internal procedure CheckSalesAmountwithPSP(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean)
+    local procedure CheckSalesAmountwithPSP(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean)
     var
         HISManagementLoc: Codeunit "HIS Management";
     begin

@@ -83,7 +83,9 @@ page 50019 "HISDimension Mapping Card"
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
+#pragma warning disable AA0139
         Rec."Dimension Code" := Rec.GetFilter("Dimension Code");
         Rec."Dimension Value Code" := Rec.GetFilter("Dimension Value Code");
+#pragma warning restore AA0139
     end;
 }

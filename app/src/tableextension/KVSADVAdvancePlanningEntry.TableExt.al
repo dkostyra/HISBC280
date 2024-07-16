@@ -15,7 +15,9 @@ tableextension 50000 HISKVSADVAdvancePlanningEntry extends "KVSADVAdvance Planni
             begin
                 if Rec."KVSPSAADVMilestone passed" then begin
                     Rec."HISMilestone Date" := Today;
+#pragma warning disable AA0139        
                     Rec."HISMilestone UserID" := UserId;
+#pragma warning restore AA0139                    
                 end
             end;
         }
@@ -112,6 +114,7 @@ tableextension 50000 HISKVSADVAdvancePlanningEntry extends "KVSADVAdvance Planni
             DataClassification = EndUserIdentifiableInformation;
             TableRelation = User."User Name";
             ValidateTableRelation = false;
+            Editable = false;
         }
         field(50020; "HISGuarantee Statement No."; Code[20])
         {

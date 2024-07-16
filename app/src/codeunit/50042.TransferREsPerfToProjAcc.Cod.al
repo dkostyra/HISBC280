@@ -43,7 +43,9 @@ codeunit 50042 HISTransferREsPerfToProjAcc
                     end;
             end;
 
+#pragma warning disable AA0139        
             ProjAccJnlLine."User ID" := UserId;
+#pragma warning restore AA0139
             ProjAccJnlLine."Document Date" := Today;
             ProjAccJnlLine."Operational Amount Var" := Round(ProjAccJnlLine."Operational Amount Var");
             ProjAccJnlLine."Tax Amount Var" := Round(ProjAccJnlLine."Tax Amount Var");
@@ -99,7 +101,10 @@ codeunit 50042 HISTransferREsPerfToProjAcc
                     end;
             end;
         end;
+
+#pragma warning disable AA0139        
         ProjAccJnlLine."User ID" := UserId;
+#pragma warning restore AA0139        
         ProjAccJnlLine."Document Date" := Today;
         ProjAccJnlLine."Operational Amount Var" := Round(ProjAccJnlLine."Operational Amount Var");
         ProjAccJnlLine."Tax Amount Var" := Round(ProjAccJnlLine."Tax Amount Var");

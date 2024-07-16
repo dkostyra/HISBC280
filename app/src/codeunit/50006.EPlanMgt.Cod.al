@@ -172,16 +172,24 @@ codeunit 50006 "HISEPlan Mgt"
             exit;
 
         if not Job.Get(EPlanBOMImport.ExternalMainName) then
-            InsertLog(Enum::HISEPlanLogType::error, '!' + EPlanBOMImport.ExternalMainName, CurrFileName, 0, EPlanBOMImport.ExternalMainName,
-                CopyStr(StrSubstNo('Projekt %1 konnte nicht gefunden werden!', EPlanBOMImport.ExternalMainName), 1, 250), true)
+            InsertLog(
+                Enum::HISEPlanLogType::error,
+                '!' + EPlanBOMImport.ExternalMainName,
+                CurrFileName,
+                0,
+                EPlanBOMImport.ExternalMainName,
+                StrSubstNo('Projekt %1 konnte nicht gefunden werden!', EPlanBOMImport.ExternalMainName),
+                true)
         else begin
+#pragma warning disable AA0139        
             EPlanBOMImport."Work Package Mapped" := MapBOMImportValue(EPlanBOMImport."Work Package Code", EPlanBOMImport.FieldNo("Work Package Code"));
+#pragma warning restore AA0139                
             KVSPSAJobPSPline.SetRange("Job No.", EPlanBOMImport.ExternalMainName);
             KVSPSAJobPSPline.SetRange(Type, KVSPSAJobPSPline.Type::"Work Package");
             KVSPSAJobPSPline.SetRange("No.", MapBOMImportValue(EPlanBOMImport."Work Package Code", EPlanBOMImport.FieldNo("Work Package Code")));
             if not KVSPSAJobPSPline.FindLast() then
                 InsertLog(Enum::HISEPlanLogType::error, EPlanBOMImport.ExternalMainName, CurrFileName, 0, EPlanBOMImport.ExternalMainName,
-                  CopyStr(StrSubstNo('Arbeitspaket %1 zu Projekt %2 konnte nicht gefunden werden!', MapBOMImportValue(EPlanBOMImport."Work Package Code", EPlanBOMImport.FieldNo("Work Package Code")), EPlanBOMImport.ExternalMainName), 1, 250), true)
+                  StrSubstNo('Arbeitspaket %1 zu Projekt %2 konnte nicht gefunden werden!', MapBOMImportValue(EPlanBOMImport."Work Package Code", EPlanBOMImport.FieldNo("Work Package Code")), EPlanBOMImport.ExternalMainName), true)
             else begin
                 EPlanBOMImport."PSP RecordID" := KVSPSAJobPSPline.RecordId;
                 if EPlanBOMImport.ErpNumber = '' then
@@ -278,8 +286,9 @@ codeunit 50006 "HISEPlan Mgt"
                 CurrValue := CopyStr(CurrValue, 1, 10);
                 if bLastMapWasFound then begin
                     if not rVendor.Get(CurrValue) then
-                        InsertLog(Enum::HISEPlanLogType::error, rItem."No.", CurrFileName, 0, pEplan."EPlan No.",
-                          CopyStr(StrSubstNo('Artikelanlage: Kreditor %1 konnte nicht gefunden werden!', CurrValue), 1, 250), false)
+                        InsertLog(
+                            Enum::HISEPlanLogType::error, rItem."No.", CurrFileName, 0, pEplan."EPlan No.",
+                            StrSubstNo('Artikelanlage: Kreditor %1 konnte nicht gefunden werden!', CurrValue), false)
                     else
                         if pEplan."Vendor Short" <> '' then begin
                             CurrValue := CopyStr(pEplan."Vendor Short", 1, 10);
@@ -288,14 +297,16 @@ codeunit 50006 "HISEPlan Mgt"
                                 rManufacturer.Code := CurrValue;
                                 rManufacturer.Name := pEplan.Vendor;
                                 rManufacturer.Insert();
-                                InsertLog(Enum::HISEPlanLogType::ItemImport, rItem."No.", CurrFileName, 0, pEplan."EPlan No.",
-                                  CopyStr(StrSubstNo('Artikelanlage: Hersteller %1 wurde neu angelegt.', CurrValue), 1, 250), false);
+                                InsertLog(
+                                    Enum::HISEPlanLogType::ItemImport, rItem."No.", CurrFileName, 0, pEplan."EPlan No.",
+                                    StrSubstNo('Artikelanlage: Hersteller %1 wurde neu angelegt.', CurrValue), false);
                             end;
                         end;
                 end else
                     if not rVendor.Get(CurrValue) then
-                        InsertLog(Enum::HISEPlanLogType::error, rItem."No.", CurrFileName, 0, pEplan."EPlan No.",
-                          CopyStr(StrSubstNo('Artikelanlage: Kreditor %1 konnte nicht gefunden werden!', CurrValue), 1, 250), false)
+                        InsertLog(
+                            Enum::HISEPlanLogType::error, rItem."No.", CurrFileName, 0, pEplan."EPlan No.",
+                            StrSubstNo('Artikelanlage: Kreditor %1 konnte nicht gefunden werden!', CurrValue), false)
             end;
             if bUpdateItem then begin
                 // update Item
@@ -1078,7 +1089,7 @@ codeunit 50006 "HISEPlan Mgt"
         end;
     end;
 
-    local procedure InsertLog(EplanType: enum HISEPlanLogType; "pNo.": Text[250]; pFilename: Text; pBOMFactor: Decimal; pEPlanNo: Text[100]; pDescription: Text[250]; IsBOM: Boolean)
+    local procedure InsertLog(EplanType: enum HISEPlanLogType; "pNo.": Text[250]; pFilename: Text; pBOMFactor: Decimal; pEPlanNo: Text[250]; pDescription: Text; IsBOM: Boolean)
     var
         rLog: Record "HISEPlan Log";
     begin
@@ -1086,8 +1097,10 @@ codeunit 50006 "HISEPlan Mgt"
         rLog.Type := EplanType;
         rLog."EPlan No." := pEPlanNo;
         rLog."BOM Factor" := pBOMFactor;
+#pragma warning disable AA0139
         rLog.Filename := pFilename;
-        rLog.Description := pDescription;
+#pragma warning restore AA0139        
+        rLog.Description := CopyStr(pDescription, 1, MaxStrLen(rLog.Description));
         rLog."Import Entry No." := GlobalEntryNo;
         case EplanType of
             Enum::HISEPlanLogType::ItemImport:
@@ -1343,17 +1356,23 @@ codeunit 50006 "HISEPlan Mgt"
             case Format(CurrAttribName) of
                 'PartNumber':
                     begin
+#pragma warning disable AA0139
                         rEPlanBOM.PartNumber := CurrXMLNode1.AsXmlElement().InnerText; //Value;
+#pragma warning restore AA0139                        
                         rEPlanBOM.Modify();
                     end;
                 'ErpNumber':
                     begin
+#pragma warning disable AA0139
                         rEPlanBOM.ErpNumber := CurrXMLNode1.AsXmlElement().InnerText; //Value;
+#pragma warning restore AA0139                        
                         rEPlanBOM.Modify();
                     end;
                 'Amount':
                     begin
+#pragma warning disable AA0139
                         Evaluate(rEPlanBOM.Amount, CurrXMLNode1.AsXmlElement().InnerText); //Value);
+#pragma warning restore AA0139                        
                         rEPlanBOM.Modify();
                     end;
                 'Length':
@@ -1363,29 +1382,41 @@ codeunit 50006 "HISEPlan Mgt"
                     end;
                 'DeviceName':
                     begin
+#pragma warning disable AA0139
                         rEPlanBOM.DeviceName := CurrXMLNode1.AsXmlElement().InnerText;
+#pragma warning restore AA0139                        
                         rEPlanBOM.Modify();
                     end;
                 'EplanPropertyDescriptor':
                     begin
+#pragma warning disable AA0139
                         rEPlanBOM.EplanPropDescr := CurrXMLNode1.AsXmlElement().InnerText;
+#pragma warning restore AA0139                        
                         rEPlanBOM.Modify();
                     end;
                 'UserPropertyName':
                     begin
+#pragma warning disable AA0139
                         rEPlanBOM.UserPropName := CurrXMLNode1.AsXmlElement().InnerText;
+#pragma warning restore AA0139
                         rEPlanBOM.Modify();
                     end;
                 'PropertyType':
                     begin
+#pragma warning disable AA0139
                         rEPlanBOM.PropertyType := CurrXMLNode1.AsXmlElement().InnerText;
+#pragma warning restore AA0139                        
                         rEPlanBOM.Modify();
                     end;
                 'EplanPropertyValue':
                     begin
                         if rEPlanBOM.EplanPropDescr = '22026' then begin
+#pragma warning disable AA0139
                             rEPlanBOM."Function Group" := CurrXMLNode1.AsXmlElement().InnerText;
+#pragma warning restore AA0139
+#pragma warning disable AA0139
                             rEPlanBOM."Work Package Code" := StrSubstNo('%1-%2', rEPlanBOM.ExternalGroupName, rEPlanBOM."Function Group");
+#pragma warning restore AA0139                            
                         end else
                             Evaluate(rEPlanBOM.Discontinued, CurrXMLNode1.AsXmlElement().InnerText);
                         rEPlanBOM.Modify();
@@ -1393,9 +1424,13 @@ codeunit 50006 "HISEPlan Mgt"
                 'value':
                     begin
                         if CurrBOMElementName = 'ExternalMainName' then
+#pragma warning disable AA0139
                             CurrMainName := CurrXMLNode1.AsXmlElement().InnerText;
+#pragma warning restore AA0139                        
                         if CurrBOMElementName = 'ExternalGroupName' then
+#pragma warning disable AA0139
                             CurrGroupName := CurrXMLNode1.AsXmlElement().InnerText;
+#pragma warning restore AA0139                        
                     end;
                 'amount':
                     begin
@@ -1475,31 +1510,53 @@ codeunit 50006 "HISEPlan Mgt"
         if CurrXMLNode1.IsXmlText then begin
             case CurrAttrib of
                 1:
-
+#pragma warning disable AA0139        
                     rEPlan."EPlan No." := CurrXMLNode1.AsXmlElement().InnerText;
-                //InsertLog(Enum::HIsEplanType::ItemImport,rEPlan."Item No.",COPYSTR(CurrFileName,1,250),0,rEPlan."EPlan No.",'Record temp. stored');
+#pragma warning restore AA0139
                 2:
+#pragma warning disable AA0139        
                     rEPlan."Item No." := CurrXMLNode1.AsXmlElement().InnerText;
+#pragma warning restore AA0139                
                 3:
+#pragma warning disable AA0139        
                     rEPlan."Vendor Item No." := CurrXMLNode1.AsXmlElement().InnerText;
+#pragma warning restore AA0139                
                 4:
+#pragma warning disable AA0139        
                     rEPlan."Description 2" := CurrXMLNode1.AsXmlElement().InnerText;
+#pragma warning restore AA0139                
                 5:
+#pragma warning disable AA0139        
                     rEPlan."Vendor Short" := CurrXMLNode1.AsXmlElement().InnerText;
+#pragma warning restore AA0139                
                 6:
+#pragma warning disable AA0139        
                     rEPlan.Vendor := CurrXMLNode1.AsXmlElement().InnerText;
+#pragma warning restore AA0139                
                 7:
+#pragma warning disable AA0139        
                     rEPlan."EPlan Description" := CurrXMLNode1.AsXmlElement().InnerText;
+#pragma warning restore AA0139                
                 8:
+#pragma warning disable AA0139        
                     rEPlan."EPlan Description ENU" := CurrXMLNode1.AsXmlElement().InnerText;
+#pragma warning restore AA0139                
                 9:
+#pragma warning disable AA0139        
                     rEPlan."Eplan Description 2" := CurrXMLNode1.AsXmlElement().InnerText;
+#pragma warning restore AA0139                
                 10:
+#pragma warning disable AA0139        
                     rEPlan."Eplan Description 2 ENU" := CurrXMLNode1.AsXmlElement().InnerText;
+#pragma warning restore AA0139                
                 11:
+#pragma warning disable AA0139
                     rEPlan."Spare Part" := CurrXMLNode1.AsXmlElement().InnerText;
+#pragma warning restore AA0139
                 12:
+#pragma warning disable AA0139
                     rEPlan."Unit of Measure" := CurrXMLNode1.AsXmlElement().InnerText;
+#pragma warning restore AA0139
                 13:
 
                     if CurrXMLNode1.AsXmlElement().InnerText = '0' then

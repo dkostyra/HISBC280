@@ -25,7 +25,9 @@ codeunit 50206 "HISExecute Absence Data Export"
         SAPInterfaceSetupLoc.Get();
         SAPInterfaceSetupLoc.TestField("Accounting Unit");
         DateRangePar := DelChr(DateRangePar, '<', '0');
-        HISMgt.InsertSAPProtocol('ABSDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, StrSubstNo('Incoming Request %1 %2', StartDatePar, DateRangePar), 0);  //HIS030.dako++
+        HISMgt.InsertSAPProtocol(
+            'ABSDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer,
+            StrSubstNo('Incoming Request %1 %2', StartDatePar, DateRangePar), 0);
         Commit();
         if not SAPInterfaceSetupLoc."SAP Interface active" then begin
             SAPInterfaceSetupLoc.TestField("SAP Interface active", true);

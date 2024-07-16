@@ -103,8 +103,10 @@ codeunit 50102 "HISExt. Purchase Header"
         if not PurchasesPayablesSetupLoc.HISSetPurchaserinPurchDoc then
             exit;
 
-        Rec."Purchaser Code" := HISManagement.GetPurchaserFromUserID(UserId);
+        Rec."Purchaser Code" := HISManagement.GetPurchaserFromUserID();
+#pragma warning disable AA0139        
         Rec."Assigned User ID" := UserId;
+#pragma warning restore AA0139        
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterRecreatePurchLine, '', false, false)]

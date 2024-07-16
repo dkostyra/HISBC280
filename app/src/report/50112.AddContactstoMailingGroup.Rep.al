@@ -129,7 +129,7 @@ report 50112 HISAddContactsToMailingGroup
         MailingListCode := pCode;
     end;
 
-    local procedure InsertContact(ListCode: Code[20]; ContNo: Code[20])
+    local procedure InsertContact(ListCode: Code[10]; ContNo: Code[20])
     begin
         TempMailingList.Init();
         TempMailingList."Mailing Group Code" := ListCode;

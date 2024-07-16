@@ -44,12 +44,12 @@ pageextension 50278 HISKVSKBACommissionJournal extends KVSKBACommissionJournal
                     comJnlBatchLoc.Get(Rec."Journal Template Name", Rec."Journal Batch Name");
 
                     if salesPersonLoc.Get(comJnlBatchLoc."Salesperson Code") then begin
-                        salesPersonLoc.SetRecFilter;
+                        salesPersonLoc.SetRecFilter();
                         buildUpCommissionLoc.SetTableView(salesPersonLoc);
                     end;
 
                     buildUpCommissionLoc.SetCurrentJnlBatch(comJnlBatchLoc);
-                    buildUpCommissionLoc.RunModal;
+                    buildUpCommissionLoc.RunModal();
                     Clear(buildUpCommissionLoc);
                 end;
             }
@@ -71,12 +71,12 @@ pageextension 50278 HISKVSKBACommissionJournal extends KVSKBACommissionJournal
                     comJnlBatchLoc.Get(Rec."Journal Template Name", Rec."Journal Batch Name");
 
                     if salesPersonLoc.Get(comJnlBatchLoc."Salesperson Code") then begin
-                        salesPersonLoc.SetRecFilter;
+                        salesPersonLoc.SetRecFilter();
                         buildUpCommissionLoc.SetTableView(salesPersonLoc);
                     end;
 
                     buildUpCommissionLoc.SetCurrentJnlBatch(comJnlBatchLoc);
-                    buildUpCommissionLoc.RunModal;
+                    buildUpCommissionLoc.RunModal();
                     Clear(buildUpCommissionLoc);
                 end;
             }

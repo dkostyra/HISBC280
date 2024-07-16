@@ -14,7 +14,7 @@ report 50210 "HISZerberus Sanction Check Log"
             column(COMPANYNAME; CompanyName)
             {
             }
-            column(DataItemsFilters; GetDataItemsFilters)
+            column(DataItemsFilters; GetDataItemsFilters())
             {
                 IncludeCaption = false;
             }

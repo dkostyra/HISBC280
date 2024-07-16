@@ -14,7 +14,9 @@ codeunit 50021 "HISGuarantee - Full Capture"
     begin
         Rec.DeleteComments(DocumentComment.Area::Capture);
 
+#pragma warning disable AA0139        
         SourceNo := Rec.GetSourceID();
+#pragma warning restore AA0139
 
         Template.Get(Rec."Template No.");
         TemplSearchText := Template."Search Text";

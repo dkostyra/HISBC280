@@ -136,7 +136,7 @@ page 50044 "K-NAV PSP Import Sheet"
                     JobList: Page "Job List";
 
                 begin
-                    IF JobList.RUNMODAL = ACTION::OK THEN BEGIN
+                    IF JobList.RUNMODAL() = ACTION::OK THEN BEGIN
                         JobList.GETRECORD(Job);
                         Rec.MODIFYALL(Projektnummer, Job."No.");
                     END;

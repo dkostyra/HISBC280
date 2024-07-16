@@ -145,7 +145,9 @@ table 50034 "HISGuarantee Statement"
             begin
                 if Status <> xRec.Status then begin
                     "Status changed at" := Today;
+#pragma warning disable AA0139        
                     "Status changed by" := UserId;
+#pragma warning restore AA0139                    
                 end;
             end;
         }

@@ -256,7 +256,9 @@ page 50030 "HISEquipment List"
                                         EquipmentCheckEntry.Date := Today;
                                         EquipmentCheckEntry."Test Type" := EquipmentTestType.Code;
                                         EquipmentCheckEntry.Open := true;
+#pragma warning disable AA0139        
                                         EquipmentCheckEntry."User ID" := UserId;
+#pragma warning restore AA0139                                        
                                         EquipmentCheckEntry."Internal Test" := EquipmentTestType."Internal Test";
                                         EquipmentCheckEntry."Test Responsibility" := EquipmentTestType."Test Responsibility";
                                         if EquipmentCheckEntry."Test Responsibility" = '' then
@@ -332,7 +334,9 @@ page 50030 "HISEquipment List"
                                 EquipmentCheckEntry."Entry Type" := EquipmentCheckEntry."Entry Type"::Repair;
                                 EquipmentCheckEntry."Entry Date" := Today;
                                 EquipmentCheckEntry.Date := Today;
+#pragma warning disable AA0139        
                                 EquipmentCheckEntry."User ID" := UserId;
+#pragma warning restore AA0139                                
                                 EquipmentCheckEntry.Insert();
                                 Equipment.Status_old := Equipment.Status_old::"under repair";
                                 Equipment.Status := Equipment.Status::UnderRepair;
@@ -367,7 +371,9 @@ page 50030 "HISEquipment List"
                                 EquipmentCheckEntry."Entry Type" := EquipmentCheckEntry."Entry Type"::Scrapped;
                                 EquipmentCheckEntry."Entry Date" := Today;
                                 EquipmentCheckEntry.Date := Today;
+#pragma warning disable AA0139        
                                 EquipmentCheckEntry."User ID" := UserId;
+#pragma warning restore AA0139                                
                                 EquipmentCheckEntry.Insert();
                                 EquipmentCheckEntry.Reset();
                                 EquipmentCheckEntry.SetRange("Equipment No.", Equipment."Equipment No.");
@@ -424,7 +430,9 @@ page 50030 "HISEquipment List"
                                     EquipmentCheckEntry."Entry Type" := EquipmentCheckEntry."Entry Type"::Return;
                                     EquipmentCheckEntry."Entry Date" := Today;
                                     EquipmentCheckEntry.Date := Today;
+#pragma warning disable AA0139        
                                     EquipmentCheckEntry."User ID" := UserId;
+#pragma warning restore AA0139                                    
                                     EquipmentCheckEntry."Handover to Resource No." := Location."HISWhse. Clerk No.";
                                     EquipmentCheckEntry."Handover to Resouce Name" := Location."HISWhse. Clerk Name";
                                     EquipmentCheckEntry."Location Code" := Location.Code;
@@ -471,7 +479,9 @@ page 50030 "HISEquipment List"
                                 EquipmentCheckEntry."Entry Type" := EquipmentCheckEntry."Entry Type"::Return;
                                 EquipmentCheckEntry."Entry Date" := Today;
                                 EquipmentCheckEntry.Date := Today;
+#pragma warning disable AA0139        
                                 EquipmentCheckEntry."User ID" := UserId;
+#pragma warning restore AA0139                                
                                 EquipmentCheckEntry."Handover to Resource No." := '';
                                 EquipmentCheckEntry."Handover to Resouce Name" := '';
                                 EquipmentCheckEntry."Location Code" := '';

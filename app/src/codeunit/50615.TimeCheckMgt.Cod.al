@@ -165,7 +165,7 @@ codeunit 50615 HISTimeCheckMgt
         if ZDEHeader.Status = ZDEHeader.Status::released then
             exit;
 
-        if not TimeCheckSetup.Get then begin
+        if not TimeCheckSetup.Get() then begin
             exit;
         end;
 
@@ -177,7 +177,7 @@ codeunit 50615 HISTimeCheckMgt
         TimeCheckStage.SetFilter("From Minimum Working Time (H.)", '..%1', ZDEHeader."Qty. Allocated");
 
         // Keine Einrichtung oder Menge noch nicht erreicht.
-        if not TimeCheckStage.FindLast then begin
+        if not TimeCheckStage.FindLast() then begin
             exit;
         end;
 

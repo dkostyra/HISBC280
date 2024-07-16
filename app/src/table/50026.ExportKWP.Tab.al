@@ -77,8 +77,7 @@ table 50026 "HISExport KWP"
             Caption = 'User ID';
             DataClassification = EndUserIdentifiableInformation;
             TableRelation = User."User Name";
-            //This property is currently not supported
-            //TestTableRelation = false;
+            Editable = false;
             ValidateTableRelation = false;
         }
         field(50004; "Export Date Time"; DateTime)

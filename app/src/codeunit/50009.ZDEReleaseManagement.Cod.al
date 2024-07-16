@@ -143,7 +143,7 @@ codeunit 50009 "HISZDE Release Management"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAZDE-Line", OnAfterDeleteEvent, '', false, false)]
-    internal procedure Sub_T5026243_OnAfterDelete(var Rec: Record "KVSPSAZDE-Line"; RunTrigger: Boolean)
+    local procedure Sub_T5026243_OnAfterDelete(var Rec: Record "KVSPSAZDE-Line"; RunTrigger: Boolean)
     begin
         if Rec.IsTemporary then
             exit;
@@ -152,7 +152,7 @@ codeunit 50009 "HISZDE Release Management"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAZDE-Line", OnAfterModifyEvent, '', false, false)]
-    internal procedure Sub_T5026243_OnAfterModify(var Rec: Record "KVSPSAZDE-Line"; var xRec: Record "KVSPSAZDE-Line"; RunTrigger: Boolean)
+    local procedure Sub_T5026243_OnAfterModify(var Rec: Record "KVSPSAZDE-Line"; var xRec: Record "KVSPSAZDE-Line"; RunTrigger: Boolean)
     begin
         if Rec.IsTemporary then
             exit;

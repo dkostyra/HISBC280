@@ -171,8 +171,9 @@ tabledata "Res. Ledger Entry" = r;
                         ProjAccJnlLine.Validate("Cost Rate Var", "Job Ledger Entry"."Direct Unit Cost (LCY)" - RefUnitPostingSetup."Car Share" - ProjAccJnlLine."Cost Rate Fix");
                     end;
             end;
-
+#pragma warning disable AA0139        
             ProjAccJnlLine."User ID" := UserId;
+#pragma warning restore AA0139
             ProjAccJnlLine."Document Date" := Today;
             ProjAccJnlLine."Operational Amount Var" := Round(ProjAccJnlLine."Operational Amount Var");
             ProjAccJnlLine."Tax Amount Var" := Round(ProjAccJnlLine."Tax Amount Var");

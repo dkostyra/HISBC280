@@ -62,7 +62,7 @@ tableextension 50143 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
             DataClassification = CustomerContent;
             TableRelation = "aWF - Employee";
         }
-        field(50002; "HISCompany Location Code"; Code[20])
+        field(50002; "HISCompany Location Code"; Code[10])
         {
             Caption = 'Company Location Code';
             DataClassification = CustomerContent;

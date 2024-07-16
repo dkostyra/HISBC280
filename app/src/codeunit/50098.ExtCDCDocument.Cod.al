@@ -5,7 +5,7 @@ codeunit 50098 "HISExt. CDC Document"
         DiffInfoMsg: Label 'The %1 %2 (%3) is not the same as the %2 found in the XML Document (%4).';
         WarningTxtMsg: Label 'WARNING:';
 
-    local procedure RemoveChars(Str: Text[20]): Text[20]
+    local procedure RemoveChars(Str: Text[50]): Text[50]
     begin
         exit(DelChr(Str, '=', DelChr(Str, '=', '1234567890')));
     end;
@@ -21,7 +21,7 @@ codeunit 50098 "HISExt. CDC Document"
         VendBank: Record "Vendor Bank Account";
         CaptureEngine: Codeunit "CDC Capture Engine";
         Match: Boolean;
-        XmlIBAN: Text[30];
+        XmlIBAN: Text[50];
     begin
         Vendor.Get(Document.GetSourceID());
         DocCategory.Get(Document."Document Category Code");
@@ -30,7 +30,9 @@ codeunit 50098 "HISExt. CDC Document"
         then
             if XmlTemplate.Get(Document."XML Ident. Template No.") then
                 if XmlField.Get(XmlTemplate."No.", XmlField.Type::Header, 'IBAN') then begin
+#pragma warning disable AA0139        
                     XmlIBAN := CaptureEngine.CaptureField(Document, 0, XmlField, false);
+#pragma warning restore AA0139                        
                     VendBank.SetRange("Vendor No.", Vendor."No.");
                     if VendBank.FindSet() then begin
                         Match := false;

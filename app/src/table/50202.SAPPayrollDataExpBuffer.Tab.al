@@ -11,7 +11,7 @@ table 50202 "SAP Payroll Data Exp. Buffer"
             Caption = 'Line No.';
             Editable = false;
         }
-        field(10; "Pay Type"; Code[10])
+        field(10; "Pay Type"; Code[20])
         {
             Caption = 'Pay Type';
             Editable = false;

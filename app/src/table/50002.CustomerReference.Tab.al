@@ -33,6 +33,7 @@ table 50002 "HISCustomer Reference"
             DataClassification = EndUserIdentifiableInformation;
             TableRelation = User."User Name";
             ValidateTableRelation = false;
+            Editable = false;
         }
         field(7; "Date last modified"; Date)
         {
@@ -67,7 +68,9 @@ table 50002 "HISCustomer Reference"
     trigger OnInsert()
     begin
         CheckIfCustomerReferenceAlreadyExists();
+#pragma warning disable AA0139        
         "User ID last modified" := UserId;
+#pragma warning restore AA0139        
         "Date last modified" := Today;
     end;
 

@@ -117,10 +117,10 @@ codeunit 50115 HISExtHRCockpit
             if not CockpitSetup.Get('') then
                 CockpitSetup.Init();
 
-        if CockpitSetup."Name Format" = CockpitSetup."Name Format"::"First Last Name" then
-            aWFEmployeeLoc.Name := HRCockpitVar."First Name" + ' ' + DelStr(HRCockpitVar."Last Name", MaxStrLen(aWFEmployeeLoc.Name) - StrLen(HRCockpitVar."First Name") + 1)
-        else
-            aWFEmployeeLoc.Name := HRCockpitVar."Last Name" + ', ' + DelStr(HRCockpitVar."First Name", MaxStrLen(aWFEmployeeLoc.Name) - StrLen(HRCockpitVar."Last Name") + 1);
+#pragma warning disable AA0139
+        aWFEmployeeLoc.Name := HRCockpitVar.GetFullName(MaxStrLen(aWFEmployeeLoc.Name));
+#pragma warning restore AA0139
+
         aWFEmployeeLoc.Validate("E-Mail", HRCockpitVar."E-Mail Business");
         aWFEmployeeLoc.Validate("Salesperson/Purchaser Code", HRCockpitVar."Salesperson Code");
         aWFEmployeeLoc.Validate("Resource No.", HRCockpitVar."Resource No.");
@@ -253,11 +253,13 @@ codeunit 50115 HISExtHRCockpit
     local procedure ValidateSearchItemDateOfBirthOnUpsertEmployeeT(var EmployeeTVX: Record EmployeeTVX; var KVSPSAHRCockpit: Record "KVSPSAHR Cockpit")
     begin
         if EmployeeTVX."Search Item" <> KVSPSAHRCockpit.GetFullName(MaxStrLen(EmployeeTVX."Search Item")) then
-            EmployeeTVX.ValidateHistory(KVSPSAHRCockpit."KVSPSATVEmployee No. TVX", EmployeeTVX.FieldName("Search Item"), KVSPSAHRCockpit.GetFullName(MaxStrLen(EmployeeTVX."Search Item")), '', 0D, 0);
+            EmployeeTVX.ValidateHistory(KVSPSAHRCockpit."KVSPSATVEmployee No. TVX",
+            Copystr(EmployeeTVX.FieldName("Search Item"), 1, 30),
+            KVSPSAHRCockpit.GetFullName(MaxStrLen(EmployeeTVX."Search Item")), '', 0D, 0);
         EmployeeTVX.Validate("Search Item", KVSPSAHRCockpit.GetFullName(MaxStrLen(EmployeeTVX."Search Item")));
 
         if EmployeeTVX."Date of Birth" <> KVSPSAHRCockpit."Birth Date" then
-            EmployeeTVX.ValidateHistory(KVSPSAHRCockpit."KVSPSATVEmployee No. TVX", EmployeeTVX.FieldName("Date of Birth"), '', '', KVSPSAHRCockpit."Birth Date", 0);
+            EmployeeTVX.ValidateHistory(KVSPSAHRCockpit."KVSPSATVEmployee No. TVX", Copystr(EmployeeTVX.FieldName("Date of Birth"), 1, 30), '', '', KVSPSAHRCockpit."Birth Date", 0);
         EmployeeTVX.Validate("Date of Birth", KVSPSAHRCockpit."Birth Date");
     end;
 

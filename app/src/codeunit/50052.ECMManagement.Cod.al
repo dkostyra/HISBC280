@@ -285,7 +285,7 @@ codeunit 50052 "HISECM Management"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, 80, 'OnAfterPostSalesDoc', '', false, true)]
-    internal procedure AssignCertificateOfAchievementAfterPostSalesDoc(var SalesHeader: Record "Sales Header"; SalesInvHdrNo: Code[20])
+local procedure AssignCertificateOfAchievementAfterPostSalesDoc(var SalesHeader: Record "Sales Header"; SalesInvHdrNo: Code[20])
     begin
         // HIS.DAKO++
         if UpperCase(GetActivationStatus) = 'ACTIVATED' then

@@ -161,6 +161,9 @@ table 50013 "HISEquipment Check Entry"
         {
             Caption = 'User ID';
             Editable = false;
+            TableRelation = User."User Name";
+            ValidateTableRelation = false;
+            DataClassification = EndUserIdentifiableInformation;
         }
         field(30; Responsible; Code[20])
         {

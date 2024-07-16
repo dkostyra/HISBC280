@@ -40,7 +40,9 @@ page 50035 "HISAudit Codes"
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
+#pragma warning disable AA0139
         Rec."Audit Type" := Rec.GetFilter("Audit Type");
+#pragma warning restore AA0139
         Rec."Max. Value" := 100;
         Rec."Relevant to Assessment" := true;
     end;

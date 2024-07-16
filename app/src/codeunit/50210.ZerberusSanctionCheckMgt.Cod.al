@@ -171,7 +171,9 @@ codeunit 50210 "HISZerberusSanctionCheckMgt"
         SanctionDataProtocolLoc.SetRange("Status Address Check Zerberus", SanctionDataProtocolLoc."Status Address Check Zerberus"::SUSPECT);
         if SanctionDataProtocolLoc.FindSet(false) then begin
             TempEmailItemLoc.Initialize();
+#pragma warning disable AA0139
             TempEmailItemLoc."From Name" := CompanyName;
+#pragma warning restore AA0139            
             TempEmailItemLoc."From Address" := CompInfoLoc."E-Mail";
             TempEmailItemLoc."Send to" := SAPInterfaceSetup."S. Check E-Mail Recipient";
             TempEmailItemLoc.Subject := SAPInterfaceSetup."E-Mail Subject";
@@ -195,7 +197,7 @@ codeunit 50210 "HISZerberusSanctionCheckMgt"
         end;
     end;
 
-    procedure StandardTxtCheckifAnyText(var TempExtendedTextLine: Record "Extended Text Line" temporary; StandardTextCode: Code[20]; LanguageCode: Code[20]; Date: Date): Boolean
+    procedure StandardTxtCheckifAnyText(var TempExtendedTextLine: Record "Extended Text Line" temporary; StandardTextCode: Code[20]; LanguageCode: Code[10]; Date: Date): Boolean
     var
         ExtendedTextHeader: Record "Extended Text Header";
     begin
@@ -266,7 +268,7 @@ codeunit 50210 "HISZerberusSanctionCheckMgt"
                 if TempExtendedTextLine.KVSKBASeparator = TempExtendedTextLine.KVSKBASeparator::"Carriage Return" then
                     oneText := oneText + Format(Cr) + Format(Lf);
 
-            until TempExtendedTextLine.Next = 0;
+            until TempExtendedTextLine.Next() = 0;
         END;
         TempExtendedTextLine.DeleteAll();
     end;
@@ -658,8 +660,12 @@ codeunit 50210 "HISZerberusSanctionCheckMgt"
             SanctionDataProtocolLoc."Position of the audit log ID" := GetValueFromBuffer(TempAuditItemElementXMLBufferLoc, 'AUDITPOS');
             SanctionDataProtocolLoc."Date of the check in Zerberus" := ConvertDate(GetValueFromBuffer(TempAuditItemElementXMLBufferLoc, 'AEDAT'));
             Evaluate(SanctionDataProtocolLoc."Time of testing in Zerberus", GetValueFromBuffer(TempAuditItemElementXMLBufferLoc, 'AEZET'));
+#pragma warning disable AA0139        
             SanctionDataProtocolLoc."SAP User ID" := GetValueFromBuffer(TempAuditItemElementXMLBufferLoc, 'AENAM');
+#pragma warning restore AA0139
+#pragma warning disable AA0139        
             SanctionDataProtocolLoc."Version No. of Sanc. List" := GetValueFromBuffer(TempAuditItemElementXMLBufferLoc, 'DPLVERSION');
+#pragma warning restore AA0139            
             SanctionDataProtocolLoc."ID of the audit log" := IDOfAuditLogLoc;
             case GetValueFromBuffer(TempAuditItemElementXMLBufferLoc, 'CHECKSTATUS') of
                 'OKAY':

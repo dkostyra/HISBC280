@@ -102,7 +102,7 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
                     CurrPage.SetSelectionFilter(KVSADVAdvancePlanningEntry);
                     QuantityEnter.SetQuantity(1, HISEnterNoOfCopiesTxt);
                     if QuantityEnter.RunModal() = Action::OK then begin
-                        CopyQty := QuantityEnter.GetQuantity;
+                        CopyQty := QuantityEnter.GetQuantity();
                         if CopyQty = 0 then
                             exit;
                         CopyQtyInt := ROUND(CopyQty, 1);
@@ -129,7 +129,7 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
                                     NewKVSADVAdvancePlanningEntry."HISPosting Date" := 0D;
                                     NewKVSADVAdvancePlanningEntry.Insert(true);
                                     NextEntryNo += 1;
-                                until KVSADVAdvancePlanningEntry.Next = 0;
+                                until KVSADVAdvancePlanningEntry.Next() = 0;
                     end;
                 end;
             }
@@ -159,7 +159,7 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
 
     trigger OnOpenPage()
     begin
-        TotalSalesAmount := CalcSalesAmountPSP;
+        TotalSalesAmount := CalcSalesAmountPSP();
     end;
 
     trigger OnNewRecord(BelowxRec: Boolean)

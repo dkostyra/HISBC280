@@ -1,20 +1,20 @@
 {
-  "window.title": "HIS - ${dirty}${activeEditorShort}${separator}${rootName}${separator}${profileName}${separator}${appName}",
-  "al.codeAnalyzers": [
-    "${CodeCop}",
-    "${PerTenantExtensionCop}",
-    "${UICop}"
-  ],
-  "al.enableCodeAnalysis": false,
-  "al.enableCodeActions": true,
-  "al.backgroundCodeAnalysis": "Project",
-  "CRS.AlSubFolderName": "src",
-  "CRS.FileNamePattern": "<ObjectId>.<ObjectNameShort>.<ObjectTypeShort>.al",
-  "CRS.FileNamePatternExtensions": "<ObjectNameShort>.<ObjectTypeShortPascalCase>.al",
-  "CRS.ObjectNamePrefix": "HIS",
-  "CRS.OnSaveAlFileAction":"DoNothing",
-  "CRS.RemovePrefixFromFilename": true,
- 
+    "window.title": "HIS - ${dirty}${activeEditorShort}${separator}${rootName}${separator}${profileName}${separator}${appName}",
+    "al.codeAnalyzers": [
+        "${CodeCop}",
+        "${PerTenantExtensionCop}",
+        "${UICop}"
+    ],
+    "al.enableCodeAnalysis": false,
+    "al.enableCodeActions": true,
+    "al.ruleSetPath": "./.CodeAnalysis/kvscodingguide.ruleset.json",
+    "al.backgroundCodeAnalysis": "Project",
+    "CRS.AlSubFolderName": "src",
+    "CRS.FileNamePattern": "<ObjectId>.<ObjectNameShort>.<ObjectTypeShort>.al",
+    "CRS.FileNamePatternExtensions": "<ObjectNameShort>.<ObjectTypeShortPascalCase>.al",
+    "CRS.ObjectNamePrefix": "HIS",
+    "CRS.OnSaveAlFileAction": "DoNothing",
+    "CRS.RemovePrefixFromFilename": true,
     "alOutline.idReservationProvider": "ALObjectIdNinja",
     "alOutline.enableCodeCopFixes": true,
     "alOutline.addToolTipsToPageFields": false,

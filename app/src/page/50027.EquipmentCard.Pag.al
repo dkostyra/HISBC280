@@ -674,7 +674,9 @@ page 50027 "HISEquipment Card"
                             EquipmentCheckEntry.Date := Today;
                             EquipmentCheckEntry."Test Type" := EquipmentTestType.Code;
                             EquipmentCheckEntry.Open := true;
+#pragma warning disable AA0139        
                             EquipmentCheckEntry."User ID" := UserId;
+#pragma warning restore AA0139                            
                             EquipmentCheckEntry."Internal Test" := EquipmentTestType."Internal Test";
                             EquipmentCheckEntry."Test Responsibility" := EquipmentTestType."Test Responsibility";
                             if EquipmentCheckEntry."Test Responsibility" = '' then
@@ -735,7 +737,9 @@ page 50027 "HISEquipment Card"
                         EquipmentCheckEntry."Entry Type" := EquipmentCheckEntry."Entry Type"::Repair;
                         EquipmentCheckEntry."Entry Date" := Today;
                         EquipmentCheckEntry.Date := Today;
+#pragma warning disable AA0139        
                         EquipmentCheckEntry."User ID" := UserId;
+#pragma warning restore AA0139                        
                         EquipmentCheckEntry.Insert();
                         Rec.Status_old := Rec.Status_old::"under repair";
                         Rec.Status := Rec.Status::UnderRepair;
@@ -766,7 +770,9 @@ page 50027 "HISEquipment Card"
                         EquipmentCheckEntry."Entry Type" := EquipmentCheckEntry."Entry Type"::Scrapped;
                         EquipmentCheckEntry."Entry Date" := Today;
                         EquipmentCheckEntry.Date := Today;
+#pragma warning disable AA0139        
                         EquipmentCheckEntry."User ID" := UserId;
+#pragma warning restore AA0139                        
                         EquipmentCheckEntry.Insert();
                         EquipmentCheckEntry.Reset();
                         EquipmentCheckEntry.SetRange("Equipment No.", Rec."Equipment No.");
@@ -816,7 +822,9 @@ page 50027 "HISEquipment Card"
                                 EquipmentCheckEntry."Entry Type" := EquipmentCheckEntry."Entry Type"::Return;
                                 EquipmentCheckEntry."Entry Date" := Today;
                                 EquipmentCheckEntry.Date := Today;
+#pragma warning disable AA0139        
                                 EquipmentCheckEntry."User ID" := UserId;
+#pragma warning restore AA0139                                
                                 EquipmentCheckEntry."Handover to Resource No." := Location."HISWhse. Clerk No.";
                                 EquipmentCheckEntry."Handover to Resouce Name" := Location."HISWhse. Clerk Name";
                                 EquipmentCheckEntry."Location Code" := Location.Code;
@@ -857,7 +865,9 @@ page 50027 "HISEquipment Card"
                             EquipmentCheckEntry."Entry Type" := EquipmentCheckEntry."Entry Type"::Return;
                             EquipmentCheckEntry."Entry Date" := Today;
                             EquipmentCheckEntry.Date := Today;
+#pragma warning disable AA0139
                             EquipmentCheckEntry."User ID" := UserId;
+#pragma warning restore AA0139
                             EquipmentCheckEntry."Handover to Resource No." := '';
                             EquipmentCheckEntry."Handover to Resouce Name" := '';
                             EquipmentCheckEntry."Location Code" := '';

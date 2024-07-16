@@ -37,7 +37,9 @@ page 50040 "HISCustomer References PSP"
     var
         Job: Record Job;
     begin
+#pragma warning disable AA0139        
         Rec."Job No." := Rec.GetFilter("Job No.");
+#pragma warning restore AA0139        
         if Rec."Job No." <> '' then begin
             Job.Get(Rec."Job No.");
             Rec."Customer No." := Job."Sell-to Customer No.";

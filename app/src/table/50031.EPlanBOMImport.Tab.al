@@ -120,6 +120,10 @@ table 50031 "HISEPlan BOM Import"
         field(151; "Creation UserID"; Code[50])
         {
             Caption = 'Creation User ID';
+            TableRelation = user."User Name";
+            DataClassification = EndUserIdentifiableInformation;
+            Editable = false;
+            ValidateTableRelation = false;
         }
         field(152; "No. of Errors"; Integer)
         {
@@ -310,7 +314,9 @@ table 50031 "HISEPlan BOM Import"
             "Ship-to Job Address" := false;
         end;
         "Creation DateTime" := CurrentDateTime;
+#pragma warning disable AA0139        
         "Creation UserID" := UserId;
+#pragma warning restore AA0139        
     end;
 
     var

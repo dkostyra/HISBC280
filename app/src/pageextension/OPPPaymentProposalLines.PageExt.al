@@ -31,6 +31,6 @@ pageextension 50635 "HISOPP Payment Proposal Lines" extends "OPP Payment Proposa
 
     trigger OnAfterGetCurrRecord()
     begin
-        CurrPage.CaptureUI.Page.ClearImage;
+        CurrPage.CaptureUI.Page.ClearImage();
     end;
 }

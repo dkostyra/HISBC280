@@ -375,18 +375,16 @@ codeunit 50005 "HIS Management"
             exit(1);
     end;
 
-    procedure GetPurchaserFromUserID(pUserID: Code[20]) pPurchaser: Code[20]
+    procedure GetPurchaserFromUserID(): Code[20]
     var
-        rUser: Record "User Setup";
+        UserSetup: Record "User Setup";
     begin
-        pPurchaser := '';
-        if rUser.Get(pUserID) then
-            if rUser."Salespers./Purch. Code" <> '' then
-                pPurchaser := rUser."Salespers./Purch. Code";
-        exit(pPurchaser);
+        if not UserSetup.Get(UserID) then
+            exit;
+        exit(UserSetup."Salespers./Purch. Code");
     end;
 
-    procedure InsertSAPProtocol(pInterfaceCode: Code[20]; SAPDirection: Enum HISSAPDirection; pType: Enum HISSAPActionType; pDescription: Text[250]; pTransactionNo: Integer)
+    procedure InsertSAPProtocol(pInterfaceCode: Code[20]; SAPDirection: Enum HISSAPDirection; pType: Enum HISSAPActionType; pDescription: Text; pTransactionNo: Integer)
     var
         HISSAPInterfaceProtocol: Record "HISSAP Interface Protocol";
     begin
@@ -395,11 +393,15 @@ codeunit 50005 "HIS Management"
         HISSAPInterfaceProtocol.Init();
         HISSAPInterfaceProtocol.Date := Today;
         HISSAPInterfaceProtocol.Time := Time;
+#pragma warning disable AA0139        
         HISSAPInterfaceProtocol."User ID" := UserId;
+#pragma warning restore AA0139        
         HISSAPInterfaceProtocol.Interface := pInterfaceCode;
         HISSAPInterfaceProtocol.Direction := SAPDirection;
         HISSAPInterfaceProtocol.Type := pType;
+#pragma warning disable AA0139
         HISSAPInterfaceProtocol.Description := pDescription;
+#pragma warning restore AA0139        
         HISSAPInterfaceProtocol."Transaction No." := pTransactionNo;
         HISSAPInterfaceProtocol.Insert(true);
     end;
@@ -786,7 +788,7 @@ codeunit 50005 "HIS Management"
         exit(cJobNo);
     end;
 
-    local procedure GetResponsibilityCenter(pJobNo: Code[20]) pRCCode: Code[20]
+    local procedure GetResponsibilityCenter(pJobNo: Code[20]) pRCCode: Code[10]
     var
         rJob: Record Job;
     begin

@@ -1,0 +1,21 @@
+{
+    "name":  "KUMAVISION AG ruleset",
+    "description":  "A list of KUMAVISION specific rules",
+    "rules":  [        
+                  {
+                    "id": "AA0218",
+                    "action": "None",
+                    "justification": "You must write a tooltip in the Tooltip property for all controls of type Action and Field that exist on page objects."
+                  },
+                  {
+                    "id": "AA0470",
+                    "action": "None",
+                    "justification": "Provide an explanation that describes the content of each of the placeholders."
+                  },
+                  {
+                    "id": "AA0215",
+                    "action": "None",
+                    "justification": "Own File Name Rules"
+                  }
+              ]
+}

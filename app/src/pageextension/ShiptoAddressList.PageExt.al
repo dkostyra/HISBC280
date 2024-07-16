@@ -24,6 +24,8 @@ pageextension 50075 HISShipToAddressList extends "Ship-to Address List"
 
     trigger OnOpenPage()
     begin
+#pragma warning disable AA0139        
         GlobalCustNo := Rec.GetFilter("Customer No.");
+#pragma warning restore AA0139            
     end;
 }

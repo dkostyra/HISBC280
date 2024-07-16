@@ -55,9 +55,9 @@ codeunit 50120 "HISExt. PSA Job Budget Line"
             Rec.Validate("HISShip-to Vendor No.", JobsSetupLoc."HISDefault Vendor Job Budget");
         // HIS336.DAKO--
 
-        // HIS259.DAKO++
+#pragma warning disable AA0139        
         Rec."HISCauser of Demand" := UserId;
-        // HIS259.DAKO--
+#pragma warning restore AA0139
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Line", KVSPSAOnBeforeUpdateDirectUnitCost, '', false, false)]

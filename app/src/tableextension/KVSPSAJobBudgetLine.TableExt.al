@@ -154,7 +154,6 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
         {
             Caption = 'Causer of Demand Code';
             DataClassification = EndUserIdentifiableInformation;
-            Description = 'HIS259.DAKO';
             TableRelation = User."User Name";
             ValidateTableRelation = false;
         }
