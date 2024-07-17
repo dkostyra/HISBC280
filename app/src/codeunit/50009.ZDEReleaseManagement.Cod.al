@@ -76,11 +76,11 @@ codeunit 50009 "HISZDE Release Management"
         UserSetup.FindFirst();
         EmployeeTVX.SetRange("Employee User ID", UserSetup."User ID");
         EmployeeTVX.FindFirst();
-
+        // TODO TempVision
         // filter time acocunts according to new setup field
-        TimeAccountTVX.SetRange("Class (Individual)", TempVisionSetupVol3T."HIS/TAClassIndividual");
-        if not TimeAccountTVX.FindSet(false) then
-            Error(NoTimeAccountFoundErr);
+        // TimeAccountTVX.SetRange("Class (Individual)", TempVisionSetupVol3T."HIS/TAClassIndividual");
+        // if not TimeAccountTVX.FindSet(false) then
+        //     Error(NoTimeAccountFoundErr);
 
         repeat
             // find time entry for time account
@@ -98,12 +98,13 @@ codeunit 50009 "HISZDE Release Management"
 
     local procedure IsApprovalNecessaryFromSetup(): Boolean
     begin
-        TempVisionSetupVol3T.Get('1');
-        if (TempVisionSetupVol3T."HIS/PubHolApproval") and
-           (TempVisionSetupVol3T."HIS/TAClassIndividual" = TempVisionSetupVol3T."HIS/TAClassIndividual"::" ")
-        then
-            Error(AccountClassInvalidErr, TempVisionSetupVol3T.FieldCaption("HIS/PubHolApproval"), TempVisionSetupVol3T.TableCaption);
-        exit(TempVisionSetupVol3T."HIS/PubHolApproval");
+        // TODO TempVision
+        // TempVisionSetupVol3T.Get('1');
+        // if (TempVisionSetupVol3T."HIS/PubHolApproval") and
+        //    (TempVisionSetupVol3T."HIS/TAClassIndividual" = TempVisionSetupVol3T."HIS/TAClassIndividual"::" ")
+        // then
+        //     Error(AccountClassInvalidErr, TempVisionSetupVol3T.FieldCaption("HIS/PubHolApproval"), TempVisionSetupVol3T.TableCaption);
+        // exit(TempVisionSetupVol3T."HIS/PubHolApproval");
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSARelease ZDE Card", KVSPSAOnBeforeTestQuantity, '', false, false)]
