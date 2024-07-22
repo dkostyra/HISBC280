@@ -134,6 +134,7 @@ table 50033 "HISJob Budget Change Log"
                 JobBudEntry."Total Price (LCY)" := DecNewValue;
                 JobBudEntry."Change Log Entry No." := ChangeLogEntry."Entry No.";
                 JobBudEntry.Insert();
+                SetOldEntriesInactive((JobBudEntry));
             end;
         end;
         if not RecFound then begin
@@ -155,5 +156,17 @@ table 50033 "HISJob Budget Change Log"
             JobBudEntry."Change Log Entry No." := ChangeLogEntry."Entry No.";
             JobBudEntry.Insert();
         end;
+    end;
+
+    procedure SetOldEntriesInactive(pJobBudEntry: Record "HISJob Budget Change Log")
+    var
+        lJobBudEntry: Record "HISJob Budget Change Log";
+    begin
+        lJobBudEntry.SETRANGE("Job No.", pJobBudEntry."Job No.");
+        lJobBudEntry.SETRANGE("Line No.", pJobBudEntry."Line No.");
+        lJobBudEntry.SETRANGE("Work Package Code", pJobBudEntry."Work Package Code");
+        lJobBudEntry.SETFILTER("Version No.", '<>%1', pJobBudEntry."Version No.");
+        IF NOT lJobBudEntry.ISEMPTY THEN
+            lJobBudEntry.MODIFYALL(Active, FALSE);
     end;
 }

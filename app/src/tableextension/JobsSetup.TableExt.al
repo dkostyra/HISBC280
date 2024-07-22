@@ -47,6 +47,12 @@ tableextension 50055 "HISJobs Setup" extends "Jobs Setup"
             DataClassification = CustomerContent;
             Description = 'HIS';
         }
+        field(50080; HISAdvProdPostingGroupFilter; Text[100])
+        {
+            Caption = 'Adv. Prod.Posting Group Filter';
+            DataClassification = CustomerContent;
+        }
+
         field(50100; "HISDefault Vendor Job Budget"; Code[20])
         {
             Caption = 'Default Vendor Job Budget';

@@ -20,6 +20,8 @@ table 50046 "HISK-NAV Import PSP"
         field(4; Nachtragsnummer; Code[20])
         {
             Caption = 'Nachtragsnummer';
+            TableRelation = HISSupplementNumber.Code;
+            ValidateTableRelation = false;
         }
         field(5; Kostenstelle; Code[20])
         {

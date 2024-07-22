@@ -10,6 +10,7 @@ table 50014 "HISEquipment Test Type"
         field(1; "Code"; Code[10])
         {
             Caption = 'Code';
+            NotBlank = true;
         }
         field(2; Description; Text[50])
         {
