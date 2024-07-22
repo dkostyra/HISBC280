@@ -74,6 +74,11 @@ pageextension 50012 "HISVendor List" extends "Vendor List"
             {
                 ApplicationArea = All;
             }
+            field("HISNACE Code"; Rec."HISNACE Code")
+            {
+                ApplicationArea = All;
+            }
+
         }
     }
 

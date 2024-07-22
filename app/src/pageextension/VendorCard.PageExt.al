@@ -61,6 +61,13 @@ pageextension 50011 "HISVendor Card" extends "Vendor Card"
                 ApplicationArea = All;
             }
         }
+        addlast(Receiving)
+        {
+            field("HISNACE Code"; Rec."HISNACE Code")
+            {
+                ApplicationArea = All;
+            }
+        }
     }
     actions
     {

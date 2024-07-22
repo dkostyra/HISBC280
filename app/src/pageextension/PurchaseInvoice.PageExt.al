@@ -103,6 +103,21 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
                 Visible = false;
             }
         }
+        addafter("Buy-from Contact")
+        {
+            Field("HISOrigin E-Mail Date"; Rec."HISOrigin E-Mail Date")
+            {
+                ApplicationArea = all;
+            }
+
+
+            Field(HISOppInvoiceENtranceDate; Rec."OPP Invoice Entrance Date")
+            {
+                ApplicationArea = all;
+            }
+
+
+        }
     }
     actions
     {

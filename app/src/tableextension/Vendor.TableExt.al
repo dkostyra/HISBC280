@@ -9,6 +9,11 @@ tableextension 50008 HISVendor extends Vendor
             Caption = 'Min. Order Value';
             DataClassification = CustomerContent;
         }
+        field(50030; "HISNACE Code"; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'NACE Code';
+        }
         field(50100; "HISNo. of Attributes"; Integer)
         {
             CalcFormula = count("HISAssigned Attribute" where(
