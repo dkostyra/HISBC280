@@ -2,6 +2,7 @@ codeunit 50085 HISAdvanceManagement
 {
     var
         GlobalSaveDSalesHeader: Record "Sales Header";
+        SaveLastEntryNo, AdvInvoicesCounter : Integer;
 
     internal procedure CheckPlanEntryNo(SalesHeader: Record "Sales Header"): Boolean;
     var
@@ -15,157 +16,133 @@ codeunit 50085 HISAdvanceManagement
         exit(SalesLine.IsEmpty());
     end;
 
-    internal procedure CreateSalesInvoice(CallingKVSADVAdvancePlanningEntry: Record "KVSADVAdvance Planning Entry"; var advInvoiceNoVar: Code[20]; var advInvCounterVar: Integer);
+    internal procedure CreateSalesInvoice(KVSADVAdvanceChain: Record KVSADVAdvanceChain; CallingKVSADVAdvancePlanningEntry: Record "KVSADVAdvance Planning Entry"; var AdvInvoiceNo: Code[20]; var AdvInvCounter: Integer);
     var
-        rCustRef: Record "HISCustomer Reference";
-        jobLoc: Record Job;
+        CustomerReference: Record "HISCustomer Reference";
+        Job: Record Job;
         KVSADVAdvancePlanningEntry: Record "KVSADVAdvance Planning Entry";
         JobPSPLine: Record KVSPSAJobPSPLine;
-        orderHeadLoc: Record "Sales Header";
-        salesHeaderLoc: Record "Sales Header";
-        salesLineLoc: Record "Sales Line";
-        HISMgt: Codeunit "HIS Management";
-        MyGLAcc: Code[20];
-        tmpBillToCust: Code[20];
-        H: Integer;
-        I: Integer;
-        M: Integer;
-        NextLineNoLoc: Integer;
-        S: Integer;
+        SalesOrderHeader: Record "Sales Header";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        HISManagement: Codeunit "HIS Management";
+        BillToCustNo: Code[20];
+        NextLineNo: Integer;
     begin
-        /* // TODO JB Anzahlung
-    salesHeaderLoc.INIT;  //New SalesHeader, blank it for testing if it has been created
+        SalesHeader.Init();  //New SalesHeader, blank it for testing if it has been created
 
-    KVSADVAdvancePlanningEntry.GET(CallingKVSADVAdvancePlanningEntry."Entry No.");
-    KVSADVAdvancePlanningEntry.CALCFIELDS("Refer to Sales");
-    KVSADVAdvancePlanningEntry.TESTFIELD("Refer to Sales", FALSE);
-    KVSADVAdvancePlanningEntry.TESTFIELD("Advance Invoice No.", '');
-    IF KVSADVAdvancePlanningEntry."Planing Type" IN [KVSADVAdvancePlanningEntry."Planing Type"::"Closing Invoice", KVSADVAdvancePlanningEntry."Planing Type"::"Sales Invoice"] THEN
-        KVSADVAdvancePlanningEntry.TESTFIELD("G/L Account No.");
+        KVSADVAdvancePlanningEntry := CallingKVSADVAdvancePlanningEntry;
+        //KVSADVAdvancePlanningEntry.TestField("Refer to Sales", FALSE);
+        KVSADVAdvancePlanningEntry.TestField("Advance Invoice No.", '');
+        KVSADVAdvancePlanningEntry.TestField("HISG/L Account No.");
 
-    IF CallingKVSADVAdvancePlanningEntry."Source Type" = CallingKVSADVAdvancePlanningEntry."Source Type"::Sales THEN BEGIN
-        orderHeadLoc.GET(orderHeadLoc."Document Type"::Order, CallingKVSADVAdvancePlanningEntry."Source No.");
-    END ELSE BEGIN
-        jobLoc.GET(CallingKVSADVAdvancePlanningEntry."Source No.");
-    END;
-    tmpBillToCust := CallingKVSADVAdvancePlanningEntry."Source Account No.";
-    IF KVSADVAdvancePlanningEntry."HISCustomer Reference No." <> '' THEN BEGIN
-        rCustRef.SETRANGE("Customer Reference No.", KVSADVAdvancePlanningEntry."HISCustomer Reference No.");
-        rCustRef.SETRANGE("Job No.", KVSADVAdvancePlanningEntry."Job No.");
-        rCustRef.FINDFIRST;
-        tmpBillToCust := rCustRef."Customer No.";
-    END;
-    IF (GlobalSaveDSalesHeader."No." <> '') AND // salesHeader has been inserted
-                                         //(SaveSalesHeader."Bill-to Customer No." = advPlanLinePar."Source Account No.") AND
-       (GlobalSaveDSalesHeader."Bill-to Customer No." = tmpBillToCust) AND           // dako++
-       (GlobalSaveDSalesHeader."Adv. Source No." = CallingKVSADVAdvancePlanningEntry."Source No.")
-    THEN BEGIN
-        //use the same SalesHeader
-        salesHeaderLoc := GlobalSaveDSalesHeader;
-        NextLineNoLoc := SaveLastEntryNo;
-    END ELSE BEGIN
-        salesHeaderLoc.INIT;
-        salesHeaderLoc."Document Type" := salesHeaderLoc."Document Type"::Invoice;
-        salesHeaderLoc.Advance := FALSE;
-        salesHeaderLoc."Advance Document Type" := salesHeaderLoc."Advance Document Type"::" ";
-        salesHeaderLoc."No." := '';
-        salesHeaderLoc.INSERT(TRUE);
-        IF KVSADVAdvancePlanningEntry."Date of Invoice" <> 0D THEN
-            salesHeaderLoc."Posting Date" := KVSADVAdvancePlanningEntry."Date of Invoice";
-        IF salesHeaderLoc."Posting Date" = 0D THEN
-            salesHeaderLoc."Posting Date" := WORKDATE;
-        salesHeaderLoc.VALIDATE("Posting Date");
+        if KVSADVAdvanceChain."Source Table ID" = Database::"Sales Header" then
+            SalesOrderHeader.GetBySystemId(KVSADVAdvanceChain."Source Record SystemID")
+        else
+            Job.GetBySystemId(KVSADVAdvanceChain."Source Record SystemID");
 
-        IF KVSADVAdvancePlanningEntry."Source Type" = KVSADVAdvancePlanningEntry."Source Type"::Job THEN BEGIN
-            salesHeaderLoc.SetCurrentFieldNo(salesHeaderLoc.FIELDNO("Job No."));  // DAKO++
-            salesHeaderLoc.VALIDATE("Job No.", KVSADVAdvancePlanningEntry."Source No.");
-        END;
-        //salesHeaderLoc.VALIDATE("Document Date",salesHeaderLoc."Posting Date");  //dako++
-        salesHeaderLoc."Efficiency Period" := FORMAT(KVSADVAdvancePlanningEntry."Date of Invoice");  //HIS387.DAKO++
-        IF KVSADVAdvancePlanningEntry."Customer Reference No." = '' THEN BEGIN
-            IF CallingKVSADVAdvancePlanningEntry."Source Type" = CallingKVSADVAdvancePlanningEntry."Source Type"::Job THEN BEGIN
-                salesHeaderLoc.VALIDATE("Sell-to Customer No.", jobLoc."Sell-to Customer No.");
-                IF (jobLoc."Bill-to Customer No." <> salesHeaderLoc."Bill-to Customer No.") THEN BEGIN
-                    salesHeaderLoc.SetHideValidationDialog(TRUE);
-                    salesHeaderLoc.VALIDATE("Bill-to Customer No.", jobLoc."Bill-to Customer No.");
-                END;
-                salesHeaderLoc.VALIDATE("Adv. Source Type", salesHeaderLoc."Adv. Source Type"::Job);
-                salesHeaderLoc.VALIDATE("Adv. Source No.", CallingKVSADVAdvancePlanningEntry."Source No.");
-            END ELSE BEGIN
-                salesHeaderLoc.VALIDATE("Sell-to Customer No.", orderHeadLoc."Sell-to Customer No.");
-                IF (orderHeadLoc."Bill-to Customer No." <> salesHeaderLoc."Bill-to Customer No.") THEN BEGIN
-                    salesHeaderLoc.SetHideValidationDialog(TRUE);
-                    salesHeaderLoc.VALIDATE("Bill-to Customer No.", orderHeadLoc."Bill-to Customer No.");
-                END;
-                salesHeaderLoc.VALIDATE("Adv. Source Type", salesHeaderLoc."Adv. Source Type"::Sales);
-                salesHeaderLoc.VALIDATE("Adv. Source No.", CallingKVSADVAdvancePlanningEntry."Source No.");
-            END;
-        END ELSE BEGIN
-            rCustRef.SETRANGE("Customer Reference No.", KVSADVAdvancePlanningEntry."Customer Reference No.");
-            rCustRef.SETRANGE("Job No.", KVSADVAdvancePlanningEntry."Job No.");
-            rCustRef.FINDFIRST;
-            salesHeaderLoc.VALIDATE("Sell-to Customer No.", rCustRef."Customer No.");
-            salesHeaderLoc."Your Reference" := rCustRef."Customer Reference No.";
-            salesHeaderLoc.VALIDATE("Adv. Source Type", salesHeaderLoc."Adv. Source Type"::Sales);
-            salesHeaderLoc.VALIDATE("Adv. Source No.", CallingKVSADVAdvancePlanningEntry."Source No.");
-        END;
-        IF KVSADVAdvancePlanningEntry."Planing Type" = KVSADVAdvancePlanningEntry."Planing Type"::"Sales Invoice" THEN
-            salesHeaderLoc."Post ClosingInvoice" := salesHeaderLoc."Post ClosingInvoice"::"Keine SR";
+        BillToCustNo := CallingKVSADVAdvancePlanningEntry."Source Account No.";
+        if KVSADVAdvancePlanningEntry."HISCustomer Reference No." <> '' then begin
+            CustomerReference.SetRange("Customer Reference No.", KVSADVAdvancePlanningEntry."HISCustomer Reference No.");
+            CustomerReference.SetRange("Job No.", KVSADVAdvancePlanningEntry."Job No.");
+            CustomerReference.FindFirst;
+            BillToCustNo := CustomerReference."Customer No.";
+        end;
+        if (GlobalSaveDSalesHeader."No." <> '') and // salesHeader has been inserted
+           (GlobalSaveDSalesHeader."Bill-to Customer No." = BillToCustNo) and
+           (GlobalSaveDSalesHeader.SystemId = KVSADVAdvanceChain."Source Record SystemID")
+        then begin
+            //use the same SalesHeader
+            SalesHeader := GlobalSaveDSalesHeader;
+            NextLineNo := SaveLastEntryNo;
+        end else begin
+            SalesHeader.INIT;
+            SalesHeader."Document Type" := SalesHeader."Document Type"::Invoice;
+            SalesHeader.KVSADVAdvance := false;
+            SalesHeader."KVSADVAdvance Document Type" := SalesHeader."KVSADVAdvance Document Type"::" ";
+            SalesHeader."No." := '';
+            SalesHeader.Insert(true);
+            if KVSADVAdvancePlanningEntry."Date of Invoice" <> 0D then
+                SalesHeader."Posting Date" := KVSADVAdvancePlanningEntry."Date of Invoice";
+            if SalesHeader."Posting Date" = 0D then
+                SalesHeader."Posting Date" := WORKDATE;
+            SalesHeader.Validate("Posting Date");
 
-        IF salesHeaderLoc."Payment Terms Code" <> KVSADVAdvancePlanningEntry."Payment Terms Code" THEN
-            salesHeaderLoc.VALIDATE("Payment Terms Code", KVSADVAdvancePlanningEntry."Payment Terms Code");
-        IF KVSADVAdvancePlanningEntry."Prices Including VAT" <> salesHeaderLoc."Prices Including VAT" THEN
-            salesHeaderLoc."Prices Including VAT" := KVSADVAdvancePlanningEntry."Prices Including VAT";
-        salesHeaderLoc.MODIFY(TRUE);
-        NextLineNoLoc := 10000;
-        AdvInvoicesCounter := AdvInvoicesCounter + 1;
-        GlobalSaveDSalesHeader := salesHeaderLoc;
-    END;
-    HISMgt.CopyLinkfromAdvToSalesInvoice(CallingKVSADVAdvancePlanningEntry, salesHeaderLoc);
-    salesLineLoc.INIT;
-    salesLineLoc."Document Type" := salesHeaderLoc."Document Type";
-    salesLineLoc."Document No." := salesHeaderLoc."No.";
-    salesLineLoc."Line No." := NextLineNoLoc;
-    NextLineNoLoc := NextLineNoLoc + 10000;
-    salesLineLoc.INSERT(TRUE);
-    SaveLastEntryNo := NextLineNoLoc;
+            if KVSADVAdvanceChain."Source Table ID" = Database::"Job" then begin
+                //SalesHeader.SetCurrentFieldNo(SalesHeader.FIELDNO("Job No."));
+                SalesHeader.Validate("KVSPSAJob No.", Job."No.");
+            end;
+            SalesHeader."KVSPSAEfficiency Period" := FORMAT(KVSADVAdvancePlanningEntry."Date of Invoice");
+            if KVSADVAdvancePlanningEntry."HISCustomer Reference No." = '' then begin
+                if KVSADVAdvanceChain."Source Table ID" = Database::"Job" then begin
+                    SalesHeader.Validate("Sell-to Customer No.", Job."Sell-to Customer No.");
+                    if (Job."Bill-to Customer No." <> SalesHeader."Bill-to Customer No.") then begin
+                        SalesHeader.SetHideValidationDialog(true);
+                        SalesHeader.Validate("Bill-to Customer No.", Job."Bill-to Customer No.");
+                    end;
+                end else begin
+                    SalesHeader.Validate("Sell-to Customer No.", SalesOrderHeader."Sell-to Customer No.");
+                    if (SalesOrderHeader."Bill-to Customer No." <> SalesHeader."Bill-to Customer No.") then begin
+                        SalesHeader.SetHideValidationDialog(true);
+                        SalesHeader.Validate("Bill-to Customer No.", SalesOrderHeader."Bill-to Customer No.");
+                    end;
+                end;
+            end else begin
+                CustomerReference.SetRange("Customer Reference No.", KVSADVAdvancePlanningEntry."HISCustomer Reference No.");
+                CustomerReference.SetRange("Job No.", KVSADVAdvancePlanningEntry."Job No.");
+                CustomerReference.FINDFIRST;
+                SalesHeader.Validate("Sell-to Customer No.", CustomerReference."Customer No.");
+                SalesHeader."Your Reference" := CustomerReference."Customer Reference No.";
+            end;
+            // TODO Validate nicht möglich, da Debitornr. in ADV in Verkaufskopf und Anzahlungsstrang gleich sein muss
+            SalesHeader."KVSADVAdvance Chain No." := KVSADVAdvanceChain."Entry No.";
+            SalesHeader."KVSADVPost ClosingInvoice" := SalesHeader."KVSADVPost ClosingInvoice"::"No CI";
 
-    salesLineLoc.VALIDATE(Type, salesLineLoc.Type::"G/L Account");   // this is incl. finding SalesLineLoc."No."
-    IF KVSADVAdvancePlanningEntry."G/L Account No." <> '' THEN
-        salesLineLoc.VALIDATE("No.", KVSADVAdvancePlanningEntry."G/L Account No.")
-    ELSE BEGIN
-        salesLineLoc.GetAdvGLAcc(MyGLAcc, salesHeaderLoc."Customer Posting Group");
-        salesLineLoc.VALIDATE("No.", MyGLAcc);
-    END;
-    salesLineLoc.Description := COPYSTR(KVSADVAdvancePlanningEntry.Description, 1, MAXSTRLEN(salesLineLoc.Description));
-    salesLineLoc."Description 2" := COPYSTR(KVSADVAdvancePlanningEntry."Description 2", 1, MAXSTRLEN(salesLineLoc."Description 2"));
+            if SalesHeader."Payment Terms Code" <> KVSADVAdvancePlanningEntry."Payment Terms Code" then
+                SalesHeader.Validate("Payment Terms Code", KVSADVAdvancePlanningEntry."Payment Terms Code");
+            if KVSADVAdvanceChain."Prices Including VAT" <> SalesHeader."Prices Including VAT" then
+                SalesHeader."Prices Including VAT" := KVSADVAdvanceChain."Prices Including VAT";
+            SalesHeader.Modify(true);
+            NextLineNo := 10000;
+            AdvInvoicesCounter := AdvInvoicesCounter + 1;
+            GlobalSaveDSalesHeader := SalesHeader;
+        end;
+        HISManagement.CopyLinkfromAdvToSalesInvoice(CallingKVSADVAdvancePlanningEntry, SalesHeader);
+        SalesLine.INIT;
+        SalesLine."Document Type" := SalesHeader."Document Type";
+        SalesLine."Document No." := SalesHeader."No.";
+        SalesLine."Line No." := NextLineNo;
+        NextLineNo := NextLineNo + 10000;
+        SalesLine.INSERT(true);
+        SaveLastEntryNo := NextLineNo;
 
-    IF (KVSADVAdvancePlanningEntry."Source Type" = CallingKVSADVAdvancePlanningEntry."Source Type"::Job) AND
-       (KVSADVAdvancePlanningEntry."Planing Type" = KVSADVAdvancePlanningEntry."Planing Type"::"Closing Invoice") THEN BEGIN
-        JobPSPLine.SETRANGE("Job No.", jobLoc."No.");
-        JobPSPLine.SETRANGE(Type, JobPSPLine.Type::"Work Package");
-        JobPSPLine.SETRANGE("No.", KVSADVAdvancePlanningEntry."Source Work Package Code");
-        JobPSPLine.SETRANGE(Active, TRUE);
-        IF JobPSPLine.FINDFIRST THEN BEGIN
-            salesLineLoc.VALIDATE("Unit Price", JobPSPLine."Total Price (LCY)");
-        END;
-    END ELSE
-        salesLineLoc.VALIDATE("Unit Price", KVSADVAdvancePlanningEntry."Adv. Amount");
-    salesLineLoc.VALIDATE(Quantity, 1);
-    salesLineLoc."Adv. Source Type" := KVSADVAdvancePlanningEntry."Source Type";
-    salesLineLoc."Adv. Source No." := KVSADVAdvancePlanningEntry."Source No.";
+        SalesLine.Validate(Type, SalesLine.Type::"G/L Account");   // this is incl. finding SalesLineLoc."No."
+        SalesLine.Validate("No.", KVSADVAdvancePlanningEntry."HISG/L Account No.");
+        SalesLine.Description := COPYSTR(KVSADVAdvancePlanningEntry.Description, 1, MAXSTRLEN(SalesLine.Description));
+        SalesLine."Description 2" := COPYSTR(KVSADVAdvancePlanningEntry."Description 2", 1, MAXSTRLEN(SalesLine."Description 2"));
 
-    salesLineLoc."Entry No. Planning Entry" := KVSADVAdvancePlanningEntry."Entry No.";
-    salesLineLoc."Job No." := KVSADVAdvancePlanningEntry."Job No.";
-    salesLineLoc."Phase Code" := KVSADVAdvancePlanningEntry."Phase Code";
-    salesLineLoc."Task Code" := KVSADVAdvancePlanningEntry."Task Code";
-    salesLineLoc."Step Code" := KVSADVAdvancePlanningEntry."Step Code";
-    salesLineLoc.VALIDATE("Work Package Code", KVSADVAdvancePlanningEntry."Work Package Code");
-    salesLineLoc."Customer Reference" := KVSADVAdvancePlanningEntry."Customer Reference No.";
-    salesLineLoc.MODIFY(TRUE);
-    advInvCounterVar := AdvInvoicesCounter;
-    IF AdvInvoicesCounter = 1 THEN
-        advInvoiceNoVar := salesHeaderLoc."No.";
-    */ // END TODO
+        if (KVSADVAdvanceChain."Source Table ID" = Database::"Job") and
+           (KVSADVAdvancePlanningEntry."Planing Type" = KVSADVAdvancePlanningEntry."Planing Type"::"Closing Invoice") then begin
+            JobPSPLine.SetRange("Job No.", Job."No.");
+            JobPSPLine.SetRange(Type, JobPSPLine.Type::"Work Package");
+            JobPSPLine.SetRange("No.", KVSADVAdvancePlanningEntry."KVSPSAADVWork Package Code");
+            JobPSPLine.SetRange(Active, true);
+            if JobPSPLine.FindFirst() then
+                SalesLine.Validate("Unit Price", JobPSPLine."Total Price (LCY)");
+        end else
+            SalesLine.Validate("Unit Price", KVSADVAdvancePlanningEntry."Adv.Amount");
+        SalesLine.Validate(Quantity, 1);
+        SalesLine.Validate("KVSADVAdvance Chain No.", KVSADVAdvanceChain."Entry No.");
+        SalesLine."KVSADVEntry No. Planning Entry" := KVSADVAdvancePlanningEntry."Entry No.";
+        SalesLine."Job No." := KVSADVAdvancePlanningEntry."Job No.";
+        SalesLine."KVSPSAPhase Code" := KVSADVAdvancePlanningEntry."KVSPSAADVPhase Code";
+        SalesLine."KVSPSATask Code" := KVSADVAdvancePlanningEntry."KVSPSAADVTask Code";
+        SalesLine."KVSPSAStep Code" := KVSADVAdvancePlanningEntry."KVSPSAADVStep Code";
+        SalesLine.Validate("KVSPSAWork Package Code", KVSADVAdvancePlanningEntry."KVSPSAADVWork Package Code");
+        SalesLine."HISCustomer Reference" := KVSADVAdvancePlanningEntry."HISCustomer Reference No.";
+        SalesLine.Modify(true);
+        AdvInvCounter := AdvInvoicesCounter;
+        if AdvInvoicesCounter = 1 then
+            AdvInvoiceNo := SalesHeader."No.";
     end;
 }
