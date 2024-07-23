@@ -97,7 +97,7 @@ codeunit 50057 "HISImport PSP with Budget"
             Job.Modify();
             Commit();
         end;
-
+        Imp.Reset;
         Imp.DeleteAll();
     end;
 
@@ -252,6 +252,7 @@ codeunit 50057 "HISImport PSP with Budget"
             KVSPSAJobBudgetLine.Validate("HISBudget Calculation", WorkPackage."HISDiffer. Budget Calculation");
 
             KVSPSAJobBudgetLine.Validate("Job No.");
+            KVSPSAJobBudgetLine.Validate("Unit Cost (LCY)", Round(Imp.Einstandspreis, 0.01));
             KVSPSAJobBudgetLine.Modify();
         end;
         //
@@ -280,20 +281,23 @@ codeunit 50057 "HISImport PSP with Budget"
             KVSPSAJobBudgetEntry.Validate(Quantity, Imp.Menge);
             if PSPLine."Unit of Measure Code" = 'STD' then
                 KVSPSAJobBudgetEntry.Validate(Quantity, Round(KVSPSAJobBudgetEntry.Quantity, 1));
+            KVSPSAJobBudgetEntry.Validate("Total Cost (LCY)", Round(Imp.Einstandspreis, 0.01));
             KVSPSAJobBudgetEntry.Modify(true);
-            KVSPSAJobBudgetLine.Validate("Direct Unit Cost (LCY)", Imp.Einstandspreis);
-            KVSPSAJobBudgetLine.Modify(true);
-            if KVSPSAJobBudgetLine.Type = KVSPSAJobBudgetLine.Type::"Group (Resource)" then
+            KVSPSAJobBudgetLine.Validate("Unit Cost (LCY)", Round(Imp.Einstandspreis));
+            //KVSPSAJobBudgetLine.Modify(true);
+            if (KVSPSAJobBudgetLine.Type = KVSPSAJobBudgetLine.Type::"Group (Resource)") and
+               (Imp."Std_Nr." = 0) then begin
                 if ResourceGroup.Get(KVSPSAJobBudgetLine."No.") then begin
                     ResourceCost.SetRange(Type, ResourceCost.Type::"Group(Resource)");
                     ResourceCost.SetRange(Code, ResourceGroup."No.");
                     if ResourceCost.FindLast() then begin
                         KVSPSAJobBudgetEntry.Validate("Total Cost (LCY)", ResourceCost."Direct Unit Cost");
-                        KVSPSAJobBudgetLine.Modify();
+                        KVSPSAJobBudgetEntry.Modify;
                         KVSPSAJobBudgetLine.Validate("Direct Unit Cost (LCY)", ResourceCost."Direct Unit Cost");
                         KVSPSAJobBudgetLine.Modify(true);
                     end;
                 end;
+            end;
         end;
     end;
 
@@ -351,6 +355,10 @@ codeunit 50057 "HISImport PSP with Budget"
             DescrEndSum2 := PSPLine.Description;
         end;
         PSPLine.Indentation := pType;
+        if Job.Status = job.status::Quote then
+            PSPLine.validate("Job Status", pspline."Job Status"::Quote);
+        if job.Status = job.STatus::Open then
+            PSPLine.Validate("Job Status", PSPLine."Job Status"::Open);
         PSPLine.Insert(true);
         NextPSPPosNo := 1;
 
@@ -375,6 +383,10 @@ codeunit 50057 "HISImport PSP with Budget"
         else
             PSPLine.Description := 'Summe ' + DescrEndSum2;
         PSPLine.Indentation := pType;
+        if Job.Status = job.status::Quote then
+            PSPLine.validate("Job Status", pspline."Job Status"::Quote);
+        if job.Status = job.STatus::Open then
+            PSPLine.Validate("Job Status", PSPLine."Job Status"::Open);
         PSPLine.Insert(true);
     end;
 

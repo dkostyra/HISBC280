@@ -32,5 +32,47 @@ page 50045 EquipmentLocationList
                 }
             }
         }
+
+    }
+    actions
+    {
+        area(Processing)
+        {
+            action("Update Location List")
+            {
+                Caption = 'Update Location List';
+                trigger OnAction()
+                var
+                    Location: Record Location;
+                    EquipmentLocation: Record "Equipment Location";
+                    Equipment: Record HISEquipment;
+                    d: Dialog;
+                    i: Integer;
+                    WaitForUpdateLabel: Label 'Please wait while checking Locations...';
+                    FinishMessageLabel: Label '%1 Equipment Locations were created.';
+                begin
+                    d.OPEN(WaitForUpdateLabel);
+                    Equipment.SETFILTER("Location Code", '<>%1', '');
+                    IF Equipment.FINDSET THEN
+                        REPEAT
+                            IF NOT EquipmentLocation.GET(Equipment."Location Code") THEN BEGIN
+                                EquipmentLocation.INIT;
+                                EquipmentLocation.Code := Equipment."Location Code";
+
+                                IF Location.GET(Equipment."Location Code") THEN BEGIN
+                                    EquipmentLocation.Description := Location.Name;
+                                    EquipmentLocation."Whse. Clerk No." := Location."HISWhse. Clerk No.";
+                                    EquipmentLocation."Responsible No." := Location."HISResponsible No.";
+                                END;
+                                EquipmentLocation.INSERT;
+                                i += 1;
+                            END;
+                        UNTIL Equipment.NEXT = 0;
+                    d.CLOSE;
+                    MESSAGE(FinishMessageLabel, i);
+                END;
+
+            }
+        }
     }
 }

@@ -32,6 +32,10 @@ pageextension 50253 "HISKVSPSA JobBudgetActivity" extends "KVSPSA JobBudgetActiv
             {
                 ApplicationArea = All;
             }
+            field("HISCustomer Reference"; Rec."HISCustomer Reference")
+            {
+                ApplicationArea = all;
+            }
             field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
                 ApplicationArea = All;
