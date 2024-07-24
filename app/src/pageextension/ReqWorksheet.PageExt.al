@@ -34,6 +34,10 @@ pageextension 50071 "HISReq. Worksheet" extends "Req. Worksheet"
             {
                 ApplicationArea = All;
             }
+            field(HISShipmentMethodCode; rec."HISShipment Method Code")
+            {
+                ApplicationArea = all;
+            }
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
                 ApplicationArea = All;

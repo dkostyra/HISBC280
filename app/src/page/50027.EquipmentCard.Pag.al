@@ -622,6 +622,12 @@ page 50027 "HISEquipment Card"
                     Image = ServiceItem;
                     RunObject = page "HISEquipment Missing Resources";
                 }
+                action(Locations)
+                {
+                    Caption = 'Locations';
+                    RunObject = page EquipmentLocationList;
+
+                }
             }
             group(Process)
             {
@@ -791,16 +797,16 @@ page 50027 "HISEquipment Card"
                         trigger OnAction()
                         var
                             EquipmentCheckEntry: Record "HISEquipment Check Entry";
-                            Location: Record Location;
+                            Location: Record "Equipment Location";
                             Resource: Record Resource;
-                            LocationList: Page "Location List";
+                            LocationList: Page "EquipmentLocationList";
                         begin
                             if Rec.Type = Rec.Type::Resource then
                                 Error(ErrTypeResource, EquipmentCheckEntry."Entry Type"::Return);
                             LocationList.LookupMode(true);
                             if LocationList.RunModal() = Action::LookupOK then begin
                                 LocationList.GetRecord(Location);
-                                Location.CalcFields("HISResponsible Name", "HISWhse. Clerk Name");
+                                Location.CalcFields("Responsible Name", "Whse. Clerk Name");
                                 EquipmentCheckEntry.Init();
                                 EquipmentCheckEntry."Equipment No." := Rec."Equipment No.";
                                 EquipmentCheckEntry."Entry Type" := EquipmentCheckEntry."Entry Type"::Return;
@@ -809,15 +815,15 @@ page 50027 "HISEquipment Card"
 #pragma warning disable AA0139        
                                 EquipmentCheckEntry."User ID" := UserId;
 #pragma warning restore AA0139                                
-                                EquipmentCheckEntry."Handover to Resource No." := Location."HISWhse. Clerk No.";
-                                EquipmentCheckEntry."Handover to Resouce Name" := Location."HISWhse. Clerk Name";
+                                EquipmentCheckEntry."Handover to Resource No." := Location."Whse. Clerk No.";
+                                EquipmentCheckEntry."Handover to Resouce Name" := Location."Whse. Clerk Name";
                                 EquipmentCheckEntry."Location Code" := Location.Code;
                                 EquipmentCheckEntry.Insert();
                                 Rec.Status_old := 0;
                                 Rec.Status := Rec.Status::Ready;
                                 Rec."Block Reason" := Rec."Block Reason"::Empty;
                                 Rec."Location Code" := Location.Code;
-                                Rec.Responsible := Location."HISWhse. Clerk No.";
+                                Rec.Responsible := Location."Whse. Clerk No.";
                                 if Resource.Get(Rec.Responsible) then
                                     Rec."Responsible Name" := Resource.Name
                                 else

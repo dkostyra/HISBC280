@@ -79,6 +79,10 @@ pageextension 50088 "HISJobs Setup" extends "Jobs Setup"
                 {
                     ApplicationArea = All;
                 }
+                field(HISAdvPaymentTermsFromJob; Rec."HISAdv. Payment Term from Job")
+                {
+                    ApplicationArea = All;
+                }
             }
         }
     }

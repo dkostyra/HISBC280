@@ -110,7 +110,7 @@ report 50053 HISX2Excel
                             Row := 6;
                         end else
                             Row := 1;
-                        Row := 6;
+
                         repeat
                             Row += 1;
                             MainRow := Row;
@@ -1663,15 +1663,18 @@ report 50053 HISX2Excel
                 ExcelBuf.SetRange("Column No.", DataColumn);
             end else
                 ExcelBuf.SetRange("Column No.", 1);
-        end else
+        end else begin
             if ExMapHeader."First Data Row" <> 0 then
                 ExcelBuf.SetFilter("Row No.", '>=%1', ExMapHeader."First Data Row")
             else
                 ExcelBuf.SetRange("Row No.", 1);
-
+            IF ExMapHeader."Import Reference Column No." <> 0 THEN
+                ExcelBuf.SETRANGE("Column No.", ExMapHeader."Import Reference Column No.");
+        end;
         if not ExcelBuf.FindSet() then begin
             Message('No Excel Data found in Filter %1', ExcelBuf.GetFilters);
             exit;
+
         end;
 
         RecRefIsOpen := false;

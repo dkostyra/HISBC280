@@ -220,6 +220,16 @@ tableextension 50038 HISJob extends Job
             DataClassification = CustomerContent;
             TableRelation = "HISBusiness Area";
         }
+        field(50041; "HISDimensionsInPSPmissing"; Boolean)
+        {
+            Caption = 'Dimensions in PSP missing';
+            FieldClass = FlowField;
+            CalcFormula = Exist("KVSPSAJobPSPLine" WHERE("Job No." = FIELD("No."),
+                                                    "Version No." = FIELD("KVSPSAActive Version No."),
+                                                    Type = CONST("Work Package"),
+                                                    "No." = FILTER(<> ''),
+                                                    "Dimension Set ID" = CONST(0)));
+        }
         field(50050; "HISJob Content"; Text[250])
         {
             Caption = 'Job Content';

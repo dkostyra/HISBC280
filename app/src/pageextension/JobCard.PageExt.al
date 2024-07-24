@@ -269,6 +269,26 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                 {
                     ApplicationArea = All;
                 }
+                field(AdvanceBalance; CalcAdvanceBalance())
+                {
+                    ApplicationArea = All;
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        JobsSetup: Record "Jobs Setup";
+                        JobLedgerEntry: record "Job Ledger Entry";
+                        JobLedgerEntryList: Page "Job Ledger Entries";
+                    begin
+                        JobsSetup.GET;
+                        JobLedgerEntry.SETRANGE("Job No.", Rec."No.");
+                        IF JobsSetup.HISAdvProdPostingGroupFilter <> '' THEN
+                            JobLedgerEntry.SETFILTER("Gen. Prod. Posting Group", JobsSetup.HISAdvProdPostingGroupFilter)
+                        ELSE
+                            JobLedgerEntry.SETFILTER("KVSADVDeposit Code", '<>%1', '');
+                        JobLedgerEntryList.SETTABLEVIEW(JobLedgerEntry);
+                        JobLedgerEntryList.RUNMODAL;
+                    end;
+
+                }
             }
             group(HISHoermannLogistik)
             {
@@ -718,5 +738,21 @@ pageextension 50037 "HISJob Card" extends "Job Card"
     begin
         JobSetup.Get();
         HLGFieldVisible := JobSetup."HISUse HLG Job Fields";
+    end;
+
+    local procedure CalcAdvanceBalance(): Decimal
+    var
+        JobsSetup: Record "Jobs Setup";
+        JobLedgerEntry: Record "Job Ledger Entry";
+    begin
+        JobsSetup.GET();
+        JobLedgerEntry.SETRANGE("Job No.", Rec."No.");
+        IF JobsSetup.HISAdvProdPostingGroupFilter <> '' THEN
+            JobLedgerEntry.SETFILTER("Gen. Prod. Posting Group", '%1', JobsSetup.HISAdvProdPostingGroupFilter)
+        ELSE
+            JobLedgerEntry.SETFILTER("KVSADVDeposit Code", '<> %1', '');
+
+        JobLedgerEntry.CALCSUMS("Line Amount (LCY)");
+        EXIT(JobLedgerEntry."Line Amount (LCY)");
     end;
 }

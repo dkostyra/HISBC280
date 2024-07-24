@@ -444,16 +444,16 @@ table 50012 HISEquipment
         {
             Caption = 'Location Code';
             Editable = false;
-            TableRelation = Location.Code;
+            TableRelation = "Equipment Location".Code;
 
             trigger OnValidate()
             var
-                Location: Record Location;
+                EqLocation: Record "Equipment Location";
             begin
-                if Location.Get("Location Code") then begin
-                    Responsible := Location."HISWhse. Clerk No.";
-                    Location.CalcFields("HISWhse. Clerk Name");
-                    "Responsible Name" := Location."HISWhse. Clerk Name";
+                if EqLocation.Get("Location Code") then begin
+                    Responsible := EqLocation."Whse. Clerk No.";
+                    EqLocation.CalcFields("Whse. Clerk Name");
+                    "Responsible Name" := EqLocation."Whse. Clerk Name";
                     "Responsible from" := Today;
                     "Responsible to" := 0D;
                     CreateNewHandOverEntry();

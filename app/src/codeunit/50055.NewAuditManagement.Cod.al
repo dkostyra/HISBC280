@@ -786,7 +786,7 @@ codeunit 50055 "HISNew Audit Management"
                             if AuditSequenceSetup."Min. Net Amount" > Job."HISQuote Value (LCY)" then
                                 CreateAudit := false;
                             if CreateAudit then
-                                CheckAndInsertToDo(AuditType, Job."No.", '', Enum::HISAuditDocumentType::Empty, '', DateBegin, TempAuditHeader, Job."Sell-to Contact No.");
+                                CheckAndInsertToDo(AuditType, Job."No.", '', Enum::HISAuditDocumentType::Empty, '', DateBegin, TempAuditHeader, Job.KVSPSASellToContactNoCust);
                         until Job.Next() = 0;
                 end;
             Enum::HISAuditType::Vendor:
@@ -853,6 +853,9 @@ codeunit 50055 "HISNew Audit Management"
         if AuditSequenceSetup."Audit Reference" <> '' then
             Job.SetRange("No.", AuditSequenceSetup."Audit Reference");
 
+        if AuditType."Job Type Filter" <> '' then
+            Job.SETRANGE("KVSPSAJob Type", AuditType."Job Type Filter");
+
         if Job.FindSet() then
             repeat
                 CreateAudit := false;
@@ -867,27 +870,45 @@ codeunit 50055 "HISNew Audit Management"
                     case AuditType.Type of
                         Enum::HISAuditType::Contact:
                             begin
-                                KVSPSAJobContact.Reset();
-                                KVSPSAJobContact.SetRange("Job No.", Job."No.");
-                                if KVSPSAJobContact.FindSet() then
-                                    repeat
-                                        CreateAudit := false;
-                                        if Contact.Get(KVSPSAJobContact."Contact No.") then begin
-                                            if Contact.Type = Contact.Type::Company then
-                                                if AuditType."Profile Questionnaire Code" <> '' then
-                                                    CreateAudit := CheckProfileQuest(AuditType."Profile Questionnaire Code", Contact."No.")
-                                                else
-                                                    CreateAudit := true;
-                                            if CreateAudit then
-                                                AuditReferenceNo := Contact."No.";
-                                            ContactNo := Contact."No.";
-                                            CheckAndInsertToDo(AuditType, AuditReferenceNo, Job."No.", Enum::HISAuditDocumentType::Empty, '', DateBegin, TempAuditHeader, ContactNo);
+                                if AuditType."Job Contacts" then begin
+                                    KVSPSAJobContact.Reset();
+                                    KVSPSAJobContact.SetRange("Job No.", Job."No.");
+                                    if KVSPSAJobContact.FindSet() then
+                                        repeat
+                                            CreateAudit := false;
+                                            if Contact.Get(KVSPSAJobContact."Contact No.") then begin
+                                                if Contact.Type = Contact.Type::Company then begin
+                                                    if AuditType."Profile Questionnaire Code" <> '' then
+                                                        CreateAudit := CheckProfileQuest(AuditType."Profile Questionnaire Code", Contact."No.")
+                                                    else
+                                                        CreateAudit := true;
+                                                end;
+                                                if CreateAudit then begin
+                                                    AuditReferenceNo := Contact."No.";
+                                                    ContactNo := Contact."No.";
+                                                    CheckAndInsertToDo(AuditType, AuditReferenceNo, Job."No.", Enum::HISAuditDocumentType::Empty, '', DateBegin, TempAuditHeader, ContactNo);
+                                                end;
+                                            end;
+                                        until KVSPSAJobContact.Next() = 0;
+                                end else begin
+                                    if Contact.get(job.KVSPSASellToContactNoCust) then begin
+                                        if contact.Type = contact.type::Company then begin
+                                            if AuditType."Profile Questionnaire Code" <> '' then
+                                                CreateAudit := CheckProfileQuest(AuditType."Profile Questionnaire Code", contact."No.")
+                                            else
+                                                CreateAudit := true;
+                                            if CreateAudit then begin
+                                                AuditReferenceNo := contact."No.";
+                                                ContactNo := contact."No.";
+                                                CheckAndInsertToDo(AuditType, AuditReferenceNo, Job."No.", Enum::HISAuditDocumentType::Empty, '', DateBegin, TempAuditHeader, ContactNo);
+                                            end;
                                         end;
-                                    until KVSPSAJobContact.Next() = 0;
+                                    end;
+                                end;
                             end;
                         Enum::HISAuditType::Customer:
                             begin
-                                if Contact.Get(Job."Sell-to Contact No.") then begin
+                                if Contact.Get(Job.KVSPSASellToContactNoCust) then begin
                                     ContactNo := Contact."No.";
                                     if Contact.Type = Contact.Type::Company then
                                         if AuditType."Profile Questionnaire Code" <> '' then
@@ -895,9 +916,10 @@ codeunit 50055 "HISNew Audit Management"
                                         else
                                             CreateAudit := true;
                                 end;
-                                if CreateAudit then
+                                if CreateAudit then begin
                                     AuditReferenceNo := Job."Sell-to Customer No.";
-                                CheckAndInsertToDo(AuditType, AuditReferenceNo, Job."No.", Enum::HISAuditDocumentType::Empty, '', DateBegin, TempAuditHeader, ContactNo);
+                                    CheckAndInsertToDo(AuditType, AuditReferenceNo, Job."No.", Enum::HISAuditDocumentType::Empty, '', DateBegin, TempAuditHeader, ContactNo);
+                                end;
                             end;
                         Enum::HISAuditType::Vendor:
                             begin
@@ -913,17 +935,19 @@ codeunit 50055 "HISNew Audit Management"
                                                 else
                                                     CreateAudit := true;
                                         end;
-                                        if CreateAudit then
+                                        if CreateAudit then begin
                                             AuditReferenceNo := PurchInvHeader."Buy-from Vendor No.";
-                                        CheckAndInsertToDo(AuditType, AuditReferenceNo, Job."No.", Enum::HISAuditDocumentType::Empty, '', DateBegin, TempAuditHeader, ContactNo);
+                                            CheckAndInsertToDo(AuditType, AuditReferenceNo, Job."No.", Enum::HISAuditDocumentType::Empty, '', DateBegin, TempAuditHeader, ContactNo);
+                                        end;
                                     until PurchInvHeader.Next() = 0;
                             end;
                         Enum::HISAuditType::Job:
                             begin
                                 AuditReferenceNo := Job."No.";
-                                if Contact.Get(Job."Sell-to Contact No.") then
+                                if Contact.Get(Job.KVSPSASellToContactNoCust) then begin
                                     ContactNo := Contact."No.";
-                                CheckAndInsertToDo(AuditType, AuditReferenceNo, Job."No.", Enum::HISAuditDocumentType::Empty, '', DateBegin, TempAuditHeader, ContactNo);
+                                    CheckAndInsertToDo(AuditType, AuditReferenceNo, Job."No.", Enum::HISAuditDocumentType::Empty, '', DateBegin, TempAuditHeader, ContactNo);
+                                end;
                             end;
                     end;  //CASE
             until Job.Next() = 0;
