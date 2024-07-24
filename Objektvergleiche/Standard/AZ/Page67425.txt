@@ -2,9 +2,9 @@ OBJECT Page 67425 Sales Advance Invoice Subform
 {
   OBJECT-PROPERTIES
   {
-    Date=14.06.18;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=AZ7.10,PSA11.00;
+    Version List=AZ7.10,PSA11.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -219,6 +219,11 @@ OBJECT Page 67425 Sales Advance Invoice Subform
                 Style=Strong;
                 StyleExpr=PrintBold;
                 ImplicitType=Text100 }
+
+    { 50000;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Description 2";
+                ImplicitType=Text50 }
 
     { 32  ;2   ;Field     ;
                 ApplicationArea=#KVSAZBase;
@@ -805,6 +810,13 @@ OBJECT Page 67425 Sales Advance Invoice Subform
       010 2015-03-12  mr   722          Indention + not used fields deleted
       011 2015-06-17  stw  795          One Call
       012 2015-11-10  mz                OnAfterGEtRecord: Aufruf CalcSubTotalsTAb37 / OnModifyRec ResetSubTotalTab37
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS175  2021-01-14  DAKO    200043187    New Field "Description 2"
     }
     END.
   }

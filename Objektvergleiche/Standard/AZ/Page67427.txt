@@ -2,9 +2,9 @@ OBJECT Page 67427 Sales Advance Planning Entries
 {
   OBJECT-PROPERTIES
   {
-    Date=14.06.18;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=AZ11.00,PSA11.00;
+    Version List=AZ11.00,PSA11.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,9 @@ OBJECT Page 67427 Sales Advance Planning Entries
     PageType=List;
     OnQueryClosePage=BEGIN
                        IF CloseAction = ACTION::LookupOK THEN
+                         //HIS025.dako++
+                         IF NOT bIgnoreLookUpOK THEN
+                         //HIS025.dako--
                            LookupOKOnPush;
                      END;
 
@@ -99,6 +102,8 @@ OBJECT Page 67427 Sales Advance Planning Entries
       SalesHeader@67421 : Record 36;
       SalesInvHeader@67422 : Record 112;
       TotalUnitPrice@67423 : Decimal;
+      _HISV_@50001 : Boolean;
+      bIgnoreLookUpOK@50000 : Boolean;
 
     PROCEDURE DefSalesHeader@67420(SalesHeaderPar@67420 : Record 36);
     BEGIN
@@ -116,6 +121,17 @@ OBJECT Page 67427 Sales Advance Planning Entries
 
       AdvMgtLoc.CreateSalesInvoicesForAdvPlan(Rec,SalesHeader."No.",InvCounterLoc);
       // stop az003.mz
+    END;
+
+    LOCAL PROCEDURE _HISF_@50000();
+    BEGIN
+    END;
+
+    PROCEDURE IgnoreLookUpOK@60000();
+    BEGIN
+      //HIS025.dako++
+      bIgnoreLookUpOK := TRUE;
+      //HIS025.dako..
     END;
 
     BEGIN
@@ -145,6 +161,13 @@ OBJECT Page 67427 Sales Advance Planning Entries
                             5025881 Phase Code
                             5025882 Task Code
                             5025883 Step Code
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS025  2019-11-22  DAKO    945          Execute Function LookupOKOnPush only when not to ignore
     }
     END.
   }

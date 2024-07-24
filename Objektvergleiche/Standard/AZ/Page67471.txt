@@ -2,9 +2,9 @@ OBJECT Page 67471 Posted Adv. Purchase Invoices
 {
   OBJECT-PROPERTIES
   {
-    Date=09.02.17;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=AZ10.00,PSA10.00;
+    Version List=AZ10.00,PSA10.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -124,6 +124,11 @@ OBJECT Page 67471 Posted Adv. Purchase Invoices
                 SourceExpr="Job Description";
                 Visible=FALSE;
                 ImplicitType=Text100 }
+
+    { 50001;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Customer Reference";
+                ImplicitType=Code30 }
 
     { 1119300000;2;Field  ;
                 ApplicationArea=#KVSAZBase;
@@ -292,6 +297,13 @@ OBJECT Page 67471 Posted Adv. Purchase Invoices
       ---------------------------------------------------------------
       001 2014-11-26  stw  610          Show Job Description
       002 2016-03-23  dde  1153         Filter for printing document corrected.
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS146  2020-10-28  DAKO    HIS146       New Field "Customer Reference"
     }
     END.
   }

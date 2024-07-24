@@ -2,8 +2,9 @@ OBJECT Page 67424 Sales Adv.Closing Credit Memo
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.18;
-    Time=12:00:00;
+    Date=20.12.23;
+    Time=13:10:42;
+    Modified=Yes;
     Version List=AZ10.00.20,PSA11.00.20;
   }
   PROPERTIES
@@ -376,6 +377,11 @@ OBJECT Page 67424 Sales Adv.Closing Credit Memo
                 SourceExpr="Job Description";
                 ImplicitType=Text100 }
 
+    { 50002;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Posting Description";
+                ImplicitType=Text100 }
+
     { 54  ;2   ;Field     ;
                 ApplicationArea=#KVSAZBase;
                 SourceExpr="External Document No.";
@@ -498,6 +504,10 @@ OBJECT Page 67424 Sales Adv.Closing Credit Memo
                 ApplicationArea=#KVSAZBase;
                 SourceExpr="Shipping Advice";
                 ImplicitType=Option }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Company Location Code";
+                ImplicitType=Code20 }
 
     { 5025871;1;Group     ;
                 CaptionML=[DEU=Abrechnung;
@@ -767,6 +777,28 @@ OBJECT Page 67424 Sales Adv.Closing Credit Memo
       011 2017-07-31  mbr  1668         Renamed actions <Page Sales Document Text> to
                                         "SalesDocBeginningText" and "SalesDocEndingText"
       012 2018-09-13  dm   2067         ECM Removed
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ECMModule
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-13  stw     1594         Implemented ECM Back Again
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-29  stw     67           Field Posting Description added
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GMBH
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2023-12-20  DAKO                New Field "Company Location Code"
     }
     END.
   }

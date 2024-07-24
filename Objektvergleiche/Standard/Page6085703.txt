@@ -2,9 +2,9 @@ OBJECT Page 6085703 CDC Purch. Invoice Match Subp.
 {
   OBJECT-PROPERTIES
   {
-    Date=21.05.21;
-    Time=01:00:00;
-    Version List=DCW17.00.00.8.00;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=DCW17.00.00.8.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -223,6 +223,11 @@ OBJECT Page 6085703 CDC Purch. Invoice Match Subp.
                 Style=Strong;
                 StyleExpr=IsStrong;
                 ImplicitType=Decimal }
+
+    { 50001;2  ;Field     ;
+                Description=HIS;
+                SourceExpr="Vendor Item No.";
+                ImplicitType=Text30 }
 
     { 1000000036;2;Field  ;
                 Name=Currency Code;
@@ -710,6 +715,14 @@ OBJECT Page 6085703 CDC Purch. Invoice Match Subp.
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS142  2020-10-27  DAKO    100061406    New Field "Vendor Item No."
+    }
     END.
   }
 }

@@ -2,8 +2,8 @@ OBJECT Page 6085702 CDC Purch. Invoice Match
 {
   OBJECT-PROPERTIES
   {
-    Date=22.06.21;
-    Time=01:00:00;
+    Date=19.10.22;
+    Time=09:31:08;
     Version List=DCW18.00.00.8.00;
   }
   PROPERTIES
@@ -26,6 +26,8 @@ OBJECT Page 6085702 CDC Purch. Invoice Match
                  BuyFromVendorNo@1002 : Code[20];
                  PayToVendorNo@1001 : Code[20];
                  Vendor@1000 : Record 23;
+                 _KVSLoc_@50000 : Boolean;
+                 CDCDocumentCategoryLoc@50001 : Record 6085575;
                BEGIN
                  FILTERGROUP := 2;
                  SETRECFILTER;
@@ -103,6 +105,10 @@ OBJECT Page 6085702 CDC Purch. Invoice Match
 
                  CurrPage.DocumentLines.PAGE.SetDocument(Rec);
                  CurrPage.DocumentLines.PAGE.UpdatePage;
+
+                 // Start KVS001.psc
+                 PurchReceiptLinesVisible := NOT (CDCDocumentCategoryLoc.GET("Document Category Code") AND (CDCDocumentCategoryLoc."Document Type" = CDCDocumentCategoryLoc."Document Type"::"Order Confirmation"));
+                 // Stop KVS001.psc
                END;
 
     OnClosePage=BEGIN
@@ -378,6 +384,8 @@ OBJECT Page 6085702 CDC Purch. Invoice Match
                 CaptionML=[DEU=Wareneingangszeilen;
                            ENU=Purchase Receipt Lines];
                 PagePartID=Page6085703;
+                Visible=PurchReceiptLinesVisible;
+                Enabled=PurchReceiptLinesVisible;
                 UpdatePropagation=Both }
 
     { 1160040000;1;Part   ;
@@ -432,6 +440,8 @@ OBJECT Page 6085702 CDC Purch. Invoice Match
       ShowDocLines@6085574 : Boolean INDATASET;
       ResetMatchQst@6085573 : TextConst 'DEU=Mîchten Sie die Zuordnungen fÅr alle Zeilen zurÅcksetzen?;ENU=Do you want to reset matches for all document lines?';
       IsCalculatedFilterSet@1005 : Boolean;
+      _KVSV_@50000 : Boolean;
+      PurchReceiptLinesVisible@50001 : Boolean INDATASET;
 
     PROCEDURE SetDocument@1000000004(VAR NewDocument@1000000001 : Record 6085590);
     VAR
@@ -464,6 +474,16 @@ OBJECT Page 6085702 CDC Purch. Invoice Match
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2022-02-16  PSC   HOER46-5    Global added: PurchReceiptLinesVisible
+                                        Visibility "PurchReceiptLinesVisible" added to PagePart PurchReceiptLines
+                                        Code added
+    }
     END.
   }
 }

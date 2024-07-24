@@ -2,7 +2,7 @@ OBJECT Page 67456 Posted Purchase Adv. Invoice
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.18;
+    Date=21.10.22;
     Time=12:00:00;
     Version List=AZ10.00.20,PSA11.00.20;
   }
@@ -201,6 +201,11 @@ OBJECT Page 67456 Posted Purchase Adv. Invoice
                 ApplicationArea=#KVSAZBase;
                 SourceExpr="Job Description";
                 ImplicitType=Text100 }
+
+    { 50001;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Customer Reference";
+                ImplicitType=Code30 }
 
     { 81  ;2   ;Field     ;
                 ApplicationArea=#KVSAZBase;
@@ -499,6 +504,20 @@ OBJECT Page 67456 Posted Purchase Adv. Invoice
       008 2017-08-01  mbr  1668         Renamed actions <Page Posted Purchase Document Text> to
                                         "PostedPurchDocBeginningText" and "PostedPurchDocEndingText"
       009 2018-09-13  dm   2067         ECM Removed
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ECMModule
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS146  2020-10-29  DAKO    HIS146       New Field "Customer Reference"
     }
     END.
   }

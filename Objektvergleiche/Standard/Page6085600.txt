@@ -2,9 +2,9 @@ OBJECT Page 6085600 CDC Document List With Image
 {
   OBJECT-PROPERTIES
   {
-    Date=09.08.21;
-    Time=01:00:00;
-    Version List=DCW17.00.00.8.00;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=DCW17.00.00.8.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -1358,6 +1358,16 @@ OBJECT Page 6085600 CDC Document List With Image
                 Visible=TRUE;
                 ImplicitType=Code50 }
 
+    { 50001;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="E-Mail Date";
+                ImplicitType=DateTime }
+
+    { 50000;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="E-Mail Subject";
+                ImplicitType=Text200 }
+
     { 1000000014;1;Part   ;
                 Name=Header;
                 CaptionML=[DEU=Belegkopf;
@@ -1651,6 +1661,14 @@ OBJECT Page 6085600 CDC Document List With Image
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS058  2020-02-04  DAKO    100050264    New Fields "E-Mail Subject", "E-Mail Date"
+    }
     END.
   }
 }

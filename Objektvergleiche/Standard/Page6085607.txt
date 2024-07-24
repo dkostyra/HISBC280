@@ -2,9 +2,9 @@ OBJECT Page 6085607 CDC Document Split and Merge
 {
   OBJECT-PROPERTIES
   {
-    Date=16.02.21;
-    Time=01:00:00;
-    Version List=DCW17.00.00.7.00;
+    Date=18.11.22;
+    Time=09:40:42;
+    Version List=DCW17.00.00.7.00,HIS14.01,KVS14.09;
   }
   PROPERTIES
   {
@@ -381,6 +381,14 @@ OBJECT Page 6085607 CDC Document Split and Merge
                 CaptionClass=GetSourceNameCaption;
                 ImplicitType=Text250 }
 
+    { 50000;2  ;Field     ;
+                SourceExpr="E-Mail Date";
+                ImplicitType=DateTime }
+
+    { 50001;2  ;Field     ;
+                SourceExpr="E-Mail Subject";
+                ImplicitType=Text200 }
+
     { 1000000013;;Container;
                 Name=FactBoxArea;
                 ContainerType=FactBoxArea }
@@ -496,6 +504,9 @@ OBJECT Page 6085607 CDC Document Split and Merge
     END;
 
     BEGIN
+    {
+      HIS.DAKO 2022-11-18  New Fields "E-Mail Date", "E-Mail Subject"
+    }
     END.
   }
 }

@@ -2,9 +2,9 @@ OBJECT Page 67468 Posted Advance Sales Invoices
 {
   OBJECT-PROPERTIES
   {
-    Date=09.02.17;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=AZ10.00,PSA10.00;
+    Version List=AZ10.00,PSA10.00,KVS14.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -72,7 +72,10 @@ OBJECT Page 67468 Posted Advance Sales Invoices
                                BEGIN
                                  SalesInvHeader := Rec;
                                  CurrPage.SETSELECTIONFILTER(SalesInvHeader);
-                                 SalesInvHeader.PrintRecords(TRUE);
+                                 // START KVS001.stw
+                                 // SalesInvHeader.PrintRecords(true);
+                                 SalesInvHeader.SendRecords;
+                                 // STOP KVS001.stw
                                END;
                                 }
       { 20      ;1   ;Action    ;
@@ -277,6 +280,12 @@ OBJECT Page 67468 Posted Advance Sales Invoices
                 Visible=FALSE;
                 ImplicitType=Date }
 
+    { 50000;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Posting Description";
+                Visible=FALSE;
+                ImplicitType=Text100 }
+
     { 69  ;2   ;Field     ;
                 ApplicationArea=#KVSAZBase;
                 SourceExpr="Salesperson Code";
@@ -341,6 +350,20 @@ OBJECT Page 67468 Posted Advance Sales Invoices
       ---------------------------------------------------------------
       001 2014-11-26  stw  610          Show Job Description
       002 2016-02-16  stw  1097         Show "Bill-to Code"
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-29  stw     QA           Correct Send-Action
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSTECHNIK GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS248  2021-05-04  DAKO   200049949    New Field "Posting Description"
     }
     END.
   }

@@ -8503,6 +8503,116 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISAdditionSetup - Action UpdateAdditions - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1805710436 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Advance Planning Lines</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies an optional, freely assignable Description for this Advance Planning Payment Entry which will be included within the created Advance/Clos. Invoices.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 47657272 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies an optional, freely assignable additional Description for this Advance Planning Payment Entry which will be included within the created Advance/Clos. Invoices.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control Description 2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 621421827 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Expected Receipt of Payment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control ExpectedReceiptOfPayment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 339212309 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Account Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control SourceAccountName - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 3903859110 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unposted Invoice No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control UnpostedInvoiceNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 503024588 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Comments</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control Comments - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 3629694898 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Advance Chain Functions</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action AdvanceChainFunctions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 1285970234 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the Advance Payment Planning Chart for this Advance Chain where you can plan and create Advance Invoices.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action AdvancePaymPlanningChart - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 1285970234 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Advance Planning</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action AdvancePaymPlanningChart - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 1903314003 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows a detailed overview of all posted Transactions related to the Advance Chain.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action KVSADVSAdvanceStatistics - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 1903314003 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ad&amp;v. Statistics</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action KVSADVSAdvanceStatistics - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 1735507514 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>&amp;Line</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 2173385693 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action Dimensions - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 2173385693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dimensions</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action Dimensions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 4026912517 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>View or add comments for the record.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action ShowComments - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 4026912517 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Comments</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action ShowComments - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 1406915910 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the Invoice created from this Advance Payment Planning Entry.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action ShowCreatedInvoice - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 1406915910 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show created Invoice</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action ShowCreatedInvoice - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 3600703171 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the Source Document this Advance is based on.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action ShowSourceDocument - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 3600703171 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Document</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action ShowSourceDocument - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action Category_Process - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 783297018 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>All Fields For Dev</source>
           <note from="Developer" annotates="general" priority="2"></note>
