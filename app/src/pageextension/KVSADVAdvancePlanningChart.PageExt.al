@@ -6,6 +6,20 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
         {
             Caption = 'Date of Invoice', Comment = 'Liefer- / Leistungsdatum';
         }
+        modify("KVSPSAADVWork Package Code")
+        {
+            trigger OnAfterAfterLookup(Selected: RecordRef)
+            var
+                KVSPSAWorkPackage: Record "KVSPSAWork Package";
+            begin
+                if KVSPSAWorkPackage.Get(Rec."KVSPSAADVWork Package Code") then
+                    if Rec.Description = '' then begin
+                        Rec.Description := COPYSTR(KVSPSAWorkPackage.Description, 1, MAXSTRLEN(Rec.Description));
+                        Rec."Description 2" := COPYSTR(KVSPSAWorkPackage."Description 2", 1, MAXSTRLEN(Rec."Description 2"));
+                        Rec.Modify;
+                    end;
+            end;
+        }
         modify("Description 2")
         {
             Visible = true;
@@ -78,6 +92,49 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
                     Page.RunModal(Page::"Vendor Ledger Entries", VendorLedgerEntry);
                 end;
             }
+            field(HISRemainingAmount; CalcRemainingAmount())
+            {
+                Caption = 'Remaining Amount';
+                ApplicationArea = All;
+            }
+        }
+        addafter(ShortcutDimension2Code)
+        {
+            field("HISGuarantee Statement No."; Rec."HISGuarantee Statement No.")
+            {
+                ApplicationArea = All;
+
+                trigger OnValidate()
+                begin
+                    // TODO ECM
+                    /*
+                    IF (xRec."HISGuarantee Statement No." = '') AND
+                        (Rec."HISGuarantee Statement No." <> '')
+                    THEN
+                        EcmAddGuaranteeNoToDocs("HISGuarantee Statement No.", Rec."Entry No.");
+                    IF (xRec."HISGuarantee Statement No." <> '') AND
+                       (Rec."HISGuarantee Statement No." = '')
+                    THEN
+                        EcmRemoveGuaranteeNoFromDocs(xRec."HISGuarantee Statement No.", Rec."Entry No.");
+                    */
+                end;
+            }
+            field("HISGuarantee Statement Status"; Rec."HISGuarantee Statement Status")
+            {
+                ApplicationArea = All;
+            }
+            field("HISMilestone Date"; Rec."HISMilestone Date")
+            {
+                ApplicationArea = All;
+            }
+            field("HISMilestone UserID"; Rec."HISMilestone UserID")
+            {
+                ApplicationArea = All;
+            }
+            field("HISAdvance Credit Memo No."; Rec."HISAdvance Credit Memo No.")
+            {
+                ApplicationArea = All;
+            }
         }
     }
 
@@ -85,10 +142,53 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
     {
         addlast(Processing)
         {
+            action(HISCreateSalesInvoice)
+            {
+                Caption = 'Create Sales Invoice';
+                Image = Invoice;
+                ApplicationArea = All;
+
+                trigger OnAction()
+                var
+                    KVSADVAdvancePlanningEntry: Record "KVSADVAdvance Planning Entry";
+                    SalesHeader: Record "Sales Header";
+                    PurchaseHeader: Record "Purchase Header";
+                    AdvanceManagement: Codeunit HISAdvanceManagement;
+                    SalesInvoice: Page "Sales Invoice";
+                    AdvInvNo: Code[20];
+                    AdvInvCounter: Integer;
+                    InvoiceCreatedMsg: Label 'Invoice %1 created.', Comment = 'Anzahlungsrechnung %1 erstellt.';
+                    NoInvoiceCreatedMsg: Label 'No Invoice created.', Comment = 'Keine Anz.Rechnung erstellt.';
+                begin
+                    Clear(AdvanceManagement);
+                    AdvInvNo := '';
+                    AdvInvCounter := 0;
+
+                    CurrPage.SetSelectionFilter(KVSADVAdvancePlanningEntry);
+                    if KVSADVAdvancePlanningEntry.FindSet(false) then
+                        repeat
+                            if KVSADVAdvancePlanningEntry."Planing Type" <> KVSADVAdvancePlanningEntry."Planing Type"::Advance then
+                                AdvanceManagement.CreateSalesInvoice(ParentAdvanceChain, KVSADVAdvancePlanningEntry, AdvInvNo, AdvInvCounter);
+                        until KVSADVAdvancePlanningEntry.Next() = 0;
+
+                    if AdvInvNo <> '' then begin
+                        if AdvInvCounter = 1 then begin
+                            Commit();
+                            SalesHeader.SetRange("No.", AdvInvNo);
+                            SalesInvoice.SetTableView(SalesHeader);
+                            SalesInvoice.RunModal();
+                        end else
+                            Message(InvoiceCreatedMsg, AdvInvNo);
+                    end else
+                        Message(NoInvoiceCreatedMsg);
+                end;
+            }
             action(HISCopySelectedLines)
             {
                 Caption = 'Copy selected Lines', Comment = 'Ausgewählte Zeilen kopieren';
                 Image = Copy;
+                ApplicationArea = All;
+
                 trigger OnAction()
                 var
                     KVSADVAdvancePlanningEntry: Record "KVSADVAdvance Planning Entry";
@@ -137,7 +237,7 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
     }
 
     var
-        TotalSalesAmount, RemainingAmount : Decimal;
+        TotalSalesAmount: Decimal;
         HISEnterNoOfCopiesTxt: Label 'Enter quantity of copies', Comment = 'Bitte Anzahl Kopien eingeben';
 
 
@@ -162,27 +262,21 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
         TotalSalesAmount := CalcSalesAmountPSP();
     end;
 
-    trigger OnNewRecord(BelowxRec: Boolean)
-    begin
-        if SumClosingPlanningEntries <> 0 then
-            RemainingAmount := TotalSalesAmount - SumClosingPlanningEntries
-        else
-            RemainingAmount := TotalSalesAmount - SumAdvancePlanningEntries;
-    end;
-
     trigger OnAfterGetCurrRecord()
     begin
-        // TODO AZ : Überarbeitung
-        if SumClosingPlanningEntries <> 0 then
-            RemainingAmount := TotalSalesAmount - SumClosingPlanningEntries
-        else
-            RemainingAmount := TotalSalesAmount - SumAdvancePlanningEntries;
-
         // TODO ECM
         //if FilePlanActive then begin
         //    CurrPage.FilePlan.PAGE.InitECMBridge(TABLENAME, GETPOSITION(FALSE), 0, 0, TRUE, CurrPage.OBJECTID);
         //    CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
         //end;
+    end;
+
+    local procedure CalcRemainingAmount(): Decimal
+    begin
+        if SumClosingPlanningEntries <> 0 then
+            exit(TotalSalesAmount - SumClosingPlanningEntries)
+        else
+            exit(TotalSalesAmount - SumAdvancePlanningEntries);
     end;
 
     local procedure CalcSalesAmountPSP(): Decimal;

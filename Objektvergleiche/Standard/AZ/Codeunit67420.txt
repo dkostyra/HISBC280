@@ -1041,7 +1041,13 @@ OBJECT Codeunit 67420 Management Advance
       advPlanLineLoc.COPYFILTERS(advPlanLineVar);
       IF advPlanLineVar.FINDSET THEN REPEAT
         advPlanLineLoc := advPlanLineVar;
-        advPlanLineLoc.MARK(TRUE);
+        // HIS126.DAKO++
+        IF advPlanLineLoc."Planing Type" <> advPlanLineLoc."Planing Type"::"Sales Invoice" THEN BEGIN
+        // HIS126.DAKO--
+          advPlanLineLoc.MARK(TRUE);
+        // HIS126.DAKO++
+        END;
+        // HIS126.DAKO--
       UNTIL advPlanLineVar.NEXT = 0;
       advPlanLineLoc.MARKEDONLY(TRUE);
 

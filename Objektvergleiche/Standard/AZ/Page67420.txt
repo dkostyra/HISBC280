@@ -2,9 +2,9 @@ OBJECT Page 67420 Advance Planning Chart
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.18;
-    Time=12:00:00;
-    Version List=AZ11.00,PSA11.00.20;
+    Date=19.10.23;
+    Time=11:06:50;
+    Version List=AZ11.00,PSA11.00.20,ECM14.00,HIS14.00,KVS14.37;
   }
   PROPERTIES
   {
@@ -224,6 +224,103 @@ OBJECT Page 67420 Advance Planning Chart
                                        MESSAGE(C_AZ002Loc);
                                  END;
                                  // stop az07.mz + az008.mz
+                               END;
+                                }
+      { 50010   ;2   ;Action    ;
+                      Name=HIS_CreateSalesInvoice;
+                      CaptionML=[DEU=VK-Rechnung erstellen;
+                                 ENU=Create Sales Invoice];
+                      Description=HIS New;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Invoice;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 advPlanLineLoc@50007 : Record 67420;
+                                 advInvHeadLoc@50006 : Record 36;
+                                 advPurchInvHeadLoc@50005 : Record 38;
+                                 advMgtLoc@50004 : Codeunit 67420;
+                                 InvoiceForm@50003 : Page 43;
+                                 advInvNoLoc@50001 : Code[20];
+                                 advInvCounterLoc@50000 : Integer;
+                                 C_HIS_txtInvoiceCreatedMsg@50008 : TextConst 'DEU=Anzahlungsrechnung %1 erstellt.;ENU=Invoice %1 created.';
+                                 C_HIS_txtNoInvoiceCreatedMSg@50002 : TextConst 'DEU=Keine Anz.Rechnung erstellt.;ENU=No Invoice created.';
+                               BEGIN
+                                 // HIS126.DAKO++
+                                 CurrPage.SETSELECTIONFILTER(advPlanLineLoc);
+                                 CLEAR(advMgtLoc);
+                                 advInvNoLoc := '';
+                                 advInvCounterLoc := 0;
+
+                                 IF advPlanLineLoc.FINDSET THEN REPEAT
+                                   IF advPlanLineLoc."Planing Type" <> advPlanLineLoc."Planing Type"::Advance THEN BEGIN
+                                     advMgtLoc.CreateSalesInvoice(advPlanLineLoc,advInvNoLoc,advInvCounterLoc);
+                                   END;
+                                 UNTIL advPlanLineLoc.NEXT = 0;
+
+                                 IF  advInvNoLoc <> '' THEN BEGIN
+                                   IF advInvCounterLoc = 1 THEN BEGIN
+                                     COMMIT;
+                                     advInvHeadLoc.SETRANGE("No.", advInvNoLoc);
+                                     InvoiceForm.SETTABLEVIEW(advInvHeadLoc);
+                                     InvoiceForm.RUNMODAL;
+                                   END ELSE BEGIN
+                                     MESSAGE(C_HIS_txtInvoiceCreatedMsg,advInvNoLoc);
+                                   END;
+                                 END ELSE BEGIN
+                                   MESSAGE(C_HIS_txtNoInvoiceCreatedMSg);
+                                 END;
+                                 // HIS126.DAKO--
+                               END;
+                                }
+      { 50018   ;2   ;Action    ;
+                      CaptionML=[DEU=Ausgew„hlte Zeilen kopieren;
+                                 ENU=Copy selected Lines];
+                      Image=Copy;
+                      OnAction=VAR
+                                 rPmtAdv@50000 : Record 67420;
+                                 rNewPmtAdv@50003 : Record 67420;
+                                 fQtyEnter@50001 : Page 50068;
+                                 CopyQty@50002 : Decimal;
+                                 i@50004 : Integer;
+                                 CopyQtyInt@50005 : Integer;
+                                 NextEntryNo@50006 : Integer;
+                               BEGIN
+                                 // HIS381.DAKO++
+                                 CurrPage.SETSELECTIONFILTER(rPmtAdv);
+                                 fQtyEnter.SetQuantity(1,HISEnterNoOfCopiesTxt);
+                                 IF fQtyEnter.RUNMODAL = ACTION::OK THEN BEGIN
+                                   CopyQty := fQtyEnter.GetQuantity;
+                                   IF CopyQty = 0 THEN
+                                     EXIT;
+                                   CopyQtyInt := ROUND(CopyQty,1);
+
+                                   rNewPmtAdv.LOCKTABLE;
+                                   IF rNewPmtAdv.FINDLAST THEN
+                                     NextEntryNo := rNewPmtAdv."Entry No." + 1
+                                   ELSE
+                                     NextEntryNo := 1;
+
+                                   FOR i := 1 TO CopyQtyInt DO BEGIN
+                                     IF rPmtAdv.FINDSET THEN BEGIN
+                                       REPEAT
+                                         rNewPmtAdv.INIT;
+                                         rNewPmtAdv.TRANSFERFIELDS(rPmtAdv);
+                                         rNewPmtAdv."Entry No." := NextEntryNo;
+                                         rNewPmtAdv."Advance Invoice No." := '';
+                                         rNewPmtAdv.Canceled := FALSE;
+                                         rNewPmtAdv."Milestone Date" := 0D;
+                                         rNewPmtAdv."Milestone Passed" := FALSE;
+                                         rNewPmtAdv."Milestone UserID" := '';
+                                         rNewPmtAdv."Posted Closure Inv. No." := '';
+                                         rNewPmtAdv."Posting Date" := 0D;
+                                         rNewPmtAdv.INSERT(TRUE);
+                                         NextEntryNo += 1;
+                                       UNTIL rPmtAdv.NEXT = 0;
+                                     END;
+                                   END;
+                                 END;
+                                 // HIS381.DAKO--
                                END;
                                 }
       { 67425   ;1   ;ActionGroup;
@@ -545,6 +642,8 @@ OBJECT Page 67420 Advance Planning Chart
     { 67443;2  ;Field     ;
                 ApplicationArea=#KVSAZBase;
                 SourceExpr=Description;
+                ImplicitType=Text50 }
+
     { 50013;2  ;Field     ;
                 Description=HIS New;
                 SourceExpr="Description 2";
@@ -635,11 +734,27 @@ OBJECT Page 67420 Advance Planning Chart
                 Editable="Job No.Editable";
                 ImplicitType=Code20 }
 
+    { 50014;2  ;Field     ;
+                CaptionML=[DEU=Projektbeschreibung;
+                           ENU=Job Description];
+                Description=HIS New;
+                SourceExpr=GetJobDescription }
+
     { 1109600000;2;Field  ;
                 ApplicationArea=#KVSAZBase;
                 SourceExpr="Work Package Code";
-                OnLookup=BEGIN
+                OnLookup=VAR
+                           rWorkPackage@50001 : Record 5026269;
+                         BEGIN
                            GetActivity;
+                           // HIS422.DAKO++
+                           IF rWorkPackage.GET("Work Package Code") THEN
+                             IF Description = '' THEN BEGIN
+                               Description := COPYSTR(rWorkPackage.Description,1,MAXSTRLEN(Description));
+                               "Description 2" := COPYSTR(rWorkPackage."Description 2",1,MAXSTRLEN("Description 2"));
+                               MODIFY;
+                             END;
+                           // HIS422.DAKO--
                          END;
 
                 ImplicitType=Code20 }
@@ -684,6 +799,43 @@ OBJECT Page 67420 Advance Planning Chart
                 Visible=FALSE;
                 ImplicitType=Code20 }
 
+    { 50003;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Guarantee Statement No.";
+                OnValidate=BEGIN
+                             // Start KVS003.mfe
+                             IF (xRec."Guarantee Statement No." = '') AND
+                                ("Guarantee Statement No." <> '')
+                             THEN
+                               EcmAddGuaranteeNoToDocs("Guarantee Statement No.", "Entry No.");
+                             IF (xRec."Guarantee Statement No." <> '') AND
+                                ("Guarantee Statement No." = '')
+                             THEN
+                               EcmRemoveGuaranteeNoFromDocs(xRec."Guarantee Statement No.","Entry No.");
+                             // Stop KVS003.mfe
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 50002;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Guarantee Statement Status";
+                ImplicitType=Option }
+
+    { 50001;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Milestone Date";
+                ImplicitType=Date }
+
+    { 50000;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Milestone UserID";
+                ImplicitType=Code50 }
+
+    { 50017;2  ;Field     ;
+                SourceExpr="Advance Credit Memo No.";
+                ImplicitType=Code20 }
+
     { 67451;1  ;Group      }
 
     { 67452;2  ;Field     ;
@@ -725,6 +877,23 @@ OBJECT Page 67420 Advance Planning Chart
                 SourceExpr=TotalBalance+"Adv. Amount"-xRec."Adv. Amount";
                 Visible=TotalBalanceVisible;
                 Editable=FALSE }
+
+    { 50015;2  ;Field     ;
+                Name=TotalSalesAmount;
+                CaptionML=[DEU=Projekt Erl”s;
+                           ENU=Job Proceeds];
+                Description=HIS New;
+                SourceExpr=TotalSalesAmount;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 50016;2  ;Field     ;
+                Name=RemainingAmount;
+                CaptionML=[DEU=Restbetrag;
+                           ENU=Remaining Amount];
+                SourceExpr=RemainingAmount;
+                Editable=FALSE;
+                ImplicitType=Decimal }
 
   }
   CODE
@@ -770,6 +939,9 @@ OBJECT Page 67420 Advance Planning Chart
       WarningText@5025855 : Text[250];
       ShowHOAI@5026320 : Boolean INDATASET;
       FeeChangeNecessary@5026322 : ' ,Update Amount,Create Correction Entry,Delete unposted Inv.';
+      _HISV_@50004 : Boolean;
+      TotalSalesAmount@50005 : Decimal;
+      RemainingAmount@50006 : Decimal;
       HISNoModificationAllowedErr@50003 : TextConst 'DEU=Dieser Datensatz kann nicht mehr ver„ndert werden.;ENU=It is not allowed to modify this record.';
 
     PROCEDURE SalesPlan@67420(SalesHeader@67420 : Record 36);
@@ -861,6 +1033,11 @@ OBJECT Page 67420 Advance Planning Chart
           // start psa02.ms
           "Source Subtype" := Job2."Adv./Paym. Planing Level";
           // stop psa02.ms
+          // HIS.DAKO++
+          JobSetup.GET;
+          IF JobSetup."Adv. Payment Term from Job" THEN
+            "Payment Terms Code" := Job2."Payment Terms Code";
+          // HIS.DAKO--
         END;
       END;
     END;
@@ -911,6 +1088,9 @@ OBJECT Page 67420 Advance Planning Chart
     LOCAL PROCEDURE UpdateBalance@67428();
     BEGIN
       CalcBalance(Rec,xRec,Balance,TotalBalance,ShowBalance,ShowTotalBalance);
+      // HIS126.DAKO++
+      RemainingAmount := TotalSalesAmount - TotalBalance;
+      // HIS126.DAKO--
       BalanceVisible := ShowBalance;
       TotalBalanceVisible := ShowTotalBalance;
       PlanningTypeVisible := (ShowTotalBalance) AND (ShowBalance);
@@ -922,6 +1102,9 @@ OBJECT Page 67420 Advance Planning Chart
     BEGIN
       TempAdvPlanEntry.SETCURRENTKEY("Source Type","Source No.","Source Line No.","Planing Type");
       TempAdvPlanEntry.COPYFILTERS(AdvPlanEntry);
+      // HIS447.DAKO++
+      TempAdvPlanEntry.SETRANGE("Advance Credit Memo No.",'');
+      // HIS447.DAKO--
       ShowTotalBalance := TempAdvPlanEntry.CALCSUMS("Adv. Amount");
       IF ShowTotalBalance THEN BEGIN
         TotalBalance := TempAdvPlanEntry."Adv. Amount";
@@ -976,6 +1159,26 @@ OBJECT Page 67420 Advance Planning Chart
         FeeChangeNecessary := HOAIInvoiceMgtLoc.CalcFeeChangeNecessaryForAdvPlEntry(Rec);
       END;
       // Stop PSA015.psc
+    END;
+
+    LOCAL PROCEDURE _HISF_@50001();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE CalcSalesAmountPSP@50005() : Decimal;
+    VAR
+      JobLoc@50000 : Record 167;
+    BEGIN
+      // HIS126.DAKO++
+      IF "Source Type" <> "Source Type"::Job THEN
+        EXIT(0);
+      IF NOT JobLoc.GET("Source No.") THEN
+        EXIT(0);
+      JobLoc.CALCFIELDS("Job Proceeds");
+      EXIT(JobLoc."Job Proceeds");
+      // HIS126.DAKO--
+    END;
+
     LOCAL PROCEDURE CalcExpRcptDate@50002() : Date;
     VAR
       rPaymentTerms@50000 : Record 3;
@@ -1011,6 +1214,18 @@ OBJECT Page 67420 Advance Planning Chart
       EXIT('');
       // HIS183.DAKO--
     END;
+
+    LOCAL PROCEDURE GetJobDescription@50007() : Text;
+    VAR
+      Job@50000 : Record 167;
+    BEGIN
+      //HIS183.DAKO++
+      IF Job.GET("Job No.") THEN
+        EXIT(Job.Description);
+      EXIT('');
+      // HIS183.DAKO--
+    END;
+
     LOCAL PROCEDURE CalcRemainingAmtLCY@50004() : Decimal;
     VAR
       CustLEntry@50000 : Record 21;
@@ -1143,6 +1358,40 @@ OBJECT Page 67420 Advance Planning Chart
                                         PageProperties changed:
                                         - DelayedInsert FROM No TO Yes
       016 2018-08-20  stw  2016         Corrected Hoai-IDs
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ECMModule
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-13  stw     1594         Implemented ECM Back Again
+                              KT1509       Add ECMBridge-FilePlan and FactBox-Area
+      003 2022-02-18  MFE     KT1596_01    New functions: EcmAddGuaranteeNoToDocs, EcmRemoveGuaranteeNoFromDocs, SetValuetoArray
+                                           Guarantee Statement No. - OnValidate: Change "Guarantee Statement"-Docs-connection
+                                           to "Advanced Planning Entry No."
+      004 2022-02-21  MFE     KT1596_02    EcmAddGuaranteeNoToDocs: only add No. to Docs if "Vorlage"=False
+      005 2022-11-30  MFE     HOER46-44    change use of System.Arry from MSCORLIB to ParameterBuilder.Fields()-Array, because .NET-problem
+                                           with library-version.
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS126  2020-09-17  DAKO    HIS126       New Field "G/L Account No.", "Posting Date", Condition, "Customer reference No."
+      002 HIS126  2020-09-22  DAKO    HIS126       New Function "CalcExpRcptDate"
+      003 HIS146  2020-10-29  DAKO    HIS146       New Fields "Milestone Date", "Milestone User ID"
+      004 HIS146  2020-11-05  DAKO    HIS146       New Field "Remaining Amount"
+      005 HIS183  2021-01-19  DAKO    200044061    New Functions "GetSourceAccountName", "GetJobDescription"
+      006 HIS191  2021-01-28  DAKO    200044856    New Field "Remaining Amount (LCY)" and new Function "CalcRemainingAmtLCY", 004 removed.
+      007 HIS317  2021-09-01  DAKO    200053195    New Fields "Guarantee Statement No.", "Guarantee Statement Status"
+      008 HIS381  2022-01-18  DAKO    200065066    New Page Action "Copy selected Lines"
+      009 HIS387  2022-02-03  DAKO    HIS387       Caption of Field "Date of Invoice" [DEU] changed to "Liefer-/Leistungsdatum"
+      010 HIS422  2022-03-30  DAKO    HIS422       Take Description from WP
+      011 HIS422  2022-03-30  DAKO    HIS422       Deny Modification and Deletion when Adv. Inv. No. exists (but Description editable)
+      012 HIS447  2022-06-15  DAKO    HIS447       New Field "Credit Memo No."
+      013 HIS     2023-10-18  DAKO    HIS          New Fields "Purch. Inv. Posting Date", "Purchase Remaining Amount",
     }
     END.
   }
