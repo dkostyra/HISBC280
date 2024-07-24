@@ -273,21 +273,6 @@ codeunit 50153 ImportPSPShortCalculation
 
     end;
 
-    LOCAL procedure GetBudgetLineType(): Integer
-    var
-        ResourceGroup: record "Resource Group";
-        BudgetLine: Record "KVSPSA Job Budget Line";
-        Resource: Record Resource;
-        Item: Record Item;
-    begin
-        IF ResourceGroup.GET(Imp.Budgetzeile) THEN
-            EXIT(BudgetLine.Type::"Group (Resource)");
-        IF Resource.GET(Imp.Budgetzeile) THEN
-            EXIT(BudgetLine.Type::Resource);
-        IF Item.GET(Imp.Budgetzeile) THEN
-            EXIT(BudgetLine.Type::Item);
-        EXIT(BudgetLine.Type::"G/L Account");
-    end;
 
     LOCAL procedure GetHierarchy(pWP: Code[20]; VAR pH1: Code[20]; VAR pH1Name: Text[50]; VAR pH2: Code[20]; VAR pH2Name: Text[50])
     begin
