@@ -128,8 +128,7 @@ report 50210 "HISZerberus Sanction Check Log"
     local procedure AddDataItemFilters(var CurrDataItemsFilterTxt: Text; "Record": Variant) FilterTxt: Text
     var
         RecordRef: RecordRef;
-    // TODO JB Replace DotNet Environment
-    //SysEnv: DotNet Environment;
+        CurrDataItemsFilterTextBuilder: TextBuilder;
     begin
         if not Record.IsRecord then
             exit;
@@ -138,9 +137,9 @@ report 50210 "HISZerberus Sanction Check Log"
         if FilterTxt <> '' then begin
             FilterTxt := RecordRef.Caption + ': ' + FilterTxt;
             if CurrDataItemsFilterTxt <> '' then
-                //CurrDataItemsFilterTxt += SysEnv.NewLine;
-            ;
-            CurrDataItemsFilterTxt += FilterTxt;
+                CurrDataItemsFilterTextBuilder.AppendLine(CurrDataItemsFilterTxt);
+            CurrDataItemsFilterTextBuilder.Append(FilterTxt);
         end;
+        CurrDataItemsFilterTxt := CurrDataItemsFilterTextBuilder.ToText();
     end;
 }

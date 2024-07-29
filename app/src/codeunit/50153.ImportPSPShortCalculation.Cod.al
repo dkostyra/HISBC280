@@ -192,9 +192,9 @@ codeunit 50153 ImportPSPShortCalculation
                 BudgetLine.MODIFY;
 
             END;
-            // TODO PSP Line Function
-            //PSPLine.SetForceCalcUnitPriceFCY(TRUE);
             PSPLine.VALIDATE("Unit Price (LCY)", PSPLine."Unit Price (LCY)" + Imp."Verkaufsbetrag adjust");
+            PSPLine.UpdateSalesPriceFCY();
+            PSPLine.VALIDATE("Unit Price (LCY)");
             PSPLine.VALIDATE(Quantity, 1);
             PSPLine.MODIFY;
 

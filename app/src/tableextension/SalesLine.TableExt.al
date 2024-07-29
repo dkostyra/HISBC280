@@ -7,48 +7,10 @@ tableextension 50012 "HISSales Line" extends "Sales Line"
             TableRelation = Job."No." where(Blocked = filter(" "),
                                              Status = filter(<> Completed));
         }
-
-        // TODO JB Anzahlung HIS Check if still necessary HIS025.dako
-        //Unsupported feature: Code Insertion on ""Entry No. Planning Entry"(Field 67424)".
-
-        //trigger OnLookup(var Text: Text): Boolean
-        //var
-        //_HISLoc_: Boolean;
-        //rAdvPlanEntry: Record "KVSADVAdvance Planning Entry";
-        //pAdvPlanEntries: Page "Sales Advance Planning Entries";
-        //begin
-        /*
-        //HIS025.dako++
-        //Table Relation:
-        //IF (Adv. Source Type=CONST(Job)) "Advance Planning Entry"."Entry No." WHERE (Source Type=CONST(Job),Source No.=FIELD(Adv. Source No.),Planing Type=CONST(Advance)) ELSE IF (Adv. Source Type=CONST(Sales)) "Advance Planning Entry"."Entry No." WHERE
-        GetSalesHeader();
-        if "Adv. Source Type" = "Adv. Source Type"::Job then begin
-          rAdvPlanEntry.SetRange("Source Type",rAdvPlanEntry."Source Type"::Job);
-          rAdvPlanEntry.SetRange("Source No.","Adv. Source No.");
-          rAdvPlanEntry.SetRange("Planing Type",rAdvPlanEntry."Planing Type"::Advance);
-        end;
-        if "Adv. Source Type" = "Adv. Source Type"::Sales then begin
-          rAdvPlanEntry.SetRange("Source Type",rAdvPlanEntry."Source Type"::Sales);
-          rAdvPlanEntry.SetRange("Source No.","Adv. Source No.");
-          rAdvPlanEntry.SetRange("Planing Type",rAdvPlanEntry."Planing Type"::Advance);
-        end;
-        pAdvPlanEntries.LookupMode(true);
-        pAdvPlanEntries.IgnoreLookUpOK();
-        pAdvPlanEntries.DefSalesHeader(SalesHeader);
-        pAdvPlanEntries.SetTableView(rAdvPlanEntry);
-        if pAdvPlanEntries.RunModal = ACTION::LookupOK then begin
-          pAdvPlanEntries.GetRecord(rAdvPlanEntry);
-          Validate("Entry No. Planning Entry",rAdvPlanEntry."Entry No.");
-        end;
-        //HIS025.dako--
-        */
-        //end;
-
         field(50000; "HISCustomer Reference"; Code[30])
         {
             Caption = 'Customer Reference';
             DataClassification = CustomerContent;
-            Description = 'HIS126.DAKO';
             TableRelation = "HISCustomer Reference"."Customer Reference No.";
 
             trigger OnLookup()
