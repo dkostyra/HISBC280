@@ -2,9 +2,9 @@ OBJECT Page 6085586 CDC Template Field Card
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.21;
-    Time=01:00:00;
-    Version List=DCW17.00.00.8.00;
+    Date=19.10.22;
+    Time=09:37:15;
+    Version List=DCW17.00.00.8.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -13,8 +13,15 @@ OBJECT Page 6085586 CDC Template Field Card
     SourceTable=Table6085580;
     DataCaptionExpr=STRSUBSTNO('%1 - %2 - %3 - %4',"Template No.",Type,Code,"Field Name");
     PageType=Card;
-    OnOpenPage=BEGIN
+    OnOpenPage=VAR
+                 __KVSLoc_@50000 : Boolean;
+                 KDCMultilineRecognitionLibLoc@50001 : Codeunit 50012;
+               BEGIN
                  UpdateControls;
+
+                 // START KVS001.stw
+                 KDCActive := KDCMultilineRecognitionLibLoc.MultilineRecognitionIsActive;
+                 // STOP KVS001.stw
                END;
 
     OnAfterGetRecord=VAR
@@ -45,6 +52,12 @@ OBJECT Page 6085586 CDC Template Field Card
                          IF FormulaTxt <> '' THEN
                            FormulaTxt := '''' + FormulaTxt + '''';
                        END;
+
+                       // Start KVS002.psc
+                       CompareHeaderField := RecIDMgt.GetFieldCaption(DocCat."Destination Header Table No.","Compare with Header Field No.");
+                       CompareLineField := RecIDMgt.GetFieldCaption(DocCat."Destination Line Table No.","Compare with Line Field No.");
+                       IsOrderConfirmation := DocCat."Document Type" = DocCat."Document Type"::"Order Confirmation";
+                       // Stop KVS002.psc
                      END;
 
     OnNewRecord=BEGIN
@@ -68,6 +81,11 @@ OBJECT Page 6085586 CDC Template Field Card
 
                   DestHeaderField := '';
                   DestLineField := '';
+
+                  // Start KVS002.psc
+                  CompareHeaderField := '';
+                  CompareLineField := '';
+                  // Stop KVS002.psc
                 END;
 
     OnQueryClosePage=BEGIN
@@ -432,6 +450,18 @@ OBJECT Page 6085586 CDC Template Field Card
                 Editable=IsDate;
                 ImplicitType=DateFormula }
 
+    { 50014;3  ;Field     ;
+                Description=KVS;
+                SourceExpr="Calendar Week Conversion";
+                Editable=IsDate;
+                ImplicitType=Option }
+
+    { 50015;3  ;Field     ;
+                Description=KVS;
+                SourceExpr="Calendar Week Specification";
+                Editable=IsDate;
+                ImplicitType=Option }
+
     { 1160040014;2;Group  ;
                 Name=Number Settings;
                 CaptionML=[DEU=Nummerierung Einstellungen;
@@ -610,6 +640,95 @@ OBJECT Page 6085586 CDC Template Field Card
                 Importance=Additional;
                 ImplicitType=Boolean }
 
+    { 50022;2  ;Group     ;
+                Name=KVSCompareValues;
+                CaptionML=[DEU=Wert abgleichen mit...;
+                           ENU=Compare Value with...];
+                Description=KVS;
+                Visible=IsOrderConfirmation;
+                Enabled=IsOrderConfirmation;
+                GroupType=Group }
+
+    { 50021;3  ;Field     ;
+                Name=CompareHeaderField;
+                Description=KVS;
+                SourceExpr=CompareHeaderField;
+                CaptionClass=GetDestFieldCaption(0);
+                OnValidate=VAR
+                             Template@1160040001 : Record 6085579;
+                             DocCat@1160040002 : Record 6085575;
+                           BEGIN
+                             Template.GET("Template No.");
+                             DocCat.GET(Template."Category Code");
+                             VALIDATE("Compare with Header Field No.",RecIDMgt.GetFieldID(DocCat."Destination Header Table No.",CompareHeaderField));
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=VAR
+                           DocCat@161024014 : Record 6085575;
+                           Template@161024013 : Record 6085579;
+                         BEGIN
+                           Template.GET("Template No.");
+                           DocCat.GET(Template."Category Code");
+                           EXIT(RecIDMgt.LookupField(Text,DocCat."Destination Header Table No.",FALSE));
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 50020;3  ;Field     ;
+                Name=CompareLineField;
+                Description=KVS;
+                SourceExpr=CompareLineField;
+                CaptionClass=GetDestFieldCaption(1);
+                Editable=ShowXMLShowField;
+                OnValidate=VAR
+                             Template@1160040001 : Record 6085579;
+                             DocCat@1160040002 : Record 6085575;
+                           BEGIN
+                             Template.GET("Template No.");
+                             DocCat.GET(Template."Category Code");
+                             VALIDATE("Compare with Line Field No.",RecIDMgt.GetFieldID(DocCat."Destination Line Table No.",CompareLineField));
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=VAR
+                           DocCat@1160040003 : Record 6085575;
+                           Template@1160040002 : Record 6085579;
+                         BEGIN
+                           IF Type = Type::Header THEN
+                             EXIT;
+
+                           Template.GET("Template No.");
+                           DocCat.GET(Template."Category Code");
+                           EXIT(RecIDMgt.LookupField(Text,DocCat."Destination Line Table No.",FALSE));
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 50019;3  ;Field     ;
+                Description=KVS;
+                SourceExpr="Tolerance allowed - Absolute";
+                Editable=IsNumber;
+                ImplicitType=Decimal }
+
+    { 50018;3  ;Field     ;
+                Description=KVS;
+                SourceExpr="Tolerance allowed - Percentage";
+                Editable=IsNumber;
+                ImplicitType=Decimal }
+
+    { 50017;3  ;Field     ;
+                Description=KVS;
+                SourceExpr="Tolerance allowed - Date forw.";
+                Editable=IsDate;
+                ImplicitType=DateFormula }
+
+    { 50016;3  ;Field     ;
+                Description=KVS;
+                SourceExpr="Tolerance allowed - Date back.";
+                Editable=IsDate;
+                ImplicitType=DateFormula }
+
     { 1160040007;2;Group  ;
                 Name=Advanced Recognition Settings;
                 CaptionML=[DEU=Erweiterte Erkennungseinstellungen;
@@ -760,6 +879,100 @@ OBJECT Page 6085586 CDC Template Field Card
                 Editable=IsNumberAndHeader;
                 ImplicitType=Code20 }
 
+    { 50013;1  ;Group     ;
+                CaptionML=[DEU=KUMA-DC;
+                           ENU=KUMA-DC];
+                Description=KVS New;
+                Visible=KDCActive;
+                Enabled=KDCActive;
+                GroupType=Group }
+
+    { 50012;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Multiline Field";
+                ImplicitType=Boolean }
+
+    { 50011;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Multiline Reference Field";
+                Editable="Multiline Field";
+                ImplicitType=Code20 }
+
+    { 50010;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Multiline Offset Left";
+                Importance=Additional;
+                Editable="Multiline Field";
+                ImplicitType=Integer }
+
+    { 50009;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Multiline Offset Right";
+                Importance=Additional;
+                Editable="Multiline Field";
+                ImplicitType=Integer }
+
+    { 50008;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Multiline Offset Top";
+                Importance=Additional;
+                Editable="Multiline Field";
+                ImplicitType=Integer }
+
+    { 50007;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Multiline Offset Bottom";
+                Importance=Additional;
+                Editable="Multiline Field";
+                ImplicitType=Integer }
+
+    { 50006;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Multiline Variable Height";
+                Editable="Multiline Field";
+                ImplicitType=Option }
+
+    { 50005;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Multiline across Positions";
+                Editable="Multiline Field" AND ("Multiline Variable Height" <> 0);
+                ImplicitType=Boolean }
+
+    { 50004;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Multiline has separate Caption";
+                Importance=Additional;
+                Editable="Multiline Field" AND ("Multiline Variable Height" <> 0);
+                ImplicitType=Boolean }
+
+    { 50003;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Multiline Caption Offset Left";
+                Importance=Additional;
+                Editable="Multiline Field" AND ("Multiline Variable Height" <> 0) AND "Multiline has separate Caption";
+                ImplicitType=Integer }
+
+    { 50002;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Multiline Caption Offset Right";
+                Importance=Additional;
+                Editable="Multiline Field" AND ("Multiline Variable Height" <> 0) AND "Multiline has separate Caption";
+                ImplicitType=Integer }
+
+    { 50001;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Multiline Caption Offset Top";
+                Importance=Additional;
+                Editable="Multiline Field" AND ("Multiline Variable Height" <> 0) AND "Multiline has separate Caption";
+                ImplicitType=Integer }
+
+    { 50000;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Multiline Caption Offset Botm.";
+                Importance=Additional;
+                Editable="Multiline Field" AND ("Multiline Variable Height" <> 0) AND "Multiline has separate Caption";
+                ImplicitType=Integer }
+
     { 6085580;1;Part      ;
                 Name=Template Field Translations;
                 SubPageLink=Template No.=FIELD(Template No.),
@@ -812,6 +1025,11 @@ OBJECT Page 6085586 CDC Template Field Card
       ShowXmlPath@6085588 : Boolean INDATASET;
       CurrentDocumentNo@6085589 : Code[20];
       ShowXMLShowField@6085600 : Boolean INDATASET;
+      _KVSV_@50000 : Boolean;
+      KDCActive@50001 : Boolean INDATASET;
+      CompareHeaderField@50005 : Text[250];
+      CompareLineField@50004 : Text[250];
+      IsOrderConfirmation@50002 : Boolean;
 
     LOCAL PROCEDURE UpdateControls@6085573();
     VAR
@@ -957,6 +1175,21 @@ OBJECT Page 6085586 CDC Template Field Card
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-23  stw                  MultiLine Recognition:
+                                            Group added: KUMA-DC
+                                            Global added: KDCActive
+                                            Code added
+      002 2022-02-14  psc      HOER46-5    Added Group: KVSCompareValues
+                                           Added Fields: "Calendar Week Conversion", "Calendar Week Specification"
+                                           Added Globals: CompareHeaderField, CompareLineField, IsLineField, IsOrderConfirmation
+                                           Code added
+    }
     END.
   }
 }

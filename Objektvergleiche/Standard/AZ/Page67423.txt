@@ -2,9 +2,10 @@ OBJECT Page 67423 Sales Advance Credit Memo
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.18;
-    Time=12:00:00;
-    Version List=AZ10.00.20,PSA11.00.20;
+    Date=20.12.23;
+    Time=13:09:20;
+    Modified=Yes;
+    Version List=AZ10.00.20,PSA11.00.20,KVS14.00;
   }
   PROPERTIES
   {
@@ -356,6 +357,26 @@ OBJECT Page 67423 Sales Advance Credit Memo
                                  CurrPage.UPDATE(FALSE);
                                END;
                                 }
+      { 50002   ;    ;ActionContainer;
+                      Description=KVS New;
+                      ActionContainerType=Reports }
+      { 50003   ;1   ;Action    ;
+                      Name=KVS_PrintProformaCrMemo;
+                      CaptionML=[DEU=Proforma-Anzahlungsgutschrift;
+                                 ENU=Proforma Advance Credit Memo];
+                      Description=KVS New;
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 DocPrintLoc@50000 : Codeunit 229;
+                                 UsageLoc@50001 : 'Order Confirmation,Work Order,Pick Instruction,,,,,,,,,Pro Forma Invoice,Pro Forma Credit Memo';
+                               BEGIN
+                                 // START KVS001.stw
+                                 DocPrintLoc.PrintSalesOrder(Rec,UsageLoc::"Pro Forma Credit Memo");
+                                 // STOP KVS001.stw
+                               END;
+                                }
     }
   }
   CONTROLS
@@ -493,6 +514,11 @@ OBJECT Page 67423 Sales Advance Credit Memo
                 DrillDown=No;
                 ApplicationArea=#KVSAZBase;
                 SourceExpr="Job Description";
+                ImplicitType=Text100 }
+
+    { 50004;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Posting Description";
                 ImplicitType=Text100 }
 
     { 54  ;2   ;Field     ;
@@ -660,6 +686,10 @@ OBJECT Page 67423 Sales Advance Credit Memo
                 ApplicationArea=#KVSAZBase;
                 SourceExpr="Pmt. Discount Date";
                 ImplicitType=Date }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Company Location Code";
+                ImplicitType=Code20 }
 
     { 5025878;1;Group     ;
                 CaptionML=[DEU=Abrechnung;
@@ -910,6 +940,29 @@ OBJECT Page 67423 Sales Advance Credit Memo
       012 2017-07-31  mbr  1668         Renamed actions <Page Sales Document Text> to
                                         "SalesDocBeginningText" and "SalesDocEndingText"
       013 2018-09-13  dm   2067         ECM Removed
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ECMModule
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-13  stw     1594         Implemented ECM Back Again
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-29  stw     67           Field Posting Description added
+                              710          Print ProformaCrMemo added
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GMBH
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2023-12-20  DAKO                New Field "Company Location Code"
     }
     END.
   }

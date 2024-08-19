@@ -2,14 +2,15 @@ OBJECT Page 6085584 CDC Template Card
 {
   OBJECT-PROPERTIES
   {
-    Date=06.02.21;
-    Time=01:00:00;
-    Version List=DCW17.00.00.7.00;
+    Date=06.10.23;
+    Time=16:27:52;
+    Version List=DCW17.00.00.7.00,KVS14.37;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Vorlagenkarte;
                ENU=Template Card];
+    ApplicationArea=#All;
     InsertAllowed=No;
     SourceTable=Table6085579;
     DataCaptionExpr=GetCaption;
@@ -26,9 +27,9 @@ OBJECT Page 6085584 CDC Template Card
                  ELSE
                    CategoryCodeVisible := TRUE;
 
-                 ShowApproval := ((DCApprovalsBridge.IsPurchApprovalEnabledDocType(PurchaseHeader."Document Type"::Invoice)) OR
-                   (DCApprovalsBridge.IsPurchApprovalEnabledDocType(PurchaseHeader."Document Type"::"Credit Memo"))) AND CDCModuleLicense.
-                 IsApprovalActivated(FALSE);
+                 ShowApproval := ( DCApprovalsBridge.IsPurchApprovalEnabledDocType(PurchaseHeader."Document Type"::Invoice) OR
+                    (DCApprovalsBridge.IsPurchApprovalEnabledDocType(PurchaseHeader."Document Type"::"Credit Memo"))) AND CDCModuleLicense.
+                     IsApprovalActivated(FALSE);
 
                  AdvCaptureActivated := CDCModuleLicense.IsAdvCaptureActivated(FALSE);
 
@@ -711,6 +712,50 @@ OBJECT Page 6085584 CDC Template Card
                 Importance=Promoted;
                 ImplicitType=Boolean }
 
+    { 50006;3  ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob beim Registrieren von Anzahlungsrechnungen der jeweilige Anzahlungsplan aktualisiert werden soll.;
+                           ENU=Specifies whether registering Advance Invoices leads to an update of the corresponding advance plan.];
+                Description=KVS New;
+                SourceExpr="Update Adv. Plan on Register";
+                ImplicitType=Boolean }
+
+    { 50007;3  ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob beim Registrieren eines Belegs neue Anzahlungsplanzeilen erstellt werden k”nnen.;
+                           ENU=Specifies whether new Advance Planning Entries can be created while registering a document.];
+                SourceExpr="Allow Create Adv. Entry";
+                ImplicitType=Boolean }
+
+    { 50004;2  ;Group     ;
+                Name=KVSOrderConfirmation;
+                CaptionML=[DEU=Auftragsbest„tigungen;
+                           ENU=Order Confirmations];
+                Description=KVS;
+                GroupType=Group }
+
+    { 50003;3  ;Field     ;
+                Description=KVS;
+                SourceExpr="Arch. Order on Register";
+                ImplicitType=Boolean }
+
+    { 50002;3  ;Field     ;
+                Description=KVS;
+                SourceExpr="Hint for unmatched order lines";
+                ImplicitType=Option }
+
+    { 50001;3  ;Field     ;
+                Description=KVS;
+                SourceExpr="Update Order Lines on Reg.";
+                ImplicitType=Boolean }
+
+    { 50000;3  ;Field     ;
+                Description=KVS;
+                SourceExpr="Transfer Prices to Order Lines";
+                ImplicitType=Boolean }
+
+    { 50005;3  ;Field     ;
+                SourceExpr="Transfer Qty. from Order Conf.";
+                ImplicitType=Boolean }
+
     { 1160040024;2;Group  ;
                 Name=Approval;
                 CaptionML=[DEU=Genehmigung;
@@ -1249,13 +1294,24 @@ OBJECT Page 6085584 CDC Template Card
     BEGIN
       TemplateProfileRel.FILTERGROUP := 2;
 
-      TemplateProfileRel.SETRANGE("Document Category",Rec."Category Code");
-      TemplateProfileRel.SETRANGE("XML Master Template",Rec."No.");
+      TemplateProfileRel.SETRANGE("Document Category","Category Code");
+      TemplateProfileRel.SETRANGE("XML Master Template","No.");
 
       PAGE.RUN(PAGE::"CTS-CDN DC Templ. Profile Rel.",TemplateProfileRel);
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2022-02-14  psc  HOER46-5     Fields added: 50000 - 50002
+      002 2022-05-23  psc  HOER46-5     Field added: 50003 "Transfer Prices to Order Lines"
+      003 2023-04-21  psc  HOER46-80    Field added: 50004 "Transfer Qty. from Order Conf."
+      004 2023-10-06  stw  HOER99-1763  New Fields for Advance Integration ("Update Adv. Plan on Register", "Allow Create Adv. Entry")
+    }
     END.
   }
 }

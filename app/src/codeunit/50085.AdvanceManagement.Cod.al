@@ -65,7 +65,7 @@ codeunit 50085 HISAdvanceManagement
             if KVSADVAdvancePlanningEntry."Date of Invoice" <> 0D then
                 SalesHeader."Posting Date" := KVSADVAdvancePlanningEntry."Date of Invoice";
             if SalesHeader."Posting Date" = 0D then
-                SalesHeader."Posting Date" := WORKDATE;
+                SalesHeader."Posting Date" := WorkDate();
             SalesHeader.Validate("Posting Date");
 
             if KVSADVAdvanceChain."Source Table ID" = Database::"Job" then begin
@@ -90,12 +90,12 @@ codeunit 50085 HISAdvanceManagement
             end else begin
                 CustomerReference.SetRange("Customer Reference No.", KVSADVAdvancePlanningEntry."HISCustomer Reference No.");
                 CustomerReference.SetRange("Job No.", KVSADVAdvancePlanningEntry."Job No.");
-                CustomerReference.FINDFIRST;
+                CustomerReference.FindFirst;
                 SalesHeader.Validate("Sell-to Customer No.", CustomerReference."Customer No.");
                 SalesHeader."Your Reference" := CustomerReference."Customer Reference No.";
             end;
             // TODO Validate nicht möglich, da Debitornr. in ADV in Verkaufskopf und Anzahlungsstrang gleich sein muss
-            SalesHeader."KVSADVAdvance Chain No." := KVSADVAdvanceChain."Entry No.";
+            //SalesHeader.Validate("KVSADVAdvance Chain No.", KVSADVAdvanceChain."Entry No.");
             SalesHeader."KVSADVPost ClosingInvoice" := SalesHeader."KVSADVPost ClosingInvoice"::"No CI";
 
             if SalesHeader."Payment Terms Code" <> KVSADVAdvancePlanningEntry."Payment Terms Code" then
@@ -118,8 +118,8 @@ codeunit 50085 HISAdvanceManagement
 
         SalesLine.Validate(Type, SalesLine.Type::"G/L Account");   // this is incl. finding SalesLineLoc."No."
         SalesLine.Validate("No.", KVSADVAdvancePlanningEntry."HISG/L Account No.");
-        SalesLine.Description := COPYSTR(KVSADVAdvancePlanningEntry.Description, 1, MAXSTRLEN(SalesLine.Description));
-        SalesLine."Description 2" := COPYSTR(KVSADVAdvancePlanningEntry."Description 2", 1, MAXSTRLEN(SalesLine."Description 2"));
+        SalesLine.Description := CopyStr(KVSADVAdvancePlanningEntry.Description, 1, MAXSTRLEN(SalesLine.Description));
+        SalesLine."Description 2" := CopyStr(KVSADVAdvancePlanningEntry."Description 2", 1, MAXSTRLEN(SalesLine."Description 2"));
 
         if (KVSADVAdvanceChain."Source Table ID" = Database::"Job") and
            (KVSADVAdvancePlanningEntry."Planing Type" = KVSADVAdvancePlanningEntry."Planing Type"::"Closing Invoice") then begin

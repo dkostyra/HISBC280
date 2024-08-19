@@ -2,15 +2,16 @@ OBJECT Page 67428 Purch. Advance Planning Entr.
 {
   OBJECT-PROPERTIES
   {
-    Date=26.03.18;
-    Time=01:00:00;
-    Version List=AZ11.00;
+    Date=24.10.23;
+    Time=17:26:33;
+    Version List=AZ11.00,KVS14.37_1;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Eink.Anzahlungsplanposten;
                ENU=Purchase Advance Planning Entries];
+    ApplicationArea=#All;
     SourceTable=Table67420;
     DataCaptionFields=Source No.;
     PageType=List;
@@ -43,6 +44,10 @@ OBJECT Page 67428 Purch. Advance Planning Entr.
                 SourceExpr=Description;
                 ImplicitType=Text50 }
 
+    { 50013;2  ;Field     ;
+                SourceExpr="Description 2";
+                ImplicitType=Text50 }
+
     { 67425;2  ;Field     ;
                 ApplicationArea=#KVSAZBase;
                 SourceExpr="Adv. Amount";
@@ -67,6 +72,53 @@ OBJECT Page 67428 Purch. Advance Planning Entr.
                 ApplicationArea=#KVSAZBase;
                 SourceExpr="Advance Invoice No.";
                 ImplicitType=Code20 }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Work Package Code";
+                ImplicitType=Code20 }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Phase Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Task Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50009;2  ;Field     ;
+                SourceExpr="Step Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Source Work Package Code";
+                ImplicitType=Code20 }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="Source Phase Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50011;2  ;Field     ;
+                SourceExpr="Source Task Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50012;2  ;Field     ;
+                SourceExpr="Source Step Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50014;2  ;Field     ;
+                SourceExpr="Guarantee Statement No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 50015;2  ;Field     ;
+                SourceExpr="Guarantee Statement Status";
+                ImplicitType=Option }
 
   }
   CODE
@@ -94,6 +146,11 @@ OBJECT Page 67428 Purch. Advance Planning Entr.
       // stop az002.mz
     END;
 
+    LOCAL PROCEDURE _KVSF_@50000();
+    BEGIN
+    END;
+    END;
+
     BEGIN
     {
       --------------------------------------------------------
@@ -109,6 +166,13 @@ OBJECT Page 67428 Purch. Advance Planning Entr.
                                               TransferAdvanceToPurchLine
       002   2018-03-26 mz        changed LookupOKOnPush
                                  delete TransferAdvanceToPurchLine
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      002 2023-10-19  stw  HOER99-1763  Add Description 2
+      003 2023-10-24  stw  HOER99-1763  Add "Guarantee Statement No. And Status"
     }
     END.
   }

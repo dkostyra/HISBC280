@@ -2,9 +2,10 @@ OBJECT Page 67422 Sales Advance Invoice
 {
   OBJECT-PROPERTIES
   {
-    Date=01.02.19;
-    Time=12:00:00;
-    Version List=AZ10.00.20,PSA13.00;
+    Date=20.12.23;
+    Time=13:07:49;
+    Modified=Yes;
+    Version List=AZ10.00.20,PSA13.00,KVS14.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -392,6 +393,26 @@ OBJECT Page 67422 Sales Advance Invoice
                                  ShowPreview;
                                END;
                                 }
+      { 50002   ;    ;ActionContainer;
+                      Description=KVS New;
+                      ActionContainerType=Reports }
+      { 50003   ;1   ;Action    ;
+                      Name=KVSPrintProformaInv;
+                      CaptionML=[DEU=Proforma-Anzahlungsrechnung;
+                                 ENU=Proforma Advance Invoice];
+                      Description=KVS New;
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 DocPrintLoc@50001 : Codeunit 229;
+                                 UsageLoc@50000 : 'Order Confirmation,Work Order,Pick Instruction,,,,,,,,,Pro Forma Invoice,Pro Forma Credit Memo';
+                               BEGIN
+                                 // START KVS001.stw
+                                 DocPrintLoc.PrintSalesOrder(Rec,UsageLoc::"Pro Forma Invoice");
+                                 // STOP KVS001.stw
+                               END;
+                                }
     }
   }
   CONTROLS
@@ -533,10 +554,23 @@ OBJECT Page 67422 Sales Advance Invoice
                 SourceExpr="Job Description";
                 ImplicitType=Text100 }
 
+    { 50006;2  ;Field     ;
+                SourceExpr="Your Reference";
+                ImplicitType=Text35 }
+
+    { 50004;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Posting Description";
+                ImplicitType=Text100 }
+
     { 126 ;2   ;Field     ;
                 ApplicationArea=#KVSAZBase;
                 SourceExpr="External Document No.";
                 ImplicitType=Code35 }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Efficiency Period";
+                ImplicitType=Text30 }
 
     { 10  ;2   ;Field     ;
                 ApplicationArea=#KVSAZBase;
@@ -649,6 +683,10 @@ OBJECT Page 67422 Sales Advance Invoice
                 ApplicationArea=#KVSAZBase;
                 SourceExpr="Payment Method Code";
                 ImplicitType=Code10 }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Company Location Code";
+                ImplicitType=Code20 }
 
     { 5025879;1;Group     ;
                 CaptionML=[DEU=Lieferung und Abrechnung;
@@ -1116,6 +1154,23 @@ OBJECT Page 67422 Sales Advance Invoice
       No. Date        Dev  ToDo         Description
       ---------------------------------------------------------------
       001 2016-09-29  mz   1319         Copy SanctionCheck from page 43
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-29  stw     67           Field Posting Description added
+                              710          Print ProformaInvoice added
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GMBH
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-10  DAKO (dde 1132)   ECM Bridge
+      002 2022-09-05  DAKO              New Fields "Efficiency Period", "Your Reference"
+      003 2023-12-20  DAKO              New Field "Company Location Code"
     }
     END.
   }

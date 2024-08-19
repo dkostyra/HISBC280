@@ -2,7 +2,7 @@ OBJECT Page 67452 Posted Sales Adv. Credit Memo
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.19;
+    Date=21.10.22;
     Time=12:00:00;
     Version List=AZ10.00.20,PSA14.00.10;
   }
@@ -559,6 +559,13 @@ OBJECT Page 67452 Posted Sales Adv. Credit Memo
                                         "PostedSalesDocBeginningText" and "PostedSalesDocEndingText"
       009 2018-09-13  dm   2067         ECM Removed
       010 2019-07-29  stw  BF           Wrong Filter for FooterText
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ECMModule
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
     }
     END.
   }

@@ -2,7 +2,7 @@ OBJECT Page 67460 Posted Purch. Adv.CLCr.Memo
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.18;
+    Date=21.10.22;
     Time=12:00:00;
     Version List=AZ10.00.20,PSA11.00.20;
   }
@@ -477,6 +477,13 @@ OBJECT Page 67460 Posted Purch. Adv.CLCr.Memo
       008 2017-08-01  mbr  1668         Renamed actions <Page Posted Purchase Document Text> to
                                         "PostedPurchDocBeginningText" and "PostedPurchDocEndingText"
       009 2018-09-13  dm   2067         ECM Removed
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ECMModule
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
     }
     END.
   }
