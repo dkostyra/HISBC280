@@ -1394,8 +1394,7 @@ page 50013 "HISJob Cockpit"
         if Rec.GetRangeMax("Posting Date Filter") = 0D then
             Rec.SetFilter("Posting Date Filter", Format(Rec.GetRangeMin("Posting Date Filter")) + '..' + Format(DMY2Date(31, 12, Date2DMY(WorkDate(), 3))));
         SetAddFilter();
-        Rec.KVSPSACalcBudgetIndicators();
-        Rec.KVSPSACalcProfitIndicators();
+        Rec.KVSPSACalcIndicators();
 
         EntryNo := 1;
         EffortRangeBuffer.DeleteAll(false);

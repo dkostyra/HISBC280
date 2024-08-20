@@ -20,7 +20,7 @@ pageextension 50228 HISKVSPSAJobTemplateCard extends "KVSPSAJob Template Card"
                 ApplicationArea = All;
             }
         }
-        addafter(DefaultUseEVA)
+        addbefore("Paym. Planing Level")
         {
             field("HISIndividual Field Caption 1"; Rec."HISIndividual Field Caption 1")
             {
