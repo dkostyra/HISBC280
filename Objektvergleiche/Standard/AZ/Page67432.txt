@@ -2,9 +2,9 @@ OBJECT Page 67432 Purch.Advance Invoice
 {
   OBJECT-PROPERTIES
   {
-    Date=01.02.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=AZ10.00.20,PSA13.00;
+    Version List=AZ10.00.20,PSA13.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -590,6 +590,11 @@ OBJECT Page 67432 Purch.Advance Invoice
 
                 ImplicitType=Boolean }
 
+    { 50000;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Gen. Bus. Posting Group";
+                ImplicitType=Code20 }
+
     { 5025908;2;Field     ;
                 ToolTipML=[DEU=Gibt die MwSt.-ErklÑrung des Kreditors an, um Transaktionen fÅr diesen Kreditor mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknÅpfen.;
                            ENU=Specifies the vendor's VAT specification to link transactions made for this vendor with the appropriate general ledger account according to the VAT posting setup.];
@@ -1091,6 +1096,21 @@ OBJECT Page 67432 Purch.Advance Invoice
       012 2018-09-13  dm   2067         ECM Removed
       013 2019-01-28  dm   2159         Upgrade to BC CU2
                                         - Deleted Sanction Check
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ECMModule
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-13  stw     1594         Implemented ECM Back Again
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS174  2021-01-22  DAKO    200043145    New Field "Gen. Bus. Posting Group"
     }
     END.
   }

@@ -29,6 +29,20 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
                 ApplicationArea = All;
             }
         }
+        addafter("Payment Terms Code")
+        {
+            field(HISOPPPaymentBankCode; Rec."OPP Payment Bank Code")
+            {
+                ApplicationArea = All;
+            }
+        }
+        addafter("Pmt. Discount Date")
+        {
+            field(HISRemainingPmtDiscPossible; Rec.HISRemainingPmtDiscPossible)
+            {
+                ApplicationArea = All;
+            }
+        }
         addafter(PurchLines)
         {
             group(HISWorkflow)

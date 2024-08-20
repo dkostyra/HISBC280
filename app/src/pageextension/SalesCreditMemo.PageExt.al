@@ -2,6 +2,10 @@ pageextension 50023 "HISSales Credit Memo" extends "Sales Credit Memo"
 {
     layout
     {
+        modify("Posting Description")
+        {
+            Visible = true;
+        }
         addafter("VAT Bus. Posting Group")
         {
             field(HISCorrection; Rec.Correction)

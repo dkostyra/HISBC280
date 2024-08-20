@@ -16118,6 +16118,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Invoice - Action HISNew Audit - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3967116276 - Control 2124445686 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2437096118">
+          <source>Workflow Notes</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Invoice - Control HISWorkflowNotes - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 3967116276 - Control 340646139 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2437096118">
           <source>Workflow</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -16127,11 +16132,6 @@
           <source>Workflow Tasks</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Invoice - Control HISTodoGrpExpandedViewSubf - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3967116276 - Control 2124445686 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2437096118">
-          <source>Workflow Notes</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Invoice - Control HISWorkflowNotes - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 845855880 - Control 2146942464 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1558565962">
           <source>Buy-from Vendor Name</source>

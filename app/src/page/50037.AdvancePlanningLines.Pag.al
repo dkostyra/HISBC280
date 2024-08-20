@@ -8,8 +8,10 @@ page 50037 "HISAdvance Planning Lines"
     PageType = List;
     UsageCategory = Lists;
     SourceTable = "KVSADVAdvance Planning Entry";
-    SourceTableView = where("KVSPSAADVMilestone Passed" = const(true),
-                        "Advance Invoice No." = const(''));
+    SourceTableView = SORTING("Entry No.")
+                    ORDER(Ascending)
+                    WHERE("KVSPSAADVMilestone Passed" = CONST(true),
+                        "Advance Invoice No." = CONST(''));
 
     layout
     {
@@ -310,6 +312,7 @@ page 50037 "HISAdvance Planning Lines"
     trigger OnAfterGetCurrRecord()
     begin
         UpdateSums();
+
         // TODO ECM
         /*
         // START ECM001.stw

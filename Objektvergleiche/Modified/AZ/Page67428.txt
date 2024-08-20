@@ -4,7 +4,7 @@ OBJECT Page 67428 Purch. Advance Planning Entr.
   {
     Date=24.10.23;
     Time=17:26:33;
-    Version List=AZ11.00,KVS14.37_1;
+    Version List=AZ11.00,DC,KVS14.37_1;
   }
   PROPERTIES
   {

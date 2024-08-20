@@ -22,12 +22,19 @@ OBJECT Page 6085706 CDC Purch. Invoice With Image
              JobQueuesUsed := PurchasesPayablesSetup.JobQueueActive;
              SetExtDocNoMandatoryCondition;
              ShowShippingOptionsWithLocation := ApplicationAreaMgmtFacade.IsLocationEnabled OR ApplicationAreaMgmtFacade.IsAllDisabled;
+
+             // HIS375.DAKO++
+             PurchasesPayablesSetup.GET();
+             bFinishEntry := PurchasesPayablesSetup."Use Finish Entry";
+             // HIS375.DAKO--
            END;
 
     OnOpenPage=VAR
                  OfficeMgt@1000 : Codeunit 1630;
                  PermissionManager@1001 : Codeunit 9002;
                  DCSetup@6085573 : Record 6085573;
+                 _KVSLoc_@50000 : Boolean;
+                 PurchasesPayablesSetupLoc@50001 : Record 312;
                BEGIN
                  SetDocNoVisible;
 
@@ -50,6 +57,11 @@ OBJECT Page 6085706 CDC Purch. Invoice With Image
 
                  ShowApproval := DCApprovalsBridge.IsPurchApprovalEnabledDocType("Document Type");
                  ActivateFields;
+
+                 // START KVS001.stw
+                 PurchasesPayablesSetupLoc.GET;
+                 ToDoGrpEnabled := PurchasesPayablesSetupLoc."Show Workflows Invoice";
+                 // STOP KVS001.stw
                END;
 
     OnAfterGetRecord=BEGIN
@@ -59,6 +71,9 @@ OBJECT Page 6085706 CDC Purch. Invoice With Image
                        ApprovalFlowCodeEditable := CurrPage.EDITABLE;
                        UpdateAmounts;
                        EnableFields;
+                       // START KVS001.stw
+                       LoadExpandedView;
+                       // STOP KVS001.stw
                      END;
 
     OnNewRecord=BEGIN
@@ -457,6 +472,47 @@ OBJECT Page 6085706 CDC Purch. Invoice With Image
                                  ReleasePurchDoc.PerformManualReopen(Rec);
                                END;
                                 }
+      { 50021   ;1   ;ActionGroup;
+                      Name=EditGroup;
+                      CaptionML=[DEU=Erfassung;
+                                 ENU=edit] }
+      { 50019   ;2   ;Action    ;
+                      Name=Finish Entry;
+                      CaptionML=[DEU=Erfassung abschlie·en;
+                                 ENU=Finish Entry];
+                      Promoted=Yes;
+                      Visible=bFinishEntry;
+                      Enabled=bFinishEntry;
+                      Image=Register;
+                      PromotedCategory=New;
+                      OnAction=BEGIN
+                                 // HIS.DAKO++
+                                 IF bFinishEntry THEN BEGIN
+                                   VALIDATE("Finish Entry",TRUE);
+                                   MODIFY;
+                                 END;
+                                 // HIS.DAKO--
+                               END;
+                                }
+      { 50020   ;2   ;Action    ;
+                      Name=Edit Document;
+                      CaptionML=[DEU=Erfassung;
+                                 ENU=Edit Document];
+                      Promoted=Yes;
+                      Visible=bFinishEntry;
+                      Enabled=bFinishEntry;
+                      Image=EditLines;
+                      OnAction=BEGIN
+                                 // HIS.DAKO++
+                                 IF bFinishEntry THEN BEGIN
+                                   TESTFIELD(Status,Status::Open);
+                                   IF NOT CurrPage.EDITABLE THEN
+                                     ERROR(HIS_EditModeFirstErr);
+                                   VALIDATE("Finish Entry",FALSE);
+                                 END;
+                                 // HIS.DAKO--
+                               END;
+                                }
       { 60      ;1   ;ActionGroup;
                       CaptionML=[DEU=F&unktionen;
                                  ENU=F&unctions];
@@ -549,6 +605,49 @@ OBJECT Page 6085706 CDC Purch. Invoice With Image
                                  MoveNegPurchLines.SetPurchHeader(Rec);
                                  MoveNegPurchLines.RUNMODAL;
                                  MoveNegPurchLines.ShowDocument;
+                               END;
+                                }
+      { 50012   ;2   ;Action    ;
+                      Name=New Audit;
+                      CaptionML=[DEU=Neue Audit Bewertung;
+                                 ENU=New Audit];
+                      Description=HIS;
+                      Image=Answers;
+                      OnAction=VAR
+                                 AuditMgt@50000 : Codeunit 50055;
+                               BEGIN
+                                 // HIS140.DAKO++
+                                 AuditMgt.CreateAudit(1 {Vendor},"Buy-from Vendor No.",2 {Purchase Invoice},"No.",'',0D,"Job No.");
+                                 // HIS140.DAKO--
+                               END;
+                                }
+      { 50022   ;2   ;Action    ;
+                      Name=Equipment;
+                      CaptionML=[DEU=Inventar;
+                                 ENU=Equipment];
+                      Image=MaintenanceRegistrations;
+                      OnAction=VAR
+                                 irEq@50000 : Record 50012;
+                                 ifEq@50001 : Page 50030;
+                                 irPurchLine@50002 : Record 39;
+                                 irPurchLineRel@50003 : Record 6085702;
+                               BEGIN
+                                 irPurchLineRel.SETRANGE("Document Type",irPurchLineRel."Document Type"::Invoice);
+                                 irPurchLineRel.SETRANGE("Document No.","No.");
+                                 irPurchLineRel.SETRANGE("Related Document Type",irPurchLineRel."Related Document Type"::Order);
+                                 IF irPurchLineRel.FINDSET THEN
+                                   REPEAT
+                                     irEq.SETRANGE("Order No.",irPurchLineRel."Related Document No.");
+                                     irEq.SETRANGE("Order Line No.",irPurchLineRel."Related Line No.");
+                                     IF irEq.FINDSET THEN
+                                       REPEAT
+                                         irEq.MARK(TRUE);
+                                       UNTIL irEq.NEXT = 0;
+                                   UNTIL irPurchLineRel.NEXT = 0;
+                                 irEq.SETRANGE("Order Line No.");
+                                 irEq.MARKEDONLY(TRUE);
+                                 ifEq.SETTABLEVIEW(irEq);
+                                 ifEq.RUNMODAL;
                                END;
                                 }
       { 47      ;1   ;ActionGroup;
@@ -896,8 +995,9 @@ OBJECT Page 6085706 CDC Purch. Invoice With Image
                 ToolTipML=[DEU=Gibt zusÑtzliche Buchungsinformationen fÅr den Beleg an. Wenn Sie den Beleg buchen, kann die Beschreibung als Detail zu den Kreditoren- und Debitorenposten hinzugefÅgt werden.;
                            ENU=Specifies additional posting information for the document. After you post the document, the description can add detail to vendor and customer ledger entries.];
                 ApplicationArea=#Suite;
+                Description=KVS Visible TRUE;
                 SourceExpr="Posting Description";
-                Visible=FALSE;
+                Visible=TRUE;
                 ImplicitType=Text100 }
 
     { 51  ;2   ;Group     ;
@@ -1233,6 +1333,43 @@ OBJECT Page 6085706 CDC Purch. Invoice With Image
                 PartType=Page;
                 ShowFilter=No }
 
+    { 50007;1  ;Group     ;
+                CaptionML=[DEU=Workflow;
+                           ENU=Workflow];
+                Description=HIS;
+                GroupType=Group }
+
+    { 50006;2  ;Field     ;
+                Description=HIS;
+                SourceExpr="aWF - Project No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="aWF - Responsibility Center";
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="aWF Amount";
+                ImplicitType=Decimal }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="aWF Status Code";
+                ImplicitType=Integer }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="aWF Status Name";
+                ImplicitType=Text30 }
+
+    { 50001;2  ;Field     ;
+                SourceExpr="aWF Work Package Code";
+                ImplicitType=Code20 }
+
+    { 50000;2  ;Field     ;
+                SourceExpr="aWF Part Project Leader";
+                ImplicitType=Code20 }
+
     { 1905885101;1;Group  ;
                 CaptionML=[DEU=Rechnungsdetails;
                            ENU=Invoice Details];
@@ -1283,6 +1420,11 @@ OBJECT Page 6085706 CDC Purch. Invoice With Image
 
                 ImplicitType=Boolean }
 
+    { 50009;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Gen. Bus. Posting Group";
+                ImplicitType=Code20 }
+
     { 138 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die MwSt.-ErklÑrung des Kreditors an, um Transaktionen fÅr diesen Kreditor mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknÅpfen.;
                            ENU=Specifies the VAT specification of the involved customer or vendor to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.];
@@ -1306,6 +1448,11 @@ OBJECT Page 6085706 CDC Purch. Invoice With Image
                 SourceExpr="Payment Terms Code";
                 Importance=Promoted;
                 ImplicitType=Code10 }
+
+    { 50016;2  ;Field     ;
+                Description=HIs New;
+                SourceExpr="OPP Payment Bank Code";
+                ImplicitType=Code20 }
 
     { 102 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie die Zahlung erfolgen soll, z. B. per öberweisung, Bargeld oder Scheck.;
@@ -1351,6 +1498,11 @@ OBJECT Page 6085706 CDC Purch. Invoice With Image
                 SourceExpr="Pmt. Discount Date";
                 Importance=Additional;
                 ImplicitType=Date }
+
+    { 50008;2  ;Field     ;
+                Description=HIS NEw;
+                SourceExpr="Remaining Pmt. Disc. Possible";
+                ImplicitType=Decimal }
 
     { 46  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Lieferbedingungen der zugehîrigen Lieferung an, z. B. "Frei an Bord" (FOB).;
@@ -2052,7 +2204,38 @@ OBJECT Page 6085706 CDC Purch. Invoice With Image
         EXIT(ApprovalByTxt);
     END;
 
+    LOCAL PROCEDURE _KVSF_@50000();
     BEGIN
+    END;
+
+    LOCAL PROCEDURE LoadExpandedView@50001();
+    VAR
+      aWFAssignedtoRecordIDRelLoc@50000 : Record 5128056;
+      TableIDLoc@50001 : Integer;
+      EntryNoLoc@50002 : Integer;
+    BEGIN
+      // START KVS001.stw
+      IF NOT ToDoGrpEnabled THEN BEGIN
+        EXIT;
+      END;
+      TableIDLoc := 0;
+      EntryNoLoc := 0;
+      IF aWFAssignedtoRecordIDRelLoc.GET(DATABASE::"Purchase Header",Rec.RECORDID) THEN BEGIN
+        TableIDLoc := aWFAssignedtoRecordIDRelLoc."Table ID";
+        EntryNoLoc := aWFAssignedtoRecordIDRelLoc."Entry No.";
+      END;
+      IF (EntryNoLoc <> 0) OR
+          (LastEntryNoBuffer <> EntryNoLoc)
+      THEN BEGIN
+        CurrPage.TodoGrpExpandedViewSubf.PAGE.LoadRec(
+          EntryNoLoc,
+          TableIDLoc,
+          TRUE,FALSE);
+        LastEntryNoBuffer := EntryNoLoc;
+      END;
+      CurrPage.TodoGrpExpandedViewSubf.PAGE.DummyOnTimer;
+      // STOP KVS001.stw
+    END;
     END.
   }
 }

@@ -2,9 +2,9 @@ OBJECT Page 67462 Advance Sales Invoices
 {
   OBJECT-PROPERTIES
   {
-    Date=11.10.17;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=AZ10.00.20,PSA10.00.40;
+    Version List=AZ10.00.20,PSA10.00.40,KVS14.00;
   }
   PROPERTIES
   {
@@ -144,6 +144,31 @@ OBJECT Page 67462 Advance Sales Invoices
                       Image=ViewPostedOrder;
                       OnAction=BEGIN
                                  ShowPreview;
+                               END;
+                                }
+      { 50000   ;    ;ActionContainer;
+                      Description=KVS New;
+                      ActionContainerType=Reports }
+      { 50001   ;1   ;ActionGroup;
+                      CaptionML=[DEU=Drucken;
+                                 ENU=Print];
+                      Description=KVS New;
+                      Image=Print }
+      { 50002   ;2   ;Action    ;
+                      CaptionML=[DEU=Proforma Anzahlungsrechnung;
+                                 ENU=Proforma Advance Invoice];
+                      Description=KVS New;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Print;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 DocPrintLoc@5025850 : Codeunit 229;
+                                 UsageLoc@50000 : 'Order Confirmation,Work Order,Pick Instruction,,,,,,,,,Pro Forma Invoice,Pro Forma Credit Memo';
+                               BEGIN
+                                 // START KVS001.stw
+                                 DocPrintLoc.PrintSalesOrder(Rec,UsageLoc::"Pro Forma Invoice");
+                                 // STOP KVS001.stw
                                END;
                                 }
     }
@@ -358,6 +383,13 @@ OBJECT Page 67462 Advance Sales Invoices
       002 2015-08-25  stw  872          Deactivate remaining usage of "Assigned User ID" (Shifting to Assigned UserID)
       003 2016-02-16  stw  1097         Show "Bill-to Code"
       004 2017-09-15  dm   1706         Return usage of standard field 9000 "Assigned User ID" and deletion of KFW "Assigned UserID"
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-29  stw     710          Print ProformaInvoice added
     }
     END.
   }

@@ -2,7 +2,7 @@ OBJECT Page 67434 Purch.Advance Credit Memo
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.18;
+    Date=21.10.22;
     Time=12:00:00;
     Version List=AZ10.00.20,PSA11.00.20;
   }
@@ -956,6 +956,13 @@ OBJECT Page 67434 Purch.Advance Credit Memo
       010 2017-08-01  mbr  1668         Renamed actions <Page Purchase Document Text> to
                                         "PurchDocBeginningText" and "PurchDocEndingText"
       011 2018-09-13  dm   2067         ECM Removed
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ECMModule
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
     }
     END.
   }

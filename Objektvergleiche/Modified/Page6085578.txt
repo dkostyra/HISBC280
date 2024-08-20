@@ -4,7 +4,7 @@ OBJECT Page 6085578 CDC Document Category Card
   {
     Date=19.10.22;
     Time=09:42:52;
-    Version List=DCW17.00.00.8.00,KVS14.00;
+    Version List=DCW17.00.00.8.00,KVS14.00,ECM;
   }
   PROPERTIES
   {
