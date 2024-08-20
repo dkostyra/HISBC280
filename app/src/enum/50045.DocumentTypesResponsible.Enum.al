@@ -16,15 +16,15 @@ enum 50045 DocumentTypesResponsible
     }
     value(3; "A")
     {
-        Caption = '';
+        Caption = 'A';
     }
     value(4; "B")
     {
-        Caption = '';
+        Caption = 'B';
     }
     value(5; "C")
     {
-        Caption = '';
+        Caption = 'C';
     }
     value(6; Job)
     {
