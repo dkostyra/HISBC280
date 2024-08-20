@@ -430,7 +430,7 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
         }
     }
 
-    // TODO DC HIS Solution not possible anymore. Has to be redesigned if necessary: HIS.DAKO++
+    // TODO DC: HIS Wird zunächst nicht migriert da so nicht mehr umsetzbar. Prüfung in Testphase ob Anpassungen notwendig und wie dies umgesetzt werden kann HIS.DAKO++
     /*
     PROCEDURE RecreatePurchLines@4(ChangedFieldName@1000 : Text[100]);
     ...
@@ -454,7 +454,7 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
     ...
     */
 
-    // TODO DC: HIS Check if this code regarding Purchase Line Relation (DC) is still necessary, what was the problem these changes is done for.
+    // TODO DC: HIS Wird zunächst nicht migriert da so nicht mehr umsetzbar. Prüfung in Testphase ob Anpassungen notwendig und wie dies umgesetzt werden kann HIS.DAKO++
     // Changes: ***MODIFICATION***: HIS210.DAKO++, KVS001.stw, HIS.DAKO
     /*
     PROCEDURE RecreatePurchLines@4(ChangedFieldName@1000 : Text[100]);

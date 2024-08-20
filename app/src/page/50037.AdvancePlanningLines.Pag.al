@@ -6,6 +6,7 @@ page 50037 "HISAdvance Planning Lines"
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = List;
+    UsageCategory = Lists;
     SourceTable = "KVSADVAdvance Planning Entry";
     SourceTableView = SORTING("Entry No.")
                     ORDER(Ascending)
@@ -140,6 +141,35 @@ page 50037 "HISAdvance Planning Lines"
                 }
                 field("HISGuarantee Statement Status"; Rec."HISGuarantee Statement Status")
                 {
+                }
+            }
+            group(SumFields)
+            {
+                Caption = 'Sums';
+
+                field(BaseAmount; BaseAmount)
+                {
+                    Caption = 'Base Amount';
+                    Editable = false;
+                    ToolTip = 'Specifies the Base Amount of the current Advance Chain.';
+                }
+                field(Balance; SumAdvancePlanningEntries)
+                {
+                    Caption = 'Total Advance Amount';
+                    Editable = false;
+                    ToolTip = 'Specifies the sum of all Advance Payment Planning Entry Amounts of the Type Advance Invoice.';
+                }
+                field(TotalBalance; SumClosingPlanningEntries)
+                {
+                    Caption = 'Total Clos. Amount';
+                    Editable = false;
+                    ToolTip = 'Specifies the sum of all Advance Payment Planning Entry Amounts of the Type Closing Invoice.';
+                }
+                field(RemainingAmount; RemainingAmount)
+                {
+                    Caption = 'Remaining Amount';
+                    Editable = false;
+                    ToolTip = 'Specifies the Remaining Amount';
                 }
             }
         }
@@ -281,6 +311,8 @@ page 50037 "HISAdvance Planning Lines"
 
     trigger OnAfterGetCurrRecord()
     begin
+        UpdateSums();
+
         // TODO ECM
         /*
         // START ECM001.stw
@@ -293,6 +325,9 @@ page 50037 "HISAdvance Planning Lines"
     end;
 
     var
+        ParentAdvanceChain: Record KVSADVAdvanceChain;
+        AdvanceChainMgtBase: Codeunit KVSADVAdvanceChainMgtBase;
+        BaseAmount, SumAdvancePlanningEntries, SumClosingPlanningEntries, RemainingAmount : Decimal;
         ShowJobTaskNo: Boolean;
 
     local procedure CalcExpRcptDate(): Date
@@ -309,5 +344,25 @@ page 50037 "HISAdvance Planning Lines"
                     exit(CalcDate(PaymentTerms."Due Date Calculation", Rec."Date of Invoice"));
                 exit(0D);
             end;
+    end;
+
+    local procedure UpdateSums()
+    var
+        AdvancePaymPlanningEntry: Record "KVSADVAdvance Planning Entry";
+    begin
+        ParentAdvanceChain.Get(Rec."Advance Chain Entry No.");
+        BaseAmount := AdvanceChainMgtBase.GetBaseAmount(ParentAdvanceChain);
+
+        AdvancePaymPlanningEntry.SetCurrentKey("Advance Chain Entry No.", "Date of Invoice", "Planing Type");
+        AdvancePaymPlanningEntry.SetRange("Advance Chain Entry No.", ParentAdvanceChain."Entry No.");
+        AdvancePaymPlanningEntry.SetRange("Planing Type", AdvancePaymPlanningEntry."Planing Type"::Advance);
+        AdvancePaymPlanningEntry.CalcSums("Adv.Amount");
+        SumAdvancePlanningEntries := AdvancePaymPlanningEntry."Adv.Amount";
+
+        AdvancePaymPlanningEntry.SetRange("Planing Type", AdvancePaymPlanningEntry."Planing Type"::"Closing Invoice");
+        AdvancePaymPlanningEntry.CalcSums("Adv.Amount");
+        SumClosingPlanningEntries := AdvancePaymPlanningEntry."Adv.Amount";
+
+        RemainingAmount := BaseAmount - SumAdvancePlanningEntries - SumClosingPlanningEntries;
     end;
 }

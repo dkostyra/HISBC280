@@ -2,9 +2,9 @@ OBJECT Page 6085726 CDC Purchase Credit Memos
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.20;
-    Time=01:00:00;
-    Version List=DCW19.00.00.6.50;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=DCW19.00.00.6.50,KVS14.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -651,6 +651,11 @@ OBJECT Page 6085726 CDC Purchase Credit Memos
                 StyleExpr=StyleCode;
                 ImplicitType=Code10 }
 
+    { 50000;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Purchase Order Type";
+                ImplicitType=Code10 }
+
     { 99  ;2   ;Field     ;
                 Name=Purchaser Code;
                 ToolTipML=[DEU=Gibt an, welcher Eink„ufer dem Kreditor zugewiesen ist.;
@@ -724,6 +729,11 @@ OBJECT Page 6085726 CDC Purchase Credit Memos
                 SourceExpr="Vendor Cr. Memo No.";
                 StyleExpr=StyleCode;
                 ImplicitType=Code35 }
+
+    { 50001;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="aWF Status Name";
+                ImplicitType=Text30 }
 
     { 161024023;2;Field   ;
                 Name=Currency Code;
@@ -831,6 +841,11 @@ OBJECT Page 6085726 CDC Purchase Credit Memos
                 Visible=FALSE;
                 StyleExpr=StyleCode;
                 ImplicitType=Option }
+
+    { 50002;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Finish Entry";
+                ImplicitType=Boolean }
 
     { 1900000007;;Container;
                 Name=FactBoxArea;
@@ -944,6 +959,22 @@ OBJECT Page 6085726 CDC Purchase Credit Memos
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-23  stw     286          New Field "Finish Entry"
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS080  2020-05-11   DAKO   100054386    New Field "Purchase Order Type"
+      002 HIS335  2021-09-25   DAKO   HIS335       New Field "aWF Status Name"
+    }
     END.
   }
 }

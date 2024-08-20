@@ -82,7 +82,7 @@ codeunit 50091 HISDocumentCaptureIntegration
             exit;
         repeat
             // TODO Document Capture
-            // TempDocumentLineLoc.UpdateTranslInfo;
+            //TempDocumentLineLoc.UpdateTranslInfo;
             TempDocumentLineLoc.Modify(false);
         until TempDocumentLineLoc.Next() = 0;
 

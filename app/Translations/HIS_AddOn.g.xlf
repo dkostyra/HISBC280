@@ -8598,6 +8598,51 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control UnpostedInvoiceNo - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 124286774 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sums</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control SumFields - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 25700210 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the sum of all Advance Payment Planning Entry Amounts of the Type Advance Invoice.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control Balance - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 25700210 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Advance Amount</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control Balance - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 156191387 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Base Amount of the current Advance Chain.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control BaseAmount - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 156191387 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Base Amount</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control BaseAmount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 1794219516 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Remaining Amount</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control RemainingAmount - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 1794219516 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Remaining Amount</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control RemainingAmount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 938567880 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the sum of all Advance Payment Planning Entry Amounts of the Type Closing Invoice.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control TotalBalance - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 938567880 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Clos. Amount</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control TotalBalance - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1805710436 - Control 503024588 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Comments</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -8977,6 +9022,11 @@
           <source>Document Capture Client Addin</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISCDCClientAddinPostInv - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2826948716 - NamedType 3546379010" size-unit="char" translate="yes" xml:space="preserve">
+          <source> of %1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISCDCClientAddinPostInv - NamedType PageText</note>
         </trans-unit>
         <trans-unit id="Page 1184607192 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Company Location Card</source>

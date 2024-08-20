@@ -2,9 +2,9 @@ OBJECT Page 6086032 CDC Purchase List Archive
 {
   OBJECT-PROPERTIES
   {
-    Date=04.03.19;
-    Time=01:00:00;
-    Version List=DCW17.00.00.5.50;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=DCW17.00.00.5.50,HIS14.00;
   }
   PROPERTIES
   {
@@ -241,6 +241,16 @@ OBJECT Page 6086032 CDC Purchase List Archive
                 Visible=FALSE;
                 ImplicitType=Code10 }
 
+    { 50001;2  ;Field     ;
+                Description=HIS;
+                SourceExpr="aWF - Project No.";
+                ImplicitType=Code20 }
+
+    { 50000;2  ;Field     ;
+                Description=HIS;
+                SourceExpr="aWF - Responsibility Center";
+                ImplicitType=Code10 }
+
     { 3   ;    ;Container ;
                 Name=FactBoxArea;
                 ContainerType=FactBoxArea }
@@ -269,6 +279,16 @@ OBJECT Page 6086032 CDC Purchase List Archive
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS006  2019-09-26  DAKO                 New Fields added:
+                                                   - 50010 aWF - Project No.
+                                                   - 50011 aWF - Responsibility Center
+    }
     END.
   }
 }

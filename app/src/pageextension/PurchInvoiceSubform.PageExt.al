@@ -1,25 +1,5 @@
 pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
 {
-    // #1..87
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS012  2019-10-04  DAKO                 Field "Invoice Line Relationship" added
-    // 002 HIS042  2020-01-20  DAKO                 New Page Action "Open Order"
-    // 005 HIS203  2021-02-08  DAKO    200045378    New Field "Gen. Prod. Posting Group"
-    // 006 HIS226  2021-03-09  DAKO    HIS226       New Field "Purch. Account"
-    // 007 HIS390  2022-02-07  DAKO    200066614    New Page Action "Equipment Card"
-    // 008 HIS     2022-12-05  DAKO                 New Field "Description 2"
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION AG
-    // ---------------------------------------------------------------
-    // No. Date        Dev  ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2023-10-06  stw  HOER99-1763  Add Advance Field (this subpage page is also used in CDC Documnt with image)e
     layout
     {
         modify("Unit Price (LCY)")

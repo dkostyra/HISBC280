@@ -2,9 +2,9 @@ OBJECT Page 6085725 CDC Purchase Invoices
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.20;
-    Time=01:00:00;
-    Version List=DCW19.00.00.6.50;
+    Date=07.12.23;
+    Time=15:04:19;
+    Version List=DCW19.00.00.6.50,HIS14.00,KVS14.39;
   }
   PROPERTIES
   {
@@ -212,6 +212,49 @@ OBJECT Page 6085725 CDC Purchase Invoices
                                  PurchDocMgt.ChangeDocAmounts(Rec);
                                END;
                                 }
+      { 50001   ;2   ;Action    ;
+                      Name=New Audit;
+                      CaptionML=[DEU=Neue Audit Bewertung;
+                                 ENU=New Audit];
+                      Image=Answers;
+                      OnAction=VAR
+                                 HISManagement@50000 : Codeunit 50005;
+                               BEGIN
+                                 // HIS140.DAKO++
+                                 HISManagement.CreateAudit(1 {"Vendor},"Buy-from Vendor No.",2 {Purchase Invoice},"No.",'');
+                                 // HIS140.DAKO--
+                               END;
+                                }
+      { 50008   ;2   ;Action    ;
+                      Name=Equipment;
+                      CaptionML=[DEU=Inventar;
+                                 ENU=Equipment];
+                      Image=MaintenanceRegistrations;
+                      OnAction=VAR
+                                 irEq@50000 : Record 50012;
+                                 irPurchLineRel@50001 : Record 6085702;
+                                 ifEQ@50002 : Page 50030;
+                               BEGIN
+                                 // HIS.DAKO++
+                                 irPurchLineRel.SETRANGE("Document Type",irPurchLineRel."Document Type"::Invoice);
+                                 irPurchLineRel.SETRANGE("Document No.","No.");
+                                 irPurchLineRel.SETRANGE("Related Document Type",irPurchLineRel."Related Document Type"::Order);
+                                 IF irPurchLineRel.FINDSET THEN
+                                   REPEAT
+                                     irEq.SETRANGE("Order No.",irPurchLineRel."Related Document No.");
+                                     irEq.SETRANGE("Order Line No.",irPurchLineRel."Related Line No.");
+                                     IF irEq.FINDSET THEN
+                                       REPEAT
+                                         irEq.MARK(TRUE);
+                                       UNTIL irEq.NEXT = 0;
+                                   UNTIL irPurchLineRel.NEXT = 0;
+                                 irEq.SETRANGE("Order Line No.");
+                                 irEq.MARKEDONLY(TRUE);
+                                 ifEQ.SETTABLEVIEW(irEq);
+                                 ifEQ.RUNMODAL;
+                                 // HIS.DAKO--
+                               END;
+                                }
       { 1102601014;2 ;Separator  }
       { 1102601015;2 ;Action    ;
                       Name=Release;
@@ -387,6 +430,21 @@ OBJECT Page 6085725 CDC Purchase Invoices
                       Image=RemoveLine;
                       OnAction=BEGIN
                                  CancelBackgroundPosting;
+                               END;
+                                }
+      { 50000   ;2   ;Action    ;
+                      Name=Preview;
+                      CaptionML=[DEU=Buchungsvorschau;
+                                 ENU=Preview Posting];
+                      Description=HIS;
+
+                      Image=ViewPostedOrder;
+                      OnAction=VAR
+                                 PurchPostYesNo@1000 : Codeunit 91;
+                                 PurchDocLineRelMgt@6085573 : Codeunit 6085761;
+                               BEGIN
+                                 PurchDocLineRelMgt.PurchDocMatchedToPreviewError(Rec);
+                                 PurchPostYesNo.Preview(Rec);
                                END;
                                 }
       { 1160040005;1 ;ActionGroup;
@@ -625,6 +683,11 @@ OBJECT Page 6085725 CDC Purchase Invoices
                 StyleExpr=StyleCode;
                 ImplicitType=Date }
 
+    { 50002;2  ;Field     ;
+                Description=KVS NEw;
+                SourceExpr="Posting Description";
+                ImplicitType=Text100 }
+
     { 113 ;2   ;Field     ;
                 Name=Shortcut Dimension 1 Code;
                 ToolTipML=[DEU=Gibt den Code fÅr Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
@@ -658,6 +721,11 @@ OBJECT Page 6085725 CDC Purchase Invoices
                 SourceExpr="Location Code";
                 Visible=FALSE;
                 StyleExpr=StyleCode;
+                ImplicitType=Code10 }
+
+    { 50003;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Purchase Order Type";
                 ImplicitType=Code10 }
 
     { 99  ;2   ;Field     ;
@@ -695,6 +763,17 @@ OBJECT Page 6085725 CDC Purchase Invoices
                 StyleExpr=StyleCode;
                 ImplicitType=Option }
 
+    { 50004;2  ;Field     ;
+                Description=HIS NEw;
+                SourceExpr="aWF Status Name";
+                ImplicitType=Text30 }
+
+    { 50005;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Audit mandatory";
+                Importance=Additional;
+                ImplicitType=Boolean }
+
     { 161024021;2;Field   ;
                 Name=On Hold;
                 ToolTipML=[DEU=Gibt an, wann ein Posten zu einer unbezahlten Rechnung gebucht wurde und Sie eine Zinsrechnung oder Mahnung erstellen.;
@@ -731,6 +810,10 @@ OBJECT Page 6085725 CDC Purchase Invoices
                 SourceExpr="Vendor Invoice No.";
                 StyleExpr=StyleCode;
                 ImplicitType=Code35 }
+
+    { 50009;2  ;Field     ;
+                SourceExpr="Calc. Order No.";
+                ImplicitType=Code20 }
 
     { 161024022;2;Field   ;
                 Name=Currency Code;
@@ -808,6 +891,11 @@ OBJECT Page 6085725 CDC Purchase Invoices
                 StyleExpr=StyleCode;
                 ImplicitType=Date }
 
+    { 50006;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Pmt. Discount Date";
+                ImplicitType=Date }
+
     { 1102601009;2;Field  ;
                 Name=Payment Discount %;
                 ToolTipML=[DEU=Gibt den Skontosatz an, der gewÑhrt wird, wenn die Zahlung am oder vor dem Datum im Feld "Skontodatum" erfolgt.;
@@ -844,20 +932,25 @@ OBJECT Page 6085725 CDC Purchase Invoices
                 StyleExpr=StyleCode;
                 ImplicitType=Date }
 
+    { 50007;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Finish Entry";
+                ImplicitType=Boolean }
+
     { 1900000007;;Container;
                 Name=FactBoxArea;
                 ContainerType=FactBoxArea }
 
     { 6085574;1;Part      ;
                 Name=DocumentFiles;
+                Description=HIS;
                 SubPageLink=Find Documents Using=CONST(Document Reference),
                             Source Table No. Filter=CONST(38),
                             Source Subtype Filter=FIELD(Document Type),
                             Source No. Filter=FIELD(No.);
                 PagePartID=Page6085759;
                 Visible=TRUE;
-                PartType=Page;
-                ShowFilter=No }
+                PartType=Page }
 
     { 1901138007;1;Part   ;
                 Name=Vendor Details FactBox;
@@ -924,6 +1017,7 @@ OBJECT Page 6085725 CDC Purchase Invoices
       EnableForward@6085578 : Boolean INDATASET;
       EnableOnHold@6085577 : Boolean INDATASET;
       ShowApproval@6085575 : Boolean INDATASET;
+      _HIS_@50001 : Boolean;
 
     LOCAL PROCEDURE EnableFields@6085573();
     VAR
@@ -956,6 +1050,29 @@ OBJECT Page 6085725 CDC Purchase Invoices
     END;
 
     BEGIN
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-23  stw     286          New Field "Finish Entry"
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS050  2020-01-24  DAKO    100048064    Button Preview and Function SetControlAppearance implemented
+      002 HIS080  2020-05-11  DAKO    100054386    New Field "Purchase Order Type"
+      003 HIS145  2020-10-28  DAKO    100054357    New Field "aWF Status Name"
+      003 HIS166  2021-01-07  DAKO    HIS166       New Function "New Audit", New Field "Audit mandatory"
+      004 HIS324  2021-08-05  DAKO    200054560    New Field "Pmt. Discount Date"
+                                                   Action Equipment
+      005 HIS     2023-12-07  DAKO                 New Field "Calc. Order No."
+    }
     END.
   }
 }

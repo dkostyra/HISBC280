@@ -2,7 +2,7 @@ report 50088 "Upd. Adv. Planning Entry Inv."
 {
     ApplicationArea = All;
     Caption = 'Upd. Adv. Planning Entry Inv.';
-    // ToDo : Check if Object still needed
+    // TODO AZ: Wird nicht migriert, da vermutlich aktuell verwendet, um Felder zu korrigieren.
     /*
     ProcessingOnly = true;
 

@@ -23,7 +23,7 @@ codeunit 50153 ImportPSPShortCalculation
         NewPosNo: Code[20];
         NewIndentation: Integer;
         CurrErl: Code[20];
-        Subtotals: Codeunit "KVSPSAGeneral Functions PSA";
+        KVSPSATotallingPosNumberingMgt: Codeunit KVSPSATotallingPosNumberingMgt;
         NextBudgetEntryLineNo: Integer;
         ConfOverwrite: Label 'Do you want to overwrite the existing supplement lines for supplement %1?';
 
@@ -90,7 +90,7 @@ codeunit 50153 ImportPSPShortCalculation
             f.CLOSE;
 
             COMMIT;
-            Subtotals.EvaluatePSPLine(PSPHeader, true);
+            KVSPSATotallingPosNumberingMgt.FillTotallingAndPositionNumberingForPSPHeader(PSPHeader, true);
             PSPHeader.CalculatePrecursor;
             Job."KVSPSAActive Version No." := NextVersionNo;
             Job.MODIFY;
@@ -192,9 +192,9 @@ codeunit 50153 ImportPSPShortCalculation
                 BudgetLine.MODIFY;
 
             END;
-            // TODO PSP Line Function
-            //PSPLine.SetForceCalcUnitPriceFCY(TRUE);
             PSPLine.VALIDATE("Unit Price (LCY)", PSPLine."Unit Price (LCY)" + Imp."Verkaufsbetrag adjust");
+            PSPLine.UpdateSalesPriceFCY();
+            PSPLine.VALIDATE("Unit Price (LCY)");
             PSPLine.VALIDATE(Quantity, 1);
             PSPLine.MODIFY;
 
