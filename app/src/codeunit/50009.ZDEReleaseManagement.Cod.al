@@ -57,7 +57,8 @@ codeunit 50009 "HISZDE Release Management"
                 if ZDELineLoc."End Time" <> 0T then
                     ZDEHeaderLoc.Validate("To Time", ZDELineLoc."End Time")
                 else
-                    ZDEHeaderLoc.Validate("To Time", ZDELinePar."End Time");
+                    IF ZDELinePar."End Time" <> 0T then
+                        ZDEHeaderLoc.Validate("To Time", ZDELinePar."End Time");
             ZDEHeaderLoc.CalcFields("Qty. Allocated");
             ZDEHeaderLoc.Validate("Break Time", ((ZDEHeaderLoc."To Time" - ZDEHeaderLoc."From Time") / 3600000) - (ZDEHeaderLoc."Qty. Allocated"));
             ZDEHeaderLoc.Modify(true);
@@ -145,8 +146,15 @@ codeunit 50009 "HISZDE Release Management"
 
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAZDE-Line", OnAfterDeleteEvent, '', false, false)]
     local procedure Sub_T5026243_OnAfterDelete(var Rec: Record "KVSPSAZDE-Line"; RunTrigger: Boolean)
+    var
+        ZDEHeader: Record "KVSPSAZDE-Header";
     begin
         if Rec.IsTemporary then
+            exit;
+
+        IF NOT ZDEHeader.GET(Rec."ZDE No.", Rec.Date) then
+            exit;
+        IF ZDEHeader.Status = ZDEHeader.Status::released then
             exit;
 
         CalcZDEHEaderBreakTime(Rec);
