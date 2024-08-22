@@ -3,6 +3,55 @@
   <file datatype="xml" source-language="en-US" target-language="de-DE" original="HIS_AddOn.g.xlf">
     <body>
       <group id="body">
+        <trans-unit id="Table 1127158353 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Equipment Location</source>
+          <target>Inventarlagerort</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Equipment Location - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1127158353 - Field 3004954119 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Code</source>
+          <target>Code</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Equipment Location - Field Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1127158353 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <target>Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Equipment Location - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1127158353 - Field 2107171397 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Responsible Name</source>
+          <target>Verantwortlich Name</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Equipment Location - Field Responsible Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1127158353 - Field 4212551797 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Responsible No.</source>
+          <target>Verantwortlich Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Equipment Location - Field Responsible No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1127158353 - Field 3435550317 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Whse. Clerk Name</source>
+          <target>Lagermitarbeiter Name</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Equipment Location - Field Whse. Clerk Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1127158353 - Field 2507678957 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Whse. Clerk No.</source>
+          <target>Lagermitarbeiter Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Equipment Location - Field Whse. Clerk No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1738221362 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Addition</source>
           <target>Zuschlag</target>
@@ -9923,30 +9972,30 @@
         </trans-unit>
         <trans-unit id="Codeunit 3801623964 - Method 2964737010 - NamedType 2476940767" size-unit="char" translate="yes" xml:space="preserve">
           <source>customer</source>
-          <target>[NAB: SUGGESTION]Debitor</target>
+          <target>Debitor</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUserManagement - Method GetJobRespCenter - NamedType Text000</note>
         </trans-unit>
         <trans-unit id="Codeunit 3801623964 - Method 2964737010 - NamedType 3114637384" size-unit="char" translate="yes" xml:space="preserve">
           <source>vendor</source>
-          <target>[NAB: SUGGESTION]Kreditor</target>
+          <target>Kreditor</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUserManagement - Method GetJobRespCenter - NamedType Text001</note>
         </trans-unit>
         <trans-unit id="Codeunit 3801623964 - Method 2964737010 - NamedType 95063322" size-unit="char" translate="yes" xml:space="preserve">
           <source>This document will be processed in your %2.</source>
-          <target>[NAB: SUGGESTION]Dieser Beleg wird in Ihrer %2 bearbeitet.</target>
+          <target>Dieser Beleg wird in Ihrer %2 bearbeitet.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUserManagement - Method GetJobRespCenter - NamedType Text003</note>
         </trans-unit>
         <trans-unit id="Codeunit 3801623964 - Method 2964737010 - NamedType 468386737" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 is related to %2 %3 and/or %5 is related to %2 %6. Your identification is setup to process from %2 %4.</source>
-          <target>[NAB: NOT TRANSLATED]</target>
+          <target>%1 bezieht sich auf $2 %3 und/oder %5 bezieht sich auf %2 %6. Ihre Identifikation ist eingerichtet um %2 %4 zu verarbeiten.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUserManagement - Method GetJobRespCenter - NamedType C_PSA001</note>
         </trans-unit>
         <trans-unit id="Codeunit 3023113722 - Method 1383041525 - NamedType 3708643466" size-unit="char" translate="yes" xml:space="preserve">
@@ -10008,6 +10057,20 @@
           <target>Filter übergeben</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISZerberusSanctionCheckMgt - Method SendMailToSCheckOfficer - NamedType TransferFiltersErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2053174527 - NamedType 3639638489" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to overwrite the existing supplement lines for supplement %1?</source>
+          <target>Möchten Sie die existierenden Zuschlagszeilen überschreiben für Zuschlag %1?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit ImportPSPShortCalculation - NamedType ConfOverwrite</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2053174527 - Method 47526166 - NamedType 3639638489" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Supplement Number %1 is already present. Do you want to overwrite existing PSP Lines? Otherwise, new PSP Lines or Budget Lines will be added.</source>
+          <target>Zuschlag Nr. %1 existiert bereits. Möchten Sie die existierenden PSP Zeilen überschreiben? Andernfalls werden neue PSP Zeilen bzw. Budgetzeilen ergänzt.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit ImportPSPShortCalculation - Method CheckNachtrag - NamedType ConfOverwrite</note>
         </trans-unit>
         <trans-unit id="Codeunit 2445496031 - NamedType 187812032" size-unit="char" translate="yes" xml:space="preserve">
           <source>For Job %1 accrual postings (%2) exist. Do you want to complete the job nonetheless?</source>
@@ -10159,6 +10222,34 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page CashPool G/L Account Mapping - Control Request Balance - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 516852335 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Equipment Location</source>
+          <target>Inventarlagerort</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page EquipmentLocationList - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 516852335 - Action 2566550706 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Location List</source>
+          <target>Inventarlagerorte aktualisieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page EquipmentLocationList - Action Update Location List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 516852335 - Action 2566550706 - Method 1377591017 - NamedType 2132154681" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please wait while checking Locations...</source>
+          <target>Bitte warten Sie, während die Lagerorte geprüft werden...</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page EquipmentLocationList - Action Update Location List - Method OnAction - NamedType WaitForUpdateLabel</note>
+        </trans-unit>
+        <trans-unit id="Page 516852335 - Action 2566550706 - Method 1377591017 - NamedType 3750371842" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 Equipment Locations were created.</source>
+          <target>%1 Inventarlagerorte wurden erstellt.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page EquipmentLocationList - Action Update Location List - Method OnAction - NamedType FinishMessageLabel</note>
+        </trans-unit>
         <trans-unit id="Page 2266275841 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Addition Rates</source>
           <target>Zuschlagssätze</target>
@@ -10206,6 +10297,223 @@
           <target>Aktualisierung Zuschläge</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISAdditionSetup - Action UpdateAdditions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Advance Planning Lines</source>
+          <target>Anzahlungsplanzeilen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies an optional, freely assignable Description for this Advance Planning Payment Entry which will be included within the created Advance/Clos. Invoices.</source>
+          <target>Spezifiziert eine optionale, frei zuweisbare Beschreibung für diese Anzahlungsplanzeile, die in den erstellten Anzahlungs- bzw- Schlussrechnungen enthalten sind.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 47657272 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies an optional, freely assignable additional Description for this Advance Planning Payment Entry which will be included within the created Advance/Clos. Invoices.</source>
+          <target>Spezifiziert eine optionale, frei zuweisbare Beschreibung für diese Anzahlungsplanposten, die in den erstellten Anzahlungs- bzw- Schlussrechnungen enthalten sind.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control Description 2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 621421827 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Expected Receipt of Payment</source>
+          <target>Erwarteter Zahlungseingang</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control ExpectedReceiptOfPayment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 339212309 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Account Name</source>
+          <target>Herkunftsname</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control SourceAccountName - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 3903859110 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unposted Invoice No.</source>
+          <target>Ungebuchte Rechnungsnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control UnpostedInvoiceNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 124286774 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sums</source>
+          <target>Summen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control SumFields - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 25700210 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the sum of all Advance Payment Planning Entry Amounts of the Type Advance Invoice.</source>
+          <target>Spezifiziert die Summen der Beträge aller Anzahlungsplanposten vom Typ Anzahlungsrechnung. </target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control Balance - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 25700210 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Advance Amount</source>
+          <target>Total Anzahlungsbetrag</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control Balance - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 156191387 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Base Amount of the current Advance Chain.</source>
+          <target>Spezifiziert den Basisbetrag der Anzahlungn.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control BaseAmount - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 156191387 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Base Amount</source>
+          <target>Bemessungsgrundlage</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control BaseAmount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 1794219516 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Remaining Amount</source>
+          <target>Spezifiziert den Restbetrag</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control RemainingAmount - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 1794219516 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Remaining Amount</source>
+          <target>Restbetrag</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control RemainingAmount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 938567880 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the sum of all Advance Payment Planning Entry Amounts of the Type Closing Invoice.</source>
+          <target>Spezifiziert die Summe der beträge aller Anzahlungsplanposten vom Typ Schlussrechnung.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control TotalBalance - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 938567880 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Clos. Amount</source>
+          <target>Total Schlussrechnungsbetrag</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control TotalBalance - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Control 503024588 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Comments</source>
+          <target>Bemerkungen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control Comments - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 3629694898 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Advance Chain Functions</source>
+          <target>Anzahlung Funktionen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action AdvanceChainFunctions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 1285970234 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the Advance Payment Planning Chart for this Advance Chain where you can plan and create Advance Invoices.</source>
+          <target>Zeigt die Anzahlungsplantafel für diese Anzahlung, dort lassen sich Anzahlungen planen und Anzahlungsrechnungen erstellen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action AdvancePaymPlanningChart - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 1285970234 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Advance Planning</source>
+          <target>Anzahlungsplan</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action AdvancePaymPlanningChart - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 1903314003 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows a detailed overview of all posted Transactions related to the Advance Chain.</source>
+          <target>Zeigt eine Detailübersicht aller gebuchten Transaktionen zu dieser Anzahlungsplanung.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action KVSADVSAdvanceStatistics - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 1903314003 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ad&amp;v. Statistics</source>
+          <target>Anzahlungsstatistik</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action KVSADVSAdvanceStatistics - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 1735507514 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>&amp;Line</source>
+          <target>&amp;Zeile</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 2173385693 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.</source>
+          <target>Zeigen Sie Dimensionen an oder bearbeiten Sie sie, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action Dimensions - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 2173385693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dimensions</source>
+          <target>Dimensionen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action Dimensions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 4026912517 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>View or add comments for the record.</source>
+          <target>Zeigen Sie Bemerkungen an, oder fügen Sie sie dem Datensatz hinzu.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action ShowComments - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 4026912517 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Comments</source>
+          <target>Bemerkungen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action ShowComments - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 1406915910 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the Invoice created from this Advance Payment Planning Entry.</source>
+          <target>Zeigt die zum Anzahlungsplanposten zugehörige Rechnung.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action ShowCreatedInvoice - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 1406915910 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show created Invoice</source>
+          <target>Erstellte Rechnung anzeigen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action ShowCreatedInvoice - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 3600703171 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the Source Document this Advance is based on.</source>
+          <target>Zeigt das Quelldokument an, auf dem die Anzahlung basiert.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action ShowSourceDocument - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 3600703171 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Document</source>
+          <target>Herkunftsbeleg</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action ShowSourceDocument - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1805710436 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process</source>
+          <target>Vorgang</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action Category_Process - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 783297018 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>All Fields For Dev</source>
@@ -10566,6 +10874,13 @@
           <target>Document Capture Client Addin</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISCDCClientAddinPostInv - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2826948716 - NamedType 3546379010" size-unit="char" translate="yes" xml:space="preserve">
+          <source> of %1</source>
+          <target>von %1</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISCDCClientAddinPostInv - NamedType PageText</note>
         </trans-unit>
         <trans-unit id="Page 1184607192 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Company Location Card</source>
@@ -11040,6 +11355,13 @@
           <target>Inventarliste</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISEquipment Card - Action Equipment List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2001824408 - Action 890861418 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Locations</source>
+          <target>Lagerorte</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISEquipment Card - Action Locations - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2001824408 - Action 123784505 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Missing Occ. Saety</source>
@@ -15771,16 +16093,16 @@
         </trans-unit>
         <trans-unit id="Report 2258188522 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Evaluation To Excel</source>
-          <target>[NAB: REVIEW]Projektauswertung nach Excel</target>
+          <target>Projektauswertung nach Excel</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Source has been modified.</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Evaluation 2 Excel - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2258188522 - NamedType 3252857422" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1%</source>
-          <target>[NAB: SUGGESTION]%1%</target>
+          <target>%1%</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Evaluation 2 Excel - NamedType C_KVS_ValuePercTxt</note>
         </trans-unit>
         <trans-unit id="Report 2148358533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -17621,9 +17943,9 @@
         </trans-unit>
         <trans-unit id="PageExtension 3153959643 - Control 745887556 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3469146285">
           <source>HIS Document Settings</source>
-          <target>[NAB: NOT TRANSLATED]</target>
+          <target>HIS Belegeinstellungen</target>
           <note from="Developer" annotates="general" priority="2">HIS Belegeinstellungen</note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISCompany Information - Control HISDocumentSettings - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1001204490 - Action 3447363709 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3542408424">
@@ -17679,24 +18001,6 @@
           <target>Erstellt von</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISContact List - Control HISSystemCreatedBy - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 952520817 - Control 274797095 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2315833279">
-          <source>Agiles Workflow Vertreter</source>
-          <target>Agiles Workflow Vertreter</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISCreateAbsencesApplTVX - Control HISAgiles Workflow Vertreter - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 952520817 - Control 289835766 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2315833279">
-          <source>Agiles Superior Name</source>
-          <target>Agiles Vertreter Name</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISCreateAbsencesApplTVX - Control HISAgiles Substitute Name - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 952520817 - Control 1268330878 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2315833279">
-          <source>Agiles Superior No.</source>
-          <target>Agiles Vertreter Nr.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISCreateAbsencesApplTVX - Control HISAgiles Substitute No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 4071854072 - Control 2074566947 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1797086286">
           <source>No. Filter</source>
@@ -17799,18 +18103,6 @@
           <target>Anzahl Datensätze in Filter %1: %2</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISEmployee List - Action HISRecord Count - Method OnAction - NamedType NoOfRecordsMsg</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 26259732 - Action 1284558888 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3841413702">
-          <source>Record Count</source>
-          <target>Datensätze zählen</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISEmployeeListTVX - Action HISRecord Count - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 26259732 - Action 1284558888 - Method 1377591017 - NamedType 1583968369" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 26259732">
-          <source>No. of Records in Filter %1: %2</source>
-          <target>Anzahl Datensätze in Filter %1: %2</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISEmployeeListTVX - Action HISRecord Count - Method OnAction - NamedType NoOfRecordsMsg</note>
         </trans-unit>
         <trans-unit id="PageExtension 2343077052 - Action 2001824408 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3133908286">
           <source>Equipment Card</source>
@@ -18310,6 +18602,27 @@
           <note from="Developer" annotates="general" priority="2">Ausgewählte Zeilen kopieren</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSADVAdvancePlanningChart - Action HISCopySelectedLines - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 50130912 - Action 1954745777 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1440566234">
+          <source>Create Sales Invoice</source>
+          <target>Verkaufsrechnung erstellen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSADVAdvancePlanningChart - Action HISCreateSalesInvoice - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 50130912 - Action 1954745777 - Method 1377591017 - NamedType 2737831180" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 50130912">
+          <source>Invoice %1 created.</source>
+          <target>Rechnung %1 erstellt</target>
+          <note from="Developer" annotates="general" priority="2">Anzahlungsrechnung %1 erstellt.</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSADVAdvancePlanningChart - Action HISCreateSalesInvoice - Method OnAction - NamedType InvoiceCreatedMsg</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 50130912 - Action 1954745777 - Method 1377591017 - NamedType 1376976875" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 50130912">
+          <source>No Invoice created.</source>
+          <target>Es wurde keine Rechnung erstellt.</target>
+          <note from="Developer" annotates="general" priority="2">Keine Anz.Rechnung erstellt.</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSADVAdvancePlanningChart - Action HISCreateSalesInvoice - Method OnAction - NamedType NoInvoiceCreatedMsg</note>
+        </trans-unit>
         <trans-unit id="PageExtension 50130912 - Control 1316768163 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1440566234">
           <source>Source Account Name</source>
           <target>Herkunftsname</target>
@@ -18321,6 +18634,13 @@
           <target>Erwarteter Zahlungseingang</target>
           <note from="Developer" annotates="general" priority="2">Erwarteter Zahlungseingang</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSADVAdvancePlanningChart - Control HISExpectedReceiptOfPayment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 50130912 - Control 3525240814 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1440566234">
+          <source>Remaining Amount</source>
+          <target>Restbetrag</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSADVAdvancePlanningChart - Control HISRemainingAmount - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 50130912 - Control 2822797160 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1440566234">
           <source>Remaining Amount Sales (LCY)</source>
@@ -18832,96 +19152,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISOPP Vendor Ledger Entries - Control HISPurchase (LCY) - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 1594531722 - NamedType 3596684190" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1594531722">
-          <source>TV/F/ABS</source>
-          <target>TV/F/ABS</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPeriodEvaluateTVX - NamedType DatevAbsenceCodeTok</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1594531722 - NamedType 263348667" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1594531722">
-          <source>Fill Absent Times</source>
-          <target>Abwesenheitszeiten füllen</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPeriodEvaluateTVX - NamedType DatevAbsenceDescriptionTxt</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1594531722 - NamedType 279544898" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1594531722">
-          <source>Fill Datev Pay</source>
-          <target>Datev Zahlung füllen</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPeriodEvaluateTVX - NamedType DatevPaymentDescriptionTxt</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1594531722 - NamedType 4215721468" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1594531722">
-          <source>TV/F/DATEV</source>
-          <target>TV/F/DATEV</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPeriodEvaluateTVX - NamedType DatevPaymentTok</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1594531722 - NamedType 1499023510" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1594531722">
-          <source>TV/S/PAY</source>
-          <target>TV/S/PAY</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPeriodEvaluateTVX - NamedType DatevPayTok</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1594531722 - NamedType 2456773564" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1594531722">
-          <source>Summary of payroll data</source>
-          <target>Zusammenfassung der Zahlungsdaten</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPeriodEvaluateTVX - NamedType DialogTitleTxt</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1594531722 - NamedType 1952369277" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1594531722">
-          <source>No destination path found.</source>
-          <target>Es wurde kein Zielpfad gefunden.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPeriodEvaluateTVX - NamedType NoPathFoundMsg</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1594531722 - NamedType 2151784449" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1594531722">
-          <source>Process-Number has to be a sum</source>
-          <target>Vorgangsnummer muss eine Summe sein.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPeriodEvaluateTVX - NamedType ProcessNumberMustBeASumErr</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1594531722 - NamedType 2022952619" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1594531722">
-          <source>Process-Number not avaible</source>
-          <target>Vorgangsnummer nicht verfügbar.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPeriodEvaluateTVX - NamedType ProcessNumberNotAvailableErr</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1594531722 - NamedType 974439306" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1594531722">
-          <source>Process-Number not correct</source>
-          <target>Vorgangsnummer ist nicht korrekt</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPeriodEvaluateTVX - NamedType ProcessNumberNotCorrectErr</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1594531722 - NamedType 2046831384" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1594531722">
-          <source>Employee No. ##############1#\</source>
-          <target>Mitarbeiternr. ##############1#\</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPeriodEvaluateTVX - NamedType Progress001Txt</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1594531722 - NamedType 3862604121" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1594531722">
-          <source>Name           ##############2#\</source>
-          <target>Name           ##############2#\</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPeriodEvaluateTVX - NamedType Progress002Txt</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1594531722 - NamedType 486664341" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1594531722">
-          <source>Do you want to start the Individual-Interface</source>
-          <target>Möchten Sie das individuelle Interface starten?</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPeriodEvaluateTVX - NamedType StartInterfaceQst</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1594531722 - NamedType 1171264353" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1594531722">
-          <source>Transfer of the individual interface completed.</source>
-          <target>Übertragung des individuellen Interface ist erfolgt.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPeriodEvaluateTVX - NamedType TransfercompletedMsg</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1594531722 - Action 512779855 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4262576120">
-          <source>(HIS) Datev Payroll</source>
-          <target>(HIS) Datev Gehaltsabrechnung)</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPeriodEvaluateTVX - Action HISDatevPayroll - Property Caption</note>
-        </trans-unit>
         <trans-unit id="PageExtension 1441529073 - Control 340646139 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2854365759">
           <source>Workflow</source>
           <target>Workflow</target>
@@ -19168,6 +19398,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Invoice - Action HISNew Audit - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3967116276 - Control 2124445686 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2437096118">
+          <source>Workflow Notes</source>
+          <target>Workflow Notizen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Invoice - Control HISWorkflowNotes - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 3967116276 - Control 340646139 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2437096118">
           <source>Workflow</source>
           <target>Workflow</target>
@@ -19179,12 +19415,6 @@
           <target>Workflow Aufgaben</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Invoice - Control HISTodoGrpExpandedViewSubf - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3967116276 - Control 2124445686 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2437096118">
-          <source>Workflow Notes</source>
-          <target>Workflow Notizen</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Invoice - Control HISWorkflowNotes - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 845855880 - Control 2146942464 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1558565962">
           <source>Buy-from Vendor Name</source>
@@ -19480,24 +19710,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISResponsibility Center List - Action HISJobAdditionRates - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 479205431 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2823944329">
-          <source>Rounding Object List</source>
-          <target>Karenzobjektübersicht</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISRoundingObjectListSelectTVX - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 479205431 - Control 3519145190 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2823944329">
-          <source>Hide</source>
-          <target>Verstecken</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISRoundingObjectListSelectTVX - Control HISHide - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 479205431 - Control 3348363908 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2823944329">
-          <source>Protected at Deactivation</source>
-          <target>Geschützt bei Deaktivierung</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISRoundingObjectListSelectTVX - Control HISProtected at Deactivation - Property Caption</note>
-        </trans-unit>
         <trans-unit id="PageExtension 1906017271 - Action 3295515839 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1708100201">
           <source>Print</source>
           <target>Drucken</target>
@@ -19545,18 +19757,6 @@
           <target>Lieferadresse existiert nicht für Debitor %1. Möchten Sie die Adresse kopieren?</target>
           <note from="Developer" annotates="general" priority="2">%1 = Customer No.</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISShipToAddressList - Method OnClosePage - NamedType CopyAdressQst</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 2268635761 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3686299615">
-          <source>Time Grid List</source>
-          <target>Zeitrasterübersicht</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTimeGridListSelectTVX - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 2268635761 - Control 3519145190 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3686299615">
-          <source>Hide</source>
-          <target>Verstecken</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTimeGridListSelectTVX - Control HISHide - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1525114158 - Action 2259558609 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4055858012">
           <source>Audit Sequence Setup</source>
@@ -19617,18 +19817,6 @@
           <target>Sie müssen einen Excel-Arbeitsblattnamen angeben.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension 50300.ExcelBuffer.TableExt.al - NamedType Text002</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 670012340 - Field 289835766 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2355970358">
-          <source>Agiles Substitute Name</source>
-          <target>Agiles Vertreter Name</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISAbsentTimeApplicationTVX - Field HISAgiles Substitute Name - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 670012340 - Field 1268330878 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2355970358">
-          <source>Agiles Superior No.</source>
-          <target>Agiles Vertreter Nr.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISAbsentTimeApplicationTVX - Field HISAgiles Substitute No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3818341293 - Field 3128516585 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2091775483">
           <source>Total Cost Amount</source>
@@ -19770,23 +19958,23 @@
         </trans-unit>
         <trans-unit id="TableExtension 3153959643 - Field 123988408 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3469146285">
           <source>MasterDoc Footer Variant</source>
-          <target>[NAB: NOT TRANSLATED]</target>
+          <target>Masterbeleg Fußvariante</target>
           <note from="Developer" annotates="general" priority="2">Masterbeleg Footer Variante</note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field HISMasterDocFooterVariant - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3153959643 - Field 2978695333 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3469146285">
           <source>MasterDoc Layout Variant</source>
-          <target>[NAB: NOT TRANSLATED]</target>
+          <target>Masterbeleg Layoutvariante</target>
           <note from="Developer" annotates="general" priority="2">Masterbeleg Layout Variante</note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field HISMasterDocLayoutVariant - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3153959643 - Field 3685807777 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3469146285">
           <source>MasterDoc Logo Padding Left (mm)</source>
-          <target>[NAB: NOT TRANSLATED]</target>
+          <target>Masterbeleg Verschiebung links (mm)</target>
           <note from="Developer" annotates="general" priority="2">Masterbeleg Logo Rand links (mm)</note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field HISMasterDocLogoPaddingLeft - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1648717998 - Field 414119474 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3993128796">
@@ -20689,6 +20877,13 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISDeactivated with Cl Invoice - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2726803303 - Field 838465779 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
+          <source>Dimensions in PSP missing</source>
+          <target>Dimensionen fehlen im PSP</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISDimensionsInPSPmissing - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2726803303 - Field 1246879160 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
           <source>ERP System Customer</source>
           <target>ERP Kundensystem</target>
@@ -21162,6 +21357,13 @@
           <target>Anz. Zahlungsbedingung aus Projekt</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISAdv. Payment Term from Job - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2326893307 - Field 2247761353 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
+          <source>Adv. Prod.Posting Group Filter</source>
+          <target>Anz. Prod. Buchungsgruppenfilter</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISAdvProdPostingGroupFilter - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2326893307 - Field 2364950909 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
           <source>Allow Negative Values in Forecast</source>
@@ -24475,48 +24677,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISShipmentMethod - Field HISDoNotPrintShippingAddress - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 2780549019 - Field 432623411 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3140613917">
-          <source>HIS/DATEV Company No.</source>
-          <target>HIS/DATEV Firmennr.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTempVisionSetupVol3TVX - Field HIS/DATEVCompanyNo - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2780549019 - Field 3950147179 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3140613917">
-          <source>HIS/DATEV Consultant No.</source>
-          <target>HIS/DATEV Konsultant Nr.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTempVisionSetupVol3TVX - Field HIS/DATEVConsultantNo - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2780549019 - Field 18761306 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3140613917">
-          <source>HIS/Pub. Hol. Approval</source>
-          <target>HIS/Genehmigung Urlaub</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTempVisionSetupVol3TVX - Field HIS/PubHolApproval - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2780549019 - Field 4117698505 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3140613917">
-          <source>HIS/TA Class (Individual)</source>
-          <target>HIS/TA Klasse (individual)</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTempVisionSetupVol3TVX - Field HIS/TAClassIndividual - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2780549019 - Field 4117698505 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3140613917">
-          <source> ,Time Account 1,Time Account 2,Time Account 3,Time Account 4,Time Account 5,Time Account 6,Time Account 7,Time Account 8,Time Account 9,Time Account 10</source>
-          <target> ,Zeitkonto 1,Zeitkonto 2,Zeitkonto 3,Zeitkonto 4,Zeitkonto 5,Zeitkonto 6,Zeitkonto 7,Zeitkonto 8,Zeitkonto 9,Zeitkonto 10</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTempVisionSetupVol3TVX - Field HIS/TAClassIndividual - Property OptionCaption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2780549019 - Field 150621937 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3140613917">
-          <source>GE/Agiles Superior</source>
-          <target>AL/Agiles Vertreter</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTempVisionSetupVol3TVX - Field HISGE/Agiles Superior - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2780549019 - Field 827115882 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3140613917">
-          <source>GE/Export Agiles</source>
-          <target>AL/Export Agiles</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTempVisionSetupVol3TVX - Field HISGE/Export Agiles - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 1924592595 - Field 130108939 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1142367205">
           <source>Expenses</source>
           <target>Spesen</target>
@@ -24667,6 +24827,13 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISVendor - Field HISMin. Order Value - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2721309674 - Field 2934466514 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1936001480">
+          <source>NACE Code</source>
+          <target>NACE Code</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISVendor - Field HISNACE Code - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2721309674 - Field 1653375717 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1936001480">
           <source>No. of Attributes</source>
           <target>Anzahl Kategorien</target>
@@ -24711,52 +24878,51 @@
         </trans-unit>
         <trans-unit id="Enum 2004835084 - EnumValue 3939861283 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source></source>
-          <target>[NAB: REVIEW]</target>
+          <target></target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Source contains only white-space, consider using 'Locked = true' to avoid translation of unnecessary texts. This note can be toggled with the setting 'NAB.PreferLockedTranslations'.</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum DocumentTypesResponsible - EnumValue A - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2004835084 - EnumValue 1557983838 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source></source>
-          <target>[NAB: REVIEW]</target>
+          <target></target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Source contains only white-space, consider using 'Locked = true' to avoid translation of unnecessary texts. This note can be toggled with the setting 'NAB.PreferLockedTranslations'.</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum DocumentTypesResponsible - EnumValue B - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2004835084 - EnumValue 920287221 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source></source>
-          <target>[NAB: REVIEW]</target>
+          <target></target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Source contains only white-space, consider using 'Locked = true' to avoid translation of unnecessary texts. This note can be toggled with the setting 'NAB.PreferLockedTranslations'.</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum DocumentTypesResponsible - EnumValue C - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2004835084 - EnumValue 2818324089 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job</source>
-          <target>[NAB: SUGGESTION]Projekt</target>
+          <target>Projekt</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum DocumentTypesResponsible - EnumValue Job - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2004835084 - EnumValue 395510365 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase</source>
-          <target>[NAB: SUGGESTION]Einkauf</target>
+          <target>Einkauf</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum DocumentTypesResponsible - EnumValue Purchase - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2004835084 - EnumValue 1406942772 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sales</source>
-          <target>[NAB: SUGGESTION]Verkauf</target>
+          <target>Verkauf</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum DocumentTypesResponsible - EnumValue Sales - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2004835084 - EnumValue 2187938695 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Service</source>
-          <target>[NAB: SUGGESTION]Dienst</target>
-          <target>[NAB: SUGGESTION]Service</target>
+          <target>Service</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum DocumentTypesResponsible - EnumValue Service - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 756155516 - EnumValue 3536212838 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -25565,37 +25731,37 @@
         </trans-unit>
         <trans-unit id="Enum 123988408 - EnumValue 18652612 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source></source>
-          <target>[NAB: REVIEW]</target>
+          <target></target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Source contains only white-space, consider using 'Locked = true' to avoid translation of unnecessary texts. This note can be toggled with the setting 'NAB.PreferLockedTranslations'.</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISMasterDocFooterVariant - EnumValue  - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 123988408 - EnumValue 1657284978 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Footer with 2 volumns/9 lines</source>
-          <target>[NAB: NOT TRANSLATED]</target>
+          <target>Footer mit 2 Spalten und 9 Zeilen</target>
           <note from="Developer" annotates="general" priority="2">Footer mit 2 Spalten/9 Zeilen</note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISMasterDocFooterVariant - EnumValue Col2Lines9 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 123988408 - EnumValue 4286678423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Footer with 2 columns/9 lines with logo</source>
-          <target>[NAB: NOT TRANSLATED]</target>
+          <target>Footer mit zwei Spalten/9 Zeilen mit Logo</target>
           <note from="Developer" annotates="general" priority="2">Footer mit 2 Spalten/9 Zeilen und Logo</note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISMasterDocFooterVariant - EnumValue Col2Lines9Logo - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 123988408 - EnumValue 2672704373 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Standard footer 4 columns/4 lines</source>
-          <target>[NAB: NOT TRANSLATED]</target>
+          <target>Standard Footer mit 4 Spalten und 4 Zeilen</target>
           <note from="Developer" annotates="general" priority="2">Standardfooter 4 Spalten/4 Zeilen</note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISMasterDocFooterVariant - EnumValue Standard - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2978695333 - EnumValue 18652612 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source></source>
-          <target>[NAB: REVIEW]</target>
+          <target></target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Source contains only white-space, consider using 'Locked = true' to avoid translation of unnecessary texts. This note can be toggled with the setting 'NAB.PreferLockedTranslations'.</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISMasterDocLayoutVariant - EnumValue  - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1922097829 - EnumValue 3610984946 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
