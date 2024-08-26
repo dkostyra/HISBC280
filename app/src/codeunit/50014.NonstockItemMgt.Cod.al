@@ -200,60 +200,63 @@ codeunit 50014 "HIS Nonstock Item Mgt."
     end;
 
     local procedure UpdatePurchPrice(pNSItem: Record "Nonstock Item")
+    var
+        Item: Record Item;
+        DirectCost: Decimal;
+        PurchPrice: Record "Purchase Price";
     begin
-        // ToDo DaKo : Update Purchase Prices from Nonstock Items
-        // if not Item.Get(pNSItem."Item No.") then
-        //     exit;
-        // if (pNSItem."Vendor No." = '') or (pNSItem."Vendor Item No." = '') then
-        //     exit;
-        // if pNSItem."Negotiated Cost" <> 0 then
-        //     DirectCost := pNSItem."Negotiated Cost"
-        // else
-        //     DirectCost := pNSItem."Published Cost";
-        // if DirectCost = 0 then
-        //     exit;
-        // PurchPrice.SetRange(Type, PurchPrice.Type::Item);
-        // PurchPrice.SetRange(Code, pNSItem."Item No.");
-        // PurchPrice.SetRange("Item No.", pNSItem."Item No.");
-        // PurchPrice.SetRange("Vendor No.", pNSItem."Vendor No.");
-        // PurchPrice.SetRange("Variant Code", '');
-        // PurchPrice.SetRange("Currency Code", '');
-        // PurchPrice.SetRange("Unit of Measure Code", pNSItem."Unit of Measure");
-        // PurchPrice.SetRange("Price Unit", pNSItem."Qty. per Unit of Measure");
-        // PurchPrice.SetRange(Type, PurchPrice.Type::Item);
-        // PurchPrice.SetRange("Ending Date", 0D);
-        // if PurchPrice.FindLast then begin
-        //     if PurchPrice."Direct Unit Cost" <> pNSItem."Unit Price" then begin
-        //         if (PurchPrice."Ending Date" = 0D) and ((PurchPrice."Starting Date" < WorkDate) or (PurchPrice."Starting Date" = 0D)) then begin
-        //             PurchPrice.Validate("Direct Unit Cost", pNSItem."Unit Price");
-        //             PurchPrice.Modify;
-        //         end else begin
-        //             PurchPrice.Reset;
-        //             PurchPrice.Init;
-        //             PurchPrice.Validate(Type, PurchPrice.Type::Item);
-        //             PurchPrice.Validate(Code, pNSItem."Item No.");
-        //             PurchPrice.Validate("Item No.", pNSItem."Item No.");
-        //             PurchPrice.Validate("Vendor No.", pNSItem."Vendor No.");
-        //             PurchPrice.Validate("Unit of Measure Code", pNSItem."Unit of Measure");
-        //             PurchPrice.Validate("Price Unit", pNSItem."Qty. per Unit of Measure");
-        //             PurchPrice.Validate("Direct Unit Cost", DirectCost);
-        //             PurchPrice.Validate("Starting Date", WorkDate);
-        //             PurchPrice.Insert(true);
-        //         end;
-        //     end;
-        // end else begin
-        //     PurchPrice.Reset;
-        //     PurchPrice.Init;
-        //     PurchPrice.Validate(Type, PurchPrice.Type::Item);
-        //     PurchPrice.Validate(Code, pNSItem."Item No.");
-        //     PurchPrice.Validate("Item No.", pNSItem."Item No.");
-        //     PurchPrice.Validate("Vendor No.", pNSItem."Vendor No.");
-        //     PurchPrice.Validate("Unit of Measure Code", pNSItem."Unit of Measure");
-        //     PurchPrice.Validate("Price Unit", pNSItem."Qty. per Unit of Measure");
-        //     PurchPrice.Validate("Direct Unit Cost (Price Unit)", DirectCost);
+        if not Item.Get(pNSItem."Item No.") then
+            exit;
+        if (pNSItem."Vendor No." = '') or (pNSItem."Vendor Item No." = '') then
+            exit;
+        if pNSItem."Negotiated Cost" <> 0 then
+            DirectCost := pNSItem."Negotiated Cost"
+        else
+            DirectCost := pNSItem."Published Cost";
+        if DirectCost = 0 then
+            exit;
+        //PurchPrice.SetRange(Type, PurchPrice.Type::Item);
+        //PurchPrice.SetRange(Code, pNSItem."Item No.");
+        PurchPrice.SetRange("Item No.", pNSItem."Item No.");
+        PurchPrice.SetRange("Vendor No.", pNSItem."Vendor No.");
+        PurchPrice.SetRange("Variant Code", '');
+        PurchPrice.SetRange("Currency Code", '');
+        PurchPrice.SetRange("Unit of Measure Code", pNSItem."Unit of Measure");
+        //PurchPrice.SetRange("Price Unit", pNSItem."Qty. per Unit of Measure");
+        //PurchPrice.SetRange(Type, PurchPrice.Type::Item);
+        PurchPrice.SetRange("Ending Date", 0D);
+        if PurchPrice.FindLast then begin
+            if PurchPrice."Direct Unit Cost" <> pNSItem."Unit Price" then begin
+                if (PurchPrice."Ending Date" = 0D) and ((PurchPrice."Starting Date" < WorkDate) or (PurchPrice."Starting Date" = 0D)) then begin
+                    PurchPrice.Validate("Direct Unit Cost", pNSItem."Unit Price");
+                    PurchPrice.Modify;
+                end else begin
+                    PurchPrice.Reset;
+                    PurchPrice.Init;
+                    //PurchPrice.Validate(Type, PurchPrice.Type::Item);
+                    //PurchPrice.Validate(Code, pNSItem."Item No.");
+                    PurchPrice.Validate("Item No.", pNSItem."Item No.");
+                    PurchPrice.Validate("Vendor No.", pNSItem."Vendor No.");
+                    PurchPrice.Validate("Unit of Measure Code", pNSItem."Unit of Measure");
+                    //PurchPrice.Validate("Price Unit", pNSItem."Qty. per Unit of Measure");
+                    PurchPrice.Validate("Direct Unit Cost", DirectCost);
+                    PurchPrice.Validate("Starting Date", WorkDate);
+                    PurchPrice.Insert(true);
+                end;
+            end;
+        end else begin
+            PurchPrice.Reset;
+            PurchPrice.Init;
+            //PurchPrice.Validate(Type, PurchPrice.Type::Item);
+            //PurchPrice.Validate(Code, pNSItem."Item No.");
+            PurchPrice.Validate("Item No.", pNSItem."Item No.");
+            PurchPrice.Validate("Vendor No.", pNSItem."Vendor No.");
+            PurchPrice.Validate("Unit of Measure Code", pNSItem."Unit of Measure");
+            //PurchPrice.Validate("Price Unit", pNSItem."Qty. per Unit of Measure");
+            PurchPrice.Validate("Direct Unit Cost", DirectCost);
 
-        //     PurchPrice.Validate("Starting Date", WorkDate);
-        //     PurchPrice.Insert(true);
-        // end;
+            PurchPrice.Validate("Starting Date", WorkDate);
+            PurchPrice.Insert(true);
+        end;
     end;
 }
