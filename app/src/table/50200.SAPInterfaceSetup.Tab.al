@@ -130,6 +130,10 @@ table 50200 "HISSAP Interface Setup"
             Caption = 'S. Check Endpoint Address 2';
             Description = 'DAKO';
         }
+        field(50001; "Allow using Pending Status"; Boolean)
+        {
+            Caption = 'Allow using Pending Status';
+        }
     }
 
     keys

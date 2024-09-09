@@ -38,27 +38,37 @@ codeunit 50048 "HISSanction Check Mgt."
     var
         SAPInterfaceSetup: Record "HISSAP Interface Setup";
     begin
-        Customer.TestField(HISSanctionBlocked, false);
         if not SAPInterfaceSetup.Get() then
             exit;
         if not SAPInterfaceSetup."Sanction check active" then
             exit;
-        if Customer."HISSanction Check Status" in [Enum::HISSanctionStatus::Failed, Enum::HISSanctionStatus::Pending] then
-            Customer.FieldError("HISSanction Check Status");
+        IF NOT SAPInterfaceSetup."Allow using Pending Status" then begin
+            Customer.TestField(HISSanctionBlocked, false);
+            if Customer."HISSanction Check Status" in [Enum::HISSanctionStatus::Failed, Enum::HISSanctionStatus::Pending] then
+                Customer.FieldError("HISSanction Check Status");
+        end else begin
+            if Customer."HISSanction Check Status" in [Enum::HISSanctionStatus::Failed] then
+                Customer.FieldError("HISSanction Check Status");
+        end;
     end;
 
     local procedure HISCheckSanctionBlockOnVendor(Vendor: Record Vendor)
     var
         SAPInterfaceSetup: Record "HISSAP Interface Setup";
     begin
-        Vendor.TestField(HISSanctionBlocked, false);
 
         if not SAPInterfaceSetup.Get() then
             exit;
         if not SAPInterfaceSetup."Sanction check active" then
             exit;
-        if Vendor."HISSanction Check Status" in [Enum::HISSanctionStatus::Failed, Enum::HISSanctionStatus::Pending] then
-            Vendor.FieldError("HISSanction Check Status");
+        IF NOT SAPInterfaceSetup."Allow using Pending Status" then begin
+            Vendor.TestField(HISSanctionBlocked, false);
+            if Vendor."HISSanction Check Status" in [Enum::HISSanctionStatus::Failed, Enum::HISSanctionStatus::Pending] then
+                Vendor.FieldError("HISSanction Check Status");
+        end else begin
+            if Vendor."HISSanction Check Status" in [Enum::HISSanctionStatus::Failed] then
+                Vendor.FieldError("HISSanction Check Status");
+        end;
     end;
 
     local procedure InitCustSanctionCheckStatus2(var CustVar: Record Customer; SanctionCheckIsRequiredPar: Boolean)

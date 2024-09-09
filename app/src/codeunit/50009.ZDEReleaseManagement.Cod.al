@@ -127,22 +127,22 @@ codeunit 50009 "HISZDE Release Management"
             CheckTimeEntry(ZDEHeader.Date, ZDEHeader."No.");
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAZDE-Card Post", KVSPSAOnBeforeCode, '', false, false)]
-    local procedure ReleaseZDECardOnBeforePost(var ZDEHeader: Record "KVSPSAZDE-Header"; var NoMessages: Boolean)
-    var
-        TimeCheckSetupLoc: Record HISTimeCheckSetup;
-        ReleaseZDECardLoc: Codeunit "KVSPSARelease ZDE Card";
-    begin
-        if ZDEHeader.IsTemporary then
-            exit;
+    // [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAZDE-Card Post", KVSPSAOnBeforeCode, '', false, false)]
+    // local procedure ReleaseZDECardOnBeforePost(var ZDEHeader: Record "KVSPSAZDE-Header"; var NoMessages: Boolean)
+    // var
+    //     TimeCheckSetupLoc: Record HISTimeCheckSetup;
+    //     ReleaseZDECardLoc: Codeunit "KVSPSARelease ZDE Card";
+    // begin
+    //     if ZDEHeader.IsTemporary then
+    //         exit;
 
-        TimeCheckSetupLoc.Get();
-        if not TimeCheckSetupLoc."Auto Release on Posting" then
-            exit;
+    //     TimeCheckSetupLoc.Get();
+    //     if not TimeCheckSetupLoc."Auto Release on Posting" then
+    //         exit;
 
-        if ZDEHeader.Status = ZDEHeader.Status::open then
-            ReleaseZDECardLoc.Run(ZDEHeader);
-    end;
+    //     if ZDEHeader.Status = ZDEHeader.Status::open then
+    //         ReleaseZDECardLoc.Run(ZDEHeader);
+    // end;
 
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAZDE-Line", OnAfterDeleteEvent, '', false, false)]
     local procedure Sub_T5026243_OnAfterDelete(var Rec: Record "KVSPSAZDE-Line"; RunTrigger: Boolean)

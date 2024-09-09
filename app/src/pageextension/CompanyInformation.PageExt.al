@@ -8,6 +8,18 @@ pageextension 50001 "HISCompany Information" extends "Company Information"
             {
                 ApplicationArea = All;
             }
+            field("House Number"; Rec."House Number")
+            {
+                ApplicationArea = All;
+            }
+            field("Floor Number"; Rec."Floor Number")
+            {
+                ApplicationArea = All;
+            }
+            field("Room Number"; Rec."Room Number")
+            {
+                ApplicationArea = All;
+            }
         }
         addlast(KVSKBADocumentsGroup)
         {
