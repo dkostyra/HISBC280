@@ -25,5 +25,20 @@ tableextension 50017 "HISCompany Information" extends "Company Information"
             MaxValue = 60;
             DataClassification = CustomerContent;
         }
+        field(50010; "House Number"; Text[10])
+        {
+            Caption = 'House Number';
+            DataClassification = CustomerContent;
+        }
+        field(50011; "Floor Number"; Text[10])
+        {
+            Caption = 'Floor Number';
+            DataClassification = CustomerContent;
+        }
+        field(50012; "Room Number"; Text[10])
+        {
+            Caption = 'Room Number';
+            DataClassification = CustomerContent;
+        }
     }
 }

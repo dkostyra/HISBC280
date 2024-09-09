@@ -2,7 +2,7 @@ pageextension 50088 "HISJobs Setup" extends "Jobs Setup"
 {
     layout
     {
-        addafter("Job WIP Nos.")
+        addafter(General)
         {
             group("Hörmann")
             {

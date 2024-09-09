@@ -41,7 +41,8 @@ codeunit 50210 "HISZerberusSanctionCheckMgt"
             // Fill Protocoll
             CurrTransactionNo := GetNextTransactionNo();
             if FillProtocolFromCust(CustVar, false) then begin
-                Commit();
+                //CustVar.Modify();
+                //Commit();
                 CustVar.KVSKBABlockedBy := CustVar.KVSKBABlockedBy::" ";
                 CustVar."HISSanction Check Status" := CustVar."HISSanction Check Status"::Pending;
                 CustVar.Blocked := CustVar.Blocked::" ";
@@ -58,7 +59,8 @@ codeunit 50210 "HISZerberusSanctionCheckMgt"
             // Fill Protocoll
             CurrTransactionNo := GetNextTransactionNo();
             if FillProtocolFromVend(VendVar, false) then begin
-                Commit();
+                //VendVar.Modify();
+                //Commit();
                 VendVar.KVSKBABlockedBy := VendVar.KVSKBABlockedBy::" ";
                 VendVar."HISSanction Check Status" := VendVar."HISSanction Check Status"::Pending;
                 VendVar.Blocked := VendVar.Blocked::" ";
@@ -465,79 +467,79 @@ codeunit 50210 "HISZerberusSanctionCheckMgt"
         exit(DMY2Date(DayLoc, MonthLoc, YearLoc));
     end;
 
-    local procedure FillProtocolFromCust(CustomerPar: Record Customer; FullCheckPar: Boolean) NewRecordsInserted: Boolean
+    local procedure FillProtocolFromCust(var Customer: Record Customer; FullCheckPar: Boolean) NewRecordsInserted: Boolean
     var
         SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
         BlockCounterLoc: Integer;
     begin
         NewRecordsInserted := false;
-        CustomerPar.SetFilter(Name, '<>%1', '');
-        if CustomerPar."No." = '' then
-            CustomerPar.FindSet(false)
+        Customer.SetFilter(Name, '<>%1', '');
+        if Customer."No." = '' then
+            Customer.FindSet(false)
         else
-            CustomerPar.SetRange("No.", CustomerPar."No.");
+            Customer.SetRange("No.", Customer."No.");
         repeat
             if BlockCounterLoc = 200 then begin
                 CurrTransactionNo := GetNextTransactionNo();
                 BlockCounterLoc := 0;
             end;
-            if not SkipFullCheck(CustomerPar) then begin
+            if not SkipFullCheck(Customer) then begin
                 SanctionDataProtocolLoc.Init();
                 SanctionDataProtocolLoc."Transaction No." := CurrTransactionNo;
                 SanctionDataProtocolLoc.Type := SanctionDataProtocolLoc.Type::Customer;
-                SanctionDataProtocolLoc."No." := CustomerPar."No.";
+                SanctionDataProtocolLoc."No." := Customer."No.";
                 SanctionDataProtocolLoc."Out. Action" := SanctionDataProtocolLoc."Out. Action"::Update;
-                SanctionDataProtocolLoc."Out. Address" := CustomerPar.Address;
-                SanctionDataProtocolLoc."Out. City" := CustomerPar.City;
-                SanctionDataProtocolLoc."Out. Country Code" := CustomerPar."Country/Region Code";
-                SanctionDataProtocolLoc."Out. Name" := CustomerPar.Name;
+                SanctionDataProtocolLoc."Out. Address" := Customer.Address;
+                SanctionDataProtocolLoc."Out. City" := Customer.City;
+                SanctionDataProtocolLoc."Out. Country Code" := Customer."Country/Region Code";
+                SanctionDataProtocolLoc."Out. Name" := Customer.Name;
                 SanctionDataProtocolLoc.Status := SanctionDataProtocolLoc.Status::Open;
                 SanctionDataProtocolLoc.Insert(true);
                 NewRecordsInserted := true;
                 // set sanction status
-                CustomerPar."HISSanction Check Status" := CustomerPar."HISSanction Check Status"::Pending;
-                CustomerPar.Modify(false);
+                Customer."HISSanction Check Status" := Customer."HISSanction Check Status"::Pending;
+                Customer.Modify(false);
                 BlockCounterLoc += 1;
             end;
-        until CustomerPar.Next() = 0;
+        until Customer.Next() = 0;
     end;
 
-    local procedure FillProtocolFromVend(VendorPar: Record Vendor; FullCheckPar: Boolean) NewRecordsInserted: Boolean
+    local procedure FillProtocolFromVend(var Vendor: Record Vendor; FullCheckPar: Boolean) NewRecordsInserted: Boolean
     var
         SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
         BlockCounterLoc: Integer;
     begin
         NewRecordsInserted := false;
-        VendorPar.SetFilter(Name, '<>%1', '');
-        if VendorPar."No." = '' then
-            VendorPar.FindSet(false)
+        Vendor.SetFilter(Name, '<>%1', '');
+        if Vendor."No." = '' then
+            Vendor.FindSet(false)
         else
-            VendorPar.SetRange("No.", VendorPar."No.");
+            Vendor.SetRange("No.", Vendor."No.");
         repeat
             if BlockCounterLoc = 200 then begin
                 CurrTransactionNo := GetNextTransactionNo();
                 BlockCounterLoc := 0;
             end;
-            if not SkipFullCheck(VendorPar) then begin
+            if not SkipFullCheck(Vendor) then begin
                 SanctionDataProtocolLoc.Init();
                 SanctionDataProtocolLoc."Transaction No." := CurrTransactionNo;
                 SanctionDataProtocolLoc.Type := SanctionDataProtocolLoc.Type::Vendor;
-                SanctionDataProtocolLoc."No." := VendorPar."No.";
+                SanctionDataProtocolLoc."No." := Vendor."No.";
                 SanctionDataProtocolLoc."Out. Action" := SanctionDataProtocolLoc."Out. Action"::Update;
-                SanctionDataProtocolLoc."Out. Address" := VendorPar.Address;
-                SanctionDataProtocolLoc."Out. City" := VendorPar.City;
-                SanctionDataProtocolLoc."Out. Country Code" := VendorPar."Country/Region Code";
-                SanctionDataProtocolLoc."Out. Name" := VendorPar.Name;
+                SanctionDataProtocolLoc."Out. Address" := Vendor.Address;
+                SanctionDataProtocolLoc."Out. City" := Vendor.City;
+                SanctionDataProtocolLoc."Out. Country Code" := Vendor."Country/Region Code";
+                SanctionDataProtocolLoc."Out. Name" := Vendor.Name;
                 SanctionDataProtocolLoc.Status := SanctionDataProtocolLoc.Status::Open;
                 SanctionDataProtocolLoc.Insert(true);
                 NewRecordsInserted := true;
 
                 // set sanction status
-                VendorPar."HISSanction Check Status" := VendorPar."HISSanction Check Status"::Pending;
-                VendorPar.Modify(false);
+                Vendor."HISSanction Check Status" := Vendor."HISSanction Check Status"::Pending;
+                Vendor.Modify(false);
                 BlockCounterLoc += 1;
             end;
-        until VendorPar.Next() = 0;
+        until Vendor.Next() = 0;
     end;
 
     local procedure FindHitByAuditPos(AuditPosPar: Text; var XMLBufferVar: Record "XML Buffer"): Boolean
@@ -898,4 +900,5 @@ codeunit 50210 "HISZerberusSanctionCheckMgt"
             SetSanctionCheckStatusPendingOnVend(Rec, false);
     end;
     #endregion
+
 }
