@@ -1,6 +1,7 @@
 page 50615 "HISTime Check Setup"
 {
     ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Time Check Setup';
     DeleteAllowed = false;
     InsertAllowed = false;

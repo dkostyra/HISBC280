@@ -142,6 +142,8 @@ codeunit 50103 HISExtPurchaseLine
     var
         PurchasesPayablesSetup: Record "Purchases & Payables Setup";
     begin
+        if PurchaseLine.IsTemporary then
+            exit;
         if PurchaseLine."System-Created Entry" then
             exit;
         if PurchaseLine.Type = Enum::"Purchase Line Type"::" " then

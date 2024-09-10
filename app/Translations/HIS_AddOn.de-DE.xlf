@@ -9983,7 +9983,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 3801623964 - Method 2964737010 - NamedType 468386737" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 is related to %2 %3 and/or %5 is related to %2 %6. Your identification is setup to process from %2 %4.</source>
-          <target>%1 ist verknüpft mit %2 %3 und/oder %5 ist verknüpft mit %2 %6. Ihre Identifikation ist so eingestellt, dass von %2 %4 verarbeitet wird.</target>
+          <target>%1 bezieht sich auf %2 %3 und/oder %5 bezieht sich auf %2 %6. Ihre Identifikation ist so eingestellt, dass von %2 %4 verarbeitet wird.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUserManagement - Method GetJobRespCenter - NamedType C_PSA001</note>
         </trans-unit>
@@ -10049,13 +10049,13 @@
         </trans-unit>
         <trans-unit id="Codeunit 2053174527 - NamedType 3639638489" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to overwrite the existing supplement lines for supplement %1?</source>
-          <target>Möchten Sie die existierenden Nachtragszeilen von Nachtrag %1 löschen?</target>
+          <target>Möchten Sie die exitierenden Nachtragszeilen zu Nachtrag %1 überschreiben?</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit ImportPSPShortCalculation - NamedType ConfOverwrite</note>
         </trans-unit>
         <trans-unit id="Codeunit 2053174527 - Method 47526166 - NamedType 3639638489" size-unit="char" translate="yes" xml:space="preserve">
           <source>Supplement Number %1 is already present. Do you want to overwrite existing PSP Lines? Otherwise, new PSP Lines or Budget Lines will be added.</source>
-          <target>Nachtragsnummer %1 ist bereits vorhanden. Möchten Sie die existierenden PSP-Zeilen überschreiben? Andernfalls werden neue PSP- oder Budgezeilen ergänzt.</target>
+          <target>Nachtragsnummer %1 existiert bereits. Möchten Sie die bestehenden PSP Zeilen überschreiben? Andernfalls werden neue PSP- oder Budgetzeilen hinzugefügt.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit ImportPSPShortCalculation - Method CheckNachtrag - NamedType ConfOverwrite</note>
         </trans-unit>
@@ -10217,19 +10217,19 @@
         </trans-unit>
         <trans-unit id="Page 516852335 - Action 2566550706 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Update Location List</source>
-          <target>Lagerorte den Inventarlagerorten hinzufügen</target>
+          <target>Inventarlagerorte mit Lagerorten abgleichen</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page EquipmentLocationList - Action Update Location List - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 516852335 - Action 2566550706 - Method 1377591017 - NamedType 2132154681" size-unit="char" translate="yes" xml:space="preserve">
           <source>Please wait while checking Locations...</source>
-          <target>Lagerorte werden geprüft...</target>
+          <target>Bitte warten Sie, während die Lagerorte geprüft werden...</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page EquipmentLocationList - Action Update Location List - Method OnAction - NamedType WaitForUpdateLabel</note>
         </trans-unit>
         <trans-unit id="Page 516852335 - Action 2566550706 - Method 1377591017 - NamedType 3750371842" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 Equipment Locations were created.</source>
-          <target>%1 Inventarlagerorte würden erstellt.</target>
+          <target>%1 Inventarlagerorte wurden erstellt.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page EquipmentLocationList - Action Update Location List - Method OnAction - NamedType FinishMessageLabel</note>
         </trans-unit>
@@ -10289,13 +10289,13 @@
         </trans-unit>
         <trans-unit id="Page 1805710436 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies an optional, freely assignable Description for this Advance Planning Payment Entry which will be included within the created Advance/Clos. Invoices.</source>
-          <target>Spezifiziert eine optionale, frei zuweisbare Beschreibung für diese Anzahlungsplanungszeile, die in die Anzahlungs-/Schlussrechnung mit übernommen wird.</target>
+          <target>Spezifiziert eine optionale, frei zuweisbare Beschreibung für diese Anzahlungsplanzeile, die in den erstellten Anzahlungs- bzw- Schlussrechnungen enthalten sind.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control Description - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1805710436 - Control 47657272 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies an optional, freely assignable additional Description for this Advance Planning Payment Entry which will be included within the created Advance/Clos. Invoices.</source>
-          <target>Spezifiziert eine optionale, frei zuweisbare Beschreibung für diese Anzahlungsplanungszeile, die in die Anzahlungs-/Schlussrechnung mit übernommen wird.</target>
+          <target>Spezifiziert eine optionale, frei zuweisbare Beschreibung für diese Anzahlungsplanposten, die in den erstellten Anzahlungs- bzw- Schlussrechnungen enthalten sind.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control Description 2 - Property ToolTip</note>
         </trans-unit>
@@ -10325,19 +10325,19 @@
         </trans-unit>
         <trans-unit id="Page 1805710436 - Control 25700210 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the sum of all Advance Payment Planning Entry Amounts of the Type Advance Invoice.</source>
-          <target>Spezifiziert die Summen aller Anzahlungsplanzeilen der Anzahlungsrechnung.</target>
+          <target>Spezifiziert die Summen der Beträge aller Anzahlungsplanposten vom Typ Anzahlungsrechnung. </target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control Balance - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1805710436 - Control 25700210 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Total Advance Amount</source>
-          <target>Gesamt Anzahlungsbetrag</target>
+          <target>Total Anzahlungsbetrag</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control Balance - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1805710436 - Control 156191387 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Base Amount of the current Advance Chain.</source>
-          <target>Spezifiziert die Bemessungsgrundlage der aktuellen Anzahlungsplanung</target>
+          <target>Spezifiziert den Basisbetrag der Anzahlungn.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control BaseAmount - Property ToolTip</note>
         </trans-unit>
@@ -10361,13 +10361,13 @@
         </trans-unit>
         <trans-unit id="Page 1805710436 - Control 938567880 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the sum of all Advance Payment Planning Entry Amounts of the Type Closing Invoice.</source>
-          <target>Spezifiziert die Summe aller Anzahlungsplanzeilen der Schlussrechnung.</target>
+          <target>Spezifiziert die Summe der beträge aller Anzahlungsplanposten vom Typ Schlussrechnung.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control TotalBalance - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1805710436 - Control 938567880 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Total Clos. Amount</source>
-          <target>Gesamtbetrag Schlussrechnung</target>
+          <target>Total Schlussrechnungsbetrag</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Control TotalBalance - Property Caption</note>
         </trans-unit>
@@ -10379,13 +10379,13 @@
         </trans-unit>
         <trans-unit id="Page 1805710436 - Action 3629694898 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Advance Chain Functions</source>
-          <target>Anzahlungsplan Funktionen</target>
+          <target>Anzahlung Funktionen</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action AdvanceChainFunctions - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1805710436 - Action 1285970234 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shows the Advance Payment Planning Chart for this Advance Chain where you can plan and create Advance Invoices.</source>
-          <target>Zeigt die Planungsübersicht der Anzahlung an, in der man Anzahlungsrechnungen planen und erstellen kann.</target>
+          <target>Zeigt die Anzahlungsplantafel für diese Anzahlung, dort lassen sich Anzahlungen planen und Anzahlungsrechnungen erstellen.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action AdvancePaymPlanningChart - Property ToolTip</note>
         </trans-unit>
@@ -10397,7 +10397,7 @@
         </trans-unit>
         <trans-unit id="Page 1805710436 - Action 1903314003 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shows a detailed overview of all posted Transactions related to the Advance Chain.</source>
-          <target>Zeigt eine detaillierte Übersicht aller gebuchten Transaktionen der Anzahlung an.</target>
+          <target>Zeigt eine Detailübersicht aller gebuchten Transaktionen zu dieser Anzahlungsplanung.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action KVSADVSAdvanceStatistics - Property ToolTip</note>
         </trans-unit>
@@ -10439,7 +10439,7 @@
         </trans-unit>
         <trans-unit id="Page 1805710436 - Action 1406915910 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shows the Invoice created from this Advance Payment Planning Entry.</source>
-          <target>Zeigt die erstellte Rechnung zur Anzahlungsplanzeile an.</target>
+          <target>Zeigt die zum Anzahlungsplanposten zugehörige Rechnung.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action ShowCreatedInvoice - Property ToolTip</note>
         </trans-unit>
@@ -10451,7 +10451,7 @@
         </trans-unit>
         <trans-unit id="Page 1805710436 - Action 3600703171 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shows the Source Document this Advance is based on.</source>
-          <target>Zeigt das Quelldokument, auf dem die Anzahlung basiert.</target>
+          <target>Zeigt das Quelldokument an, auf dem die Anzahlung basiert.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Lines - Action ShowSourceDocument - Property ToolTip</note>
         </trans-unit>
@@ -18557,7 +18557,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 50130912 - Action 1954745777 - Method 1377591017 - NamedType 2737831180" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 50130912">
           <source>Invoice %1 created.</source>
-          <target>Rechnung %1 wurde erstellt.</target>
+          <target>Rechnung %1 erstellt</target>
           <note from="Developer" annotates="general" priority="2">Anzahlungsrechnung %1 erstellt.</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSADVAdvancePlanningChart - Action HISCreateSalesInvoice - Method OnAction - NamedType InvoiceCreatedMsg</note>
         </trans-unit>
@@ -19901,7 +19901,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3153959643 - Field 123988408 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3469146285">
           <source>MasterDoc Footer Variant</source>
-          <target>Masterbeleg Fußzeilenvariante</target>
+          <target>Masterbeleg Fußvariante</target>
           <note from="Developer" annotates="general" priority="2">Masterbeleg Footer Variante</note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field HISMasterDocFooterVariant - Property Caption</note>
         </trans-unit>
@@ -19913,7 +19913,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3153959643 - Field 3685807777 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3469146285">
           <source>MasterDoc Logo Padding Left (mm)</source>
-          <target>Masterbeleg Logoversatz links (mm)</target>
+          <target>Masterbeleg Logo Linksverschiebung (mm)</target>
           <note from="Developer" annotates="general" priority="2">Masterbeleg Logo Rand links (mm)</note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field HISMasterDocLogoPaddingLeft - Property Caption</note>
         </trans-unit>
@@ -21299,7 +21299,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2326893307 - Field 2247761353 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
           <source>Adv. Prod.Posting Group Filter</source>
-          <target>Anz. Prod.-Buchungsgruppenfilter</target>
+          <target>Anzahlung Produktbuchungsgruppenfilter</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISAdvProdPostingGroupFilter - Property Caption</note>
         </trans-unit>
@@ -25661,19 +25661,19 @@
         </trans-unit>
         <trans-unit id="Enum 123988408 - EnumValue 1657284978 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Footer with 2 volumns/9 lines</source>
-          <target>Fußzeilen mit 2 Spalten und 9 Zeilen</target>
+          <target>Fuß mit 2 Spalten und 9 Zeilen</target>
           <note from="Developer" annotates="general" priority="2">Footer mit 2 Spalten/9 Zeilen</note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISMasterDocFooterVariant - EnumValue Col2Lines9 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 123988408 - EnumValue 4286678423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Footer with 2 columns/9 lines with logo</source>
-          <target>Fußzeilen mit 2 Spalten/9 Zeilen mit Logo</target>
+          <target>Fuß mit 2 Spalten/9 Zeilen mit Logo</target>
           <note from="Developer" annotates="general" priority="2">Footer mit 2 Spalten/9 Zeilen und Logo</note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISMasterDocFooterVariant - EnumValue Col2Lines9Logo - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 123988408 - EnumValue 2672704373 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Standard footer 4 columns/4 lines</source>
-          <target>Standard Fußzeilen mit 4 Spalten und 4 Zeilen</target>
+          <target>Standard Fuß 4 Spalten / 4 Zeilen</target>
           <note from="Developer" annotates="general" priority="2">Standardfooter 4 Spalten/4 Zeilen</note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISMasterDocFooterVariant - EnumValue Standard - Property Caption</note>
         </trans-unit>

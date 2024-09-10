@@ -39,6 +39,7 @@ page 50200 "HISSAP Interface Setup"
             {
                 Caption = 'Zerberus Sanction Check';
                 field("Sanction check active"; Rec."Sanction check active") { }
+                field("Allow using Pending Status"; Rec."Allow using Pending Status") { }
                 field("Save Response in Database"; Rec."Save Response in Database") { }
                 field("Transation Nos."; Rec."Transation Nos.") { }
                 field("S. Check Endpoint Address"; Rec."S. Check Endpoint Address") { }

@@ -194,7 +194,7 @@ codeunit 50141 HISSOAPWebServiceRequestMgt
 
         CurrXmlDocument.SetDeclaration(CurrXmlDeclaration);
         XMLDOMMgt.AddRootElementWithPrefix(CurrXmlDocument, 'Envelope', 's', SoapNamespaceTxt, EnvelopeXmlNode);
-        XMLDOMMgt.AddAttribute(EnvelopeXmlNode, 'xmlns:u', SecurityUtilityNamespaceTxt);
+        XMLDOMMgt.AddAttributeWithPrefix(EnvelopeXmlNode, 'u', 'xmlns', '', SecurityUtilityNamespaceTxt);
         XMLDOMMgt.AddElementWithPrefix(EnvelopeXmlNode, 'Header', '', 's', SoapNamespaceTxt, HeaderXmlNode);
 
         if (Username <> '') or (Password <> '') then begin
@@ -210,8 +210,8 @@ codeunit 50141 HISSOAPWebServiceRequestMgt
         end;
 
         XMLDOMMgt.AddElementWithPrefix(EnvelopeXmlNode, 'Body', '', 's', SoapNamespaceTxt, BodyXmlNode);
-        XMLDOMMgt.AddAttribute(BodyXmlNode, 'xmlns:xsi', SchemaInstanceNamespaceTxt);
-        XMLDOMMgt.AddAttribute(BodyXmlNode, 'xmlns:xsd', SchemaNamespaceTxt);
+        XMLDOMMgt.AddAttributeWithPrefix(BodyXmlNode, 'xsi', 'xmlns', '', SchemaInstanceNamespaceTxt);
+        XMLDOMMgt.AddAttributeWithPrefix(BodyXmlNode, 'xsd', 'xmlns', '', SchemaNamespaceTxt);
     end;
 
     local procedure CreateUUID(): Text
