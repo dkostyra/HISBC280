@@ -1,7 +1,7 @@
 enum 50043 HISMasterDocLayoutVariant
 {
     // ,Vendor,Customer,Job,Contact
-    value(0; "") { Caption = ''; }
+    value(0; "") { Caption = '', Locked = true; }
     value(1; Automotive) { Caption = 'Hörmann Automotive', Locked = true; }
     value(2; AutomotivePenzberg) { Caption = 'Hörmann Automotive Penzberg', Locked = true; }
     value(3; BauPlan) { Caption = 'Hörmann Bauplan', Locked = true; }

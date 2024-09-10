@@ -10051,14 +10051,12 @@
           <source>Do you want to overwrite the existing supplement lines for supplement %1?</source>
           <target>Möchten Sie die exitierenden Nachtragszeilen zu Nachtrag %1 überschreiben?</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit ImportPSPShortCalculation - NamedType ConfOverwrite</note>
         </trans-unit>
         <trans-unit id="Codeunit 2053174527 - Method 47526166 - NamedType 3639638489" size-unit="char" translate="yes" xml:space="preserve">
           <source>Supplement Number %1 is already present. Do you want to overwrite existing PSP Lines? Otherwise, new PSP Lines or Budget Lines will be added.</source>
           <target>Nachtragsnummer %1 existiert bereits. Möchten Sie die bestehenden PSP Zeilen überschreiben? Andernfalls werden neue PSP- oder Budgetzeilen hinzugefügt.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit ImportPSPShortCalculation - Method CheckNachtrag - NamedType ConfOverwrite</note>
         </trans-unit>
         <trans-unit id="Codeunit 2445496031 - NamedType 187812032" size-unit="char" translate="yes" xml:space="preserve">
@@ -10215,28 +10213,24 @@
           <source>Equipment Location</source>
           <target>Inventarlagerort</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page EquipmentLocationList - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 516852335 - Action 2566550706 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Update Location List</source>
           <target>Inventarlagerorte mit Lagerorten abgleichen</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page EquipmentLocationList - Action Update Location List - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 516852335 - Action 2566550706 - Method 1377591017 - NamedType 2132154681" size-unit="char" translate="yes" xml:space="preserve">
           <source>Please wait while checking Locations...</source>
           <target>Bitte warten Sie, während die Lagerorte geprüft werden...</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page EquipmentLocationList - Action Update Location List - Method OnAction - NamedType WaitForUpdateLabel</note>
         </trans-unit>
         <trans-unit id="Page 516852335 - Action 2566550706 - Method 1377591017 - NamedType 3750371842" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 Equipment Locations were created.</source>
           <target>%1 Inventarlagerorte wurden erstellt.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page EquipmentLocationList - Action Update Location List - Method OnAction - NamedType FinishMessageLabel</note>
         </trans-unit>
         <trans-unit id="Page 2266275841 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -20827,7 +20821,6 @@
           <source>Dimensions in PSP missing</source>
           <target>Es fehlen Dimensionen im PSP</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISDimensionsInPSPmissing - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2726803303 - Field 1246879160 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
@@ -21308,7 +21301,6 @@
           <source>Adv. Prod.Posting Group Filter</source>
           <target>Anzahlung Produktbuchungsgruppenfilter</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISAdvProdPostingGroupFilter - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2326893307 - Field 2364950909 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
@@ -24777,7 +24769,6 @@
           <source>NACE Code</source>
           <target>NACE Code</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISVendor - Field HISNACE Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2721309674 - Field 1653375717 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1936001480">
@@ -24823,24 +24814,21 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISWorkHourTemplate - Field HISDefault Start Time ZDE - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2004835084 - EnumValue 3939861283 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source></source>
-          <target></target>
+          <source>A</source>
+          <target>A</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum DocumentTypesResponsible - EnumValue A - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2004835084 - EnumValue 1557983838 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source></source>
-          <target></target>
+          <source>B</source>
+          <target>B</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum DocumentTypesResponsible - EnumValue B - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2004835084 - EnumValue 920287221 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source></source>
-          <target></target>
+          <source>C</source>
+          <target>C</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum DocumentTypesResponsible - EnumValue C - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2004835084 - EnumValue 2818324089 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -25671,13 +25659,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISJobDocumentPrintingVariant - EnumValue Shipment - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Enum 123988408 - EnumValue 18652612 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source></source>
-          <target></target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Enum HISMasterDocFooterVariant - EnumValue  - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Enum 123988408 - EnumValue 1657284978 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Footer with 2 volumns/9 lines</source>
           <target>Fuß mit 2 Spalten und 9 Zeilen</target>
@@ -25695,13 +25676,6 @@
           <target>Standard Fuß 4 Spalten / 4 Zeilen</target>
           <note from="Developer" annotates="general" priority="2">Standardfooter 4 Spalten/4 Zeilen</note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISMasterDocFooterVariant - EnumValue Standard - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Enum 2978695333 - EnumValue 18652612 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source></source>
-          <target></target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Enum HISMasterDocLayoutVariant - EnumValue  - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1922097829 - EnumValue 3610984946 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Addendum</source>

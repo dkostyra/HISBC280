@@ -62,8 +62,7 @@ report 50019 "HISJob Control 2 Excel"
                 j: Integer;
                 FieldString: Text;
             begin
-                Job.KVSPSACalcBudgetIndicators;
-                Job.KVSPSACalcProfitIndicators;
+                Job.KVSPSACalcIndicators();
 
                 EntryNo := 1;
                 EffortRangeBuffer.DeleteAll(false);
