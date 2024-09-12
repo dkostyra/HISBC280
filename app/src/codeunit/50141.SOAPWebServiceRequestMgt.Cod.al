@@ -11,9 +11,8 @@ codeunit 50141 HISSOAPWebServiceRequestMgt
         WebHttpContent: HttpContent;
         CurrentContentType: Text;
         RestHeaders: TextBuilder;
-        ContentTypeSet: Boolean;
         CannotSendRequestErr: label 'Request to %1 could not be sent by HttpClient.Send', Comment = 'Der Request an %1 konnten mit HttpClient.Send nicht gesendet werden.';
-        HttpRequestFailedErr: label 'Request to %1 failed with status code %2 and ReasonPhrase %3. Json Response: %4', Comment = 'Der Request an %1 schlug fehl mit dem Status Code %2 und ReasonPhrase %3. Json Response: %4';
+        HttpRequestFailedErr: label 'Request to %1 failed with status code %2 and ReasonPhrase %3. SOAP Response: %4', Comment = 'Der Request an %1 schlug fehl mit dem Status Code %2 und ReasonPhrase %3. Json Response: %4';
         SecurityUtilityNamespaceTxt: Label 'http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd', Locked = true;
         SecurityExtensionNamespaceTxt: Label 'http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd', Locked = true;
         SoapNamespaceTxt: Label 'http://schemas.xmlsoap.org/soap/envelope/', Locked = true;
@@ -23,7 +22,7 @@ codeunit 50141 HISSOAPWebServiceRequestMgt
 
 
     [NonDebuggable]
-    procedure Initialize(URI: Text; User: Text; BasisAuth: Boolean; SOAPAction: Text; IsZerberusTransaction: Boolean; Password: Text; ContentType: Text)
+    procedure Initialize(URI: Text; User: Text; BasisAuth: Boolean; SOAPAction: Text; Password: Text)
     begin
         WebHttpRequestMessage.Method := 'POST';
         WebHttpRequestMessage.SetRequestUri(URI);
@@ -32,8 +31,6 @@ codeunit 50141 HISSOAPWebServiceRequestMgt
         if SOAPAction <> '' then
             AddRequestHeader('SOAPAction', SOAPAction);
         SAPInterfaceSetup.Get();
-        if SAPInterfaceSetup."Sanction check active" AND IsZerberusTransaction then
-            SetContentType(ContentType);
     end;
 
     procedure AddRequestHeader(HeaderKey: Text; HeaderValue: Text)
@@ -43,9 +40,10 @@ codeunit 50141 HISSOAPWebServiceRequestMgt
         WebRequestHeaders.Add(HeaderKey, HeaderValue);
     end;
 
-    procedure AddBody(Body: Text)
+    procedure AddBody(Body: Text; ContentType: Text)
     begin
         WebHttpContent.WriteFrom(Body);
+        SetContentType(ContentType);
     end;
 
     procedure SetContentType(ContentType: Text)
@@ -79,9 +77,7 @@ codeunit 50141 HISSOAPWebServiceRequestMgt
         TotalDuration: Duration;
         SendSuccess: Boolean;
     begin
-        if ContentTypeSet then
-            WebHttpRequestMessage.Content(WebHttpContent);
-
+        WebHttpRequestMessage.Content(WebHttpContent);
         OnBeforeSend(WebHttpRequestMessage, WebHttpResponseMessage);
         StartDateTime := CurrentDateTime();
         WebHttpClient.Timeout(Timeout);
@@ -194,7 +190,7 @@ codeunit 50141 HISSOAPWebServiceRequestMgt
 
         CurrXmlDocument.SetDeclaration(CurrXmlDeclaration);
         XMLDOMMgt.AddRootElementWithPrefix(CurrXmlDocument, 'Envelope', 's', SoapNamespaceTxt, EnvelopeXmlNode);
-        XMLDOMMgt.AddAttributeWithPrefix(EnvelopeXmlNode, 'u', 'xmlns', '', SecurityUtilityNamespaceTxt);
+        XMLDOMMgt.AddNamespaceDeclaration(EnvelopeXmlNode, 'u', SecurityUtilityNamespaceTxt);
         XMLDOMMgt.AddElementWithPrefix(EnvelopeXmlNode, 'Header', '', 's', SoapNamespaceTxt, HeaderXmlNode);
 
         if (Username <> '') or (Password <> '') then begin
@@ -210,8 +206,8 @@ codeunit 50141 HISSOAPWebServiceRequestMgt
         end;
 
         XMLDOMMgt.AddElementWithPrefix(EnvelopeXmlNode, 'Body', '', 's', SoapNamespaceTxt, BodyXmlNode);
-        XMLDOMMgt.AddAttributeWithPrefix(BodyXmlNode, 'xsi', 'xmlns', '', SchemaInstanceNamespaceTxt);
-        XMLDOMMgt.AddAttributeWithPrefix(BodyXmlNode, 'xsd', 'xmlns', '', SchemaNamespaceTxt);
+        XMLDOMMgt.AddNamespaceDeclaration(BodyXmlNode, 'xsi', SchemaInstanceNamespaceTxt);
+        XMLDOMMgt.AddNamespaceDeclaration(BodyXmlNode, 'xsd', SchemaNamespaceTxt);
     end;
 
     local procedure CreateUUID(): Text
