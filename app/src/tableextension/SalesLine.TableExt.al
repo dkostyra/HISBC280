@@ -2,6 +2,16 @@ tableextension 50012 "HISSales Line" extends "Sales Line"
 {
     fields
     {
+        modify("No.")
+        {
+            trigger OnAfterValidate()
+            begin
+                if Rec."No." = '' then
+                    exit;
+
+                GetFAPostingDim();
+            end;
+        }
         modify("Job No.")
         {
             TableRelation = Job."No." where(Blocked = filter(" "),
@@ -32,6 +42,10 @@ tableextension 50012 "HISSales Line" extends "Sales Line"
             end;
         }
     }
+    trigger OnInsert()
+    begin
+        GetFAPostingDim();
+    end;
 
     procedure HISSetOrigSalesLine(SalesLine: Record "Sales Line")
     begin
@@ -54,4 +68,15 @@ tableextension 50012 "HISSales Line" extends "Sales Line"
     var
         OrigSalesLine: Record "Sales Line";
         OrigSalesLineSet: Boolean;
+
+    local procedure GetFAPostingDim()
+    var
+        FAPostingDimLoc: Record "HISFA Posting Type Dimensions";
+        DimensionManagement: codeunit DimensionManagement;
+    begin
+        if Rec.Type = Rec.Type::"Fixed Asset" then
+            FAPostingDimLoc.AssignFAPostingDim(FAPostingDimLoc."FA Posting Type"::Disposal,
+              false, Rec."Dimension Set ID");
+        DimensionManagement.UpdateGlobalDimFromDimSetID(Rec."Dimension Set ID", Rec."Shortcut Dimension 1 Code", Rec."Shortcut Dimension 2 Code");
+    end;
 }
