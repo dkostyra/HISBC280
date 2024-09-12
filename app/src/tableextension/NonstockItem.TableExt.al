@@ -48,4 +48,9 @@ tableextension 50094 "HISNonstock Item" extends "Nonstock Item"
             Description = 'HIS';
         }
     }
+
+    trigger OnBeforeInsert()
+    begin
+        Rec."HISCreation DateTime" := CurrentDateTime;
+    end;
 }

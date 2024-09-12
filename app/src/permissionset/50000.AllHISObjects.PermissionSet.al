@@ -201,7 +201,6 @@ permissionset 50000 HISAllHISObjects
         codeunit "HISExt. Job Document Header" = X,
         codeunit "HISExt. Job Jnl.-Check Line" = X,
         codeunit "HISExt. LoginManagement" = X,
-        codeunit "HISExt. Nonstock Item" = X,
         codeunit "HISExt. Post Job Document" = X,
         codeunit "HISExt. Prod. Order Component" = X,
         codeunit "HISExt. PSA Job Budget Line" = X,
