@@ -1,7 +1,21 @@
-tableextension 50018 "HISGen.Journal Line" extends "Gen. Journal Line"
+tableextension 50018 HISGenJournalLine extends "Gen. Journal Line"
 {
     fields
     {
+        modify("Bal. Account No.")
+        {
+            trigger OnAfterValidate()
+            begin
+                GetFAPostingTypeDim();
+            end;
+        }
+        modify("FA Posting Type")
+        {
+            trigger OnAfterValidate()
+            begin
+                GetFAPostingTypeDim();
+            end;
+        }
         field(50000; "HISShortcut Dimension 3 Code"; Code[20])
         {
             Caption = 'Shortcut Dimension 3 Code';
@@ -95,4 +109,18 @@ tableextension 50018 "HISGen.Journal Line" extends "Gen. Journal Line"
             Description = 'HIS.DAKO';
         }
     }
+
+    trigger OnInsert()
+    begin
+        GetFAPostingTypeDim();
+    end;
+
+    local procedure GetFAPostingTypeDim()
+    var
+        FAPostingTypeDimensionsLoc: Record "HISFA Posting Type Dimensions";
+        DimensionManagement: Codeunit DimensionManagement;
+    begin
+        FAPostingTypeDimensionsLoc.AssignFAPostingDim(Rec."FA Posting Type", Rec."FA Reclassification Entry", Rec."Dimension Set ID");
+        DimensionManagement.UpdateGlobalDimFromDimSetID(Rec."Dimension Set ID", Rec."Shortcut Dimension 1 Code", Rec."Shortcut Dimension 2 Code");
+    end;
 }

@@ -1,4 +1,4 @@
-tableextension 50012 "HISSales Line" extends "Sales Line"
+tableextension 50012 HISSalesLine extends "Sales Line"
 {
     fields
     {
@@ -6,6 +6,16 @@ tableextension 50012 "HISSales Line" extends "Sales Line"
         {
             TableRelation = Job."No." where(Blocked = filter(" "),
                                              Status = filter(<> Completed));
+        }
+        modify("No.")
+        {
+            trigger OnAfterValidate()
+            begin
+                if Rec."No." = '' then
+                    exit;
+
+                GetFAPostingTypeDim();
+            end;
         }
         field(50000; "HISCustomer Reference"; Code[30])
         {
@@ -32,6 +42,10 @@ tableextension 50012 "HISSales Line" extends "Sales Line"
             end;
         }
     }
+    trigger OnInsert()
+    begin
+        GetFAPostingTypeDim();
+    end;
 
     procedure HISSetOrigSalesLine(SalesLine: Record "Sales Line")
     begin
@@ -54,4 +68,16 @@ tableextension 50012 "HISSales Line" extends "Sales Line"
     var
         OrigSalesLine: Record "Sales Line";
         OrigSalesLineSet: Boolean;
+
+    local procedure GetFAPostingTypeDim()
+    var
+        FAPostingDimLoc: Record "HISFA Posting Type Dimensions";
+        DimensionManagement: Codeunit DimensionManagement;
+    begin
+        if Rec.Type <> Enum::"Sales Line Type"::"Fixed Asset" then
+            exit;
+
+        FAPostingDimLoc.AssignFAPostingDim(Enum::"Gen. Journal Line FA Posting Type"::Disposal, false, Rec."Dimension Set ID");
+        DimensionManagement.UpdateGlobalDimFromDimSetID(Rec."Dimension Set ID", Rec."Shortcut Dimension 1 Code", Rec."Shortcut Dimension 2 Code");
+    end;
 }

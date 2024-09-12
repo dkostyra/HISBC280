@@ -54,10 +54,16 @@ tableextension 50038 HISJob extends Job
                 JobStatusBudgetModifCheck: Codeunit HISJobStatusBudgetModifCheck;
                 C_KVS_NoAllowancetoChangeStatusErr: Label 'You have, regarding to field %1 in user setup, no allowance to change the job status.';
             begin
-                if Rec.Status <> xRec.Status then
+                if Rec.Status <> xRec.Status then begin
                     if JobStatusBudgetModifCheck.RecordMustBeChecked() then
                         Error(C_KVS_NoAllowancetoChangeStatusErr, UserSetupLoc.FieldCaption("HISAllow Job Status Change"));
+                    if Rec.Status = Enum::"Job Status"::Completed then begin
+                        UserSetupLoc.Get(UserId);
+                        UserSetupLoc.TestField("HISSet Job Status to Completed", true);
+                    end;
+                end;
             end;
+
         }
         field(50000; "HISPostings Allowed Until"; Date)
         {
