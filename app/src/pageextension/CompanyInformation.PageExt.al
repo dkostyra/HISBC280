@@ -51,9 +51,13 @@ pageextension 50001 "HISCompany Information" extends "Company Information"
                 ApplicationArea = All;
                 Caption = 'Company Locations';
                 Image = Home;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = page "HISCompany Location List";
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref(HISCompanyLocations_Promoted; HISCompanyLocations)
+            {
             }
         }
     }

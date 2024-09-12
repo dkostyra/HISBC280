@@ -52,8 +52,6 @@ pageextension 50131 "HISCatalog Item Card" extends "Catalog Item Card"
                 ApplicationArea = All;
                 Caption = 'Update Items';
                 Image = UpdateDescription;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -80,9 +78,6 @@ pageextension 50131 "HISCatalog Item Card" extends "Catalog Item Card"
                 ApplicationArea = All;
                 Caption = 'Excel Import/Export';
                 Image = Excel;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -90,6 +85,18 @@ pageextension 50131 "HISCatalog Item Card" extends "Catalog Item Card"
                 begin
                     ExcelMappingHeader.RunExcelDefinition(Page::"Catalog Item Card");
                 end;
+            }
+        }
+        addfirst(Category_Process)
+        {
+            actionref("HISExcel Export/Import_Promoted"; "HISExcel Export/Import")
+            {
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("HISUpdate Item_Promoted"; "HISUpdate Item")
+            {
             }
         }
     }

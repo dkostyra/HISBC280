@@ -7218,6 +7218,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISSAP Interface Setup - Field Accounting Unit - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1062103446 - Field 2598532640 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>If the sanction check has not been performed, the status is pending. If you activate this field, you may use the customer or vendor without completing the sanction check.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISSAP Interface Setup - Field Allow using Pending Status - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 1062103446 - Field 2598532640 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Allow using Pending Status</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -7298,10 +7303,10 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISSAP Interface Setup - Field Sanction check active - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 1062103446 - Field 4166482438 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Sanction Check Password</source>
+        <trans-unit id="Table 1062103446 - Field 3784568471 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sanction Check Password Guid</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISSAP Interface Setup - Field Sanction Check Password - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISSAP Interface Setup - Field Sanction Check Password GUID - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1062103446 - Field 1441249517 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sanction Check Username</source>
@@ -8469,7 +8474,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSOAPWebServiceRequestMgt - NamedType CannotSendRequestErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 4097864191 - NamedType 1695660489" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Request to %1 failed with status code %2 and ReasonPhrase %3. Json Response: %4</source>
+          <source>Request to %1 failed with status code %2 and ReasonPhrase %3. SOAP Response: %4</source>
           <note from="Developer" annotates="general" priority="2">Der Request an %1 schlug fehl mit dem Status Code %2 und ReasonPhrase %3. Json Response: %4</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSOAPWebServiceRequestMgt - NamedType HttpRequestFailedErr</note>
         </trans-unit>
@@ -10928,11 +10933,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming HR Data Error List - Control GetErrorMessage - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2485361476 - Property 2019332006" size-unit="char" translate="yes" xml:space="preserve">
-          <source>New,Process,Reports,General</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming SAP G/L Data List - Property PromotedActionCategories</note>
-        </trans-unit>
         <trans-unit id="Page 2485361476 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Incoming SAP G/L Data List</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -10962,6 +10962,16 @@
           <source>Transfer G/L Data</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming SAP G/L Data List - Action Transfer G/L Data - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2485361476 - Action 1587086413 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <note from="Developer" annotates="general" priority="2">Generated from the PromotedActionCategories property index 3.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming SAP G/L Data List - Action Category_Category4 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2485361476 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process</source>
+          <note from="Developer" annotates="general" priority="2">Generated from the PromotedActionCategories property index 1.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming SAP G/L Data List - Action Category_Process - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 542560973 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Insurance Scope of Cov. Sub</source>
@@ -12288,6 +12298,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISSAP Interface Setup - Control Zerberus Sanction Check - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1062103446 - Control 2088001718 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sanction Check Password</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISSAP Interface Setup - Control SanctionCheckPassword - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1062103446 - Action 1231451357 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>County Code Mapping</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -12403,20 +12418,20 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISTravel Expenses fix rate - Action F&amp;unctions - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2469648720 - Action 95596778 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Flat rate Accommodation Allocate</source>
+        <trans-unit id="Page 2469648720 - Action 2788543846 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Clear Page</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISTravel Expenses fix rate - Action &amp;Flat rate Accommodation Allocate - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISTravel Expenses fix rate - Action ClearPage - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2469648720 - Action 2173385693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Dimensions</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISTravel Expenses fix rate - Action Dimensions - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2469648720 - Action 2228443815 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Clear Page</source>
+        <trans-unit id="Page 2469648720 - Action 641215156 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Flat rate Accommodation Allocate</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISTravel Expenses fix rate - Action Form &amp;empty - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISTravel Expenses fix rate - Action FlatrateAccommodationAllocate - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 973218339 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>User Responsibilities</source>
@@ -12432,11 +12447,6 @@
           <source>Vendor Notes Sub</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISVendor Notes Sub - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2277508155 - Property 2019332006" size-unit="char" translate="yes" xml:space="preserve">
-          <source>New,Process,Reports,General</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Incoming HR Cockpit Data Card - Property PromotedActionCategories</note>
         </trans-unit>
         <trans-unit id="Page 2277508155 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Incoming HR Cockpit Data Card</source>
@@ -12472,6 +12482,16 @@
           <source>Transfer HR Data</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Incoming HR Cockpit Data Card - Action TransferHRData - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2277508155 - Action 1587086413 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <note from="Developer" annotates="general" priority="2">Generated from the PromotedActionCategories property index 3.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Incoming HR Cockpit Data Card - Action Category_Category4 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2277508155 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process</source>
+          <note from="Developer" annotates="general" priority="2">Generated from the PromotedActionCategories property index 1.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Incoming HR Cockpit Data Card - Action Category_Process - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1364457097 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Incoming HR Cockpit Data List</source>

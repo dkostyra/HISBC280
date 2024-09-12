@@ -253,9 +253,6 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
                     ApplicationArea = All;
                     Caption = 'Job Reporting';
                     Image = "Report";
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -272,8 +269,6 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
                     ApplicationArea = All;
                     Caption = 'Job Costs';
                     Image = "Report";
-                    Promoted = true;
-                    PromotedCategory = "Report";
 
                     trigger OnAction()
                     var
@@ -291,6 +286,18 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
                             Message(HISNoPSPFoundMsg, Rec."No.");
                     end;
                 }
+            }
+        }
+        addfirst(Category_Report)
+        {
+            actionref(HISJobReporting_Promoted; HISJobReporting)
+            {
+            }
+        }
+        addlast(Category_Report)
+        {
+            actionref(HISJobCosts_Promoted; HISJobCosts)
+            {
             }
         }
     }

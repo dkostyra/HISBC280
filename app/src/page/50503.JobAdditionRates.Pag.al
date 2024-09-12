@@ -46,9 +46,6 @@ page 50503 HISJobAdditionRates
             {
                 Caption = 'Create Job Specific Additions';
                 Image = SuggestLines;
-                Promoted = true;
-                PromotedCategory = New;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -61,9 +58,22 @@ page 50503 HISJobAdditionRates
             {
                 Caption = 'Update Additions';
                 Image = ExecuteBatch;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = report HISUpdateAddition;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_New)
+            {
+                actionref(CreateJobSpecLines_Promoted; CreateJobSpecLines)
+                {
+                }
+            }
+            group(Category_Process)
+            {
+                actionref(UpdateAdditions_Promoted; UpdateAdditions)
+                {
+                }
             }
         }
     }

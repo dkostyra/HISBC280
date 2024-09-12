@@ -463,8 +463,6 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     ApplicationArea = All;
                     Caption = 'Linked Jobs';
                     Image = Job;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -484,8 +482,6 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     Caption = 'Job Addition Rates';
                     Enabled = false;
                     Image = LineDiscount;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     RunObject = page HISJobAdditionRates;
                     RunPageLink = JobNo = field("No.");
                     RunPageView = sorting(ResponsibilityCenter, JobNo, AdditionCode, GeneralProductPostingGroup, StartingDate);
@@ -516,8 +512,6 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     ApplicationArea = All;
                     Caption = 'Copy Job';
                     Image = Copy;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -571,8 +565,6 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                 ApplicationArea = All;
                 Caption = 'Job Costs';
                 Image = "Report";
-                Promoted = true;
-                PromotedCategory = "Report";
 
                 trigger OnAction()
                 var
@@ -597,9 +589,6 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     ApplicationArea = All;
                     Caption = 'Job Reporting';
                     Image = "Report";
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -613,9 +602,6 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     ApplicationArea = All;
                     Caption = 'Directory Folder Construction Management';
                     Image = "Report";
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -629,9 +615,6 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     ApplicationArea = All;
                     Caption = 'Project label construction folder';
                     Image = "Report";
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -645,9 +628,6 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     ApplicationArea = All;
                     Caption = 'Order opening';
                     Image = "Report";
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -664,15 +644,48 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     ApplicationArea = All;
                     Caption = 'Create Job Shipment';
                     Image = CreateDocument;
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
                         Rec.CreateJobShipment(Rec);
                     end;
                 }
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref(HISLinkedJobs_Promoted; HISLinkedJobs)
+            {
+            }
+            actionref(HISKVS_JobAdditionRates_Promoted; HISKVS_JobAdditionRates)
+            {
+            }
+            actionref(HISCopyJob_Promoted; HISCopyJob)
+            {
+            }
+        }
+        addfirst(Category_Report)
+        {
+            actionref(HISJobReporting_Promoted; HISJobReporting)
+            {
+            }
+            actionref(HISDirectoryContrMgt_Promoted; HISDirectoryContrMgt)
+            {
+            }
+            actionref(HISProjectLabelConstr_Promoted; HISProjectLabelConstr)
+            {
+            }
+            actionref(HISOrderOpening_Promoted; HISOrderOpening)
+            {
+            }
+            actionref(HISCreateJobShipment_Promoted; HISCreateJobShipment)
+            {
+            }
+        }
+        addlast(Category_Report)
+        {
+            actionref("HISJob Costs_Promoted"; "HISJob Costs")
+            {
             }
         }
     }

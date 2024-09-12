@@ -162,9 +162,6 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
                     ApplicationArea = All;
                     Caption = 'Job Reporting';
                     Image = "Report";
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -176,6 +173,12 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
                         HISJobReportingSubscribers.PrintJobReporting(JobLoc);
                     end;
                 }
+            }
+        }
+        addfirst(Category_Report)
+        {
+            actionref(HISJobReporting_Promoted; HISJobReporting)
+            {
             }
         }
     }

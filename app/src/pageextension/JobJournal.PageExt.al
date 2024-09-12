@@ -51,8 +51,6 @@ pageextension 50069 "HISJob Journal" extends "Job Journal"
                 ApplicationArea = All;
                 Caption = 'Explode BOM';
                 Image = ExplodeBOM;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = codeunit "HISBOM-Explode Job Journal";
             }
         }
@@ -63,8 +61,6 @@ pageextension 50069 "HISJob Journal" extends "Job Journal"
                 ApplicationArea = All;
                 Caption = 'CSV Import';
                 Image = Import;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -73,6 +69,15 @@ pageextension 50069 "HISJob Journal" extends "Job Journal"
                     OPPCSVPortLoc.SetRange("Table Caption", Rec.TableCaption);
                     Page.Run(Page::"OPP CSV Port List", OPPCSVPortLoc);
                 end;
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("HISCodeunit BOM-Explode Job Journal_Promoted"; "HISCodeunit BOM-Explode Job Journal")
+            {
+            }
+            actionref(HISCSVImport_Promoted; HISCSVImport)
+            {
             }
         }
     }

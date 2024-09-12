@@ -131,9 +131,6 @@ page 50033 "HISAudit Card"
             {
                 Caption = 'Release';
                 Image = ReleaseDoc;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -144,9 +141,6 @@ page 50033 "HISAudit Card"
             {
                 Caption = 'Reopen';
                 Image = ReOpen;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -157,9 +151,6 @@ page 50033 "HISAudit Card"
             {
                 Caption = 'Audit LIst';
                 Image = ListPage;
-                Promoted = true;
-                PromotedCategory = "Report";
-                PromotedIsBig = true;
                 RunObject = page "HISAudit List";
                 RunPageOnRec = true;
                 RunPageView = sorting("Audit Type Code", "Audit Type", "Audit Reference");
@@ -175,6 +166,24 @@ page 50033 "HISAudit Card"
                         Rec.Modify();
                     end;
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                actionref(Release_Promoted; Release)
+                {
+                }
+                actionref(Reopen_Promoted; Reopen)
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                actionref(List_Promoted; List)
+                {
+                }
             }
         }
     }

@@ -33,12 +33,16 @@ pageextension 50130 "HISResponsibility Center List" extends "Responsibility Cent
                     ApplicationArea = All;
                     Caption = 'Job Addition Rates';
                     Image = LineDiscount;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     RunObject = page HISAdditionRates;
                     RunPageLink = ResponsibilityCenter = field(Code);
                     RunPageView = sorting(ResponsibilityCenter, JobNo, AdditionCode, GeneralProductPostingGroup, StartingDate);
                 }
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref(HISJobAdditionRates_Promoted; HISJobAdditionRates)
+            {
             }
         }
     }

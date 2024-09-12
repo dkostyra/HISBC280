@@ -316,7 +316,7 @@ report 50001 "VAT Statement AT"
 
     trigger OnInitReport()
     begin
-        FeatureTelemetry.LogUptake('1000HK7', ATVATTok, Enum::"Feature Uptake Status"::Discovered);
+        // FeatureTelemetry.LogUptake('1000HK7', ATVATTok, Enum::"Feature Uptake Status"::Discovered);
     end;
 
     trigger OnPostReport()
@@ -334,7 +334,7 @@ report 50001 "VAT Statement AT"
         ToFile: Text;
         PdfFileName: Text;
     begin
-        FeatureTelemetry.LogUptake('1000HK8', ATVATTok, Enum::"Feature Uptake Status"::"Used");
+        // FeatureTelemetry.LogUptake('1000HK8', ATVATTok, Enum::"Feature Uptake Status"::"Used");
         if TestFdfFileName = '' then begin
             PdfFileName := FileManagement.ServerTempFileName('pdf');
             if not Upload('', '', PDFFormatTxt, '', PdfFileName) then
@@ -360,7 +360,7 @@ report 50001 "VAT Statement AT"
             FileManagement.CopyServerFile(FDFFileName, TestFdfFileName, true);
             FileManagement.CopyServerFile(XMLFileName, TestXmlFileName, true);
         end;
-        FeatureTelemetry.LogUsage('1000HK9', ATVATTok, 'AT VAT Report Printed');
+        // FeatureTelemetry.LogUsage('1000HK9', ATVATTok, 'AT VAT Report Printed');
     end;
 
     trigger OnPreReport()
@@ -378,7 +378,7 @@ report 50001 "VAT Statement AT"
         Companyinfo: Record "Company Information";
         GLAcc: Record "G/L Account";
         VATEntries: Record "VAT Entry";
-        FeatureTelemetry: Codeunit "Feature Telemetry";
+        //FeatureTelemetry: Codeunit "Feature Telemetry";
         FileManagement: Codeunit "File Management";
         XMLFile: File;
         FDFFile: File;
@@ -535,22 +535,19 @@ report 50001 "VAT Statement AT"
         CalcPosition("VAT Statement Line"."Row No.");
     end;
 
-    [Scope('OnPrem')]
-    procedure CalcPosition(Index: Code[10])
+    local procedure CalcPosition(Index: Code[10])
     begin
         if Evaluate(ArrayIndex, Index) then
             if (ArrayIndex > 0) and (ArrayIndex <= ArrayLen(Position)) then
                 Position[ArrayIndex] := Position[ArrayIndex] + Amount;
     end;
 
-    [Scope('OnPrem')]
-    procedure FormatDecimal(InputDecimal: Decimal): Text[30]
+    local procedure FormatDecimal(InputDecimal: Decimal): Text[30]
     begin
         exit(ConvertStr(Format(InputDecimal, 0, '<Sign><integer><decimals,3>'), ',', '.'));
     end;
 
-    [Scope('OnPrem')]
-    procedure CheckPositionnumbers()
+    local procedure CheckPositionnumbers()
     begin
         if Position[1000] < 0 then
             Error(TaxRevMustBeEnteredErr);

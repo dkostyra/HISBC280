@@ -37,9 +37,16 @@ page 50502 HISAdditionRates
             {
                 Caption = 'Update Additions';
                 Image = ExecuteBatch;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = report HISUpdateAddition;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                actionref("Update Additions_Promoted"; "Update Additions")
+                {
+                }
             }
         }
     }

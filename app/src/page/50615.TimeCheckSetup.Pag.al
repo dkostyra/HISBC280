@@ -53,10 +53,16 @@ page 50615 "HISTime Check Setup"
             {
                 Caption = 'Work Templates';
                 Image = AbsenceCalendar;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 RunObject = page "Work-Hour Templates";
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                actionref(WorkHourTemplates_Promoted; WorkHourTemplates)
+                {
+                }
             }
         }
     }

@@ -9,7 +9,6 @@ pageextension 50150 "HISBin List" extends "Bin List"
                 ApplicationArea = All;
                 Caption = 'Filter on Avail. Items';
                 Image = FilterLines;
-                Promoted = true;
 
                 trigger OnAction()
                 begin
@@ -17,6 +16,12 @@ pageextension 50150 "HISBin List" extends "Bin List"
                     FilterOnAvailableItem();
                     CurrPage.Update();
                 end;
+            }
+        }
+        addlast(Category_New)
+        {
+            actionref("HISFilter on Avail. Items_Promoted"; "HISFilter on Avail. Items")
+            {
             }
         }
     }

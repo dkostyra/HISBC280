@@ -1,4 +1,4 @@
-codeunit 50210 "HISZerberusSanctionCheckMgt"
+codeunit 50210 HISZerberusSanctionCheckMgt
 {
     TableNo = "Job Queue Entry";
 
@@ -76,7 +76,7 @@ codeunit 50210 "HISZerberusSanctionCheckMgt"
         FieldRefLoc: FieldRef;
     begin
         // Field No.  Name                    DataType    Value
-        // 91002    HISSanctionBlocked        Boolean     
+        // 91002    HISSanctionBlocked        Boolean
         // 91001    Skip Sanction Check     Boolean
         // 91000    Sanction Check Status   Option      Pending,Failed,Passed,Not Required,Skipped
         // IF NOT SanctionDataProtocolLoc.GET(TransationNoPar,TypePar,NoPar) THEN BEGIN
@@ -155,10 +155,10 @@ codeunit 50210 "HISZerberusSanctionCheckMgt"
         TransferExtendedTextLoc: Codeunit "Transfer Extended Text";
         SanctionCheckRecordRef: RecordRef;
         MyInStream: InStream;
-        MyOutStream: OutStream;
-        BodyTextLoc: Text;
         C_AttachmentName: Label 'Overview of Sanction Check of %1 %2';
         TransferFiltersErr: Label 'Transfer Filters';
+        MyOutStream: OutStream;
+        BodyTextLoc: Text;
     begin
         CheckSetup();
         CompInfoLoc.Get();
@@ -171,7 +171,7 @@ codeunit 50210 "HISZerberusSanctionCheckMgt"
             TempEmailItemLoc.Initialize();
 #pragma warning disable AA0139
             TempEmailItemLoc."From Name" := CompanyName;
-#pragma warning restore AA0139            
+#pragma warning restore AA0139
             TempEmailItemLoc."From Address" := CompInfoLoc."E-Mail";
             TempEmailItemLoc."Send to" := SAPInterfaceSetup."S. Check E-Mail Recipient";
             TempEmailItemLoc.Subject := SAPInterfaceSetup."E-Mail Subject";
@@ -202,7 +202,7 @@ codeunit 50210 "HISZerberusSanctionCheckMgt"
         ExtendedTextHeader.Reset();
         ExtendedTextHeader.SetRange("Table Name", ExtendedTextHeader."Table Name"::"Standard Text");
         ExtendedTextHeader.SetRange("No.", StandardTextCode);
-        EXIT(ReadLines(TempExtendedTextLine, ExtendedTextHeader, Date, LanguageCode));
+        exit(ReadLines(TempExtendedTextLine, ExtendedTextHeader, Date, LanguageCode));
     end;
 
     internal procedure ReadLines(var TempExtendedTextLine: Record "Extended Text Line" temporary; var ExtendedTextHeader: Record "Extended Text Header"; DocDate: Date; LanguageCode: Code[10]): Boolean
@@ -265,9 +265,8 @@ codeunit 50210 "HISZerberusSanctionCheckMgt"
                 oneText += TempExtendedTextLine.Text;
                 if TempExtendedTextLine.KVSKBASeparator = TempExtendedTextLine.KVSKBASeparator::"Carriage Return" then
                     oneText := oneText + Format(Cr) + Format(Lf);
-
             until TempExtendedTextLine.Next() = 0;
-        END;
+        end;
         TempExtendedTextLine.DeleteAll();
     end;
 
@@ -446,7 +445,8 @@ codeunit 50210 "HISZerberusSanctionCheckMgt"
         if not SAPInterfaceSetup."Sanction check active" then
             exit(false);
         SAPInterfaceSetup.TestField("S. Check Endpoint Address");
-        SAPInterfaceSetup.TestField("Sanction Check Password");
+        if IsNullGuid(SAPInterfaceSetup."Sanction Check Password GUID") then
+            SAPInterfaceSetup.FieldError("Sanction Check Password GUID");
         SAPInterfaceSetup.TestField("Sanction Check Username");
         SAPInterfaceSetup.TestField("Transation Nos.");
         exit(true);
@@ -658,12 +658,12 @@ codeunit 50210 "HISZerberusSanctionCheckMgt"
             SanctionDataProtocolLoc."Position of the audit log ID" := GetValueFromBuffer(TempAuditItemElementXMLBufferLoc, 'AUDITPOS');
             SanctionDataProtocolLoc."Date of the check in Zerberus" := ConvertDate(GetValueFromBuffer(TempAuditItemElementXMLBufferLoc, 'AEDAT'));
             Evaluate(SanctionDataProtocolLoc."Time of testing in Zerberus", GetValueFromBuffer(TempAuditItemElementXMLBufferLoc, 'AEZET'));
-#pragma warning disable AA0139        
+#pragma warning disable AA0139
             SanctionDataProtocolLoc."SAP User ID" := GetValueFromBuffer(TempAuditItemElementXMLBufferLoc, 'AENAM');
 #pragma warning restore AA0139
-#pragma warning disable AA0139        
+#pragma warning disable AA0139
             SanctionDataProtocolLoc."Version No. of Sanc. List" := GetValueFromBuffer(TempAuditItemElementXMLBufferLoc, 'DPLVERSION');
-#pragma warning restore AA0139            
+#pragma warning restore AA0139
             SanctionDataProtocolLoc."ID of the audit log" := IDOfAuditLogLoc;
             case GetValueFromBuffer(TempAuditItemElementXMLBufferLoc, 'CHECKSTATUS') of
                 'OKAY':
@@ -711,7 +711,7 @@ codeunit 50210 "HISZerberusSanctionCheckMgt"
         FieldRefValueLoc: Integer;
     begin
         // Field No.  Name                    DataType    Value
-        // 91002    HISSanctionBlocked      Boolean      
+        // 91002    HISSanctionBlocked      Boolean
         // 91001    Skip Sanction Check     Boolean
         // 91000    Sanction Check Status   Option      Pending,Failed,Passed,Not Required,Skipped
 
@@ -749,19 +749,20 @@ codeunit 50210 "HISZerberusSanctionCheckMgt"
         RecRefLoc.Modify();
     end;
 
+    [NonDebuggable]
     local procedure RunCheck(var SanctionDataProtocol: Record "HISSanction Data Protocol")
     var
         ResponseInStream: InStream;
         ResponseOutStream: OutStream;
+        RequestXmlText: Text;
         CurrXmlDocument: XmlDocument;
         BodyXmlNode: XmlNode;
-        RequestXmlText: Text;
     begin
         // Build Request
         StartDateTime := CreateDateTime(Today, Time);
         Clear(SOAPWebServiceRequestMgt);
-        SOAPWebServiceRequestMgt.Initialize(SAPInterfaceSetup."S. Check Endpoint Address" + SAPInterfaceSetup."S. Check Endpoint Address 2", SAPInterfaceSetup."Sanction Check Username", true, 'http://sap.com/xi/WebService/soap1.1', SAPInterfaceSetup."Sanction Check Password");
-        SOAPWebServiceRequestMgt.CreateEnvelope(CurrXmlDocument, BodyXmlNode, SAPInterfaceSetup."Sanction Check Username", SAPInterfaceSetup."Sanction Check Password");
+        SOAPWebServiceRequestMgt.Initialize(SAPInterfaceSetup."S. Check Endpoint Address" + SAPInterfaceSetup."S. Check Endpoint Address 2", SAPInterfaceSetup."Sanction Check Username", true, 'http://sap.com/xi/WebService/soap1.1', SAPInterfaceSetup."Sanction Check Password GUID");
+        SOAPWebServiceRequestMgt.CreateEnvelope(CurrXmlDocument, BodyXmlNode, SAPInterfaceSetup."Sanction Check Username", SAPInterfaceSetup.GetPassword());
         BuildRequestBody(CurrXmlDocument, SanctionDataProtocol, BodyXmlNode);
         CurrXmlDocument.WriteTo(RequestXmlText);
         SOAPWebServiceRequestMgt.AddBody(RequestXmlText, 'application/xml');
@@ -900,5 +901,4 @@ codeunit 50210 "HISZerberusSanctionCheckMgt"
             SetSanctionCheckStatusPendingOnVend(Rec, false);
     end;
     #endregion
-
 }

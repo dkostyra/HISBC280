@@ -32,8 +32,6 @@ page 50501 HISAdditions
             {
                 Caption = 'Rates';
                 Image = SetupLines;
-                Promoted = true;
-                PromotedIsBig = true;
                 RunObject = page HISAdditionRates;
                 RunPageLink = AdditionCode = field(Code);
                 RunPageView = sorting(AdditionCode, GeneralProductPostingGroup, StartingDate);
@@ -45,9 +43,22 @@ page 50501 HISAdditions
             {
                 Caption = 'Update Additions';
                 Image = ExecuteBatch;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = report HISUpdateAddition;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_New)
+            {
+                actionref(Rates_Promoted; Rates)
+                {
+                }
+            }
+            group(Category_Process)
+            {
+                actionref("Update Additions_Promoted"; "Update Additions")
+                {
+                }
             }
         }
     }

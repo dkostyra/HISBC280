@@ -9,8 +9,6 @@ pageextension 50019 "HISGeneral Journal" extends "General Journal"
                 ApplicationArea = All;
                 Caption = 'CSV Import';
                 Image = Import;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -28,9 +26,6 @@ pageextension 50019 "HISGeneral Journal" extends "General Journal"
                 ApplicationArea = All;
                 Caption = 'Excel Import/Export';
                 Image = Excel;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -94,6 +89,18 @@ pageextension 50019 "HISGeneral Journal" extends "General Journal"
                         rpCashPool.RunModal();
                     end;
                 }
+            }
+        }
+        addfirst(Category_Process)
+        {
+            actionref("HISExcel Export/Import_Promoted"; "HISExcel Export/Import")
+            {
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref(HISCSVImport_Promoted; HISCSVImport)
+            {
             }
         }
     }

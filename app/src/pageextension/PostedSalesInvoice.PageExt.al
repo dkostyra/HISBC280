@@ -21,8 +21,6 @@ pageextension 50049 "HISPosted Sales Invoice" extends "Posted Sales Invoice"
                 ApplicationArea = All;
                 Caption = 'New Audit';
                 Image = Answers;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -30,6 +28,12 @@ pageextension 50049 "HISPosted Sales Invoice" extends "Posted Sales Invoice"
                 begin
                     NewAuditMgt.CreateAudit(Enum::HISAuditType::Customer, Rec."Sell-to Customer No.", Enum::HISAuditDocumentType::"Posted Sales Invoice", Rec."No.", '', Rec."Document Date", Rec."KVSPSAJob No.");
                 end;
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("HISNew Audit_Promoted"; "HISNew Audit")
+            {
             }
         }
     }

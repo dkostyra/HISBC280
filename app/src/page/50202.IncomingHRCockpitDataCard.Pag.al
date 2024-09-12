@@ -7,7 +7,6 @@ page 50202 "Incoming HR Cockpit Data Card"
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = Document;
-    PromotedActionCategories = 'New,Process,Reports,General';
     SourceTable = HISSAPIncomingHRCockpitDataHdr;
 
     layout
@@ -39,9 +38,6 @@ page 50202 "Incoming HR Cockpit Data Card"
             {
                 Caption = 'Incoming HR Data Error List';
                 Image = Log;
-                Promoted = true;
-                PromotedCategory = Category4;
-                PromotedIsBig = true;
                 RunObject = page "HISIncoming HR Data Error List";
                 RunPageLink = "Inc. HR Data Header Entry No." = field("Entry No.");
             }
@@ -52,9 +48,6 @@ page 50202 "Incoming HR Cockpit Data Card"
             {
                 Caption = 'Transfer HR Data';
                 Image = TransferToLines;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -69,9 +62,6 @@ page 50202 "Incoming HR Cockpit Data Card"
             {
                 Caption = 'Check HR Data';
                 Image = CheckList;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -85,8 +75,6 @@ page 50202 "Incoming HR Cockpit Data Card"
             {
                 Caption = 'Ignore Error Log';
                 Image = ClearLog;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -94,6 +82,31 @@ page 50202 "Incoming HR Cockpit Data Card"
                 begin
                     SAPIncomingHRCockpitData.IgnoreErrorLog(Rec);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
+
+                actionref(TransferHRData_Promoted; TransferHRData)
+                {
+                }
+                actionref(CheckHRData_Promoted; CheckHRData)
+                {
+                }
+                actionref(IgnoreErrorLog_Promoted; IgnoreErrorLog)
+                {
+                }
+            }
+            group(Category_Category4)
+            {
+                Caption = 'General', Comment = 'Generated from the PromotedActionCategories property index 3.';
+
+                actionref("Incoming HR Data Error List_Promoted"; "Incoming HR Data Error List")
+                {
+                }
             }
         }
     }

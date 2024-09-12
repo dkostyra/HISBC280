@@ -3,6 +3,276 @@
   <file datatype="xml" source-language="en-US" target-language="de-DE" original="HIS_AddOn.g.xlf">
     <body>
       <group id="body">
+        <trans-unit id="Report 464408345 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update VAT Statement Template</source>
+          <target>[MwSt.-Abrechnungsvorlage aktualisieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Update VAT Statement Template - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 464408345 - NamedType 964690249" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please specify a VAT Statement Template Name.</source>
+          <target>Geben Sie einen Namen für die MwSt.-Abrechnungsvorlage an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Update VAT Statement Template - NamedType SpecifyVATStatementTemplateNameErr</note>
+        </trans-unit>
+        <trans-unit id="Report 464408345 - Control 2346885236 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Options</source>
+          <target>Optionen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Update VAT Statement Template - Control Options - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 464408345 - Control 2295713292 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT Product Posting Groups for fixed rate agricultural and forestry businesses</source>
+          <target>MwSt.-Produktbuchungsgruppen für land- und forstwirtschaftliche Unternehmen mit festem Umrechnungssatz</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Update VAT Statement Template - Control Agriculture VAT Prod. Post. Gr. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 464408345 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies a description of the record.</source>
+          <target>Gibt eine Beschreibung des Datensatzes an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Update VAT Statement Template - Control Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 464408345 - Control 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <target>Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Update VAT Statement Template - Control Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 464408345 - Control 3330080851 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the VAT statement template name that you want to update, such as UVA-2009 or VAT-2010.</source>
+          <target>Gibt den Namen der MwSt.-Abrechnungsvorlage an, die Sie aktualisieren möchten, z. B. UVA-2009 oder MwSt.-2010.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Update VAT Statement Template - Control VATStatementTemplateName - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 464408345 - Control 3330080851 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT Statement Template Name</source>
+          <target>Name der MwSt.-Abrechnungsvorlage</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Update VAT Statement Template - Control VATStatementTemplateName - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT Statement Austria</source>
+          <target>MwSt.-Abrechnung Österreich</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - NamedType 987974513" size-unit="char" translate="yes" xml:space="preserve">
+          <source>In order to claim taxfree revenues without input tax reduction (position 020) the necessary number of Art. 6 Abs. 1 has to be specified.\KZ 020 only together with "Number of Art. 6 Abs. 1".</source>
+          <target>Um steuerfreie Umsätze ohne Vorsteuerabzug (Position 020) geltend machen zu können, muss die relevante Nummer von Art. 6 Abs. 1 angegeben werden.\KZ 020 nur zusammen mit „Nummer von Art. 6 Abs. 1“.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - NamedType ClaimTaxfreeRevErr</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - NamedType 3515640217" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Due to improper filter settings on the fields Statement Template Name and/or Name, your VAT Statement might contain incorrect values. Please check.</source>
+          <target>Aufgrund nicht ordnungsgemäßer Filtereinstellungen für die Felder „Abrechnungsvorlagenname“ und/oder „Name“ enthält Ihre Umsatzsteuererklärung möglicherweise fehlerhafte Werte. Überprüfen Sie den Sachverhalt.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - NamedType ImproperFilterMsg</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - NamedType 115144271" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Input taxes reg. tax due reg. Art. 19 Abs. 1, Art. 19 Abs. 1 and Art. 25 Abs. 5 only can be claimed if tax due reg. Art. 19 Abs. 1,  Art. 19 Abs. 1 and Art. 25 Abs. 5 exist.\KZ 066 only together with KZ 057.</source>
+          <target>Vorsteuern nach Art. 19 Abs. 1, Art. 19 Abs. 1 und Art. 25 Abs. 5 können nur geltend gemacht werden, wenn die fällige Steuer nach Art. 19 Abs. 1, Art. 19 Abs. 1 und Art. 25 Abs. 5 vorliegt.\KZ 066 nur zusammen mit KZ 057.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - NamedType InputTaxClaimedErr</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - NamedType 3740220426" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Input tax from EC revenues and/or taxfree EC revenues reg. Art. 6 Abs. 2 only can be taken, if taxable EC revenues exist.\KZ 065 and KZ 71 only together with KZ 070.</source>
+          <target>Die Vorsteuer aus EU-Umsätzen und/oder steuerbefreiten EU-Umsätzen nach Art. 6 Abs. 2 kann nur geltend gemacht werden, wenn steuerpflichtige EU-Umsätze vorliegen.\KZ 065 und KZ 71 nur zusammen mit KZ 070.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - NamedType InputTaxErr</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - NamedType 785380931" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Portable Document Format File|*.pdf|All Files|*.*</source>
+          <target>Portable Document Format-Datei|*.pdf|Alle Dateien|*.*</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - NamedType PDFFormatTxt</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - NamedType 2978303065" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Would you like to set the Starting and Ending Date according to the selected Reporting Type?</source>
+          <target>Möchten Sie das Start- und Enddatum entsprechend dem ausgewählten Berichtstyp festlegen?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - NamedType SetStartEndDateQst</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - NamedType 44688718" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The taxable EC revenues reduced with the taxfree EC revenues reg. Art. 6 Abs. 2 differ from the total of declarable EC revenues.\KZ 072 + 073 + 008 + 088 &lt;&gt; KZ 070 - 071.</source>
+          <target>Die steuerpflichtigen EU-Umsätze abzüglich der steuerfreien EU-Umsätze nach Art. 6 Abs. 2 weichen von der Summe der zu deklarierenden EU-Umsätze ab.\KZ 072 + 073 + 008 + 088 &lt;&gt; KZ 070 - 071.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - NamedType TaxableRevDiffersErr</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - NamedType 1105522540" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The total of taxfree revenues is bigger than the total of taxable revenues.\KZ 011+012+015+016+017+018+019+020 &gt; KZ 000+001-021.</source>
+          <target>Die Summe der steuerfreien Umsätze ist größer als die Summe der steuerpflichtigen Umsätze.\KZ 011+012+015+016+017+018+019+020 &gt; KZ 000+001-021.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - NamedType TaxFreeBiggerErr</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - NamedType 4213985698" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The taxfree EC revenues reg. Art. 6 Abs. 2 are bigger than the taxable EC revenues.\KZ 071 &gt; KZ 070.</source>
+          <target>Die steuerfreien EU-Umsätze nach Art. 6 Abs. 2 sind größer als die steuerpflichtigen EU-Umsätze.\KZ 071 &gt; KZ 070.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - NamedType TaxFreeECBiggerErr</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - NamedType 739002588" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A taxable revenue (KZ 000) must be entered. The value Zero is not allowed.\KZ 000 must exist.</source>
+          <target>Es muss ein steuerpflichtiger Umsatz (KZ 000) eingegeben werden. Der Wert null ist nicht zulässig.\KZ 000 muss vorhanden sein.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - NamedType TaxRevMustBeEnteredErr</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - NamedType 607447981" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The total of taxable revenues reduced by the total of taxfree revenues differs from the total of to be taxed revenues.\KZ 022+006+029+037+007+052 &lt;&gt; (KZ 000+001-021) - (KZ 011+012+015+016+017+018+019+020).</source>
+          <target>Die Summe der steuerpflichtigen Umsätze abzüglich der Summe der steuerfreien Umsätze weicht von der Summe der zu besteuernden Umsätze ab.\KZ 022+006+029+037+007+052 &lt;&gt; (KZ 000+001-021) - (KZ 011+012+015+016+017+018+019+020).</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - NamedType TotalTaxedRevDiffersErr</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - NamedType 1434683994" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT Statement</source>
+          <target>MwSt.-Abrechnung</target>
+          <note from="Developer" annotates="general" priority="2">Must be a valid filename</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - NamedType VATStatementTxt</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - Control 2346885236 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Options</source>
+          <target>Optionen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - Control Options - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - Control 3069550948 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if you want to send additional information.</source>
+          <target>Gibt an, ob Sie zusätzliche Informationen senden möchten.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - Control AdditionalInvoicesSentViaMail - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - Control 3069550948 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Additional Invoices sent via Mail</source>
+          <target>Weitere per Post geschickte Rechnungen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - Control AdditionalInvoicesSentViaMail - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - Control 3017462456 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies that you want to verify the positions of the VAT statement during the export.</source>
+          <target>Gibt an, ob Sie die Positionen der MwSt.-Abrechnung während des Exports überprüfen möchten.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - Control CheckPositions - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - Control 3017462456 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Check Positions</source>
+          <target>Positionen prüfen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - Control CheckPositions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - Control 3592094765 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the last date that the report includes data for.</source>
+          <target>Gibt das letzte Datum an, für das der Bericht Daten enthält.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - Control EndingDate - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - Control 3592094765 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ending Date</source>
+          <target>Enddatum</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - Control EndingDate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - Control 2351819599 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if you want to include VAT entries from before the specified time period in the report.</source>
+          <target>Gibt an, ob die MwSt.-Posten von vor der angegebenen Periode im Bericht enthalten sein sollen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - Control IncludeVATEntries - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - Control 2351819599 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Include VAT Entries</source>
+          <target>MwSt.-Posten einschließen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - Control IncludeVATEntries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - Control 185585913 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the number according to article 6 section 1 if you want to claim tax-free revenues without input tax reduction.</source>
+          <target>Gibt die Nummer gemäß Artikel 6 Absatz 1 an, wenn Sie steuerfreie Einnahmen ohne Vorsteuerabzug geltend machen möchten.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - Control NumberPar6Abs1 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - Control 185585913 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Number Art. 6 Abs. 1</source>
+          <target>Nummer Art. 6 Abs. 1</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - Control NumberPar6Abs1 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - Control 2447776439 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if you want to include VAT entries from before the specified time period in the report.</source>
+          <target>Gibt an, ob die MwSt.-Posten von vor der angegebenen Periode im Bericht enthalten sein sollen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - Control PeriodSelection - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - Control 2447776439 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Include VAT Entries</source>
+          <target>MwSt.-Posten einschließen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - Control PeriodSelection - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - Control 986502922 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if this VAT statement is the quarterly report, monthly report, or if it applies to another period.</source>
+          <target>Gibt an, ob diese MwSt.-Abrechnung den vierteljährlichen Bericht, den monatlichen Bericht oder einen Bericht zu einer anderen Periode darstellt.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - Control ReportingType - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - Control 986502922 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reporting Type</source>
+          <target>Berichtstyp</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - Control ReportingType - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - Control 986502922 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quarter,Month,Defined period</source>
+          <target>Quartal,Monat,Definierte Periode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - Control ReportingType - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - Control 1039020100 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if you want the amounts in the report to be rounded to whole numbers.</source>
+          <target>Gibt an, ob die im Bericht enthaltenen Beträge auf ganze Zahlen gerundet werden sollen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - Control RoundToWholeNumbers - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - Control 1039020100 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Round to Whole Numbers</source>
+          <target>Auf ganze Zahlen runden</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - Control RoundToWholeNumbers - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - Control 543275552 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the date from which the report or batch job processes information.</source>
+          <target>Gibt das Datum an, ab dem Informationen für den Bericht oder die Stapelverarbeitung verarbeitet werden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - Control StartingDate - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - Control 543275552 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Starting Date</source>
+          <target>Startdatum</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - Control StartingDate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - Control 2059716847 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if you want to use a potential surplus to cover other charges.</source>
+          <target>Gibt an, ob ein möglicher Überschuss zur Deckung anderer Verbindlichkeiten verwendet werden soll.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - Control SurplusUsedToPayDues - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - Control 2059716847 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Surplus Used to Pay Dues</source>
+          <target>Für Zahlung von Verbindlichkeiten genutzter Überschuss</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - Control SurplusUsedToPayDues - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - Control 2727608665 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the type of date used for the period for VAT statement lines in the report.</source>
+          <target>Gibt den Datumstyp an, der für die Periode für MwSt.-Abrechnungsposten im Bericht verwendet wird.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - Control VATDate - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 1617106069 - Control 2727608665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Period Date Type</source>
+          <target>Datumstyp für Periode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report VAT Statement AT - Control VATDate - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1127158353 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Equipment Location</source>
           <target>Inventarlagerort</target>
@@ -8391,6 +8661,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISSAP Interface Setup - Field Accounting Unit - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1062103446 - Field 2598532640 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>If the sanction check has not been performed, the status is pending. If you activate this field, you may use the customer or vendor without completing the sanction check.</source>
+          <target>Wurde die Sanktionsprüfung noch nicht durchgeführt, lautet der Status „ausstehend“. Wenn Sie dieses Feld aktivieren, können Sie den Debitoren oder Kreditoren verwenden, ohne die Sanktionsprüfung abzuschließen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISSAP Interface Setup - Field Allow using Pending Status - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1062103446 - Field 2598532640 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Allow using Pending Status</source>
+          <target>Erlaube Status Ausstehend</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISSAP Interface Setup - Field Allow using Pending Status - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1062103446 - Field 2080291090 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Auto close Vend. Ledg. Entry</source>
           <target>Kreditorenposten automatisch schließen</target>
@@ -8481,11 +8763,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISSAP Interface Setup - Field Sanction check active - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 1062103446 - Field 4166482438 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Sanction Check Password</source>
-          <target>Sanktionsprüfung Passwort</target>
+        <trans-unit id="Table 1062103446 - Field 3784568471 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sanction Check Password Guid</source>
+          <target>Sanktionsprüfung Passwort Guid</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISSAP Interface Setup - Field Sanction Check Password - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISSAP Interface Setup - Field Sanction Check Password GUID - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1062103446 - Field 1441249517 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sanction Check Username</source>
@@ -9886,8 +10168,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSOAPWebServiceRequestMgt - NamedType CannotSendRequestErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 4097864191 - NamedType 1695660489" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Request to %1 failed with status code %2 and ReasonPhrase %3. Json Response: %4</source>
-          <target>Der Request an %1 schlug fehl mit dem Status Code %2 und ReasonPhrase %3. Json Response: %4</target>
+          <source>Request to %1 failed with status code %2 and ReasonPhrase %3. SOAP Response: %4</source>
+          <target>Der Request an %1 schlug fehl mit dem Status Code %2 und ReasonPhrase %3. SOAP Response: %4</target>
           <note from="Developer" annotates="general" priority="2">Der Request an %1 schlug fehl mit dem Status Code %2 und ReasonPhrase %3. Json Response: %4</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSOAPWebServiceRequestMgt - NamedType HttpRequestFailedErr</note>
         </trans-unit>
@@ -12837,12 +13119,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming HR Data Error List - Control GetErrorMessage - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2485361476 - Property 2019332006" size-unit="char" translate="yes" xml:space="preserve">
-          <source>New,Process,Reports,General</source>
-          <target>Neu,Vorgang,Berichte,Allgemein</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming SAP G/L Data List - Property PromotedActionCategories</note>
-        </trans-unit>
         <trans-unit id="Page 2485361476 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Incoming SAP G/L Data List</source>
           <target>Eingehende SAP Fibudaten Liste</target>
@@ -12878,6 +13154,18 @@
           <target>Fibudaten übergeben</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming SAP G/L Data List - Action Transfer G/L Data - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2485361476 - Action 1587086413 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <target>Allgemein</target>
+          <note from="Developer" annotates="general" priority="2">Generated from the PromotedActionCategories property index 3.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming SAP G/L Data List - Action Category_Category4 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2485361476 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process</source>
+          <target>Vorgang</target>
+          <note from="Developer" annotates="general" priority="2">Generated from the PromotedActionCategories property index 1.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISIncoming SAP G/L Data List - Action Category_Process - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 542560973 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Insurance Scope of Cov. Sub</source>
@@ -14469,6 +14757,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISSAP Interface Setup - Control Zerberus Sanction Check - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1062103446 - Control 2088001718 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sanction Check Password</source>
+          <target>Sanktionsprüfung Passwort</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISSAP Interface Setup - Control SanctionCheckPassword - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1062103446 - Action 1231451357 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>County Code Mapping</source>
           <target>Bundesregionscodezuordnung</target>
@@ -14607,11 +14901,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISTravel Expenses fix rate - Action F&amp;unctions - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2469648720 - Action 95596778 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Flat rate Accommodation Allocate</source>
-          <target>Pauschale Übernachtung belegen</target>
+        <trans-unit id="Page 2469648720 - Action 2788543846 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Clear Page</source>
+          <target>Seite leeren</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISTravel Expenses fix rate - Action &amp;Flat rate Accommodation Allocate - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISTravel Expenses fix rate - Action ClearPage - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2469648720 - Action 2173385693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Dimensions</source>
@@ -14619,11 +14913,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISTravel Expenses fix rate - Action Dimensions - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2469648720 - Action 2228443815 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Clear Page</source>
-          <target>Form leeren</target>
+        <trans-unit id="Page 2469648720 - Action 641215156 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Flat rate Accommodation Allocate</source>
+          <target>Pauschale Übernachtung belegen</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISTravel Expenses fix rate - Action Form &amp;empty - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISTravel Expenses fix rate - Action FlatrateAccommodationAllocate - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 973218339 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>User Responsibilities</source>
@@ -14642,12 +14936,6 @@
           <target>Kreditor Bemerkungen Sub</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISVendor Notes Sub - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2277508155 - Property 2019332006" size-unit="char" translate="yes" xml:space="preserve">
-          <source>New,Process,Reports,General</source>
-          <target>Neu,Vorgang,Berichte,Allgemein</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Incoming HR Cockpit Data Card - Property PromotedActionCategories</note>
         </trans-unit>
         <trans-unit id="Page 2277508155 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Incoming HR Cockpit Data Card</source>
@@ -14690,6 +14978,18 @@
           <target>HR Daten übergeben</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Incoming HR Cockpit Data Card - Action TransferHRData - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2277508155 - Action 1587086413 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <target>Allgemein</target>
+          <note from="Developer" annotates="general" priority="2">Generated from the PromotedActionCategories property index 3.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Incoming HR Cockpit Data Card - Action Category_Category4 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2277508155 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process</source>
+          <target>Vorgang</target>
+          <note from="Developer" annotates="general" priority="2">Generated from the PromotedActionCategories property index 1.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Incoming HR Cockpit Data Card - Action Category_Process - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1364457097 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Incoming HR Cockpit Data List</source>
@@ -19893,6 +20193,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCDCTemplateField - Field HISToleranceallowedPercentage - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 3153959643 - Field 2630002189 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3469146285">
+          <source>Floor Number</source>
+          <target>Etagennummer</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field Floor Number - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 3153959643 - Field 961421029 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3469146285">
           <source>Certificate Picture</source>
           <target>Zertifikat Bild</target>
@@ -19916,6 +20222,18 @@
           <target>Masterbeleg Logo Linksverschiebung (mm)</target>
           <note from="Developer" annotates="general" priority="2">Masterbeleg Logo Rand links (mm)</note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field HISMasterDocLogoPaddingLeft - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3153959643 - Field 3610862521 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3469146285">
+          <source>House Number</source>
+          <target>Hausnummer</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field House Number - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3153959643 - Field 2483559024 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3469146285">
+          <source>Room Number</source>
+          <target>Zimmernummer</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field Room Number - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1648717998 - Field 414119474 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3993128796">
           <source>Audit Result</source>

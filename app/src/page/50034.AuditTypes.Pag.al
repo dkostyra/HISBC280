@@ -62,9 +62,6 @@ page 50034 "HISAudit Types"
             {
                 Caption = 'Audit LIst';
                 Image = ListPage;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 RunObject = page "HISAudit List";
                 RunPageLink = "Audit Type" = field(Type);
                 RunPageOnRec = false;
@@ -74,9 +71,6 @@ page 50034 "HISAudit Types"
             {
                 Caption = 'Audit Codes';
                 Image = QuestionaireSetup;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 RunObject = page "HISAudit Codes";
                 RunPageLink = "Audit Type" = field(Code);
                 RunPageView = sorting(Code, "Audit Type")
@@ -86,9 +80,6 @@ page 50034 "HISAudit Types"
             {
                 Caption = 'Sequence Setup';
                 Image = SetupLines;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 RunObject = page "HISAudit Sequence";
                 RunPageLink = "Audit Type" = field(Type),
                               "Audit Type Code" = field(Code);
@@ -106,9 +97,6 @@ page 50034 "HISAudit Types"
             {
                 Caption = 'Refresh';
                 Image = AddAction;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 trigger OnAction()
                 var
                     pAuditToDo: Page "HISAudit To-Dos";
@@ -116,6 +104,24 @@ page 50034 "HISAudit Types"
                     pAuditToDo.SetAuditType(Rec.Code);
                     pAuditToDo.RunModal();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                actionref(List_Promoted; List)
+                {
+                }
+                actionref(Codes_Promoted; Codes)
+                {
+                }
+                actionref("Sequenz Setup_Promoted"; "Sequenz Setup")
+                {
+                }
+                actionref(Refresh_Promoted; Refresh)
+                {
+                }
             }
         }
     }

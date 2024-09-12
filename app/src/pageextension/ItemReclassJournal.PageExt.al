@@ -9,8 +9,6 @@ pageextension 50079 "HISItem Reclass. Journal" extends "Item Reclass. Journal"
                 ApplicationArea = All;
                 Caption = 'Set Standard Bin';
                 Image = Bin;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -29,6 +27,12 @@ pageextension 50079 "HISItem Reclass. Journal" extends "Item Reclass. Journal"
                             end;
                         until rItemJnlLine.Next() = 0;
                 end;
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref(HIS_SetStandardBin_Promoted; HIS_SetStandardBin)
+            {
             }
         }
     }

@@ -15,8 +15,6 @@ pageextension 50159 "HISSales Credit Memos" extends "Sales Credit Memos"
                 Caption = 'Proforma-Credit Memo';
                 Description = 'KVSNew';
                 Image = Print;
-                Promoted = true;
-                PromotedCategory = "Report";
 
                 trigger OnAction()
                 var
@@ -25,6 +23,12 @@ pageextension 50159 "HISSales Credit Memos" extends "Sales Credit Memos"
                 begin
                     DocPrintLoc.PrintSalesOrder(Rec, UsageLoc::"Pro Forma Credit Memo");
                 end;
+            }
+        }
+        addlast(Category_Report)
+        {
+            actionref("HISProforma-Credit Memo_Promoted"; "HISProforma-Credit Memo")
+            {
             }
         }
     }

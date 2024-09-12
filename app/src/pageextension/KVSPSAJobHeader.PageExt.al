@@ -21,9 +21,6 @@ pageextension 50257 HISKVSPSAJobHeader extends KVSPSAJobPSPHeader
                     ApplicationArea = All;
                     Caption = 'Job Reporting';
                     Image = "Report";
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -35,6 +32,12 @@ pageextension 50257 HISKVSPSAJobHeader extends KVSPSAJobPSPHeader
                         JobReportingSubscribers.PrintJobReporting(Job);
                     end;
                 }
+            }
+        }
+        addfirst(Category_Report)
+        {
+            actionref(HISJobReporting_Promoted; HISJobReporting)
+            {
             }
         }
     }

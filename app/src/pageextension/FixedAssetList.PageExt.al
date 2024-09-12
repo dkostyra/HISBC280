@@ -40,9 +40,6 @@ pageextension 50124 "HISFixed Asset List" extends "Fixed Asset List"
                 ApplicationArea = All;
                 Caption = 'Equipment Card';
                 Image = MaintenanceRegistrations;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -60,6 +57,12 @@ pageextension 50124 "HISFixed Asset List" extends "Fixed Asset List"
                         EquipmentCard.RunModal();
                     end;
                 end;
+            }
+        }
+        addfirst(Category_Process)
+        {
+            actionref("HISEquipment Card_Promoted"; "HISEquipment Card")
+            {
             }
         }
     }

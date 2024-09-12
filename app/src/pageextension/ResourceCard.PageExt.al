@@ -120,9 +120,6 @@ pageextension 50035 "HISResource Card" extends "Resource Card"
                 ApplicationArea = All;
                 Caption = 'Equipment Card';
                 Image = MaintenanceRegistrations;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -157,6 +154,12 @@ pageextension 50035 "HISResource Card" extends "Resource Card"
                     fEquipmentList.SetTableView(rEquipment);
                     fEquipmentList.RunModal();
                 end;
+            }
+        }
+        addfirst(Category_Process)
+        {
+            actionref("HISEquipment Card_Promoted"; "HISEquipment Card")
+            {
             }
         }
     }

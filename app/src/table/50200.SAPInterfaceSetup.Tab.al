@@ -79,10 +79,10 @@ table 50200 "HISSAP Interface Setup"
         {
             Caption = 'Sanction Check Username';
         }
-        field(15; "Sanction Check Password"; Text[50])
+        field(15; "Sanction Check Password GUID"; Guid)
         {
-            Caption = 'Sanction Check Password';
-            ExtendedDatatype = Masked;
+            Caption = 'Sanction Check Password Guid';
+            Editable = false;
         }
         field(16; "Save Response in Database"; Boolean)
         {
@@ -133,6 +133,7 @@ table 50200 "HISSAP Interface Setup"
         field(50001; "Allow using Pending Status"; Boolean)
         {
             Caption = 'Allow using Pending Status';
+            ToolTip = 'If the sanction check has not been performed, the status is pending. If you activate this field, you may use the customer or vendor without completing the sanction check.';
         }
     }
 
@@ -150,5 +151,28 @@ table 50200 "HISSAP Interface Setup"
     begin
         UserSetupLoc.Get(UserId);
         UserSetupLoc.TestField("HISSAP Interface Administrator", true);
+    end;
+
+    /// <summary>
+    /// Secret Text is not possible, because the password will be added to a xml.
+    /// </summary>
+    /// <returns></returns>
+    [NonDebuggable]
+    internal procedure GetPassword(): Text
+    var
+        Password: Text;
+    begin
+        if not IsNullGuid(Rec."Sanction Check Password GUID") then
+            if IsolatedStorage.Get(Rec."Sanction Check Password GUID", DataScope::Module, Password) then
+                exit(Password);
+    end;
+
+    [NonDebuggable]
+    internal procedure SetPassword(Password: Text)
+    begin
+        if IsNullGuid(Rec."Sanction Check Password GUID") then
+            Rec."Sanction Check Password GUID" := CreateGuid();
+
+        IsolatedStorage.Set(Rec."Sanction Check Password GUID", Password, DataScope::Module);
     end;
 }

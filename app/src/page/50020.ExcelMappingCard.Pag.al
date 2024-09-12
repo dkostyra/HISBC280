@@ -252,9 +252,6 @@ page 50020 "HISExcel Mapping Card"
             {
                 Caption = 'Export';
                 Image = Excel;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -269,9 +266,6 @@ page 50020 "HISExcel Mapping Card"
             {
                 Caption = 'Release';
                 Image = ReleaseDoc;
-                Promoted = true;
-                PromotedCategory = "Report";
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -283,8 +277,6 @@ page 50020 "HISExcel Mapping Card"
             {
                 Caption = 'Reopen';
                 Image = ReOpen;
-                Promoted = true;
-                PromotedCategory = "Report";
 
                 trigger OnAction()
                 begin
@@ -296,9 +288,6 @@ page 50020 "HISExcel Mapping Card"
             {
                 Caption = 'Import';
                 Image = Import;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -392,6 +381,27 @@ page 50020 "HISExcel Mapping Card"
                     begin
                         CopyMapping();
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                actionref(Export_Promoted; Export)
+                {
+                }
+                actionref(Import_Promoted; Import)
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                actionref(Release_Promoted; Release)
+                {
+                }
+                actionref(Reopen_Promoted; Reopen)
+                {
                 }
             }
         }

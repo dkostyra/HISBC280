@@ -453,7 +453,6 @@ page 50027 "HISEquipment Card"
                     {
                         Caption = 'New Fixed Asset';
                         Image = FixedAssets;
-                        Promoted = false;
 
                         trigger OnAction()
                         var
@@ -471,7 +470,6 @@ page 50027 "HISEquipment Card"
                     {
                         Caption = 'New Resource';
                         Image = Resource;
-                        Promoted = false;
 
                         trigger OnAction()
                         var
@@ -489,7 +487,6 @@ page 50027 "HISEquipment Card"
                     {
                         Caption = 'New Dimension';
                         Image = Dimensions;
-                        Promoted = false;
 
                         trigger OnAction()
                         var
@@ -507,7 +504,6 @@ page 50027 "HISEquipment Card"
                     {
                         Caption = 'New from Post. Purch.-Invoice';
                         Image = NewInvoice;
-                        Promoted = false;
 
                         trigger OnAction()
                         var
@@ -525,7 +521,6 @@ page 50027 "HISEquipment Card"
                     {
                         Caption = 'New from Purchase Order';
                         Image = "Order";
-                        Promoted = false;
 
                         trigger OnAction()
                         var
@@ -545,7 +540,6 @@ page 50027 "HISEquipment Card"
                     {
                         Caption = 'New from Arch. Purch. Order';
                         Image = Archive;
-                        Promoted = false;
 
                         trigger OnAction()
                         var
@@ -570,9 +564,6 @@ page 50027 "HISEquipment Card"
                 {
                     Caption = 'Equipment List';
                     Image = EmployeeAgreement;
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -592,9 +583,6 @@ page 50027 "HISEquipment Card"
                 {
                     Caption = 'Upcoming Tests';
                     Image = Overdue;
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -637,9 +625,6 @@ page 50027 "HISEquipment Card"
                     Caption = 'Insert new test';
                     Enabled = Rec.Type <> Rec.Type::Document;
                     Image = NewToDo;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     Visible = Rec.Type <> Rec.Type::Document;
 
                     trigger OnAction()
@@ -684,9 +669,6 @@ page 50027 "HISEquipment Card"
                     Caption = 'Handing Over';
                     Enabled = Rec.Type <> Rec.Type::Document;
                     Image = PersonInCharge;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     Visible = Rec.Type <> Rec.Type::Document;
 
                     trigger OnAction()
@@ -711,9 +693,6 @@ page 50027 "HISEquipment Card"
                     Caption = 'Repair';
                     Enabled = Rec.Type <> Rec.Type::Document;
                     Image = ServiceSetup;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     Visible = Rec.Type <> Rec.Type::Document;
 
                     trigger OnAction()
@@ -741,9 +720,6 @@ page 50027 "HISEquipment Card"
                     Caption = 'Disposal';
                     Enabled = Rec.Type <> Rec.Type::Document;
                     Image = DeleteExpiredComponents;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     Visible = Rec.Type <> Rec.Type::Document;
 
                     trigger OnAction()
@@ -789,9 +765,6 @@ page 50027 "HISEquipment Card"
                         Caption = 'Return to Location';
                         Enabled = Rec.Type <> Rec.Type::Document;
                         Image = ReturnShipment;
-                        Promoted = true;
-                        PromotedCategory = Process;
-                        PromotedIsBig = true;
                         Visible = Rec.Type <> Rec.Type::Document;
 
                         trigger OnAction()
@@ -839,9 +812,6 @@ page 50027 "HISEquipment Card"
                         Caption = 'Return to Owner';
                         Enabled = Rec.Type <> Rec.Type::Document;
                         Image = ReturnCustomerBill;
-                        Promoted = true;
-                        PromotedCategory = Process;
-                        PromotedIsBig = true;
                         Visible = Rec.Type <> Rec.Type::Document;
 
                         trigger OnAction()
@@ -896,7 +866,6 @@ page 50027 "HISEquipment Card"
                 {
                     Caption = 'Test Types';
                     Image = TaskQualityMeasure;
-                    Promoted = false;
                     RunObject = page "HISEquipment Test Types";
                 }
                 action(Categories)
@@ -1011,6 +980,39 @@ page 50027 "HISEquipment Card"
                         EquipmentHandoverProtocol.SetTableView(Equipment);
                         EquipmentHandoverProtocol.RunModal();
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                actionref("Insert new Test_Promoted"; "Insert new Test")
+                {
+                }
+                actionref("Handing Over_Promoted"; "Handing Over")
+                {
+                }
+                actionref(Repair_Promoted; Repair)
+                {
+                }
+                actionref(Disposal_Promoted; Disposal)
+                {
+                }
+                actionref("Return to Location_Promoted"; "Return to Location")
+                {
+                }
+                actionref("Return to Owner_Promoted"; "Return to Owner")
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                actionref("Equipment List_Promoted"; "Equipment List")
+                {
+                }
+                actionref("Upcoming Tests_Promoted"; "Upcoming Tests")
+                {
                 }
             }
         }

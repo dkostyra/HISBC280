@@ -197,8 +197,6 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
                     Caption = 'Finish Entry';
                     Enabled = GlobalUseFinishEntry;
                     Image = Register;
-                    Promoted = true;
-                    PromotedCategory = New;
                     Visible = GlobalUseFinishEntry;
 
                     trigger OnAction()
@@ -215,7 +213,6 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
                     Caption = 'Edit Document';
                     Enabled = GlobalUseFinishEntry;
                     Image = EditLines;
-                    Promoted = true;
                     Visible = GlobalUseFinishEntry;
 
                     trigger OnAction()
@@ -313,6 +310,15 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
 
                     EquipmentAssign.RunModal();
                 end;
+            }
+        }
+        addlast(Category_New)
+        {
+            actionref("HISFinish Entry_Promoted"; "HISFinish Entry")
+            {
+            }
+            actionref("HISEdit Document_Promoted"; "HISEdit Document")
+            {
             }
         }
     }

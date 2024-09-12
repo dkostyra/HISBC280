@@ -57,8 +57,6 @@ pageextension 50217 HISKVSPSAPostedJobShipment extends "KVSPSAPosted Job Shipmen
                 Caption = 'Print Shipment';
                 Ellipsis = true;
                 Image = Print;
-                Promoted = true;
-                PromotedCategory = "Report";
 
                 trigger OnAction()
                 begin
@@ -72,14 +70,21 @@ pageextension 50217 HISKVSPSAPostedJobShipment extends "KVSPSAPosted Job Shipmen
                 Caption = 'Print Finishing Message';
                 Ellipsis = true;
                 Image = Print;
-                Promoted = true;
-                PromotedCategory = "Report";
 
                 trigger OnAction()
                 begin
                     Rec.PrintReportType(Enum::HISJobDocumentPrintingVariant::"Finishing Message");
                     CurrPage.Update(false);
                 end;
+            }
+        }
+        addlast(Category_Report)
+        {
+            actionref(HISPrintShipment_Promoted; HISPrintShipment)
+            {
+            }
+            actionref(HISPrintFinishingMessage_Promoted; HISPrintFinishingMessage)
+            {
             }
         }
     }

@@ -802,9 +802,6 @@ page 50013 "HISJob Cockpit"
                 {
                     Caption = 'Excel Export';
                     Image = Excel;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     trigger OnAction()
                     var
                         JobLoc: Record Job;
@@ -817,8 +814,6 @@ page 50013 "HISJob Cockpit"
                 {
                     Caption = 'Statistics';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedCategory = Process;
                     RunObject = page "KVSPSAJob Statistics PSA";
                     RunPageLink =
                         "No." = field("No."),
@@ -869,7 +864,7 @@ page 50013 "HISJob Cockpit"
                         Image = Dimensions;
                         RunObject = page "Default Dimensions";
                         RunPageLink = "Table ID" = const(167),
-       "No." = field("No.");
+                            "No." = field("No.");
                         ShortcutKey = 'Shift+Ctrl+D';
                     }
                     action("Dimensions-&Multiple")
@@ -896,8 +891,6 @@ page 50013 "HISJob Cockpit"
                     {
                         Caption = 'Ledger Entries';
                         Image = JobLedger;
-                        Promoted = true;
-                        PromotedCategory = Process;
                         RunObject = page "Job Ledger Entries";
                         RunPageLink = "Job No." = field("No.");
                         RunPageView = sorting("Job No.", "Posting Date");
@@ -960,8 +953,6 @@ page 50013 "HISJob Cockpit"
                 {
                     Caption = 'Documents';
                     Image = Navigate;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
@@ -1127,9 +1118,6 @@ page 50013 "HISJob Cockpit"
                 {
                     Caption = 'PSP';
                     Image = ResourcePlanning;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortcutKey = 'Shift+F9';
 
                     trigger OnAction()
@@ -1148,9 +1136,6 @@ page 50013 "HISJob Cockpit"
                 {
                     Caption = 'PSP with budget view';
                     Image = ProdBOMMatrixPerVersion;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -1179,8 +1164,6 @@ page 50013 "HISJob Cockpit"
                 {
                     Caption = 'Job Budget / Actual Comparison';
                     Image = CalculatePlan;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
@@ -1266,8 +1249,6 @@ page 50013 "HISJob Cockpit"
             {
                 Caption = 'Not invoiced Job Ledger Entry';
                 Image = "Report";
-                Promoted = true;
-                PromotedCategory = "Report";
 
                 trigger OnAction()
                 begin
@@ -1288,8 +1269,6 @@ page 50013 "HISJob Cockpit"
             {
                 Caption = 'Job - Differing Quantities';
                 Image = "Report";
-                Promoted = true;
-                PromotedCategory = "Report";
 
                 trigger OnAction()
                 begin
@@ -1300,8 +1279,6 @@ page 50013 "HISJob Cockpit"
             {
                 Caption = 'Job Plan / Actual Comparison';
                 Image = "Report";
-                Promoted = true;
-                PromotedCategory = "Report";
 
                 trigger OnAction()
                 begin
@@ -1312,8 +1289,6 @@ page 50013 "HISJob Cockpit"
             {
                 Caption = 'Job Controlling Overview';
                 Image = "Report";
-                Promoted = true;
-                PromotedCategory = "Report";
 
                 trigger OnAction()
                 begin
@@ -1324,9 +1299,6 @@ page 50013 "HISJob Cockpit"
             {
                 Caption = 'Projektauswertung';
                 Image = "Report";
-                Promoted = true;
-                PromotedCategory = "Report";
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -1345,25 +1317,16 @@ page 50013 "HISJob Cockpit"
                 {
                     Caption = 'Directory Folder Construction Management';
                     Image = "Report";
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
                 }
                 action(ProjectLabelConstr)
                 {
                     Caption = 'Project label construction folder';
                     Image = "Report";
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
                 }
                 action(OrderOpening)
                 {
                     Caption = 'Order opening';
                     Image = "Report";
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -1374,6 +1337,60 @@ page 50013 "HISJob Cockpit"
                         JobLoc.SetRecFilter();
                         Report.RunModal(Report::"HISOrder Opening", true, false, JobLoc);
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                actionref(PSP_Promoted; PSP)
+                {
+                }
+                actionref("PSP with budget &view_Promoted"; "PSP with budget &view")
+                {
+                }
+                actionref("Excel Export_Promoted"; "Excel Export")
+                {
+                }
+                actionref("&Job Budget / Actual Comparison_Promoted"; "&Job Budget / Actual Comparison")
+                {
+                }
+                actionref(Statistics_Promoted; Statistics)
+                {
+                }
+                actionref("Ledger E&ntries_Promoted"; "Ledger E&ntries")
+                {
+                }
+                actionref("D&ocuments_Promoted"; "D&ocuments")
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                actionref(Projektauswertung_Promoted; Projektauswertung)
+                {
+                }
+                actionref(DirectoryContrMgt_Promoted; DirectoryContrMgt)
+                {
+                }
+                actionref(ProjectLabelConstr_Promoted; ProjectLabelConstr)
+                {
+                }
+                actionref(OrderOpening_Promoted; OrderOpening)
+                {
+                }
+                actionref("<Action1903103106>_Promoted"; "<Action1903103106>")
+                {
+                }
+                actionref("Job - Differing Quantities_Promoted"; "Job - Differing Quantities")
+                {
+                }
+                actionref("Job Plan / Actual Comparison_Promoted"; "Job Plan / Actual Comparison")
+                {
+                }
+                actionref("<Action5025876>_Promoted"; "<Action5025876>")
+                {
                 }
             }
         }

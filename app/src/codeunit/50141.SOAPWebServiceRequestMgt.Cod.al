@@ -4,22 +4,21 @@ codeunit 50141 HISSOAPWebServiceRequestMgt
         SAPInterfaceSetup: Record "HISSAP Interface Setup";
         XMLDOMMgt: Codeunit "XML DOM Management";
         WebHttpClient: HttpClient;
+        WebHttpContent: HttpContent;
+        WebContentHeaders: HttpHeaders;
+        WebRequestHeaders: HttpHeaders;
         WebHttpRequestMessage: HttpRequestMessage;
         WebHttpResponseMessage: HttpResponseMessage;
-        WebRequestHeaders: HttpHeaders;
-        WebContentHeaders: HttpHeaders;
-        WebHttpContent: HttpContent;
-        CurrentContentType: Text;
-        RestHeaders: TextBuilder;
-        CannotSendRequestErr: label 'Request to %1 could not be sent by HttpClient.Send', Comment = 'Der Request an %1 konnten mit HttpClient.Send nicht gesendet werden.';
-        HttpRequestFailedErr: label 'Request to %1 failed with status code %2 and ReasonPhrase %3. SOAP Response: %4', Comment = 'Der Request an %1 schlug fehl mit dem Status Code %2 und ReasonPhrase %3. Json Response: %4';
-        SecurityUtilityNamespaceTxt: Label 'http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd', Locked = true;
+        CannotSendRequestErr: Label 'Request to %1 could not be sent by HttpClient.Send', Comment = 'Der Request an %1 konnten mit HttpClient.Send nicht gesendet werden.';
+        HttpRequestFailedErr: Label 'Request to %1 failed with status code %2 and ReasonPhrase %3. SOAP Response: %4', Comment = 'Der Request an %1 schlug fehl mit dem Status Code %2 und ReasonPhrase %3. Json Response: %4';
+        SchemaInstanceNamespaceTxt: Label 'http://www.w3.org/2001/XMLSchema-instance', Locked = true;
+        SchemaNamespaceTxt: Label 'http://www.w3.org/2001/XMLSchema', Locked = true;
         SecurityExtensionNamespaceTxt: Label 'http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd', Locked = true;
+        SecurityUtilityNamespaceTxt: Label 'http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd', Locked = true;
         SoapNamespaceTxt: Label 'http://schemas.xmlsoap.org/soap/envelope/', Locked = true;
         UsernameTokenNamespaceTxt: Label 'http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText', Locked = true;
-        SchemaNamespaceTxt: Label 'http://www.w3.org/2001/XMLSchema', Locked = true;
-        SchemaInstanceNamespaceTxt: Label 'http://www.w3.org/2001/XMLSchema-instance', Locked = true;
-
+        CurrentContentType: Text;
+        RestHeaders: TextBuilder;
 
     [NonDebuggable]
     procedure Initialize(URI: Text; User: Text; BasisAuth: Boolean; SOAPAction: Text; Password: Text)
@@ -59,7 +58,7 @@ codeunit 50141 HISSOAPWebServiceRequestMgt
     [NonDebuggable]
     procedure SetAuthentification(Token: Text; BasicAuth: Boolean)
     var
-        Base64Convert: codeunit "Base64 Convert";
+        Base64Convert: Codeunit "Base64 Convert";
         AuthorizationString: TextBuilder;
     begin
         if BasicAuth then
@@ -73,9 +72,9 @@ codeunit 50141 HISSOAPWebServiceRequestMgt
 
     procedure Send(DoCommit: Boolean; Timeout: Duration)
     var
+        SendSuccess: Boolean;
         StartDateTime: DateTime;
         TotalDuration: Duration;
-        SendSuccess: Boolean;
     begin
         WebHttpRequestMessage.Content(WebHttpContent);
         OnBeforeSend(WebHttpRequestMessage, WebHttpResponseMessage);
@@ -109,7 +108,7 @@ codeunit 50141 HISSOAPWebServiceRequestMgt
 
     procedure GetResponseContent(Encoding: TextEncoding): Text
     var
-        ResponseTempBlob: codeunit "Temp Blob";
+        ResponseTempBlob: Codeunit "Temp Blob";
         ResponseInStream: InStream;
         ResponseText: Text;
     begin
@@ -129,7 +128,6 @@ codeunit 50141 HISSOAPWebServiceRequestMgt
         exit(WebHttpResponseMessage.HttpStatusCode());
     end;
 
-
     // Use to log all web service calls
     local procedure Log(StartDateTime: DateTime; TotalDuration: Duration; DoCommit: Boolean)
     /*
@@ -142,7 +140,7 @@ codeunit 50141 HISSOAPWebServiceRequestMgt
         ResponseOutStream: OutStream;
     */
     begin
-        /*        
+        /*
         if not SAPInterfaceSetup.WebServiceLogActive then
             exit;
 
@@ -180,10 +178,13 @@ codeunit 50141 HISSOAPWebServiceRequestMgt
         */
     end;
 
+    [NonDebuggable]
     procedure CreateEnvelope(var CurrXmlDocument: XmlDocument; var BodyXmlNode: XmlNode; Username: Text; Password: Text);
     var
         CurrXmlDeclaration: XmlDeclaration;
-        HeaderXmlNode, UsernameTokenXmlNode, SecurityXmlNode, PasswordXmlNode, EnvelopeXmlNode, TempXmlNode : XmlNode;
+        [NonDebuggable]
+        EnvelopeXmlNode, HeaderXmlNode, PasswordXmlNode, SecurityXmlNode, UsernameTokenXmlNode : XmlNode;
+        TempXmlNode: XmlNode;
     begin
         CurrXmlDeclaration := XmlDeclaration.Create('1.0', 'UTF-8', 'no');
         CurrXmlDocument := XmlDocument.Create();

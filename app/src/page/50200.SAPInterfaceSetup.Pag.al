@@ -1,12 +1,12 @@
 page 50200 "HISSAP Interface Setup"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'SAP Interface Setup';
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Card;
     SourceTable = "HISSAP Interface Setup";
+    UsageCategory = Administration;
 
     layout
     {
@@ -45,9 +45,15 @@ page 50200 "HISSAP Interface Setup"
                 field("S. Check Endpoint Address"; Rec."S. Check Endpoint Address") { }
                 field("S. Check Endpoint Address 2"; Rec."S. Check Endpoint Address 2") { }
                 field("Sanction Check Username"; Rec."Sanction Check Username") { }
-                field("Sanction Check Password"; Rec."Sanction Check Password")
+                field(SanctionCheckPassword; Password)
                 {
+                    Caption = 'Sanction Check Password';
                     ExtendedDatatype = Masked;
+
+                    trigger OnValidate()
+                    begin
+                        Rec.SetPassword(Password);
+                    end;
                 }
                 field("S. Check E-Mail Recipient"; Rec."S. Check E-Mail Recipient") { }
                 field("E-Mail Subject"; Rec."E-Mail Subject") { }
@@ -64,25 +70,18 @@ page 50200 "HISSAP Interface Setup"
             {
                 Caption = 'County Code Mapping';
                 Image = MapSetup;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                RunObject = Page KVSPSATVACalendarSetup;
+                RunObject = page KVSPSATVACalendarSetup;
             }
             action("Sanction Data Protocol")
             {
                 Caption = 'Sanction Data Protocol';
                 Image = CheckList;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = page "HISSanction Data Protocol";
             }
             action("Payroll Data Buffer")
             {
                 Caption = 'Payroll Data Buffer';
                 Image = Journal;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = page "HISPayroll Data Buffer List";
             }
             action("SAP Interface Protocol")
@@ -94,6 +93,21 @@ page 50200 "HISSAP Interface Setup"
                               order(descending);
             }
         }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                actionref("County Code Mapping_Promoted"; "County Code Mapping")
+                {
+                }
+                actionref("Sanction Data Protocol_Promoted"; "Sanction Data Protocol")
+                {
+                }
+                actionref("Payroll Data Buffer_Promoted"; "Payroll Data Buffer")
+                {
+                }
+            }
+        }
     }
 
     trigger OnOpenPage()
@@ -103,5 +117,11 @@ page 50200 "HISSAP Interface Setup"
             Rec.Init();
             Rec.Insert();
         end;
+
+        Password := Rec.GetPassword();
     end;
+
+    var
+        [NonDebuggable]
+        Password: Text;
 }

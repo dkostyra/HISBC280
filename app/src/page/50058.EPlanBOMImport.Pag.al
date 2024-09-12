@@ -110,9 +110,6 @@ page 50058 "HISEPlan BOM Import"
             {
                 Caption = 'Import EPlan BOM';
                 Image = Import;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -127,9 +124,6 @@ page 50058 "HISEPlan BOM Import"
             {
                 Caption = 'Check Eplan Import';
                 Image = Check;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -140,9 +134,6 @@ page 50058 "HISEPlan BOM Import"
             {
                 Caption = 'Update EPlan BOM';
                 Image = UpdateDescription;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -156,9 +147,6 @@ page 50058 "HISEPlan BOM Import"
             {
                 Caption = 'View Log';
                 Image = Log;
-                Promoted = true;
-                PromotedCategory = "Report";
-                PromotedIsBig = true;
                 RunObject = page "HISEPlan Log Entries";
                 RunPageView = sorting("Entry No.")
                               order(ascending);
@@ -197,6 +185,27 @@ page 50058 "HISEPlan BOM Import"
                     EPlanBOMImport.Treated := false;
                     EPlanBOMImport.Insert(true);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                actionref("Import EPlan BOM_Promoted"; "Import EPlan BOM")
+                {
+                }
+                actionref("Check Eplan BOM_Promoted"; "Check Eplan BOM")
+                {
+                }
+                actionref("Update Eplan BOM_Promoted"; "Update Eplan BOM")
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                actionref("View Log_Promoted"; "View Log")
+                {
+                }
             }
         }
     }

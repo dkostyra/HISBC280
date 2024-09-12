@@ -11,9 +11,6 @@ pageextension 50149 "HISPurchase Prices" extends "Purchase Prices"
                 ApplicationArea = All;
                 Caption = 'Excel Import/Export';
                 Image = Excel;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -23,6 +20,12 @@ pageextension 50149 "HISPurchase Prices" extends "Purchase Prices"
                     ExcelMapHeader.RunExcelDefinition(Page::"Purchase Prices");
 #pragma warning restore AL0432 
                 end;
+            }
+        }
+        addfirst(Category_Process)
+        {
+            actionref("HISExcel Export/Import_Promoted"; "HISExcel Export/Import")
+            {
             }
         }
     }

@@ -107,9 +107,6 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
                 Caption = 'Print Packing List';
                 Ellipsis = true;
                 Image = Print;
-                Promoted = true;
-                PromotedCategory = "Report";
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -128,8 +125,6 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
                 Caption = 'Print Shipment';
                 Ellipsis = true;
                 Image = Print;
-                Promoted = true;
-                PromotedCategory = "Report";
 
                 trigger OnAction()
                 begin
@@ -142,8 +137,6 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
                 Caption = 'Print Finishing Message';
                 Ellipsis = true;
                 Image = Print;
-                Promoted = true;
-                PromotedCategory = "Report";
 
                 trigger OnAction()
                 begin
@@ -156,13 +149,29 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
                 Caption = 'Print Order Confirmation';
                 Ellipsis = true;
                 Image = Print;
-                Promoted = true;
-                PromotedCategory = "Report";
 
                 trigger OnAction()
                 begin
                     Rec.PrintUnpostedJobShipment(Enum::HISJobDocumentPrintingVariant::"Order Confirmation");
                 end;
+            }
+        }
+        addfirst(Category_Report)
+        {
+            actionref(HISPrintPackingList_Promoted; HISPrintPackingList)
+            {
+            }
+        }
+        addlast(Category_Report)
+        {
+            actionref(HISPrintShipment_Promoted; HISPrintShipment)
+            {
+            }
+            actionref(HISPrintFinishingMessage_Promoted; HISPrintFinishingMessage)
+            {
+            }
+            actionref(HISPrintOrderConfirmation_Promoted; HISPrintOrderConfirmation)
+            {
             }
         }
     }

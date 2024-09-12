@@ -115,9 +115,6 @@ page 50210 "HISSanction Data Protocol"
             {
                 Caption = 'Send current Trans. per Mail';
                 Image = SendMail;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -130,9 +127,6 @@ page 50210 "HISSanction Data Protocol"
             {
                 Caption = 'Check current Transaction';
                 Image = PreviewChecks;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -140,6 +134,18 @@ page 50210 "HISSanction Data Protocol"
                 begin
                     ZerberusSanctionCheckMgt.RunSingleCheckFromLog(Rec."Transaction No.");
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                actionref(SendCurrTransPerMail_Promoted; SendCurrTransPerMail)
+                {
+                }
+                actionref(CheckCurrTansaction_Promoted; CheckCurrTansaction)
+                {
+                }
             }
         }
     }

@@ -19,8 +19,6 @@ pageextension 50106 "HISJob G/L Journal" extends "Job G/L Journal"
                 ApplicationArea = All;
                 Caption = 'CSV Import';
                 Image = Import;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -29,6 +27,12 @@ pageextension 50106 "HISJob G/L Journal" extends "Job G/L Journal"
                     OPPCSVPortLoc.SetRange("Table Caption", Rec.TableCaption);
                     Page.Run(Page::"OPP CSV Port List", OPPCSVPortLoc);
                 end;
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref(HISCSVImport_Promoted; HISCSVImport)
+            {
             }
         }
     }

@@ -32,8 +32,6 @@ pageextension 50278 HISKVSKBACommissionJournal extends KVSKBACommissionJournal
                 Caption = 'Build up Job Commission';
                 Ellipsis = true;
                 Image = Setup;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -59,8 +57,6 @@ pageextension 50278 HISKVSKBACommissionJournal extends KVSKBACommissionJournal
                 Caption = 'Build up Individual Commission';
                 Ellipsis = true;
                 Image = Setup;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -79,6 +75,15 @@ pageextension 50278 HISKVSKBACommissionJournal extends KVSKBACommissionJournal
                     buildUpCommissionLoc.RunModal();
                     Clear(buildUpCommissionLoc);
                 end;
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref("HISBuild up Job Commission_Promoted"; "HISBuild up Job Commission")
+            {
+            }
+            actionref("HISBuild up Individual Commission_Promoted"; "HISBuild up Individual Commission")
+            {
             }
         }
     }

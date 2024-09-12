@@ -34,8 +34,6 @@ pageextension 50023 "HISSales Credit Memo" extends "Sales Credit Memo"
                     ApplicationArea = All;
                     Caption = 'Proforma-Credit Memo';
                     Image = Print;
-                    Promoted = true;
-                    PromotedCategory = "Report";
 
                     trigger OnAction()
                     var
@@ -45,6 +43,12 @@ pageextension 50023 "HISSales Credit Memo" extends "Sales Credit Memo"
                         DocumentPrintLoc.PrintSalesOrder(Rec, UsageLoc::"Pro Forma Credit Memo");
                     end;
                 }
+            }
+        }
+        addlast(Category_Report)
+        {
+            actionref(HISKVSPrintProfCrMemo_Promoted; HISKVSPrintProfCrMemo)
+            {
             }
         }
     }

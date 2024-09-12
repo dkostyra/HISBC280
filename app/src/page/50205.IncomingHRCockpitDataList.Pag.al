@@ -33,9 +33,6 @@ page 50205 "Incoming HR Cockpit Data List"
             {
                 Caption = 'Incoming HR Data Error List';
                 Image = Log;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 RunObject = page "HISIncoming HR Data Error List";
                 RunPageLink = "Inc. HR Data Header Entry No." = field("Entry No.");
             }
@@ -46,9 +43,6 @@ page 50205 "Incoming HR Cockpit Data List"
             {
                 Caption = 'Transfer HR Data';
                 Image = TransferToLines;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -62,9 +56,6 @@ page 50205 "Incoming HR Cockpit Data List"
             {
                 Caption = 'Ignore Error Log';
                 Image = ClearLog;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -72,6 +63,21 @@ page 50205 "Incoming HR Cockpit Data List"
                 begin
                     SAPIncomingHRCockpitData.IgnoreErrorLog(Rec);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                actionref(TransferHRData_Promoted; TransferHRData)
+                {
+                }
+                actionref(IgnoreErrorLog_Promoted; IgnoreErrorLog)
+                {
+                }
+                actionref(IncomingHRDataErrorList_Promoted; IncomingHRDataErrorList)
+                {
+                }
             }
         }
     }

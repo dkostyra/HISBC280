@@ -22,8 +22,6 @@ pageextension 50219 HISKVSPSAJobShipmentList extends "KVSPSAJob Shipment List"
                 Caption = 'Print Shipment';
                 Ellipsis = true;
                 Image = Print;
-                Promoted = true;
-                PromotedCategory = "Report";
 
                 trigger OnAction()
                 begin
@@ -37,8 +35,6 @@ pageextension 50219 HISKVSPSAJobShipmentList extends "KVSPSAJob Shipment List"
                 Caption = 'Print Finishing Message';
                 Ellipsis = true;
                 Image = Print;
-                Promoted = true;
-                PromotedCategory = "Report";
 
                 trigger OnAction()
 
@@ -53,8 +49,6 @@ pageextension 50219 HISKVSPSAJobShipmentList extends "KVSPSAJob Shipment List"
                 Caption = 'Print Order Confirmation';
                 Ellipsis = true;
                 Image = Print;
-                Promoted = true;
-                PromotedCategory = "Report";
 
                 trigger OnAction()
 
@@ -62,6 +56,18 @@ pageextension 50219 HISKVSPSAJobShipmentList extends "KVSPSAJob Shipment List"
                     Rec.PrintUnpostedJobShipment(Enum::HISJobDocumentPrintingVariant::"Order Confirmation");
                     CurrPage.Update(false);
                 end;
+            }
+        }
+        addlast(Category_Report)
+        {
+            actionref(HISPrintShipment_Promoted; HISPrintShipment)
+            {
+            }
+            actionref(HISPrintFinishingMessage_Promoted; HISPrintFinishingMessage)
+            {
+            }
+            actionref(HISPrintOrderConfirmation_Promoted; HISPrintOrderConfirmation)
+            {
             }
         }
     }

@@ -3,7 +3,6 @@ page 50000 "HISTravel Expenses fix rate"
 {
     ApplicationArea = All;
     UsageCategory = Administration;
-
     Caption = 'Travel Expenses fix rate Freileitung';
     DeleteAllowed = false;
     InsertAllowed = false;
@@ -49,12 +48,10 @@ page 50000 "HISTravel Expenses fix rate"
             group("F&unctions")
             {
                 Caption = 'Functions';
-                action("&Flat rate Accommodation Allocate")
+                action(FlatrateAccommodationAllocate)
                 {
                     Caption = 'Flat rate Accommodation Allocate';
                     Image = AddToHome;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
@@ -68,12 +65,10 @@ page 50000 "HISTravel Expenses fix rate"
                             until Rec.Next() = 0;
                     end;
                 }
-                action("Form &empty")
+                action(ClearPage)
                 {
                     Caption = 'Clear Page';
                     Image = Cancel;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
@@ -108,6 +103,16 @@ page 50000 "HISTravel Expenses fix rate"
                     end;
                 }
             }
+        }
+        area(Promoted)
+        {
+            actionref(ClearPage_Promoted; ClearPage)
+            {
+            }
+            actionref(FlatrateAccommodationAllocate_Promoted; FlatrateAccommodationAllocate)
+            {
+            }
+            actionref(Dimensions_Prmoted; Dimensions) { }
         }
     }
 

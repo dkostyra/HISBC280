@@ -120,9 +120,6 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
                 Caption = 'Create Forecast Batch';
                 Ellipsis = true;
                 Image = CreateLinesFromJob;
-                Promoted = true;
-                PromotedCategory = New;
-                PromotedIsBig = true;
                 RunObject = report "HISCreate Job Forecast Batch";
             }
             action(HISKVS_DeleteBatch)
@@ -138,8 +135,6 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
                 ApplicationArea = All;
                 Caption = 'Release Status';
                 Image = ReleaseDoc;
-                Promoted = true;
-                PromotedCategory = Process;
                 ShortcutKey = 'Ctrl+F9';
 
                 trigger OnAction()
@@ -161,8 +156,6 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
                 ApplicationArea = All;
                 Caption = 'Reopen Status';
                 Image = ReOpen;
-                Promoted = true;
-                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
@@ -202,9 +195,6 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
                     ApplicationArea = All;
                     Caption = 'Job Reporting';
                     Image = "Report";
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
                     trigger OnAction()
                     var
                         JobLoc: Record Job;
@@ -215,6 +205,27 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
                         HISJobReportingSubscribers.PrintJobReporting(JobLoc);
                     end;
                 }
+            }
+        }
+        addfirst(Category_New)
+        {
+            actionref(HISKVS_CreationBatch_Promoted; HISKVS_CreationBatch)
+            {
+            }
+        }
+        addlast(Category_Process)
+        {
+            actionref(HIS_Release_Promoted; HIS_Release)
+            {
+            }
+            actionref(HIS_Reopen_Promoted; HIS_Reopen)
+            {
+            }
+        }
+        addfirst(Category_Report)
+        {
+            actionref(HISJobReporting_Promoted; HISJobReporting)
+            {
             }
         }
     }

@@ -462,8 +462,6 @@ pageextension 50038 HISJobList extends "Job List"
                 ApplicationArea = All;
                 Caption = 'Job Costs';
                 Image = "Report";
-                Promoted = true;
-                PromotedCategory = "Report";
 
                 trigger OnAction()
                 var
@@ -492,9 +490,6 @@ pageextension 50038 HISJobList extends "Job List"
                     ApplicationArea = All;
                     Caption = 'Job Reporting';
                     Image = "Report";
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
                     RunPageOnRec = true;
 
                     trigger OnAction()
@@ -509,9 +504,6 @@ pageextension 50038 HISJobList extends "Job List"
                     ApplicationArea = All;
                     Caption = 'Directory Folder Construction Management';
                     Image = "Report";
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
                     trigger OnAction()
                     var
                         HISJobReportingSubscribers: Codeunit "HISJob Reporting Subscribers";
@@ -524,18 +516,12 @@ pageextension 50038 HISJobList extends "Job List"
                     ApplicationArea = All;
                     Caption = 'Project label construction folder';
                     Image = "Report";
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
                 }
                 action(HISOrderOpening)
                 {
                     ApplicationArea = All;
                     Caption = 'Order opening';
                     Image = "Report";
-                    Promoted = true;
-                    PromotedCategory = "Report";
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -564,6 +550,27 @@ pageextension 50038 HISJobList extends "Job List"
                         Message(NoOfRecordsMsg, Rec.GetFilters, Rec.Count);
                     end;
                 }
+            }
+        }
+        addfirst(Category_Report)
+        {
+            actionref(HISJobReporting_Promoted; HISJobReporting)
+            {
+            }
+            actionref(HISDirectoryContrMgt_Promoted; HISDirectoryContrMgt)
+            {
+            }
+            actionref(HISProjectLabelConstr_Promoted; HISProjectLabelConstr)
+            {
+            }
+            actionref(HISOrderOpening_Promoted; HISOrderOpening)
+            {
+            }
+        }
+        addlast(Category_Report)
+        {
+            actionref("HISJob Costs_Promoted"; "HISJob Costs")
+            {
             }
         }
     }

@@ -24,9 +24,6 @@ pageextension 50196 "HISKVSPSATime Sheet List PSA" extends "KVSPSATime Sheet Lis
                     ApplicationArea = All;
                     Caption = 'Create Travel Account';
                     Image = Travel;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -40,15 +37,21 @@ pageextension 50196 "HISKVSPSATime Sheet List PSA" extends "KVSPSATime Sheet Lis
                     ApplicationArea = All;
                     Caption = 'Personal Planning';
                     Image = AbsenceCalendar;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
                         Rec.StartPersPlanningT();
                     end;
                 }
+            }
+        }
+        addfirst(Category_Process)
+        {
+            actionref(HISCreateTEAccount_Promoted; HISCreateTEAccount)
+            {
+            }
+            actionref(HISStartEmpPlanning_Promoted; HISStartEmpPlanning)
+            {
             }
         }
     }

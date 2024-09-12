@@ -35,10 +35,6 @@ page 50114 "HISEquipment Missing Resources"
             {
                 Caption = 'Create Equipment';
                 Image = CreateForm;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
-                PromotedOnly = true;
 
                 trigger OnAction()
                 var
@@ -60,6 +56,15 @@ page 50114 "HISEquipment Missing Resources"
                         until Resource.Next() = 0;
                     Message(Text001, i);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                actionref("Create Equipment_Promoted"; "Create Equipment")
+                {
+                }
             }
         }
     }

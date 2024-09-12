@@ -7,7 +7,6 @@ page 50201 "HISIncoming SAP G/L Data List"
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = List;
-    PromotedActionCategories = 'New,Process,Reports,General';
     SourceTable = "HISSAP G/L Data Buffer";
 
     layout
@@ -51,9 +50,6 @@ page 50201 "HISIncoming SAP G/L Data List"
             {
                 Caption = 'SAP Incoming G/L Data Error Log';
                 Image = Log;
-                Promoted = true;
-                PromotedCategory = Category4;
-                PromotedIsBig = true;
                 RunObject = page "HISSAP Inc. G/L Data Error Log";
                 RunPageLink = "G/L Data Transaction No." = field("Transaction No.");
             }
@@ -64,9 +60,6 @@ page 50201 "HISIncoming SAP G/L Data List"
             {
                 Caption = 'Transfer G/L Data';
                 Image = TransferToLines;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -80,9 +73,6 @@ page 50201 "HISIncoming SAP G/L Data List"
             {
                 Caption = 'Check G/L Data for current Transaction';
                 Image = CheckList;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -96,9 +86,6 @@ page 50201 "HISIncoming SAP G/L Data List"
             {
                 Caption = 'Check G/L Data all Transactions';
                 Image = CheckList;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -113,9 +100,6 @@ page 50201 "HISIncoming SAP G/L Data List"
             {
                 Caption = 'Ignore Error Log';
                 Image = ClearLog;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -123,6 +107,34 @@ page 50201 "HISIncoming SAP G/L Data List"
                 begin
                     SAPIncomingGLDataMgtLoc.IgnoreErrorLog(Rec);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
+
+                actionref("Transfer G/L Data_Promoted"; "Transfer G/L Data")
+                {
+                }
+                actionref(CheckCurrGLData_Promoted; CheckCurrGLData)
+                {
+                }
+                actionref(CheckAllGLData_Promoted; CheckAllGLData)
+                {
+                }
+                actionref("Ignore Error Log_Promoted"; "Ignore Error Log")
+                {
+                }
+            }
+            group(Category_Category4)
+            {
+                Caption = 'General', Comment = 'Generated from the PromotedActionCategories property index 3.';
+
+                actionref("SAP Incoming G/L Data Error Log_Promoted"; "SAP Incoming G/L Data Error Log")
+                {
+                }
             }
         }
     }

@@ -51,9 +51,6 @@ page 50022 "HISExcel Mapping List"
             {
                 Caption = 'Export';
                 Image = Excel;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -68,7 +65,6 @@ page 50022 "HISExcel Mapping List"
             {
                 Caption = 'Import';
                 Image = Import;
-                Promoted = true;
 
                 trigger OnAction()
                 var
@@ -78,6 +74,21 @@ page 50022 "HISExcel Mapping List"
                     X2Excel.SetMainTable(Rec."Main Table No.", Rec."Main Field No.", Rec."Nr.", true, Rec."Parameter Field Value", Rec."Parameter Field Name");
                     X2Excel.RunModal();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_New)
+            {
+                actionref(Import_Promoted; Import)
+                {
+                }
+            }
+            group(Category_Process)
+            {
+                actionref(Export_Promoted; Export)
+                {
+                }
             }
         }
     }

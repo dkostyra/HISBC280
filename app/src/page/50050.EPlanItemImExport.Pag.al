@@ -68,9 +68,6 @@ page 50050 "HISEPlan Item Im-/Export"
             {
                 Caption = 'Import EPlan Items';
                 Image = Import;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -83,9 +80,6 @@ page 50050 "HISEPlan Item Im-/Export"
             {
                 Caption = 'Check Eplan Import';
                 Image = Check;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -96,9 +90,6 @@ page 50050 "HISEPlan Item Im-/Export"
             {
                 Caption = 'Create EPlan Items';
                 Image = UpdateDescription;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -109,9 +100,6 @@ page 50050 "HISEPlan Item Im-/Export"
             {
                 Caption = 'All EPlan Items';
                 Image = ExportFile;
-                Promoted = true;
-                PromotedCategory = "Report";
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -122,9 +110,6 @@ page 50050 "HISEPlan Item Im-/Export"
             {
                 Caption = 'Changed EPlan Items';
                 Image = Export;
-                Promoted = true;
-                PromotedCategory = "Report";
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -135,9 +120,6 @@ page 50050 "HISEPlan Item Im-/Export"
             {
                 Caption = 'Create XML File';
                 Image = Save;
-                Promoted = true;
-                PromotedCategory = "Report";
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -171,6 +153,33 @@ page 50050 "HISEPlan Item Im-/Export"
                     pMap.SetTableView(rMap);
                     pMap.RunModal();
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                actionref("Import EPlan Items_Promoted"; "Import EPlan Items")
+                {
+                }
+                actionref("Check Eplan Items_Promoted"; "Check Eplan Items")
+                {
+                }
+                actionref("Create Eplan Items_Promoted"; "Create Eplan Items")
+                {
+                }
+            }
+            group(Category_Report)
+            {
+                actionref("Export all EPlan Items_Promoted"; "Export all EPlan Items")
+                {
+                }
+                actionref("Export changed EPlan Items_Promoted"; "Export changed EPlan Items")
+                {
+                }
+                actionref("Create Export xml File_Promoted"; "Create Export xml File")
+                {
+                }
             }
         }
     }

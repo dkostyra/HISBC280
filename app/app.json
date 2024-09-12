@@ -231,7 +231,8 @@
   "application": "24.4.0.0",
   "features": [
     "TranslationFile",
-    "NoImplicitWith"
+    "NoImplicitWith",
+    "NoPromotedActionProperties"
   ],
   "resourceExposurePolicy": {
     "allowDebugging": true,
@@ -239,5 +240,5 @@
     "includeSourceInSymbolFile": true
   },
   "runtime": "13.0",
-  "target": "Cloud"
+  "target": "OnPrem"
 }

@@ -96,9 +96,6 @@ page 50089 "HISAudit To-Dos"
             {
                 Caption = 'Refresh';
                 Image = AddAction;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 trigger OnAction()
                 begin
                     AuditMgt.CreateTempAudit(Rec, AuditTypeCode);
@@ -108,9 +105,6 @@ page 50089 "HISAudit To-Dos"
             {
                 Caption = 'Create Audit';
                 Image = Confirm;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 trigger OnAction()
                 var
                     AuditMgt: Codeunit "HISNew Audit Management";
@@ -118,6 +112,18 @@ page 50089 "HISAudit To-Dos"
                     AuditMgt.SaveNewAuditAndShow(Rec);
                     AuditMgt.CreateTempAudit(Rec, AuditTypeCode);
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                actionref(Refresh_Promoted; Refresh)
+                {
+                }
+                actionref("Create Audit_Promoted"; "Create Audit")
+                {
+                }
             }
         }
     }

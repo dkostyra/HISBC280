@@ -9,9 +9,6 @@ pageextension 50264 "HISKVSPSAZDE-Cards List" extends "KVSPSAZDE-Cards List"
                 ApplicationArea = All;
                 Caption = 'Time Card';
                 Image = "Report";
-                Promoted = true;
-                PromotedCategory = "Report";
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
@@ -39,6 +36,12 @@ pageextension 50264 "HISKVSPSAZDE-Cards List" extends "KVSPSAZDE-Cards List"
                 begin
                     Rec.PrintJobTimeEntryPerEmployee();
                 end;
+            }
+        }
+        addfirst(Category_Report)
+        {
+            actionref("HISTime Card_Promoted"; "HISTime Card")
+            {
             }
         }
     }

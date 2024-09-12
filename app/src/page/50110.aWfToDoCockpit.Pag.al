@@ -36,9 +36,6 @@ page 50110 "HISaWf To-Do Cockpit"
                 Caption = 'Show Source';
                 Gesture = LeftSwipe;
                 Image = Delegate;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
                 Scope = Repeater;
                 ToolTip = 'Shows the related source record.';
 
@@ -57,6 +54,15 @@ page 50110 "HISaWf To-Do Cockpit"
                         WorkflowReferenceType.EditingAssignTo(RecRef);
                     end;
                 end;
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                actionref(ControlAssignto_Promoted; ControlAssignto)
+                {
+                }
             }
         }
     }

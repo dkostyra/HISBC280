@@ -200,7 +200,6 @@ page 50061 "HISPurchase Order List Edit"
                     AccessByPermission = tabledata Dimension = R;
                     Caption = 'Dimensions';
                     Image = Dimensions;
-                    Promoted = false;
                     ShortcutKey = 'Shift+Ctrl+D';
 
                     trigger OnAction()
@@ -212,9 +211,6 @@ page 50061 "HISPurchase Order List Edit"
                 {
                     Caption = 'Statistics';
                     Image = Statistics;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortcutKey = 'F7';
 
                     trigger OnAction()
@@ -226,7 +222,6 @@ page 50061 "HISPurchase Order List Edit"
                 {
                     Caption = 'Approvals';
                     Image = Approvals;
-                    Promoted = false;
 
                     trigger OnAction()
                     var
@@ -254,7 +249,6 @@ page 50061 "HISPurchase Order List Edit"
                 {
                     Caption = 'Receipts';
                     Image = PostedReceipts;
-                    Promoted = false;
                     RunObject = page "Posted Purchase Receipts";
                     RunPageLink = "Order No." = field("No.");
                     RunPageView = sorting("Order No.");
@@ -263,7 +257,6 @@ page 50061 "HISPurchase Order List Edit"
                 {
                     Caption = 'Invoices';
                     Image = Invoice;
-                    Promoted = false;
                     RunObject = page "Posted Purchase Invoices";
                     RunPageLink = "Order No." = field("No.");
                     RunPageView = sorting("Order No.");
@@ -324,8 +317,6 @@ page 50061 "HISPurchase Order List Edit"
                     Caption = 'Print';
                     Ellipsis = true;
                     Image = Print;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -477,9 +468,6 @@ page 50061 "HISPurchase Order List Edit"
                     Caption = 'Post';
                     Ellipsis = true;
                     Image = PostOrder;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortcutKey = 'F9';
 
                     trigger OnAction()
@@ -504,9 +492,6 @@ page 50061 "HISPurchase Order List Edit"
                     Caption = 'Post and Print';
                     Ellipsis = true;
                     Image = PostPrint;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
                     ShortcutKey = 'Shift+F9';
 
                     trigger OnAction()
@@ -519,8 +504,6 @@ page 50061 "HISPurchase Order List Edit"
                     Caption = 'Post Batch';
                     Ellipsis = true;
                     Image = PostBatch;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     begin
@@ -538,6 +521,27 @@ page 50061 "HISPurchase Order List Edit"
                     begin
                         Rec.CancelBackgroundPosting();
                     end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                actionref(Post_Promoted; Post)
+                {
+                }
+                actionref(PostAndPrint_Promoted; PostAndPrint)
+                {
+                }
+                actionref(Statistics_Promoted; Statistics)
+                {
+                }
+                actionref(Print_Promoted; Print)
+                {
+                }
+                actionref(PostBatch_Promoted; PostBatch)
+                {
                 }
             }
         }

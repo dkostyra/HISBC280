@@ -19,9 +19,6 @@ pageextension 50629 "HISOPP Cash Book Journal" extends "OPP Cash Book Journal"
                 ApplicationArea = All;
                 Caption = 'Excel Export/Import';
                 Image = Excel;
-                Promoted = true;
-                PromotedCategory = Process;
-                PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -29,6 +26,12 @@ pageextension 50629 "HISOPP Cash Book Journal" extends "OPP Cash Book Journal"
                 begin
                     ExcelMappingHeader.RunExcelDefinition(Page::"General Journal");
                 end;
+            }
+        }
+        addfirst(Category_Process)
+        {
+            actionref("HISExcel Export/Import_Promoted"; "HISExcel Export/Import")
+            {
             }
         }
     }
