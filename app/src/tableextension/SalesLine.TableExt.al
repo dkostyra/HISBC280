@@ -1,7 +1,12 @@
-tableextension 50012 "HISSales Line" extends "Sales Line"
+tableextension 50012 HISSalesLine extends "Sales Line"
 {
     fields
     {
+        modify("Job No.")
+        {
+            TableRelation = Job."No." where(Blocked = filter(" "),
+                                             Status = filter(<> Completed));
+        }
         modify("No.")
         {
             trigger OnAfterValidate()
@@ -9,13 +14,8 @@ tableextension 50012 "HISSales Line" extends "Sales Line"
                 if Rec."No." = '' then
                     exit;
 
-                GetFAPostingDim();
+                GetFAPostingTypeDim();
             end;
-        }
-        modify("Job No.")
-        {
-            TableRelation = Job."No." where(Blocked = filter(" "),
-                                             Status = filter(<> Completed));
         }
         field(50000; "HISCustomer Reference"; Code[30])
         {
@@ -44,7 +44,7 @@ tableextension 50012 "HISSales Line" extends "Sales Line"
     }
     trigger OnInsert()
     begin
-        GetFAPostingDim();
+        GetFAPostingTypeDim();
     end;
 
     procedure HISSetOrigSalesLine(SalesLine: Record "Sales Line")
@@ -69,14 +69,15 @@ tableextension 50012 "HISSales Line" extends "Sales Line"
         OrigSalesLine: Record "Sales Line";
         OrigSalesLineSet: Boolean;
 
-    local procedure GetFAPostingDim()
+    local procedure GetFAPostingTypeDim()
     var
         FAPostingDimLoc: Record "HISFA Posting Type Dimensions";
-        DimensionManagement: codeunit DimensionManagement;
+        DimensionManagement: Codeunit DimensionManagement;
     begin
-        if Rec.Type = Rec.Type::"Fixed Asset" then
-            FAPostingDimLoc.AssignFAPostingDim(FAPostingDimLoc."FA Posting Type"::Disposal,
-              false, Rec."Dimension Set ID");
+        if Rec.Type <> Enum::"Sales Line Type"::"Fixed Asset" then
+            exit;
+
+        FAPostingDimLoc.AssignFAPostingDim(Enum::"Gen. Journal Line FA Posting Type"::Disposal, false, Rec."Dimension Set ID");
         DimensionManagement.UpdateGlobalDimFromDimSetID(Rec."Dimension Set ID", Rec."Shortcut Dimension 1 Code", Rec."Shortcut Dimension 2 Code");
     end;
 }

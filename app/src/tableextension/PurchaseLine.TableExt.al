@@ -1,4 +1,4 @@
-tableextension 50014 "HISPurchase Line" extends "Purchase Line"
+tableextension 50014 HISPurchaseLine extends "Purchase Line"
 {
     fields
     {
@@ -42,7 +42,7 @@ tableextension 50014 "HISPurchase Line" extends "Purchase Line"
             trigger OnAfterValidate()
             begin
                 if Rec."No." <> '' then
-                    GetFAPostingDim(Rec);
+                    GetFAPostingTypeDim();
             end;
         }
         modify("Requested Receipt Date")
@@ -217,22 +217,23 @@ tableextension 50014 "HISPurchase Line" extends "Purchase Line"
 
     trigger OnInsert()
     begin
-        GetFAPostingDim(Rec);
+        GetFAPostingTypeDim();
     end;
 
     var
         OrigPurchaseLine: Record "Purchase Line";
         InitOutstandingAmounts, OrigPurchaseLineSet : Boolean;
 
-    internal procedure GetFAPostingDim(var PurchaseLineVar: Record "Purchase Line")
+    local procedure GetFAPostingTypeDim()
     var
         FaPostingDimLoc: Record "HISFA Posting Type Dimensions";
         DimensionManagement: Codeunit DimensionManagement;
     begin
-        if PurchaseLineVar.Type = PurchaseLineVar.Type::"Fixed Asset" then
-            FaPostingDimLoc.AssignFAPostingDim(FaPostingDimLoc."FA Posting Type"::"Acquisition Cost",
-              false, PurchaseLineVar."Dimension Set ID");
-        DimensionManagement.UpdateGlobalDimFromDimSetID(PurchaseLineVar."Dimension Set ID", PurchaseLineVar."Shortcut Dimension 1 Code", PurchaseLineVar."Shortcut Dimension 2 Code");
+        if Rec.Type <> Enum::"Purchase Line Type"::"Fixed Asset" then
+            exit;
+
+        FaPostingDimLoc.AssignFAPostingDim(Enum::"Gen. Journal Line FA Posting Type"::"Acquisition Cost", false, Rec."Dimension Set ID");
+        DimensionManagement.UpdateGlobalDimFromDimSetID(Rec."Dimension Set ID", Rec."Shortcut Dimension 1 Code", Rec."Shortcut Dimension 2 Code");
     end;
 
     internal procedure GetInitOutstandingAmounts(): Boolean
