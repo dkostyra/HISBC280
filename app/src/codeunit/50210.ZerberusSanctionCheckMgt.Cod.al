@@ -760,12 +760,12 @@ codeunit 50210 "HISZerberusSanctionCheckMgt"
         // Build Request
         StartDateTime := CreateDateTime(Today, Time);
         Clear(SOAPWebServiceRequestMgt);
-        SOAPWebServiceRequestMgt.Initialize(SAPInterfaceSetup."S. Check Endpoint Address" + SAPInterfaceSetup."S. Check Endpoint Address 2", SAPInterfaceSetup."Sanction Check Username", true, 'http://sap.com/xi/WebService/soap1.1', true, SAPInterfaceSetup."Sanction Check Password", 'application/xml');
+        SOAPWebServiceRequestMgt.Initialize(SAPInterfaceSetup."S. Check Endpoint Address" + SAPInterfaceSetup."S. Check Endpoint Address 2", SAPInterfaceSetup."Sanction Check Username", true, 'http://sap.com/xi/WebService/soap1.1', SAPInterfaceSetup."Sanction Check Password");
         SOAPWebServiceRequestMgt.CreateEnvelope(CurrXmlDocument, BodyXmlNode, SAPInterfaceSetup."Sanction Check Username", SAPInterfaceSetup."Sanction Check Password");
         BuildRequestBody(CurrXmlDocument, SanctionDataProtocol, BodyXmlNode);
         CurrXmlDocument.WriteTo(RequestXmlText);
-        SOAPWebServiceRequestMgt.AddBody(RequestXmlText);
-        SOAPWebServiceRequestMgt.Send(false, 600000);
+        SOAPWebServiceRequestMgt.AddBody(RequestXmlText, 'application/xml');
+        SOAPWebServiceRequestMgt.Send(false, 300000);
         SOAPWebServiceRequestMgt.GetResponseContentAsStream(ResponseInStream);
         TempXMLBuffer.DeleteAll();
         TempXMLBuffer.LoadFromStream(ResponseInStream);
