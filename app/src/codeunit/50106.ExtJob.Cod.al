@@ -57,18 +57,6 @@ codeunit 50106 "HISExt. Job"
             BlockPSP(Rec."No.");
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Job, OnBeforeValidateEvent, Status, false, false)]
-    local procedure CheckUserPermissionBeforeCompleteStatusInJob(var Rec: Record Job; var xRec: Record Job; CurrFieldNo: Integer)
-    var
-        UserSetupLoc: Record "User Setup";
-    begin
-        if Rec.Status <> xRec.Status then
-            if Rec.Status = Rec.Status::Completed then begin
-                UserSetupLoc.Get(UserId);
-                UserSetupLoc.TestField("HISSet Job Status to Completed", true);
-            end;
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSACreate Job With Template", KVSPSAOnCopyFieldsFromTemplate, '', false, false)]
     local procedure CopyFieldsFromTemplateOnJobCreation(var Job: Record Job; var JobTemplate: Record "KVSPSAJob Template")
     begin
