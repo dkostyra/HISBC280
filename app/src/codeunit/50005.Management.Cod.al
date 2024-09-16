@@ -585,7 +585,7 @@ codeunit 50005 "HIS Management"
         if not GuiAllowed then
             exit;
         if UserSetup.Get(UserId) then begin
-            if (UserSetup.HISResponsibilityCenterFilter = UserSetup.HISResponsibilityCenterFilter) or
+            if (UserSetup."KVSPSAJobs Resp. Ctr. Filter" = UserSetup.HISResponsibilityCenterFilter) or
                (UserSetup.HISResponsibilityCenterFilter = '')
             then
                 exit;
@@ -596,9 +596,10 @@ codeunit 50005 "HIS Management"
             fRespCenterList.SetTableView(rRespCenter);
             if fRespCenterList.RunModal() = Action::LookupOK then begin
                 fRespCenterList.GetRecord(rRespCenter);
-                UserSetup.HISResponsibilityCenterFilter := rRespCenter.Code;
+                UserSetup."KVSPSAJobs Resp. Ctr. Filter" := rRespCenter.Code;
                 UserSetup."Sales Resp. Ctr. Filter" := rRespCenter.Code;
                 UserSetup."Purchase Resp. Ctr. Filter" := rRespCenter.Code;
+                UserSetup."Service Resp. Ctr. Filter" := rRespCenter.Code;
                 UserSetup.Modify();
                 Message(txtRespCenterInfoMessage, rRespCenter.Code, rRespCenter.Name);
             end;
