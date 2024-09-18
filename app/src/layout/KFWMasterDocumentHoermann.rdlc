@@ -123,7 +123,7 @@
               </TablixColumns>
               <TablixRows>
                 <TablixRow>
-                  <Height>131cm</Height>
+                  <Height>134cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -36465,13 +36465,150 @@
                                   </FilterValues>
                                 </Filter>
                               </Filters>
-                              <Top>127cm</Top>
+                              <Top>130cm</Top>
                               <Left>1.588cm</Left>
                               <Height>4cm</Height>
                               <Width>18cm</Width>
                               <ZIndex>43</ZIndex>
                               <Visibility>
                                 <Hidden>=IIF(CStr(Fields!TableType.Value) &gt; "", False, True)</Hidden>
+                              </Visibility>
+                              <Style>
+                                <Border>
+                                  <Style>None</Style>
+                                </Border>
+                              </Style>
+                            </Tablix>
+                            <Tablix Name="HISCertificateTab">
+                              <TablixBody>
+                                <TablixColumns>
+                                  <TablixColumn>
+                                    <Width>5cm</Width>
+                                  </TablixColumn>
+                                </TablixColumns>
+                                <TablixRows>
+                                  <TablixRow>
+                                    <Height>0.1cm</Height>
+                                    <TablixCells>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="HIS_CT_HeadLine">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value />
+                                                    <Style />
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style />
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                              </Border>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>2pt</PaddingTop>
+                                              <PaddingBottom>2pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                    </TablixCells>
+                                  </TablixRow>
+                                  <TablixRow>
+                                    <Height>1.2cm</Height>
+                                    <TablixCells>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Image Name="HIS_CT_CertificatePicture">
+                                            <Source>Database</Source>
+                                            <Value>=Fields!Picture1.Value</Value>
+                                            <MIMEType>image/bmp</MIMEType>
+                                            <Sizing>FitProportional</Sizing>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                              </Border>
+                                            </Style>
+                                          </Image>
+                                        </CellContents>
+                                      </TablixCell>
+                                    </TablixCells>
+                                  </TablixRow>
+                                  <TablixRow>
+                                    <Height>1.69cm</Height>
+                                    <TablixCells>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="HIS_CT_Filler">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>Filler</Value>
+                                                    <Style>
+                                                      <Color>Red</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style />
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                              </Border>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>2pt</PaddingTop>
+                                              <PaddingBottom>2pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                    </TablixCells>
+                                  </TablixRow>
+                                </TablixRows>
+                              </TablixBody>
+                              <TablixColumnHierarchy>
+                                <TablixMembers>
+                                  <TablixMember />
+                                </TablixMembers>
+                              </TablixColumnHierarchy>
+                              <TablixRowHierarchy>
+                                <TablixMembers>
+                                  <TablixMember />
+                                  <TablixMember />
+                                  <TablixMember>
+                                    <Visibility>
+                                      <Hidden>true</Hidden>
+                                    </Visibility>
+                                  </TablixMember>
+                                </TablixMembers>
+                              </TablixRowHierarchy>
+                              <Filters>
+                                <Filter>
+                                  <FilterExpression>=CStr(Fields!TableType.Value)</FilterExpression>
+                                  <Operator>Equal</Operator>
+                                  <FilterValues>
+                                    <FilterValue>="CustomTable1"</FilterValue>
+                                  </FilterValues>
+                                </Filter>
+                              </Filters>
+                              <Top>127cm</Top>
+                              <Left>1.588cm</Left>
+                              <Height>2.99cm</Height>
+                              <Width>5cm</Width>
+                              <ZIndex>44</ZIndex>
+                              <Visibility>
+                                <Hidden>=IIF(CStr(Fields!TableType.Value) = "",TRUE,FALSE)</Hidden>
                               </Visibility>
                               <Style>
                                 <Border>
@@ -36575,7 +36712,7 @@
                 </FilterValues>
               </Filter>
             </Filters>
-            <Height>131cm</Height>
+            <Height>134cm</Height>
             <Width>19.7cm</Width>
             <Style />
           </Tablix>
@@ -38073,7 +38210,7 @@
                 <Value>=CInt(Fields!EntryNo.Value)</Value>
               </SortExpression>
             </SortExpressions>
-            <Top>131cm</Top>
+            <Top>134cm</Top>
             <Left>1cm</Left>
             <Height>1.9cm</Height>
             <Width>18.4cm</Width>
@@ -38088,7 +38225,7 @@
             </Style>
           </Tablix>
         </ReportItems>
-        <Height>132.9cm</Height>
+        <Height>135.9cm</Height>
         <Style />
       </Body>
       <Width>19.8cm</Width>
@@ -38690,11 +38827,12 @@
               <Width>18.012cm</Width>
               <ZIndex>2</ZIndex>
               <Visibility>
-                <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0", True, False)</Hidden>
+                <Hidden>=IIF(Code.GetStaticData("PrintOnNote") &gt; "0", True, True)</Hidden>
               </Visibility>
               <DataElementOutput>NoOutput</DataElementOutput>
               <Style>
                 <Border>
+                  <Color>Red</Color>
                   <Style>Solid</Style>
                   <Width>0.3pt</Width>
                 </Border>

@@ -15,4 +15,11 @@ codeunit 50148 HISSalesInvoiceEventSub
         // Update/Init document info
         HISMasterDocSingleInstMgt.InitDocumentInfo();
     end;
+
+    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesInvoice, 'OnDocFooterFinished', '', false, false)]
+    local procedure OnDocFooterFinished(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var MasterDoc: Codeunit "KVSKBAMasterDoc")
+    begin
+        // Add Certificate Picture, if defined 
+        HISMasterDocReportMgt.AddCertificatePicture(DocumentHeaderBuffer, MasterDoc)
+    end;
 }

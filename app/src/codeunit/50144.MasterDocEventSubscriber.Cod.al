@@ -43,6 +43,7 @@ codeunit 50144 HISMasterDocEventSubscriber
         case GlobalCompanyInformation.HISMasterDocLayoutVariant of
             GlobalCompanyInformation.HISMasterDocLayoutVariant::Warnsysteme:
                 if GlobalHISMasterDocReportMgt.CheckCompanyLocation(GlobalCompanyInformation, HISCompanyLocation, DocHeaderBuffer."Language Code") then begin
+                    Sender.AddCustomFieldValue(DocHeaderBuffer.GetLayout_SenderWindowToken(), HISCompanyLocation."Letter Short Address");
                     Sender.AddCustomFieldValue(DocHeaderBuffer.GetLayout_FooterText_Left1Token(), HISCompanyLocation."Footer Text Left 1");
                     Sender.AddCustomFieldValue(DocHeaderBuffer.GetLayout_FooterText_Left2Token(), HISCompanyLocation."Footer Text Left 2");
                     Sender.AddCustomFieldValue(DocHeaderBuffer.GetLayout_FooterText_Left3Token(), HISCompanyLocation."Footer Text Left 3");

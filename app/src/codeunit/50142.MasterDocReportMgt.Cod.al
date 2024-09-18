@@ -4,6 +4,7 @@ codeunit 50142 HISMasterDocReportMgt
 
     var
         CompanyInfo: Record "Company Information";
+        HISMasterDocSingleInstMgt: Codeunit HISMasterDocSingleInstMgt;
 
     internal procedure CheckCompanyLocation(var CompanyInformation: Record "Company Information"; var HISCompanyLocation: Record "HISCompany Location"; LanguageCode: Code[10]): Boolean;
     var
@@ -60,4 +61,32 @@ codeunit 50142 HISMasterDocReportMgt
 
         exit(false);
     end;
+
+    procedure AddCertificatePicture(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var MasterDoc: Codeunit "KVSKBAMasterDoc")
+    begin
+        // Add certififate Image Line to Document
+        HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInfo);
+        if CompanyInfo."HISCertificate Picture".HasValue then begin
+            AddCertificateLine(MasterDoc, DocumentHeaderBuffer, CompanyInfo);
+        end;
+    end;
+
+    procedure AddCertificateLine(var MasterDoc: Codeunit KVSKBAMasterDoc; TempKVSKBADocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer; var CompanyInfo: Record "Company Information")
+    var
+        TempKVSKBADocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary;
+        KVSKBADocumentTableType: Enum KVSKBADocumentTableType;
+    begin
+        // Add Certificate Line
+        TempKVSKBADocumentLineBuffer."Table Type" := KVSKBADocumentTableType::CustomTable1;
+        TempKVSKBADocumentLineBuffer."Line Type" := TempKVSKBADocumentLineBuffer."Line Type"::Default;
+        TempKVSKBADocumentLineBuffer."Line No." := 10000;
+        TempKVSKBADocumentLineBuffer."Detail Line No." := 0;
+        TempKVSKBADocumentLineBuffer."Line Format String" := '';
+        if CompanyInfo."HISCertificate Picture".HasValue then begin
+            CompanyInfo.CalcFields("HISCertificate Picture");
+            TempKVSKBADocumentLineBuffer.Picture := CompanyInfo."HISCertificate Picture";
+            MasterDoc.AddDocLine(TempKVSKBADocumentHeaderBuffer, TempKVSKBADocumentLineBuffer);
+        end;
+    end;
+
 }
