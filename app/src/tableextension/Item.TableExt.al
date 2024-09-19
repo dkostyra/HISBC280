@@ -153,30 +153,6 @@ tableextension 50009 HISItem extends Item
         exit(i);
     end;
 
-    /// <summary>
-    /// KVSPSACalcJobBudgetOutstandingQuantity calculates the outstanding Qty. of this item in all open job budget lines.
-    /// </summary>
-    /// <returns></returns>
-    [Obsolete('Ab PSA 23.5 KVSPSACalcJobBudgetOutstandingQuantity umhängen', '23.1')]
-    procedure HISCalcJobBudgetOutstandingQuantity(): Decimal
-    var
-        JobBudgetLine: Record "KVSPSA Job Budget Line";
-        OutstandingQty: Decimal;
-    begin
-#pragma warning disable AL0432
-        HISSetJobBudgetFilter(JobBudgetLine);
-#pragma warning restore AL0432
-        OutstandingQty := 0;
-        JobBudgetLine.SetAutoCalcFields(PSPLineStatus);
-        JobBudgetLine.SetRange(PSPLineStatus, Enum::"Job Status"::Open);
-        if JobBudgetLine.FindSet() then
-            repeat
-                OutstandingQty := OutstandingQty + JobBudgetLine.GetOutStandingQtyBase();
-            until JobBudgetLine.Next() = 0;
-
-        exit(OutstandingQty);
-    end;
-
     internal procedure CreateItemBarcode()
     var
         InventorySetup: Record "Inventory Setup";
@@ -193,20 +169,6 @@ tableextension 50009 HISItem extends Item
             rItemIdentifier."Item No." := Rec."No.";
             rItemIdentifier.Insert();
         end;
-    end;
-
-    [Obsolete('In PSA 23.5 obsolete', '23.1')]
-    internal procedure HISSetJobBudgetFilter(var JobBudgetLine: Record "KVSPSA Job Budget Line")
-    begin
-        JobBudgetLine.Reset();
-        JobBudgetLine.SetRange(Type, Enum::KVSPSAJobBudgetLineType::Item);
-        JobBudgetLine.SetRange("No.", "No.");
-        JobBudgetLine.SetRange(Active, true);
-        JobBudgetLine.SetRange(Requisition, true);
-
-        CopyFilter("Date Filter", JobBudgetLine."Starting Date");
-        CopyFilter("Location Filter", JobBudgetLine."Location Code");
-        CopyFilter("Variant Filter", JobBudgetLine."Variant Code");
     end;
 
     internal procedure ShowDuplicates()
