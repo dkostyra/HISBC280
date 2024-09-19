@@ -7713,11 +7713,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Ext. Release Purchase Document - NamedType HIS_txt_RemPmtDisc</note>
         </trans-unit>
-        <trans-unit id="Codeunit 128267801 - NamedType 3604649142" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Do you want to change in all ressources in this group field %1 to %2?</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Ext. Resource/Resource Group - NamedType UpdateEffTypesInResQst</note>
-        </trans-unit>
         <trans-unit id="Codeunit 2808878693 - NamedType 1120022061" size-unit="char" translate="yes" xml:space="preserve">
           <source>Budget Line %1 is linked with forecasts, this line must not be deleted.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -20602,6 +20597,11 @@
           <source>Effort Type Code</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISResource Group - Field HISEffort Type Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 820636969 - Field 3973116309 - Method 2126772001 - NamedType 3604649142" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 820636969">
+          <source>Do you want to change in all ressources in this group field %1 to %2?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISResource Group - Field HISEffort Type Code - Method OnValidate - NamedType UpdateEffTypesInResQst</note>
         </trans-unit>
         <trans-unit id="TableExtension 523147405 - Field 905711509 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2925931323">
           <source>Document Archived</source>
