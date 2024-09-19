@@ -33,9 +33,7 @@ pageextension 50015 "HISItem List" extends "Item List"
                 var
                     PSAJobBudgetLineLoc: Record "KVSPSA Job Budget Line";
                 begin
-#pragma warning disable AL0432
-                    Rec.HISSetJobBudgetFilter(PSAJobBudgetLineLoc);
-#pragma warning restore AL0432
+                    Rec.KVSPSASetJobBudgetFilter(PSAJobBudgetLineLoc);
                     Page.RunModal(0, PSAJobBudgetLineLoc);
                 end;
             }
