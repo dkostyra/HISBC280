@@ -20637,48 +20637,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISG/L Entry - Field HISMark2 - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 4022673809 - Field 1790743539 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1806786327">
-          <source>Remaining Pmt. Disc. Possible</source>
-          <target>Restskonto möglich</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGen.Journal Line - Field HISRemainingPmt Disc. Possible - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 4022673809 - Field 3568179192 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1806786327">
-          <source>Shortcut Dimension 3 Code</source>
-          <target>Shortcutdimensionscode 3</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGen.Journal Line - Field HISShortcut Dimension 3 Code - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 4022673809 - Field 3802579741 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1806786327">
-          <source>Shortcut Dimension 4 Code</source>
-          <target>Shortcutdimensionscode 4</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGen.Journal Line - Field HISShortcut Dimension 4 Code - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 4022673809 - Field 3131152958 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1806786327">
-          <source>Shortcut Dimension 5 Code</source>
-          <target>Shortcutdimensionscode 5</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGen.Journal Line - Field HISShortcut Dimension 5 Code - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 4022673809 - Field 4102687643 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1806786327">
-          <source>Shortcut Dimension 6 Code</source>
-          <target>Shortcutdimensionscode 6</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGen.Journal Line - Field HISShortcut Dimension 6 Code - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 4022673809 - Field 1999148028 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1806786327">
-          <source>Shortcut Dimension 7 Code</source>
-          <target>Shortcutdimensionscode 7</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGen.Journal Line - Field HISShortcut Dimension 7 Code - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 4022673809 - Field 2221508305 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1806786327">
-          <source>Shortcut Dimension 8 Code</source>
-          <target>Shortcutdimensionscode 8</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGen.Journal Line - Field HISShortcut Dimension 8 Code - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 2216577146 - Field 2125446256 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4050813720">
           <source>Don't update Document Date automatically</source>
           <target>Belegdatum nicht automatisch aktualisieren</target>
@@ -20726,6 +20684,48 @@
           <target>Neubewertung Lagerkorrekturkonto</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGeneral Posting Setup - Field HISRevaluationInvAdjmtAcc - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1397720611 - Field 1790743539 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1806786327">
+          <source>Remaining Pmt. Disc. Possible</source>
+          <target>Restskonto möglich</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGenJournalLine - Field HISRemainingPmt Disc. Possible - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1397720611 - Field 3568179192 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1806786327">
+          <source>Shortcut Dimension 3 Code</source>
+          <target>Shortcutdimensionscode 3</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGenJournalLine - Field HISShortcut Dimension 3 Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1397720611 - Field 3802579741 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1806786327">
+          <source>Shortcut Dimension 4 Code</source>
+          <target>Shortcutdimensionscode 4</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGenJournalLine - Field HISShortcut Dimension 4 Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1397720611 - Field 3131152958 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1806786327">
+          <source>Shortcut Dimension 5 Code</source>
+          <target>hortcutdimensionscode 5</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGenJournalLine - Field HISShortcut Dimension 5 Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1397720611 - Field 4102687643 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1806786327">
+          <source>Shortcut Dimension 6 Code</source>
+          <target>Shortcutdimensionscode 6</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGenJournalLine - Field HISShortcut Dimension 6 Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1397720611 - Field 1999148028 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1806786327">
+          <source>Shortcut Dimension 7 Code</source>
+          <target>Shortcutdimensionscode 7</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGenJournalLine - Field HISShortcut Dimension 7 Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1397720611 - Field 2221508305 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1806786327">
+          <source>Shortcut Dimension 8 Code</source>
+          <target>Shortcutdimensionscode 8</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGenJournalLine - Field HISShortcut Dimension 8 Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2034891014 - NamedType 4022708080" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 2034891014">
           <source>Addition Rates for %1 %2 exists. If you continue, an addition might be calculated twice. Do you want to continue?</source>
@@ -24225,102 +24225,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchase Header Archive - Field HISVendor Quote No. - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 4167085393 - Method 610607761 - NamedType 1611922014" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 4167085393">
-          <source>You can only use invoice entries for resources related to a project.</source>
-          <target>Sie können nur projektbezogene Rechnungsposten für Ressourcen verwenden.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchase Line - Method UpdateQtyBaseAndWorkPackageCodeFromPurchInvLedgerEntry - NamedType InvLedgerEntryContextErr</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 4167085393 - Field 3214510593 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
-          <source>Actual Quantity</source>
-          <target>Tatsächliche Menge</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchase Line - Field HISActual Quantity - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 4167085393 - Field 3214510593 - Method 2126772001 - NamedType 3999324801" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 4167085393">
-          <source>cannot be more than %1.</source>
-          <target>kann nicht mehr als %1 sein.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchase Line - Field HISActual Quantity - Method OnValidate - NamedType Text039</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 4167085393 - Field 3609470961 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
-          <source>Causer of Demand Code</source>
-          <target>Bedarfsverursacher Code</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchase Line - Field HISCauser of Demand - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 4167085393 - Field 1963708804 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
-          <source>Causer of Demand Name</source>
-          <target>Bedarfsverursacher Name</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchase Line - Field HISCauser of Demand Name - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 4167085393 - Field 3265901135 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
-          <source>Customer Reference</source>
-          <target>Kundenreferenz</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchase Line - Field HISCustomer Reference - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 4167085393 - Field 3554471278 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
-          <source>Guarantee Statement No.</source>
-          <target>Bürgschaftsnr.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchase Line - Field HISGuarantee Statement No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 4167085393 - Field 3252861243 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
-          <source>Guarantee Statement Status</source>
-          <target>Bürgschaftsstatus</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchase Line - Field HISGuarantee Statement Status - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 4167085393 - Field 2883117283 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
-          <source>Related Document Lines</source>
-          <target>Zugehörige Belegzeilen</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchase Line - Field HISInvoice Line Relationship - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 4167085393 - Field 3233018369 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
-          <source>No. 2</source>
-          <target>Nr. 2</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchase Line - Field HISNo. 2 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 4167085393 - Field 717679898 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
-          <source>Related Document Lines</source>
-          <target>Zugehörige Belegzeilen</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchase Line - Field HISOrder Line Relationship - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 4167085393 - Field 349600609 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
-          <source>Outstanding Amount (LCY) excl. VAT With Overhead Level 1</source>
-          <target>Restbestellbetrag (MW) o. Steuer mit GK Stufe 1</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchase Line - Field HISOutstAmtWithOHLvl1LCY - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 4167085393 - Field 3897653296 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
-          <source>Outstanding Amount (LCY) excl. VAT With Overhead Level 2</source>
-          <target>Restbestellbetrag (MW) o. Steuer mit GK Stufe 2</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchase Line - Field HISOutstAmtWithOHLvl2LCY - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 4167085393 - Field 2200179835 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
-          <source>Purch. Account</source>
-          <target>Wareneinkaufskonto</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchase Line - Field HISPurch. Account - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 4167085393 - Field 1829111578 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
-          <source>Receipt not later than</source>
-          <target>Lieferung bis spätestens</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchase Line - Field HISReceipt not later than - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 4167085393 - Change 2702998682 - Method 3279464882 - NamedType 3203446310" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 4167085393">
-          <source>The minimum value that is allowed for %1 is -100.</source>
-          <target>Der kleinste erlaubte Wert für %1 ist -100.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = Fieldcaption of Line Discount %</note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchase Line - Change Line Discount % - Method OnBeforeValidate - NamedType MinDiscountErr</note>
-        </trans-unit>
         <trans-unit id="TableExtension 3059871807 - Field 3554471278 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2809873457">
           <source>Guarantee Statement No.</source>
           <target>Bürgschaftsnr.</target>
@@ -24332,6 +24236,102 @@
           <target>Bürgschaftsstatus</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchase Line Archive - Field HISGuarantee Statement Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2118599377 - Method 610607761 - NamedType 1611922014" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 2118599377">
+          <source>You can only use invoice entries for resources related to a project.</source>
+          <target>Sie können nur projektbezogene Rechnungsposten für Ressourcen verwenden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchaseLine - Method UpdateQtyBaseAndWorkPackageCodeFromPurchInvLedgerEntry - NamedType InvLedgerEntryContextErr</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2118599377 - Field 3214510593 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
+          <source>Actual Quantity</source>
+          <target>Tatsächliche Menge</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchaseLine - Field HISActual Quantity - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2118599377 - Field 3214510593 - Method 2126772001 - NamedType 3999324801" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 2118599377">
+          <source>cannot be more than %1.</source>
+          <target>kann nicht mehr als %1 sein.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchaseLine - Field HISActual Quantity - Method OnValidate - NamedType Text039</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2118599377 - Field 3609470961 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
+          <source>Causer of Demand Code</source>
+          <target>Bedarfsverursacher Code</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchaseLine - Field HISCauser of Demand - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2118599377 - Field 1963708804 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
+          <source>Causer of Demand Name</source>
+          <target>Bedarfsverursacher Name</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchaseLine - Field HISCauser of Demand Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2118599377 - Field 3265901135 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
+          <source>Customer Reference</source>
+          <target>Kundenreferenz</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchaseLine - Field HISCustomer Reference - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2118599377 - Field 3554471278 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
+          <source>Guarantee Statement No.</source>
+          <target>Bürgschaftsnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchaseLine - Field HISGuarantee Statement No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2118599377 - Field 3252861243 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
+          <source>Guarantee Statement Status</source>
+          <target>Bürgschaftsstatus</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchaseLine - Field HISGuarantee Statement Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2118599377 - Field 2883117283 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
+          <source>Related Document Lines</source>
+          <target>Zugehörige Belegzeilen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchaseLine - Field HISInvoice Line Relationship - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2118599377 - Field 3233018369 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
+          <source>No. 2</source>
+          <target>Nr. 2</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchaseLine - Field HISNo. 2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2118599377 - Field 717679898 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
+          <source>Related Document Lines</source>
+          <target>Zugehörige Belegzeilen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchaseLine - Field HISOrder Line Relationship - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2118599377 - Field 349600609 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
+          <source>Outstanding Amount (LCY) excl. VAT With Overhead Level 1</source>
+          <target>Restbestellbetrag (MW) o. Steuer mit GK Stufe 1</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchaseLine - Field HISOutstAmtWithOHLvl1LCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2118599377 - Field 3897653296 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
+          <source>Outstanding Amount (LCY) excl. VAT With Overhead Level 2</source>
+          <target>Restbestellbetrag (MW) o. Steuer mit GK Stufe 2</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchaseLine - Field HISOutstAmtWithOHLvl2LCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2118599377 - Field 2200179835 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
+          <source>Purch. Account</source>
+          <target>Wareneinkaufskonto</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchaseLine - Field HISPurch. Account - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2118599377 - Field 1829111578 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
+          <source>Receipt not later than</source>
+          <target>Lieferung bis spätestens</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchaseLine - Field HISReceipt not later than - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2118599377 - Change 2702998682 - Method 3279464882 - NamedType 3203446310" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 2118599377">
+          <source>The minimum value that is allowed for %1 is -100.</source>
+          <target>Der kleinste erlaubte Wert für %1 ist -100.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Fieldcaption of Line Discount %</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchaseLine - Change Line Discount % - Method OnBeforeValidate - NamedType MinDiscountErr</note>
         </trans-unit>
         <trans-unit id="TableExtension 215911584 - Field 4147100819 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
           <source>Always continue Workflow</source>
@@ -24885,12 +24885,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSales Invoice Line - Field HISCustomer Reference - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 3978497632 - Field 3265901135 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
-          <source>Customer Reference</source>
-          <target>Kundenreferenz</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSales Line - Field HISCustomer Reference - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 682289250 - Field 3265901135 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2903552224">
           <source>Customer Reference</source>
           <target>Kundenreferenz</target>
@@ -24908,6 +24902,12 @@
           <target>Beleg archiviert</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSales Shipment Header - Field HISDocument Archived - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3535036216 - Field 3265901135 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
+          <source>Customer Reference</source>
+          <target>Kundenreferenz</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSalesLine - Field HISCustomer Reference - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1641306818 - Field 3726274734 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3399585325">
           <source>Release Limit Amount</source>
