@@ -30,7 +30,7 @@ codeunit 50006 "HISEPlan Mgt"
         CurrGroupName: Text[250];
         CurrMainName: Text[250];
 
-    procedure BuildChangedEPlanItemXMLFile(pFilename: Text[150])
+    procedure BuildChangedEPlanItemXMLFile(pFileName: Text[250])
     var
         rEplanImEx: Record "HISEPlan Item Im-/Export";
         rLog: Record "HISEPlan Log";
@@ -496,7 +496,7 @@ codeunit 50006 "HISEPlan Mgt"
             f.Close();
     end;
 
-    procedure CreateEplanItemXMLFile(pFilename: Text[150])
+    procedure CreateEplanItemXMLFile()
     begin
         BuildEPlanItemXMLFile();
     end;
@@ -640,7 +640,7 @@ codeunit 50006 "HISEPlan Mgt"
             f.Close();
     end;
 
-    procedure ImportEPlanItemBOMFile(pFilename: Text[150])
+    procedure ImportEPlanItemBOMFile(pFilename: Text[250])
     var
         InStream: InStream;
         XMLDoc: XmlDocument;
@@ -679,7 +679,7 @@ codeunit 50006 "HISEPlan Mgt"
 
     end;
 
-    procedure ImportEPlanItemXMLFile(pFilename: Text[150])
+    procedure ImportEPlanItemXMLFile(pFilename: Text[250])
     var
         InStream: InStream;
         XMLDoc: XmlDocument;
@@ -717,7 +717,7 @@ codeunit 50006 "HISEPlan Mgt"
 
     end;
 
-    procedure WriteEplanXmlFile(pFilename: Text[150])
+    procedure WriteEplanXmlFile(pFilename: Text[250])
     var
         rEplanImEx: Record "HISEPlan Item Im-/Export";
         TmpBlob: Codeunit "Temp Blob";
