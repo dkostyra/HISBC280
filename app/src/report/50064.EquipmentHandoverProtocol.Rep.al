@@ -85,9 +85,7 @@ report 50064 "HISEquipment Handover Protocol"
 
                 trigger OnPreDataItem()
                 begin
-                    NoOfLoops := Abs(NoOfCopies) + 1;
-                    CopyText := '';
-                    SetRange(Number, 1, NoOfLoops);
+                    SetRange(Number, 1);
                     OutputNo := 0;
                 end;
             }
@@ -142,9 +140,6 @@ report 50064 "HISEquipment Handover Protocol"
         ShowKFZ: Boolean;
         ShowSpareParts: Boolean;
         ShowTests: Boolean;
-        NoOfCopies: Integer;
-        NoOfLoops: Integer;
         OutputNo: Integer;
         ContinuedCaptionLbl: Label 'Continued';
-        CopyText: Text[30];
 }

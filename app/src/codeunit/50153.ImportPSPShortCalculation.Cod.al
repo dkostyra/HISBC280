@@ -253,6 +253,7 @@ codeunit 50153 ImportPSPShortCalculation
         CurrParentSort: Code[20];
         CurrSort: Code[20];
     begin
+        CurrParentSort := '';
         Imp.SetCurrentKey(Arbeitspaketcode, Budgetzeile);
         Imp.SetFilter(Arbeitspaketcode, '<>%1&<>%2', '', '~');
 
@@ -315,14 +316,10 @@ codeunit 50153 ImportPSPShortCalculation
     local procedure GetPositionForPSPLine(var pImp: Record "HISK-NAV Import PSP"; pPSPHeader: Record KVSPSAJobPSPHeader)
     var
         lPSPLine: Record KVSPSAJobPSPLine;
-        InsertNewPSPLineLoc: Boolean;
         CurrErl: Code[20];
-        //NewPosNo: Code[20];
-        //NewIndentation: Integer;
-        //NewLineNo: Integer;
         lPosFilter: Text[100];
     begin
-        InsertNewPSPLineLoc := true;
+        CurrErl := '';
         if StrPos(pImp.Arbeitspaketcode, 'ERLÖSE') <> 0 then begin
             lPSPLine.SetRange("Job No.", pImp.Projektnummer);
             lPSPLine.SetRange("Version No.", pPSPHeader."Version No.");
@@ -338,11 +335,9 @@ codeunit 50153 ImportPSPShortCalculation
                     NewLineNo := lPSPLine."Line No." + 10;
                     NewPosNo := IncStr(lPSPLine."Position No.");
                     NewIndentation := lPSPLine.Indentation;
-                    InsertNewPSPLineLoc := true;
                 end else begin
                     pImp.Arbeitspaketcode := CurrErl;
                     PSPLine := lPSPLine;
-                    InsertNewPSPLineLoc := false;
                 end;
         end else begin
             if pImp.IntSortH2 = 0 then

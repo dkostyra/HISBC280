@@ -91,12 +91,9 @@ report 50501 "HISUpdate Job Prices"
                     then
                         CurrReport.Skip();
 
-                    OldDirectUnitCost := "Direct Unit Cost (LCY)";
-                    OldUnitCost := "Unit Cost";
-                    OldTotalCost := "Total Cost";
 
                     TestTxt := '';
-
+                    NewUnitCostLCYLoc := 0;
                     FindNewCost("Job Ledger Entry", NewUnitCostLCYLoc);
 
                     if (NewUnitCost = "Unit Cost") and
@@ -259,9 +256,6 @@ report 50501 "HISUpdate Job Prices"
         NewDirectUnitCost: Decimal;
         NewTotalCost: Decimal;
         NewUnitCost: Decimal;
-        OldDirectUnitCost: Decimal;
-        OldTotalCost: Decimal;
-        OldUnitCost: Decimal;
         ProgressWindow: Dialog;
         CommitAfterNoOfRecord: Integer;
         CommitCounter: Integer;

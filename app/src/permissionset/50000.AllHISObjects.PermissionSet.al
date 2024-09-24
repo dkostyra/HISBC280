@@ -448,7 +448,6 @@ permissionset 50000 HISAllHISObjects
         report "Create Job Accrual Suggestion" = X,
         report "Create Job DeAccr. Suggestion" = X,
         report "Directory Folder Constr. Mgt." = X,
-        report "Fill FA Post. Type Dimension" = X,
         report "HISAbgleich Rueckstellungen" = X,
         report HISAddContactsToMailingGroup = X,
         report HISAddPSPtoJob = X,

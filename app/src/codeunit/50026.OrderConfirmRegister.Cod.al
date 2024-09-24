@@ -447,27 +447,27 @@ codeunit 50026 "HISOrder Confirm. - Register"
 
     internal procedure UpdateDimension(DimSetID: Integer; DimCode: Code[20]; DimValueCode: Code[20]): Integer
     var
-        DimSetEntry: Record "Dimension Set Entry" temporary;
+        TempDimSetEntry: Record "Dimension Set Entry" temporary;
         DimMgt: Codeunit DimensionManagement;
     begin
-        DimMgt.GetDimensionSet(DimSetEntry, DimSetID);
+        DimMgt.GetDimensionSet(TempDimSetEntry, DimSetID);
 
-        if DimSetEntry.Get(DimSetID, DimCode) then begin
-            if DimSetEntry."Dimension Value Code" <> DimValueCode then
+        if TempDimSetEntry.Get(DimSetID, DimCode) then begin
+            if TempDimSetEntry."Dimension Value Code" <> DimValueCode then
                 if DimValueCode <> '' then begin
-                    DimSetEntry.Validate("Dimension Value Code", DimValueCode);
-                    DimSetEntry.Modify(true);
+                    TempDimSetEntry.Validate("Dimension Value Code", DimValueCode);
+                    TempDimSetEntry.Modify(true);
                 end else
-                    DimSetEntry.Delete();
+                    TempDimSetEntry.Delete();
         end else begin
-            DimSetEntry.Init();
-            DimSetEntry."Dimension Set ID" := DimSetID;
-            DimSetEntry.Validate("Dimension Code", DimCode);
-            DimSetEntry.Validate("Dimension Value Code", DimValueCode);
-            DimSetEntry.Insert(true);
+            TempDimSetEntry.Init();
+            TempDimSetEntry."Dimension Set ID" := DimSetID;
+            TempDimSetEntry.Validate("Dimension Code", DimCode);
+            TempDimSetEntry.Validate("Dimension Value Code", DimValueCode);
+            TempDimSetEntry.Insert(true);
         end;
 
-        exit(DimMgt.GetDimensionSetID(DimSetEntry));
+        exit(DimMgt.GetDimensionSetID(TempDimSetEntry));
     end;
 
 

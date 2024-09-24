@@ -406,6 +406,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
         LastTransactionNoLoc: Code[20];
     begin
+        LastTransactionNoLoc := '';
         if not CheckSetupForWebservice() then
             exit;
         Sleep(10000);
@@ -472,6 +473,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
         BlockCounterLoc: Integer;
     begin
+        BlockCounterLoc := 0;
         NewRecordsInserted := false;
         Customer.SetFilter(Name, '<>%1', '');
         if Customer."No." = '' then
@@ -509,6 +511,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
         BlockCounterLoc: Integer;
     begin
+        BlockCounterLoc := 0;
         NewRecordsInserted := false;
         Vendor.SetFilter(Name, '<>%1', '');
         if Vendor."No." = '' then
@@ -565,6 +568,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         TempVendorLoc: Record Vendor temporary;
         LastTransactionNoLoc: Code[20];
     begin
+        LastTransactionNoLoc := '';
         if not CheckSetupForWebservice() then
             exit;
         Clear(TransactionBlockArr);
