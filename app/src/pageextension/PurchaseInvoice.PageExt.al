@@ -219,7 +219,7 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
                 begin
                     if Rec."HISaWF - Project No." = '' then
                         Rec."HISaWF - Project No." := Rec."KVSPSAJob No.";
-                    AuditMgt.CreateAudit(Enum::HISAuditType::Vendor, Rec."Buy-from Vendor No.", Enum::HISAuditDocumentType::"Purchase Invoice", Rec."No.", '', Rec."Document Date", Rec."HISaWF - Project No.")
+                    AuditMgt.CreateAuditFct(Enum::HISAuditType::Vendor, Rec."Buy-from Vendor No.", Enum::HISAuditDocumentType::"Purchase Invoice", Rec."No.", '', Rec."Document Date", Rec."HISaWF - Project No.")
                 end;
             }
             action(HISEquipment)

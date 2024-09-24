@@ -11,8 +11,8 @@ codeunit 50013 "HISDC Find Work Package"
         Value: Record "CDC Document Value";
         "Field": Record "CDC Template Field";
         CaptureMgt: Codeunit "CDC Capture Management";
-        Text001: Label 'ToDo %1 identified.';
-        Text002: Label 'ToDo for Vendor %1 could not be identified';
+        ToDoIdentTxt: Label 'ToDo %1 identified.';
+        VendNotIdentTxt: Label 'ToDo for Vendor %1 could not be identified';
     begin
         if Rec."Value (Text)" = '' then
             exit;
@@ -29,9 +29,9 @@ codeunit 50013 "HISDC Find Work Package"
             Rec."Is Valid" := Rec."Value (Text)" <> '';
             Rec.Modify();
             if Rec."Is Valid" then
-                Comment.Add(Document, Field, 0, Comment.Area::Capture, Comment."Comment Type"::Information, StrSubstNo(Text001, Rec."Value (Text)"))
+                Comment.Add(Document, Field, 0, Comment.Area::Capture, Comment."Comment Type"::Information, StrSubstNo(ToDoIdentTxt, Rec."Value (Text)"))
             else
-                Comment.Add(Document, Field, 0, Comment.Area::Capture, Comment."Comment Type"::Information, StrSubstNo(Text002, Document."Source Record Name"));
+                Comment.Add(Document, Field, 0, Comment.Area::Capture, Comment."Comment Type"::Information, StrSubstNo(VendNotIdentTxt, Document."Source Record Name"));
         end;
     end;
 

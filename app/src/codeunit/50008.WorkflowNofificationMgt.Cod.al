@@ -27,7 +27,7 @@ codeunit 50008 "HISWorkflow Nofification Mgt."
         HideDialog := false;
         Notify := false;
         AssignRecRef.Get(AWFWorkflow."Assigned To RecordID");
-        MyUrl := AWFTargetAssgntURIMgt.PickRecordAndBuildURI(AssignRecRef, HideDialog);
+        MyUrl := copystr(AWFTargetAssgntURIMgt.PickRecordAndBuildURI(AssignRecRef, HideDialog), 1, 250);
         AssignRecRef.Get(AWFWorkflow."Assigned To RecordID");
         MyDescription := Format(AssignRecRef.RecordId);
         if ToDo."Copy Comment as Note to User" <> '' then

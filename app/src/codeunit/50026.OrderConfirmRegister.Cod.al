@@ -30,7 +30,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
         Template.Get(Rec."Template No.");
 
         // Start KVS003.psc
-        CheckNonEnforceableErrorsExist(Rec, Template);
+        CheckNonEnforceableErrorsExist(Rec);
         // Stop KVS003.psc
 
         if Template."HISUpdate Order Lines on Reg." then begin
@@ -470,11 +470,8 @@ codeunit 50026 "HISOrder Confirm. - Register"
         exit(DimMgt.GetDimensionSetID(DimSetEntry));
     end;
 
-    local procedure __CopiedFromCU6085709__()
-    begin
-    end;
 
-    local procedure CheckNonEnforceableErrorsExist(var Document: Record "CDC Document"; Template: Record "CDC Template")
+    local procedure CheckNonEnforceableErrorsExist(var Document: Record "CDC Document")
     var
         DocumentValueLoc: Record "CDC Document Value";
         PurchDocMatchLoc: Record "CDC Purch. Doc. Match";
@@ -656,6 +653,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
         QtyToInvoice: Decimal;
     begin
         // The following code is based on Codeunit 6085706 "Purch. Doc. - Register", Function UpdateOrderWithMatch
+        LatestReceiptDate := 0D;
         if PurchHeader.Status <> PurchHeader.Status::Open then begin
             DCApprovalsBridge.CheckPendingApproval(PurchHeader);
 

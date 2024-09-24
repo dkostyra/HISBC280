@@ -6,15 +6,15 @@ codeunit 50057 "HISImport PSP with Budget"
         SortImport();
         Commit();
         ImpSheet.LookupMode(true);
-        IF ImpSheet.RunModal() = Action::LookupOK then
+        if ImpSheet.RunModal() = Action::LookupOK then
             DoImport := true;
 
-        IF NOT DoImport THEN begin
+        if not DoImport then begin
             Imp.DeleteAll();
             Commit();
-            Error(ErrCancelLabel);
+            Error(CancelLabelErr);
         end;
-        f.Open(PspProcessingLabel);
+        f.Open(PspProcessingLbl);
         SortImport();
         NextPSPLineNo := 10000;
         Imp.Reset();
@@ -50,34 +50,34 @@ codeunit 50057 "HISImport PSP with Budget"
             repeat
                 f.Update(1, StrSubstNo('%1..%2', CurrH1, CurrH2));
                 if not WorkPackage.Get(Imp.Arbeitspaketcode) then
-                    Message(WorkPackageNotFoundLabel, Imp.Arbeitspaketcode);
+                    Message(WorkPackageNotFoundLbl, Imp.Arbeitspaketcode);
                 NewAPCode := Imp."Hierarchy1 Description";
                 NewH1 := Imp.IntSortH1;
                 NewH2 := Imp.IntSortH2;
-                IF (NewH1 <> CurrH1) AND (NewH2 <> CurrH2) THEN BEGIN
+                if (NewH1 <> CurrH1) and (NewH2 <> CurrH2) then begin
                     InsertPSPSumEnd(CurrLevel);
-                    IF CurrLevel > 0 THEN
+                    if CurrLevel > 0 then
                         InsertPSPSumEnd(CurrLevel);
                     InsertPSPSumBegin(1);
-                    IF NewH2 <> 0 THEN
+                    if NewH2 <> 0 then
                         InsertPSPSumBegin(2);
-                END ELSE
-                    IF (NewH1 = CurrH1) AND (NewH2 <> CurrH2) THEN BEGIN
+                end else
+                    if (NewH1 = CurrH1) and (NewH2 <> CurrH2) then begin
                         InsertPSPSumEnd(2);
                         InsertPSPSumBegin(2);
-                    END ELSE
-                        IF (NewH1 <> CurrH1) AND (NewH2 = CurrH2) THEN BEGIN
+                    end else
+                        if (NewH1 <> CurrH1) and (NewH2 = CurrH2) then begin
                             InsertPSPSumEnd(CurrLevel);
-                            IF CurrLevel > 0 THEN
+                            if CurrLevel > 0 then
                                 InsertPSPSumEnd(CurrLevel);
                             InsertPSPSumBegin(1);
-                            IF NewH2 <> 0 THEN
+                            if NewH2 <> 0 then
                                 InsertPSPSumBegin(2);
-                        END;
+                        end;
                 CurrH1 := NewH1;
                 CurrH2 := NewH2;
                 if not PSPLineExists(Imp.Projektnummer, Imp.Arbeitspaketcode) then
-                    InsertPSPLine(Imp.Projektnummer, Imp.Arbeitspaketcode);
+                    InsertPSPLine(Imp.Projektnummer);
                 InsertBudgetLine();
                 PSPLine.CalcFields(
                   "Total Cost (Budget LCY)", "Total Price (Budget LCY)", "Budget Line Disc. Amount (LCY)",
@@ -97,7 +97,7 @@ codeunit 50057 "HISImport PSP with Budget"
             Job.Modify();
             Commit();
         end;
-        Imp.Reset;
+        Imp.Reset();
         Imp.DeleteAll();
     end;
 
@@ -107,66 +107,27 @@ codeunit 50057 "HISImport PSP with Budget"
         PSPHeader: Record KVSPSAJobPSPHeader;
         PSPLine: Record KVSPSAJobPSPLine;
         WorkPackage: Record "KVSPSAWork Package";
-        DifferBudget: Boolean;
+        Numbering: Codeunit KVSPSATotallingPosNumberingMgt;
+        ImpSheet: Page "K-NAV PSP Import Sheet";
+        DoImport: Boolean;
+        NextVersionNo: Code[20];
+        f: Dialog;
         CurrH1: Integer;
         CurrH2: Integer;
+        CurrLevel: Integer;
         NewH1: Integer;
         NewH2: Integer;
-        NextVersionNo: Code[20];
-        CurrLevel: Integer;
-        NextBudgetEntryLineNo: Integer;
         NextBudgetEntryNo: Integer;
         NextPSPLineNo: Integer;
         NextPSPPosNo: Integer;
+        CancelLabelErr: Label 'Import cancelled by user';
+        PspProcessingLbl: Label 'Creating PSP #####1';
+        WorkPackageNotFoundLbl: Label 'Workpackage %1 not found';
         CurrAPCode: Text[50];
-        DescrEndSum1: Text[50];
-        DescrEndSum2: Text[50];
         NewAPCode: Text[50];
-        DoImport: Boolean;
-        ImpSheet: Page "K-NAV PSP Import Sheet";
-        ErrCancelLabel: Label 'Import cancelled by user';
-        PspProcessingLabel: Label 'Creating PSP #####1';
-        WorkPackageNotFoundLabel: Label 'Workpackage %1 not found';
-        f: Dialog;
-        subtotals: Codeunit "KVSPSAGeneral Functions PSA";
-        Numbering: Codeunit KVSPSATotallingPosNumberingMgt;
+        DescrEndSum1: Text[100];
+        DescrEndSum2: Text[100];
 
-
-    local procedure GetBudgetLineType(): Enum KVSPSAJobBudgetLineType
-    var
-        Item: Record Item;
-        BudgetLine: Record "KVSPSA Job Budget Line";
-        Resource: Record Resource;
-        ResourceGroup: Record "Resource Group";
-    begin
-        if ResourceGroup.Get(Imp.Budgetzeile) then
-            exit(BudgetLine.Type::"Group (Resource)");
-        if Resource.Get(Imp.Budgetzeile) then
-            exit(BudgetLine.Type::Resource);
-        if Item.Get(Imp.Budgetzeile) then
-            exit(BudgetLine.Type::Item);
-        exit(BudgetLine.Type::"G/L Account");
-    end;
-
-    local procedure GetHierarchy(pWP: Code[20]; var pH1: Code[20]; var pH1Name: Text[50]; var pH2: Code[20]; var pH2Name: Text[50])
-    var
-        WorkPackage: Record "KVSPSAWork Package";
-    begin
-        if pWP = '' then
-            exit;
-
-        WorkPackage.Get(pWP);
-        if WorkPackage."HISHierarchy 1" <> '' then begin
-            if StrPos(WorkPackage."HISHierarchy 1", ' ') <> 0 then begin
-                pH1 := CopyStr(WorkPackage."HISHierarchy 1", 1, StrPos(WorkPackage."HISHierarchy 1", ' ') - 1);
-                pH1Name := CopyStr(WorkPackage."HISHierarchy 1", StrPos(WorkPackage."HISHierarchy 1", ' ') + 1);
-            end;
-            if StrPos(WorkPackage."HISHierarchy 2", ' ') <> 0 then begin
-                pH2 := CopyStr(WorkPackage."HISHierarchy 2", 1, StrPos(WorkPackage."HISHierarchy 2", ' ') - 1);
-                pH2Name := CopyStr(WorkPackage."HISHierarchy 2", StrPos(WorkPackage."HISHierarchy 2", ' ') + 1);
-            end;
-        end;
-    end;
 
     local procedure GetNextBudgetLineNo(): Integer
     var
@@ -187,7 +148,7 @@ codeunit 50057 "HISImport PSP with Budget"
     var
         KVSPSAJobBudgetEntry: Record "KVSPSA Job Budget Entry";
         KVSPSAJobBudgetLine: Record "KVSPSA Job Budget Line";
-#pragma warning disable AL0432 
+#pragma warning disable AL0432
         ResourceCost: Record "Resource Cost"; // NewPriceLogic
 #pragma warning restore AL0432
         ResourceGroup: Record "Resource Group";
@@ -202,8 +163,8 @@ codeunit 50057 "HISImport PSP with Budget"
             KVSPSAJobBudgetLine.SetRange("Work Package Code", PSPLine."No.");
             KVSPSAJobBudgetLine.SetRange(Type, Imp.Budgetart);
             KVSPSAJobBudgetLine.SetRange("No.", Imp.Budgetzeile);
-            IF (Imp.Nachtragsnummer <> '0') AND (Imp.Nachtragsnummer <> '') THEN
-                KVSPSAJobBudgetLine.SETRANGE("HISSupplement Number", Imp.Nachtragsnummer);
+            if (Imp.Nachtragsnummer <> '0') and (Imp.Nachtragsnummer <> '') then
+                KVSPSAJobBudgetLine.SetRange("HISSupplement Number", Imp.Nachtragsnummer);
             if not KVSPSAJobBudgetLine.FindFirst() then begin
                 KVSPSAJobBudgetLine.Init();
                 KVSPSAJobBudgetLine.Validate("Job No.", Imp.Projektnummer);
@@ -213,7 +174,7 @@ codeunit 50057 "HISImport PSP with Budget"
                 KVSPSAJobBudgetLine.Validate(Type, Imp.Budgetart);
                 KVSPSAJobBudgetLine.Validate("No.", Imp.Budgetzeile);
                 KVSPSAJobBudgetLine."Line No." := GetNextBudgetLineNo();
-                IF (Imp.Nachtragsnummer <> '0') AND (Imp.Nachtragsnummer <> '') THEN
+                if (Imp.Nachtragsnummer <> '0') and (Imp.Nachtragsnummer <> '') then
                     KVSPSAJobBudgetLine."HISSupplement Number" := Imp.Nachtragsnummer;
                 KVSPSAJobBudgetLine.Insert(true);
                 KVSPSAJobBudgetLine.Validate("Work Package Code", PSPLine."No.");
@@ -255,8 +216,6 @@ codeunit 50057 "HISImport PSP with Budget"
             KVSPSAJobBudgetLine.Validate("Unit Cost (LCY)", Round(Imp.Einstandspreis, 0.01));
             KVSPSAJobBudgetLine.Modify();
         end;
-        //
-
 
         if PSPLine."No." <> 'ERLÖSE' then begin
             KVSPSAJobBudgetEntry.Reset();
@@ -264,7 +223,6 @@ codeunit 50057 "HISImport PSP with Budget"
             NextBudgetEntryNo := KVSPSAJobBudgetEntry."Entry No." + 1;
             KVSPSAJobBudgetEntry.Init();
             KVSPSAJobBudgetEntry."Entry No." := NextBudgetEntryNo;
-            NextBudgetEntryLineNo += 10000;
 
             KVSPSAJobBudgetEntry."Job No." := KVSPSAJobBudgetLine."Job No.";
             KVSPSAJobBudgetEntry.Validate("Work Package Code", KVSPSAJobBudgetLine."Work Package Code");
@@ -276,7 +234,7 @@ codeunit 50057 "HISImport PSP with Budget"
             KVSPSAJobBudgetEntry."Line No." := KVSPSAJobBudgetLine."Line No.";
             KVSPSAJobBudgetEntry.Insert(true);
             KVSPSAJobBudgetEntry.Validate("Job No.");
-            KVSPSAJobBudgetEntry.Validate("Total Cost (LCY)", ROUND(Imp.Einstandspreis, 0.01));
+            KVSPSAJobBudgetEntry.Validate("Total Cost (LCY)", Round(Imp.Einstandspreis, 0.01));
 
             KVSPSAJobBudgetEntry.Validate(Quantity, Imp.Menge);
             if PSPLine."Unit of Measure Code" = 'STD' then
@@ -286,22 +244,21 @@ codeunit 50057 "HISImport PSP with Budget"
             KVSPSAJobBudgetLine.Validate("Unit Cost (LCY)", Round(Imp.Einstandspreis));
             //KVSPSAJobBudgetLine.Modify(true);
             if (KVSPSAJobBudgetLine.Type = KVSPSAJobBudgetLine.Type::"Group (Resource)") and
-               (Imp."Std_Nr." = 0) then begin
+               (Imp."Std_Nr." = 0) then
                 if ResourceGroup.Get(KVSPSAJobBudgetLine."No.") then begin
                     ResourceCost.SetRange(Type, ResourceCost.Type::"Group(Resource)");
                     ResourceCost.SetRange(Code, ResourceGroup."No.");
                     if ResourceCost.FindLast() then begin
                         KVSPSAJobBudgetEntry.Validate("Total Cost (LCY)", ResourceCost."Direct Unit Cost");
-                        KVSPSAJobBudgetEntry.Modify;
+                        KVSPSAJobBudgetEntry.Modify();
                         KVSPSAJobBudgetLine.Validate("Direct Unit Cost (LCY)", ResourceCost."Direct Unit Cost");
                         KVSPSAJobBudgetLine.Modify(true);
                     end;
                 end;
-            end;
         end;
     end;
 
-    local procedure InsertPSPLine(Projektnummer: Code[10]; Arbeitspaketcode: Code[20])
+    local procedure InsertPSPLine(Projektnummer: Code[20])
     begin
         PSPLine.Init();
         PSPLine.Validate("Job No.", Projektnummer);
@@ -331,7 +288,6 @@ codeunit 50057 "HISImport PSP with Budget"
             PSPLine.Validate(Quantity, Round(PSPLine.Quantity, 1));
         PSPLine.Indentation := CurrLevel + 1;
         PSPLine.Insert(true);
-        NextBudgetEntryLineNo := 10000;
         NextPSPPosNo += 1;
     end;
 
@@ -355,18 +311,12 @@ codeunit 50057 "HISImport PSP with Budget"
             DescrEndSum2 := PSPLine.Description;
         end;
         PSPLine.Indentation := pType;
-        if Job.Status = job.status::Quote then
-            PSPLine.validate("Job Status", pspline."Job Status"::Quote);
-        if job.Status = job.STatus::Open then
+        if Job.Status = Job.Status::Quote then
+            PSPLine.Validate("Job Status", PSPLine."Job Status"::Quote);
+        if Job.Status = Job.Status::Open then
             PSPLine.Validate("Job Status", PSPLine."Job Status"::Open);
         PSPLine.Insert(true);
         NextPSPPosNo := 1;
-
-        DifferBudget := false;
-        if (StrPos(PSPLine.Description, 'AT-FT') <> 0) or
-          (StrPos(PSPLine.Description, 'AT-RBG') <> 0) then
-            if pType = 2 then
-                DifferBudget := true;
     end;
 
     local procedure InsertPSPSumEnd(pType: Integer)
@@ -379,13 +329,13 @@ codeunit 50057 "HISImport PSP with Budget"
         NextPSPLineNo += 10000;
         PSPLine.Type := PSPLine.Type::"End-Total";
         if pType = 1 then
-            PSPLine.Description := 'Summe ' + DescrEndSum1
+            PSPLine.Description := CopyStr('Summe ' + DescrEndSum1, 1, 100)
         else
-            PSPLine.Description := 'Summe ' + DescrEndSum2;
+            PSPLine.Description := CopyStr('Summe ' + DescrEndSum2, 1, 100);
         PSPLine.Indentation := pType;
-        if Job.Status = job.status::Quote then
-            PSPLine.validate("Job Status", pspline."Job Status"::Quote);
-        if job.Status = job.STatus::Open then
+        if Job.Status = Job.Status::Quote then
+            PSPLine.Validate("Job Status", PSPLine."Job Status"::Quote);
+        if Job.Status = Job.Status::Open then
             PSPLine.Validate("Job Status", PSPLine."Job Status"::Open);
         PSPLine.Insert(true);
     end;
@@ -401,30 +351,33 @@ codeunit 50057 "HISImport PSP with Budget"
 
     local procedure SortImport()
     var
-        WorkPackage: Record "KVSPSAWork Package";
+        WorkPackageLoc: Record "KVSPSAWork Package";
         CurrParentSort: Code[10];
         CurrSort: Code[10];
     begin
         Imp.SetCurrentKey(Arbeitspaketcode, Budgetzeile);
         Imp.SetFilter(Arbeitspaketcode, '<>%1&<>%2', '', '~');
+        CurrParentSort := '';
         if Imp.FindSet(true) then
             repeat
                 if not Evaluate(Imp.DecSort, Imp."LV-Nr.") then
                     Imp.DecSort := 1000;
-                if WorkPackage.Get(Imp.Arbeitspaketcode) then
-                    if WorkPackage."HISHierarchy 1" <> '' then begin
-                        if StrPos(WorkPackage."HISHierarchy 1", ' ') <> 0 then begin
-                            Imp."Hierarchy1 Description" := CopyStr(WorkPackage."HISHierarchy 1", StrPos(WorkPackage."HISHierarchy 1", ' ') + 1);
-                            Imp."Parent Sorting" := CopyStr(WorkPackage."HISHierarchy 1", 1, StrPos(WorkPackage."HISHierarchy 1", ' ') - 1);
+                if WorkPackageLoc.Get(Imp.Arbeitspaketcode) then
+                    if WorkPackageLoc."HISHierarchy 1" <> '' then begin
+#pragma warning disable AA0139
+                        if StrPos(WorkPackageLoc."HISHierarchy 1", ' ') <> 0 then begin
+                            Imp."Hierarchy1 Description" := CopyStr(WorkPackageLoc."HISHierarchy 1", StrPos(WorkPackageLoc."HISHierarchy 1", ' ') + 1);
+                            Imp."Parent Sorting" := CopyStr(WorkPackageLoc."HISHierarchy 1", 1, StrPos(WorkPackageLoc."HISHierarchy 1", ' ') - 1);
                             if CurrParentSort <> Imp."Parent Sorting" then
                                 CurrSort := '';
                             CurrParentSort := Imp."Parent Sorting";
                         end;
 
-                        if StrPos(WorkPackage."HISHierarchy 2", ' ') <> 0 then begin
-                            Imp.Sorting := CopyStr(WorkPackage."HISHierarchy 2", 1, StrPos(WorkPackage."HISHierarchy 2", ' ') - 1);
-                            Imp."Hierarchy2 Description" := CopyStr(WorkPackage."HISHierarchy 2", StrPos(WorkPackage."HISHierarchy 2", ' ') + 1);
+                        if StrPos(WorkPackageLoc."HISHierarchy 2", ' ') <> 0 then begin
+                            Imp.Sorting := CopyStr(WorkPackageLoc."HISHierarchy 2", 1, StrPos(WorkPackageLoc."HISHierarchy 2", ' ') - 1);
+                            Imp."Hierarchy2 Description" := CopyStr(WorkPackageLoc."HISHierarchy 2", StrPos(WorkPackageLoc."HISHierarchy 2", ' ') + 1);
                         end else
+#pragma warning restore
                             if CurrSort = '' then
                                 Imp.Sorting := '1'
                             else

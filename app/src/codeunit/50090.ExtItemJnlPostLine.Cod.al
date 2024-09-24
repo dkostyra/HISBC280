@@ -6,7 +6,6 @@ codeunit 50090 HISExtItemJnlPostLine
         BinContent: Record "Bin Content";
         InvtSetup: Record "Inventory Setup";
         ItemLoc: Record Item;
-        UpdShelfQst: Label 'Do you want to update Shelf No. (Default Bin) of Item %1 from %2 to %3?';
     begin
         if ItemLoc.Get(ItemJournalLine."Item No.") then begin
             InvtSetup.Get();
@@ -14,25 +13,22 @@ codeunit 50090 HISExtItemJnlPostLine
                (ItemLoc."Shelf No." <> ItemJournalLine."New Bin Code") and
                (ItemJournalLine."New Bin Code" <> '')
             then
-                if StrPos(ItemJournalLine."New Bin Code", InvtSetup.HISLocationFilterShelfUpdate) = 0 then
-                    // TODO DaKo : Abfrage notwendig?
-                    if Confirm(UpdShelfQst, true, ItemLoc."No.", ItemLoc."Shelf No.", ItemJournalLine."New Bin Code") then begin
-                        // TODO DAKO
-                        ItemLoc."Shelf No." := ItemJournalLine."New Bin Code";
-                        ItemLoc.Modify(false);
-                        BinContent.SetRange("Location Code", ItemJournalLine."Location Code");
-                        BinContent.SetRange("Item No.", ItemJournalLine."Item No.");
-                        BinContent.SetRange("Variant Code", ItemJournalLine."Variant Code");
-                        BinContent.SetRange("Unit of Measure Code", ItemJournalLine."Unit of Measure Code");
-                        BinContent.ModifyAll(Default, false);
+                if StrPos(ItemJournalLine."New Bin Code", InvtSetup.HISLocationFilterShelfUpdate) = 0 then begin
+                    ItemLoc."Shelf No." := copystr(ItemJournalLine."New Bin Code", 1, 10);
+                    ItemLoc.Modify(false);
+                    BinContent.SetRange("Location Code", ItemJournalLine."Location Code");
+                    BinContent.SetRange("Item No.", ItemJournalLine."Item No.");
+                    BinContent.SetRange("Variant Code", ItemJournalLine."Variant Code");
+                    BinContent.SetRange("Unit of Measure Code", ItemJournalLine."Unit of Measure Code");
+                    BinContent.ModifyAll(Default, false);
 
-                        BinContent.Reset();
+                    BinContent.Reset();
 
-                        if BinContent.Get(ItemJournalLine."New Location Code", ItemJournalLine."New Bin Code", ItemJournalLine."Item No.", ItemJournalLine."Variant Code", ItemJournalLine."Unit of Measure Code") then begin
-                            BinContent.Default := true;
-                            BinContent.Modify();
-                        end;
+                    if BinContent.Get(ItemJournalLine."New Location Code", ItemJournalLine."New Bin Code", ItemJournalLine."Item No.", ItemJournalLine."Variant Code", ItemJournalLine."Unit of Measure Code") then begin
+                        BinContent.Default := true;
+                        BinContent.Modify();
                     end;
+                end;
         end;
     end;
 }

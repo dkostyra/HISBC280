@@ -14,7 +14,7 @@ pageextension 50059 "HISPosted Sales Shipments" extends "Posted Sales Shipments"
                 var
                     NewAuditManagement: Codeunit "HISNew Audit Management";
                 begin
-                    NewAuditManagement.CreateAudit(Enum::HISAuditType::Customer, Rec."Sell-to Customer No.", Enum::HISAuditDocumentType::"Sales Shipment", Rec."No.", '', Rec."Document Date", Rec."KVSPSAJob No.");
+                    NewAuditManagement.CreateAuditFct(Enum::HISAuditType::Customer, Rec."Sell-to Customer No.", Enum::HISAuditDocumentType::"Sales Shipment", Rec."No.", '', Rec."Document Date", Rec."KVSPSAJob No.");
                 end;
             }
         }

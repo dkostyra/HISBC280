@@ -154,9 +154,6 @@ report 50052 "HISSalary Import"
         end;
     end;
 
-    local procedure "--Helper--"()
-    begin
-    end;
 
     local procedure CheckFileNameForFileType(DefaultFileName: Text; FileExtension: Text[5]): Boolean
     var

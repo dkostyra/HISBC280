@@ -155,6 +155,8 @@ permissionset 50000 HISAllHISObjects
         tabledata "Post. Job Shipment Pallet Line" = RIMD,
         table "SAP Payroll Data Exp. Buffer" = X,
         tabledata "SAP Payroll Data Exp. Buffer" = RIMD,
+        table "Equipment Location" = X,
+        tabledata "Equipment Location" = RIMD,
         codeunit "Ext. JobEvaluationJnlPost Line" = X,
         codeunit "Ext. PSA Job PSP Line Template" = X,
         codeunit "Ext. Release Purchase Document" = X,

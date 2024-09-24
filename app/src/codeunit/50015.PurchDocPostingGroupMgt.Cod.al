@@ -1,9 +1,9 @@
 codeunit 50015 "Purch. Doc. Posting Group Mgt."
 {
     var
-        NoChangesInRelatedDoc: Label '%1 won''t changed in %2 %3.';
-        Text004: Label 'Do you want to change %1?';
-        Text016: Label 'If you change %1 in related %2 %3, the existing purchase lines will be deleted and new purchase lines based on the new information in the header will be created.\\';
+        NoChangesInRelatedDocTxt: Label '%1 won''t changed in %2 %3.';
+        ChangeQst: Label 'Do you want to change %1?';
+        ConfQst: Label 'If you change %1 in related %2 %3, the existing purchase lines will be deleted and new purchase lines based on the new information in the header will be created.\\';
 
     local procedure CheckDestinatinDocIfUnposted(pPurchHeader: Record "Purchase Header")
     var
@@ -41,15 +41,15 @@ codeunit 50015 "Purch. Doc. Posting Group Mgt."
             DestPurchHeaderLoc."Gen. Bus. Posting Group" := SourcePurchHeaderPar."Gen. Bus. Posting Group";
             if GenBusinessPostingGroup.ValidateVatBusPostingGroup(GenBusinessPostingGroup, DestPurchHeaderLoc."Gen. Bus. Posting Group") then
                 DestPurchHeaderLoc."VAT Bus. Posting Group" := GenBusinessPostingGroup."Def. VAT Bus. Posting Group";
-            if Confirm(Text016 + Text004, false,
+            if Confirm(ConfQst + ChangeQst, false,
                         DestPurchHeaderLoc.FieldCaption("Gen. Bus. Posting Group"),
                         DestPurchHeaderLoc."Document Type",
                         DestPurchHeaderLoc."No.")
             then begin
                 DestPurchHeaderLoc.SetHideValidationDialog(true);
-                DestPurchHeaderLoc.RecreatePurchLines(DestPurchHeaderLoc.FieldCaption("Gen. Bus. Posting Group"));
+                DestPurchHeaderLoc.RecreatePurchLines(CopyStr(DestPurchHeaderLoc.FieldCaption("Gen. Bus. Posting Group"), 1, 100));
             end else
-                Message(NoChangesInRelatedDoc,
+                Message(NoChangesInRelatedDocTxt,
                         DestPurchHeaderLoc.FieldCaption("Gen. Bus. Posting Group"),
                         DestPurchHeaderLoc."Document Type",
                         DestPurchHeaderLoc."No.");
@@ -81,15 +81,15 @@ codeunit 50015 "Purch. Doc. Posting Group Mgt."
 
             // Run validation code
             DestPurchHeaderLoc."VAT Bus. Posting Group" := SourcePurchHeaderPar."VAT Bus. Posting Group";
-            if Confirm(Text016 + Text004, false,
+            if Confirm(ConfQst + ChangeQst, false,
                         DestPurchHeaderLoc.FieldCaption("VAT Bus. Posting Group"),
                         DestPurchHeaderLoc."Document Type",
                         DestPurchHeaderLoc."No.")
             then begin
                 DestPurchHeaderLoc.SetHideValidationDialog(true);
-                DestPurchHeaderLoc.RecreatePurchLines(DestPurchHeaderLoc.FieldCaption("VAT Bus. Posting Group"));
+                DestPurchHeaderLoc.RecreatePurchLines(CopyStr(DestPurchHeaderLoc.FieldCaption("VAT Bus. Posting Group"), 1, 100));
             end else
-                Message(NoChangesInRelatedDoc,
+                Message(NoChangesInRelatedDocTxt,
                         DestPurchHeaderLoc.FieldCaption("VAT Bus. Posting Group"),
                         DestPurchHeaderLoc."Document Type",
                         DestPurchHeaderLoc."No.");
