@@ -157,7 +157,7 @@ table 50013 "HISEquipment Check Entry"
         {
             Caption = 'Test Comment';
         }
-        field(20; "User ID"; Code[20])
+        field(20; "User ID"; Code[50])
         {
             Caption = 'User ID';
             Editable = false;
@@ -334,11 +334,12 @@ table 50013 "HISEquipment Check Entry"
         }
         key(Key2; "Entry Date") { }
         key(Key3; Date) { }
+        key(Key4; "Equipment No.", "Entry Type", Open, Date) { }
     }
 
     trigger OnInsert()
     begin
-        "User ID" := UserId;
+        "User ID" := CopyStr(UserId, 1, MaxStrLen("User ID"));
     end;
 
     var

@@ -68,16 +68,14 @@ table 50002 "HISCustomer Reference"
     trigger OnInsert()
     begin
         CheckIfCustomerReferenceAlreadyExists();
-#pragma warning disable AA0139        
-        "User ID last modified" := UserId;
-#pragma warning restore AA0139        
+        "User ID last modified" := copystr(UserId, 1, MaxStrLen("User ID last modified"));
         "Date last modified" := Today;
     end;
 
     trigger OnModify()
     begin
         CheckIfCustomerReferenceAlreadyExists();
-        "User ID last modified" := UserId;
+        "User ID last modified" := copystr(UserId, 1, MaxStrLen("User ID last modified"));
         "Date last modified" := Today;
     end;
 
@@ -119,7 +117,7 @@ table 50002 "HISCustomer Reference"
         CustomerReference.SetRange("Customer Reference No.", "Customer Reference No.");
         CustomerReference.SetRange("Job No.", "Job No.");
         CustomerReference.SetFilter("Customer No.", '<>%1', "Customer No.");
-        if CustomerReference.FindFirst() then
+        if NOT CustomerReference.IsEmpty then
             Error(CustomerReferenceExistsErr, "Customer Reference No.", "Job No.", FieldCaption("Customer No."), "Customer No.");
     end;
 }

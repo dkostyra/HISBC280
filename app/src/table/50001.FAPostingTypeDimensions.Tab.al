@@ -23,7 +23,7 @@ table 50001 "HISFA Posting Type Dimensions"
                     Name := DimensionValue.Name;
             end;
         }
-        field(3; Name; Text[30])
+        field(3; Name; Text[50])
         {
             Caption = 'Name';
         }
@@ -55,33 +55,33 @@ table 50001 "HISFA Posting Type Dimensions"
 
     internal procedure AssignFAPostingDim(FaPostingType: Enum "Gen. Journal Line FA Posting Type"; FaReclassEntry: Boolean; var ActualDimSetID: Integer)
     var
-        DimensionSetEntryTemp: Record "Dimension Set Entry" temporary;
+        TempDimensionSetEntry: Record "Dimension Set Entry" temporary;
         DimSetEntry: Record "Dimension Set Entry";
         FaPostingTypeDimension: Record "HISFA Posting Type Dimensions";
         DimensionManagement: Codeunit DimensionManagement;
     begin
         DimSetEntry.SetRange("Dimension Set ID", ActualDimSetID);
-        if DimSetEntry.FindFirst() then
+        if DimSetEntry.FindSet() then
             repeat
-                if DimensionSetEntryTemp.Get(0, DimSetEntry."Dimension Code") then
-                    DimensionSetEntryTemp.Delete();
-                DimensionSetEntryTemp := DimSetEntry;
-                DimensionSetEntryTemp."Dimension Set ID" := 0;
-                DimensionSetEntryTemp.Insert();
+                if TempDimensionSetEntry.Get(0, DimSetEntry."Dimension Code") then
+                    TempDimensionSetEntry.Delete();
+                TempDimensionSetEntry := DimSetEntry;
+                TempDimensionSetEntry."Dimension Set ID" := 0;
+                TempDimensionSetEntry.Insert();
             until DimSetEntry.Next() = 0;
 
         FaPostingTypeDimension.SetCurrentKey("FA Posting Type", "FA Reclassification Entry");
         FaPostingTypeDimension.SetRange("FA Posting Type", FaPostingType);
         FaPostingTypeDimension.SetRange("FA Reclassification Entry", FaReclassEntry);
         if FaPostingTypeDimension.FindFirst() then begin
-            if DimensionSetEntryTemp.Get(0, FaPostingTypeDimension."Dimension Code") then
-                DimensionSetEntryTemp.Delete();
-            DimensionSetEntryTemp.Init();
-            DimensionSetEntryTemp."Dimension Set ID" := 0;
-            DimensionSetEntryTemp.Validate("Dimension Code", FaPostingTypeDimension."Dimension Code");
-            DimensionSetEntryTemp.Validate("Dimension Value Code", FaPostingTypeDimension."Dimension Value Code");
-            DimensionSetEntryTemp.Insert();
-            ActualDimSetID := DimensionManagement.GetDimensionSetID(DimensionSetEntryTemp);
+            if TempDimensionSetEntry.Get(0, FaPostingTypeDimension."Dimension Code") then
+                TempDimensionSetEntry.Delete();
+            TempDimensionSetEntry.Init();
+            TempDimensionSetEntry."Dimension Set ID" := 0;
+            TempDimensionSetEntry.Validate("Dimension Code", FaPostingTypeDimension."Dimension Code");
+            TempDimensionSetEntry.Validate("Dimension Value Code", FaPostingTypeDimension."Dimension Value Code");
+            TempDimensionSetEntry.Insert();
+            ActualDimSetID := DimensionManagement.GetDimensionSetID(TempDimensionSetEntry);
         end;
     end;
 }

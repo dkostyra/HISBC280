@@ -1,6 +1,7 @@
 report 50610 "HISJob Reporting"
 {
     ApplicationArea = All;
+    UsageCategory = ReportsAndAnalysis;
     Caption = 'Job Reporting';
     DefaultLayout = RDLC;
     PreviewMode = PrintLayout;
@@ -360,11 +361,11 @@ report 50610 "HISJob Reporting"
 
                             ColumnValuesDisplayed := AccSchedManagement.CalcCell("Job Acc. Schedule Line", "Job Column Layout", false);
 
-                            if AccSchedManagement.GetDivisionError then begin
+                            if AccSchedManagement.GetDivisionError() then begin
                                 if ShowErrorKVSPSAJobAccSchCellCalcErrType in [ShowErrorKVSPSAJobAccSchCellCalcErrType::"Division by Zero", ShowErrorKVSPSAJobAccSchCellCalcErrType::Both] then
                                     ColumnValuesAsText := ERRORTxt;
                             end else
-                                if AccSchedManagement.GetPeriodError then begin
+                                if AccSchedManagement.GetPeriodError() then begin
                                     if ShowErrorKVSPSAJobAccSchCellCalcErrType in [ShowErrorKVSPSAJobAccSchCellCalcErrType::"Period Error", ShowErrorKVSPSAJobAccSchCellCalcErrType::Both] then
                                         ColumnValuesAsText := NotAvailableTxt;
                                 end else begin
@@ -575,15 +576,15 @@ report 50610 "HISJob Reporting"
         {
             area(Content)
             {
-                group(Optionen)
+                group(Options)
                 {
                     Caption = 'Options';
-                    field(ReportingTypeChoice; ReportingLayoutTypeChoice)
+                    field(ReportingTypeChoiceCtrl; ReportingLayoutTypeChoice)
                     {
                         ApplicationArea = All;
                         Caption = 'Manual Choice of Reporting Type';
                     }
-                    field(ReportingTypeAmtChoice; ReportingTypeAmtChoice)
+                    field(ReportingTypeAmtChoiceCtrl; ReportingTypeAmtChoice)
                     {
                         ApplicationArea = All;
                         AutoFormatExpression = '';
@@ -591,15 +592,15 @@ report 50610 "HISJob Reporting"
                         Caption = 'Order Value (LCY) for Extended Reporting';
                         ToolTip = 'This Value will only be respected, if the reporting type "By Order Value" is chosen.';
                     }
-                    field(UpdateJobAccEntries; UpdateJobAccEntries)
+                    field(UpdateJobAccEntriesCtrl; UpdateJobAccEntries)
                     {
                         ApplicationArea = All;
                         Caption = 'Update Job Account Entries';
                     }
-                    group(JobAccountSchedule)
+                    group(JobAccountScheduleCtrl)
                     {
                         Caption = 'Job Account Schedule';
-                        field(DateFilter; DateFilter)
+                        field(DateFilterCtrl; DateFilter)
                         {
                             ApplicationArea = All;
                             Caption = 'Date Filter';
@@ -628,14 +629,14 @@ report 50610 "HISJob Reporting"
                                 FillJobAccInfo();
                             end;
                         }
-                        field(JobAccScheduleName; JobAccScheduleName)
+                        field(JobAccScheduleNameCtrl; JobAccScheduleName)
                         {
                             ApplicationArea = All;
                             Caption = 'Account Schedule Name';
                             Editable = false;
                             Visible = AltLayoutVisible;
                         }
-                        field(JobColumnLayoutName; JobColumnLayoutName)
+                        field(JobColumnLayoutNameCtrl; JobColumnLayoutName)
                         {
                             ApplicationArea = All;
                             Caption = 'Column Layout Name';
@@ -643,32 +644,32 @@ report 50610 "HISJob Reporting"
                             Visible = AltLayoutVisible;
                         }
                     }
-                    group("Abgespeckte Projektauswertung")
+                    group(SlimReportGroup)
                     {
                         Caption = 'Slim Job Reporting';
-                        field(MinRemBudgetFilter; MinRemBudgetFilter)
+                        field(MinRemBudgetFilterCtrl; MinRemBudgetFilter)
                         {
                             ApplicationArea = All;
                             BlankZero = true;
                             Caption = 'Min. Remaining Budget';
                         }
-                        field(MaxRemBudgetFilter; MaxRemBudgetFilter)
+                        field(MaxRemBudgetFilterCtrl; MaxRemBudgetFilter)
                         {
                             ApplicationArea = All;
                             BlankZero = true;
                             Caption = 'Max. Remaining Budget';
                         }
                     }
-                    group("Erweiterte Projektauswertung")
+                    group(ExtendedReportGroup)
                     {
                         Caption = 'Extended Job Reporting';
-                        field(MinJobResultFullCostFilter; MinJobResultFullCostFilter)
+                        field(MinJobResultFullCostFilterCtrl; MinJobResultFullCostFilter)
                         {
                             ApplicationArea = All;
                             BlankZero = true;
                             Caption = 'Min. Job Result to Full Cost';
                         }
-                        field(MaxJobResultFullCostFilter; MaxJobResultFullCostFilter)
+                        field(MaxJobResultFullCostFilterCtrl; MaxJobResultFullCostFilter)
                         {
                             ApplicationArea = All;
                             BlankZero = true;
@@ -862,7 +863,6 @@ report 50610 "HISJob Reporting"
         GroupPageBreak: Integer;
         MaxRemBudgetFilter: Decimal;
         MinRemBudgetFilter: Decimal;
-        ReportIsSlim: Boolean;
         MinJobResultFullCostFilter: Decimal;
         MaxJobResultFullCostFilter: Decimal;
         UseAlternativeLayout: Boolean;
@@ -878,31 +878,31 @@ report 50610 "HISJob Reporting"
         IntAccDebitForecast: Decimal;
 
     internal procedure SetOptions(
-        DateFilter: Text;
+        NewDateFilter: Text;
         NewReportingLayoutTypeChoice: Enum HISReportLayoutTypeChoice;
-        ReportingTypeAmtChoicePar: Decimal;
+        NewReportingTypeAmtChoicePar: Decimal;
         NewKVSPSAJobAccSchCellCalcErrType: Enum KVSPSAJobAccSchCellCalcErrType;
-        UpdateJobAccEntriesPar: Boolean;
-        MaxRemBudgetFilterPar: Decimal;
-        MinRemBudgetFilterPar: Decimal;
-        MinJobResultFullCostFilterPar: Decimal;
-        MaxJobResultFullCostFilterPar: Decimal;
-        UseAlternativeLayoutPar: Boolean;
-        JobColumnLayoutNamePar: Code[10];
-        JobAccScheduleNamePar: Code[10])
+        NewUpdateJobAccEntries: Boolean;
+        NewMaxRemBudgetFilter: Decimal;
+        NewMinRemBudgetFilter: Decimal;
+        NewMinJobResultFullCostFilter: Decimal;
+        NewMaxJobResultFullCostFilter: Decimal;
+        NewUseAlternativeLayout: Boolean;
+        NewJobColumnLayoutName: Code[10];
+        NewJobAccScheduleName: Code[10])
     begin
-        DateFilter := DateFilter;
+        DateFilter := NewDateFilter;
         ReportingLayoutTypeChoice := NewReportingLayoutTypeChoice;
-        ReportingTypeAmtChoice := ReportingTypeAmtChoicePar;
+        ReportingTypeAmtChoice := NewReportingTypeAmtChoicePar;
         ShowErrorKVSPSAJobAccSchCellCalcErrType := NewKVSPSAJobAccSchCellCalcErrType;
-        UpdateJobAccEntries := UpdateJobAccEntriesPar;
-        MaxRemBudgetFilter := MaxRemBudgetFilterPar;
-        MinRemBudgetFilter := MinRemBudgetFilterPar;
-        MinJobResultFullCostFilter := MinJobResultFullCostFilterPar;
-        MaxJobResultFullCostFilter := MaxJobResultFullCostFilterPar;
-        UseAlternativeLayout := UseAlternativeLayoutPar;
-        JobColumnLayoutName := JobColumnLayoutNamePar;
-        JobAccScheduleName := JobAccScheduleNamePar;
+        UpdateJobAccEntries := NewUpdateJobAccEntries;
+        MaxRemBudgetFilter := NewMaxRemBudgetFilter;
+        MinRemBudgetFilter := NewMinRemBudgetFilter;
+        MinJobResultFullCostFilter := NewMinJobResultFullCostFilter;
+        MaxJobResultFullCostFilter := NewMaxJobResultFullCostFilter;
+        UseAlternativeLayout := NewUseAlternativeLayout;
+        JobColumnLayoutName := NewJobColumnLayoutName;
+        JobAccScheduleName := NewJobAccScheduleName;
 
         FillJobAccInfo();
     end;
