@@ -441,7 +441,7 @@ page 50039 HISCDCClientAddinPostInv
     var
         AddinUserPersonalisation: Record "CDC Addin User Personalisation";
     begin
-        IF AddinUserPersonalisation.GET(USERSECURITYID, PageId) THEN
+        IF AddinUserPersonalisation.GET(USERSECURITYID(), PageId) THEN
             EXIT(AddinUserPersonalisation."Add-In Width %");
 
         EXIT(0);
@@ -451,7 +451,7 @@ page 50039 HISCDCClientAddinPostInv
     var
         AddinUserPersonalisation: Record "CDC Addin User Personalisation";
     begin
-        IF AddinUserPersonalisation.GET(USERSECURITYID, PageId) THEN
+        IF AddinUserPersonalisation.GET(USERSECURITYID(), PageId) THEN
             EXIT(AddinUserPersonalisation."Add-In Zoom %");
 
         EXIT(0);
@@ -461,14 +461,14 @@ page 50039 HISCDCClientAddinPostInv
     var
         AddinUserPersonalisation: Record "CDC Addin User Personalisation";
     begin
-        IF AddinUserPersonalisation.GET(USERSECURITYID, PageId) THEN BEGIN
+        IF AddinUserPersonalisation.GET(USERSECURITYID(), PageId) THEN BEGIN
             AddinUserPersonalisation."Add-In Zoom %" := NewZoom;
-            AddinUserPersonalisation.MODIFY;
+            AddinUserPersonalisation.MODIFY();
         END ELSE BEGIN
-            AddinUserPersonalisation."User SID" := USERSECURITYID;
+            AddinUserPersonalisation."User SID" := USERSECURITYID();
             AddinUserPersonalisation."Page ID" := PageId;
             AddinUserPersonalisation."Add-In Zoom %" := NewZoom;
-            AddinUserPersonalisation.INSERT;
+            AddinUserPersonalisation.INSERT();
         END;
     end;
 
@@ -476,14 +476,14 @@ page 50039 HISCDCClientAddinPostInv
     var
         AddinUserPersonalisation: Record "CDC Addin User Personalisation";
     begin
-        IF AddinUserPersonalisation.GET(USERSECURITYID, PageId) THEN BEGIN
+        IF AddinUserPersonalisation.GET(USERSECURITYID(), PageId) THEN BEGIN
             AddinUserPersonalisation."Add-In Width %" := NewWidth;
-            AddinUserPersonalisation.MODIFY;
+            AddinUserPersonalisation.MODIFY();
         END ELSE BEGIN
-            AddinUserPersonalisation."User SID" := USERSECURITYID;
+            AddinUserPersonalisation."User SID" := USERSECURITYID();
             AddinUserPersonalisation."Page ID" := PageId;
             AddinUserPersonalisation."Add-In Width %" := NewWidth;
-            AddinUserPersonalisation.INSERT;
+            AddinUserPersonalisation.INSERT();
         END;
     end;
 
@@ -492,7 +492,7 @@ page 50039 HISCDCClientAddinPostInv
         IF Text = '' THEN
             EXIT(0);
 
-        Text := CONVERTSTR(Text, '.', GetDecSep);
+        Text := CONVERTSTR(Text, '.', GetDecSep());
         EVALUATE(Dec, Text);
     end;
 

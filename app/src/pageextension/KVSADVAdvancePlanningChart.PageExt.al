@@ -16,7 +16,7 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
                     if Rec.Description = '' then begin
                         Rec.Description := COPYSTR(KVSPSAWorkPackage.Description, 1, MAXSTRLEN(Rec.Description));
                         Rec."Description 2" := COPYSTR(KVSPSAWorkPackage."Description 2", 1, MAXSTRLEN(Rec."Description 2"));
-                        Rec.Modify;
+                        Rec.Modify();
                     end;
             end;
         }

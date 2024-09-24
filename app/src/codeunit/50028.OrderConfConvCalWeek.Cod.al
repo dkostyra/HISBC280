@@ -144,7 +144,7 @@ codeunit 50028 HISOrderConfConvCalWeek
     begin
         if StartDatePar = 0D then
             exit(0D);
-        CompanyInfoLoc.Get;
+        CompanyInfoLoc.Get();
         CalendarManagementLoc.SetSource(CompanyInfoLoc, CustomCalendarChange);
 
         while (true) do begin

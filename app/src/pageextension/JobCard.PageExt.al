@@ -278,14 +278,14 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                         JobLedgerEntry: record "Job Ledger Entry";
                         JobLedgerEntryList: Page "Job Ledger Entries";
                     begin
-                        JobsSetup.GET;
+                        JobsSetup.GET();
                         JobLedgerEntry.SETRANGE("Job No.", Rec."No.");
                         IF JobsSetup.HISAdvProdPostingGroupFilter <> '' THEN
                             JobLedgerEntry.SETFILTER("Gen. Prod. Posting Group", JobsSetup.HISAdvProdPostingGroupFilter)
                         ELSE
                             JobLedgerEntry.SETFILTER("KVSADVDeposit Code", '<>%1', '');
                         JobLedgerEntryList.SETTABLEVIEW(JobLedgerEntry);
-                        JobLedgerEntryList.RUNMODAL;
+                        JobLedgerEntryList.RUNMODAL();
                     end;
 
                 }

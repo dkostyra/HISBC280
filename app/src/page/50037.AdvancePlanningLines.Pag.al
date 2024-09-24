@@ -87,7 +87,7 @@ page 50037 "HISAdvance Planning Lines"
                 {
                     Editable = false;
                 }
-                field(ExpectedReceiptOfPayment; CalcExpRcptDate)
+                field(ExpectedReceiptOfPayment; CalcExpRcptDate())
                 {
                     Caption = 'Expected Receipt of Payment';
                     Editable = false;
