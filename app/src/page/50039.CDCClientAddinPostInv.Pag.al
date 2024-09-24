@@ -124,14 +124,14 @@ page 50039 HISCDCClientAddinPostInv
             if not WebClientMgt.IsWebClient() then
                 CaptureAddinLib.BuildSetImageCommand(FileName, true, CaptureXmlDoc);
 
-        if Document."File Type" = Document."File Type"::XML then begin
+        if Document."File Type" = Document."File Type"::XML then
             // TODO DC
             //if DocAttachMgt.HasEmbeddedPdf(DocumentAttachment, Document) then begin
             //    HasImage := DocumentAttachment.GetVisualFile(TempFile);
             //    CaptureAddinLib.BuildSetSelectedValueInDropdownCommand(CaptureXmlDoc, DocumentAttachment."No.");
             //end else
-            HasImage := Document.GetVisualFile(TempFile);
-        end else
+            HasImage := Document.GetVisualFile(TempFile)
+        else
             if WebClientMgt.IsWebClient() then begin
                 HasImage := Document.GetPngFile(TempFile, 1);
                 if not HasImage then
@@ -356,7 +356,7 @@ page 50039 HISCDCClientAddinPostInv
                         ImageDataUrl := TIFFMgt.GetPageAsDataUrl(TempFile, 1, false);
                     ImageMgt.FileIsImage(TempFile) or PdfMgt.FileIsPDF(TempFile):
                         ImageDataUrl := TempFile.GetContentAsDataUrl();
-                    else begin
+                    else
                         // TODO DC
                         /*
                         DocAttachMgt.DownloadAttachmentFiles(TempFile, DocumentToDisplay);
@@ -367,7 +367,6 @@ page 50039 HISCDCClientAddinPostInv
                         end;
                         */
                         ;
-                    end;
                 end;
             end;
 

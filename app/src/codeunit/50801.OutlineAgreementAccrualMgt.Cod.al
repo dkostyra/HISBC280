@@ -145,9 +145,8 @@ codeunit 50801 "Outline Agreement Accrual Mgt."
         JobJournalLineLoc."Journal Batch Name" := JobJournalBatch.Name;
         JobJournalLineLoc."Line No." := GetNextLineNo();
         JobJournalLineLoc.Insert(true);
-        if JobJournalBatch."No. Series" <> '' then begin
+        if JobJournalBatch."No. Series" <> '' then
             JobJournalLineLoc."Document No." := NoSeries.GetNextNo(JobJournalBatch."No. Series", JobJournalLineLoc."Posting Date");
-        end;
         JobJournalLineLoc."Entry Type" := JobJournalLineLoc."Entry Type"::Usage;
         JobJournalLineLoc.Validate(JobJournalLineLoc."Posting Date", WorkDate());
         JobJournalLineLoc.Validate(JobJournalLineLoc."Document Date", WorkDate());

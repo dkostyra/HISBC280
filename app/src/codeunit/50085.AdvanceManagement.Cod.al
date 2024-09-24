@@ -68,10 +68,9 @@ codeunit 50085 HISAdvanceManagement
                 SalesHeader."Posting Date" := WorkDate();
             SalesHeader.Validate("Posting Date");
 
-            if KVSADVAdvanceChain."Source Table ID" = Database::"Job" then begin
+            if KVSADVAdvanceChain."Source Table ID" = Database::"Job" then
                 //SalesHeader.SetCurrentFieldNo(SalesHeader.FIELDNO("Job No."));
                 SalesHeader.Validate("KVSPSAJob No.", Job."No.");
-            end;
             SalesHeader."KVSPSAEfficiency Period" := FORMAT(KVSADVAdvancePlanningEntry."Date of Invoice");
             if KVSADVAdvancePlanningEntry."HISCustomer Reference No." = '' then begin
                 if KVSADVAdvanceChain."Source Table ID" = Database::"Job" then begin

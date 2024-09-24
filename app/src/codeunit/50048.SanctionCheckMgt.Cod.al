@@ -46,10 +46,9 @@ codeunit 50048 "HISSanction Check Mgt."
             Customer.TestField(HISSanctionBlocked, false);
             if Customer."HISSanction Check Status" in [Enum::HISSanctionStatus::Failed, Enum::HISSanctionStatus::Pending] then
                 Customer.FieldError("HISSanction Check Status");
-        end else begin
+        end else
             if Customer."HISSanction Check Status" in [Enum::HISSanctionStatus::Failed] then
                 Customer.FieldError("HISSanction Check Status");
-        end;
     end;
 
     local procedure HISCheckSanctionBlockOnVendor(Vendor: Record Vendor)
@@ -65,10 +64,9 @@ codeunit 50048 "HISSanction Check Mgt."
             Vendor.TestField(HISSanctionBlocked, false);
             if Vendor."HISSanction Check Status" in [Enum::HISSanctionStatus::Failed, Enum::HISSanctionStatus::Pending] then
                 Vendor.FieldError("HISSanction Check Status");
-        end else begin
+        end else
             if Vendor."HISSanction Check Status" in [Enum::HISSanctionStatus::Failed] then
                 Vendor.FieldError("HISSanction Check Status");
-        end;
     end;
 
     local procedure InitCustSanctionCheckStatus2(var CustVar: Record Customer; SanctionCheckIsRequiredPar: Boolean)

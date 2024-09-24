@@ -165,30 +165,25 @@ codeunit 50615 HISTimeCheckMgt
         if ZDEHeader.Status = ZDEHeader.Status::released then
             exit;
 
-        if not TimeCheckSetup.Get() then begin
+        if not TimeCheckSetup.Get() then
             exit;
-        end;
 
-        if not TimeCheckSetup."Time Check Activated" then begin
+        if not TimeCheckSetup."Time Check Activated" then
             exit;
-        end;
 
         ZDEHeader.CalcFields("Qty. Allocated");
         TimeCheckStage.SetFilter("From Minimum Working Time (H.)", '..%1', ZDEHeader."Qty. Allocated");
 
         // Keine Einrichtung oder Menge noch nicht erreicht.
-        if not TimeCheckStage.FindLast() then begin
+        if not TimeCheckStage.FindLast() then
             exit;
-        end;
 
-        if ZDEHeader."Break Time" < TimeCheckStage."Minimum Break (H.)" then begin
+        if ZDEHeader."Break Time" < TimeCheckStage."Minimum Break (H.)" then
             Error(MakeMoreBreaksErr,
               TimeCheckStage."From Minimum Working Time (H.)", TimeCheckStage."Minimum Break (H.)",
               TimeCheckStage."Minimum Break (H.)" - ZDEHeader."Break Time", ZDEHeader.Date);
-        end;
-        if not TimeCheckStage.Allowed then begin
+        if not TimeCheckStage.Allowed then
             Error(BurnOutErr, ZDEHeader.Date, TimeCheckStage."From Minimum Working Time (H.)");
-        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAZDE-Header", OnBeforeInsertEvent, '', false, false)]

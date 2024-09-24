@@ -450,7 +450,7 @@ page 50020 "HISExcel Mapping Card"
         ConfUpdateQst: Label 'Update View Formula?';
         FilterLbl: Label ',%1=FILTER(';
         WhereConstLbl: Label 'WHERE(%1=CONST(';
-        WhereFilterLbl: Label 'WHERE(%1=FILTER(';   
+        WhereFilterLbl: Label 'WHERE(%1=FILTER(';
     begin
 
         if Rec."Main Table No." <> 0 then begin

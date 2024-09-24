@@ -150,11 +150,10 @@ codeunit 50028 HISOrderConfConvCalWeek
         while (true) do begin
             IF not CalendarManagementLoc.IsNonworkingDay(StartDatePar, CustomCalendarChange) then
                 Exit(StartDatePar);
-            if DirectionForwardPar then begin
-                StartDatePar := CalcDate('<+1D>', StartDatePar);
-            end else begin
+            if DirectionForwardPar then
+                StartDatePar := CalcDate('<+1D>', StartDatePar)
+            else
                 StartDatePar := CalcDate('<-1D>', StartDatePar);
-            end;
         end;
     end;
 }

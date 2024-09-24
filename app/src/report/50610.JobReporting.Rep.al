@@ -361,42 +361,32 @@ report 50610 "HISJob Reporting"
                             ColumnValuesDisplayed := AccSchedManagement.CalcCell("Job Acc. Schedule Line", "Job Column Layout", false);
 
                             if AccSchedManagement.GetDivisionError then begin
-                                if ShowErrorKVSPSAJobAccSchCellCalcErrType in [ShowErrorKVSPSAJobAccSchCellCalcErrType::"Division by Zero", ShowErrorKVSPSAJobAccSchCellCalcErrType::Both] then begin
+                                if ShowErrorKVSPSAJobAccSchCellCalcErrType in [ShowErrorKVSPSAJobAccSchCellCalcErrType::"Division by Zero", ShowErrorKVSPSAJobAccSchCellCalcErrType::Both] then
                                     ColumnValuesAsText := ERRORTxt;
-                                end;
-                            end else begin
+                            end else
                                 if AccSchedManagement.GetPeriodError then begin
-                                    if ShowErrorKVSPSAJobAccSchCellCalcErrType in [ShowErrorKVSPSAJobAccSchCellCalcErrType::"Period Error", ShowErrorKVSPSAJobAccSchCellCalcErrType::Both] then begin
+                                    if ShowErrorKVSPSAJobAccSchCellCalcErrType in [ShowErrorKVSPSAJobAccSchCellCalcErrType::"Period Error", ShowErrorKVSPSAJobAccSchCellCalcErrType::Both] then
                                         ColumnValuesAsText := NotAvailableTxt;
-                                    end;
                                 end else begin
                                     ColumnValuesAsText :=
                                       AccSchedManagement.FormatCellAsText("Job Column Layout", ColumnValuesDisplayed);
 
-                                    if "Job Acc. Schedule Line"."Totaling Type" = "Job Acc. Schedule Line"."Totaling Type"::Formula then begin
+                                    if "Job Acc. Schedule Line"."Totaling Type" = "Job Acc. Schedule Line"."Totaling Type"::Formula then
                                         case "Job Acc. Schedule Line".Show of
                                             "Job Acc. Schedule Line".Show::"When Positive Balance":
-                                                begin
-                                                    if ColumnValuesDisplayed < 0 then begin
-                                                        ColumnValuesAsText := '';
-                                                    end;
-                                                end;
+
+                                                if ColumnValuesDisplayed < 0 then
+                                                    ColumnValuesAsText := '';
                                             "Job Acc. Schedule Line".Show::"When Negative Balance":
-                                                begin
-                                                    if ColumnValuesDisplayed > 0 then begin
-                                                        ColumnValuesAsText := '';
-                                                    end;
-                                                end;
+
+                                                if ColumnValuesDisplayed > 0 then
+                                                    ColumnValuesAsText := '';
                                             "Job Acc. Schedule Line".Show::"If Any Column Not Zero":
-                                                begin
-                                                    if ColumnValuesDisplayed = 0 then begin
-                                                        ColumnValuesAsText := '';
-                                                    end;
-                                                end;
+
+                                                if ColumnValuesDisplayed = 0 then
+                                                    ColumnValuesAsText := '';
                                         end;
-                                    end;
                                 end;
-                            end;
 
                             if (ColumnValuesAsText <> '') or
                                ("Job Acc. Schedule Line".Show = "Job Acc. Schedule Line".Show::Yes)
