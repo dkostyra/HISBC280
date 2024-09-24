@@ -272,6 +272,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                 field(AdvanceBalance; CalcAdvanceBalance())
                 {
                     ApplicationArea = All;
+                    caption = 'Advance Balance';
                     trigger OnLookup(var Text: Text): Boolean
                     var
                         JobsSetup: Record "Jobs Setup";
@@ -711,7 +712,6 @@ pageextension 50037 "HISJob Card" extends "Job Card"
         HLGFieldVisible: Boolean;
         SkipPageClosingConfirm: Boolean;
         HISText001: Label 'No PSP Header exists for Job %1';
-        TextErrExcelMap: Label 'No Excel Mapping Definitions found.';
         TextSubJobExists: Label 'No Jobs are linked to %1.';
 
     local procedure HandleUserInteractionOnClosePage(var CloseAction: Action): Boolean

@@ -18,7 +18,6 @@ codeunit 50009 "HISZDE Release Management"
         BaseCalendar: record "Base Calendar";
         CustomizedCalendarChange: Record "Customized Calendar Change";
         CalendarManagement: Codeunit "Calendar Management";
-        TempText: Text;
     begin
         ResourcesSetupLoc.Get();
 
@@ -80,8 +79,8 @@ codeunit 50009 "HISZDE Release Management"
         // TODO TempVision
         // filter time acocunts according to new setup field
         // TimeAccountTVX.SetRange("Class (Individual)", TempVisionSetupVol3T."HIS/TAClassIndividual");
-        // if not TimeAccountTVX.FindSet(false) then
-        //     Error(NoTimeAccountFoundErr);
+        if not TimeAccountTVX.FindSet(false) then
+            Error(NoTimeAccountFoundErr);
 
         repeat
             // find time entry for time account

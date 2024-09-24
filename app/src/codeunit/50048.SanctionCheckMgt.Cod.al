@@ -87,17 +87,17 @@ codeunit 50048 "HISSanction Check Mgt."
         VendVar."HISSanction Check Status" := InitializeSanctionCheckStatus(SanctionCheckIsRequiredPar);
     end;
 
-    local procedure IsCustSanctionCheckRequiredOnFinishMaintenance(CustPar: Record Customer) SanctionCheckIsRequired: Boolean
+    local procedure IsCustSanctionCheckRequiredOnFinishMaintenance(Customer: Record Customer) SanctionCheckIsRequired: Boolean
     begin
         SanctionCheckIsRequired := false;
-
+        // TODO  - entweder abhängig von Setup oder vom Status des Debitoren?
         exit(SanctionCheckIsRequired);
     end;
 
-    local procedure IsVendSanctionCheckRequiredOnFinishMaintenance(VendPar: Record Vendor) SanctionCheckIsRequired: Boolean
+    local procedure IsVendSanctionCheckRequiredOnFinishMaintenance(Vendor: Record Vendor) SanctionCheckIsRequired: Boolean
     begin
         SanctionCheckIsRequired := false;
-
+        // TODO  - entweder abhängig von Setup oder vom Status des Kreditoren?
         exit(SanctionCheckIsRequired);
     end;
 

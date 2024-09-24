@@ -37,7 +37,6 @@ codeunit 50062 "HISExt. Item Jnl.-Post Batch"
         BinContent: Record "Bin Content";
         InvtSetup: Record "Inventory Setup";
         ItemLoc: Record Item;
-        UpdShelfQst: Label 'Do you want to update Shelf No. (Default Bin) of Item %1 from %2 to %3?', Comment = 'Möchten Sie die Regalnr. (Vorgabe Lagerplatz) für Artikel %1 von %2 auf %3 ändern?';
     begin
         if not ItemLoc.Get(ItemJournalLine."Item No.") then
             exit;

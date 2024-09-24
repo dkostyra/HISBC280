@@ -318,7 +318,9 @@ page 50105 HISHKNHRManagementActivities
         numberOfMonthsLoc := 6;
 
         dateLoc.SetRange("Period Type", dateLoc."Period Type"::Month);
-        dateLoc.Get(dateLoc."Period Type"::Month, CalcDate('<-CM>', Today));
+        dateloc.setrange("Period Start", CalcDate('<-CM>', Today));
+        dateloc.findfirst();
+        Dateloc.setrange("Period Start");
 
         for iLoc := 1 to numberOfMonthsLoc do begin
             monthStrLoc := monthStrLoc + dateLoc."Period Name" + ' ' + Format(Date2DMY(dateLoc."Period Start", 3));
