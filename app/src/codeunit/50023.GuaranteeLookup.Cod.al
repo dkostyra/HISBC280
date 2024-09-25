@@ -5,7 +5,7 @@ codeunit 50023 "HISGuarantee - Lookup"
     trigger OnRun()
     var
         Document: Record "CDC Document";
-        Template: Record "CDC Template";
+        CDCTemplate: Record "CDC Template";
         GuaranteeStatement: Record "HISGuarantee Statement";
         GuaranteeMgnt: Codeunit "HISGuarantee Mgt.";
         GuaranteeMgt: Codeunit "HISGuarantee Mgt.";
@@ -15,14 +15,14 @@ codeunit 50023 "HISGuarantee - Lookup"
         SourceNo: Code[20];
     begin
         Document.Get(Rec."Document No.");
-        Template.Get(Document."Template No.");
+        CDCTemplate.Get(Document."Template No.");
 
 #pragma warning disable AA0139        
         SourceNo := Document.GetSourceID();
 #pragma warning restore AA0139
         GuaranteeStatement.FilterGroup(2);
         GuaranteeStatement.SetRange("Cust. Vend. No.", SourceNo);
-        IsVendor := Template."Source Record Table ID" = Database::Vendor;
+        IsVendor := CDCTemplate."Source Record Table ID" = Database::Vendor;
         if IsVendor then begin
             GuaranteeStatement.SetRange(Type, Enum::HISPartnerType::Vendor);
             GuaranteeStatement.FilterGroup(0);

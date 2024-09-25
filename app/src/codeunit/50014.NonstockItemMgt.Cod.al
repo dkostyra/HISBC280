@@ -1,19 +1,5 @@
 codeunit 50014 "HIS Nonstock Item Mgt."
 {
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 ?       ?           DAKO    ?            ?
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-12-10  stw     1594         On Merge, Item Category replaced by Item Template.
-
     trigger OnRun()
     begin
         OnAfterImportNSItem();
@@ -36,9 +22,9 @@ codeunit 50014 "HIS Nonstock Item Mgt."
         NSItem: Record "Nonstock Item";
         NSItem2: Record "Nonstock Item";
         ItemNo: Code[20];
+        ItemUpdateTxt: Label 'Updating Items: ####################1# ####################2#';
     begin
-        //NSItem.SETCURRENTKEY("Creation DateTime",Treated);
-        f.Open('Artikel werden aktualisiert: ####################1# ###################2#');
+        f.Open(ItemUpdateTxt);
         NSItem.SetRange(HISTreated, false);
         if NSItem.FindSet(true) then
             repeat
@@ -52,7 +38,6 @@ codeunit 50014 "HIS Nonstock Item Mgt."
                 NSItem2.SetRange(HISObsolete, false);
                 NSItem2.SetRange(HISTreated, true);
                 NSItem2.SetRange("HISQty. per Unit of Measure", NSItem."HISQty. per Unit of Measure");
-                //NSItem2.SETFILTER("Creation DateTime",'<%1',NSItem."Creation DateTime");
                 NSItem2.SetFilter("Entry No.", '<>%1', NSItem."Entry No.");
                 if NSItem2.FindSet(true) then
                     repeat
@@ -146,7 +131,7 @@ codeunit 50014 "HIS Nonstock Item Mgt."
         LicensePermission.SetRange("Object Type", LicensePermission."Object Type"::TableData);
         LicensePermission.SetRange("Object Number", TableID);
         LicensePermission.SetFilter("Insert Permission", '<>%1', LicensePermission."Insert Permission"::" ");
-        exit(LicensePermission.FindFirst());
+        exit(not LicensePermission.IsEmpty);
     end;
 
     local procedure NonstockItemCrossRef(var NonStock2: Record "Nonstock Item")
@@ -202,8 +187,8 @@ codeunit 50014 "HIS Nonstock Item Mgt."
     local procedure UpdatePurchPrice(pNSItem: Record "Nonstock Item")
     var
         Item: Record Item;
-        DirectCost: Decimal;
         PurchPrice: Record "Purchase Price";
+        DirectCost: Decimal;
     begin
         if not Item.Get(pNSItem."Item No.") then
             exit;
@@ -225,14 +210,14 @@ codeunit 50014 "HIS Nonstock Item Mgt."
         //PurchPrice.SetRange("Price Unit", pNSItem."Qty. per Unit of Measure");
         //PurchPrice.SetRange(Type, PurchPrice.Type::Item);
         PurchPrice.SetRange("Ending Date", 0D);
-        if PurchPrice.FindLast then begin
-            if PurchPrice."Direct Unit Cost" <> pNSItem."Unit Price" then begin
-                if (PurchPrice."Ending Date" = 0D) and ((PurchPrice."Starting Date" < WorkDate) or (PurchPrice."Starting Date" = 0D)) then begin
+        if PurchPrice.FindLast() then begin
+            if PurchPrice."Direct Unit Cost" <> pNSItem."Unit Price" then
+                if (PurchPrice."Ending Date" = 0D) and ((PurchPrice."Starting Date" < WorkDate()) or (PurchPrice."Starting Date" = 0D)) then begin
                     PurchPrice.Validate("Direct Unit Cost", pNSItem."Unit Price");
-                    PurchPrice.Modify;
+                    PurchPrice.Modify();
                 end else begin
-                    PurchPrice.Reset;
-                    PurchPrice.Init;
+                    PurchPrice.Reset();
+                    PurchPrice.Init();
                     //PurchPrice.Validate(Type, PurchPrice.Type::Item);
                     //PurchPrice.Validate(Code, pNSItem."Item No.");
                     PurchPrice.Validate("Item No.", pNSItem."Item No.");
@@ -240,13 +225,13 @@ codeunit 50014 "HIS Nonstock Item Mgt."
                     PurchPrice.Validate("Unit of Measure Code", pNSItem."Unit of Measure");
                     //PurchPrice.Validate("Price Unit", pNSItem."Qty. per Unit of Measure");
                     PurchPrice.Validate("Direct Unit Cost", DirectCost);
-                    PurchPrice.Validate("Starting Date", WorkDate);
+                    PurchPrice.Validate("Starting Date", WorkDate());
                     PurchPrice.Insert(true);
                 end;
-            end;
+
         end else begin
-            PurchPrice.Reset;
-            PurchPrice.Init;
+            PurchPrice.Reset();
+            PurchPrice.Init();
             //PurchPrice.Validate(Type, PurchPrice.Type::Item);
             //PurchPrice.Validate(Code, pNSItem."Item No.");
             PurchPrice.Validate("Item No.", pNSItem."Item No.");
@@ -255,7 +240,7 @@ codeunit 50014 "HIS Nonstock Item Mgt."
             //PurchPrice.Validate("Price Unit", pNSItem."Qty. per Unit of Measure");
             PurchPrice.Validate("Direct Unit Cost", DirectCost);
 
-            PurchPrice.Validate("Starting Date", WorkDate);
+            PurchPrice.Validate("Starting Date", WorkDate());
             PurchPrice.Insert(true);
         end;
     end;

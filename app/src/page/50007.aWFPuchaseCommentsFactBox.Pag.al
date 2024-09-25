@@ -62,6 +62,7 @@ page 50007 "aWF Puchase Comments FactBox"
                 Workflow.SetCurrentKey("Reference Type No.", "Assigned To Entry No.");
                 Workflow.SetRange("Reference Type No.", AssignedtoRecordIDRelation."Table ID");
                 Workflow.SetRange("Assigned To Entry No.", AssignedtoRecordIDRelation."Entry No.");
+                iiNextLineNo := 10000;
                 if Workflow.FindSet() then
                     repeat
                         aWFTodo.SetRange("Workflow Code", Workflow.Code);

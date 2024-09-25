@@ -259,7 +259,7 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
                 begin
                     if Rec."HISaWF - Project No." = '' then
                         Rec."HISaWF - Project No." := Rec."KVSPSAJob No.";
-                    AuditMgt.CreateAudit(Enum::HISAuditType::Vendor, Rec."Buy-from Vendor No.", Enum::HISAuditDocumentType::"Purchase Order", Rec."No.", '', Rec."Document Date", Rec."HISaWF - Project No.")
+                    AuditMgt.CreateAuditFct(Enum::HISAuditType::Vendor, Rec."Buy-from Vendor No.", Enum::HISAuditDocumentType::"Purchase Order", Rec."No.", '', Rec."Document Date", Rec."HISaWF - Project No.")
                 end;
             }
             action(HISEquipment)

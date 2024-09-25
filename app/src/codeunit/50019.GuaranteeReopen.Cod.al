@@ -14,10 +14,10 @@ codeunit 50019 "HISGuarantee - Reopen"
     begin
         case Rec.Status of
             Rec.Status::Open:
-                Error(Text004, Rec.TableCaption);
+                Error(OpenMsg, Rec.TableCaption);
 
             Rec.Status::Rejected:
-                if not Confirm(StrSubstNo(Text003), true) then
+                if not Confirm(StrSubstNo(ReopenQst), true) then
                     Error('');
         end;
 
@@ -30,6 +30,6 @@ codeunit 50019 "HISGuarantee - Reopen"
     end;
 
     var
-        Text003: Label 'Do you want to reopen the document?';
-        Text004: Label '%1 is already open.';
+        ReopenQst: Label 'Do you want to reopen the document?';
+        OpenMsg: Label '%1 is already open.';
 }

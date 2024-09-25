@@ -1,11 +1,5 @@
 codeunit 50017 "HISGuarantee - Register"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION AG
-    // ---------------------------------------------------------------
-    // No. Date        Dev  ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2022-02-01  TEN   1622        Guarantee Statements: Object created
 
     Permissions = tabledata "CDC Purch. Doc. Match" = rimd;
     TableNo = "CDC Document";
@@ -13,7 +7,7 @@ codeunit 50017 "HISGuarantee - Register"
     trigger OnRun()
     var
         DocCat: Record "CDC Document Category";
-        Template: Record "CDC Template";
+        CDCTemplate: Record "CDC Template";
         GuaranteeStatement: Record "HISGuarantee Statement";
     begin
         Rec.ValidateDocument();
@@ -22,10 +16,10 @@ codeunit 50017 "HISGuarantee - Register"
         Rec.CheckOkToRegister();
 
         DocCat.Get(Rec."Document Category Code");
-        Template.Get(Rec."Template No.");
+        CDCTemplate.Get(Rec."Template No.");
 
         // PERFORM STEP 1
-        PerformStep1(Rec, Template, GuaranteeStatement);
+        PerformStep1(Rec, CDCTemplate, GuaranteeStatement);
 
         // SHOW REGISTERED DOCUMENT
         if GuiAllowed and Rec."Show after Register" and not Rec."Batch Register" then
@@ -35,8 +29,8 @@ codeunit 50017 "HISGuarantee - Register"
     var
         CaptureMgt: Codeunit "CDC Capture Management";
         C_GuaranteeLbl: Label 'Guarantee Statement %1';
-        Text006: Label 'The following error occurred when performing %1 on %2 %3:\\%4';
-        Text009: Label '\\Any subsequent steps will have to be performed manually.';
+        ShowErrorTxt: Label 'The following error occurred when performing %1 on %2 %3:\\%4';
+        ManualPerformTxt: Label '\\Any subsequent steps will have to be performed manually.';
 
     internal procedure PerformStep1(var Document: Record "CDC Document"; Template: Record "CDC Template"; var GuaranteeStatement: Record "HISGuarantee Statement")
     var
@@ -64,7 +58,7 @@ codeunit 50017 "HISGuarantee - Register"
             Commit();
 
             if ShowError and GuiAllowed then
-                ShowLastError(GuaranteeStatement, Template.FieldCaption("Codeunit ID: After Step 1"));
+                ShowLastError(GuaranteeStatement, CopyStr(Template.FieldCaption("Codeunit ID: After Step 1"), 1, 250));
         end;
     end;
 
@@ -103,10 +97,10 @@ codeunit 50017 "HISGuarantee - Register"
     internal procedure UpdateGuaranteeStatement(var Document: Record "CDC Document"; var GuaranteeStatment: Record "HISGuarantee Statement")
     var
         DocumentCategoryLoc: Record "CDC Document Category";
-        Template: Record "CDC Template";
+        CDCTemplate: Record "CDC Template";
         GuaranteeMgt: Codeunit "HISGuarantee Mgt.";
     begin
-        Template.Get(Document."Template No.");
+        CDCTemplate.Get(Document."Template No.");
         DocumentCategoryLoc.Get(Document."Document Category Code");
         GuaranteeStatment.Get(GuaranteeMgt.GetGuaranteeNo(Document));
         TransferGuaranteeStatment(GuaranteeStatment, Document);
@@ -118,7 +112,7 @@ codeunit 50017 "HISGuarantee - Register"
         if GetLastErrorText = '' then
             exit;
 
-        Message(StrSubstNo(Text006, MessageToShow, LowerCase(Format(GuaranteeStatement."Guarantee Type")), GuaranteeStatement."No.",
-          GetLastErrorText) + Text009);
+        Message(StrSubstNo(ShowErrorTxt, MessageToShow, LowerCase(Format(GuaranteeStatement."Guarantee Type")), GuaranteeStatement."No.",
+          GetLastErrorText) + ManualPerformTxt);
     end;
 }

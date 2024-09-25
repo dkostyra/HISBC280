@@ -256,7 +256,9 @@ codeunit 50115 HISExtHRCockpit
         if EmployeeTVX."Search Item" <> KVSPSAHRCockpit.GetFullName(MaxStrLen(EmployeeTVX."Search Item")) then
             EmployeeTVX.ValidateHistory(KVSPSAHRCockpit."KVSPSATVEmployee No. TVX",
             Copystr(EmployeeTVX.FieldName("Search Item"), 1, 30),
+#pragma warning disable AA0139
             KVSPSAHRCockpit.GetFullName(MaxStrLen(EmployeeTVX."Search Item")), '', 0D, 0);
+#pragma warning restore
         EmployeeTVX.Validate("Search Item", KVSPSAHRCockpit.GetFullName(MaxStrLen(EmployeeTVX."Search Item")));
 
         if EmployeeTVX."Date of Birth" <> KVSPSAHRCockpit."Birth Date" then

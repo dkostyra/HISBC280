@@ -21,6 +21,7 @@ pageextension 50635 "HISOPP Payment Proposal Lines" extends "OPP Payment Proposa
         {
             part(CaptureUI; HISCDCClientAddinPostInv)
             {
+                ApplicationArea = All;
                 Caption = 'Document';
                 SubPageLink = "No." = FIELD("Applies-to Doc. No.");
                 SubPageView = SORTING("No.");

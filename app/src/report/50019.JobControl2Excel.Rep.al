@@ -16,7 +16,7 @@ report 50019 "HISJob Control 2 Excel"
                 rRespCenter: Record "Responsibility Center";
                 RespCenterFilter: Text;
             begin
-                Job.KVSPSASetSecurityFilterOnRespCenter;
+                Job.KVSPSASetSecurityFilterOnRespCenter();
                 JobReportingSetup.Get();
                 SetFilter(Status, '<>%1&', Enum::"Job Status"::Completed);
                 Window.Open(

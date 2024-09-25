@@ -45,7 +45,7 @@ codeunit 50085 HISAdvanceManagement
         if KVSADVAdvancePlanningEntry."HISCustomer Reference No." <> '' then begin
             CustomerReference.SetRange("Customer Reference No.", KVSADVAdvancePlanningEntry."HISCustomer Reference No.");
             CustomerReference.SetRange("Job No.", KVSADVAdvancePlanningEntry."Job No.");
-            CustomerReference.FindFirst;
+            CustomerReference.FindFirst();
             BillToCustNo := CustomerReference."Customer No.";
         end;
         if (GlobalSaveDSalesHeader."No." <> '') and // salesHeader has been inserted
@@ -56,7 +56,7 @@ codeunit 50085 HISAdvanceManagement
             SalesHeader := GlobalSaveDSalesHeader;
             NextLineNo := SaveLastEntryNo;
         end else begin
-            SalesHeader.INIT;
+            SalesHeader.INIT();
             SalesHeader."Document Type" := SalesHeader."Document Type"::Invoice;
             SalesHeader.KVSADVAdvance := false;
             SalesHeader."KVSADVAdvance Document Type" := SalesHeader."KVSADVAdvance Document Type"::" ";
@@ -68,10 +68,9 @@ codeunit 50085 HISAdvanceManagement
                 SalesHeader."Posting Date" := WorkDate();
             SalesHeader.Validate("Posting Date");
 
-            if KVSADVAdvanceChain."Source Table ID" = Database::"Job" then begin
+            if KVSADVAdvanceChain."Source Table ID" = Database::"Job" then
                 //SalesHeader.SetCurrentFieldNo(SalesHeader.FIELDNO("Job No."));
                 SalesHeader.Validate("KVSPSAJob No.", Job."No.");
-            end;
             SalesHeader."KVSPSAEfficiency Period" := FORMAT(KVSADVAdvancePlanningEntry."Date of Invoice");
             if KVSADVAdvancePlanningEntry."HISCustomer Reference No." = '' then begin
                 if KVSADVAdvanceChain."Source Table ID" = Database::"Job" then begin
@@ -90,7 +89,7 @@ codeunit 50085 HISAdvanceManagement
             end else begin
                 CustomerReference.SetRange("Customer Reference No.", KVSADVAdvancePlanningEntry."HISCustomer Reference No.");
                 CustomerReference.SetRange("Job No.", KVSADVAdvancePlanningEntry."Job No.");
-                CustomerReference.FindFirst;
+                CustomerReference.FindFirst();
                 SalesHeader.Validate("Sell-to Customer No.", CustomerReference."Customer No.");
                 SalesHeader."Your Reference" := CustomerReference."Customer Reference No.";
             end;
@@ -108,7 +107,7 @@ codeunit 50085 HISAdvanceManagement
             GlobalSaveDSalesHeader := SalesHeader;
         end;
         HISManagement.CopyLinkfromAdvToSalesInvoice(CallingKVSADVAdvancePlanningEntry, SalesHeader);
-        SalesLine.INIT;
+        SalesLine.INIT();
         SalesLine."Document Type" := SalesHeader."Document Type";
         SalesLine."Document No." := SalesHeader."No.";
         SalesLine."Line No." := NextLineNo;

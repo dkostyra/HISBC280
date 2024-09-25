@@ -44,13 +44,13 @@ report 50051 "HISSet Audit Mandatory"
                         if Amount >= AuditSeq."Min. Net Amount" then begin
                             Validate("HISAudit mandatory", true);
                             Modify();
-                            NewAuditManagement.CreateAudit(Enum::HISAuditType::Vendor, "Buy-from Vendor No.", Enum::HISAuditDocumentType::"Purchase Invoice", "No.", AuditSeq."Audit Type Code", dDateBegin, "HISaWF - Project No.");
+                            NewAuditManagement.CreateAuditFct(Enum::HISAuditType::Vendor, "Buy-from Vendor No.", Enum::HISAuditDocumentType::"Purchase Invoice", "No.", AuditSeq."Audit Type Code", dDateBegin, "HISaWF - Project No.");
                         end;
                 end else
                     if Amount >= AuditSeq."Min. Net Amount" then begin
                         Validate("HISAudit mandatory", true);
                         Modify();
-                        NewAuditManagement.CreateAudit(Enum::HISAuditType::Vendor, "Buy-from Vendor No.", Enum::HISAuditDocumentType::"Purchase Invoice", "No.", AuditSeq."Audit Type Code", dDateBegin, "HISaWF - Project No.");
+                        NewAuditManagement.CreateAuditFct(Enum::HISAuditType::Vendor, "Buy-from Vendor No.", Enum::HISAuditDocumentType::"Purchase Invoice", "No.", AuditSeq."Audit Type Code", dDateBegin, "HISaWF - Project No.");
                     end;
             end;
 

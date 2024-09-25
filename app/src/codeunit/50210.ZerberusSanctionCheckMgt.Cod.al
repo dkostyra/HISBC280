@@ -1,5 +1,6 @@
 codeunit 50210 HISZerberusSanctionCheckMgt
 {
+#pragma warning disable AA0139
     TableNo = "Job Queue Entry";
 
     trigger OnRun()
@@ -169,9 +170,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         SanctionDataProtocolLoc.SetRange("Status Address Check Zerberus", SanctionDataProtocolLoc."Status Address Check Zerberus"::SUSPECT);
         if SanctionDataProtocolLoc.FindSet(false) then begin
             TempEmailItemLoc.Initialize();
-#pragma warning disable AA0139
             TempEmailItemLoc."From Name" := CompanyName;
-#pragma warning restore AA0139
             TempEmailItemLoc."From Address" := CompInfoLoc."E-Mail";
             TempEmailItemLoc."Send to" := SAPInterfaceSetup."S. Check E-Mail Recipient";
             TempEmailItemLoc.Subject := SAPInterfaceSetup."E-Mail Subject";
@@ -406,6 +405,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
         LastTransactionNoLoc: Code[20];
     begin
+        LastTransactionNoLoc := '';
         if not CheckSetupForWebservice() then
             exit;
         Sleep(10000);
@@ -472,6 +472,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
         BlockCounterLoc: Integer;
     begin
+        BlockCounterLoc := 0;
         NewRecordsInserted := false;
         Customer.SetFilter(Name, '<>%1', '');
         if Customer."No." = '' then
@@ -509,6 +510,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
         BlockCounterLoc: Integer;
     begin
+        BlockCounterLoc := 0;
         NewRecordsInserted := false;
         Vendor.SetFilter(Name, '<>%1', '');
         if Vendor."No." = '' then
@@ -565,6 +567,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         TempVendorLoc: Record Vendor temporary;
         LastTransactionNoLoc: Code[20];
     begin
+        LastTransactionNoLoc := '';
         if not CheckSetupForWebservice() then
             exit;
         Clear(TransactionBlockArr);
@@ -658,12 +661,8 @@ codeunit 50210 HISZerberusSanctionCheckMgt
             SanctionDataProtocolLoc."Position of the audit log ID" := GetValueFromBuffer(TempAuditItemElementXMLBufferLoc, 'AUDITPOS');
             SanctionDataProtocolLoc."Date of the check in Zerberus" := ConvertDate(GetValueFromBuffer(TempAuditItemElementXMLBufferLoc, 'AEDAT'));
             Evaluate(SanctionDataProtocolLoc."Time of testing in Zerberus", GetValueFromBuffer(TempAuditItemElementXMLBufferLoc, 'AEZET'));
-#pragma warning disable AA0139
             SanctionDataProtocolLoc."SAP User ID" := GetValueFromBuffer(TempAuditItemElementXMLBufferLoc, 'AENAM');
-#pragma warning restore AA0139
-#pragma warning disable AA0139
             SanctionDataProtocolLoc."Version No. of Sanc. List" := GetValueFromBuffer(TempAuditItemElementXMLBufferLoc, 'DPLVERSION');
-#pragma warning restore AA0139
             SanctionDataProtocolLoc."ID of the audit log" := IDOfAuditLogLoc;
             case GetValueFromBuffer(TempAuditItemElementXMLBufferLoc, 'CHECKSTATUS') of
                 'OKAY':
@@ -901,4 +900,5 @@ codeunit 50210 HISZerberusSanctionCheckMgt
             SetSanctionCheckStatusPendingOnVend(Rec, false);
     end;
     #endregion
+#pragma warning restore AA0139
 }

@@ -272,20 +272,21 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                 field(AdvanceBalance; CalcAdvanceBalance())
                 {
                     ApplicationArea = All;
+                    caption = 'Advance Balance';
                     trigger OnLookup(var Text: Text): Boolean
                     var
                         JobsSetup: Record "Jobs Setup";
                         JobLedgerEntry: record "Job Ledger Entry";
                         JobLedgerEntryList: Page "Job Ledger Entries";
                     begin
-                        JobsSetup.GET;
+                        JobsSetup.GET();
                         JobLedgerEntry.SETRANGE("Job No.", Rec."No.");
                         IF JobsSetup.HISAdvProdPostingGroupFilter <> '' THEN
                             JobLedgerEntry.SETFILTER("Gen. Prod. Posting Group", JobsSetup.HISAdvProdPostingGroupFilter)
                         ELSE
                             JobLedgerEntry.SETFILTER("KVSADVDeposit Code", '<>%1', '');
                         JobLedgerEntryList.SETTABLEVIEW(JobLedgerEntry);
-                        JobLedgerEntryList.RUNMODAL;
+                        JobLedgerEntryList.RUNMODAL();
                     end;
 
                 }
@@ -540,7 +541,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     var
                         AuditMgt: Codeunit "HISNew Audit Management";
                     begin
-                        AuditMgt.CreateAudit(Enum::HISAuditType::Job, Rec."No.", Enum::HISAuditDocumentType::Empty, '', '', Rec."Starting Date", Rec."No.");
+                        AuditMgt.CreateAuditFct(Enum::HISAuditType::Job, Rec."No.", Enum::HISAuditDocumentType::Empty, '', '', Rec."Starting Date", Rec."No.");
                     end;
                 }
                 action("HISExcel Export/Import")
@@ -711,7 +712,6 @@ pageextension 50037 "HISJob Card" extends "Job Card"
         HLGFieldVisible: Boolean;
         SkipPageClosingConfirm: Boolean;
         HISText001: Label 'No PSP Header exists for Job %1';
-        TextErrExcelMap: Label 'No Excel Mapping Definitions found.';
         TextSubJobExists: Label 'No Jobs are linked to %1.';
 
     local procedure HandleUserInteractionOnClosePage(var CloseAction: Action): Boolean

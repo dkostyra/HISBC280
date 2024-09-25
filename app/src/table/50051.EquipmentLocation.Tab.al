@@ -9,7 +9,7 @@ table 50051 "Equipment Location"
         {
             Caption = 'Code';
         }
-        field(2; Description; Text[50])
+        field(2; Description; Text[100])
         {
             Caption = 'Description';
         }

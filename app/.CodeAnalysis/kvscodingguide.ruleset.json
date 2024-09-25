@@ -16,6 +16,18 @@
                     "id": "AA0215",
                     "action": "None",
                     "justification": "Own File Name Rules"
+                  },
+                  {
+                    "id": "AA0074",
+                    "action": "None",
+                    "justification": "later"
+
+                  },
+                  {
+                    "id": "AA0237",
+                    "action": "None",
+                    "justification": "later"
+
                   }
               ]
 }

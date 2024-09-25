@@ -55,7 +55,7 @@ table 50012 HISEquipment
                     Equipment.SetRange("Dimension Code", "Dimension Code");
                     Equipment.SetRange("No.", "No.");
                     Equipment.SetFilter("Equipment No.", '<>%1', "Equipment No.");
-                    if Equipment.FindFirst() then
+                    if not Equipment.IsEmpty then
                         Error(ErrAlreadyExistsLabel, Type, "Dimension Code", "No.");
                 end;
 
@@ -77,7 +77,7 @@ table 50012 HISEquipment
                     if Resource.Get("No.") then begin
                         Resource.TestField(Blocked, false);
                         Description := Resource.Name;
-                        Responsible := Resource."HISAgiles Substitute No.";
+                        Responsible := copystr(Resource."HISAgiles Substitute No.", 1, maxstrlen(Responsible));
                     end;
 
                 if Type = Type::Dimension then begin

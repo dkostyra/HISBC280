@@ -30,7 +30,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
         Template.Get(Rec."Template No.");
 
         // Start KVS003.psc
-        CheckNonEnforceableErrorsExist(Rec, Template);
+        CheckNonEnforceableErrorsExist(Rec);
         // Stop KVS003.psc
 
         if Template."HISUpdate Order Lines on Reg." then begin
@@ -447,34 +447,31 @@ codeunit 50026 "HISOrder Confirm. - Register"
 
     internal procedure UpdateDimension(DimSetID: Integer; DimCode: Code[20]; DimValueCode: Code[20]): Integer
     var
-        DimSetEntry: Record "Dimension Set Entry" temporary;
+        TempDimSetEntry: Record "Dimension Set Entry" temporary;
         DimMgt: Codeunit DimensionManagement;
     begin
-        DimMgt.GetDimensionSet(DimSetEntry, DimSetID);
+        DimMgt.GetDimensionSet(TempDimSetEntry, DimSetID);
 
-        if DimSetEntry.Get(DimSetID, DimCode) then begin
-            if DimSetEntry."Dimension Value Code" <> DimValueCode then
+        if TempDimSetEntry.Get(DimSetID, DimCode) then begin
+            if TempDimSetEntry."Dimension Value Code" <> DimValueCode then
                 if DimValueCode <> '' then begin
-                    DimSetEntry.Validate("Dimension Value Code", DimValueCode);
-                    DimSetEntry.Modify(true);
+                    TempDimSetEntry.Validate("Dimension Value Code", DimValueCode);
+                    TempDimSetEntry.Modify(true);
                 end else
-                    DimSetEntry.Delete();
+                    TempDimSetEntry.Delete();
         end else begin
-            DimSetEntry.Init();
-            DimSetEntry."Dimension Set ID" := DimSetID;
-            DimSetEntry.Validate("Dimension Code", DimCode);
-            DimSetEntry.Validate("Dimension Value Code", DimValueCode);
-            DimSetEntry.Insert(true);
+            TempDimSetEntry.Init();
+            TempDimSetEntry."Dimension Set ID" := DimSetID;
+            TempDimSetEntry.Validate("Dimension Code", DimCode);
+            TempDimSetEntry.Validate("Dimension Value Code", DimValueCode);
+            TempDimSetEntry.Insert(true);
         end;
 
-        exit(DimMgt.GetDimensionSetID(DimSetEntry));
+        exit(DimMgt.GetDimensionSetID(TempDimSetEntry));
     end;
 
-    local procedure __CopiedFromCU6085709__()
-    begin
-    end;
 
-    local procedure CheckNonEnforceableErrorsExist(var Document: Record "CDC Document"; Template: Record "CDC Template")
+    local procedure CheckNonEnforceableErrorsExist(var Document: Record "CDC Document")
     var
         DocumentValueLoc: Record "CDC Document Value";
         PurchDocMatchLoc: Record "CDC Purch. Doc. Match";
@@ -656,6 +653,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
         QtyToInvoice: Decimal;
     begin
         // The following code is based on Codeunit 6085706 "Purch. Doc. - Register", Function UpdateOrderWithMatch
+        LatestReceiptDate := 0D;
         if PurchHeader.Status <> PurchHeader.Status::Open then begin
             DCApprovalsBridge.CheckPendingApproval(PurchHeader);
 

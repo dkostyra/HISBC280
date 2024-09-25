@@ -21,22 +21,15 @@ report 50052 "HISSalary Import"
             trigger OnPreDataItem()
             var
                 InS: InStream;
-                ImportReportNo: Integer;
             begin
-                MyFileName := ExcelBuf.OpenBookStream(InS, TempNameValueBuffer.Value); //OpenFile('Excel Import', '', 2, '*.*', 0);
-                //GetSheetsNames(MyFileName);
+                MyFileName := ExcelBuf.OpenBookStream(InS, TempNameValueBuffer.Value);
                 ExcelBuf.GetSheetsNameListFromStream(InS, TempNameValueBuffer);
                 if TempNameValueBuffer.FindSet() then
                     repeat
                         Clear(ExcelBuf);
                         ExcelBuf.DeleteAll();
-                        //ExcelBuf.OpenBook(MyFileName, TempNameValueBuffer.Value);
                         ExcelBuf.ReadSheetContinous(TempNameValueBuffer.Value, false);
-                        //ExcelBuf.ReadSheet();
                         ExcelBuf.Get(1, 2);
-                        Evaluate(ImportReportNo, ExcelBuf."Cell Value as Text");
-                        if ImportReportNo <> ReportNo then
-                            Error(TextErr03, ImportReportNo, ReportNo);
                         ImportOnlyFields();
                         ExcelBuf.CloseBook();
                     until TempNameValueBuffer.Next() = 0;
@@ -94,8 +87,6 @@ report 50052 "HISSalary Import"
         begin
             bShowDateFilter := true;
             bShowParameter := false;
-            //IF ExMapHeader."Date Filter Field No." <> 0 THEN
-            //  bShowDateFilter := TRUE;
             DateFilterValueCaption := txtDateFilter;
             if ExMapHeader."Parameter Field No." <> 0 then
                 bShowParameter := true;
@@ -130,7 +121,7 @@ report 50052 "HISSalary Import"
         ParameterValue: Text[50];
         DateFilterValueCaption: Text[100];
         ParameterValueCaption: Text[100];
-        MyFileName: Text[250];
+        MyFileName: Text;
 
     internal procedure GetFilterString(FileType: Option " ",Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt): Text[255]
     begin
@@ -154,9 +145,6 @@ report 50052 "HISSalary Import"
         end;
     end;
 
-    local procedure "--Helper--"()
-    begin
-    end;
 
     local procedure CheckFileNameForFileType(DefaultFileName: Text; FileExtension: Text[5]): Boolean
     var
@@ -332,33 +320,4 @@ report 50052 "HISSalary Import"
                 exit
             end
     end;
-
-    // internal procedure GetSheetsNames(FileName: Text)
-    // var
-    //     SheetNames: DotNet ArrayList;
-    //     SheetName: Text[250];
-    //     SelectedSheetName: Text[250];
-    //     i: Integer;
-    //     XlWrkBkReader: DotNet WorkbookReader;
-    //     lColNo: Integer;
-    // begin
-    //     if FileName = '' then
-    //         Error('Bitte geben Sie einen Dateinamen an');
-
-    //     XlWrkBkReader := XlWrkBkReader.Open(FileName);
-    //     SelectedSheetName := '';
-    //     SheetNames := SheetNames.ArrayList(XlWrkBkReader.SheetNames);
-    //     if not IsNull(SheetNames) then begin
-    //         for i := 0 to SheetNames.Count - 1 do begin
-    //             SheetName := SheetNames.Item(i);
-    //             if SheetName <> '' then begin
-    //                 TempNameValueBuffer.Init;
-    //                 TempNameValueBuffer.ID := i;
-    //                 TempNameValueBuffer.Name := Format(i + 1);
-    //                 TempNameValueBuffer.Value := SheetName;
-    //                 TempNameValueBuffer.Insert;
-    //             end;
-    //         end;
-    //     end;
-    // end;
 }

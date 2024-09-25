@@ -266,7 +266,7 @@ table 50031 "HISEPlan BOM Import"
             trigger OnValidate()
             begin
                 if "Take Over Qty." < 0 then
-                    Error(ErrTakeOverQtyNegativeLabel, FieldCaption("Take Over Qty."));
+                    Error(TakeOverQtyNegativeErr, FieldCaption("Take Over Qty."));
             end;
         }
         field(50012; "Total Group Quantity"; Decimal)
@@ -280,7 +280,7 @@ table 50031 "HISEPlan BOM Import"
             Caption = 'ERP Work Package';
             TableRelation = "KVSPSAWork Package".Code;
         }
-        field(50021; "Item Description"; Text[80])
+        field(50021; "Item Description"; Text[100])
         {
             Caption = 'Item Description';
             Editable = false;
@@ -322,5 +322,5 @@ table 50031 "HISEPlan BOM Import"
     var
         JobsSetup: Record "Jobs Setup";
         EPlanManagement: Codeunit "HISEPlan Mgt";
-        ErrTakeOverQtyNegativeLabel: Label '%1 must not be negative.';
+        TakeOverQtyNegativeErr: Label '%1 must not be negative.';
 }

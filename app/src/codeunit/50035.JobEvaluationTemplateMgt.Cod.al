@@ -49,7 +49,7 @@ codeunit 50035 HISJobEvaluationTemplateMgt
         Resource.Reset();
         Resource.SetRange(KVSPSAExternal, true);
         Resource.SetRange("KVSPSAUse Purch. Inv. Ledger", true);
-        if Resource.FindFirst() then
+        if Resource.Findset() then
             repeat
                 if i = 1 then
                     ResFilter.Append(Resource."No.")

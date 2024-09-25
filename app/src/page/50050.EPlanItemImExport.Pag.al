@@ -103,7 +103,7 @@ page 50050 "HISEPlan Item Im-/Export"
 
                 trigger OnAction()
                 begin
-                    EplanMgt.CreateEplanItemXMLFile('');
+                    EplanMgt.CreateEplanItemXMLFile();
                 end;
             }
             action("Export changed EPlan Items")
