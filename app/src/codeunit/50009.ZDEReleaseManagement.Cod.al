@@ -1,4 +1,4 @@
-codeunit 50009 "HISZDE Release Management"
+codeunit 50009 HISZDEReleaseManagement
 {
     trigger OnRun()
     begin
@@ -6,17 +6,15 @@ codeunit 50009 "HISZDE Release Management"
     end;
 
     var
-        TempVisionSetupVol3T: Record TempVisionSetupVol3TVX;
-        AccountClassInvalidErr: Label '%1 muss in %2, für eine aktivierte Feiertagsgenehmigung, einen Wert enthalten.';
         NoTimeAccountFoundErr: Label 'No approval account was found.  This is required for the activated vacation approval.';
         PostingNotApprovedErr: Label 'Time posting on a Sunday or holiday without approval is not allowed. Please make a request via soft terminal!';
 
     internal procedure CheckBaseCalenderChange(PostingDate: Date): Boolean
     var
+        BaseCalendar: Record "Base Calendar";
+        CustomizedCalendarChange: Record "Customized Calendar Change";
         Date: Record Date;
         ResourcesSetupLoc: Record "Resources Setup";
-        BaseCalendar: record "Base Calendar";
-        CustomizedCalendarChange: Record "Customized Calendar Change";
         CalendarManagement: Codeunit "Calendar Management";
     begin
         ResourcesSetupLoc.Get();
@@ -56,7 +54,7 @@ codeunit 50009 "HISZDE Release Management"
                 if ZDELineLoc."End Time" <> 0T then
                     ZDEHeaderLoc.Validate("To Time", ZDELineLoc."End Time")
                 else
-                    IF ZDELinePar."End Time" <> 0T then
+                    if ZDELinePar."End Time" <> 0T then
                         ZDEHeaderLoc.Validate("To Time", ZDELinePar."End Time");
             ZDEHeaderLoc.CalcFields("Qty. Allocated");
             ZDEHeaderLoc.Validate("Break Time", ((ZDEHeaderLoc."To Time" - ZDEHeaderLoc."From Time") / 3600000) - (ZDEHeaderLoc."Qty. Allocated"));
@@ -64,7 +62,7 @@ codeunit 50009 "HISZDE Release Management"
         end;
     end;
 
-    local procedure CheckTimeEntry(PostingDatePar: Date; ResourceNoPar: Code[20])
+    local procedure CheckTimeEntry(PostingDate: Date; ResourceNo: Code[20])
     var
         EmployeeFieldLineTVX: Record EmployeeFieldLineTVX;
         EmployeeTVX: Record EmployeeTVX;
@@ -72,13 +70,14 @@ codeunit 50009 "HISZDE Release Management"
         UserSetup: Record "User Setup";
     begin
         // Find User and tempvision employee
-        UserSetup.SetRange("KVSPSAResource No.", ResourceNoPar);
+        UserSetup.SetRange("KVSPSAResource No.", ResourceNo);
         UserSetup.FindFirst();
+#pragma warning disable AA0210
         EmployeeTVX.SetRange("Employee User ID", UserSetup."User ID");
+#pragma warning restore AA0210
         EmployeeTVX.FindFirst();
-        // TODO TempVision
-        // filter time acocunts according to new setup field
-        // TimeAccountTVX.SetRange("Class (Individual)", TempVisionSetupVol3T."HIS/TAClassIndividual");
+
+        HISOnTimeAccountSetfilter(TimeAccountTVX, PostingDate, ResourceNo);
         if not TimeAccountTVX.FindSet(false) then
             Error(NoTimeAccountFoundErr);
 
@@ -86,7 +85,7 @@ codeunit 50009 "HISZDE Release Management"
             // find time entry for time account
             EmployeeFieldLineTVX.Reset();
             EmployeeFieldLineTVX.SetRange("W/Employee No.", EmployeeTVX."No.");
-            EmployeeFieldLineTVX.SetRange("W/From Date", PostingDatePar);
+            EmployeeFieldLineTVX.SetRange("W/From Date", PostingDate);
             EmployeeFieldLineTVX.SetRange("W/Status Appl. Management", EmployeeFieldLineTVX."W/Status Appl. Management"::Approved);
             EmployeeFieldLineTVX.SetRange("W/Time Acc. No. - Miss. Day 1", TimeAccountTVX."No.");
             if not EmployeeFieldLineTVX.IsEmpty then
@@ -96,21 +95,9 @@ codeunit 50009 "HISZDE Release Management"
         Error(PostingNotApprovedErr); // not found = not approved
     end;
 
-    local procedure IsApprovalNecessaryFromSetup(): Boolean
+    local procedure IsApprovalNecessaryFromSetup() IsApprovalNecessary: Boolean
     begin
-        // TODO TempVision
-        // TempVisionSetupVol3T.Get('1');
-        // if (TempVisionSetupVol3T."HIS/PubHolApproval") and
-        //    (TempVisionSetupVol3T."HIS/TAClassIndividual" = TempVisionSetupVol3T."HIS/TAClassIndividual"::" ")
-        // then
-        //     Error(AccountClassInvalidErr, TempVisionSetupVol3T.FieldCaption("HIS/PubHolApproval"), TempVisionSetupVol3T.TableCaption);
-        // exit(TempVisionSetupVol3T."HIS/PubHolApproval");
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSARelease ZDE Card", KVSPSAOnBeforeTestQuantity, '', false, false)]
-    local procedure SkipLinesWithEmptyQuantity(var IsHandled: Boolean)
-    begin
-        IsHandled := true;
+        HISOnIsApprovalNecessary(IsApprovalNecessary);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSARelease ZDE Card", KVSPSAOnBeforeReleaseZDEHeader, '', false, false)]
@@ -126,22 +113,11 @@ codeunit 50009 "HISZDE Release Management"
             CheckTimeEntry(ZDEHeader.Date, ZDEHeader."No.");
     end;
 
-    // [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAZDE-Card Post", KVSPSAOnBeforeCode, '', false, false)]
-    // local procedure ReleaseZDECardOnBeforePost(var ZDEHeader: Record "KVSPSAZDE-Header"; var NoMessages: Boolean)
-    // var
-    //     TimeCheckSetupLoc: Record HISTimeCheckSetup;
-    //     ReleaseZDECardLoc: Codeunit "KVSPSARelease ZDE Card";
-    // begin
-    //     if ZDEHeader.IsTemporary then
-    //         exit;
-
-    //     TimeCheckSetupLoc.Get();
-    //     if not TimeCheckSetupLoc."Auto Release on Posting" then
-    //         exit;
-
-    //     if ZDEHeader.Status = ZDEHeader.Status::open then
-    //         ReleaseZDECardLoc.Run(ZDEHeader);
-    // end;
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSARelease ZDE Card", KVSPSAOnBeforeTestQuantity, '', false, false)]
+    local procedure SkipLinesWithEmptyQuantity(var IsHandled: Boolean)
+    begin
+        IsHandled := true;
+    end;
 
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAZDE-Line", OnAfterDeleteEvent, '', false, false)]
     local procedure Sub_T5026243_OnAfterDelete(var Rec: Record "KVSPSAZDE-Line"; RunTrigger: Boolean)
@@ -151,9 +127,9 @@ codeunit 50009 "HISZDE Release Management"
         if Rec.IsTemporary then
             exit;
 
-        IF NOT ZDEHeader.GET(Rec."ZDE No.", Rec.Date) then
+        if not ZDEHeader.Get(Rec."ZDE No.", Rec.Date) then
             exit;
-        IF ZDEHeader.Status = ZDEHeader.Status::released then
+        if ZDEHeader.Status = ZDEHeader.Status::released then
             exit;
 
         CalcZDEHEaderBreakTime(Rec);
@@ -166,5 +142,15 @@ codeunit 50009 "HISZDE Release Management"
             exit;
 
         CalcZDEHEaderBreakTime(Rec);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure HISOnIsApprovalNecessary(var IsApprovalNecessary: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure HISOnTimeAccountSetfilter(var TimeAccountTVX: Record TimeAccountTVX; PostingDate: Date; ResourceNo: Code[20]);
+    begin
     end;
 }

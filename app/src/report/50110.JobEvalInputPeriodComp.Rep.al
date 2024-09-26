@@ -27,7 +27,7 @@ report 50110 "Job Eval. Input - Period Comp."
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/JobEvalInputPeriodComp.rdlc';
 
-    ApplicationArea = KVSPSAEval;
+    ApplicationArea = All;
     Caption = 'Job Evaluation - Period Comp.';
     UsageCategory = ReportsAndAnalysis;
 
@@ -132,26 +132,26 @@ report 50110 "Job Eval. Input - Period Comp."
                     Caption = 'Options';
                     field(ReportingDate; ReportingDate)
                     {
-                        ApplicationArea = KVSPSAEval;
+                        ApplicationArea = All;
                         Caption = 'Date';
                         ShowMandatory = true;
                         ToolTip = 'Specifies the date.';
                     }
                     field(ComparisonDate; ComparisonDate)
                     {
-                        ApplicationArea = KVSPSAEval;
+                        ApplicationArea = All;
                         Caption = 'Comparison Date';
                         ToolTip = 'Specifies the comparison date.';
                     }
                     field(Preview; Preview)
                     {
-                        ApplicationArea = KVSPSAEval;
+                        ApplicationArea = All;
                         Caption = 'Preview';
                         ToolTip = 'Specifies if the preview is activated. In preview, unposted values will be taken into account.';
                     }
                     field(EvalBook; EvalBook)
                     {
-                        ApplicationArea = KVSPSAEval;
+                        ApplicationArea = All;
                         Caption = 'Evaluation Book Code';
                         ShowMandatory = true;
                         TableRelation = "Evaluation Book";
@@ -159,20 +159,20 @@ report 50110 "Job Eval. Input - Period Comp."
                     }
                     field(CompRow; CompRow)
                     {
-                        ApplicationArea = KVSPSAEval;
+                        ApplicationArea = All;
                         Caption = 'Row No.';
                         ShowMandatory = true;
                         ToolTip = 'Specifies the number of the row which will be compared.';
                     }
                     field(PrintZero; PrintZero)
                     {
-                        ApplicationArea = KVSPSAEval;
+                        ApplicationArea = All;
                         Caption = 'Print lines without difference';
                         ToolTip = 'Specifies if lines without a difference shall be printed.';
                     }
                     field(ConsiderClosInv; ConsiderClosInv)
                     {
-                        ApplicationArea = KVSPSAEval;
+                        ApplicationArea = All;
                         Caption = 'Consider jobs with closing invoice';
                         ToolTip = 'Specifies if jobs which are marked as closing invoice, should be regard.';
                     }

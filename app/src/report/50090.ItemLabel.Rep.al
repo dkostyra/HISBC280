@@ -1,6 +1,7 @@
 report 50090 "HISItem Label"
 {
     ApplicationArea = All;
+    UsageCategory = ReportsAndAnalysis;
     Caption = 'Item Label';
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/ItemLabel.rdlc';
@@ -134,19 +135,19 @@ report 50090 "HISItem Label"
                 group(Options)
                 {
                     Caption = 'Options';
-                    field(NoOfLabels; NoOfLabels)
+                    field(NoOfLabelsCtrl; NoOfLabels)
                     {
                         ApplicationArea = All;
                         Caption = 'No of Labels per item';
                     }
-                    field(StartColumn; StartColumn)
+                    field(StartColumnCtrl; StartColumn)
                     {
                         ApplicationArea = All;
                         Caption = 'Start in column';
                         MaxValue = 3;
                         MinValue = 1;
                     }
-                    field(StartRow; StartRow)
+                    field(StartRowCtrl; StartRow)
                     {
                         ApplicationArea = All;
                         Caption = 'Start in row';
@@ -186,7 +187,6 @@ report 50090 "HISItem Label"
 
     local procedure CreateBarCodeAsText(BarCodeBase: Text) BarCodeText: Text
     var
-        SalesReceivablesSetup: Record "Sales & Receivables Setup";
         BarcodeSymbology: Enum "Barcode Symbology";
         BarcodeFontProvider: Interface "Barcode Font Provider";
         BarcodeString: Text;

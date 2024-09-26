@@ -1,6 +1,6 @@
 page 50042 HISHtmlEditPrevInsuranceText
 {
-    ApplicationArea = KVSKBABasic;
+    ApplicationArea = All;
     Caption = 'HTML Editor Preview';
     PageType = CardPart;
     SourceTable = HISInsuranceTextLine;

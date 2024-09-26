@@ -60,7 +60,7 @@ report 50105 "Build up Individual Commission"
                         Caption = 'Other document filters:';
                         field(DocDateFilter; DocDateFilter)
                         {
-                            ApplicationArea = KVSComm;
+                            ApplicationArea = All;
                             Caption = 'Document Date Filter';
 
                             trigger OnValidate()
@@ -96,12 +96,12 @@ report 50105 "Build up Individual Commission"
                         Caption = 'Data for Journal:';
                         field(PostDate; PostDate)
                         {
-                            ApplicationArea = KVSComm;
+                            ApplicationArea = All;
                             Caption = 'Posting Date';
                         }
                         field(PostDescript; PostDescript)
                         {
-                            ApplicationArea = KVSComm;
+                            ApplicationArea = All;
                             Caption = 'Posting Description';
                             Visible = false;
                         }
