@@ -2,22 +2,6 @@ pageextension 50247 "HISKVSPSAZDE-Lines Subform" extends "KVSPSAZDE-Lines Subfor
 {
     layout
     {
-        modify(StartTime)
-        {
-            Visible = ShowStartEndTime;
-        }
-        modify(EndTime)
-        {
-            Visible = ShowStartEndTime;
-        }
-        modify(BreakTime)
-        {
-            Visible = ShowStartEndTime;
-        }
-        modify(BreakMinutes)
-        {
-            Visible = ShowStartEndTime;
-        }
         addlast(RepeaterControl)
         {
             field("HISShortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
@@ -35,9 +19,6 @@ pageextension 50247 "HISKVSPSAZDE-Lines Subform" extends "KVSPSAZDE-Lines Subfor
         addafter(Getlastactivity) { }
     }
 
-    var
-        ShowStartEndTime: Boolean;
-
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
         Rec."Line No." += xRec."Line No." + 10000;
@@ -53,11 +34,4 @@ pageextension 50247 "HISKVSPSAZDE-Lines Subform" extends "KVSPSAZDE-Lines Subfor
         Rec."To-Do No." := xRec."To-Do No.";
     end;
 
-    local procedure SetShowStartEndTime()
-    var
-        JobsSetupLoc: Record "Jobs Setup";
-    begin
-        JobsSetupLoc.Get();
-        ShowStartEndTime := JobsSetupLoc."KVSPSA ZDEWithFromToTime";
-    end;
 }

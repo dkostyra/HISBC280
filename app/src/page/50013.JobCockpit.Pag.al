@@ -1047,7 +1047,7 @@ page 50013 "HISJob Cockpit"
                 }
                 action(KVSADVAdvancePaymentPlan)
                 {
-                    ApplicationArea = KVSADVS;
+                    ApplicationArea = All;
                     Caption = 'Advance Planning';
                     Image = PaymentDays;
                     ToolTip = 'Shows all sales-side Advance Payment Planning Charts related to this job where you can plan and create Advance Invoices.';

@@ -198,7 +198,7 @@ page 50095 "HISSales Order with Image"
                 }
                 field("Sell-to Customer No."; "Sell-to Customer No.")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Caption = 'Customer No.';
                     Importance = Additional;
                     NotBlank = true;
@@ -212,7 +212,7 @@ page 50095 "HISSales Order with Image"
                 }
                 field("Sell-to Customer Name"; "Sell-to Customer Name")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Caption = 'Customer Name';
                     ShowMandatory = true;
                     ToolTip = 'Specifies the name of the customer who will receive the products and be billed by default.';
@@ -239,7 +239,7 @@ page 50095 "HISSales Order with Image"
                 }
                 field("Posting Description"; "Posting Description")
                 {
-                    ApplicationArea = Suite;
+                    ApplicationArea = All;
                     ToolTip = 'Specifies additional posting information for the document. After you post the document, the description can add detail to vendor and customer ledger entries.';
                     Visible = false;
                 }
@@ -248,21 +248,21 @@ page 50095 "HISSales Order with Image"
                     Caption = 'Sell-to';
                     field("Sell-to Customer Name 2"; "Sell-to Customer Name 2")
                     {
-                        ApplicationArea = KVSBasic;
+                        ApplicationArea = All;
                         Caption = 'Name 2';
                         Importance = Additional;
                         ToolTip = 'Specifies the name of the customer who will receive the products and be billed by default. The value is automatically inserted from the customer card when you fill the Sell-to Customer No. field. The value will appear on the printed sales document.';
                     }
                     field("Sell-to Customer Name 3"; "Sell-to Customer Name 3")
                     {
-                        ApplicationArea = KVSBasic;
+                        ApplicationArea = All;
                         Caption = 'Name 3';
                         Importance = Additional;
                         ToolTip = 'Specifies the name of the customer who will receive the products and be billed by default. The value is automatically inserted from the customer card when you fill the Sell-to Customer No. field. The value will appear on the printed sales document.';
                     }
                     field("Sell-to Address"; "Sell-to Address")
                     {
-                        ApplicationArea = Basic, Suite;
+                        ApplicationArea = All;
                         Caption = 'Address';
                         Importance = Additional;
                         QuickEntry = false;
@@ -270,7 +270,7 @@ page 50095 "HISSales Order with Image"
                     }
                     field("Sell-to Address 2"; "Sell-to Address 2")
                     {
-                        ApplicationArea = Basic, Suite;
+                        ApplicationArea = All;
                         Caption = 'Address 2';
                         Importance = Additional;
                         QuickEntry = false;
@@ -278,7 +278,7 @@ page 50095 "HISSales Order with Image"
                     }
                     field("Sell-to City"; "Sell-to City")
                     {
-                        ApplicationArea = Basic, Suite;
+                        ApplicationArea = All;
                         Caption = 'City';
                         Importance = Additional;
                         QuickEntry = false;
@@ -290,7 +290,7 @@ page 50095 "HISSales Order with Image"
                         Visible = IsSellToCountyVisible;
                         field("Sell-to County"; "Sell-to County")
                         {
-                            ApplicationArea = Basic, Suite;
+                            ApplicationArea = All;
                             Caption = 'County';
                             Importance = Additional;
                             QuickEntry = false;
@@ -299,7 +299,7 @@ page 50095 "HISSales Order with Image"
                     }
                     field("Sell-to Post Code"; "Sell-to Post Code")
                     {
-                        ApplicationArea = Basic, Suite;
+                        ApplicationArea = All;
                         Caption = 'Post Code';
                         Importance = Additional;
                         QuickEntry = false;
@@ -307,7 +307,7 @@ page 50095 "HISSales Order with Image"
                     }
                     field("Sell-to Country/Region Code"; "Sell-to Country/Region Code")
                     {
-                        ApplicationArea = Basic, Suite;
+                        ApplicationArea = All;
                         Caption = 'Country/Region Code';
                         Importance = Additional;
                         QuickEntry = false;
@@ -320,7 +320,7 @@ page 50095 "HISSales Order with Image"
                     }
                     field("Sell-to Contact No."; "Sell-to Contact No.")
                     {
-                        ApplicationArea = Basic, Suite;
+                        ApplicationArea = All;
                         Caption = 'Contact No.';
                         Importance = Additional;
                         ToolTip = 'Specifies the number of the contact that the sales document will be sent to.';
@@ -334,14 +334,14 @@ page 50095 "HISSales Order with Image"
                     }
                     field("Sell-to Phone No."; "Sell-to Phone No.")
                     {
-                        ApplicationArea = Basic, Suite;
+                        ApplicationArea = All;
                         Caption = 'Phone No.';
                         Importance = Additional;
                         ToolTip = 'Specifies the phone number of the contact that the sales document will be sent to.';
                     }
                     field("Sell-to E-Mail"; "Sell-to E-Mail")
                     {
-                        ApplicationArea = Basic, Suite;
+                        ApplicationArea = All;
                         Caption = 'Email';
                         Importance = Additional;
                         ToolTip = 'Specifies the email address of the contact that the sales document will be sent to.';
@@ -349,26 +349,26 @@ page 50095 "HISSales Order with Image"
                 }
                 field("Sell-to Contact"; "Sell-to Contact")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Caption = 'Contact';
                     Editable = "Sell-to Customer No." <> '';
                     ToolTip = 'Specifies the name of the person to contact at the customer.';
                 }
                 field("No. of Archived Versions"; "No. of Archived Versions")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Importance = Additional;
                     ToolTip = 'Specifies the number of archived versions for this document.';
                 }
                 field("Document Date"; "Document Date")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Importance = Additional;
                     ToolTip = 'Specifies the date when the related document was created.';
                 }
                 field("Posting Date"; "Posting Date")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Importance = Promoted;
                     ToolTip = 'Specifies the date when the posting of the sales document will be recorded.';
 
@@ -379,48 +379,48 @@ page 50095 "HISSales Order with Image"
                 }
                 field("Order Date"; "Order Date")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Importance = Promoted;
                     QuickEntry = false;
                     ToolTip = 'Specifies the date when the order was created.';
                 }
                 field("Due Date"; "Due Date")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Importance = Promoted;
                     ToolTip = 'Specifies when the related sales invoice must be paid.';
                 }
                 field("Requested Delivery Date"; "Requested Delivery Date")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     ToolTip = 'Specifies the date that the customer has asked for the order to be delivered.';
                 }
                 field("Promised Delivery Date"; "Promised Delivery Date")
                 {
-                    ApplicationArea = OrderPromising;
+                    ApplicationArea = All;
                     Importance = Additional;
                     ToolTip = 'Specifies the date that you have promised to deliver the order, as a result of the Order Promising function.';
                 }
                 field("External Document No."; "External Document No.")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Importance = Promoted;
                     ShowMandatory = ExternalDocNoMandatory;
                     ToolTip = 'Specifies a document number that refers to the customer''s or vendor''s numbering system.';
                 }
                 field("Sales Order Type"; "Sales Order Type")
                 {
-                    ApplicationArea = KVSBasic;
+                    ApplicationArea = All;
                 }
                 field("Your Reference"; "Your Reference")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Importance = Additional;
                     ToolTip = 'Specifies the customer''s reference. The content will be printed on sales documents.';
                 }
                 field("Salesperson Code"; "Salesperson Code")
                 {
-                    ApplicationArea = Suite;
+                    ApplicationArea = All;
                     Importance = Additional;
                     QuickEntry = false;
                     ToolTip = 'Specifies the name of the salesperson who is assigned to the customer.';
@@ -432,26 +432,26 @@ page 50095 "HISSales Order with Image"
                 }
                 field("Campaign No."; "Campaign No.")
                 {
-                    ApplicationArea = RelationshipMgmt;
+                    ApplicationArea = All;
                     Importance = Additional;
                     ToolTip = 'Specifies the number of the campaign that the document is linked to.';
                 }
                 field("Opportunity No."; "Opportunity No.")
                 {
-                    ApplicationArea = RelationshipMgmt;
+                    ApplicationArea = All;
                     Importance = Additional;
                     ToolTip = 'Specifies the number of the opportunity that the sales quote is assigned to.';
                 }
                 field("Responsibility Center"; "Responsibility Center")
                 {
                     AccessByPermission = TableData "Responsibility Center" = R;
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Importance = Additional;
                     ToolTip = 'Specifies the code of the responsibility center, such as a distribution hub, that is associated with the involved user, company, customer, or vendor.';
                 }
                 field("Assigned User ID"; "Assigned User ID")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Importance = Additional;
                     ToolTip = 'Specifies the ID of the user who is responsible for the document.';
                 }
@@ -464,7 +464,7 @@ page 50095 "HISSales Order with Image"
                 }
                 field(Status; Status)
                 {
-                    ApplicationArea = Suite;
+                    ApplicationArea = All;
                     Importance = Additional;
                     QuickEntry = false;
                     ToolTip = 'Specifies whether the document is open, waiting to be approved, has been invoiced for prepayment, or has been released to the next stage of processing.';
@@ -474,11 +474,11 @@ page 50095 "HISSales Order with Image"
                     Caption = 'Invoicing';
                     field("Release for Inv."; "Release for Inv.")
                     {
-                        ApplicationArea = KVSPSABasic;
+                        ApplicationArea = All;
                     }
                     field("Rec. released for Inv."; "Rec. released for Inv.")
                     {
-                        ApplicationArea = KVSPSABasic;
+                        ApplicationArea = All;
                     }
                 }
                 group("Work Description")
@@ -486,7 +486,7 @@ page 50095 "HISSales Order with Image"
                     Caption = 'Work Description';
                     field(WorkDescription; WorkDescription)
                     {
-                        ApplicationArea = Basic, Suite;
+                        ApplicationArea = All;
                         Importance = Additional;
                         MultiLine = true;
                         ShowCaption = false;
@@ -501,7 +501,7 @@ page 50095 "HISSales Order with Image"
             }
             part(SalesLines; "Sales Order Subform")
             {
-                ApplicationArea = Basic, Suite;
+                ApplicationArea = All;
                 Editable = DynamicEditable;
                 Enabled = "Sell-to Customer No." <> '';
                 SubPageLink = "Document No." = FIELD("No.");
@@ -512,7 +512,7 @@ page 50095 "HISSales Order with Image"
                 Caption = 'Invoice Details';
                 field("Currency Code"; "Currency Code")
                 {
-                    ApplicationArea = Suite;
+                    ApplicationArea = All;
                     Importance = Promoted;
                     ToolTip = 'Specifies the currency of amounts on the sales document.';
 
@@ -538,7 +538,7 @@ page 50095 "HISSales Order with Image"
                 }
                 field("Prices Including VAT"; "Prices Including VAT")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     ToolTip = 'Specifies if the Unit Price and Line Amount fields on document lines should be shown with or without VAT.';
 
                     trigger OnValidate()
@@ -548,7 +548,7 @@ page 50095 "HISSales Order with Image"
                 }
                 field("VAT Bus. Posting Group"; "VAT Bus. Posting Group")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     ToolTip = 'Specifies the VAT specification of the involved customer or vendor to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.';
 
                     trigger OnValidate()
@@ -565,13 +565,13 @@ page 50095 "HISSales Order with Image"
                 }
                 field("Payment Terms Code"; "Payment Terms Code")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Importance = Promoted;
                     ToolTip = 'Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.';
                 }
                 field("Payment Method Code"; "Payment Method Code")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Importance = Additional;
                     ToolTip = 'Specifies how to make payment, such as with bank transfer, cash, or check.';
 
@@ -582,7 +582,7 @@ page 50095 "HISSales Order with Image"
                 }
                 field("EU 3-Party Trade"; "EU 3-Party Trade")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     ToolTip = 'Specifies if the transaction is related to trade with a third party within the EU.';
                 }
                 group(Control76)
@@ -606,7 +606,7 @@ page 50095 "HISSales Order with Image"
                 }
                 field("Shortcut Dimension 1 Code"; "Shortcut Dimension 1 Code")
                 {
-                    ApplicationArea = Dimensions;
+                    ApplicationArea = All;
                     ToolTip = 'Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.';
 
                     trigger OnValidate()
@@ -616,7 +616,7 @@ page 50095 "HISSales Order with Image"
                 }
                 field("Shortcut Dimension 2 Code"; "Shortcut Dimension 2 Code")
                 {
-                    ApplicationArea = Dimensions;
+                    ApplicationArea = All;
                     ToolTip = 'Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.';
 
                     trigger OnValidate()
@@ -626,23 +626,23 @@ page 50095 "HISSales Order with Image"
                 }
                 field("Payment Discount %"; "Payment Discount %")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     ToolTip = 'Specifies the payment discount percentage granted if the customer pays on or before the date entered in the Pmt. Discount Date field.';
                 }
                 field("Pmt. Discount Date"; "Pmt. Discount Date")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Importance = Additional;
                     ToolTip = 'Specifies the date on which the amount in the entry must be paid for a payment discount to be granted.';
                 }
                 field("Direct Debit Mandate ID"; "Direct Debit Mandate ID")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     ToolTip = 'Specifies the direct-debit mandate that the customer has signed to allow direct debit collection of payments.';
                 }
                 field("Do not Find Best Price"; "Do not Find Best Price")
                 {
-                    ApplicationArea = KVSBasic;
+                    ApplicationArea = All;
                     Editable = FindBestPriceEditable;
                     Importance = Additional;
 
@@ -655,7 +655,7 @@ page 50095 "HISSales Order with Image"
                 }
                 field("Price/Disc. Min. Qty. per Line"; "Price/Disc. Min. Qty. per Line")
                 {
-                    ApplicationArea = KVSBasic;
+                    ApplicationArea = All;
                     Importance = Additional;
 
                     trigger OnValidate()
@@ -677,7 +677,7 @@ page 50095 "HISSales Order with Image"
                         ShowCaption = false;
                         field(ShippingOptions; ShipToOptions)
                         {
-                            ApplicationArea = Basic, Suite;
+                            ApplicationArea = All;
                             Caption = 'Ship-to';
                             OptionCaption = 'Default (Sell-to Address),Alternate Shipping Address,Custom Address';
                             ToolTip = 'Specifies the address that the products on the sales document are shipped to. Default (Sell-to Address): The same as the customer''s sell-to address. Alternate Ship-to Address: One of the customer''s alternate ship-to addresses. Custom Address: Any ship-to address that you specify in the fields below.';
@@ -720,7 +720,7 @@ page 50095 "HISSales Order with Image"
                             Visible = NOT (ShipToOptions = ShipToOptions::"Default (Sell-to Address)");
                             field("Ship-to Code"; "Ship-to Code")
                             {
-                                ApplicationArea = Basic, Suite;
+                                ApplicationArea = All;
                                 Caption = 'Code';
                                 Editable = ShipToOptions = ShipToOptions::"Alternate Shipping Address";
                                 Importance = Promoted;
@@ -741,19 +741,19 @@ page 50095 "HISSales Order with Image"
                             }
                             field("Ship-to Contact No."; "Ship-to Contact No.")
                             {
-                                ApplicationArea = KVSBasic;
+                                ApplicationArea = All;
                                 Editable = ShipToOptions = ShipToOptions::"Custom Address";
                             }
                             field("Ship-to Name"; "Ship-to Name")
                             {
-                                ApplicationArea = Basic, Suite;
+                                ApplicationArea = All;
                                 Caption = 'Name';
                                 Editable = ShipToOptions = ShipToOptions::"Custom Address";
                                 ToolTip = 'Specifies the name that products on the sales document will be shipped to.';
                             }
                             field("Ship-to Name 2"; "Ship-to Name 2")
                             {
-                                ApplicationArea = KVSBasic;
+                                ApplicationArea = All;
                                 Caption = 'Name 2';
                                 Editable = ShipToOptions = ShipToOptions::"Custom Address";
                                 Importance = Additional;
@@ -761,7 +761,7 @@ page 50095 "HISSales Order with Image"
                             }
                             field("Ship-to Name 3"; "Ship-to Name 3")
                             {
-                                ApplicationArea = KVSBasic;
+                                ApplicationArea = All;
                                 Caption = 'Name 3';
                                 Editable = ShipToOptions = ShipToOptions::"Custom Address";
                                 Importance = Additional;
@@ -769,7 +769,7 @@ page 50095 "HISSales Order with Image"
                             }
                             field("Ship-to Address"; "Ship-to Address")
                             {
-                                ApplicationArea = Basic, Suite;
+                                ApplicationArea = All;
                                 Caption = 'Address';
                                 Editable = ShipToOptions = ShipToOptions::"Custom Address";
                                 QuickEntry = false;
@@ -777,7 +777,7 @@ page 50095 "HISSales Order with Image"
                             }
                             field("Ship-to Address 2"; "Ship-to Address 2")
                             {
-                                ApplicationArea = Basic, Suite;
+                                ApplicationArea = All;
                                 Caption = 'Address 2';
                                 Editable = ShipToOptions = ShipToOptions::"Custom Address";
                                 QuickEntry = false;
@@ -785,7 +785,7 @@ page 50095 "HISSales Order with Image"
                             }
                             field("Ship-to City"; "Ship-to City")
                             {
-                                ApplicationArea = Basic, Suite;
+                                ApplicationArea = All;
                                 Caption = 'City';
                                 Editable = ShipToOptions = ShipToOptions::"Custom Address";
                                 QuickEntry = false;
@@ -797,7 +797,7 @@ page 50095 "HISSales Order with Image"
                                 Visible = IsShipToCountyVisible;
                                 field("Ship-to County"; "Ship-to County")
                                 {
-                                    ApplicationArea = Basic, Suite;
+                                    ApplicationArea = All;
                                     Caption = 'County';
                                     Editable = ShipToOptions = ShipToOptions::"Custom Address";
                                     QuickEntry = false;
@@ -806,7 +806,7 @@ page 50095 "HISSales Order with Image"
                             }
                             field("Ship-to Post Code"; "Ship-to Post Code")
                             {
-                                ApplicationArea = Basic, Suite;
+                                ApplicationArea = All;
                                 Caption = 'Post Code';
                                 Editable = ShipToOptions = ShipToOptions::"Custom Address";
                                 QuickEntry = false;
@@ -814,7 +814,7 @@ page 50095 "HISSales Order with Image"
                             }
                             field("Ship-to Country/Region Code"; "Ship-to Country/Region Code")
                             {
-                                ApplicationArea = Basic, Suite;
+                                ApplicationArea = All;
                                 Caption = 'Country/Region';
                                 Editable = ShipToOptions = ShipToOptions::"Custom Address";
                                 Importance = Additional;
@@ -829,7 +829,7 @@ page 50095 "HISSales Order with Image"
                         }
                         field("Ship-to Contact"; "Ship-to Contact")
                         {
-                            ApplicationArea = Basic, Suite;
+                            ApplicationArea = All;
                             Caption = 'Contact';
                             ToolTip = 'Specifies the name of the contact person at the address that products on the sales document will be shipped to.';
                         }
@@ -839,28 +839,28 @@ page 50095 "HISSales Order with Image"
                         Caption = 'Shipment Method';
                         field("Shipment Method Code"; "Shipment Method Code")
                         {
-                            ApplicationArea = Basic, Suite;
+                            ApplicationArea = All;
                             Caption = 'Code';
                             Importance = Additional;
                             ToolTip = 'Specifies how items on the sales document are shipped to the customer.';
                         }
                         field("Shipping Agent Code"; "Shipping Agent Code")
                         {
-                            ApplicationArea = Suite;
+                            ApplicationArea = All;
                             Caption = 'Agent';
                             Importance = Additional;
                             ToolTip = 'Specifies which shipping agent is used to transport the items on the sales document to the customer.';
                         }
                         field("Shipping Agent Service Code"; "Shipping Agent Service Code")
                         {
-                            ApplicationArea = Suite;
+                            ApplicationArea = All;
                             Caption = 'Agent Service';
                             Importance = Additional;
                             ToolTip = 'Specifies the code that represents the default shipping agent service you are using for this sales order.';
                         }
                         field("Package Tracking No."; "Package Tracking No.")
                         {
-                            ApplicationArea = Suite;
+                            ApplicationArea = All;
                             Importance = Additional;
                             ToolTip = 'Specifies the shipping agent''s package number.';
                         }
@@ -871,7 +871,7 @@ page 50095 "HISSales Order with Image"
                     ShowCaption = false;
                     field(BillToOptions; BillToOptions)
                     {
-                        ApplicationArea = Basic, Suite;
+                        ApplicationArea = All;
                         Caption = 'Bill-to';
                         OptionCaption = 'Default (Customer),Another Customeror Invoice Code,Custom Address';
                         ToolTip = 'Specifies the customer that the sales invoice will be sent to. Default (Customer): The same as the customer on the sales invoice. Another Customer: Any customer that you specify in the fields below.';
@@ -892,7 +892,7 @@ page 50095 "HISSales Order with Image"
                         Visible = NOT (BillToOptions = BillToOptions::"Default (Customer)");
                         field("Bill-to Name"; "Bill-to Name")
                         {
-                            ApplicationArea = Basic, Suite;
+                            ApplicationArea = All;
                             Caption = 'Name';
                             Editable = BillToOptions = BillToOptions::"Another Customer";
                             Enabled = BillToOptions = BillToOptions::"Another Customer";
@@ -914,21 +914,21 @@ page 50095 "HISSales Order with Image"
                         }
                         field("Bill-to Name 2"; "Bill-to Name 2")
                         {
-                            ApplicationArea = KVSBasic;
+                            ApplicationArea = All;
                             Caption = 'Name 2';
                             Importance = Additional;
                             OptionCaption = 'Specifies the customer to whom you will send the sales invoice, when different from the customer that you are selling to.';
                         }
                         field("Bill-to Name 3"; "Bill-to Name 3")
                         {
-                            ApplicationArea = KVSBasic;
+                            ApplicationArea = All;
                             Caption = 'Name 3';
                             Importance = Additional;
                             OptionCaption = 'Specifies the customer to whom you will send the sales invoice, when different from the customer that you are selling to.';
                         }
                         field("Bill-to Address"; "Bill-to Address")
                         {
-                            ApplicationArea = Basic, Suite;
+                            ApplicationArea = All;
                             Caption = 'Address';
                             Editable = (BillToOptions = BillToOptions::"Custom Address") OR ("Bill-to Customer No." <> "Sell-to Customer No.");
                             Enabled = (BillToOptions = BillToOptions::"Custom Address") OR ("Bill-to Customer No." <> "Sell-to Customer No.");
@@ -938,7 +938,7 @@ page 50095 "HISSales Order with Image"
                         }
                         field("Bill-to Address 2"; "Bill-to Address 2")
                         {
-                            ApplicationArea = Basic, Suite;
+                            ApplicationArea = All;
                             Caption = 'Address 2';
                             Editable = (BillToOptions = BillToOptions::"Custom Address") OR ("Bill-to Customer No." <> "Sell-to Customer No.");
                             Enabled = (BillToOptions = BillToOptions::"Custom Address") OR ("Bill-to Customer No." <> "Sell-to Customer No.");
@@ -948,7 +948,7 @@ page 50095 "HISSales Order with Image"
                         }
                         field("Bill-to City"; "Bill-to City")
                         {
-                            ApplicationArea = Basic, Suite;
+                            ApplicationArea = All;
                             Caption = 'City';
                             Editable = (BillToOptions = BillToOptions::"Custom Address") OR ("Bill-to Customer No." <> "Sell-to Customer No.");
                             Enabled = (BillToOptions = BillToOptions::"Custom Address") OR ("Bill-to Customer No." <> "Sell-to Customer No.");
@@ -962,7 +962,7 @@ page 50095 "HISSales Order with Image"
                             Visible = IsBillToCountyVisible;
                             field("Bill-to County"; "Bill-to County")
                             {
-                                ApplicationArea = Basic, Suite;
+                                ApplicationArea = All;
                                 Caption = 'County';
                                 Editable = (BillToOptions = BillToOptions::"Custom Address") OR ("Bill-to Customer No." <> "Sell-to Customer No.");
                                 Enabled = (BillToOptions = BillToOptions::"Custom Address") OR ("Bill-to Customer No." <> "Sell-to Customer No.");
@@ -973,7 +973,7 @@ page 50095 "HISSales Order with Image"
                         }
                         field("Bill-to Post Code"; "Bill-to Post Code")
                         {
-                            ApplicationArea = Basic, Suite;
+                            ApplicationArea = All;
                             Caption = 'Post Code';
                             Editable = (BillToOptions = BillToOptions::"Custom Address") OR ("Bill-to Customer No." <> "Sell-to Customer No.");
                             Enabled = (BillToOptions = BillToOptions::"Custom Address") OR ("Bill-to Customer No." <> "Sell-to Customer No.");
@@ -983,7 +983,7 @@ page 50095 "HISSales Order with Image"
                         }
                         field("Bill-to Country/Region Code"; "Bill-to Country/Region Code")
                         {
-                            ApplicationArea = Basic, Suite;
+                            ApplicationArea = All;
                             Caption = 'Country/Region Code';
                             Editable = (BillToOptions = BillToOptions::"Custom Address") OR ("Bill-to Customer No." <> "Sell-to Customer No.");
                             Enabled = (BillToOptions = BillToOptions::"Custom Address") OR ("Bill-to Customer No." <> "Sell-to Customer No.");
@@ -998,7 +998,7 @@ page 50095 "HISSales Order with Image"
                         }
                         field("Bill-to Contact No."; "Bill-to Contact No.")
                         {
-                            ApplicationArea = Basic, Suite;
+                            ApplicationArea = All;
                             Caption = 'Contact No.';
                             Editable = (BillToOptions = BillToOptions::"Custom Address") OR ("Bill-to Customer No." <> "Sell-to Customer No.");
                             Enabled = (BillToOptions = BillToOptions::"Custom Address") OR ("Bill-to Customer No." <> "Sell-to Customer No.");
@@ -1007,7 +1007,7 @@ page 50095 "HISSales Order with Image"
                         }
                         field("Bill-to Contact"; "Bill-to Contact")
                         {
-                            ApplicationArea = Basic, Suite;
+                            ApplicationArea = All;
                             Caption = 'Contact';
                             Editable = (BillToOptions = BillToOptions::"Custom Address") OR ("Bill-to Customer No." <> "Sell-to Customer No.");
                             Enabled = (BillToOptions = BillToOptions::"Custom Address") OR ("Bill-to Customer No." <> "Sell-to Customer No.");
@@ -1017,18 +1017,18 @@ page 50095 "HISSales Order with Image"
                 }
                 field("Location Code"; "Location Code")
                 {
-                    ApplicationArea = Location;
+                    ApplicationArea = All;
                     ToolTip = 'Specifies the location from where inventory items to the customer on the sales document are to be shipped by default.';
                 }
                 field("Shipment Date"; "Shipment Date")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Importance = Promoted;
                     ToolTip = 'Specifies when items on the document are shipped or were shipped. A shipment date is usually calculated from a requested delivery date plus lead time.';
                 }
                 field("Shipping Advice"; "Shipping Advice")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Importance = Additional;
                     ToolTip = 'Specifies if the customer accepts partial shipment of orders.';
 
@@ -1043,19 +1043,19 @@ page 50095 "HISSales Order with Image"
                 }
                 field("Outbound Whse. Handling Time"; "Outbound Whse. Handling Time")
                 {
-                    ApplicationArea = Warehouse;
+                    ApplicationArea = All;
                     Importance = Additional;
                     ToolTip = 'Specifies a date formula for the time it takes to get items ready to ship from this location. The time element is used in the calculation of the delivery date as follows: Shipment Date + Outbound Warehouse Handling Time = Planned Shipment Date + Shipping Time = Planned Delivery Date.';
                 }
                 field("Shipping Time"; "Shipping Time")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Importance = Additional;
                     ToolTip = 'Specifies how long it takes from when the items are shipped from the warehouse to when they are delivered.';
                 }
                 field("Late Order Shipping"; "Late Order Shipping")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Importance = Additional;
                     ToolTip = 'Specifies that the shipment of one or more lines has been delayed, or that the shipment date is before the work date.';
                 }
@@ -1065,27 +1065,27 @@ page 50095 "HISSales Order with Image"
                 Caption = 'Foreign Trade';
                 field("Transaction Specification"; "Transaction Specification")
                 {
-                    ApplicationArea = Suite;
+                    ApplicationArea = All;
                     ToolTip = 'Specifies a specification of the document''s transaction, for the purpose of reporting to INTRASTAT.';
                 }
                 field("Transaction Type"; "Transaction Type")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     ToolTip = 'Specifies the type of transaction that the document represents, for the purpose of reporting to INTRASTAT.';
                 }
                 field("Transport Method"; "Transport Method")
                 {
-                    ApplicationArea = Suite;
+                    ApplicationArea = All;
                     ToolTip = 'Specifies the transport method, for the purpose of reporting to INTRASTAT.';
                 }
                 field("Exit Point"; "Exit Point")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     ToolTip = 'Specifies the point of exit through which you ship the items out of your country/region, for reporting to Intrastat.';
                 }
                 field("Area"; Area)
                 {
-                    ApplicationArea = Suite;
+                    ApplicationArea = All;
                     ToolTip = 'Specifies the area of the customer or vendor, for the purpose of reporting to INTRASTAT.';
                 }
             }
@@ -1094,7 +1094,7 @@ page 50095 "HISSales Order with Image"
                 Caption = 'Prepayment';
                 field("Prepayment %"; "Prepayment %")
                 {
-                    ApplicationArea = Prepayments;
+                    ApplicationArea = All;
                     Importance = Promoted;
                     ToolTip = 'Specifies the prepayment percentage to use to calculate the prepayment for sales.';
 
@@ -1105,28 +1105,28 @@ page 50095 "HISSales Order with Image"
                 }
                 field("Compress Prepayment"; "Compress Prepayment")
                 {
-                    ApplicationArea = Dimensions;
+                    ApplicationArea = All;
                     ToolTip = 'Specifies that prepayments on the sales order are combined if they have the same general ledger account for prepayments or the same dimensions.';
                 }
                 field("Prepmt. Payment Terms Code"; "Prepmt. Payment Terms Code")
                 {
-                    ApplicationArea = Prepayments;
+                    ApplicationArea = All;
                     ToolTip = 'Specifies the code that represents the payment terms for prepayment invoices related to the sales document.';
                 }
                 field("Prepayment Due Date"; "Prepayment Due Date")
                 {
-                    ApplicationArea = Prepayments;
+                    ApplicationArea = All;
                     Importance = Promoted;
                     ToolTip = 'Specifies when the prepayment invoice for this sales order is due.';
                 }
                 field("Prepmt. Payment Discount %"; "Prepmt. Payment Discount %")
                 {
-                    ApplicationArea = Prepayments;
+                    ApplicationArea = All;
                     ToolTip = 'Specifies the payment discount percent granted on the prepayment if the customer pays on or before the date entered in the Prepmt. Pmt. Discount Date field.';
                 }
                 field("Prepmt. Pmt. Discount Date"; "Prepmt. Pmt. Discount Date")
                 {
-                    ApplicationArea = Prepayments;
+                    ApplicationArea = All;
                     ToolTip = 'Specifies the last date the customer can pay the prepayment invoice and still receive a payment discount on the prepayment amount.';
                 }
             }
@@ -1135,25 +1135,25 @@ page 50095 "HISSales Order with Image"
                 Caption = 'Commission';
                 field("Cust. No. for Commission"; "Cust. No. for Commission")
                 {
-                    ApplicationArea = KVSComm;
+                    ApplicationArea = All;
                 }
                 field("Customer Comm. Grp. Code"; "Customer Comm. Grp. Code")
                 {
-                    ApplicationArea = KVSComm;
+                    ApplicationArea = All;
                 }
                 field(SalespersonCode; "Salesperson Code")
                 {
-                    ApplicationArea = KVSBasic;
+                    ApplicationArea = All;
                     Importance = Promoted;
                 }
                 field("Salesperson Code 2"; "Salesperson Code 2")
                 {
-                    ApplicationArea = KVSBasic;
+                    ApplicationArea = All;
                     Importance = Promoted;
                 }
                 field("Print Salesperson"; "Print Salesperson")
                 {
-                    ApplicationArea = KVSBasic;
+                    ApplicationArea = All;
                     Importance = Promoted;
                 }
             }
@@ -1191,33 +1191,33 @@ page 50095 "HISSales Order with Image"
             }
             part(RecLinkDropBox; "File Repository TKFW CardPart")
             {
-                ApplicationArea = KVSBasic;
+                ApplicationArea = All;
                 Description = 'KFW';
             }
             part(RecLinkList; "Record Links TKFW Factbox")
             {
-                ApplicationArea = KVSBasic;
+                ApplicationArea = All;
                 Description = 'KFW';
             }
             part(Control1903720907; "Sales Hist. Sell-to FactBox")
             {
-                ApplicationArea = Basic, Suite;
+                ApplicationArea = All;
                 SubPageLink = "No." = FIELD("Sell-to Customer No.");
             }
             part(Control1902018507; "Customer Statistics FactBox")
             {
-                ApplicationArea = Basic, Suite;
+                ApplicationArea = All;
                 SubPageLink = "No." = FIELD("Bill-to Customer No.");
                 Visible = false;
             }
             part(Control1900316107; "Customer Details FactBox")
             {
-                ApplicationArea = Basic, Suite;
+                ApplicationArea = All;
                 SubPageLink = "No." = FIELD("Sell-to Customer No.");
             }
             part(Control5048796; "Sales Doc. Info Factbox")
             {
-                ApplicationArea = KVSBasic;
+                ApplicationArea = All;
                 Description = 'KFW';
                 SubPageLink = "Document Type" = FIELD("Document Type"),
                               "No." = FIELD("No.");
@@ -1225,7 +1225,7 @@ page 50095 "HISSales Order with Image"
             }
             part(Control1906127307; "Sales Line FactBox")
             {
-                ApplicationArea = Suite;
+                ApplicationArea = All;
                 Provider = SalesLines;
                 SubPageLink = "Document Type" = FIELD("Document Type"),
                               "Document No." = FIELD("Document No."),
@@ -1233,7 +1233,7 @@ page 50095 "HISSales Order with Image"
             }
             part(Control5048761; "Sales Line Profit Factbox")
             {
-                ApplicationArea = KVSBasic;
+                ApplicationArea = All;
                 Provider = SalesLines;
                 SubPageLink = "Document Type" = FIELD("Document Type"),
                               "Document No." = FIELD("Document No."),
@@ -1241,44 +1241,44 @@ page 50095 "HISSales Order with Image"
             }
             part(Control1901314507; "Item Invoicing FactBox")
             {
-                ApplicationArea = Basic, Suite;
+                ApplicationArea = All;
                 Provider = SalesLines;
                 SubPageLink = "No." = FIELD("No.");
             }
             part(ApprovalFactBox; "Approval FactBox")
             {
-                ApplicationArea = Basic, Suite;
+                ApplicationArea = All;
                 Visible = false;
             }
             part(IncomingDocAttachFactBox; "Incoming Doc. Attach. FactBox")
             {
-                ApplicationArea = Basic, Suite;
+                ApplicationArea = All;
                 ShowFilter = false;
                 Visible = false;
             }
             part(Control1907012907; "Resource Details FactBox")
             {
-                ApplicationArea = Basic, Suite;
+                ApplicationArea = All;
                 Provider = SalesLines;
                 SubPageLink = "No." = FIELD("No.");
                 Visible = false;
             }
             part(Control1901796907; "Item Warehouse FactBox")
             {
-                ApplicationArea = Basic, Suite;
+                ApplicationArea = All;
                 Provider = SalesLines;
                 SubPageLink = "No." = FIELD("No.");
                 Visible = false;
             }
             part(Control1907234507; "Sales Hist. Bill-to FactBox")
             {
-                ApplicationArea = Basic, Suite;
+                ApplicationArea = All;
                 SubPageLink = "No." = FIELD("Bill-to Customer No.");
                 Visible = false;
             }
             part(Control5048797; "Sales Doc. Line Info Factbox")
             {
-                ApplicationArea = KVSBasic;
+                ApplicationArea = All;
                 Description = 'KFW';
                 Provider = SalesLines;
                 SubPageLink = "Document Type" = FIELD("Document Type"),
@@ -1296,17 +1296,17 @@ page 50095 "HISSales Order with Image"
             }
             part(ComplianceStatus; "Compliance Status FactBox")
             {
-                ApplicationArea = KVSCMP;
+                ApplicationArea = All;
                 Visible = IsComplianceActive;
             }
             systempart(Links; Links)
             {
-                ApplicationArea = RecordLinks;
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Notes; Notes)
             {
-                ApplicationArea = Notes;
+                ApplicationArea = All;
             }
             part(FilePlan; HISFilePlan)
             {
@@ -1350,7 +1350,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action(Statistics)
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Caption = 'Statistics';
                     Image = Statistics;
                     Promoted = true;
@@ -1372,7 +1372,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action(Customer)
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Caption = 'Customer';
                     Enabled = IsCustomerOrContactNotEmpty;
                     Image = Customer;
@@ -1387,7 +1387,7 @@ page 50095 "HISSales Order with Image"
                 action(Dimensions)
                 {
                     AccessByPermission = TableData Dimension = R;
-                    ApplicationArea = Dimensions;
+                    ApplicationArea = All;
                     Caption = 'Dimensions';
                     Enabled = "No." <> '';
                     Image = Dimensions;
@@ -1406,7 +1406,7 @@ page 50095 "HISSales Order with Image"
                 action(Approvals)
                 {
                     AccessByPermission = TableData "Approval Entry" = R;
-                    ApplicationArea = Suite;
+                    ApplicationArea = All;
                     Caption = 'Approvals';
                     Image = Approvals;
                     Promoted = true;
@@ -1422,7 +1422,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action("Co&mments")
                 {
-                    ApplicationArea = Comments;
+                    ApplicationArea = All;
                     Caption = 'Comments';
                     Image = ViewComments;
                     Promoted = true;
@@ -1435,7 +1435,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action("Order &Flow Entries")
                 {
-                    ApplicationArea = KVSOFlow;
+                    ApplicationArea = All;
                     Caption = 'Order Flow Entries';
                     Description = 'TRD Promoted';
                     Image = LedgerEntries;
@@ -1449,7 +1449,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action("Sales Lines Min. Profit")
                 {
-                    ApplicationArea = KVSBasic;
+                    ApplicationArea = All;
                     Caption = 'Sales Lines Min. Profit';
                     Image = Setup;
 
@@ -1481,7 +1481,7 @@ page 50095 "HISSales Order with Image"
                     Image = Note;
                     action(SalesDocBeginningText)
                     {
-                        ApplicationArea = KVSBasic;
+                        ApplicationArea = All;
                         Caption = 'Beginning Text';
                         Image = BeginningText;
                         Promoted = true;
@@ -1494,7 +1494,7 @@ page 50095 "HISSales Order with Image"
                     }
                     action(SalesDocEndingText)
                     {
-                        ApplicationArea = KVSBasic;
+                        ApplicationArea = All;
                         Caption = 'Ending Text';
                         Image = EndingText;
                         Promoted = true;
@@ -1508,7 +1508,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action(DocAttach)
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Caption = 'Attachments';
                     Image = Attach;
                     Promoted = true;
@@ -1532,7 +1532,7 @@ page 50095 "HISSales Order with Image"
                 Visible = CRMIntegrationEnabled;
                 action(CRMGoToSalesOrder)
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Caption = 'Sales Order';
                     Enabled = CRMIntegrationEnabled AND CRMIsCoupledToRecord;
                     Image = CoupledOrder;
@@ -1552,7 +1552,7 @@ page 50095 "HISSales Order with Image"
                 Image = Documents;
                 action("S&hipments")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Caption = 'Shipments';
                     Image = Shipment;
                     Promoted = true;
@@ -1564,7 +1564,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action(Invoices)
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Caption = 'Invoices';
                     Image = Invoice;
                     Promoted = true;
@@ -1581,7 +1581,7 @@ page 50095 "HISSales Order with Image"
                 Image = Warehouse;
                 action("In&vt. Put-away/Pick Lines")
                 {
-                    ApplicationArea = Warehouse;
+                    ApplicationArea = All;
                     Caption = 'Invt. Put-away/Pick Lines';
                     Image = PickLines;
                     RunObject = Page "Warehouse Activity List";
@@ -1592,7 +1592,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action("Warehouse Shipment Lines")
                 {
-                    ApplicationArea = Warehouse;
+                    ApplicationArea = All;
                     Caption = 'Warehouse Shipment Lines';
                     Image = ShipmentLines;
                     RunObject = Page "Whse. Shipment Lines";
@@ -1621,7 +1621,7 @@ page 50095 "HISSales Order with Image"
                 Image = Prepayment;
                 action(PagePostedSalesPrepaymentInvoices)
                 {
-                    ApplicationArea = Prepayments;
+                    ApplicationArea = All;
                     Caption = 'Prepayment Invoices';
                     Image = PrepaymentInvoice;
                     RunObject = Page "Posted Sales Invoices";
@@ -1631,7 +1631,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action(PagePostedSalesPrepaymentCrMemos)
                 {
-                    ApplicationArea = Prepayments;
+                    ApplicationArea = All;
                     Caption = 'Prepayment Credit Memos';
                     Image = PrepaymentCreditMemo;
                     RunObject = Page "Posted Sales Credit Memos";
@@ -1642,7 +1642,7 @@ page 50095 "HISSales Order with Image"
                 separator(Action67420) { }
                 action("Advance Planning")
                 {
-                    ApplicationArea = KVSAZBase;
+                    ApplicationArea = All;
                     Caption = 'Advance Planning';
                     Image = PaymentDays;
 
@@ -1658,7 +1658,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action("Adv. Cust.Ledger Entries")
                 {
-                    ApplicationArea = KVSAZBase;
+                    ApplicationArea = All;
                     Caption = 'Adv. Cust.Ledger Entries';
                     Image = CustomerLedger;
                     RunObject = Page "Cust.Advance Ledger Entries";
@@ -1670,7 +1670,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action("Ad&v. Statistic")
                 {
-                    ApplicationArea = KVSAZBase;
+                    ApplicationArea = All;
                     Caption = 'Adv. Statistic';
                     Image = Statistics;
 
@@ -1689,7 +1689,7 @@ page 50095 "HISSales Order with Image"
                 Caption = 'tory';
                 action(PageInteractionLogEntries)
                 {
-                    ApplicationArea = Suite;
+                    ApplicationArea = All;
                     Caption = 'Interaction Log Entries';
                     Image = InteractionLog;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
@@ -1790,7 +1790,7 @@ page 50095 "HISSales Order with Image"
                 Image = ReleaseDoc;
                 action(Release)
                 {
-                    ApplicationArea = Suite;
+                    ApplicationArea = All;
                     Caption = 'Release';
                     Image = ReleaseDoc;
                     Promoted = true;
@@ -1809,7 +1809,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action(Reopen)
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Caption = 'Reopen';
                     Enabled = Status <> Status::Open;
                     Image = ReOpen;
@@ -1838,7 +1838,7 @@ page 50095 "HISSales Order with Image"
                     ToolTip = 'Create a new purchase document so you can buy items from a vendor.';
                     action(CreatePurchaseOrder)
                     {
-                        ApplicationArea = Suite;
+                        ApplicationArea = All;
                         Caption = 'Create Purchase Orders';
                         Image = Document;
                         Promoted = false;
@@ -1857,7 +1857,7 @@ page 50095 "HISSales Order with Image"
                     }
                     action(CreatePurchaseInvoice)
                     {
-                        ApplicationArea = Basic, Suite;
+                        ApplicationArea = All;
                         Caption = 'Create Purchase Invoice';
                         Image = NewPurchaseInvoice;
                         Promoted = false;
@@ -1879,7 +1879,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action(UpdateBlockPricing)
                 {
-                    ApplicationArea = KVSBasic;
+                    ApplicationArea = All;
                     Caption = 'Update Block Pricing';
                     Image = CalculateLines;
                     ToolTip = 'Update prices and line discounts which depend on the quantity of other lines.';
@@ -1897,7 +1897,7 @@ page 50095 "HISSales Order with Image"
                 action(CalculateInvoiceDiscount)
                 {
                     AccessByPermission = TableData "Cust. Invoice Disc." = R;
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Caption = 'Calculate Invoice Discount';
                     Image = CalculateInvoiceDiscount;
                     ToolTip = 'Calculate the invoice discount that applies to the sales order.';
@@ -1910,7 +1910,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action(GetRecurringSalesLines)
                 {
-                    ApplicationArea = Suite;
+                    ApplicationArea = All;
                     Caption = 'Get Recurring Sales Lines';
                     Ellipsis = true;
                     Image = CustomerCode;
@@ -1927,7 +1927,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action(CopyDocument)
                 {
-                    ApplicationArea = Suite;
+                    ApplicationArea = All;
                     Caption = 'Copy Document';
                     Ellipsis = true;
                     Enabled = "No." <> '';
@@ -1947,7 +1947,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action(MoveNegativeLines)
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Caption = 'Move Negative Lines';
                     Ellipsis = true;
                     Image = MoveNegativeLines;
@@ -1963,7 +1963,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action("Archive Document")
                 {
-                    ApplicationArea = Suite;
+                    ApplicationArea = All;
                     Caption = 'Archive Document';
                     Image = Archive;
                     ToolTip = 'Send the document to the archive, for example because it is too soon to delete it. Later, you delete or reprocess the archived document.';
@@ -1976,7 +1976,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action("Add Posting Data")
                 {
-                    ApplicationArea = KVSBasic;
+                    ApplicationArea = All;
                     Caption = 'Add Posting Data';
                     Image = InsertFromCheckJournal;
 
@@ -1992,7 +1992,7 @@ page 50095 "HISSales Order with Image"
                 action("Send IC Sales Order")
                 {
                     AccessByPermission = TableData "IC G/L Account" = R;
-                    ApplicationArea = Intercompany;
+                    ApplicationArea = All;
                     Caption = 'Send IC Sales Order';
                     Image = IntercompanyOrder;
                     ToolTip = 'Send the sales order to the intercompany outbox or directly to the intercompany partner if automatic transaction sending is enabled.';
@@ -2008,7 +2008,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action("E&valuate Subtotals")
                 {
-                    ApplicationArea = KVSBasic;
+                    ApplicationArea = All;
                     Caption = 'Evaluate Subtotals';
                     Image = NewSum;
                     Promoted = true;
@@ -2023,7 +2023,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action("Carry Out Po&sition Numbering")
                 {
-                    ApplicationArea = KVSBasic;
+                    ApplicationArea = All;
                     Caption = 'Carry Out Position Numbering';
                     Image = Indent;
                     Promoted = true;
@@ -2042,7 +2042,7 @@ page 50095 "HISSales Order with Image"
                     Image = Documents;
                     action(IncomingDocCard)
                     {
-                        ApplicationArea = Basic, Suite;
+                        ApplicationArea = All;
                         Caption = 'View Incoming Document';
                         Enabled = HasIncomingDocument;
                         Image = ViewOrder;
@@ -2058,7 +2058,7 @@ page 50095 "HISSales Order with Image"
                     action(SelectIncomingDoc)
                     {
                         AccessByPermission = TableData "Incoming Document" = R;
-                        ApplicationArea = Basic, Suite;
+                        ApplicationArea = All;
                         Caption = 'Select Incoming Document';
                         Image = SelectLineToApply;
                         ToolTip = 'Select an incoming document record and file attachment that you want to link to the entry or document.';
@@ -2072,7 +2072,7 @@ page 50095 "HISSales Order with Image"
                     }
                     action(IncomingDocAttachFile)
                     {
-                        ApplicationArea = Basic, Suite;
+                        ApplicationArea = All;
                         Caption = 'Create Incoming Document from File';
                         Ellipsis = true;
                         Enabled = NOT HasIncomingDocument;
@@ -2088,7 +2088,7 @@ page 50095 "HISSales Order with Image"
                     }
                     action(RemoveIncomingDoc)
                     {
-                        ApplicationArea = Basic, Suite;
+                        ApplicationArea = All;
                         Caption = 'Remove Incoming Document';
                         Enabled = HasIncomingDocument;
                         Image = RemoveLine;
@@ -2113,7 +2113,7 @@ page 50095 "HISSales Order with Image"
                 action(OrderPromising)
                 {
                     AccessByPermission = TableData "Order Promising Line" = R;
-                    ApplicationArea = OrderPromising;
+                    ApplicationArea = All;
                     Caption = 'Order Promising';
                     Image = OrderPromising;
                     ToolTip = 'Calculate the shipment and delivery dates based on the item''s known and expected availability dates, and then promise the dates to the customer.';
@@ -2129,7 +2129,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action("Create Dr&op Shipment")
                 {
-                    ApplicationArea = KVSBasic;
+                    ApplicationArea = All;
                     Caption = 'Create Drop Shipment';
                     Ellipsis = true;
                     Image = Delivery;
@@ -2148,7 +2148,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action("Create &Special Order")
                 {
-                    ApplicationArea = KVSBasic;
+                    ApplicationArea = All;
                     Caption = 'Create Special Order';
                     Ellipsis = true;
                     Image = SpecialOrder;
@@ -2167,7 +2167,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action("Demand Overview")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Caption = 'Demand Overview';
                     Image = Forecast;
                     ToolTip = 'Get an overview of demand for your items when planning sales, production, jobs, or service management and when they will be available.';
@@ -2183,7 +2183,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action("Pla&nning")
                 {
-                    ApplicationArea = Planning;
+                    ApplicationArea = All;
                     Caption = 'Planning';
                     Image = Planning;
                     ToolTip = 'Open a tool for manual supply planning that displays all new demand along with availability information and suggestions for supply. It provides the visibility and tools needed to plan for demand from sales lines and component lines and then create different types of supply orders directly.';
@@ -2203,7 +2203,7 @@ page 50095 "HISSales Order with Image"
                 Image = SendApprovalRequest;
                 action(SendApprovalRequest)
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Caption = 'Send Approval Request';
                     Enabled = NOT OpenApprovalEntriesExist AND CanRequestApprovalForFlow;
                     Image = SendApprovalRequest;
@@ -2227,7 +2227,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action(CancelApprovalRequest)
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Caption = 'Cancel Approval Request';
                     Enabled = CanCancelApprovalForRecord OR CanCancelApprovalForFlow;
                     Image = CancelApprovalRequest;
@@ -2250,7 +2250,7 @@ page 50095 "HISSales Order with Image"
                     Image = Flow;
                     action(CreateFlow)
                     {
-                        ApplicationArea = Basic, Suite;
+                        ApplicationArea = All;
                         Caption = 'Create a Flow';
                         Image = Flow;
                         Promoted = true;
@@ -2270,7 +2270,7 @@ page 50095 "HISSales Order with Image"
                     }
                     action(SeeFlows)
                     {
-                        ApplicationArea = Basic, Suite;
+                        ApplicationArea = All;
                         Caption = 'See my Flows';
                         Image = Flow;
                         Promoted = true;
@@ -2287,7 +2287,7 @@ page 50095 "HISSales Order with Image"
                 action("Create Inventor&y Put-away/Pick")
                 {
                     AccessByPermission = TableData "Posted Invt. Pick Header" = R;
-                    ApplicationArea = Warehouse;
+                    ApplicationArea = All;
                     Caption = 'Create Inventory Put-away/Pick';
                     Ellipsis = true;
                     Image = CreateInventoryPickup;
@@ -2306,7 +2306,7 @@ page 50095 "HISSales Order with Image"
                 action("Create &Warehouse Shipment")
                 {
                     AccessByPermission = TableData "Warehouse Shipment Header" = R;
-                    ApplicationArea = Warehouse;
+                    ApplicationArea = All;
                     Caption = 'Create Warehouse Shipment';
                     Image = NewShipment;
                     ToolTip = 'Create a warehouse shipment to start a pick a ship process according to an advanced warehouse configuration.';
@@ -2328,7 +2328,7 @@ page 50095 "HISSales Order with Image"
                 Image = Post;
                 action(Post)
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Caption = 'Post';
                     Ellipsis = true;
                     Image = PostOrder;
@@ -2345,7 +2345,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action(PostAndNew)
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Caption = 'Post and New';
                     Ellipsis = true;
                     Image = PostOrder;
@@ -2361,7 +2361,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action(PostAndSend)
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Caption = 'Post and Send';
                     Ellipsis = true;
                     Image = PostMail;
@@ -2376,7 +2376,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action("Test Report")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Caption = 'Test Report';
                     Ellipsis = true;
                     Image = TestReport;
@@ -2402,7 +2402,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action(PreviewPosting)
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Caption = 'Preview Posting';
                     Image = ViewPostedOrder;
                     Promoted = true;
@@ -2416,7 +2416,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action(ProformaInvoice)
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Caption = 'Pro Forma Invoice';
                     Description = 'ZPE:Visible FALSE';
                     Ellipsis = true;
@@ -2437,7 +2437,7 @@ page 50095 "HISSales Order with Image"
                     Image = Prepayment;
                     action("Prepayment &Test Report")
                     {
-                        ApplicationArea = Prepayments;
+                        ApplicationArea = All;
                         Caption = 'Prepayment Test Report';
                         Ellipsis = true;
                         Image = PrepaymentSimulation;
@@ -2450,7 +2450,7 @@ page 50095 "HISSales Order with Image"
                     }
                     action(PostPrepaymentInvoice)
                     {
-                        ApplicationArea = Prepayments;
+                        ApplicationArea = All;
                         Caption = 'Post Prepayment Invoice';
                         Ellipsis = true;
                         Image = PrepaymentPost;
@@ -2466,7 +2466,7 @@ page 50095 "HISSales Order with Image"
                     }
                     action("Post and Print Prepmt. Invoic&e")
                     {
-                        ApplicationArea = Prepayments;
+                        ApplicationArea = All;
                         Caption = 'Post and Print Prepmt. Invoice';
                         Ellipsis = true;
                         Image = PrepaymentPostPrint;
@@ -2482,7 +2482,7 @@ page 50095 "HISSales Order with Image"
                     }
                     action(PreviewPrepmtInvoicePosting)
                     {
-                        ApplicationArea = Prepayments;
+                        ApplicationArea = All;
                         Caption = 'Preview Prepmt. Invoice Posting';
                         Image = ViewPostedOrder;
                         ToolTip = 'Review the different types of entries that will be created when you post the prepayment invoice.';
@@ -2494,7 +2494,7 @@ page 50095 "HISSales Order with Image"
                     }
                     action(PostPrepaymentCreditMemo)
                     {
-                        ApplicationArea = Prepayments;
+                        ApplicationArea = All;
                         Caption = 'Post Prepayment Credit Memo';
                         Ellipsis = true;
                         Image = PrepaymentPost;
@@ -2510,7 +2510,7 @@ page 50095 "HISSales Order with Image"
                     }
                     action("Post and Print Prepmt. Cr. Mem&o")
                     {
-                        ApplicationArea = Prepayments;
+                        ApplicationArea = All;
                         Caption = 'Post and Print Prepmt. Cr. Memo';
                         Ellipsis = true;
                         Image = PrepaymentPostPrint;
@@ -2526,7 +2526,7 @@ page 50095 "HISSales Order with Image"
                     }
                     action(PreviewPrepmtCrMemoPosting)
                     {
-                        ApplicationArea = Prepayments;
+                        ApplicationArea = All;
                         Caption = 'Preview Prepmt. Cr. Memo Posting';
                         Image = ViewPostedOrder;
                         ToolTip = 'Review the different types of entries that will be created when you post the prepayment credit memo.';
@@ -2544,7 +2544,7 @@ page 50095 "HISSales Order with Image"
                 Image = Print;
                 action("Work Order")
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Caption = 'Work Order';
                     Ellipsis = true;
                     Image = Print;
@@ -2557,7 +2557,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action("Pick Instruction")
                 {
-                    ApplicationArea = Warehouse;
+                    ApplicationArea = All;
                     Caption = 'Pick Instruction';
                     Image = Print;
                     ToolTip = 'Print a picking list that shows which items to pick and ship for the sales order. If an item is assembled to order, then the report includes rows for the assembly components that must be picked. Use this report as a pick instruction to employees in charge of picking sales items or assembly components for the sales order.';
@@ -2569,7 +2569,7 @@ page 50095 "HISSales Order with Image"
                 }
                 action("Proforma-Invoice")
                 {
-                    ApplicationArea = KVSBasic;
+                    ApplicationArea = All;
                     Caption = 'Proforma-Invoice';
                     Ellipsis = true;
                     Image = Invoice;
@@ -2590,7 +2590,7 @@ page 50095 "HISSales Order with Image"
                 Image = Email;
                 action(SendEmailConfirmation)
                 {
-                    ApplicationArea = Basic, Suite;
+                    ApplicationArea = All;
                     Caption = 'Email Confirmation';
                     Ellipsis = true;
                     Image = Email;
@@ -2612,7 +2612,7 @@ page 50095 "HISSales Order with Image"
                     Visible = false;
                     action("Print Confirmation")
                     {
-                        ApplicationArea = Basic, Suite;
+                        ApplicationArea = All;
                         Caption = 'Print Confirmation';
                         Ellipsis = true;
                         Image = Print;

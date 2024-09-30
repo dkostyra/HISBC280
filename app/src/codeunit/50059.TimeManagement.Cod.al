@@ -23,7 +23,7 @@ codeunit 50059 HISTimeManagement
 
         Resource.SetRange("No.", ResNo);
         Resource.SetFilter("Global Dimension 1 Code", UserSetup."HISCost Center Filter ZDE");
-        if not Resource.FindFirst() then
+        if Resource.IsEmpty() then
             Error(NoTimeEntryErr, ResNo);
     end;
 

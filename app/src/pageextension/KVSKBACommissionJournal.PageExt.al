@@ -28,7 +28,7 @@ pageextension 50278 HISKVSKBACommissionJournal extends KVSKBACommissionJournal
         {
             action("HISBuild up Job Commission")
             {
-                ApplicationArea = KVSComm;
+                ApplicationArea = All;
                 Caption = 'Build up Job Commission';
                 Ellipsis = true;
                 Image = Setup;
@@ -53,7 +53,7 @@ pageextension 50278 HISKVSKBACommissionJournal extends KVSKBACommissionJournal
             }
             action("HISBuild up Individual Commission")
             {
-                ApplicationArea = KVSComm;
+                ApplicationArea = All;
                 Caption = 'Build up Individual Commission';
                 Ellipsis = true;
                 Image = Setup;

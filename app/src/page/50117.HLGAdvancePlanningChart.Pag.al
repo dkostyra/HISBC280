@@ -123,7 +123,7 @@ group(Control5025851)
 ShowCaption = false;
 field(LineNo; Rec."Source Line No.")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 Caption = 'Line No. Filter';
 Visible = LineNoVisible;
 
@@ -138,34 +138,34 @@ repeater(RepeaterCtrl)
 ShowCaption = false;
 field("Entry No."; Rec."Entry No.")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 Visible = false;
 }
 field("Source Type"; Rec."Source Type")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 Visible = false;
 }
 field("Source No."; Rec."Source No.")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 Editable = "Source No.Editable";
 Visible = false;
 }
 field("Source Line No."; Rec."Source Line No.")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 Editable = "Source Line No.Editable";
 Visible = false;
 }
 field("Source Subtype"; Rec."Source Subtype")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 Visible = false;
 }
 field("Source Work Package Code"; Rec."Source Work Package Code")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 
 trigger OnLookup(var Text: Text): Boolean
 begin
@@ -176,22 +176,22 @@ end;
 }
 field("Source Phase Code"; Rec."Source Phase Code")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 Visible = false;
 }
 field("Source Task Code"; Rec."Source Task Code")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 Visible = false;
 }
 field("Source Step Code"; Rec."Source Step Code")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 Visible = false;
 }
 field("Source Account No."; Rec."Source Account No.")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 Editable = "Source Account No.Editable";
 }
 field(GetSourceAccountName; GetSourceAccountName)
@@ -202,42 +202,42 @@ Editable = false;
 }
 field("HOAI Adv. Payment"; Rec."HOAI Adv. Payment")
 {
-ApplicationArea = KVSPSAHOAI;
+ApplicationArea = All;
 Enabled = ShowHOAI;
 ToolTip = 'Specifies if the current adv. payment is a HOAI-adv. payment/-closure invoice. These are based on the fee contained in the HOAI service scopes of the job. In this case adv. payments are being defined by assigning them certain HOAI services.';
 Visible = ShowHOAI;
 }
 field("Planing Type"; Rec."Planing Type")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 }
 field("Customer Reference No."; Rec."Customer Reference No.")
 {
 }
 field("Date of Invoice"; Rec."Date of Invoice")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 Caption = 'Date of Invoice';
 }
 field("Percent of Amount"; Rec."Percent of Amount")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 }
 field("Adv. Amount"; Rec."Adv.Amount")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 DecimalPlaces = 2 : 5;
 }
 field(Canceled; Rec.Canceled)
 {
-ApplicationArea = KVSPSAHOAI;
+ApplicationArea = All;
 Enabled = ShowHOAI;
 ToolTip = 'Specifies for HOAI advance payments if a previously posted invoice has been canceled by a advance credit memo. By this the HOAI services which have been invoiced by this advance payment need to be invoiced again.';
 Visible = ShowHOAI;
 }
 field(FeeChangeNecessary; FeeChangeNecessary)
 {
-ApplicationArea = KVSPSAHOAI;
+ApplicationArea = All;
 Caption = 'Fee change necessary';
 Editable = false;
 Enabled = ShowHOAI;
@@ -248,52 +248,52 @@ Visible = ShowHOAI;
 }
 field("Correction for Entry No."; Rec."Correction for Entry No.")
 {
-ApplicationArea = KVSPSAHOAI;
+ApplicationArea = All;
 Enabled = ShowHOAI;
 ToolTip = 'Specifies for HOAI advance payments if they are corrective invoices created due to a fee change. The field refers the advance payment which has been corrected.';
 Visible = ShowHOAI;
 }
 field("Prices Including VAT"; Rec."Prices Including VAT")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 }
 field("Currency Code"; Rec."Currency Code")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 }
 field("Payment Terms Code"; Rec."Payment Terms Code")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 }
 field("G/L Account No."; Rec."G/L Account No.")
 {
 }
 field(Description; Rec.Description)
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 }
 field("Description 2"; Rec."Description 2")
 {
 }
 field("Cumulative Advance"; Rec."Cumulative Advance")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 }
 field("Milestone Passed"; Rec."Milestone Passed")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 }
 field("Refer to Sales"; Rec."Refer to Sales")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 }
 field("Refer to Purchase"; Rec."Refer to Purchase")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 }
 field("Advance Invoice No."; Rec."Advance Invoice No.")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 }
 field("Posting Date"; Rec."Posting Date")
 {
@@ -317,14 +317,14 @@ Caption = 'Expected Receipt of Payment';
 }
 field("Posted Closure Inv. No."; Rec."Posted Closure Inv. No.")
 {
-ApplicationArea = KVSPSAHOAI;
+ApplicationArea = All;
 Enabled = ShowHOAI;
 ToolTip = 'Specifies the number of the posted closure invoice.';
 Visible = ShowHoai;
 }
 field("Job No."; Rec."Job No.")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 Editable = "Job No.Editable";
 }
 field(GetJobDescription; GetJobDescription)
@@ -333,7 +333,7 @@ Caption = 'Job Description';
 }
 field("Work Package Code"; Rec."KVSPSAADVWork Package Code")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 
 trigger OnLookup(var Text: Text): Boolean
 var
@@ -352,22 +352,22 @@ end;
 }
 field("Phase Code"; Rec."KVSPSAADVPhase Code")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 Visible = false;
 }
 field("Task Code"; Rec."KVSPSAADVTask Code")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 Visible = false;
 }
 field("Step Code"; Rec."KVSPSAADVStep Code")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 Visible = false;
 }
 field(WarningText; WarningText)
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 Caption = 'Warning';
 Editable = false;
 Style = Attention;
@@ -375,12 +375,12 @@ StyleExpr = TRUE;
 }
 field("Shortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 Visible = false;
 }
 field("Shortcut Dimension 2 Code"; Rec."Shortcut Dimension 2 Code")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 Visible = false;
 }
 FIELD("HISGuarantee Statement No."; Rec."Guarantee Statement No.")
@@ -415,7 +415,7 @@ group(Control67451)
 ShowCaption = false;
 field(PlanningType; ActPlanType)
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 Caption = 'Planning Type';
 Editable = false;
 OptionCaption = ',Advance,Closing Invoice';
@@ -423,21 +423,21 @@ Visible = PlanningTypeVisible;
 }
 field("Filter Zeilennr."; FilterLineNo)
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 BlankZero = true;
 Caption = 'Filter Lineno.';
 Editable = false;
 }
 field(Balance; Balance + Rec."Adv.Amount" - xRec."Adv.Amount")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 Caption = 'Balance';
 Editable = false;
 Visible = BalanceVisible;
 }
 field(TotalBalance; TotalBalance + Rec."Adv.Amount" - xRec."Adv.Amount")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 Caption = 'TotalBalance';
 Editable = false;
 Visible = TotalBalanceVisible;
@@ -477,7 +477,7 @@ Caption = 'Line';
 Image = Line;
 action(Dimensions)
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 Caption = 'Dimensions';
 Image = Dimensions;
 ShortCutKey = 'Shift+Ctrl+D';
@@ -489,7 +489,7 @@ end;
 }
 action("Get Source Work Package")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 Caption = 'Get Source Work Package';
 Image = TransferToLines;
 
@@ -502,7 +502,7 @@ end;
 }
 action("Get Work Package")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 Caption = 'Get Work Package';
 Image = TransferToLines;
 Promoted = true;
@@ -519,7 +519,7 @@ group("&Function")
 Caption = 'Function';
 action("Create Adv. Inv. (f. marked)")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 Caption = 'Create Adv. Inv. (f. marked)';
 Image = MakeOrder;
 Promoted = true;
@@ -683,7 +683,7 @@ group("&Documents")
 Caption = 'Documents';
 action("Sales Adv.Inv. View")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 Caption = 'Sales Adv.Inv. View';
 Image = View;
 RunObject = Page "Advance Sales Invoices";
@@ -695,7 +695,7 @@ Advance = CONST(true),
 }
 action("Purch. Adv. Invoice View")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 Caption = 'Purch. Adv. Invoice View';
 Image = View;
 RunObject = Page "Advance Purchase Invoices";
@@ -710,7 +710,7 @@ area(processing)
 {
 action(AssignHOAIMapping)
 {
-ApplicationArea = KVSPSAHOAI;
+ApplicationArea = All;
 Caption = 'Assign HOAI Services';
 Enabled = ShowHOAI AND Rec."HOAI Adv. Payment";
 Image = GetLines;
@@ -737,7 +737,7 @@ end;
 }
 action(CreateClosureInvoice)
 {
-ApplicationArea = KVSPSAHOAI;
+ApplicationArea = All;
 Caption = 'Create Closure Invoice';
 Enabled = ShowHOAI AND (Rec."Planing Type" = 2);
 Image = MakeOrder;
@@ -757,7 +757,7 @@ end;
 }
 action(ProcessFeeChange)
 {
-ApplicationArea = KVSPSAHOAI;
+ApplicationArea = All;
 Caption = 'Process Fee Change';
 Enabled = ShowHOAI AND Rec."HOAI Adv. Payment";
 Image = CalculateCost;
@@ -784,7 +784,7 @@ Image = Bank;
 ToolTip = '^';
 action("Actual Line")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 Caption = 'Actual Line';
 Image = CompareCost;
 
@@ -797,7 +797,7 @@ end;
 }
 action("Marked Lines")
 {
-ApplicationArea = KVSAZBase;
+ApplicationArea = All;
 Caption = 'Marked Lines';
 Image = CompareCost;
 

@@ -4,19 +4,18 @@ pageextension 50068 HISIncomingDocAttachFactBox extends "Incoming Doc. Attach. F
     {
         addafter(IncomingDoc)
         {
-            action("HISKWP Import")
+            action(HISKWPImport)
             {
                 ApplicationArea = All;
                 Caption = 'KWP Import';
                 Image = Import;
 
                 trigger OnAction()
-                var
-                    KWPImp: Codeunit "HISKWP Mgt";
                 begin
-                    KWPImp.Run();
+                    Codeunit.Run(Codeunit::HISKWPManagement);
                 end;
             }
         }
     }
 }
+

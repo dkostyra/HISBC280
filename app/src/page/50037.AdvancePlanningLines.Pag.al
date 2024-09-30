@@ -1,6 +1,6 @@
 page 50037 "HISAdvance Planning Lines"
 {
-    ApplicationArea = KVSADV;
+    ApplicationArea = All;
     Caption = 'Advance Planning Lines';
     DataCaptionFields = "Advance Chain Description";
     DeleteAllowed = false;

@@ -1,6 +1,7 @@
 report 50102 "HISBuild up Job Commission"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Build up Job Commission';
     ProcessingOnly = true;
 
@@ -28,7 +29,7 @@ report 50102 "HISBuild up Job Commission"
                             trigger OnAfterGetRecord()
                             var
                                 comJnlLineLoc: Record KVSKBACommissionJournalLine;
-                                comRateTempLoc: Record KVSKBAComRate temporary;
+                                TempComRateTempLoc: Record KVSKBAComRate temporary;
                             begin
                                 Window.Update(1, "No.");
 
@@ -70,15 +71,15 @@ report 50102 "HISBuild up Job Commission"
                                   comJnlLineLoc."Customer No.", comJnlLineLoc."Customer Commission Group",
                                   Job."HISProduct Comm. Grp. Code", comJnlLineLoc.Type, comJnlLineLoc."No.",
                                   comJnlLineLoc."Document Date",
-                                  comRateTempLoc) > 0
+                                  TempComRateTempLoc) > 0
                                 then begin
-                                    comRateTempLoc.Reset();
-                                    comRateTempLoc.SetCurrentKey("Level of Detail", "Starting Date");
-                                    comRateTempLoc.FindLast();
+                                    TempComRateTempLoc.Reset();
+                                    TempComRateTempLoc.SetCurrentKey("Level of Detail", "Starting Date");
+                                    TempComRateTempLoc.FindLast();
                                     comJnlLineLoc."Product Commission Group" := Job."HISProduct Comm. Grp. Code";
-                                    comJnlLineLoc.Validate("Commission Base", comRateTempLoc."Commission Base");
-                                    comJnlLineLoc.Validate("Commission %", comRateTempLoc."Commission %");
-                                    comJnlLineLoc."Count of valid Comm.-Rates" := comRateTempLoc.Count;
+                                    comJnlLineLoc.Validate("Commission Base", TempComRateTempLoc."Commission Base");
+                                    comJnlLineLoc.Validate("Commission %", TempComRateTempLoc."Commission %");
+                                    comJnlLineLoc."Count of valid Comm.-Rates" := TempComRateTempLoc.Count;
                                 end else
                                     comJnlLineLoc."Count of valid Comm.-Rates" := 0;
                                 if comJnlLineLoc."Commission %" <> 0 then begin
@@ -164,9 +165,9 @@ report 50102 "HISBuild up Job Commission"
                     group("Weitere Belegfilter:")
                     {
                         Caption = 'Other document filters:';
-                        field(DocDateFilter; DocDateFilter)
+                        field(DocDateFilterCtrl; DocDateFilter)
                         {
-                            ApplicationArea = KVSComm;
+                            ApplicationArea = All;
                             Caption = 'Document Date Filter';
 
                             trigger OnValidate()
@@ -174,24 +175,24 @@ report 50102 "HISBuild up Job Commission"
                                 SetDate(DocDateFilter);
                             end;
                         }
-                        field(InvoiceStatusOnly; InvoiceStatusOnly)
+                        field(InvoiceStatusOnlyCtrl; InvoiceStatusOnly)
                         {
-                            ApplicationArea = KVSComm;
+                            ApplicationArea = All;
                             Caption = 'Consider Invoices only if  Cust.-Ledger Entry has Status';
                             OptionCaption = 'Open or Closed,Open Entries only,Closed Entries Only';
                             Visible = false;
                         }
                     }
-                    field(CreditMemoStatusOnly; CreditMemoStatusOnly)
+                    field(CreditMemoStatusOnlyCtrl; CreditMemoStatusOnly)
                     {
-                        ApplicationArea = KVSComm;
+                        ApplicationArea = All;
                         Caption = 'ConsiderCredit Memos only if  Cust.-Ledger Entry has Status';
                         OptionCaption = 'Open or Closed,Open Entries only,Closed Entries Only';
                         Visible = false;
                     }
-                    field(CalculationForSP; CalculationForSP)
+                    field(CalculationForSPCtrl; CalculationForSP)
                     {
-                        ApplicationArea = KVSComm;
+                        ApplicationArea = All;
                         Caption = 'Calculation for';
                         OptionCaption = 'Both Salesperson Codes,Salesperson Code,Salesperson Code 2';
                     }
@@ -200,12 +201,12 @@ report 50102 "HISBuild up Job Commission"
                         Caption = 'Data for Journal:';
                         field(PostDate; PostDate)
                         {
-                            ApplicationArea = KVSComm;
+                            ApplicationArea = All;
                             Caption = 'Posting Date';
                         }
-                        field(PostDescript; PostDescript)
+                        field(PostDescripCtrl; PostDescript)
                         {
-                            ApplicationArea = KVSComm;
+                            ApplicationArea = All;
                             Caption = 'Posting Description';
                             Visible = false;
                         }
@@ -254,24 +255,16 @@ report 50102 "HISBuild up Job Commission"
     end;
 
     var
-        CustLedgEntry: Record "Cust. Ledger Entry";
         KVSKBACommissionJournalBatch: Record KVSKBACommissionJournalBatch;
-        Salesperson: Record "Salesperson/Purchaser";
-        UserSetup: Record "User Setup";
         ComLib: Codeunit HISComLib;
         PostDate: Date;
         Window: Dialog;
         NextLineNo: Integer;
         Text000: Label 'Calling the report is not valid on this place.';
-        Text001: Label 'You must choose a Salesperson.';
-        Text002: Label 'You must put in a Document Date Filter.';
         Text003: Label 'You must put in a Posting Date.';
         Text010: Label 'Posted Sales Documents will be handeld ...';
         Text011: Label 'Invoices #1########';
         Text012: Label 'Cr. Memos #2########';
-        Text19009275: Label 'Calculation for';
-        Text19014806: Label 'Other document filters:';
-        Text19051443: Label 'Data for Journal:';
         CreditMemoStatusOnly: Option All,Open,Closed;
         InvoiceStatusOnly: Option All,Open,Closed;
         CalculationForSP: Option Both,SP,SP2;

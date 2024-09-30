@@ -1,4 +1,4 @@
-codeunit 50081 "HISKWP Mgt"
+codeunit 50081 HISKWPManagement
 {
     trigger OnRun()
     begin
@@ -20,13 +20,6 @@ codeunit 50081 "HISKWP Mgt"
         GenJnlTemplateName: Code[20];
         CurrColNo: Integer;
         CurrLineNo: Integer;
-        GlobalEntryNo: Integer;
-        BOMCretedTxt: Label 'BOM %1 created.';
-        BOMExportTxt: Label 'BOM %1 exported.';
-        BOMImportTxt: Label 'BOM %1 imported.';
-        ItemCreatedTxt: Label 'Item %1 created.';
-        ItemExportTxt: Label 'Item %1 exported.';
-        ItemImportTxt: Label 'Item %1 imported.';
         CurrDirectoryName: Text[250];
         CurrFileName: Text[250];
         CurrGUID: Text[250];
@@ -34,28 +27,6 @@ codeunit 50081 "HISKWP Mgt"
 
     internal procedure ImportKWPDocXMLFile(pFilename: Text)
     var
-        // ItemXMLFile: File;
-        // InStream: InStream;
-        // //XMLDomDoc: Automation;
-        // XMLDomDocDN: DotNet XmlDocument;
-        // //XMLNodeList: Automation;
-        // XMLNodeListDN: DotNet XmlNodeList;
-        // //XMLNodeList2: Automation;
-        // XMLNodeList2DN: DotNet XmlNodeList;
-        // //XMLNodeList3: Automation;
-        // XMLNodeList3DN: DotNet XmlNodeList;
-        // i: Integer;
-        // j: Integer;
-        // //XMLDomElem: Automation;
-        // XMLDomElemDN: DotNet XmlElement;
-        // //XMLDomElem2: Automation;
-        // XMLDomElem2DN: DotNet XmlElement;
-        // //XMLDomElem3: Automation;
-        // XMLDomElem3DN: DotNet XmlElement;
-        // XMLNodeDN: DotNet XmlNode;
-        // txtOut1: Text[100];
-        // txtOut2: Text[100];
-        // XMLReaderDN: DotNet XmlReader;
 
         InStream: InStream;
         XMLDoc: XmlDocument;
@@ -87,19 +58,6 @@ codeunit 50081 "HISKWP Mgt"
     begin
         GenJnlTemplateName := pGenJnlTemplate;
         GenJnlBatchName := pGenJnlLineBatch;
-    end;
-
-    local procedure DeleteLog(pType: Option Item,BOM)
-    var
-        rLog: Record "HISEPlan Log";
-    begin
-        if pType = pType::BOM then begin
-            rLog.SetFilter(Type, '%1|%2', rLog.Type::BOMImport, rLog.Type::Error);
-            rLog.SetFilter("BOM No.", '<>%1', '');
-        end else
-            rLog.SetFilter(Type, '%1|%2', rLog.Type::ItemImport, rLog.Type::Error);
-        //rLog.SETFILTER("Item No.",'<>%1','');
-        rLog.DeleteAll();
     end;
 
     local procedure FindCSVFile()
@@ -187,89 +145,6 @@ codeunit 50081 "HISKWP Mgt"
         TempData.Insert(true);
     end;
 
-    local procedure InsertLog(pType: Enum HISEPlanLogType; "pNo.": Text[250]; pFilename: Text; pBOMFactor: Decimal; pEPlanNo: Text[100]; pDescription: Text[250]; IsBOM: Boolean)
-    var
-        rLog: Record "HISEPlan Log";
-    begin
-        rLog.Init();
-        rLog.Type := pType;
-        rLog."EPlan No." := pEPlanNo;
-        rLog."BOM Factor" := pBOMFactor;
-#pragma warning disable AA0139        
-        rLog.Filename := pFilename;
-#pragma warning restore AA0139            
-        rLog.Description := pDescription;
-        rLog."Import Entry No." := GlobalEntryNo;
-        case pType of
-            Enum::HISEPlanLogType::ItemImport:
-                begin
-#pragma warning disable AA0139
-                    rLog."Item No." := "pNo.";
-#pragma warning restore AA0139                    
-                    if pDescription = '' then
-                        rLog.Description := StrSubstNo(ItemImportTxt, "pNo.");
-                end;
-            Enum::HISEPlanLogType::ItemExport:
-                begin
-#pragma warning disable AA0139
-                    rLog."Item No." := "pNo.";
-#pragma warning restore AA0139                    
-                    if pDescription = '' then
-                        rLog.Description := StrSubstNo(ItemExportTxt, "pNo.");
-                end;
-            Enum::HISEPlanLogType::BOMImport:
-                begin
-                    rLog."BOM No." := "pNo.";
-                    if pDescription = '' then
-                        rLog.Description := StrSubstNo(BOMImportTxt, "pNo.");
-                end;
-            Enum::HISEPlanLogType::BOMExport:
-                begin
-                    rLog."BOM No." := "pNo.";
-                    if pDescription = '' then
-                        rLog.Description := StrSubstNo(BOMExportTxt, "pNo.");
-                end;
-            Enum::HISEPlanLogType::ItemCreated:
-                begin
-#pragma warning disable AA0139
-                    rLog."Item No." := "pNo.";
-#pragma warning restore AA0139                    
-                    if pDescription = '' then
-                        rLog.Description := StrSubstNo(ItemCreatedTxt, "pNo.");
-                end;
-            Enum::HISEPlanLogType::BOMCreated:
-                begin
-                    rLog."BOM No." := "pNo.";
-                    if pDescription = '' then
-                        rLog.Description := StrSubstNo(BOMCretedTxt, "pNo.");
-                end;
-            Enum::HISEPlanLogType::ItemModified:
-                begin
-#pragma warning disable AA0139
-                    rLog."Item No." := "pNo.";
-#pragma warning restore AA0139                    
-                    if pDescription = '' then
-                        rLog.Description := StrSubstNo(ItemCreatedTxt, "pNo.");
-                end;
-            Enum::HISEPlanLogType::BOMModified:
-                begin
-                    rLog."BOM No." := "pNo.";
-                    if pDescription = '' then
-                        rLog.Description := StrSubstNo(BOMCretedTxt, "pNo.");
-                end;
-            Enum::HISEPlanLogType::Error:
-                begin
-                    if IsBOM then
-                        rLog."BOM No." := "pNo."
-                    else
-                        rLog."Item No." := Copystr("pNo.", 1, 20);
-                    rLog."EPlan No." := pEPlanNo;
-                    rLog.Description := pDescription;
-                end;
-        end;
-        rLog.Insert(true);
-    end;
-
     local procedure ReadChildNode(CurrXMLNode: XmlNode)
     var
         CurrElementName: Text;
@@ -294,7 +169,6 @@ codeunit 50081 "HISKWP Mgt"
 #pragma warning disable AA0139
             InsertDataField(1, CurrLineNo, CurrColNo, Format(CurrXMLNode1.AsXmlElement().InnerText), CurrElementName);
 #pragma warning restore
-            GlobalEntryNo := TempData."Line No.";
             TempXMLAttribList := e.Attributes();
             foreach XMLAttrib in TempXMLAttribList do begin
                 XMLNode1 := XMLAttrib.AsXmlNode();
@@ -311,7 +185,6 @@ codeunit 50081 "HISKWP Mgt"
 #pragma warning disable AA0139
             InsertDataField(1, CurrLineNo, CurrColNo, Format(CurrXMLNode1.AsXmlElement().InnerText), CurrElementName);
 #pragma warning restore
-            GlobalEntryNo := TempData."Line No.";
         end;
         if CurrXMLNode1.IsXmlText then begin
             CurrElementName := e.Name;
@@ -320,21 +193,20 @@ codeunit 50081 "HISKWP Mgt"
 #pragma warning disable AA0139
             InsertDataField(1, CurrLineNo, CurrColNo, Format(CurrXMLNode1.AsXmlElement().InnerText), CurrElementName);
 #pragma warning restore
-            GlobalEntryNo := TempData."Line No.";
         end;
     end;  //CASE
 
     local procedure UploadPDF(pFileName: Text[250]; pLineNo: Integer)
     var
-        TempIncDocAttOverview: Record "Inc. Doc. Attachment Overview" temporary;
         TempIncDocAtt: Record "Inc. Doc. Attachment Overview" temporary;
+        TempIncDocAttOverview: Record "Inc. Doc. Attachment Overview" temporary;
         IncomingDocument: Record "Incoming Document";
         IncomingDocumentAttachment: Record "Incoming Document Attachment";
         ImpAtt: Codeunit "Import Attachment - Inc. Doc.";
         TempBlob: Codeunit "Temp Blob";
 
     begin
-        IncomingDocumentAttachment.INIT();
+        IncomingDocumentAttachment.Init();
         IncomingDocumentAttachment.SetRange("Journal Template Name Filter", GenJnlTemplateName);
         IncomingDocumentAttachment.SetRange("Journal Batch Name Filter", GenJnlBatchName);
         IncomingDocumentAttachment.SetRange("Journal Line No. Filter", pLineNo);
