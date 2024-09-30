@@ -6,9 +6,7 @@ codeunit 50094 HISComLib
         JobLedgerEntry: Record "Job Ledger Entry";
         SalesInvHeader: Record "Sales Invoice Header";
         SalesInvLine: Record "Sales Invoice Line";
-        costCalcMgtLoc: Codeunit "Cost Calculation Management";
     begin
-        // HIS.DAKO++
         JobLedgerEntry.SetRange("Job No.", JobPar."No.");
         JobLedgerEntry.SetRange("Entry Type", JobLedgerEntry."Entry Type"::Sale);
         JobLedgerEntry.SetFilter("Document No.", '<>%1', '');
@@ -50,7 +48,6 @@ codeunit 50094 HISComLib
             JobLedgerEntry.Type::Resource:
                 comJnlLineVar.Type := comJnlLineVar.Type::Resource;
         end;
-        //CASE
         comJnlLineVar."No." := JobLedgerEntry."No.";
         comJnlLineVar."Customer No." := JobLedgerEntry.KVSPSACustomerNoVendorNo19;
         if Cust.Get(comJnlLineVar."Customer No.") then

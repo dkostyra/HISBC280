@@ -135,25 +135,24 @@ codeunit 50028 HISOrderConfConvCalWeek
         end;
     end;
 
-    local procedure GetFirstWorkingDay(StartDatePar: Date; DirectionForwardPar: Boolean): Date
+    local procedure GetFirstWorkingDay(StartDate: Date; DirectionForward: Boolean): Date
     var
-        CompanyInfoLoc: Record "Company Information";
-        CalendarManagementLoc: Codeunit "Calendar Management";
+        CompanyInformation: Record "Company Information";
         CustomCalendarChange: Record "Customized Calendar Change";
-
+        CalendarManagement: Codeunit "Calendar Management";
     begin
-        if StartDatePar = 0D then
+        if StartDate = 0D then
             exit(0D);
-        CompanyInfoLoc.Get();
-        CalendarManagementLoc.SetSource(CompanyInfoLoc, CustomCalendarChange);
+        CompanyInformation.Get();
+        CalendarManagement.SetSource(CompanyInformation, CustomCalendarChange);
 
         while (true) do begin
-            IF not CalendarManagementLoc.IsNonworkingDay(StartDatePar, CustomCalendarChange) then
-                Exit(StartDatePar);
-            if DirectionForwardPar then
-                StartDatePar := CalcDate('<+1D>', StartDatePar)
+            if not CalendarManagement.IsNonworkingDay(StartDate, CustomCalendarChange) then
+                exit(StartDate);
+            if DirectionForward then
+                StartDate := CalcDate('<+1D>', StartDate)
             else
-                StartDatePar := CalcDate('<-1D>', StartDatePar);
+                StartDate := CalcDate('<-1D>', StartDate);
         end;
     end;
 }

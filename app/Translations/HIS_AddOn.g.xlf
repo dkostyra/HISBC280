@@ -8428,20 +8428,15 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISWorkflow Nofification Mgt. - Method CreateRecordNotesOnAfterCalcWorkflowStatus - NamedType ManualCompleteTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 3746932125 - NamedType 2822571245" size-unit="char" translate="yes" xml:space="preserve">
-          <source>%1 muss in %2, für eine aktivierte Feiertagsgenehmigung, einen Wert enthalten.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISZDE Release Management - NamedType AccountClassInvalidErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3746932125 - NamedType 71578458" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 1040453429 - NamedType 71578458" size-unit="char" translate="yes" xml:space="preserve">
           <source>No approval account was found.  This is required for the activated vacation approval.</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISZDE Release Management - NamedType NoTimeAccountFoundErr</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISZDEReleaseManagement - NamedType NoTimeAccountFoundErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 3746932125 - NamedType 791438781" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 1040453429 - NamedType 791438781" size-unit="char" translate="yes" xml:space="preserve">
           <source>Time posting on a Sunday or holiday without approval is not allowed. Please make a request via soft terminal!</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISZDE Release Management - NamedType PostingNotApprovedErr</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISZDEReleaseManagement - NamedType PostingNotApprovedErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1870739785 - NamedType 129821618" size-unit="char" translate="yes" xml:space="preserve">
           <source>The SAP interface setup is not correct.</source>
@@ -12418,11 +12413,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page K-NAV PSP Import Sheet - Action Change Job Number - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2643106378 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Abgleich Rueckstellungen Neu</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report Abgleich Rueckstellungen Neu - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Report 2829708863 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Aut. Create P.Ord. Conf. Rem.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -13028,16 +13018,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - NamedType Text000</note>
         </trans-unit>
-        <trans-unit id="Report 2834649885 - NamedType 3114637384" size-unit="char" translate="yes" xml:space="preserve">
-          <source>You must choose a Salesperson.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - NamedType Text001</note>
-        </trans-unit>
-        <trans-unit id="Report 2834649885 - NamedType 3752334001" size-unit="char" translate="yes" xml:space="preserve">
-          <source>You must put in a Document Date Filter.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - NamedType Text002</note>
-        </trans-unit>
         <trans-unit id="Report 2834649885 - NamedType 95063322" size-unit="char" translate="yes" xml:space="preserve">
           <source>You must put in a Posting Date.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -13058,21 +13038,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - NamedType Text012</note>
         </trans-unit>
-        <trans-unit id="Report 2834649885 - NamedType 595389760" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Calculation for</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - NamedType Text19009275</note>
-        </trans-unit>
-        <trans-unit id="Report 2834649885 - NamedType 3428804562" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Other document filters:</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - NamedType Text19014806</note>
-        </trans-unit>
-        <trans-unit id="Report 2834649885 - NamedType 961746966" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Data for Journal:</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - NamedType Text19051443</note>
-        </trans-unit>
         <trans-unit id="Report 2834649885 - RequestPage 2516438534 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>As Salesperson Code</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -13083,25 +13048,25 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control Optionen - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2834649885 - Control 2316178363 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 2834649885 - Control 2615651908 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculation for</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control CalculationForSP - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control CalculationForSPCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2834649885 - Control 2316178363 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 2834649885 - Control 2615651908 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source>Both Salesperson Codes,Salesperson Code,Salesperson Code 2</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control CalculationForSP - Property OptionCaption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control CalculationForSPCtrl - Property OptionCaption</note>
         </trans-unit>
-        <trans-unit id="Report 2834649885 - Control 3199269537 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 2834649885 - Control 1701462490 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>ConsiderCredit Memos only if  Cust.-Ledger Entry has Status</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control CreditMemoStatusOnly - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control CreditMemoStatusOnlyCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2834649885 - Control 3199269537 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 2834649885 - Control 1701462490 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source>Open or Closed,Open Entries only,Closed Entries Only</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control CreditMemoStatusOnly - Property OptionCaption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control CreditMemoStatusOnlyCtrl - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Report 2834649885 - Control 2549183509 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Data for Journal:</source>
@@ -13113,30 +13078,30 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control PostDate - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2834649885 - Control 1529154770 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 2834649885 - Control 253289573 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posting Description</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control PostDescript - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control PostDescripCtrl - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2834649885 - Control 3415812874 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Other document filters:</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control Weitere Belegfilter: - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2834649885 - Control 4158390592 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 2834649885 - Control 2603239591 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Document Date Filter</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control DocDateFilter - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control DocDateFilterCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2834649885 - Control 1444385427 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 2834649885 - Control 4127523308 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Consider Invoices only if  Cust.-Ledger Entry has Status</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control InvoiceStatusOnly - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control InvoiceStatusOnlyCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2834649885 - Control 1444385427 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 2834649885 - Control 4127523308 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source>Open or Closed,Open Entries only,Closed Entries Only</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control InvoiceStatusOnly - Property OptionCaption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control InvoiceStatusOnlyCtrl - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Report 387560325 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate CashPool</source>
@@ -13343,35 +13308,35 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISItem Label - Control Options - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 1227747371 - Control 1722142039 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 1227747371 - Control 1347426080 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>No of Labels per item</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISItem Label - Control NoOfLabels - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISItem Label - Control NoOfLabelsCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 1227747371 - Control 2329705658 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 1227747371 - Control 49282865 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Start in column</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISItem Label - Control StartColumn - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISItem Label - Control StartColumnCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 1227747371 - Control 1183649254 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 1227747371 - Control 617828909 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Start in row</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISItem Label - Control StartRow - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISItem Label - Control StartRowCtrl - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2565860731 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item/Value Entry Correction</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISItem/Value Entry Correction - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2565860731 - Control 332802016 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 2565860731 - Control 1979249047 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISItem/Value Entry Correction - Control ItemNo - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISItem/Value Entry Correction - Control ItemNoCtlr - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2565860731 - Control 3021489501 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 2565860731 - Control 3147225350 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Update Entries</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISItem/Value Entry Correction - Control UpdateEntries - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISItem/Value Entry Correction - Control UpdateEntriesCtrl - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 3113622609 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Control 2 Excel</source>

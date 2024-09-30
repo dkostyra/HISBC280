@@ -78,6 +78,8 @@ codeunit 50009 HISZDEReleaseManagement
         EmployeeTVX.FindFirst();
 
         HISOnTimeAccountSetfilter(TimeAccountTVX, PostingDate, ResourceNo);
+        if TimeAccountTVX.GetFilters() = '' then
+            error('Hörmann Tempvision Bridgeapp fehlt.');
         if not TimeAccountTVX.FindSet(false) then
             Error(NoTimeAccountFoundErr);
 
