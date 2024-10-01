@@ -7803,16 +7803,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExt. Item Jnl.-Check Line - NamedType ChangeItemNetWeightQst</note>
         </trans-unit>
-        <trans-unit id="Codeunit 4138876625 - Method 1096295820 - NamedType 318371863" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Please remove Dimension %1 %2 from Line %3.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExt. Purch. Post - Method CheckStatusOnBeforeConfirmPost - NamedType ErrDimExists</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4138876625 - Method 1096295820 - NamedType 3287515372" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Please add Dimension %1 %2 to Line %3.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExt. Purch. Post - Method CheckStatusOnBeforeConfirmPost - NamedType ErrDimNotExists</note>
-        </trans-unit>
         <trans-unit id="Codeunit 575705644 - NamedType 1276858914" size-unit="char" translate="yes" xml:space="preserve">
           <source>The Order Field %1 %2 is different to existing Value %3. Do you want to update Invoice Header?</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -7897,6 +7887,16 @@
           <source>Do you want to send an Info - E-Mail to %1?</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExtPurchaseLine - Method SendPromisedReceiptMail - NamedType txtSendMail</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1065982561 - Method 1565414135 - NamedType 318371863" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please remove Dimension %1 %2 from Line %3.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExtPurchPost - Method CheckDimensions - NamedType ErrDimExists</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1065982561 - Method 1565414135 - NamedType 3287515372" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please add Dimension %1 %2 to Line %3.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExtPurchPost - Method CheckDimensions - NamedType ErrDimNotExists</note>
         </trans-unit>
         <trans-unit id="Codeunit 34306991 - NamedType 1619726780" size-unit="char" translate="yes" xml:space="preserve">
           <source>In Table %1 the Global Dimension %2 differs from the value from the Dimension Set.</source>
@@ -8088,40 +8088,10 @@
           <note from="Developer" annotates="general" priority="2">Möchten Sie die markierten Posten stornieren?</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISKVSKBAComLib - Method CancelJobComEntries - NamedType HISSelectEntriesQst</note>
         </trans-unit>
-        <trans-unit id="Codeunit 4041657996 - NamedType 1047105883" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BOM %1 created.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISKWP Mgt - NamedType BOMCretedTxt</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4041657996 - NamedType 224923032" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BOM %1 exported.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISKWP Mgt - NamedType BOMExportTxt</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4041657996 - NamedType 956365759" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BOM %1 imported.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISKWP Mgt - NamedType BOMImportTxt</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4041657996 - NamedType 1240424255" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item %1 created.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISKWP Mgt - NamedType ItemCreatedTxt</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4041657996 - NamedType 2286452939" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item %1 exported.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISKWP Mgt - NamedType ItemExportTxt</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4041657996 - NamedType 695247172" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item %1 imported.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISKWP Mgt - NamedType ItemImportTxt</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4041657996 - Method 512348875 - NamedType 3444380308" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 3166091911 - Method 512348875 - NamedType 3444380308" size-unit="char" translate="yes" xml:space="preserve">
           <source>"BEDI ""%1"""</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISKWP Mgt - Method FindPDFFile - NamedType BEDILbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISKWPManagement - Method FindPDFFile - NamedType BEDILbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3599785740 - NamedType 213800150" size-unit="char" translate="yes" xml:space="preserve">
           <source>Reference Date for Audit Sequence too old.</source>
@@ -15113,10 +15083,10 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISGeneral Posting Setup Card - Control HISManufacturing - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 1730000862 - Action 1411460973 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2912733748">
+        <trans-unit id="PageExtension 1730000862 - Action 3975927973 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2912733748">
           <source>KWP Import</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISIncomingDocAttachFactBox - Action HISKWP Import - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISIncomingDocAttachFactBox - Action HISKWPImport - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1900704360 - Control 4266201246 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2789319530">
           <source>Formatted Preview</source>

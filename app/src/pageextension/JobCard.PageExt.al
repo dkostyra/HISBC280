@@ -26,29 +26,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                 end;
             }
         }
-        addafter("Search Description")
-        {
-            field("HISPL AT"; Rec."HISPL AT")
-            {
-                ApplicationArea = All;
-                Visible = HLGFieldVisible;
-            }
-            field("HISPL AT Name"; Rec."HISPL AT Name")
-            {
-                ApplicationArea = All;
-                Visible = HLGFieldVisible;
-            }
-            field("HISPL IT"; Rec."HISPL IT")
-            {
-                ApplicationArea = All;
-                Visible = HLGFieldVisible;
-            }
-            field("HISPL IT Name"; Rec."HISPL IT Name")
-            {
-                ApplicationArea = All;
-                Visible = HLGFieldVisible;
-            }
-        }
+
         addafter("Project Manager")
         {
             field("HISIndividual Field Caption 1"; Rec."HISIndividual Field Caption 1")
@@ -156,7 +134,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                 ApplicationArea = All;
             }
         }
-        addafter(Posted)
+        addlast(content)
         {
             group(HISHoermann)
             {
@@ -326,6 +304,26 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                             }
                         }
                     }
+                }
+                field("HISPL AT"; Rec."HISPL AT")
+                {
+                    ApplicationArea = All;
+                    Visible = HLGFieldVisible;
+                }
+                field("HISPL AT Name"; Rec."HISPL AT Name")
+                {
+                    ApplicationArea = All;
+                    Visible = HLGFieldVisible;
+                }
+                field("HISPL IT"; Rec."HISPL IT")
+                {
+                    ApplicationArea = All;
+                    Visible = HLGFieldVisible;
+                }
+                field("HISPL IT Name"; Rec."HISPL IT Name")
+                {
+                    ApplicationArea = All;
+                    Visible = HLGFieldVisible;
                 }
                 field("HISJob Phase"; Rec."HISJob Phase")
                 {
