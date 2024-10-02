@@ -1,10 +1,5 @@
-codeunit 50101 "HISExt. Sales Line"
+codeunit 50101 HISExtSalesLine
 {
-    var
-        DimensionManagement: Codeunit DimensionManagement;
-
-
-
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnValidateNoOnCopyFromTempSalesLine, '', false, false)]
     local procedure KeepAdvanceEntryNoOnValidateNoOnCopyFromTempSalesLine(var SalesLine: Record "Sales Line"; var TempSalesLine: Record "Sales Line" temporary)
     begin
@@ -52,7 +47,6 @@ codeunit 50101 "HISExt. Sales Line"
     var
         Job: Record Job;
         SalesSetup: Record "Sales & Receivables Setup";
-        UserSetup: Record "User Setup";
     begin
         if Rec.IsTemporary then
             exit;

@@ -210,7 +210,7 @@ permissionset 50000 HISAllHISObjects
         codeunit "HISExt. Purchase Header" = X,
         codeunit "HISExt. Release Sales Document" = X,
         codeunit "HISExt. Sales-Post" = X,
-        codeunit "HISExt. Sales Line" = X,
+        codeunit HISExtSalesLine = X,
         codeunit "HISExt. ZDE-Header" = X,
         codeunit HISExtAdvanceDocCreationPurch = X,
         codeunit HISExtAdvanceDocCreationSales = X,

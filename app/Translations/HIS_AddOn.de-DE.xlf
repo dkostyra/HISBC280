@@ -1819,7 +1819,6 @@
           <source>%1 must not be negative.</source>
           <target>Der %1 darf nicht negativ sein.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISEPlan BOM Import - NamedType TakeOverQtyNegativeErr</note>
         </trans-unit>
         <trans-unit id="Table 3779926523 - Field 636392376 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -9014,14 +9013,12 @@
           <source>Do you want to update Dimensions in Purchase Documents ?</source>
           <target>Möchten Sie die Dimensionen in Einkaufsbelegen aktualisieren?</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HIS Management - NamedType ConfChangeDimPurchQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 884933931 - NamedType 421360112" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to update Dimensions in Sales Documents ?</source>
           <target>Möchten Sie die Dimensionen in Verkaufsbelegen aktualisieren?</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HIS Management - NamedType ConfChangeDimSalesQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 884933931 - NamedType 1187505905" size-unit="char" translate="yes" xml:space="preserve">
@@ -9034,7 +9031,6 @@
           <source>Do you want to create new Job Budget Lines for unassigned Job Document Lines?</source>
           <target>Möchten Sie neue Budgetzeilen für nicht zugewiesene Projektlieferzeilen erstellen?</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HIS Management - NamedType ConfUpdateBudgetQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 884933931 - NamedType 3582334524" size-unit="char" translate="yes" xml:space="preserve">
@@ -9047,35 +9043,30 @@
           <source>Field Customer Reference must be equal for each Sales Line of the Document (%1 &lt;&gt; %2).</source>
           <target>Das Feld Kundenreferenz muss für jede Verkaufszeile gleich sein (%1 &lt;&gt; %2).</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HIS Management - Method CheckCustomerReference - NamedType CustRefErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 884933931 - Method 794829867 - NamedType 2624466654" size-unit="char" translate="yes" xml:space="preserve">
           <source>Active Customer Reference %1 was not found for Job No. %2</source>
           <target>Aktive Kundenreferenz %1 wurde für Projekt %2 nicht gefunden</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HIS Management - Method CheckCustomerReference - NamedType NoCustRefFoundErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 884933931 - Method 957179067 - NamedType 1027608621" size-unit="char" translate="yes" xml:space="preserve">
           <source>The order Value %1 is less than Min. Order Value %2. Do you want to continue?</source>
           <target>Der Bestellwert %1 ist geringer als der Mindestbestellwert %2. Möchten Sie dennoch fortfahren?</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HIS Management - Method CheckMinOrderValue - NamedType TextMinOrdValQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 884933931 - Method 4217715241 - NamedType 2270756580" size-unit="char" translate="yes" xml:space="preserve">
           <source>The Sum Invoices for Job %1 is %2 higher than the Order Amount. Do you want to continue?</source>
           <target>Summe Faktura zu Projekt %1 ist um %2 größer als Auftragswerte. Möchten Sie dennoch fortfahren?</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HIS Management - Method CheckSalesAmtwithPSP - NamedType ConfPSASalesAmtQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 884933931 - Method 4217715241 - NamedType 2457183000" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process was stopped by User.</source>
           <target>Die Verarbeitung wurde vom Benutzer unterbrochen.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HIS Management - Method CheckSalesAmtwithPSP - NamedType EndProcessTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 884933931 - Method 3147202635 - NamedType 3331268062" size-unit="char" translate="yes" xml:space="preserve">
@@ -9100,14 +9091,12 @@
           <source>You joined Responsibility Center %1 %2</source>
           <target>Sie sind der Zuständigkeitseinheit %1 %2 beigetreten.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HIS Management - Method SetResponsibilityCenter - NamedType RespCenterInfoMessageMsg</note>
         </trans-unit>
         <trans-unit id="Codeunit 794049372 - Method 4026405964 - NamedType 3350928328" size-unit="char" translate="yes" xml:space="preserve">
           <source>Updating Items: ####################1# ####################2#</source>
           <target>Artikel werden aktualisiert: ####################1# ####################2#</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HIS Nonstock Item Mgt. - Method OnAfterImportNSItem - NamedType ItemUpdateTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 2732338143 - NamedType 3849481163" size-unit="char" translate="yes" xml:space="preserve">
@@ -9168,14 +9157,12 @@
           <source>ToDo %1 identified.</source>
           <target>Aufgabe %1 identifiziert.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISDC Find Work Package - Method OnRun - NamedType ToDoIdentTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 3655196989 - Method 1665861916 - NamedType 2292782394" size-unit="char" translate="yes" xml:space="preserve">
           <source>ToDo for Vendor %1 could not be identified</source>
           <target>Aufgabennr. zu Kreditor %1 konnte nicht identifiziert werden.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISDC Find Work Package - Method OnRun - NamedType VendNotIdentTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 319768935 - NamedType 99028757" size-unit="char" translate="yes" xml:space="preserve">
@@ -9188,168 +9175,144 @@
           <source>BOM %1 created.</source>
           <target>Stückliste %1 angelegt.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISEPlan Mgt - NamedType BOMCretedTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1957401206 - NamedType 224923032" size-unit="char" translate="yes" xml:space="preserve">
           <source>BOM %1 exported.</source>
           <target>Stückliste %1 exportiert.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISEPlan Mgt - NamedType BOMExportTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1957401206 - NamedType 956365759" size-unit="char" translate="yes" xml:space="preserve">
           <source>BOM %1 imported.</source>
           <target>Stückliste %1 importiert.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISEPlan Mgt - NamedType BOMImportTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1957401206 - NamedType 1240424255" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item %1 created.</source>
           <target>Artikel %1 angelegt.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISEPlan Mgt - NamedType ItemCreatedTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1957401206 - NamedType 2286452939" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item %1 exported.</source>
           <target>Artikel %1 exportiert.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISEPlan Mgt - NamedType ItemExportTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1957401206 - NamedType 695247172" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item %1 imported.</source>
           <target>Artikel %1 importiert.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISEPlan Mgt - NamedType ItemImportTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1957401206 - Method 10753757 - NamedType 1645660840" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job %1 not found</source>
           <target>Projekt %1 konnte nicht gefunden werden]</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISEPlan Mgt - Method CheckBOMforLine - NamedType JobNotFoundTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1957401206 - Method 10753757 - NamedType 1098023972" size-unit="char" translate="yes" xml:space="preserve">
           <source>Work Package %1 of Job %2 not found</source>
           <target>Arbeitspaket %1 ist im Projekt %2 nicht vorhanden</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISEPlan Mgt - Method CheckBOMforLine - NamedType WorkPackageNotFoundTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1957401206 - Method 10753757 - NamedType 2195264554" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item %1 (%2) was not found</source>
           <target>Artikel %1 (%2) konnte nicht gefunden werden</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISEPlan Mgt - Method CheckBOMforLine - NamedType ItemNotFoundTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1957401206 - Method 1958115044 - NamedType 4174851453" size-unit="char" translate="yes" xml:space="preserve">
           <source>Checking Import ###########################1#</source>
           <target>Import Prüfung ###########################1#</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISEPlan Mgt - Method CheckItems - NamedType ImportCheckTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1957401206 - Method 54153719 - NamedType 2195264554" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item %1 (%2) was not found</source>
           <target>Artikel %1 (%2) konnte nicht gefundne werden</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISEPlan Mgt - Method CheckItemsForLine - NamedType ItemNotFoundTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1957401206 - Method 54153719 - NamedType 672891075" size-unit="char" translate="yes" xml:space="preserve">
           <source>Unit of Measure %1 was not found</source>
           <target>Einheit %1 konnte nicht gefunden werden</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISEPlan Mgt - Method CheckItemsForLine - NamedType ItemUoMNotFoundTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1957401206 - Method 54153719 - NamedType 741010705" size-unit="char" translate="yes" xml:space="preserve">
           <source>Vendor %1 not found</source>
           <target>Kreditor %1 konnte nicht gefunden werden</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISEPlan Mgt - Method CheckItemsForLine - NamedType VendorNotFoundTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1957401206 - Method 54153719 - NamedType 314159073" size-unit="char" translate="yes" xml:space="preserve">
           <source>Manufacturer %1 was created</source>
           <target>Hersteller %1 wurde angelegt</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISEPlan Mgt - Method CheckItemsForLine - NamedType ManufacturerCreatedTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1957401206 - Method 54153719 - NamedType 4162338454" size-unit="char" translate="yes" xml:space="preserve">
           <source>ERP Item No. %1 does not match</source>
           <target>ERP Artikelnummer %1 stimmt nicht überein</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISEPlan Mgt - Method CheckItemsForLine - NamedType ItemNoNotMatchTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1957401206 - Method 54153719 - NamedType 3687462790" size-unit="char" translate="yes" xml:space="preserve">
           <source>Description 2 will be changed to %1</source>
           <target>Beschreibung 2 wird geändert zu %1</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISEPlan Mgt - Method CheckItemsForLine - NamedType ItemDescr2ChangeTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1957401206 - Method 54153719 - NamedType 3239489184" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Unit of Measure will be changed from %1 to %2</source>
           <target>Einheit wird geändert von %1 zu %2</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISEPlan Mgt - Method CheckItemsForLine - NamedType ItemUoMChangeTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1957401206 - Method 2347656736 - NamedType 3577081570" size-unit="char" translate="yes" xml:space="preserve">
           <source>Processing Import ###############################1#</source>
           <target>Import Verarbeitung ###############################1#</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISEPlan Mgt - Method CreateBOM - NamedType ImportProcessingTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1957401206 - Method 2347656736 - NamedType 2917195589" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Budget To-Do No. %1 updated</source>
           <target>Projektbudget Aufgabennummer %1 aktualisiert</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISEPlan Mgt - Method CreateBOM - NamedType JobBudgetUpdateTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1957401206 - Method 2347656736 - NamedType 1122637154" size-unit="char" translate="yes" xml:space="preserve">
           <source>PSP-Line of Job %1 with Work Package %2 was not found</source>
           <target>PSP Zeile von Projekt %1 mit Arbeitspaket %2 konnte nicht gefunden werden</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISEPlan Mgt - Method CreateBOM - NamedType PSPLineNotFoundTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1957401206 - Method 2725501334 - NamedType 2195264554" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item %1 (%2) was not found</source>
           <target>Artikel %1 (%2) k</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISEPlan Mgt - Method CreateItems - NamedType ItemNotFoundTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1957401206 - Method 2725501334 - NamedType 672891075" size-unit="char" translate="yes" xml:space="preserve">
           <source>Unit of Measure %1 was not found</source>
           <target>Einheit %1 konnte nichtgefunden werden</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISEPlan Mgt - Method CreateItems - NamedType ItemUoMNotFoundTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1957401206 - Method 2725501334 - NamedType 741010705" size-unit="char" translate="yes" xml:space="preserve">
           <source>Vendor %1 not found</source>
           <target>Kreditor %1 konnte nicht gefunden werden</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISEPlan Mgt - Method CreateItems - NamedType VendorNotFoundTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1957401206 - Method 2725501334 - NamedType 3577081570" size-unit="char" translate="yes" xml:space="preserve">
           <source>Processing Import #############################1#</source>
           <target>Import Verarbeitung #############################1#</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISEPlan Mgt - Method CreateItems - NamedType ImportProcessingTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 3392726120 - NamedType 3767940711" size-unit="char" translate="yes" xml:space="preserve">
@@ -9399,18 +9362,6 @@
           <target>Soll das bisherige Gewicht %2 von Artikel %1 auf %3 geändert werden?</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExt. Item Jnl.-Check Line - NamedType ChangeItemNetWeightQst</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4138876625 - Method 1096295820 - NamedType 318371863" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Please remove Dimension %1 %2 from Line %3.</source>
-          <target>Dimension %1 %2 muss von Zeilennr. %3 entfernt werden.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExt. Purch. Post - Method CheckStatusOnBeforeConfirmPost - NamedType ErrDimExists</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4138876625 - Method 1096295820 - NamedType 3287515372" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Please add Dimension %1 %2 to Line %3.</source>
-          <target>Dimension %1 %2  muss angegeben werden in Zeilennr. %3.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExt. Purch. Post - Method CheckStatusOnBeforeConfirmPost - NamedType ErrDimNotExists</note>
         </trans-unit>
         <trans-unit id="Codeunit 575705644 - NamedType 1276858914" size-unit="char" translate="yes" xml:space="preserve">
           <source>The Order Field %1 %2 is different to existing Value %3. Do you want to update Invoice Header?</source>
@@ -9514,6 +9465,24 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExtPurchaseLine - Method SendPromisedReceiptMail - NamedType txtSendMail</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1937776378 - Method 1457281350 - NamedType 1210317888" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 %2 %3 Order %4 %5 %6 %7 %8 %9 %10</source>
+          <target>%1 %2 %3 Bestellung %4 %5 %6 %7 %8 %9 %10</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExtPurchaseLine - Method SendPromisedReceiptMail - NamedType OrderLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1065982561 - Method 1565414135 - NamedType 318371863" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please remove Dimension %1 %2 from Line %3.</source>
+          <target>Dimension %1 %2 muss von Zeilennr. %3 entfernt werden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExtPurchPost - Method CheckDimensions - NamedType ErrDimExists</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1065982561 - Method 1565414135 - NamedType 3287515372" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please add Dimension %1 %2 to Line %3.</source>
+          <target>Dimension %1 %2  muss angegeben werden in Zeilennr. %3.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExtPurchPost - Method CheckDimensions - NamedType ErrDimNotExists</note>
+        </trans-unit>
         <trans-unit id="Codeunit 34306991 - NamedType 1619726780" size-unit="char" translate="yes" xml:space="preserve">
           <source>In Table %1 the Global Dimension %2 differs from the value from the Dimension Set.</source>
           <target>In Tabelle %1 weicht die Globale Dimension %2 vom Wert aus dem Dimensionsset ab.</target>
@@ -9560,35 +9529,30 @@
           <source>\\Any subsequent steps will have to be performed manually.</source>
           <target>\\Ein Folgeschritt muss manuell ausgeführt werden.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISGuarantee - Register - NamedType ManualPerformTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 3071394632 - NamedType 2728941909" size-unit="char" translate="yes" xml:space="preserve">
           <source>The following error occurred when performing %1 on %2 %3:\\%4</source>
           <target>Beim Ausführen von %1 auf %2 %3: \\%4 ist der folgende Fehler aufgetreten</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISGuarantee - Register - NamedType ShowErrorTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 3641714650 - NamedType 2016672655" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 is already open.</source>
           <target>%1 ist bereits geöffnet.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISGuarantee - Reopen - NamedType OpenMsg</note>
         </trans-unit>
         <trans-unit id="Codeunit 3641714650 - NamedType 1340138959" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to reopen the document?</source>
           <target>Möchten Sie den Beleg erneut öffnen?</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISGuarantee - Reopen - NamedType ReopenQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 46919178 - NamedType 1916287837" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 cannot be '%2' on %3 %4</source>
           <target>%1 darf nicht %2 sein auf %3 %4</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISGuarantee - Validation - NamedType MessageTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 2001634708 - NamedType 3110698243" size-unit="char" translate="yes" xml:space="preserve">
@@ -9613,21 +9577,18 @@
           <source>Import cancelled by user</source>
           <target>Der Import wurde vom Benutzer abgebrochen.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISImport PSP with Budget - NamedType CancelLabelErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1547825525 - NamedType 2287853230" size-unit="char" translate="yes" xml:space="preserve">
           <source>Creating PSP #####1</source>
           <target>Erstelle PSP #####1</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISImport PSP with Budget - NamedType PspProcessingLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1547825525 - NamedType 1548193662" size-unit="char" translate="yes" xml:space="preserve">
           <source>Workpackage %1 not found</source>
           <target>Arbeitspaket %1 konnte nicht gefunden werden.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISImport PSP with Budget - NamedType WorkPackageNotFoundLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3047016798 - Method 3153185419 - NamedType 4008318432" size-unit="char" translate="yes" xml:space="preserve">
@@ -9750,81 +9711,34 @@
           <note from="Developer" annotates="general" priority="2">Möchten Sie die markierten Posten stornieren?</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISKVSKBAComLib - Method CancelJobComEntries - NamedType HISSelectEntriesQst</note>
         </trans-unit>
-        <trans-unit id="Codeunit 4041657996 - NamedType 1047105883" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BOM %1 created.</source>
-          <target>Stückliste %1 angelegt.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISKWP Mgt - NamedType BOMCretedTxt</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4041657996 - NamedType 224923032" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BOM %1 exported.</source>
-          <target>Stückliste %1 exportiert.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISKWP Mgt - NamedType BOMExportTxt</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4041657996 - NamedType 956365759" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BOM %1 imported.</source>
-          <target>Stückliste %1 importiert.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISKWP Mgt - NamedType BOMImportTxt</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4041657996 - NamedType 1240424255" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item %1 created.</source>
-          <target>Artikel %1 angelegt.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISKWP Mgt - NamedType ItemCreatedTxt</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4041657996 - NamedType 2286452939" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item %1 exported.</source>
-          <target>Artikel %1 exportiert.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISKWP Mgt - NamedType ItemExportTxt</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4041657996 - NamedType 695247172" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item %1 imported.</source>
-          <target>Artikel %1 importiert.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISKWP Mgt - NamedType ItemImportTxt</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4041657996 - Method 512348875 - NamedType 3444380308" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 3166091911 - Method 512348875 - NamedType 3444380308" size-unit="char" translate="yes" xml:space="preserve">
           <source>"BEDI ""%1"""</source>
           <target>"BEDI ""%1"""</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISKWP Mgt - Method FindPDFFile - NamedType BEDILbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISKWPManagement - Method FindPDFFile - NamedType BEDILbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3599785740 - NamedType 213800150" size-unit="char" translate="yes" xml:space="preserve">
           <source>Reference Date for Audit Sequence too old.</source>
           <target>Das Referenzdatum für die Audit Sequenz ist zu alt.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISNew Audit Management - NamedType AuditExpiredTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 3599785740 - Method 142292172 - NamedType 2185115973" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Status %1 is not allowed for audit type %2.</source>
           <target>Projektstatus %1 is für Audit Art %2 nicht erlaubt.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISNew Audit Management - Method CreateAuditFct - NamedType JobStatusNotAllowedErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 3599785740 - Method 142292172 - NamedType 256958176" size-unit="char" translate="yes" xml:space="preserve">
           <source>No audit reference found for %1.</source>
           <target>Für %1 wurde keine Auditreferenz gefunden.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISNew Audit Management - Method CreateAuditFct - NamedType NoAuditReferenceFoundErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 3599785740 - Method 142292172 - NamedType 3204431828" size-unit="char" translate="yes" xml:space="preserve">
           <source>No Audit Type has been found with filter %1.</source>
           <target>Es wurde keine Auditart gefunden mit Filter %1.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISNew Audit Management - Method CreateAuditFct - NamedType NoAuditTypeFoundInFilterErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 3599785740 - Method 1032119909 - NamedType 2014091139" size-unit="char" translate="yes" xml:space="preserve">
@@ -10131,28 +10045,24 @@
           <source>%1 is related to %2 %3 and/or %5 is related to %2 %6. Your identification is setup to process from %2 %4.</source>
           <target>%1 bezieht sich auf %2 %3 und/oder %5 bezieht sich auf %2 %6. Ihre Identifikation ist so eingestellt, dass von %2 %4 verarbeitet wird.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUserManagement - Method GetJobRespCenter - NamedType PSA001Txt</note>
         </trans-unit>
         <trans-unit id="Codeunit 3801623964 - Method 2964737010 - NamedType 3751297251" size-unit="char" translate="yes" xml:space="preserve">
           <source>customer</source>
           <target>Debitor</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUserManagement - Method GetJobRespCenter - NamedType CustTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 3801623964 - Method 2964737010 - NamedType 3881657419" size-unit="char" translate="yes" xml:space="preserve">
           <source>vendor</source>
           <target>Kreditor</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUserManagement - Method GetJobRespCenter - NamedType VendTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 3801623964 - Method 2964737010 - NamedType 3686368837" size-unit="char" translate="yes" xml:space="preserve">
           <source>This document will be processed in your %2.</source>
           <target>Dieser Beleg wird in Ihrer %2 bearbeitet.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUserManagement - Method GetJobRespCenter - NamedType ProcessingTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 3023113722 - Method 1383041525 - NamedType 3708643466" size-unit="char" translate="yes" xml:space="preserve">
@@ -10173,23 +10083,17 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISWorkflow Nofification Mgt. - Method CreateRecordNotesOnAfterCalcWorkflowStatus - NamedType ManualCompleteTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 3746932125 - NamedType 2822571245" size-unit="char" translate="yes" xml:space="preserve">
-          <source>%1 muss in %2, für eine aktivierte Feiertagsgenehmigung, einen Wert enthalten.</source>
-          <target>%1 muss in %2, für eine aktivierte Feiertagsgenehmigung, einen Wert enthalten.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISZDE Release Management - NamedType AccountClassInvalidErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3746932125 - NamedType 71578458" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 1040453429 - NamedType 71578458" size-unit="char" translate="yes" xml:space="preserve">
           <source>No approval account was found.  This is required for the activated vacation approval.</source>
           <target>Es wurde kein Genehmigungskonto gefunden. Dies ist zwingend notwendig für die aktivierte Feiertagsgenehmigung.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISZDE Release Management - NamedType NoTimeAccountFoundErr</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISZDEReleaseManagement - NamedType NoTimeAccountFoundErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 3746932125 - NamedType 791438781" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 1040453429 - NamedType 791438781" size-unit="char" translate="yes" xml:space="preserve">
           <source>Time posting on a Sunday or holiday without approval is not allowed. Please make a request via soft terminal!</source>
           <target>Zeitbuchung an einem Sonn.-, oder Feiertag ohne Genehmigung nicht möglich, bitte einen Antrag per Soft-Terminal stellen!</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISZDE Release Management - NamedType PostingNotApprovedErr</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISZDEReleaseManagement - NamedType PostingNotApprovedErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1870739785 - NamedType 129821618" size-unit="char" translate="yes" xml:space="preserve">
           <source>The SAP interface setup is not correct.</source>
@@ -10219,7 +10123,6 @@
           <source>Supplement Number %1 is already present. Do you want to overwrite existing PSP Lines? Otherwise, new PSP Lines or Budget Lines will be added.</source>
           <target>Nachtragsnummer %1 existiert bereits. Möchten Sie die bestehenden PSP Zeilen überschreiben? Andernfalls werden neue PSP- oder Budgetzeilen hinzugefügt.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit ImportPSPShortCalculation - Method CheckNachtrag - NamedType ConfOverwriteQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 2445496031 - NamedType 187812032" size-unit="char" translate="yes" xml:space="preserve">
@@ -10256,21 +10159,18 @@
           <source>Do you want to change %1?</source>
           <target>Möchten Sie %1 ändern?</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Purch. Doc. Posting Group Mgt. - NamedType ChangeQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 3722674549 - NamedType 351531246" size-unit="char" translate="yes" xml:space="preserve">
           <source>If you change %1 in related %2 %3, the existing purchase lines will be deleted and new purchase lines based on the new information in the header will be created.\\</source>
           <target>Wenn Sie %1 in der verknüpften %2 %3 ändern, werden vorhandene Einkaufszeilen gelöscht und neue Einkaufszeilen basierend auf den neuen Informationen des Kopfes werden erstellt.\\</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Purch. Doc. Posting Group Mgt. - NamedType ConfQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 3722674549 - NamedType 3707763768" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 won't changed in %2 %3.</source>
           <target>%1 wurde in %2 %3 nicht geändert.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Purch. Doc. Posting Group Mgt. - NamedType NoChangesInRelatedDocTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 2309517945 - NamedType 3614045650" size-unit="char" translate="yes" xml:space="preserve">
@@ -11999,35 +11899,30 @@
           <source>It is not possible to edit released documents</source>
           <target>Freigegebene Dokumente können nicht geändert werden.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - NamedType ReleasedErr</note>
         </trans-unit>
         <trans-unit id="Page 3955040463 - Method 1100084623 - NamedType 1195649509" size-unit="char" translate="yes" xml:space="preserve">
           <source>Update View Formula?</source>
           <target>Ansichtsformel aktualisieren?</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - Method ValidateViewFormula - NamedType ConfUpdateQst</note>
         </trans-unit>
         <trans-unit id="Page 3955040463 - Method 1100084623 - NamedType 4139432870" size-unit="char" translate="yes" xml:space="preserve">
           <source>,%1=FILTER(</source>
           <target>,%1=Filter(</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - Method ValidateViewFormula - NamedType FilterLbl</note>
         </trans-unit>
         <trans-unit id="Page 3955040463 - Method 1100084623 - NamedType 2003892702" size-unit="char" translate="yes" xml:space="preserve">
           <source>WHERE(%1=CONST(</source>
           <target>WHERE(%1=CONST(</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - Method ValidateViewFormula - NamedType WhereConstLbl</note>
         </trans-unit>
         <trans-unit id="Page 3955040463 - Method 1100084623 - NamedType 341299265" size-unit="char" translate="yes" xml:space="preserve">
           <source>WHERE(%1=FILTER(</source>
           <target>WHERE(%1=FILTER(</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - Method ValidateViewFormula - NamedType WhereFilterLbl</note>
         </trans-unit>
         <trans-unit id="Page 3955040463 - Control 2349991090 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -12148,14 +12043,12 @@
           <source>Category_Process</source>
           <target>Kategorie Prozess</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - Action Category_Process - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3955040463 - Action 2234406979 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Category_Report</source>
           <target>Kategorie Report</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - Action Category_Report - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 442030181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -13704,14 +13597,12 @@
           <source>Directory Folder Construction Management</source>
           <target>Inhaltsverzeichnis Ordner Bauleitung</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action HISDirectoryContrMgt - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2407518768 - Action 2493799578 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Project label construction folder</source>
           <target>Projekt-Etikett Baumappe</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action HISProjectLabelConstr - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2407518768 - Action 323527398 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -14974,12 +14865,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page K-NAV PSP Import Sheet - Action Change Job Number - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2643106378 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Abgleich Rueckstellungen Neu</source>
-          <target>Abgleich Rückstellungen</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report Abgleich Rueckstellungen Neu - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Report 2829708863 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Aut. Create P.Ord. Conf. Rem.</source>
           <target>Automatische Bestellbestätingungsmahnung erstellen</target>
@@ -15706,18 +15591,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - NamedType Text000</note>
         </trans-unit>
-        <trans-unit id="Report 2834649885 - NamedType 3114637384" size-unit="char" translate="yes" xml:space="preserve">
-          <source>You must choose a Salesperson.</source>
-          <target>Sie müssen einen Verkäufer wählen.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - NamedType Text001</note>
-        </trans-unit>
-        <trans-unit id="Report 2834649885 - NamedType 3752334001" size-unit="char" translate="yes" xml:space="preserve">
-          <source>You must put in a Document Date Filter.</source>
-          <target>Sie müssen einen Belegdatumfilter angeben.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - NamedType Text002</note>
-        </trans-unit>
         <trans-unit id="Report 2834649885 - NamedType 95063322" size-unit="char" translate="yes" xml:space="preserve">
           <source>You must put in a Posting Date.</source>
           <target>Sie müssen ein Buchungsdatum angeben.</target>
@@ -15742,24 +15615,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - NamedType Text012</note>
         </trans-unit>
-        <trans-unit id="Report 2834649885 - NamedType 595389760" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Calculation for</source>
-          <target>Abrechnung für</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - NamedType Text19009275</note>
-        </trans-unit>
-        <trans-unit id="Report 2834649885 - NamedType 3428804562" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Other document filters:</source>
-          <target>Weitere Belegfilter:</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - NamedType Text19014806</note>
-        </trans-unit>
-        <trans-unit id="Report 2834649885 - NamedType 961746966" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Data for Journal:</source>
-          <target>Daten für Buchblatt:</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - NamedType Text19051443</note>
-        </trans-unit>
         <trans-unit id="Report 2834649885 - RequestPage 2516438534 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>As Salesperson Code</source>
           <target>Als Verkäufercode</target>
@@ -15772,29 +15627,29 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control Optionen - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2834649885 - Control 2316178363 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 2834649885 - Control 2615651908 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculation for</source>
           <target>Abrechnung für</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control CalculationForSP - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control CalculationForSPCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2834649885 - Control 2316178363 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 2834649885 - Control 2615651908 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source>Both Salesperson Codes,Salesperson Code,Salesperson Code 2</source>
           <target>Beide Verkäufercodes,Verkäufercode,Verkäufercode 2</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control CalculationForSP - Property OptionCaption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control CalculationForSPCtrl - Property OptionCaption</note>
         </trans-unit>
-        <trans-unit id="Report 2834649885 - Control 3199269537 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 2834649885 - Control 1701462490 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>ConsiderCredit Memos only if  Cust.-Ledger Entry has Status</source>
           <target>Gutschriften nur berücksichtigen wenn Debitorposten Status:</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control CreditMemoStatusOnly - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control CreditMemoStatusOnlyCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2834649885 - Control 3199269537 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 2834649885 - Control 1701462490 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source>Open or Closed,Open Entries only,Closed Entries Only</source>
           <target>Offen oder geschlossen,Nur Offene Posten,Nur Geschlossen Posten</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control CreditMemoStatusOnly - Property OptionCaption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control CreditMemoStatusOnlyCtrl - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Report 2834649885 - Control 2549183509 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Data for Journal:</source>
@@ -15808,11 +15663,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control PostDate - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2834649885 - Control 1529154770 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 2834649885 - Control 253289573 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posting Description</source>
           <target>Buchungsbeschreibung</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control PostDescript - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control PostDescripCtrl - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2834649885 - Control 3415812874 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Other document filters:</source>
@@ -15820,23 +15675,23 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control Weitere Belegfilter: - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2834649885 - Control 4158390592 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 2834649885 - Control 2603239591 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Document Date Filter</source>
           <target>Belegdatumfilter</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control DocDateFilter - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control DocDateFilterCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2834649885 - Control 1444385427 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 2834649885 - Control 4127523308 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Consider Invoices only if  Cust.-Ledger Entry has Status</source>
           <target>Rechnungen nur berücksichtigen wenn Debitorposten Status:</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control InvoiceStatusOnly - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control InvoiceStatusOnlyCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2834649885 - Control 1444385427 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 2834649885 - Control 4127523308 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source>Open or Closed,Open Entries only,Closed Entries Only</source>
           <target>Offen oder geschlossen,Nur Offene Posten,Nur Geschlossen Posten</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control InvoiceStatusOnly - Property OptionCaption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISBuild up Job Commission - Control InvoiceStatusOnlyCtrl - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Report 387560325 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate CashPool</source>
@@ -16084,23 +15939,23 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISItem Label - Control Options - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 1227747371 - Control 1722142039 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 1227747371 - Control 1347426080 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>No of Labels per item</source>
           <target>Anzahl Etiketten pro Artikel</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISItem Label - Control NoOfLabels - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISItem Label - Control NoOfLabelsCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 1227747371 - Control 2329705658 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 1227747371 - Control 49282865 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Start in column</source>
           <target>Startspalte</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISItem Label - Control StartColumn - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISItem Label - Control StartColumnCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 1227747371 - Control 1183649254 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 1227747371 - Control 617828909 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Start in row</source>
           <target>Startzeile</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISItem Label - Control StartRow - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISItem Label - Control StartRowCtrl - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2565860731 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item/Value Entry Correction</source>
@@ -16108,17 +15963,17 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISItem/Value Entry Correction - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2565860731 - Control 332802016 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 2565860731 - Control 1979249047 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item No.</source>
           <target>Artikelnr.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISItem/Value Entry Correction - Control ItemNo - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISItem/Value Entry Correction - Control ItemNoCtlr - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2565860731 - Control 3021489501 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 2565860731 - Control 3147225350 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Update Entries</source>
           <target>Posten aktualisieren</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISItem/Value Entry Correction - Control UpdateEntries - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISItem/Value Entry Correction - Control UpdateEntriesCtrl - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 3113622609 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Control 2 Excel</source>
@@ -16664,56 +16519,48 @@
           <source>Options</source>
           <target>Optionen</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control Options - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2148358533 - Control 2857803130 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Extended Job Reporting</source>
           <target>Erweiterte Projektauswertung</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control ExtendedReportGroup - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2148358533 - Control 39945437 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Max. Job Result to Full Cost</source>
           <target>Maximales Projektergebnis zu Vollkosten</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control MaxJobResultFullCostFilterCtrl - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2148358533 - Control 3337491391 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Min. Job Result to Full Cost</source>
           <target>Minimales Projektergebnis zu Vollkosten</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control MinJobResultFullCostFilterCtrl - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2148358533 - Control 4076562078 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Account Schedule</source>
           <target>Projektkontenschema</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control JobAccountScheduleCtrl - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2148358533 - Control 2813339295 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Date Filter</source>
           <target>Datumsfilter</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control DateFilterCtrl - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2148358533 - Control 4294305295 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Account Schedule Name</source>
           <target>Kontenschemaname</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control JobAccScheduleNameCtrl - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2148358533 - Control 650264327 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Column Layout Name</source>
           <target>Spaltenlayoutname</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control JobColumnLayoutNameCtrl - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2148358533 - Control 228374066 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -16732,49 +16579,42 @@
           <source>This Value will only be respected, if the reporting type "By Order Value" is chosen.</source>
           <target>Der Wert wird nur berücksichtigt, wenn die Auswertungsart "nach Auftragswert" gewählt wird.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control ReportingTypeAmtChoiceCtrl - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Report 2148358533 - Control 1338410016 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order Value (LCY) for Extended Reporting</source>
           <target>Auftragswert (MW) für umfangreiche Auswertung</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control ReportingTypeAmtChoiceCtrl - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2148358533 - Control 2867647512 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Manual Choice of Reporting Type</source>
           <target>Manuelle Wahl der Auswertungsart</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control ReportingTypeChoiceCtrl - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2148358533 - Control 1809264806 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Slim Job Reporting</source>
           <target>Abgespeckte Projektauswertung</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control SlimReportGroup - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2148358533 - Control 1428425710 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Max. Remaining Budget</source>
           <target>Maximales Restbudget</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control MaxRemBudgetFilterCtrl - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2148358533 - Control 2274530880 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Min. Remaining Budget</source>
           <target>Minimales Restbudget</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control MinRemBudgetFilterCtrl - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2148358533 - Control 842954776 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Update Job Account Entries</source>
           <target>Projektkontoposten aktualisieren</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control UpdateJobAccEntriesCtrl - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 286248925 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -17393,63 +17233,54 @@
           <source>%1 imported Values changed.</source>
           <target>Es wurden %1 geänderte Werte importiert.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISX2Excel - NamedType ChabgedValuesMsg</note>
         </trans-unit>
         <trans-unit id="Report 2645057153 - NamedType 3417923704" size-unit="char" translate="yes" xml:space="preserve">
           <source>Date Filter</source>
           <target>Datumsfilter</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISX2Excel - NamedType DateFilterTxt</note>
         </trans-unit>
         <trans-unit id="Report 2645057153 - NamedType 3180069302" size-unit="char" translate="yes" xml:space="preserve">
           <source>Import Reference Error: There are multiple records found in view %1 of Table %2</source>
           <target>Import Referenz Fehler: Es wurden mehrere Datensätze in der Ansicht %1 von Tabelle %2 gefunden</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISX2Excel - NamedType ImpReferenceErr</note>
         </trans-unit>
         <trans-unit id="Report 2645057153 - NamedType 2118835684" size-unit="char" translate="yes" xml:space="preserve">
           <source>#0</source>
           <target>#0</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISX2Excel - NamedType IntFormatTxt</note>
         </trans-unit>
         <trans-unit id="Report 2645057153 - NamedType 203420547" size-unit="char" translate="yes" xml:space="preserve">
           <source>No records found in Filter %1</source>
           <target>Es wurden keine Daten im Filter %1 gefunden.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISX2Excel - NamedType NoRecFoundInFilterErr</note>
         </trans-unit>
         <trans-unit id="Report 2645057153 - NamedType 966607575" size-unit="char" translate="yes" xml:space="preserve">
           <source>#,##0.00</source>
           <target>#,##0.00</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISX2Excel - NamedType NumFormatTxt</note>
         </trans-unit>
         <trans-unit id="Report 2645057153 - NamedType 3403918908" size-unit="char" translate="yes" xml:space="preserve">
           <source>The File you want to import is assigned to Report %1. It is not possible to import with Report %2</source>
           <target>Die zu importierende Datei gehört zu Report %1 und kann nicht mit Report %2 importiert werden.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISX2Excel - NamedType WrongFileErr</note>
         </trans-unit>
         <trans-unit id="Report 2645057153 - Method 1485822764 - NamedType 3051314275" size-unit="char" translate="yes" xml:space="preserve">
           <source>SUM(%1%2:%3%4)</source>
           <target>SUM(%1%2:%3%4)</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISX2Excel - Method AddTotals - NamedType SumLbl</note>
         </trans-unit>
         <trans-unit id="Report 2645057153 - Method 821075401 - NamedType 2107518235" size-unit="char" translate="yes" xml:space="preserve">
           <source>'</source>
           <target>'</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISX2Excel - Method GetKeyValuesForRecRef - NamedType SubStrTxt</note>
         </trans-unit>
         <trans-unit id="Report 2645057153 - Method 1418396712 - NamedType 1904354539" size-unit="char" translate="yes" xml:space="preserve">
@@ -17462,7 +17293,6 @@
           <source>'</source>
           <target>'</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISX2Excel - ReportDataItem Integer - Method OnAfterGetRecord - NamedType SubStrTxt</note>
         </trans-unit>
         <trans-unit id="Report 2645057153 - Control 684242166 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -17799,7 +17629,6 @@
           <source>%1 Records sent</source>
           <target>%1 Datensätze gesendet</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">XmlPort HISImport General Ledger Data - Method OnPostXmlPort - NamedType SentTxt</note>
         </trans-unit>
         <trans-unit id="XmlPort 1024275488 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -18276,11 +18105,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISGeneral Posting Setup Card - Control HISManufacturing - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 1730000862 - Action 1411460973 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2912733748">
+        <trans-unit id="PageExtension 1730000862 - Action 3975927973 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2912733748">
           <source>KWP Import</source>
           <target>KWP Import</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISIncomingDocAttachFactBox - Action HISKWP Import - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISIncomingDocAttachFactBox - Action HISKWPImport - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1900704360 - Control 4266201246 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2789319530">
           <source>Formatted Preview</source>
@@ -18496,7 +18325,6 @@
           <source>Advance Balance</source>
           <target>Anzahlungssaldo</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJob Card - Control AdvanceBalance - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 709570435 - Control 2148358533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4010542053">
@@ -18685,28 +18513,10 @@
           <note from="Developer" annotates="general" priority="2">Ausgewählte Zeilen kopieren</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSADVAdvancePlanningChart - Action HISCopySelectedLines - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 50130912 - Action 1954745777 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1440566234">
-          <source>Create Sales Invoice</source>
-          <target>Verkaufsrechnung erstellen</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSADVAdvancePlanningChart - Action HISCreateSalesInvoice - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 50130912 - Action 1954745777 - Method 1377591017 - NamedType 2737831180" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 50130912">
-          <source>Invoice %1 created.</source>
-          <target>Rechnung %1 erstellt</target>
-          <note from="Developer" annotates="general" priority="2">Anzahlungsrechnung %1 erstellt.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSADVAdvancePlanningChart - Action HISCreateSalesInvoice - Method OnAction - NamedType InvoiceCreatedMsg</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 50130912 - Action 1954745777 - Method 1377591017 - NamedType 1376976875" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 50130912">
-          <source>No Invoice created.</source>
-          <target>Es wurde keine Rechnung erstellt.</target>
-          <note from="Developer" annotates="general" priority="2">Keine Anz.Rechnung erstellt.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSADVAdvancePlanningChart - Action HISCreateSalesInvoice - Method OnAction - NamedType NoInvoiceCreatedMsg</note>
-        </trans-unit>
         <trans-unit id="PageExtension 50130912 - Control 1316768163 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1440566234">
           <source>Source Account Name</source>
           <target>Herkunftsname</target>
-          <note from="Developer" annotates="general" priority="2">Herkunfsname</note>
+          <note from="Developer" annotates="general" priority="2">Herkunftsname</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSADVAdvancePlanningChart - Control HISSourceAccountName - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 50130912 - Control 1191545317 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1440566234">
@@ -18732,12 +18542,6 @@
           <target>Restbetrag Einkauf (MW)</target>
           <note from="Developer" annotates="general" priority="2">Restbetrag Einkauf (MW)</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSADVAdvancePlanningChart - Control HISRemainingAmountLCYPurch - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 50130912 - Change 2545600720 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1440566234">
-          <source>Date of Invoice</source>
-          <target>Liefer- / Leistungsdatum</target>
-          <note from="Developer" annotates="general" priority="2">Liefer- / Leistungsdatum</note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSADVAdvancePlanningChart - Change DateofInvoice - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3596949716 - Action 4267064327 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 629554694">
           <source>Build up Individual Commission</source>
@@ -21673,6 +21477,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSADVAdvancePlanningEntry - Field HISRemaining Amount - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2535578152 - Change 1738779080 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3989418642">
+          <source>Efficiency Date</source>
+          <target>Liefer-/Leistungsdatum</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSADVAdvancePlanningEntry - Change Date of Invoice - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 4098018535 - Field 3315832532 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2334615673">
           <source>Job Commission</source>
           <target>Projektprovision</target>
@@ -24545,7 +24355,6 @@
           <source>Do you want to change in all ressources in this group field %1 to %2?</source>
           <target>Wollen Sie in allen dieser Gruppe zugeordneten Ressourcen das Feld %1 auf %2 aktualisieren?</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISResource Group - Field HISEffort Type Code - Method OnValidate - NamedType UpdateEffTypesInResQst</note>
         </trans-unit>
         <trans-unit id="TableExtension 523147405 - Field 905711509 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2925931323">
