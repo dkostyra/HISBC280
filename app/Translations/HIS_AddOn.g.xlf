@@ -7888,6 +7888,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExtPurchaseLine - Method SendPromisedReceiptMail - NamedType txtSendMail</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1937776378 - Method 1457281350 - NamedType 1210317888" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 %2 %3 Order %4 %5 %6 %7 %8 %9 %10</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExtPurchaseLine - Method SendPromisedReceiptMail - NamedType OrderLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1065982561 - Method 1565414135 - NamedType 318371863" size-unit="char" translate="yes" xml:space="preserve">
           <source>Please remove Dimension %1 %2 from Line %3.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -15423,24 +15428,9 @@
           <note from="Developer" annotates="general" priority="2">Ausgewählte Zeilen kopieren</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSADVAdvancePlanningChart - Action HISCopySelectedLines - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 50130912 - Action 1954745777 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1440566234">
-          <source>Create Sales Invoice</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSADVAdvancePlanningChart - Action HISCreateSalesInvoice - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 50130912 - Action 1954745777 - Method 1377591017 - NamedType 2737831180" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 50130912">
-          <source>Invoice %1 created.</source>
-          <note from="Developer" annotates="general" priority="2">Anzahlungsrechnung %1 erstellt.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSADVAdvancePlanningChart - Action HISCreateSalesInvoice - Method OnAction - NamedType InvoiceCreatedMsg</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 50130912 - Action 1954745777 - Method 1377591017 - NamedType 1376976875" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 50130912">
-          <source>No Invoice created.</source>
-          <note from="Developer" annotates="general" priority="2">Keine Anz.Rechnung erstellt.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSADVAdvancePlanningChart - Action HISCreateSalesInvoice - Method OnAction - NamedType NoInvoiceCreatedMsg</note>
-        </trans-unit>
         <trans-unit id="PageExtension 50130912 - Control 1316768163 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1440566234">
           <source>Source Account Name</source>
-          <note from="Developer" annotates="general" priority="2">Herkunfsname</note>
+          <note from="Developer" annotates="general" priority="2">Herkunftsname</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSADVAdvancePlanningChart - Control HISSourceAccountName - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 50130912 - Control 1191545317 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1440566234">
@@ -15462,11 +15452,6 @@
           <source>Remaining Amount Purchase (LCY)</source>
           <note from="Developer" annotates="general" priority="2">Restbetrag Einkauf (MW)</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSADVAdvancePlanningChart - Control HISRemainingAmountLCYPurch - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 50130912 - Change 2545600720 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1440566234">
-          <source>Date of Invoice</source>
-          <note from="Developer" annotates="general" priority="2">Liefer- / Leistungsdatum</note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSADVAdvancePlanningChart - Change DateofInvoice - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3596949716 - Action 4267064327 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 629554694">
           <source>Build up Individual Commission</source>
@@ -17912,6 +17897,11 @@
           <source>Remaining Amount (net) Sales</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSADVAdvancePlanningEntry - Field HISRemaining Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2535578152 - Change 1738779080 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3989418642">
+          <source>Efficiency Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSADVAdvancePlanningEntry - Change Date of Invoice - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 4098018535 - Field 3315832532 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2334615673">
           <source>Job Commission</source>
