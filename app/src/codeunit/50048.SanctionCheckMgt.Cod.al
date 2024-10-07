@@ -88,16 +88,27 @@ codeunit 50048 "HISSanction Check Mgt."
     end;
 
     local procedure IsCustSanctionCheckRequiredOnFinishMaintenance(Customer: Record Customer) SanctionCheckIsRequired: Boolean
+    var
+        HISSapSetup: record "HISSAP Interface Setup";
     begin
         SanctionCheckIsRequired := false;
-        // TODO  - entweder abhängig von Setup oder vom Status des Debitoren?
+        HISSapSetup.Get();
+        IF HISSapSetup."Sanction check active" then
+            SanctionCheckIsRequired := true;
+        IF Customer."HISSkip Sanction Check" then
+            SanctionCheckIsRequired := false;
         exit(SanctionCheckIsRequired);
     end;
 
     local procedure IsVendSanctionCheckRequiredOnFinishMaintenance(Vendor: Record Vendor) SanctionCheckIsRequired: Boolean
+    var
+        HISSapSetup: record "HISSAP Interface Setup";
     begin
         SanctionCheckIsRequired := false;
-        // TODO  - entweder abhängig von Setup oder vom Status des Kreditoren?
+        IF HISSapSetup."Sanction check active" then
+            SanctionCheckIsRequired := true;
+        IF Vendor."HISSkip Sanction Check" then
+            SanctionCheckIsRequired := false;
         exit(SanctionCheckIsRequired);
     end;
 
