@@ -48,7 +48,7 @@ table 50026 "HISExport KWP"
         {
             Caption = 'Document No.';
         }
-        field(12; Description; Text[50])
+        field(12; Description; Text[100])
         {
             Caption = 'Description';
         }

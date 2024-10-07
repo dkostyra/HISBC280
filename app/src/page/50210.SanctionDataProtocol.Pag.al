@@ -1,6 +1,7 @@
 page 50210 "HISSanction Data Protocol"
 {
     ApplicationArea = All;
+    UsageCategory = History;
     Caption = 'Sanction Data Protocol';
     PageType = List;
     SourceTable = "HISSanction Data Protocol";
@@ -33,10 +34,6 @@ page 50210 "HISSanction Data Protocol"
                     Editable = false;
                 }
                 field("Duration"; Rec.Duration)
-                {
-                    Editable = false;
-                }
-                field("Sanction Check Response"; Rec."Sanction Check Response")
                 {
                     Editable = false;
                 }

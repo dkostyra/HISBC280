@@ -1,12 +1,7 @@
 report 50053 HISX2Excel
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS105  2020-07-01  DAKO                 New Object.
+    UsageCategory = None;
 
     Caption = 'X2Excel';
     ProcessingOnly = true;
@@ -213,7 +208,6 @@ report 50053 HISX2Excel
                                     Row += 1;
                             end;
                         until RecRef.Next() = 0;
-                        RowRangeEnd := Row;
                         AddTotals();
                         if ExMapHeader."New Tab per Record" then
                             TempExcelBuf.AddNewSheet(CurrFieldRefText1)
@@ -227,11 +221,7 @@ report 50053 HISX2Excel
 
             trigger OnPreDataItem()
             var
-                MoreSheets: Boolean;
-                StartImport: Boolean;
-                lInS: InStream;
                 ImportReportNo: Integer;
-                SelectedFileName: Text[250];
             begin
                 RecIDCol := GetRecIDCol();
                 if bImport then begin
@@ -258,7 +248,6 @@ report 50053 HISX2Excel
                         Row := 6;
                     NextColumn := 1;
                     SetHeadlines();
-                    RowRangeSTart := 1
                 end;
                 if ((StrPos(ExMapHeader."View Formula", '%1') <> 0) and (ParameterValue = '')) then
                     Error('Bitte Parameterwert angeben');
@@ -370,8 +359,6 @@ report 50053 HISX2Excel
         RecIDCol: Integer;
         ReportNo: Integer;
         Row: Integer;
-        RowRangeEnd: Integer;
-        RowRangeSTart: Integer;
         NoRecFoundInFilterErr: Label 'No records found in Filter %1';
         ChabgedValuesMsg: Label '%1 imported Values changed.';
         ImpReferenceErr: Label 'Import Reference Error: There are multiple records found in view %1 of Table %2';
@@ -381,7 +368,7 @@ report 50053 HISX2Excel
         DateFilterTxt: Label 'Date Filter';
         FieldClass: Text[30];
         PeriodFilterText: Text[30];
-        CompName: Text[50];
+        CompName: Text;
         DateFilterText: Text[50];
         ParameterValue: Text[100];
         DateFilterValueCaption: Text[100];
@@ -620,7 +607,7 @@ report 50053 HISX2Excel
     end;
 
 
-    local procedure ConvertDate(pExMap: Record "HISExcel Mapping"; pTextValue: Text[100]) NewDate: Date
+    local procedure ConvertDate(pExMap: Record "HISExcel Mapping"; pTextValue: Text[250]) NewDate: Date
     var
         IntDay: Integer;
         IntMonth: Integer;
@@ -807,7 +794,7 @@ report 50053 HISX2Excel
         exit(RefRecFound);
     end;
 
-    local procedure GetKeyValues(var pKey1: Text[100]; var pKey2: Text[100]; var pKey3: Text[100]; var pKey4: Text[100]; var pKey5: Text[100]; var pKey6: Text[100]; var pKey7: Text[100]; var pExcelBuf: Record "Excel Buffer"): Boolean
+    local procedure GetKeyValues(var pKey1: Text[250]; var pKey2: Text[250]; var pKey3: Text[250]; var pKey4: Text[250]; var pKey5: Text[250]; var pKey6: Text[250]; var pKey7: Text[250]; var pExcelBuf: Record "Excel Buffer"): Boolean
     var
         TempExcelBufLoc: Record "Excel Buffer" temporary;
         ExMap: Record "HISExcel Mapping";
@@ -929,7 +916,7 @@ report 50053 HISX2Excel
         exit(pKey1 <> '');
     end;
 
-    local procedure GetKeyValuesForDetail(pRecID: RecordId; var pKey1: Text[50]; var pKey2: Text[50]; var pKey3: Text[50]; var pKey4: Text[50]; var pKey5: Text[50]; var pKey6: Text[50]; var pKey7: Text[50]; pExMap: Record "HISExcel Mapping")
+    local procedure GetKeyValuesForDetail(pRecID: RecordId; var pKey1: Text[250]; var pKey2: Text[250]; var pKey3: Text[250]; var pKey4: Text[250]; var pKey5: Text[250]; var pKey6: Text[250]; var pKey7: Text[250]; pExMap: Record "HISExcel Mapping")
     var
         RefRecRef: RecordRef;
         RefFieldRef1: FieldRef;
@@ -984,7 +971,7 @@ report 50053 HISX2Excel
         RefRecRef.Close();
     end;
 
-    local procedure GetKeyValuesForRecRef(pRecID: RecordId; var pKey1: Text[50]; var pKey2: Text[50]; var pKey3: Text[50]; var pKey4: Text[50]; var pKey5: Text[50]; var pKey6: Text[50]; var pKey7: Text[50])
+    local procedure GetKeyValuesForRecRef(pRecID: RecordId; var pKey1: Text[250]; var pKey2: Text[250]; var pKey3: Text[250]; var pKey4: Text[250]; var pKey5: Text[250]; var pKey6: Text[250]; var pKey7: Text[250])
     var
         lRecRef: RecordRef;
         FieldRef: FieldRef;
@@ -1172,15 +1159,15 @@ report 50053 HISX2Excel
         OptionPos: Integer;
         KeyRef: KeyRef;
         FieldType: Text[30];
-        tKey1: Text[50];
-        tKey2: Text[50];
-        tKey3: Text[50];
-        tKey4: Text[50];
-        tKey5: Text[50];
-        tKey6: Text[50];
-        tKey7: Text[50];
+        tKey1: Text[250];
+        tKey2: Text[250];
+        tKey3: Text[250];
+        tKey4: Text[250];
+        tKey5: Text[250];
+        tKey6: Text[250];
+        tKey7: Text[250];
         OptionValue: Text[100];
-        RecIDText: Text[100];
+        RecIDText: Text[250];
         lNewTxt: Text[250];
         lOldTxt: Text[250];
         OptionString: Text[250];
@@ -1850,21 +1837,19 @@ report 50053 HISX2Excel
         NextColumn := 1;
     end;
 
-    local procedure InsertMappedDetails(var pColumnNo: Integer; var pRowNo: Integer; bHeadline: Boolean; pKey1: Text[250]; pKey2: Text[250]; pKey3: Text[250]; pKey4: Text[250]; pKey5: Text[250]; pKey6: Text[250]; pKey7: Text[250]; pSourceTable: Integer; MainRowNo: Integer): Boolean
+    local procedure InsertMappedDetails(var pColumnNo: Integer; var pRowNo: Integer; pHeadline: Boolean; pKey1: Text[250]; pKey2: Text[250]; pKey3: Text[250]; pKey4: Text[250]; pKey5: Text[250]; pKey6: Text[250]; pKey7: Text[250]; pSourceTable: Integer; MainRowNo: Integer): Boolean
     var
         ExMap: Record "HISExcel Mapping";
         ExMapLoc: Record "HISExcel Mapping";
         RecRef: RecordRef;
         FieldRef: FieldRef;
         bDetailsWritten: Boolean;
-        bFormulaWritten: Boolean;
         bKeysWritten: Boolean;
         lBool: Boolean;
         SwitchLanguage: Boolean;
         lDec: Decimal;
         BeginRowNo: Integer;
         lInt: Integer;
-        WrittenKeyRow: Integer;
         FieldType: Text[30];
         tKey1: Text[250];
         tKey2: Text[250];
@@ -1873,6 +1858,7 @@ report 50053 HISX2Excel
         tKey5: Text[250];
         tKey6: Text[250];
         tKey7: Text[250];
+        SumLbl: Label 'SUM(%1%2:%3%4)';
     begin
         BeginRowNo := pRowNo;
         ExMap.Reset();
@@ -1900,7 +1886,7 @@ report 50053 HISX2Excel
                         GlobalLanguage(1031);
                     pColumnNo := ExMap.Position;
 
-                    if bHeadline then
+                    if pHeadline then
                         EnterCell(pRowNo, pColumnNo, ExMap.Headline, true, false, false, 1, '')
                     else
                         case ExMap."Field Type" of
@@ -1933,7 +1919,6 @@ report 50053 HISX2Excel
                                                 WriteKeys(pRowNo, RecRef.RecordId);
                                                 WriteFormula(ExMap, pRowNo, MainRowNo, MainRowNo + 1, MainRowNo + RecRef.Count);
                                                 WriteFieldsRelatedToDetail(RecRef, ExMap, pRowNo);
-                                                WrittenKeyRow := pRowNo;
                                             end;
                                             FieldRef := RecRef.Field(ExMap."Source Field No.");
                                             FieldType := Format(FieldRef.Type);
@@ -1969,7 +1954,7 @@ report 50053 HISX2Excel
                                             pColumnNo -= 1;
                                         until RecRef.Next() = 0;
                                         if ExMap."Add Totals" then
-                                            EnterFormula(MainRowNo, pColumnNo, StrSubstNo('SUM(%1%2:%3%4)', GetxColID(pColumnNo), BeginRowNo, GetxColID(pColumnNo), pRowNo - 1), true, false, NumFormatTxt);
+                                            EnterFormula(MainRowNo, pColumnNo, StrSubstNo(SumLbl, GetxColID(pColumnNo), BeginRowNo, GetxColID(pColumnNo), pRowNo - 1), true, false, NumFormatTxt);
                                         bKeysWritten := true;
                                         if ExMap.Next() <> 0 then begin
                                             pRowNo := BeginRowNo;
@@ -2011,7 +1996,6 @@ report 50053 HISX2Excel
                                                 WriteKeys(pRowNo, RecRef.RecordId);
                                                 WriteFormula(ExMap, pRowNo, MainRowNo, MainRowNo + 1, MainRowNo + RecRef.Count);
                                                 WriteFieldsRelatedToDetail(RecRef, ExMap, pRowNo);
-                                                WrittenKeyRow := pRowNo;
                                             end;
                                             FieldRef := RecRef.Field(ExMap."Source Field No.");
                                             FieldType := Format(FieldRef.Type);
@@ -2046,12 +2030,11 @@ report 50053 HISX2Excel
                                             pColumnNo -= 1;
                                         until RecRef.Next() = 0;
                                         if ExMap."Add Totals" then
-                                            EnterFormula(MainRowNo, pColumnNo, StrSubstNo('SUM(%1%2:%3%4)', GetxColID(pColumnNo), BeginRowNo, GetxColID(pColumnNo), pRowNo - 1), true, false, NumFormatTxt);
+                                            EnterFormula(MainRowNo, pColumnNo, StrSubstNo(SumLbl, GetxColID(pColumnNo), BeginRowNo, GetxColID(pColumnNo), pRowNo - 1), true, false, NumFormatTxt);
                                     end else
                                         pColumnNo += 1;
                                     RecRef.Close();
                                     bKeysWritten := true;
-                                    bFormulaWritten := true;
                                     if ExMap.Next() <> 0 then begin
                                         pRowNo := BeginRowNo;
                                         ExMap.Next(-1);
@@ -2076,7 +2059,7 @@ report 50053 HISX2Excel
         exit(bDetailsWritten);
     end;
 
-    local procedure InsertMappedField(var pColumnNo: Integer; pRowNo: Integer; bHeadline: Boolean; pKey1: Text[250]; pKey2: Text[250]; pKey3: Text[250]; pKey4: Text[250]; pKey5: Text[250]; pKey6: Text[250]; pKey7: Text[250]): Boolean
+    local procedure InsertMappedField(var pColumnNo: Integer; pRowNo: Integer; pHeadline: Boolean; pKey1: Text[250]; pKey2: Text[250]; pKey3: Text[250]; pKey4: Text[250]; pKey5: Text[250]; pKey6: Text[250]; pKey7: Text[250]): Boolean
     var
         ExMap: Record "HISExcel Mapping";
         TempExMap: Record "HISExcel Mapping";
@@ -2117,7 +2100,7 @@ report 50053 HISX2Excel
                     GlobalLanguage(1031);
                 pColumnNo := ExMap.Position;
 
-                if bHeadline then
+                if pHeadline then
                     EnterCell(pRowNo, pColumnNo, ExMap.Headline, true, false, false, 1, '')
                 else
                     if ExMapHeader."Detail Table No." <> ExMap."Source Table No." then
@@ -2300,31 +2283,6 @@ report 50053 HISX2Excel
         end;
     end;
 
-    local procedure SplitFileName(var Path: Text; var FileName: Text)
-    var
-        i: Integer;
-    begin
-        for i := StrLen(FileName) downto 1 do
-            if FileName[i] = '\' then begin
-                Path := CopyStr(FileName, 1, i);
-                FileName := CopyStr(FileName, i + 1);
-                exit
-            end
-    end;
-
-    local procedure UploadFileIntoExcelBuffer(pFileName: Text[250]; pSheetName: Text[50]): Text[250]
-    var
-        InS: InStream;
-    begin
-        if UploadIntoStream('Excel File', '', '', pFileName, InS) then begin
-            TempExcelBuf.DeleteAll();
-            TempExcelBuf.OpenBookStream(InS, pSheetName);
-            TempExcelBuf.ReadSheet();
-            exit(pFileName);
-        end else
-            exit('');
-    end;
-
     local procedure WriteFieldsRelatedToDetail(pRecRef: RecordRef; pExMap: Record "HISExcel Mapping"; pRowNo: Integer)
     var
         lExMap: Record "HISExcel Mapping";
@@ -2400,6 +2358,7 @@ report 50053 HISX2Excel
     var
         lExMap: Record "HISExcel Mapping";
         lColNo: Integer;
+        SumLbl: Label 'SUM(%1%2:%3%4)';
     begin
         lExMap.SetRange("Report No.", pExMap."Report No.");
         lExMap.SetRange("Field Type", lExMap."Field Type"::Formula);
@@ -2411,7 +2370,7 @@ report 50053 HISX2Excel
                 if (pMainRowNo = pRowNo - 1) and (pBeginRowNo <> 0) then
                     if lExMap."Add Totals" then begin
                         lColNo -= 1;
-                        EnterFormula(pMainRowNo, lColNo, StrSubstNo('SUM(%1%2:%3%4)', GetxColID(lColNo), pBeginRowNo, GetxColID(lColNo), pEndRowNo), true, false, NumFormatTxt);
+                        EnterFormula(pMainRowNo, lColNo, StrSubstNo(SumLbl, GetxColID(lColNo), pBeginRowNo, GetxColID(lColNo), pEndRowNo), true, false, NumFormatTxt);
                     end;
             until lExMap.Next() = 0;
     end;

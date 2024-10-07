@@ -2,7 +2,7 @@ report 50056 "HISCreate KWP Export"
 {
     ApplicationArea = All;
     Caption = 'Create KWP Export';
-    // HIS!
+    UsageCategory = None;
 
     Permissions = tabledata "HISExport KWP" = rimd;
     ProcessingOnly = true;
@@ -35,7 +35,7 @@ report 50056 "HISCreate KWP Export"
                     if "Cust. Ledger Entry"."Document Type" <> "Cust. Ledger Entry"."Document Type"::Payment then
                         KWPExportLine."Invoice No." := "Cust. Ledger Entry"."Document No."
                     else begin
-                        KWPExportLine."Invoice No." := GetDocNoForPayment("Cust. Ledger Entry"."Entry No.", "Cust. Ledger Entry"."Customer No.");
+                        KWPExportLine."Invoice No." := GetDocNoForPayment();
                         if CheckOpenInvoice(KWPExportLine."Invoice No.") then
                             KWPExportLine."Balance Indicator" := 'O'
                         else
@@ -115,7 +115,7 @@ report 50056 "HISCreate KWP Export"
         rExpKWP.SetRange("Ledger Entry No.", pEntryNo);
         rExpKWP.SetRange(Exported, true);
         bFound := false;
-        if rExpKWP.FindFirst() then begin
+        if NOT rExpKWP.IsEmpty then begin
             bFound := true;
             if DoNotAskAgain = false then begin
                 if Confirm(Text001, true, pEntryNo) then
@@ -171,7 +171,7 @@ report 50056 "HISCreate KWP Export"
                 end else begin
                     pCustLEntry.SetCurrentKey("Entry No.");
                     pCustLEntry.SetRange("Entry No.", DtldCustLedgEntry1."Applied Cust. Ledger Entry No.");
-                    if pCustLEntry.Find('-') then
+                    if pCustLEntry.FindFirst() then
                         exit(pCustLEntry."Document No.");
                 end;
             until DtldCustLedgEntry1.Next() = 0;
@@ -191,12 +191,12 @@ report 50056 "HISCreate KWP Export"
         exit('');
     end;
 
-    local procedure GetDocNoForPayment(pEntryNo: Integer; pCustNo: Code[20]): Code[20]
+    local procedure GetDocNoForPayment(): Code[20]
     begin
         exit(FindApplnEntriesDtldtLedgEntry("Cust. Ledger Entry"));
     end;
 
-    local procedure GetEntryDescr(pCustLEntry: Record "Cust. Ledger Entry"): Text[50]
+    local procedure GetEntryDescr(pCustLEntry: Record "Cust. Ledger Entry"): Text[100]
     var
         rGLEntry: Record "G/L Entry";
     begin

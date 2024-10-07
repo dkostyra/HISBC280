@@ -25,6 +25,8 @@ page 50020 "HISExcel Mapping Card"
                         KeyIndex: Integer;
                         KeyRef: KeyRef;
                         ViewFormula: Text[250];
+                        ConstLbl: Label ',%1=CONST(';
+                        WhereConstLbl: label 'WHERE(%1=CONST(';
                     begin
                         if Rec."Main Table No." = 0 then
                             exit;
@@ -49,31 +51,31 @@ page 50020 "HISExcel Mapping Card"
                             FieldRef := KeyRef.FieldIndex(j);
                             if j = 1 then begin
                                 Rec."Main Field No." := FieldRef.Number;
-                                ViewFormula := StrSubstNo('WHERE(%1=CONST(', FieldRef.Name) + '%1)';
+                                ViewFormula := StrSubstNo(WhereConstLbl, FieldRef.Name) + '%1)';
                             end;
                             if j = 2 then begin
                                 Rec."Main Field 2 No." := FieldRef.Number;
-                                ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%2)';
+                                ViewFormula := ViewFormula + StrSubstNo(ConstLbl, FieldRef.Name) + '%2)';
                             end;
                             if j = 3 then begin
                                 Rec."Main Field 3 No." := FieldRef.Number;
-                                ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%3)';
+                                ViewFormula := ViewFormula + StrSubstNo(ConstLbl, FieldRef.Name) + '%3)';
                             end;
                             if j = 4 then begin
                                 Rec."Main Field 4 No." := FieldRef.Number;
-                                ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%4)';
+                                ViewFormula := ViewFormula + StrSubstNo(ConstLbl, FieldRef.Name) + '%4)';
                             end;
                             if j = 5 then begin
                                 Rec."Main Field 5 No." := FieldRef.Number;
-                                ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%5)';
+                                ViewFormula := ViewFormula + StrSubstNo(ConstLbl, FieldRef.Name) + '%5)';
                             end;
                             if j = 6 then begin
                                 Rec."Main Field 6 No." := FieldRef.Number;
-                                ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%6)';
+                                ViewFormula := ViewFormula + StrSubstNo(ConstLbl, FieldRef.Name) + '%6)';
                             end;
                             if j = 7 then begin
                                 Rec."Main Field 7 No." := FieldRef.Number;
-                                ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%7)';
+                                ViewFormula := ViewFormula + StrSubstNo(ConstLbl, FieldRef.Name) + '%7)';
                             end;
                         end;
 #Pragma warning disable AA0139

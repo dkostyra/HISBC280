@@ -2,12 +2,6 @@ report 50008 "HISOrder Opening"
 {
     ApplicationArea = All;
     Caption = 'Order Opening';
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-19  stw     171          Created
     DefaultLayout = RDLC;
     PreviewMode = PrintLayout;
     RDLCLayout = './src/layout/OrderOpening.rdlc';
@@ -82,11 +76,11 @@ report 50008 "HISOrder Opening"
 
                 PlaceOfPerformance := "Ship-to Name";
                 if "Ship-to Address" <> '' then
-                    PlaceOfPerformance := StrSubstNo('%1, %2', PlaceOfPerformance, "Ship-to Address");
+                    PlaceOfPerformance := Copystr(StrSubstNo('%1, %2', PlaceOfPerformance, "Ship-to Address"), 1, strlen(PlaceOfPerformance));
                 if "Ship-to Address 2" <> '' then
-                    PlaceOfPerformance := StrSubstNo('%1, %2', PlaceOfPerformance, "Ship-to Address 2");
+                    PlaceOfPerformance := CopyStr(StrSubstNo('%1, %2', PlaceOfPerformance, "Ship-to Address 2"), 1, strlen(PlaceOfPerformance));
                 if "Ship-to City" <> '' then
-                    PlaceOfPerformance := StrSubstNo('%1, %2 %3', PlaceOfPerformance, "Ship-to Post Code", "Ship-to City");
+                    PlaceOfPerformance := CopyStr(StrSubstNo('%1, %2 %3', PlaceOfPerformance, "Ship-to Post Code", "Ship-to City"), 1, strlen(PlaceOfPerformance));
             end;
         }
         dataitem(StaticData; "Integer")

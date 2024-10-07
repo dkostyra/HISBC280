@@ -20,6 +20,7 @@ page 50021 "HISExcel Mapping Subpage"
                 field(ColID; ColID)
                 {
                     Editable = false;
+                    Caption = 'ColID';
                 }
                 field(Control60003; Rec.Position) { }
                 field(Headline; Rec.Headline) { }
@@ -343,6 +344,7 @@ page 50021 "HISExcel Mapping Subpage"
         RecRef: RecordRef;
         FieldRef: FieldRef;
         ViewFormula: Text;
+        WhereConstLbl: Label 'WHERE(%1=CONST(';
     begin
         if Rec."Related to Table No." = 0 then
             exit('');
@@ -354,7 +356,7 @@ page 50021 "HISExcel Mapping Subpage"
         if Rec."Related to Field No." <> 0 then begin
             Clear(FieldRef);
             FieldRef := RecRef.Field(Rec."Related to Field No.");
-            ViewFormula := StrSubstNo('WHERE(%1=CONST(', FieldRef.Name) + '%1)';
+            ViewFormula := StrSubstNo(WhereConstLbl, FieldRef.Name) + '%1)';
         end;
 
         if Rec."Related to Field No. 2" <> 0 then begin
@@ -418,7 +420,7 @@ page 50021 "HISExcel Mapping Subpage"
         ExcelMappingLine.SetCurrentKey("Report No.", Position);
         ExcelMappingLine.SetRange("Report No.", Rec."Report No.");
         ExcelMappingLine.SetFilter(Position, '%1..', Rec.Position);
-        if ExcelMappingLine.FindSet(true) then begin
+        if not ExcelMappingLine.IsEmpty then begin
             ExcelMappingLine.FindFirst();
             if ExcelMappingLine.Position = 1 then
                 Error(ErrText001);
@@ -470,7 +472,7 @@ page 50021 "HISExcel Mapping Subpage"
         ExcelMappingLine.SetCurrentKey("Report No.", Position);
         ExcelMappingLine.SetRange("Report No.", Rec."Report No.");
         ExcelMappingLine.SetFilter(Position, '%1..', Rec.Position);
-        if ExcelMappingLine.FindSet(true) then begin
+        if not ExcelMappingLine.IsEmpty then begin
             ExcelMappingLine.FindLast();
             repeat
                 OldPosition := ExcelMappingLine.Position;

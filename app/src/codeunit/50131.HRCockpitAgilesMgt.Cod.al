@@ -1,8 +1,5 @@
 codeunit 50131 HISHRCockpitAgilesMgt
 {
-    var
-        GeneralFunctionsPSA: Codeunit "KVSPSAGeneral Functions PSA";
-
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnUpsertData, '', false, false)]
     local procedure UpdateAwfEmployeeOnUpsertData(var HRCockpit: Record "KVSPSAHR Cockpit"; Employee: Record Employee)
     begin

@@ -1,8 +1,7 @@
 report 50051 "HISSet Audit Mandatory"
 {
     ApplicationArea = All;
-    // HIS
-
+    UsageCategory = None;
     Caption = 'Set Audit Mandatory';
     ProcessingOnly = true;
     ShowPrintStatus = false;
@@ -73,7 +72,7 @@ report 50051 "HISSet Audit Mandatory"
         rCalendar: Record Date;
         dDateBegin: Date;
     begin
-        case AuditSeq."Audit Period" of
+        case prAuditSeq."Audit Period" of
             Enum::HISAuditPeriod::Year:
 
                 dDateBegin := DMY2Date(1, 1, Date2DMY(WorkDate(), 3));

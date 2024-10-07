@@ -30,10 +30,4 @@ codeunit 50610 "HISJob Reporting Subscribers"
     begin
         PrintProjectLblConstrFolder(Rec);
     end;
-
-    [EventSubscriber(ObjectType::Page, Page::"Job List", OnAfterActionEvent, HISProjectLabelConstr, false, false)]
-    local procedure PrintProjectLblConstrFolderFromPageJobList(var Rec: Record Job)
-    begin
-        PrintProjectLblConstrFolder(Rec);
-    end;
 }

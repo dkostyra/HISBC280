@@ -540,7 +540,7 @@ page 50030 "HISEquipment List"
                                     EquipmentCheckEntry.SetRange("Equipment No.", Equipment."Equipment No.");
                                     EquipmentCheckEntry.SetRange("Entry Type", EquipmentCheckEntry."Entry Type"::Test);
                                     EquipmentCheckEntry.SetRange("Test Type", EquipmentTestType.Code);
-                                    if not EquipmentCheckEntry.FindFirst() then
+                                    if EquipmentCheckEntry.IsEmpty then
                                         Equipment.Mark(true);
                                 until Equipment.Next() = 0;
 

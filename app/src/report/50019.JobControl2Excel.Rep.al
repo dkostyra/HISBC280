@@ -3,6 +3,7 @@ report 50019 "HISJob Control 2 Excel"
     ApplicationArea = All;
     Caption = 'Job Control 2 Excel';
     ProcessingOnly = true;
+    UsageCategory = ReportsAndAnalysis;
     UseRequestPage = true;
 
     dataset
@@ -26,8 +27,8 @@ report 50019 "HISJob Control 2 Excel"
                 TotalRecNo := Job.Count;
                 RecNo := 0;
 
-                ExcelBuffer.DeleteAll();
-                Clear(ExcelBuffer);
+                TempExcelBuffer.DeleteAll();
+                Clear(TempExcelBuffer);
                 EnterCell2(1, 1, 'Projektcontrolling', true, true, false, 1);
                 EnterCell2(2, 1, 'Erstellungsdatum', true, true, false, 1);
                 EnterCell2(2, 2, StrSubstNo('%1.%2.%3', Date2DMY(Today, 1), Date2DMY(Today, 2), Date2DMY(Today, 3)), true, true, false, 2);
@@ -44,7 +45,6 @@ report 50019 "HISJob Control 2 Excel"
                 EnterCell2(2, 3, Format(JobReportingSetup."Surcharge % Material"), false, false, false, 0);
 
                 Row := 6;
-                RowHL := Row;
 
                 InsertHeadline();
             end;
@@ -55,7 +55,6 @@ report 50019 "HISJob Control 2 Excel"
                 ColAdd1: Integer;
                 ColAdd2: Integer;
                 ColAdd3: Integer;
-                ColSK: Integer;
                 Column: Integer;
                 ColumnSpace: Integer;
                 i: Integer;
@@ -116,15 +115,11 @@ report 50019 "HISJob Control 2 Excel"
                   "Forecast Unit Cost (LCY)",
                   "Forecast Total Cost (LCY)");
                 PlanQty_SoP := EffortRangeBuffer."Plan Qty.";
-                PlanUnitPriceLCY_SoP := EffortRangeBuffer."Plan Unit Cost (LCY)";
                 PlanTotalPriceLCY_SoP := EffortRangeBuffer."Plan Total Cost (LCY)";
                 ActualQty_SoP := EffortRangeBuffer."Actual Qty.";
-                ActualUnitPriceLCY_SoP := EffortRangeBuffer."Actual Unit Cost (LCY)";
                 ActualTotalPriceLCY_SoP := EffortRangeBuffer."Actual Total Cost (LCY)";
                 ForecastQty_SoP := EffortRangeBuffer."Forecast Qty.";
-                ForecastUnitPriceLCY_SoP := EffortRangeBuffer."Forecast Unit Cost (LCY)";
                 ForecastTotalPriceLCY_SoP := EffortRangeBuffer."Forecast Total Cost (LCY)";
-
                 EffortTypeInternalBuffer.SetRange(Type, Enum::HISPerformanceType::InHouseEffort);
                 EffortTypeInternalBuffer.CalcSums("Plan Qty.", "Plan Unit Cost (LCY)",
                   "Plan Total Cost (LCY)",
@@ -135,13 +130,10 @@ report 50019 "HISJob Control 2 Excel"
                   "Forecast Unit Cost (LCY)",
                   "Forecast Total Cost (LCY)");
                 PlanQty_IntEff := EffortTypeInternalBuffer."Plan Qty.";
-                PlanUnitPriceLCY_IntEff := EffortTypeInternalBuffer."Plan Unit Cost (LCY)";
                 PlanTotalPriceLCY_IntEff := EffortTypeInternalBuffer."Plan Total Cost (LCY)";
                 ActualQty_IntEff := EffortTypeInternalBuffer."Actual Qty.";
-                ActualUnitPriceLCY_IntEff := EffortTypeInternalBuffer."Actual Unit Cost (LCY)";
                 ActualTotalPriceLCY_IntEff := EffortTypeInternalBuffer."Actual Total Cost (LCY)";
                 ForecastQty_IntEff := EffortTypeInternalBuffer."Forecast Qty.";
-                ForecastUnitPriceLCY_IntEff := EffortTypeInternalBuffer."Forecast Unit Cost (LCY)";
                 ForecastTotalPriceLCY_IntEff := EffortTypeInternalBuffer."Forecast Total Cost (LCY)";
 
                 EffortTypeExternalBuffer.SetRange(Type, Enum::HISPerformanceType::ExternalEffort);
@@ -163,13 +155,10 @@ report 50019 "HISJob Control 2 Excel"
                   "Forecast Unit Cost (LCY)",
                   "Forecast Total Cost (LCY)");
                 PlanQty_TravCost := EffortTypeTravelCostBuffer."Plan Qty.";
-                PlanUnitPriceLCY_TravCost := EffortTypeTravelCostBuffer."Plan Unit Cost (LCY)";
                 PlanTotalPriceLCY_TravCost := EffortTypeTravelCostBuffer."Plan Total Cost (LCY)";
                 ActualQty_TravCost := EffortTypeTravelCostBuffer."Actual Qty.";
-                ActualUnitPriceLCY_TravCost := EffortTypeTravelCostBuffer."Actual Unit Cost (LCY)";
                 ActualTotalPriceLCY_TravCost := EffortTypeTravelCostBuffer."Actual Total Cost (LCY)";
                 ForecastQty_TravCost := EffortTypeTravelCostBuffer."Forecast Qty.";
-                ForecastUnitPriceLCY_TravCost := EffortTypeTravelCostBuffer."Forecast Unit Cost (LCY)";
                 ForecastTotalPriceLCY_TravCost := EffortTypeTravelCostBuffer."Forecast Total Cost (LCY)";
                 // Offene Bestellungen
                 // dako++
@@ -275,47 +264,36 @@ report 50019 "HISJob Control 2 Excel"
                                                                              GetxColID(Column - 1), Row,
                                                                              '$C$2'), false, false, '#,##0.00');
 
-                    //Column += 2;
                     Column += 1;
                     ColAdd2 := Column;
                     EnterFormula(Row, Column, StrSubstNo('%1%2 + (%3%4 * %5)', GetxColID(Column - 1), Row,
                                                                              GetxColID(Column - 1), Row,
                                                                              '$C$2'), false, false, '#,##0.00');  // was '$D$2'),FALSE,FALSE,'#,##0.00');
                     FieldString := StrSubstNo('%1%2 + %3%4', GetxColID(ColAdd2 + 1), Row, GetxColID(ColAdd2 + 2), Row);
-                    //Column += 3;
                     Column += 2;
                     EnterFormula(Row, Column,
                                  StrSubstNo('%1%2 + %3%4 + %5', GetxColID(ColAdd1), Row, GetxColID(ColAdd2), Row, FieldString),
                                  false, false, '#,##0.00');
 
-                    //Column += 1;
-                    ColSK := Column;
                     EnterCell(Row, Column, Format(ValueSK), false, false, false, 0);
-                    //Column += 1;
                     ColAdd3 := Column;
                     EnterFormula(Row, Column,
                                   StrSubstNo('%1%2 + %3%4', GetxColID(ColAdd3 - 2), Row, GetxColID(ColAdd3 - 1), Row),
                                   false, false, '#,##0.00');
-                    //Column += 1;
                     ColumnOrderVal := Column;
                     EnterCell(Row, Column, Format(PlanOrderValueLCY), false, false, false, 0);
-                    //Column += 1;
                     EnterCell(Row, Column, Format(InvoicedValue), false, false, false, 0);
-                    //Column += 1;
                     EnterFormula(Row, Column,
                                   StrSubstNo('%1%2 - %3%4', GetxColID(ColumnOrderVal), Row, GetxColID(ColAdd3), Row),
                                   false, false, '#,##0.00');
-                    //Column += 1;
-
+# pragma warning disable AA0217
                     EnterFormula(Row, Column,
                                   StrSubstNo('IF(%1%2>0,((%1%2 - %3%4) / %1%2) * 100,0)', GetxColID(ColumnOrderVal), Row, GetxColID(ColAdd3), Row),
                                   false, false, '#,##0.00');
-                    //Column += 1;
                     EnterFormula(Row, Column,
                                   StrSubstNo('IF(%1%2-%3%4<0,%1%2-%3%4,0)', GetxColID(ColumnOrderVal), Row, GetxColID(ColAdd3), Row),
                                   false, false, '#,##0.00');
-
-                    RowRangeEnd := Row;
+#pragma warning restore
                 end;
                 // Formula End
                 RecNo := RecNo + 1;
@@ -331,8 +309,8 @@ report 50019 "HISJob Control 2 Excel"
                 Window.Close();
                 FileNameWithoutExtension := StrSubstNo(ExcelFileName, CompanyName, CurrentDateTime);
                 FileNameWithoutExtension := FileManagement.StripNotsupportChrInFileName(FileNameWithoutExtension);
-                ExcelBuffer.SetFriendlyFilename(FileNameWithoutExtension);
-                ExcelBuffer.OpenExcel();
+                TempExcelBuffer.SetFriendlyFilename(FileNameWithoutExtension);
+                TempExcelBuffer.OpenExcel();
             end;
         }
     }
@@ -376,17 +354,17 @@ report 50019 "HISJob Control 2 Excel"
     labels { }
 
     var
+        JobForecastHeader: Record "KVSPSAJob Forecast Header";
+        OutlineAgreementSetup: Record "HISOutline Agreement Setup";
+        EffortRangeBuffer, EffortTypeExternalBuffer, EffortTypeInternalBuffer, EffortTypeTravelCostBuffer : Record HISJobReportingBuffer;
+        TempExcelBuffer: Record "Excel Buffer" temporary;
+        JobReportingSetup: Record HISJobReportingSetup;
+        AccSchedManagement: Codeunit KVSPSAJobAccSchedManagement;
+        JobStatisticMgt: Codeunit "HISJob Statistic Mgt.";
         Window: Dialog;
-        ExcelBuffer: Record "Excel Buffer" temporary;
         Row: Integer;
         RecNo: Integer;
         TotalRecNo: Integer;
-#pragma warning disable AL0432
-        JobForecastHeader: Record "KVSPSAJob Forecast Header";
-#pragma warning restore AL0432
-        OutlineAgreementSetup: Record "HISOutline Agreement Setup";
-        AccSchedManagement: Codeunit KVSPSAJobAccSchedManagement;
-        JobStatisticMgt: Codeunit "HISJob Statistic Mgt.";
         DateFilter: Text;
         DateFilterWoStartingDate: Text;
         EntryNo: Integer;
@@ -410,36 +388,26 @@ report 50019 "HISJob Control 2 Excel"
         ForecastResultPerc: Text;
         Commitment: Decimal;
         PlannedCommitment: Decimal;
-        EffortRangeBuffer, EffortTypeExternalBuffer, EffortTypeInternalBuffer, EffortTypeTravelCostBuffer : Record HISJobReportingBuffer;
         PlanQty_SoP: Decimal;
-        PlanUnitPriceLCY_SoP: Decimal;
         PlanTotalPriceLCY_SoP: Decimal;
         ActualQty_SoP: Decimal;
-        ActualUnitPriceLCY_SoP: Decimal;
         ActualTotalPriceLCY_SoP: Decimal;
         ForecastQty_SoP: Decimal;
-        ForecastUnitPriceLCY_SoP: Decimal;
         ForecastTotalPriceLCY_SoP: Decimal;
         PlanQty_IntEff: Decimal;
-        PlanUnitPriceLCY_IntEff: Decimal;
         PlanTotalPriceLCY_IntEff: Decimal;
         ActualQty_IntEff: Decimal;
-        ActualUnitPriceLCY_IntEff: Decimal;
         ActualTotalPriceLCY_IntEff: Decimal;
         ForecastQty_IntEff: Decimal;
-        ForecastUnitPriceLCY_IntEff: Decimal;
         ForecastTotalPriceLCY_IntEff: Decimal;
         ForeignPlanLCY_ExtEff: Decimal;
         ForeignActualLCY_ExtEff: Decimal;
         ForecastLCY_ExtEff: Decimal;
         PlanQty_TravCost: Decimal;
-        PlanUnitPriceLCY_TravCost: Decimal;
         PlanTotalPriceLCY_TravCost: Decimal;
         ActualQty_TravCost: Decimal;
-        ActualUnitPriceLCY_TravCost: Decimal;
         ActualTotalPriceLCY_TravCost: Decimal;
         ForecastQty_TravCost: Decimal;
-        ForecastUnitPriceLCY_TravCost: Decimal;
         ForecastTotalPriceLCY_TravCost: Decimal;
         ColumnValuesDisplayed: array[10, 10] of Decimal;
         ValuePercTxt: Label '%1%';
@@ -448,49 +416,29 @@ report 50019 "HISJob Control 2 Excel"
         bShowJobFields: Boolean;
         bShowGLFields: Boolean;
         oSort: Option Columnlayout,Rowlayout;
-        JobReportingSetup: Record HISJobReportingSetup;
         ExportInputFields: Boolean;
         OpenOrderValueLCY: Decimal;
-        ColumnSK: Integer;
-        RowSK: Integer;
         ValueSK: Decimal;
         ColumnOrderVal: Integer;
         InvoicedValue: Decimal;
         tNumFormat: Label '#,##0.00';
-        RowRangeStart: Integer;
-        RowRangeEnd: Integer;
-        ColRangeStart1: Integer;
-        ColRangeEnd1: Integer;
-        ColRangeStart2: Integer;
-        ColRangeEnd2: Integer;
-        ColRangeStart3: Integer;
-        ColRangeEnd3: Integer;
-        ColRangeEndHL: Integer;
-        RowHL: Integer;
-        i: Integer;
-        _: Integer;
-        G: Integer;
-        l: Integer;
-        o: Integer;
-        b: Integer;
-        a: Integer;
         i_Global: Integer;
         j_Global: Integer;
 
-    local procedure EnterCell(RowNo: Integer; var ColumnNo: Integer; CellValue: Text[250]; Bold: Boolean; Itallic: Boolean; UnderLine: Boolean; CellType: Option Number,Text,Date,Time)
+    local procedure EnterCell(RowNo: Integer; var ColumnNo: Integer; CellValue: Text; Bold: Boolean; Itallic: Boolean; UnderLine: Boolean; CellType: Option Number,Text,Date,Time)
     begin
-        ExcelBuffer.Init();
-        ExcelBuffer.Validate("Row No.", RowNo);
-        ExcelBuffer.Validate("Column No.", ColumnNo);
-        ExcelBuffer."Cell Value as Text" := CellValue;
-        ExcelBuffer.Formula := '';
-        ExcelBuffer.Bold := Bold;
-        ExcelBuffer.Underline := UnderLine;
-        ExcelBuffer.Italic := Itallic;
+        TempExcelBuffer.Init();
+        TempExcelBuffer.Validate("Row No.", RowNo);
+        TempExcelBuffer.Validate("Column No.", ColumnNo);
+        TempExcelBuffer."Cell Value as Text" := CopyStr(CellValue, 1, StrLen(TempExcelBuffer."Cell Value as Text"));
+        TempExcelBuffer.Formula := '';
+        TempExcelBuffer.Bold := Bold;
+        TempExcelBuffer.Underline := UnderLine;
+        TempExcelBuffer.Italic := Itallic;
         if CellType = CellType::Number then
-            ExcelBuffer.NumberFormat := tNumFormat;
-        ExcelBuffer."Cell Type" := CellType;
-        ExcelBuffer.Insert();
+            TempExcelBuffer.NumberFormat := tNumFormat;
+        TempExcelBuffer."Cell Type" := CellType;
+        TempExcelBuffer.Insert();
         ColumnNo += 1;
     end;
 
@@ -874,14 +822,8 @@ report 50019 "HISJob Control 2 Excel"
         exit(ActivationAmount);
     end;
 
-    local procedure SetAddFilter()
-    begin
-        DateFilter := Job.GetFilter("Starting Date");
-    end;
-
     local procedure CalcAccSchedule()
     var
-        JobReportingSetup: Record HISJobReportingSetup;
         JobAccScheduleLine: Record "KVSPSAJob Acc. Schedule Line";
         AccScheduleName: Record "KVSPSAJob Acc. Schedule Name";
         JobColumnLayout: Record "KVSPSAJob Column Layout";
@@ -889,15 +831,12 @@ report 50019 "HISJob Control 2 Excel"
         j: Integer;
     begin
         JobReportingSetup.Get();
-        RowSK := 0;
-        ColumnSK := 0;
         if JobReportingSetup."Job Control Schedule Usage" = JobReportingSetup."Job Control Schedule Usage"::Standard then
             AccScheduleName.SetRange(Name, JobReportingSetup."Job Acc. Schedule Name")
         else
             AccScheduleName.SetRange(Name, JobReportingSetup."Alt. Job Acc. Schedule Name");
         if not AccScheduleName.FindFirst() then
             exit;
-        //ERROR('No Job Account Schedule Name found');
         i := 1;
         j := 1;
 
@@ -920,11 +859,8 @@ report 50019 "HISJob Control 2 Excel"
                         repeat
                             ColumnValuesDisplayed[i, j] := AccSchedManagement.CalcCell(JobAccScheduleLine, JobColumnLayout, false);
                             if (JobAccScheduleLine."Row No." = JobReportingSetup."Row No. Prime Costs") and
-                               (JobColumnLayout."Column No." = JobReportingSetup."Line No. Actual Value") then begin
-                                RowSK := i;
-                                ColumnSK := j;
+                               (JobColumnLayout."Column No." = JobReportingSetup."Line No. Actual Value") then
                                 ValueSK := ColumnValuesDisplayed[i, j] + OpenOrderValueLCY;
-                            end;
                             if (JobAccScheduleLine."Row No." = JobReportingSetup."Row No. Invoiced") and
                                (JobColumnLayout."Column No." = JobReportingSetup."Line No. Actual Value") then
                                 InvoicedValue := ColumnValuesDisplayed[i, j];
@@ -954,11 +890,8 @@ report 50019 "HISJob Control 2 Excel"
                         repeat
                             ColumnValuesDisplayed[i, j] := AccSchedManagement.CalcCell(JobAccScheduleLine, JobColumnLayout, false);
                             if (JobAccScheduleLine."Row No." = JobReportingSetup."Row No. Prime Costs") and
-                               (JobColumnLayout."Column No." = JobReportingSetup."Line No. Actual Value") then begin
-                                RowSK := i;
-                                ColumnSK := j;
+                               (JobColumnLayout."Column No." = JobReportingSetup."Line No. Actual Value") then
                                 ValueSK := ColumnValuesDisplayed[i, j];
-                            end;
                             if (JobAccScheduleLine."Row No." = JobReportingSetup."Row No. Invoiced") and
                                (JobColumnLayout."Column No." = JobReportingSetup."Line No. Actual Value") then
                                 InvoicedValue := ColumnValuesDisplayed[i, j];
@@ -976,7 +909,6 @@ report 50019 "HISJob Control 2 Excel"
 
     local procedure InsertHeadline()
     var
-        JobReportingSetup: Record HISJobReportingSetup;
         GLInt: Record "KVSPSAG/L Integration Code";
         JobAccScheduleLine: Record "KVSPSAJob Acc. Schedule Line";
         AccScheduleName: Record "KVSPSAJob Acc. Schedule Name";
@@ -1114,21 +1046,14 @@ report 50019 "HISJob Control 2 Excel"
                 until GLInt.Next() = 0;
         end;
         if ExportInputFields then begin
-            RowRangeStart := RowHL;
-            ColRangeStart1 := NextColumn;
-            ColRangeEnd1 := NextColumn;
             EnterCell2(Row - 1, NextColumn, 'EINGABE', true, false, false, 1);
             EnterCell(Row, NextColumn, 'Rest Material', true, false, true, 1);
             EnterCell(Row, NextColumn, 'Rest Material inkl MGK', true, false, true, 1);
             EnterCell2(Row - 1, NextColumn, 'EINGABE', true, false, false, 1);
-            ColRangeStart2 := NextColumn;
-            ColRangeEnd2 := NextColumn;
             EnterCell(Row, NextColumn, 'Rest Fremdleistung', true, false, true, 1);
             EnterCell(Row, NextColumn, 'Rest Fremdl. inkl MGK', true, false, true, 1);
-            ColRangeStart3 := NextColumn;
             EnterCell2(Row - 1, NextColumn, 'EINGABE', true, false, false, 1);
             EnterCell(Row, NextColumn, 'Rest Eigenleistung', true, false, true, 1);
-            ColRangeEnd3 := NextColumn;
             EnterCell2(Row - 1, NextColumn, 'EINGABE', true, false, false, 1);
             EnterCell(Row, NextColumn, 'Rest ILV', true, false, true, 1);
             EnterCell(Row, NextColumn, 'Forecast SK', true, false, true, 1);
@@ -1142,20 +1067,19 @@ report 50019 "HISJob Control 2 Excel"
             EnterCell(Row, NextColumn, 'Fertigstellungstermin', true, false, true, 1);
             EnterCell(Row, NextColumn, 'Kommentar', true, false, true, 1);
         end;
-        ColRangeEndHL := NextColumn - 1;
     end;
 
     local procedure EnterFormula(RowNo: Integer; var ColumnNo: Integer; CellValue: Text[250]; Bold: Boolean; UnderLine: Boolean; NumberFormat: Text[30])
     begin
-        ExcelBuffer.Init();
-        ExcelBuffer.Validate("Row No.", RowNo);
-        ExcelBuffer.Validate("Column No.", ColumnNo);
-        ExcelBuffer."Cell Value as Text" := '';
-        ExcelBuffer.Formula := CellValue; // is converted to formula later.
-        ExcelBuffer.Bold := Bold;
-        ExcelBuffer.Underline := UnderLine;
-        ExcelBuffer.NumberFormat := NumberFormat;
-        ExcelBuffer.Insert();
+        TempExcelBuffer.Init();
+        TempExcelBuffer.Validate("Row No.", RowNo);
+        TempExcelBuffer.Validate("Column No.", ColumnNo);
+        TempExcelBuffer."Cell Value as Text" := '';
+        TempExcelBuffer.Formula := CellValue; // is converted to formula later.
+        TempExcelBuffer.Bold := Bold;
+        TempExcelBuffer.Underline := UnderLine;
+        TempExcelBuffer.NumberFormat := NumberFormat;
+        TempExcelBuffer.Insert();
         ColumnNo += 1;
     end;
 
@@ -1200,20 +1124,20 @@ report 50019 "HISJob Control 2 Excel"
         exit(rPurchLine.HISOutstAmtWithOHLvl2LCY);
     end;
 
-    local procedure EnterCell2(RowNo: Integer; ColumnNo: Integer; CellValue: Text[250]; Bold: Boolean; Itallic: Boolean; UnderLine: Boolean; CellType: Option Number,Text,Date,Time)
+    local procedure EnterCell2(RowNo: Integer; ColumnNo: Integer; CellValue: Text; Bold: Boolean; Itallic: Boolean; UnderLine: Boolean; CellType: Option Number,Text,Date,Time)
     begin
-        ExcelBuffer.Init();
-        ExcelBuffer.Validate("Row No.", RowNo);
-        ExcelBuffer.Validate("Column No.", ColumnNo);
-        ExcelBuffer."Cell Value as Text" := CellValue;
-        ExcelBuffer.Formula := '';
-        ExcelBuffer.Bold := Bold;
-        ExcelBuffer.Underline := UnderLine;
-        ExcelBuffer.Italic := Itallic;
+        TempExcelBuffer.Init();
+        TempExcelBuffer.Validate("Row No.", RowNo);
+        TempExcelBuffer.Validate("Column No.", ColumnNo);
+        TempExcelBuffer."Cell Value as Text" := CopyStr(CellValue, 1, StrLen(TempExcelBuffer."Cell Value as Text"));
+        TempExcelBuffer.Formula := '';
+        TempExcelBuffer.Bold := Bold;
+        TempExcelBuffer.Underline := UnderLine;
+        TempExcelBuffer.Italic := Itallic;
         if CellType = CellType::Number then
-            ExcelBuffer.NumberFormat := tNumFormat;
-        ExcelBuffer."Cell Type" := CellType;
-        ExcelBuffer.Insert();
+            TempExcelBuffer.NumberFormat := tNumFormat;
+        TempExcelBuffer."Cell Type" := CellType;
+        TempExcelBuffer.Insert();
     end;
 
     local procedure SetGLIntegration(pJobNo: Code[20])

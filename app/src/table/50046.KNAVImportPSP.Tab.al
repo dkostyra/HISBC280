@@ -133,6 +133,6 @@ table 50046 "HISK-NAV Import PSP"
         }
         key(Key2; Arbeitspaketcode, Budgetzeile) { }
         key(Key3; "Parent Sorting", Sorting) { }
-        key(Key4; IntSortH1, IntSortH2) { }
+        key(Key4; IntSortH1, IntSortH2, DecSort) { }
     }
 }

@@ -13,7 +13,6 @@ codeunit 50136 HISExtendKBAMAndatoryFieldsLib
     local procedure SaveSanctionStatus(var Customer: Record Customer)
     var
         HISSingleInstanceManagement: Codeunit HISSingleInstanceManagement;
-        ZerberusSanctionCheckMgtLoc: Codeunit HISZerberusSanctionCheckMgt;
         StatusIsPending: Boolean;
     begin
         StatusIsPending := Customer."HISSanction Check Status" = Enum::HISSanctionStatus::Pending;
@@ -25,7 +24,6 @@ codeunit 50136 HISExtendKBAMAndatoryFieldsLib
     var
         HISSingleInstanceManagement: Codeunit HISSingleInstanceManagement;
         ZerberusSanctionCheckMgtLoc: Codeunit HISZerberusSanctionCheckMgt;
-        StatusIsPending: Boolean;
     begin
         if HISSingleInstanceManagement.GetSanctionCheckSTatusPending() then
             ZerberusSanctionCheckMgtLoc.SetSanctionCheckStatusPendingOnCust(Customer, false);
@@ -46,7 +44,6 @@ codeunit 50136 HISExtendKBAMAndatoryFieldsLib
     local procedure SaveSanctionStatusVendor(var Vendor: Record Vendor)
     var
         HISSingleInstanceManagement: Codeunit HISSingleInstanceManagement;
-        ZerberusSanctionCheckMgtLoc: Codeunit HISZerberusSanctionCheckMgt;
         StatusIsPending: Boolean;
     begin
         StatusIsPending := Vendor."HISSanction Check Status" = Enum::HISSanctionStatus::Pending;
@@ -58,7 +55,6 @@ codeunit 50136 HISExtendKBAMAndatoryFieldsLib
     var
         HISSingleInstanceManagement: Codeunit HISSingleInstanceManagement;
         ZerberusSanctionCheckMgtLoc: Codeunit HISZerberusSanctionCheckMgt;
-        StatusIsPending: Boolean;
     begin
         if HISSingleInstanceManagement.GetSanctionCheckSTatusPending() then
             ZerberusSanctionCheckMgtLoc.SetSanctionCheckStatusPendingOnVend(Vendor, false);

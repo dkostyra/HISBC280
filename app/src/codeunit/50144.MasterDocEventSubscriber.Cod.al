@@ -82,7 +82,6 @@ codeunit 50144 HISMasterDocEventSubscriber
     var
         UserSetupLoc: Record "User Setup";
         HISCompanyLocation: Record "HISCompany Location";
-        HISLocationDocumentText: Record "HISLocation Document Text";
     begin
         // Add additional static settings and Logo
         GlobalHISMasterDocSingleInstMgt.GetCompanyInfo(GlobalCompanyInformation);
