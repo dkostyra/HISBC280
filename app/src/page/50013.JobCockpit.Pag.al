@@ -1563,9 +1563,7 @@ page 50013 "HISJob Cockpit"
         AccSchedManagement: Codeunit KVSPSAJobAccSchedManagement;
         JobStatisticMgt: Codeunit "HISJob Statistic Mgt.";
         SelectionFilterManagement: Codeunit SelectionFilterManagement;
-        ShowAZ: Boolean;
         UseDateFilter: Boolean;
-        StartingDateFilter: Date;
         ActualBonusValueLCY: Decimal;
         ActualCostsLCY: Decimal;
         ActualOrderValueLCY: Decimal;
@@ -2049,7 +2047,6 @@ page 50013 "HISJob Cockpit"
     var
         AnalysisView: Record "Analysis View";
         GLSetup: Record "General Ledger Setup";
-        JobReportingSetup: Record HISJobReportingSetup;
         JobAccScheduleLine: Record "KVSPSAJob Acc. Schedule Line";
         AccScheduleName: Record "KVSPSAJob Acc. Schedule Name";
         JobColumnLayout: Record "KVSPSAJob Column Layout";
@@ -2118,12 +2115,12 @@ page 50013 "HISJob Cockpit"
 
     local procedure SetGLIntegration(pJobNo: Code[20])
     var
-        Job: Record Job;
+        JobLoc: Record Job;
         GLIntegration: Record "KVSPSAG/L Integration Code";
         i: Integer;
         j: Integer;
     begin
-        if not Job.Get(pJobNo) then
+        if not JobLoc.Get(pJobNo) then
             exit;
         i := i_Global;
         j := j_Global;
@@ -2132,7 +2129,7 @@ page 50013 "HISJob Cockpit"
         GLIntegration.SetRange("HISPrint in Job Reporting", true);
         if GLIntegration.FindSet() then
             repeat
-                ColumnValuesDisplayed[i, j] := GetValueFromJobEvaluationEntry(Job, GLIntegration.Code);
+                ColumnValuesDisplayed[i, j] := GetValueFromJobEvaluationEntry(JobLoc, GLIntegration.Code);
                 ColumnTextDisplayed[i, j] := GLIntegration.Description;
                 if i = 10 then begin
                     j += 1;

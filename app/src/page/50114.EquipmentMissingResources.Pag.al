@@ -89,7 +89,7 @@ page 50114 "HISEquipment Missing Resources"
             repeat
                 Equipment.SetRange(Type, Equipment.Type::"Occupational Safety");
                 Equipment.SetRange("No.", Resource."No.");
-                if not Equipment.FindFirst() then begin
+                if Equipment.IsEmpty then begin
                     Rec.Init();
                     Rec.TransferFields(Resource);
                     Rec.Insert();

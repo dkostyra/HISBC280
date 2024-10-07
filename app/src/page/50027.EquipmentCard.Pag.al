@@ -614,6 +614,7 @@ page 50027 "HISEquipment Card"
                 {
                     Caption = 'Locations';
                     RunObject = page EquipmentLocationList;
+                    Image = Bin;
 
                 }
             }
@@ -922,6 +923,7 @@ page 50027 "HISEquipment Card"
                     Caption = 'Initial Doc Import';
                     Enabled = false;
                     Visible = false;
+                    Image = Import;
                     trigger OnAction()
                     var
                         AssignEquipmentDocuments: Report "HISAssign Equipment Documents";

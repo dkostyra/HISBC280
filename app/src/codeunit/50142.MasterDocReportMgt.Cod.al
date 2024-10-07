@@ -1,10 +1,6 @@
 codeunit 50142 HISMasterDocReportMgt
 {
     // General Report Functions/Utilities
-
-    var
-        CompanyInfo: Record "Company Information";
-
     internal procedure CheckCompanyLocation(var CompanyInformation: Record "Company Information"; var HISCompanyLocation: Record "HISCompany Location"; LanguageCode: Code[10]): Boolean;
     var
         UserSetupLoc: Record "User Setup";

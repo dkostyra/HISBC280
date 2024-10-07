@@ -1,13 +1,6 @@
 xmlport 50013 "HISEquipment Import 2 TempTab"
 {
     Caption = 'Equipment Import 2 TempTab';
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 ?       ?           DAKO    ?            ?
-
     FieldDelimiter = 'None';
     FieldSeparator = ';';
     Format = VariableText;
@@ -85,9 +78,9 @@ xmlport 50013 "HISEquipment Import 2 TempTab"
         rEqEntry: Record "HISEquipment Check Entry";
         rImport: Record "HISEquipment Import";
         irResource: Record Resource;
-        tDate: Text[20];
+        tDate: Text[30];
         tTestType: Text[20];
-        SearchStr: Text[50];
+        SearchStr: Text;
     begin
         if rImport.FindSet() then
             repeat

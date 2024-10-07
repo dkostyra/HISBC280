@@ -511,12 +511,7 @@ pageextension 50038 HISJobList extends "Job List"
                         HISJobReportingSubscribers.PrintDirectoryConstrMgt(Rec);
                     end;
                 }
-                action(HISProjectLabelConstr)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Project label construction folder';
-                    Image = "Report";
-                }
+
                 action(HISOrderOpening)
                 {
                     ApplicationArea = All;
@@ -560,9 +555,7 @@ pageextension 50038 HISJobList extends "Job List"
             actionref(HISDirectoryContrMgt_Promoted; HISDirectoryContrMgt)
             {
             }
-            actionref(HISProjectLabelConstr_Promoted; HISProjectLabelConstr)
-            {
-            }
+
             actionref(HISOrderOpening_Promoted; HISOrderOpening)
             {
             }

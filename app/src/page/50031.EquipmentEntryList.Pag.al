@@ -21,7 +21,11 @@ page 50031 "HISEquipment Entry List"
                 field("Entry No."; Rec."Entry No.") { }
                 field("Entry Type"; Rec."Entry Type") { }
                 field("Entry Date"; Rec."Entry Date") { }
-                field("Date"; Rec.Date) { }
+                field("Date"; Rec.Date)
+                {
+                    Style = Standard;
+                    StyleExpr = TxtStyleExpr;
+                }
                 field("Test Type"; Rec."Test Type") { }
                 field("Test Result"; Rec."Test Result") { }
                 field("Handover to Resource No."; Rec."Handover to Resource No.") { }
@@ -63,13 +67,13 @@ page 50031 "HISEquipment Entry List"
     begin
         if (Rec."Entry Type" = Rec."Entry Type"::Test) and Rec.Open then begin
             if Rec.Date <= Today then
-                AttentionFlag := true
+                TxtStyleExpr := 'Unfovorable'
             else
-                AttentionFlag := false;
+                TxtStyleExpr := 'Standard';
         end else
-            AttentionFlag := false;
+            TxtStyleExpr := 'Standard';
     end;
 
     var
-        AttentionFlag: Boolean;
+        TxtStyleExpr: Text;
 }

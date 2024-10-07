@@ -18,11 +18,8 @@ codeunit 50203 "HISSAP Execute Payroll Export"
         if (DatePar = '') or
            (DatePar = '000000') or
            (AccUnitPar = '')
-        then begin
+        then
             Error(C_ParameterErr);
-            exit(false);
-        end;
-
         SAPInterfaceSetupLoc.Get();
         if not SAPInterfaceSetupLoc."SAP Interface active" then begin
             SAPInterfaceSetupLoc.TestField("SAP Interface active", true);
@@ -53,13 +50,9 @@ codeunit 50203 "HISSAP Execute Payroll Export"
             ExportPayrollDataVar.SetTableView(SAPPayrollDataExpBufferLoc);
             if ExportPayrollDataVar.Export() then
                 exit(true)
-            else begin
+            else
                 Error(C_XMLError);
-                exit(false);
-            end;
-        end else begin
+        end else
             Error(C_NoRecordsFoundError);
-            exit(false);
-        end;
     end;
 }

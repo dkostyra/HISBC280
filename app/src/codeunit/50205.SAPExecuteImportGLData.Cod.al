@@ -24,10 +24,8 @@ codeunit 50205 "HISSAP Execute Import G/L Data"
             exit(false);
         end;
 
-        if not ImportGeneralLedgerDataVar.Import() then begin
+        if not ImportGeneralLedgerDataVar.Import() then
             Error(C_XMLError);
-            exit(false);
-        end;
         exit(true);
     end;
 }

@@ -12,7 +12,10 @@ page 50096 "HISVendor Notes Sub"
         {
             repeater(RepeaterCtrl)
             {
-                field(BlobText; BlobText) { }
+                field(BlobText; BlobText)
+                {
+                    Caption = 'Blob Text';
+                }
                 field(Created; Rec.Created) { }
                 field("User ID"; Rec."User ID") { }
             }
@@ -27,7 +30,7 @@ page 50096 "HISVendor Notes Sub"
     var
         Vendor: Record Vendor;
         VendorRecID: RecordId;
-        BlobText: Text[250];
+        BlobText: Text;
 
     internal procedure SetVendor(VendorNo: Code[20])
     begin

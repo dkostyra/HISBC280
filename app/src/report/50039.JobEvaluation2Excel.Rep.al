@@ -1,6 +1,7 @@
 report 50039 "HISJob Evaluation 2 Excel"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Job Evaluation To Excel';
     ProcessingOnly = true;
 
@@ -57,16 +58,15 @@ report 50039 "HISJob Evaluation 2 Excel"
     end;
 
     var
+        EvalTemplate: Record "KVSPSAEvaluation Template";
+        TempExcelBuf: Record "Excel Buffer" temporary;
         ColumnValuesDisplayed: array[10, 10] of Decimal;
         ColumnTextDisplayed: array[10, 10] of Text;
         EvalTemplateCode: Code[20];
         i: Integer;
         j: Integer;
-        EvalTemplate: Record "KVSPSAEvaluation Template";
-        ExcelBuf: Record "Excel Buffer" temporary;
         Row: Integer;
         NextColumn: Integer;
-        C_KVS_ValuePercTxt: Label '%1%';
 
     local procedure GetEvalBook()
     begin
@@ -77,8 +77,8 @@ report 50039 "HISJob Evaluation 2 Excel"
 
     local procedure SetHeadlines()
     var
-        k: Integer;
         JobEvalTemplLine: Record KVSPSAJobEvaluationTemplateLi;
+        k: Integer;
     begin
         EvalTemplate.SetRange("Evaluation Book Code", EvalTemplateCode);
         EvalTemplate.SetRange("HISShow in Job Evaluation", true);
@@ -114,8 +114,8 @@ report 50039 "HISJob Evaluation 2 Excel"
 
     local procedure CalcJobEvalFields(pJobEvalHeader: Record KVSPSAJobEvaluationTemplateHdr)
     var
-        k: Integer;
         JobEvalTemplLine: Record KVSPSAJobEvaluationTemplateLi;
+        k: Integer;
     begin
         EvalTemplate.Reset();
         EvalTemplate.SetRange("Evaluation Book Code", EvalTemplateCode);
@@ -161,20 +161,20 @@ report 50039 "HISJob Evaluation 2 Excel"
         end;
     end;
 
-    local procedure EnterCell(RowNo: Integer; var ColumnNo: Integer; CellValue: Text[250]; Bold: Boolean; Itallic: Boolean; UnderLine: Boolean; CellType: Option Number,Text,Date,Time)
+    local procedure EnterCell(RowNo: Integer; var ColumnNo: Integer; CellValue: Text; Bold: Boolean; Itallic: Boolean; UnderLine: Boolean; CellType: Option Number,Text,Date,Time)
     begin
-        ExcelBuf.Init();
-        ExcelBuf.Validate("Row No.", RowNo);
-        ExcelBuf.Validate("Column No.", ColumnNo);
-        ExcelBuf."Cell Value as Text" := CellValue;
-        ExcelBuf.Formula := '';
-        ExcelBuf.Bold := Bold;
-        ExcelBuf.Underline := UnderLine;
-        ExcelBuf.Italic := Itallic;
+        TempExcelBuf.Init();
+        TempExcelBuf.Validate("Row No.", RowNo);
+        TempExcelBuf.Validate("Column No.", ColumnNo);
+        TempExcelBuf."Cell Value as Text" := CopyStr(CellValue, 1, Strlen(TempExcelBuf."Cell Value as Text"));
+        TempExcelBuf.Formula := '';
+        TempExcelBuf.Bold := Bold;
+        TempExcelBuf.Underline := UnderLine;
+        TempExcelBuf.Italic := Itallic;
         if CellType = CellType::Number then
-            ExcelBuf.NumberFormat := '#,##0.00';
-        ExcelBuf."Cell Type" := CellType;
-        ExcelBuf.Insert();
+            TempExcelBuf.NumberFormat := '#,##0.00';
+        TempExcelBuf."Cell Type" := CellType;
+        TempExcelBuf.Insert();
         ColumnNo += 1;
     end;
 

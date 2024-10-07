@@ -1,19 +1,12 @@
 page 50400 "HISJob Shipment Pallet Line"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-29  stw     932          Created
-
     AutoSplitKey = true;
     Caption = 'Job Shipment Pallet Line';
     DelayedInsert = true;
     LinksAllowed = false;
     MultipleNewLines = true;
-    PageType = CardPart;
+    PageType = ListPart;
     SourceTable = "HISJob Shipment Pallet Line";
 
     layout

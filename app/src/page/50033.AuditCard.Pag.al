@@ -158,6 +158,7 @@ page 50033 "HISAudit Card"
             action(ChangeRelevance)
             {
                 Caption = 'Change Relenance';
+                Image = Change;
 
                 trigger OnAction()
                 begin
@@ -172,18 +173,14 @@ page 50033 "HISAudit Card"
         {
             group(Category_Process)
             {
-                actionref(Release_Promoted; Release)
-                {
-                }
-                actionref(Reopen_Promoted; Reopen)
-                {
-                }
+                Caption = 'Category_Process';
+                actionref(Release_Promoted; Release) { }
+                actionref(Reopen_Promoted; Reopen) { }
             }
             group(Category_Report)
             {
-                actionref(List_Promoted; List)
-                {
-                }
+                Caption = 'Category_Report';
+                actionref(List_Promoted; List) { }
             }
         }
     }
@@ -196,7 +193,7 @@ page 50033 "HISAudit Card"
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
-#pragma warning disable AA0139        
+#pragma warning disable AA0139
         Rec."User ID" := UserId;
 #pragma warning restore AA0139
         Rec.Date := WorkDate();
@@ -214,7 +211,6 @@ page 50033 "HISAudit Card"
 
     var
         TextConfirmRelease: Label 'Do you want to close this Audit with Status open?';
-        TextErrExcelMap: Label 'No Released Excel Mapping for Page %1 found.';
         TxtChangeRelevance: Label 'Do you realy want to change the Field Relevant to Assesment to %1?';
 
     local procedure IsOnlyBoolean(): Boolean
@@ -223,9 +219,6 @@ page 50033 "HISAudit Card"
     begin
         AuditCode.SetRange("Audit Type", Rec."Audit Type Code");
         AuditCode.SetRange("YesNo Question", false);
-        if AuditCode.FindFirst() then
-            exit(false)
-        else
-            exit(true);
+        exit(AuditCode.IsEmpty);
     end;
 }

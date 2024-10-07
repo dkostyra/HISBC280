@@ -97,13 +97,6 @@ pageextension 50088 "HISJobs Setup" extends "Jobs Setup"
                 Image = LinkAccount;
                 RunObject = page "Job Automatic Dimension Mappin";
             }
-            action("HISKWP Work Package Mapping")
-            {
-                ApplicationArea = All;
-                Caption = 'KWP Work Package Mapping';
-                Description = 'HIS';
-                Image = MapDimensions;
-            }
         }
         addlast(Category_Process)
         {
