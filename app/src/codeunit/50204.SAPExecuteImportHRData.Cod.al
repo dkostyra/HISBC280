@@ -23,10 +23,7 @@ codeunit 50204 "HISSAP Execute Import HR Data"
             exit(false);
         end;
 
-        if not ImportHRCockpitDataVar.Import() then begin
+        if not ImportHRCockpitDataVar.Import() then
             Error(C_XMLError);
-            exit(false);
-        end;
-        exit(true);
     end;
 }

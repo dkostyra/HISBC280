@@ -340,21 +340,21 @@ report 50510 "Split Budget Line Dir. U. Cost"
     [TryFunction]
     local procedure FindCost(var NewDirectCostVar: Decimal; var NewCostVar: Decimal; FromDirectCostPar: Boolean)
     var
-        PSAJobBudgetLineTEMPLoc: Record "KVSPSA Job Budget Line" temporary;
+        TempPSAJobBudgetLine: Record "KVSPSA Job Budget Line" temporary;
     begin
         LastErrorText := '';
         // Problem? This function should not write to the database, and this behaviour is checked in later versions.
         // to simulate work package Worktype and so, the resource no. ist validated
-        PSAJobBudgetLineTEMPLoc := PSAJobBudgetLine;
-        PSAJobBudgetLineTEMPLoc."Line No." := 0;
-        PSAJobBudgetLineTEMPLoc.Validate(Type, PSAJobBudgetLineTEMPLoc.Type::Resource);
-        PSAJobBudgetLineTEMPLoc.Validate("No.", NewResourceNo);
+        TempPSAJobBudgetLine := PSAJobBudgetLine;
+        TempPSAJobBudgetLine."Line No." := 0;
+        TempPSAJobBudgetLine.Validate(Type, TempPSAJobBudgetLine.Type::Resource);
+        TempPSAJobBudgetLine.Validate("No.", NewResourceNo);
         if not FromDirectCostPar then
-            PSAJobBudgetLineTEMPLoc.FindUnitPrice(PSAJobBudgetLineTEMPLoc.FieldNo("No."))
+            TempPSAJobBudgetLine.FindUnitPrice(TempPSAJobBudgetLine.FieldNo("No."))
         else
-            PSAJobBudgetLineTEMPLoc.Validate("Direct Unit Cost (LCY)", NewDirectUCost);
-        NewDirectCostVar := PSAJobBudgetLineTEMPLoc."Direct Unit Cost (LCY)";
-        NewCostVar := PSAJobBudgetLineTEMPLoc."Unit Cost (LCY)";
+            TempPSAJobBudgetLine.Validate("Direct Unit Cost (LCY)", NewDirectUCost);
+        NewDirectCostVar := TempPSAJobBudgetLine."Direct Unit Cost (LCY)";
+        NewCostVar := TempPSAJobBudgetLine."Unit Cost (LCY)";
     end;
 
     local procedure GetNewLineNo() NewLineNo: Integer

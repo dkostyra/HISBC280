@@ -409,7 +409,9 @@ page 50027 "HISEquipment Card"
             group(Control50107)
             {
                 ShowCaption = false;
+#pragma warning disable AW0009
                 field(Picture; Rec.Picture)
+#pragma warning restore AW0009
                 {
                     Caption = 'Picture';
                     Enabled = Rec.Type <> Rec.Type::Document;

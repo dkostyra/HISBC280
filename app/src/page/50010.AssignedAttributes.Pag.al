@@ -70,7 +70,7 @@ page 50010 "HISAssigned Attributes"
         AssignedAttribute.SetRange("Table No.", GlobalTableNo);
         AssignedAttribute.SetRange(Reference, GlobalReference);
         AssignedAttribute.SetRange("Sub Reference", GlobalSubReference);
-        if not AssignedAttribute.FindFirst() then
+        if AssignedAttribute.IsEmpty then
             exit('');
 
         if Rec."Table No." = Database::Vendor then begin
