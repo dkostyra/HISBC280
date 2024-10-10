@@ -40,6 +40,7 @@ pageextension 50131 "HISCatalog Item Card" extends "Catalog Item Card"
             field("HISQty. per Unit of Measure"; Rec."HISQty. per Unit of Measure")
             {
                 ApplicationArea = All;
+                ShowMandatory = true;
             }
         }
     }
@@ -55,7 +56,7 @@ pageextension 50131 "HISCatalog Item Card" extends "Catalog Item Card"
 
                 trigger OnAction()
                 var
-                    HISNonstockItemMgtLoc: Codeunit "HIS Nonstock Item Mgt.";
+                    HISNonstockItemMgtLoc: Codeunit "HISNonstockItemMgt";
                 begin
                     HISNonstockItemMgtLoc.OnAfterImportNSItem();
                 end;
@@ -68,7 +69,7 @@ pageextension 50131 "HISCatalog Item Card" extends "Catalog Item Card"
 
                 trigger OnAction()
                 var
-                    HISNonstockItemMgtLoc: Codeunit "HIS Nonstock Item Mgt.";
+                    HISNonstockItemMgtLoc: Codeunit "HISNonstockItemMgt";
                 begin
                     HISNonstockItemMgtLoc.DeleteObsoleteNSItems();
                 end;

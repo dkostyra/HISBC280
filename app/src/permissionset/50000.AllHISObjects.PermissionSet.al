@@ -267,7 +267,7 @@ permissionset 50000 HISAllHISObjects
         codeunit HISKWPManagement = X,
         codeunit "HIS Management" = X,
         codeunit "HISNew Audit Management" = X,
-        codeunit "HIS Nonstock Item Mgt." = X,
+        codeunit "HISNonstockItemMgt" = X,
         codeunit HISOrderConfConvCalWeek = X,
         codeunit "HISOrder Confirm. - Register" = X,
         codeunit "HISOrder Confirm. - Validation" = X,

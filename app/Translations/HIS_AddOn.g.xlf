@@ -7578,11 +7578,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HIS Management - Method SetResponsibilityCenter - NamedType RespCenterInfoMessageMsg</note>
         </trans-unit>
-        <trans-unit id="Codeunit 794049372 - Method 4026405964 - NamedType 3350928328" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Updating Items: ####################1# ####################2#</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HIS Nonstock Item Mgt. - Method OnAfterImportNSItem - NamedType ItemUpdateTxt</note>
-        </trans-unit>
         <trans-unit id="Codeunit 2732338143 - NamedType 3849481163" size-unit="char" translate="yes" xml:space="preserve">
           <source>Writing into other companies is not implemented. Please check, if necessary.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -8069,7 +8064,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobStatusBudgetModifCheck - NamedType C_KVS_BudgetLineFieldError</note>
         </trans-unit>
         <trans-unit id="Codeunit 48466133 - NamedType 1361722232" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Cancel by User. (%2)</source>
+          <source>Cancel by User.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobStatusBudgetModifCheck - NamedType C_KVS_CancelByUserErr</note>
         </trans-unit>
@@ -8147,6 +8142,16 @@
           <source>No Audit Type found for Type %1.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISNew Audit Management - Method CreateSequence - NamedType NoAuditTypeErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3630468970 - Method 3584372896 - NamedType 4204774250" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Duplicate Prices have been found in price list %1. You have to activate the draft lines manually.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Code of price list.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISNonstockItemMgt - Method CheckForDuplicatePrices - NamedType DuplicatePricesFoundMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3630468970 - Method 4026405964 - NamedType 3350928328" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Updating Items: ####################1# ####################2#</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISNonstockItemMgt - Method OnAfterImportNSItem - NamedType ItemUpdateTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1218518728 - NamedType 2132064167" size-unit="char" translate="yes" xml:space="preserve">
           <source>The Document %1 cannot be registered. No Orders have been found with the given Order Nos.:\%2</source>
