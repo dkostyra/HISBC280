@@ -26,7 +26,9 @@ page 50009 "HISCompany Location Card"
                 field("Country/Region Code"; Rec."Country/Region Code") { }
                 field("Letter Short Address"; Rec."Letter Short Address") { }
                 field("VAT Registration No."; Rec."VAT Registration No.") { }
+#pragma warning disable AW0009
                 field("Footer Logo"; Rec."Footer Logo") { }
+#pragma warning restore AW0009
             }
             group(Communication)
             {
@@ -108,17 +110,16 @@ page 50009 "HISCompany Location Card"
             action("Doc. Text Translation")
             {
                 Caption = 'Document Text Translatiions';
+                Image = Translations;
 
                 trigger OnAction()
                 var
                     rDocTextTrans: Record "HISLocation Document Text";
                     fDocTextTrans: Page "HISLocation Document Texts";
                 begin
-                    // HIS109.DAKO++
                     rDocTextTrans.SetRange("Company Location Code", Rec.Code);
                     fDocTextTrans.SetTableView(rDocTextTrans);
                     fDocTextTrans.RunModal();
-                    // HIS109.DAKO--
                 end;
             }
         }

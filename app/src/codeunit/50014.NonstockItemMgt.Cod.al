@@ -186,8 +186,24 @@ codeunit 50014 "HIS Nonstock Item Mgt."
 
     local procedure UpdatePurchPrice(pNSItem: Record "Nonstock Item")
     var
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
+    begin
+        IF not PriceCalculationMgt.IsExtendedPriceCalculationEnabled() THEN
+            UpdatePurchPriceNewLogic(pNSItem)
+        else
+#pragma warning disable AL0432        
+            UpdatePurchPriceOldLogic(pNSItem);
+#pragma warning restore AL0432                    
+    end;
+
+    #region OldPriceLogic
+    [Obsolete('Old Price logic', '24.4')]
+    local procedure UpdatePurchPriceOldLogic(pNSItem: Record "Nonstock Item")
+    var
         Item: Record Item;
-        PurchPrice: Record "Purchase Price";
+#pragma warning disable AL0432        
+        KVSKBAPurchasePrice: Record KVSKBAPurchasePrice;
+#pragma warning restore AL0432                    
         DirectCost: Decimal;
     begin
         if not Item.Get(pNSItem."Item No.") then
@@ -200,48 +216,115 @@ codeunit 50014 "HIS Nonstock Item Mgt."
             DirectCost := pNSItem."Published Cost";
         if DirectCost = 0 then
             exit;
-        //PurchPrice.SetRange(Type, PurchPrice.Type::Item);
-        //PurchPrice.SetRange(Code, pNSItem."Item No.");
-        PurchPrice.SetRange("Item No.", pNSItem."Item No.");
-        PurchPrice.SetRange("Vendor No.", pNSItem."Vendor No.");
+        KVSKBAPurchasePrice.SetRange(Type, Enum::KVSKBAItemPriceType::Item);
+        KVSKBAPurchasePrice.SetRange(Code, pNSItem."Item No.");
+        KVSKBAPurchasePrice.SetRange("Item No.", pNSItem."Item No.");
+        KVSKBAPurchasePrice.SetRange("Vendor No.", pNSItem."Vendor No.");
+        KVSKBAPurchasePrice.SetRange("Variant Code", '');
+        KVSKBAPurchasePrice.SetRange("Currency Code", '');
+        KVSKBAPurchasePrice.SetRange("Unit of Measure Code", pNSItem."Unit of Measure");
+        KVSKBAPurchasePrice.SetRange("Price Unit", pNSItem."HISQty. per Unit of Measure");
+        KVSKBAPurchasePrice.SetRange(Type, KVSKBAPurchasePrice.Type::Item);
+        KVSKBAPurchasePrice.SetRange("Ending Date", 0D);
+        if KVSKBAPurchasePrice.FindLast() then begin
+            if KVSKBAPurchasePrice."Direct Unit Cost" <> pNSItem."Unit Price" then
+                if (KVSKBAPurchasePrice."Ending Date" = 0D) and
+                    ((KVSKBAPurchasePrice."Starting Date" < WorkDate()) or
+                     (KVSKBAPurchasePrice."Starting Date" = 0D))
+                then begin
+                    KVSKBAPurchasePrice.Validate("Direct Unit Cost", pNSItem."Unit Price");
+                    KVSKBAPurchasePrice.Modify();
+                end else
+                    CreateNewPurchasePrice(pNSItem, DirectCost);
+        end else
+            CreateNewPurchasePrice(pNSItem, DirectCost);
+    end;
+
+    local procedure CreateNewPurchasePrice(pnsitem: record "Nonstock Item"; DirectCost: Decimal)
+    var
+#pragma warning disable AL0432
+        KVSKBAPurchasePrice: Record KVSKBAPurchasePrice;
+#pragma warning restore AL0432        
+    begin
+        KVSKBAPurchasePrice.Init();
+        KVSKBAPurchasePrice.Validate(Type, Enum::KVSKBAItemPriceType::Item);
+        KVSKBAPurchasePrice.Validate(Code, pNSItem."Item No.");
+        KVSKBAPurchasePrice.Validate("Item No.", pNSItem."Item No.");
+        KVSKBAPurchasePrice.Validate("Vendor No.", pNSItem."Vendor No.");
+        KVSKBAPurchasePrice.Validate("Unit of Measure Code", pNSItem."Unit of Measure");
+        KVSKBAPurchasePrice.Validate("Price Unit", pNSItem."HISQty. per Unit of Measure");
+        KVSKBAPurchasePrice.Validate("Direct Unit Cost", DirectCost);
+        KVSKBAPurchasePrice.Validate("Starting Date", WorkDate());
+        KVSKBAPurchasePrice.Insert(true);
+    end;
+    #endregion
+
+    #region NewPriceLogic
+    local procedure UpdatePurchPriceNewLogic(pNSItem: Record "Nonstock Item")
+    var
+        Item: Record Item;
+        PriceListHeader: Record "Price List Header";
+        PurchPrice: Record "Price List Line";
+        DirectCost: Decimal;
+    begin
+        if not Item.Get(pNSItem."Item No.") then
+            exit;
+        if (pNSItem."Vendor No." = '') or (pNSItem."Vendor Item No." = '') then
+            exit;
+        if pNSItem."Negotiated Cost" <> 0 then
+            DirectCost := pNSItem."Negotiated Cost"
+        else
+            DirectCost := pNSItem."Published Cost";
+        if DirectCost = 0 then
+            exit;
+
+        // TODO
+        // Wir suchen, ob es eine Preislistenzeile für diesen ARtikel/Kreditor gibt, wenn ja,
+        // aktualisieren, wenn kein Enddatum gesetzt ist.
+        // ansonsten neu anlegen.
+
+        PriceListHeader.Get('TODO'); // Wie unterschiedlich sollen diese Preise angelegt werden - pro kreditor?
+
+        PurchPrice.setrange("Price List Code", pricelistheader.code);
+        PurchPrice.SetRange("asset type", "price Asset Type"::Item);
+        PurchPrice.SetRange("Asset No.", pNSItem."Item No.");
+        PurchPrice.setrange("Source Type", "Price source type"::Vendor);
+        PurchPrice.SetRange("Source No.", pNSItem."Vendor No.");
         PurchPrice.SetRange("Variant Code", '');
         PurchPrice.SetRange("Currency Code", '');
         PurchPrice.SetRange("Unit of Measure Code", pNSItem."Unit of Measure");
-        //PurchPrice.SetRange("Price Unit", pNSItem."Qty. per Unit of Measure");
-        //PurchPrice.SetRange(Type, PurchPrice.Type::Item);
+        PurchPrice.SetRange("KVSKBAPriceUnit(Purchase)", pNSItem."HISQty. per Unit of Measure");
         PurchPrice.SetRange("Ending Date", 0D);
         if PurchPrice.FindLast() then begin
             if PurchPrice."Direct Unit Cost" <> pNSItem."Unit Price" then
                 if (PurchPrice."Ending Date" = 0D) and ((PurchPrice."Starting Date" < WorkDate()) or (PurchPrice."Starting Date" = 0D)) then begin
                     PurchPrice.Validate("Direct Unit Cost", pNSItem."Unit Price");
                     PurchPrice.Modify();
-                end else begin
-                    PurchPrice.Reset();
-                    PurchPrice.Init();
-                    //PurchPrice.Validate(Type, PurchPrice.Type::Item);
-                    //PurchPrice.Validate(Code, pNSItem."Item No.");
-                    PurchPrice.Validate("Item No.", pNSItem."Item No.");
-                    PurchPrice.Validate("Vendor No.", pNSItem."Vendor No.");
-                    PurchPrice.Validate("Unit of Measure Code", pNSItem."Unit of Measure");
-                    //PurchPrice.Validate("Price Unit", pNSItem."Qty. per Unit of Measure");
-                    PurchPrice.Validate("Direct Unit Cost", DirectCost);
-                    PurchPrice.Validate("Starting Date", WorkDate());
-                    PurchPrice.Insert(true);
-                end;
+                end else
+                    CreateNewPurchasePriceListLine(PriceListHeader.code, pNSItem, DirectCost);
+        end else
+            CreateNewPurchasePriceListLine(PriceListHeader.code, pNSItem, DirectCost);
 
-        end else begin
-            PurchPrice.Reset();
-            PurchPrice.Init();
-            //PurchPrice.Validate(Type, PurchPrice.Type::Item);
-            //PurchPrice.Validate(Code, pNSItem."Item No.");
-            PurchPrice.Validate("Item No.", pNSItem."Item No.");
-            PurchPrice.Validate("Vendor No.", pNSItem."Vendor No.");
-            PurchPrice.Validate("Unit of Measure Code", pNSItem."Unit of Measure");
-            //PurchPrice.Validate("Price Unit", pNSItem."Qty. per Unit of Measure");
-            PurchPrice.Validate("Direct Unit Cost", DirectCost);
-
-            PurchPrice.Validate("Starting Date", WorkDate());
-            PurchPrice.Insert(true);
-        end;
+        // TODO Pricelistkopf schliessen und zeile aktiv setzen
     end;
+
+    local procedure CreateNewPurchasePriceListLine(PriceListCode: Code[20]; pnsitem: record "Nonstock Item"; DirectCost: Decimal)
+    var
+        PriceListLine: Record "Price List Line";
+    begin
+        // TODO: Price List Line- Kopf - pro Kreditor, artikel, ...?
+        PriceListLine.Init();
+        PriceListLine.validate("Price List Code", PriceListCode);
+        PriceListLine.SetNextLineNo();
+        PriceListLine.Validate("asset type", Enum::"Price Asset Type"::Item);
+        PriceListLine.Validate("Asset No.", pNSItem."Item No.");
+        pricelistline.validate("Source Type", enum::"Price Source Type"::Vendor);
+        PriceListLine.validate("Source No.", pnsitem."Vendor No.");
+        PriceListLine.Validate("Unit of Measure Code", pNSItem."Unit of Measure");
+        PriceListLine.Validate("KVSKBAPriceUnit(Purchase)", pNSItem."HISQty. per Unit of Measure");
+        PriceListLine.Validate("Direct Unit Cost", DirectCost);
+        PriceListLine.Validate("Starting Date", WorkDate());
+        PriceListLine.Insert(true);
+    end;
+    #endregion
 }

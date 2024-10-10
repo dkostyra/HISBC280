@@ -4,7 +4,9 @@ pageextension 50001 "HISCompany Information" extends "Company Information"
     {
         addafter("Home Page")
         {
+#pragma warning disable AW0009
             field("HISCertificate Picture"; Rec."HISCertificate Picture")
+#pragma warning restore AW0009
             {
                 ApplicationArea = All;
             }

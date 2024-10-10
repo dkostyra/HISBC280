@@ -14,10 +14,15 @@ pageextension 50086 "HISPurchases & Payables Setup" extends "Purchases & Payable
             field("HISArchiving Purchase Invoice"; Rec."HISArchiving Purchase Invoice")
             {
                 ApplicationArea = All;
+
             }
+        }
+        addafter(General)
+        {
             group("Hörmann")
             {
                 Caption = 'Hörmann', Locked = true;
+
                 field("HISDummy Vendor No."; Rec."HISDummy Vendor No.")
                 {
                     ApplicationArea = All;
@@ -131,3 +136,4 @@ pageextension 50086 "HISPurchases & Payables Setup" extends "Purchases & Payable
         }
     }
 }
+
