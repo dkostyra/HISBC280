@@ -45,7 +45,7 @@ tableextension 50094 "HISNonstock Item" extends "Nonstock Item"
         {
             Caption = 'Qty. per Unit of Measure';
             DataClassification = CustomerContent;
-            Description = 'HIS';
+            BlankZero = true;
         }
     }
 

@@ -8,7 +8,7 @@ codeunit 50502 HISJobStatusBudgetModifCheck
         C_KVS_BudgetEntryFieldError: Label 'You are not allowed modify field %1 in a Budget Entry in Status Order.';
         C_KVS_BudgetLineError: Label 'You are not allowed to insert or delete budget line (%1) in Status Order.';
         C_KVS_BudgetLineFieldError: Label 'You are not allowed to modify field %1 a budget line in Status Order. (%2)';
-        C_KVS_CancelByUserErr: Label 'Cancel by User. (%2)';
+        C_KVS_CancelByUserErr: Label 'Cancel by User.';
         C_KVS_JobFinalInvoiceErr: Label 'In Job %1, the final invoice has been created. No additional purchase order must be created. Do you want to continue?';
         C_KVS_JobLinkMissingErr: Label 'All lines must have a job no.. In document %1 %2, this is not fullfilled.';
         C_KVS_NoAllowancetoChangePostingQuoteErr: Label 'You have, regarding to field "%1" in user setup, no allowance to change field "%2".';
