@@ -2,6 +2,13 @@ pageextension 50186 HISKBADocTextTranslationCard extends KVSKBADocTextTranslatio
 {
     layout
     {
+        addlast(General)
+        {
+            field(HISPurchaseOrderAfterText; Rec.HISPurchaseOrderAfterText)
+            {
+                ApplicationArea = All;
+            }
+        }
         // modify(LeftCenterColumn)
         // {
         //     Visible = false;

@@ -36479,11 +36479,11 @@
                                 </Border>
                               </Style>
                             </Tablix>
-                            <Tablix Name="HISCertificateTab">
+                            <Tablix Name="HISFooterTab">
                               <TablixBody>
                                 <TablixColumns>
                                   <TablixColumn>
-                                    <Width>5cm</Width>
+                                    <Width>18cm</Width>
                                   </TablixColumn>
                                 </TablixColumns>
                                 <TablixRows>
@@ -36492,7 +36492,7 @@
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
-                                          <Textbox Name="HIS_CT_HeadLine">
+                                          <Textbox Name="HIS_FT_HeadLine">
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -36521,11 +36521,51 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
+                                    <Height>0.35cm</Height>
+                                    <TablixCells>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="HIS_FT_FooterText">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Code.GetLineDataDirect(Fields!LineFields.Value,"HISFooterText")</Value>
+                                                    <MarkupType>HTML</MarkupType>
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,5)</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,3)</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style />
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border />
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>2pt</PaddingTop>
+                                              <PaddingBottom>2pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                          <rd:Selected>true</rd:Selected>
+                                        </CellContents>
+                                      </TablixCell>
+                                    </TablixCells>
+                                  </TablixRow>
+                                  <TablixRow>
                                     <Height>1.2cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
-                                          <Image Name="HIS_CT_CertificatePicture">
+                                          <Image Name="HIS_FT_CertificatePicture">
                                             <Source>Database</Source>
                                             <Value>=Fields!Picture1.Value</Value>
                                             <MIMEType>image/bmp</MIMEType>
@@ -36536,16 +36576,17 @@
                                               </Border>
                                             </Style>
                                           </Image>
+                                          <rd:Selected>true</rd:Selected>
                                         </CellContents>
                                       </TablixCell>
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>1.69cm</Height>
+                                    <Height>1.34cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
-                                          <Textbox Name="HIS_CT_Filler">
+                                          <Textbox Name="HIS_FT_Filler">
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -36584,12 +36625,29 @@
                               </TablixColumnHierarchy>
                               <TablixRowHierarchy>
                                 <TablixMembers>
-                                  <TablixMember />
-                                  <TablixMember />
+                                  <TablixMember>
+                                    <KeepWithGroup>After</KeepWithGroup>
+                                  </TablixMember>
+                                  <TablixMember>
+                                    <Group Name="HIS_FT_Details" />
+                                    <TablixMembers>
+                                      <TablixMember>
+                                        <Visibility>
+                                          <Hidden>=IIF(CStr(Fields!DocLine_LineType.Value)="DocFooterLine", False, True)</Hidden>
+                                        </Visibility>
+                                      </TablixMember>
+                                      <TablixMember>
+                                        <Visibility>
+                                          <Hidden>=IIF(CStr(Fields!DocLine_LineType.Value)="Default", False, True)</Hidden>
+                                        </Visibility>
+                                      </TablixMember>
+                                    </TablixMembers>
+                                  </TablixMember>
                                   <TablixMember>
                                     <Visibility>
                                       <Hidden>true</Hidden>
                                     </Visibility>
+                                    <KeepWithGroup>Before</KeepWithGroup>
                                   </TablixMember>
                                 </TablixMembers>
                               </TablixRowHierarchy>
@@ -36605,7 +36663,7 @@
                               <Top>127cm</Top>
                               <Left>1.588cm</Left>
                               <Height>2.99cm</Height>
-                              <Width>5cm</Width>
+                              <Width>18cm</Width>
                               <ZIndex>44</ZIndex>
                               <Visibility>
                                 <Hidden>=IIF(CStr(Fields!TableType.Value) = "",TRUE,FALSE)</Hidden>

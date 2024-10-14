@@ -4,6 +4,7 @@ codeunit 50162 HISPurchaseOrderEventSub
 
     var
         CompanyInformation: Record "Company Information";
+        TempDocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary;
         KVSKBADocumentLineFormat: Record KVSKBADocumentLineFormat;
         HISMasterDocReportMgt: Codeunit HISMasterDocReportMgt;
         HISMasterDocSingleInstMgt: Codeunit HISMasterDocSingleInstMgt;
@@ -29,7 +30,19 @@ codeunit 50162 HISPurchaseOrderEventSub
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseOrder, 'OnDocFooterFinished', '', false, false)]
     local procedure OnDocFooterFinished(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var MasterDoc: Codeunit "KVSKBAMasterDoc")
+    var
+        KVSKBADocumentTextTranslation: Record KVSKBADocumentTextTranslation;
     begin
+        // Add Purchase Order Informations
+        KVSKBADocumentTextTranslation.GetLanguage(DocumentHeaderBuffer."Language Code");
+        if KVSKBADocumentTextTranslation.HISPurchaseOrderAfterText <> '' then
+            // MasterDoc.AddDocFooterLine(
+            //     DocumentHeaderBuffer, KVSKBADocumentTextTranslation.HISPurchaseOrderAfterText,
+            //     KVSKBADocumentLineFormat.GetLineFormatDefault(DocumentHeaderBuffer."Report ID", KVSKBADocumentLineFormat."Line Type"::DocFooterLine),
+            //     TempDocumentLineBuffer."Text Type"::"Long Text");
+            // To ensure the text is printed ant the end of the document
+            HISMasterDocReportMgt.AddHISFooterLine(MasterDoc, DocumentHeaderBuffer, KVSKBADocumentTextTranslation.HISPurchaseOrderAfterText);
+
         // Add Certificate Picture, if defined 
         HISMasterDocReportMgt.AddCertificatePicture(DocumentHeaderBuffer, MasterDoc)
     end;

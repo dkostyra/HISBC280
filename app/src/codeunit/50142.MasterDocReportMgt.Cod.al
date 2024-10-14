@@ -4,6 +4,7 @@ codeunit 50142 HISMasterDocReportMgt
 
     var
         CompanyInfo: Record "Company Information";
+        KVSKBADocumentLineFormat: Record KVSKBADocumentLineFormat;
         HISMasterDocSingleInstMgt: Codeunit HISMasterDocSingleInstMgt;
 
         ReportIDTxt: Label 'Report %1', MaxLength = 20, Locked = true;
@@ -149,6 +150,21 @@ codeunit 50142 HISMasterDocReportMgt
             TempKVSKBADocumentLineBuffer.Picture := CompanyInfo."HISCertificate Picture";
             MasterDoc.AddDocLine(TempKVSKBADocumentHeaderBuffer, TempKVSKBADocumentLineBuffer);
         end;
+    end;
+
+    procedure AddHISFooterLine(var MasterDoc: Codeunit KVSKBAMasterDoc; TempKVSKBADocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer; FooterText: Text)
+    var
+        TempKVSKBADocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary;
+        KVSKBADocumentTableType: Enum KVSKBADocumentTableType;
+    begin
+        // Add Footer Line
+        TempKVSKBADocumentLineBuffer."Table Type" := KVSKBADocumentTableType::CustomTable1;
+        TempKVSKBADocumentLineBuffer."Line Type" := TempKVSKBADocumentLineBuffer."Line Type"::DocFooterLine;
+        TempKVSKBADocumentLineBuffer."Line No." := 10000;
+        TempKVSKBADocumentLineBuffer."Detail Line No." := 0;
+        TempKVSKBADocumentLineBuffer."Line Format String" := KVSKBADocumentLineFormat.GetLineFormatDefault(TempKVSKBADocumentHeaderBuffer."Report ID", KVSKBADocumentLineFormat."Line Type"::DocFooterLine);
+        MasterDoc.AddCustomFieldValue('HISFooterText', FooterText);
+        MasterDoc.AddDocLine(TempKVSKBADocumentHeaderBuffer, TempKVSKBADocumentLineBuffer);
     end;
 
     procedure GetReportIDAsText(TempDocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary): Text
