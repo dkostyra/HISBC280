@@ -73,5 +73,10 @@ tableextension 50223 HISKBADocumentTextTranslation extends KVSKBADocumentTextTra
             Caption = 'Footer Text Center 7';
             DataClassification = CustomerContent;
         }
+        field(50021; "HISPurchaseOrderAfterText"; Text[250])
+        {
+            Caption = 'Purchase Order After Text', Comment = 'Nachtext EK-Bestellung';
+            DataClassification = CustomerContent;
+        }
     }
 }

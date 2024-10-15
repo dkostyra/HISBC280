@@ -1,6 +1,13 @@
 codeunit 50142 HISMasterDocReportMgt
 {
     // General Report Functions/Utilities
+    var
+        CompanyInfo: Record "Company Information";
+        KVSKBADocumentLineFormat: Record KVSKBADocumentLineFormat;
+        HISMasterDocSingleInstMgt: Codeunit HISMasterDocSingleInstMgt;
+
+        ReportIDTxt: Label 'Report %1', MaxLength = 20, Locked = true;
+
     internal procedure CheckCompanyLocation(var CompanyInformation: Record "Company Information"; var HISCompanyLocation: Record "HISCompany Location"; LanguageCode: Code[10]): Boolean;
     var
         UserSetupLoc: Record "User Setup";
@@ -56,4 +63,113 @@ codeunit 50142 HISMasterDocReportMgt
 
         exit(false);
     end;
+
+    procedure ShowJobIndividualInformation(CompanyInformation: Record "Company Information"): Boolean
+    begin
+        case CompanyInformation.HISMasterDocLayoutVariant of
+            CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme,
+            CompanyInformation.HISMasterDocLayoutVariant::BauPlan:
+                exit(true);
+        end;
+        exit(false);
+    end;
+
+    procedure AddIndividualInformation(var MasterDoc: Codeunit "KVSKBAMasterDoc"; var TempDocHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; JobNo: Code[20]) LineAdded: Boolean
+    var
+        Job: Record Job;
+        TempDocHdgBuffer: Record KVSKBADocumentHeadingBuffer temporary;
+    begin
+        // Add individual job fields to heading
+        LineAdded := false;
+
+        if JobNo <> '' then
+            if Job.Get(JobNo) then begin
+                if Job."HISIndividual Field Caption 1" <> '' then begin
+                    MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+                        Job."HISIndividual Field Caption 1", TempDocHdgBuffer.FormatDefault(),
+                        Job."HISIndividual Field Value 1", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+                    LineAdded := true;
+                end;
+                if Job."HISIndividual Field Caption 2" <> '' then begin
+                    MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+                        Job."HISIndividual Field Caption 2", TempDocHdgBuffer.FormatDefault(),
+                        Job."HISIndividual Field Value 2", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+                    LineAdded := true;
+                end;
+                if Job."HISIndividual Field Caption 3" <> '' then begin
+                    MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+                        Job."HISIndividual Field Caption 3", TempDocHdgBuffer.FormatDefault(),
+                        Job."HISIndividual Field Value 3", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+                    LineAdded := true;
+                end;
+                if Job."HISIndividual Field Caption 4" <> '' then begin
+                    MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+                        Job."HISIndividual Field Caption 4", TempDocHdgBuffer.FormatDefault(),
+                        Job."HISIndividual Field Value 4", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+                    LineAdded := true;
+                end;
+                if Job."HISIndividual Field Caption 5" <> '' then begin
+                    MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+                        Job."HISIndividual Field Caption 5", TempDocHdgBuffer.FormatDefault(),
+                        Job."HISIndividual Field Value 5", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+                    LineAdded := true;
+                end;
+                if Job."HISIndividual Field Caption 6" <> '' then begin
+                    MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+                        Job."HISIndividual Field Caption 6", TempDocHdgBuffer.FormatDefault(),
+                        Job."HISIndividual Field Value 6", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+                    LineAdded := true;
+                end;
+            end;
+        exit;
+    end;
+
+    procedure AddCertificatePicture(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var MasterDoc: Codeunit "KVSKBAMasterDoc")
+    begin
+        // Add certififate Image Line to Document
+        HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInfo);
+        if CompanyInfo."HISCertificate Picture".HasValue then begin
+            AddCertificateLine(MasterDoc, DocumentHeaderBuffer, CompanyInfo);
+        end;
+    end;
+
+    procedure AddCertificateLine(var MasterDoc: Codeunit KVSKBAMasterDoc; TempKVSKBADocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer; var CompanyInfo: Record "Company Information")
+    var
+        TempKVSKBADocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary;
+        KVSKBADocumentTableType: Enum KVSKBADocumentTableType;
+    begin
+        // Add Certificate Line
+        TempKVSKBADocumentLineBuffer."Table Type" := KVSKBADocumentTableType::CustomTable1;
+        TempKVSKBADocumentLineBuffer."Line Type" := TempKVSKBADocumentLineBuffer."Line Type"::Default;
+        TempKVSKBADocumentLineBuffer."Line No." := 10000;
+        TempKVSKBADocumentLineBuffer."Detail Line No." := 0;
+        TempKVSKBADocumentLineBuffer."Line Format String" := '';
+        if CompanyInfo."HISCertificate Picture".HasValue then begin
+            CompanyInfo.CalcFields("HISCertificate Picture");
+            TempKVSKBADocumentLineBuffer.Picture := CompanyInfo."HISCertificate Picture";
+            MasterDoc.AddDocLine(TempKVSKBADocumentHeaderBuffer, TempKVSKBADocumentLineBuffer);
+        end;
+    end;
+
+    procedure AddHISFooterLine(var MasterDoc: Codeunit KVSKBAMasterDoc; TempKVSKBADocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer; FooterText: Text)
+    var
+        TempKVSKBADocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary;
+        KVSKBADocumentTableType: Enum KVSKBADocumentTableType;
+    begin
+        // Add Footer Line
+        TempKVSKBADocumentLineBuffer."Table Type" := KVSKBADocumentTableType::CustomTable1;
+        TempKVSKBADocumentLineBuffer."Line Type" := TempKVSKBADocumentLineBuffer."Line Type"::DocFooterLine;
+        TempKVSKBADocumentLineBuffer."Line No." := 10000;
+        TempKVSKBADocumentLineBuffer."Detail Line No." := 0;
+        TempKVSKBADocumentLineBuffer."Line Format String" := KVSKBADocumentLineFormat.GetLineFormatDefault(TempKVSKBADocumentHeaderBuffer."Report ID", KVSKBADocumentLineFormat."Line Type"::DocFooterLine);
+        MasterDoc.AddCustomFieldValue('HISFooterText', FooterText);
+        MasterDoc.AddDocLine(TempKVSKBADocumentHeaderBuffer, TempKVSKBADocumentLineBuffer);
+    end;
+
+    procedure GetReportIDAsText(TempDocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary): Text
+    begin
+        // Format ReportID for the new "great" KBA function
+        exit(StrSubstNo(ReportIDTxt, TempDocumentHeaderBuffer."Report ID"));
+    end;
+
 }
