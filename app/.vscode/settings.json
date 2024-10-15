@@ -5,7 +5,7 @@
         "${PerTenantExtensionCop}",
         "${UICop}"
     ],
-    "al.enableCodeAnalysis": false,
+    "al.enableCodeAnalysis": true,
     "al.enableCodeActions": true,
     "al.ruleSetPath": "./.CodeAnalysis/kvscodingguide.ruleset.json",
     "al.backgroundCodeAnalysis": "Project",

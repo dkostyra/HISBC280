@@ -1,15 +1,12 @@
 codeunit 50011 HISAttributeMgt
 {
     internal procedure GetAttributes(Vendor: Record Vendor) pAttribs: Text
-    var
-        AssignedAttributeLoc: Record "HISAssigned Attribute";
     begin
         exit(GetAttributes(Database::Vendor, Vendor."No.", 0));
     end;
 
     internal procedure GetAttributes(Item: Record Item) pAttribs: Text
-    var
-        AssignedAttributeLoc: Record "HISAssigned Attribute";
+
     begin
         exit(GetAttributes(Database::Item, Item."No.", 0));
     end;

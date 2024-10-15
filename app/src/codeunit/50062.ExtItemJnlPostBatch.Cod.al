@@ -18,7 +18,7 @@ codeunit 50062 "HISExt. Item Jnl.-Post Batch"
             then
                 if StrPos(ItemJournalLine."New Bin Code", InventorySetupLoc.HISLocationFilterShelfUpdate) = 0 then begin
                     // TODO DAKO                    
-                    ItemLoc."Shelf No." := ItemJournalLine."New Bin Code";
+                    ItemLoc."Shelf No." := CopyStr(ItemJournalLine."New Bin Code", 1, 10);
                     ItemLoc.Modify(false);
                     BinContent.Get(ItemJournalLine."New Bin Code");
                     BinContent.Default := true;
@@ -37,7 +37,6 @@ codeunit 50062 "HISExt. Item Jnl.-Post Batch"
         BinContent: Record "Bin Content";
         InvtSetup: Record "Inventory Setup";
         ItemLoc: Record Item;
-        UpdShelfQst: Label 'Do you want to update Shelf No. (Default Bin) of Item %1 from %2 to %3?', Comment = 'Möchten Sie die Regalnr. (Vorgabe Lagerplatz) für Artikel %1 von %2 auf %3 ändern?';
     begin
         if not ItemLoc.Get(ItemJournalLine."Item No.") then
             exit;
@@ -52,7 +51,7 @@ codeunit 50062 "HISExt. Item Jnl.-Post Batch"
         then
             if StrPos(ItemJournalLine."New Bin Code", InvtSetup.HISLocationFilterShelfUpdate) = 0 then begin
                 // TODO DaKo: IF Bedingung prüfen
-                ItemLoc."Shelf No." := ItemJournalLine."New Bin Code";
+                ItemLoc."Shelf No." := CopyStr(ItemJournalLine."New Bin Code", 1, 10);
                 ItemLoc.Modify(false);
                 BinContent.SetRange("Location Code", ItemJournalLine."Location Code");
                 BinContent.SetRange("Item No.", ItemJournalLine."Item No.");

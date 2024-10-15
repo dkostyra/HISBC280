@@ -20,6 +20,7 @@ page 50021 "HISExcel Mapping Subpage"
                 field(ColID; ColID)
                 {
                     Editable = false;
+                    Caption = 'ColID';
                 }
                 field(Control60003; Rec.Position) { }
                 field(Headline; Rec.Headline) { }
@@ -279,26 +280,28 @@ page 50021 "HISExcel Mapping Subpage"
     trigger OnInsertRecord(BelowxRec: Boolean): Boolean
     var
         ExcelMappingHeader: Record "HISExcel Mapping Header";
+        WhereTok: Label 'WHERE(%1=CONST(', Locked = true;
     begin
+#pragma warning disable AA0139
         ExcelMappingHeader.Get(Rec."Report No.");
         if Rec."Source Table No." = ExcelMappingHeader."Main Table No." then begin
             if Rec."View Formula" = '' then begin
                 if ExcelMappingHeader."Main Field No." <> 0 then begin
                     ExcelMappingHeader.CalcFields("Main Field Name", "Main Field 2 Name", "Main Field 3 Name", "Main Field 4 Name", "Main Field 5 Name", "Main Field 6 Name", "Main Field 7 Name");
-                    Rec."View Formula" := StrSubstNo('WHERE(%1=CONST(', ExcelMappingHeader."Main Field Name") + '%1)';
+                    Rec."View Formula" := StrSubstNo(WhereTok, ExcelMappingHeader."Main Field Name") + '%1)';
                 end;
                 if ExcelMappingHeader."Main Field 2 No." <> 0 then
-                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(',%1=CONST(', ExcelMappingHeader."Main Field 2 Name") + '%2)';
+                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(ConstTok, ExcelMappingHeader."Main Field 2 Name") + '%2)';
                 if ExcelMappingHeader."Main Field 3 No." <> 0 then
-                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(',%1=CONST(', ExcelMappingHeader."Main Field 3 Name") + '%3)';
+                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(ConstTok, ExcelMappingHeader."Main Field 3 Name") + '%3)';
                 if ExcelMappingHeader."Main Field 4 No." <> 0 then
-                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(',%1=CONST(', ExcelMappingHeader."Main Field 4 Name") + '%4)';
+                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(ConstTok, ExcelMappingHeader."Main Field 4 Name") + '%4)';
                 if ExcelMappingHeader."Main Field 5 No." <> 0 then
-                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(',%1=CONST(', ExcelMappingHeader."Main Field 5 Name") + '%5)';
+                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(ConstTok, ExcelMappingHeader."Main Field 5 Name") + '%5)';
                 if ExcelMappingHeader."Main Field 6 No." <> 0 then
-                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(',%1=CONST(', ExcelMappingHeader."Main Field 6 Name") + '%6)';
+                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(ConstTok, ExcelMappingHeader."Main Field 6 Name") + '%6)';
                 if ExcelMappingHeader."Main Field 7 No." <> 0 then
-                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(',%1=CONST(', ExcelMappingHeader."Main Field 7 Name") + '%7)';
+                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(ConstTok, ExcelMappingHeader."Main Field 7 Name") + '%7)';
                 Rec."View Formula" := Rec."View Formula" + ')';
             end;
         end else
@@ -306,6 +309,7 @@ page 50021 "HISExcel Mapping Subpage"
                 if Rec."Source Table No." = xRec."Source Table No." then
                     if Rec."View Formula" = '' then
                         Rec."View Formula" := xRec."View Formula";
+#pragma warning restore                        
     end;
 
     trigger OnModifyRecord(): Boolean
@@ -331,6 +335,7 @@ page 50021 "HISExcel Mapping Subpage"
         RelatedStyle: Boolean;
         Style: Boolean;
         ColID: Code[10];
+        ConstTok: Label ',%1=CONST(', Locked = true;
         ErrText001: Label 'You cannot decrease Position 1.';
         Errtext002: Label 'It is not possible to edit released documents';
 
@@ -338,7 +343,8 @@ page 50021 "HISExcel Mapping Subpage"
     var
         RecRef: RecordRef;
         FieldRef: FieldRef;
-        ViewFormula: Text[250];
+        ViewFormula: Text;
+        WhereConstLbl: Label 'WHERE(%1=CONST(';
     begin
         if Rec."Related to Table No." = 0 then
             exit('');
@@ -350,42 +356,44 @@ page 50021 "HISExcel Mapping Subpage"
         if Rec."Related to Field No." <> 0 then begin
             Clear(FieldRef);
             FieldRef := RecRef.Field(Rec."Related to Field No.");
-            ViewFormula := StrSubstNo('WHERE(%1=CONST(', FieldRef.Name) + '%1)';
+            ViewFormula := StrSubstNo(WhereConstLbl, FieldRef.Name) + '%1)';
         end;
 
         if Rec."Related to Field No. 2" <> 0 then begin
             Clear(FieldRef);
             FieldRef := RecRef.Field(Rec."Related to Field No. 2");
-            ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%2)';
+            ViewFormula := ViewFormula + StrSubstNo(ConstTok, FieldRef.Name) + '%2)';
         end;
 
         if Rec."Related to Field No. 3" <> 0 then begin
             Clear(FieldRef);
             FieldRef := RecRef.Field(Rec."Related to Field No. 3");
-            ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%3)';
+            ViewFormula := ViewFormula + StrSubstNo(ConstTok, FieldRef.Name) + '%3)';
         end;
         if Rec."Related to Field No. 4" <> 0 then begin
             Clear(FieldRef);
             FieldRef := RecRef.Field(Rec."Related to Field No. 4");
-            ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%4)';
+            ViewFormula := ViewFormula + StrSubstNo(ConstTok, FieldRef.Name) + '%4)';
         end;
         if Rec."Related to Field No. 5" <> 0 then begin
             Clear(FieldRef);
             FieldRef := RecRef.Field(Rec."Related to Field No. 5");
-            ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%5)';
+            ViewFormula := ViewFormula + StrSubstNo(ConstTok, FieldRef.Name) + '%5)';
         end;
         if Rec."Related to Field No. 6" <> 0 then begin
             Clear(FieldRef);
             FieldRef := RecRef.Field(Rec."Related to Field No. 6");
-            ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%6)';
+            ViewFormula := ViewFormula + StrSubstNo(ConstTok, FieldRef.Name) + '%6)';
         end;
         if Rec."Related to Field No. 7" <> 0 then begin
             Clear(FieldRef);
             FieldRef := RecRef.Field(Rec."Related to Field No. 7");
-            ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%7)';
+            ViewFormula := ViewFormula + StrSubstNo(ConstTok, FieldRef.Name) + '%7)';
         end;
         ViewFormula := ViewFormula + ')';
-        exit(ViewFormula);
+        if strlen(ViewFormula) > 250 then
+            Message('Zu lang');
+        exit(copystr(ViewFormula, 1, 250));
     end;
 
     local procedure ChangeRelation(pOldPos: Integer; pNewPos: Integer)
@@ -412,7 +420,7 @@ page 50021 "HISExcel Mapping Subpage"
         ExcelMappingLine.SetCurrentKey("Report No.", Position);
         ExcelMappingLine.SetRange("Report No.", Rec."Report No.");
         ExcelMappingLine.SetFilter(Position, '%1..', Rec.Position);
-        if ExcelMappingLine.FindSet(true) then begin
+        if not ExcelMappingLine.IsEmpty then begin
             ExcelMappingLine.FindFirst();
             if ExcelMappingLine.Position = 1 then
                 Error(ErrText001);
@@ -464,7 +472,7 @@ page 50021 "HISExcel Mapping Subpage"
         ExcelMappingLine.SetCurrentKey("Report No.", Position);
         ExcelMappingLine.SetRange("Report No.", Rec."Report No.");
         ExcelMappingLine.SetFilter(Position, '%1..', Rec.Position);
-        if ExcelMappingLine.FindSet(true) then begin
+        if not ExcelMappingLine.IsEmpty then begin
             ExcelMappingLine.FindLast();
             repeat
                 OldPosition := ExcelMappingLine.Position;

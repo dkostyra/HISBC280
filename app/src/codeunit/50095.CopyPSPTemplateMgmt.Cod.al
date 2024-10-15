@@ -21,7 +21,6 @@ codeunit 50095 HISCopyPSPTemplateMgmt
     local procedure ChangeDatesOnAfterCopyPSPLineFieldsFromTemplate(var ToJobPSPLine: Record KVSPSAJobPSPLine; var FromJobPSPLineTemplate: Record "KVSPSA Job PSP Line Template")
     var
         Job: Record Job;
-        KVSPSAJobBudgetName: Record "KVSPSA Job Budget Name";
         HISExtPSAJobPSPLine: Codeunit HISExtPSAJobPSPLine;
         NewEndingDate, NewStartingDate : Date;
     begin

@@ -53,10 +53,10 @@ page 50045 EquipmentLocationList
                 begin
                     d.OPEN(WaitForUpdateLabel);
                     Equipment.SETFILTER("Location Code", '<>%1', '');
-                    IF Equipment.FINDSET THEN
+                    IF Equipment.FINDSET() THEN
                         REPEAT
                             IF NOT EquipmentLocation.GET(Equipment."Location Code") THEN BEGIN
-                                EquipmentLocation.INIT;
+                                EquipmentLocation.INIT();
                                 EquipmentLocation.Code := Equipment."Location Code";
 
                                 IF Location.GET(Equipment."Location Code") THEN BEGIN
@@ -64,11 +64,11 @@ page 50045 EquipmentLocationList
                                     EquipmentLocation."Whse. Clerk No." := Location."HISWhse. Clerk No.";
                                     EquipmentLocation."Responsible No." := Location."HISResponsible No.";
                                 END;
-                                EquipmentLocation.INSERT;
+                                EquipmentLocation.INSERT();
                                 i += 1;
                             END;
-                        UNTIL Equipment.NEXT = 0;
-                    d.CLOSE;
+                        UNTIL Equipment.NEXT() = 0;
+                    d.CLOSE();
                     MESSAGE(FinishMessageLabel, i);
                 END;
 

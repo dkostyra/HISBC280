@@ -6,7 +6,7 @@ codeunit 50021 "HISGuarantee - Full Capture"
     trigger OnRun()
     var
         DocumentComment: Record "CDC Document Comment";
-        Template: Record "CDC Template";
+        CDCTemplate: Record "CDC Template";
         Customer: Record Customer;
         Vendor: Record Vendor;
         SourceNo: Code[20];
@@ -18,8 +18,8 @@ codeunit 50021 "HISGuarantee - Full Capture"
         SourceNo := Rec.GetSourceID();
 #pragma warning restore AA0139
 
-        Template.Get(Rec."Template No.");
-        TemplSearchText := Template."Search Text";
+        CDCTemplate.Get(Rec."Template No.");
+        TemplSearchText := CDCTemplate."Search Text";
         if Rec."Source Record Table ID" = Database::Vendor then begin
             if not Vendor.Get(SourceNo) then
                 Error(VendorNotFountErr, SourceNo, TemplSearchText, Rec."Template No.");

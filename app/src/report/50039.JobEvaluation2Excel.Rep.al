@@ -1,6 +1,7 @@
 report 50039 "HISJob Evaluation 2 Excel"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Job Evaluation To Excel';
     ProcessingOnly = true;
 
@@ -50,35 +51,34 @@ report 50039 "HISJob Evaluation 2 Excel"
 
     trigger OnPreReport()
     begin
-        GetEvalBook;
+        GetEvalBook();
         Row := 1;
         NextColumn := 1;
-        SetHeadlines;
+        SetHeadlines();
     end;
 
     var
+        EvalTemplate: Record "KVSPSAEvaluation Template";
+        TempExcelBuf: Record "Excel Buffer" temporary;
         ColumnValuesDisplayed: array[10, 10] of Decimal;
         ColumnTextDisplayed: array[10, 10] of Text;
         EvalTemplateCode: Code[20];
         i: Integer;
         j: Integer;
-        EvalTemplate: Record "KVSPSAEvaluation Template";
-        ExcelBuf: Record "Excel Buffer" temporary;
         Row: Integer;
         NextColumn: Integer;
-        C_KVS_ValuePercTxt: Label '%1%';
 
     local procedure GetEvalBook()
     begin
         EvalTemplate.SetRange("HISShow in Job Evaluation", true);
-        if EvalTemplate.FindFirst then
+        if EvalTemplate.FindFirst() then
             EvalTemplateCode := EvalTemplate."Evaluation Book Code";
     end;
 
     local procedure SetHeadlines()
     var
-        k: Integer;
         JobEvalTemplLine: Record KVSPSAJobEvaluationTemplateLi;
+        k: Integer;
     begin
         EvalTemplate.SetRange("Evaluation Book Code", EvalTemplateCode);
         EvalTemplate.SetRange("HISShow in Job Evaluation", true);
@@ -86,10 +86,10 @@ report 50039 "HISJob Evaluation 2 Excel"
         EnterCell(Row, NextColumn, "Job Evaluation Template Header".FieldCaption("HISJob Description"), true, false, false, 1);
         EnterCell(Row, NextColumn, "Job Evaluation Template Header".FieldCaption("Evaluation Book Code"), true, false, false, 1);
 
-        if EvalTemplate.FindSet then begin
+        if EvalTemplate.FindSet() then begin
             i := 1;
             j := 1;
-            JobEvalTemplLine.FindFirst;
+            JobEvalTemplLine.FindFirst();
             repeat
                 for k := 1 to 4 do begin
                     if k = 1 then
@@ -108,20 +108,20 @@ report 50039 "HISJob Evaluation 2 Excel"
                     end else
                         i += 1;
                 end;
-            until EvalTemplate.Next = 0;
+            until EvalTemplate.Next() = 0;
         end;
     end;
 
     local procedure CalcJobEvalFields(pJobEvalHeader: Record KVSPSAJobEvaluationTemplateHdr)
     var
-        k: Integer;
         JobEvalTemplLine: Record KVSPSAJobEvaluationTemplateLi;
+        k: Integer;
     begin
-        EvalTemplate.Reset;
+        EvalTemplate.Reset();
         EvalTemplate.SetRange("Evaluation Book Code", EvalTemplateCode);
         EvalTemplate.SetRange("HISShow in Job Evaluation", true);
 
-        if EvalTemplate.FindSet then begin
+        if EvalTemplate.FindSet() then begin
             i := 1;
             j := 1;
 
@@ -131,22 +131,22 @@ report 50039 "HISJob Evaluation 2 Excel"
                 JobEvalTemplLine.SetRange("Row No.", EvalTemplate."Row No.");
                 for k := 1 to 4 do begin
                     if k = 1 then
-                        if JobEvalTemplLine.FindFirst then
+                        if JobEvalTemplLine.FindFirst() then
                             ColumnValuesDisplayed[i, j] := JobEvalTemplLine."Input Amount"
                         else
                             ColumnValuesDisplayed[i, j] := 0;
                     if k = 2 then
-                        if JobEvalTemplLine.FindFirst then
+                        if JobEvalTemplLine.FindFirst() then
                             ColumnValuesDisplayed[i, j] := JobEvalTemplLine."Evaluation Amount"
                         else
                             ColumnValuesDisplayed[i, j] := 0;
                     if k = 3 then
-                        if JobEvalTemplLine.FindFirst then
+                        if JobEvalTemplLine.FindFirst() then
                             ColumnValuesDisplayed[i, j] := JobEvalTemplLine."Amount to Post"
                         else
                             ColumnValuesDisplayed[i, j] := 0;
                     if k = 4 then
-                        if JobEvalTemplLine.FindFirst then
+                        if JobEvalTemplLine.FindFirst() then
                             ColumnValuesDisplayed[i, j] := JobEvalTemplLine."Amount Posted Previous"
                         else
                             ColumnValuesDisplayed[i, j] := 0;
@@ -157,24 +157,24 @@ report 50039 "HISJob Evaluation 2 Excel"
                     end else
                         i += 1;
                 end;
-            until EvalTemplate.Next = 0;
+            until EvalTemplate.Next() = 0;
         end;
     end;
 
-    local procedure EnterCell(RowNo: Integer; var ColumnNo: Integer; CellValue: Text[250]; Bold: Boolean; Itallic: Boolean; UnderLine: Boolean; CellType: Option Number,Text,Date,Time)
+    local procedure EnterCell(RowNo: Integer; var ColumnNo: Integer; CellValue: Text; Bold: Boolean; Itallic: Boolean; UnderLine: Boolean; CellType: Option Number,Text,Date,Time)
     begin
-        ExcelBuf.Init;
-        ExcelBuf.Validate("Row No.", RowNo);
-        ExcelBuf.Validate("Column No.", ColumnNo);
-        ExcelBuf."Cell Value as Text" := CellValue;
-        ExcelBuf.Formula := '';
-        ExcelBuf.Bold := Bold;
-        ExcelBuf.Underline := UnderLine;
-        ExcelBuf.Italic := Itallic;
+        TempExcelBuf.Init();
+        TempExcelBuf.Validate("Row No.", RowNo);
+        TempExcelBuf.Validate("Column No.", ColumnNo);
+        TempExcelBuf."Cell Value as Text" := CopyStr(CellValue, 1, Strlen(TempExcelBuf."Cell Value as Text"));
+        TempExcelBuf.Formula := '';
+        TempExcelBuf.Bold := Bold;
+        TempExcelBuf.Underline := UnderLine;
+        TempExcelBuf.Italic := Itallic;
         if CellType = CellType::Number then
-            ExcelBuf.NumberFormat := '#,##0.00';
-        ExcelBuf."Cell Type" := CellType;
-        ExcelBuf.Insert;
+            TempExcelBuf.NumberFormat := '#,##0.00';
+        TempExcelBuf."Cell Type" := CellType;
+        TempExcelBuf.Insert();
         ColumnNo += 1;
     end;
 

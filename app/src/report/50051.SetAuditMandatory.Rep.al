@@ -1,8 +1,7 @@
 report 50051 "HISSet Audit Mandatory"
 {
     ApplicationArea = All;
-    // HIS
-
+    UsageCategory = None;
     Caption = 'Set Audit Mandatory';
     ProcessingOnly = true;
     ShowPrintStatus = false;
@@ -44,13 +43,13 @@ report 50051 "HISSet Audit Mandatory"
                         if Amount >= AuditSeq."Min. Net Amount" then begin
                             Validate("HISAudit mandatory", true);
                             Modify();
-                            NewAuditManagement.CreateAudit(Enum::HISAuditType::Vendor, "Buy-from Vendor No.", Enum::HISAuditDocumentType::"Purchase Invoice", "No.", AuditSeq."Audit Type Code", dDateBegin, "HISaWF - Project No.");
+                            NewAuditManagement.CreateAuditFct(Enum::HISAuditType::Vendor, "Buy-from Vendor No.", Enum::HISAuditDocumentType::"Purchase Invoice", "No.", AuditSeq."Audit Type Code", dDateBegin, "HISaWF - Project No.");
                         end;
                 end else
                     if Amount >= AuditSeq."Min. Net Amount" then begin
                         Validate("HISAudit mandatory", true);
                         Modify();
-                        NewAuditManagement.CreateAudit(Enum::HISAuditType::Vendor, "Buy-from Vendor No.", Enum::HISAuditDocumentType::"Purchase Invoice", "No.", AuditSeq."Audit Type Code", dDateBegin, "HISaWF - Project No.");
+                        NewAuditManagement.CreateAuditFct(Enum::HISAuditType::Vendor, "Buy-from Vendor No.", Enum::HISAuditDocumentType::"Purchase Invoice", "No.", AuditSeq."Audit Type Code", dDateBegin, "HISaWF - Project No.");
                     end;
             end;
 
@@ -73,7 +72,7 @@ report 50051 "HISSet Audit Mandatory"
         rCalendar: Record Date;
         dDateBegin: Date;
     begin
-        case AuditSeq."Audit Period" of
+        case prAuditSeq."Audit Period" of
             Enum::HISAuditPeriod::Year:
 
                 dDateBegin := DMY2Date(1, 1, Date2DMY(WorkDate(), 3));

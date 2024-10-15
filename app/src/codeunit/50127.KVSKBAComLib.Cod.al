@@ -26,7 +26,6 @@ codeunit 50127 HISKVSKBAComLib
         JobLedgerEntry: Record "Job Ledger Entry";
         SalesInvHeader: Record "Sales Invoice Header";
         SalesInvLine: Record "Sales Invoice Line";
-        CostCalculationManagement: Codeunit "Cost Calculation Management";
     begin
         JobLedgerEntry.SetRange("Job No.", Job."No.");
         JobLedgerEntry.SetRange("Entry Type", JobLedgerEntry."Entry Type"::Sale);
@@ -92,7 +91,6 @@ codeunit 50127 HISKVSKBAComLib
 
     procedure CreateNewJnlLineToJobSales(var ComJnlLine: Record KVSKBACommissionJournalLine; JnlTemplName: Code[10]; JnlBatchName: Code[10]; JnlLineNo: Integer; Job: Record Job; JobLedgerEntry: Record "Job Ledger Entry");
     var
-        CostCalculationManagement: Codeunit "Cost Calculation Management";
     begin
         ComJnlLine.Init();
         ComJnlLine."Journal Template Name" := JnlTemplName;
@@ -136,7 +134,6 @@ codeunit 50127 HISKVSKBAComLib
 
     procedure CreateNewJnlLineToJobUsage(var ComJnlLine: Record KVSKBACommissionJournalLine; JnlTemplName: Code[10]; JnlBatchName: Code[10]; JnlLineNo: Integer; Job: Record Job; JobLedgerEntry: Record "Job Ledger Entry");
     var
-        costCalcMgtLoc: Codeunit "Cost Calculation Management";
     begin
         ComJnlLine.Init();
         ComJnlLine."Journal Template Name" := JnlTemplName;

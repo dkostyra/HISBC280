@@ -210,7 +210,7 @@ codeunit 50202 "HISSAP Payroll Data Management"
                    (CRKPostedPartAccountLoc."Departure Date" <= Rec."Departure Date")
                 then
                     Error(C_CRKPeriodError, CRKPostedPartAccountLoc."Account No.");
-            until CRKAccountLoc.Next() = 0;
+            until CRKPostedPartAccountLoc.Next() = 0;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"CRK Part Account", OnAfterValidateEvent, "Departure Date", false, false)]
@@ -242,6 +242,6 @@ codeunit 50202 "HISSAP Payroll Data Management"
                    (CRKPostedPartAccountLoc."Departure Date" <= Rec."Departure Date")
                 then
                     Error(C_CRKPeriodError, CRKPostedPartAccountLoc."Account No.");
-            until CRKAccountLoc.Next() = 0;
+            until CRKPostedPartAccountLoc.Next() = 0;
     end;
 }

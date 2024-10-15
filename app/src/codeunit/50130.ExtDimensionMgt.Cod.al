@@ -91,7 +91,6 @@ codeunit 50130 HISExtDimensionMgt
         Dimension: Record Dimension;
         TempDimensionSetEntry: Record "Dimension Set Entry" temporary;
         GeneralLedgerSetup: Record "General Ledger Setup";
-        Job: Record Job;
         DimMgt: Codeunit DimensionManagement;
         RecordRef: RecordRef;
     begin

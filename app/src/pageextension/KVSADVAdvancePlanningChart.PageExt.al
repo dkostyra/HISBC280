@@ -2,10 +2,6 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
 {
     layout
     {
-        modify(DateofInvoice)
-        {
-            Caption = 'Date of Invoice', Comment = 'Liefer- / Leistungsdatum';
-        }
         modify("KVSPSAADVWork Package Code")
         {
             trigger OnAfterAfterLookup(Selected: RecordRef)
@@ -16,7 +12,7 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
                     if Rec.Description = '' then begin
                         Rec.Description := COPYSTR(KVSPSAWorkPackage.Description, 1, MAXSTRLEN(Rec.Description));
                         Rec."Description 2" := COPYSTR(KVSPSAWorkPackage."Description 2", 1, MAXSTRLEN(Rec."Description 2"));
-                        Rec.Modify;
+                        Rec.Modify();
                     end;
             end;
         }
@@ -32,18 +28,11 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
             }
             field(HISSourceAccountName; GetSourceAccountName())
             {
-                Caption = 'Source Account Name', Comment = 'Herkunfsname';
+                Caption = 'Source Account Name', Comment = 'Herkunftsname';
                 ApplicationArea = All;
                 Editable = false;
             }
             field("HISCustomer Reference No."; Rec."HISCustomer Reference No.")
-            {
-                ApplicationArea = All;
-            }
-        }
-        addafter(PaymentTermsCode)
-        {
-            field("HISG/L Account No."; Rec."HISG/L Account No.")
             {
                 ApplicationArea = All;
             }
@@ -131,58 +120,54 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
             {
                 ApplicationArea = All;
             }
-            field("HISAdvance Credit Memo No."; Rec."HISAdvance Credit Memo No.")
-            {
-                ApplicationArea = All;
-            }
         }
     }
 
     actions
     {
         addlast(Processing)
-        {
-            action(HISCreateSalesInvoice)
-            {
-                Caption = 'Create Sales Invoice';
-                Image = Invoice;
-                ApplicationArea = All;
+        {  // ToDo : 
+            // action(HISCreateSalesInvoice)
+            // {
+            //     Caption = 'Create Sales Invoice';
+            //     Image = Invoice;
+            //     ApplicationArea = All;
 
-                trigger OnAction()
-                var
-                    KVSADVAdvancePlanningEntry: Record "KVSADVAdvance Planning Entry";
-                    SalesHeader: Record "Sales Header";
-                    PurchaseHeader: Record "Purchase Header";
-                    AdvanceManagement: Codeunit HISAdvanceManagement;
-                    SalesInvoice: Page "Sales Invoice";
-                    AdvInvNo: Code[20];
-                    AdvInvCounter: Integer;
-                    InvoiceCreatedMsg: Label 'Invoice %1 created.', Comment = 'Anzahlungsrechnung %1 erstellt.';
-                    NoInvoiceCreatedMsg: Label 'No Invoice created.', Comment = 'Keine Anz.Rechnung erstellt.';
-                begin
-                    Clear(AdvanceManagement);
-                    AdvInvNo := '';
-                    AdvInvCounter := 0;
+            //     trigger OnAction()
+            //     var
+            //         KVSADVAdvancePlanningEntry: Record "KVSADVAdvance Planning Entry";
+            //         SalesHeader: Record "Sales Header";
+            //         PurchaseHeader: Record "Purchase Header";
+            //         AdvanceManagement: Codeunit HISAdvanceManagement;
+            //         SalesInvoice: Page "Sales Invoice";
+            //         AdvInvNo: Code[20];
+            //         AdvInvCounter: Integer;
+            //         InvoiceCreatedMsg: Label 'Invoice %1 created.', Comment = 'Anzahlungsrechnung %1 erstellt.';
+            //         NoInvoiceCreatedMsg: Label 'No Invoice created.', Comment = 'Keine Anz.Rechnung erstellt.';
+            //     begin
+            //         Clear(AdvanceManagement);
+            //         AdvInvNo := '';
+            //         AdvInvCounter := 0;
 
-                    CurrPage.SetSelectionFilter(KVSADVAdvancePlanningEntry);
-                    if KVSADVAdvancePlanningEntry.FindSet(false) then
-                        repeat
-                            if KVSADVAdvancePlanningEntry."Planing Type" <> KVSADVAdvancePlanningEntry."Planing Type"::Advance then
-                                AdvanceManagement.CreateSalesInvoice(ParentAdvanceChain, KVSADVAdvancePlanningEntry, AdvInvNo, AdvInvCounter);
-                        until KVSADVAdvancePlanningEntry.Next() = 0;
+            //         CurrPage.SetSelectionFilter(KVSADVAdvancePlanningEntry);
+            //         if KVSADVAdvancePlanningEntry.FindSet(false) then
+            //             repeat
+            //                 if KVSADVAdvancePlanningEntry."Planing Type" <> KVSADVAdvancePlanningEntry."Planing Type"::Advance then
+            //                     AdvanceManagement.CreateSalesInvoice(ParentAdvanceChain, KVSADVAdvancePlanningEntry, AdvInvNo, AdvInvCounter);
+            //             until KVSADVAdvancePlanningEntry.Next() = 0;
 
-                    if AdvInvNo <> '' then begin
-                        if AdvInvCounter = 1 then begin
-                            Commit();
-                            SalesHeader.SetRange("No.", AdvInvNo);
-                            SalesInvoice.SetTableView(SalesHeader);
-                            SalesInvoice.RunModal();
-                        end else
-                            Message(InvoiceCreatedMsg, AdvInvNo);
-                    end else
-                        Message(NoInvoiceCreatedMsg);
-                end;
-            }
+            //         if AdvInvNo <> '' then begin
+            //             if AdvInvCounter = 1 then begin
+            //                 Commit();
+            //                 SalesHeader.SetRange("No.", AdvInvNo);
+            //                 SalesInvoice.SetTableView(SalesHeader);
+            //                 SalesInvoice.RunModal();
+            //             end else
+            //                 Message(InvoiceCreatedMsg, AdvInvNo);
+            //         end else
+            //             Message(NoInvoiceCreatedMsg);
+            //     end;
+            // }
             action(HISCopySelectedLines)
             {
                 Caption = 'Copy selected Lines', Comment = 'Ausgewählte Zeilen kopieren';

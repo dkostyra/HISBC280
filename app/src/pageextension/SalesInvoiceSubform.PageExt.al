@@ -17,7 +17,7 @@ pageextension 50025 "HISSales Invoice Subform" extends "Sales Invoice Subform"
 
                 KVSADVAdvancePlanningLines.LookupMode(true);
                 KVSADVAdvancePlanningLines.SetTableView(KVSADVAdvancePlanningEntry);
-                if KVSADVAdvancePlanningLines.RunModal = ACTION::LookupOK then begin
+                if KVSADVAdvancePlanningLines.RunModal() = ACTION::LookupOK then begin
                     KVSADVAdvancePlanningLines.GetRecord(KVSADVAdvancePlanningEntry);
                     Rec.Validate("KVSADVEntry No. Planning Entry", KVSADVAdvancePlanningEntry."Entry No.");
                 end;

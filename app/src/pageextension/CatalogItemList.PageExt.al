@@ -44,7 +44,7 @@ pageextension 50132 "HISCatalog Item List" extends "Catalog Item List"
 
                 trigger OnAction()
                 var
-                    HISNonstockItemMgt: Codeunit "HIS Nonstock Item Mgt.";
+                    HISNonstockItemMgt: Codeunit "HISNonstockItemMgt";
                 begin
                     HISNonstockItemMgt.OnAfterImportNSItem();
                 end;
@@ -57,7 +57,7 @@ pageextension 50132 "HISCatalog Item List" extends "Catalog Item List"
 
                 trigger OnAction()
                 var
-                    HISNonstockItemMgt: Codeunit "HIS Nonstock Item Mgt.";
+                    HISNonstockItemMgt: Codeunit "HISNonstockItemMgt";
                 begin
                     HISNonstockItemMgt.DeleteObsoleteNSItems();
                 end;

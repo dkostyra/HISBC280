@@ -22,7 +22,9 @@ xmlport 50202 "HISImport General Ledger Data"
                     trigger OnAfterAssignVariable()
                     begin
                         if transactionnoinput <> '' then
+#pragma warning disable AA0139
                             sapgldatabuffer."Transaction No." := DelChr(transactionnoinput, '<', '0');
+#pragma warning restore
                     end;
                 }
                 textelement(docdateinput)
@@ -52,7 +54,9 @@ xmlport 50202 "HISImport General Ledger Data"
                     trigger OnAfterAssignVariable()
                     begin
                         if glaccinput <> '' then
+#pragma warning disable AA0139
                             sapgldatabuffer."G/L Account" := DelStr(glaccinput, 1, StrLen(glaccinput) - 4);
+#pragma warning restore
                     end;
                 }
                 fieldelement(FISC_YEAR; sapgldatabuffer."Fiscal Year")
@@ -82,7 +86,9 @@ xmlport 50202 "HISImport General Ledger Data"
                     trigger OnAfterAssignVariable()
                     begin
                         if costcenterinput <> '' then
+#pragma warning disable AA0139
                             sapgldatabuffer."Cost Center" := DelChr(costcenterinput, '<', '0');
+#pragma warning restore
                     end;
                 }
                 textelement(currencyinput)
@@ -160,12 +166,12 @@ xmlport 50202 "HISImport General Ledger Data"
 
     trigger OnPostXmlPort()
     var
-        iCounter: Integer;
         iTransNo: Integer;
+        SentTxt: Label '%1 Records sent';
     begin
         if not Evaluate(iTransNo, DelChr(transactionnoinput, '<', '0')) then
             iTransNo := -1;
-        HISMgt.InsertSAPProtocol('GLDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, StrSubstNo('%1 Records sent', iCounter), iTransNo);  //dako++
+        HISMgt.InsertSAPProtocol('GLDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, StrSubstNo(SentTxt, iCounter), iTransNo);  //dako++
     end;
 
     var

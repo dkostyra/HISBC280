@@ -4,20 +4,33 @@ codeunit 50084 HISSalesPostYesNo
     local procedure CheckPrintingAndAdvance(var SalesHeader: Record "Sales Header")
     var
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
-        AdvanceManagement: Codeunit HISAdvanceManagement;
+        SalesLine: Record "Sales Line";
         HISManagement: Codeunit "HIS Management";
-        NoPlanEntryNoMsg: Label 'Please assign Field Entry No. Planning Entry.';
+        NoPlanEntryNoErr: Label 'Please assign Field %1.';
     begin
         if not (SalesHeader."Document Type" in [Enum::"Sales Document Type"::Order, Enum::"Sales Document Type"::"Return Order"]) then
             HISManagement.CheckSalesLinePrinting(SalesHeader);
 
-        if SalesHeader."KVSADVAdvance Document Type" = SalesHeader."KVSADVAdvance Document Type"::AdvInvoice then begin
-            SalesReceivablesSetup.Get();
-            if SalesReceivablesSetup."HISAdvance Entry mandatory" then
-                if not AdvanceManagement.CheckPlanEntryNo(SalesHeader) then begin
-                    Message(NoPlanEntryNoMsg);
-                    exit;
-                end;
-        end;
+        if SalesHeader."KVSADVAdvance Document Type" <> SalesHeader."KVSADVAdvance Document Type"::AdvInvoice then
+            exit;
+
+        SalesReceivablesSetup.Get();
+        if not SalesReceivablesSetup."HISAdvance Entry mandatory" then
+            exit;
+
+        if not AreSalesLinesWithoutAdvancePlanningEntryExisting(SalesHeader) then
+            Error(NoPlanEntryNoErr, SalesLine.FieldCaption("KVSADVEntry No. Planning Entry"));
+    end;
+
+    local procedure AreSalesLinesWithoutAdvancePlanningEntryExisting(SalesHeader: Record "Sales Header"): Boolean;
+    var
+        SalesLine: Record "Sales Line";
+    begin
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("KVSADVEntry No. Planning Entry", 0);
+        SalesLine.SetFilter(Type, '<>%1', Enum::"Sales Line Type"::" ");
+        SalesLine.SetFilter("No.", '<>%1', '');
+        exit(SalesLine.IsEmpty());
     end;
 }

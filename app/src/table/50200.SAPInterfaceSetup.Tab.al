@@ -16,11 +16,8 @@ table 50200 "HISSAP Interface Setup"
             Caption = 'SAP Interface active';
 
             trigger OnValidate()
-            var
-                UserSetupLoc: Record "User Setup";
             begin
-                UserSetupLoc.Get(UserId);
-                UserSetupLoc.TestField("HISSAP Interface Administrator", true);
+                CheckInterfaceAdmin();
             end;
         }
         field(3; "Accounting Unit"; Code[10])
@@ -146,11 +143,8 @@ table 50200 "HISSAP Interface Setup"
     }
 
     trigger OnModify()
-    var
-        UserSetupLoc: Record "User Setup";
     begin
-        UserSetupLoc.Get(UserId);
-        UserSetupLoc.TestField("HISSAP Interface Administrator", true);
+        CheckInterfaceAdmin();
     end;
 
     /// <summary>
@@ -174,5 +168,13 @@ table 50200 "HISSAP Interface Setup"
             Rec."Sanction Check Password GUID" := CreateGuid();
 
         IsolatedStorage.Set(Rec."Sanction Check Password GUID", Password, DataScope::Module);
+    end;
+
+    internal procedure CheckInterfaceAdmin()
+    var
+        UserSetup: Record "User Setup";
+    begin
+        UserSetup.Get(UserId);
+        UserSetup.TestField("HISSAP Interface Administrator", true);
     end;
 }

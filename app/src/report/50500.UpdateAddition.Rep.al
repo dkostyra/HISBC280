@@ -184,7 +184,6 @@ report 50500 HISUpdateAddition
 
     trigger OnPostReport()
     begin
-        SingleInstanceMgt.SetSkipJobChecksForAdditionCalculation := false;
         Message(SuccessMsg);
     end;
 
@@ -195,13 +194,11 @@ report 50500 HISUpdateAddition
         UserSetup.Get(UserId);
         UserSetup.TestField("HISEdit Job Closing", true);
         BindSubscription(UpdateAdditionManualSubscribers);
-        SingleInstanceMgt.SetSkipJobChecksForAdditionCalculation := true;
     end;
 
     var
         UserSetup: Record "User Setup";
         UpdateAdditionManualSubscribers: Codeunit HISAdditionManualSubscribers;
-        SingleInstanceMgt: Codeunit HISSingleInstanceManagement;
         StartUpdateQst: Label 'This batch updates all records, for which additions are calculated, based on the actual additions. This may take a while, based on the no. of records. Do you want to start the batch?';
         SuccessMsg: Label 'The batch has been successful.';
 }

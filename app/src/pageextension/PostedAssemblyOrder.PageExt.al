@@ -37,7 +37,7 @@ pageextension 50103 HISPostedAssemblyOrder extends "Posted Assembly Order"
                 PostedAssemblyHeader: Record "Posted Assembly Header";
             begin
                 CurrPage.SetSelectionFilter(PostedAssemblyHeader);
-                if not PostedAssemblyHeader.FindFirst() then
+                if PostedAssemblyHeader.IsEmpty then
                     Error('');
             end;
         }

@@ -28,7 +28,6 @@ codeunit 50031 "HISBOM-Explode Job Journal"
             LineSpacing := 10000;
 
         Item.Get(Rec."No.");
-        QtyPerUnitOfMeasure := UOMMgt.GetQtyPerUnitOfMeasure(Item, Rec."Unit of Measure Code");
 
         FromBOMComp.Find('-');
         NextLineNo := Rec."Line No.";
@@ -76,8 +75,6 @@ codeunit 50031 "HISBOM-Explode Job Journal"
         FromBOMComp: Record "BOM Component";
         Item: Record Item;
         ToJobJournal: Record "Job Journal Line";
-        UOMMgt: Codeunit "Unit of Measure Management";
-        QtyPerUnitOfMeasure: Decimal;
         LineSpacing: Integer;
         NextLineNo: Integer;
         NoOfBOMComp: Integer;

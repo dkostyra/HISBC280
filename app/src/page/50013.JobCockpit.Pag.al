@@ -1047,7 +1047,7 @@ page 50013 "HISJob Cockpit"
                 }
                 action(KVSADVAdvancePaymentPlan)
                 {
-                    ApplicationArea = KVSADVS;
+                    ApplicationArea = All;
                     Caption = 'Advance Planning';
                     Image = PaymentDays;
                     ToolTip = 'Shows all sales-side Advance Payment Planning Charts related to this job where you can plan and create Advance Invoices.';
@@ -1313,15 +1313,31 @@ page 50013 "HISJob Cockpit"
             group(HISHoermann)
             {
                 Caption = 'Hörmann', Locked = true;
-                action(DirectoryContrMgt)
+                action(HISDirectoryContrMgt)
                 {
+                    ApplicationArea = All;
                     Caption = 'Directory Folder Construction Management';
                     Image = "Report";
+
+                    trigger OnAction()
+                    var
+                        HISJobReportingSubscribers: Codeunit "HISJob Reporting Subscribers";
+                    begin
+                        HISJobReportingSubscribers.PrintDirectoryConstrMgt(Rec);
+                    end;
                 }
-                action(ProjectLabelConstr)
+                action(HISProjectLabelConstr)
                 {
+                    ApplicationArea = All;
                     Caption = 'Project label construction folder';
                     Image = "Report";
+
+                    trigger OnAction()
+                    var
+                        HISJobReportingSub: Codeunit "HISJob Reporting Subscribers";
+                    begin
+                        HISJobReportingSub.PrintProjectLblConstrFolder(Rec);
+                    end;
                 }
                 action(OrderOpening)
                 {
@@ -1371,10 +1387,10 @@ page 50013 "HISJob Cockpit"
                 actionref(Projektauswertung_Promoted; Projektauswertung)
                 {
                 }
-                actionref(DirectoryContrMgt_Promoted; DirectoryContrMgt)
+                actionref(DirectoryContrMgt_Promoted; HISDirectoryContrMgt)
                 {
                 }
-                actionref(ProjectLabelConstr_Promoted; ProjectLabelConstr)
+                actionref(ProjectLabelConstr_Promoted; HISProjectLabelConstr)
                 {
                 }
                 actionref(OrderOpening_Promoted; OrderOpening)
@@ -1477,13 +1493,10 @@ page 50013 "HISJob Cockpit"
             "Forecast Unit Cost (LCY)",
             "Forecast Total Cost (LCY)");
         PlanQty_SoP := EffortRangeBuffer."Plan Qty.";
-        PlanUnitPriceLCY_SoP := EffortRangeBuffer."Plan Unit Cost (LCY)";
         PlanTotalPriceLCY_SoP := EffortRangeBuffer."Plan Total Cost (LCY)";
         ActualQty_SoP := EffortRangeBuffer."Actual Qty.";
-        ActualUnitPriceLCY_SoP := EffortRangeBuffer."Actual Unit Cost (LCY)";
         ActualTotalPriceLCY_SoP := EffortRangeBuffer."Actual Total Cost (LCY)";
         ForecastQty_SoP := EffortRangeBuffer."Forecast Qty.";
-        ForecastUnitPriceLCY_SoP := EffortRangeBuffer."Forecast Unit Cost (LCY)";
         ForecastTotalPriceLCY_SoP := EffortRangeBuffer."Forecast Total Cost (LCY)";
 
         EffortTypeInternalBuffer.SetRange(Type, Enum::HISPerformanceType::InHouseEffort);
@@ -1496,13 +1509,10 @@ page 50013 "HISJob Cockpit"
             "Forecast Unit Cost (LCY)",
             "Forecast Total Cost (LCY)");
         PlanQty_IntEff := EffortTypeInternalBuffer."Plan Qty.";
-        PlanUnitPriceLCY_IntEff := EffortTypeInternalBuffer."Plan Unit Cost (LCY)";
         PlanTotalPriceLCY_IntEff := EffortTypeInternalBuffer."Plan Total Cost (LCY)";
         ActualQty_IntEff := EffortTypeInternalBuffer."Actual Qty.";
-        ActualUnitPriceLCY_IntEff := EffortTypeInternalBuffer."Actual Unit Cost (LCY)";
         ActualTotalPriceLCY_IntEff := EffortTypeInternalBuffer."Actual Total Cost (LCY)";
         ForecastQty_IntEff := EffortTypeInternalBuffer."Forecast Qty.";
-        ForecastUnitPriceLCY_IntEff := EffortTypeInternalBuffer."Forecast Unit Cost (LCY)";
         ForecastTotalPriceLCY_IntEff := EffortTypeInternalBuffer."Forecast Total Cost (LCY)";
 
         EffortTypeExternalBuffer.SetRange(Type, Enum::HISPerformanceType::ExternalEffort);
@@ -1524,13 +1534,10 @@ page 50013 "HISJob Cockpit"
             "Forecast Unit Cost (LCY)",
             "Forecast Total Cost (LCY)");
         PlanQty_TravCost := EffortTypeTravelCostBuffer."Plan Qty.";
-        PlanUnitPriceLCY_TravCost := EffortTypeTravelCostBuffer."Plan Unit Cost (LCY)";
         PlanTotalPriceLCY_TravCost := EffortTypeTravelCostBuffer."Plan Total Cost (LCY)";
         ActualQty_TravCost := EffortTypeTravelCostBuffer."Actual Qty.";
-        ActualUnitPriceLCY_TravCost := EffortTypeTravelCostBuffer."Actual Unit Cost (LCY)";
         ActualTotalPriceLCY_TravCost := EffortTypeTravelCostBuffer."Actual Total Cost (LCY)";
         ForecastQty_TravCost := EffortTypeTravelCostBuffer."Forecast Qty.";
-        ForecastUnitPriceLCY_TravCost := EffortTypeTravelCostBuffer."Forecast Unit Cost (LCY)";
         ForecastTotalPriceLCY_TravCost := EffortTypeTravelCostBuffer."Forecast Total Cost (LCY)";
 
         CalcAccSchedule();
@@ -1556,9 +1563,7 @@ page 50013 "HISJob Cockpit"
         AccSchedManagement: Codeunit KVSPSAJobAccSchedManagement;
         JobStatisticMgt: Codeunit "HISJob Statistic Mgt.";
         SelectionFilterManagement: Codeunit SelectionFilterManagement;
-        ShowAZ: Boolean;
         UseDateFilter: Boolean;
-        StartingDateFilter: Date;
         ActualBonusValueLCY: Decimal;
         ActualCostsLCY: Decimal;
         ActualOrderValueLCY: Decimal;
@@ -1569,9 +1574,6 @@ page 50013 "HISJob Cockpit"
         ActualTotalPriceLCY_IntEff: Decimal;
         ActualTotalPriceLCY_SoP: Decimal;
         ActualTotalPriceLCY_TravCost: Decimal;
-        ActualUnitPriceLCY_IntEff: Decimal;
-        ActualUnitPriceLCY_SoP: Decimal;
-        ActualUnitPriceLCY_TravCost: Decimal;
         AddendumValueLCY: Decimal;
         ColumnValuesDisplayed: array[10, 10] of Decimal;
         Commitment: Decimal;
@@ -1585,9 +1587,6 @@ page 50013 "HISJob Cockpit"
         ForecastTotalPriceLCY_IntEff: Decimal;
         ForecastTotalPriceLCY_SoP: Decimal;
         ForecastTotalPriceLCY_TravCost: Decimal;
-        ForecastUnitPriceLCY_IntEff: Decimal;
-        ForecastUnitPriceLCY_SoP: Decimal;
-        ForecastUnitPriceLCY_TravCost: Decimal;
         ForeignActualLCY_ExtEff: Decimal;
         ForeignPlanLCY_ExtEff: Decimal;
         OpenOrderValueLCY: Decimal;
@@ -1604,9 +1603,6 @@ page 50013 "HISJob Cockpit"
         PlanTotalPriceLCY_IntEff: Decimal;
         PlanTotalPriceLCY_SoP: Decimal;
         PlanTotalPriceLCY_TravCost: Decimal;
-        PlanUnitPriceLCY_IntEff: Decimal;
-        PlanUnitPriceLCY_SoP: Decimal;
-        PlanUnitPriceLCY_TravCost: Decimal;
         SalesAmountLCY: Decimal;
         EntryNo: Integer;
         i_Global: Integer;
@@ -2051,7 +2047,6 @@ page 50013 "HISJob Cockpit"
     var
         AnalysisView: Record "Analysis View";
         GLSetup: Record "General Ledger Setup";
-        JobReportingSetup: Record HISJobReportingSetup;
         JobAccScheduleLine: Record "KVSPSAJob Acc. Schedule Line";
         AccScheduleName: Record "KVSPSAJob Acc. Schedule Name";
         JobColumnLayout: Record "KVSPSAJob Column Layout";
@@ -2120,12 +2115,12 @@ page 50013 "HISJob Cockpit"
 
     local procedure SetGLIntegration(pJobNo: Code[20])
     var
-        Job: Record Job;
+        JobLoc: Record Job;
         GLIntegration: Record "KVSPSAG/L Integration Code";
         i: Integer;
         j: Integer;
     begin
-        if not Job.Get(pJobNo) then
+        if not JobLoc.Get(pJobNo) then
             exit;
         i := i_Global;
         j := j_Global;
@@ -2134,7 +2129,7 @@ page 50013 "HISJob Cockpit"
         GLIntegration.SetRange("HISPrint in Job Reporting", true);
         if GLIntegration.FindSet() then
             repeat
-                ColumnValuesDisplayed[i, j] := GetValueFromJobEvaluationEntry(Job, GLIntegration.Code);
+                ColumnValuesDisplayed[i, j] := GetValueFromJobEvaluationEntry(JobLoc, GLIntegration.Code);
                 ColumnTextDisplayed[i, j] := GLIntegration.Description;
                 if i = 10 then begin
                     j += 1;

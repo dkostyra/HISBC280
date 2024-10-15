@@ -336,7 +336,7 @@ codeunit 50501 HISAdditionManagement
     local procedure ForbidOverheadRateInItem(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     begin
         if Rec."Overhead Rate" <> 0 then
-            Error(UnsupportedFieldNotSupportedErr, Rec.FieldCaption("Overhead Rate"));
+            Error(UnsupportedFieldNotSupportedErr, Rec.FieldCaption("Overhead Rate"), '');
     end;
 
     #region KVSPSAFCHistData

@@ -2,13 +2,13 @@
 page 50000 "HISTravel Expenses fix rate"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Travel Expenses fix rate Freileitung';
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = ListPlus;
     SourceTable = "CRK Day Table";
     SourceTableView = sorting(Number, "Account No", "Part Account No");
+    UsageCategory = Administration;
 
     layout
     {
@@ -106,12 +106,8 @@ page 50000 "HISTravel Expenses fix rate"
         }
         area(Promoted)
         {
-            actionref(ClearPage_Promoted; ClearPage)
-            {
-            }
-            actionref(FlatrateAccommodationAllocate_Promoted; FlatrateAccommodationAllocate)
-            {
-            }
+            actionref(ClearPage_Promoted; ClearPage) { }
+            actionref(FlatrateAccommodationAllocate_Promoted; FlatrateAccommodationAllocate) { }
             actionref(Dimensions_Prmoted; Dimensions) { }
         }
     }
@@ -157,6 +153,7 @@ page 50000 "HISTravel Expenses fix rate"
         TEPartTravel: Record "CRK Splitting";
         TETravelType: Record "CRK Travel Type";
         TEVouchtype: Record "CRK Voucher Type";
+        IntegrationInterface: Codeunit "CRK Integration Interface";
         BreakfastEditable: Boolean;
         CostBreakfastEditable: Boolean;
         CostHotelEditable: Boolean;
@@ -180,6 +177,7 @@ page 50000 "HISTravel Expenses fix rate"
         i: Integer;
         LastLine: Integer;
         LunchTableLine: array[150] of Integer;
+        NextSeqVoucherNo: Integer;
         No1: Integer;
         "No.": Integer;
         NoAlt: Integer;
@@ -193,9 +191,7 @@ page 50000 "HISTravel Expenses fix rate"
         DefaultBreakfast: Option " ",Sachbezug,"Pauschale Versteuerung",Komplettabzug;
         DefaultBreakfastAB: Option " ",Sachbezug,"Pauschale Versteuerung",Komplettabzug;
         PayedByTable: array[150] of Option Privat,Arbeitgeber,"Kreditkarte 1","Kreditkarte 2";
-        NextSeqVoucherNo: Integer;
-        Errortext: Text[80];
-        IntegrationInterface: Codeunit "CRK Integration Interface";
+        Errortext: Text[250];
 
     internal procedure Abspeichern()
     var
@@ -485,7 +481,7 @@ page 50000 "HISTravel Expenses fix rate"
                 TELine."Account No." := Rec."Account No";
                 TELine."Part Account No." := Rec."Part Account No";
                 TELine."Line No." := 0;
-                NextSeqVoucherNo := teline.SeqVoucherNo;
+                NextSeqVoucherNo := TELine.SeqVoucherNo;
                 TELine.Init();
                 TELine."Voucher Type" := TESetup."Voucher Type PIK Lunch";
                 TELine.SeqVoucherNo := NextSeqVoucherNo;
@@ -521,7 +517,7 @@ page 50000 "HISTravel Expenses fix rate"
                     TELine."Account No." := Rec."Account No";
                     TELine."Part Account No." := Rec."Part Account No";
                     TELine."Line No." := 0;
-                    NextSeqVoucherNo := teline.SeqVoucherNo;
+                    NextSeqVoucherNo := TELine.SeqVoucherNo;
                     TELine.Init();
                     TELine."Voucher Type" := TETravel."Voucher Type Boarding";
                     TELine.SeqVoucherNo := NextSeqVoucherNo;
@@ -543,7 +539,7 @@ page 50000 "HISTravel Expenses fix rate"
                     TELine."Account No." := Rec."Account No";
                     TELine."Part Account No." := Rec."Part Account No";
                     TELine."Line No." := 0;
-                    NextSeqVoucherNo := teline.SeqVoucherNo;
+                    NextSeqVoucherNo := TELine.SeqVoucherNo;
                     TELine.Init();
                     TELine."Voucher Type" := TETravel."Voucher Type Driving";
                     TELine.SeqVoucherNo := NextSeqVoucherNo;
@@ -563,7 +559,7 @@ page 50000 "HISTravel Expenses fix rate"
                 TELine."Account No." := TEDay."Account No";
                 TELine."Part Account No." := TEDay."Part Account No";
                 TELine."Line No." := 0;
-                NextSeqVoucherNo := teline.SeqVoucherNo;
+                NextSeqVoucherNo := TELine.SeqVoucherNo;
                 TELine.Init();
                 TELine.SeqVoucherNo := NextSeqVoucherNo;
                 TELine.Date := TEDay.Day;
@@ -1001,7 +997,4 @@ page 50000 "HISTravel Expenses fix rate"
         end;
     end;
 
-    local procedure _KVSF_()
-    begin
-    end;
 }

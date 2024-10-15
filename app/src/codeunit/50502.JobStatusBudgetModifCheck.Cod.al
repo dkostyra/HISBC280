@@ -1,13 +1,13 @@
 codeunit 50502 HISJobStatusBudgetModifCheck
 {
     var
-        IntegerTMP: Record "Integer" temporary;
+        TempInteger: Record "Integer" temporary;
         JobsSetup: Record "Jobs Setup";
         SingleInstanceMgt: Codeunit HISSingleInstanceManagement;
-        C_KVS_BudgetEntryError: Label 'You are not allowed to insert, delete or modify a Budget Entry in Status Order.';
+        C_KVS_BudgetEntryError: Label 'You are not allowed to insert, delete or modify a Budget Entry in Status Order. (%2)';
         C_KVS_BudgetEntryFieldError: Label 'You are not allowed modify field %1 in a Budget Entry in Status Order.';
         C_KVS_BudgetLineError: Label 'You are not allowed to insert or delete budget line (%1) in Status Order.';
-        C_KVS_BudgetLineFieldError: Label 'You are not allowed to modify field %1 a budget line in Status Order.';
+        C_KVS_BudgetLineFieldError: Label 'You are not allowed to modify field %1 a budget line in Status Order. (%2)';
         C_KVS_CancelByUserErr: Label 'Cancel by User.';
         C_KVS_JobFinalInvoiceErr: Label 'In Job %1, the final invoice has been created. No additional purchase order must be created. Do you want to continue?';
         C_KVS_JobLinkMissingErr: Label 'All lines must have a job no.. In document %1 %2, this is not fullfilled.';
@@ -33,8 +33,8 @@ codeunit 50502 HISJobStatusBudgetModifCheck
         RealxRecRefLoc.GetTable(RealxRec);
 
         // List of relevant Fields Budget Entry
-        IntegerTMP.Reset();
-        IntegerTMP.DeleteAll(false);
+        TempInteger.Reset();
+        TempInteger.DeleteAll(false);
         AddField(Rec.FieldNo("PSP Status"));
         AddField(Rec.FieldNo("Quantity (Base)"));
         AddField(Rec.FieldNo("Total Cost (LCY)"));
@@ -45,13 +45,13 @@ codeunit 50502 HISJobStatusBudgetModifCheck
         AddField(Rec.FieldNo("Total Price (ICY)"));
         AddField(Rec.FieldNo("Line Discount Amount (ICY)"));
 
-        IntegerTMP.FindSet(false);
+        TempInteger.FindSet(false);
         repeat
-            FieldRefLoc := RecordRefLoc.Field(IntegerTMP.Number);
-            xRecFieldRefLoc := RealxRecRefLoc.Field(IntegerTMP.Number);
+            FieldRefLoc := RecordRefLoc.Field(TempInteger.Number);
+            xRecFieldRefLoc := RealxRecRefLoc.Field(TempInteger.Number);
             if FieldRefLoc.Value <> xRecFieldRefLoc.Value then
-                ProblemChildLoc := IntegerTMP.Number;
-        until (IntegerTMP.Next() = 0) or (ProblemChildLoc <> 0);
+                ProblemChildLoc := TempInteger.Number;
+        until (TempInteger.Next() = 0) or (ProblemChildLoc <> 0);
 
         if ProblemChildLoc = 0 then
             exit;
@@ -74,8 +74,8 @@ codeunit 50502 HISJobStatusBudgetModifCheck
         RealxRecRefLoc.GetTable(RealxRec);
 
         // List of relevant Fields Budget Line Fields
-        IntegerTMP.Reset();
-        IntegerTMP.DeleteAll(false);
+        TempInteger.Reset();
+        TempInteger.DeleteAll(false);
         AddField(Rec.FieldNo(Rec.Type));
         AddField(Rec.FieldNo(Rec."No."));
         AddField(Rec.FieldNo(Rec."Direct Unit Cost (LCY)"));
@@ -92,13 +92,13 @@ codeunit 50502 HISJobStatusBudgetModifCheck
         AddField(Rec.FieldNo(Rec."Sales Unit Cost"));
         AddField(Rec.FieldNo(Rec."Purch. Unit Price"));
 
-        IntegerTMP.FindSet(false);
+        TempInteger.FindSet(false);
         repeat
-            FieldRefLoc := RecordRefLoc.Field(IntegerTMP.Number);
-            xRecFieldRefLoc := RealxRecRefLoc.Field(IntegerTMP.Number);
+            FieldRefLoc := RecordRefLoc.Field(TempInteger.Number);
+            xRecFieldRefLoc := RealxRecRefLoc.Field(TempInteger.Number);
             if FieldRefLoc.Value <> xRecFieldRefLoc.Value then
-                ProblemChildLoc := IntegerTMP.Number;
-        until (IntegerTMP.Next() = 0) or (ProblemChildLoc <> 0);
+                ProblemChildLoc := TempInteger.Number;
+        until (TempInteger.Next() = 0) or (ProblemChildLoc <> 0);
 
         if ProblemChildLoc = 0 then
             exit;
@@ -132,8 +132,8 @@ codeunit 50502 HISJobStatusBudgetModifCheck
         RealxRecRefLoc.GetTable(RealxRec);
 
         // List of relevant Fields PSP Fields
-        IntegerTMP.Reset();
-        IntegerTMP.DeleteAll(false);
+        TempInteger.Reset();
+        TempInteger.DeleteAll(false);
         AddField(Rec.FieldNo(Rec.Type));
         AddField(Rec.FieldNo(Rec."No."));
         AddField(Rec.FieldNo(Rec.Quantity));
@@ -162,13 +162,13 @@ codeunit 50502 HISJobStatusBudgetModifCheck
         AddField(Rec.FieldNo(Rec.HISPSPInterestOverheadLCY));
         AddField(Rec.FieldNo(Rec.HISPSPTotalCostWithOhLCY));
 
-        IntegerTMP.FindSet(false);
+        TempInteger.FindSet(false);
         repeat
-            FieldRefLoc := RecordRefLoc.Field(IntegerTMP.Number);
-            xRecFieldRefLoc := RealxRecRefLoc.Field(IntegerTMP.Number);
+            FieldRefLoc := RecordRefLoc.Field(TempInteger.Number);
+            xRecFieldRefLoc := RealxRecRefLoc.Field(TempInteger.Number);
             if FieldRefLoc.Value <> xRecFieldRefLoc.Value then
-                ProblemChildLoc := IntegerTMP.Number;
-        until (IntegerTMP.Next() = 0) or (ProblemChildLoc <> 0);
+                ProblemChildLoc := TempInteger.Number;
+        until (TempInteger.Next() = 0) or (ProblemChildLoc <> 0);
 
         if ProblemChildLoc = 0 then
             exit;
@@ -232,9 +232,9 @@ codeunit 50502 HISJobStatusBudgetModifCheck
 
     local procedure AddField(FieldNoPar: Integer)
     begin
-        IntegerTMP.Init();
-        IntegerTMP.Number := FieldNoPar;
-        IntegerTMP.Insert(false);
+        TempInteger.Init();
+        TempInteger.Number := FieldNoPar;
+        TempInteger.Insert(false);
     end;
 
     local procedure CheckActivatedBySetup(): Boolean

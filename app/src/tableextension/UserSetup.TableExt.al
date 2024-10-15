@@ -52,7 +52,7 @@ tableextension 50020 "HISUser Setup" extends "User Setup"
                 TestField(Rec."KVSPSAOther Resources", true);
             end;
         }
-        field(50009; HISResponsibilityCenterFilter; Text[100])
+        field(50009; HISResponsibilityCenterFilter; Text[250])
         {
             Caption = 'Responsibility Center Filter';
             DataClassification = CustomerContent;
@@ -69,7 +69,7 @@ tableextension 50020 "HISUser Setup" extends "User Setup"
                     if HISResponsibilityCenterFilter = '' then
                         HISResponsibilityCenterFilter := rRespCenter.Code
                     else
-                        HISResponsibilityCenterFilter := HISResponsibilityCenterFilter + '|' + rRespCenter.Code;
+                        HISResponsibilityCenterFilter := CopyStr(HISResponsibilityCenterFilter + '|' + rRespCenter.Code, 1, StrLen(HISResponsibilityCenterFilter));
                 end;
             end;
         }

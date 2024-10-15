@@ -159,7 +159,7 @@ pageextension 50055 "HISPosted Purchase Invoice" extends "Posted Purchase Invoic
 
                     NewAuditMgt: Codeunit "HISNew Audit Management";
                 begin
-                    NewAuditMgt.CreateAudit(Enum::HISAuditType::Vendor, Rec."Buy-from Vendor No.", Enum::HISAuditDocumentType::"Posted Purch. Invoice", Rec."No.", '', Rec."Document Date", Rec."KVSPSAJob No.");
+                    NewAuditMgt.CreateAuditFct(Enum::HISAuditType::Vendor, Rec."Buy-from Vendor No.", Enum::HISAuditDocumentType::"Posted Purch. Invoice", Rec."No.", '', Rec."Document Date", Rec."KVSPSAJob No.");
                 end;
             }
             action(HISEquipment)

@@ -54,13 +54,13 @@ pageextension 50013 "HISVendor Ledger Entries" extends "Vendor Ledger Entries"
         TempBankAcc2: Record "Bank Account" temporary;
         BankAccLedgEntry1: Record "Bank Account Ledger Entry";
         CustLedgEntry1: Record "Cust. Ledger Entry";
-        TmpCust: Record Customer temporary;
-        TmpCust2: Record Customer temporary;
-        TmpGLAcc: Record "G/L Account" temporary;
-        TmpGLAcc2: Record "G/L Account" temporary;
+        TempCust: Record Customer temporary;
+        TempCust2: Record Customer temporary;
+        TempGLAcc: Record "G/L Account" temporary;
+        TempGLAcc2: Record "G/L Account" temporary;
         GLEntry1: Record "G/L Entry";
-        TmpVend: Record Vendor temporary;
-        TmpVend2: Record Vendor temporary;
+        TempVend: Record Vendor temporary;
+        TempVend2: Record Vendor temporary;
         VendLedgEntry1: Record "Vendor Ledger Entry";
         SumAmount: Decimal;
         BalAccText: Text[250];
@@ -70,18 +70,18 @@ pageextension 50013 "HISVendor Ledger Entries" extends "Vendor Ledger Entries"
         if MaxLength > MaxStrLen(BalAccText) then
             MaxLength := MaxStrLen(BalAccText);
 
-        TmpGLAcc.Reset();
-        TmpGLAcc.DeleteAll();
-        TmpGLAcc2.Reset();
-        TmpGLAcc2.DeleteAll();
-        TmpCust.Reset();
-        TmpCust.DeleteAll();
-        TmpCust2.Reset();
-        TmpCust2.DeleteAll();
-        TmpVend.Reset();
-        TmpVend.DeleteAll();
-        TmpVend2.Reset();
-        TmpVend2.DeleteAll();
+        TempGLAcc.Reset();
+        TempGLAcc.DeleteAll();
+        TempGLAcc2.Reset();
+        TempGLAcc2.DeleteAll();
+        TempCust.Reset();
+        TempCust.DeleteAll();
+        TempCust2.Reset();
+        TempCust2.DeleteAll();
+        TempVend.Reset();
+        TempVend.DeleteAll();
+        TempVend2.Reset();
+        TempVend2.DeleteAll();
         TempBankAcc.Reset();
         TempBankAcc.DeleteAll();
         TempBankAcc2.Reset();
@@ -104,22 +104,22 @@ pageextension 50013 "HISVendor Ledger Entries" extends "Vendor Ledger Entries"
                         if CustLedgEntry1.Get(GLEntry1."Entry No.") then begin
                             if not (CustLedgEntry1."Entry No." = Rec."Entry No.") then begin
                                 if GLEntry1."Transaction No." = Rec."Transaction No." then begin
-                                    TmpCust2."No." := CustLedgEntry1."Customer No.";
-                                    if TmpCust2.Insert() then;
+                                    TempCust2."No." := CustLedgEntry1."Customer No.";
+                                    if TempCust2.Insert() then;
                                 end;
-                                TmpCust."No." := CustLedgEntry1."Customer No.";
-                                if TmpCust.Insert() then;
+                                TempCust."No." := CustLedgEntry1."Customer No.";
+                                if TempCust.Insert() then;
                             end;
                         end
                         else
                             if VendLedgEntry1.Get(GLEntry1."Entry No.") then begin
                                 if not (VendLedgEntry1."Entry No." = Rec."Entry No.") then begin
                                     if GLEntry1."Transaction No." = Rec."Transaction No." then begin
-                                        TmpVend2."No." := VendLedgEntry1."Vendor No.";
-                                        if TmpVend2.Insert() then;
+                                        TempVend2."No." := VendLedgEntry1."Vendor No.";
+                                        if TempVend2.Insert() then;
                                     end;
-                                    TmpVend."No." := VendLedgEntry1."Vendor No.";
-                                    if TmpVend.Insert() then;
+                                    TempVend."No." := VendLedgEntry1."Vendor No.";
+                                    if TempVend.Insert() then;
                                 end;
                             end
                             else
@@ -133,11 +133,11 @@ pageextension 50013 "HISVendor Ledger Entries" extends "Vendor Ledger Entries"
                                 end
                                 else
                                     if not (GLEntry1."Entry No." = Rec."Entry No.") then begin
-                                        TmpGLAcc."No." := GLEntry1."G/L Account No.";
-                                        if TmpGLAcc.Insert() then;
+                                        TempGLAcc."No." := GLEntry1."G/L Account No.";
+                                        if TempGLAcc.Insert() then;
                                         if GLEntry1."Transaction No." = Rec."Transaction No." then begin
-                                            TmpGLAcc2."No." := GLEntry1."G/L Account No.";
-                                            if TmpGLAcc2.Insert() then;
+                                            TempGLAcc2."No." := GLEntry1."G/L Account No.";
+                                            if TempGLAcc2.Insert() then;
                                         end;
                                     end;
                     end
@@ -145,85 +145,88 @@ pageextension 50013 "HISVendor Ledger Entries" extends "Vendor Ledger Entries"
                         Rec.CalcFields(Amount);
                         if not (((GLEntry1.Amount * Rec.Amount) < 0) and (OnlyRealBalAcc)) then begin
                             if not (GLEntry1."Entry No." = Rec."Entry No.") then begin
-                                TmpGLAcc."No." := GLEntry1."G/L Account No.";
-                                if TmpGLAcc.Insert() then;
+                                TempGLAcc."No." := GLEntry1."G/L Account No.";
+                                if TempGLAcc.Insert() then;
                                 if GLEntry1."Transaction No." = Rec."Transaction No." then begin
-                                    TmpGLAcc2."No." := GLEntry1."G/L Account No.";
-                                    if TmpGLAcc2.Insert() then;
+                                    TempGLAcc2."No." := GLEntry1."G/L Account No.";
+                                    if TempGLAcc2.Insert() then;
                                 end;
                             end;
                         end else begin
-                            TmpGLAcc."No." := GLEntry1."G/L Account No.";
-                            if TmpGLAcc.Insert() then;
+                            TempGLAcc."No." := GLEntry1."G/L Account No.";
+                            if TempGLAcc.Insert() then;
                             if GLEntry1."Transaction No." = Rec."Transaction No." then begin
-                                TmpGLAcc2."No." := GLEntry1."G/L Account No.";
-                                if TmpGLAcc2.Insert() then;
+                                TempGLAcc2."No." := GLEntry1."G/L Account No.";
+                                if TempGLAcc2.Insert() then;
                             end;
                         end;
                     end;
             until GLEntry1.Next() = 0;
 
-        if (SumAmount = 0) and (TmpGLAcc2.Count <> 0) then begin
+        if (SumAmount = 0) and (TempGLAcc2.Count <> 0) then begin
             if SubLedgerEntries then begin
-                if TmpCust2.Find('-') then
+                if TempCust2.Find('-') then
                     repeat
-                        BalAccTextAdd(BalAccText, C_GL001 + ' ' + Format(TmpCust2."No."), MaxLength, Print);
-                    until TmpCust2.Next() = 0;
-                if TmpVend2.Find('-') then
+                        BalAccTextAdd(BalAccText, C_GL001 + ' ' + Format(TempCust2."No."), MaxLength, Print);
+                    until TempCust2.Next() = 0;
+                if TempVend2.Find('-') then
                     repeat
-                        BalAccTextAdd(BalAccText, C_GL002 + ' ' + Format(TmpVend2."No."), MaxLength, Print);
-                    until TmpVend2.Next() = 0;
+                        BalAccTextAdd(BalAccText, C_GL002 + ' ' + Format(TempVend2."No."), MaxLength, Print);
+                    until TempVend2.Next() = 0;
                 if TempBankAcc2.Find('-') then
                     repeat
                         BalAccTextAdd(BalAccText, C_GL003 + ' ' + Format(TempBankAcc2."No."), MaxLength, Print);
                     until TempBankAcc2.Next() = 0;
             end;
-            if TmpGLAcc2.Find('-') then
+            if TempGLAcc2.Find('-') then
                 repeat
-                    BalAccTextAdd(BalAccText, Format(TmpGLAcc2."No."), MaxLength, Print);
-                until TmpGLAcc2.Next() = 0;
+                    BalAccTextAdd(BalAccText, Format(TempGLAcc2."No."), MaxLength, Print);
+                until TempGLAcc2.Next() = 0;
         end
         else begin
             if SubLedgerEntries then begin
-                if TmpCust.Find('-') then
+                if TempCust.Find('-') then
                     repeat
-                        BalAccTextAdd(BalAccText, C_GL001 + ' ' + Format(TmpCust."No."), MaxLength, Print);
-                    until TmpCust.Next() = 0;
-                if TmpVend.Find('-') then
+                        BalAccTextAdd(BalAccText, C_GL001 + ' ' + Format(TempCust."No."), MaxLength, Print);
+                    until TempCust.Next() = 0;
+                if TempVend.Find('-') then
                     repeat
-                        BalAccTextAdd(BalAccText, C_GL002 + ' ' + Format(TmpVend."No."), MaxLength, Print);
-                    until TmpVend.Next() = 0;
+                        BalAccTextAdd(BalAccText, C_GL002 + ' ' + Format(TempVend."No."), MaxLength, Print);
+                    until TempVend.Next() = 0;
                 if TempBankAcc.Find('-') then
                     repeat
                         BalAccTextAdd(BalAccText, C_GL003 + ' ' + Format(TempBankAcc."No."), MaxLength, Print);
                     until TempBankAcc.Next() = 0;
             end;
-            if TmpGLAcc.Find('-') then
+            if TempGLAcc.Find('-') then
                 repeat
-                    BalAccTextAdd(BalAccText, Format(TmpGLAcc."No."), MaxLength, Print);
-                until TmpGLAcc.Next() = 0;
+                    BalAccTextAdd(BalAccText, Format(TempGLAcc."No."), MaxLength, Print);
+                until TempGLAcc.Next() = 0;
         end;
 
         exit(BalAccText);
     end;
 
     procedure BalAccTextAdd(var TextTotal: Text[250]; TextNew: Text[250]; TextMaxLength: Integer; Print: Boolean)
+    var
+        DotsLbl: Label '...';
+        CommaLbl: Label ', ';
     begin
         if (TextTotal <> '') and (TextMaxLength >= (StrLen(TextTotal) + 2)) then
             if Print then begin
-                if StrPos(TextTotal, '...') = 0 then
-                    TextTotal := TextTotal + '...';
+                if StrPos(TextTotal, DotsLbl) = 0 then
+                    TextTotal := CopyStr(TextTotal + DotsLbl, 1, strlen(TextTotal));
             end else
-                TextTotal := TextTotal + ', ';
+                TextTotal := CopyStr(TextTotal + CommaLbl, 1, strlen(TextTotal));
         if not Print then begin
             if (StrLen(TextTotal + Format(TextNew))) > TextMaxLength then
-                TextTotal := TextTotal + CopyStr('...', 1, TextMaxLength - StrLen(TextTotal))
+                TextTotal := TextTotal + CopyStr(DotsLbl, 1, TextMaxLength - StrLen(TextTotal))
             else
-                TextTotal := TextTotal + Format(TextNew)
+                TextTotal := CopyStr(TextTotal + Format(TextNew), 1, strlen(TextTotal));
         end else
             if TextTotal <> '' then begin
-                if StrPos(TextTotal, '...') = 0 then
-                    TextTotal := TextTotal + '...';
+                if StrPos(TextTotal, DotsLbl) = 0 then
+                    TextTotal := Copystr(TextTotal + DotsLbl, 1, strlen(TextTotal));
             end else
                 TextTotal := Format(TextNew);
     end;

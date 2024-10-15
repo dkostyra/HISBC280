@@ -151,14 +151,14 @@ report 50057 "HISItem/Value Entry Correction"
         {
             area(Content)
             {
-                field(ItemNo; ItemNo)
+                field(ItemNoCtlr; ItemNo)
                 {
                     ApplicationArea = All;
                     Caption = 'Item No.';
                     Editable = false;
                     Enabled = false;
                 }
-                field(UpdateEntries; UpdateEntries)
+                field(UpdateEntriesCtrl; UpdateEntries)
                 {
                     ApplicationArea = All;
                     Caption = 'Update Entries';

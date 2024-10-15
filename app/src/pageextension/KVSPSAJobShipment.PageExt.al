@@ -80,8 +80,6 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
                 Image = Recalculate;
 
                 trigger OnAction()
-                var
-                    ExtJobDocumentHeaderLoc: Codeunit "HISExt. Job Document Header";
                 begin
                     Rec.UpdateUnitCostAndWeight(false);
                 end;
@@ -111,7 +109,6 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
                 trigger OnAction()
                 var
                     UnpostedJobShipment: Report "HWS - Job Shipment Pack List";
-                    ExtJobDocumentHeaderLoc: Codeunit "HISExt. Job Document Header";
                 begin
                     Rec.UpdateUnitCostAndWeight(true);
                     Rec.SetRange("No.", Rec."No.");
@@ -158,21 +155,13 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
         }
         addfirst(Category_Report)
         {
-            actionref(HISPrintPackingList_Promoted; HISPrintPackingList)
-            {
-            }
+            actionref(HISPrintPackingList_Promoted; HISPrintPackingList) { }
         }
         addlast(Category_Report)
         {
-            actionref(HISPrintShipment_Promoted; HISPrintShipment)
-            {
-            }
-            actionref(HISPrintFinishingMessage_Promoted; HISPrintFinishingMessage)
-            {
-            }
-            actionref(HISPrintOrderConfirmation_Promoted; HISPrintOrderConfirmation)
-            {
-            }
+            actionref(HISPrintShipment_Promoted; HISPrintShipment) { }
+            actionref(HISPrintFinishingMessage_Promoted; HISPrintFinishingMessage) { }
+            actionref(HISPrintOrderConfirmation_Promoted; HISPrintOrderConfirmation) { }
         }
     }
 

@@ -36,7 +36,7 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
             SAPIncGLDataErrorLogLoc.DeleteAll(false);
         SAPGLDataBufferLoc.SetFilter(Status, '%1|%2|%3', SAPGLDataBufferLoc.Status::Imported, SAPGLDataBufferLoc.Status::Error, SAPGLDataBufferLoc.Status::"Error in Transfer");
         if SAPGLDataBufferLoc.FindSet(false) then
-            CheckGLDataTableRel(IncGLDataNoPar, SAPGLDataBufferLoc);
+            CheckGLDataTableRel(SAPGLDataBufferLoc);
         exit(SAPGLDataBufferLoc.Status = SAPGLDataBufferLoc.Status::Imported);
     end;
 
@@ -65,7 +65,6 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
         SAPGLDataBufferLoc: Record "HISSAP G/L Data Buffer";
         SAPGLDataBufferLoc2: Record "HISSAP G/L Data Buffer";
         SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
-        UserSetupLoc: Record "User Setup";
     begin
         if IncGLDataNoPar = '' then
             exit;
@@ -73,8 +72,7 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
         if not SAPInterfaceSetupLoc."SAP Interface active" then
             exit;
 
-        UserSetupLoc.Get(UserId);
-        UserSetupLoc.TestField("HISSAP Interface Administrator", true);
+        SAPInterfaceSetupLoc.CheckInterfaceAdmin();
 
         SAPGLDataBufferLoc.SetRange("Transaction No.", IncGLDataNoPar);
         if SAPGLDataBufferLoc.IsEmpty then
@@ -94,7 +92,7 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
         end;
     end;
 
-    local procedure CheckGLDataTableRel(IncGLDataNoPar: Code[10]; var SAPGLDataBufferVar: Record "HISSAP G/L Data Buffer")
+    local procedure CheckGLDataTableRel(var SAPGLDataBufferVar: Record "HISSAP G/L Data Buffer")
     var
         DimensionValueLoc: Record "Dimension Value";
         GLAccountLoc: Record "G/L Account";
@@ -120,7 +118,7 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
             GLSetupLoc.Get();
             DimensionValueLoc.SetRange("Dimension Code", GLSetupLoc."Shortcut Dimension 1 Code");
             DimensionValueLoc.SetRange(Code, SAPGLDataBufferVar."Cost Center");
-            if not DimensionValueLoc.FindFirst() then;
+            if DimensionValueLoc.IsEmpty then;
             if ErrorsFound then begin
                 SAPGLDataBufferVar.Status := SAPGLDataBufferVar.Status::Error;
                 SAPGLDataBufferVar.Modify(false);
@@ -172,7 +170,7 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
             GenJournalLineVar."Source Code" := SAPInterfaceSetupLoc."SAP Source Code";
             DimensionValueLoc.SetRange("Dimension Code", GLSetupLoc."Shortcut Dimension 1 Code");
             DimensionValueLoc.SetRange(Code, SAPGLDataBufferVar."Cost Center");
-            if DimensionValueLoc.FindFirst() then
+            if not DimensionValueLoc.IsEmpty then
                 GenJournalLineVar.Validate("Shortcut Dimension 1 Code", SAPGLDataBufferVar."Cost Center");
             if GenJournalLineVar.Insert(true) then
                 SAPGLDataBufferVar.Status := SAPGLDataBufferVar.Status::"Transferred in General Journal"
@@ -183,11 +181,6 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
             SAPGLDataBufferVar.Modify(false);
             LineNoLoc += 10000;
         until SAPGLDataBufferVar.Next() = 0;
-    end;
-
-    local procedure PostGenJnlLine(var GenJournalLineVar: Record "Gen. Journal Line"): Boolean
-    begin
-        exit(Codeunit.Run(Codeunit::"Gen. Jnl.-Post Batch", GenJournalLineVar))
     end;
 
     local procedure SetErrorMessage(var SAPGLDataBufferVar: Record "HISSAP G/L Data Buffer"; ErrorTypePar: Option "0","1","2","3"; TableNamePar: Text)

@@ -1,6 +1,6 @@
 page 50037 "HISAdvance Planning Lines"
 {
-    ApplicationArea = KVSADV;
+    ApplicationArea = All;
     Caption = 'Advance Planning Lines';
     DataCaptionFields = "Advance Chain Description";
     DeleteAllowed = false;
@@ -66,8 +66,6 @@ page 50037 "HISAdvance Planning Lines"
                 }
                 field("Payment Terms Code"; Rec."Payment Terms Code")
                 { }
-                field("G/L Account No."; Rec."HISG/L Account No.")
-                { }
                 field(Description; Rec.Description)
                 {
                     ToolTip = 'Specifies an optional, freely assignable Description for this Advance Planning Payment Entry which will be included within the created Advance/Clos. Invoices.';
@@ -87,7 +85,7 @@ page 50037 "HISAdvance Planning Lines"
                 {
                     Editable = false;
                 }
-                field(ExpectedReceiptOfPayment; CalcExpRcptDate)
+                field(ExpectedReceiptOfPayment; CalcExpRcptDate())
                 {
                     Caption = 'Expected Receipt of Payment';
                     Editable = false;

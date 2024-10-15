@@ -219,7 +219,7 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
         else begin
             if StrLen(pInput) > 48 then
                 pInput := CopyStr(pInput, 1, 48);
-            exit(GF + pInput + GF);
+            exit(CopyStr(GF + pInput + GF, 1, StrLen(pInput)));
         end;
     end;
 }

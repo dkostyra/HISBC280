@@ -9,7 +9,6 @@ codeunit 50203 "HISSAP Execute Payroll Export"
     var
         SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
         SAPPayrollDataExpBufferLoc: Record "SAP Payroll Data Exp. Buffer";
-        UserSetupLoc: Record "User Setup";
         DateLoc: Date;
         DayLoc: Integer;
         MonthLoc: Integer;
@@ -18,11 +17,8 @@ codeunit 50203 "HISSAP Execute Payroll Export"
         if (DatePar = '') or
            (DatePar = '000000') or
            (AccUnitPar = '')
-        then begin
+        then
             Error(C_ParameterErr);
-            exit(false);
-        end;
-
         SAPInterfaceSetupLoc.Get();
         if not SAPInterfaceSetupLoc."SAP Interface active" then begin
             SAPInterfaceSetupLoc.TestField("SAP Interface active", true);
@@ -33,11 +29,7 @@ codeunit 50203 "HISSAP Execute Payroll Export"
                 exit(false);
             end;
 
-        UserSetupLoc.Get(UserId);
-        if not UserSetupLoc."HISSAP Interface Administrator" then begin
-            UserSetupLoc.TestField("HISSAP Interface Administrator", true);
-            exit(false);
-        end;
+        SAPInterfaceSetupLoc.CheckInterfaceAdmin();
 
         // Convert DatePar from DataType text to date
         // Format value for DatePar = MMYYYY
@@ -53,13 +45,9 @@ codeunit 50203 "HISSAP Execute Payroll Export"
             ExportPayrollDataVar.SetTableView(SAPPayrollDataExpBufferLoc);
             if ExportPayrollDataVar.Export() then
                 exit(true)
-            else begin
+            else
                 Error(C_XMLError);
-                exit(false);
-            end;
-        end else begin
+        end else
             Error(C_NoRecordsFoundError);
-            exit(false);
-        end;
     end;
 }

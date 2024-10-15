@@ -1,6 +1,7 @@
 page 50110 "HISaWf To-Do Cockpit"
 {
     ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'aWf To-Do Cockpit';
     PageType = List;
     SourceTable = "aWF - To-do";
@@ -44,9 +45,7 @@ page 50110 "HISaWf To-Do Cockpit"
                     WorkflowReferenceType: Record "aWF - Reference Type";
                     TodoManagement: Codeunit "aWF - To-do Management";
                     RecRef: RecordRef;
-                    ToDoNoEditingAssign: Code[20];
                 begin
-                    ToDoNoEditingAssign := Rec."No.";
                     if Rec."To-do Type" = Rec."To-do Type"::"Follow-up" then
                         TodoManagement.ShowResubmissionURL2009(Rec)
                     else begin

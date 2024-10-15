@@ -52,7 +52,7 @@ table 50801 "HISOutline Agreement"
                 end;
             end;
         }
-        field(11; "Customer Name"; Text[50])
+        field(11; "Customer Name"; Text[100])
         {
             Caption = 'Customer Name';
         }
@@ -177,7 +177,6 @@ table 50801 "HISOutline Agreement"
     var
         OutlineAgreement: Record "HISOutline Agreement";
         NoSeries: Codeunit "No. Series";
-        x: Record "Sales Header";
     begin
         OutlineAgreement := Rec;
         OutlineAgreementSetup.Get();

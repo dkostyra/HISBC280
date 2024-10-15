@@ -1,5 +1,6 @@
 codeunit 50210 HISZerberusSanctionCheckMgt
 {
+#pragma warning disable AA0139
     TableNo = "Job Queue Entry";
 
     trigger OnRun()
@@ -30,7 +31,6 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         CurrTransactionNo: Code[20];
         TransactionBlockArr: array[2] of Code[20];
         StartDateTime: DateTime;
-        XMLInStream: InStream;
         C_InterfaceSetupError: Label 'The SAP interface setup is not correct.';
 
     internal procedure CheckCustomerOnAfterFinishModify(var CustVar: Record Customer)
@@ -40,7 +40,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         if CustVar."HISSanction Check Status" = CustVar."HISSanction Check Status"::Pending then begin
             // Fill Protocoll
             CurrTransactionNo := GetNextTransactionNo();
-            if FillProtocolFromCust(CustVar, false) then begin
+            if FillProtocolFromCust(CustVar) then begin
                 //CustVar.Modify();
                 //Commit();
                 CustVar.KVSKBABlockedBy := CustVar.KVSKBABlockedBy::" ";
@@ -58,7 +58,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         if VendVar."HISSanction Check Status" = VendVar."HISSanction Check Status"::Pending then begin
             // Fill Protocoll
             CurrTransactionNo := GetNextTransactionNo();
-            if FillProtocolFromVend(VendVar, false) then begin
+            if FillProtocolFromVend(VendVar) then begin
                 //VendVar.Modify();
                 //Commit();
                 VendVar.KVSKBABlockedBy := VendVar.KVSKBABlockedBy::" ";
@@ -148,11 +148,8 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         TempEmailItemLoc: Record "Email Item" temporary;
         TempExtendedTextLine: Record "Extended Text Line" temporary;
         SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
-        FileMgtLoc: Codeunit "File Management";
-        KBATransferExtendedText: Codeunit KVSKBATransferExtendedText;
         MailMgtLoc: Codeunit "Mail Management";
         TempBlob: Codeunit "Temp Blob";
-        TransferExtendedTextLoc: Codeunit "Transfer Extended Text";
         SanctionCheckRecordRef: RecordRef;
         MyInStream: InStream;
         C_AttachmentName: Label 'Overview of Sanction Check of %1 %2';
@@ -169,9 +166,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         SanctionDataProtocolLoc.SetRange("Status Address Check Zerberus", SanctionDataProtocolLoc."Status Address Check Zerberus"::SUSPECT);
         if SanctionDataProtocolLoc.FindSet(false) then begin
             TempEmailItemLoc.Initialize();
-#pragma warning disable AA0139
             TempEmailItemLoc."From Name" := CompanyName;
-#pragma warning restore AA0139
             TempEmailItemLoc."From Address" := CompInfoLoc."E-Mail";
             TempEmailItemLoc."Send to" := SAPInterfaceSetup."S. Check E-Mail Recipient";
             TempEmailItemLoc.Subject := SAPInterfaceSetup."E-Mail Subject";
@@ -304,7 +299,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         Base64TextVar := Base64Convert.ToBase64(TextPar);
     end;
 
-    local procedure BuildRequestBody(var CurrXmlDocument: XmlDocument; var SanctionDataProtocol: Record "HISSanction Data Protocol"; var BodyXmlNode: XmlNode)
+    local procedure BuildRequestBody(var SanctionDataProtocol: Record "HISSanction Data Protocol"; var BodyXmlNode: XmlNode)
     var
         XMLDOMManagement: Codeunit "XML DOM Management";
         CurrXmlNode: XmlNode;
@@ -406,6 +401,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
         LastTransactionNoLoc: Code[20];
     begin
+        LastTransactionNoLoc := '';
         if not CheckSetupForWebservice() then
             exit;
         Sleep(10000);
@@ -467,11 +463,12 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         exit(DMY2Date(DayLoc, MonthLoc, YearLoc));
     end;
 
-    local procedure FillProtocolFromCust(var Customer: Record Customer; FullCheckPar: Boolean) NewRecordsInserted: Boolean
+    local procedure FillProtocolFromCust(var Customer: Record Customer) NewRecordsInserted: Boolean
     var
         SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
         BlockCounterLoc: Integer;
     begin
+        BlockCounterLoc := 0;
         NewRecordsInserted := false;
         Customer.SetFilter(Name, '<>%1', '');
         if Customer."No." = '' then
@@ -504,11 +501,12 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         until Customer.Next() = 0;
     end;
 
-    local procedure FillProtocolFromVend(var Vendor: Record Vendor; FullCheckPar: Boolean) NewRecordsInserted: Boolean
+    local procedure FillProtocolFromVend(var Vendor: Record Vendor) NewRecordsInserted: Boolean
     var
         SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
         BlockCounterLoc: Integer;
     begin
+        BlockCounterLoc := 0;
         NewRecordsInserted := false;
         Vendor.SetFilter(Name, '<>%1', '');
         if Vendor."No." = '' then
@@ -565,6 +563,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         TempVendorLoc: Record Vendor temporary;
         LastTransactionNoLoc: Code[20];
     begin
+        LastTransactionNoLoc := '';
         if not CheckSetupForWebservice() then
             exit;
         Clear(TransactionBlockArr);
@@ -572,12 +571,12 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         // Fill Protocoll
         CurrTransactionNo := GetNextTransactionNo();
         TransactionBlockArr[1] := CurrTransactionNo;
-        if FillProtocolFromVend(TempVendorLoc, true) then
+        if FillProtocolFromVend(TempVendorLoc) then
             Commit();
         // Check Customer
         // Fill Protocoll
         CurrTransactionNo := GetNextTransactionNo();
-        if FillProtocolFromCust(TempCustomerLoc, true) then
+        if FillProtocolFromCust(TempCustomerLoc) then
             Commit();
         TransactionBlockArr[2] := CurrTransactionNo;
 
@@ -620,7 +619,6 @@ codeunit 50210 HISZerberusSanctionCheckMgt
     local procedure HandleResponse(TransactionNoPar: Code[20])
     var
         SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
-        MyNonTempXMLBuffer: Record "XML Buffer";
         TempAuditItemElementXMLBufferLoc: Record "XML Buffer" temporary;
         TempHitItemElementXMLBufferLoc: Record "XML Buffer" temporary;
         TempItemXMLBufferLoc: Record "XML Buffer" temporary;
@@ -658,12 +656,8 @@ codeunit 50210 HISZerberusSanctionCheckMgt
             SanctionDataProtocolLoc."Position of the audit log ID" := GetValueFromBuffer(TempAuditItemElementXMLBufferLoc, 'AUDITPOS');
             SanctionDataProtocolLoc."Date of the check in Zerberus" := ConvertDate(GetValueFromBuffer(TempAuditItemElementXMLBufferLoc, 'AEDAT'));
             Evaluate(SanctionDataProtocolLoc."Time of testing in Zerberus", GetValueFromBuffer(TempAuditItemElementXMLBufferLoc, 'AEZET'));
-#pragma warning disable AA0139
             SanctionDataProtocolLoc."SAP User ID" := GetValueFromBuffer(TempAuditItemElementXMLBufferLoc, 'AENAM');
-#pragma warning restore AA0139
-#pragma warning disable AA0139
             SanctionDataProtocolLoc."Version No. of Sanc. List" := GetValueFromBuffer(TempAuditItemElementXMLBufferLoc, 'DPLVERSION');
-#pragma warning restore AA0139
             SanctionDataProtocolLoc."ID of the audit log" := IDOfAuditLogLoc;
             case GetValueFromBuffer(TempAuditItemElementXMLBufferLoc, 'CHECKSTATUS') of
                 'OKAY':
@@ -763,7 +757,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         Clear(SOAPWebServiceRequestMgt);
         SOAPWebServiceRequestMgt.Initialize(SAPInterfaceSetup."S. Check Endpoint Address" + SAPInterfaceSetup."S. Check Endpoint Address 2", SAPInterfaceSetup."Sanction Check Username", true, 'http://sap.com/xi/WebService/soap1.1', SAPInterfaceSetup."Sanction Check Password GUID");
         SOAPWebServiceRequestMgt.CreateEnvelope(CurrXmlDocument, BodyXmlNode, SAPInterfaceSetup."Sanction Check Username", SAPInterfaceSetup.GetPassword());
-        BuildRequestBody(CurrXmlDocument, SanctionDataProtocol, BodyXmlNode);
+        BuildRequestBody(SanctionDataProtocol, BodyXmlNode);
         CurrXmlDocument.WriteTo(RequestXmlText);
         SOAPWebServiceRequestMgt.AddBody(RequestXmlText, 'application/xml');
         SOAPWebServiceRequestMgt.Send(false, 300000);
@@ -799,7 +793,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
             SanctionDataProtocolLoc.SetRange("Status Address Check Zerberus", SanctionDataProtocolLoc."Status Address Check Zerberus"::SUSPECT);
             // ...and record released manually
             SanctionDataProtocolLoc.SetRange("Release given", true);
-            if SanctionDataProtocolLoc.FindFirst() then
+            if not SanctionDataProtocolLoc.IsEmpty then
                 exit(true);
         end;
         exit(false);
@@ -822,8 +816,6 @@ codeunit 50210 HISZerberusSanctionCheckMgt
 
     [EventSubscriber(ObjectType::Table, Database::Vendor, OnAfterInsertEvent, '', false, false)]
     local procedure CheckBlockedOnAfterInsertVendor(var Rec: Record Vendor; RunTrigger: Boolean)
-    var
-        PurchSetupLoc: Record "Purchases & Payables Setup";
     begin
         if not RunTrigger or Rec.IsTemporary then
             exit;
@@ -901,4 +893,5 @@ codeunit 50210 HISZerberusSanctionCheckMgt
             SetSanctionCheckStatusPendingOnVend(Rec, false);
     end;
     #endregion
+#pragma warning restore AA0139
 }

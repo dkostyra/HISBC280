@@ -1,13 +1,6 @@
 xmlport 50006 "HISDatev Job Time Import"
 {
     Caption = 'Datev Job Time Import';
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS101  2020-07-29  DAKO    HWS1112      New Object.
-
     Direction = Import;
     FieldDelimiter = 'none';
     FieldSeparator = ';';
@@ -115,13 +108,13 @@ xmlport 50006 "HISDatev Job Time Import"
 
     var
         rJobTimeJnlLine: Record KVSPSAJobTimeJournalLine;
-        BatchName: Code[20];
-        TemplateName: Code[20];
+        BatchName: Code[10];
+        TemplateName: Code[10];
         i: Integer;
         iNextLineNo: Integer;
         SuccessNoOfLinesImportedMsg: Label '%1 Lines imported.';
 
-    procedure SetJournal(pTemplateName: Code[20]; pBatchName: Code[20])
+    procedure SetJournal(pTemplateName: Code[10]; pBatchName: Code[10])
     begin
         TemplateName := pTemplateName;
         BatchName := pBatchName;

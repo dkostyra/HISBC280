@@ -14,7 +14,6 @@ report 50105 "Build up Individual Commission"
             trigger OnAfterGetRecord()
             var
                 KVSKBACommissionJournalLine: Record KVSKBACommissionJournalLine;
-                TempKVSKBAComRate: Record KVSKBAComRate temporary;
             begin
                 Window.Update(1, "No.");
                 if ComLib.CreateNewJnlLineToJob(KVSKBACommissionJournalLine, ComJnlBatch."Journal Template Name", ComJnlBatch.Name, NextLineNo, Job) then begin
@@ -34,7 +33,6 @@ report 50105 "Build up Individual Commission"
 
             trigger OnPreDataItem()
             begin
-                //Job.SETRANGE("Person Responsible",Resource."No.");
                 if DocDateFilter <> '' then
                     SetFilter("HISPostings Allowed Until", DocDateFilter)
                 else
@@ -60,7 +58,7 @@ report 50105 "Build up Individual Commission"
                         Caption = 'Other document filters:';
                         field(DocDateFilter; DocDateFilter)
                         {
-                            ApplicationArea = KVSComm;
+                            ApplicationArea = All;
                             Caption = 'Document Date Filter';
 
                             trigger OnValidate()
@@ -96,12 +94,12 @@ report 50105 "Build up Individual Commission"
                         Caption = 'Data for Journal:';
                         field(PostDate; PostDate)
                         {
-                            ApplicationArea = KVSComm;
+                            ApplicationArea = All;
                             Caption = 'Posting Date';
                         }
                         field(PostDescript; PostDescript)
                         {
-                            ApplicationArea = KVSComm;
+                            ApplicationArea = All;
                             Caption = 'Posting Description';
                             Visible = false;
                         }

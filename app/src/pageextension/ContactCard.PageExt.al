@@ -94,7 +94,7 @@ pageextension 50109 "HISContact Card" extends "Contact Card"
                 var
                     AuditMgt: Codeunit "HISNew Audit Management";
                 begin
-                    AuditMgt.CreateAudit(Enum::HISAuditType::Contact, Rec."No.", Enum::HISAuditDocumentType::Empty, '', '', WorkDate(), '');
+                    AuditMgt.CreateAuditFct(Enum::HISAuditType::Contact, Rec."No.", Enum::HISAuditDocumentType::Empty, '', '', WorkDate(), '');
                 end;
             }
         }

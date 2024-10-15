@@ -9,6 +9,10 @@ tableextension 50000 HISKVSADVAdvancePlanningEntry extends "KVSADVAdvance Planni
                 HISSetCustRefForAdvPlanEntry(Rec);
             end;
         }
+        modify("Date of Invoice")
+        {
+            Caption = 'Efficiency Date';
+        }
         modify("KVSPSAADVMilestone passed")
         {
             trigger OnAfterValidate()
@@ -26,6 +30,8 @@ tableextension 50000 HISKVSADVAdvancePlanningEntry extends "KVSADVAdvance Planni
             Caption = 'G/L Account No.';
             DataClassification = CustomerContent;
             TableRelation = "G/L Account" where("Direct Posting" = const(true));
+            ObsoleteState = Pending;
+            ObsoleteReason = 'No Sales Invoices in Advance anymore!';
 
             trigger OnValidate()
             var
@@ -86,7 +92,10 @@ tableextension 50000 HISKVSADVAdvancePlanningEntry extends "KVSADVAdvance Planni
             DataClassification = CustomerContent;
             Editable = false;
             TableRelation = "Sales Cr.Memo Header";
+            ObsoleteState = Pending;
+            ObsoleteReason = 'No Sales Invoices in Advance anymore!';
         }
+
         field(50006; "HISPurch. Inv. Posting Date"; Date)
         {
             CalcFormula = lookup("Purch. Inv. Header"."Posting Date" where("No." = field("Advance Invoice No.")));
@@ -140,33 +149,6 @@ tableextension 50000 HISKVSADVAdvancePlanningEntry extends "KVSADVAdvance Planni
             FieldClass = FlowField;
         }
     }
-
-    trigger OnInsert()
-    begin
-        // TODO: KUMA ECM
-        //UpdateECMDocsOnInsert(Rec."Job No.", Rec."Entry No.", Rec."HISCustomer Reference No.");
-    end;
-
-    trigger OnModify()
-    begin
-        // TODO: KUMA ECM
-        /*
-        if (Rec."HISCustomer Reference No." = '') AND (xRec."HISCustomer Reference No." <> '') then
-            UpdateECMDocsOnDelete(Rec."Job No.", Rec."Entry No.", xRec."HISCustomer Reference No.")
-        else
-            if xRec."HISCustomer Reference No." <> Rec."HISCustomer Reference No." then begin
-                UpdateECMDocsOnModify(Rec."Job No.", Rec."Entry No.", Rec."HISCustomer Reference No.");
-                if xRec."HISCustomer Reference No." <> '' then
-                    UpdateECMDocsOnModify(Rec."Job No.", Rec."Entry No.", xRec."HISCustomer Reference No.");
-            end;
-        */
-    end;
-
-    trigger OnDelete()
-    begin
-        // TODO: KUMA ECM
-        //UpdateECMDocsOnDelete(Rec."Job No.",Rec."Entry No.",Rec."HISCustomer Reference No.");
-    end;
 
     local procedure HISSetCustRefForAdvPlanEntry(var AdvPlanEntry: Record "KVSADVAdvance Planning Entry");
     var

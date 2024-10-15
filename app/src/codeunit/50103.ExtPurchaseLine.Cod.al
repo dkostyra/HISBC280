@@ -92,6 +92,7 @@ codeunit 50103 HISExtPurchaseLine
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterModifyEvent, '', false, false)]
     local procedure SendPromisedReceiptMail(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line")
+    // TODO : An Page hängen, Event hier wird zu oft aufgerufen
     var
         ActiveSession: Record "Active Session";
         PurchHeader: Record "Purchase Header";
@@ -102,6 +103,7 @@ codeunit 50103 HISExtPurchaseLine
         txtSendMail: Label 'Do you want to send an Info - E-Mail to %1?';
         Databasename: Text;
         MessageText: Text;
+        OrderLbl: Label '%1 %2 %3 Order %4 %5 %6 %7 %8 %9 %10';
     begin
         if Rec."Promised Receipt Date" = xRec."Promised Receipt Date" then
             exit;
@@ -116,7 +118,7 @@ codeunit 50103 HISExtPurchaseLine
             if UserSetup.Get(Rec."HISCauser of Demand") then
                 if UserSetup."E-Mail" <> '' then begin
 
-                    MessageText := StrSubstNo('%1 %2 %3 Bestellung %4 %5 %6 %7 %8 %9 %10', ActiveSession."Server Computer Name", ActiveSession."Database Name", CompanyName, Rec."Document No.", Rec.Type, Rec."No.", Rec."Vendor Item No.", Rec.Description, Rec.FieldCaption("Promised Receipt Date"), Rec."Promised Receipt Date");
+                    MessageText := StrSubstNo(OrderLbl, ActiveSession."Server Computer Name", ActiveSession."Database Name", CompanyName, Rec."Document No.", Rec.Type, Rec."No.", Rec."Vendor Item No.", Rec.Description, Rec.FieldCaption("Promised Receipt Date"), Rec."Promised Receipt Date");
 
                     Confirmed := true;
                     if GuiAllowed then

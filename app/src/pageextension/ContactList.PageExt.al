@@ -117,7 +117,7 @@ pageextension 50110 "HISContact List" extends "Contact List"
                 var
                     NewAuditManagment: Codeunit "HISNew Audit Management";
                 begin
-                    NewAuditManagment.CreateAudit(Enum::HISAuditType::Contact, Rec."No.", Enum::HISAuditDocumentType::Empty /**/, '', '', 0D, '');
+                    NewAuditManagment.CreateAuditFct(Enum::HISAuditType::Contact, Rec."No.", Enum::HISAuditDocumentType::Empty /**/, '', '', 0D, '');
                 end;
             }
         }

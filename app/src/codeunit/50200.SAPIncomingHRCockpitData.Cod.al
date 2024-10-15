@@ -77,7 +77,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
         IncomingHRDataHeaderLoc: Record HISSAPIncomingHRCockpitDataHdr;
         IncomingHRDataLineLoc: Record HISSAPIncomingHRCockpitDataLin;
         SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
-        UserSetupLoc: Record "User Setup";
+        ImportStatusLbl: Label '%1 Records created, %2 Records modified, %3 Records with Error';
     begin
         if IncomingHRDataHeaderEntryNoPar = 0 then
             exit;
@@ -87,8 +87,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
             exit;
         end;
 
-        UserSetupLoc.Get(UserId);
-        UserSetupLoc.TestField("HISSAP Interface Administrator", true);
+        SAPInterfaceSetupLoc.CheckInterfaceAdmin();
 
         IncomingHRDataLineLoc.SetRange("Inc. G/L Data Header Entry No.", IncomingHRDataHeaderEntryNoPar);
         if IncomingHRDataLineLoc.IsEmpty then
@@ -104,7 +103,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
         IncomingHRDataHeaderLoc.Get(IncomingHRDataHeaderEntryNoPar);
         IncomingHRDataHeaderLoc.Status := IncomingHRDataHeaderLoc.Status::Transferred;
         IncomingHRDataHeaderLoc.Modify(false);
-        HISMgt.InsertSAPProtocol('HRDATA', Enum::HISSAPDirection::Incoming, Enum::HISSAPActionType::Processing, StrSubstNo('%1 Records created, %2 Records modified, %3 Records with Error', iCountNew, iCountUpdate, iCountError), IncomingHRDataHeaderEntryNoPar);  //dako++
+        HISMgt.InsertSAPProtocol('HRDATA', Enum::HISSAPDirection::Incoming, Enum::HISSAPActionType::Processing, StrSubstNo(ImportStatusLbl, iCountNew, iCountUpdate, iCountError), IncomingHRDataHeaderEntryNoPar);  //dako++
     end;
 
     local procedure CheckAccoutingUnit(AccUnitPar: Code[10]; IncHRDataLinePar: Record HISSAPIncomingHRCockpitDataLin): Boolean
@@ -128,7 +127,6 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
         RecIDLoc: RecordId;
         ReturnValueLoc: Boolean;
         C_EmptyFieldError: Label 'The Field %1 cannot be empty.';
-        C_InvalidEmailAddressErr: Label 'The email address "%1" is not valid.';
     begin
         ReturnValueLoc := true;
         IncomingHRDataLineLoc.SetRange("Inc. G/L Data Header Entry No.", IncomingHRDataHeaderEntryNoPar);
@@ -320,7 +318,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
         IncomingHRDataLineLoc: Record HISSAPIncomingHRCockpitDataLin;
     begin
         IncomingHRDataLineLoc.SetRange("Inc. G/L Data Header Entry No.", IncomingHRDataHeaderEntryNoPar);
-        if IncomingHRDataLineLoc.FindFirst() then begin
+        if not IncomingHRDataLineLoc.IsEmpty then begin
             IncomingHRDataErrorLoc.Reset();
             if RecordIDPar.TableNo <> 0 then
                 IncomingHRDataErrorLoc.SetRange("Record ID", RecordIDPar)
@@ -366,14 +364,12 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
 
     local procedure TransferHRDataToCockpit(IncomingHRDataHeaderEntryNoPar: Integer)
     var
-        DefaultDimnension: Record "Default Dimension";
         Employee: Record Employee;
         GeneralLedgerSetup: Record "General Ledger Setup";
         SAPIncomingHRCockpitDataHdr: Record HISSAPIncomingHRCockpitDataHdr;
         SAPIncomingHRCockpitDataLine: Record HISSAPIncomingHRCockpitDataLin;
         KVSPSAHRCockpit: Record "KVSPSAHR Cockpit";
         KVSPSATVCalendarCodeSetup: Record KVSPSATVCalendarCodeSetup;
-        UserLoc: Record User;
         SAPSingleInstaceMgtLoc: Codeunit "HISSAP Single Instance Mgt";
         RecIDLoc: RecordId;
         C_InsertError: Label 'Cannot insert Employee %1 in HR Cockpit.';
@@ -434,7 +430,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
                     KVSPSAHRCockpit."Inactive Date" := SAPIncomingHRCockpitDataLine."Inactive Date";
                 if SAPIncomingHRCockpitDataLine."Cost Center Code" <> '' then begin
                     GeneralLedgerSetup.Get();
-                    ValidateCostCenter(SAPIncomingHRCockpitDataLine, KVSPSAHRCockpit);
+                    ValidateCostCenter(SAPIncomingHRCockpitDataLine);
                 end;
                 KVSPSAHRCockpit.Type := KVSPSAHRCockpit.Type::Update;
                 KVSPSAHRCockpit.Modify(true);
@@ -493,7 +489,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
                 if SAPIncomingHRCockpitDataLine."Inactive Date" <> 0D then
                     KVSPSAHRCockpit."Inactive Date" := SAPIncomingHRCockpitDataLine."Inactive Date";
                 if SAPIncomingHRCockpitDataLine."Cost Center Code" <> '' then
-                    ValidateCostCenter(SAPIncomingHRCockpitDataLine, KVSPSAHRCockpit);
+                    ValidateCostCenter(SAPIncomingHRCockpitDataLine);
                 if not KVSPSAHRCockpit.Modify(true) then begin
                     RecIDLoc := SAPIncomingHRCockpitDataLine."Record ID";
                     SetErrorMessages(RecIDLoc, SAPIncomingHRCockpitDataLine, SAPIncomingHRCockpitDataLine."Line No.", StrSubstNo(C_InsertError, SAPIncomingHRCockpitDataLine."Employee No."));
@@ -530,7 +526,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
         end;
     end;
 
-    local procedure ValidateCostCenter(var HRCockpitDataLineVar: Record HISSAPIncomingHRCockpitDataLin; var HRCockpitVar: Record "KVSPSAHR Cockpit")
+    local procedure ValidateCostCenter(var HRCockpitDataLineVar: Record HISSAPIncomingHRCockpitDataLin)
     var
         DefaultDimension: Record "Default Dimension";
         GeneralLedgerSetup: Record "General Ledger Setup";

@@ -46,10 +46,9 @@ codeunit 50048 "HISSanction Check Mgt."
             Customer.TestField(HISSanctionBlocked, false);
             if Customer."HISSanction Check Status" in [Enum::HISSanctionStatus::Failed, Enum::HISSanctionStatus::Pending] then
                 Customer.FieldError("HISSanction Check Status");
-        end else begin
+        end else
             if Customer."HISSanction Check Status" in [Enum::HISSanctionStatus::Failed] then
                 Customer.FieldError("HISSanction Check Status");
-        end;
     end;
 
     local procedure HISCheckSanctionBlockOnVendor(Vendor: Record Vendor)
@@ -65,10 +64,9 @@ codeunit 50048 "HISSanction Check Mgt."
             Vendor.TestField(HISSanctionBlocked, false);
             if Vendor."HISSanction Check Status" in [Enum::HISSanctionStatus::Failed, Enum::HISSanctionStatus::Pending] then
                 Vendor.FieldError("HISSanction Check Status");
-        end else begin
+        end else
             if Vendor."HISSanction Check Status" in [Enum::HISSanctionStatus::Failed] then
                 Vendor.FieldError("HISSanction Check Status");
-        end;
     end;
 
     local procedure InitCustSanctionCheckStatus2(var CustVar: Record Customer; SanctionCheckIsRequiredPar: Boolean)
@@ -89,17 +87,28 @@ codeunit 50048 "HISSanction Check Mgt."
         VendVar."HISSanction Check Status" := InitializeSanctionCheckStatus(SanctionCheckIsRequiredPar);
     end;
 
-    local procedure IsCustSanctionCheckRequiredOnFinishMaintenance(CustPar: Record Customer) SanctionCheckIsRequired: Boolean
+    local procedure IsCustSanctionCheckRequiredOnFinishMaintenance(Customer: Record Customer) SanctionCheckIsRequired: Boolean
+    var
+        HISSapSetup: record "HISSAP Interface Setup";
     begin
         SanctionCheckIsRequired := false;
-
+        HISSapSetup.Get();
+        IF HISSapSetup."Sanction check active" then
+            SanctionCheckIsRequired := true;
+        IF Customer."HISSkip Sanction Check" then
+            SanctionCheckIsRequired := false;
         exit(SanctionCheckIsRequired);
     end;
 
-    local procedure IsVendSanctionCheckRequiredOnFinishMaintenance(VendPar: Record Vendor) SanctionCheckIsRequired: Boolean
+    local procedure IsVendSanctionCheckRequiredOnFinishMaintenance(Vendor: Record Vendor) SanctionCheckIsRequired: Boolean
+    var
+        HISSapSetup: record "HISSAP Interface Setup";
     begin
         SanctionCheckIsRequired := false;
-
+        IF HISSapSetup."Sanction check active" then
+            SanctionCheckIsRequired := true;
+        IF Vendor."HISSkip Sanction Check" then
+            SanctionCheckIsRequired := false;
         exit(SanctionCheckIsRequired);
     end;
 

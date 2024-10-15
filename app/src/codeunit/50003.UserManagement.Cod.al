@@ -9,54 +9,61 @@ codeunit 50003 HISUserManagement
         exit(User."Full Name");
     end;
 
-    internal procedure GetJobRespCenter(DocTypePar: enum DocumentTypesResponsible; JobAccRespCenterPar: Code[10]; CustVendRespCenterPar: Code[10]): Code[10]
+    internal procedure GetJobRespCenter(DocTypePar: Enum DocumentTypesResponsible; JobAccRespCenterPar: Code[10]; CustVendRespCenterPar: Code[10]): Code[10]
     var
-        AccTypeLoc: Text[50];
         JobLoc: Record Job;
         RespCenter: Record "Responsibility Center";
-        UserRespCenter: Code[10];
         UserSetupMgt: Codeunit "User Setup Management";
-        Text000: label 'customer';
-        Text001: label 'vendor';
-        Text003: label 'This document will be processed in your %2.';
-        C_PSA001: Label '%1 is related to %2 %3 and/or %5 is related to %2 %6. Your identification is setup to process from %2 %4.';
+        UserRespCenter: Code[10];
+        PSA001Txt: Label '%1 is related to %2 %3 and/or %5 is related to %2 %6. Your identification is setup to process from %2 %4.';
+        CustTxt: Label 'customer';
+        VendTxt: Label 'vendor';
+        ProcessingTxt: Label 'This document will be processed in your %2.';
+        AccTypeLoc: Text[50];
     begin
-        CASE DocTypePar OF
+        case DocTypePar of
             DocTypePar::Sales:
-                BEGIN
-                    AccTypeLoc := Text000;
-                    UserRespCenter := UserSetupMgt.GetSalesFilter;
-                END;
+                begin
+                    AccTypeLoc := CustTxt;
+                    UserRespCenter := UserSetupMgt.GetSalesFilter();
+                end;
             DocTypePar::Purchase:
-                BEGIN
-                    AccTypeLoc := Text001;
-                    UserRespCenter := UserSetupMgt.GetPurchasesFilter;
-                END;
+                begin
+                    AccTypeLoc := VendTxt;
+                    UserRespCenter := UserSetupMgt.GetPurchasesFilter();
+                end;
             DocTypePar::Service:
-                BEGIN
-                    AccTypeLoc := Text000;
-                    UserRespCenter := UserSetupMgt.GetServiceFilter;
-                END;
-        END;
+                begin
+                    AccTypeLoc := CustTxt;
+                    UserRespCenter := UserSetupMgt.GetServiceFilter();
+                end;
+        end;
 
-        IF (UserRespCenter <> '') AND
-           (((JobAccRespCenterPar <> '') AND
-             (JobAccRespCenterPar <> UserRespCenter)) OR
-            ((CustVendRespCenterPar <> '') AND
+        if (UserRespCenter <> '') and
+           (((JobAccRespCenterPar <> '') and
+             (JobAccRespCenterPar <> UserRespCenter)) or
+            ((CustVendRespCenterPar <> '') and
              (CustVendRespCenterPar <> UserRespCenter)))
-        THEN
-            MESSAGE(
-              C_PSA001 +
-              Text003,
-              AccTypeLoc, RespCenter.TABLECAPTION, CustVendRespCenterPar, UserRespCenter, JobLoc.TABLECAPTION, JobAccRespCenterPar);
-        CASE TRUE OF
-            (UserRespCenter = '') AND (JobAccRespCenterPar = '') AND (CustVendRespCenterPar <> ''):
-                EXIT(CustVendRespCenterPar);
-            (UserRespCenter = '') AND (JobAccRespCenterPar <> ''):
-                EXIT(JobAccRespCenterPar);
-            ELSE
-                EXIT(UserRespCenter);
-        END;
+        then
+            Message(
+              PSA001Txt +
+              ProcessingTxt,
+              AccTypeLoc, RespCenter.TableCaption, CustVendRespCenterPar, UserRespCenter, JobLoc.TableCaption, JobAccRespCenterPar);
+        case true of
+            (UserRespCenter = '') and (JobAccRespCenterPar = '') and (CustVendRespCenterPar <> ''):
+                exit(CustVendRespCenterPar);
+            (UserRespCenter = '') and (JobAccRespCenterPar <> ''):
+                exit(JobAccRespCenterPar);
+            else
+                exit(UserRespCenter);
+        end;
+    end;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"System Initialization", 'OnAfterLogin', '', false, false)]
+    local procedure ChooseResponsibilityCenter()
+    var
+        HISMgt: Codeunit "HIS Management";
+    begin
+        HISMgt.SetResponsibilityCenter();
     end;
 }

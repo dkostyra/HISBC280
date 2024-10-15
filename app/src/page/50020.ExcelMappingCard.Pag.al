@@ -25,6 +25,8 @@ page 50020 "HISExcel Mapping Card"
                         KeyIndex: Integer;
                         KeyRef: KeyRef;
                         ViewFormula: Text[250];
+                        ConstLbl: Label ',%1=CONST(';
+                        WhereConstLbl: label 'WHERE(%1=CONST(';
                     begin
                         if Rec."Main Table No." = 0 then
                             exit;
@@ -49,34 +51,36 @@ page 50020 "HISExcel Mapping Card"
                             FieldRef := KeyRef.FieldIndex(j);
                             if j = 1 then begin
                                 Rec."Main Field No." := FieldRef.Number;
-                                ViewFormula := StrSubstNo('WHERE(%1=CONST(', FieldRef.Name) + '%1)';
+                                ViewFormula := StrSubstNo(WhereConstLbl, FieldRef.Name) + '%1)';
                             end;
                             if j = 2 then begin
                                 Rec."Main Field 2 No." := FieldRef.Number;
-                                ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%2)';
+                                ViewFormula := ViewFormula + StrSubstNo(ConstLbl, FieldRef.Name) + '%2)';
                             end;
                             if j = 3 then begin
                                 Rec."Main Field 3 No." := FieldRef.Number;
-                                ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%3)';
+                                ViewFormula := ViewFormula + StrSubstNo(ConstLbl, FieldRef.Name) + '%3)';
                             end;
                             if j = 4 then begin
                                 Rec."Main Field 4 No." := FieldRef.Number;
-                                ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%4)';
+                                ViewFormula := ViewFormula + StrSubstNo(ConstLbl, FieldRef.Name) + '%4)';
                             end;
                             if j = 5 then begin
                                 Rec."Main Field 5 No." := FieldRef.Number;
-                                ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%5)';
+                                ViewFormula := ViewFormula + StrSubstNo(ConstLbl, FieldRef.Name) + '%5)';
                             end;
                             if j = 6 then begin
                                 Rec."Main Field 6 No." := FieldRef.Number;
-                                ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%6)';
+                                ViewFormula := ViewFormula + StrSubstNo(ConstLbl, FieldRef.Name) + '%6)';
                             end;
                             if j = 7 then begin
                                 Rec."Main Field 7 No." := FieldRef.Number;
-                                ViewFormula := ViewFormula + StrSubstNo(',%1=CONST(', FieldRef.Name) + '%7)';
+                                ViewFormula := ViewFormula + StrSubstNo(ConstLbl, FieldRef.Name) + '%7)';
                             end;
                         end;
+#Pragma warning disable AA0139
                         ViewFormula := ViewFormula + ')';
+#Pragma warning restore
                         for j := 1 to KeyRef.FieldCount do begin
                             Clear(FieldRef);
                             FieldRef := KeyRef.FieldIndex(j);
@@ -251,7 +255,7 @@ page 50020 "HISExcel Mapping Card"
             action(Export)
             {
                 Caption = 'Export';
-                Image = Excel;
+                Image = ExportToExcel;
 
                 trigger OnAction()
                 var
@@ -287,7 +291,7 @@ page 50020 "HISExcel Mapping Card"
             action(Import)
             {
                 Caption = 'Import';
-                Image = Import;
+                Image = ImportExcel;
 
                 trigger OnAction()
                 var
@@ -332,7 +336,7 @@ page 50020 "HISExcel Mapping Card"
                                         ExistingExcelMappingLine.SetRange("Report No.", Rec."Nr.");
                                         ExistingExcelMappingLine.SetRange("Source Table No.", Objects."Object ID");
                                         ExistingExcelMappingLine.SetRange("Source Field No.", Fields."No.");
-                                        if not ExistingExcelMappingLine.FindFirst() then begin
+                                        if ExistingExcelMappingLine.IsEmpty then begin
                                             pos += 1;
                                             NewExcelMappingLine.Init();
                                             NewExcelMappingLine."Report No." := Rec."Nr.";
@@ -351,7 +355,7 @@ page 50020 "HISExcel Mapping Card"
                 action("Export Mapping")
                 {
                     Caption = 'Mapping Exportieren';
-
+                    Image = ImportExport;
                     trigger OnAction()
                     var
                         ExcelMappingHeader: Record "HISExcel Mapping Header";
@@ -365,6 +369,7 @@ page 50020 "HISExcel Mapping Card"
                 action("Import Mapping")
                 {
                     Caption = 'Mapping Importieren';
+                    Image = ImportExport;
 
                     trigger OnAction()
                     var
@@ -376,6 +381,7 @@ page 50020 "HISExcel Mapping Card"
                 action("Copy Mapping")
                 {
                     Caption = 'Mapping kopieren';
+                    Image = CopyWorksheet;
 
                     trigger OnAction()
                     begin
@@ -388,21 +394,15 @@ page 50020 "HISExcel Mapping Card"
         {
             group(Category_Process)
             {
-                actionref(Export_Promoted; Export)
-                {
-                }
-                actionref(Import_Promoted; Import)
-                {
-                }
+                Caption = 'Category_Process';
+                actionref(Export_Promoted; Export) { }
+                actionref(Import_Promoted; Import) { }
             }
             group(Category_Report)
             {
-                actionref(Release_Promoted; Release)
-                {
-                }
-                actionref(Reopen_Promoted; Reopen)
-                {
-                }
+                Caption = 'Category_Report';
+                actionref(Release_Promoted; Release) { }
+                actionref(Reopen_Promoted; Reopen) { }
             }
         }
     }
@@ -410,11 +410,11 @@ page 50020 "HISExcel Mapping Card"
     trigger OnModifyRecord(): Boolean
     begin
         if (Rec.Status = Rec.Status::Released) and (xRec.Status = xRec.Status::Released) then
-            Error(ErrReleasedLabel);
+            Error(ReleasedErr);
     end;
 
     var
-        ErrReleasedLabel: Label 'It is not possible to edit released documents';
+        ReleasedErr: Label 'It is not possible to edit released documents';
 
     local procedure CopyMapping()
     var
@@ -448,27 +448,32 @@ page 50020 "HISExcel Mapping Card"
     end;
 
     local procedure ValidateViewFormula()
+    var
+        ConfUpdateQst: Label 'Update View Formula?';
+        FilterLbl: Label ',%1=FILTER(';
+        WhereConstLbl: Label 'WHERE(%1=CONST(';
+        WhereFilterLbl: Label 'WHERE(%1=FILTER(';
     begin
 
         if Rec."Main Table No." <> 0 then begin
             if Rec."View Formula" <> '' then
-                if not Confirm('Update View Formula ?', true) then
+                if not Confirm(ConfUpdateQst, true) then
                     exit;
             Rec."View Formula" := '';
 
             if Rec."Parameter Field No." <> 0 then begin
                 Rec.CalcFields("Parameter Field Name");
-                Rec."View Formula" := StrSubstNo('WHERE(%1=CONST(', Rec."Parameter Field Name") + '%1)';
+                Rec."View Formula" := CopyStr(StrSubstNo(WhereConstLbl, Rec."Parameter Field Name") + '%1)', 1, 250);
             end;
             if Rec."Date Filter Field No." <> 0 then begin
                 Rec.CalcFields("Date Filter Field Name");
                 if Rec."View Formula" = '' then
-                    Rec."View Formula" := StrSubstNo('WHERE(%1=FILTER(', Rec."Date Filter Field Name") + '%6)'
+                    Rec."View Formula" := CopyStr(StrSubstNo(WhereFilterLbl, Rec."Date Filter Field Name") + '%6)', 1, 250)
                 else
-                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(',%1=FILTER(', Rec."Date Filter Field Name") + '%6)';
+                    Rec."View Formula" := CopyStr(Rec."View Formula" + StrSubstNo(FilterLbl, Rec."Date Filter Field Name") + '%6)', 1, 250);
             end;
             if Rec."View Formula" <> '' then
-                Rec."View Formula" := Rec."View Formula" + ')';
+                Rec."View Formula" := CopyStr(Rec."View Formula" + ')', 1, 250);
         end;
     end;
 }

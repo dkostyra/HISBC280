@@ -14,7 +14,7 @@ report 50048 "HISEplan Import Export"
                     ImExType::"Item Import":
                         EPlanMgt.ImportEPlanItemXMLFile(ImExFileName);
                     ImExType::"Item Export":
-                        EPlanMgt.CreateEplanItemXMLFile(ImExFileName);
+                        EPlanMgt.CreateEplanItemXMLFile();
                     ImExType::"BOM Import":
                         ;
                 end;

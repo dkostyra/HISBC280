@@ -26,7 +26,7 @@ pageextension 50049 "HISPosted Sales Invoice" extends "Posted Sales Invoice"
                 var
                     NewAuditMgt: Codeunit "HISNew Audit Management";
                 begin
-                    NewAuditMgt.CreateAudit(Enum::HISAuditType::Customer, Rec."Sell-to Customer No.", Enum::HISAuditDocumentType::"Posted Sales Invoice", Rec."No.", '', Rec."Document Date", Rec."KVSPSAJob No.");
+                    NewAuditMgt.CreateAuditFct(Enum::HISAuditType::Customer, Rec."Sell-to Customer No.", Enum::HISAuditDocumentType::"Posted Sales Invoice", Rec."No.", '', Rec."Document Date", Rec."KVSPSAJob No.");
                 end;
             }
         }

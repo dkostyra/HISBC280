@@ -1,13 +1,7 @@
 report 50052 "HISSalary Import"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS105  2020-07-01  DAKO                 New Object.
-
+    UsageCategory = None;
     Caption = 'Salary Import';
     ProcessingOnly = true;
     UseRequestPage = true;
@@ -21,24 +15,17 @@ report 50052 "HISSalary Import"
             trigger OnPreDataItem()
             var
                 InS: InStream;
-                ImportReportNo: Integer;
             begin
-                MyFileName := ExcelBuf.OpenBookStream(InS, TempNameValueBuffer.Value); //OpenFile('Excel Import', '', 2, '*.*', 0);
-                //GetSheetsNames(MyFileName);
-                ExcelBuf.GetSheetsNameListFromStream(InS, TempNameValueBuffer);
+                MyFileName := TempExcelBuf.OpenBookStream(InS, TempNameValueBuffer.Value);
+                TempExcelBuf.GetSheetsNameListFromStream(InS, TempNameValueBuffer);
                 if TempNameValueBuffer.FindSet() then
                     repeat
-                        Clear(ExcelBuf);
-                        ExcelBuf.DeleteAll();
-                        //ExcelBuf.OpenBook(MyFileName, TempNameValueBuffer.Value);
-                        ExcelBuf.ReadSheetContinous(TempNameValueBuffer.Value, false);
-                        //ExcelBuf.ReadSheet();
-                        ExcelBuf.Get(1, 2);
-                        Evaluate(ImportReportNo, ExcelBuf."Cell Value as Text");
-                        if ImportReportNo <> ReportNo then
-                            Error(TextErr03, ImportReportNo, ReportNo);
+                        Clear(TempExcelBuf);
+                        TempExcelBuf.DeleteAll();
+                        TempExcelBuf.ReadSheetContinous(TempNameValueBuffer.Value, false);
+                        TempExcelBuf.Get(1, 2);
                         ImportOnlyFields();
-                        ExcelBuf.CloseBook();
+                        TempExcelBuf.CloseBook();
                     until TempNameValueBuffer.Next() = 0;
             end;
         }
@@ -92,10 +79,10 @@ report 50052 "HISSalary Import"
 
         trigger OnOpenPage()
         begin
+            TemplateBatch := 'STANDARD';
+            TemplateName := 'STANDARD';
             bShowDateFilter := true;
             bShowParameter := false;
-            //IF ExMapHeader."Date Filter Field No." <> 0 THEN
-            //  bShowDateFilter := TRUE;
             DateFilterValueCaption := txtDateFilter;
             if ExMapHeader."Parameter Field No." <> 0 then
                 bShowParameter := true;
@@ -105,7 +92,7 @@ report 50052 "HISSalary Import"
     labels { }
 
     var
-        ExcelBuf: Record "Excel Buffer" temporary;
+        TempExcelBuf: Record "Excel Buffer" temporary;
         ExMapHeader: Record "HISExcel Mapping Header";
         TempNameValueBuffer: Record "Name/Value Buffer" temporary;
         bShowDateFilter: Boolean;
@@ -115,7 +102,6 @@ report 50052 "HISSalary Import"
         TemplateName: Code[20];
         NextLineNo: Integer;
         NoOfChangedFields: Integer;
-        ReportNo: Integer;
         Text003: Label 'Text Files (*.txt)|*.txt|All Files (*.*)|*.*';
         Text004: Label 'Microsoft Excel Files (*.xl*)|*.xl*|All Files (*.*)|*.*';
         Text005: Label 'Word Documents (*.doc)|*.doc|All Files (*.*)|*.*';
@@ -124,13 +110,12 @@ report 50052 "HISSalary Import"
         Text008: Label 'XML Schema Files (*.xsd)|*.xsd|All Files (*.*)|*.*';
         Text009: Label 'XSL Transform Files(*.xslt)|*.xslt|All Files (*.*)|*.*';
         Text010: Label '%1 imported Values changed.';
-        TextErr03: Label 'The File you want to import is assigned to Report %1. It is not possible to import with Report %2';
         txtDateFilter: Label 'Date Filter';
         DateFilterText: Text[50];
         ParameterValue: Text[50];
         DateFilterValueCaption: Text[100];
         ParameterValueCaption: Text[100];
-        MyFileName: Text[250];
+        MyFileName: Text;
 
     internal procedure GetFilterString(FileType: Option " ",Text,Excel,Word,Custom,Xml,Htm,Xsd,Xslt): Text[255]
     begin
@@ -154,27 +139,6 @@ report 50052 "HISSalary Import"
         end;
     end;
 
-    local procedure "--Helper--"()
-    begin
-    end;
-
-    local procedure CheckFileNameForFileType(DefaultFileName: Text; FileExtension: Text[5]): Boolean
-    var
-        Position: Integer;
-    begin
-        Position := StrPos(UpperCase(DefaultFileName), FileExtension);
-        exit((Position > 0) and (Position - 1 = StrLen(DefaultFileName) - StrLen(FileExtension)));
-    end;
-
-    local procedure ExcelBufHasKey(pExcelBuf: Record "Excel Buffer"): Boolean
-    begin
-        if not pExcelBuf.Get(pExcelBuf."Row No.", 1) then
-            exit(false);
-
-        exit(true);
-    end;
-
-
     local procedure GetNextLineNo(): Integer
     var
         GLLine: Record "Gen. Journal Line";
@@ -191,7 +155,6 @@ report 50052 "HISSalary Import"
     var
         RecRef: RecordRef;
         FieldRef: FieldRef;
-        bSoll: Boolean;
         Validation: Boolean;
         DateValue: Date;
         OldDateValue: Date;
@@ -205,14 +168,14 @@ report 50052 "HISSalary Import"
         ValueVariant: Variant;
     begin
         NextLineNo := GetNextLineNo();
-        ExcelBuf.SetFilter("Row No.", '>%1', 3);
+        TempExcelBuf.SetFilter("Row No.", '>%1', 3);
         f.Open('Daten werden importiert: Zeile #######1# Spalte #######2#');
-        if ExcelBuf.FindSet() then
+        if TempExcelBuf.FindSet() then
             repeat
-                f.Update(1, ExcelBuf."Row No.");
-                f.Update(2, ExcelBuf."Column No.");
+                f.Update(1, TempExcelBuf."Row No.");
+                f.Update(2, TempExcelBuf."Column No.");
                 RecRef.Open(81);
-                if ExcelBuf."Column No." = 1 then begin
+                if TempExcelBuf."Column No." = 1 then begin
                     RecRef.Init();
                     FieldRef := RecRef.Field(1);
                     if Validation then
@@ -231,13 +194,11 @@ report 50052 "HISSalary Import"
                         FieldRef.Value := NextLineNo;
                     NextLineNo += 10000;
                 end;
-                bSoll := false;
-                case ExcelBuf."Column No." of
+                case TempExcelBuf."Column No." of
                     1:
                         FieldRef := RecRef.Field(13);
                     2:
-                        if ExcelBuf."Cell Value as Text" = 'S' then
-                            bSoll := true;
+                        ;
                     3:
                         FieldRef := RecRef.Field(3);
                     4:
@@ -258,8 +219,8 @@ report 50052 "HISSalary Import"
                 case FieldType of
                     'Date':
                         begin
-                            ValueVariant := ExcelBuf."Cell Value as Text";
-                            Evaluate(DateValue, ExcelBuf."Cell Value as Text");
+                            ValueVariant := TempExcelBuf."Cell Value as Text";
+                            Evaluate(DateValue, TempExcelBuf."Cell Value as Text");
                             ValueVariant := FieldRef.Value;
                             OldDateValue := ValueVariant;
                             if DateValue <> OldDateValue then begin
@@ -272,7 +233,7 @@ report 50052 "HISSalary Import"
                         end;
                     'Integer':
                         begin
-                            Evaluate(lInt, ExcelBuf."Cell Value as Text");
+                            Evaluate(lInt, TempExcelBuf."Cell Value as Text");
                             ValueVariant := FieldRef.Value;
                             lOldInt := ValueVariant;
                             if lInt <> lOldInt then begin
@@ -285,7 +246,7 @@ report 50052 "HISSalary Import"
                         end;
                     'Decimal':
                         begin
-                            Evaluate(lDec, ExcelBuf."Cell Value as Text");
+                            Evaluate(lDec, TempExcelBuf."Cell Value as Text");
                             ValueVariant := FieldRef.Value;
                             lOldDec := ValueVariant;
                             if lDec <> lOldDec then begin
@@ -299,66 +260,20 @@ report 50052 "HISSalary Import"
                     else begin
                         ValueVariant := FieldRef.Value;
                         lOldTxt := ValueVariant;
-                        if ExcelBuf."Cell Value as Text" <> lOldTxt then begin
+                        if TempExcelBuf."Cell Value as Text" <> lOldTxt then begin
                             if Validation then
-                                FieldRef.Validate(ExcelBuf."Cell Value as Text")
+                                FieldRef.Validate(TempExcelBuf."Cell Value as Text")
                             else
-                                FieldRef.Value := Format(ExcelBuf."Cell Value as Text");
+                                FieldRef.Value := Format(TempExcelBuf."Cell Value as Text");
                             NoOfChangedFields += 1;
                         end;
                     end;
                 end;//CASE
                 RecRef.Modify();
                 RecRef.Close();
-            until ExcelBuf.Next() = 0;
+            until TempExcelBuf.Next() = 0;
         f.Close();
         Message(Text010, NoOfChangedFields);
     end;
 
-    local procedure SetPrimaryKeys(pTemplateName: Code[20]; pTemplateBatch: Code[20])
-    begin
-        TemplateName := pTemplateName;
-        TemplateBatch := pTemplateBatch;
-    end;
-
-    local procedure SplitFileName(var Path: Text; var FileName: Text)
-    var
-        i: Integer;
-    begin
-        for i := StrLen(FileName) downto 1 do
-            if FileName[i] = '\' then begin
-                Path := CopyStr(FileName, 1, i);
-                FileName := CopyStr(FileName, i + 1);
-                exit
-            end
-    end;
-
-    // internal procedure GetSheetsNames(FileName: Text)
-    // var
-    //     SheetNames: DotNet ArrayList;
-    //     SheetName: Text[250];
-    //     SelectedSheetName: Text[250];
-    //     i: Integer;
-    //     XlWrkBkReader: DotNet WorkbookReader;
-    //     lColNo: Integer;
-    // begin
-    //     if FileName = '' then
-    //         Error('Bitte geben Sie einen Dateinamen an');
-
-    //     XlWrkBkReader := XlWrkBkReader.Open(FileName);
-    //     SelectedSheetName := '';
-    //     SheetNames := SheetNames.ArrayList(XlWrkBkReader.SheetNames);
-    //     if not IsNull(SheetNames) then begin
-    //         for i := 0 to SheetNames.Count - 1 do begin
-    //             SheetName := SheetNames.Item(i);
-    //             if SheetName <> '' then begin
-    //                 TempNameValueBuffer.Init;
-    //                 TempNameValueBuffer.ID := i;
-    //                 TempNameValueBuffer.Name := Format(i + 1);
-    //                 TempNameValueBuffer.Value := SheetName;
-    //                 TempNameValueBuffer.Insert;
-    //             end;
-    //         end;
-    //     end;
-    // end;
 }

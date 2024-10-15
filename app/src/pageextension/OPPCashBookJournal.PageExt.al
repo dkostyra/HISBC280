@@ -36,6 +36,4 @@ pageextension 50629 "HISOPP Cash Book Journal" extends "OPP Cash Book Journal"
         }
     }
 
-    var
-        C_HIS_NoExcelMapSetupFoundErr: Label 'No Excel Import/Export Definition found.';
 }

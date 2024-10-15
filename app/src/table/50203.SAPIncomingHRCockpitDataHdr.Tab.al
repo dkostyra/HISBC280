@@ -60,9 +60,8 @@ table 50203 HISSAPIncomingHRCockpitDataHdr
 
     trigger OnModify()
     var
-        UserSetupLoc: Record "User Setup";
+        SAPInterfaceSetup: Record "HISSAP Interface Setup";
     begin
-        UserSetupLoc.Get(UserId);
-        UserSetupLoc.TestField("HISSAP Interface Administrator", true);
+        SAPInterfaceSetup.CheckInterfaceAdmin();
     end;
 }

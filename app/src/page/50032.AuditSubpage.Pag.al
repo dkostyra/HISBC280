@@ -116,7 +116,10 @@ page 50032 "HISAudit Subpage"
                 {
                     Editable = true;
                 }
+
+#pragma warning disable AW0009
                 field("Progress Bar"; Rec."Progress Bar")
+#pragma warning restore AW0009
                 {
                     Editable = false;
                 }
