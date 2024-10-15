@@ -9897,11 +9897,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISPurchaseQuotePage - Method ClearFieldsOnValidateShippingOption - NamedType KeepShippingAddressQst</note>
         </trans-unit>
-        <trans-unit id="Codeunit 527437368 - Method 3846489074 - NamedType 3360431698" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Please assign Field Entry No. Planning Entry.</source>
-          <target>Bitte weisen Sie das Feld Planposten LfdNr. zu.</target>
+        <trans-unit id="Codeunit 527437368 - Method 3846489074 - NamedType 843997846" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please assign Field %1.</source>
+          <target>Bitte weisen Sie das Feld %1 zu.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSalesPostYesNo - Method CheckPrintingAndAdvance - NamedType NoPlanEntryNoMsg</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSalesPostYesNo - Method CheckPrintingAndAdvance - NamedType NoPlanEntryNoErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2269775090 - NamedType 831058895" size-unit="char" translate="yes" xml:space="preserve">
           <source>The imported XML structure could not be transfered.</source>

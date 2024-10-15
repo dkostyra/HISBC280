@@ -164,7 +164,6 @@ permissionset 50000 HISAllHISObjects
         codeunit "ForeCast Budgetline Management" = X,
         codeunit HISAdditionManagement = X,
         codeunit HISAdditionManualSubscribers = X,
-        codeunit HISAdvanceManagement = X,
         codeunit HISAgilesReplacementMgt = X,
         codeunit HISArchiveDocument = X,
         codeunit HISArchiveDocumentManualSubcr = X,

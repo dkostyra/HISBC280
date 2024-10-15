@@ -106,7 +106,7 @@ report 50501 "HISUpdate Job Prices"
                     // Test old Entry Consistency
                     if Quantity <> 0 then
                         if Round(Quantity * "Unit Cost", 0.01) <> "Total Cost" then
-                            AddTestTxt(StrSubstNo(C_TotalCostDifferTxt, "Total Cost", Round(Quantity * "Unit Cost"), 0.01));
+                            AddTestTxt(StrSubstNo(C_TotalCostDifferTxt, "Total Cost", Round(Quantity * "Unit Cost", 0.01)));
                     if not AllowedPostingDate("Posting Date") then begin
                         AddTestTxt(StrSubstNo(C_PostingDateTxt, "Posting Date"));
                         if DoUpdate then
@@ -134,11 +134,6 @@ report 50501 "HISUpdate Job Prices"
 
                     if NoCorrectionDocumentNeeded then
                         CurrReport.Skip();
-                end;
-
-                trigger OnPostDataItem()
-                begin
-                    SingleInstanceMgt.SetSkipJobChecksForAdditionCalculation(false);
                 end;
 
                 trigger OnPreDataItem()
@@ -173,7 +168,7 @@ report 50501 "HISUpdate Job Prices"
                 group(Optionen)
                 {
                     Caption = 'Options';
-                    field(DoUpdate; DoUpdate)
+                    field(DoUpdateCtrl; DoUpdate)
                     {
                         ApplicationArea = All;
                         Caption = 'Save Update';
@@ -186,13 +181,13 @@ report 50501 "HISUpdate Job Prices"
                             end;
                         end;
                     }
-                    field(NoCorrectionDocumentNeeded; NoCorrectionDocumentNeeded)
+                    field(NoCorrectionDocumentNeededCtrl; NoCorrectionDocumentNeeded)
                     {
                         ApplicationArea = All;
                         Caption = 'No Correction Document Needed (No View of Changes)';
                         Editable = DoUpdate;
                     }
-                    field(CommitAfterNoOfRecord; CommitAfterNoOfRecord)
+                    field(CommitAfterNoOfRecordCtrl; CommitAfterNoOfRecord)
                     {
                         ApplicationArea = All;
                         Caption = 'Commit after every nth record';
@@ -247,7 +242,6 @@ report 50501 "HISUpdate Job Prices"
     var
         GLSetup: Record "General Ledger Setup";
         UserSetup: Record "User Setup";
-        SingleInstanceMgt: Codeunit HISSingleInstanceManagement;
         DoUpdate: Boolean;
         NoCorrectionDocumentNeeded: Boolean;
         AllowPostingFrom: Date;
@@ -295,7 +289,6 @@ report 50501 "HISUpdate Job Prices"
     var
         JobJournalLineLoc: Record "Job Journal Line";
     begin
-        SingleInstanceMgt.SetSkipJobChecksForAdditionCalculation(true);
         JobJournalLineLoc.Init();
         JobJournalLineLoc.Validate("Posting Date", JobLedgerEntryVar."Posting Date");
         JobJournalLineLoc.Validate("Job No.", JobLedgerEntryVar."Job No.");

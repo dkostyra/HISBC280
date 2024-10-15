@@ -37,13 +37,6 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
                 ApplicationArea = All;
             }
         }
-        addafter(PaymentTermsCode)
-        {
-            field("HISG/L Account No."; Rec."HISG/L Account No.")
-            {
-                ApplicationArea = All;
-            }
-        }
         addafter(AdvanceInvoiceNo)
         {
             field(HISExpectedReceiptOfPayment; CalcExpRcptDate())

@@ -6,7 +6,6 @@ codeunit 50205 "HISSAP Execute Import G/L Data"
     procedure ImportData(var AccUnitPar: Code[10]; var ImportGeneralLedgerDataVar: XmlPort "HISImport General Ledger Data"): Boolean
     var
         SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
-        UserSetupLoc: Record "User Setup";
     begin
         SAPInterfaceSetupLoc.Get();
         if not SAPInterfaceSetupLoc."SAP Interface active" then begin
@@ -18,11 +17,7 @@ codeunit 50205 "HISSAP Execute Import G/L Data"
                 exit(false);
             end;
 
-        UserSetupLoc.Get(UserId);
-        if not UserSetupLoc."HISSAP Interface Administrator" then begin
-            UserSetupLoc.TestField("HISSAP Interface Administrator", true);
-            exit(false);
-        end;
+        SAPInterfaceSetupLoc.CheckInterfaceAdmin();
 
         if not ImportGeneralLedgerDataVar.Import() then
             Error(C_XMLError);
