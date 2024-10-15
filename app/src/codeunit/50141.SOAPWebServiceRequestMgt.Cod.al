@@ -84,8 +84,6 @@ codeunit 50141 HISSOAPWebServiceRequestMgt
         TotalDuration := CurrentDateTime() - StartDateTime;
         OnAfterSend(WebHttpRequestMessage, WebHttpResponseMessage);
 
-        Log(StartDateTime, TotalDuration, DoCommit);
-
         if SendSuccess then begin
             if not WebHttpResponseMessage.IsSuccessStatusCode() then
                 Error(HttpRequestFailedErr, WebHttpRequestMessage.GetRequestUri(), GetHttpStatusCode(), GetResponseReasonPhrase(), GetResponseContent());
@@ -126,56 +124,6 @@ codeunit 50141 HISSOAPWebServiceRequestMgt
     procedure GetHttpStatusCode(): Integer
     begin
         exit(WebHttpResponseMessage.HttpStatusCode());
-    end;
-
-    // Use to log all web service calls
-    local procedure Log(StartDateTime: DateTime; TotalDuration: Duration; DoCommit: Boolean)
-    /*
-    var
-        WebServiceLog: Record "HISWebServiceLog";
-        RestTempBlob: codeunit "Temp Blob";
-        ResponseTempBlob: codeunit "Temp Blob";
-        RestInStream: InStream;
-        ResponseInStream: InStream;
-        ResponseOutStream: OutStream;
-    */
-    begin
-        /*
-        if not SAPInterfaceSetup.WebServiceLogActive then
-            exit;
-
-        RestTempBlob.CreateInStream(RestInStream, TextEncoding::UTF8);
-        WebHttpContent.ReadAs(RestInStream);
-
-        ResponseTempBlob.CreateInStream(ResponseInStream, TextEncoding::UTF8);
-        if WebHttpResponseMessage.Content().ReadAs(ResponseInStream) then;
-
-        WebServiceLog.Init();
-        WebServiceLog.RequestUrl := copystr(WebHttpRequestMessage.GetRequestUri(), 1, MaxStrLen(WebServiceLog.RequestUrl));
-        WebServiceLog.RequestMethod := copystr(WebHttpRequestMessage.Method(), 1, MaxStrLen(WebServiceLog.RequestMethod));
-
-        WebServiceLog.RequestBody.CreateOutStream(ResponseOutStream, TextEncoding::UTF8);
-        CopyStream(ResponseOutStream, RestInStream);
-
-        WebServiceLog.RequestBodySize := WebServiceLog.RequestBody.Length();
-        WebServiceLog.ContentType := copystr(CurrentContentType, 1, MaxStrLen(WebServiceLog.ContentType));
-        WebServiceLog.RequestHeaders := copystr(RestHeaders.ToText(), 1, MaxStrLen(WebServiceLog.RequestHeaders));
-        WebServiceLog.ResponseHttpStatusCode := GetHttpStatusCode();
-        WebServiceLog.ResponseReasonPhrase := CopyStr(GetResponseReasonPhrase(), 1, MaxStrLen(WebServiceLog.ResponseReasonPhrase));
-
-        WebServiceLog.Response.CreateOutStream(ResponseOutStream, TextEncoding::UTF8);
-        CopyStream(ResponseOutStream, ResponseInStream);
-        WebServiceLog.ResponseSize := WebServiceLog.Response.Length();
-        WebServiceLog.DateTimeCreated := StartDateTime;
-
-        WebServiceLog.User := copystr(userid(), 1, MaxStrLen(WebServiceLog.User));
-
-        WebServiceLog."Duration" := TotalDuration;
-        WebServiceLog.Insert();
-
-        if DoCommit then
-            Commit();
-        */
     end;
 
     [NonDebuggable]

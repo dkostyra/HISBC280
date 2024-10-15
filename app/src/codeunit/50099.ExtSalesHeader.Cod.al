@@ -1,24 +1,5 @@
 codeunit 50099 HISExtSalesHeader
 {
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterRecreateSalesLines, '', false, false)]
-    local procedure HISSetCheckAdvOnAfterRecreateSalesLines(var SalesHeader: Record "Sales Header")
-    var
-        HISSingleInstanceMgt: Codeunit HISSingleInstanceManagement;
-    begin
-        if SalesHeader.IsTemporary then
-            exit;
-        HISSingleInstanceMgt.SetCheckAdvOnRecreateSalesLines(false);
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnRecreateSalesLinesOnBeforeConfirm, '', false, false)]
-    local procedure HISSetCheckAdvOnRecreateSalesLinesOnBeforeConfirm(var SalesHeader: Record "Sales Header")
-    var
-        HISSingleInstanceMgt: Codeunit HISSingleInstanceManagement;
-    begin
-        if SalesHeader.IsTemporary then
-            exit;
-        HISSingleInstanceMgt.SetCheckAdvOnRecreateSalesLines(true);
-    end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnBeforeSalesLineInsert, '', false, false)]
     local procedure SetAdditionalFieldsOnBeforeSalesLineInsert(var SalesLine: Record "Sales Line"; var TempSalesLine: Record "Sales Line" temporary)

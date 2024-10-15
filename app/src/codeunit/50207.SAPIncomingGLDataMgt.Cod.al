@@ -65,7 +65,6 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
         SAPGLDataBufferLoc: Record "HISSAP G/L Data Buffer";
         SAPGLDataBufferLoc2: Record "HISSAP G/L Data Buffer";
         SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
-        UserSetupLoc: Record "User Setup";
     begin
         if IncGLDataNoPar = '' then
             exit;
@@ -73,8 +72,7 @@ codeunit 50207 "HISSAP Incoming G/L Data Mgt."
         if not SAPInterfaceSetupLoc."SAP Interface active" then
             exit;
 
-        UserSetupLoc.Get(UserId);
-        UserSetupLoc.TestField("HISSAP Interface Administrator", true);
+        SAPInterfaceSetupLoc.CheckInterfaceAdmin();
 
         SAPGLDataBufferLoc.SetRange("Transaction No.", IncGLDataNoPar);
         if SAPGLDataBufferLoc.IsEmpty then

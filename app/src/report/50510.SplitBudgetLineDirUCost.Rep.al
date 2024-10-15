@@ -1,13 +1,7 @@
 report 50510 "Split Budget Line Dir. U. Cost"
 {
     ApplicationArea = All;
-    // ----------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 00 2021-11-18  stw     61           created, Based on Standard PSA Report 5025963 Version 9.00.10
-    //                        93           Allow Split Function for all Users
+    UsageCategory = None;
 
     Caption = 'Split Budget Line Direct Unit Cost';
     ProcessingOnly = true;
@@ -23,56 +17,54 @@ report 50510 "Split Budget Line Dir. U. Cost"
                 group(Optionen)
                 {
                     Caption = 'Options';
-                    field("PSAJobBudgetLine.Type"; PSAJobBudgetLine.Type)
+                    field(PSAJobBudgetLineType; PSAJobBudgetLine.Type)
                     {
                         ApplicationArea = All;
                         Caption = 'Type';
                         Editable = false;
-
-                        //OptionCaption = 'Resource,Item,Account (G/L),Group (Resource)';
                     }
-                    field("PSAJobBudgetLine.""No."""; PSAJobBudgetLine."No.")
+                    field(PSAJobBudgetLineNo; PSAJobBudgetLine."No.")
                     {
                         ApplicationArea = All;
                         Caption = 'OldNo.';
                         Editable = false;
                     }
-                    field("PSAJobBudgetLine.Quantity"; PSAJobBudgetLine.Quantity)
+                    field(PSAJobBudgetLineQuantity; PSAJobBudgetLine.Quantity)
                     {
                         ApplicationArea = All;
                         Caption = 'Budget Qty.';
                         Editable = false;
                     }
-                    field("PSAJobBudgetLine.""Direct Unit Cost (LCY)"""; PSAJobBudgetLine."Direct Unit Cost (LCY)")
+                    field(PSAJobBudgetLineDirectUnitCostLCY; PSAJobBudgetLine."Direct Unit Cost (LCY)")
                     {
                         ApplicationArea = All;
                         Caption = 'Direct Unit Cost (LCY)';
                         Editable = false;
                     }
-                    field("PSAJobBudgetLine.""Unit Cost (LCY)"""; PSAJobBudgetLine."Unit Cost (LCY)")
+                    field(PSAJobBudgetLineUnitCostLCY; PSAJobBudgetLine."Unit Cost (LCY)")
                     {
                         ApplicationArea = All;
                         Caption = 'Unit Cost (LCY)';
                         Editable = false;
                     }
-                    field("PSAJobBudgetLine.""Total Cost (LCY)"""; PSAJobBudgetLine."Total Cost (LCY)")
+                    field(PSAJobBudgetLineTotalCostLCY; PSAJobBudgetLine."Total Cost (LCY)")
                     {
                         ApplicationArea = All;
                         Caption = 'Total Cost (LCY)';
                         Editable = false;
                     }
-                    field("PSAJobBudgetLine.""Usage Cost (LCY)"""; PSAJobBudgetLine."Usage Cost (LCY)")
+                    field(PSAJobBudgetLineUsageCostLCY; PSAJobBudgetLine."Usage Cost (LCY)")
                     {
                         ApplicationArea = All;
                         Caption = 'Usage Cost (LCY)';
                         Editable = false;
                     }
-                    field(SaveExtTxt; SaveExtTxt)
+                    field(SaveExtTxtCtrl; SaveExtTxt)
                     {
                         ApplicationArea = All;
                         Caption = 'Copy Ext. Txt';
                     }
-                    field(ChangeNewLineToResource; ChangeNewLineToResource)
+                    field(ChangeNewLineToResourceCtrl; ChangeNewLineToResource)
                     {
                         ApplicationArea = All;
                         Caption = 'Type/No. new line:';
@@ -89,7 +81,7 @@ report 50510 "Split Budget Line Dir. U. Cost"
                             end;
                         end;
                     }
-                    field(NewResourceNo; NewResourceNo)
+                    field(NewResourceNoCtrl; NewResourceNo)
                     {
                         ApplicationArea = All;
                         Caption = 'New Resource No.';
@@ -114,7 +106,7 @@ report 50510 "Split Budget Line Dir. U. Cost"
                             CalcNewAmount();
                         end;
                     }
-                    field(NewQty; NewQty)
+                    field(NewQtyCtrl; NewQty)
                     {
                         ApplicationArea = All;
                         Caption = 'Quantity';
@@ -128,7 +120,7 @@ report 50510 "Split Budget Line Dir. U. Cost"
                             CalcNewAmount();
                         end;
                     }
-                    field(NewDirectUCost; NewDirectUCost)
+                    field(NewDirectUCostCtrl; NewDirectUCost)
                     {
                         ApplicationArea = All;
                         Caption = 'New Direct Unit Cost';
@@ -149,20 +141,20 @@ report 50510 "Split Budget Line Dir. U. Cost"
                             CalcNewAmount();
                         end;
                     }
-                    field(NewCost; NewCost)
+                    field(NewCostCtrl; NewCost)
                     {
                         ApplicationArea = All;
                         Caption = 'Unit Cost';
                         Editable = false;
                         Enabled = ChangeNewLineToResource;
                     }
-                    field(LastErrorText; LastErrorText)
+                    field(LastErrorTextCtrl; LastErrorText)
                     {
                         ApplicationArea = All;
                         Caption = 'Problem while calculating price:';
                         Editable = false;
                     }
-                    field(OldPrice; PriceForOldLine)
+                    field(OldPriceCtrl; PriceForOldLine)
                     {
                         ApplicationArea = All;
                         Caption = 'Total Cost (LCY) to keep';
@@ -174,7 +166,7 @@ report 50510 "Split Budget Line Dir. U. Cost"
                             OnValidateOldPrice();
                         end;
                     }
-                    field(NewPrice; PriceForNewLine)
+                    field(NewPriceCtrl; PriceForNewLine)
                     {
                         ApplicationArea = All;
                         Caption = 'Total Cost (LCY) Transfered to New Line';
@@ -380,14 +372,12 @@ report 50510 "Split Budget Line Dir. U. Cost"
     var
         NewPSPLineTextLoc: Record "KVSPSAPSP Job Text Line";
         OldPSPJobTextLineLoc: Record "KVSPSAPSP Job Text Line";
-        TransferExtendedText: Codeunit KVSKBATransferExtendedText;
+        TransferExtendedText: Codeunit KVSPSATransferExtendedText;
     begin
         if not SaveExtTxt then
-            // ToDo : Missing Fuction in TransferExtendedText
-            //TransferExtendedText.AutomLineTypeNo2BudgetText(NewPSAJobBudgetLineVar);
-
-
-            exit;
+            // ToDo : Uncomment with BC Version 25.1
+            //TransferExtendedText.TransferExtendedTextsFromTypeToBudgetline(NewPSAJobBudgetLineVar);
+        exit;
 
         OldPSPJobTextLineLoc.SetRange("Table Name", OldPSPJobTextLineLoc."Table Name"::"PSA Job Budgetline"); //BudgetLine
         OldPSPJobTextLineLoc.SetRange("Job No.", PSAJobBudgetLine."Job No.");

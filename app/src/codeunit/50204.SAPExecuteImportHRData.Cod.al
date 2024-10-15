@@ -3,10 +3,9 @@ codeunit 50204 "HISSAP Execute Import HR Data"
     var
         C_XMLError: Label 'The imported XML structure could not be transfered.';
 
-    procedure RunImport(var AccUnitPar: Code[10]; var ImportHRCockpitDataVar: XmlPort "HISImport HR Cockpit Data"): Boolean
+    procedure RunImport(AccUnitPar: Code[10]; var ImportHRCockpitDataVar: XmlPort "HISImport HR Cockpit Data"): Boolean
     var
         SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
-        UserSetupLoc: Record "User Setup";
     begin
         SAPInterfaceSetupLoc.Get();
         if not SAPInterfaceSetupLoc."SAP Interface active" then begin
@@ -17,11 +16,8 @@ codeunit 50204 "HISSAP Execute Import HR Data"
                 SAPInterfaceSetupLoc.TestField("Accounting Unit", AccUnitPar);
                 exit(false);
             end;
-        UserSetupLoc.Get(UserId);
-        if not UserSetupLoc."HISSAP Interface Administrator" then begin
-            UserSetupLoc.TestField("HISSAP Interface Administrator", true);
-            exit(false);
-        end;
+
+        SAPInterfaceSetupLoc.CheckInterfaceAdmin();
 
         if not ImportHRCockpitDataVar.Import() then
             Error(C_XMLError);

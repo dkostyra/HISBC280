@@ -12,7 +12,6 @@ codeunit 50206 "HISExecute Absence Data Export"
     var
         SAPAbsenceExportBufferLoc: Record "HISSAP Absence Export Buffer";
         SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
-        UserSetupLoc: Record "User Setup";
         DateFrom: Date;
         DateLoc: Date;
         DateTo: Date;
@@ -44,11 +43,7 @@ codeunit 50206 "HISExecute Absence Data Export"
             exit(false);
         end;
 
-        UserSetupLoc.Get(UserId);
-        if not UserSetupLoc."HISSAP Interface Administrator" then begin
-            UserSetupLoc.TestField("HISSAP Interface Administrator", true);
-            exit(false);
-        end;
+        SAPInterfaceSetupLoc.CheckInterfaceAdmin();
 
         if (StartDatePar = '') or (StartDatePar = '00000000') then begin
             HISMgt.InsertSAPProtocol('ABSDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, 'StartDatePar not valid', 0);  //HIS030.dako++

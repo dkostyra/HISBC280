@@ -77,7 +77,6 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
         IncomingHRDataHeaderLoc: Record HISSAPIncomingHRCockpitDataHdr;
         IncomingHRDataLineLoc: Record HISSAPIncomingHRCockpitDataLin;
         SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
-        UserSetupLoc: Record "User Setup";
         ImportStatusLbl: Label '%1 Records created, %2 Records modified, %3 Records with Error';
     begin
         if IncomingHRDataHeaderEntryNoPar = 0 then
@@ -88,8 +87,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
             exit;
         end;
 
-        UserSetupLoc.Get(UserId);
-        UserSetupLoc.TestField("HISSAP Interface Administrator", true);
+        SAPInterfaceSetupLoc.CheckInterfaceAdmin();
 
         IncomingHRDataLineLoc.SetRange("Inc. G/L Data Header Entry No.", IncomingHRDataHeaderEntryNoPar);
         if IncomingHRDataLineLoc.IsEmpty then
