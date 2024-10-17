@@ -53,7 +53,7 @@ codeunit 50148 HISSalesInvoiceEventSub
 
         if DocHeader."KVSPSAJob No." <> '' then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
-                DocHeader.FieldCaption("KVSPSAJob No."), TempDocHdgBuffer.FormatDefault(),
+                CopyStr(DocHeader.FieldCaption("KVSPSAJob No."), 1, 100), TempDocHdgBuffer.FormatDefault(),
                 DocHeader."KVSPSAJob No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,

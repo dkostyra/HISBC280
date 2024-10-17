@@ -135,10 +135,6 @@ tabledata "Res. Ledger Entry" = r;
         SystCreatedEntry := true;
     end;
 
-    local procedure _KVSf_()
-    begin
-    end;
-
     local procedure InsertPerformanceRefUnitPostSetup(): Boolean
     begin
         if not RefUnitPostingSetup.GetRefUnitPostingSetup(
@@ -230,7 +226,7 @@ tabledata "Res. Ledger Entry" = r;
                     end;
             end;
         end;
-        ProjAccJnlLine."User ID" := UserId;
+        ProjAccJnlLine."User ID" := CopyStr(UserId, 1, MaxStrLen(ProjAccJnlLine."User ID"));
         ProjAccJnlLine."Document Date" := Today;
         ProjAccJnlLine."Operational Amount Var" := Round(ProjAccJnlLine."Operational Amount Var");
         ProjAccJnlLine."Tax Amount Var" := Round(ProjAccJnlLine."Tax Amount Var");
@@ -317,7 +313,7 @@ tabledata "Res. Ledger Entry" = r;
                     end;
             end;
 
-            ProjAccJnlLine."User ID" := UserId;
+            ProjAccJnlLine."User ID" := CopyStr(UserId, 1, MaxStrLen(ProjAccJnlLine."User ID"));
             ProjAccJnlLine."Document Date" := Today;
             ProjAccJnlLine."Operational Amount Var" := Round(ProjAccJnlLine."Operational Amount Var");
             ProjAccJnlLine."Tax Amount Var" := Round(ProjAccJnlLine."Tax Amount Var");
@@ -372,10 +368,9 @@ tabledata "Res. Ledger Entry" = r;
         end;
     end;
 
-    local procedure InsertProjJournalLine(var SourceType: Enum "Performance Source Type COA")
+    local procedure InsertProjJournalLine(var SourceTypePar: Enum "Performance Source Type COA")
     var
         WorkTypeCOA: Record "Work Type COA";
-        x: enum "Performance Source Type COA";
     begin
         ProjAccJnlLine.Init();
         ProjAccJnlLine."Line No." := LastData + 10000;
@@ -386,7 +381,7 @@ tabledata "Res. Ledger Entry" = r;
         end;
         ProjAccJnlLine."Posting Type" := ProjAccJnlLine."Posting Type"::"Reference Unit";
 
-        ProjAccJnlLine."Performance Source Type" := SourceType;
+        ProjAccJnlLine."Performance Source Type" := SourceTypePar;
         ProjAccJnlLine."Entry No. Performance Source" := "Job Ledger Entry"."Entry No.";
         ProjAccJnlLine."Posting Date" := "Job Ledger Entry"."Posting Date";
         ProjAccJnlLine."Shortcut Dimension 2 Code" := "Job Ledger Entry"."Global Dimension 2 Code";
@@ -446,7 +441,7 @@ tabledata "Res. Ledger Entry" = r;
         if not RefUnitPostingSetupExists then
             InsertPerformanceSourceValues();
 
-        ProjAccJnlLine."User ID" := UserId;
+        ProjAccJnlLine."User ID" := CopyStr(UserId, 1, MaxStrLen(ProjAccJnlLine."User ID"));
         ProjAccJnlLine."Document Date" := Today;
         ProjAccJnlLine."Operational Amount Var" := Round(ProjAccJnlLine."Operational Amount Var");
         ProjAccJnlLine."Tax Amount Var" := Round(ProjAccJnlLine."Tax Amount Var");

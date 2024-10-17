@@ -68,20 +68,22 @@ table 50018 "HISExcel Mapping"
             var
                 ExcelMappingLine: Record "HISExcel Mapping";
                 ExcelMappingHeader: Record "HISExcel Mapping Header";
+                WhereConstLbl: Label 'WHERE(%1=CONST(';
+                ConstLbl: Label ',%1=CONST(';
             begin
                 ExcelMappingHeader.Get("Report No.");
                 if "Source Table No." = ExcelMappingHeader."Main Table No." then begin
                     if ExcelMappingHeader."Main Field No." <> 0 then begin
                         ExcelMappingHeader.CalcFields("Main Field Name", "Main Field 2 Name", "Main Field 3 Name", "Main Field 4 Name");
-                        "View Formula" := StrSubstNo('WHERE(%1=CONST(', ExcelMappingHeader."Main Field Name") + '%1)';
+                        "View Formula" := CopyStr(StrSubstNo(WhereConstLbl, ExcelMappingHeader."Main Field Name") + '%1)', 1, MaxStrLen("View Formula"));
                     end;
                     if ExcelMappingHeader."Main Field 2 No." <> 0 then
-                        "View Formula" := "View Formula" + StrSubstNo(',%1=CONST(', ExcelMappingHeader."Main Field 2 Name") + '%2)';
+                        "View Formula" := "View Formula" + StrSubstNo(ConstLbl, ExcelMappingHeader."Main Field 2 Name") + '%2)';
                     if ExcelMappingHeader."Main Field 3 No." <> 0 then
-                        "View Formula" := "View Formula" + StrSubstNo(',%1=CONST(', ExcelMappingHeader."Main Field 3 Name") + '%3)';
+                        "View Formula" := "View Formula" + StrSubstNo(ConstLbl, ExcelMappingHeader."Main Field 3 Name") + '%3)';
                     if ExcelMappingHeader."Main Field 4 No." <> 0 then
-                        "View Formula" := "View Formula" + StrSubstNo(',%1=CONST(', ExcelMappingHeader."Main Field 3 Name") + '%4)';
-                    "View Formula" := "View Formula" + ')';
+                        "View Formula" := "View Formula" + StrSubstNo(ConstLbl, ExcelMappingHeader."Main Field 3 Name") + '%4)';
+                    "View Formula" := CopyStr("View Formula" + ')', 1, MaxStrLen("View Formula"));
                 end else begin
                     ExcelMappingLine.SetRange("Report No.", "Report No.");
                     ExcelMappingLine.SetRange("Source Table No.", "Source Table No.");

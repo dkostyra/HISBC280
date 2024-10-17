@@ -369,7 +369,7 @@ report 50053 HISX2Excel
         FieldClass: Text[30];
         PeriodFilterText: Text[30];
         CompName: Text;
-        DateFilterText: Text[50];
+        DateFilterText: Text[100];
         ParameterValue: Text[100];
         DateFilterValueCaption: Text[100];
         ParameterValueCaption: Text[100];

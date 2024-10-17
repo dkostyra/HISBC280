@@ -52,7 +52,7 @@ pageextension 50150 "HISBin List" extends "Bin List"
                             BinFilter := BinCont."Bin Code"
                         else
                             if StrPos(BinFilter, BinCont."Bin Code") = 0 then
-                                BinFilter := BinFilter + '|' + BinCont."Bin Code";
+                                BinFilter := CopyStr(BinFilter + '|' + BinCont."Bin Code", 1, MaxStrLen(BinFilter));
                 until BinCont.Next() = 0;
         until Bin.Next() = 0;
         Rec.SetRange(Code);

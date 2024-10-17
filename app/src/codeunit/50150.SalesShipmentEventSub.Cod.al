@@ -53,7 +53,7 @@ codeunit 50150 HISSalesShipmentEventSub
 
         if DocHeader."KVSPSAJob No." <> '' then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
-                DocHeader.FieldCaption("KVSPSAJob No."), TempDocHdgBuffer.FormatDefault(),
+                Copystr(DocHeader.FieldCaption("KVSPSAJob No."), 1, 100), TempDocHdgBuffer.FormatDefault(),
                 DocHeader."KVSPSAJob No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
@@ -80,12 +80,11 @@ codeunit 50150 HISSalesShipmentEventSub
             '', TempDocHdgBuffer.FormatDefault(), '', TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         // Add individual Job Info Fields
-        if HISMasterDocReportMgt.ShowJobIndividualInformation(CompanyInformation) then begin
+        if HISMasterDocReportMgt.ShowJobIndividualInformation(CompanyInformation) then
             if HISMasterDocReportMgt.AddIndividualInformation(MasterDoc, TempDocHeaderBuffer, DocHeader."KVSPSAJob No.") then
                 // Add Spacer, if individual fields are found
                 MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
                     '', TempDocHdgBuffer.FormatDefault(), '', TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
-        end;
 
         // Retrieve Contact Person Info
         MasterDoc.GetSalesPurchasePersonInformation(DocHeader.KVSKBAPrintSalesperson, DocHeader."Salesperson Code", DocHeader.KVSKBASalespersonCode2,

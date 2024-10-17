@@ -1,6 +1,7 @@
 report 50112 HISAddContactsToMailingGroup
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Add Contacts to Mailing Group';
     ProcessingOnly = true;
     dataset
@@ -121,10 +122,10 @@ report 50112 HISAddContactsToMailingGroup
         bCheckJobCont: Boolean;
         bCheckPurchCont: Boolean;
         bCheckSalesCont: Boolean;
-        MailingListCode: Code[20];
-        tDateFilter: Text[30];
+        MailingListCode: Code[10];
+        tDateFilter: Text;
 
-    internal procedure SetMailingList(pCode: Code[20])
+    internal procedure SetMailingList(pCode: Code[10])
     begin
         MailingListCode := pCode;
     end;
@@ -137,7 +138,7 @@ report 50112 HISAddContactsToMailingGroup
         TempMailingList.Insert();
     end;
 
-    local procedure IsInList(ListCode: Code[20]; ContNo: Code[20]): Boolean
+    local procedure IsInList(ListCode: Code[10]; ContNo: Code[20]): Boolean
     var
         lCont: Record Contact;
     begin

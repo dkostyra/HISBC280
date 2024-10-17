@@ -689,7 +689,7 @@ table 50024 "HISAudit Header"
 
     trigger OnInsert()
     begin
-        "User ID" := UserId;
+        "User ID" := CopyStr(UserId, 1, MaxStrLen("User ID"));
         Date := Today;
     end;
 
@@ -768,7 +768,7 @@ table 50024 "HISAudit Header"
     begin
         AuditCode.SetRange(Code, "Audit Type Code");
         AuditCode.SetRange("YesNo Question", false);
-        if AuditCode.FindFirst() then
+        if not AuditCode.IsEmpty then
             exit(false)
         else
             exit(true);

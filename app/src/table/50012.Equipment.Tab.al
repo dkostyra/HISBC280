@@ -618,7 +618,7 @@ table 50012 HISEquipment
                         EquipmentCheckEntry.Date := "Trigger Date";
                         EquipmentCheckEntry."Test Type" := "Trigger Test Type";
                         EquipmentCheckEntry.Open := true;
-                        EquipmentCheckEntry."User ID" := UserId;
+                        EquipmentCheckEntry."User ID" := CopyStr(UserId, 1, MaxStrLen(EquipmentCheckEntry."User ID"));
                         EquipmentCheckEntry.Insert(true);
                         if (EquipmentTestType."Test Mandatory") and ("Test Mandatory" = false) then begin
                             "Test Mandatory" := true;
@@ -795,14 +795,14 @@ table 50012 HISEquipment
         end;
         SetRecordID();
         "Insert Date" := CurrentDateTime;
-        "Insert UserID" := UserId;
+        "Insert UserID" := CopyStr(UserId, 1, MaxStrLen("Insert UserID"));
     end;
 
     trigger OnModify()
     begin
         SetRecordID();
         "Last Modified" := CurrentDateTime;
-        "Last Modified UserID" := UserId;
+        "Last Modified UserID" := CopyStr(UserId, 1, MaxStrLen("Last Modified UserID"));
     end;
 
     var
@@ -1248,12 +1248,4 @@ table 50012 HISEquipment
         exit(UserSetup."KVSPSAResource No.");
     end;
 
-    local procedure TestExistingEntries()
-    var
-        EquipmentCheckEntry: Record "HISEquipment Check Entry";
-    begin
-        EquipmentCheckEntry.SetRange("Equipment No.", "Equipment No.");
-        if EquipmentCheckEntry.FindFirst() then
-            Error(ErrEntryExistsLabel, xRec.Type, xRec."Dimension Code", xRec."No.");
-    end;
 }
