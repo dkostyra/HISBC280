@@ -1,14 +1,8 @@
 page 50802 "HISOutline Agreement Card"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-29  stw     39           created
-
     Caption = 'Outline Agreement Card';
+    UsageCategory = Documents;
     SourceTable = "HISOutline Agreement";
 
     layout

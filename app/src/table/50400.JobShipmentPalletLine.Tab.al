@@ -55,7 +55,7 @@ table 50400 "HISJob Shipment Pallet Line"
                 end;
             end;
         }
-        field(13; "Unit of Measure"; Text[10])
+        field(13; "Unit of Measure"; Text[50])
         {
             Caption = 'Unit of Measure';
             Editable = false;

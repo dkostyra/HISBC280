@@ -148,7 +148,7 @@ table 50033 "HISJob Budget Change Log"
                 DecNewValue := 0
             else
                 Evaluate(DecNewValue, ChangeLogEntry.GetLocalNewValue());
-            JobBudEntry."Job No." := ChangeLogEntry."Primary Key Field 1 Value";
+            JobBudEntry."Job No." := CopyStr(ChangeLogEntry."Primary Key Field 1 Value", 1, MaxStrLen(JobBudEntry."Job No."));
             JobBudEntry."Old Value" := Format(DecOldValue, 0);
             JobBudEntry."New Value" := Format(DecNewValue, 0);
             JobBudEntry.Difference := DecNewValue - DecOldValue;

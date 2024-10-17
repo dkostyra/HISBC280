@@ -13,16 +13,16 @@ pageextension 50105 "HISActivity Details FactBox" extends "Activity Details Fact
     }
 
     var
-        JobName: Text[100];
         TimeSheetMgt: Codeunit "Time Sheet Management";
+        JobName: Text[100];
 
     trigger OnAfterGetRecord()
     var
+        Job: Record Job;
         ActivityCaption: Text[30];
-        ActivitySubCaption: Text;
+        ActivitySubCaption: Text[30];
         ActivityID: Code[20];
         ActivitySubID: Code[20];
-        Job: Record Job;
     begin
 
         TimeSheetMgt.GetActivityInfo(Rec, ActivityCaption, ActivityID, ActivitySubCaption, ActivitySubID);

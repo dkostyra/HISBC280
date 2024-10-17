@@ -68,16 +68,17 @@ table 50017 "HISExcel Mapping Header"
         {
             Caption = 'View Formula';
         }
-        field(11; "Date Filter"; Text[30])
+        field(11; "Date Filter"; Text[100])
         {
             Caption = 'Date Filter';
 
             trigger OnValidate()
             var
                 FilterHelper: Codeunit "Filter Helper Triggers";
+                MyDateFilter: Text;
             begin
-
-                FilterHelper.MakeDateFilter("Date Filter");
+                FilterHelper.MakeDateFilter(MyDateFilter);
+                "Date Filter" := CopyStr(MyDateFilter, 1, MaxStrLen("Date Filter"));
             end;
         }
         field(12; "Date Filter Field No."; Integer)

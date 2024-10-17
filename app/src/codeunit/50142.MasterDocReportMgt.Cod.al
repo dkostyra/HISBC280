@@ -128,9 +128,8 @@ codeunit 50142 HISMasterDocReportMgt
     begin
         // Add certififate Image Line to Document
         HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInfo);
-        if CompanyInfo."HISCertificate Picture".HasValue then begin
+        if CompanyInfo."HISCertificate Picture".HasValue then
             AddCertificateLine(MasterDoc, DocumentHeaderBuffer, CompanyInfo);
-        end;
     end;
 
     procedure AddCertificateLine(var MasterDoc: Codeunit KVSKBAMasterDoc; TempKVSKBADocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer; var CompanyInfo: Record "Company Information")

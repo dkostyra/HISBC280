@@ -4,8 +4,6 @@ codeunit 50162 HISPurchaseOrderEventSub
 
     var
         CompanyInformation: Record "Company Information";
-        TempDocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary;
-        KVSKBADocumentLineFormat: Record KVSKBADocumentLineFormat;
         HISMasterDocReportMgt: Codeunit HISMasterDocReportMgt;
         HISMasterDocSingleInstMgt: Codeunit HISMasterDocSingleInstMgt;
 
@@ -69,18 +67,18 @@ codeunit 50162 HISPurchaseOrderEventSub
 
         if DocHeader."HISVendor Quote No." <> '' then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
-                DocHeader.FieldCaption("HISVendor Quote No."), TempDocHdgBuffer.FormatDefault(),
+                Copystr(DocHeader.FieldCaption("HISVendor Quote No."), 1, 100), TempDocHdgBuffer.FormatDefault(),
                 DocHeader."HISVendor Quote No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         if DocHeader."KVSPSAJob No." <> '' then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
-                DocHeader.FieldCaption("KVSPSAJob No."), TempDocHdgBuffer.FormatDefault(),
+                copystr(DocHeader.FieldCaption("KVSPSAJob No."), 1, 100), TempDocHdgBuffer.FormatDefault(),
                 DocHeader."KVSPSAJob No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         DocHeader.CalcFields("KVSPSAJob Description");
         if DocHeader."KVSPSAJob Description" <> '' then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
-                DocHeader.FieldCaption("KVSPSAJob Description"), TempDocHdgBuffer.FormatDefault(),
+                CopyStr(DocHeader.FieldCaption("KVSPSAJob Description"), 1, 100), TempDocHdgBuffer.FormatDefault(),
                 DocHeader."KVSPSAJob Description", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,

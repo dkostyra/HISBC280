@@ -124,7 +124,7 @@ tableextension 50079 HISContact extends Contact
         }
     }
 
-    local procedure GetLatestJobNoPurch(): Code[20]
+    internal procedure GetLatestJobNoPurch(): Code[20]
     var
         PurchInvHeader: Record "Purch. Inv. Header";
     begin

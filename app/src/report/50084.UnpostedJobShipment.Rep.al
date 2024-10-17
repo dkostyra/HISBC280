@@ -169,7 +169,7 @@ report 50084 "HIS Unposted Job - Shipment"
                             Clear(DimText);
                             Continue := false;
                             repeat
-                                OldDimText := DimText;
+                                OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                                 if DimText = '' then
                                     DimText := StrSubstNo(
                                       // START PSA009.stw
@@ -177,10 +177,11 @@ report 50084 "HIS Unposted Job - Shipment"
                                 // STOP PSA009.stw
                                 else
                                     DimText :=
+                                      CopyStr(
                                       StrSubstNo(
                                         '%1; %2 - %3', DimText,
                                         // START PSA009.stw
-                                        DimensionSetEntry."Dimension Code", DimensionSetEntry."Dimension Value Code");
+                                        DimensionSetEntry."Dimension Code", DimensionSetEntry."Dimension Value Code"), 1, MaxStrLen(DimText));
                                 // STOP PSA009.stw
                                 if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                     DimText := OldDimText;
@@ -444,27 +445,22 @@ report 50084 "HIS Unposted Job - Shipment"
                                 Clear(DimText);
                                 Continue := false;
                                 repeat
-                                    OldDimText := DimText;
+                                    OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                                     if DimText = '' then
                                         DimText := StrSubstNo(
-                                          // START PSA009.stw
                                           '%1 - %2', DimensionSetEntry."Dimension Code", DimensionSetEntry."Dimension Value Code")
-                                    // STOP PSA009.stw
                                     else
                                         DimText :=
+                                          CopyStr(
                                           StrSubstNo(
                                             '%1; %2 - %3', DimText,
-                                            // START PSA009.stw
-                                            DimensionSetEntry."Dimension Code", DimensionSetEntry."Dimension Value Code");
-                                    // STOP PSA009.stw
+                                            DimensionSetEntry."Dimension Code", DimensionSetEntry."Dimension Value Code"), 1, MaxStrLen(DimText));
                                     if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                         DimText := OldDimText;
                                         Continue := true;
                                         exit;
                                     end;
-                                // START PSA009.stw
                                 until DimensionSetEntry.Next() = 0;
-                                // STOP PSA009.stw
                             end;
 
                             trigger OnPreDataItem()
@@ -472,12 +468,10 @@ report 50084 "HIS Unposted Job - Shipment"
                                 if not ShowInternalInfo then
                                     CurrReport.Break();
 
-                                // START PSA009.stw
                                 if "Job Document Line"."Dimension Set ID" = 0 then
                                     CurrReport.Break();
                                 DimensionSetEntry.Reset();
                                 DimensionSetEntry.SetRange("Dimension Set ID", "Job Document Line"."Dimension Set ID");
-                                // STOP PSA009.stw
                             end;
                         }
                         dataitem(OutputComment; "Integer")

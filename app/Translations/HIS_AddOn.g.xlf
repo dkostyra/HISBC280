@@ -3458,6 +3458,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Source Table No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 76420432 - Method 2126772001 - NamedType 2003892702" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WHERE(%1=CONST(</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Source Table No. - Method OnValidate - NamedType WhereConstLbl</note>
+        </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 76420432 - Method 2126772001 - NamedType 4146704769" size-unit="char" translate="yes" xml:space="preserve">
+          <source>,%1=CONST(</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Source Table No. - Method OnValidate - NamedType ConstLbl</note>
+        </trans-unit>
         <trans-unit id="Table 2218592507 - Field 2944017714 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Underline</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -8253,6 +8263,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSalesPostYesNo - Method CheckPrintingAndAdvance - NamedType NoPlanEntryNoErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 854030572 - NamedType 1826446368" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quote Expires After</source>
+          <note from="Developer" annotates="general" priority="2">Angebot gültig bis</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSalesQuoteEventSub - NamedType QuoteValidUntilLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2269775090 - NamedType 831058895" size-unit="char" translate="yes" xml:space="preserve">
           <source>The imported XML structure could not be transfered.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -12448,16 +12463,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Build up Individual Commission - NamedType Text000</note>
         </trans-unit>
-        <trans-unit id="Report 4030837609 - NamedType 3114637384" size-unit="char" translate="yes" xml:space="preserve">
-          <source>You must choose a Salesperson.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report Build up Individual Commission - NamedType Text001</note>
-        </trans-unit>
-        <trans-unit id="Report 4030837609 - NamedType 3752334001" size-unit="char" translate="yes" xml:space="preserve">
-          <source>You must put in a Document Date Filter.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report Build up Individual Commission - NamedType Text002</note>
-        </trans-unit>
         <trans-unit id="Report 4030837609 - NamedType 95063322" size-unit="char" translate="yes" xml:space="preserve">
           <source>You must put in a Posting Date.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -12477,21 +12482,6 @@
           <source>Cr. Memos #2########</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Build up Individual Commission - NamedType Text012</note>
-        </trans-unit>
-        <trans-unit id="Report 4030837609 - NamedType 595389760" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Calculation for</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report Build up Individual Commission - NamedType Text19009275</note>
-        </trans-unit>
-        <trans-unit id="Report 4030837609 - NamedType 3428804562" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Other document filters:</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report Build up Individual Commission - NamedType Text19014806</note>
-        </trans-unit>
-        <trans-unit id="Report 4030837609 - NamedType 961746966" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Data for Journal:</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report Build up Individual Commission - NamedType Text19051443</note>
         </trans-unit>
         <trans-unit id="Report 4030837609 - RequestPage 2516438534 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>As Salesperson Code</source>
@@ -14348,20 +14338,20 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISUpdate Job Prices - Control Optionen - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 3977330838 - Control 3957749668 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 3977330838 - Control 4282056395 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Commit after every nth record</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpdate Job Prices - Control CommitAfterNoOfRecord - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpdate Job Prices - Control CommitAfterNoOfRecordCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 3977330838 - Control 651344934 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 3977330838 - Control 4094122093 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Save Update</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpdate Job Prices - Control DoUpdate - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpdate Job Prices - Control DoUpdateCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 3977330838 - Control 1092264789 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 3977330838 - Control 4085161934 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>No Correction Document Needed (No View of Changes)</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpdate Job Prices - Control NoCorrectionDocumentNeeded - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpdate Job Prices - Control NoCorrectionDocumentNeededCtrl - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 179566134 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Update Nonstock Items</source>
@@ -14553,85 +14543,85 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control Optionen - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 1925599612 - Control 2888450279 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 1925599612 - Control 2164241776 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Type/No. new line:</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control ChangeNewLineToResource - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control ChangeNewLineToResourceCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 1925599612 - Control 2080522329 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 1925599612 - Control 1455250434 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Problem while calculating price:</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control LastErrorText - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control LastErrorTextCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 1925599612 - Control 2103928345 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 1925599612 - Control 3797070530 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Unit Cost</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control NewCost - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control NewCostCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 1925599612 - Control 2655058441 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 1925599612 - Control 4132545522 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>New Direct Unit Cost</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control NewDirectUCost - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control NewDirectUCostCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 1925599612 - Control 1390180379 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 1925599612 - Control 817672420 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Total Cost (LCY) Transfered to New Line</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control NewPrice - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control NewPriceCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 1925599612 - Control 513027260 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 1925599612 - Control 2555069267 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Quantity</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control NewQty - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control NewQtyCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 1925599612 - Control 3208840337 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 1925599612 - Control 2746437898 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>New Resource No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control NewResourceNo - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control NewResourceNoCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 1925599612 - Control 1039384286 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 1925599612 - Control 1133146005 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Total Cost (LCY) to keep</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control OldPrice - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control OldPriceCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 1925599612 - Control 3758683201 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 1925599612 - Control 3093506364 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Direct Unit Cost (LCY)</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control PSAJobBudgetLine."Direct Unit Cost (LCY)" - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control PSAJobBudgetLineDirectUnitCostLCY - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 1925599612 - Control 1829188889 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 1925599612 - Control 2797797945 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>OldNo.</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control PSAJobBudgetLine."No." - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control PSAJobBudgetLineNo - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 1925599612 - Control 3706377522 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Total Cost (LCY)</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control PSAJobBudgetLine."Total Cost (LCY)" - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Report 1925599612 - Control 3152414414 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Unit Cost (LCY)</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control PSAJobBudgetLine."Unit Cost (LCY)" - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Report 1925599612 - Control 1679587099 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Usage Cost (LCY)</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control PSAJobBudgetLine."Usage Cost (LCY)" - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Report 1925599612 - Control 2712426517 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 1925599612 - Control 1551653279 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Budget Qty.</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control PSAJobBudgetLine.Quantity - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control PSAJobBudgetLineQuantity - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 1925599612 - Control 3416899324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 1925599612 - Control 283628627 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Cost (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control PSAJobBudgetLineTotalCostLCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1925599612 - Control 1620049162 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Type</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control PSAJobBudgetLine.Type - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control PSAJobBudgetLineType - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 1925599612 - Control 4001315556 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 1925599612 - Control 2051634151 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit Cost (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control PSAJobBudgetLineUnitCostLCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1925599612 - Control 2601703586 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Usage Cost (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control PSAJobBudgetLineUsageCostLCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1925599612 - Control 3486493195 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Copy Ext. Txt</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control SaveExtTxt - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Split Budget Line Dir. U. Cost - Control SaveExtTxtCtrl - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 4145585656 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Upd. Adv. Planning Entry Inv.</source>
@@ -17877,6 +17867,11 @@
           <source>Footer Text Right 7</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKBADocumentTextTranslation - Field HISFooter Text Right 7 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 189500197 - Field 1685586434 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 416096881">
+          <source>Purchase Order After Text</source>
+          <note from="Developer" annotates="general" priority="2">Nachtext EK-Bestellung</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKBADocumentTextTranslation - Field HISPurchaseOrderAfterText - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2535578152 - Field 2343907588 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3989418642">
           <source>Advance Credit Memo No.</source>

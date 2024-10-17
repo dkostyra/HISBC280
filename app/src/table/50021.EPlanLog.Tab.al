@@ -23,7 +23,7 @@ table 50021 "HISEPlan Log"
         {
             Caption = 'Type';
         }
-        field(5; "User ID"; Text[30])
+        field(5; "User ID"; Text[50])
         {
             Caption = 'User ID';
         }
@@ -71,6 +71,6 @@ table 50021 "HISEPlan Log"
     begin
         "Log Date" := Today;
         "Log Time" := Time;
-        "User ID" := UserId;
+        "User ID" := CopyStr(UserId, 1, MaxStrLen("User ID"));
     end;
 }

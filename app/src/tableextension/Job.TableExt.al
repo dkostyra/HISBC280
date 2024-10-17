@@ -623,18 +623,14 @@ tableextension 50038 HISJob extends Job
     var
         ZeroDateFormula: DateFormula;
         NoSeriesCode: Code[20];
-        C_HIS_CheckWarrantyDate1Err: Label '%1 is not allowed to be before %2.';
-        C_HIS_CheckWarrantyDate2Err: Label '%1 is not allowed to be after %2.';
-        C_KVS_ConfirmJobShipmentCreated: Label 'Job Shipment %1 created, do you want to modify the document?';
-        C_KVS_IndFieldCaptionTxt: Label 'Individual Field %1';
         InternalErrorErr: Label 'Internal Error. Parameter is not valid.';
 
     internal procedure AssistEditWithoutWriting(JobVar: Record Job): Boolean
     var
         JobsSetup: Record "Jobs Setup";
         SingleInstanceMgtLoc: Codeunit HISSingleInstanceManagement;
-        SelectedNumberSeries: Boolean;
         NoSeries: Codeunit "No. Series";
+        SelectedNumberSeries: Boolean;
     begin
         JobsSetup.Get();
         JobsSetup.TestField("Job Nos.");
@@ -718,7 +714,7 @@ tableextension 50038 HISJob extends Job
             Message(PurchOrdersExistMsg);
     end;
 
-    local procedure CheckUserPermissionJobStatus()
+    internal procedure CheckUserPermissionJobStatus()
     var
         UserSetup: Record "User Setup";
     begin
