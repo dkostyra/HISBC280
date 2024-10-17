@@ -47,7 +47,7 @@ table 50035 HISGuarantor
             Caption = 'E-Mail';
             ExtendedDatatype = EMail;
         }
-        field(10; "No. Series"; Code[10])
+        field(10; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
         }

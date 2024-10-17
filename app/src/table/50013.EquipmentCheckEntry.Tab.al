@@ -35,7 +35,7 @@ table 50013 "HISEquipment Check Entry"
                     EquipmentCheckEntry.SetRange("Equipment No.", "Equipment No.");
                     EquipmentCheckEntry.SetRange("Entry Type", EquipmentCheckEntry."Entry Type"::Handover);
                     EquipmentCheckEntry.SetFilter("Entry No.", '>%1', "Entry No.");
-                    if not EquipmentCheckEntry.FindFirst() then begin
+                    if EquipmentCheckEntry.IsEmpty then begin
                         Equipment.Get("Equipment No.");
                         Equipment."Responsible from" := "Entry Date";
                         Equipment.Modify();

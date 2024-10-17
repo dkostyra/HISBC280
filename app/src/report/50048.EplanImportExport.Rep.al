@@ -3,6 +3,7 @@ report 50048 "HISEplan Import Export"
     ApplicationArea = All;
     Caption = 'Eplan Import Export';
     ProcessingOnly = true;
+    UsageCategory = None;
 
     dataset
     {
@@ -10,12 +11,12 @@ report 50048 "HISEplan Import Export"
         {
             trigger OnAfterGetRecord()
             begin
-                case ImExType of
-                    ImExType::"Item Import":
-                        EPlanMgt.ImportEPlanItemXMLFile(ImExFileName);
-                    ImExType::"Item Export":
+                case ImExTypeVar of
+                    ImExTypeVar::"Item Import":
+                        EPlanMgt.ImportEPlanItemXMLFile(ImExFileNameVar);
+                    ImExTypeVar::"Item Export":
                         EPlanMgt.CreateEplanItemXMLFile();
-                    ImExType::"BOM Import":
+                    ImExTypeVar::"BOM Import":
                         ;
                 end;
             end;
@@ -28,13 +29,13 @@ report 50048 "HISEplan Import Export"
         {
             area(Content)
             {
-                field(ImExType; ImExType)
+                field(ImExType; ImExTypeVar)
                 {
                     ApplicationArea = All;
                     Caption = 'Import/Export';
                     OptionCaption = 'Item Import,Item Export,BOM Import';
                 }
-                field(ImExFileName; ImExFileName)
+                field(ImExFileName; ImExFileNameVar)
                 {
                     ApplicationArea = All;
                     Caption = 'Filename';
@@ -47,6 +48,6 @@ report 50048 "HISEplan Import Export"
 
     var
         EPlanMgt: Codeunit "HISEPlan Mgt";
-        ImExType: Option "Item Import","Item Export","BOM Import";
-        ImExFileName: Text[150];
+        ImExTypeVar: Option "Item Import","Item Export","BOM Import";
+        ImExFileNameVar: Text[150];
 }

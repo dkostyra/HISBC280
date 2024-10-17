@@ -209,7 +209,7 @@ table 50024 "HISAudit Header"
                     AuditHeader.SetRange("Document No.", "Document No.");
                     AuditHeader.SetFilter("No.", '<>%1', "No.");
                     AuditHeader.SetFilter("Audit Type Code", '<>%1', "Audit Type Code");
-                    if AuditHeader.FindFirst() then
+                    if not AuditHeader.IsEmpty then
                         if GuiAllowed then
                             Message(Text003, "Document Type", "Document No.");
                 end;
@@ -762,18 +762,6 @@ table 50024 "HISAudit Header"
         TestField(Status, Status::Open);
     end;
 
-    local procedure IsOnlyBoolean(): Boolean
-    var
-        AuditCode: Record "HISAudit Code";
-    begin
-        AuditCode.SetRange(Code, "Audit Type Code");
-        AuditCode.SetRange("YesNo Question", false);
-        if not AuditCode.IsEmpty then
-            exit(false)
-        else
-            exit(true);
-    end;
-
     local procedure SendAlertMail()
     var
         Customer: Record Customer;
@@ -788,7 +776,7 @@ table 50024 "HISAudit Header"
         SendMail: Boolean;
         BodyLabel: Label 'Audit %1 for %2 %3 treshold undercut, rated by %4 with total rating %5 (%6)';
         SubjectLabel: Label 'Audit %1 for %2 %3 treshold undercut (%4)';
-        Description: Text[80];
+        DescriptionVar: Text[100];
         Body: Text[250];
         Subject: Text[250];
     begin
@@ -809,18 +797,18 @@ table 50024 "HISAudit Header"
             exit;
         if "Audit Type" = "Audit Type"::Vendor then begin
             Vendor.Get("Audit Reference");
-            Description := Vendor.Name;
+            DescriptionVar := Vendor.Name;
         end;
         if "Audit Type" = "Audit Type"::Customer then begin
             Customer.Get("Audit Reference");
-            Description := Customer.Name;
+            DescriptionVar := Customer.Name;
         end;
         if "Audit Type" = "Audit Type"::Job then begin
             Job.Get("Audit Reference");
-            Description := Job.Description;
+            DescriptionVar := Job.Description;
         end;
-        Subject := StrSubstNo(SubjectLabel, "No.", Format("Audit Type"), "Audit Reference", Description);
-        Body := StrSubstNo(BodyLabel, "No.", Format("Audit Type"), "Audit Reference", "User ID", Round(Rating, 0.01), Description);
+        Subject := StrSubstNo(SubjectLabel, "No.", Format("Audit Type"), "Audit Reference", DescriptionVar);
+        Body := StrSubstNo(BodyLabel, "No.", Format("Audit Type"), "Audit Reference", "User ID", Round(Rating, 0.01), DescriptionVar);
         //Mail.CreateMessage('NAV System', 'NoReply@hoermann-gruppe.com', AuditType."Mail Recipient", tSubject, tBody, true);
         Mail.Create(AuditType."Mail Recipient", Subject, Body);
 

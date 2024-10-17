@@ -45,6 +45,5 @@ page 50003 HISPageMetadata
             }
         }
     }
-    var
-        UserManagement: Codeunit HISUserManagement;
+
 }

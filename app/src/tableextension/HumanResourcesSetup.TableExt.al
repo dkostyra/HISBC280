@@ -37,8 +37,4 @@ tableextension 50087 "HISHuman Resources Setup" extends "Human Resources Setup"
         then
             Error(C_WflIsActivErr, WorkflowSetupLoc.TableCaption, Rec.FieldCaption("HISUse Agiles Workflow"), Rec.TableCaption, Rec."HISUse Agiles Workflow");
     end;
-
-    local procedure _KVSF_()
-    begin
-    end;
 }

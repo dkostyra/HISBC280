@@ -133,7 +133,7 @@ table 50034 "HISGuarantee Statement"
         {
             Caption = 'without a reduction clause';
         }
-        field(20; "Cust. Vend. Name"; Text[50])
+        field(20; "Cust. Vend. Name"; Text[100])
         {
             Caption = 'Cust./Vend. Name';
             Editable = false;

@@ -226,7 +226,7 @@ tableextension 50009 HISItem extends Item
             if Item."Item Category Code" <> '' then
                 if ItemCategory.Get(Item."Item Category Code") then
                     if ItemCategory."Parent Category" <> '' then begin
-                        NewNo2 := CopyStr(ItemCategory.Code, 2, 1) + CopyStr(ItemCategory.Code, 1, 1) + Item."No.";
+                        NewNo2 := CopyStr(CopyStr(ItemCategory.Code, 2, 1) + CopyStr(ItemCategory.Code, 1, 1) + Item."No.", 1, MaxStrLen((NewNo2)));
                         if Item."No. 2" <> NewNo2 then begin
                             Item."No. 2" := NewNo2;
                             Item.Modify();

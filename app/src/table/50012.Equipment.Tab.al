@@ -811,7 +811,6 @@ table 50012 HISEquipment
         BreakLabel: Label 'Processing has been interrupted.';
         ErrAlreadyExistsLabel: Label '%1 %2 %3 already exists!';
         ErrDimensionExistsLabel: Label 'Dimension %1 already exists.';
-        ErrEntryExistsLabel: Label '%1 %2 %3 cannot be changed because of existing entries!';
         ErrFixAssetExistsLabel: Label 'Fixed Asset %1 already exists.';
         ErrMainEquipmentNoLabel: Label 'It is not possible to assign Equipment No. %1 as Main Equipment.';
         ErrResourceExistsLabel: Label 'Resource %1 already exists.';

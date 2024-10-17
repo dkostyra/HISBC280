@@ -113,10 +113,6 @@ tableextension 50148 "HISKVSPSAJob Document Header" extends "KVSPSAJob Document 
         end;
     end;
 
-    local procedure _KVSF_()
-    begin
-    end;
-
     local procedure GetSalesPersonCode(): Code[20]
     var
         UserSetup: Record "User Setup";
