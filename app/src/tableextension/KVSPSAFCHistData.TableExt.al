@@ -25,7 +25,7 @@ tableextension 50166 "HISKVSPSAFC Hist. Data" extends "KVSPSAFC Hist. Data"
     begin
         FCHistDataAdd.Reset();
         FCHistDataAdd.SetRange(EntryNo, Rec."Entry No.");
-        FCHistDataAdd.Delete(true);
+        FCHistDataAdd.DeleteAll(true);
     end;
 
     [InherentPermissions(PermissionObjectType::TableData, Database::HISFCHistDataAdd, 'IM')]

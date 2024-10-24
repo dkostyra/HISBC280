@@ -7,7 +7,7 @@ tableextension 50204 "HISKVSPSA Job Budget Entry" extends "KVSPSA Job Budget Ent
     begin
         JobBudgetEntryAdd.Reset();
         JobBudgetEntryAdd.SetRange(EntryNo, Rec."Entry No.");
-        JobBudgetEntryAdd.Delete(true);
+        JobBudgetEntryAdd.DeleteAll(true);
     end;
 
     [InherentPermissions(PermissionObjectType::TableData, Database::HISJobBudgetEntryAdd, 'IM')]
