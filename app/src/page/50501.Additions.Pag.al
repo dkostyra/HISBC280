@@ -48,11 +48,8 @@ page 50501 HISAdditions
         }
         area(Promoted)
         {
-            group(Category_New)
+            actionref(Rates_Promoted; Rates)
             {
-                actionref(Rates_Promoted; Rates)
-                {
-                }
             }
             group(Category_Process)
             {
