@@ -41,7 +41,7 @@ tableextension 50039 "HISJob Ledger Entry" extends "Job Ledger Entry"
     begin
         JobLedgerEntryAdd.Reset();
         JobLedgerEntryAdd.SetRange(EntryNo, Rec."Entry No.");
-        JobLedgerEntryAdd.Delete(true);
+        JobLedgerEntryAdd.DeleteAll(true);
     end;
 
     [InherentPermissions(PermissionObjectType::TableData, Database::HISJobLedgerEntryAdd, 'IM')]

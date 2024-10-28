@@ -7,7 +7,7 @@ tableextension 50208 "HISKVSPSA Job Account Entry" extends "KVSPSA Job Account E
     begin
         JobAccountEntryAdd.Reset();
         JobAccountEntryAdd.SetRange(EntryNo, Rec."Entry No.");
-        JobAccountEntryAdd.Delete(true);
+        JobAccountEntryAdd.DeleteAll(true);
     end;
 
     [InherentPermissions(PermissionObjectType::TableData, Database::HISJobAccountEntryAdd, 'IM')]
