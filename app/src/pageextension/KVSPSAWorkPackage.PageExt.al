@@ -16,6 +16,10 @@ pageextension 50258 "HISKVSPSAWork Package" extends "KVSPSAWork Package"
                 {
                     ApplicationArea = All;
                 }
+                field("HISSales Budget Blocked"; Rec."HISSales Budget Blocked")
+                {
+                    ApplicationArea = All;
+                }
                 field("HISDiffer. Budget Calculation"; Rec."HISDiffer. Budget Calculation")
                 {
                     ApplicationArea = All;

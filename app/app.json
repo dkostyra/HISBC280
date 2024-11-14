@@ -215,6 +215,12 @@
       "name": "HIS_AddOn Agiles",
       "publisher": "Hörmann Informationssysteme",
       "version": "24.4.0.0"
+    },
+    {
+      "id": "68e13fa3-217a-4be0-9141-99e5bf0ca818",
+      "name": "Email - SMTP Connector",
+      "publisher": "Microsoft",
+      "version": "24.4.22295.22925"
     }
   ],
   "idRanges": [

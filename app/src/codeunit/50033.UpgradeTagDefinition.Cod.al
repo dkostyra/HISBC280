@@ -1,0 +1,166 @@
+codeunit 50033 HISUpgradeTagDefinition
+{
+    internal procedure AddAllUpgradeTagsForInstallCompany()
+    var
+        UpgradeTag: Codeunit "Upgrade Tag";
+    begin
+        if not UpgradeTag.HasUpgradeTag(SetExtendedPurchasePrices()) then
+            UpgradeTag.SetUpgradeTag(SetExtendedPurchasePrices());
+        if not UpgradeTag.HasUpgradeTag(SetExtendedSalesPrices()) then
+            UpgradeTag.SetUpgradeTag(SetExtendedSalesPrices());
+        if not UpgradeTag.HasUpgradeTag(DeleteEmptyItemPurchasePrices()) then
+            UpgradeTag.SetUpgradeTag(DeleteEmptyItemPurchasePrices());
+        if not UpgradeTag.HasUpgradeTag(SetFeatureToNewPriceLogic()) then
+            UpgradeTag.SetUpgradeTag(SetFeatureToNewPriceLogic());
+        if not UpgradeTag.HasUpgradeTag(CheckNewPriceLists()) then
+            UpgradeTag.SetUpgradeTag(CheckNewPriceLists());
+        if not UpgradeTag.HasUpgradeTag(UpdateAdditions()) then
+            UpgradeTag.SetUpgradeTag(UpdateAdditions());
+        if not UpgradeTag.HasUpgradeTag(UpdateCompanyInformation()) then
+            UpgradeTag.SetUpgradeTag(UpdateCompanyInformation());
+        if not UpgradeTag.HasUpgradeTag(UpdateJobsSetup()) then
+            UpgradeTag.SetUpgradeTag(UpdateJobsSetup());
+        if not UpgradeTag.HasUpgradeTag(UpdateaWFJobQueue()) then
+            UpgradeTag.SetUpgradeTag(UpdateaWFJobQueue());
+        if not UpgradeTag.HasUpgradeTag(ActivateContinia()) then
+            UpgradeTag.SetUpgradeTag(ActivateContinia());
+        if not UpgradeTag.HasUpgradeTag(CreateOPPSetup()) then
+            UpgradeTag.SetUpgradeTag(CreateOPPSetup());
+        if not UpgradeTag.HasUpgradeTag(UpdateGLAccountSetup()) then
+            UpgradeTag.SetUpgradeTag(UpdateGLAccountSetup());
+        if not UpgradeTag.HasUpgradeTag(UpdateReportSelections()) then
+            UpgradeTag.SetUpgradeTag(UpdateReportSelections());
+        if not UpgradeTag.HasUpgradeTag(UpdateJobs()) then
+            UpgradeTag.SetUpgradeTag(UpdateJobs());
+    end;
+
+    internal procedure UpdateJobs(): Code[250]
+    var
+        TagNameLok: Label 'HIS Update Adv. Planning Level in Jobs to "Job"';
+    begin
+        exit(TagNameLok);
+    end;
+
+    internal procedure UpdateReportSelections(): Code[250]
+    var
+        TagNameLok: Label 'HIS Update Report Selections to Master Layout';
+    begin
+        exit(TagNameLok);
+    end;
+
+    internal procedure UpdatePurchSetup(): Code[250]
+    var
+        TagNameTok: Label 'HIS Update Purchases & Payables Setup', Locked = true;
+    begin
+        exit(TagNameTok);
+    end;
+
+    internal procedure UpdateSalesSetup(): Code[250]
+    var
+        TagNameTok: label 'HIS Update Sales & Receivables Setup', Locked = true;
+    begin
+        exit(TagNameTok);
+    end;
+
+    internal procedure UpdateGLAccountSetup(): Code[250]
+    var
+        TagNameTok: Label 'HIS Update G/L Account Setup', Locked = true;
+    begin
+        exit(TagNameTok);
+    end;
+
+    internal procedure CreateOPPSetup(): Code[250]
+    var
+        TagNameTok: Label 'HIS Create OPP Setup', Locked = true;
+    begin
+        exit(TagNameTok);
+    end;
+
+    internal procedure ActivateContinia(): Code[250]
+    var
+        TagNameTok: Label 'HIS Activate Continia', Locked = true;
+    begin
+        exit(TagNameTok);
+    end;
+
+    internal procedure UpdateaWFJobQueue(): Code[250]
+    var
+        TagNameTok: Label 'HIS Update aWF Job Queue', Locked = true;
+    begin
+        exit(TagNameTok);
+    end;
+
+    internal procedure UpdateJobsSetup(): Code[250]
+    var
+        TagNameTok: Label 'HIS Update Jobs Setup', Locked = true;
+    begin
+        exit(TagNameTok);
+    end;
+
+    internal procedure UpdateCompanyInformation(): Code[250]
+    var
+        TagNameTok: Label 'HIS Update Company Information', Locked = true;
+    begin
+        exit(TagNameTok);
+    end;
+
+    internal procedure SetExtendedPurchasePrices(): Code[250]
+    var
+        TagNameTok: Label 'HIS Set new Price logic purchase', Locked = true;
+    begin
+        exit(TagNameTok);
+    end;
+
+    internal procedure SetExtendedSalesPrices(): Code[250]
+    var
+        TagNameTok: Label 'HIS Set new Price logic sales', Locked = true;
+    begin
+        exit(TagNameTok);
+    end;
+
+    internal procedure UpdateAdditions(): Code[250]
+    var
+        TagNameTok: Label 'HIS Update Additions', Locked = true;
+    begin
+        exit(TagNameTok);
+    end;
+
+    internal procedure DeleteEmptyItemPurchasePrices(): Code[250]
+    var
+        TagNameTok: Label 'HIS Delete empty Purchase prices', Locked = true;
+    begin
+        exit(TagNameTok);
+    end;
+
+    internal procedure SetFeatureToNewPriceLogic(): Code[250]
+    var
+        TagNameTok: Label 'HIS Set Feature to new Price logic', Locked = true;
+    begin
+        exit(TagNameTok);
+    end;
+
+    internal procedure CheckNewPriceLists(): Code[250]
+    var
+        TagNameTok: Label 'HIS Check and activate new price list', Locked = true;
+    begin
+        exit(TagNameTok);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
+    local procedure OnGetPerCompanyUpgradeTagsUpgradeTag(var PerCompanyUpgradeTags: List of [Code[250]])
+    begin
+
+        PerCompanyUpgradeTags.Add(SetExtendedPurchasePrices());
+        PerCompanyUpgradeTags.Add(SetExtendedSalesPrices());
+        PerCompanyUpgradeTags.Add(DeleteEmptyItemPurchasePrices());
+        PerCompanyUpgradeTags.Add(SetFeatureToNewPriceLogic());
+        PerCompanyUpgradeTags.Add(CheckNewPriceLists());
+        PerCompanyUpgradeTags.Add(UpdateAdditions());
+        PerCompanyUpgradeTags.Add(UpdateCompanyInformation());
+        PerCompanyUpgradeTags.Add(UpdateJobsSetup());
+        PerCompanyUpgradeTags.Add(UpdateaWFJobQueue());
+        PerCompanyUpgradeTags.Add(ActivateContinia());
+        PerCompanyUpgradeTags.Add(CreateOPPSetup());
+        PerCompanyUpgradeTags.Add(UpdateGLAccountSetup());
+    end;
+}

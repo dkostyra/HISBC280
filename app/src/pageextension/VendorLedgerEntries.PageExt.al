@@ -2,16 +2,7 @@ pageextension 50013 "HISVendor Ledger Entries" extends "Vendor Ledger Entries"
 {
     layout
     {
-        addafter("Bal. Account No.")
-        {
-            field("BalAcc(250,FALSE,FALSE,FALSE)"; BalAcc(250, false, false, false))
-            {
-                ApplicationArea = All;
-                Caption = 'Balance Accounts';
-                Visible = false;
-            }
-        }
-        addafter("OPP Installment Entry")
+        addafter("Posting Date")
         {
             field("HISDocument Date"; Rec."Document Date")
             {
@@ -28,20 +19,20 @@ pageextension 50013 "HISVendor Ledger Entries" extends "Vendor Ledger Entries"
                 ApplicationArea = All;
                 Editable = false;
             }
-            part(VendorNotesSub; "HISVendor Notes Sub")
-            {
-                ApplicationArea = All;
-                Editable = false;
-                ShowFilter = false;
-                UpdatePropagation = Both;
-            }
+            // part(VendorNotesSub; "HISVendor Notes Sub")
+            // {
+            //     ApplicationArea = All;
+            //     Editable = false;
+            //     ShowFilter = false;
+            //     UpdatePropagation = Both;
+            // }
         }
     }
 
-    trigger OnAfterGetCurrRecord()
-    begin
-        CurrPage.VendorNotesSub.Page.SetVendor(Rec."Vendor No.");
-    end;
+    // trigger OnAfterGetCurrRecord()
+    // begin
+    //     CurrPage.VendorNotesSub.Page.SetVendor(Rec."Vendor No.");
+    // end;
 
     var
         C_GL001: Label 'C:';

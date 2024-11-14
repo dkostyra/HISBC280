@@ -737,6 +737,7 @@ report 50053 HISX2Excel
         RefFieldRef6: FieldRef;
         RefFieldRef7: FieldRef;
     begin
+        GlobalLanguage(1033);
         if pExMap."Related to Position" <> 0 then begin
 
             pRefExMap.Get(ExMapHeader."Nr.", pExMap."Related to Position");
@@ -789,6 +790,7 @@ report 50053 HISX2Excel
             end;
             RefRecRef.Close();
         end;
+        GlobalLanguage(1031);
         if pRefExMap."Related to Position" = 0 then
             RefRecFound := true;
         exit(RefRecFound);
