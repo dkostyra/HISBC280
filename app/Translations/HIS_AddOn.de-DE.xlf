@@ -2325,12 +2325,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment - NamedType ErrDimensionExistsLabel</note>
         </trans-unit>
-        <trans-unit id="Table 822750188 - NamedType 2861263585" size-unit="char" translate="yes" xml:space="preserve">
-          <source>%1 %2 %3 cannot be changed because of existing entries!</source>
-          <target>%1 %2 %3 kann nicht geändert werden, da bereits Posten vorhanden sind!</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment - NamedType ErrEntryExistsLabel</note>
-        </trans-unit>
         <trans-unit id="Table 822750188 - NamedType 112229536" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fixed Asset %1 already exists.</source>
           <target>Anlage %1 existiert bereits.</target>
@@ -10094,6 +10088,18 @@
           <target>Startdatum muss in Codeunit 50047 angegeben werden.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISTVTimeCalculations - Method CheckDate - NamedType C_PSA_StartDateMissingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3282823319 - Method 365219391 - NamedType 1180359359" size-unit="char" translate="yes" xml:space="preserve">
+          <source>HIS Update Adv. Planning Level in Jobs to "Job"</source>
+          <target>HIS Anzahlungsplanebene in Projekten auf "Projekt" setzen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpgradeTagDefinition - Method UpdateJobs - NamedType TagNameLok</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3282823319 - Method 3893172872 - NamedType 1180359359" size-unit="char" translate="yes" xml:space="preserve">
+          <source>HIS Update Report Selections to Master Layout</source>
+          <target>HIS Berichtsauswahl auf Masterlayout umstellen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpgradeTagDefinition - Method UpdateReportSelections - NamedType TagNameLok</note>
         </trans-unit>
         <trans-unit id="Codeunit 3801623964 - Method 2964737010 - NamedType 335623757" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 is related to %2 %3 and/or %5 is related to %2 %6. Your identification is setup to process from %2 %4.</source>
@@ -19695,12 +19701,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISVendor Ledger Entries - Method BalAccTextAdd - NamedType CommaLbl</note>
         </trans-unit>
-        <trans-unit id="PageExtension 182869059 - Control 4144652811 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1567633909">
-          <source>Balance Accounts</source>
-          <target>Gegenkonten</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISVendor Ledger Entries - Control BalAcc(250,FALSE,FALSE,FALSE) - Property Caption</note>
-        </trans-unit>
         <trans-unit id="PageExtension 2519421448 - Control 1832719189 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4194195770">
           <source>Cannot be filtered</source>
           <target>Kann nicht gefiltert werden</target>
@@ -20660,30 +20660,6 @@
           <target>Kreditorenname</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISItem Vendor - Field HISVendor Name - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2726803303 - NamedType 4269198877" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 2726803303">
-          <source>%1 is not allowed to be before %2.</source>
-          <target>%1 darf nicht kleiner sein als %2.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - NamedType C_HIS_CheckWarrantyDate1Err</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2726803303 - NamedType 653480268" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 2726803303">
-          <source>%1 is not allowed to be after %2.</source>
-          <target>%1 darf nicht größer sein als %2.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - NamedType C_HIS_CheckWarrantyDate2Err</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2726803303 - NamedType 1231357140" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 2726803303">
-          <source>Job Shipment %1 created, do you want to modify the document?</source>
-          <target>Der Projektlieferschein %1 wurde erstellt, wollen Sie den Beleg bearbeiten?</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - NamedType C_KVS_ConfirmJobShipmentCreated</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2726803303 - NamedType 2350676438" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 2726803303">
-          <source>Individual Field %1</source>
-          <target>Individual Feld %1</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - NamedType C_KVS_IndFieldCaptionTxt</note>
         </trans-unit>
         <trans-unit id="TableExtension 2726803303 - NamedType 1829233446" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 2726803303">
           <source>Internal Error. Parameter is not valid.</source>
