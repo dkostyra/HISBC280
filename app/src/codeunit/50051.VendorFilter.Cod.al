@@ -9,9 +9,9 @@ codeunit 50051 HISVendorFilter
             exit;
         rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
-            Vendor.FilterGroup(2);
+            Vendor.FilterGroup := 50000;
             Vendor.SetFilter("No.", rPurchSetup."HISVendor Filter");
-            Vendor.FilterGroup(0);
+            Vendor.FilterGroup := 0;
         end;
     end;
 
@@ -23,9 +23,9 @@ codeunit 50051 HISVendorFilter
             exit;
         rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
-            Contact.FilterGroup(2);
+            Contact.FilterGroup := 50000;
             Contact.SetRange("KVSKBA Internal", false);
-            Contact.FilterGroup(0);
+            Contact.FilterGroup := 0;
         end;
     end;
 
@@ -38,9 +38,9 @@ codeunit 50051 HISVendorFilter
             exit;
         rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
-            PurchaseHeaderArchive.FilterGroup(2);
+            PurchaseHeaderArchive.FilterGroup := 50000;
             PurchaseHeaderArchive.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
-            PurchaseHeaderArchive.FilterGroup(0);
+            PurchaseHeaderArchive.FilterGroup := 0;
         end;
     end;
 
@@ -53,9 +53,9 @@ codeunit 50051 HISVendorFilter
             exit;
         rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
-            PurchCrMemoHeader.FilterGroup(2);
+            PurchCrMemoHeader.FilterGroup := 50000;
             PurchCrMemoHeader.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
-            PurchCrMemoHeader.FilterGroup(0);
+            PurchCrMemoHeader.FilterGroup := 0;
         end;
     end;
 
@@ -68,9 +68,9 @@ codeunit 50051 HISVendorFilter
             exit;
         rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
-            PurchInvHeader.FilterGroup(2);
+            PurchInvHeader.FilterGroup := 50000;
             PurchInvHeader.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
-            PurchInvHeader.FilterGroup(0);
+            PurchInvHeader.FilterGroup := 0;
         end;
     end;
 
@@ -82,9 +82,9 @@ codeunit 50051 HISVendorFilter
             exit;
         rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
-            PurchRcptHeader.FilterGroup(2);
+            PurchRcptHeader.FilterGroup := 50000;
             PurchRcptHeader.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
-            PurchRcptHeader.FilterGroup(0);
+            PurchRcptHeader.FilterGroup := 0;
         end;
     end;
 
@@ -97,9 +97,9 @@ codeunit 50051 HISVendorFilter
             exit;
         rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
-            PurchaseHeader.FilterGroup(2);
+            PurchaseHeader.FilterGroup := 50000;
             PurchaseHeader.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
-            PurchaseHeader.FilterGroup(0);
+            PurchaseHeader.FilterGroup := 0;
         end;
     end;
 
@@ -112,9 +112,9 @@ codeunit 50051 HISVendorFilter
             exit;
         rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
-            PurchaseLine.FilterGroup(2);
+            PurchaseLine.FilterGroup := 50000;
             PurchaseLine.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
-            PurchaseLine.FilterGroup(0);
+            PurchaseLine.FilterGroup := 0;
         end;
     end;
 
