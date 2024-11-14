@@ -2,7 +2,7 @@ codeunit 50130 HISExtDimensionMgt
 {
     procedure UpdateDimensionInExistingSet(OldDimensionSetIDPar: Integer; NewDimensionCodePar: Code[20]; NewDimensionValueCodePar: Code[20]; FromDeletePar: Boolean; TypePar: Integer): Integer
     var
-        DimSetEntryTEMPLoc: Record "Dimension Set Entry";
+        TempDimSetEntry: Record "Dimension Set Entry" temporary;
         DimMgt: Codeunit DimensionManagement;
     // C_GL003: TextConst('You must specify a Dimension');
     // C_GL004: TextConst('You must specify a Dimension Value');
@@ -10,7 +10,7 @@ codeunit 50130 HISExtDimensionMgt
 
     begin
         // Start GL001.sst
-        DimSetEntryTEMPLoc.DeleteAll();
+        TempDimSetEntry.DeleteAll();
 
         if NewDimensionCodePar = '' then
             Error('You must specify a Dimension');
@@ -19,31 +19,31 @@ codeunit 50130 HISExtDimensionMgt
         if TypePar = 0 then
             Error('What should be done?');
         // Fill Temporary Table
-        DimMgt.GetDimensionSet(DimSetEntryTEMPLoc, OldDimensionSetIDPar);
+        DimMgt.GetDimensionSet(TempDimSetEntry, OldDimensionSetIDPar);
         if FromDeletePar then begin
             // Dimension Value is not important!
-            DimSetEntryTEMPLoc.SetRange("Dimension Code", NewDimensionCodePar);
-            if DimSetEntryTEMPLoc.FindFirst() then
-                DimSetEntryTEMPLoc.Delete(false);
+            TempDimSetEntry.SetRange("Dimension Code", NewDimensionCodePar);
+            if TempDimSetEntry.FindFirst() then
+                TempDimSetEntry.Delete(false);
         end else begin
-            DimSetEntryTEMPLoc.SetRange("Dimension Code", NewDimensionCodePar);
+            TempDimSetEntry.SetRange("Dimension Code", NewDimensionCodePar);
             // Delete
-            if DimSetEntryTEMPLoc.FindFirst() then begin
+            if TempDimSetEntry.FindFirst() then begin
                 if TypePar = 2 then begin
-                    DimSetEntryTEMPLoc.Validate("Dimension Code", NewDimensionCodePar);
-                    DimSetEntryTEMPLoc.Validate("Dimension Value Code", NewDimensionValueCodePar);
-                    DimSetEntryTEMPLoc.Modify(false);
+                    TempDimSetEntry.Validate("Dimension Code", NewDimensionCodePar);
+                    TempDimSetEntry.Validate("Dimension Value Code", NewDimensionValueCodePar);
+                    TempDimSetEntry.Modify(false);
                 end;
             end else begin
                 // insert new
-                DimSetEntryTEMPLoc."Dimension Set ID" := OldDimensionSetIDPar;
-                DimSetEntryTEMPLoc.Validate("Dimension Code", NewDimensionCodePar);
-                DimSetEntryTEMPLoc.Validate("Dimension Value Code", NewDimensionValueCodePar);
-                DimSetEntryTEMPLoc.Insert(false);
+                TempDimSetEntry."Dimension Set ID" := OldDimensionSetIDPar;
+                TempDimSetEntry.Validate("Dimension Code", NewDimensionCodePar);
+                TempDimSetEntry.Validate("Dimension Value Code", NewDimensionValueCodePar);
+                TempDimSetEntry.Insert(false);
             end;
         end;
         // Finish, now get new DimensionSetID for Buffertable
-        exit(DimMgt.GetDimensionSetID(DimSetEntryTEMPLoc));
+        exit(DimMgt.GetDimensionSetID(TempDimSetEntry));
         // Stop GL001.sst
     end;
 
