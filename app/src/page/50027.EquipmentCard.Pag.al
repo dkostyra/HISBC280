@@ -680,8 +680,8 @@ page 50027 "HISEquipment Card"
                         Resource: Record Resource;
                         ResourceList: Page "Resource List";
                     begin
-                        if Rec.Type = Rec.Type::Resource then
-                            Error(ErrTypeResource, EquipmentCheckEntry."Entry Type"::Handover);
+                        if Rec.Type in [Rec.Type::Resource, rec.type::"Occupational Safety"] then
+                            Error(ErrTypeResource, Rec.Type, EquipmentCheckEntry."Entry Type"::Handover);
                         ResourceList.LookupMode(true);
                         if ResourceList.RunModal() = Action::LookupOK then begin
                             ResourceList.GetRecord(Resource);
@@ -702,8 +702,8 @@ page 50027 "HISEquipment Card"
                     var
                         EquipmentCheckEntry: Record "HISEquipment Check Entry";
                     begin
-                        if Rec.Type = Rec.Type::Resource then
-                            Error(ErrTypeResource, EquipmentCheckEntry."Entry Type"::Repair);
+                        if Rec.Type in [Rec.Type::Resource, rec.type::"Occupational Safety"] then
+                            Error(ErrTypeResource, Rec.type, EquipmentCheckEntry."Entry Type"::Repair);
                         EquipmentCheckEntry.Init();
                         EquipmentCheckEntry."Equipment No." := Rec."Equipment No.";
                         EquipmentCheckEntry."Entry Type" := EquipmentCheckEntry."Entry Type"::Repair;
@@ -730,8 +730,8 @@ page 50027 "HISEquipment Card"
                         EquipmentCheckEntry: Record "HISEquipment Check Entry";
                     begin
 
-                        if Rec.Type = Rec.Type::Resource then
-                            Error(ErrTypeResource, EquipmentCheckEntry."Entry Type"::Scrapped);
+                        if Rec.Type in [Rec.Type::Resource, rec.type::"Occupational Safety"] then
+                            Error(ErrTypeResource, rec.Type, EquipmentCheckEntry."Entry Type"::Scrapped);
                         if not Confirm(ConfTextScrapped) then
                             exit;
                         EquipmentCheckEntry.Init();
@@ -777,8 +777,8 @@ page 50027 "HISEquipment Card"
                             Resource: Record Resource;
                             LocationList: Page "EquipmentLocationList";
                         begin
-                            if Rec.Type = Rec.Type::Resource then
-                                Error(ErrTypeResource, EquipmentCheckEntry."Entry Type"::Return);
+                            if Rec.Type in [Rec.Type::Resource, rec.type::"Occupational Safety"] then
+                                Error(ErrTypeResource, Rec.Type, EquipmentCheckEntry."Entry Type"::Return);
                             LocationList.LookupMode(true);
                             if LocationList.RunModal() = Action::LookupOK then begin
                                 LocationList.GetRecord(Location);
@@ -821,8 +821,8 @@ page 50027 "HISEquipment Card"
                         var
                             EquipmentCheckEntry: Record "HISEquipment Check Entry";
                         begin
-                            if Rec.Type = Rec.Type::Resource then
-                                Error(ErrTypeResource, EquipmentCheckEntry."Entry Type"::Return);
+                            if Rec.Type in [Rec.Type::Resource, rec.type::"Occupational Safety"] then
+                                Error(ErrTypeResource, Rec.Type, EquipmentCheckEntry."Entry Type"::Return);
                             EquipmentCheckEntry.Init();
                             EquipmentCheckEntry."Equipment No." := Rec."Equipment No.";
                             EquipmentCheckEntry."Entry Type" := EquipmentCheckEntry."Entry Type"::Return;
@@ -1140,7 +1140,7 @@ page 50027 "HISEquipment Card"
         ConfTextScrapped: Label 'All open Test Entries will be closed. Dou you want to continue?';
         ErrResourceIsResponsible: Label 'Resource %1 is already responsible.';
         ErrTestTypeExists: Label 'Test %1 already exists.';
-        ErrTypeResource: Label 'Type Resource is not allowed for %1.';
+        ErrTypeResource: Label 'Type %1 is not allowed for %2.';
 
     local procedure HISGetNextTestType(): Code[20]
     var

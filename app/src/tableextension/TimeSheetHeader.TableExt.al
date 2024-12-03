@@ -7,7 +7,7 @@ tableextension 50062 HISTimeSheetHeader extends "Time Sheet Header"
     begin
         EmployeeTVX.SetRange("Employee No. - Resource", Rec."Resource No.");
         if EmployeeTVX.FindFirst() then begin
-            EmployeePlanningTVX.Def(EmployeeTVX."No.", EmployeeTVX."ID No.", EmployeeTVX.Name, 0D, false);
+            EmployeePlanningTVX.Def(EmployeeTVX."No.", EmployeeTVX."ID No.", EmployeeTVX.Name, WorkDate(), false);
             EmployeePlanningTVX.Run();
         end;
     end;

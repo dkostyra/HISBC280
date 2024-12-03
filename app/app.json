@@ -2,7 +2,7 @@
   "id": "954ddd8a-6323-427b-ac03-ff6169d83c6f",
   "name": "HIS_AddOn",
   "publisher": "Hörmann Informationssysteme",
-  "version": "24.4.0.20240926",
+  "version": "24.4.0.20241126",
   "brief": "Hörmann Functionality",
   "description": "All functionality needed by Hörmann Group.",
   "privacyStatement": "https://www.hoermann-gruppe.com/de/datenschutz",
@@ -219,6 +219,12 @@
     {
       "id": "68e13fa3-217a-4be0-9141-99e5bf0ca818",
       "name": "Email - SMTP Connector",
+      "publisher": "Microsoft",
+      "version": "24.4.22295.22925"
+    },
+    {
+      "id": "63ca2fa4-4f03-4f2b-a480-172fef340d3f",
+      "name": "System Application",
       "publisher": "Microsoft",
       "version": "24.4.22295.22925"
     }
