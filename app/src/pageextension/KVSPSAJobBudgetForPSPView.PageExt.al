@@ -178,6 +178,11 @@ pageextension 50224 HISKVSPSAJobBudgetForPSPView extends KVSPSAJobBudgetForPSPVi
                 ApplicationArea = All;
                 Visible = false;
             }
+            field(HISCreatedByName; GetUserNamefromGUID(Rec.SystemCreatedBy))
+            {
+                ApplicationArea = all;
+                Caption = 'Created by Name';
+            }
         }
     }
     actions
@@ -200,4 +205,14 @@ pageextension 50224 HISKVSPSAJobBudgetForPSPView extends KVSPSAJobBudgetForPSPVi
             }
         }
     }
+    local procedure GetUserNamefromGUID(MyGUID: Guid): Text
+    var
+        UserSetup: Record "User Setup";
+    begin
+        UserSetup.SetRange(SystemId, MyGUID);
+        IF UserSetup.FindFirst() then
+            exit(UserSetup."HISUser Full Name")
+        else
+            exit('');
+    end;
 }

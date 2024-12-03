@@ -11362,8 +11362,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page HISEquipment Card - NamedType ErrTestTypeExists</note>
         </trans-unit>
         <trans-unit id="Page 2001824408 - NamedType 2542491769" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Type Resource is not allowed for %1.</source>
-          <target>Für Typ Ressource ist %1 nicht möglich.</target>
+          <source>Type %1 is not allowed for %2.</source>
+          <target>Für Typ %1 ist %2 nicht möglich.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISEquipment Card - NamedType ErrTypeResource</note>
         </trans-unit>
@@ -17900,6 +17900,12 @@
           <target>Firmenstandorte</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISCompany Information - Action HISCompanyLocations - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3153959643 - Action 666437677 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3469146285">
+          <source>Set Master Layout Report Selection</source>
+          <target>Masterlayout für alle Berichte setzen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISCompany Information - Action SetMasterReportSelections - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3153959643 - Control 745887556 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3469146285">
           <source>HIS Document Settings</source>

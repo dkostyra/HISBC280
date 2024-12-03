@@ -35,14 +35,14 @@ page 50010 "HISAssigned Attributes"
         Rec."Sub Reference" := GlobalSubReference;
     end;
 
-    trigger OnOpenPage()
-    begin
-        Rec.FilterGroup(0);
-        Rec.SetRange("Table No.", GlobalTableNo);
-        Rec.SetRange(Reference, GlobalReference);
-        Rec.SetRange("Sub Reference", GlobalSubReference);
-        Rec.FilterGroup(2);
-    end;
+    // trigger OnOpenPage()
+    // begin
+    //     Rec.FilterGroup(0);
+    //     Rec.SetRange("Table No.", GlobalTableNo);
+    //     Rec.SetRange(Reference, GlobalReference);
+    //     Rec.SetRange("Sub Reference", GlobalSubReference);
+    //     Rec.FilterGroup(2);
+    // end;
 
     var
         GlobalReference: Code[20];

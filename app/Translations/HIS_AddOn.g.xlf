@@ -9469,7 +9469,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page HISEquipment Card - NamedType ErrTestTypeExists</note>
         </trans-unit>
         <trans-unit id="Page 2001824408 - NamedType 2542491769" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Type Resource is not allowed for %1.</source>
+          <source>Type %1 is not allowed for %2.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISEquipment Card - NamedType ErrTypeResource</note>
         </trans-unit>
@@ -14918,6 +14918,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISCompany Information - Action HISCompanyLocations - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3153959643 - Action 666437677 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3469146285">
+          <source>Set Master Layout Report Selection</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISCompany Information - Action SetMasterReportSelections - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 3153959643 - Control 745887556 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3469146285">
           <source>HIS Document Settings</source>
           <note from="Developer" annotates="general" priority="2">HIS Belegeinstellungen</note>
@@ -15642,6 +15647,11 @@
           <source>Split Line by Direct Unit Cost</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudgetForPSPView - Action HISKVSSplitLines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 4061712067 - Control 51948442 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3048230421">
+          <source>Created by Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudgetForPSPView - Control HISCreatedByName - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 725502991 - Action 1405337935 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3397354827">
           <source>Job-Template</source>

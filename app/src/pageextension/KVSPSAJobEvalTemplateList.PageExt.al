@@ -720,13 +720,13 @@ pageextension 50212 HISKVSPSAJobEvalTemplateList extends "KVSPSAJob Eval. Templa
             repeat
                 for k := 1 to 4 do begin
                     if k = 1 then
-                        ColumnTextDisplayed[i, j] := JobEvalTemplLine.FieldCaption("Input Amount") + ' ' + EvalTemplate.Description;
+                        ColumnTextDisplayed[i, j] := CopyStr(JobEvalTemplLine.FieldCaption("Input Amount") + ' ' + EvalTemplate.Description, 1, 79);
                     if k = 2 then
-                        ColumnTextDisplayed[i, j] := JobEvalTemplLine.FieldCaption("Evaluation Amount") + ' ' + EvalTemplate.Description;
+                        ColumnTextDisplayed[i, j] := CopyStr(JobEvalTemplLine.FieldCaption("Evaluation Amount") + ' ' + EvalTemplate.Description, 1, 79);
                     if k = 3 then
-                        ColumnTextDisplayed[i, j] := JobEvalTemplLine.FieldCaption("Amount to Post") + ' ' + EvalTemplate.Description;
+                        ColumnTextDisplayed[i, j] := CopyStr(JobEvalTemplLine.FieldCaption("Amount to Post") + ' ' + EvalTemplate.Description, 1, 79);
                     if k = 4 then
-                        ColumnTextDisplayed[i, j] := JobEvalTemplLine.FieldCaption("Amount Posted Previous") + ' ' + EvalTemplate.Description;
+                        ColumnTextDisplayed[i, j] := CopyStr(JobEvalTemplLine.FieldCaption("Amount Posted Previous") + ' ' + EvalTemplate.Description, 1, 79);
 
                     if i = 10 then begin
                         i := 1;

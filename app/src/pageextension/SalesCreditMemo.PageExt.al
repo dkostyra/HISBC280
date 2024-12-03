@@ -37,10 +37,10 @@ pageextension 50023 "HISSales Credit Memo" extends "Sales Credit Memo"
 
                     trigger OnAction()
                     var
-                        DocumentPrintLoc: Codeunit "Document-Print";
-                        UsageLoc: Option "Order Confirmation","Work Order","Pick Instruction",,,,,,,,,"Pro Forma Invoice","Pro Forma Credit Memo";
+                        ReportSelections: Record "Report Selections";
                     begin
-                        DocumentPrintLoc.PrintSalesOrder(Rec, UsageLoc::"Pro Forma Credit Memo");
+                        ReportSelections.PrintForCust(
+                             ReportSelections.Usage::HISSalesProFormaCreditMemo, Rec, Rec.FieldNo("Bill-to Customer No."));
                     end;
                 }
             }
