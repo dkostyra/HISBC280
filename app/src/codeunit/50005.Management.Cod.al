@@ -856,4 +856,12 @@ codeunit 50005 "HIS Management"
         PurchSetup.Get();
         IsHandled := PurchSetup.HISSkipVATRegNoValidation;
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"OPP Pmt. Export Tools", OnAfterGetFileName, '', true, true)]
+    local procedure SetNewFileNameForDownload(var FileName: Text[1024])
+    var
+        FileMgt: Codeunit "File Management";
+    begin
+        Filename := FileMgt.GetSafeFileName(Companyname + FileName);
+    end;
 }
