@@ -30,7 +30,7 @@ codeunit 50009 HISZDEReleaseManagement
             exit(true);
         exit(false);
     end;
-
+    // TODO Fragwürdige Funktion, Pausen werden komisch berechnet
     local procedure CalcZDEHEaderBreakTime(ZDELinePar: Record "KVSPSAZDE-Line")
     var
         ZDEHeaderLoc: Record "KVSPSAZDE-Header";
