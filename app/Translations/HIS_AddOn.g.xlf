@@ -19283,6 +19283,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISProd.Order Component - Field HISTotal Net Weight - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 3595146085 - Field 214159736 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4218928473">
+          <source>To-Do No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISProdOrderLine - Field HISKVSPSATo-Do No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2098106017 - Field 879417007 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2308244223">
           <source>Net Weight</source>
           <note from="Developer" annotates="general" priority="2"></note>
