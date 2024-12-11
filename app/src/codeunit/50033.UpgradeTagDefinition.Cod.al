@@ -32,6 +32,15 @@ codeunit 50033 HISUpgradeTagDefinition
             UpgradeTag.SetUpgradeTag(UpdateReportSelections());
         if not UpgradeTag.HasUpgradeTag(UpdateJobs()) then
             UpgradeTag.SetUpgradeTag(UpdateJobs());
+        if not UpgradeTag.HasUpgradeTag(UpdateJobQueue()) then
+            UpgradeTag.SetUpgradeTag(UpdateJobQueue());
+    end;
+
+    internal procedure UpdateJobQueue(): Code[250]
+    var
+        TagNameLok: Label 'HIS Update Job Queue for SAP Absence';
+    begin
+        exit(TagNameLok);
     end;
 
     internal procedure UpdateJobs(): Code[250]
@@ -162,5 +171,8 @@ codeunit 50033 HISUpgradeTagDefinition
         PerCompanyUpgradeTags.Add(ActivateContinia());
         PerCompanyUpgradeTags.Add(CreateOPPSetup());
         PerCompanyUpgradeTags.Add(UpdateGLAccountSetup());
+        PerCompanyUpgradeTags.Add(UpdateReportSelections());
+        PerCompanyUpgradeTags.Add(UpdateJobs());
+        PerCompanyUpgradeTags.add(UpdateJobQueue());
     end;
 }

@@ -79,9 +79,29 @@ codeunit 50030 "Upgrade Step1"
 
         // Projektkarte AZ Plannebene PROJEKT (nicht PSP)
         UpdateJobs();
+
+        // Aufgabenwarteschlange SAPAbsence mit Codeunit 60000
+        UpdateJobQueue();
         // ENDE
         if GuiAllowed then
             Message('Skript beendet');
+    end;
+
+    local procedure UpdateJobQueue()
+    var
+        JobQueueEntry: Record "Job Queue Entry";
+        UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
+        UpgradeTag: Codeunit "Upgrade Tag";
+    begin
+        if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.UpdateJobQueue()) then
+            exit;
+        JobQueueEntry.SETRANGE("Object Type to Run", JobQueueEntry."Object Type to Run"::Codeunit);
+        JobQueueEntry.SETRANGE("Object ID to Run", 5056499);
+        IF JobQueueEntry.FindFirst() then begin
+            JobQueueEntry."Object ID to Run" := 60000;
+            JobQueueEntry.Modify();
+        end;
+        UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.UpdateJobQueue());
     end;
 
     local procedure UpdateJobs(): Code[250];
