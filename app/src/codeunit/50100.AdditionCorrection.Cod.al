@@ -1,0 +1,148 @@
+codeunit 50100 "Addition Correction"
+{
+    Permissions =
+        tabledata "Job Ledger Entry" = M,
+        tabledata "Res. Ledger Entry" = M;
+
+    // Ressourcenposten
+
+    // Kostenstellen/trägerposten? - Notwendig?
+
+    // Projektkontoposten -> Können komplett neu erstellt werden.
+
+    // Forecast posten u. Hist Forcast Posten -> Werden abgelöst durch rollierende Planung?
+
+    // Budgetposten -> Sind im Stapel ggfs. enthalten?
+
+    // Job Document Line`-> Stapel?
+
+    // Projektbewertungs Einrichtung ändern (Manuelle Änderung - durch Hörmann) (Logik
+    //Jetzt: oft 32zeilig, eine zeile Einstandsbetrag, eine Zeile Stufe 1, eine zeile einstandsbetrag - stufe 1) (A, B , C)
+    // neu: auch 3zeilig, eine Zeile Stufe 1, Eine Zeile Einstandsbetrag, eine Zeile einstandsbetrag + Stufe 1. (B, C, A)
+    // Projektkontenschema Einrichtung ändern (Manuelle Änderung - durch Hörmann) (Projektauswertungsbericht)
+
+    // Weitere Punkte?
+
+    // Projektposten mit Menge (Basis) = 0?
+    // Ist EP (ursp.) = EP und EP Betrag
+    // EK-Preis wird nicht geändert
+    // Keine Fremdwärungen vorhanden
+
+    // Ressourcenposten aus Projektposten ändern anhand der Ressourcen Postennr. im Projektposten (Ledger Entry Type, Ledger Entry No.)
+
+    trigger OnRun()
+    var
+        AdditionSetup: Record HISAdditionSetup;
+        UserSetup: Record "User Setup";
+        ConfirmManagement: Codeunit "Confirm Management";
+        UpdateAdditionManualSubscribers: Codeunit HISAdditionManualSubscribers;
+        WithCheck: Boolean;
+        CheckValuesQst: Label 'Do you want to check the values?';
+
+    begin
+        // needed for report, check before failing too late
+        UserSetup.Get(UserId);
+        UserSetup.TestField("HISEdit Job Closing", true);
+
+        if not AdditionSetup.Get() then
+            exit;
+        if AdditionSetup.OverheadLevel1NotInUnitCost then // already set - do nothing
+            exit;
+
+        WithCheck := ConfirmManagement.GetResponseOrDefault(CheckValuesQst, true);
+
+        AdditionSetup.OverheadLevel1NotInUnitCost := true;
+        AdditionSetup.Modify();
+
+        BindSubscription(UpdateAdditionManualSubscribers);
+
+        HandleJobLedgerEntries(WithCheck);
+
+        UnbindSubscription(UpdateAdditionManualSubscribers);
+        StartUpdateReport();
+    end;
+
+    local procedure StartUpdateReport()
+    var
+        HISUpdateAddition: Report HISUpdateAddition;
+    begin
+        HISUpdateAddition.SetHideMEssage();
+        HISUpdateAddition.UseRequestPage := false;
+        HISUpdateAddition.RunModal()
+    end;
+
+    local procedure HandleJobLedgerEntries(WithCheck: Boolean)
+    var
+        OrgJobLedgerEntry: Record "TEMP 169";
+    begin
+        if OrgJobLedgerEntry.FindSet() then
+            repeat
+                HandleJobLedgerEntry(OrgJobLedgerEntry, WithCheck);
+            until OrgJobLedgerEntry.Next() = 0;
+    end;
+
+    local procedure UpdateREsLedgerEntryFromJobLedgerEntry(JobLedgerEntry: Record "Job Ledger Entry"; Orig: Record "TEMP 169")
+    var
+        ResourceLedgerEntry: Record "Res. Ledger Entry";
+    begin
+        if JobLedgerEntry."Ledger Entry Type" <> Enum::"Job Ledger Entry Type"::Resource then
+            exit;
+
+        if not ResourceLedgerEntry.Get(JobLedgerEntry."Ledger Entry No.") then
+            exit;
+
+        // TODO  ggfs. abgleich mit Orig-Record?
+
+        ResourceLedgerEntry."Unit Cost" := JobLedgerEntry."Unit Cost (LCY)";
+        ResourceLedgerEntry."Total Cost" := JobLedgerEntry."Total Cost (LCY)";
+        ResourceLedgerEntry.Modify();
+    end;
+
+    local procedure HandleJobLedgerEntry(OrgJobLedgerEntry: Record "TEMP 169"; WithCheck: Boolean)
+    var
+        JobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
+        Job: Record Job;
+        JobLedgerEntry: Record "Job Ledger Entry";
+    begin
+        if OrgJobLedgerEntry."Overhead Level 1 (LCY)" = 0 then
+            exit;
+
+        if not Job.Get(OrgJobLedgerEntry."Job No.") then
+            exit;
+
+        if Job.Status = Enum::"Job Status"::Completed then
+            exit;
+
+        JobLedgerEntry.Get(OrgJobLedgerEntry."Entry No.");
+        JobLedgerEntry."Total Cost (LCY)" := JobLedgerEntry."Total Cost (LCY)" - OrgJobLedgerEntry."Overhead Level 1 (LCY)";
+        if JobLedgerEntry."Quantity (Base)" <> 0 then
+            JobLedgerEntry."Unit Cost (LCY)" := JobLedgerEntry."Total Cost (LCY)" / JobLedgerEntry."Quantity (Base)"
+        else
+            JobLedgerEntry."Unit Cost (LCY)" := JobLedgerEntry."Unit Cost (LCY)" - OrgJobLedgerEntry."Overhead Level 1 (LCY)";
+        JobLedgerEntry.TestField("Currency Factor", 1);  // Mal oder Durch CurrFaktor?
+        JobLedgerEntry."Unit Cost" := JobLedgerEntry."Unit Cost (LCY)";
+        JobLedgerEntry."Total Cost" := JobLedgerEntry."Total Cost (LCY)";
+        JobLedgerEntry."Original Total Cost (LCY)" := JobLedgerEntry."Total Cost (LCY)";
+        JobLedgerEntry."Original Total Cost" := JobLedgerEntry."Total Cost";
+        JobLedgerEntry."Original Unit Cost" := JobLedgerEntry."Unit Cost";
+        JobLedgerEntry."Original Unit Cost (LCY)" := JobLedgerEntry."Unit Cost (LCY)";
+        JobLedgerEntry.Modify();
+        // Modify sorgt jetzt für die ERstellung bzw. Aktualisierung des Postens HISJobLedgerEntryAdd
+
+        UpdateREsLedgerEntryFromJobLedgerEntry(JobLedgerEntry, OrgJobLedgerEntry);
+
+        if not WithCheck then
+            exit;
+
+        JobLedgerEntryAdd.Get(JobLedgerEntry."Entry No.");
+
+        if Abs(JobLedgerEntryAdd.OverheadLevel1LCY - OrgJobLedgerEntry."Overhead Level 1 (LCY)") > 1 then
+            Error('Die Differenz zwischen altem und neuen GK 1 in Projektposten Lfd. Nr. %1 ist grösser als 1 Euro.', JobLedgerEntry."Entry No.");
+
+        if Abs(JobLedgerEntryAdd.OverheadLevel2LCY - OrgJobLedgerEntry."Overhead Level 2 (LCY)") > 0.05 then
+            Error('Die Differenz zwischen altem und neuen GK 2 in Projektposten Lfd. Nr. %1 ist grösser als 5 Cent.', JobLedgerEntry."Entry No.");
+
+        if Abs((JobLedgerEntry."Total Cost (LCY)" + JobLedgerEntryAdd.OverheadLevel1LCY) - OrgJobLedgerEntry."Total Cost (LCY)") > 0.1 then
+            Error('Die Differenz zwischen altem und neuen Gesamtzuschlag  in Projektposten Lfd. Nr. %1 ist grösser als 10 Cent.', JobLedgerEntry."Entry No.");
+    end;
+}

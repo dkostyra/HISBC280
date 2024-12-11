@@ -184,13 +184,15 @@ report 50500 HISUpdateAddition
 
     trigger OnPostReport()
     begin
-        Message(SuccessMsg);
+        if not GlobalHideMessage then
+            Message(SuccessMsg);
     end;
 
     trigger OnPreReport()
     begin
-        if not Confirm(StartUpdateQst, false) then
-            Error('');
+        if not GlobalHideMessage then
+            if not Confirm(StartUpdateQst, false) then
+                Error('');
         UserSetup.Get(UserId);
         UserSetup.TestField("HISEdit Job Closing", true);
         BindSubscription(UpdateAdditionManualSubscribers);
@@ -199,6 +201,12 @@ report 50500 HISUpdateAddition
     var
         UserSetup: Record "User Setup";
         UpdateAdditionManualSubscribers: Codeunit HISAdditionManualSubscribers;
+        GlobalHideMessage: Boolean;
         StartUpdateQst: Label 'This batch updates all records, for which additions are calculated, based on the actual additions. This may take a while, based on the no. of records. Do you want to start the batch?';
         SuccessMsg: Label 'The batch has been successful.';
+
+    internal procedure SetHideMEssage()
+    begin
+        GlobalHideMessage := true;
+    end;
 }
