@@ -4,6 +4,7 @@ page 50105 HISHKNHRManagementActivities
     Caption = 'Activities';
     PageType = CardPart;
     SourceTable = "KVSPSAResource Cue";
+    UsageCategory = Lists;
 
     layout
     {
@@ -21,8 +22,6 @@ page 50105 HISHKNHRManagementActivities
                         Page.Run(Page::"KVSPSATime Sheet List PSA", TimeSheetHeader);
                     end;
                 }
-
-
             }
             cuegroup(Travel)
             {
@@ -54,7 +53,6 @@ page 50105 HISHKNHRManagementActivities
                         Page.Run(Page::"CRK Posted Account List");
                     end;
                 }
-
             }
             cuegroup("Employee additions / changes")
             {
@@ -94,8 +92,6 @@ page 50105 HISHKNHRManagementActivities
                         Page.Run(Page::"HISIncoming HR Data Error List");
                     end;
                 }
-
-
             }
             cuegroup("Emplyoee Time Management (TempVision)")
             {
@@ -121,8 +117,6 @@ page 50105 HISHKNHRManagementActivities
                 {
                     Caption = 'Employee Planning';
                 }
-
-
             }
             cuegroup("Finance Management")
             {
@@ -150,7 +144,7 @@ page 50105 HISHKNHRManagementActivities
     }
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Time Sheet List")
             {
@@ -207,7 +201,6 @@ page 50105 HISHKNHRManagementActivities
                 RunObject = page "Incoming HR Cockpit Data List";
             }
 
-
             action("Incoming SAP G/L Data")
             {
                 Caption = 'Incoming SAP G/L Data';
@@ -258,7 +251,6 @@ page 50105 HISHKNHRManagementActivities
         Rec.SetFilter("Date Filter last Week", '%1..%2', CalcDate('<-WD1-1W>'), CalcDate('<-WD7>'));
         if UserSetup.Get(UserId) then;
         Rec.SetFilter("Resource Filter", '%1', UserSetup."KVSPSAResource No.");
-
     end;
 
     var

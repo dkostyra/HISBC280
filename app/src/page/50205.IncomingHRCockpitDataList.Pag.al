@@ -9,6 +9,7 @@ page 50205 "Incoming HR Cockpit Data List"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = HISSAPIncomingHRCockpitDataHdr;
+    UsageCategory = Lists;
 
     layout
     {
@@ -69,15 +70,10 @@ page 50205 "Incoming HR Cockpit Data List"
         {
             group(Category_Process)
             {
-                actionref(TransferHRData_Promoted; TransferHRData)
-                {
-                }
-                actionref(IgnoreErrorLog_Promoted; IgnoreErrorLog)
-                {
-                }
-                actionref(IncomingHRDataErrorList_Promoted; IncomingHRDataErrorList)
-                {
-                }
+                Caption = 'Category_Process';
+                actionref(TransferHRData_Promoted; TransferHRData) { }
+                actionref(IgnoreErrorLog_Promoted; IgnoreErrorLog) { }
+                actionref(IncomingHRDataErrorList_Promoted; IncomingHRDataErrorList) { }
             }
         }
     }

@@ -8,6 +8,7 @@ page 50202 "Incoming HR Cockpit Data Card"
     ModifyAllowed = false;
     PageType = Document;
     SourceTable = HISSAPIncomingHRCockpitDataHdr;
+    UsageCategory = Documents;
 
     layout
     {
@@ -90,23 +91,15 @@ page 50202 "Incoming HR Cockpit Data Card"
             {
                 Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
 
-                actionref(TransferHRData_Promoted; TransferHRData)
-                {
-                }
-                actionref(CheckHRData_Promoted; CheckHRData)
-                {
-                }
-                actionref(IgnoreErrorLog_Promoted; IgnoreErrorLog)
-                {
-                }
+                actionref(TransferHRData_Promoted; TransferHRData) { }
+                actionref(CheckHRData_Promoted; CheckHRData) { }
+                actionref(IgnoreErrorLog_Promoted; IgnoreErrorLog) { }
             }
             group(Category_Category4)
             {
                 Caption = 'General', Comment = 'Generated from the PromotedActionCategories property index 3.';
 
-                actionref("Incoming HR Data Error List_Promoted"; "Incoming HR Data Error List")
-                {
-                }
+                actionref("Incoming HR Data Error List_Promoted"; "Incoming HR Data Error List") { }
             }
         }
     }
