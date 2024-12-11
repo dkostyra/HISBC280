@@ -83,7 +83,6 @@
       "publisher": "CKL Software GmbH",
       "version": "6.1.21.0"
     },
-
     {
       "id": "0672b665-308b-4613-bc5e-c7e865740d11",
       "name": "SIEVERS DATEV",
@@ -221,6 +220,12 @@
       "name": "Email - SMTP Connector",
       "publisher": "Microsoft",
       "version": "24.4.22295.22925"
+    },
+    {
+      "id": "d5b8ffd0-c5b8-40dd-b7b7-abdfa5c4ad9d",
+      "name": "Migtation Tool",
+      "publisher": "Kumavision AG",
+      "version": "23.1.0.27"
     },
     {
       "id": "63ca2fa4-4f03-4f2b-a480-172fef340d3f",
