@@ -31,9 +31,9 @@ table 50002 "HISCustomer Reference"
         {
             Caption = 'User ID last modified';
             DataClassification = EndUserIdentifiableInformation;
+            Editable = false;
             TableRelation = User."User Name";
             ValidateTableRelation = false;
-            Editable = false;
         }
         field(7; "Date last modified"; Date)
         {
@@ -68,14 +68,14 @@ table 50002 "HISCustomer Reference"
     trigger OnInsert()
     begin
         CheckIfCustomerReferenceAlreadyExists();
-        "User ID last modified" := copystr(UserId, 1, MaxStrLen("User ID last modified"));
+        "User ID last modified" := CopyStr(UserId, 1, MaxStrLen("User ID last modified"));
         "Date last modified" := Today;
     end;
 
     trigger OnModify()
     begin
         CheckIfCustomerReferenceAlreadyExists();
-        "User ID last modified" := copystr(UserId, 1, MaxStrLen("User ID last modified"));
+        "User ID last modified" := CopyStr(UserId, 1, MaxStrLen("User ID last modified"));
         "Date last modified" := Today;
     end;
 
@@ -85,7 +85,6 @@ table 50002 "HISCustomer Reference"
         CheckCustomerReferenceIsUsed();
     end;
 
-
     local procedure CheckCustomerReferenceIsUsed() CustRefFound: Boolean
     var
         AdvancePlanningEntry: Record "KVSADVAdvance Planning Entry";
@@ -93,18 +92,21 @@ table 50002 "HISCustomer Reference"
         JobPSPLine: Record KVSPSAJobPSPLine;
         CustomerReferenceAlreadyExistsLabel: Label 'Customer Reference is already used in %1 %2.';
     begin
-        JobPSPLine.SetRange("HISCustomer Reference", xRec."Customer Reference No.");
-        JobPSPLine.SetRange("Job No.", "Job No.");
-        if JobPSPLine.FindFirst() then
-            Error(CustomerReferenceAlreadyExistsLabel, JobPSPLine.TableCaption, JobPSPLine.GetPosition());
-        AdvancePlanningEntry.SetRange("HISCustomer Reference No.", xRec."Customer Reference No.");
-        AdvancePlanningEntry.SetRange("Job No.", "Job No.");
-        if AdvancePlanningEntry.FindFirst() then
-            Error(CustomerReferenceAlreadyExistsLabel, AdvancePlanningEntry.TableCaption, AdvancePlanningEntry.GetPosition());
-        JobBudgetLine.SetRange("HISCustomer Reference", xRec."Customer Reference No.");
-        JobBudgetLine.SetRange("Job No.", "Job No.");
-        if JobBudgetLine.FindFirst() then
-            Error(CustomerReferenceAlreadyExistsLabel, JobBudgetLine.TableCaption, JobBudgetLine.GetPosition());
+        if xRec."Customer Reference No." <> '' then begin
+            JobPSPLine.SetRange("HISCustomer Reference", xRec."Customer Reference No.");
+            JobPSPLine.SetRange("Job No.", "Job No.");
+            if JobPSPLine.FindFirst() then
+                Error(CustomerReferenceAlreadyExistsLabel, JobPSPLine.TableCaption, JobPSPLine.GetPosition());
+
+            AdvancePlanningEntry.SetRange("HISCustomer Reference No.", xRec."Customer Reference No.");
+            AdvancePlanningEntry.SetRange("Job No.", "Job No.");
+            if AdvancePlanningEntry.FindFirst() then
+                Error(CustomerReferenceAlreadyExistsLabel, AdvancePlanningEntry.TableCaption, AdvancePlanningEntry.GetPosition());
+            JobBudgetLine.SetRange("HISCustomer Reference", xRec."Customer Reference No.");
+            JobBudgetLine.SetRange("Job No.", "Job No.");
+            if JobBudgetLine.FindFirst() then
+                Error(CustomerReferenceAlreadyExistsLabel, JobBudgetLine.TableCaption, JobBudgetLine.GetPosition());
+        end;
         CustRefFound := false;
     end;
 
@@ -117,7 +119,7 @@ table 50002 "HISCustomer Reference"
         CustomerReference.SetRange("Customer Reference No.", "Customer Reference No.");
         CustomerReference.SetRange("Job No.", "Job No.");
         CustomerReference.SetFilter("Customer No.", '<>%1', "Customer No.");
-        if NOT CustomerReference.IsEmpty then
+        if not CustomerReference.IsEmpty then
             Error(CustomerReferenceExistsErr, "Customer Reference No.", "Job No.", FieldCaption("Customer No."), "Customer No.");
     end;
 }
