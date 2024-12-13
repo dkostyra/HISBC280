@@ -108,9 +108,7 @@ codeunit 50100 "Addition Correction"
         JobLedgerEntry: Record "Job Ledger Entry";
         EntryNoFieldRef, JobNoFieldRef, OverHeadLevel1LCYFieldRef, OverHeadLevel2LCYFieldRef, TotalCostWithOverheadLCYFieldRef : FieldRef;
         JobNo: Code[20];
-        OverheadValueOneLCY: Decimal;
-        OverheadValueTwoLCY: Decimal;
-        TotalCostWithOverhead: Decimal;
+        OverheadValueOneLCY, OverheadValueTwoLCY, TotalCostWithOverhead : Decimal;
         EntryNo: Integer;
         DifferenceToLargeErr: Label 'The difference between old and new %1 in job ledger entry %2 is more than %3.', Comment = '%1 Field To Check, %2 = Entry Number, %3 - allowed difference';
     begin
