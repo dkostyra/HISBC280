@@ -31,18 +31,17 @@ codeunit 50097 HISKVSKBAPurchaseLib
         if not PurchaseHeader.GET(PurchaseLine."Document Type", PurchaseLine."Document No.") then
             exit;
         PurchaseLine."HISCustomer Reference" := JobBudgetLine."HISCustomer Reference";
-        PurchaseLine.Modify();
 
         if JobBudgetLine.HISShipmentMethodCode <> '' then
             PurchaseHeader.Validate("Shipment Method Code", JobBudgetLine.HISShipmentMethodCode);
 
         if JobBudgetLine."HISShip-to Vendor No." <> '' then begin
-            PurchaseHeader.VALIDATE("HISShip-to Vendor No.");
+            PurchaseHeader.VALIDATE("HISShip-to Vendor No.", JobBudgetLine."HISShip-to Vendor No.");
             if JobBudgetLine."HISShip-to Vendor Address" <> '' then
                 PurchaseHeader.Validate("HISShip-to Vendor Address Code", JobBudgetLine."HISShip-to Vendor Address");
         end else
             if JobBudgetLine."HISShip-to Customer No." <> '' then begin
-                PurchaseHeader.VALIDATE("HISShip-to Customer No.");
+                PurchaseHeader.VALIDATE("HISShip-to Customer No.", JobBudgetLine."HISShip-to Customer No.");
                 if JobBudgetLine."HISShip-to Customer Address" <> '' then
                     PurchaseHeader.Validate("HISShip-toCustomerAddress Code", JobBudgetLine."HISShip-to Customer Address");
 
@@ -51,7 +50,7 @@ codeunit 50097 HISKVSKBAPurchaseLib
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateEvent, "KVSPSATo-Do No.", false, false)]
-    local procedure TransferCustomerReferenceNoOnAfterValidateToDoNoInSalesLine(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
+    local procedure TransferCustomerReferenceNoOnAfterValidateToDoNoInPurchLine(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
     var
         JobBudgetLine: Record "KVSPSA Job Budget Line";
     begin

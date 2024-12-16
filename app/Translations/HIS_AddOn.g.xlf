@@ -7483,6 +7483,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table SAP Payroll Data Exp. Buffer - Field Value - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2977387526 - Method 1665861916 - NamedType 1498990628" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to check the values?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Addition Correction - Method OnRun - NamedType CheckValuesQst</note>
+        </trans-unit>
         <trans-unit id="Codeunit 53109582 - NamedType 1986319261" size-unit="char" translate="yes" xml:space="preserve">
           <source>You have no permission to release this document.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -8407,6 +8412,11 @@
           <source>Starting Date must be given in Codeunit 50047.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISTVTimeCalculations - Method CheckDate - NamedType C_PSA_StartDateMissingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3282823319 - Method 2178280897 - NamedType 1180359359" size-unit="char" translate="yes" xml:space="preserve">
+          <source>HIS Update Job Queue for SAP Absence</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpgradeTagDefinition - Method UpdateJobQueue - NamedType TagNameLok</note>
         </trans-unit>
         <trans-unit id="Codeunit 3282823319 - Method 365219391 - NamedType 1180359359" size-unit="char" translate="yes" xml:space="preserve">
           <source>HIS Update Adv. Planning Level in Jobs to "Job"</source>
@@ -10202,6 +10212,26 @@
           <source>Increase Position</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Subpage - Action Increase Position - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2654644390 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Excel Mappings</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mappings - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2654644390 - Action 4125097576 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Card</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mappings - Action Card - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2654644390 - Action 36190024 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Export</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mappings - Action Export - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2654644390 - Action 3201496503 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mappings - Action Import - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3740405866 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>FA Posting Type Dimensions</source>
@@ -12427,6 +12457,11 @@
           <source>Transfer HR Data</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Incoming HR Cockpit Data List - Action TransferHRData - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1364457097 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Category_Process</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Incoming HR Cockpit Data List - Action Category_Process - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1176959411 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Incoming HR Cockpit Data Subform</source>
@@ -21657,6 +21692,11 @@
           <source>Job Forecast Entries</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension KVSPSAJobAccSchedColEntryType - EnumValue HISJobForecastEntries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="ReportExtension 895784950 - Change 1506548980 - Method 1724123433 - NamedType 2260722915" size-unit="char" translate="yes" xml:space="preserve" al-object-target="ReportExtension 895784950">
+          <source>Budget lines with different Shipping locations cannot be created in one step. Please use the action multiple times.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISPSACreatePurchaseDocFromPSP - Change KVSPSA Job Budget Line - Method OnAfterPreDataItem - NamedType UseActionPerShippingLociationErr</note>
         </trans-unit>
       </group>
     </body>
