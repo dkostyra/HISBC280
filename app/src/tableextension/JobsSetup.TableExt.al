@@ -106,7 +106,7 @@ tableextension 50055 "HISJobs Setup" extends "Jobs Setup"
         }
         field(50700; "HISSales Proforma Invoice Caption"; Text[50])
         {
-            Caption = 'Sales Proforma Invoice Caption';
+            Caption = 'Sales Proforma Invoice Caption', Comment = 'Bezeichnung Proformarechnung';
             DataClassification = CustomerContent;
         }
 

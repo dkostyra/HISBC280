@@ -21,7 +21,7 @@ reportextension 50003 HISKVSKBASalesProformaInvoice extends KVSKBASalesProformai
                 field(PrintStandardCaption; PrintStandardCaption)
                 {
                     ApplicationArea = All;
-                    Caption = 'Print Standard Caption';
+                    Caption = 'Print Standard Caption', Comment = 'Standard Caption andrucken';
                     ToolTip = ' ', Locked = true;
                     Visible = GlobalPrintStandardCaptionVisible;
                 }
