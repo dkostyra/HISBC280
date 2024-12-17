@@ -7,6 +7,10 @@ codeunit 50162 HISPurchaseOrderEventSub
         HISMasterDocReportMgt: Codeunit HISMasterDocReportMgt;
         HISMasterDocSingleInstMgt: Codeunit HISMasterDocSingleInstMgt;
 
+        HISHeaderAddRefText1Lbl: Label 'Order No.: %1 / %2%3%4', Comment = 'Bestellnr.: %1 / %2%3%4';
+        HISHeaderAddRefText2Lbl: Label 'Customer Order No.: %1', Comment = 'Bestellnr. Kunde: %1';
+
+
     // Document Header 
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseOrder, 'OnBeforeAddDocHeader', '', false, false)]
@@ -56,6 +60,8 @@ codeunit 50162 HISPurchaseOrderEventSub
         SalesPurchPerson2_NameLoc: Text[50];
         SalesPurchPerson_NameLoc: Text[50];
         SalesPurchPerson2_EmailLoc: Text[80];
+        Textbuffer1: Text[100];
+        Textbuffer2: Text[100];
     begin
         HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
         if not Vendor.Get(DocHeader."Pay-to Vendor No.") then
@@ -105,12 +111,11 @@ codeunit 50162 HISPurchaseOrderEventSub
             '', TempDocHdgBuffer.FormatDefault(), '', TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         // Add individual Job Info Fields
-        if HISMasterDocReportMgt.ShowJobIndividualInformation(CompanyInformation) then begin
+        if HISMasterDocReportMgt.ShowJobIndividualInformation(CompanyInformation) then
             if HISMasterDocReportMgt.AddIndividualInformation(MasterDoc, TempDocHeaderBuffer, DocHeader."KVSPSAJob No.") then
                 // Add Spacer, if individual fields are found
                 MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
                     '', TempDocHdgBuffer.FormatDefault(), '', TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
-        end;
 
         // Retrieve Contact Person Info
         MasterDoc.GetSalesPurchasePersonInformation(
@@ -147,5 +152,40 @@ codeunit 50162 HISPurchaseOrderEventSub
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
               TempDocHeaderBuffer.GetHomePageCaption(), TempDocHdgBuffer.FormatDefault(),
               TempDocHeaderBuffer."Company Home Page", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+
+        if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Intralogistics then begin
+            Textbuffer1 := GetOrderNoAddition(DocHeader);
+            if Textbuffer1 <> '' then
+                Textbuffer1 := StrSubstNo(HISHeaderAddRefText1Lbl, DocHeader."No.", DocHeader."KVSPSAJob No.", '-', Textbuffer1)
+            else
+                Textbuffer1 := StrSubstNo(HISHeaderAddRefText1Lbl, DocHeader."No.", DocHeader."KVSPSAJob No.", '', '');
+            Textbuffer2 := StrSubstNo(HISHeaderAddRefText2Lbl, DocHeader."HISCustomer Reference");
+            MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingLine2,
+              Textbuffer1, TempDocHdgBuffer.FormatBold(),
+              Textbuffer2, TempDocHdgBuffer.FormatBold(), '', '', '', '', '', '');
+        end;
+    end;
+
+    local procedure GetOrderNoAddition(PurchaseHeader: Record "Purchase Header"): Text[20];
+    var
+        PurchaseLine: Record "Purchase Line";
+        WorkPackage: Record "KVSPSAWork Package";
+        PSPLine: Record KVSPSAJobPSPLine;
+    begin
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange("Job No.", PurchaseHeader."KVSPSAJob No.");
+        PurchaseLine.SetFilter("KVSPSAWork Package Code", '<>%1', '');
+        if PurchaseLine.FindFirst() then begin
+            PSPLine.SetRange("Job No.", PurchaseLine."Job No.");
+            PSPLine.SetRange(Type, PSPLine.Type::"Work Package");
+            PSPLine.SetRange("No.", PurchaseLine."KVSPSAWork Package Code");
+            if PSPLine.FindFirst() then
+                if PSPLine."HISPrint Order No. Addition" then begin
+                    WorkPackage.Get(PurchaseLine."KVSPSAWork Package Code");
+                    exit(WorkPackage."HISAdd. Order No. Text");
+                end;
+        end;
+        exit('');
     end;
 }
