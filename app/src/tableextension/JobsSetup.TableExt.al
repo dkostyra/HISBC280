@@ -104,5 +104,11 @@ tableextension 50055 "HISJobs Setup" extends "Jobs Setup"
             Description = 'KVS006';
             MinValue = 0;
         }
+        field(50700; "HISSales Proforma Invoice Caption"; Text[50])
+        {
+            Caption = 'Sales Proforma Invoice Caption';
+            DataClassification = CustomerContent;
+        }
+
     }
 }

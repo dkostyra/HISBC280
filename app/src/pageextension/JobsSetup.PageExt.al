@@ -83,6 +83,10 @@ pageextension 50088 "HISJobs Setup" extends "Jobs Setup"
                 {
                     ApplicationArea = All;
                 }
+                field("HISSales Proforma Invoice Caption"; Rec."HISSales Proforma Invoice Caption")
+                {
+                    ApplicationArea = All;
+                }
             }
         }
     }
