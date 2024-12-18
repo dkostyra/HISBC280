@@ -12,9 +12,16 @@ codeunit 50147 HISSalesProformaInvEventSub
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesProformainvoice, 'OnBeforeAddDocHeader', '', false, false)]
     local procedure OnBeforeAddDocHeader(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var DocumentHeader: Record "Sales Header"; var MasterDoc: Codeunit "KVSKBAMasterDoc")
+    var
+        JobSetup: Record "Jobs Setup";
     begin
         // Update/Init document info
         HISMasterDocSingleInstMgt.InitDocumentInfo();
+
+        if not JobSetup.Get() then
+            exit;
+        if HISMasterDocSingleInstMgt.GetPrintCustomCaption() then
+            MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_Doc_CaptionToken(), JobSetup."HISSales Proforma Invoice Caption");
     end;
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesProformainvoice, 'OnBeforeCreateDocumentHeading', '', false, false)]

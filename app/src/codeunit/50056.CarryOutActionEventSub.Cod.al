@@ -1,21 +1,28 @@
 codeunit 50056 HISCarryOutActionEventSub
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Carry Out Action", OnInsertProdOrderOnAfterProdOrderInsert, '', false, false)]
-    local procedure InsertJobFieldsOnAfterProdOderInsertInCarryOutAction(var ProdOrder: Record "Production Order"; ReqLine: Record "Requisition Line")
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Carry Out Action", OnInsertProdOrderLineOnAfterProdOrderLineInsert, '', false, false)]
+    local procedure InsertBudgetLineFieldsOnInsertProdOrderLineOnAfterProdOrderLineInsert(var ProdOrderLine: Record "Prod. Order Line"; var RequisitionLine: Record "Requisition Line")
+    var
+        JobBudgetLine: Record "KVSPSA Job Budget Line";
     begin
-        ProdOrder."KVSPSAJob No." := ReqLine."KVSPSAJob No.";
+        ProdOrderLine.Validate("KVSPSAJob No.", RequisitionLine."KVSPSAJob No.");
+
+        if not GetJobBudgetLine(JobBudgetLine, RequisitionLine) then
+            exit;
+        ProdOrderLine."HISKVSPSATo-Do No." := JobBudgetLine."To-Do No.";
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Carry Out Action", OnInsertProdOrderLineWithReqLine, '', false, false)]
-    local procedure InsertBudgetLineFieldsOnInsertProdOrderLineWithReqLine(var ProdOrderLine: Record "Prod. Order Line"; var RequisitionLine: Record "Requisition Line")
-    var
+    local procedure GetJobBudgetLine(var JobBudgetLine: Record "KVSPSA Job Budget Line"; var RequisitionLine: Record "Requisition Line"): Boolean
     begin
-        ProdOrderLine."KVSPSAJob No." := RequisitionLine."KVSPSAJob No.";
-        ProdOrderLine."KVSPSAWork Package Code" := RequisitionLine."KVSPSAWork Package Code";
-        ProdOrderLine.KVSPSAPhaseCode := RequisitionLine."KVSPSAPhase Code";
-        ProdOrderLine.KVSPSATaskCode := RequisitionLine."KVSPSATask Code";
-        ProdOrderLine.KVSPSAStepCode := RequisitionLine."KVSPSAStep Code";
-        ProdOrderLine."KVSPSAJob Budget Line No." := RequisitionLine."KVSPSABudget Line No.";
-        ProdOrderLine."HISKVSPSATo-Do No." := RequisitionLine."KVSPSATo-Do No.";
+        JobBudgetLine.SetRange("Job No.", RequisitionLine."KVSPSAJob No.");
+        JobBudgetLine.SetRange("Work Package Code", RequisitionLine."KVSPSAWork Package Code");
+        JobBudgetLine.SetRange("Phase Code", RequisitionLine."KVSPSAPhase Code");
+        JobBudgetLine.SetRange("Task Code", RequisitionLine."KVSPSATask Code");
+        JobBudgetLine.SetRange("Step Code", RequisitionLine."KVSPSAStep Code");
+        JobBudgetLine.SetRange("Line No.", RequisitionLine."KVSPSABudget Line No.");
+        if JobBudgetLine.FindFirst() then
+            exit(true)
+        else
+            exit(false);
     end;
 }

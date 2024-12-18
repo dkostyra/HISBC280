@@ -47,6 +47,10 @@ pageextension 50085 "HISSales & Receivables Setup" extends "Sales & Receivables 
                 {
                     ApplicationArea = All;
                 }
+                field("HISShow Proforma Caption Bool"; Rec."HISShow Proforma Caption Bool")
+                {
+                    ApplicationArea = All;
+                }
             }
         }
     }

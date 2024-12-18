@@ -63,5 +63,10 @@ tableextension 50052 "HISSales & Receivables Setup" extends "Sales & Receivables
             DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
         }
+        field(50023; "HISShow Proforma Caption Bool"; Boolean)
+        {
+            Caption = 'Show Proforma Invoice Caption Checkbox', Comment = 'Bezeichnung Proformarechnung Checkbox einblenden';
+            DataClassification = CustomerContent;
+        }
     }
 }

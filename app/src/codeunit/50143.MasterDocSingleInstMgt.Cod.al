@@ -7,6 +7,7 @@ codeunit 50143 "HISMasterDocSingleInstMgt"
 
     var
         GlobalCompanyInformation: Record "Company Information";
+        GlobalPrintCustomCaption: Boolean;
 
     internal procedure InitDocumentInfo()
     begin
@@ -18,5 +19,15 @@ codeunit 50143 "HISMasterDocSingleInstMgt"
     begin
         // Retrieve GlobalCompanyInfo
         CompanyInformationVar := GlobalCompanyInformation;
+    end;
+
+    internal procedure SetPrintCustomCaption(PrintCustomCaption: Boolean)
+    begin
+        GlobalPrintCustomCaption := PrintCustomCaption;
+    end;
+
+    internal procedure GetPrintCustomCaption(): Boolean
+    begin
+        exit(GlobalPrintCustomCaption);
     end;
 }
