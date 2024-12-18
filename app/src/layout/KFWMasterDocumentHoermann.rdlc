@@ -1,8 +1,22 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:am="http://schemas.microsoft.com/sqlserver/reporting/authoringmetadata">
+  <rd:ReportUnitType>Cm</rd:ReportUnitType>
+  <rd:ReportID>47629a02-a59a-4066-a059-0ce680127f59</rd:ReportID>
+  <am:AuthoringMetadata>
+    <am:CreatedBy>
+      <am:Name>PBIRB</am:Name>
+      <am:Version>15.7.1813.16</am:Version>
+    </am:CreatedBy>
+    <am:UpdatedBy>
+      <am:Name>PBIRB</am:Name>
+      <am:Version>15.7.1813.16</am:Version>
+    </am:UpdatedBy>
+    <am:LastModifiedTimestamp>2024-12-17T12:59:50.3792562Z</am:LastModifiedTimestamp>
+  </am:AuthoringMetadata>
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
+      <rd:SecurityType>None</rd:SecurityType>
       <ConnectionProperties>
         <DataProvider>SQL</DataProvider>
         <ConnectString />
@@ -25919,7 +25933,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>1.79cm</Height>
+                                    <Height>0.79cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -26402,7 +26416,7 @@
                               </SortExpressions>
                               <Top>78cm</Top>
                               <Left>1.588cm</Left>
-                              <Height>3.99cm</Height>
+                              <Height>2.99cm</Height>
                               <Width>18cm</Width>
                               <ZIndex>25</ZIndex>
                               <Visibility>
@@ -26426,7 +26440,7 @@
                                 </TablixColumns>
                                 <TablixRows>
                                   <TablixRow>
-                                    <Height>0.55cm</Height>
+                                    <Height>1.05cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -27432,7 +27446,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>2cm</Height>
+                                    <Height>1cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -27551,9 +27565,9 @@
                                 </TablixMembers>
                               </TablixRowHierarchy>
                               <KeepTogether>true</KeepTogether>
-                              <Top>82cm</Top>
+                              <Top>82.5cm</Top>
                               <Left>1.588cm</Left>
-                              <Height>7.85cm</Height>
+                              <Height>7.35cm</Height>
                               <Width>18cm</Width>
                               <ZIndex>26</ZIndex>
                               <Visibility>
@@ -36555,7 +36569,6 @@
                                               <PaddingBottom>2pt</PaddingBottom>
                                             </Style>
                                           </Textbox>
-                                          <rd:Selected>true</rd:Selected>
                                         </CellContents>
                                       </TablixCell>
                                     </TablixCells>
@@ -36576,7 +36589,6 @@
                                               </Border>
                                             </Style>
                                           </Image>
-                                          <rd:Selected>true</rd:Selected>
                                         </CellContents>
                                       </TablixCell>
                                     </TablixCells>
@@ -36667,6 +36679,401 @@
                               <ZIndex>44</ZIndex>
                               <Visibility>
                                 <Hidden>=IIF(CStr(Fields!TableType.Value) = "",TRUE,FALSE)</Hidden>
+                              </Visibility>
+                              <Style>
+                                <Border>
+                                  <Style>None</Style>
+                                </Border>
+                              </Style>
+                            </Tablix>
+                            <Tablix Name="MainTableSums">
+                              <TablixBody>
+                                <TablixColumns>
+                                  <TablixColumn>
+                                    <Width>1.7cm</Width>
+                                  </TablixColumn>
+                                  <TablixColumn>
+                                    <Width>14cm</Width>
+                                  </TablixColumn>
+                                  <TablixColumn>
+                                    <Width>2.3cm</Width>
+                                  </TablixColumn>
+                                </TablixColumns>
+                                <TablixRows>
+                                  <TablixRow>
+                                    <Height>0.5cm</Height>
+                                    <TablixCells>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="MT_DocLine_PosNo_6">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value EvaluationMode="Constant" />
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,5)</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,3)</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Left</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <ZIndex>86</ZIndex>
+                                            <Style>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>1pt</PaddingTop>
+                                              <PaddingBottom>1pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="MT_DocLine_Description_7">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Code.GetDocumentData("HISListOfTotalsCaption")</Value>
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,3)</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Left</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <PaddingLeft>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,7)</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>1pt</PaddingTop>
+                                              <PaddingBottom>1pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="MT_DocLine_SubTotal3">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value EvaluationMode="Constant" />
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,5)</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,3)</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Right</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <ZIndex>83</ZIndex>
+                                            <Style>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>1pt</PaddingTop>
+                                              <PaddingBottom>1pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                    </TablixCells>
+                                  </TablixRow>
+                                  <TablixRow>
+                                    <Height>0.5cm</Height>
+                                    <TablixCells>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="MT_DocLine_PosNo_5">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Code.GetLineDataDirect(Fields!LineFields.Value,"DocLine_PosNo")</Value>
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,5)</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,3)</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Left</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <ZIndex>86</ZIndex>
+                                            <Style>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>1pt</PaddingTop>
+                                              <PaddingBottom>1pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="MT_DocLine_Description_6">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Code.GetLineDataDirect(Fields!LineFields.Value,"DocLine_Description")</Value>
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,5)</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,3)</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Left</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <PaddingLeft>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,7)</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>1pt</PaddingTop>
+                                              <PaddingBottom>1pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="MT_DocLine_SubTotal2">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Code.GetLineDataDirectBlankZero(Fields!LineFields.Value,"DocLine_SubTotal")</Value>
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,5)</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,3)</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Right</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <ZIndex>83</ZIndex>
+                                            <Style>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>1pt</PaddingTop>
+                                              <PaddingBottom>1pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                    </TablixCells>
+                                  </TablixRow>
+                                  <TablixRow>
+                                    <Height>0.49cm</Height>
+                                    <TablixCells>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="Textbox20">
+                                            <rd:DefaultName>Textbox20</rd:DefaultName>
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value />
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,5)</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,3)</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Left</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>1pt</PaddingTop>
+                                              <PaddingBottom>1pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="Textbox21">
+                                            <rd:DefaultName>Textbox21</rd:DefaultName>
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value />
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,5)</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,3)</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Left</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <PaddingLeft>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,7)</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>1pt</PaddingTop>
+                                              <PaddingBottom>1pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="Textbox22">
+                                            <rd:DefaultName>Textbox22</rd:DefaultName>
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value />
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,5)</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,3)</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Right</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>1pt</PaddingTop>
+                                              <PaddingBottom>1pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                    </TablixCells>
+                                  </TablixRow>
+                                </TablixRows>
+                              </TablixBody>
+                              <TablixColumnHierarchy>
+                                <TablixMembers>
+                                  <TablixMember />
+                                  <TablixMember />
+                                  <TablixMember />
+                                </TablixMembers>
+                              </TablixColumnHierarchy>
+                              <TablixRowHierarchy>
+                                <TablixMembers>
+                                  <TablixMember>
+                                    <KeepWithGroup>After</KeepWithGroup>
+                                  </TablixMember>
+                                  <TablixMember>
+                                    <Group Name="Details" />
+                                  </TablixMember>
+                                  <TablixMember>
+                                    <KeepWithGroup>Before</KeepWithGroup>
+                                  </TablixMember>
+                                </TablixMembers>
+                              </TablixRowHierarchy>
+                              <KeepTogether>true</KeepTogether>
+                              <Filters>
+                                <Filter>
+                                  <FilterExpression>=Cstr(Fields!TableType.Value)</FilterExpression>
+                                  <Operator>Equal</Operator>
+                                  <FilterValues>
+                                    <FilterValue>="MainTable"</FilterValue>
+                                  </FilterValues>
+                                </Filter>
+                                <Filter>
+                                  <FilterExpression>=CStr(Fields!DocLine_LineType.Value)</FilterExpression>
+                                  <Operator>Equal</Operator>
+                                  <FilterValues>
+                                    <FilterValue>="SubtotalBundleFooter"</FilterValue>
+                                  </FilterValues>
+                                </Filter>
+                              </Filters>
+                              <Top>81cm</Top>
+                              <Left>1.588cm</Left>
+                              <Height>1.49cm</Height>
+                              <Width>18cm</Width>
+                              <ZIndex>45</ZIndex>
+                              <Visibility>
+                                <Hidden>=IIF(CStr(Fields!TableType.Value)&gt;"" AND Code.GetDocumentData("HISPrintListOfTotals")&gt;"0", FALSE,TRUE)</Hidden>
                               </Visibility>
                               <Style>
                                 <Border>
@@ -38832,6 +39239,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
+              <Top>0cm</Top>
               <Height>0.1cm</Height>
               <Width>0.3cm</Width>
               <Visibility>
@@ -38861,6 +39269,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
+              <Top>0cm</Top>
               <Left>0.4cm</Left>
               <Height>0.1cm</Height>
               <Width>0.3cm</Width>
@@ -39033,6 +39442,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
+              <Top>0cm</Top>
               <Left>0.8cm</Left>
               <Height>0.1cm</Height>
               <Width>0.3cm</Width>
@@ -39064,6 +39474,7 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
+              <Top>0cm</Top>
               <Left>1.2cm</Left>
               <Height>0.1cm</Height>
               <Width>0.3cm</Width>
@@ -40458,8 +40869,6 @@
         </PageFooter>
         <PageHeight>29.7cm</PageHeight>
         <PageWidth>21cm</PageWidth>
-        <LeftMargin>0cm</LeftMargin>
-        <RightMargin>0cm</RightMargin>
         <TopMargin>0.3cm</TopMargin>
         <BottomMargin>0.3cm</BottomMargin>
         <Style />
@@ -41046,6 +41455,4 @@ End Function
 </Code>
   <Language>=User!Language</Language>
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
-  <rd:ReportUnitType>Cm</rd:ReportUnitType>
-  <rd:ReportID>47629a02-a59a-4066-a059-0ce680127f59</rd:ReportID>
 </Report>

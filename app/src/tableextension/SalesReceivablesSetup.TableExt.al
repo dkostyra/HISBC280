@@ -65,7 +65,7 @@ tableextension 50052 "HISSales & Receivables Setup" extends "Sales & Receivables
         }
         field(50023; "HISShow Proforma Caption Bool"; Boolean)
         {
-            Caption = 'Show Proforma Invoice Caption Checkbox', Comment = 'Bezeichnung Proformarechnung Checkbox einblenden';
+            Caption = 'Show HWS Report Checkboxes', Comment = 'HWS Report Checkboxen einblenden';
             DataClassification = CustomerContent;
         }
     }

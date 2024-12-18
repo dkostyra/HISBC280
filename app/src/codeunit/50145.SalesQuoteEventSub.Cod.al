@@ -9,6 +9,7 @@ codeunit 50145 HISSalesQuoteEventSub
         HISMasterDocSingleInstMgt: Codeunit HISMasterDocSingleInstMgt;
 
         QuoteValidUntilLbl: Label 'Quote Expires After', Comment = 'Angebot gültig bis';
+        ListOfTotalsCaption: Label 'List of Totals', Comment = 'Titelzusammenstellung';
 
     // Document Header 
 
@@ -17,6 +18,8 @@ codeunit 50145 HISSalesQuoteEventSub
     begin
         // Update/Init document info
         HISMasterDocSingleInstMgt.InitDocumentInfo();
+        MasterDoc.AddCustomFieldValue('HISPrintListOfTotals', Format(HISMasterDocSingleInstMgt.GetPrintListOfTotals(), 0, 2));
+        MasterDoc.AddCustomFieldValue('HISListOfTotalsCaption', ListOfTotalsCaption);
     end;
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesQuote, 'OnBeforeCreateDocumentHeading', '', false, false)]
