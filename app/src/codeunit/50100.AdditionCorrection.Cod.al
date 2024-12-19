@@ -113,7 +113,7 @@ codeunit 50100 "Addition Correction"
         DifferenceToLargeErr: Label 'The difference between old and new %1 in job ledger entry %2 is more than %3.', Comment = '%1 Field To Check, %2 = Entry Number, %3 - allowed difference';
     begin
         OverHeadLevel1LCYFieldRef := OrgJobLedgerEntryRecordRef.Field(50500); // field(50500; "Overhead Level 1 (LCY)"; Decimal)
-        Evaluate(OverheadValueOneLCY, OverHeadLevel1LCYFieldRef.Value);
+        OverheadValueOneLCY := OverHeadLevel1LCYFieldRef.Value;
         if OverheadValueOneLCY = 0 then
             exit;
 
@@ -127,7 +127,7 @@ codeunit 50100 "Addition Correction"
             exit;
 
         EntryNoFieldRef := OrgJobLedgerEntryRecordRef.Field(1); // field(1; "Entry No."; Integer)
-        Evaluate(EntryNo, EntryNoFieldRef.Value);
+        EntryNo := EntryNoFieldRef.Value;
 
         JobLedgerEntry.Get(EntryNo);
         JobLedgerEntry."Total Cost (LCY)" := JobLedgerEntry."Total Cost (LCY)" - OverheadValueOneLCY;
@@ -156,13 +156,13 @@ codeunit 50100 "Addition Correction"
             Error(DifferenceToLargeErr, JobLedgerEntryAdd.FieldCaption(OverheadLevel1LCY), JobLedgerEntry."Entry No.", 1);
 
         OverHeadLevel2LCYFieldRef := OrgJobLedgerEntryRecordRef.Field(50501); // field(50501; "Overhead Level 2 (LCY)"; Decimal)
-        Evaluate(OverheadValueTwoLCY, OverHeadLevel2LCYFieldRef.Value);
+        OverheadValueTwoLCY := OverHeadLevel2LCYFieldRef.Value;
 
         if Abs(JobLedgerEntryAdd.OverheadLevel2LCY - OverheadValueTwoLCY) > 0.05 then
             Error(DifferenceToLargeErr, JobLedgerEntryAdd.FieldCaption(OverheadLevel2LCY), JobLedgerEntry."Entry No.", 0.05);
 
         TotalCostWithOverheadLCYFieldRef := OrgJobLedgerEntryRecordRef.Field(50509); // field(50501; "Overhead Level 2 (LCY)"; Decimal)
-        Evaluate(TotalCostWithOverhead, TotalCostWithOverheadLCYFieldRef.Value);
+        TotalCostWithOverhead := TotalCostWithOverheadLCYFieldRef.Value;
 
         if Abs((JobLedgerEntryAdd.TotalCostWithOverheadLCY) - TotalCostWithOverhead) > 0.1 then
             Error(DifferenceToLargeErr, JobLedgerEntryAdd.FieldCaption(TotalCostWithOverheadLCY), JobLedgerEntry."Entry No.", 0.1);
