@@ -86,6 +86,10 @@ pageextension 50014 "HISItem Card" extends "Item Card"
 
         addlast(ItemTracking)
         {
+            field("Alternative Item No."; Rec."Alternative Item No.")
+            {
+                ApplicationArea = All;
+            }
             field("HISEPlan No."; Rec."HISEPlan No.")
             {
                 ApplicationArea = All;
