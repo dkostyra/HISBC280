@@ -154,7 +154,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table HISAdditionSetup - Field OverheadLevel1NotInUnitCost - Method OnValidate - NamedType RunUpdateAdditionsMsg</note>
         </trans-unit>
         <trans-unit id="Table 4148437283 - Field 595942194 - Method 2126772001 - NamedType 3748405772" size-unit="char" translate="yes" xml:space="preserve">
-          <source>%1 %2 must be false since business central.</source>
+          <source>%1 must be set since business central.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISAdditionSetup - Field OverheadLevel1NotInUnitCost - Method OnValidate - NamedType UnsupportedErr</note>
         </trans-unit>
@@ -12722,6 +12722,131 @@
           <source>Timesheets</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Directory Folder Constr. Mgt. - NamedType C_TimesheetsLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 2778702216 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fixed Asset - Book Value Adv.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Fixed Asset - Book Value Adv. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2778702216 - NamedType 2111140052" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dispatchs</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Fixed Asset - Book Value Adv. - NamedType AbgängeCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 2778702216 - NamedType 977009155" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dispatchs</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Fixed Asset - Book Value Adv. - NamedType AbgängeCaption_Control1000000011Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 2778702216 - NamedType 2797095256" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Depreciations</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Fixed Asset - Book Value Adv. - NamedType AbschreibungenCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 2778702216 - NamedType 1995680791" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Acquisition Costs</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Fixed Asset - Book Value Adv. - NamedType AnschaffungskostenCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 2778702216 - NamedType 210989251" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Book Values</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Fixed Asset - Book Value Adv. - NamedType BuchwerteCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 2778702216 - NamedType 1987762555" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Page</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Fixed Asset - Book Value Adv. - NamedType CurrReport_PAGENOCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 2778702216 - NamedType 4170619551" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Fixed Asset - Book Value Adv. - NamedType GesamtCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 2778702216 - NamedType 2476940767" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fixed Asset - Book Value Advanced</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Fixed Asset - Book Value Adv. - NamedType Text000</note>
+        </trans-unit>
+        <trans-unit id="Report 2778702216 - NamedType 3114637384" size-unit="char" translate="yes" xml:space="preserve">
+          <source>(Budget Report)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Fixed Asset - Book Value Adv. - NamedType Text001</note>
+        </trans-unit>
+        <trans-unit id="Report 2778702216 - NamedType 3752334001" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Fixed Asset - Book Value Adv. - NamedType Text002</note>
+        </trans-unit>
+        <trans-unit id="Report 2778702216 - NamedType 95063322" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Group Totals</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Fixed Asset - Book Value Adv. - NamedType Text003</note>
+        </trans-unit>
+        <trans-unit id="Report 2778702216 - NamedType 732759939" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Fixed Asset - Book Value Adv. - NamedType Text004</note>
+        </trans-unit>
+        <trans-unit id="Report 2778702216 - NamedType 2645849790" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 has been modified in fixed asset %2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Fixed Asset - Book Value Adv. - NamedType Text007</note>
+        </trans-unit>
+        <trans-unit id="Report 2778702216 - NamedType 1446848925" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reclassifications/ Appreciations</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Fixed Asset - Book Value Adv. - NamedType Umbuchungen__ZuschreibungenCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 2778702216 - NamedType 973356624" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Additions</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Fixed Asset - Book Value Adv. - NamedType ZugängeCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 2778702216 - NamedType 3847200672" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Additions</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Fixed Asset - Book Value Adv. - NamedType ZugängeCaption_Control1000000010Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 2778702216 - Control 2653493796 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Options</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Fixed Asset - Book Value Adv. - Control Optionen - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2778702216 - Control 2139801453 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budget Report</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Fixed Asset - Book Value Adv. - Control BudgetReport - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2778702216 - Control 3552972809 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Depreciation Book</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Fixed Asset - Book Value Adv. - Control DeprBookCode - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2778702216 - Control 3592094765 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ending Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Fixed Asset - Book Value Adv. - Control EndingDate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2778702216 - Control 2991586698 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Group Totals</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Fixed Asset - Book Value Adv. - Control GroupTotals - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2778702216 - Control 2991586698 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source> ,FA Class,FA Subclass,FA Location,Main Asset,Global Dimension 1,Global Dimension 2,FA Posting Group,FA Class/Subclass</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Fixed Asset - Book Value Adv. - Control GroupTotals - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Report 2778702216 - Control 568987109 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Print per Fixed Asset</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Fixed Asset - Book Value Adv. - Control PrintDetails - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2778702216 - Control 543275552 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Starting Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Fixed Asset - Book Value Adv. - Control StartingDate - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 1954528646 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Unposted Job - Shipment</source>
