@@ -7483,6 +7483,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table SAP Payroll Data Exp. Buffer - Field Value - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2977387526 - Method 434689520 - NamedType 4165763472" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The difference between old and new %1 in job ledger entry %2 is more than %3.</source>
+          <note from="Developer" annotates="general" priority="2">%1 Field To Check, %2 = Entry Number, %3 - allowed difference</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Addition Correction - Method HandleJobLedgerEntry - NamedType DifferenceToLargeErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2977387526 - Method 1665861916 - NamedType 1498990628" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to check the values?</source>
           <note from="Developer" annotates="general" priority="2"></note>
