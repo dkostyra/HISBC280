@@ -8,6 +8,7 @@ codeunit 50143 "HISMasterDocSingleInstMgt"
     var
         GlobalCompanyInformation: Record "Company Information";
         GlobalPrintCustomCaption: Boolean;
+        GlobalPrintListOfTotals: Boolean;
 
     internal procedure InitDocumentInfo()
     begin
@@ -29,5 +30,15 @@ codeunit 50143 "HISMasterDocSingleInstMgt"
     internal procedure GetPrintCustomCaption(): Boolean
     begin
         exit(GlobalPrintCustomCaption);
+    end;
+
+    internal procedure SetPrintListOfTotals(PrintListOfTotals: Boolean)
+    begin
+        GlobalPrintListOfTotals := PrintListOfTotals;
+    end;
+
+    internal procedure GetPrintListOfTotals(): Boolean
+    begin
+        exit(GlobalPrintListOfTotals);
     end;
 }
