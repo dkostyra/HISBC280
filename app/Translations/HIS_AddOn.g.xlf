@@ -8258,6 +8258,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISPurch. Header Permission - NamedType C_KVS_PurchHeaderCrErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2009306617 - NamedType 344507077" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Order No.: %1 / %2%3%4</source>
+          <note from="Developer" annotates="general" priority="2">Bestellnr.: %1 / %2%3%4</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISPurchaseOrderEventSub - NamedType HISHeaderAddRefText1Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2009306617 - NamedType 2075412132" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer Order No.: %1</source>
+          <note from="Developer" annotates="general" priority="2">Bestellnr. Kunde: %1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISPurchaseOrderEventSub - NamedType HISHeaderAddRefText2Lbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1189112444 - Method 3317274298 - NamedType 1387809843" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to keep then existing Shipping Address?</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -8267,6 +8277,11 @@
           <source>Please assign Field %1.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSalesPostYesNo - Method CheckPrintingAndAdvance - NamedType NoPlanEntryNoErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 854030572 - NamedType 3045764616" size-unit="char" translate="yes" xml:space="preserve">
+          <source>List of Totals</source>
+          <note from="Developer" annotates="general" priority="2">Titelzusammenstellung</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSalesQuoteEventSub - NamedType ListOfTotalsCaption</note>
         </trans-unit>
         <trans-unit id="Codeunit 854030572 - NamedType 1826446368" size-unit="char" translate="yes" xml:space="preserve">
           <source>Quote Expires After</source>
@@ -12293,6 +12308,21 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISSupplementNumbers - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 452125697 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS Texts</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISTextLinesFactbox - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 452125697 - Control 995339285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Beginning Text</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISTextLinesFactbox - Control CalcNoOfJobTextLinesBeginning - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 452125697 - Control 2863706671 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ending Text</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISTextLinesFactbox - Control CalcNoOfJobTextLinesEnding - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2510285634 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Time Check Setup</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -16048,6 +16078,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISOPP Vendor Ledger Entries - Control HISPurchase (LCY) - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3157210877 - Control 569181469 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1631347747">
+          <source>Budget Line Texts</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPlannedProductionOrder - Control BudgetLineTextFactbox - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1441529073 - Control 340646139 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2854365759">
           <source>Workflow</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -17948,6 +17983,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISOverhead Surcharge % - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2326893307 - Field 3990301641 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
+          <source>Sales Proforma Invoice Caption</source>
+          <note from="Developer" annotates="general" priority="2">Bezeichnung Proformarechnung</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISSales Proforma Invoice Caption - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2326893307 - Field 3534071361 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
           <source>Upd. Unit Cost for Job Shipmt.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -19253,6 +19293,31 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAPostedJobEvalTemplHdr - Field HISValue Type 9 - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2418275435 - Field 3936763836 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 583375837">
+          <source>Phase Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAPSP Job Text Line - Field HISPhaseCode - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2418275435 - Field 3387814055 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 583375837">
+          <source>Step Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAPSP Job Text Line - Field HISStepCode - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2418275435 - Field 3924681558 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 583375837">
+          <source>Task Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAPSP Job Text Line - Field HISTaskCode - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2418275435 - Field 4105348492 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 583375837">
+          <source>To-Do No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAPSP Job Text Line - Field HISTo-Do No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2418275435 - Field 248195720 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 583375837">
+          <source>Work Package</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAPSP Job Text Line - Field HISWorkPackageCode - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 3189268288 - Field 1664158047 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3332389042">
           <source>SAP Region Code</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -20548,6 +20613,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSales &amp; Receivables Setup - Field HISPrintPaymInfoonSalesInv - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 1894354296 - Field 2522532229 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4145206282">
+          <source>Show HWS Report Checkboxes</source>
+          <note from="Developer" annotates="general" priority="2">HWS Report Checkboxen einblenden</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSales &amp; Receivables Setup - Field HISShow Proforma Caption Bool - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 1894354296 - Field 201313332 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4145206282">
           <source>Text Code for Sales Invoice</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -21822,6 +21892,16 @@
           <source>Job Forecast Entries</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension KVSPSAJobAccSchedColEntryType - EnumValue HISJobForecastEntries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="ReportExtension 1544162705 - Control 2351977680 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 3790759695">
+          <source>Print Standard Caption</source>
+          <note from="Developer" annotates="general" priority="2">Standard Caption andrucken</note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesProformaInvoice - Control PrintStandardCaption - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="ReportExtension 1133149146 - Control 2365380477 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 1515534392">
+          <source>Print List Of Totals</source>
+          <note from="Developer" annotates="general" priority="2">Titelzusammenstellung andrucken</note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesQuote - Control PrintListOfTotals - Property Caption</note>
         </trans-unit>
         <trans-unit id="ReportExtension 895784950 - Change 1506548980 - Method 1724123433 - NamedType 2260722915" size-unit="char" translate="yes" xml:space="preserve" al-object-target="ReportExtension 895784950">
           <source>Budget lines with different Shipping locations cannot be created in one step. Please use the action multiple times.</source>
