@@ -1,0 +1,25 @@
+pageextension 50146 HISFinishedProductionOrder extends "Finished Production Order"
+{
+    layout
+    {
+        addlast(factboxes)
+        {
+            part(BudgetLineTextFactbox; HISTextLinesFactbox)
+            {
+                ApplicationArea = all;
+                Caption = 'Budget Line Texts', Comment = 'Budgetzeilentexte';
+                Provider = ProdOrderLines;
+                UpdatePropagation = Both;
+                SubPageView = where(active = const(true));
+                SubPageLink =
+                    "Job No." = field("KVSPSAJob No."),
+                    "Phase Code" = field(KVSPSAPhaseCode),
+                    "Task Code" = field(KVSPSATaskCode),
+                    "Step Code" = field(KVSPSAStepCode),
+                    "Work Package Code" = field("KVSPSAWork Package Code"),
+                    "To-Do No." = field("HISKVSPSATo-Do No."),
+                    "Line No." = field("KVSPSAJob Budget Line No.");
+            }
+        }
+    }
+}
