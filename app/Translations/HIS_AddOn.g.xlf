@@ -12308,21 +12308,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISSupplementNumbers - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 452125697 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>WBS Texts</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISTextLinesFactbox - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 452125697 - Control 995339285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Beginning Text</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISTextLinesFactbox - Control CalcNoOfJobTextLinesBeginning - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 452125697 - Control 2863706671 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Ending Text</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISTextLinesFactbox - Control CalcNoOfJobTextLinesEnding - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 2510285634 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Time Check Setup</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -16078,11 +16063,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISOPP Vendor Ledger Entries - Control HISPurchase (LCY) - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3157210877 - Control 569181469 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1631347747">
-          <source>Budget Line Texts</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPlannedProductionOrder - Control BudgetLineTextFactbox - Property Caption</note>
-        </trans-unit>
         <trans-unit id="PageExtension 1441529073 - Control 340646139 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2854365759">
           <source>Workflow</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -18513,6 +18493,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJob Document Header - Field HISShip-to Contact No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 766797043 - Field 1074984072 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1127323301">
+          <source>Ship-to Customer Address</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJob Document Header - Field HISShip-to Customer Address - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 766797043 - Field 2882562711 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1127323301">
+          <source>Ship-to Customer No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJob Document Header - Field HISShip-to Customer No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 766797043 - Field 1028300804 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1127323301">
           <source>Shipping Contact</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -19292,31 +19282,6 @@
           <source>Value Type 9</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAPostedJobEvalTemplHdr - Field HISValue Type 9 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2418275435 - Field 3936763836 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 583375837">
-          <source>Phase Code</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAPSP Job Text Line - Field HISPhaseCode - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2418275435 - Field 3387814055 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 583375837">
-          <source>Step Code</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAPSP Job Text Line - Field HISStepCode - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2418275435 - Field 3924681558 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 583375837">
-          <source>Task Code</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAPSP Job Text Line - Field HISTaskCode - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2418275435 - Field 4105348492 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 583375837">
-          <source>To-Do No.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAPSP Job Text Line - Field HISTo-Do No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2418275435 - Field 248195720 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 583375837">
-          <source>Work Package</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAPSP Job Text Line - Field HISWorkPackageCode - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3189268288 - Field 1664158047 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3332389042">
           <source>SAP Region Code</source>
