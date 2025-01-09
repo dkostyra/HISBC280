@@ -9489,6 +9489,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExtHRCockpit - Method GetCreateHRCockpitSetups - NamedType SetupMissingErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3877404951 - Method 734921189 - NamedType 2742310210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>It is not allowed to select Budget Lines with different Ship-to Address</source>
+          <target>Es ist nicht möglich, Budgetzeilen mit unterschiedliechen Lieferadressen auszuwählen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExtKVSPSAJobTransferLine - Method SetShipToAddressFromBudgetLineInTransferHeader - NamedType ErrDifferentAddress</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1937776378 - NamedType 1755837566" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to keep your decision for further Document Lines? You will not be asked again until you restart BC.</source>
           <target>Möchten Sie die Entscheidung für weitere Belegzeilen beibehalten? Sie werden nicht erneut gefragt, bis BC neu gestartet wird.</target>
@@ -25082,6 +25088,18 @@
           <target>Vorgabe Startzeit ZDE</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISWorkHourTemplate - Field HISDefault Start Time ZDE - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1890266026 - Field 1074984072 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 151805736">
+          <source>Ship-to Customer Address</source>
+          <target>Lief.-an Debitoradresse</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension TransferHeader.TableExt.al - Field HISShip-to Customer Address - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1890266026 - Field 2882562711 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 151805736">
+          <source>Ship-to Customer No.</source>
+          <target>Lief.-an Debitornr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension TransferHeader.TableExt.al - Field HISShip-to Customer No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Profile 2412472491 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Hörmann Projekttest</source>
