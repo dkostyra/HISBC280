@@ -11678,50 +11678,50 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control Contract Details - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 408665388 - Control 152666922 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 408665388 - Control 3818554276 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Document Nos.</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control External Document Nos. - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control ExternalDocumentNos - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 408665388 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>General</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control General - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 408665388 - Control 1171137197 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 408665388 - Control 1881986821 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Partner Name</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control Customer Name - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control CustomerName - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 408665388 - Control 1510562767 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Usage</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control Usage - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 408665388 - Control 1985196118 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Total Stock Minus Invoiced Value</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control "Total Stock (LCY)" - "Invoiced (LCY)" - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 408665388 - Control 1985196118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open Stock (LCY)</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control "Total Stock (LCY)" - "Invoiced (LCY)" - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 408665388 - Control 1408801313 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 408665388 - Control 3185332210 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bereits auf Projekte getätigte Rückstellungsbuchungen für Bonuszahlungen, die bzgl. dieses Rahmenvertrags zu erwarten sind</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control Accruals (LCY) - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control AccrualsLCY - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 408665388 - Control 1968523222 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 408665388 - Control 3624756429 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bereits fakturierte Rahmenvertragsrelevante Projektleistungen</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control Invoiced (LCY) - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control InvoicedLCY - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 408665388 - Control 1216690751 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 408665388 - Control 1713693480 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Actually in Jobs (Level PSPLine) planned outline agreement performance</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control Total Stock (LCY) - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control TotalStockLCY - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 408665388 - Control 130128241 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Stock Minus Invoiced Value</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control TotalStockLCYInvoicedLCY - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 408665388 - Control 130128241 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open Stock (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control TotalStockLCYInvoicedLCY - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1935574309 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Outline Agreement Setup</source>
@@ -18527,6 +18527,16 @@
           <source>Ship-to Contact No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJob Document Header - Field HISShip-to Contact No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 766797043 - Field 1074984072 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1127323301">
+          <source>Ship-to Customer Address</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJob Document Header - Field HISShip-to Customer Address - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 766797043 - Field 2882562711 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1127323301">
+          <source>Ship-to Customer No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJob Document Header - Field HISShip-to Customer No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 766797043 - Field 1028300804 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1127323301">
           <source>Shipping Contact</source>

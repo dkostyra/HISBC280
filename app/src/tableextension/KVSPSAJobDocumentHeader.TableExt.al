@@ -63,6 +63,50 @@ tableextension 50148 "HISKVSPSAJob Document Header" extends "KVSPSAJob Document 
                 end;
             end;
         }
+        field(50015; "HISShip-to Customer No."; Code[20])
+        {
+            Caption = 'Ship-to Customer No.';
+            DataClassification = CustomerContent;
+            TableRelation = Customer;
+            trigger OnValidate()
+            var
+                rCustomer: Record Customer;
+            begin
+                if rCustomer.Get("HISShip-to Customer No.") then begin
+                    "Ship-to Name" := rCustomer.Name;
+                    "Ship-to Name 2" := rCustomer."Name 2";
+                    "Ship-to Address" := rCustomer.Address;
+                    "Ship-to Address 2" := rCustomer."Address 2";
+                    "Ship-to City" := rCustomer.City;
+                    "Ship-to Country/Region Code" := rCustomer."Country/Region Code";
+                    "Ship-to County" := rCustomer.County;
+                    "Ship-to Post Code" := rCustomer."Post Code";
+                    "Ship-to Code" := '';
+                end;
+            end;
+        }
+        field(50016; "HISShip-to Customer Address"; Code[20])
+        {
+            Caption = 'Ship-to Customer Address';
+            DataClassification = CustomerContent;
+            TableRelation = "Ship-to Address".Code where("Customer No." = field("HISShip-to Customer No."));
+            trigger OnValidate()
+            var
+                rShipToAddress: Record "Ship-to Address";
+            begin
+                if rShipToAddress.Get("HISShip-to Customer No.", "HISShip-to Customer Address") then begin
+                    "Ship-to Name" := rShipToAddress.Name;
+                    "Ship-to Name 2" := rShipToAddress."Name 2";
+                    "Ship-to Address" := rShipToAddress.Address;
+                    "Ship-to Address 2" := rShipToAddress."Address 2";
+                    "Ship-to City" := rShipToAddress.City;
+                    "Ship-to Country/Region Code" := rShipToAddress."Country/Region Code";
+                    "Ship-to County" := rShipToAddress.County;
+                    "Ship-to Post Code" := rShipToAddress."Post Code";
+                    "Ship-to Code" := '';
+                end;
+            end;
+        }
         field(59949; HISPrintTypeFlowFilter; Enum HISJobDocumentPrintingVariant)
         {
             Caption = 'Print Type Flow filter';

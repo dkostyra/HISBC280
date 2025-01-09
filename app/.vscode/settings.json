@@ -19,6 +19,7 @@
     "alOutline.enableCodeCopFixes": true,
     "alOutline.addToolTipsToPageFields": false,
     "alOutline.defaultDataClassification": "CustomerContent",
+    "NAB.UseExternalTranslationTool": false,
     "alOutline.defaultAppArea": "All",
     "alOutline.codeCleanupActions": [
         "AddApplicationAreas",

@@ -13,14 +13,14 @@ codeunit 50162 HISPurchaseOrderEventSub
 
     // Document Header 
 
-    [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseOrder, 'OnBeforeAddDocHeader', '', false, false)]
+    [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseOrder, OnBeforeAddDocHeader, '', false, false)]
     local procedure OnBeforeAddDocHeader(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var DocumentHeader: Record "Purchase Header"; var MasterDoc: Codeunit "KVSKBAMasterDoc")
     begin
         // Update/Init document info
         HISMasterDocSingleInstMgt.InitDocumentInfo();
     end;
 
-    [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseOrder, 'OnBeforeCreateDocumentHeading', '', false, false)]
+    [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseOrder, OnBeforeCreateDocumentHeading, '', false, false)]
     local procedure OnBeforeCreateDocumentHeading(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var Handled: Boolean; var DocumentHeader: Record "Purchase Header"; var MasterDoc: Codeunit KVSKBAMasterDoc)
     begin
         // Replace standart heading
@@ -30,7 +30,7 @@ codeunit 50162 HISPurchaseOrderEventSub
 
     // Document Footer
 
-    [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseOrder, 'OnDocFooterFinished', '', false, false)]
+    [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseOrder, OnDocFooterFinished, '', false, false)]
     local procedure OnDocFooterFinished(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var MasterDoc: Codeunit "KVSKBAMasterDoc")
     var
         KVSKBADocumentTextTranslation: Record KVSKBADocumentTextTranslation;

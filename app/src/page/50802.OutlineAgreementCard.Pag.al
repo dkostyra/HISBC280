@@ -12,7 +12,7 @@ page 50802 "HISOutline Agreement Card"
             group(General)
             {
                 Caption = 'General';
-                field("No."; Rec."No.")
+                field(No; Rec."No.")
                 {
                     trigger OnAssistEdit()
                     begin
@@ -20,48 +20,48 @@ page 50802 "HISOutline Agreement Card"
                             CurrPage.Update();
                     end;
                 }
-                field("Agreement Partner Type"; Rec."Agreement Partner Type") { }
-                field("Customer No."; Rec."Customer No.") { }
-                field("Customer Name"; Rec."Customer Name")
+                field(AgreementPartnerType; Rec."Agreement Partner Type") { }
+                field(CustomerNo; Rec."Customer No.") { }
+                field(CustomerName; Rec."Customer Name")
                 {
                     Caption = 'Partner Name';
                     Importance = Additional;
                 }
             }
-            group("External Document Nos.")
+            group(ExternalDocumentNos)
             {
                 Caption = 'External Document Nos.';
-                field("AZ No."; Rec."AZ No.") { }
-                field("BM No."; Rec."BM No.") { }
+                field(AZNo; Rec."AZ No.") { }
+                field(BMNo; Rec."BM No.") { }
             }
             group("Contract Details")
             {
                 Caption = 'Contract Details';
-                field("Budget Volume"; Rec."Budget Volume") { }
-                field("Currency Code"; Rec."Currency Code")
+                field(BudgetVolume; Rec."Budget Volume") { }
+                field(CurrencyCode; Rec."Currency Code")
                 {
                     Importance = Additional;
                 }
-                field("Max. Bonus %"; Rec."Max. Bonus %") { }
-                field("Ending Date"; Rec."Ending Date") { }
+                field(MaxBonusPerc; Rec."Max. Bonus %") { }
+                field(EndingDate; Rec."Ending Date") { }
             }
             group(Usage)
             {
                 Caption = 'Usage';
-                field("Total Stock (LCY)"; Rec."Total Stock (LCY)")
+                field(TotalStockLCY; Rec."Total Stock (LCY)")
                 {
                     ToolTip = 'Actually in Jobs (Level PSPLine) planned outline agreement performance';
                 }
-                field("""Total Stock (LCY)"" - ""Invoiced (LCY)"""; Rec."Total Stock (LCY)" - Rec."Invoiced (LCY)")
+                field(TotalStockLCYInvoicedLCY; Rec."Total Stock (LCY)" - Rec."Invoiced (LCY)")
                 {
                     Caption = 'Open Stock (LCY)';
                     ToolTip = 'Total Stock Minus Invoiced Value';
                 }
-                field("Accruals (LCY)"; Rec."Accruals (LCY)")
+                field(AccrualsLCY; Rec."Accruals (LCY)")
                 {
                     ToolTip = 'Bereits auf Projekte getätigte Rückstellungsbuchungen für Bonuszahlungen, die bzgl. dieses Rahmenvertrags zu erwarten sind';
                 }
-                field("Invoiced (LCY)"; Rec."Invoiced (LCY)")
+                field(InvoicedLCY; Rec."Invoiced (LCY)")
                 {
                     ToolTip = 'Bereits fakturierte Rahmenvertragsrelevante Projektleistungen';
                 }

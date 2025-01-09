@@ -3,7 +3,7 @@ codeunit 50205 "HISSAP Execute Import G/L Data"
     var
         C_XMLError: Label 'The imported XML structure could not be transfered.';
 
-    procedure ImportData(var AccUnitPar: Code[10]; var ImportGeneralLedgerDataVar: XmlPort "HISImport General Ledger Data"): Boolean
+    procedure ImportData(AccUnitPar: Code[10]; var ImportGeneralLedgerDataVar: XmlPort "HISImport General Ledger Data"): Boolean
     var
         SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
     begin

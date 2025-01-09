@@ -10,14 +10,14 @@ codeunit 50151 HISBlanketSalesOrderEventSub
 
     // Document Header 
 
-    [EventSubscriber(ObjectType::Report, Report::KVSKBABlanketSalesOrder, 'OnBeforeAddDocHeader', '', false, false)]
+    [EventSubscriber(ObjectType::Report, Report::KVSKBABlanketSalesOrder, OnBeforeAddDocHeader, '', false, false)]
     local procedure OnBeforeAddDocHeader(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var DocumentHeader: Record "Sales Header"; var MasterDoc: Codeunit "KVSKBAMasterDoc")
     begin
         // Update/Init document info
         HISMasterDocSingleInstMgt.InitDocumentInfo();
     end;
 
-    [EventSubscriber(ObjectType::Report, Report::KVSKBABlanketSalesOrder, 'OnBeforeCreateDocumentHeading', '', false, false)]
+    [EventSubscriber(ObjectType::Report, Report::KVSKBABlanketSalesOrder, OnBeforeCreateDocumentHeading, '', false, false)]
     local procedure OnBeforeCreateDocumentHeading(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var Handled: Boolean; var DocumentHeader: Record "Sales Header"; var MasterDoc: Codeunit KVSKBAMasterDoc)
     begin
         // Replace standart heading
@@ -27,7 +27,7 @@ codeunit 50151 HISBlanketSalesOrderEventSub
 
     // Document Footer
 
-    [EventSubscriber(ObjectType::Report, Report::KVSKBABlanketSalesOrder, 'OnDocFooterFinished', '', false, false)]
+    [EventSubscriber(ObjectType::Report, Report::KVSKBABlanketSalesOrder, OnDocFooterFinished, '', false, false)]
     local procedure OnDocFooterFinished(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var MasterDoc: Codeunit "KVSKBAMasterDoc")
     begin
         // Add Certificate Picture, if defined 
