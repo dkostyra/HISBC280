@@ -10,7 +10,7 @@ codeunit 50147 HISSalesProformaInvEventSub
 
     // Document Header 
 
-    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesProformainvoice, 'OnBeforeAddDocHeader', '', false, false)]
+    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesProformainvoice, OnBeforeAddDocHeader, '', false, false)]
     local procedure OnBeforeAddDocHeader(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var DocumentHeader: Record "Sales Header"; var MasterDoc: Codeunit "KVSKBAMasterDoc")
     var
         JobSetup: Record "Jobs Setup";
@@ -24,7 +24,7 @@ codeunit 50147 HISSalesProformaInvEventSub
             MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_Doc_CaptionToken(), JobSetup."HISSales Proforma Invoice Caption");
     end;
 
-    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesProformainvoice, 'OnBeforeCreateDocumentHeading', '', false, false)]
+    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesProformainvoice, OnBeforeCreateDocumentHeading, '', false, false)]
     local procedure OnBeforeCreateDocumentHeading(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var Handled: Boolean; var DocumentHeader: Record "Sales Header"; var MasterDoc: Codeunit KVSKBAMasterDoc)
     begin
         // Replace standart heading
@@ -34,7 +34,7 @@ codeunit 50147 HISSalesProformaInvEventSub
 
     // Document Footer
 
-    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesProformainvoice, 'OnDocFooterFinished', '', false, false)]
+    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesProformainvoice, OnDocFooterFinished, '', false, false)]
     local procedure OnDocFooterFinished(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var MasterDoc: Codeunit "KVSKBAMasterDoc")
     begin
         // Add Certificate Picture, if defined 

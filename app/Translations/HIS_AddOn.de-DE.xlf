@@ -14013,11 +14013,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control Contract Details - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 408665388 - Control 152666922 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 408665388 - Control 3818554276 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Document Nos.</source>
-          <target>Externe Belegnummern</target>
+          <target>Externe Belegnummernserie</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control External Document Nos. - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control ExternalDocumentNos - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 408665388 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>General</source>
@@ -14025,11 +14025,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control General - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 408665388 - Control 1171137197 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 408665388 - Control 1881986821 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Partner Name</source>
           <target>Partner Name</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control Customer Name - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control CustomerName - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 408665388 - Control 1510562767 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Usage</source>
@@ -14037,35 +14037,35 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control Usage - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 408665388 - Control 1985196118 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Total Stock Minus Invoiced Value</source>
-          <target>Gesamtbestand abzgl. Fakturierter Leistungen</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control "Total Stock (LCY)" - "Invoiced (LCY)" - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 408665388 - Control 1985196118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open Stock (LCY)</source>
-          <target>Offener Bestand (MW)</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control "Total Stock (LCY)" - "Invoiced (LCY)" - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 408665388 - Control 1408801313 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 408665388 - Control 3185332210 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bereits auf Projekte getätigte Rückstellungsbuchungen für Bonuszahlungen, die bzgl. dieses Rahmenvertrags zu erwarten sind</source>
           <target>Bereits auf Projekte getätigte Rückstellungsbuchungen für Bonuszahlungen, die bzgl. dieses Rahmenvertrags zu erwarten sind</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control Accruals (LCY) - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control AccrualsLCY - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 408665388 - Control 1968523222 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 408665388 - Control 3624756429 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bereits fakturierte Rahmenvertragsrelevante Projektleistungen</source>
           <target>Bereits fakturierte Rahmenvertragsrelevante Projektleistungen</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control Invoiced (LCY) - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control InvoicedLCY - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 408665388 - Control 1216690751 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 408665388 - Control 1713693480 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Actually in Jobs (Level PSPLine) planned outline agreement performance</source>
           <target>In Projekten auf Ebene der PSP Zeile eingeplante rahmenvertragsrelevante Leistungen</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control Total Stock (LCY) - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control TotalStockLCY - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 408665388 - Control 130128241 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Stock Minus Invoiced Value</source>
+          <target>Gesamtbestand abzgl. Fakturierter Leistungen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control TotalStockLCYInvoicedLCY - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 408665388 - Control 130128241 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open Stock (LCY)</source>
+          <target>Offener Bestand (MW)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISOutline Agreement Card - Control TotalStockLCYInvoicedLCY - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1935574309 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Outline Agreement Setup</source>
@@ -14768,6 +14768,24 @@
           <target>Nachtragsnummern</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISSupplementNumbers - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 452125697 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WBS Texts</source>
+          <target>PSP-Texte</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISTextLinesFactbox - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 452125697 - Control 4172156041 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Beginning Texts</source>
+          <target>Vortexte</target>
+          <note from="Developer" annotates="general" priority="2">Vortexte</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISTextLinesFactbox - Control BeginningTexts - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 452125697 - Control 753878091 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ending Texts</source>
+          <target>Nachtexte</target>
+          <note from="Developer" annotates="general" priority="2">Nachtexte</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISTextLinesFactbox - Control EndingTexts - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2510285634 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Time Check Setup</source>
@@ -18285,6 +18303,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISEmployee List - Action HISRecord Count - Method OnAction - NamedType NoOfRecordsMsg</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1695551855 - Control 569181469 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 40725609">
+          <source>Budget Line Texts</source>
+          <target>Budgetzeilentexte</target>
+          <note from="Developer" annotates="general" priority="2">Budgetzeilentexte</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISFinishedProductionOrder - Control BudgetLineTextFactbox - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1778305171 - Control 569181469 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1245108215">
+          <source>Budget Line Texts</source>
+          <target>Budgetzeilentexte</target>
+          <note from="Developer" annotates="general" priority="2">Budgetzeilentexte</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISFirmPlannedProdOrder - Control BudgetLineTextFactbox - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 2343077052 - Action 2001824408 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3133908286">
           <source>Equipment Card</source>
           <target>Inventarkarte</target>
@@ -19275,6 +19305,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISOPP Vendor Ledger Entries - Control HISPurchase (LCY) - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3157210877 - Control 569181469 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1631347747">
+          <source>Budget Line Texts</source>
+          <target>Budgetzeilentexte</target>
+          <note from="Developer" annotates="general" priority="2">Budgetzeilentexte</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPlannedProductionOrder - Control BudgetLineTextFactbox - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1441529073 - Control 340646139 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2854365759">
           <source>Workflow</source>
           <target>Workflow</target>
@@ -19766,6 +19802,12 @@
           <target>Buchungseinrichtung</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISReferenceUnitsCOA - Action HISPostingSetup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 862285518 - Control 569181469 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3698582500">
+          <source>Budget Line Texts</source>
+          <target>Budgetzeilentexte</target>
+          <note from="Developer" annotates="general" priority="2">Budgetzeilentexte</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISReleasedProductionOrder - Control BudgetLineTextFactbox - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 498612512 - Action 2001824408 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1580859378">
           <source>Equipment Card</source>
@@ -26229,54 +26271,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension KVSPSAJobAccSchedColEntryType - EnumValue HISJobForecastEntries - Property Caption</note>
         </trans-unit>
-        <trans-unit id="ReportExtension 895784950 - Change 1506548980 - Method 1724123433 - NamedType 2260722915" size-unit="char" translate="yes" xml:space="preserve" al-object-target="ReportExtension 895784950">
-          <source>Budget lines with different Shipping locations cannot be created in one step. Please use the action multiple times.</source>
-          <target>Budgetzeilen mit unterschiedlichen Lieferorten können nicht in einem Schritt erstellt werden. Bitte benutzen Sie die Funktion für jeden Lieferort</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISPSACreatePurchaseDocFromPSP - Change KVSPSA Job Budget Line - Method OnAfterPreDataItem - NamedType UseActionPerShippingLociationErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2009306617 - NamedType 344507077" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Order No.: %1 / %2%3%4</source>
-          <target state="new"></target>
-          <note from="Developer" annotates="general" priority="2">Bestellnr.: %1 / %2%3%4</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISPurchaseOrderEventSub - NamedType HISHeaderAddRefText1Lbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2009306617 - NamedType 2075412132" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Customer Order No.: %1</source>
-          <target state="new"></target>
-          <note from="Developer" annotates="general" priority="2">Bestellnr. Kunde: %1</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISPurchaseOrderEventSub - NamedType HISHeaderAddRefText2Lbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 854030572 - NamedType 3045764616" size-unit="char" translate="yes" xml:space="preserve">
-          <source>List of Totals</source>
-          <target>Titelzusammenstellung</target>
-          <note from="Developer" annotates="general" priority="2">Titelzusammenstellung</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSalesQuoteEventSub - NamedType ListOfTotalsCaption</note>
-        </trans-unit>
-        <trans-unit id="Page 452125697 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>WBS Texts</source>
-          <target state="new"></target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISTextLinesFactbox - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3157210877 - Control 569181469 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1631347747">
-          <source>Budget Line Texts</source>
-          <target>Budgetzeilentexte</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPlannedProductionOrder - Control BudgetLineTextFactbox - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2326893307 - Field 3990301641 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
-          <source>Sales Proforma Invoice Caption</source>
-          <target>Bezeichnung Proformarechnung</target>
-          <note from="Developer" annotates="general" priority="2">Bezeichnung Proformarechnung</note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISSales Proforma Invoice Caption - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 1894354296 - Field 2522532229 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4145206282">
-          <source>Show HWS Report Checkboxes</source>
-          <target>HWS Report Checkboxen einblenden</target>
-          <note from="Developer" annotates="general" priority="2">HWS Report Checkboxen einblenden</note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSales &amp; Receivables Setup - Field HISShow Proforma Caption Bool - Property Caption</note>
-        </trans-unit>
         <trans-unit id="ReportExtension 1544162705 - Control 2351977680 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 3790759695">
           <source>Print Standard Caption</source>
           <target>Standard Caption andrucken</target>
@@ -26291,33 +26285,11 @@
         </trans-unit>
         <trans-unit id="ReportExtension 895784950 - Change 1506548980 - Method 1724123433 - NamedType 2260722915" size-unit="char" translate="yes" xml:space="preserve" al-object-target="ReportExtension 895784950">
           <source>Budget lines with different Shipping locations cannot be created in one step. Please use the action multiple times.</source>
-          <note from="Developer" annotates="general" priority="2">Vortexte</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISTextLinesFactbox - Control BeginningTexts - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 452125697 - Control 753878091 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Ending Texts</source>
-          <target>Nachtexte</target>
-          <note from="Developer" annotates="general" priority="2">Nachtexte</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISTextLinesFactbox - Control EndingTexts - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1695551855 - Control 569181469 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 40725609">
-          <source>Budget Line Texts</source>
-          <target>Budgetzeilentexte</target>
-          <note from="Developer" annotates="general" priority="2">Budgetzeilentexte</note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISFinishedProductionOrder - Control BudgetLineTextFactbox - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1778305171 - Control 569181469 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1245108215">
-          <source>Budget Line Texts</source>
-          <target>Budgetzeilentexte</target>
-          <note from="Developer" annotates="general" priority="2">Budgetzeilentexte</note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISFirmPlannedProdOrder - Control BudgetLineTextFactbox - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 862285518 - Control 569181469 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3698582500">
-          <source>Budget Line Texts</source>
-          <target>Budgetzeilentexte</target>
-          <note from="Developer" annotates="general" priority="2">Budgetzeilentexte</note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISReleasedProductionOrder - Control BudgetLineTextFactbox - Property Caption</note>
+          <target>Budgetzeilen mit unterschiedlichen Lieferorten können nicht in einem Schritt erstellt werden. Bitte benutzen Sie die Funktion für jeden Lieferort</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISPSACreatePurchaseDocFromPSP - Change KVSPSA Job Budget Line - Method OnAfterPreDataItem - NamedType UseActionPerShippingLociationErr</note>
         </trans-unit>
       </group>
+    </body>
   </file>
 </xliff>

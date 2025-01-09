@@ -9,14 +9,14 @@ codeunit 50161 HISPurchaseQuoteEventSub
 
     // Document Header 
 
-    [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseQuote, 'OnBeforeAddDocHeader', '', false, false)]
+    [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseQuote, OnBeforeAddDocHeader, '', false, false)]
     local procedure OnBeforeAddDocHeader(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var DocumentHeader: Record "Purchase Header"; var MasterDoc: Codeunit "KVSKBAMasterDoc")
     begin
         // Update/Init document info
         HISMasterDocSingleInstMgt.InitDocumentInfo();
     end;
 
-    [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseQuote, 'OnBeforeCreateDocumentHeading', '', false, false)]
+    [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseQuote, OnBeforeCreateDocumentHeading, '', false, false)]
     local procedure OnBeforeCreateDocumentHeading(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var Handled: Boolean; var DocumentHeader: Record "Purchase Header"; var MasterDoc: Codeunit KVSKBAMasterDoc)
     begin
         // Replace standart heading
@@ -26,7 +26,7 @@ codeunit 50161 HISPurchaseQuoteEventSub
 
     // Document Footer
 
-    [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseQuote, 'OnDocFooterFinished', '', false, false)]
+    [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseQuote, OnDocFooterFinished, '', false, false)]
     local procedure OnDocFooterFinished(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var MasterDoc: Codeunit "KVSKBAMasterDoc")
     begin
         // Add Certificate Picture, if defined 

@@ -59,7 +59,7 @@ codeunit 50003 HISUserManagement
         end;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"System Initialization", 'OnAfterLogin', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"System Initialization", OnAfterLogin, '', false, false)]
     local procedure ChooseResponsibilityCenter()
     var
         HISMgt: Codeunit "HIS Management";

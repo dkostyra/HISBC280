@@ -10,14 +10,14 @@ codeunit 50148 HISSalesInvoiceEventSub
 
     // Document Header 
 
-    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesInvoice, 'OnBeforeAddDocHeader', '', false, false)]
+    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesInvoice, OnBeforeAddDocHeader, '', false, false)]
     local procedure OnBeforeAddDocHeader(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var DocumentHeader: Record "Sales Invoice Header"; var MasterDoc: Codeunit "KVSKBAMasterDoc")
     begin
         // Update/Init document info
         HISMasterDocSingleInstMgt.InitDocumentInfo();
     end;
 
-    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesInvoice, 'OnBeforeCreateDocumentHeading', '', false, false)]
+    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesInvoice, OnBeforeCreateDocumentHeading, '', false, false)]
     local procedure OnBeforeCreateDocumentHeading(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var Handled: Boolean; var DocumentHeader: Record "Sales Invoice Header"; var MasterDoc: Codeunit KVSKBAMasterDoc)
     begin
         // Replace standart heading
@@ -27,7 +27,7 @@ codeunit 50148 HISSalesInvoiceEventSub
 
     // Document Footer
 
-    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesInvoice, 'OnDocFooterFinished', '', false, false)]
+    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesInvoice, OnDocFooterFinished, '', false, false)]
     local procedure OnDocFooterFinished(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var MasterDoc: Codeunit "KVSKBAMasterDoc")
     begin
         // Add Certificate Picture, if defined 

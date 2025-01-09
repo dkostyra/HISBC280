@@ -12,14 +12,14 @@ codeunit 50164 KVSIssPurchOrderConfRemEvntSub
 
     // Document Header 
 
-    [EventSubscriber(ObjectType::Report, Report::KVSKBAIssPurchOrderConfRem, 'OnBeforeAddDocHeader', '', false, false)]
+    [EventSubscriber(ObjectType::Report, Report::KVSKBAIssPurchOrderConfRem, OnBeforeAddDocHeader, '', false, false)]
     local procedure OnBeforeAddDocHeader(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentHeader: Record KVSKBAIssuedPOrdConfRemHdr; var MasterDoc: Codeunit KVSKBAMasterDoc)
     begin
         // Update/Init document info
         HISMasterDocSingleInstMgt.InitDocumentInfo();
     end;
 
-    [EventSubscriber(ObjectType::Report, Report::KVSKBAIssPurchOrderConfRem, 'OnBeforeCreateDocumentHeading', '', false, false)]
+    [EventSubscriber(ObjectType::Report, Report::KVSKBAIssPurchOrderConfRem, OnBeforeCreateDocumentHeading, '', false, false)]
     local procedure OnBeforeCreateDocumentHeading(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var IsHandled: Boolean; var DocumentHeader: Record KVSKBAIssuedPOrdConfRemHdr; var MasterDoc: Codeunit KVSKBAMasterDoc)
     begin
         // Replace standart heading
@@ -29,7 +29,7 @@ codeunit 50164 KVSIssPurchOrderConfRemEvntSub
 
     // Document Footer
 
-    [EventSubscriber(ObjectType::Report, Report::KVSKBAIssPurchOrderConfRem, 'OnDocFooterFinished', '', false, false)]
+    [EventSubscriber(ObjectType::Report, Report::KVSKBAIssPurchOrderConfRem, OnDocFooterFinished, '', false, false)]
     local procedure OnDocFooterFinished(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var MasterDoc: Codeunit "KVSKBAMasterDoc")
     begin
         // Add Certificate Picture, if defined 

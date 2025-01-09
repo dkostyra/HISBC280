@@ -27,42 +27,42 @@ page 50073 "HISSelect Doc. Capt. Line"
             group("Order Line")
             {
                 Caption = 'Order Line';
-                field("PurchaseLine.Type"; PurchaseLine.Type)
+                field(PurchaseLineType; PurchaseLine.Type)
                 {
                     CaptionClass = PurchaseLine.FieldCaption(Type);
                     ShowCaption = false;
                 }
-                field("PurchaseLine.""No."""; PurchaseLine."No.")
+                field(PurchaseLineNo; PurchaseLine."No.")
                 {
                     CaptionClass = PurchaseLine.FieldCaption("No.");
                     ShowCaption = false;
                 }
-                field("PurchaseLine.Description"; PurchaseLine.Description)
+                field(PurchaseLineDescription; PurchaseLine.Description)
                 {
                     CaptionClass = PurchaseLine.FieldCaption(Description);
                     ShowCaption = false;
                 }
-                field("PurchaseLine.""Description 2"""; PurchaseLine."Description 2")
+                field(PurchaseLineDescription2; PurchaseLine."Description 2")
                 {
                     CaptionClass = PurchaseLine.FieldCaption("Description 2");
                     ShowCaption = false;
                 }
-                field("PurchaseLine.Quantity"; PurchaseLine.Quantity)
+                field(PurchaseLineQuantity; PurchaseLine.Quantity)
                 {
                     CaptionClass = PurchaseLine.FieldCaption(Quantity);
                     ShowCaption = false;
                 }
-                field("PurchaseLine.""Unit of Measure Code"""; PurchaseLine."Unit of Measure Code")
+                field(PurchaseLineUnitofMeasureCode; PurchaseLine."Unit of Measure Code")
                 {
                     CaptionClass = PurchaseLine.FieldCaption("Unit of Measure Code");
                     ShowCaption = false;
                 }
-                field("PurchaseLine.""Unit Price (LCY)"""; PurchaseLine."Unit Price (LCY)")
+                field(PurchaseLineUnitPriceLCY; PurchaseLine."Unit Price (LCY)")
                 {
                     CaptionClass = PurchaseLine.FieldCaption("Unit Price (LCY)");
                     ShowCaption = false;
                 }
-                field("PurchaseLine.""Line Amount"""; PurchaseLine."Line Amount")
+                field(PurchaseLineLineAmount; PurchaseLine."Line Amount")
                 {
                     CaptionClass = PurchaseLine.FieldCaption("Line Amount");
                     ShowCaption = false;
