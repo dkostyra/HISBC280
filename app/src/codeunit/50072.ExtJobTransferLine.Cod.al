@@ -18,4 +18,32 @@ codeunit 50072 HISExtKVSPSAJobTransferLine
         IF WorkPackage."HISGen. Prod. Posting Group" <> '' THEN
             JobJournalLine."Gen. Prod. Posting Group" := WorkPackage."HISGen. Prod. Posting Group";
     end;
+
+
+    [EventSubscriber(ObjectType::Report, Report::"KVSPSACreateTransferDocFromPSP", KVSPSAOnAfterCopyPSAJobBudgetLineToTransferLine, '', true, true)]
+    local procedure SetShipToAddressFromBudgetLineInTransferHeader(TransferLine: Record "Transfer Line"; JobBudgetLine: Record "KVSPSA Job Budget Line")
+    var
+        TransferHeader: Record "Transfer Header";
+        ErrDifferentAddress: Label 'It is not allowed to select Budget Lines with different Ship-to Address';
+    begin
+        if not TransferHeader.Get(TransferLine."Document No.") then
+            exit;
+        if JobBudgetLine."HISShip-to Customer No." = '' then
+            exit;
+
+        If TransferHeader."HISShip-to Customer No." <> '' then
+            if TransferHeader."HISShip-to Customer No." <> JobBudgetLine."HISShip-to Customer No." then
+                Error(ErrDifferentAddress);
+
+        if TransferHeader."HISShip-to Customer Address" <> '' then
+            if TransferHeader."HISShip-to Customer Address" <> JobBudgetLine."HISShip-to Customer Address" then
+                Error(ErrDifferentAddress);
+
+        TransferHeader.Validate("HISShip-to Customer No.", JobBudgetLine."HISShip-to Customer No.");
+        if JobBudgetLine."HISShip-to Customer Address" <> '' then
+            TransferHeader.VALIDATE("HISShip-to Customer Address", JobBudgetLine."HISShip-to Customer Address");
+        TransferHeader.Modify();
+    end;
+
+
 }
