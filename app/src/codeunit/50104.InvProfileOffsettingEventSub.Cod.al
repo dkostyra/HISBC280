@@ -21,10 +21,16 @@ codeunit 50104 InvProfileOffsettingEventSub
     var
         TransferLine: Record "Transfer Line";
         JobBudgetLine: Record "KVSPSA Job Budget Line";
+        StockkeepingUnit: Record "Stockkeeping Unit";
     begin
-        if RequisitionLine."Ref. Order Type" <> RequisitionLine."Ref. Order Type"::"Prod. Order" then
-            exit;
         if DemandInvtProfile."Source Type" <> Database::"Transfer Line" then
+            exit;
+        StockkeepingUnit.SetRange("Location Code", RequisitionLine."Location Code");
+        StockkeepingUnit.SetRange("Item No.", RequisitionLine."No.");
+        StockkeepingUnit.SetRange("Variant Code", RequisitionLine."Variant Code");
+        if not StockkeepingUnit.FindFirst() then
+            exit;
+        if StockkeepingUnit."Reordering Policy" <> StockkeepingUnit."Reordering Policy"::Order then
             exit;
 
         TransferLine.SetRange("Document No.", DemandInvtProfile."Source ID");
