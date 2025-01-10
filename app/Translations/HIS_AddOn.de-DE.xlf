@@ -18315,6 +18315,18 @@
           <note from="Developer" annotates="general" priority="2">Budgetzeilentexte</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISFinishedProductionOrder - Control BudgetLineTextFactbox - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 2127709936 - Control 51948442 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3830228482">
+          <source>Created by Username</source>
+          <target>Erstellt von</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISFirm Planned Prod. Orders - Control HISCreatedByName - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2127709936 - Control 2815156665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3830228482">
+          <source>Modified by Username</source>
+          <target>Geändert von</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISFirm Planned Prod. Orders - Control HISModifiedByName - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1778305171 - Control 569181469 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1245108215">
           <source>Budget Line Texts</source>
           <target>Budgetzeilentexte</target>
@@ -19030,10 +19042,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudgetForPSPView - Action HISKVSSplitLines - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 4061712067 - Control 51948442 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3048230421">
-          <source>Created by Name</source>
-          <target>Erstellt von Name</target>
+          <source>Created by Username</source>
+          <target>Erstellt von</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudgetForPSPView - Control HISCreatedByName - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 4061712067 - Control 2815156665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3048230421">
+          <source>Modified by Username</source>
+          <target>Geändert von</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobBudgetForPSPView - Control HISModifiedByName - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 725502991 - Action 1405337935 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3397354827">
           <source>Job-Template</source>
@@ -19310,6 +19328,18 @@
           <target>Einkauf (MW)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISOPP Vendor Ledger Entries - Control HISPurchase (LCY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1270601244 - Control 51948442 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1548000686">
+          <source>Created by Username</source>
+          <target>Erstellt von</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPlanned Production Orders - Control HISCreatedByName - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1270601244 - Control 2815156665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1548000686">
+          <source>Modified by Username</source>
+          <target>Geändert von</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPlanned Production Orders - Control HISModifiedByName - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3157210877 - Control 569181469 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1631347747">
           <source>Budget Line Texts</source>
@@ -19808,6 +19838,18 @@
           <target>Buchungseinrichtung</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISReferenceUnitsCOA - Action HISPostingSetup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2484737667 - Control 51948442 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2972308613">
+          <source>Created by Username</source>
+          <target>Erstellt von</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISReleased Production Orders - Control HISCreatedByName - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2484737667 - Control 2815156665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2972308613">
+          <source>Modified by Username</source>
+          <target>Geändert von</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISReleased Production Orders - Control HISModifiedByName - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 862285518 - Control 569181469 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3698582500">
           <source>Budget Line Texts</source>

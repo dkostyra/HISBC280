@@ -10,5 +10,37 @@ pageextension 50166 "HISFirm Planned Prod. Orders" extends "Firm Planned Prod. O
                 Visible = false;
             }
         }
+        addafter("Search Description")
+        {
+            field(HISCreatedByName; GetNameOfCreatedBy())
+            {
+                ApplicationArea = All;
+                Caption = 'Created by Username';
+            }
+            field(HISModifiedByName; GetNameOfModifiedBy())
+            {
+                ApplicationArea = All;
+                Caption = 'Modified by Username';
+            }
+        }
     }
+    local procedure GetNameOfCreatedBy(): Text
+    var
+        User: Record User;
+    begin
+        if User.Get(rec.SystemCreatedBy) then
+            exit(User."Full Name")
+        else
+            exit('n/a');
+    end;
+
+    local procedure GetNameOfModifiedBy(): Text
+    var
+        User: Record User;
+    begin
+        if User.Get(rec.SystemModifiedBy) then
+            exit(User."Full Name")
+        else
+            exit('n/a');
+    end;
 }
