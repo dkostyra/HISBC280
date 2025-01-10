@@ -178,11 +178,18 @@ pageextension 50224 HISKVSPSAJobBudgetForPSPView extends KVSPSAJobBudgetForPSPVi
                 ApplicationArea = All;
                 Visible = false;
             }
-            field(HISCreatedByName; GetUserNamefromGUID(Rec.SystemCreatedBy))
+
+            field(HISCreatedByName; GetNameOfCreatedBy())
             {
-                ApplicationArea = all;
-                Caption = 'Created by Name';
+                ApplicationArea = All;
+                Caption = 'Created by Username';
             }
+            field(HISModifiedByName; GetNameOfModifiedBy())
+            {
+                ApplicationArea = All;
+                Caption = 'Modified by Username';
+            }
+
         }
     }
     actions
@@ -205,14 +212,24 @@ pageextension 50224 HISKVSPSAJobBudgetForPSPView extends KVSPSAJobBudgetForPSPVi
             }
         }
     }
-    local procedure GetUserNamefromGUID(MyGUID: Guid): Text
+
+    local procedure GetNameOfCreatedBy(): Text
     var
-        UserSetup: Record "User Setup";
+        User: Record User;
     begin
-        UserSetup.SetRange(SystemId, MyGUID);
-        IF UserSetup.FindFirst() then
-            exit(UserSetup."HISUser Full Name")
+        if User.Get(rec.SystemCreatedBy) then
+            exit(User."Full Name")
         else
-            exit('');
+            exit('n/a');
+    end;
+
+    local procedure GetNameOfModifiedBy(): Text
+    var
+        User: Record User;
+    begin
+        if User.Get(rec.SystemModifiedBy) then
+            exit(User."Full Name")
+        else
+            exit('n/a');
     end;
 }
