@@ -13,6 +13,7 @@ pageextension 50107 HISFirmPlannedProdOrder extends "Firm Planned Prod. Order"
             }
             part(BudgetLineTextFactbox; HISTextLinesFactbox)
             {
+                Visible = false;
                 ApplicationArea = all;
                 Caption = 'Budget Line Texts', Comment = 'Budgetzeilentexte';
                 Provider = ProdOrderLines;

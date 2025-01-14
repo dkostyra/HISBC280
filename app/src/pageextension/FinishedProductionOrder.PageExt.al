@@ -13,6 +13,7 @@ pageextension 50146 HISFinishedProductionOrder extends "Finished Production Orde
             }
             part(BudgetLineTextFactbox; HISTextLinesFactbox)
             {
+                Visible = false;
                 ApplicationArea = all;
                 Caption = 'Budget Line Texts', Comment = 'Budgetzeilentexte';
                 Provider = ProdOrderLines;
