@@ -9,6 +9,14 @@ pageextension 50029 HISPurchaseCreditMemo extends "Purchase Credit Memo"
                 ApplicationArea = All;
             }
         }
+        addafter("Posting Date")
+        {
+            field("OPP Invoice Entrance Date"; Rec."OPP Invoice Entrance Date")
+            {
+                ApplicationArea = All;
+
+            }
+        }
         addafter(PurchLines)
         {
             group(HISWorkflow)
