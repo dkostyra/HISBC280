@@ -17,6 +17,7 @@ pageextension 50076 HISPlannedProductionOrder extends "Planned Production Order"
             }
             part(BudgetLineTextFactbox; HISTextLinesFactbox)
             {
+                Visible = false;
                 ApplicationArea = all;
                 Caption = 'Budget Line Texts', Comment = 'Budgetzeilentexte';
                 Provider = ProdOrderLines;
