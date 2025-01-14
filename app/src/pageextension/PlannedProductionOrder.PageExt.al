@@ -2,8 +2,19 @@ pageextension 50076 HISPlannedProductionOrder extends "Planned Production Order"
 {
     layout
     {
+        modify("KVSPSAJob No.")
+        {
+            Editable = true;
+        }
         addlast(factboxes)
         {
+            part(PSPCommentSheetView; HISProdOrderCommentFactbox)
+            {
+                ApplicationArea = all;
+                Caption = 'Comments', Comment = 'Bemerkungen';
+                Provider = ProdOrderLines;
+                UpdatePropagation = Both;
+            }
             part(BudgetLineTextFactbox; HISTextLinesFactbox)
             {
                 ApplicationArea = all;

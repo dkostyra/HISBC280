@@ -11783,6 +11783,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPostJobShipmentPalletLine - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 548913989 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Production Order Line Comment Factbox</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISProdOrderCommentFactbox - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2382584332 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purch. Order Lines</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -15263,6 +15268,11 @@
           <note from="Developer" annotates="general" priority="2">Budgetzeilentexte</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISFinishedProductionOrder - Control BudgetLineTextFactbox - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1695551855 - Control 2205788654 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 40725609">
+          <source>Comments</source>
+          <note from="Developer" annotates="general" priority="2">Bemerkungen</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISFinishedProductionOrder - Control PSPCommentSheetView - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 2127709936 - Control 51948442 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3830228482">
           <source>Created by Username</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -15277,6 +15287,11 @@
           <source>Budget Line Texts</source>
           <note from="Developer" annotates="general" priority="2">Budgetzeilentexte</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISFirmPlannedProdOrder - Control BudgetLineTextFactbox - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1778305171 - Control 2205788654 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1245108215">
+          <source>Comments</source>
+          <note from="Developer" annotates="general" priority="2">Bemerkungen</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISFirmPlannedProdOrder - Control PSPCommentSheetView - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 2343077052 - Action 2001824408 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3133908286">
           <source>Equipment Card</source>
@@ -16123,6 +16138,11 @@
           <note from="Developer" annotates="general" priority="2">Budgetzeilentexte</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPlannedProductionOrder - Control BudgetLineTextFactbox - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3157210877 - Control 2205788654 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1631347747">
+          <source>Comments</source>
+          <note from="Developer" annotates="general" priority="2">Bemerkungen</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPlannedProductionOrder - Control PSPCommentSheetView - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1441529073 - Control 340646139 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2854365759">
           <source>Workflow</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -16547,6 +16567,11 @@
           <source>Budget Line Texts</source>
           <note from="Developer" annotates="general" priority="2">Budgetzeilentexte</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISReleasedProductionOrder - Control BudgetLineTextFactbox - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 862285518 - Control 2205788654 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3698582500">
+          <source>Comments</source>
+          <note from="Developer" annotates="general" priority="2">Bemerkungen</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISReleasedProductionOrder - Control PSPCommentSheetView - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 498612512 - Action 2001824408 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1580859378">
           <source>Equipment Card</source>

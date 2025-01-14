@@ -4,6 +4,13 @@ pageextension 50146 HISFinishedProductionOrder extends "Finished Production Orde
     {
         addlast(factboxes)
         {
+            part(PSPCommentSheetView; HISProdOrderCommentFactbox)
+            {
+                ApplicationArea = all;
+                Caption = 'Comments', Comment = 'Bemerkungen';
+                Provider = ProdOrderLines;
+                UpdatePropagation = Both;
+            }
             part(BudgetLineTextFactbox; HISTextLinesFactbox)
             {
                 ApplicationArea = all;

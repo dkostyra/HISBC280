@@ -26349,6 +26349,36 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISPSACreatePurchaseDocFromPSP - Change KVSPSA Job Budget Line - Method OnAfterPreDataItem - NamedType UseActionPerShippingLociationErr</note>
         </trans-unit>
+        <trans-unit id="Page 548913989 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Production Order Line Comment Factbox</source>
+          <target>Fertigungsauftrag Bemerkungen Factbox</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISProdOrderCommentFactbox - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3157210877 - Control 2205788654 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1631347747">
+          <source>Comments</source>
+          <target>Bemerkungen</target>
+          <note from="Developer" annotates="general" priority="2">Bemerkungen</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPlannedProductionOrder - Control PSPCommentSheetView - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1695551855 - Control 2205788654 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 40725609">
+          <source>Comments</source>
+          <target>Bemerkungen</target>
+          <note from="Developer" annotates="general" priority="2">Bemerkungen</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISFinishedProductionOrder - Control PSPCommentSheetView - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1778305171 - Control 2205788654 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1245108215">
+          <source>Comments</source>
+          <target>Bemerkungen</target>
+          <note from="Developer" annotates="general" priority="2">Bemerkungen</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISFirmPlannedProdOrder - Control PSPCommentSheetView - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 862285518 - Control 2205788654 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3698582500">
+          <source>Comments</source>
+          <target>Bemerkungen</target>
+          <note from="Developer" annotates="general" priority="2">Bemerkungen</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISReleasedProductionOrder - Control PSPCommentSheetView - Property Caption</note>
+        </trans-unit>
       </group>
     </body>
   </file>

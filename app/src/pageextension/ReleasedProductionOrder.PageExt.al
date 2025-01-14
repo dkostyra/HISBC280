@@ -4,6 +4,13 @@ pageextension 50134 HISReleasedProductionOrder extends "Released Production Orde
     {
         addlast(factboxes)
         {
+            part(PSPCommentSheetView; HISProdOrderCommentFactbox)
+            {
+                ApplicationArea = all;
+                Caption = 'Comments', Comment = 'Bemerkungen';
+                Provider = ProdOrderLines;
+                UpdatePropagation = Both;
+            }
             part(BudgetLineTextFactbox; HISTextLinesFactbox)
             {
                 ApplicationArea = all;
