@@ -27,7 +27,7 @@ tableextension 50019 "TransferHeader.TableExt.al" extends "Transfer Header"
         {
             Caption = 'Ship-to Customer Address';
             DataClassification = CustomerContent;
-            TableRelation = "Ship-to Address" where("Customer No." = field("HISShip-to Customer No."));
+            TableRelation = "Ship-to Address".Code where("Customer No." = field("HISShip-to Customer No."));
             trigger OnValidate()
             var
                 ShipToAddress: Record "Ship-to Address";
