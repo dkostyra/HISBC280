@@ -10,6 +10,7 @@ pageextension 50107 HISFirmPlannedProdOrder extends "Firm Planned Prod. Order"
                 Caption = 'Comments', Comment = 'Bemerkungen';
                 Provider = ProdOrderLines;
                 UpdatePropagation = Both;
+                SubPageLink = "Prod. Order No." = field("Prod. Order No.");
             }
             part(BudgetLineTextFactbox; HISTextLinesFactbox)
             {

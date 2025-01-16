@@ -5,8 +5,6 @@ codeunit 50104 InvProfileOffsettingEventSub
     var
         JobBudgetLine: Record "KVSPSA Job Budget Line";
     begin
-
-
         InventoryProfile."KVSPSAJob No." := TransLine."KVSPSAJob No.";
         InventoryProfile."KVSPSAWork Package Code" := TransLine."KVSPSAWork Package Code";
         InventoryProfile."KVSPSAPhase Code" := TransLine."KVSPSAPhase Code";
