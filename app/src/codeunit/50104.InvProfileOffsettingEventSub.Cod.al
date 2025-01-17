@@ -1,19 +1,5 @@
 codeunit 50104 InvProfileOffsettingEventSub
 {
-    [EventSubscriber(ObjectType::Table, Database::"Inventory Profile", OnAfterTransferFromInboundTransfer, '', false, false)]
-    local procedure SetJobFieldsOnTransShptTransLineToProfileOnAfterInventoryProfileInsert(var InventoryProfile: Record "Inventory Profile"; TransLine: Record "Transfer Line")
-    var
-        JobBudgetLine: Record "KVSPSA Job Budget Line";
-    begin
-        InventoryProfile."KVSPSAJob No." := TransLine."KVSPSAJob No.";
-        InventoryProfile."KVSPSAWork Package Code" := TransLine."KVSPSAWork Package Code";
-        InventoryProfile."KVSPSAPhase Code" := TransLine."KVSPSAPhase Code";
-        InventoryProfile."KVSPSATask Code" := TransLine."KVSPSATask Code";
-        InventoryProfile."KVSPSAStep Code" := TransLine."KVSPSAStep Code";
-        InventoryProfile."KVSPSATo-Do No." := JobBudgetLine."To-Do No.";
-        InventoryProfile."KVSPSABudget Line No." := TransLine."KVSPSABudget Line No.";
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Inventory Profile Offsetting", OnMaintainPlanningLineOnBeforeReqLineInsert, '', true, false)]
     local procedure OnMaintainPlanningLineOnBeforeReqLineInsert(var RequisitionLine: Record "Requisition Line"; var SupplyInvtProfile: Record "Inventory Profile"; PlanToDate: Date; CurrentForecast: Code[10]; NewPhase: Option " ","Line Created","Routing Created",Exploded,Obsolete; Direction: Option Forward,Backward; DemandInvtProfile: Record "Inventory Profile"; ExcludeForecastBefore: Date)
     var
