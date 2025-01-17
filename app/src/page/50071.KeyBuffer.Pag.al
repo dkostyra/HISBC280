@@ -1,0 +1,47 @@
+page 50071 "HIS Key Buffer"
+{
+    Caption = 'Key Buffer';
+    PageType = List;
+    ApplicationArea = All;
+    UsageCategory = Administration;
+    SourceTable = "Key Buffer";
+    SourceTableTemporary = true;
+
+    layout
+    {
+        area(Content)
+        {
+            field(Ascending; Ascending)
+            {
+                Caption = 'Ascending';
+            }
+            repeater(General)
+            {
+                field("Table No"; Rec."Table No")
+                {
+                }
+                field("Field No."; Rec."Field No.")
+                {
+                }
+                field("Key"; Rec."Key")
+                {
+                }
+            }
+        }
+    }
+
+    internal procedure InsertRecords(var KeyBuffer: Record "Key Buffer" temporary)
+    begin
+        Rec.Copy(KeyBuffer, true);
+    end;
+
+    trigger OnClosePage()
+    var
+        SingleInstanceMgt: Codeunit HISSingleInstanceManagement;
+    begin
+        SingleInstanceMgt.SetAscending(Ascending);
+    end;
+
+    var
+        Ascending: Boolean;
+}

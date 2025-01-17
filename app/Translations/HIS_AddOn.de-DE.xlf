@@ -26397,6 +26397,18 @@
           <note from="Developer" annotates="general" priority="2">Bemerkungen</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransferOrder - Control PSPCommentSheetView - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 2593304462 - Control 2571309064 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1156835876">
+          <source>Selected Key</source>
+          <target>Ausgewählter Schlüssel</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISItemAttributeValueList - Control HISSelectedKey - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2493247703 - Control 1119991378 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ascending</source>
+          <target>Aufsteigend</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HIS Key Buffer - Control Ascending - Property Caption</note>
+        </trans-unit>
       </group>
     </body>
   </file>
