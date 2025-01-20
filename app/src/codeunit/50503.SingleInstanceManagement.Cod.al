@@ -8,6 +8,7 @@ codeunit 50503 HISSingleInstanceManagement
         JobNoSeries: Code[20];
         AllowUserJobStatusBudgetChangeOn: DateTime;
         GlobalDescriptionChoice: Enum HISDescriptionChoice;
+        GLobalAscending: Boolean;
 
     internal procedure GetAllowUserJobStatusBudgetChange(): Boolean
     begin
@@ -78,5 +79,15 @@ codeunit 50503 HISSingleInstanceManagement
     internal procedure GetTransferHeaderExists(): Boolean
     begin
         exit(GlobalTransferHeaderExists);
+    end;
+
+    internal procedure SetAscending(Ascending: Boolean)
+    begin
+        GLobalAscending := Ascending;
+    end;
+
+    internal procedure GetAscending(): Boolean
+    begin
+        exit(GLobalAscending);
     end;
 }

@@ -8668,6 +8668,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page EquipmentLocationList - Action Update Location List - Method OnAction - NamedType FinishMessageLabel</note>
         </trans-unit>
+        <trans-unit id="Page 2493247703 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Key Buffer</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HIS Key Buffer - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2493247703 - Control 1119991378 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ascending</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HIS Key Buffer - Control Ascending - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2266275841 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Addition Rates</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -12363,6 +12373,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISTime Check Stages Subform - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 4063632883 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer Order Line Comment Factbox</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISTransferOrderCommentFactbox - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2469648720 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Travel Expenses fix rate Freileitung</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -15463,6 +15478,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISItem Reclass. Journal - Action HIS_SetStandardBin - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 2593304462 - Control 2571309064 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1156835876">
+          <source>Selected Key</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISItemAttributeValueList - Control HISSelectedKey - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 709570435 - NamedType 3623905210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 709570435">
           <source>No PSP Header exists for Job %1</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -16667,6 +16687,11 @@
           <source>Ship-to Address does not exist for Customer %1. Do you want to copy this address?</source>
           <note from="Developer" annotates="general" priority="2">%1 = Customer No.</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISShipToAddressList - Method OnClosePage - NamedType CopyAdressQst</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1902814169 - Control 2205788654 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 66664215">
+          <source>Comments</source>
+          <note from="Developer" annotates="general" priority="2">Bemerkungen</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransferOrder - Control PSPCommentSheetView - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1525114158 - Action 2259558609 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4055858012">
           <source>Audit Sequence Setup</source>
