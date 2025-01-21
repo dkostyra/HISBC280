@@ -157,6 +157,7 @@ page 50020 "HISExcel Mapping Card"
                 field("Post-Processing Codeunit"; Rec."Post-Processing Codeunit") { }
                 field("Page ID"; Rec."Page ID") { }
                 field(Company; Rec.Company) { }
+
             }
             group(HISImport)
             {
@@ -167,6 +168,7 @@ page 50020 "HISExcel Mapping Card"
                 field("No Header Info"; Rec."No Header Info") { }
                 field("Import Reference Column No."; Rec."Import Reference Column No.") { }
                 field("Import Sheet Name"; Rec."Import Sheet Name") { }
+                field(CSV; Rec.CSV) { }
             }
             group("Main Fields")
             {
