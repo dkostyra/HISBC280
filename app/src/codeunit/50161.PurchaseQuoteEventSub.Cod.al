@@ -88,12 +88,11 @@ codeunit 50161 HISPurchaseQuoteEventSub
             '', TempDocHdgBuffer.FormatDefault(), '', TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         // Add individual Job Info Fields
-        if HISMasterDocReportMgt.ShowJobIndividualInformation(CompanyInformation) then begin
+        if HISMasterDocReportMgt.ShowJobIndividualInformation(CompanyInformation) then
             if HISMasterDocReportMgt.AddIndividualInformation(MasterDoc, TempDocHeaderBuffer, DocHeader."KVSPSAJob No.") then
                 // Add Spacer, if individual fields are found
                 MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
                     '', TempDocHdgBuffer.FormatDefault(), '', TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
-        end;
 
         // Retrieve Contact Person Info
         MasterDoc.GetSalesPurchasePersonInformation(KVSKBAPrintSalesPerson::"Salesperson Code1", DocHeader."Purchaser Code", '',
