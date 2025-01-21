@@ -1,4 +1,4 @@
-tableextension 59953 "HISaWFWorkflowCommentLine" extends "aWF - Workflow Comment Line"
+tableextension 59953 HISaWFWorkflowCommentLine extends "aWF - Workflow Comment Line"
 {
     fields
     {

@@ -1,4 +1,4 @@
-tableextension 59950 "HISaWF - Decision Option Value" extends "aWF - Decision Option Value"
+tableextension 59950 HISaWFDecisionOptionValue extends "aWF - Decision Option Value"
 {
     fields
     {
