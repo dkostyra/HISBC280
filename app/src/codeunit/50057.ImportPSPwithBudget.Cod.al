@@ -149,8 +149,9 @@ codeunit 50057 "HISImport PSP with Budget"
         KVSPSAJobBudgetEntry: Record "KVSPSA Job Budget Entry";
         KVSPSAJobBudgetLine: Record "KVSPSA Job Budget Line";
 #pragma warning disable AL0432
-        ResourceCost: Record "Resource Cost"; // NewPriceLogic
+        //ResourceCost: Record "Resource Cost"; // NewPriceLogic
 #pragma warning restore AL0432
+        ResourceCost: Record "Price List Line";
         ResourceGroup: Record "Resource Group";
     begin
         if PSPLine."No." = 'ERLÖSE' then begin
@@ -246,8 +247,11 @@ codeunit 50057 "HISImport PSP with Budget"
             if (KVSPSAJobBudgetLine.Type = KVSPSAJobBudgetLine.Type::"Group (Resource)") and
                (Imp."Std_Nr." = 0) then
                 if ResourceGroup.Get(KVSPSAJobBudgetLine."No.") then begin
-                    ResourceCost.SetRange(Type, ResourceCost.Type::"Group(Resource)");
-                    ResourceCost.SetRange(Code, ResourceGroup."No.");
+                    ResourceCost.SetRange("Asset Type", enum::"Price Asset Type"::"Resource Group");
+                    ResourceCost.SetRange("Asset No.", ResourceGroup."No.");
+                    ResourceCost.SetFilter("Starting Date", '<=%1|%2', KVSPSAJobBudgetLine."Starting Date", 0D);
+                    ResourceCost.SetFilter("Ending Date", '>=%1|%2', KVSPSAJobBudgetLine."Starting Date", 0D);
+
                     if ResourceCost.FindLast() then begin
                         KVSPSAJobBudgetEntry.Validate("Total Cost (LCY)", ResourceCost."Direct Unit Cost");
                         KVSPSAJobBudgetEntry.Modify();
