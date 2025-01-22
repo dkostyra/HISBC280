@@ -168,5 +168,5 @@ table 50204 HISSAPIncomingHRCockpitDataLin
 
     var
         HRCockpit: Record "KVSPSAHR Cockpit";
-        ShortcutDimCode: array[1] of Code[10];
+        ShortcutDimCode: array[1] of Code[20];
 }

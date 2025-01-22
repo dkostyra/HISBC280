@@ -1,4 +1,4 @@
-tableextension 59952 "HISaWF - To-do Template" extends "aWF - To-do Template"
+tableextension 59952 HISaWFToDoTemplate extends "aWF - To-do Template"
 {
     fields
     {

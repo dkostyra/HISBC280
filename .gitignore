@@ -13,3 +13,4 @@ appAgiles/.vscode/.altemplates/*.json
 appAgiles/*.app
 appAgiles/.vscode/rad.json
 Dependencies/*.app
+app/aladdin.json
