@@ -858,7 +858,7 @@ codeunit 50005 "HIS Management"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"OPP Pmt. Export Tools", OnAfterGetFileName, '', true, true)]
-    local procedure SetNewFileNameForDownload(var FileName: Text[1024])
+    local procedure SetNewFileNameForDownload(var FileName: Text)
     var
         FileMgt: Codeunit "File Management";
     begin
