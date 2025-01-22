@@ -209,6 +209,10 @@ table 50017 "HISExcel Mapping Header"
             Caption = 'Detail Table No.';
             TableRelation = AllObjWithCaption."Object ID" where("Object Type" = const(Table));
         }
+        field(44; CSV; Boolean)
+        {
+            Caption = 'CSV Import';
+        }
         field(45; Company; Text[50])
         {
             Caption = 'Company';

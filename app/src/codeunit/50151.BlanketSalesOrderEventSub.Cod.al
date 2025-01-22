@@ -4,7 +4,6 @@ codeunit 50151 HISBlanketSalesOrderEventSub
 
     var
         CompanyInformation: Record "Company Information";
-        KVSKBADocumentLineFormat: Record KVSKBADocumentLineFormat;
         HISMasterDocReportMgt: Codeunit HISMasterDocReportMgt;
         HISMasterDocSingleInstMgt: Codeunit HISMasterDocSingleInstMgt;
 

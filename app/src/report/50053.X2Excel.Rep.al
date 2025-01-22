@@ -1,10 +1,9 @@
 report 50053 HISX2Excel
 {
     ApplicationArea = All;
-    UsageCategory = None;
-
     Caption = 'X2Excel';
     ProcessingOnly = true;
+    UsageCategory = None;
     UseRequestPage = true;
 
     dataset
@@ -193,12 +192,12 @@ report 50053 HISX2Excel
                                     Row := 6;
                                     InsertHeader();
                                     bHeadline := true;
-                                    EnterCellMapped(Row, NextColumn, FieldRefText1, FieldRefText2, FieldRefText3, FieldRefText4, FieldRefText5, FieldRefText6, FieldRefText7, true, false, false, 0);
+                                    EnterCellMapped(Row, NextColumn, FieldRefText1, FieldRefText2, FieldRefText3, FieldRefText4, FieldRefText5, FieldRefText6, FieldRefText7);
                                     bHeadline := false;
                                     Row += 1;
                                     MainRow := Row;
                                 end;
-                            EnterCellMapped(Row, NextColumn, FieldRefText1, FieldRefText2, FieldRefText3, FieldRefText4, FieldRefText5, FieldRefText6, FieldRefText7, false, false, false, 0);
+                            EnterCellMapped(Row, NextColumn, FieldRefText1, FieldRefText2, FieldRefText3, FieldRefText4, FieldRefText5, FieldRefText6, FieldRefText7);
                             WriteKeys(Row, RecRef.RecordId);
                             f.Update(1, Row);
                             f.Update(2, NextColumn);
@@ -221,15 +220,18 @@ report 50053 HISX2Excel
 
             trigger OnPreDataItem()
             var
+                csvHandler: Codeunit "X2Excel CSV Handler";
                 ImportReportNo: Integer;
             begin
                 RecIDCol := GetRecIDCol();
                 if bImport then begin
 
-
                     Clear(TempExcelBuf);
                     TempExcelBuf.DeleteAll();
-                    ImportExcelFile();
+                    if ExMapHeader.CSV then
+                        csvHandler.ImportCSVToExcelBuffer(ExMapHeader, TempExcelBuf)
+                    else
+                        ImportExcelFile();
                     if not ExMapHeader."Import Only" then begin
                         if not ExMapHeader."No Header Info" then begin
                             TempExcelBuf.Get(1, 2);
@@ -359,22 +361,20 @@ report 50053 HISX2Excel
         RecIDCol: Integer;
         ReportNo: Integer;
         Row: Integer;
-        NoRecFoundInFilterErr: Label 'No records found in Filter %1';
         ChabgedValuesMsg: Label '%1 imported Values changed.';
-        ImpReferenceErr: Label 'Import Reference Error: There are multiple records found in view %1 of Table %2';
-        WrongFileErr: Label 'The File you want to import is assigned to Report %1. It is not possible to import with Report %2';
-        IntFormatTxt: Label '#0';
-        NumFormatTxt: Label '#,##0.00';
         DateFilterTxt: Label 'Date Filter';
+        ImpReferenceErr: Label 'Import Reference Error: There are multiple records found in view %1 of Table %2';
+        IntFormatTxt: Label '#0';
+        NoRecFoundInFilterErr: Label 'No records found in Filter %1';
+        NumFormatTxt: Label '#,##0.00';
+        WrongFileErr: Label 'The File you want to import is assigned to Report %1. It is not possible to import with Report %2';
+        CompName: Text;
         FieldClass: Text[30];
         PeriodFilterText: Text[30];
-        CompName: Text;
         DateFilterText: Text[100];
-        ParameterValue: Text[100];
         DateFilterValueCaption: Text[100];
+        ParameterValue: Text[100];
         ParameterValueCaption: Text[100];
-
-
 
     procedure SetMainTable(pTableNo: Integer; pFieldNo: Integer; pReportNo: Integer; pImport: Boolean; pParameter: Text[100]; pParameterCaption: Text[100])
     begin
@@ -390,7 +390,6 @@ report 50053 HISX2Excel
             CurrReport.UseRequestPage(false);
     end;
 
-
     local procedure AddTotals()
     var
         ExMap: Record "HISExcel Mapping";
@@ -405,7 +404,7 @@ report 50053 HISX2Excel
         if ExMap.FindSet() then
             repeat
                 SumColID := ExMap.Position;
-                EnterFormula(Row, SumColID, copystr(StrSubstNo(SumLbl, GetxColID(SumColID), 2, GetxColID(SumColID), Row - 1), 1, 250), false, true, NumFormatTxt);
+                EnterFormula(Row, SumColID, CopyStr(StrSubstNo(SumLbl, GetxColID(SumColID), 2, GetxColID(SumColID), Row - 1), 1, 250), false, true, NumFormatTxt);
             until ExMap.Next() = 0;
     end;
 
@@ -593,9 +592,9 @@ report 50053 HISX2Excel
                                 else
                                     FieldRef.Value := Format(CurrValueText);
                                 NoOfChangedFields += 1;
-#pragma warning disable AA0139        
+#pragma warning disable AA0139
                                 KeyValues[KeyNo] := CurrValueText;
-#pragma warning restore AA0139                                    
+#pragma warning restore AA0139
                                 //END;
                             end;
                         end;//CASE
@@ -605,7 +604,6 @@ report 50053 HISX2Excel
             until ExMap.Next() = 0;
         exit(false);
     end;
-
 
     local procedure ConvertDate(pExMap: Record "HISExcel Mapping"; pTextValue: Text[250]) NewDate: Date
     var
@@ -636,8 +634,6 @@ report 50053 HISX2Excel
             NewDate := DMY2Date(IntDay, IntMonth, IntYear);
         end;
     end;
-
-
 
     local procedure CreateAndFillExcelBuffer(var TempExcelBufPar: Record "Excel Buffer" temporary; SheetNameTxt: Text)
     begin
@@ -672,7 +668,7 @@ report 50053 HISX2Excel
         ColumnNo += 1;
     end;
 
-    local procedure EnterCellMapped(RowNo: Integer; var ColumnNo: Integer; pKey1: Text[250]; pKey2: Text[250]; pKey3: Text[250]; pKey4: Text[250]; pKey5: Text[250]; pKey6: Text[250]; pKey7: Text[250]; Bold: Boolean; Itallic: Boolean; UnderLine: Boolean; CellType: Option Number,Text,Date,Time)
+    local procedure EnterCellMapped(RowNo: Integer; var ColumnNo: Integer; pKey1: Text[250]; pKey2: Text[250]; pKey3: Text[250]; pKey4: Text[250]; pKey5: Text[250]; pKey6: Text[250]; pKey7: Text[250])
     begin
         if bHeadline then
             InsertMappedField(ColumnNo, RowNo, true, pKey1, pKey2, pKey3, pKey4, pKey5, pKey6, pKey7)
@@ -700,7 +696,6 @@ report 50053 HISX2Excel
         if StrPos(pFormula, '/') <> 0 then begin
             pFormula := CopyStr(pFormula, 1, StrPos(pFormula, '/') - 1);
             pFormula := DelChr(pFormula, '<', '/');
-
         end;
         pFormula := CopyStr(pFormula, 2, StrLen(pFormula) - 1);
         pColID := CopyStr(pFormula, 1, StrPos(pFormula, '$') - 1);
@@ -713,7 +708,6 @@ report 50053 HISX2Excel
 #pragma warning disable AA0139
             pFormula := CopyStr(pFormula, 1, StrPos(pFormula, '/') - 1);
             pFormula := DelChr(pFormula, '<', '/');
-
         end;
         pFormula := CopyStr(pFormula, 2, StrLen(pFormula) - 1);
         pRowID := CopyStr(pFormula,
@@ -721,9 +715,6 @@ report 50053 HISX2Excel
                           StrLen(pFormula) - StrPos(pFormula, '$'));
 #pragma warning restore
     end;
-
-
-
 
     local procedure GetKeysForRefRec(var pKey1: Text[250]; var pKey2: Text[250]; var pKey3: Text[250]; var pKey4: Text[250]; var pKey5: Text[250]; var pKey6: Text[250]; var pKey7: Text[250]; var pExMap: Record "HISExcel Mapping") RefRecFound: Boolean
     var
@@ -1026,7 +1017,6 @@ report 50053 HISX2Excel
         exit(Format(NextLineNo));
     end;
 
-
     local procedure GetPeriodFilterText() pDateFilter: Text[30]
     var
         rDate: Record Date;
@@ -1108,7 +1098,6 @@ report 50053 HISX2Excel
             pXColID[x] := t[1 + i - x];
     end;
 
-
     local procedure ImportExcelFile()
     var
         TempExcelBuffer: Record "Excel Buffer" temporary;
@@ -1134,7 +1123,6 @@ report 50053 HISX2Excel
             Error(ErrorMessage);
 
         TempExcelBuf.ReadSheet();
-
     end;
 
     local procedure ImportFields()
@@ -1161,6 +1149,11 @@ report 50053 HISX2Excel
         OptionPos: Integer;
         KeyRef: KeyRef;
         FieldType: Text[30];
+        OptionValue: Text[100];
+        lNewTxt: Text[250];
+        lOldTxt: Text[250];
+        OptionString: Text[250];
+        RecIDText: Text[250];
         tKey1: Text[250];
         tKey2: Text[250];
         tKey3: Text[250];
@@ -1168,11 +1161,6 @@ report 50053 HISX2Excel
         tKey5: Text[250];
         tKey6: Text[250];
         tKey7: Text[250];
-        OptionValue: Text[100];
-        RecIDText: Text[250];
-        lNewTxt: Text[250];
-        lOldTxt: Text[250];
-        OptionString: Text[250];
         ValueVariant: Variant;
     begin
 
@@ -1489,7 +1477,7 @@ report 50053 HISX2Excel
         //ExcelBuf.SETRANGE("Column No.",1);
         ExMapHeader.Get(ReportNo);
         if (ExMapHeader."View Formula" <> '') and (StrPos(ExMapHeader."View Formula", 'WHERE') = 0) then begin
-            OptStr := copystr(SelectStr(1, ExMapHeader."View Formula"), 1, 30);
+            OptStr := CopyStr(SelectStr(1, ExMapHeader."View Formula"), 1, 30);
             if OptStr <> '' then begin
                 Evaluate(Dif, OptStr);
                 TempExcelBuf.SetFilter("Row No.", '>%1', Dif);
@@ -1499,12 +1487,12 @@ report 50053 HISX2Excel
             //EVALUATE(Dif,COPYSTR(ExMapHeader."View Formula",1,1));  // 1st Char = No. of Header Lines to skip
             //ExcelBuf.SETFILTER("Row No.",'>%1',Dif);
             //BeginInt := Dif;
-            OptStr := copystr(SelectStr(2, ExMapHeader."View Formula"), 1, 30);
+            OptStr := CopyStr(SelectStr(2, ExMapHeader."View Formula"), 1, 30);
             if OptStr <> '' then
                 if OptStr = '<' then
                     TempExcelBuf.SetFilter("Cell Value as Text", '<>%1', '');     // --> Calculation of Import End via Count of Results in Filter
                                                                                   // '<' means to involve Lines only which contain data in first row
-            OptStr := copystr(SelectStr(3, ExMapHeader."View Formula"), 1, 30);
+            OptStr := CopyStr(SelectStr(3, ExMapHeader."View Formula"), 1, 30);
             if OptStr <> '' then begin
                 Evaluate(DataColumn, OptStr);
                 TempExcelBuf.SetRange("Column No.", DataColumn);
@@ -1515,13 +1503,12 @@ report 50053 HISX2Excel
                 TempExcelBuf.SetFilter("Row No.", '>=%1', ExMapHeader."First Data Row")
             else
                 TempExcelBuf.SetRange("Row No.", 1);
-            IF ExMapHeader."Import Reference Column No." <> 0 THEN
-                TempExcelBuf.SETRANGE("Column No.", ExMapHeader."Import Reference Column No.");
+            if ExMapHeader."Import Reference Column No." <> 0 then
+                TempExcelBuf.SetRange("Column No.", ExMapHeader."Import Reference Column No.");
         end;
         if not TempExcelBuf.FindSet() then begin
             Message('No Excel Data found in Filter %1', TempExcelBuf.GetFilters);
             exit;
-
         end;
 
         RecRefIsOpen := false;
@@ -1627,8 +1614,8 @@ report 50053 HISX2Excel
                                     // add multiple Fields
                                     if StrPos(ExMap.Formula, '/') <> 0 then
                                         repeat
-                                            FixColID := ExtractColID(copystr(ExMap.Formula, 1, 20));
-                                            FixRowID := ExtractRowID(copystr(ExMap.Formula, 1, 20));
+                                            FixColID := ExtractColID(CopyStr(ExMap.Formula, 1, 20));
+                                            FixRowID := ExtractRowID(CopyStr(ExMap.Formula, 1, 20));
                                             TempExcelBuf.Reset();
                                             TempExcelBuf.SetRange(xlColID, FixColID);
                                             TempExcelBuf.SetRange(xlRowID, FixRowID);
@@ -1636,7 +1623,7 @@ report 50053 HISX2Excel
                                                 if CurrCellValueText = '' then
                                                     CurrCellValueText := TempExcelBuf."Cell Value as Text"
                                                 else
-                                                    CurrCellValueText := copystr(CurrCellValueText + '/' + TempExcelBuf."Cell Value as Text", 1, 250);
+                                                    CurrCellValueText := CopyStr(CurrCellValueText + '/' + TempExcelBuf."Cell Value as Text", 1, 250);
                                             if StrPos(ExMap.Formula, '/') <> 0 then
 #pragma warning disable AA0139
                                                 ExMap.Formula := CopyStr(ExMap.Formula, StrPos(ExMap.Formula, '/') + 1)
@@ -1645,8 +1632,8 @@ report 50053 HISX2Excel
                                                 ExMap.Formula := '';
                                         until ExMap.Formula = ''
                                     else begin
-                                        FixColID := ExtractColID(copystr(ExMap.Formula, 1, 20));
-                                        FixRowID := ExtractRowID(copystr(ExMap.Formula, 1, 20));
+                                        FixColID := ExtractColID(CopyStr(ExMap.Formula, 1, 20));
+                                        FixRowID := ExtractRowID(CopyStr(ExMap.Formula, 1, 20));
                                         TempExcelBuf.Reset();
                                         TempExcelBuf.SetRange(xlColID, FixColID);
                                         TempExcelBuf.SetRange(xlRowID, FixRowID);
@@ -1654,7 +1641,7 @@ report 50053 HISX2Excel
                                             if CurrCellValueText = '' then
                                                 CurrCellValueText := TempExcelBuf."Cell Value as Text"
                                             else
-                                                CurrCellValueText := copystr(CurrCellValueText + '/' + TempExcelBuf."Cell Value as Text", 1, 250);
+                                                CurrCellValueText := CopyStr(CurrCellValueText + '/' + TempExcelBuf."Cell Value as Text", 1, 250);
                                     end;
                                 end;
                             end;
@@ -1766,7 +1753,7 @@ report 50053 HISX2Excel
                                             begin
                                                 ValueVariant := FieldRef.Value;
                                                 lOldTxt := Format(ValueVariant);
-                                                OptionString := copystr(FieldRef.OptionCaption, 1, 250);
+                                                OptionString := CopyStr(FieldRef.OptionCaption, 1, 250);
                                                 Evaluate(lNewTxt, CurrCellValueText);
                                                 if StrPos(OptionString, lNewTxt) <> 0 then begin
                                                     j := 1;
@@ -1774,7 +1761,7 @@ report 50053 HISX2Excel
                                                         if OptionString[k] = ',' then
                                                             j += 1;
                                                     for k := 1 to j do begin
-                                                        OptionValue := copystr(SelectStr(k, OptionString), 1, 100);
+                                                        OptionValue := CopyStr(SelectStr(k, OptionString), 1, 100);
                                                         if OptionValue = lNewTxt then
                                                             OptionPos := k;
                                                     end;
@@ -1852,6 +1839,7 @@ report 50053 HISX2Excel
         lDec: Decimal;
         BeginRowNo: Integer;
         lInt: Integer;
+        SumLbl: Label 'SUM(%1%2:%3%4)';
         FieldType: Text[30];
         tKey1: Text[250];
         tKey2: Text[250];
@@ -1860,7 +1848,6 @@ report 50053 HISX2Excel
         tKey5: Text[250];
         tKey6: Text[250];
         tKey7: Text[250];
-        SumLbl: Label 'SUM(%1%2:%3%4)';
     begin
         BeginRowNo := pRowNo;
         ExMap.Reset();
@@ -2280,7 +2267,7 @@ report 50053 HISX2Excel
     begin
         if not bImport then begin
             bHeadline := true;
-            EnterCellMapped(Row, NextColumn, '', '', '', '', '', '', '', true, false, false, 1);
+            EnterCellMapped(Row, NextColumn, '', '', '', '', '', '', '');
             bHeadline := false;
         end;
     end;

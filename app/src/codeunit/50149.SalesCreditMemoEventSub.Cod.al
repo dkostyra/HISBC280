@@ -4,7 +4,6 @@ codeunit 50149 HISSalesCreditMemoEventSub
 
     var
         CompanyInformation: Record "Company Information";
-        KVSKBADocumentLineFormat: Record KVSKBADocumentLineFormat;
         HISMasterDocReportMgt: Codeunit HISMasterDocReportMgt;
         HISMasterDocSingleInstMgt: Codeunit HISMasterDocSingleInstMgt;
 
