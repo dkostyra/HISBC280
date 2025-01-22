@@ -1,4 +1,4 @@
-tableextension 59951 "HISaWF - Time of Absence" extends "aWF - Time of Absence"
+tableextension 59951 HISaWFTimeOfAbsence extends "aWF - Time of Absence"
 {
     fields
     {

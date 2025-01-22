@@ -3,30 +3,30 @@
   <file datatype="xml" source-language="en-US" target-language="en-US" original="HIS_AddOn Agiles">
     <body>
       <group id="body">
-        <trans-unit id="TableExtension 996992209 - Field 187326322 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 251239743">
+        <trans-unit id="TableExtension 358125382 - Field 187326322 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 251239743">
           <source>Mandatory Comment</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISaWF - Decision Option Value - Field HISMandatory Comment - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISaWFDecisionOptionValue - Field HISMandatory Comment - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 1393890866 - Field 2911961385 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1189978944">
+        <trans-unit id="TableExtension 1666876453 - Field 2911961385 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1189978944">
           <source>Manually Changed</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISaWF - Time of Absence - Field HISManually Changed - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISaWFTimeOfAbsence - Field HISManually Changed - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 1393890866 - Field 1969367233 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1189978944">
+        <trans-unit id="TableExtension 1666876453 - Field 1969367233 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1189978944">
           <source>Replacement by</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISaWF - Time of Absence - Field HISReplacement by - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISaWFTimeOfAbsence - Field HISReplacement by - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 2303745422 - Field 1284322073 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3636842124">
+        <trans-unit id="TableExtension 603008350 - Field 1284322073 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3636842124">
           <source>E-Mail Subject</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISaWF - To-do Template - Field HISE-Mail Subject - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISaWFToDoTemplate - Field HISE-Mail Subject - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 2303745422 - Field 3079612751 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3636842124">
+        <trans-unit id="TableExtension 603008350 - Field 3079612751 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3636842124">
           <source>Show in Notes</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISaWF - To-do Template - Field HISShow in Notes - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISaWFToDoTemplate - Field HISShow in Notes - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3601572328 - Field 3079612751 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1466170093">
           <source>Show in Notes</source>
