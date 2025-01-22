@@ -10,7 +10,9 @@ pageextension 50154 HISTransferOrder extends "Transfer Order"
                 Caption = 'Comments', Comment = 'Bemerkungen';
                 Provider = TransferLines;
                 UpdatePropagation = Both;
-                SubPageLink = "Document No." = field("Document No.");
+                SubPageLink =
+                    "Document No." = field("Document No."),
+                    "Line No." = field("Line No.");
             }
         }
     }
