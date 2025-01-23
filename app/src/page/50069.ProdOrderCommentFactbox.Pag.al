@@ -24,6 +24,7 @@ page 50069 HISProdOrderCommentFactbox
         JobCommentLineText: Record KVSPSAPSPJobCommentLineText;
     begin
         Comment := '';
+        JobBudgetLine.Reset();
         JobBudgetLine.SetRange("Job No.", Rec."KVSPSAJob No.");
         JobBudgetLine.SetRange(Active, true);
         JobBudgetLine.SetRange("Phase Code", Rec.KVSPSAPhaseCode);
@@ -34,6 +35,7 @@ page 50069 HISProdOrderCommentFactbox
         if not JobBudgetLine.FindFirst() then
             exit;
 
+        JobCommentLineText.Reset();
         JobCommentLineText.SetRange("Table Name", JobCommentLineText."Table Name"::"Job Budget Line");
         JobCommentLineText.SetRange("Table Line", JobBudgetLine."PSP Line No.");
         JobCommentLineText.SetRange("No.", JobBudgetLine."Job No.");
