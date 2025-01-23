@@ -4191,6 +4191,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Company - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 487643378 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>CSV Import</source>
+          <target>CSV Import</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field CSV - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2422338026 - Field 995090288 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Date Filter</source>
           <target>Datumsfilter</target>
@@ -10334,6 +10340,12 @@
           <target>In PSP Zeile %1 fehlt die Kostenbuchung aus dem anderen Projekt. Um fortzufahren, müssen Sie diese Umbuchung erledigen oder das Verbrauchsbudget korrigieren.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Job Transfer Posting Mgt. - NamedType C_KVS_UsageMissingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2233341061 - Method 1592837505 - NamedType 2902364427" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please specify csv delimiter in Field "View Formula"</source>
+          <target>Bitte geben Sie das csv Trennzeichen (; oder ,) im Feld Ansichtsformel an</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit X2Excel CSV Handler - Method ImportCSVToExcelBuffer - NamedType lblDelimiterError</note>
         </trans-unit>
         <trans-unit id="Page 3436730465 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Add Contacts to Mailing Group</source>
@@ -25911,11 +25923,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISExcelMappingDeleteOption - EnumValue Field Value - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Enum 3672207269 - EnumValue 4200184881 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>No.</source>
-          <target>Nr.</target>
+        <trans-unit id="Enum 3672207269 - EnumValue 949215307 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No</source>
+          <target>Nein</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Enum HISExcelMappingDeleteOption - EnumValue No. - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISExcelMappingDeleteOption - EnumValue No - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 3672207269 - EnumValue 3875867463 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Record</source>
