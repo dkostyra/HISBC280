@@ -3,6 +3,7 @@ page 50119 HISCreateNewAdvPlanEntry
     ApplicationArea = All;
     Caption = 'CreateNewAdvPlanEntry';
     /* TODO DC: In BC14 über Codeunit 50032 AZDCBridgeLib verwendet. Diese Codeunit wird zunächst nicht übernommen, deshalb ist die Übernahme dieser Page zunächst auch nicht notwendig
+    // Tests abwarten
 // ---------------------------------------------------------------
 // KUMAVISION AG
 // ---------------------------------------------------------------
