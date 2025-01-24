@@ -4,7 +4,6 @@ page 50071 "HIS Key Buffer"
     PageType = List;
     ApplicationArea = All;
     UsageCategory = Administration;
-    Editable = false;
     InsertAllowed = false;
     DeleteAllowed = false;
     ModifyAllowed = false;
@@ -21,6 +20,7 @@ page 50071 "HIS Key Buffer"
             }
             repeater(General)
             {
+                Editable = false;
                 field("Table No"; Rec."Table No")
                 {
                 }
