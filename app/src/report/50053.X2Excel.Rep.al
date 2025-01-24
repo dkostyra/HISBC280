@@ -1476,7 +1476,7 @@ report 50053 HISX2Excel
         // DAKO++ Define Import Range
         //ExcelBuf.SETRANGE("Column No.",1);
         ExMapHeader.Get(ReportNo);
-        if (ExMapHeader."View Formula" <> '') and (StrPos(ExMapHeader."View Formula", 'WHERE') = 0) then begin
+        if (ExMapHeader."View Formula" <> '') and (StrPos(ExMapHeader."View Formula", 'WHERE') = 0) and (not ExMapHeader.CSV) then begin
             OptStr := CopyStr(SelectStr(1, ExMapHeader."View Formula"), 1, 30);
             if OptStr <> '' then begin
                 Evaluate(Dif, OptStr);
