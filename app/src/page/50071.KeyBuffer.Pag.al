@@ -34,6 +34,14 @@ page 50071 "HIS Key Buffer"
         }
     }
 
+    trigger OnOpenPage()
+    var
+        UserSetup: Record "User Setup";
+    begin
+        UserSetup.Get(UserId);
+        Ascending := UserSetup.HISItemAttributeSorting;
+    end;
+
     internal procedure InsertRecords(var KeyBuffer: Record "Key Buffer" temporary)
     begin
         Rec.Copy(KeyBuffer, true);
