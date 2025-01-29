@@ -39,4 +39,25 @@ codeunit 50068 "HISExt. Copy PSP Management"
             ToJobPSPLine.HISAddendum := WorkPackageLoc.HISAddendum;
         end;
     end;
+
+    [EventSubscriber(ObjectType::Report, Report::KVSPSACreatePurchaseDocFromPSP, KVSPSAOnAfterCopyPSAJobBudgetLineToPurchLine, '', false, false)]
+    local procedure KVSPSACreatePurchaseDocFromPSP_KVSPSAOnAfterCopyPSAJobBudgetLineToPurchLine(var PurchaseLine: Record "Purchase Line"; var JobBudgetLine: Record "KVSPSA Job Budget Line"; GlobalCreateJobPurchParameters: Record KVSPSACreateJobPurchParameters temporary)
+    var
+        PurchHeader: Record "Purchase Header";
+    begin
+        PurchaseLine."HISCustomer Reference" := JobBudgetLine."HISCustomer Reference";
+        if PurchHeader."HISCustomer Reference" = '' then begin
+            PurchHeader."HISCustomer Reference" := JobBudgetLine."HISCustomer Reference";
+            PurchHeader.Modify();
+        end;
+        PurchaseLine."Vendor Item No." := JobBudgetLine."HISVendor Item No.";
+        PurchaseLine.Validate("Requested Receipt Date", JobBudgetLine."Starting Date");
+        if JobBudgetLine."HISExpected Rcpt. Date" <> 0D then
+            PurchaseLine.Validate("Expected Receipt Date", JobBudgetLine."HISExpected Rcpt. Date");
+        PurchaseLine."HISCauser of Demand" := JobBudgetLine."HISCauser of Demand";
+        if JobBudgetLine.HISShipmentMethodCode <> '' then begin
+            PurchHeader.Validate("Shipment Method Code", JobBudgetLine.HISShipmentMethodCode);
+            PurchHeader.Modify();
+        end;
+    end;
 }
