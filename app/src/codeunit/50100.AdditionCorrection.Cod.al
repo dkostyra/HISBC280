@@ -94,7 +94,7 @@ codeunit 50100 "Addition Correction"
         if not ResourceLedgerEntry.Get(JobLedgerEntry."Ledger Entry No.") then
             exit;
 
-        // TODO  ggfs. abgleich mit Orig-Record?
+        // TODO  HIS ggfs. abgleich mit Orig-Record aus Temp-Tabelle Migration?
 
         ResourceLedgerEntry."Unit Cost" := JobLedgerEntry."Unit Cost (LCY)";
         ResourceLedgerEntry."Total Cost" := JobLedgerEntry."Total Cost (LCY)";

@@ -24,6 +24,7 @@ pageextension 50010 "HISCustomer Ledger Entries" extends "Customer Ledger Entrie
             }
         }
     }
+    // TODO HIS - Is there any use after HWS Reloaded?
     actions
     {
         addlast("F&unctions")

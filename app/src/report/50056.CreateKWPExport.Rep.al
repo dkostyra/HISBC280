@@ -1,4 +1,5 @@
 report 50056 "HISCreate KWP Export"
+// TODO HIS Is there any use after HWS reloaded?
 {
     ApplicationArea = All;
     Caption = 'Create KWP Export';

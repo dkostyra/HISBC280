@@ -190,7 +190,6 @@ codeunit 50026 "HISOrder Confirm. - Register"
             if PurchLine.FindLast() then
                 FirstLineNo := PurchLine."Line No.";
             Clear(EmptyPurchLine);
-            // TODO DAKO - Translate to No.   als StdAmtDistribCode ?    
 #pragma warning disable AA0139
             PurchDocMgt.ApplyAmountDistribution2(PurchHeader, EmptyPurchLine, DataTransl."Translate to No.", LineAction::KeepLines, Amount);
 #pragma warning restore AA0139                  

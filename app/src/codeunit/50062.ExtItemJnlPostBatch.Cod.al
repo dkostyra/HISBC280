@@ -17,7 +17,6 @@ codeunit 50062 "HISExt. Item Jnl.-Post Batch"
                 (ItemJournalLine."New Bin Code" <> '')
             then
                 if StrPos(ItemJournalLine."New Bin Code", InventorySetupLoc.HISLocationFilterShelfUpdate) = 0 then begin
-                    // TODO DAKO                    
                     ItemLoc."Shelf No." := CopyStr(ItemJournalLine."New Bin Code", 1, 10);
                     ItemLoc.Modify(false);
                     BinContent.Get(ItemJournalLine."New Bin Code");
@@ -50,7 +49,7 @@ codeunit 50062 "HISExt. Item Jnl.-Post Batch"
            (ItemJournalLine."New Bin Code" <> '')
         then
             if StrPos(ItemJournalLine."New Bin Code", InvtSetup.HISLocationFilterShelfUpdate) = 0 then begin
-                // TODO DaKo: IF Bedingung prüfen
+                // TODO HIS: IF Bedingung prüfen
                 ItemLoc."Shelf No." := CopyStr(ItemJournalLine."New Bin Code", 1, 10);
                 ItemLoc.Modify(false);
                 BinContent.SetRange("Location Code", ItemJournalLine."Location Code");

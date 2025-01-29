@@ -1,4 +1,4 @@
-// TODO Reisekosten
+// TODO HIS Reisekosten Neues Modul Continia?
 codeunit 50125 "HISExt. CRK Part Account"
 {
     [EventSubscriber(ObjectType::Table, Database::"CRK Part Account", OnBeforeGetHeaderData, '', false, false)]

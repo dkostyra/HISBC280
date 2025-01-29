@@ -1,4 +1,4 @@
-// TODO Reisekosten
+// TODO HIS Reisekosten Neues Modul Continia?
 codeunit 50510 "HISJob Posting Approval Mgt."
 {
     internal procedure IsJobDeactivated(JobNoPar: Code[20])

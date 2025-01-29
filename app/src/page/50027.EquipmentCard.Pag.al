@@ -422,7 +422,7 @@ page 50027 "HISEquipment Card"
         }
         area(FactBoxes)
         {
-            // TODO ECM FilePlan for Equipment Card
+            // TODO KVS ECM FilePlan for Equipment Card
             // part(FilePlan; HISFilePlan)
             // {
             //     Caption = 'File Plan';
@@ -1111,7 +1111,7 @@ page 50027 "HISEquipment Card"
     trigger OnOpenPage()
     begin
         Rec.SetDateFilter();
-        // TODO ECM Integration
+        // TODO KVS ECM Integration
         // FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::HISEquipment, 2);
         // QueryActive := ECMManagementLoc.ECMActive(DATABASE::HISEquipment, 1);
 

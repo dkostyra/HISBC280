@@ -166,7 +166,7 @@ codeunit 50030 "Upgrade Step1"
         UpdateReportSelection(ReportUsage::"Phys.Invt.Order", Report::KVSKBATransferShipment);
         UpdateReportSelection(ReportUsage::"Pro Forma S. Invoice", Report::KVSKBASalesProformainvoice);
         UpdateReportSelection(ReportUsage::"KVSADVS.Adv.Cr.Memo", report::KVSKBASalesCreditMemo);
-        UpdateReportSelection(ReportUsage::HISSalesProFormaCreditMemo, 0); // TODO - füllen mit pro forma GS
+        UpdateReportSelection(ReportUsage::HISSalesProFormaCreditMemo, 0); // TODO HIS - füllen mit pro forma GS
         //UpdateReportSelection(ReportUsage::"Phys.Invt.Rec.",
 
         UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.UpdateReportSelections());

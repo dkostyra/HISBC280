@@ -1,6 +1,6 @@
 codeunit 50032 HISAZDCBridgeLib
 {
-    // ToDo DC: Wahrscheinlich in DC implementiert, Check, if Codeunit still necessary
+    // ToDo KVS DC: Wahrscheinlich in DC implementiert, Check, if Codeunit still necessary
     // BridgeApp vorhanden
     /*
     // ---------------------------------------------------------------

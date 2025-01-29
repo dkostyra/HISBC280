@@ -179,7 +179,7 @@ page 50037 "HISAdvance Planning Lines"
                 Caption = 'Comments';
                 SubPageLink = "Advance Chain Entry No." = field("Advance Chain Entry No."), "Entry No." = field("Entry No.");
             }
-            // TODO ECM
+            // TODO KVS ECM
             /*
             part(FilePlan; HISFilePlan)
             {
@@ -311,7 +311,7 @@ page 50037 "HISAdvance Planning Lines"
     begin
         UpdateSums();
 
-        // TODO ECM
+        // TODO KVS ECM
         /*
         // START ECM001.stw
         if FilePlanActive then begin

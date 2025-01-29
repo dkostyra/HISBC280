@@ -1,4 +1,5 @@
-// TODO Reisekosten
+// TODO HIS Reisekosten Zur Zeit ist Comsol Modul im Einsatz, soll jedoch durch Continia Modul abgelöst werden
+
 codeunit 50001 "HISTravel Expenses Mgt."
 {
     internal procedure TEFixRates(var CRKPartAccountVar: Record "CRK Part Account")

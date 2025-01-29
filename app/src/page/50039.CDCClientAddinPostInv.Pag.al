@@ -123,15 +123,18 @@ page 50039 HISCDCClientAddinPostInv
         if Document."No." = '' then
             if not WebClientMgt.IsWebClient() then
                 CaptureAddinLib.BuildSetImageCommand(FileName, true, CaptureXmlDoc);
+        if Document."File Type" <> Document."File Type"::XML then // see below, this is a new line
 
-        if Document."File Type" = Document."File Type"::XML then
-            // TODO DC
-            //if DocAttachMgt.HasEmbeddedPdf(DocumentAttachment, Document) then begin
+            //TODO HIS Document Capture Event beantragen
+            //if Document."File Type" = Document."File Type"::XML then
+
+            // if DocAttachMgt.HasEmbeddedPdf(DocumentAttachment, Document) then begin
             //    HasImage := DocumentAttachment.GetVisualFile(TempFile);
             //    CaptureAddinLib.BuildSetSelectedValueInDropdownCommand(CaptureXmlDoc, DocumentAttachment."No.");
-            //end else
-            HasImage := Document.GetVisualFile(TempFile)
-        else
+            // end else
+            // HasImage := Document.GetVisualFile(TempFile)
+
+            //else
             if WebClientMgt.IsWebClient() then begin
                 HasImage := Document.GetPngFile(TempFile, 1);
                 if not HasImage then

@@ -12,4 +12,10 @@ FitGap Themen
         // It seems like the vendor no. was only used in the HR cockpit, to allocate and create a vendor based on a resource. This has to be done manually in this case or a new solution has to be
         // specified and implemented
 
-- No Responsibility Center in Price List anymore        
+- No Responsibility Center in Price List anymore     
+
+- SetNoSeriesLineFilters EventSubscriber 
+[EventSubscriber(ObjectType::Codeunit, Codeunit::"No. Series", OnSetNoSeriesLineFilters, '', false, false)]
+    local procedure Test(var NoSeriesLine: Record "No. Series Line")
+
+    --> Remove Code with 25.3

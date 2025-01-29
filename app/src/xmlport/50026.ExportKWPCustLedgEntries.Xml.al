@@ -1,15 +1,8 @@
 xmlport 50026 "Export KWP Cust. Ledg. Entries"
 {
     Caption = 'Export KWP Cust. Ledg. Entries';
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 ?       ?           DAKO    ?            ?
-    //
     // DAKO: Lenght of "" considered
-
+    // TODO HIS Is there any use after HWS reloaded?
     Direction = Export;
     FieldDelimiter = '<None>';
     FieldSeparator = ';';

@@ -111,7 +111,7 @@ page 50062 "HISGuarantee Statement Card"
             {
                 Visible = true;
             }
-            // TODO ECM Integration Fileplan
+            // TODO KVS ECM Integration Fileplan
             systempart(Links; Links)
             {
                 Visible = false;
