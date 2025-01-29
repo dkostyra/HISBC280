@@ -44,7 +44,7 @@ report 50039 "HISJob Evaluation 2 Excel"
 
     trigger OnPostReport()
     begin
-        // TODO DaKo CreateBookandOpenInExcel
+        // TODO HIS CreateBookandOpenInExcel
         // ExcelBuf.CreateBookAndOpenExcel('', 'Projektauswertung', '', CompanyName, UserId);
 
     end;

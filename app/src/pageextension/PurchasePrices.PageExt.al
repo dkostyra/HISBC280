@@ -1,4 +1,4 @@
-#pragma warning disable AL0432 // TODO DaKo New PreisLogic move Action to new Page
+#pragma warning disable AL0432 // TODO HIS New PreisLogic move Action to new Page
 pageextension 50149 "HISPurchase Prices" extends "Purchase Prices"
 #pragma warning restore AL0432 
 {

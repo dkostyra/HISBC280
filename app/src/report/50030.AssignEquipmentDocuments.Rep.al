@@ -1,4 +1,4 @@
-// TODO DaKo Equipment Assign ECM Documents
+// TODO HIS Equipment Assign ECM Documents
 report 50030 "HISAssign Equipment Documents"
 {
     ApplicationArea = All;

@@ -1,15 +1,5 @@
 xmlport 50008 "HISImport TE Accounting HLG"
 {
-    // Copy of XMLPort 50000
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS137  2020-10-14  DAKO    100061111    Transfer Job No.
-    // 002 HIS164  2020-12-15  DAKO    HIS164       KFZ Dimension
-
     Caption = 'Import Travel Expense Accounting Data';
     Direction = Import;
     FieldSeparator = ';';
@@ -127,45 +117,44 @@ xmlport 50008 "HISImport TE Accounting HLG"
                 begin
                     KFZCode := '';
                 end;
-                // ToDo DaKo, ggf. Funktionalität auslagern: Check, if still necessary
-                // trigger OnAfterInsertRecord()
-                // var
-                //     GetActivityLoc: Codeunit "KVSPSAGet Activity Management";
-                //     rWorkPackage: Record "KVSPSAWork Package";
-                //     rPSPLine: Record "KVSPSAJobPSPLine";
-                //     rBudgetLine: Record "KVSPSA Job Budget Line";
-                // begin
-                //     // HIS137.DAKO++
-                //     if "Gen. Journal Line"."Account Type" = "Gen. Journal Line"."Account Type"::"G/L Account" then begin
-                //         if "Gen. Journal Line"."Shortcut Dimension 2 Code" <> '' then begin
-                //             "Gen. Journal Line".Validate("Job No.", "Gen. Journal Line"."Shortcut Dimension 2 Code");
-                //             "Gen. Journal Line".Validate("Job Quantity", 1);
-                //             "Gen. Journal Line"."KVSPSAWork Package Code" := 'S RK SONSTIGE EK';
-                //             rWorkPackage.Get("Gen. Journal Line"."KVSPSAWork Package Code");
-                //             rPSPLine.SetRange("Job No.", "Gen. Journal Line"."Job No.");
-                //             rPSPLine.SetRange(Type, rPSPLine.Type::"Work Package");
-                //             rPSPLine.SetRange("No.", "Gen. Journal Line"."KVSPSAWork Package Code");
-                //             rPSPLine.SetRange(Active, true);
-                //             if rPSPLine.FindLast then;
-                //             rBudgetLine.SetRange("Job No.", "Gen. Journal Line"."Job No.");
-                //             rBudgetLine.SetRange("PSP Line No.", rPSPLine."Line No.");
-                //             rBudgetLine.SetRange(Type, rBudgetLine.Type::"G/L Account");
-                //             rBudgetLine.SetRange(Active, true);
-                //             if rBudgetLine.FindFirst then;
-                //             GetActivityLoc.SetHideDialogForms(true);
-                //             GetActivityLoc.SetChosenRecords(rWorkPackage, rPSPLine, rBudgetLine);
-                //             GetActivityLoc.GetActForGenJnlLine("Gen. Journal Line");
-                //             //"Gen. Journal Line".VALIDATE("Work Package Code",'S RK SONSTIGE EK');
-                //             "Gen. Journal Line".Validate("KVSPSAWork Package Code");
-                //             "Gen. Journal Line".Modify;
-                //         end;
-                //     end;
-                //     if KFZCode <> '' then begin
-                //         CheckCostCenter(KFZCode);
-                //         "Gen. Journal Line".Modify;
-                //     end;
-                //     // HIS137.DAKO--
-                // end;
+                // TODO HIS, ggf. Funktionalität auslagern: Check, if still necessary
+                // --> Neues Modul einsetzbar? Import Datei gleich?
+                trigger OnAfterInsertRecord()
+                var
+                    GetActivityLoc: Codeunit "KVSPSAGet Activity Management";
+                    rWorkPackage: Record "KVSPSAWork Package";
+                    rPSPLine: Record "KVSPSAJobPSPLine";
+                    rBudgetLine: Record "KVSPSA Job Budget Line";
+                begin
+                    if "Gen. Journal Line"."Account Type" = "Gen. Journal Line"."Account Type"::"G/L Account" then
+                        if "Gen. Journal Line"."Shortcut Dimension 2 Code" <> '' then begin
+                            "Gen. Journal Line".Validate("Job No.", "Gen. Journal Line"."Shortcut Dimension 2 Code");
+                            "Gen. Journal Line".Validate("Job Quantity", 1);
+                            "Gen. Journal Line"."KVSPSAWork Package Code" := 'S RK SONSTIGE EK';
+                            rWorkPackage.Get("Gen. Journal Line"."KVSPSAWork Package Code");
+                            rPSPLine.SetRange("Job No.", "Gen. Journal Line"."Job No.");
+                            rPSPLine.SetRange(Type, rPSPLine.Type::"Work Package");
+                            rPSPLine.SetRange("No.", "Gen. Journal Line"."KVSPSAWork Package Code");
+                            rPSPLine.SetRange(Active, true);
+                            if rPSPLine.FindLast() then;
+                            rBudgetLine.SetRange("Job No.", "Gen. Journal Line"."Job No.");
+                            rBudgetLine.SetRange("PSP Line No.", rPSPLine."Line No.");
+                            rBudgetLine.SetRange(Type, rBudgetLine.Type::"G/L Account");
+                            rBudgetLine.SetRange(Active, true);
+                            if rBudgetLine.FindFirst() then;
+                            GetActivityLoc.SetHideDialogForms(true);
+                            GetActivityLoc.SetChosenRecords(rWorkPackage, rPSPLine, rBudgetLine);
+                            // TODO KVS Call GetActivity istead?
+                            // GetActivityLoc.GetActForGenJnlLine("Gen. Journal Line");
+                            "Gen. Journal Line".Validate("KVSPSAWork Package Code");
+                            "Gen. Journal Line".Modify;
+                        end;
+
+                    if KFZCode <> '' then begin
+                        CheckCostCenter(KFZCode);
+                        "Gen. Journal Line".Modify;
+                    end;
+                end;
 
                 trigger OnBeforeInsertRecord()
                 begin

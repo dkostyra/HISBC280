@@ -25,7 +25,7 @@ pageextension 50639 "HISCDC Template Field Card" extends "CDC Template Field Car
                 field(HISCompareHeaderField; CompareHeaderField)
                 {
                     ApplicationArea = All;
-#pragma warning disable AL0432    // TODO DC - replace with CaptionClass = GetDestFieldCaption(0);
+#pragma warning disable AL0432    // TODO DC - replace with CaptionClass = GetDestFieldCaption(0), 25.2 still private;
                     CaptionClass = HISGetDestFieldCaption(0);
 #pragma warning restore AL0432
                     trigger OnLookup(var Text: Text): Boolean
@@ -52,7 +52,7 @@ pageextension 50639 "HISCDC Template Field Card" extends "CDC Template Field Car
                 field(HISCompareLineField; CompareLineField)
                 {
                     ApplicationArea = All;
-#pragma warning disable AL0432    // TODO DC - replace with CaptionClass = GetDestFieldCaption(1);
+#pragma warning disable AL0432    // TODO HIS DC - replace with CaptionClass = GetDestFieldCaption(1);
                     CaptionClass = HISGetDestFieldCaption(1);
 #pragma warning restore AL0432
                     Editable = Rec.Type = Rec.Type::Line;

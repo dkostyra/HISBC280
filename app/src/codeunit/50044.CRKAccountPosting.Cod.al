@@ -1,4 +1,4 @@
-// TODO Reisekosten
+// TODO HIS Reisekosten Neues Modul Continia?
 codeunit 50044 HISCRKAccountPosting
 {
     local procedure TransferPostedPartAccounts(TEPostedAccount: Record "CRK Posted Account")

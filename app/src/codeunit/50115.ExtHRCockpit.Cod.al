@@ -1,4 +1,4 @@
-// TODO Reisekosten
+// TODO HIS Reisekosten Neues Modul Continia?
 codeunit 50115 HISExtHRCockpit
 {
     var

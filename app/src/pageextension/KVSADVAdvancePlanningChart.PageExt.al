@@ -95,7 +95,7 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
 
                 trigger OnValidate()
                 begin
-                    // TODO ECM
+                    // TODO KVS ECM
                     /*
                     IF (xRec."HISGuarantee Statement No." = '') AND
                         (Rec."HISGuarantee Statement No." <> '')
@@ -249,7 +249,7 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
 
     trigger OnAfterGetCurrRecord()
     begin
-        // TODO ECM
+        // TODO KVS ECM
         //if FilePlanActive then begin
         //    CurrPage.FilePlan.PAGE.InitECMBridge(TABLENAME, GETPOSITION(FALSE), 0, 0, TRUE, CurrPage.OBJECTID);
         //    CurrPage.FilePlan.PAGE.ArchiveActionFileplan();

@@ -506,8 +506,6 @@ permissionset 50000 HISAllHISObjects
         xmlport "Excel Mapping Definition ImEx" = X,
         xmlport "Export KWP Cust. Ledg. Entries" = X,
         xmlport "HISDatev Job Time Import" = X,
-        xmlport HISEPLAN = X,
-        xmlport "HISEPLAN BOM" = X,
         xmlport "HISEquipment Import 2 TempTab" = X,
         xmlport "HISExport Absence Data" = X,
         xmlport "HISExport Payroll Data" = X,
