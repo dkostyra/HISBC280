@@ -14928,16 +14928,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">XmlPort HISDatev Job Time Import - NamedType SuccessNoOfLinesImportedMsg</note>
         </trans-unit>
-        <trans-unit id="XmlPort 1740406416 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>EPLAN</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">XmlPort HISEPLAN - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="XmlPort 1380944024 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>EPLAN BOM</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">XmlPort HISEPLAN BOM - Property Caption</note>
-        </trans-unit>
         <trans-unit id="XmlPort 3461496744 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Equipment Import 2 TempTab</source>
           <note from="Developer" annotates="general" priority="2"></note>
