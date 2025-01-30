@@ -1556,9 +1556,9 @@ page 50013 "HISJob Cockpit"
     var
         EffortRangeBuffer, EffortTypeExternalBuffer, EffortTypeInternalBuffer, EffortTypeTravelCostBuffer : Record HISJobReportingBuffer;
         JobReportingSetup: Record HISJobReportingSetup;
-#pragma warning disable AL0432 // TODO Forecast: - Rolling Planning?
+#pragma warning disable AL0432 // TODO HIS Forecast: - Rolling Planning?
         JobForecastHeader: Record "KVSPSAJob Forecast Header";
-#pragma warning restore AL0432 // TODO Forecast: - Rolling Planning?
+#pragma warning restore AL0432 
         OutlineAgreementSetup: Record "HISOutline Agreement Setup";
         AccSchedManagement: Codeunit KVSPSAJobAccSchedManagement;
         JobStatisticMgt: Codeunit "HISJob Statistic Mgt.";

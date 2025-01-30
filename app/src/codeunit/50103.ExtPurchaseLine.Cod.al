@@ -90,9 +90,17 @@ codeunit 50103 HISExtPurchaseLine
         PurchLine.KVSKBAPriceOrigin := TempPurchaseLine.KVSKBAPriceOrigin;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterModifyEvent, '', false, false)]
-    local procedure SendPromisedReceiptMail(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line")
-    // TODO : An Page hängen, Event hier wird zu oft aufgerufen
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnBeforeValidatePromisedReceiptDate, '', false, false)]
+    local procedure "PurchaseLineOnBeforeValidatePromisedReceiptDate"(var PurchaseLine: Record "Purchase Line"; CallingFieldNo: Integer; IsHandled: Boolean; xPurchaseLine: Record "Purchase Line")
+    begin
+        if PurchaseLine."Document Type" <> Enum::"Purchase Document Type"::Order then
+            exit;
+
+        if (PurchaseLine."Promised Receipt Date" <> xPurchaseLine."Promised Receipt Date") and (xPurchaseLine."Promised Receipt Date" <> 0D) then
+            SendPromisedReceiptMail(PurchaseLine);
+    end;
+
+    local procedure SendPromisedReceiptMail(var PurchaseLine: Record "Purchase Line")
     var
         ActiveSession: Record "Active Session";
         PurchHeader: Record "Purchase Header";
@@ -105,20 +113,17 @@ codeunit 50103 HISExtPurchaseLine
         MessageText: Text;
         OrderLbl: Label '%1 %2 %3 Order %4 %5 %6 %7 %8 %9 %10';
     begin
-        if Rec."Promised Receipt Date" = xRec."Promised Receipt Date" then
-            exit;
-        if Rec."Document Type" <> Enum::"Purchase Document Type"::Order then
-            exit;
+
 
         ActiveSession.SetRange("Server Instance ID", ServiceInstanceId());
         ActiveSession.SetRange("Session ID", SessionId());
         ActiveSession.FindFirst();
 
-        if PurchHeader.Get(Rec."Document Type", Rec."Document No.") then
-            if UserSetup.Get(Rec."HISCauser of Demand") then
+        if PurchHeader.Get(PurchaseLine."Document Type", PurchaseLine."Document No.") then
+            if UserSetup.Get(PurchaseLine."HISCauser of Demand") then
                 if UserSetup."E-Mail" <> '' then begin
 
-                    MessageText := StrSubstNo(OrderLbl, ActiveSession."Server Computer Name", ActiveSession."Database Name", CompanyName, Rec."Document No.", Rec.Type, Rec."No.", Rec."Vendor Item No.", Rec.Description, Rec.FieldCaption("Promised Receipt Date"), Rec."Promised Receipt Date");
+                    MessageText := StrSubstNo(OrderLbl, ActiveSession."Server Computer Name", ActiveSession."Database Name", CompanyName, PurchaseLine."Document No.", PurchaseLine.Type, PurchaseLine."No.", PurchaseLine."Vendor Item No.", PurchaseLine.Description, PurchaseLine.FieldCaption("Promised Receipt Date"), PurchaseLine."Promised Receipt Date");
 
                     Confirmed := true;
                     if GuiAllowed then
@@ -126,7 +131,7 @@ codeunit 50103 HISExtPurchaseLine
                             Confirmed := false;
                     if Confirmed then begin
                         Databasename := ActiveSession."Database Name" + ' - ' + ActiveSession."Server Computer Name";
-                        MailMessage.Create(UserSetup."E-Mail", StrSubstNo('%1 %2: %3', Rec.FieldCaption("Promised Receipt Date"), PurchHeader."No.", Rec."Promised Receipt Date"), MessageText);
+                        MailMessage.Create(UserSetup."E-Mail", StrSubstNo('%1 %2: %3', PurchaseLine.FieldCaption("Promised Receipt Date"), PurchHeader."No.", PurchaseLine."Promised Receipt Date"), MessageText);
 
                         cMail.Send(MailMessage);
                     end;

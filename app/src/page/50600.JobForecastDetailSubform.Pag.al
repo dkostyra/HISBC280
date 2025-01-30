@@ -1,4 +1,4 @@
-#pragma warning disable AL0432 // TODO Forecast
+#pragma warning disable AL0432 // TODO HIS Forecast
 
 page 50600 "HISJob Forecast Detail Subform"
 {

@@ -45,6 +45,8 @@ codeunit 50068 "HISExt. Copy PSP Management"
     var
         PurchHeader: Record "Purchase Header";
     begin
+        if not PurchHeader.GET(PurchaseLine."Document Type", PurchaseLine."Document No.") then
+            exit;
         PurchaseLine."HISCustomer Reference" := JobBudgetLine."HISCustomer Reference";
         if PurchHeader."HISCustomer Reference" = '' then begin
             PurchHeader."HISCustomer Reference" := JobBudgetLine."HISCustomer Reference";

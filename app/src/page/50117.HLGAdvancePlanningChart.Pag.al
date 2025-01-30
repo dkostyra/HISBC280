@@ -1,4 +1,4 @@
-// TODO Page wird zunächst nicht migriert, ggf. abbildbar durch Bordmittel oder page 50037 "HISAdvance Planning Lines"
+// TODO HIS Page wird zunächst nicht migriert, ggf. abbildbar durch Bordmittel oder page 50037 "HISAdvance Planning Lines"
 page 50117 "HISHLG Advance Planning Chart"
 {
     ApplicationArea = All;

@@ -30,7 +30,7 @@ page 50064 HISGuarantors
         }
         area(FactBoxes)
         {
-            // ToDo : ECM File Plan Integration
+            // ToDo KVS ECM File Plan Integration
 
             systempart(Notes; Notes) { }
         }

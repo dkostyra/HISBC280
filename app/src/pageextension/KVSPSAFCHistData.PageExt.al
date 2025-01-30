@@ -1,4 +1,4 @@
-#pragma warning disable AL0432 // TODO Forecast
+#pragma warning disable AL0432 // TODO HIS Forecast
 pageextension 50236 HISKVSPSAFCHistData extends "KVSPSAFC Hist. Data"
 {
     layout
@@ -34,4 +34,4 @@ pageextension 50236 HISKVSPSAFCHistData extends "KVSPSAFC Hist. Data"
         }
     }
 }
-#pragma warning disable AL0432 // TODO Forecast
+#pragma warning disable AL0432

@@ -188,7 +188,7 @@ codeunit 50153 ImportPSPShortCalculation
             BudgetLine."Version No." := PSPHeader."Version No.";
             BudgetLine."PSP Line No." := PSPLine."Line No.";
             BudgetLine.Validate(Type, Imp.Budgetart);
-            // TODO BudgetLine Function
+            // TODO KVS BudgetLine Function SetCurrentFieldNo is protected
             //BudgetLine.SetCurrentFieldNo(BudgetLine.FIELDNO("No."));
             BudgetLine.Validate("No.", Imp.Budgetzeile);
             BudgetLine."Line No." := GetNextBudgetLineNo();

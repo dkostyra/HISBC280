@@ -43,7 +43,7 @@ page 50063 "HISGuarantee Statement List"
         area(FactBoxes)
         {
             part(DocumentFilesFactbox; "CDC Document Files Factbox") { }
-            // ToDo :ECM File Plan Integration
+            // ToDo KVS ECM File Plan Integration
 
             systempart(Notes; Notes) { }
         }

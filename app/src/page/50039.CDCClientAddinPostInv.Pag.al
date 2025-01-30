@@ -360,7 +360,7 @@ page 50039 HISCDCClientAddinPostInv
                     ImageMgt.FileIsImage(TempFile) or PdfMgt.FileIsPDF(TempFile):
                         ImageDataUrl := TempFile.GetContentAsDataUrl();
                     else
-                        // TODO DC
+                        // TODO KVS DC
                         /*
                         DocAttachMgt.DownloadAttachmentFiles(TempFile, DocumentToDisplay);
 
@@ -410,7 +410,7 @@ page 50039 HISCDCClientAddinPostInv
 
     local procedure SetDropdownMenu()
     begin
-        // TODO DC
+        // TODO KVS DC
         //DocAttachMgt.GetAttachments(Document, TempDoc);
         CaptureAddinLib.BuildSetDropdownOptionValuesCommand(TempDoc, CaptureXmlDoc);
     end;

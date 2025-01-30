@@ -1,4 +1,4 @@
-#pragma warning disable AL0432 // TODO Forecast
+#pragma warning disable AL0432 // TODO HIS Forecast
 pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast List"
 {
     layout

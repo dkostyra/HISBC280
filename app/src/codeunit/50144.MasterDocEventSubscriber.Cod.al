@@ -20,7 +20,7 @@ codeunit 50144 HISMasterDocEventSubscriber
         GlobalKVSKBADocumentTextTranslation.GetLanguage(DocHeaderBuffer."Language Code");
 
         // per default use values from document text fields 
-        // todo: Check, ob benötigt 
+        // TODO KVS: Check, ob benötigt 
         // Sender.AddCustomFieldValue('HISFooterText_Center1', GlobalKVSKBADocumentTextTranslation."HISFooter Text Center 1");
         // Sender.AddCustomFieldValue('HISFooterText_Center2', GlobalKVSKBADocumentTextTranslation."HISFooter Text Center 2");
         // Sender.AddCustomFieldValue('HISFooterText_Center3', GlobalKVSKBADocumentTextTranslation."HISFooter Text Center 3");

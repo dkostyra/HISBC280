@@ -126,7 +126,7 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
     actions
     {
         addlast(Processing)
-        {  // ToDo : 
+        {  // ToDo KVS Advance 
             // action(HISCreateSalesInvoice)
             // {
             //     Caption = 'Create Sales Invoice';
