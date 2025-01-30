@@ -65,4 +65,19 @@ codeunit 50062 "HISExt. Item Jnl.-Post Batch"
                 end;
             end;
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", OnAfterPostItemJnlLine, '', false, false)]
+    local procedure "Item Jnl.-Post Line_OnAfterPostItemJnlLine"(var Sender: Codeunit "Item Jnl.-Post Line"; var ItemJournalLine: Record "Item Journal Line"; ItemLedgerEntry: Record "Item Ledger Entry"; var ValueEntryNo: Integer; var InventoryPostingToGL: Codeunit "Inventory Posting To G/L"; CalledFromAdjustment: Boolean; CalledFromInvtPutawayPick: Boolean; var ItemRegister: Record "Item Register"; var ItemLedgEntryNo: Integer; var ItemApplnEntryNo: Integer; var WhseJnlRegisterLine: Codeunit "Whse. Jnl.-Register Line")
+    var
+        Item: record Item;
+    begin
+        if not Item.get(ItemLedgerEntry."Item No.") then
+            exit;
+        if Item."Common Item No." <> '' then
+            ItemLedgerEntry."HISCommon Item No." := Item."Common Item No.";
+        ItemLedgerEntry."Description 2" := Item."Description 2";
+        ItemLedgerEntry.Modify();
+    end;
+
+
 }
