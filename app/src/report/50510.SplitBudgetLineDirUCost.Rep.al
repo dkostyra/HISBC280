@@ -1,10 +1,9 @@
 report 50510 "Split Budget Line Dir. U. Cost"
 {
     ApplicationArea = All;
-    UsageCategory = None;
-
     Caption = 'Split Budget Line Direct Unit Cost';
     ProcessingOnly = true;
+    UsageCategory = None;
 
     dataset { }
 
@@ -281,7 +280,9 @@ report 50510 "Split Budget Line Dir. U. Cost"
 
     local procedure CreateNewBudgetLine()
     var
+        JobSetup: Record "Jobs Setup";
         NewBudgetLineLoc: Record "KVSPSA Job Budget Line";
+        NoSeriesMgt: Codeunit "No. Series";
         NewLineNoLoc: Integer;
     begin
         NewLineNoLoc := GetNewLineNo();
@@ -301,8 +302,9 @@ report 50510 "Split Budget Line Dir. U. Cost"
             SingleInstanceMgt.ResetAllowUserJobStatusBudgetChange()
         end;
         NewBudgetLineLoc."To-Do No." := '';
-        // ToDo : Missing Function DefBudgetToDoNo in Budget Line
-        //NewBudgetLineLoc.DefBudgetToDoNo;
+        JobSetup.Get();
+        JobSetup.TestField("KVSPSABudget Line To-Do Nos.");
+        NewBudgetLineLoc."To-Do No." := NoSeriesMgt.GetNextNo(JobSetup."KVSPSABudget Line To-Do Nos.");
         NewBudgetLineLoc."Progress %" := 0;
         SingleInstanceMgt.SetAllowUserJobStatusBudgetChange();
         NewBudgetLineLoc.Modify(false);

@@ -195,7 +195,7 @@ tableextension 50000 HISKVSADVAdvancePlanningEntry extends "KVSADVAdvance Planni
         end;
     end;
 
-    // TODO: KUMA ECM 
+    // TODO: KVS ECM 
     /*
     LOCAL PROCEDURE UpdateECMDocsOnInsert@50001(JobNoPar@50001 : Code[20];EntrytNrPar@50000 : Integer;CustomerReferenceNoPar@50020 : Code[30]) : Boolean;
     VAR
