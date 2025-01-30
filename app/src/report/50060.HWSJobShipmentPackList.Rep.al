@@ -2,7 +2,7 @@ report 50060 "HWS - Job Shipment Pack List"
 {
     ApplicationArea = All;
     Caption = 'HWS - Job Shipment Pack List';
-    // TODO MasterDoc? Check if Object still needed
+    //TODO MasterDoc? Check if Object still needed
     /*
     // ---------------------------------------------------------------
     // KUMAVISION AG
@@ -75,7 +75,7 @@ report 50060 "HWS - Job Shipment Pack List"
 
     dataset
     {
-        dataitem("Job Document Header"; "Job Document Header")
+        dataitem("Job Document Header"; "KVSPSAJob Document Header")
         {
             DataItemTableView = SORTING("Document Type", "No.");
             RequestFilterFields = "No.";

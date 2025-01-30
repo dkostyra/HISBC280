@@ -2,7 +2,7 @@ report 50050 "HISJQ Pmt. Import"
 {
     ApplicationArea = All;
     Caption = 'JQ Pmt. Import';
-    // ToDo : FileHandling (all commented lines had been functional)
+    // ToDo KVS OPP Function missing, FileHandling (all commented lines had been functional)
 
     ProcessingOnly = true;
     UseRequestPage = false;

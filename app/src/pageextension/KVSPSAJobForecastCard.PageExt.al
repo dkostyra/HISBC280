@@ -1,4 +1,4 @@
-#pragma warning disable AL0432 // TODO Forecast
+#pragma warning disable AL0432 // TODO HIS Forecast
 pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Card"
 {
     layout
