@@ -574,4 +574,9 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
                 Rec.FieldError(Rec.Type);
         end;
     end;
+
+    internal procedure HISSetCurrentFieldNo(CurrentFieldNo: Integer)
+    begin
+        CurrFieldNo := CurrentFieldNo;
+    end;
 }
