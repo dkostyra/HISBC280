@@ -46,7 +46,7 @@ report 50039 "HISJob Evaluation 2 Excel"
     begin
         // TODO HIS CreateBookandOpenInExcel
         // ExcelBuf.CreateBookAndOpenExcel('', 'Projektauswertung', '', CompanyName, UserId);
-
+        DownloadAndOpenExcel(TempExcelBuf, 'Projektauswertung');
     end;
 
     trigger OnPreReport()
@@ -178,4 +178,9 @@ report 50039 "HISJob Evaluation 2 Excel"
         ColumnNo += 1;
     end;
 
+    local procedure DownloadAndOpenExcel(var TempExcelBufPar: Record "Excel Buffer" temporary; ExcelFilename: Text)
+    begin
+        TempExcelBufPar.SetFriendlyFilename(ExcelFilename);
+        TempExcelBufPar.OpenExcel();
+    end;
 }
