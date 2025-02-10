@@ -74,14 +74,25 @@ codeunit 50100 "Addition Correction"
     local procedure HandleJobLedgerEntries(WithCheck: Boolean)
     var
         OrgJobLedgerEntryRecordRef: RecordRef;
+        f: Dialog;
+        Counter: Integer;
     begin
         OrgJobLedgerEntryRecordRef.Open(56326); // table 56326 "TEMP 169"
         OrgJobLedgerEntryRecordRef.SetLoadFields(1, 2, 50500, 50501, 50509);
+        Counter := OrgJobLedgerEntryRecordRef.Count;
+        if OrgJobLedgerEntryRecordRef.FindSet() then begin
+            if GuiAllowed then
+                f.Open('Projektposten werden verarbeitet ###################1#');
 
-        if OrgJobLedgerEntryRecordRef.FindSet() then
             repeat
+                if GuiAllowed then
+                    f.Update(1, Counter);
                 HandleJobLedgerEntry(OrgJobLedgerEntryRecordRef, WithCheck);
+                Counter -= 1;
             until OrgJobLedgerEntryRecordRef.Next() = 0;
+            if GuiAllowed then
+                f.Close();
+        end;
     end;
 
     local procedure UpdateResLedgerEntryFromJobLedgerEntry(JobLedgerEntry: Record "Job Ledger Entry")
