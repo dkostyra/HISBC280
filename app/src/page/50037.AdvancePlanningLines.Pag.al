@@ -1,3 +1,4 @@
+// TODO HIS Anzahlungsstrang verwenden? Was ist die genaue Nutzung?
 page 50037 "HISAdvance Planning Lines"
 {
     ApplicationArea = All;
