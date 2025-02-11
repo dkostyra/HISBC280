@@ -11,6 +11,19 @@ pageextension 50195 HISKVSPSATimeSheetCard extends KVSPSATimeSheetCard
                 Editable = false;
             }
         }
+        addlast(FactBoxes)
+        {
+            part(KVSDMSDocuments; KVSDMSDocumentsFactbox)
+            {
+                ApplicationArea = All;
+            }
+            part(KVSDMSDocumentsLines; KVSDMSDocumentsFactbox)
+            {
+                ApplicationArea = All;
+                Provider = TimeSheetLines;
+                UpdatePropagation = Both;
+            }
+        }
     }
     actions
     {
@@ -55,4 +68,12 @@ pageextension 50195 HISKVSPSATimeSheetCard extends KVSPSATimeSheetCard
             }
         }
     }
+    trigger OnAfterGetRecord()
+    var
+        CurrentTimeSheetLine: Record "Time Sheet Line";
+    begin
+        CurrPage.KVSDMSDocuments.Page.SetSourceRecord(Rec);
+        CurrPage.TimeSheetLines.Page.GetCurrRecord(CurrentTimeSheetLine);
+        CurrPage.KVSDMSDocumentsLines.Page.SetSourceRecord(CurrentTimeSheetLine);
+    end;
 }

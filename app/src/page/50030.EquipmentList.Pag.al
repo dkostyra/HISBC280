@@ -89,6 +89,10 @@ page 50030 "HISEquipment List"
                 field("Contract Successor necessary"; Rec."Contract Successor necessary") { }
             }
         }
+        area(FactBoxes)
+        {
+            part(KVSDMSDocuments; KVSDMSDocumentsFactbox) { }
+        }
     }
 
     actions
@@ -748,6 +752,11 @@ page 50030 "HISEquipment List"
     begin
         Rec.SetDateFilter();
         //UpdateContractRunTime;
+    end;
+
+    trigger OnAfterGetCurrRecord()
+    begin
+        CurrPage.KVSDMSDocuments.Page.SetSourceRecord(Rec);
     end;
 
     var

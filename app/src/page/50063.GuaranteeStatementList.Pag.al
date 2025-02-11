@@ -43,7 +43,7 @@ page 50063 "HISGuarantee Statement List"
         area(FactBoxes)
         {
             part(DocumentFilesFactbox; "CDC Document Files Factbox") { }
-            // ToDo KVS ECM File Plan Integration
+            part(KVSDMSDocuments; KVSDMSDocumentsFactbox) { }
 
             systempart(Notes; Notes) { }
         }
@@ -53,6 +53,7 @@ page 50063 "HISGuarantee Statement List"
     var
         CDCContiniaLicenseMgt: Codeunit "CDC Continia License Mgt.";
     begin
+        CurrPage.KVSDMSDocuments.Page.SetSourceRecord(Rec);
         if CDCContiniaLicenseMgt.HasLicenseAccessToDC() then
             CurrPage.DocumentFilesFactbox.Page.SetDocument(Database::"HISGuarantee Statement", 0, Rec."No.", 0, false);
     end;

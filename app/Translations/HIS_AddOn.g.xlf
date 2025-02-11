@@ -22313,6 +22313,56 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISTimeSource - EnumValue WorkTemplate - Property Caption</note>
         </trans-unit>
+        <trans-unit id="EnumExtension 3824382426 - EnumValue 1678521641 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3058911876">
+          <source>Travel Expenses Vendor Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension HISDataSourceFunctions - EnumValue KVSCRKVendorName - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 3824382426 - EnumValue 910538451 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3058911876">
+          <source>Travel Expenses Vendor No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension HISDataSourceFunctions - EnumValue KVSCRKVendorNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 3824382426 - EnumValue 393367064 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3058911876">
+          <source>Get Transaction</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension HISDataSourceFunctions - EnumValue KVSGetTransaction - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 3824382426 - EnumValue 1545259224 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3058911876">
+          <source>Guarantee Advance Planing No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension HISDataSourceFunctions - EnumValue KVSGuaranteeAdvancePlaningNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 3824382426 - EnumValue 2399669105 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3058911876">
+          <source>Get Guarantee Customer Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension HISDataSourceFunctions - EnumValue KVSGuaranteeCustomerName - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 3824382426 - EnumValue 2889050331 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3058911876">
+          <source>Get Guarantee Customer No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension HISDataSourceFunctions - EnumValue KVSGuaranteeCustomerNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 3824382426 - EnumValue 307989433 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3058911876">
+          <source>Get Guarantee Vendor Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension HISDataSourceFunctions - EnumValue KVSGuaranteeVendorName - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 3824382426 - EnumValue 3327151523 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3058911876">
+          <source>Get Guarantee Vendor No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension HISDataSourceFunctions - EnumValue KVSGuaranteeVendorNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 3824382426 - EnumValue 497880107 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3058911876">
+          <source>Time Sheet Resource Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension HISDataSourceFunctions - EnumValue KVSTimeSheetResourceName - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 3824382426 - EnumValue 2904213732 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3058911876">
+          <source>Time Sheet Week</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension HISDataSourceFunctions - EnumValue KVSTimeSheetWeek - Property Caption</note>
+        </trans-unit>
         <trans-unit id="EnumExtension 3636367740 - EnumValue 3268369249 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2593693414">
           <source>Sanction Check (Zerberus)</source>
           <note from="Developer" annotates="general" priority="2"></note>

@@ -1,4 +1,3 @@
-// TODO KVS ECM File Plan for Audit
 page 50033 "HISAudit Card"
 {
     ApplicationArea = All;
@@ -107,6 +106,7 @@ page 50033 "HISAudit Card"
         }
         area(FactBoxes)
         {
+            part(KVSDMSDocuments; KVSDMSDocumentsFactbox) { }
             systempart(Notes; Notes) { }
         }
     }
@@ -187,8 +187,8 @@ page 50033 "HISAudit Card"
 
     trigger OnAfterGetRecord()
     begin
-
         CurrPage.AuditSubpage.Page.SetPagelayout(IsOnlyBoolean());
+        CurrPage.KVSDMSDocuments.Page.SetSourceRecord(Rec);
     end;
 
     trigger OnNewRecord(BelowxRec: Boolean)
