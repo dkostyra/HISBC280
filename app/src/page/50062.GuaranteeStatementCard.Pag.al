@@ -111,7 +111,7 @@ page 50062 "HISGuarantee Statement Card"
             {
                 Visible = true;
             }
-            // TODO KVS ECM Integration Fileplan
+            part(KVSDMSDocuments; KVSDMSDocumentsFactbox) { }
             systempart(Links; Links)
             {
                 Visible = false;
@@ -124,7 +124,7 @@ page 50062 "HISGuarantee Statement Card"
     var
         CDCContiniaLicenseMgt: Codeunit "CDC Continia License Mgt.";
     begin
-
+        CurrPage.KVSDMSDocuments.Page.SetSourceRecord(Rec);
         if CDCContiniaLicenseMgt.HasLicenseAccessToDC() then
             CurrPage.DocumentFilesFactbox.Page.SetDocument(Database::"HISGuarantee Statement", 0, Rec."No.", 0, false);
     end;
