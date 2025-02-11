@@ -13538,10 +13538,360 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 1627381114 - NamedType 2593713550" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - NamedType ArbeitsstatusCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - NamedType 192152178" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - NamedType ArbeitsstatusCaption_Control1109600012Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - NamedType 714537053" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - NamedType BeschreibungCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - NamedType 93691412" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - NamedType BeschreibungCaption_Control56Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - NamedType 2666041636" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budget lines</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - NamedType BudgetzeilenCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - NamedType 12672779" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total      Cost</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - NamedType Einstands_betragCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - NamedType 936260274" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total      Cost</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - NamedType Einstands_betragCaption_Control34Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - NamedType 2966555085" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit      Cost</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - NamedType Einstands_preisCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - NamedType 35630635" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit      Cost</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - NamedType Einstands_preisCaption_Control64Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - NamedType 403866902" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ending Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - NamedType EnddatumCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - NamedType 996279890" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ending Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - NamedType EnddatumCaption_Control1109600003Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - NamedType 3145577995" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - NamedType Job__Bill_to_Customer_No__CaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - NamedType 2494881878" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Person Responsible</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - NamedType Job__Person_Responsible_CaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - NamedType 2227824334" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Structure plan</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - NamedType ProjektstrukturplanCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - NamedType 1799419233" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit of Measure Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - NamedType PSA_Job_Budget_Line__Unit_of_Measure_Code_CaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - NamedType 2189532117" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit of Measure Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - NamedType PSA_Job_Budget_Line__Unit_of_Measure_Code_Caption_Control1109600021Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - NamedType 68011013" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - NamedType PSA_Job_PSP_Header__Job_No__CaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - NamedType 10809803" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pos. No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - NamedType PSA_Job_PSP_Line__Position_No___Control5CaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - NamedType 4142415086" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Starting Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - NamedType Start_datumCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - NamedType 1581886341" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Starting Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - NamedType Start_datumCaption_Control54Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - NamedType 3114637384" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Page</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - NamedType Text001</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - NamedType 1202505569" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Price (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - NamedType Verkaufs_betragCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - NamedType 2876091262" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Price MW)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - NamedType Verkaufs_betragCaption_Control36Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - NamedType 3541570685" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Unit of Measure Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - NamedType Verkaufs__einheitencodeCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - NamedType 338217375" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Unit of Measure Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - NamedType Verkaufs__einheitencodeCaption_Control1140002Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - NamedType 1868029853" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Qty.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - NamedType Verkaufs__mengeCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - NamedType 972398133" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Qty.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - NamedType Verkaufs__mengeCaption_Control1113300001Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - NamedType 1635333336" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit Price (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - NamedType VK__PreisCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - NamedType 4164508703" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit Price (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - NamedType VK__PreisCaption_Control81Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - ReportLabel 2491559545" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Structure plan</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - ReportLabel JobStructurePlanLabel</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - ReportLabel 266656143" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Page</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - ReportLabel PageLabel</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - Control 2653493796 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Options</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - Control Optionen - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - Control 3397878357 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show Budget lines</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - Control ShowBudgetLines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1627381114 - Control 755947360 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show Job Ledger Entries</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP - Control ShowLedgerEntries - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 1807655482 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>HBP PSA Job PSP Costs</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 2593713550" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType ArbeitsstatusCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 192152178" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType ArbeitsstatusCaption_Control1109600012Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 714537053" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType BeschreibungCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 93691412" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType BeschreibungCaption_Control56Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 12672779" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total      Cost</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType Einstands_betragCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 936260274" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total      Cost</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType Einstands_betragCaption_Control34Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 2966555085" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit      Cost</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType Einstands_preisCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 35630635" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit      Cost</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType Einstands_preisCaption_Control64Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 403866902" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ending Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType EnddatumCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 996279890" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ending Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType EnddatumCaption_Control1109600003Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 3145577995" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType Job__Bill_to_Customer_No__CaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 2494881878" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Person Responsible</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType Job__Person_Responsible_CaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 2227824334" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Structure plan</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType ProjektstrukturplanCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 1799419233" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit of Measure Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType PSA_Job_Budget_Line__Unit_of_Measure_Code_CaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 2189532117" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit of Measure Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType PSA_Job_Budget_Line__Unit_of_Measure_Code_Caption_Control1109600021Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 68011013" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType PSA_Job_PSP_Header__Job_No__CaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 10809803" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pos. No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType PSA_Job_PSP_Line__Position_No___Control5CaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 4142415086" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Starting Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType Start_datumCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 1581886341" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Starting Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType Start_datumCaption_Control54Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 3114637384" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Page</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType Text001</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 2298031415" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Overview</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType txtDocLabelSale</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 1494612421" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Costs Overview</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType txtDocLabelUsage</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 1202505569" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Price (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType Verkaufs_betragCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 2876091262" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Price MW)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType Verkaufs_betragCaption_Control36Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 3541570685" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Unit of Measure Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType Verkaufs__einheitencodeCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 338217375" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Unit of Measure Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType Verkaufs__einheitencodeCaption_Control1140002Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 1868029853" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Qty.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType Verkaufs__mengeCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 972398133" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Qty.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType Verkaufs__mengeCaption_Control1113300001Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 1635333336" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit Price (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType VK__PreisCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - NamedType 4164508703" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit Price (LCY)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - NamedType VK__PreisCaption_Control81Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - ReportLabel 2491559545" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Structure plan</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - ReportLabel JobStructurePlanLabel</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - ReportLabel 266656143" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Page</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - ReportLabel PageLabel</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - Control 2653493796 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Options</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - Control Optionen - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - Control 755947360 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show Job Ledger Entries</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - Control ShowLedgerEntries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - Control 871452935 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>View Modus</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - Control View Modus - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1807655482 - Control 871452935 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Usage,Sale</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISHBP PSA Job PSP Costs - Control View Modus - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Report 1227747371 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Label</source>
@@ -16743,10 +17093,25 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISVendor List - Control HISGetAttributes - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3066293689 - Control 2731606405 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 452869815">
+          <source>aWF To-do Activities</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension PSAJobPLRoleCenterExt - Control aWF - To-do Activities - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 3530299767 - NamedType 3752334001" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 3530299767">
           <source>You must enter an Excel worksheet name.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension 50300.ExcelBuffer.TableExt.al - NamedType Text002</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1173187927 - Field 47657272 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
+          <source>Description 2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension ExtItemLedgerEntry - Field Description 2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1173187927 - Field 4026608215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
+          <source>Common Item No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension ExtItemLedgerEntry - Field HISCommon Item No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3818341293 - Field 3128516585 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2091775483">
           <source>Total Cost Amount</source>
