@@ -3,6 +3,8 @@ permissionset 50000 HISAllHISObjects
     Assignable = true;
     Permissions = table HISAddition = X,
         tabledata HISAddition = RIMD,
+        table HISNonstockItemImport = X,
+        tabledata HISNonstockItemImport = RIMD,
         table HISAdditionRate = X,
         tabledata HISAdditionRate = RIMD,
         table HISAdditionSetup = X,
