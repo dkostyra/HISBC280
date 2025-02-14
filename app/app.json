@@ -1,8 +1,8 @@
 {
   "id": "954ddd8a-6323-427b-ac03-ff6169d83c6f",
-  "name": "HIS_AddOn",
+  "name": "HIS AddOn Hörmann Gruppe",
   "publisher": "Hörmann Informationssysteme",
-  "version": "25.2.0.20250122",
+  "version": "25.2.0.20250213",
   "brief": "Hörmann Functionality",
   "description": "All functionality needed by Hörmann Group.",
   "privacyStatement": "https://www.hoermann-gruppe.com/de/datenschutz",
@@ -70,6 +70,12 @@
       "name": "Continia OPplus",
       "publisher": "Continia Software",
       "version": "25.0.2.0"
+    },
+    {
+      "id": "2b9992c2-5eaf-4cdc-b33b-592d917780d2",
+      "name": "Continia Connector App",
+      "publisher": "Continia Software",
+      "version": "25.1.0.258450"
     },
     {
       "id": "2349b8a7-c9a9-49b2-b2ad-bc74a3377652",
