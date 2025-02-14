@@ -82,6 +82,8 @@ codeunit 50030 "Upgrade Step1"
 
         // Aufgabenwarteschlange SAPAbsence mit Codeunit 60000
         UpdateJobQueue();
+
+        // TODO Zerberus
         // ENDE
         if GuiAllowed then
             Message('Skript beendet');
