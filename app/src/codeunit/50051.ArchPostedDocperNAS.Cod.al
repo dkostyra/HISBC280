@@ -1,4 +1,4 @@
-/*
+/*--> // TODO HIS Obsolete, löschen
 // TODO KVS ECM : ECM Integration
 codeunit 50051 "HISArch. Posted Doc. per NAS"
 {

@@ -50,6 +50,14 @@ table 50500 HISAdditionSetup
                     Error(UnsupportedErr, Rec.FieldCaption(OverheadLevel1NotInUnitCost));
             end;
         }
+        field(50; "Commit after every"; integer)
+        {
+            Caption = 'Commit after No. of Entries';
+        }
+        field(51; "Last committed EntryNo"; integer)
+        {
+            Caption = 'Last Committed Entry No.';
+        }
     }
 
     keys

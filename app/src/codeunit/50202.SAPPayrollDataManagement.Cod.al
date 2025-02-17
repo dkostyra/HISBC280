@@ -1,4 +1,4 @@
-// TODO HIS Reisekosten Neues Modul Continia?
+// TODO HIS Reisekosten Neues Modul Continia? - Schnittstelle eingehend, schließt offene Kreditorenposten
 codeunit 50202 "HISSAP Payroll Data Management"
 {
     Permissions = tabledata "Vendor Ledger Entry" = rimd;

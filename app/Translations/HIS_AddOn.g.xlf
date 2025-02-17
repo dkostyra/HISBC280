@@ -133,10 +133,20 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISAdditionSetup - Field AdministrOverheadAddition - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 4148437283 - Field 2808406492 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Commit after No. of Entries</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdditionSetup - Field Commit after every - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4148437283 - Field 3237110184 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Interest Overhead Addition Code</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISAdditionSetup - Field InterestOverheadAddition - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4148437283 - Field 780164837 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Committed Entry No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdditionSetup - Field Last committed EntryNo - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4148437283 - Field 595942194 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Overhead Level 1 Not in Unit Cost</source>
@@ -6203,6 +6213,91 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISLocation Document Text - Field Standard - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 681645239 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>NonstockItemImport</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 681645239 - Field 570180224 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bar Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field Bar Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 681645239 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 681645239 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 681645239 - Field 4239513174 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Gross Weight</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field Gross Weight - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 681645239 - Field 568743302 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field Item No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 681645239 - Field 4200505707 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item No. Series</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field Item No. Series - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 681645239 - Field 3104980354 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Template Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field Item Templ. Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 681645239 - Field 2585418950 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Manufacturer Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field Manufacturer Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 681645239 - Field 1092042827 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Negotiated Cost</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field Negotiated Cost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 681645239 - Field 3088522385 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Net Weight</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field Net Weight - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 681645239 - Field 1351594800 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. Series</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field No. Series - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 681645239 - Field 1258080885 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Published Cost</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field Published Cost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 681645239 - Field 1920046521 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit of Measure</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field Unit of Measure - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 681645239 - Field 2937233469 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit Price</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field Unit Price - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 681645239 - Field 2903269170 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor Item No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field Vendor Item No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 681645239 - Field 1527594213 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field Vendor No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4120879416 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Outline Agreement</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -7487,6 +7582,11 @@
           <source>Value</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table SAP Payroll Data Exp. Buffer - Field Value - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2977387526 - Method 4095829070 - NamedType 2514131239" size-unit="char" translate="yes" xml:space="preserve">
+          <source>WHERE(Entry No.=FILTER(%1..%2))</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Addition Correction - Method HandleJobLedgerEntries - NamedType FilterString</note>
         </trans-unit>
         <trans-unit id="Codeunit 2977387526 - Method 434689520 - NamedType 4165763472" size-unit="char" translate="yes" xml:space="preserve">
           <source>The difference between old and new %1 in job ledger entry %2 is more than %3.</source>
@@ -17092,6 +17192,11 @@
           <source>Assigned Attributes</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISVendor List - Control HISGetAttributes - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3066293689 - Control 2731606405 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 452869815">
+          <source>aWF To-do Activities</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension PSAJobPLRoleCenterExt - Control aWF - To-do Activities - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3530299767 - NamedType 3752334001" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 3530299767">
           <source>You must enter an Excel worksheet name.</source>

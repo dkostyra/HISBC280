@@ -168,7 +168,9 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
         {
             CalcFormula = lookup("Purchase Line"."Document No." where(
                 "Document Type" = const(Order),
+                "Job No." = field("Job No."),
                 Type = const(Item),
+                "KVSPSATo-Do No." = field("To-Do No."),
                 "No." = field("No."),
                 "Location Code" = field("Location Code"),
                 "Variant Code" = field("Variant Code")));
@@ -573,5 +575,10 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             else
                 Rec.FieldError(Rec.Type);
         end;
+    end;
+
+    internal procedure HISSetCurrentFieldNo(CurrentFieldNo: Integer)
+    begin
+        CurrFieldNo := CurrentFieldNo;
     end;
 }

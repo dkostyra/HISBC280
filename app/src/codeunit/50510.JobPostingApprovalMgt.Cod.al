@@ -1,4 +1,4 @@
-// TODO HIS Reisekosten Neues Modul Continia?
+// TODO HIS Prüfen, ob diese Events wirklich benötigt werden, JobDeactivated, JobPostingAllowed
 codeunit 50510 "HISJob Posting Approval Mgt."
 {
     internal procedure IsJobDeactivated(JobNoPar: Code[20])

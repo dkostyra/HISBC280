@@ -1,4 +1,4 @@
-// TODO HIS Reisekosten Neues Modul Continia?
+// TODO HIS Reisekosten Neues Modul Continia? - Erweiterung Personalcockpit
 codeunit 50115 HISExtHRCockpit
 {
     var

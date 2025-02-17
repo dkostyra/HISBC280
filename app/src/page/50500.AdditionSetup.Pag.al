@@ -19,6 +19,8 @@ page 50500 HISAdditionSetup
                 field(RiskOverheadAddition; Rec.RiskOverheadAddition) { }
                 field(InterestOverheadAddition; Rec.InterestOverheadAddition) { }
                 field(OverheadLevel1NotInUnitCost; Rec.OverheadLevel1NotInUnitCost) { }
+                field("Commit after every"; Rec."Commit after every") { }
+                field("Last committed EntryNo"; Rec."Last committed EntryNo") { }
             }
         }
         area(FactBoxes)

@@ -30,6 +30,13 @@ codeunit 50100 "Addition Correction"
 
     // Ressourcenposten aus Projektposten ändern anhand der Ressourcen Postennr. im Projektposten (Ledger Entry Type, Ledger Entry No.)
 
+    // Laufzeitoptimierung
+    // Neue Felder Addition Setup
+    // - Commit after (integer)
+    // - Committed (integer)
+    // Schleife mit commit und speicherung des letzten verarbeiteten Posten LfdNr.
+    // Bei Neustart bei gespeichertem Posten anfangen.
+
     trigger OnRun()
     var
         AdditionSetup: Record HISAdditionSetup;
@@ -73,15 +80,40 @@ codeunit 50100 "Addition Correction"
 
     local procedure HandleJobLedgerEntries(WithCheck: Boolean)
     var
+        AdditionSetup: Record HISAdditionSetup;
         OrgJobLedgerEntryRecordRef: RecordRef;
+        EntryNoFieldRef: FieldRef;
+        FilterString: Label 'WHERE(Entry No.=FILTER(%1..%2))';
+        MyFilter: Text;
+        LastEntryNo: integer;
+        CurrEntryNo: Integer;
     begin
+        AdditionSetup.Get();
+        AdditionSetup.TestField("Commit after every");
         OrgJobLedgerEntryRecordRef.Open(56326); // table 56326 "TEMP 169"
         OrgJobLedgerEntryRecordRef.SetLoadFields(1, 2, 50500, 50501, 50509);
+        // Remember last orig Entry No.        
+        if not OrgJobLedgerEntryRecordRef.FindLast() then
+            Error('No Job Ledger Entries available');
+        CurrEntryNo := AdditionSetup."Last committed EntryNo";
+        EntryNoFieldRef := OrgJobLedgerEntryRecordRef.Field(1); // field(1; "Entry No."; Integer)
+        LastEntryNo := EntryNoFieldRef.Value;
 
-        if OrgJobLedgerEntryRecordRef.FindSet() then
-            repeat
-                HandleJobLedgerEntry(OrgJobLedgerEntryRecordRef, WithCheck);
-            until OrgJobLedgerEntryRecordRef.Next() = 0;
+        // Do portions until current Entry No equals last Entry No.              
+        AdditionSetup.LockTable();
+        repeat
+            MyFilter := StrSubstNo(FilterString, AdditionSetup."Last committed EntryNo" + 1, AdditionSetup."Last committed EntryNo" + AdditionSetup."Commit after every");
+            OrgJobLedgerEntryRecordRef.SetView(MyFilter);
+            if OrgJobLedgerEntryRecordRef.FindSet() then
+                repeat
+                    HandleJobLedgerEntry(OrgJobLedgerEntryRecordRef, WithCheck);
+                until OrgJobLedgerEntryRecordRef.Next() = 0;
+            EntryNoFieldRef := OrgJobLedgerEntryRecordRef.Field(1);
+            CurrEntryNo := EntryNoFieldRef.Value;
+            AdditionSetup."Last committed EntryNo" := CurrEntryNo;
+            AdditionSetup.Modify();
+            Commit();
+        until CurrEntryNo = LastEntryNo;
     end;
 
     local procedure UpdateResLedgerEntryFromJobLedgerEntry(JobLedgerEntry: Record "Job Ledger Entry")

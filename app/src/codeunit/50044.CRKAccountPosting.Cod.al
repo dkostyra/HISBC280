@@ -14,18 +14,18 @@ codeunit 50044 HISCRKAccountPosting
             until CRKPostedPartAccount.Next() = 0;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"CRK Account Posting", OnAfterPostAccount, '', false, false)]
-    local procedure TransferPostedAccountToSAP(TEPostedAccount: Record "CRK Posted Account")
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"CRK Integration Events", AccountPosting_OnAfterPostAccount, '', false, false)]
+    local procedure TransferPostedAccountToSAP(CRKPostedAccount: Record "CRK Posted Account")
     var
         SAPPayrollDataManagement: Codeunit "HISSAP Payroll Data Management";
     begin
-        case TEPostedAccount."Account State" of
-            TEPostedAccount."Account State"::Posted:
-                TransferPostedPartAccounts(TEPostedAccount);
-            TEPostedAccount."Account State"::Reversed:
+        case CRKPostedAccount."Account State" of
+            CRKPostedAccount."Account State"::Posted:
+                TransferPostedPartAccounts(CRKPostedAccount);
+            CRKPostedAccount."Account State"::Reversed:
                 begin
-                    TEPostedAccount.TestField("Account No.");
-                    SAPPayrollDataManagement.FillPayrollDataBuffer(TEPostedAccount."Account No.", 0, true);
+                    CRKPostedAccount.TestField("Account No.");
+                    SAPPayrollDataManagement.FillPayrollDataBuffer(CRKPostedAccount."Account No.", 0, true);
                 end;
         end;
     end;
