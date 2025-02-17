@@ -49,6 +49,11 @@ page 50063 "HISGuarantee Statement List"
         }
     }
 
+    trigger OnAfterGetCurrRecord()
+    begin
+        CurrPage.KVSDMSDocuments.Page.SetSourceRecord(Rec);
+    end;
+
     trigger OnOpenPage()
     var
         CDCContiniaLicenseMgt: Codeunit "CDC Continia License Mgt.";
