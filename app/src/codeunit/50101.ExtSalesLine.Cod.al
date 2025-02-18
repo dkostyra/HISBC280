@@ -58,4 +58,30 @@ codeunit 50101 HISExtSalesLine
                 Rec.Validate(KVSKBAProductCommGrpCode, Job."HISProduct Comm. Grp. Code");
             end;
     end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnAfterValidateEvent, "Type", false, false)]
+
+    local procedure ValidateFontStyleOnValidateType(var Rec: Record "Sales Line"; var xRec: Record "Sales Line")
+    var
+        CompanyInformation: Record "Company Information";
+    begin
+        CompanyInformation.Get();
+        if CompanyInformation.HISMasterDocLayoutVariant <> enum::HISMasterDocLayoutVariant::Warnsysteme then
+            exit;
+        if rec.Type in [enum::"Sales Line Type"::KVSKBABundle, enum::"Sales Line Type"::KVSKBAEndSubtotalBundle, enum::"Sales Line Type"::KVSKBASubtotal] then
+            rec.KVSKBAFontStyle := enum::KVSKBAFontStyle::Bold;
+
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnAfterInitType, '', false, false)]
+    local procedure InitFontTypeOnAfterInitType(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line")
+    var
+        CompanyInformation: Record "Company Information";
+    begin
+        CompanyInformation.Get();
+        if CompanyInformation.HISMasterDocLayoutVariant <> enum::HISMasterDocLayoutVariant::Warnsysteme then
+            exit;
+        if SalesLine.Type in [enum::"Sales Line Type"::KVSKBABundle, enum::"Sales Line Type"::KVSKBAEndSubtotalBundle, enum::"Sales Line Type"::KVSKBASubtotal] then
+            SalesLine.KVSKBAFontStyle := enum::KVSKBAFontStyle::Bold;
+    end;
 }
