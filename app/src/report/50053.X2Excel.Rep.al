@@ -321,13 +321,19 @@ report 50053 HISX2Excel
     labels { }
 
     trigger OnPostReport()
+    var
+        csvHandler: Codeunit "X2Excel CSV Handler";
     begin
         if not bImport then begin
-            CreateAndFillExcelBuffer(TempExcelBuf, ExMapHeader.Description);
-            DownloadAndOpenExcel(TempExcelBuf);
-        end;
-        if ExMapHeader."Post-Processing Codeunit" <> 0 then
-            Codeunit.Run(ExMapHeader."Post-Processing Codeunit");
+            if ExMapHeader.CSV then
+                csvHandler.ExportCSVFromExcelBuffer(ExMapHeader, TempExcelBuf)
+            else begin
+                CreateAndFillExcelBuffer(TempExcelBuf, ExMapHeader.Description);
+                DownloadAndOpenExcel(TempExcelBuf);
+            end;
+        end else
+            if ExMapHeader."Post-Processing Codeunit" <> 0 then
+                Codeunit.Run(ExMapHeader."Post-Processing Codeunit");
     end;
 
     trigger OnPreReport()
@@ -336,7 +342,7 @@ report 50053 HISX2Excel
             Codeunit.Run(ExMapHeader."Pre-Processing Codeunit");
         CompName := CompanyName;
         if ExMapHeader.Company <> '' then
-            if CompanyName <> ExMapHeader.Company then
+            if CompName <> ExMapHeader.Company then
                 if not Confirm('Achtung, es werden Daten eines anderen Mandanten exportiert: %1', false, ExMapHeader.Company) then
                     CurrReport.Break()
                 else
@@ -790,7 +796,6 @@ report 50053 HISX2Excel
     local procedure GetKeyValues(var pKey1: Text[250]; var pKey2: Text[250]; var pKey3: Text[250]; var pKey4: Text[250]; var pKey5: Text[250]; var pKey6: Text[250]; var pKey7: Text[250]; var pExcelBuf: Record "Excel Buffer"): Boolean
     var
         TempExcelBufLoc: Record "Excel Buffer" temporary;
-        ExMap: Record "HISExcel Mapping";
         CurrCol: Integer;
         CurrRow: Integer;
     begin
@@ -801,112 +806,61 @@ report 50053 HISX2Excel
                 TempExcelBufLoc := pExcelBuf;
                 TempExcelBufLoc.Insert();
             until pExcelBuf.Next() = 0;
+
         pExcelBuf.Get(CurrRow, CurrCol);
         if ExMapHeader."Main Field No." <> 0 then begin
             ExMapHeader.CalcFields("Main Field Name");
-            ExMap.Reset();
-            ExMap.SetRange("Report No.", ExMapHeader."Nr.");
-            ExMap.SetRange("Source Table No.", ExMapHeader."Main Table No.");
-            ExMap.SetRange("Source Field No.", ExMapHeader."Main Field No.");
-            if ExMap.FindFirst() then begin
-                TempExcelBufLoc.Reset();
-                TempExcelBufLoc.SetRange("Row No.", pExcelBuf."Row No.");
-                TempExcelBufLoc.SetRange("Column No.", ExMap.Position);
-                if TempExcelBufLoc.FindFirst() then
-                    pKey1 := Format(TempExcelBufLoc."Cell Value as Text");
-            end;
+            pKey1 := GetFieldValueForKeyFieldFromBuffer(TempExcelBufLoc, pExcelBuf, ExMapHeader."Nr.", ExMapHeader."Main Table No.", ExMapHeader."Main Field No.");
         end;
 
         if ExMapHeader."Main Field 2 No." <> 0 then begin
             ExMapHeader.CalcFields("Main Field 2 Name");
-            ExMap.Reset();
-            ExMap.SetRange("Report No.", ExMapHeader."Nr.");
-            ExMap.SetRange("Source Table No.", ExMapHeader."Main Table No.");
-            ExMap.SetRange("Source Field No.", ExMapHeader."Main Field 2 No.");
-            if ExMap.FindFirst() then begin
-                TempExcelBufLoc.Reset();
-                TempExcelBufLoc.SetRange("Row No.", pExcelBuf."Row No.");
-                TempExcelBufLoc.SetRange("Column No.", ExMap.Position);
-                if TempExcelBufLoc.FindFirst() then
-                    pKey2 := Format(TempExcelBufLoc."Cell Value as Text");
-            end;
+            pKey2 := GetFieldValueForKeyFieldFromBuffer(TempExcelBufLoc, pExcelBuf, ExMapHeader."Nr.", ExMapHeader."Main Table No.", ExMapHeader."Main Field 2 No.");
         end;
 
         if ExMapHeader."Main Field 3 No." <> 0 then begin
             ExMapHeader.CalcFields("Main Field 3 Name");
-            ExMap.Reset();
-            ExMap.SetRange("Report No.", ExMapHeader."Nr.");
-            ExMap.SetRange("Source Table No.", ExMapHeader."Main Table No.");
-            ExMap.SetRange("Source Field No.", ExMapHeader."Main Field 3 No.");
-            if ExMap.FindFirst() then begin
-                TempExcelBufLoc.Reset();
-                TempExcelBufLoc.SetRange("Row No.", pExcelBuf."Row No.");
-                TempExcelBufLoc.SetRange("Column No.", ExMap.Position);
-                if TempExcelBufLoc.FindFirst() then
-                    pKey3 := Format(TempExcelBufLoc."Cell Value as Text");
-            end;
+            pKey3 := GetFieldValueForKeyFieldFromBuffer(TempExcelBufLoc, pExcelBuf, ExMapHeader."Nr.", ExMapHeader."Main Table No.", ExMapHeader."Main Field 3 No.");
         end;
 
         if ExMapHeader."Main Field 4 No." <> 0 then begin
             ExMapHeader.CalcFields("Main Field 4 Name");
-            ExMap.Reset();
-            ExMap.SetRange("Report No.", ExMapHeader."Nr.");
-            ExMap.SetRange("Source Table No.", ExMapHeader."Main Table No.");
-            ExMap.SetRange("Source Field No.", ExMapHeader."Main Field 4 No.");
-            if ExMap.FindFirst() then begin
-                TempExcelBufLoc.Reset();
-                TempExcelBufLoc.SetRange("Row No.", pExcelBuf."Row No.");
-                TempExcelBufLoc.SetRange("Column No.", ExMap.Position);
-                if TempExcelBufLoc.FindFirst() then
-                    pKey4 := Format(TempExcelBufLoc."Cell Value as Text");
-            end;
+            pKey4 := GetFieldValueForKeyFieldFromBuffer(TempExcelBufLoc, pExcelBuf, ExMapHeader."Nr.", ExMapHeader."Main Table No.", ExMapHeader."Main Field 4 No.");
         end;
 
         if ExMapHeader."Main Field 5 No." <> 0 then begin
             ExMapHeader.CalcFields("Main Field 5 Name");
-            ExMap.Reset();
-            ExMap.SetRange("Report No.", ExMapHeader."Nr.");
-            ExMap.SetRange("Source Table No.", ExMapHeader."Main Table No.");
-            ExMap.SetRange("Source Field No.", ExMapHeader."Main Field 5 No.");
-            if ExMap.FindFirst() then begin
-                TempExcelBufLoc.Reset();
-                TempExcelBufLoc.SetRange("Row No.", pExcelBuf."Row No.");
-                TempExcelBufLoc.SetRange("Column No.", ExMap.Position);
-                if TempExcelBufLoc.FindFirst() then
-                    pKey5 := Format(TempExcelBufLoc."Cell Value as Text");
-            end;
+            pKey5 := GetFieldValueForKeyFieldFromBuffer(TempExcelBufLoc, pExcelBuf, ExMapHeader."Nr.", ExMapHeader."Main Table No.", ExMapHeader."Main Field 5 No.");
         end;
 
         if ExMapHeader."Main Field 6 No." <> 0 then begin
             ExMapHeader.CalcFields("Main Field 6 Name");
-            ExMap.Reset();
-            ExMap.SetRange("Report No.", ExMapHeader."Nr.");
-            ExMap.SetRange("Source Table No.", ExMapHeader."Main Table No.");
-            ExMap.SetRange("Source Field No.", ExMapHeader."Main Field 6 No.");
-            if ExMap.FindFirst() then begin
-                TempExcelBufLoc.Reset();
-                TempExcelBufLoc.SetRange("Row No.", pExcelBuf."Row No.");
-                TempExcelBufLoc.SetRange("Column No.", ExMap.Position);
-                if TempExcelBufLoc.FindFirst() then
-                    pKey6 := Format(TempExcelBufLoc."Cell Value as Text");
-            end;
+            pKey6 := GetFieldValueForKeyFieldFromBuffer(TempExcelBufLoc, pExcelBuf, ExMapHeader."Nr.", ExMapHeader."Main Table No.", ExMapHeader."Main Field 6 No.");
         end;
 
         if ExMapHeader."Main Field 7 No." <> 0 then begin
             ExMapHeader.CalcFields("Main Field 7 Name");
-            ExMap.Reset();
-            ExMap.SetRange("Report No.", ExMapHeader."Nr.");
-            ExMap.SetRange("Source Table No.", ExMapHeader."Main Table No.");
-            ExMap.SetRange("Source Field No.", ExMapHeader."Main Field 7 No.");
-            if ExMap.FindFirst() then begin
-                TempExcelBufLoc.Reset();
-                TempExcelBufLoc.SetRange("Row No.", pExcelBuf."Row No.");
-                TempExcelBufLoc.SetRange("Column No.", ExMap.Position);
-                if TempExcelBufLoc.FindFirst() then
-                    pKey7 := Format(TempExcelBufLoc."Cell Value as Text");
-            end;
+            pKey7 := GetFieldValueForKeyFieldFromBuffer(TempExcelBufLoc, pExcelBuf, ExMapHeader."Nr.", ExMapHeader."Main Table No.", ExMapHeader."Main Field 7 No.");
         end;
         exit(pKey1 <> '');
+    end;
+
+    local procedure GetFieldValueForKeyFieldFromBuffer(var TempExcelBuffer: record "Excel Buffer" temporary; var pExcelBuf: Record "Excel Buffer"; ReportNo: Integer; SourceTableNo: integer; SourceFieldNo: Integer): Text[250]
+    var
+        ExMap: Record "HISExcel Mapping";
+    begin
+        ExMap.Reset();
+        ExMap.SetRange("Report No.", ExMapHeader."Nr.");
+        ExMap.SetRange("Source Table No.", ExMapHeader."Main Table No.");
+        ExMap.SetRange("Source Field No.", ExMapHeader."Main Field 7 No.");
+        if ExMap.FindFirst() then begin
+            TempExcelBuffer.Reset();
+            TempExcelBuffer.SetRange("Row No.", pExcelBuf."Row No.");
+            TempExcelBuffer.SetRange("Column No.", ExMap.Position);
+            if TempExcelBuffer.FindFirst() then
+                exit(Format(TempExcelBuffer."Cell Value as Text"));
+        end;
+        exit('');
     end;
 
     local procedure GetKeyValuesForDetail(pRecID: RecordId; var pKey1: Text[250]; var pKey2: Text[250]; var pKey3: Text[250]; var pKey4: Text[250]; var pKey5: Text[250]; var pKey6: Text[250]; var pKey7: Text[250]; pExMap: Record "HISExcel Mapping")
