@@ -8,6 +8,12 @@ pageextension 50035 "HISResource Card" extends "Resource Card"
             Enabled = false;
             Visible = false;
         }
+        modify(KVSPSAExternal)
+        {
+            Description = 'HIS Enabled, visible FALSE';
+            Enabled = false;
+            Visible = false;
+        }
         addafter(Blocked)
         {
             field("HISBlocked Since"; Rec."HISBlocked Since")

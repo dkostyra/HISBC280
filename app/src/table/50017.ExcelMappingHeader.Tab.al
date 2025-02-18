@@ -218,6 +218,10 @@ table 50017 "HISExcel Mapping Header"
             Caption = 'Company';
             TableRelation = Company.Name;
         }
+        field(46; "CSV Delimiter"; Text[1])
+        {
+            Caption = 'CSV Delimiter';
+        }
         field(50; Status; Option)
         {
             Caption = 'Status';
