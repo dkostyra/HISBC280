@@ -422,13 +422,7 @@ page 50027 "HISEquipment Card"
         }
         area(FactBoxes)
         {
-            // TODO KVS ECM FilePlan for Equipment Card
-            // part(FilePlan; HISFilePlan)
-            // {
-            //     Caption = 'File Plan';
-            //     Description = 'KVS Visible TRUE';
-            //     Visible = true;
-            // }
+            part(KVSDMSDocuments; KVSDMSDocumentsFactbox) { }
             systempart(Links; Links)
             {
                 Visible = false;
@@ -1061,6 +1055,8 @@ page 50027 "HISEquipment Card"
 
     trigger OnAfterGetRecord()
     begin
+        CurrPage.KVSDMSDocuments.Page.SetSourceRecord(Rec);
+
         if Rec.Type = Rec.Type::Dimension then
             ShowDimCode := true
         else
