@@ -3508,6 +3508,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field CSV - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 462835751 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>CSV Delimiter</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field CSV Delimiter - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2422338026 - Field 995090288 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Date Filter</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -17067,6 +17072,11 @@
           <source>Equipment Responsibility</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISResource Card - Action HISEquipment Responsibility - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 498612512 - Control 3651228874 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1580859378">
+          <source>Specifies whether the resource is a person or a machine.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISResource Card - Control KVSType - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 498612512 - Control 2148358533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1580859378">
           <source>Job Reporting</source>
