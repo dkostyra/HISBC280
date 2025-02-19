@@ -50,6 +50,7 @@ codeunit 50100 "Addition Correction"
         // needed for report, check before failing too late
         UserSetup.Get(UserId);
         UserSetup.TestField("HISEdit Job Closing", true);
+        UserSetup.TestField("HISAllow Job Status Change", true);
 
         if not AdditionSetup.Get() then
             exit;
