@@ -234,11 +234,6 @@ page 50105 HISHKNHRManagementActivities
         }
     }
 
-    trigger OnAfterGetRecord()
-    begin
-        SetCounter();
-    end;
-
     trigger OnOpenPage()
     begin
         Rec.Reset();
@@ -251,6 +246,11 @@ page 50105 HISHKNHRManagementActivities
         Rec.SetFilter("Date Filter last Week", '%1..%2', CalcDate('<-WD1-1W>'), CalcDate('<-WD7>'));
         if UserSetup.Get(UserId) then;
         Rec.SetFilter("Resource Filter", '%1', UserSetup."KVSPSAResource No.");
+    end;
+
+    trigger OnAfterGetRecord()
+    begin
+        SetCounter();
     end;
 
     var

@@ -9,6 +9,11 @@ pageextension 50249 HISCreateJobShipmentFromPSP extends KVSPSACreateJobShipmentF
                 ApplicationArea = All;
                 Caption = 'No. Filter';
 
+                trigger OnValidate()
+                begin
+                    SetNumberFilter();
+                end;
+
                 trigger OnLookup(var Text: Text): Boolean
                 var
                     GLAccountLoc: Record "G/L Account";
@@ -35,11 +40,6 @@ pageextension 50249 HISCreateJobShipmentFromPSP extends KVSPSACreateJobShipmentF
                             if Page.RunModal(Page::"G/L Account List", GLAccountLoc) = Action::LookupOK then
                                 NumberFilter := Text + GLAccountLoc."No.";
                     end;
-                    SetNumberFilter();
-                end;
-
-                trigger OnValidate()
-                begin
                     SetNumberFilter();
                 end;
             }
@@ -147,17 +147,17 @@ pageextension 50249 HISCreateJobShipmentFromPSP extends KVSPSACreateJobShipmentF
         }
     }
 
-    var
-        NumberFilter: Text;
-        QtyInPostJobShptFilter: Text[30];
-        QtyInUnpJobShptFilter: Text[30];
-
     trigger OnOpenPage()
     begin
         Rec.SetRange(Type);
         SetQtyInUnpJobShptFilter();
         SetQtyInPostJobShptFilter();
     end;
+
+    var
+        NumberFilter: Text;
+        QtyInPostJobShptFilter: Text[30];
+        QtyInUnpJobShptFilter: Text[30];
 
     local procedure SetNumberFilter()
     begin

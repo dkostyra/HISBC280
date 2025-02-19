@@ -694,6 +694,16 @@ table 50600 HISJobForecastDetailLine
         key(key3; "Job No.") { }
     }
 
+    trigger OnInsert()
+    begin
+        FillJobAccountSetup();
+    end;
+
+    trigger OnModify()
+    begin
+        FillJobAccountSetup();
+    end;
+
     trigger OnDelete()
     var
 #pragma warning disable AL0432 // RollingPlanning
@@ -716,16 +726,6 @@ table 50600 HISJobForecastDetailLine
         KVSPSAFCHistData.SetRange(HISJobForecastDetailLineNo, "Detail Line No.");
 #pragma warning restore AL0432
         KVSPSAFCHistData.DeleteAll();
-    end;
-
-    trigger OnInsert()
-    begin
-        FillJobAccountSetup();
-    end;
-
-    trigger OnModify()
-    begin
-        FillJobAccountSetup();
     end;
 
     var

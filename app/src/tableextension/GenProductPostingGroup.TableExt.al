@@ -36,20 +36,6 @@ tableextension 50047 HISGenProductPostingGroup extends "Gen. Product Posting Gro
         }
     }
 
-    trigger OnBeforeRename()
-    var
-        ExistingAdditionRate, NewAdditionRate : Record HISAdditionRate;
-    begin
-        ExistingAdditionRate.SetRange(GeneralProductPostingGroup, xRec.Code);
-        if ExistingAdditionRate.FindSet(true) then
-            repeat
-                NewAdditionRate := ExistingAdditionRate;
-                NewAdditionRate.GeneralProductPostingGroup := Rec.Code;
-                NewAdditionRate.Insert(false);
-                ExistingAdditionRate.Delete(false);
-            until ExistingAdditionRate.Next() = 0;
-    end;
-
     trigger OnAfterDelete()
     var
         AdditionRate: Record HISAdditionRate;
@@ -64,6 +50,20 @@ tableextension 50047 HISGenProductPostingGroup extends "Gen. Product Posting Gro
         AdditionRate.Reset();
         AdditionRate.SetRange(GeneralProductPostingGroup, Rec.Code);
         AdditionRate.DeleteAll(true);
+    end;
+
+    trigger OnBeforeRename()
+    var
+        ExistingAdditionRate, NewAdditionRate : Record HISAdditionRate;
+    begin
+        ExistingAdditionRate.SetRange(GeneralProductPostingGroup, xRec.Code);
+        if ExistingAdditionRate.FindSet(true) then
+            repeat
+                NewAdditionRate := ExistingAdditionRate;
+                NewAdditionRate.GeneralProductPostingGroup := Rec.Code;
+                NewAdditionRate.Insert(false);
+                ExistingAdditionRate.Delete(false);
+            until ExistingAdditionRate.Next() = 0;
     end;
 
     var

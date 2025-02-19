@@ -47,6 +47,10 @@ tableextension 50012 HISSalesLine extends "Sales Line"
         GetFAPostingTypeDim();
     end;
 
+    var
+        OrigSalesLine: Record "Sales Line";
+        OrigSalesLineSet: Boolean;
+
     procedure HISSetOrigSalesLine(SalesLine: Record "Sales Line")
     begin
         OrigSalesLine := SalesLine;
@@ -64,10 +68,6 @@ tableextension 50012 HISSalesLine extends "Sales Line"
         SalesLine := OrigSalesLine;
         exit(OrigSalesLineSet);
     end;
-
-    var
-        OrigSalesLine: Record "Sales Line";
-        OrigSalesLineSet: Boolean;
 
     local procedure GetFAPostingTypeDim()
     var

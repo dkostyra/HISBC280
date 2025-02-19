@@ -43,16 +43,6 @@ table 50203 HISSAPIncomingHRCockpitDataHdr
         }
     }
 
-    trigger OnDelete()
-    var
-        IncomingHRDataLineLoc: Record HISSAPIncomingHRCockpitDataLin;
-    begin
-        IncomingHRDataLineLoc.Reset();
-        IncomingHRDataLineLoc.SetRange("Inc. G/L Data Header Entry No.", "Entry No.");
-        if not IncomingHRDataLineLoc.IsEmpty then
-            IncomingHRDataLineLoc.DeleteAll(true);
-    end;
-
     trigger OnInsert()
     begin
         "Created on/at" := CurrentDateTime;
@@ -63,5 +53,15 @@ table 50203 HISSAPIncomingHRCockpitDataHdr
         SAPInterfaceSetup: Record "HISSAP Interface Setup";
     begin
         SAPInterfaceSetup.CheckInterfaceAdmin();
+    end;
+
+    trigger OnDelete()
+    var
+        IncomingHRDataLineLoc: Record HISSAPIncomingHRCockpitDataLin;
+    begin
+        IncomingHRDataLineLoc.Reset();
+        IncomingHRDataLineLoc.SetRange("Inc. G/L Data Header Entry No.", "Entry No.");
+        if not IncomingHRDataLineLoc.IsEmpty then
+            IncomingHRDataLineLoc.DeleteAll(true);
     end;
 }

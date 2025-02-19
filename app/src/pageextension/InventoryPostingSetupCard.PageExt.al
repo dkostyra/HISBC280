@@ -27,9 +27,6 @@ pageextension 50137 HISInventoryPostingSetupCard extends "Inventory Posting Setu
         }
     }
 
-    var
-        PostInvAdjmtAccountsVisible: Boolean;
-
     trigger OnOpenPage()
     var
         InventorySetup: Record "Inventory Setup";
@@ -37,4 +34,7 @@ pageextension 50137 HISInventoryPostingSetupCard extends "Inventory Posting Setu
         InventorySetup.Get();
         PostInvAdjmtAccountsVisible := InventorySetup.HISPostInvAdjmtwithChanges;
     end;
+
+    var
+        PostInvAdjmtAccountsVisible: Boolean;
 }

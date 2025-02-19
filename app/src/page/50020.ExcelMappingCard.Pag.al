@@ -122,6 +122,11 @@ page 50020 "HISExcel Mapping Card"
                 {
                     ToolTip = '%1 for Header View Filter';
 
+                    trigger OnValidate()
+                    begin
+                        ValidateViewFormula();
+                    end;
+
                     trigger OnLookup(var Text: Text): Boolean
                     var
                         RecRef: RecordRef;
@@ -138,11 +143,6 @@ page 50020 "HISExcel Mapping Card"
                             Rec."Parameter Field Value" := FldRef.Value;
                             GlobalLanguage(1031);
                         end;
-                    end;
-
-                    trigger OnValidate()
-                    begin
-                        ValidateViewFormula();
                     end;
                 }
                 field("Date Filter"; Rec."Date Filter")

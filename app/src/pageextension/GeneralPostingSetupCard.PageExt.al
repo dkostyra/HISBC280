@@ -31,9 +31,6 @@ pageextension 50080 "HISGeneral Posting Setup Card" extends "General Posting Set
         }
     }
 
-    var
-        PostInvAdjmtAccountsVisible: Boolean;
-
     trigger OnOpenPage()
     var
         InventorySetupLoc: Record "Inventory Setup";
@@ -41,4 +38,7 @@ pageextension 50080 "HISGeneral Posting Setup Card" extends "General Posting Set
         InventorySetupLoc.Get();
         PostInvAdjmtAccountsVisible := InventorySetupLoc.HISPostInvAdjmtwithChanges;
     end;
+
+    var
+        PostInvAdjmtAccountsVisible: Boolean;
 }

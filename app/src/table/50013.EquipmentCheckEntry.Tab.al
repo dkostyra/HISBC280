@@ -52,22 +52,6 @@ table 50013 "HISEquipment Check Entry"
             Caption = 'Test Type';
             TableRelation = "HISEquipment Test Type".Code where(Blocked = const(false));
 
-            trigger OnLookup()
-            var
-                Equipment: Record HISEquipment;
-                EquipmentTestType: Record "HISEquipment Test Type";
-                EquipmentTestTypeList: Page "HISEquipment Test Types";
-            begin
-                if Equipment.Get("Equipment No.") then
-                    EquipmentTestType.SetFilter(Type, '%1|%2', Equipment.Type, Equipment.Type::Empty);
-                EquipmentTestTypeList.LookupMode(true);
-                EquipmentTestTypeList.SetTableView(EquipmentTestType);
-                if EquipmentTestTypeList.RunModal() = Action::LookupOK then begin
-                    EquipmentTestTypeList.GetRecord(EquipmentTestType);
-                    Validate("Test Type", EquipmentTestType.Code);
-                end;
-            end;
-
             trigger OnValidate()
             var
                 Equipment: Record HISEquipment;
@@ -83,6 +67,22 @@ table 50013 "HISEquipment Check Entry"
                         end;
                     end;
                     Open := true;
+                end;
+            end;
+
+            trigger OnLookup()
+            var
+                Equipment: Record HISEquipment;
+                EquipmentTestType: Record "HISEquipment Test Type";
+                EquipmentTestTypeList: Page "HISEquipment Test Types";
+            begin
+                if Equipment.Get("Equipment No.") then
+                    EquipmentTestType.SetFilter(Type, '%1|%2', Equipment.Type, Equipment.Type::Empty);
+                EquipmentTestTypeList.LookupMode(true);
+                EquipmentTestTypeList.SetTableView(EquipmentTestType);
+                if EquipmentTestTypeList.RunModal() = Action::LookupOK then begin
+                    EquipmentTestTypeList.GetRecord(EquipmentTestType);
+                    Validate("Test Type", EquipmentTestType.Code);
                 end;
             end;
         }

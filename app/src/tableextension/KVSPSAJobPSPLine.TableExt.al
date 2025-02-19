@@ -92,25 +92,6 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             Description = 'HIS127.DAKO';
             TableRelation = "HISCustomer Reference"."Customer Reference No.";
 
-            trigger OnLookup()
-            var
-                rCustRef: Record "HISCustomer Reference";
-                rJob: Record Job;
-                fCustRef: Page "HISCustomer References";
-            begin
-                rJob.Get("Job No.");
-                FilterGroup(2);
-                rCustRef.SetRange("Job No.", "Job No.");
-                FilterGroup(0);
-                rCustRef.SetRange(Treated, false);
-                fCustRef.LookupMode := true;
-                fCustRef.SetTableView(rCustRef);
-                if fCustRef.RunModal() = Action::LookupOK then begin
-                    fCustRef.GetRecord(rCustRef);
-                    Validate("HISCustomer Reference", rCustRef."Customer Reference No.");
-                end;
-            end;
-
             trigger OnValidate()
             var
                 rBudgetLine: Record "KVSPSA Job Budget Line";
@@ -127,6 +108,25 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
                                 rBudgetLine.Modify();
                             end;
                         until rBudgetLine.Next() = 0;
+                end;
+            end;
+
+            trigger OnLookup()
+            var
+                rCustRef: Record "HISCustomer Reference";
+                rJob: Record Job;
+                fCustRef: Page "HISCustomer References";
+            begin
+                rJob.Get("Job No.");
+                FilterGroup(2);
+                rCustRef.SetRange("Job No.", "Job No.");
+                FilterGroup(0);
+                rCustRef.SetRange(Treated, false);
+                fCustRef.LookupMode := true;
+                fCustRef.SetTableView(rCustRef);
+                if fCustRef.RunModal() = Action::LookupOK then begin
+                    fCustRef.GetRecord(rCustRef);
+                    Validate("HISCustomer Reference", rCustRef."Customer Reference No.");
                 end;
             end;
         }

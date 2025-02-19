@@ -219,6 +219,13 @@ report 50075 "HISHBP PSA Job PSP Costs"
                     end;
                 }
 
+                trigger OnPreDataItem()
+                begin
+                    // START PSA017.stw
+                    LoopCounter += 1;
+                    // STOP PSA017.stw
+                end;
+
                 trigger OnAfterGetRecord()
                 var
                     RecordRefloc: RecordRef;
@@ -237,14 +244,18 @@ report 50075 "HISHBP PSA Job PSP Costs"
                     // STOP PSA017.stw
                     CalculateVariables();
                 end;
-
-                trigger OnPreDataItem()
-                begin
-                    // START PSA017.stw
-                    LoopCounter += 1;
-                    // STOP PSA017.stw
-                end;
             }
+
+            trigger OnPreDataItem()
+            begin
+                // START PSA016.stw
+                LoopCounter := 0;
+                // STOP PSA017.stw
+                if ViewModus = ViewModus::Usage then
+                    DocLabelText := txtDocLabelUsage
+                else
+                    DocLabelText := txtDocLabelSale;
+            end;
 
             trigger OnAfterGetRecord()
             var
@@ -261,17 +272,6 @@ report 50075 "HISHBP PSA Job PSP Costs"
                     Resource.Init();
 
                 DateFilterText := "PSA Job PSP-Header".FieldCaption("Date Filter") + ': ' + "PSA Job PSP-Header".GetFilter("Date Filter");
-            end;
-
-            trigger OnPreDataItem()
-            begin
-                // START PSA016.stw
-                LoopCounter := 0;
-                // STOP PSA017.stw
-                if ViewModus = ViewModus::Usage then
-                    DocLabelText := txtDocLabelUsage
-                else
-                    DocLabelText := txtDocLabelSale;
             end;
         }
     }

@@ -75,14 +75,14 @@ table 50008 "HISJob auto. Dimension Mapping"
             Caption = 'Field No. Job';
             TableRelation = Field."No." where(TableNo = const(167));
 
-            trigger OnLookup()
-            begin
-                LookUpFieldNo();
-            end;
-
             trigger OnValidate()
             begin
                 CheckImplementedFields();
+            end;
+
+            trigger OnLookup()
+            begin
+                LookUpFieldNo();
             end;
         }
     }

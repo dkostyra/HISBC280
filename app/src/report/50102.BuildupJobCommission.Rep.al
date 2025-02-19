@@ -26,6 +26,30 @@ report 50102 "HISBuild up Job Commission"
                             DataItemTableView = sorting("No.") where("KVSPSAClosing Invoice created" = const(true));
                             RequestFilterFields = "No.", "Person Responsible", Status, "KVSPSAClosing Date";
 
+                            trigger OnPreDataItem()
+                            begin
+                                case CalculationForSPLoop.Number of
+                                    1:
+                                        begin
+                                            //SETCURRENTKEY("Salesperson Code", "Document Date");
+                                            SetRange("Person Responsible", Resource."No.");
+                                            SetRange(KVSPSAPersonResponsibleSubstit);
+                                        end;
+                                    2:
+                                        begin
+                                            //SETCURRENTKEY("Salesperson Code 2", "Document Date");
+                                            SetRange(KVSPSAPersonResponsibleSubstit, Resource."No.");
+                                            SetRange("Person Responsible");
+                                        end;
+                                end;
+
+                                //Job.SETRANGE("Person Responsible",Resource."No.");
+                                if DocDateFilter <> '' then
+                                    SetFilter("HISPostings Allowed Until", DocDateFilter)
+                                else
+                                    SetRange("HISPostings Allowed Until");
+                            end;
+
                             trigger OnAfterGetRecord()
                             var
                                 comJnlLineLoc: Record KVSKBACommissionJournalLine;
@@ -87,31 +111,12 @@ report 50102 "HISBuild up Job Commission"
                                     NextLineNo := NextLineNo + 10000;
                                 end;
                             end;
-
-                            trigger OnPreDataItem()
-                            begin
-                                case CalculationForSPLoop.Number of
-                                    1:
-                                        begin
-                                            //SETCURRENTKEY("Salesperson Code", "Document Date");
-                                            SetRange("Person Responsible", Resource."No.");
-                                            SetRange(KVSPSAPersonResponsibleSubstit);
-                                        end;
-                                    2:
-                                        begin
-                                            //SETCURRENTKEY("Salesperson Code 2", "Document Date");
-                                            SetRange(KVSPSAPersonResponsibleSubstit, Resource."No.");
-                                            SetRange("Person Responsible");
-                                        end;
-                                end;
-
-                                //Job.SETRANGE("Person Responsible",Resource."No.");
-                                if DocDateFilter <> '' then
-                                    SetFilter("HISPostings Allowed Until", DocDateFilter)
-                                else
-                                    SetRange("HISPostings Allowed Until");
-                            end;
                         }
+
+                        trigger OnPreDataItem()
+                        begin
+                            SetRange(Number, 1, 2);
+                        end;
 
                         trigger OnAfterGetRecord()
                         begin
@@ -127,11 +132,6 @@ report 50102 "HISBuild up Job Commission"
                                 else
                                     CurrReport.Skip();
                             end;
-                        end;
-
-                        trigger OnPreDataItem()
-                        begin
-                            SetRange(Number, 1, 2);
                         end;
                     }
                 }
@@ -224,11 +224,6 @@ report 50102 "HISBuild up Job Commission"
 
     labels { }
 
-    trigger OnPostReport()
-    begin
-        Window.Close();
-    end;
-
     trigger OnPreReport()
     var
         comJnlLineLoc: Record KVSKBACommissionJournalLine;
@@ -252,6 +247,11 @@ report 50102 "HISBuild up Job Commission"
           Text010 + '\' +
           Text011 + '\' +
           Text012);
+    end;
+
+    trigger OnPostReport()
+    begin
+        Window.Close();
     end;
 
     var

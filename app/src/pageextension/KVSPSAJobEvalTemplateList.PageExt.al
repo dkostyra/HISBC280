@@ -630,11 +630,6 @@ pageextension 50212 HISKVSPSAJobEvalTemplateList extends "KVSPSAJob Eval. Templa
         }
     }
 
-    var
-        GlobalEvalTemplateCode: Code[20];
-        ColumnValuesDisplayed: array[10, 10] of Decimal;
-        ColumnTextDisplayed: array[10, 10] of Text;
-
     trigger OnOpenPage()
     begin
         GetEvalBook();
@@ -645,6 +640,11 @@ pageextension 50212 HISKVSPSAJobEvalTemplateList extends "KVSPSAJob Eval. Templa
     begin
         CalcJobEvalFields(Rec);
     end;
+
+    var
+        GlobalEvalTemplateCode: Code[20];
+        ColumnValuesDisplayed: array[10, 10] of Decimal;
+        ColumnTextDisplayed: array[10, 10] of Text;
 
     local procedure CalcJobEvalFields(pJobEvalHeader: Record KVSPSAJobEvaluationTemplateHdr)
     var

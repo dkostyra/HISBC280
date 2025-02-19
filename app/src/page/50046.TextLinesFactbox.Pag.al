@@ -49,6 +49,10 @@ page 50046 HISTextLinesFactbox
             showTexts(EndingText, PSPJobTextLine);
     end;
 
+    var
+        BeginningText: Text;
+        EndingText: Text;
+
     local procedure GetPSPJobTextLine(var PSPJobTextLine: Record "KVSPSAPSP Job Text Line"; Position: Enum KVSKBATextPosition): Boolean
     begin
         PSPJobTextLine.Reset();
@@ -79,8 +83,4 @@ page 50046 HISTextLinesFactbox
                 TextToShow += PSPJobTextLine.Text;
         until PSPJobTextLine.Next() = 0;
     end;
-
-    var
-        BeginningText: Text;
-        EndingText: Text;
 }

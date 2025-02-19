@@ -109,6 +109,11 @@ table 50201 "HISSAP G/L Data Buffer"
         }
     }
 
+    trigger OnInsert()
+    begin
+        "Created on/at" := CurrentDateTime;
+    end;
+
     trigger OnDelete()
     var
         SAPIncGLDataErrorLogLoc: Record "HISSAP Inc. G/L Data Error Log";
@@ -117,10 +122,5 @@ table 50201 "HISSAP G/L Data Buffer"
         SAPIncGLDataErrorLogLoc.SetRange("G/L Data Line No.", "Line No.");
         if not SAPIncGLDataErrorLogLoc.IsEmpty then
             SAPIncGLDataErrorLogLoc.DeleteAll(false);
-    end;
-
-    trigger OnInsert()
-    begin
-        "Created on/at" := CurrentDateTime;
     end;
 }

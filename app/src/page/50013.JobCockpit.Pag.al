@@ -1412,9 +1412,13 @@ page 50013 "HISJob Cockpit"
         }
     }
 
-    trigger OnAfterGetCurrRecord()
+    trigger OnOpenPage()
     begin
-        SetAddFilter();
+        Rec.KVSPSASetSecurityFilterOnRespCenter();
+        Rec.SetFilter(Status, '<>%1', Rec.Status::Completed);
+        Rec.SetRange(HISLost, false);
+        if UseDateFilter then
+            Rec.SetFilter("Posting Date Filter", '%1..%2', CalcDate('<-1M>', Today), Today);
     end;
 
     trigger OnAfterGetRecord()
@@ -1544,13 +1548,9 @@ page 50013 "HISJob Cockpit"
         SetGLIntegration(Rec."No.");
     end;
 
-    trigger OnOpenPage()
+    trigger OnAfterGetCurrRecord()
     begin
-        Rec.KVSPSASetSecurityFilterOnRespCenter();
-        Rec.SetFilter(Status, '<>%1', Rec.Status::Completed);
-        Rec.SetRange(HISLost, false);
-        if UseDateFilter then
-            Rec.SetFilter("Posting Date Filter", '%1..%2', CalcDate('<-1M>', Today), Today);
+        SetAddFilter();
     end;
 
     var

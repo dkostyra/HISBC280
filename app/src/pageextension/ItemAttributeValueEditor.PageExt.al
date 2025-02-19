@@ -50,6 +50,10 @@ pageextension 50173 HISItemAttributeValueList extends "Item Attribute Value List
         ApplyKey(RecRef, UserSetup.HISItemAttributeSorting);
     end;
 
+    var
+        tempKeyBuffer: Record "Key Buffer" temporary;
+        SelectedKey: Text;
+
     local procedure FillKeyBuffer(TableNo: Integer; var KeyBuffer: Record "Key Buffer")
     var
         Keys: Record "Key";
@@ -80,8 +84,4 @@ pageextension 50173 HISItemAttributeValueList extends "Item Attribute Value List
         SelectedKey := tempKeyBuffer."Key";
         CurrPage.Update();
     end;
-
-    var
-        tempKeyBuffer: Record "Key Buffer" temporary;
-        SelectedKey: Text;
 }

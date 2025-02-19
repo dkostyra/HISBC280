@@ -62,6 +62,11 @@ report 50106 "HISAbgleich Rueckstellungen"
                 end;
             }
 
+            trigger OnPreDataItem()
+            begin
+                JobFilter := Job.GetFilters();
+            end;
+
             trigger OnAfterGetRecord()
             begin
                 GlobalActAmt := 0;
@@ -76,11 +81,6 @@ report 50106 "HISAbgleich Rueckstellungen"
                     CurrReport.Skip();
                 TotalAmt := TotalLineAmt + TotalResAmt;
                 LedgerEntryMatchBuffer.SetRange("Document No.", Job."No.");
-            end;
-
-            trigger OnPreDataItem()
-            begin
-                JobFilter := Job.GetFilters();
             end;
         }
     }

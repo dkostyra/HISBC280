@@ -128,6 +128,11 @@ page 50089 "HISAudit To-Dos"
         }
     }
 
+    trigger OnOpenPage()
+    begin
+        AuditMgt.CreateTempAudit(Rec, AuditTypeCode);
+    end;
+
     trigger OnAfterGetRecord()
     var
         rAuditType: Record "HISAudit Type";
@@ -141,11 +146,6 @@ page 50089 "HISAudit To-Dos"
                                                  Rec."Document No.")
         else
             AuditNo := 0;
-    end;
-
-    trigger OnOpenPage()
-    begin
-        AuditMgt.CreateTempAudit(Rec, AuditTypeCode);
     end;
 
     var

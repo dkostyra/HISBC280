@@ -546,12 +546,6 @@ page 50061 "HISPurchase Order List Edit"
             }
         }
     }
-
-    trigger OnAfterGetCurrRecord()
-    begin
-        SetControlAppearance();
-        CurrPage.IncomingDocAttachFactBox.Page.LoadDataFromRecord(Rec);
-    end;
     // TODO KVS ECM Integration Fileplan
     trigger OnOpenPage()
     var
@@ -560,6 +554,12 @@ page 50061 "HISPurchase Order List Edit"
         Rec.SetSecurityFilterOnRespCenter();
 
         JobQueueActive := PurchasesPayablesSetup.JobQueueActive();
+    end;
+
+    trigger OnAfterGetCurrRecord()
+    begin
+        SetControlAppearance();
+        CurrPage.IncomingDocAttachFactBox.Page.LoadDataFromRecord(Rec);
     end;
 
     var

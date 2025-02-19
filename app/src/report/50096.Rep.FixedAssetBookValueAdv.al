@@ -237,79 +237,6 @@ report 50096 "Fixed Asset - Book Value Adv."
             column(Umbuchungen__ZuschreibungenCaption; Umbuchungen__ZuschreibungenCaptionLbl) { }
             column(USERID; UserId) { }
 
-            trigger OnAfterGetRecord()
-            begin
-                if not FADeprBook.Get("No.", DeprBookCode) then
-                    CurrReport.Skip();
-                if SkipRecord() then
-                    CurrReport.Skip();
-
-                if GroupTotals = GroupTotals::"FA Posting Group" then
-                    if "FA Posting Group" <> FADeprBook."FA Posting Group" then
-                        Error(Text007, FieldCaption("FA Posting Group"), "No.");
-
-                BeforeAmount := 0;
-                EndingAmount := 0;
-                if BudgetReport then
-                    BudgetDepreciation.Calculate(
-                      "No.", GetStartingDate(StartingDate), EndingDate, DeprBookCode, BeforeAmount, EndingAmount);
-
-                i := 0;
-                while i < NumberOfTypes do begin
-                    i := i + 1;
-                    case i of
-                        1:
-                            PostingType := FADeprBook.FieldNo("Acquisition Cost");
-                        2:
-                            PostingType := FADeprBook.FieldNo(Depreciation);
-                        3:
-                            PostingType := FADeprBook.FieldNo("Write-Down");
-                        4:
-                            PostingType := FADeprBook.FieldNo(Appreciation);
-                        5:
-                            PostingType := FADeprBook.FieldNo("Custom 1");
-                        6:
-                            PostingType := FADeprBook.FieldNo("Custom 2");
-                    end;
-                    if StartingDate <= 00000101D then
-                        StartAmounts[i] := 0
-                    else
-                        StartAmounts[i] := FAGenReport.CalcFAPostedAmount("No.", PostingType, Period1, StartingDate,
-                          EndingDate, DeprBookCode, BeforeAmount, EndingAmount, false, true);
-                    NetChangeAmounts[i] :=
-                      FAGenReport.CalcFAPostedAmount(
-                        "No.", PostingType, Period2, StartingDate, EndingDate,
-                        DeprBookCode, BeforeAmount, EndingAmount, false, true);
-                    if i = 1 then
-                        ReclassAmount := FAGenReport.CalcFAPostedAmount(
-                          "No.", PostingType, Period2, StartingDate, EndingDate,
-                          DeprBookCode, 0, 0, true, true);
-
-                    if GetPeriodDisposal() then
-                        DisposalAmounts[i] := -(StartAmounts[i] + NetChangeAmounts[i])
-                    else
-                        DisposalAmounts[i] := 0;
-                    if (i >= 3) and (i <> 4) then
-                        AddPostingType(i - 3);
-                end;
-                for j := 1 to NumberOfTypes do
-                    TotalEndingAmounts[j] := StartAmounts[j] + NetChangeAmounts[j] + DisposalAmounts[j];
-                BookValueAtEndingDate := 0;
-                BookValueAtStartingDate := 0;
-                for j := 1 to NumberOfTypes do begin
-                    BookValueAtEndingDate := BookValueAtEndingDate + TotalEndingAmounts[j];
-                    BookValueAtStartingDate := BookValueAtStartingDate + StartAmounts[j];
-                end;
-                MakeGroupHeadLine();
-                MakeMainGroupHeadLine();
-            end;
-
-            trigger OnPostDataItem()
-            begin
-                if IsServiceTier then
-                    CreateTotals();
-            end;
-
             trigger OnPreDataItem()
             begin
                 case GroupTotals of
@@ -381,6 +308,79 @@ report 50096 "Fixed Asset - Book Value Adv."
                 if "HISStart Group" then
                     MakeMainGroupHeadLine();
 
+            end;
+
+            trigger OnAfterGetRecord()
+            begin
+                if not FADeprBook.Get("No.", DeprBookCode) then
+                    CurrReport.Skip();
+                if SkipRecord() then
+                    CurrReport.Skip();
+
+                if GroupTotals = GroupTotals::"FA Posting Group" then
+                    if "FA Posting Group" <> FADeprBook."FA Posting Group" then
+                        Error(Text007, FieldCaption("FA Posting Group"), "No.");
+
+                BeforeAmount := 0;
+                EndingAmount := 0;
+                if BudgetReport then
+                    BudgetDepreciation.Calculate(
+                      "No.", GetStartingDate(StartingDate), EndingDate, DeprBookCode, BeforeAmount, EndingAmount);
+
+                i := 0;
+                while i < NumberOfTypes do begin
+                    i := i + 1;
+                    case i of
+                        1:
+                            PostingType := FADeprBook.FieldNo("Acquisition Cost");
+                        2:
+                            PostingType := FADeprBook.FieldNo(Depreciation);
+                        3:
+                            PostingType := FADeprBook.FieldNo("Write-Down");
+                        4:
+                            PostingType := FADeprBook.FieldNo(Appreciation);
+                        5:
+                            PostingType := FADeprBook.FieldNo("Custom 1");
+                        6:
+                            PostingType := FADeprBook.FieldNo("Custom 2");
+                    end;
+                    if StartingDate <= 00000101D then
+                        StartAmounts[i] := 0
+                    else
+                        StartAmounts[i] := FAGenReport.CalcFAPostedAmount("No.", PostingType, Period1, StartingDate,
+                          EndingDate, DeprBookCode, BeforeAmount, EndingAmount, false, true);
+                    NetChangeAmounts[i] :=
+                      FAGenReport.CalcFAPostedAmount(
+                        "No.", PostingType, Period2, StartingDate, EndingDate,
+                        DeprBookCode, BeforeAmount, EndingAmount, false, true);
+                    if i = 1 then
+                        ReclassAmount := FAGenReport.CalcFAPostedAmount(
+                          "No.", PostingType, Period2, StartingDate, EndingDate,
+                          DeprBookCode, 0, 0, true, true);
+
+                    if GetPeriodDisposal() then
+                        DisposalAmounts[i] := -(StartAmounts[i] + NetChangeAmounts[i])
+                    else
+                        DisposalAmounts[i] := 0;
+                    if (i >= 3) and (i <> 4) then
+                        AddPostingType(i - 3);
+                end;
+                for j := 1 to NumberOfTypes do
+                    TotalEndingAmounts[j] := StartAmounts[j] + NetChangeAmounts[j] + DisposalAmounts[j];
+                BookValueAtEndingDate := 0;
+                BookValueAtStartingDate := 0;
+                for j := 1 to NumberOfTypes do begin
+                    BookValueAtEndingDate := BookValueAtEndingDate + TotalEndingAmounts[j];
+                    BookValueAtStartingDate := BookValueAtStartingDate + StartAmounts[j];
+                end;
+                MakeGroupHeadLine();
+                MakeMainGroupHeadLine();
+            end;
+
+            trigger OnPostDataItem()
+            begin
+                if IsServiceTier then
+                    CreateTotals();
             end;
         }
     }

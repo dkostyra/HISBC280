@@ -12,10 +12,6 @@ pageextension 50105 "HISActivity Details FactBox" extends "Activity Details Fact
         }
     }
 
-    var
-        TimeSheetMgt: Codeunit "Time Sheet Management";
-        JobName: Text[100];
-
     trigger OnAfterGetRecord()
     var
         Job: Record Job;
@@ -32,4 +28,8 @@ pageextension 50105 "HISActivity Details FactBox" extends "Activity Details Fact
         else
             JobName := '';
     end;
+
+    var
+        TimeSheetMgt: Codeunit "Time Sheet Management";
+        JobName: Text[100];
 }

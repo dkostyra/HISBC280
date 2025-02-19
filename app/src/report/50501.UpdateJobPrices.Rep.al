@@ -77,6 +77,13 @@ report 50501 "HISUpdate Job Prices"
                     IncludeCaption = true;
                 }
 
+                trigger OnPreDataItem()
+                begin
+                    TotalNoOfRecords := Count;
+                    ProgressCounter := 0;
+                    UpdateProgressDlgJLECount();
+                end;
+
                 trigger OnAfterGetRecord()
                 var
                     NewUnitCostLCYLoc: Decimal;
@@ -134,13 +141,6 @@ report 50501 "HISUpdate Job Prices"
 
                     if NoCorrectionDocumentNeeded then
                         CurrReport.Skip();
-                end;
-
-                trigger OnPreDataItem()
-                begin
-                    TotalNoOfRecords := Count;
-                    ProgressCounter := 0;
-                    UpdateProgressDlgJLECount();
                 end;
             }
 
@@ -214,11 +214,6 @@ report 50501 "HISUpdate Job Prices"
         PriceChangedCaptionLbl = 'Price Changed';
     }
 
-    trigger OnPostReport()
-    begin
-        CloseProgressDlg();
-    end;
-
     trigger OnPreReport()
     begin
         OpenProgressDlg();
@@ -237,6 +232,11 @@ report 50501 "HISUpdate Job Prices"
         end;
         if AllowPostingTo = 0D then
             AllowPostingTo := 99991231D;
+    end;
+
+    trigger OnPostReport()
+    begin
+        CloseProgressDlg();
     end;
 
     var

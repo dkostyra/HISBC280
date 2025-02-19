@@ -2,18 +2,28 @@ pageextension 50035 "HISResource Card" extends "Resource Card"
 {
     layout
     {
+        modify(Type)
+        {
+            Visible = false;
+            Enabled = false;
+        }
+        addafter(type)
+        {
+            field(KVSType; Rec.Type)
+            {
+                ValuesAllowed = Person, Machine;
+                ApplicationArea = Jobs;
+                Importance = Promoted;
+                ToolTip = 'Specifies whether the resource is a person or a machine.';
+            }
+        }
         modify("Personal Data")
         {
             Description = 'KVS Enabled, visible FALSE';
             Enabled = false;
             Visible = false;
         }
-        modify(KVSPSAExternal)
-        {
-            Description = 'HIS Enabled, visible FALSE';
-            Enabled = false;
-            Visible = false;
-        }
+
         addafter(Blocked)
         {
             field("HISBlocked Since"; Rec."HISBlocked Since")

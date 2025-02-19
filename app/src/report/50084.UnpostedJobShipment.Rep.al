@@ -155,6 +155,19 @@ report 50084 "HIS Unposted Job - Shipment"
                         column(DimText; DimText) { }
                         column(HeaderDimCaption; HeaderDimCaptionLbl) { }
 
+                        trigger OnPreDataItem()
+                        begin
+                            if not ShowInternalInfo then
+                                CurrReport.Break();
+
+                            // START PSA009.stw
+                            if "Job Document Header"."Dimension Set ID" = 0 then
+                                CurrReport.Break();
+                            DimensionSetEntry.Reset();
+                            DimensionSetEntry.SetRange("Dimension Set ID", "Job Document Header"."Dimension Set ID");
+                            // STOP PSA009.stw
+                        end;
+
                         trigger OnAfterGetRecord()
                         begin
                             if Number = 1 then begin
@@ -190,19 +203,6 @@ report 50084 "HIS Unposted Job - Shipment"
                                 end;
                             // START PSA009.stw
                             until DimensionSetEntry.Next() = 0;
-                            // STOP PSA009.stw
-                        end;
-
-                        trigger OnPreDataItem()
-                        begin
-                            if not ShowInternalInfo then
-                                CurrReport.Break();
-
-                            // START PSA009.stw
-                            if "Job Document Header"."Dimension Set ID" = 0 then
-                                CurrReport.Break();
-                            DimensionSetEntry.Reset();
-                            DimensionSetEntry.SetRange("Dimension Set ID", "Job Document Header"."Dimension Set ID");
                             // STOP PSA009.stw
                         end;
                     }
@@ -247,6 +247,19 @@ report 50084 "HIS Unposted Job - Shipment"
                             column(OutputHeading_Number; Number) { }
                             column(PrintOutputHeading; PrintOutputHeading) { }
 
+                            trigger OnPreDataItem()
+                            begin
+                                // Start psa08.dde, psa010.tmi
+                                PrintOutputHeading := false;
+                                PrintOutputBeginTotal := false;
+                                PrintOutputGLAccount := false;
+                                PrintOutputItem := false;
+                                PrintOutputRess := false;
+                                PrintOutputComment := false;
+                                PrintOutputEndTotal := false;
+                                // Stop psa08.dde, psa010.tmi
+                            end;
+
                             trigger OnAfterGetRecord()
                             begin
                                 //start psa04.rd
@@ -258,6 +271,14 @@ report 50084 "HIS Unposted Job - Shipment"
                                 PrintOutputHeading := true;
                                 // Stop psa08.dde, psa010.tmi
                             end;
+                        }
+                        dataitem(OutputBeginTotal; "Integer")
+                        {
+                            DataItemTableView = sorting(Number) where(Number = const(1));
+                            column(OutputBeginTotal_Description; "Job Document Line".Description) { }
+                            column(OutputBeginTotal_Number; Number) { }
+                            column(OutputBeginTotal_PosNo; "Job Document Line"."Position No.") { }
+                            column(PrintOutputBeginTotal; PrintOutputBeginTotal) { }
 
                             trigger OnPreDataItem()
                             begin
@@ -271,14 +292,6 @@ report 50084 "HIS Unposted Job - Shipment"
                                 PrintOutputEndTotal := false;
                                 // Stop psa08.dde, psa010.tmi
                             end;
-                        }
-                        dataitem(OutputBeginTotal; "Integer")
-                        {
-                            DataItemTableView = sorting(Number) where(Number = const(1));
-                            column(OutputBeginTotal_Description; "Job Document Line".Description) { }
-                            column(OutputBeginTotal_Number; Number) { }
-                            column(OutputBeginTotal_PosNo; "Job Document Line"."Position No.") { }
-                            column(PrintOutputBeginTotal; PrintOutputBeginTotal) { }
 
                             trigger OnAfterGetRecord()
                             begin
@@ -289,19 +302,6 @@ report 50084 "HIS Unposted Job - Shipment"
 
                                 // Start psa08.dde, psa010.tmi
                                 PrintOutputBeginTotal := true;
-                                // Stop psa08.dde, psa010.tmi
-                            end;
-
-                            trigger OnPreDataItem()
-                            begin
-                                // Start psa08.dde, psa010.tmi
-                                PrintOutputHeading := false;
-                                PrintOutputBeginTotal := false;
-                                PrintOutputGLAccount := false;
-                                PrintOutputItem := false;
-                                PrintOutputRess := false;
-                                PrintOutputComment := false;
-                                PrintOutputEndTotal := false;
                                 // Stop psa08.dde, psa010.tmi
                             end;
                         }
@@ -320,18 +320,6 @@ report 50084 "HIS Unposted Job - Shipment"
                             column(OutputGLAccount_WPCode; "Job Document Line"."Work Package Code") { }
                             column(PrintOutputGLAccount; PrintOutputGLAccount) { }
 
-                            trigger OnAfterGetRecord()
-                            begin
-                                //start kpl00.mb
-                                if ("Job Document Line".Type <> "Job Document Line".Type::"G/L Account") then
-                                    CurrReport.Break();
-                                //stop kpl00.mb
-
-                                // Start psa08.dde, psa010.tmi
-                                PrintOutputGLAccount := true;
-                                // Stop psa08.dde, psa010.tmi
-                            end;
-
                             trigger OnPreDataItem()
                             begin
                                 // Start psa08.dde, psa010.tmi
@@ -342,6 +330,18 @@ report 50084 "HIS Unposted Job - Shipment"
                                 PrintOutputRess := false;
                                 PrintOutputComment := false;
                                 PrintOutputEndTotal := false;
+                                // Stop psa08.dde, psa010.tmi
+                            end;
+
+                            trigger OnAfterGetRecord()
+                            begin
+                                //start kpl00.mb
+                                if ("Job Document Line".Type <> "Job Document Line".Type::"G/L Account") then
+                                    CurrReport.Break();
+                                //stop kpl00.mb
+
+                                // Start psa08.dde, psa010.tmi
+                                PrintOutputGLAccount := true;
                                 // Stop psa08.dde, psa010.tmi
                             end;
                         }
@@ -360,18 +360,6 @@ report 50084 "HIS Unposted Job - Shipment"
                             column(OutputItem_WPCode; "Job Document Line"."Work Package Code") { }
                             column(PrintOutputItem; PrintOutputItem) { }
 
-                            trigger OnAfterGetRecord()
-                            begin
-                                //start kpl00.mb
-                                if ("Job Document Line".Type <> "Job Document Line".Type::Item) then
-                                    CurrReport.Break();
-                                //stop kpl00.mb
-
-                                // Start psa08.dde, psa010.tmi
-                                PrintOutputItem := true;
-                                // Stop psa08.dde, psa010.tmi
-                            end;
-
                             trigger OnPreDataItem()
                             begin
                                 // Start psa08.dde, psa010.tmi
@@ -382,6 +370,18 @@ report 50084 "HIS Unposted Job - Shipment"
                                 PrintOutputRess := false;
                                 PrintOutputComment := false;
                                 PrintOutputEndTotal := false;
+                                // Stop psa08.dde, psa010.tmi
+                            end;
+
+                            trigger OnAfterGetRecord()
+                            begin
+                                //start kpl00.mb
+                                if ("Job Document Line".Type <> "Job Document Line".Type::Item) then
+                                    CurrReport.Break();
+                                //stop kpl00.mb
+
+                                // Start psa08.dde, psa010.tmi
+                                PrintOutputItem := true;
                                 // Stop psa08.dde, psa010.tmi
                             end;
                         }
@@ -400,16 +400,6 @@ report 50084 "HIS Unposted Job - Shipment"
                             column(OutputRess_WPCode; "Job Document Line"."Work Package Code") { }
                             column(PrintOutputRess; PrintOutputRess) { }
 
-                            trigger OnAfterGetRecord()
-                            begin
-                                if ("Job Document Line".Type <> "Job Document Line".Type::Resource) then
-                                    CurrReport.Break();
-
-                                // Start psa08.dde, psa010.tmi
-                                PrintOutputRess := true;
-                                // Stop psa08.dde, psa010.tmi
-                            end;
-
                             trigger OnPreDataItem()
                             begin
                                 // Start psa08.dde, psa010.tmi
@@ -422,6 +412,16 @@ report 50084 "HIS Unposted Job - Shipment"
                                 PrintOutputEndTotal := false;
                                 // Stop psa08.dde, psa010.tmi
                             end;
+
+                            trigger OnAfterGetRecord()
+                            begin
+                                if ("Job Document Line".Type <> "Job Document Line".Type::Resource) then
+                                    CurrReport.Break();
+
+                                // Start psa08.dde, psa010.tmi
+                                PrintOutputRess := true;
+                                // Stop psa08.dde, psa010.tmi
+                            end;
                         }
                         dataitem(DimensionLoop2; "Integer")
                         {
@@ -430,6 +430,17 @@ report 50084 "HIS Unposted Job - Shipment"
                             column(LineDim_DimText; DimText) { }
                             column(LineDim_Number; DimensionLoop2.Number) { }
                             column(LineDimCaption; HeaderDimCaptionLbl) { }
+
+                            trigger OnPreDataItem()
+                            begin
+                                if not ShowInternalInfo then
+                                    CurrReport.Break();
+
+                                if "Job Document Line"."Dimension Set ID" = 0 then
+                                    CurrReport.Break();
+                                DimensionSetEntry.Reset();
+                                DimensionSetEntry.SetRange("Dimension Set ID", "Job Document Line"."Dimension Set ID");
+                            end;
 
                             trigger OnAfterGetRecord()
                             begin
@@ -462,17 +473,6 @@ report 50084 "HIS Unposted Job - Shipment"
                                     end;
                                 until DimensionSetEntry.Next() = 0;
                             end;
-
-                            trigger OnPreDataItem()
-                            begin
-                                if not ShowInternalInfo then
-                                    CurrReport.Break();
-
-                                if "Job Document Line"."Dimension Set ID" = 0 then
-                                    CurrReport.Break();
-                                DimensionSetEntry.Reset();
-                                DimensionSetEntry.SetRange("Dimension Set ID", "Job Document Line"."Dimension Set ID");
-                            end;
                         }
                         dataitem(OutputComment; "Integer")
                         {
@@ -480,16 +480,6 @@ report 50084 "HIS Unposted Job - Shipment"
                             column(OutputComment_Description; IndentStr + "Job Document Line".Description) { }
                             column(OutputComment_Number; Number) { }
                             column(PrintOutputComment; PrintOutputComment) { }
-
-                            trigger OnAfterGetRecord()
-                            begin
-                                if ("Job Document Line".Type <> Enum::KVSPSAJobDocumentLineType::" ") then  //Comment
-                                    CurrReport.Break();
-
-                                // Start psa08.dde, psa010.tmi
-                                PrintOutputComment := true;
-                                // Stop psa08.dde, psa010.tmi
-                            end;
 
                             trigger OnPreDataItem()
                             begin
@@ -501,6 +491,16 @@ report 50084 "HIS Unposted Job - Shipment"
                                 PrintOutputRess := false;
                                 PrintOutputComment := false;
                                 PrintOutputEndTotal := false;
+                                // Stop psa08.dde, psa010.tmi
+                            end;
+
+                            trigger OnAfterGetRecord()
+                            begin
+                                if ("Job Document Line".Type <> Enum::KVSPSAJobDocumentLineType::" ") then  //Comment
+                                    CurrReport.Break();
+
+                                // Start psa08.dde, psa010.tmi
+                                PrintOutputComment := true;
                                 // Stop psa08.dde, psa010.tmi
                             end;
                         }
@@ -512,18 +512,6 @@ report 50084 "HIS Unposted Job - Shipment"
                             column(OutputEndTotal_PosNo; "Job Document Line"."Position No.") { }
                             column(PrintOutputEndTotal; PrintOutputEndTotal) { }
 
-                            trigger OnAfterGetRecord()
-                            begin
-                                //start psa04.rd
-                                if "Job Document Line".Type <> "Job Document Line".Type::"End-Total" then
-                                    CurrReport.Break();
-                                //stop psa04.rd
-
-                                // Start psa08.dde, psa010.tmi
-                                PrintOutputEndTotal := true;
-                                // Stop psa08.dde, psa010.tmi
-                            end;
-
                             trigger OnPreDataItem()
                             begin
                                 // Start psa08.dde, psa010.tmi
@@ -534,6 +522,18 @@ report 50084 "HIS Unposted Job - Shipment"
                                 PrintOutputRess := false;
                                 PrintOutputComment := false;
                                 PrintOutputEndTotal := false;
+                                // Stop psa08.dde, psa010.tmi
+                            end;
+
+                            trigger OnAfterGetRecord()
+                            begin
+                                //start psa04.rd
+                                if "Job Document Line".Type <> "Job Document Line".Type::"End-Total" then
+                                    CurrReport.Break();
+                                //stop psa04.rd
+
+                                // Start psa08.dde, psa010.tmi
+                                PrintOutputEndTotal := true;
                                 // Stop psa08.dde, psa010.tmi
                             end;
                         }
@@ -574,6 +574,14 @@ report 50084 "HIS Unposted Job - Shipment"
                             column(Reservation_Entry_Source_Subtype; "Source Subtype") { }
                             column(ShipmentQtyCaption; ShipmentQtyCaptionLbl) { }
 
+                            trigger OnPreDataItem()
+                            begin
+                                // Start psa08.dde, psa010.tmi
+                                ReservationEntryCounter := 0;
+                                PrintReservationEntryHeader := false;
+                                // Stop psa08.dde, psa010.tmi
+                            end;
+
                             trigger OnAfterGetRecord()
                             begin
                                 // Start psa08.dde, psa010.tmi
@@ -591,15 +599,17 @@ report 50084 "HIS Unposted Job - Shipment"
                                 PrintReservationEntryHeader := false;
                                 // Stop psa08.dde, psa010.tmi
                             end;
-
-                            trigger OnPreDataItem()
-                            begin
-                                // Start psa08.dde, psa010.tmi
-                                ReservationEntryCounter := 0;
-                                PrintReservationEntryHeader := false;
-                                // Stop psa08.dde, psa010.tmi
-                            end;
                         }
+
+                        trigger OnPreDataItem()
+                        begin
+                            MoreLines := Find('+');
+                            while MoreLines and (Description = '') and ("No." = '') and (Quantity = 0) do
+                                MoreLines := Next(-1) <> 0;
+                            if not MoreLines then
+                                CurrReport.Break();
+                            SetRange("Line No.", 0, "Line No.");
+                        end;
 
                         trigger OnAfterGetRecord()
                         begin
@@ -627,16 +637,6 @@ report 50084 "HIS Unposted Job - Shipment"
                             else
                                 IndentStr := PadStr(IndentStr, (Indention - 1) * 2);
                             //stop psa04.rd
-                        end;
-
-                        trigger OnPreDataItem()
-                        begin
-                            MoreLines := Find('+');
-                            while MoreLines and (Description = '') and ("No." = '') and (Quantity = 0) do
-                                MoreLines := Next(-1) <> 0;
-                            if not MoreLines then
-                                CurrReport.Break();
-                            SetRange("Line No.", 0, "Line No.");
                         end;
                     }
                     dataitem(Total; "Integer")
@@ -670,13 +670,6 @@ report 50084 "HIS Unposted Job - Shipment"
                         column(ShipToAddressCaption; ShipToAddressCaptionLbl) { }
                         column(Total2_Number; Number) { }
 
-                        trigger OnAfterGetRecord()
-                        begin
-                            // Start psa08.dde, psa010.tmi
-                            PrintShipToAddr := true;
-                            // Stop psa08.dde, psa010.tmi
-                        end;
-
                         trigger OnPreDataItem()
                         begin
                             // Start psa08.dde, psa010.tmi
@@ -685,6 +678,13 @@ report 50084 "HIS Unposted Job - Shipment"
 
                             if not ShowCustAddr then
                                 CurrReport.Break();
+                        end;
+
+                        trigger OnAfterGetRecord()
+                        begin
+                            // Start psa08.dde, psa010.tmi
+                            PrintShipToAddr := true;
+                            // Stop psa08.dde, psa010.tmi
                         end;
                     }
                     dataitem(Underline; "Integer")
@@ -704,17 +704,26 @@ report 50084 "HIS Unposted Job - Shipment"
                         column(SalesPurchPerson_Name; SalesPurchPerson.Name) { }
                         column(Underline_Number; Number) { }
 
-                        trigger OnAfterGetRecord()
-                        begin
-                            PrintUnderLine := true;
-                        end;
-
                         trigger OnPreDataItem()
                         begin
                             PrintUnderLine := false;
                         end;
+
+                        trigger OnAfterGetRecord()
+                        begin
+                            PrintUnderLine := true;
+                        end;
                     }
                 }
+
+                trigger OnPreDataItem()
+                begin
+                    NoOfLoops := 1 + Abs(NoOfCopies);
+                    CopyText := '';
+                    SetRange(Number, 1, NoOfLoops);
+
+                    OutputNo := 1;
+                end;
 
                 trigger OnAfterGetRecord()
                 begin
@@ -725,16 +734,12 @@ report 50084 "HIS Unposted Job - Shipment"
                     if Number > 1 then
                         OutputNo += 1;
                 end;
-
-                trigger OnPreDataItem()
-                begin
-                    NoOfLoops := 1 + Abs(NoOfCopies);
-                    CopyText := '';
-                    SetRange(Number, 1, NoOfLoops);
-
-                    OutputNo := 1;
-                end;
             }
+
+            trigger OnPreDataItem()
+            begin
+                Info();
+            end;
 
             trigger OnAfterGetRecord()
             var
@@ -784,11 +789,6 @@ report 50084 "HIS Unposted Job - Shipment"
                     PlaceOfPerformance := StrSubstNo('%1, %2', PlaceOfPerformance, "Ship-to Address 2");
                 if "Ship-to City" <> '' then
                     PlaceOfPerformance := StrSubstNo('%1, %2 %3', PlaceOfPerformance, "Ship-to Post Code", "Ship-to City");
-            end;
-
-            trigger OnPreDataItem()
-            begin
-                Info();
             end;
         }
         dataitem(StaticData; "Integer")

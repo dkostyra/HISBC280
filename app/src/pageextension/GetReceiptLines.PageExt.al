@@ -12,13 +12,13 @@ pageextension 50128 "HISGet Receipt Lines" extends "Get Receipt Lines"
         }
     }
 
-    var
-        OrderNoHideValue: Boolean;
-
     trigger OnAfterGetRecord()
     begin
         OrderNoHideValue := false;
         if not IsFirstDocLine() then
             OrderNoHideValue := true;
     end;
+
+    var
+        OrderNoHideValue: Boolean;
 }

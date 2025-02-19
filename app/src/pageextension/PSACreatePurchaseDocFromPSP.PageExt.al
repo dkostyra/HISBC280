@@ -148,14 +148,15 @@ pageextension 50262 HISPSACreatePurchaseDocFromPSP extends KVSPSACreatePurchaseD
             }
         }
     }
-    trigger OnAfterGetRecord()
-    begin
-        PurchaseByVendor := Rec."Purchase By Vendor";
-    end;
 
     trigger OnOpenPage()
     begin
         Rec.SetFilter("No.", '<>%1', '');
+    end;
+
+    trigger OnAfterGetRecord()
+    begin
+        PurchaseByVendor := Rec."Purchase By Vendor";
     end;
 
     var
