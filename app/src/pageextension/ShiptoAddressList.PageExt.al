@@ -1,7 +1,12 @@
 pageextension 50075 HISShipToAddressList extends "Ship-to Address List"
 {
-    var
-        GlobalCustNo: Code[20];
+
+    trigger OnOpenPage()
+    begin
+#pragma warning disable AA0139        
+        GlobalCustNo := Rec.GetFilter("Customer No.");
+#pragma warning restore AA0139            
+    end;
 
     trigger OnClosePage()
     var
@@ -22,10 +27,6 @@ pageextension 50075 HISShipToAddressList extends "Ship-to Address List"
             end;
     end;
 
-    trigger OnOpenPage()
-    begin
-#pragma warning disable AA0139        
-        GlobalCustNo := Rec.GetFilter("Customer No.");
-#pragma warning restore AA0139            
-    end;
+    var
+        GlobalCustNo: Code[20];
 }

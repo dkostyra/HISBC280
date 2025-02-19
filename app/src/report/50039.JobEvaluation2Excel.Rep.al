@@ -42,19 +42,19 @@ report 50039 "HISJob Evaluation 2 Excel"
     {
     }
 
-    trigger OnPostReport()
-    begin
-        // TODO HIS CreateBookandOpenInExcel
-        // ExcelBuf.CreateBookAndOpenExcel('', 'Projektauswertung', '', CompanyName, UserId);
-        DownloadAndOpenExcel(TempExcelBuf, 'Projektauswertung');
-    end;
-
     trigger OnPreReport()
     begin
         GetEvalBook();
         Row := 1;
         NextColumn := 1;
         SetHeadlines();
+    end;
+
+    trigger OnPostReport()
+    begin
+        // TODO HIS CreateBookandOpenInExcel
+        // ExcelBuf.CreateBookAndOpenExcel('', 'Projektauswertung', '', CompanyName, UserId);
+        DownloadAndOpenExcel(TempExcelBuf, 'Projektauswertung');
     end;
 
     var

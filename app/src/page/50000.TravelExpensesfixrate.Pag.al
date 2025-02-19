@@ -112,13 +112,6 @@ page 50000 "HISTravel Expenses fix rate"
         }
     }
 
-    trigger OnAfterGetRecord()
-    begin
-        SetfieldstoEditable();
-
-        Rec.ShowShortcutDimCode(Shortcutdimcode);
-    end;
-
     trigger OnOpenPage()
     begin
         TESetup.Get();
@@ -140,6 +133,13 @@ page 50000 "HISTravel Expenses fix rate"
             MealTickmark := true
         else
             MealTickmark := false;
+    end;
+
+    trigger OnAfterGetRecord()
+    begin
+        SetfieldstoEditable();
+
+        Rec.ShowShortcutDimCode(Shortcutdimcode);
     end;
 
     var

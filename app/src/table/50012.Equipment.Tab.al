@@ -770,19 +770,6 @@ table 50012 HISEquipment
         key(Key3; "Order No.", "Order Line No.") { }
     }
 
-    trigger OnDelete()
-    var
-        EquipmentCheckEntry: Record "HISEquipment Check Entry";
-        EquipmentSparePart: Record "HISEquipment Spare Part";
-        RecordLinkManagement: Codeunit "Record Link Management";
-    begin
-        RecordLinkManagement.RemoveLinks(Rec);
-        EquipmentCheckEntry.SetRange("Equipment No.", "Equipment No.");
-        EquipmentCheckEntry.DeleteAll();
-        EquipmentSparePart.SetRange("No.", "Equipment No.");
-        EquipmentSparePart.DeleteAll();
-    end;
-
     trigger OnInsert()
     var
         GLSetup: Record "General Ledger Setup";
@@ -803,6 +790,19 @@ table 50012 HISEquipment
         SetRecordID();
         "Last Modified" := CurrentDateTime;
         "Last Modified UserID" := CopyStr(UserId, 1, MaxStrLen("Last Modified UserID"));
+    end;
+
+    trigger OnDelete()
+    var
+        EquipmentCheckEntry: Record "HISEquipment Check Entry";
+        EquipmentSparePart: Record "HISEquipment Spare Part";
+        RecordLinkManagement: Codeunit "Record Link Management";
+    begin
+        RecordLinkManagement.RemoveLinks(Rec);
+        EquipmentCheckEntry.SetRange("Equipment No.", "Equipment No.");
+        EquipmentCheckEntry.DeleteAll();
+        EquipmentSparePart.SetRange("No.", "Equipment No.");
+        EquipmentSparePart.DeleteAll();
     end;
 
     var

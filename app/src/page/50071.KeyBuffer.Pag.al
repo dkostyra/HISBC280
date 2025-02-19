@@ -42,11 +42,6 @@ page 50071 "HIS Key Buffer"
         Ascending := UserSetup.HISItemAttributeSorting;
     end;
 
-    internal procedure InsertRecords(var KeyBuffer: Record "Key Buffer" temporary)
-    begin
-        Rec.Copy(KeyBuffer, true);
-    end;
-
     trigger OnClosePage()
     var
         SingleInstanceMgt: Codeunit HISSingleInstanceManagement;
@@ -56,4 +51,9 @@ page 50071 "HIS Key Buffer"
 
     var
         Ascending: Boolean;
+
+    internal procedure InsertRecords(var KeyBuffer: Record "Key Buffer" temporary)
+    begin
+        Rec.Copy(KeyBuffer, true);
+    end;
 }

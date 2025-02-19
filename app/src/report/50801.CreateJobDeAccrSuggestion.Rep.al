@@ -17,6 +17,11 @@ report 50801 "Create Job DeAccr. Suggestion"
         {
             RequestFilterFields = "No.", Status, "HISOutline Agreement No.", "Sell-to Customer No.", "Bill-to Customer No.";
 
+            trigger OnPreDataItem()
+            begin
+                NumberOfProcessedJobs := 0;
+            end;
+
             trigger OnAfterGetRecord()
             begin
                 if OutlineAgreementAccrualMgt.DeAccrualForJob("No.") then
@@ -32,11 +37,6 @@ report 50801 "Create Job DeAccr. Suggestion"
                         OutlineAgreementAccrualMgt.OpenJobJnl();
                 end else
                     Message(C_KVS_AlreadyFinishedMsg);
-            end;
-
-            trigger OnPreDataItem()
-            begin
-                NumberOfProcessedJobs := 0;
             end;
         }
     }

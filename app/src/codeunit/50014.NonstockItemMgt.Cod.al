@@ -196,6 +196,13 @@ codeunit 50014 "HISNonstockItemMgt"
 #pragma warning restore AL0432
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Catalog Item Management", OnBeforeNonstockAutoItem, '', false, false)]
+    local procedure MyProcedure(var NonStock2: Record "Nonstock Item")
+    begin
+        // ggfs. einschränken auf importiere Artikel oder ....?
+        NonStock2.testfield("HISQty. per Unit of Measure");
+    end;
+
     #region OldPriceLogic
 
     local procedure CreateNewPurchasePrice(NonstockItem: Record "Nonstock Item"; DirectCost: Decimal)
@@ -403,10 +410,4 @@ codeunit 50014 "HISNonstockItemMgt"
         ClosePriceList(PriceListHeader, Opened);
     end;
     #endregion
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Catalog Item Management", OnBeforeNonstockAutoItem, '', false, false)]
-    local procedure MyProcedure(var NonStock2: Record "Nonstock Item")
-    begin
-        // ggfs. einschränken auf importiere Artikel oder ....?
-        NonStock2.testfield("HISQty. per Unit of Measure");
-    end;
 }

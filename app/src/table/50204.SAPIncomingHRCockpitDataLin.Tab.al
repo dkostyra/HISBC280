@@ -117,18 +117,6 @@ table 50204 HISSAPIncomingHRCockpitDataLin
             Caption = 'Cost Center Code';
             Editable = false;
 
-            trigger OnLookup()
-            var
-                DimMgt: Codeunit DimensionManagement;
-            begin
-                if HRCockpit.Get("Employee No.") then begin
-                    DimMgt.LookupDimValueCode(1, ShortcutDimCode[1]);
-                    DimMgt.ValidateDimValueCode(1, ShortcutDimCode[1]);
-                    ;
-                    //HRCockpit.LookupShortcutDimCode(1, ShortcutDimCode[1]);
-                end;
-            end;
-
             trigger OnValidate()
             var
                 DimMgt: Codeunit DimensionManagement;
@@ -138,6 +126,18 @@ table 50204 HISSAPIncomingHRCockpitDataLin
                     DimMgt.SaveDefaultDim(Database::"KVSPSAHR Cockpit", "Employee No.", 1, ShortcutDimCode[1]);
                     Modify(true);
                     //HRCockpit.ValidateShortcutDimCode(1, ShortcutDimCode[1]);
+                end;
+            end;
+
+            trigger OnLookup()
+            var
+                DimMgt: Codeunit DimensionManagement;
+            begin
+                if HRCockpit.Get("Employee No.") then begin
+                    DimMgt.LookupDimValueCode(1, ShortcutDimCode[1]);
+                    DimMgt.ValidateDimValueCode(1, ShortcutDimCode[1]);
+                    ;
+                    //HRCockpit.LookupShortcutDimCode(1, ShortcutDimCode[1]);
                 end;
             end;
         }

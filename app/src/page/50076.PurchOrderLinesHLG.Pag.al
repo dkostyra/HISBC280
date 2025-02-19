@@ -663,14 +663,14 @@ page 50076 "HISPurch. Order Lines HLG"
         }
     }
 
-    trigger OnAfterGetRecord()
-    begin
-        VendorName := GetVendorName();
-    end;
-
     trigger OnOpenPage()
     begin
         DocNoFilter := Rec.GetFilter("Document No.");
+    end;
+
+    trigger OnAfterGetRecord()
+    begin
+        VendorName := GetVendorName();
     end;
 
     var

@@ -183,9 +183,6 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
         }
     }
 
-    var
-        StyleAppointment, StyleBudget, StyleQuality, StyleResource, StyleRisk : Text;
-
     trigger OnAfterGetRecord()
     begin
         StyleBudget := GetStyleText(Rec.HISBudgetStatus);
@@ -194,6 +191,9 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
         StyleResource := GetStyleText(Rec.HISResourceStatus);
         StyleRisk := GetStyleText(Rec.HISRiskStatus);
     end;
+
+    var
+        StyleAppointment, StyleBudget, StyleQuality, StyleResource, StyleRisk : Text;
 
     local procedure GetStyleText(StatusSignal: Enum HISStatusSignal): Text
     begin

@@ -50,6 +50,8 @@
         "SortPermissions",
         "SortPermissionSetList",
         "SortProperties",
+        "SortProcedures",
+        "SortTriggers",
         "SortReportColumns",
         "SortTableFields",
         "SortVariables",

@@ -136,7 +136,7 @@ page 50032 "HISAudit Subpage"
         //GenerateProgressBar;
     end;
 
-    trigger OnDeleteRecord(): Boolean
+    trigger OnModifyRecord(): Boolean
     var
         rAuditHeader: Record "HISAudit Header";
     begin
@@ -144,7 +144,7 @@ page 50032 "HISAudit Subpage"
         rAuditHeader.TestStatusOpen();
     end;
 
-    trigger OnModifyRecord(): Boolean
+    trigger OnDeleteRecord(): Boolean
     var
         rAuditHeader: Record "HISAudit Header";
     begin

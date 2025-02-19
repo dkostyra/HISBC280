@@ -83,6 +83,11 @@ report 50056 "HISCreate KWP Export"
 
     labels { }
 
+    trigger OnPreReport()
+    begin
+        SkipAlreadyExported := false;
+    end;
+
     trigger OnPostReport()
     var
         xmlPortKWP: XmlPort "Export KWP Cust. Ledg. Entries";
@@ -91,11 +96,6 @@ report 50056 "HISCreate KWP Export"
             f.Close();
         xmlPortKWP.SetExportID(ExportNo);
         xmlPortKWP.Run();
-    end;
-
-    trigger OnPreReport()
-    begin
-        SkipAlreadyExported := false;
     end;
 
     var

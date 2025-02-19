@@ -95,14 +95,14 @@ table 50502 HISAdditionRate
         }
     }
 
-    trigger OnDelete()
-    begin
-        AdaptOtherLines(false);
-    end;
-
     trigger OnInsert()
     begin
         AdaptOtherLines(true);
+    end;
+
+    trigger OnDelete()
+    begin
+        AdaptOtherLines(false);
     end;
 
     trigger OnRename()

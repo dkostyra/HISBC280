@@ -99,6 +99,18 @@ report 50057 "HISItem/Value Entry Correction"
                 end;
             }
 
+            trigger OnPreDataItem()
+            begin
+                SetRange("Item No.", ItemNo);
+                SetRange("Document Type", "Document Type"::"Purchase Receipt");
+                SetRange("Invoiced Quantity", 0);
+                NoOfEntries := Count;
+                Window.Open('Lfd. Nr.: #1######\\' +
+                            '@2@@@@@@@@');
+                if NoOfEntries > 0 then
+                    Factor := 9999 / Count;
+            end;
+
             trigger OnAfterGetRecord()
             begin
                 PrintRecord := false;
@@ -129,18 +141,6 @@ report 50057 "HISItem/Value Entry Correction"
                     Message('%1 Artikelposten wurden korrigiert.', ModRecords)
                 else
                     Message('%1 Artikelposten würden korrigiert.', ModRecords);
-            end;
-
-            trigger OnPreDataItem()
-            begin
-                SetRange("Item No.", ItemNo);
-                SetRange("Document Type", "Document Type"::"Purchase Receipt");
-                SetRange("Invoiced Quantity", 0);
-                NoOfEntries := Count;
-                Window.Open('Lfd. Nr.: #1######\\' +
-                            '@2@@@@@@@@');
-                if NoOfEntries > 0 then
-                    Factor := 9999 / Count;
             end;
         }
     }

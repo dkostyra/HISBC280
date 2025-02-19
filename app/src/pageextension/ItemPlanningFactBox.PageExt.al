@@ -12,13 +12,13 @@ pageextension 50156 "HISItem Planning FactBox" extends "Item Planning FactBox"
         }
     }
 
-    var
-        BinContentTxt: Text;
-
     trigger OnAfterGetRecord()
     begin
         BinContentTxt := GetBinContent();
     end;
+
+    var
+        BinContentTxt: Text;
 
     local procedure GetBinContent(): Text
     var

@@ -221,9 +221,10 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
         }
     }
 
-    var
-        TotalSalesAmount: Decimal;
-        HISEnterNoOfCopiesTxt: Label 'Enter quantity of copies', Comment = 'Bitte Anzahl Kopien eingeben';
+    trigger OnOpenPage()
+    begin
+        TotalSalesAmount := CalcSalesAmountPSP();
+    end;
 
 
     trigger OnModifyRecord(): Boolean
@@ -242,11 +243,6 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
         Rec.TestField("Advance Invoice No.");
     end;
 
-    trigger OnOpenPage()
-    begin
-        TotalSalesAmount := CalcSalesAmountPSP();
-    end;
-
     trigger OnAfterGetCurrRecord()
     begin
         // TODO KVS ECM
@@ -255,6 +251,10 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
         //    CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
         //end;
     end;
+
+    var
+        TotalSalesAmount: Decimal;
+        HISEnterNoOfCopiesTxt: Label 'Enter quantity of copies', Comment = 'Bitte Anzahl Kopien eingeben';
 
     local procedure CalcRemainingAmount(): Decimal
     begin

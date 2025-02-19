@@ -17,6 +17,11 @@ report 50511 "Update Blocked on finish. Jobs"
         {
             DataItemTableView = sorting("No.") where("HISFinal Invoice Created" = const(true), "KVSPSAClosing Invoice created" = const(false));
 
+            trigger OnPreDataItem()
+            begin
+                SetFilter("HISPostings Allowed Until", '<>%1', 0D);
+            end;
+
             trigger OnAfterGetRecord()
             begin
                 if (Today > "HISPostings Allowed Until") and
@@ -26,11 +31,6 @@ report 50511 "Update Blocked on finish. Jobs"
                         "KVSPSABlocked (User)" := "KVSPSABlocked (User)"::All;
                         Modify(false);
                     end;
-            end;
-
-            trigger OnPreDataItem()
-            begin
-                SetFilter("HISPostings Allowed Until", '<>%1', 0D);
             end;
         }
     }

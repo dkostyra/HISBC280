@@ -365,17 +365,17 @@ page 50600 "HISJob Forecast Detail Subform"
         }
     }
 
-    trigger OnAfterGetCurrRecord()
-    begin
-        GetForecastHdr();
-        EditableForUnreleasedFC := JobForecastHeader."Forecast Status" <> JobForecastHeader."Forecast Status"::Released;
-    end;
-
     trigger OnAfterGetRecord()
     begin
         // START HIS001.dako
         UsgTotalCostwoOh := Rec.CalcUsgTotalCostwoOH();
         // STOP HIS001.dako
+    end;
+
+    trigger OnAfterGetCurrRecord()
+    begin
+        GetForecastHdr();
+        EditableForUnreleasedFC := JobForecastHeader."Forecast Status" <> JobForecastHeader."Forecast Status"::Released;
     end;
 
     var

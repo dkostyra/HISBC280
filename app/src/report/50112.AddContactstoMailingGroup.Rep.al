@@ -10,6 +10,12 @@ report 50112 HISAddContactsToMailingGroup
         {
             RequestFilterFields = "No.", "Starting Date", "KVSPSASalesperson Code", "Sell-to Contact No.";
 
+            trigger OnPreDataItem()
+            begin
+                if MailingListCode = '' then
+                    CurrReport.Break();
+            end;
+
             trigger OnAfterGetRecord()
             var
                 Cont: Record Contact;
@@ -70,12 +76,6 @@ report 50112 HISAddContactsToMailingGroup
             begin
                 TempMailingList.SetRange("Contact No.");
                 Page.RunModal(Page::"Add Contacts to Mailing Group", TempMailingList);
-            end;
-
-            trigger OnPreDataItem()
-            begin
-                if MailingListCode = '' then
-                    CurrReport.Break();
             end;
         }
     }

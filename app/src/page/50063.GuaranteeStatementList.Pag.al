@@ -49,11 +49,6 @@ page 50063 "HISGuarantee Statement List"
         }
     }
 
-    trigger OnAfterGetCurrRecord()
-    begin
-        CurrPage.KVSDMSDocuments.Page.SetSourceRecord(Rec);
-    end;
-
     trigger OnOpenPage()
     var
         CDCContiniaLicenseMgt: Codeunit "CDC Continia License Mgt.";
@@ -61,5 +56,10 @@ page 50063 "HISGuarantee Statement List"
         CurrPage.KVSDMSDocuments.Page.SetSourceRecord(Rec);
         if CDCContiniaLicenseMgt.HasLicenseAccessToDC() then
             CurrPage.DocumentFilesFactbox.Page.SetDocument(Database::"HISGuarantee Statement", 0, Rec."No.", 0, false);
+    end;
+
+    trigger OnAfterGetCurrRecord()
+    begin
+        CurrPage.KVSDMSDocuments.Page.SetSourceRecord(Rec);
     end;
 }

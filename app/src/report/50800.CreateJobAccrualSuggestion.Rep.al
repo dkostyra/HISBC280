@@ -17,6 +17,11 @@ report 50800 "Create Job Accrual Suggestion"
         {
             RequestFilterFields = "No.", Status, "HISOutline Agreement No.", "Sell-to Customer No.", "Bill-to Customer No.";
 
+            trigger OnPreDataItem()
+            begin
+                NumberOfProcessedJobs := 0;
+            end;
+
             trigger OnAfterGetRecord()
             begin
                 if OutlineAgreementAccrualMgt.InsertAccrualForJob("No.") then
@@ -32,11 +37,6 @@ report 50800 "Create Job Accrual Suggestion"
                         OutlineAgreementAccrualMgt.OpenJobJnl();
                 end else
                     Message(C_KVS_AlreadyFinishedMsg);
-            end;
-
-            trigger OnPreDataItem()
-            begin
-                NumberOfProcessedJobs := 0;
             end;
         }
     }

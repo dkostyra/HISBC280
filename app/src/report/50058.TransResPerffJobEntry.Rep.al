@@ -13,6 +13,15 @@ tabledata "Res. Ledger Entry" = r;
             DataItemTableView = sorting("Entry Type", Type, "No.", "Posting Date");
             RequestFilterFields = "No.", "Resource Group No.", "Posting Date";
 
+            trigger OnPreDataItem()
+            begin
+                // Start KVS001.job
+                SetRange(Type, Type::Resource);
+                SetRange("Entry Type", "Entry Type"::Usage);
+                // Stop KVS001.job
+                NoOfData := Count;
+            end;
+
             trigger OnAfterGetRecord()
             begin
                 // Only Entries with Projects were transferred
@@ -45,15 +54,6 @@ tabledata "Res. Ledger Entry" = r;
                         InsertProjJournalLine(SourceType);
                     end;
                 end;
-            end;
-
-            trigger OnPreDataItem()
-            begin
-                // Start KVS001.job
-                SetRange(Type, Type::Resource);
-                SetRange("Entry Type", "Entry Type"::Usage);
-                // Stop KVS001.job
-                NoOfData := Count;
             end;
         }
     }

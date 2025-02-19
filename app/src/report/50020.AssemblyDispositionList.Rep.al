@@ -57,6 +57,11 @@ report 50020 "HISAssembly Disposition List"
                 column(RemainingQty_AssemblyLine; "Remaining Quantity") { }
                 column(UOMCode_AssemblyLine; "Unit of Measure Code") { }
 
+                trigger OnPreDataItem()
+                begin
+                    SetFilter("Remaining Quantity", '<>0');
+                end;
+
                 trigger OnAfterGetRecord()
                 begin
                     Clear(BinContent);
@@ -68,11 +73,6 @@ report 50020 "HISAssembly Disposition List"
                         BinContent.SetRange(Default, true);
                         if BinContent.FindFirst() then;
                     end;
-                end;
-
-                trigger OnPreDataItem()
-                begin
-                    SetFilter("Remaining Quantity", '<>0');
                 end;
             }
             dataitem(SparePart; "HISAssembly Spare Part")

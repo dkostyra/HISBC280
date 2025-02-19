@@ -60,11 +60,6 @@ table 50002 "HISCustomer Reference"
         fieldgroup(DropDown; "Customer Reference No.", "Customer No.", "Customer Name") { }
     }
 
-    trigger OnDelete()
-    begin
-        CheckCustomerReferenceIsUsed();
-    end;
-
     trigger OnInsert()
     begin
         CheckIfCustomerReferenceAlreadyExists();
@@ -77,6 +72,11 @@ table 50002 "HISCustomer Reference"
         CheckIfCustomerReferenceAlreadyExists();
         "User ID last modified" := CopyStr(UserId, 1, MaxStrLen("User ID last modified"));
         "Date last modified" := Today;
+    end;
+
+    trigger OnDelete()
+    begin
+        CheckCustomerReferenceIsUsed();
     end;
 
     trigger OnRename()

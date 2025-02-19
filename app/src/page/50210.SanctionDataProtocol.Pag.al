@@ -147,17 +147,17 @@ page 50210 "HISSanction Data Protocol"
         }
     }
 
-    trigger OnAfterGetCurrRecord()
-    begin
-        CheckStatus();
-    end;
-
     trigger OnAfterGetRecord()
     begin
         CheckStatus();
     end;
 
     trigger OnModifyRecord(): Boolean
+    begin
+        CheckStatus();
+    end;
+
+    trigger OnAfterGetCurrRecord()
     begin
         CheckStatus();
     end;

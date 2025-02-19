@@ -13,6 +13,11 @@ report 50600 "HISCreate Job Forecast Batch"
             DataItemTableView = where(Status = const(Open));
             RequestFilterFields = "No.", "KVSPSAResponsibility Center", "Person Responsible";
 
+            trigger OnPreDataItem()
+            begin
+                GlobalFirstNo := '';
+            end;
+
             trigger OnAfterGetRecord()
             var
                 KVSPSAJobForecastHeader: Record "KVSPSAJob Forecast Header";
@@ -57,11 +62,6 @@ report 50600 "HISCreate Job Forecast Batch"
                         Message(SucessMsg, GlobalFirstNo, GlobalKVSPSAJobForecastHeader."No.")
                     else
                         Message(SucessSingleMsg, GlobalFirstNo);
-            end;
-
-            trigger OnPreDataItem()
-            begin
-                GlobalFirstNo := '';
             end;
         }
     }

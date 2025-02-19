@@ -28,11 +28,6 @@ pageextension 50245 HISKVSPSATimeStatistics extends "KVSPSATime Statistics"
         }
     }
 
-    var
-        HolidayBalance: Decimal;
-        MonthBalance: Decimal;
-        PlanMonth: Decimal;
-
     trigger OnAfterGetRecord()
     var
         HISTVTimeCalculations: Codeunit HISTVTimeCalculations;
@@ -41,4 +36,9 @@ pageextension 50245 HISKVSPSATimeStatistics extends "KVSPSATime Statistics"
         HolidayBalance := HISTVTimeCalculations.GetHolidayBalance(GlobalResNo, Rec."Period Start");
         MonthBalance := HISTVTimeCalculations.GetMonthBalance(GlobalResNo, Rec."Period Start");
     end;
+
+    var
+        HolidayBalance: Decimal;
+        MonthBalance: Decimal;
+        PlanMonth: Decimal;
 }

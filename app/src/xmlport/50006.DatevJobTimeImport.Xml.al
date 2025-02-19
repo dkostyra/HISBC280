@@ -91,11 +91,6 @@ xmlport 50006 "HISDatev Job Time Import"
     {
     }
 
-    trigger OnPostXmlPort()
-    begin
-        Message(SuccessNoOfLinesImportedMsg, i);
-    end;
-
     trigger OnPreXmlPort()
     begin
         rJobTimeJnlLine.SetRange("Journal Template Name", TemplateName);
@@ -104,6 +99,11 @@ xmlport 50006 "HISDatev Job Time Import"
             iNextLineNo := rJobTimeJnlLine."Line No." + 10000
         else
             iNextLineNo := 10000;
+    end;
+
+    trigger OnPostXmlPort()
+    begin
+        Message(SuccessNoOfLinesImportedMsg, i);
     end;
 
     var

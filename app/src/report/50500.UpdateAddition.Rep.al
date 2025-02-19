@@ -77,16 +77,16 @@ report 50500 HISUpdateAddition
                     DataItemLink = "Job No." = field("Job No."), "Version No." = field("Version No."), "Job Budget Name" = field("Job Budget Name");
                     DataItemTableView = sorting("Job No.");
 
+                    trigger OnPreDataItem()
+                    begin
+                        LockTable();
+                    end;
+
                     trigger OnAfterGetRecord()
                     begin
                         if Type = Type::"Work Package" then
                             Validate("Direct Unit Cost (LCY)");
                         Modify(false);
-                    end;
-
-                    trigger OnPreDataItem()
-                    begin
-                        LockTable();
                     end;
                 }
                 dataitem("PSA Job Budget Line"; "KVSPSA Job Budget Line")
@@ -94,15 +94,15 @@ report 50500 HISUpdateAddition
                     DataItemLink = "Job No." = field("Job No."), "Version No." = field("Version No."), "Job Budget Name" = field("Job Budget Name");
                     DataItemTableView = sorting("Job No.", "Job Budget Name", "Version No.", "PSP Line No.", "Line No.") where("No." = filter(<> ''));
 
+                    trigger OnPreDataItem()
+                    begin
+                        LockTable();
+                    end;
+
                     trigger OnAfterGetRecord()
                     begin
                         Validate("Direct Unit Cost (LCY)");
                         Modify(false);
-                    end;
-
-                    trigger OnPreDataItem()
-                    begin
-                        LockTable();
                     end;
                 }
 
@@ -119,14 +119,14 @@ report 50500 HISUpdateAddition
                 DataItemLink = "Job No." = field("No.");
                 DataItemTableView = sorting("Job No.");
 
-                trigger OnAfterGetRecord()
-                begin
-                    Modify(false);
-                end;
-
                 trigger OnPreDataItem()
                 begin
                     LockTable();
+                end;
+
+                trigger OnAfterGetRecord()
+                begin
+                    Modify(false);
                 end;
             }
 
@@ -137,14 +137,14 @@ report 50500 HISUpdateAddition
                 DataItemLink = "Job No." = field("No.");
                 DataItemTableView = sorting("Job No.");
 
-                trigger OnAfterGetRecord()
-                begin
-                    Modify(false);
-                end;
-
                 trigger OnPreDataItem()
                 begin
                     LockTable();
+                end;
+
+                trigger OnAfterGetRecord()
+                begin
+                    Modify(false);
                 end;
             }
             dataitem("Job Forecast Detail Line"; HISJobForecastDetailLine)
@@ -152,14 +152,14 @@ report 50500 HISUpdateAddition
                 DataItemLink = "Job No." = field("No.");
                 DataItemTableView = sorting("Job No.");
 
-                trigger OnAfterGetRecord()
-                begin
-                    Modify(false);
-                end;
-
                 trigger OnPreDataItem()
                 begin
                     LockTable();
+                end;
+
+                trigger OnAfterGetRecord()
+                begin
+                    Modify(false);
                 end;
             }
             dataitem("PSA Job Account Entry"; "KVSPSA Job Account Entry")
@@ -167,26 +167,20 @@ report 50500 HISUpdateAddition
                 DataItemLink = "Job No." = field("No.");
                 DataItemTableView = sorting("Job No.");
 
-                trigger OnAfterGetRecord()
-                begin
-                    Modify(false);
-                end;
-
                 trigger OnPreDataItem()
                 begin
                     LockTable();
+                end;
+
+                trigger OnAfterGetRecord()
+                begin
+                    Modify(false);
                 end;
             }
         }
     }
 
     labels { }
-
-    trigger OnPostReport()
-    begin
-        if not GlobalHideMessage then
-            Message(SuccessMsg);
-    end;
 
     trigger OnPreReport()
     begin
@@ -195,7 +189,14 @@ report 50500 HISUpdateAddition
                 Error('');
         UserSetup.Get(UserId);
         UserSetup.TestField("HISEdit Job Closing", true);
+        UserSetup.TestField("HISAllow Job Status Change", true);
         BindSubscription(UpdateAdditionManualSubscribers);
+    end;
+
+    trigger OnPostReport()
+    begin
+        if not GlobalHideMessage then
+            Message(SuccessMsg);
     end;
 
     var

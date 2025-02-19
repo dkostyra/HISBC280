@@ -4209,6 +4209,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field CSV - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 462835751 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>CSV Delimiter</source>
+          <target>CSV Trennzeichen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field CSV Delimiter - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2422338026 - Field 995090288 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Date Filter</source>
           <target>Datumsfilter</target>
@@ -14141,7 +14147,7 @@
         </trans-unit>
         <trans-unit id="Page 154275783 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Ledger Addition Entries</source>
-          <target>Projektposten Zuschalgssätze</target>
+          <target>Projektposten Zuschlagssätze</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerEntryAdd - Property Caption</note>
         </trans-unit>

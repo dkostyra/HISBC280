@@ -12,6 +12,46 @@ report 50053 HISX2Excel
         {
             DataItemTableView = sorting(Number) where(Number = const(1));
 
+            trigger OnPreDataItem()
+            var
+                csvHandler: Codeunit "X2Excel CSV Handler";
+                ImportReportNo: Integer;
+            begin
+                RecIDCol := GetRecIDCol();
+                if bImport then begin
+
+                    Clear(TempExcelBuf);
+                    TempExcelBuf.DeleteAll();
+                    if ExMapHeader.CSV then
+                        csvHandler.ImportCSVToExcelBuffer(ExMapHeader, TempExcelBuf)
+                    else
+                        ImportExcelFile();
+                    if not ExMapHeader."Import Only" then begin
+                        if not ExMapHeader."No Header Info" then begin
+                            TempExcelBuf.Get(1, 2);
+                            Evaluate(ImportReportNo, TempExcelBuf."Cell Value as Text");
+                            if ImportReportNo <> ReportNo then
+                                Error(WrongFileErr, ImportReportNo, ReportNo);
+                        end;
+                        ImportFields();
+                    end else
+                        ImportOnlyFields();
+                    TempExcelBuf.CloseBook();
+                end else begin
+                    if ExMapHeader."No Header Info" then
+                        Row := 1
+                    else
+                        Row := 6;
+                    NextColumn := 1;
+                    SetHeadlines();
+                end;
+                if ((StrPos(ExMapHeader."View Formula", '%1') <> 0) and (ParameterValue = '')) then
+                    Error('Bitte Parameterwert angeben');
+                if ((StrPos(ExMapHeader."View Formula", '%6') <> 0) and (DateFilterText = '')) then
+                    Error('Bitte Datumsfilter angeben');
+                PeriodFilterText := GetPeriodFilterText();
+            end;
+
             trigger OnAfterGetRecord()
             var
                 RecRef: RecordRef;
@@ -216,46 +256,6 @@ report 50053 HISX2Excel
                     end else
                         Error(NoRecFoundInFilterErr, RecRef.GetFilters);
                 end;
-            end;
-
-            trigger OnPreDataItem()
-            var
-                csvHandler: Codeunit "X2Excel CSV Handler";
-                ImportReportNo: Integer;
-            begin
-                RecIDCol := GetRecIDCol();
-                if bImport then begin
-
-                    Clear(TempExcelBuf);
-                    TempExcelBuf.DeleteAll();
-                    if ExMapHeader.CSV then
-                        csvHandler.ImportCSVToExcelBuffer(ExMapHeader, TempExcelBuf)
-                    else
-                        ImportExcelFile();
-                    if not ExMapHeader."Import Only" then begin
-                        if not ExMapHeader."No Header Info" then begin
-                            TempExcelBuf.Get(1, 2);
-                            Evaluate(ImportReportNo, TempExcelBuf."Cell Value as Text");
-                            if ImportReportNo <> ReportNo then
-                                Error(WrongFileErr, ImportReportNo, ReportNo);
-                        end;
-                        ImportFields();
-                    end else
-                        ImportOnlyFields();
-                    TempExcelBuf.CloseBook();
-                end else begin
-                    if ExMapHeader."No Header Info" then
-                        Row := 1
-                    else
-                        Row := 6;
-                    NextColumn := 1;
-                    SetHeadlines();
-                end;
-                if ((StrPos(ExMapHeader."View Formula", '%1') <> 0) and (ParameterValue = '')) then
-                    Error('Bitte Parameterwert angeben');
-                if ((StrPos(ExMapHeader."View Formula", '%6') <> 0) and (DateFilterText = '')) then
-                    Error('Bitte Datumsfilter angeben');
-                PeriodFilterText := GetPeriodFilterText();
             end;
         }
     }

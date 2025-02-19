@@ -27,6 +27,14 @@ report 50602 "HISSet Job Status to Completed"
             DataItemTableView = sorting(Status) where(Status = filter(Open), "KVSPSAClosing Invoice created" = const(true));
             RequestFilterFields = "No.";
 
+            trigger OnPreDataItem()
+            begin
+                SetFilter("HISPostings Allowed Until", '<=%1', EndDate);
+
+                if Count > 0 then
+                    Factor := Round(9999 / Count, 1);
+            end;
+
             trigger OnAfterGetRecord()
             begin
                 Counter += 1;
@@ -60,14 +68,6 @@ report 50602 "HISSet Job Status to Completed"
             trigger OnPostDataItem()
             begin
                 Window.Close();
-            end;
-
-            trigger OnPreDataItem()
-            begin
-                SetFilter("HISPostings Allowed Until", '<=%1', EndDate);
-
-                if Count > 0 then
-                    Factor := Round(9999 / Count, 1);
             end;
         }
     }

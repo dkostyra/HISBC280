@@ -130,17 +130,17 @@ pageextension 50110 "HISContact List" extends "Contact List"
         VendorFilter.SetVendorFilter(Rec);
     end;
 
-    var
-        UserManagement: Codeunit HISUserManagement;
-        GlobalLastJobNo: Code[20];
-        GlobalLastJobDescription: Text[100];
-
     trigger OnAfterGetRecord()
     begin
         Rec.CalcFields("HISLast Purchase Invoice No.");
         GlobalLastJobNo := GetLastJobNoPurch();
         GlobalLastJobDescription := GetJobDescription();
     end;
+
+    var
+        UserManagement: Codeunit HISUserManagement;
+        GlobalLastJobNo: Code[20];
+        GlobalLastJobDescription: Text[100];
 
     local procedure GetJobDescription(): Text[100]
     var

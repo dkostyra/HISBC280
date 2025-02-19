@@ -171,21 +171,6 @@ page 50101 "HISHR Job Time Activities"
         }
     }
 
-    trigger OnAfterGetRecord()
-    begin
-        // START PSA005.stw
-        if UserHasReadPermission then begin
-            Rec.CalcFields("Res. Capacity t. Week", "Res. Capacity l. Week");
-
-            if Rec."Res. Capacity t. Week" > 0 then
-                PercThisWeek := Rec."Time Qty. this Week" / Rec."Res. Capacity t. Week";
-
-            if Rec."Res. Capacity l. Week" > 0 then
-                PercLastWeek := Rec."Time Qty. last Week" / Rec."Res. Capacity l. Week";
-        end;
-        // STOP PSA005.stw
-    end;
-
     trigger OnOpenPage()
     var
         JobTimeLedgerEntryLoc: Record KVSPSAJobTimeLedgerEntry;
@@ -206,6 +191,21 @@ page 50101 "HISHR Job Time Activities"
         PercLastWeek := 0;
 
         UserHasReadPermission := ResCapacityEntryLoc.ReadPermission and JobTimeLedgerEntryLoc.ReadPermission;
+    end;
+
+    trigger OnAfterGetRecord()
+    begin
+        // START PSA005.stw
+        if UserHasReadPermission then begin
+            Rec.CalcFields("Res. Capacity t. Week", "Res. Capacity l. Week");
+
+            if Rec."Res. Capacity t. Week" > 0 then
+                PercThisWeek := Rec."Time Qty. this Week" / Rec."Res. Capacity t. Week";
+
+            if Rec."Res. Capacity l. Week" > 0 then
+                PercLastWeek := Rec."Time Qty. last Week" / Rec."Res. Capacity l. Week";
+        end;
+        // STOP PSA005.stw
     end;
 
     var

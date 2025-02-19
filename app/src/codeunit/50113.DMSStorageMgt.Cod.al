@@ -244,6 +244,12 @@ codeunit 50113 HISDMSStorageMgt
     end;
     #endregion
     #region GetTransaction
+
+    var
+        DocStorageSetup: Record KVSDMSDocumentStorageSetup;
+        ResultList: List of [Text];
+        InitializedStorageSetup: Boolean;
+
     local procedure GetTransaction(var SourceTable: RecordRef; var Result: Text)
     begin
         case SourceTable.Number of
@@ -710,10 +716,5 @@ codeunit 50113 HISDMSStorageMgt
 
         exit(DocStorageSetup."Multivalue Separator");
     end;
-
-    var
-        DocStorageSetup: Record KVSDMSDocumentStorageSetup;
-        ResultList: List of [Text];
-        InitializedStorageSetup: Boolean;
     #endregion
 }

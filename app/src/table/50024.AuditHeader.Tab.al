@@ -678,6 +678,12 @@ table 50024 "HISAudit Header"
         key(Key2; "Audit Type Code", "Audit Type", "Audit Reference") { }
     }
 
+    trigger OnInsert()
+    begin
+        "User ID" := CopyStr(UserId, 1, MaxStrLen("User ID"));
+        Date := Today;
+    end;
+
     trigger OnDelete()
     var
         AuditLine: Record "HISAudit Line";
@@ -685,12 +691,6 @@ table 50024 "HISAudit Header"
         TestField(Status, Status::Open);
         AuditLine.SetRange("Audit No.", "No.");
         AuditLine.DeleteAll();
-    end;
-
-    trigger OnInsert()
-    begin
-        "User ID" := CopyStr(UserId, 1, MaxStrLen("User ID"));
-        Date := Today;
     end;
 
     var

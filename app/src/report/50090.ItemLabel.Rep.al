@@ -63,6 +63,12 @@ report 50090 "HISItem Label"
                 column(OutputNo; Number) { }
                 column(RowNo; RowNo) { }
 
+                trigger OnPreDataItem()
+                begin
+                    NoOfLoops := Abs(NoOfLabels);
+                    SetRange(Number, 1, NoOfLoops);
+                end;
+
                 trigger OnAfterGetRecord()
                 begin
                     if (CopyStr(TempItem."No.", 1, 6) = SuffixTok) and (Number > 1) then
@@ -101,13 +107,14 @@ report 50090 "HISItem Label"
                         end;
                     end;
                 end;
-
-                trigger OnPreDataItem()
-                begin
-                    NoOfLoops := Abs(NoOfLabels);
-                    SetRange(Number, 1, NoOfLoops);
-                end;
             }
+
+            trigger OnPreDataItem()
+            begin
+                SetRange(Number, 1, TempItem.Count);
+                ColumnNo := 0;
+                RowNo := 1;
+            end;
 
             trigger OnAfterGetRecord()
             begin
@@ -115,13 +122,6 @@ report 50090 "HISItem Label"
                     TempItem.FindFirst()
                 else
                     TempItem.Next();
-            end;
-
-            trigger OnPreDataItem()
-            begin
-                SetRange(Number, 1, TempItem.Count);
-                ColumnNo := 0;
-                RowNo := 1;
             end;
         }
     }

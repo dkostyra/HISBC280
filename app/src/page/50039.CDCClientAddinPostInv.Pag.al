@@ -30,28 +30,6 @@ page 50039 HISCDCClientAddinPostInv
         }
     }
 
-    trigger OnAfterGetRecord()
-    begin
-        if (Rec."No." <> xRec."No.") then begin
-            Document.SetCurrentKey("Created Doc. Table No.", "Created Doc. Subtype", "Created Doc. No.", "Created Doc. Ref. No.");
-            Document.SetRange("Created Doc. Table No.", Database::"Purch. Inv. Header");
-            Document.SetRange("Created Doc. No.", Rec."No.");
-            Document.SetFilter("File Type", '%1|%2', Document."File Type"::OCR, Document."File Type"::XML);
-            Document.SetFilter("Related Document No.", '=%1', '');
-            if not Document.FindFirst() then
-                Clear(Document)
-            else begin
-                SetDropdownMenu();
-                UpdateImage();
-                SendCommand(CaptureXmlDoc);
-            end;
-        end else
-            if (SendAllPendingCommands and (not CaptureXmlDoc.IsEmpty())) then begin
-                SendAllPendingCommands := false;
-                SendCommand(CaptureXmlDoc);
-            end;
-    end;
-
     trigger OnOpenPage()
     var
         PercentageWidth: Decimal;
@@ -82,6 +60,28 @@ page 50039 HISCDCClientAddinPostInv
 
             CaptureAddinLib.BuildSetAddInWidthCommand(AddInPixelWidth, CaptureXmlDoc);
         end;
+    end;
+
+    trigger OnAfterGetRecord()
+    begin
+        if (Rec."No." <> xRec."No.") then begin
+            Document.SetCurrentKey("Created Doc. Table No.", "Created Doc. Subtype", "Created Doc. No.", "Created Doc. Ref. No.");
+            Document.SetRange("Created Doc. Table No.", Database::"Purch. Inv. Header");
+            Document.SetRange("Created Doc. No.", Rec."No.");
+            Document.SetFilter("File Type", '%1|%2', Document."File Type"::OCR, Document."File Type"::XML);
+            Document.SetFilter("Related Document No.", '=%1', '');
+            if not Document.FindFirst() then
+                Clear(Document)
+            else begin
+                SetDropdownMenu();
+                UpdateImage();
+                SendCommand(CaptureXmlDoc);
+            end;
+        end else
+            if (SendAllPendingCommands and (not CaptureXmlDoc.IsEmpty())) then begin
+                SendAllPendingCommands := false;
+                SendCommand(CaptureXmlDoc);
+            end;
     end;
 
     var

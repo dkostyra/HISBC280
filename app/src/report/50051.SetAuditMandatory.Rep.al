@@ -13,6 +13,11 @@ report 50051 "HISSet Audit Mandatory"
         {
             DataItemTableView = sorting("Document Type", "No.") order(ascending) where("Document Type" = const(Invoice), HISFinishEntry = const(true), "HISAudit mandatory" = const(false), "HISaWF - Project No." = filter(<> ''));
 
+            trigger OnPreDataItem()
+            begin
+                SetRange("Document Date", WorkDate());
+            end;
+
             trigger OnAfterGetRecord()
             var
                 rJob: Record Job;
@@ -51,11 +56,6 @@ report 50051 "HISSet Audit Mandatory"
                         Modify();
                         NewAuditManagement.CreateAuditFct(Enum::HISAuditType::Vendor, "Buy-from Vendor No.", Enum::HISAuditDocumentType::"Purchase Invoice", "No.", AuditSeq."Audit Type Code", dDateBegin, "HISaWF - Project No.");
                     end;
-            end;
-
-            trigger OnPreDataItem()
-            begin
-                SetRange("Document Date", WorkDate());
             end;
         }
     }

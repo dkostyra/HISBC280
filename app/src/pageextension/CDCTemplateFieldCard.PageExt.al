@@ -57,6 +57,17 @@ pageextension 50639 "HISCDC Template Field Card" extends "CDC Template Field Car
 #pragma warning restore AL0432
                     Editable = Rec.Type = Rec.Type::Line;
 
+                    trigger OnValidate()
+                    var
+                        CDCDocumentCategory: Record "CDC Document Category";
+                        CDCTemplate: Record "CDC Template";
+                    begin
+                        CDCTemplate.Get(Rec."Template No.");
+                        CDCDocumentCategory.Get(CDCTemplate."Category Code");
+                        Rec.Validate("HISCompare with Line Field No.", RecIDMgt.GetFieldID(CDCDocumentCategory."Destination Line Table No.", CompareLineField));
+                        CurrPage.Update(true);
+                    end;
+
                     trigger OnLookup(var Text: Text): Boolean
                     var
                         CDCDocumentCategory: Record "CDC Document Category";
@@ -68,17 +79,6 @@ pageextension 50639 "HISCDC Template Field Card" extends "CDC Template Field Car
                         CDCTemplate.Get(Rec."Template No.");
                         CDCDocumentCategory.Get(CDCTemplate."Category Code");
                         exit(RecIDMgt.LookupField(Text, CDCDocumentCategory."Destination Line Table No.", false));
-                    end;
-
-                    trigger OnValidate()
-                    var
-                        CDCDocumentCategory: Record "CDC Document Category";
-                        CDCTemplate: Record "CDC Template";
-                    begin
-                        CDCTemplate.Get(Rec."Template No.");
-                        CDCDocumentCategory.Get(CDCTemplate."Category Code");
-                        Rec.Validate("HISCompare with Line Field No.", RecIDMgt.GetFieldID(CDCDocumentCategory."Destination Line Table No.", CompareLineField));
-                        CurrPage.Update(true);
                     end;
                 }
                 field(HISToleranceallowedAbsolute; Rec.HISToleranceallowedAbsolute)
@@ -105,12 +105,6 @@ pageextension 50639 "HISCDC Template Field Card" extends "CDC Template Field Car
         }
     }
 
-    var
-        RecIDMgt: Codeunit "CDC Record ID Mgt.";
-        IsOrderConfirmation: Boolean;
-        CompareHeaderField: Text[250];
-        CompareLineField: Text[250];
-
     trigger OnAfterGetRecord()
     var
         CDCDocumentCategory: Record "CDC Document Category";
@@ -128,6 +122,12 @@ pageextension 50639 "HISCDC Template Field Card" extends "CDC Template Field Car
         CompareHeaderField := '';
         CompareLineField := '';
     end;
+
+    var
+        RecIDMgt: Codeunit "CDC Record ID Mgt.";
+        IsOrderConfirmation: Boolean;
+        CompareHeaderField: Text[250];
+        CompareLineField: Text[250];
 
     [Obsolete('Use Default GetDestFieldCaption from CDC,', '23.1')]
     local procedure HISGetDestFieldCaption(FieldType: option Header,Line) FieldCap: Text[250]

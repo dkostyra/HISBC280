@@ -12,6 +12,14 @@ report 50105 "Build up Individual Commission"
             DataItemTableView = sorting("No.") where("HISFinal Invoice Created" = const(true));
             RequestFilterFields = "No.", "Person Responsible", Status, "KVSPSAClosing Date";
 
+            trigger OnPreDataItem()
+            begin
+                if DocDateFilterVar <> '' then
+                    SetFilter("HISPostings Allowed Until", DocDateFilterVar)
+                else
+                    SetRange("HISPostings Allowed Until");
+            end;
+
             trigger OnAfterGetRecord()
             var
                 KVSKBACommissionJournalLine: Record KVSKBACommissionJournalLine;
@@ -30,14 +38,6 @@ report 50105 "Build up Individual Commission"
                     KVSKBACommissionJournalLine.Insert(true);
                     NextLineNo := NextLineNo + 10000;
                 end;
-            end;
-
-            trigger OnPreDataItem()
-            begin
-                if DocDateFilterVar <> '' then
-                    SetFilter("HISPostings Allowed Until", DocDateFilterVar)
-                else
-                    SetRange("HISPostings Allowed Until");
             end;
         }
     }
@@ -118,11 +118,6 @@ report 50105 "Build up Individual Commission"
 
     labels { }
 
-    trigger OnPostReport()
-    begin
-        Window.Close();
-    end;
-
     trigger OnPreReport()
     var
         comJnlLineLoc: Record KVSKBACommissionJournalLine;
@@ -146,6 +141,11 @@ report 50105 "Build up Individual Commission"
         Text010 + '\' +
         Text011 + '\' +
         Text012);
+    end;
+
+    trigger OnPostReport()
+    begin
+        Window.Close();
     end;
 
     var

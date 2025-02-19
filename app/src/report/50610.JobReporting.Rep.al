@@ -282,6 +282,13 @@ report 50610 "HISJob Reporting"
                 }
                 column(EntryNo_CLE; "Entry No.") { }
 
+                trigger OnPreDataItem()
+                begin
+                    SetFilter("Posting Date", DateFilter);
+                    if ReportLayoutType = ReportLayoutType::Slim then
+                        CurrReport.Break();
+                end;
+
                 trigger OnAfterGetRecord()
                 var
                     DetailedCustLedgEntryLoc: Record "Detailed Cust. Ledg. Entry";
@@ -298,13 +305,6 @@ report 50610 "HISJob Reporting"
                             LastClosingDate := DetailedCustLedgEntryLoc."Posting Date";
                         end;
                     end;
-                end;
-
-                trigger OnPreDataItem()
-                begin
-                    SetFilter("Posting Date", DateFilter);
-                    if ReportLayoutType = ReportLayoutType::Slim then
-                        CurrReport.Break();
                 end;
             }
             dataitem(AccScheduleName; "KVSPSAJob Acc. Schedule Name")
@@ -340,6 +340,13 @@ report 50610 "HISJob Reporting"
                         {
                             AutoCalcField = false;
                         }
+
+                        trigger OnPreDataItem()
+                        begin
+                            SetRange("Column Layout Name", JobReportingSetup."Job Column Layout Name");
+
+                            LineSkipped := true;
+                        end;
 
                         trigger OnAfterGetRecord()
                         begin
@@ -400,14 +407,19 @@ report 50610 "HISJob Reporting"
                             if LineSkipped then
                                 LineShadowed := not LineShadowed;
                         end;
-
-                        trigger OnPreDataItem()
-                        begin
-                            SetRange("Column Layout Name", JobReportingSetup."Job Column Layout Name");
-
-                            LineSkipped := true;
-                        end;
                     }
+
+                    trigger OnPreDataItem()
+                    begin
+                        PageGroupNo := NextPageGroupNo;
+
+                        SetFilter("Date Filter", Job.GetFilter("Posting Date Filter"));
+                        SetFilter("Dimension 1 Filter", Dim1Filter);
+                        SetFilter("Dimension 2 Filter", Dim2Filter);
+                        SetFilter("Dimension 3 Filter", Dim3Filter);
+                        SetFilter("Dimension 4 Filter", Dim4Filter);
+                        SetFilter("Job Filter", Job."No.");
+                    end;
 
                     trigger OnAfterGetRecord()
                     begin
@@ -429,19 +441,17 @@ report 50610 "HISJob Reporting"
                         else
                             LineShadowed := false;
                     end;
-
-                    trigger OnPreDataItem()
-                    begin
-                        PageGroupNo := NextPageGroupNo;
-
-                        SetFilter("Date Filter", Job.GetFilter("Posting Date Filter"));
-                        SetFilter("Dimension 1 Filter", Dim1Filter);
-                        SetFilter("Dimension 2 Filter", Dim2Filter);
-                        SetFilter("Dimension 3 Filter", Dim3Filter);
-                        SetFilter("Dimension 4 Filter", Dim4Filter);
-                        SetFilter("Job Filter", Job."No.");
-                    end;
                 }
+
+                trigger OnPreDataItem()
+                begin
+                    if ReportLayoutType = ReportLayoutType::Slim then
+                        CurrReport.Break();
+                    SetRange(Name, JobReportingSetup."Job Acc. Schedule Name");
+                    PageGroupNo := 1;
+                    NextPageGroupNo := 1;
+                    ShowErrorKVSPSAJobAccSchCellCalcErrType := Enum::KVSPSAJobAccSchCellCalcErrType::None;
+                end;
 
                 trigger OnAfterGetRecord()
                 begin
@@ -453,16 +463,6 @@ report 50610 "HISJob Reporting"
                         AnalysisView."Dimension 1 Code" := GeneralLedgerSetup."Global Dimension 1 Code";
                         AnalysisView."Dimension 2 Code" := GeneralLedgerSetup."Global Dimension 2 Code";
                     end;
-                end;
-
-                trigger OnPreDataItem()
-                begin
-                    if ReportLayoutType = ReportLayoutType::Slim then
-                        CurrReport.Break();
-                    SetRange(Name, JobReportingSetup."Job Acc. Schedule Name");
-                    PageGroupNo := 1;
-                    NextPageGroupNo := 1;
-                    ShowErrorKVSPSAJobAccSchCellCalcErrType := Enum::KVSPSAJobAccSchCellCalcErrType::None;
                 end;
             }
             dataitem(DIKVSPSAGLIntegrationCode; "KVSPSAG/L Integration Code")
@@ -486,6 +486,11 @@ report 50610 "HISJob Reporting"
                         "HISText for Job Reporting" := Description;
                 end;
             }
+
+            trigger OnPreDataItem()
+            begin
+                SetFilter("Posting Date Filter", DateFilter);
+            end;
 
             trigger OnAfterGetRecord()
             var
@@ -559,11 +564,6 @@ report 50610 "HISJob Reporting"
                             LastReportLayoutType := ReportLayoutType;
                         end;
                 end;
-            end;
-
-            trigger OnPreDataItem()
-            begin
-                SetFilter("Posting Date Filter", DateFilter);
             end;
         }
     }

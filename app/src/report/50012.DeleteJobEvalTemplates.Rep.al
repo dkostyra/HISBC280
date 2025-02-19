@@ -18,16 +18,16 @@ report 50012 "HISDelete Job Eval. Templates"
             DataItemTableView = sorting("Job No.", "Evaluation Book Code", "Posting Period");
             RequestFilterFields = "Job No.", "Evaluation Book Code", "Posting Period";
 
-            trigger OnAfterGetRecord()
-            begin
-                CurrReport.Break();
-            end;
-
             trigger OnPreDataItem()
             begin
                 if Confirm(DeleteTemplatesQst, false) then
                     if not IsEmpty then
                         DeleteAll(true);
+            end;
+
+            trigger OnAfterGetRecord()
+            begin
+                CurrReport.Break();
             end;
         }
     }

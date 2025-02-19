@@ -28,9 +28,6 @@ pageextension 50078 "HISGeneral Posting Setup" extends "General Posting Setup"
         }
     }
 
-    var
-        PostInvAdjmtAccountsVisible: Boolean;
-
     trigger OnOpenPage()
     var
         InventorySetupLoc: Record "Inventory Setup";
@@ -38,4 +35,7 @@ pageextension 50078 "HISGeneral Posting Setup" extends "General Posting Setup"
         InventorySetupLoc.Get();
         PostInvAdjmtAccountsVisible := InventorySetupLoc.HISPostInvAdjmtwithChanges;
     end;
+
+    var
+        PostInvAdjmtAccountsVisible: Boolean;
 }

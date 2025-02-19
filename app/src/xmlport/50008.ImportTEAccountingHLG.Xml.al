@@ -117,6 +117,15 @@ xmlport 50008 "HISImport TE Accounting HLG"
                 begin
                     KFZCode := '';
                 end;
+
+                trigger OnBeforeInsertRecord()
+                begin
+
+                    "Gen. Journal Line"."Line No." := LineNo + 10000;
+                    LineNo := "Gen. Journal Line"."Line No.";
+                    "Gen. Journal Line"."Journal Template Name" := GenJnlTemplName;
+                    "Gen. Journal Line"."Journal Batch Name" := GenJnlBatchName;
+                end;
                 // TODO HIS, ggf. Funktionalität auslagern: Check, if still necessary
                 // --> Neues Modul einsetzbar? Import Datei gleich?
                 trigger OnAfterInsertRecord()
@@ -154,15 +163,6 @@ xmlport 50008 "HISImport TE Accounting HLG"
                         CheckCostCenter(KFZCode);
                         "Gen. Journal Line".Modify;
                     end;
-                end;
-
-                trigger OnBeforeInsertRecord()
-                begin
-
-                    "Gen. Journal Line"."Line No." := LineNo + 10000;
-                    LineNo := "Gen. Journal Line"."Line No.";
-                    "Gen. Journal Line"."Journal Template Name" := GenJnlTemplName;
-                    "Gen. Journal Line"."Journal Batch Name" := GenJnlBatchName;
                 end;
             }
         }

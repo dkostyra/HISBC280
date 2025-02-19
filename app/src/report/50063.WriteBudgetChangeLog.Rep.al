@@ -11,10 +11,6 @@ report 50063 "HISWrite Budget Change Log"
     {
         dataitem("Change Log Entry"; "Change Log Entry")
         {
-            trigger OnAfterGetRecord()
-            begin
-                BudgetEntry.InsertNewRecord("Change Log Entry");
-            end;
 
             trigger OnPreDataItem()
             begin
@@ -25,6 +21,11 @@ report 50063 "HISWrite Budget Change Log"
                 if BudgetEntry.FindLast() then
                     SetFilter("Entry No.", '>%1', BudgetEntry."Change Log Entry No.");
                 BudgetEntry.Reset();
+            end;
+
+            trigger OnAfterGetRecord()
+            begin
+                BudgetEntry.InsertNewRecord("Change Log Entry");
             end;
         }
     }
