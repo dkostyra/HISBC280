@@ -34,25 +34,43 @@ codeunit 50033 HISUpgradeTagDefinition
             UpgradeTag.SetUpgradeTag(UpdateJobs());
         if not UpgradeTag.HasUpgradeTag(UpdateJobQueue()) then
             UpgradeTag.SetUpgradeTag(UpdateJobQueue());
+        if not UpgradeTag.HasUpgradeTag(InitHRFieldSettingSetup()) then
+            UpgradeTag.SetUpgradeTag(InitHRFieldSettingSetup());
+        if not UpgradeTag.HasUpgradeTag(ReplaceObsoleteFieldsInaWF()) then
+            UpgradeTag.SetUpgradeTag(ReplaceObsoleteFieldsInaWF());
+    end;
+
+    internal procedure ReplaceObsoleteFieldsInaWF(): Code[250]
+    var
+        TagNameLok: Label 'HIS ReplaceObsoleteFieldsInaWF', Locked = true;
+    begin
+        exit(TagNameLok);
+    end;
+
+    internal procedure InitHRFieldSettingSetup(): Code[250]
+    var
+        TagNameLok: Label 'HIS Init HR Fieldsetting Setup', Locked = true;
+    begin
+        exit(TagNameLok);
     end;
 
     internal procedure UpdateJobQueue(): Code[250]
     var
-        TagNameLok: Label 'HIS Update Job Queue for SAP Absence';
+        TagNameLok: Label 'HIS Update Job Queue for SAP Absence', Locked = true;
     begin
         exit(TagNameLok);
     end;
 
     internal procedure UpdateJobs(): Code[250]
     var
-        TagNameLok: Label 'HIS Update Adv. Planning Level in Jobs to "Job"';
+        TagNameLok: Label 'HIS Update Adv. Planning Level in Jobs to "Job"', Locked = true;
     begin
         exit(TagNameLok);
     end;
 
     internal procedure UpdateReportSelections(): Code[250]
     var
-        TagNameLok: Label 'HIS Update Report Selections to Master Layout';
+        TagNameLok: Label 'HIS Update Report Selections to Master Layout', Locked = true;
     begin
         exit(TagNameLok);
     end;
@@ -174,5 +192,7 @@ codeunit 50033 HISUpgradeTagDefinition
         PerCompanyUpgradeTags.Add(UpdateReportSelections());
         PerCompanyUpgradeTags.Add(UpdateJobs());
         PerCompanyUpgradeTags.add(UpdateJobQueue());
+        PerCompanyUpgradeTags.Add(InitHRFieldSettingSetup());
+        PerCompanyUpgradeTags.Add(ReplaceObsoleteFieldsInaWF());
     end;
 }
