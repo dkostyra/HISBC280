@@ -26513,7 +26513,7 @@
         </trans-unit>
         <trans-unit id="Enum 1310598125 - EnumValue 3567459362 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Input</source>
-          <target>Einsatz</target>
+          <target>Import</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISExcelMappingFieldType - EnumValue Input - Property Caption</note>
         </trans-unit>
