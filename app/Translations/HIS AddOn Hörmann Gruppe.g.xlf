@@ -3498,20 +3498,40 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Method RunExcelDefinition - NamedType ErrNoMappingFoundLabel</note>
         </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 3133801257 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Only available for Exports</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Company - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2422338026 - Field 3133801257 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Company</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Company - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 487643378 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set to true when you want to import or export CSV Files instad of Excel Files. No Sheet functionality.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field CSV - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Field 487643378 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>CSV Import</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field CSV - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 462835751 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Possible Values: Semicolon [;], Comma [,] and Pipe [|]. Only used vor CSV Import/Export.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field CSV Delimiter - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2422338026 - Field 462835751 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>CSV Delimiter</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field CSV Delimiter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 995090288 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Init Value for Date Filter</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Date Filter - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Field 995090288 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Date Filter</source>
@@ -3543,20 +3563,40 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Detail Table No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 1596065452 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specify the row number where the data container begins.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field First Data Row - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2422338026 - Field 1596065452 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>First Data Row</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field First Data Row - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 1264658323 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set to true if you want to import new Records. All destination primary key fields must be served with valid data. You can use features on Line level to calculate next Line No. or to get a Number out of a No. Series.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Import Only - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Field 1264658323 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Import Only</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Import Only - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 1849301049 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specify the comumn no, which contains data for every record. All records without data in this column will not be imported.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Import Reference Column No. - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2422338026 - Field 1849301049 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Import Reference Column No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Import Reference Column No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 2459737095 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specify the Sheet name to be imported from an Excel file.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Import Sheet Name - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Field 2459737095 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Import Sheet Name</source>
@@ -3567,6 +3607,11 @@
           <source>Key</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Key - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 31410331 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use this field to specify the key Number for sorting primary table.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Key Index - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Field 31410331 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Key Index</source>
@@ -3663,6 +3708,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field New Tab per Record - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 437835620 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Allows to Import Fields without Header Info Validation.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field No Header Info - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2422338026 - Field 437835620 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>No Header Info</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -3727,6 +3777,11 @@
           <source>Offen,Freigegeben</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Status - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 2968160613 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>View Formula is only used for Export. Use for example "WHERE(field name=CONST(%1))". Placeholders: %1=Parameter Value, %6=Date Filter Value, %7=Period Filter Value</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field View Formula - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Field 2968160613 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>View Formula</source>
@@ -10268,16 +10323,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - Action Reopen - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 3955040463 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Category_Process</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - Action Category_Process - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3955040463 - Action 2234406979 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Category_Report</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - Action Category_Report - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 442030181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Excel Mapping List</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -10377,11 +10422,6 @@
           <source>Excel Mappings</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mappings - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2654644390 - Action 4125097576 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Card</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mappings - Action Card - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2654644390 - Action 36190024 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Export</source>
@@ -15128,10 +15168,10 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISX2Excel - Method GetKeyValuesForRecRef - NamedType SubStrTxt</note>
         </trans-unit>
-        <trans-unit id="Report 2645057153 - Method 1418396712 - NamedType 1904354539" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 2645057153 - Method 1908160996 - NamedType 1904354539" size-unit="char" translate="yes" xml:space="preserve">
           <source>Import file</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISX2Excel - Method ImportExcelFile - NamedType ImportFileLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISX2Excel - Method ImportExcelFileToExcelBuffer - NamedType ImportFileLbl</note>
         </trans-unit>
         <trans-unit id="Report 2645057153 - Method 496308052 - NamedType 3051314275" size-unit="char" translate="yes" xml:space="preserve">
           <source>SUM(%1%2:%3%4)</source>
@@ -17217,11 +17257,6 @@
           <source>aWF To-do Activities</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension PSAJobPLRoleCenterExt - Control aWF - To-do Activities - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 3530299767 - NamedType 3752334001" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 3530299767">
-          <source>You must enter an Excel worksheet name.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension 50300.ExcelBuffer.TableExt.al - NamedType Text002</note>
         </trans-unit>
         <trans-unit id="TableExtension 1173187927 - Field 47657272 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
           <source>Description 2</source>

@@ -5,6 +5,8 @@ page 50059 "HISExcel Mappings"
     PageType = List;
     SourceTable = "HISExcel Mapping Header";
     UsageCategory = Lists;
+    Editable = false;
+    CardPageId = 50020;
 
     layout
     {
@@ -68,15 +70,15 @@ page 50059 "HISExcel Mappings"
                     X2Excel.RunModal();
                 end;
             }
-            action(Card)
-            {
-                Caption = 'Card';
-                Image = Edit;
-                trigger OnAction()
-                begin
-                    Page.RunModal(Page::"HISExcel Mapping Card", Rec);
-                end;
-            }
+            // action(Card)
+            // {
+            //     Caption = 'Card';
+            //     Image = Edit;
+            //     trigger OnAction()
+            //     begin
+            //         Page.RunModal(Page::"HISExcel Mapping Card", Rec);
+            //     end;
+            // }
         }
     }
 }

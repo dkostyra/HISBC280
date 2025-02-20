@@ -48,6 +48,8 @@ xmlport 50007 "Excel Mapping Definition ImEx"
                 fieldelement(NoHeaderInfo; "Excel Mapping Header"."No Header Info") { }
                 fieldelement(FirstDataRow; "Excel Mapping Header"."First Data Row") { }
                 fieldelement(ImpRefColumnNo; "Excel Mapping Header"."Import Reference Column No.") { }
+                fieldelement(CSV; "Excel Mapping Header".CSV) { }
+                fieldelement(CSVDelimiter; "Excel Mapping Header"."CSV Delimiter") { }
                 tableelement("Excel Mapping"; "HISExcel Mapping")
                 {
                     LinkFields = "Report No." = field("Nr.");

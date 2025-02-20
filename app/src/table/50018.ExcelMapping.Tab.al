@@ -82,7 +82,13 @@ table 50018 "HISExcel Mapping"
                     if ExcelMappingHeader."Main Field 3 No." <> 0 then
                         "View Formula" := "View Formula" + StrSubstNo(ConstLbl, ExcelMappingHeader."Main Field 3 Name") + '%3)';
                     if ExcelMappingHeader."Main Field 4 No." <> 0 then
-                        "View Formula" := "View Formula" + StrSubstNo(ConstLbl, ExcelMappingHeader."Main Field 3 Name") + '%4)';
+                        "View Formula" := "View Formula" + StrSubstNo(ConstLbl, ExcelMappingHeader."Main Field 4 Name") + '%4)';
+                    if ExcelMappingHeader."Main Field 5 No." <> 0 then
+                        "View Formula" := "View Formula" + StrSubstNo(ConstLbl, ExcelMappingHeader."Main Field 5 Name") + '%5)';
+                    if ExcelMappingHeader."Main Field 6 No." <> 0 then
+                        "View Formula" := "View Formula" + StrSubstNo(ConstLbl, ExcelMappingHeader."Main Field 6 Name") + '%6)';
+                    if ExcelMappingHeader."Main Field 7 No." <> 0 then
+                        "View Formula" := "View Formula" + StrSubstNo(ConstLbl, ExcelMappingHeader."Main Field 7 Name") + '%7)';
                     "View Formula" := CopyStr("View Formula" + ')', 1, MaxStrLen("View Formula"));
                 end else begin
                     ExcelMappingLine.SetRange("Report No.", "Report No.");
@@ -97,6 +103,8 @@ table 50018 "HISExcel Mapping"
                         "Related to Field No. 3" := ExcelMappingLine."Related to Field No. 3";
                         "Related to Field No. 4" := ExcelMappingLine."Related to Field No. 4";
                         "Related to Field No. 5" := ExcelMappingLine."Related to Field No. 5";
+                        "Related to Field No. 6" := ExcelMappingLine."Related to Field No. 6";
+                        "Related to Field No. 7" := ExcelMappingLine."Related to Field No. 7";
                     end;
                 end;
             end;

@@ -2,7 +2,6 @@ codeunit 50030 "Upgrade Step1"
 // Vor Migration im Altsystem
 // - ggf. Artikelpreise löschen ohne Artikelnummer mit Typ Artikel
 
-
 {
     Subtype = Upgrade;
     trigger OnUpgradePerDatabase()
@@ -17,9 +16,9 @@ codeunit 50030 "Upgrade Step1"
 
     trigger OnUpgradePerCompany()
     begin
-        // Nach migration 
+        // Nach migration
 
-        // - Einkauf Einrichtung Preisfundung auf Erweitert 
+        // - Einkauf Einrichtung Preisfundung auf Erweitert
         UpdatePurchSetup();
 
         // - Verkauf Einrichtung Preisfundung auf Erweitert
@@ -50,7 +49,7 @@ codeunit 50030 "Upgrade Step1"
         // Workflow Einirchtung Funktion Aufgabenwarteschlangenposten initialisieren
         //UpdateaWFJobQueue();
 
-        // - OPPlus aktivieren 
+        // - OPPlus aktivieren
         // Continia Lösungsverwaltung Lösung OPPlus aktivieren
         // Mandant Art Produktiv checken
         //ActivateContinia();
@@ -82,11 +81,49 @@ codeunit 50030 "Upgrade Step1"
 
         // Aufgabenwarteschlange SAPAbsence mit Codeunit 60000
         UpdateJobQueue();
-
+        // HR Feldprüfung initialisieren
+        InitHRFieldsettingSetup();
+        // Replace Obsolete Fields In aWF
+        ReplaceObsoleteFieldsInaWF();
         // TODO Zerberus
         // ENDE
         if GuiAllowed then
             Message('Skript beendet');
+    end;
+
+    local procedure ReplaceObsoleteFieldsInaWF()
+    var
+        aWFToDoTemplate: Record "aWF - To-do Template";
+        Purchheader: Record "Purchase Header";
+        UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
+        UpgradeTag: Codeunit "Upgrade Tag";
+        ToDoTemplateDataTransfer: DataTransfer;
+    begin
+        if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.ReplaceObsoleteFieldsInaWF()) then
+            exit;
+
+        ToDoTemplateDataTransfer.SetTables(Database::"aWF - To-do Template", Database::"aWF - To-do Template");
+        ToDoTemplateDataTransfer.AddSourceFilter(aWFToDoTemplate.FieldNo("Employee Table ID"), '%1', Database::"Purchase Header");
+        ToDoTemplateDataTransfer.AddSourceFilter(aWFToDoTemplate.FieldNo("Employee Field ID"), '%1', Purchheader.FieldNo("KVSPSACreated By"));
+        ToDoTemplateDataTransfer.AddFieldValue(Purchheader.FieldNo(SystemCreatedBy), aWFToDoTemplate.FieldNo("Employee Field ID"));
+        ToDoTemplateDataTransfer.CopyFields();
+
+        UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.ReplaceObsoleteFieldsInaWF());
+    end;
+
+    local procedure InitHRFieldsettingSetup()
+    var
+        HRFieldSettingSetup: Record KVSPSAHRFieldsettingSetup;
+        UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
+        UpgradeTag: Codeunit "Upgrade Tag";
+    begin
+        if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.InitHRFieldSettingSetup()) then
+            exit;
+        if not HRFieldSettingSetup.Get() then begin
+            HRFieldSettingSetup.Init();
+            HRFieldSettingSetup.Insert();
+        end;
+        UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.InitHRFieldSettingSetup());
     end;
 
     local procedure UpdateJobQueue()
@@ -97,9 +134,9 @@ codeunit 50030 "Upgrade Step1"
     begin
         if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.UpdateJobQueue()) then
             exit;
-        JobQueueEntry.SETRANGE("Object Type to Run", JobQueueEntry."Object Type to Run"::Codeunit);
-        JobQueueEntry.SETRANGE("Object ID to Run", 5056499);
-        IF JobQueueEntry.FindFirst() then begin
+        JobQueueEntry.SetRange("Object Type to Run", JobQueueEntry."Object Type to Run"::Codeunit);
+        JobQueueEntry.SetRange("Object ID to Run", 5056499);
+        if JobQueueEntry.FindFirst() then begin
             JobQueueEntry."Object ID to Run" := 60000;
             JobQueueEntry.Modify();
         end;
@@ -116,9 +153,9 @@ codeunit 50030 "Upgrade Step1"
         if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.UpdateJobs()) then
             exit;
 
-        PlanningJob.SetTables(database::Job, Database::job);
-        PlanningJob.AddSourceFilter(job.FieldNo("KVSPSAAdv./Paym. Planing Level"), '<>%1', Job."KVSPSAADVAdv.Planning Level"::Job);
-        PlanningJob.AddConstantValue(Job."KVSPSAADVAdv.Planning Level"::Job, job.fieldno("KVSPSAADVAdv.Planning Level"));
+        PlanningJob.SetTables(Database::Job, Database::Job);
+        PlanningJob.AddSourceFilter(Job.FieldNo("KVSPSAAdv./Paym. Planing Level"), '<>%1', Job."KVSPSAADVAdv.Planning Level"::Job);
+        PlanningJob.AddConstantValue(Job."KVSPSAADVAdv.Planning Level"::Job, Job.FieldNo("KVSPSAADVAdv.Planning Level"));
         //PlanningJob.AddConstantValue(job.fieldno("KVSPSAADVAdv.Planning Level"), Job."KVSPSAADVAdv.Planning Level"::Job);
         PlanningJob.CopyFields();
 
@@ -135,18 +172,18 @@ codeunit 50030 "Upgrade Step1"
     begin
         if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.UpdateReportSelections()) then
             exit;
-        UpdateReportSelection(ReportUsage::KVSPSAPostedJobShipment, report::"KVSPSAPosted Job - Shipment");
-        UpdateReportSelection(ReportUsage::KVSPSAJobShipment, report::"KVSPSAUnposted Job - Shipment");
-        UpdateReportSelection(ReportUsage::"S.Quote", report::KVSKBASalesQuote);
-        UpdateReportSelection(ReportUsage::"S.Order", report::KVSKBAOrderConfirmation);
-        UpdateReportSelection(ReportUsage::"S.Invoice", report::KVSKBASalesInvoice);
-        UpdateReportSelection(ReportUsage::"KVSADVS.Adv.Invoice", report::KVSKBASalesInvoice);
-        UpdateReportSelection(ReportUsage::"KVSADVS.Adv.Cl.Cr.Memo", report::KVSKBASalesInvoice);
-        UpdateReportSelection(ReportUsage::"S.Cr.Memo", report::KVSKBASalesCreditMemo);
-        UpdateReportSelection(ReportUsage::"S.Shipment", report::KVSKBASalesShipment);
-        UpdateReportSelection(ReportUsage::"S.Blanket", report::KVSKBABlanketSalesOrder);
-        UpdateReportSelection(ReportUsage::"S.Arch.Quote", report::KVSKBAArchivedSalesQuote);
-        UpdateReportSelection(ReportUsage::"S.Arch.Order", report::KVSKBAArchivedSalesOrder);
+        UpdateReportSelection(ReportUsage::KVSPSAPostedJobShipment, Report::"KVSPSAPosted Job - Shipment");
+        UpdateReportSelection(ReportUsage::KVSPSAJobShipment, Report::"KVSPSAUnposted Job - Shipment");
+        UpdateReportSelection(ReportUsage::"S.Quote", Report::KVSKBASalesQuote);
+        UpdateReportSelection(ReportUsage::"S.Order", Report::KVSKBAOrderConfirmation);
+        UpdateReportSelection(ReportUsage::"S.Invoice", Report::KVSKBASalesInvoice);
+        UpdateReportSelection(ReportUsage::"KVSADVS.Adv.Invoice", Report::KVSKBASalesInvoice);
+        UpdateReportSelection(ReportUsage::"KVSADVS.Adv.Cl.Cr.Memo", Report::KVSKBASalesInvoice);
+        UpdateReportSelection(ReportUsage::"S.Cr.Memo", Report::KVSKBASalesCreditMemo);
+        UpdateReportSelection(ReportUsage::"S.Shipment", Report::KVSKBASalesShipment);
+        UpdateReportSelection(ReportUsage::"S.Blanket", Report::KVSKBABlanketSalesOrder);
+        UpdateReportSelection(ReportUsage::"S.Arch.Quote", Report::KVSKBAArchivedSalesQuote);
+        UpdateReportSelection(ReportUsage::"S.Arch.Order", Report::KVSKBAArchivedSalesOrder);
         UpdateReportSelection(ReportUsage::"S.Return", Report::KVSKBASalesReturnReceipt);
         UpdateReportSelection(ReportUsage::"P.Quote", Report::KVSKBAPurchaseQuote);
         UpdateReportSelection(ReportUsage::"P.Order", Report::KVSKBAPurchaseOrder);
@@ -167,28 +204,26 @@ codeunit 50030 "Upgrade Step1"
         UpdateReportSelection(ReportUsage::"SM.Contract", Report::KVSKBAServiceContract);
         UpdateReportSelection(ReportUsage::"Phys.Invt.Order", Report::KVSKBATransferShipment);
         UpdateReportSelection(ReportUsage::"Pro Forma S. Invoice", Report::KVSKBASalesProformainvoice);
-        UpdateReportSelection(ReportUsage::"KVSADVS.Adv.Cr.Memo", report::KVSKBASalesCreditMemo);
+        UpdateReportSelection(ReportUsage::"KVSADVS.Adv.Cr.Memo", Report::KVSKBASalesCreditMemo);
         UpdateReportSelection(ReportUsage::HISSalesProFormaCreditMemo, 0); // TODO HIS - füllen mit pro forma GS
         //UpdateReportSelection(ReportUsage::"Phys.Invt.Rec.",
 
         UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.UpdateReportSelections());
     end;
 
-
-    local procedure UpdateReportSelection(ReportUsage: Enum Microsoft.Foundation.Reporting."Report Selection Usage"; ReportID: integer)
+    local procedure UpdateReportSelection(ReportUsage: Enum Microsoft.Foundation.Reporting."Report Selection Usage"; ReportID: Integer)
     var
         ReportSelection: Record "Report Selections";
     begin
         // Updates only the first report.
-        ReportSelection.setrange(Usage, ReportUsage);
+        ReportSelection.SetRange(Usage, ReportUsage);
         if ReportSelection.FindFirst() then begin
             ReportSelection.Validate("Report ID", ReportID);
             ReportSelection.Modify();
         end;
-
     end;
 
-    local procedure "UpdateGLAccountSetup"()
+    local procedure UpdateGLAccountSetup()
     var
         GLSetup: Record "General Ledger Setup";
         UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
@@ -196,13 +231,12 @@ codeunit 50030 "Upgrade Step1"
     begin
         if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.UpdateGLAccountSetup()) then
             exit;
-        GLSetup.GET();
+        GLSetup.Get();
         if GLSetup."VAT Reporting Date Usage" <> GLSetup."VAT Reporting Date Usage"::Disabled then begin
             GLSetup."VAT Reporting Date Usage" := GLSetup."VAT Reporting Date Usage"::Disabled;
             GLSetup.Modify();
         end;
         UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.UpdateGLAccountSetup());
-
     end;
 
     // Unterstützes Setup
@@ -228,7 +262,6 @@ codeunit 50030 "Upgrade Step1"
     //     if ConfirmMgt.GetResponseOrDefault('Möchten Sie OPP Bilanz und Umsatzsteuer Einrichtungsdaten erstellen?', true) then
     //         OPPAnalysisTools.SetupAnalysis();
     //     UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.CreateOPPSetup());
-
 
     // end;
 
@@ -276,14 +309,12 @@ codeunit 50030 "Upgrade Step1"
         // TODO:  if COMPANYNAME IN [....]
         //if not ConfirmMgt.GetResponseOrDefault('Möchten Sie die Tempvision Integration in der Projekt Einrichtug aktivieren?,', false) then
         //    exit;
-        if JobsSetup.GET() then begin
+        if JobsSetup.Get() then begin
             JobsSetup.Validate("KVSPSATVIntegration Active", true);
             JobsSetup.Modify();
         end;
 
         UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.UpdateJobsSetup());
-
-
     end;
 
     // local procedure UpdateCompanyInformation()
@@ -319,12 +350,11 @@ codeunit 50030 "Upgrade Step1"
             exit;
         //  if not ConfirmMgt.GetResponseOrDefault('Erweiterte Preisfindung Einkauf aktivieren?', true) then
         //       exit;
-        PurchSetup.GET();
-        PurchSetup.VALIDATE(KVSKBAExtendedPriceCalculation, PurchSetup.KVSKBAExtendedPriceCalculation::"Ext. Price Calculation");
-        PurchSetup.MODIFY(true);
+        PurchSetup.Get();
+        PurchSetup.Validate(KVSKBAExtendedPriceCalculation, PurchSetup.KVSKBAExtendedPriceCalculation::"Ext. Price Calculation");
+        PurchSetup.Modify(true);
 
         UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.UpdatePurchSetup());
-
     end;
 
     local procedure UpdateSalesSetup()
@@ -338,18 +368,17 @@ codeunit 50030 "Upgrade Step1"
             exit;
         //if not ConfirmMgt.GetResponseOrDefault('Erweiterte Preisfindung Verkauf aktivieren?', true) then
         //    exit;
-        SalesSetup.GET();
-        SalesSetup.VALIDATE(KVSKBAExtendedPriceCalculation, SalesSetup.KVSKBAExtendedPriceCalculation::"Ext. Price Calculation");
-        SalesSetup.MODIFY(true);
+        SalesSetup.Get();
+        SalesSetup.Validate(KVSKBAExtendedPriceCalculation, SalesSetup.KVSKBAExtendedPriceCalculation::"Ext. Price Calculation");
+        SalesSetup.Modify(true);
 
         UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.UpdateSalesSetup());
-
     end;
 
     local procedure DeleteEmptyItemPurchasePrices();
     var
 #pragma warning disable AL0432
-        PurchPrice: Record "Purchase price";
+        PurchPrice: Record "Purchase Price";
         ExtPurchPrice: Record KVSKBAPurchasePrice;
         UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
         UpgradeTag: Codeunit "Upgrade Tag";
@@ -359,19 +388,17 @@ codeunit 50030 "Upgrade Step1"
             exit;
         //      if ConfirmMgt.GetResponseOrDefault('Artikelpreise ohne Artikelnummer löschen?', true) then
         //          exit;
-        PurchPrice.SETRANGE("Item No.", '');
+        PurchPrice.SetRange("Item No.", '');
         if not PurchPrice.IsEmpty then
-            PurchPrice.DELETEALL();
+            PurchPrice.DeleteAll();
         ExtPurchPrice.SetRange(Type, ExtPurchPrice.Type::Item);
         ExtPurchPrice.SetRange("Item No.", '');
         if not ExtPurchPrice.IsEmpty then
             ExtPurchPrice.DeleteAll();
         UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.DeleteEmptyItemPurchasePrices());
-
-
     end;
 
-    // Kann nicht automatisiert erfolgen    
+    // Kann nicht automatisiert erfolgen
     // #pragma warning restore
     //     local procedure SetFeatureToNewPriceLogic();
     //     var
@@ -452,7 +479,4 @@ codeunit 50030 "Upgrade Step1"
     //     UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.UpdateAdditions());
 
     // end;
-
-
 }
-
