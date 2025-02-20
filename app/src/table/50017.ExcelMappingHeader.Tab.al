@@ -50,6 +50,7 @@ table 50017 "HISExcel Mapping Header"
         {
             Caption = 'Key Index';
             TableRelation = Key."No." where(TableNo = field("Main Table No."));
+            ToolTip = 'Use this field to specify the key Number for sorting primary table.';
 
             trigger OnValidate()
             var
@@ -67,10 +68,12 @@ table 50017 "HISExcel Mapping Header"
         field(10; "View Formula"; Text[250])
         {
             Caption = 'View Formula';
+            ToolTip = 'View Formula is only used for Export. Use for example "WHERE(field name=CONST(%1))". Placeholders: %1=Parameter Value, %6=Date Filter Value, %7=Period Filter Value';
         }
         field(11; "Date Filter"; Text[100])
         {
             Caption = 'Date Filter';
+            ToolTip = 'Init Value for Date Filter';
 
             trigger OnValidate()
             var
@@ -212,15 +215,18 @@ table 50017 "HISExcel Mapping Header"
         field(44; CSV; Boolean)
         {
             Caption = 'CSV Import';
+            ToolTip = 'Set to true when you want to import or export CSV Files instad of Excel Files. No Sheet functionality.';
         }
         field(45; Company; Text[50])
         {
             Caption = 'Company';
             TableRelation = Company.Name;
+            ToolTip = 'Only available for Exports';
         }
         field(46; "CSV Delimiter"; Text[1])
         {
             Caption = 'CSV Delimiter';
+            ToolTip = 'Possible Values: Semicolon [;], Comma [,] and Pipe [|]. Only used vor CSV Import/Export.';
         }
         field(50; Status; Option)
         {
@@ -231,6 +237,7 @@ table 50017 "HISExcel Mapping Header"
         field(60; "Import Only"; Boolean)
         {
             Caption = 'Import Only';
+            ToolTip = 'Set to true if you want to import new Records. All destination primary key fields must be served with valid data. You can use features on Line level to calculate next Line No. or to get a Number out of a No. Series.';
         }
         field(61; "Run Insert Trigger"; Boolean)
         {
@@ -243,6 +250,7 @@ table 50017 "HISExcel Mapping Header"
         field(65; "No Header Info"; Boolean)
         {
             Caption = 'No Header Info';
+            ToolTip = 'Allows to Import Fields without Header Info Validation.';
         }
         field(70; "Pre-Processing Codeunit"; Integer)
         {
@@ -257,14 +265,17 @@ table 50017 "HISExcel Mapping Header"
         field(80; "First Data Row"; Integer)
         {
             Caption = 'First Data Row';
+            ToolTip = 'Specify the row number where the data container begins.';
         }
         field(81; "Import Reference Column No."; Integer)
         {
             Caption = 'Import Reference Column No.';
+            ToolTip = 'Specify the comumn no, which contains data for every record. All records without data in this column will not be imported.';
         }
         field(82; "Import Sheet Name"; Text[30])
         {
             Caption = 'Import Sheet Name';
+            ToolTip = 'Specify the Sheet name to be imported from an Excel file.';
         }
         field(100; "Page ID"; Integer)
         {

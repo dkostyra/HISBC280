@@ -253,7 +253,7 @@ page 50020 "HISExcel Mapping Card"
 
     actions
     {
-        area(Creation)
+        area(Processing)
         {
             action(Export)
             {
@@ -395,18 +395,14 @@ page 50020 "HISExcel Mapping Card"
         }
         area(Promoted)
         {
-            group(Category_Process)
-            {
-                Caption = 'Category_Process';
-                actionref(Export_Promoted; Export) { }
-                actionref(Import_Promoted; Import) { }
-            }
-            group(Category_Report)
-            {
-                Caption = 'Category_Report';
-                actionref(Release_Promoted; Release) { }
-                actionref(Reopen_Promoted; Reopen) { }
-            }
+            //group(Category_Process)
+            //{
+            //Caption = 'Category_Process';
+            actionref(Export_Promoted; Export) { }
+            actionref(Import_Promoted; Import) { }
+            actionref(Release_Promoted; Release) { }
+            actionref(Reopen_Promoted; Reopen) { }
+            //}
         }
     }
 

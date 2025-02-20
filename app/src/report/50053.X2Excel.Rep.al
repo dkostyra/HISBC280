@@ -18,14 +18,14 @@ report 50053 HISX2Excel
                 ImportReportNo: Integer;
             begin
                 RecIDCol := GetRecIDCol();
-                if bImport then begin
+                if IsImport then begin
 
                     Clear(TempExcelBuf);
                     TempExcelBuf.DeleteAll();
                     if ExMapHeader.CSV then
                         csvHandler.ImportCSVToExcelBuffer(ExMapHeader, TempExcelBuf)
                     else
-                        ImportExcelFile();
+                        ImportExcelFileToExcelBuffer();
                     if not ExMapHeader."Import Only" then begin
                         if not ExMapHeader."No Header Info" then begin
                             TempExcelBuf.Get(1, 2);
@@ -33,9 +33,9 @@ report 50053 HISX2Excel
                             if ImportReportNo <> ReportNo then
                                 Error(WrongFileErr, ImportReportNo, ReportNo);
                         end;
-                        ImportFields();
+                        PerformFieldImport();
                     end else
-                        ImportOnlyFields();
+                        PerformFullImport();
                     TempExcelBuf.CloseBook();
                 end else begin
                     if ExMapHeader."No Header Info" then
@@ -55,27 +55,13 @@ report 50053 HISX2Excel
             trigger OnAfterGetRecord()
             var
                 RecRef: RecordRef;
-                FieldRef1: FieldRef;
-                FieldRef2: FieldRef;
-                FieldRef3: FieldRef;
-                FieldRef4: FieldRef;
-                FieldRef5: FieldRef;
-                FieldRef6: FieldRef;
-                FieldRef7: FieldRef;
+                FieldRef1, FieldRef2, FieldRef3, FieldRef4, FieldRef5, FieldRef6, FieldRef7 : FieldRef;
                 f: Dialog;
                 MainRow: Integer;
                 SubStrTxt: Label '''';
-                CurrFieldRefText1: Text[50];
-                CurrFieldRefTextOld: Text[50];
-                FieldRefText1: Text[50];
-                FieldRefText2: Text[50];
-                FieldRefText3: Text[50];
-                FieldRefText4: Text[50];
-                FieldRefText5: Text[50];
-                FieldRefText6: Text[50];
-                FieldRefText7: Text[50];
+                CurrFieldRefText1, CurrFieldRefTextOld, FieldRefText1, FieldRefText2, FieldRefText3, FieldRefText4, FieldRefText5, FieldRefText6, FieldRefText7 : Text[50];
             begin
-                if not bImport then begin
+                if not IsImport then begin
                     GlobalLanguage(1033);
 
                     RecRef.Open(ExMapHeader."Main Table No.");
@@ -225,15 +211,14 @@ report 50053 HISX2Excel
                             if CurrFieldRefText1 <> CurrFieldRefTextOld then
                                 if ExMapHeader."New Tab per Record" then begin
                                     AddTotals();
-                                    //ExcelBuf.AddNewSheet(CurrFieldRefText1);
-
+                                    TempExcelBuf.SelectOrAddSheet(CurrFieldRefText1);
                                     CurrFieldRefText1 := CurrFieldRefTextOld;
                                     TempExcelBuf.DeleteAll();
                                     Row := 6;
                                     InsertHeader();
-                                    bHeadline := true;
+                                    IsHeadline := true;
                                     EnterCellMapped(Row, NextColumn, FieldRefText1, FieldRefText2, FieldRefText3, FieldRefText4, FieldRefText5, FieldRefText6, FieldRefText7);
-                                    bHeadline := false;
+                                    IsHeadline := false;
                                     Row += 1;
                                     MainRow := Row;
                                 end;
@@ -249,9 +234,10 @@ report 50053 HISX2Excel
                         until RecRef.Next() = 0;
                         AddTotals();
                         if ExMapHeader."New Tab per Record" then
-                            TempExcelBuf.AddNewSheet(CurrFieldRefText1)
-                        else
-                            TempExcelBuf.AddNewSheet(ExMapHeader.Description);
+                            TempExcelBuf.SelectOrAddSheet(CurrFieldRefText1);
+                        //else
+                        //    TempExcelBuf.SelectOrAddSheet(ExMapHeader.Description);
+
                         f.Close();
                     end else
                         Error(NoRecFoundInFilterErr, RecRef.GetFilters);
@@ -324,7 +310,7 @@ report 50053 HISX2Excel
     var
         csvHandler: Codeunit "X2Excel CSV Handler";
     begin
-        if not bImport then begin
+        if not IsImport then begin
             if ExMapHeader.CSV then
                 csvHandler.ExportCSVFromExcelBuffer(ExMapHeader, TempExcelBuf)
             else begin
@@ -352,8 +338,8 @@ report 50053 HISX2Excel
     var
         TempExcelBuf: Record "Excel Buffer" temporary;
         ExMapHeader: Record "HISExcel Mapping Header";
-        bHeadline: Boolean;
-        bImport: Boolean;
+        IsHeadline: Boolean;
+        IsImport: Boolean;
 
         bShowDateFilter: Boolean;
 
@@ -387,12 +373,12 @@ report 50053 HISX2Excel
         ExMapHeader.Get(pReportNo);
         ExMapHeader.CalcFields("Parameter Field Name", "Date Filter Field Name");
         ReportNo := pReportNo;
-        bImport := pImport;
+        IsImport := pImport;
         ParameterValue := pParameter;
         ParameterValueCaption := ExMapHeader."Parameter Field Name";
         DateFilterText := ExMapHeader."Date Filter";
         DateFilterValueCaption := ExMapHeader."Date Filter Field Name";
-        if (bImport) and (ExMapHeader."Parameter Field No." = 0) then
+        if (IsImport) and (ExMapHeader."Parameter Field No." = 0) then
             CurrReport.UseRequestPage(false);
     end;
 
@@ -676,7 +662,7 @@ report 50053 HISX2Excel
 
     local procedure EnterCellMapped(RowNo: Integer; var ColumnNo: Integer; pKey1: Text[250]; pKey2: Text[250]; pKey3: Text[250]; pKey4: Text[250]; pKey5: Text[250]; pKey6: Text[250]; pKey7: Text[250])
     begin
-        if bHeadline then
+        if IsHeadline then
             InsertMappedField(ColumnNo, RowNo, true, pKey1, pKey2, pKey3, pKey4, pKey5, pKey6, pKey7)
         else
             InsertMappedField(ColumnNo, RowNo, false, pKey1, pKey2, pKey3, pKey4, pKey5, pKey6, pKey7);
@@ -1052,7 +1038,7 @@ report 50053 HISX2Excel
             pXColID[x] := t[1 + i - x];
     end;
 
-    local procedure ImportExcelFile()
+    local procedure ImportExcelFileToExcelBuffer()
     var
         TempExcelBuffer: Record "Excel Buffer" temporary;
 
@@ -1079,42 +1065,24 @@ report 50053 HISX2Excel
         TempExcelBuf.ReadSheet();
     end;
 
-    local procedure ImportFields()
+    local procedure PerformFieldImport()
     var
         ExMap: Record "HISExcel Mapping";
         ExMapTmp: Record "HISExcel Mapping";
         lRecID: RecordId;
         RecRef: RecordRef;
         FieldRef: FieldRef;
-        IdFromImport: Boolean;
-        IsRelatedToMainTable: Boolean;
-        lBool: Boolean;
-        lOldBool: Boolean;
-        DateValue: Date;
-        OldDateValue: Date;
-        lDec: Decimal;
-        lOldDec: Decimal;
+        IdFromImport, IsRelatedToMainTable, lBool, lOldBool : Boolean;
+        DateValue, OldDateValue : Date;
+        DateTimeValue, OldDateTimeValue : Datetime;
+        lDec, lOldDec : Decimal;
         f: Dialog;
-        j: Integer;
-        k: Integer;
-        l: Integer;
-        lInt: Integer;
-        lOldInt: Integer;
-        OptionPos: Integer;
+        j, k, l, lInt, lOldInt, OptionPos : Integer;
         KeyRef: KeyRef;
         FieldType: Text[30];
         OptionValue: Text[100];
-        lNewTxt: Text[250];
-        lOldTxt: Text[250];
-        OptionString: Text[250];
-        RecIDText: Text[250];
-        tKey1: Text[250];
-        tKey2: Text[250];
-        tKey3: Text[250];
-        tKey4: Text[250];
-        tKey5: Text[250];
-        tKey6: Text[250];
-        tKey7: Text[250];
+        lNewTxt, lOldTxt, OptionString, RecIDText : Text[250];
+        tKey1, tKey2, tKey3, tKey4, tKey5, tKey6, tKey7 : Text[250];
         ValueVariant: Variant;
     begin
 
@@ -1226,7 +1194,6 @@ report 50053 HISX2Excel
 
                                             if ExMap."Import Deletion" = ExMap."Import Deletion"::"Field Value" then begin
                                                 DateValue := 0D;
-                                                ;
                                                 if ExMap.Validation then
                                                     FieldRef.Validate(DateValue)
                                                 else
@@ -1242,6 +1209,28 @@ report 50053 HISX2Excel
                                                         FieldRef.Validate(DateValue)
                                                     else
                                                         FieldRef.Value := DateValue;
+                                                    NoOfChangedFields += 1;
+                                                end;
+                                            end;
+                                        'DateTime':
+
+                                            if ExMap."Import Deletion" = ExMap."Import Deletion"::"Field Value" then begin
+                                                DateTimeValue := CreateDateTime(0D, 0T);
+                                                if ExMap.Validation then
+                                                    FieldRef.Validate(DateTimeValue)
+                                                else
+                                                    FieldRef.Value := DateTimeValue;
+                                                NoOfChangedFields += 1;
+                                            end else begin
+                                                ValueVariant := TempExcelBuf."Cell Value as Text";
+                                                Evaluate(DateTimeValue, TempExcelBuf."Cell Value as Text");
+                                                ValueVariant := FieldRef.Value;
+                                                OldDateTimeValue := ValueVariant;
+                                                if DateTimeValue <> OldDateTimeValue then begin
+                                                    if ExMap.Validation then
+                                                        FieldRef.Validate(DateTimeValue)
+                                                    else
+                                                        FieldRef.Value := DateTimeValue;
                                                     NoOfChangedFields += 1;
                                                 end;
                                             end;
@@ -1388,7 +1377,7 @@ report 50053 HISX2Excel
             Message('%1 Records deleted.', NoOfDeletedrecords);
     end;
 
-    local procedure ImportOnlyFields()
+    local procedure PerformFullImport()
     var
         ExMap: Record "HISExcel Mapping";
         ExMap2: Record "HISExcel Mapping";
@@ -1768,6 +1757,7 @@ report 50053 HISX2Excel
         NextColumn := 1;
         EnterCell(1, NextColumn, 'Report Nr.', true, false, false, 1, '');
         EnterCell(1, NextColumn, Format(ExMapHeader."Nr."), false, false, false, 1, '');
+        EnterCell(1, NextColumn, CopyStr(CompName, 1, 250), false, false, false, 1, '');
         NextColumn := 1;
         EnterCell(2, NextColumn, 'Name', true, false, false, 1, '');
         EnterCell(2, NextColumn, Format(ExMapHeader.Description), false, false, false, 1, '');
@@ -2219,10 +2209,10 @@ report 50053 HISX2Excel
     local procedure SetHeadlines()
     var
     begin
-        if not bImport then begin
-            bHeadline := true;
+        if not IsImport then begin
+            IsHeadline := true;
             EnterCellMapped(Row, NextColumn, '', '', '', '', '', '', '');
-            bHeadline := false;
+            IsHeadline := false;
         end;
     end;
 
