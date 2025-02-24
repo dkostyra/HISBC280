@@ -9,6 +9,9 @@ codeunit 50092 HISGeneralFunctionsPSA
         JobPSPLine: Record KVSPSAJobPSPLine;
         JobBlockedErr: Label 'Project %1 is blocked.', Comment = '%1 = ';
     begin
+        HISOnCheckPrintingAndAdvanceJobBlocked(Job, IsHandled);
+        if IsHandled then
+            exit;
         if Job.Get(TestJobNo) then
             if (Job."KVSPSABlocked (User)" = Job."KVSPSABlocked (User)"::All) or  // Problem: auch gesperrt, wenn mit Pflichtfeldprfung gearbeitet wird.
                 ((Job.Blocked = Job.Blocked::All) and
@@ -29,6 +32,13 @@ codeunit 50092 HISGeneralFunctionsPSA
         end;
         IsHandled := true;
     end;
+
+    [IntegrationEvent(true, false)]
+    local procedure HISOnCheckPrintingAndAdvanceJobBlocked(Job: record Job; var IsHandled: Boolean)
+    begin
+
+    end;
+
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAGeneral Functions PSA", KVSPSAOnBeforeCalcUsageFieldSubtotalJobPSPLineModify, '', false, false)]
     local procedure CalcForecastSubTotals(var JobPSPLine: Record KVSPSAJobPSPLine)

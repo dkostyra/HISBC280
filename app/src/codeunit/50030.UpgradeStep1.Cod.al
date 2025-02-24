@@ -105,7 +105,8 @@ codeunit 50030 "Upgrade Step1"
         ToDoTemplateDataTransfer.SetTables(Database::"aWF - To-do Template", Database::"aWF - To-do Template");
         ToDoTemplateDataTransfer.AddSourceFilter(aWFToDoTemplate.FieldNo("Employee Table ID"), '%1', Database::"Purchase Header");
         ToDoTemplateDataTransfer.AddSourceFilter(aWFToDoTemplate.FieldNo("Employee Field ID"), '%1', Purchheader.FieldNo("KVSPSACreated By"));
-        ToDoTemplateDataTransfer.AddFieldValue(Purchheader.FieldNo(SystemCreatedBy), aWFToDoTemplate.FieldNo("Employee Field ID"));
+        //ToDoTemplateDataTransfer.AddFieldValue(Purchheader.FieldNo(SystemCreatedBy), aWFToDoTemplate.FieldNo("Employee Field ID"));
+        ToDoTemplateDataTransfer.AddConstantValue(Purchheader.FieldNo(SystemCreatedBy), aWFToDoTemplate.FieldNo("Employee Field ID"));
         ToDoTemplateDataTransfer.CopyFields();
 
         UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.ReplaceObsoleteFieldsInaWF());

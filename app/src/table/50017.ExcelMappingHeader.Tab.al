@@ -214,7 +214,7 @@ table 50017 "HISExcel Mapping Header"
         }
         field(44; CSV; Boolean)
         {
-            Caption = 'CSV Import';
+            Caption = 'CSV Format';
             ToolTip = 'Set to true when you want to import or export CSV Files instad of Excel Files. No Sheet functionality.';
         }
         field(45; Company; Text[50])

@@ -10,4 +10,9 @@ codeunit 50040 HISAdditionManualSubscribers
     // begin
     //     IsHandled := true;
     // end;
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::HISGeneralFunctionsPSA, HISOnCheckPrintingAndAdvanceJobBlocked, '', false, false)]
+    local procedure SkipTestBlockedJobsGeneralFunctionsPSA(Job: Record Job; var IsHandled: boolean)
+    begin
+        IsHandled := true;
+    end;
 }

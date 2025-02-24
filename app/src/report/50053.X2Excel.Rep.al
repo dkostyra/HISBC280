@@ -59,7 +59,8 @@ report 50053 HISX2Excel
                 f: Dialog;
                 MainRow: Integer;
                 SubStrTxt: Label '''';
-                CurrFieldRefText1, CurrFieldRefTextOld, FieldRefText1, FieldRefText2, FieldRefText3, FieldRefText4, FieldRefText5, FieldRefText6, FieldRefText7 : Text[50];
+                BookExists: Boolean;
+                KeyValue1CurrentRec, KeyValue1OldRec, KeyValueForNewSheet, FieldRefText1, FieldRefText2, FieldRefText3, FieldRefText4, FieldRefText5, FieldRefText6, FieldRefText7 : Text[50];
             begin
                 if not IsImport then begin
                     GlobalLanguage(1033);
@@ -73,58 +74,69 @@ report 50053 HISX2Excel
                         RecRef.CurrentKeyIndex(ExMapHeader."Key Index");
                     GlobalLanguage(1031);
                     if RecRef.FindSet() then begin
+                        /*
+                                                GlobalLanguage(1033);
+                                                if ExMapHeader."Main Field No." <> 0 then begin
+                                                    FieldRef1 := RecRef.Field(ExMapHeader."Main Field No.");
+                                                    FieldRefText1 := Format(FieldRef1.Value);
+                                                end;
+                                                if ExMapHeader."Main Field 2 No." <> 0 then begin
+                                                    FieldRef2 := RecRef.Field(ExMapHeader."Main Field 2 No.");
+                                                    FieldRefText2 := Format(FieldRef2.Value);
+                                                end;
+                                                if ExMapHeader."Main Field 3 No." <> 0 then begin
+                                                    FieldRef3 := RecRef.Field(ExMapHeader."Main Field 3 No.");
+                                                    FieldRefText3 := Format(FieldRef3.Value);
+                                                end;
+                                                if ExMapHeader."Main Field 4 No." <> 0 then begin
+                                                    FieldRef4 := RecRef.Field(ExMapHeader."Main Field 4 No.");
+                                                    FieldRefText4 := Format(FieldRef4.Value);
+                                                end;
+                                                if ExMapHeader."Main Field 5 No." <> 0 then begin
+                                                    FieldRef5 := RecRef.Field(ExMapHeader."Main Field 5 No.");
+                                                    FieldRefText5 := Format(FieldRef5.Value);
+                                                end;
+                                                if ExMapHeader."Main Field 6 No." <> 0 then begin
+                                                    FieldRef6 := RecRef.Field(ExMapHeader."Main Field 6 No.");
+                                                    FieldRefText6 := Format(FieldRef6.Value);
+                                                end;
+                                                if ExMapHeader."Main Field 7 No." <> 0 then begin
+                                                    FieldRef7 := RecRef.Field(ExMapHeader."Main Field 7 No.");
+                                                    FieldRefText7 := Format(FieldRef7.Value);
+                                                end;
+                                                GlobalLanguage(1031);
+                                                if ExMapHeader."New Tab Main Field Ref." <> 0 then begin
+                                                    if ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field No." then
+                                                        CurrFieldRefTextOld := FieldRefText1;
+                                                    if ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 2 No." then
+                                                        CurrFieldRefTextOld := FieldRefText2;
+                                                    if ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 3 No." then
+                                                        CurrFieldRefTextOld := FieldRefText3;
+                                                    if ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 4 No." then
+                                                        CurrFieldRefTextOld := FieldRefText4;
+                                                    if ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 5 No." then
+                                                        CurrFieldRefTextOld := FieldRefText5;
+                                                    if ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 6 No." then
+                                                        CurrFieldRefTextOld := FieldRefText6;
+                                                    if ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 7 No." then
+                                                        CurrFieldRefTextOld := FieldRefText7;
+                                                    CurrFieldRefText1 := CurrFieldRefTextOld;
+                                                end else begin
+                                                    CurrFieldRefText1 := FieldRefText1;
+                                                    CurrFieldRefTextOld := FieldRefText1;
+                                                end;
+                        */
 
                         GlobalLanguage(1033);
                         if ExMapHeader."Main Field No." <> 0 then begin
                             FieldRef1 := RecRef.Field(ExMapHeader."Main Field No.");
                             FieldRefText1 := Format(FieldRef1.Value);
-                        end;
-                        if ExMapHeader."Main Field 2 No." <> 0 then begin
-                            FieldRef2 := RecRef.Field(ExMapHeader."Main Field 2 No.");
-                            FieldRefText2 := Format(FieldRef2.Value);
-                        end;
-                        if ExMapHeader."Main Field 3 No." <> 0 then begin
-                            FieldRef3 := RecRef.Field(ExMapHeader."Main Field 3 No.");
-                            FieldRefText3 := Format(FieldRef3.Value);
-                        end;
-                        if ExMapHeader."Main Field 4 No." <> 0 then begin
-                            FieldRef4 := RecRef.Field(ExMapHeader."Main Field 4 No.");
-                            FieldRefText4 := Format(FieldRef4.Value);
-                        end;
-                        if ExMapHeader."Main Field 5 No." <> 0 then begin
-                            FieldRef5 := RecRef.Field(ExMapHeader."Main Field 5 No.");
-                            FieldRefText5 := Format(FieldRef5.Value);
-                        end;
-                        if ExMapHeader."Main Field 6 No." <> 0 then begin
-                            FieldRef6 := RecRef.Field(ExMapHeader."Main Field 6 No.");
-                            FieldRefText6 := Format(FieldRef6.Value);
-                        end;
-                        if ExMapHeader."Main Field 7 No." <> 0 then begin
-                            FieldRef7 := RecRef.Field(ExMapHeader."Main Field 7 No.");
-                            FieldRefText7 := Format(FieldRef7.Value);
+                            KeyValue1CurrentRec := FieldRefText1;
+                            KeyValue1OldRec := FieldRefText1;
                         end;
                         GlobalLanguage(1031);
-                        if ExMapHeader."New Tab Main Field Ref." <> 0 then begin
-                            if ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field No." then
-                                CurrFieldRefTextOld := FieldRefText1;
-                            if ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 2 No." then
-                                CurrFieldRefTextOld := FieldRefText2;
-                            if ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 3 No." then
-                                CurrFieldRefTextOld := FieldRefText3;
-                            if ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 4 No." then
-                                CurrFieldRefTextOld := FieldRefText4;
-                            if ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 5 No." then
-                                CurrFieldRefTextOld := FieldRefText5;
-                            if ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 6 No." then
-                                CurrFieldRefTextOld := FieldRefText6;
-                            if ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 7 No." then
-                                CurrFieldRefTextOld := FieldRefText7;
-                            CurrFieldRefText1 := CurrFieldRefTextOld;
-                        end else begin
-                            CurrFieldRefText1 := FieldRefText1;
-                            CurrFieldRefTextOld := FieldRefText1;
-                        end;
                         f.Open('Daten werden exportiert: Zeile #######1# Spalte #######2#');
+
                         if not ExMapHeader."No Header Info" then begin
                             InsertHeader();
                             Row := 6;
@@ -189,30 +201,35 @@ report 50053 HISX2Excel
                                         FieldRefText7 := '0';
                             end;
                             GlobalLanguage(1031);
-
+                            KeyValue1CurrentRec := FieldRefText1;
                             if ExMapHeader."New Tab Main Field Ref." <> 0 then begin
                                 if ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field No." then
-                                    CurrFieldRefTextOld := FieldRefText1;
+                                    KeyValueForNewSheet := FieldRefText1;
                                 if ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 2 No." then
-                                    CurrFieldRefTextOld := FieldRefText2;
+                                    KeyValueForNewSheet := FieldRefText2;
                                 if ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 3 No." then
-                                    CurrFieldRefTextOld := FieldRefText3;
+                                    KeyValueForNewSheet := FieldRefText3;
                                 if ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 4 No." then
-                                    CurrFieldRefTextOld := FieldRefText4;
+                                    KeyValueForNewSheet := FieldRefText4;
                                 if ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 5 No." then
-                                    CurrFieldRefTextOld := FieldRefText5;
+                                    KeyValueForNewSheet := FieldRefText5;
                                 if ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 6 No." then
-                                    CurrFieldRefTextOld := FieldRefText6;
+                                    KeyValueForNewSheet := FieldRefText6;
                                 if ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 7 No." then
-                                    CurrFieldRefTextOld := FieldRefText7;
+                                    KeyValueForNewSheet := FieldRefText7;
                             end else
-                                CurrFieldRefTextOld := FieldRefText1;
+                                KeyValueForNewSheet := FieldRefText1;
 
-                            if CurrFieldRefText1 <> CurrFieldRefTextOld then
-                                if ExMapHeader."New Tab per Record" then begin
+                            if ExMapHeader."New Tab per Record" then
+                                if KeyValue1CurrentRec <> KeyValue1OldRec then begin
+                                    if not BookExists then begin
+                                        TempExcelBuf.CreateNewBook(KeyValue1OldRec);
+                                        BookExists := true;
+                                    end;
                                     AddTotals();
-                                    TempExcelBuf.SelectOrAddSheet(CurrFieldRefText1);
-                                    CurrFieldRefText1 := CurrFieldRefTextOld;
+                                    TempExcelBuf.WriteSheet(KeyValueForNewSheet, CompName, UserId);
+                                    TempExcelBuf.SelectOrAddSheet(KeyValue1CurrentRec);
+                                    KeyValue1OldRec := KeyValue1CurrentRec;
                                     TempExcelBuf.DeleteAll();
                                     Row := 6;
                                     InsertHeader();
@@ -233,8 +250,10 @@ report 50053 HISX2Excel
                             end;
                         until RecRef.Next() = 0;
                         AddTotals();
-                        if ExMapHeader."New Tab per Record" then
-                            TempExcelBuf.SelectOrAddSheet(CurrFieldRefText1);
+                        if not BookExists then
+                            TempExcelBuf.CreateNewBook(ExMapHeader.Description);
+                        //if ExMapHeader."New Tab per Record" then 
+                        //    TempExcelBuf.SelectOrAddSheet(CurrFieldRefText1);
                         //else
                         //    TempExcelBuf.SelectOrAddSheet(ExMapHeader.Description);
 
@@ -314,7 +333,7 @@ report 50053 HISX2Excel
             if ExMapHeader.CSV then
                 csvHandler.ExportCSVFromExcelBuffer(ExMapHeader, TempExcelBuf)
             else begin
-                CreateAndFillExcelBuffer(TempExcelBuf, ExMapHeader.Description);
+                CreateAndFillExcelBuffer(TempExcelBuf);
                 DownloadAndOpenExcel(TempExcelBuf);
             end;
         end else
@@ -627,10 +646,10 @@ report 50053 HISX2Excel
         end;
     end;
 
-    local procedure CreateAndFillExcelBuffer(var TempExcelBufPar: Record "Excel Buffer" temporary; SheetNameTxt: Text)
+    local procedure CreateAndFillExcelBuffer(var TempExcelBufPar: Record "Excel Buffer" temporary)
     begin
 #pragma warning disable AA0139
-        TempExcelBufPar.CreateNewBook(SheetNameTxt);
+        //TempExcelBufPar.CreateNewBook(SheetNameTxt);
 #pragma warning restore
         TempExcelBufPar.WriteSheet(ExMapHeader.Description, CompanyName(), UserId());
         TempExcelBufPar.CloseBook();
@@ -794,40 +813,26 @@ report 50053 HISX2Excel
             until pExcelBuf.Next() = 0;
 
         pExcelBuf.Get(CurrRow, CurrCol);
-        if ExMapHeader."Main Field No." <> 0 then begin
-            ExMapHeader.CalcFields("Main Field Name");
+        if ExMapHeader."Main Field No." <> 0 then
             pKey1 := GetFieldValueForKeyFieldFromBuffer(TempExcelBufLoc, pExcelBuf, ExMapHeader."Nr.", ExMapHeader."Main Table No.", ExMapHeader."Main Field No.");
-        end;
 
-        if ExMapHeader."Main Field 2 No." <> 0 then begin
-            ExMapHeader.CalcFields("Main Field 2 Name");
+        if ExMapHeader."Main Field 2 No." <> 0 then
             pKey2 := GetFieldValueForKeyFieldFromBuffer(TempExcelBufLoc, pExcelBuf, ExMapHeader."Nr.", ExMapHeader."Main Table No.", ExMapHeader."Main Field 2 No.");
-        end;
 
-        if ExMapHeader."Main Field 3 No." <> 0 then begin
-            ExMapHeader.CalcFields("Main Field 3 Name");
+        if ExMapHeader."Main Field 3 No." <> 0 then
             pKey3 := GetFieldValueForKeyFieldFromBuffer(TempExcelBufLoc, pExcelBuf, ExMapHeader."Nr.", ExMapHeader."Main Table No.", ExMapHeader."Main Field 3 No.");
-        end;
 
-        if ExMapHeader."Main Field 4 No." <> 0 then begin
-            ExMapHeader.CalcFields("Main Field 4 Name");
+        if ExMapHeader."Main Field 4 No." <> 0 then
             pKey4 := GetFieldValueForKeyFieldFromBuffer(TempExcelBufLoc, pExcelBuf, ExMapHeader."Nr.", ExMapHeader."Main Table No.", ExMapHeader."Main Field 4 No.");
-        end;
 
-        if ExMapHeader."Main Field 5 No." <> 0 then begin
-            ExMapHeader.CalcFields("Main Field 5 Name");
+        if ExMapHeader."Main Field 5 No." <> 0 then
             pKey5 := GetFieldValueForKeyFieldFromBuffer(TempExcelBufLoc, pExcelBuf, ExMapHeader."Nr.", ExMapHeader."Main Table No.", ExMapHeader."Main Field 5 No.");
-        end;
 
-        if ExMapHeader."Main Field 6 No." <> 0 then begin
-            ExMapHeader.CalcFields("Main Field 6 Name");
+        if ExMapHeader."Main Field 6 No." <> 0 then
             pKey6 := GetFieldValueForKeyFieldFromBuffer(TempExcelBufLoc, pExcelBuf, ExMapHeader."Nr.", ExMapHeader."Main Table No.", ExMapHeader."Main Field 6 No.");
-        end;
 
-        if ExMapHeader."Main Field 7 No." <> 0 then begin
-            ExMapHeader.CalcFields("Main Field 7 Name");
+        if ExMapHeader."Main Field 7 No." <> 0 then
             pKey7 := GetFieldValueForKeyFieldFromBuffer(TempExcelBufLoc, pExcelBuf, ExMapHeader."Nr.", ExMapHeader."Main Table No.", ExMapHeader."Main Field 7 No.");
-        end;
         exit(pKey1 <> '');
     end;
 

@@ -3897,6 +3897,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 776269548 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Creates a cell with the sum of the column.</source>
+          <target>Erstellt eine Zelle mit der Spaltensumme</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Add Totals - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2218592507 - Field 776269548 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Add Totals</source>
           <target>Summen einfügen</target>
@@ -3915,6 +3921,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Change Sign - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 1300919661 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>If this field is activated, the record count will be exported.</source>
+          <target>Ist dieses Feld aktiviert, wird die Anzahl der Datensätze als Feldwert exportiert.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Count - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2218592507 - Field 1300919661 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Count</source>
           <target>Anzahl</target>
@@ -3926,6 +3938,12 @@
           <target>Zielfeldname</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Destination Field Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 4104164979 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Only relevant for Import. Specifies the destination Field No.</source>
+          <target>Nur relevant für Import. Bestimmt die Ziel-Feldnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Destination Field No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2218592507 - Field 4104164979 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Destination Field No.</source>
@@ -3939,11 +3957,23 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Destination Table Name - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 217619255 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Only relevant for Import. Specifies the destination Table No.</source>
+          <target>Nur relevant für Import. Bestimmt die Ziel-Tabellennr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Destination Table No. - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2218592507 - Field 217619255 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Destination Table No.</source>
           <target>Zieltabellennr.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Destination Table No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 3443759125 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Only relevant for Datail Table. Creates a Cell with sum of values.</source>
+          <target>Nur relevant für Detail Tabellennr. Erstellt eine Zelle mit der Summe der Werte der Detailtabellennr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Detail Total - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2218592507 - Field 3443759125 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Detail Total</source>
@@ -3957,11 +3987,23 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Field Type - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 2247751774 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Finds the first record in the table</source>
+          <target>Werte des ersten gefundenen Datensatzes werden exportiert.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Find first Record - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2218592507 - Field 2247751774 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Find first Record</source>
           <target>Ersten Datensatz finden</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Find first Record - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 3328979670 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Finds the last record in the table.</source>
+          <target>Werte des letzten gefundenen Datensatzes werden exportiert.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Find last Record - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2218592507 - Field 3328979670 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Find last Record</source>
@@ -3987,6 +4029,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Hide Column - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 4284357155 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Warning, this option can cause Data loss. Imported Records or Fields will be deleted in your Database.</source>
+          <target>Warnung! Diese Option kann zu Datenverlust führen! Importierte Datensätze oder Felder werden in der Datenbank gelöscht.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Import Deletion - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2218592507 - Field 4284357155 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Import Deletion</source>
           <target>Löschen bei Import</target>
@@ -3998,6 +4046,12 @@
           <target>Import Nummernserie</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Import No. Series Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 3202520653 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use Integer values to specify the import order.</source>
+          <target>Bestimmt die Importreihenfolge anhand von den eingegebenen Integer - Werten.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Import Order - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2218592507 - Field 3202520653 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Import Order</source>
@@ -4065,11 +4119,23 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related Field Name - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 1054655779 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Fieldno. of the related record to use its value in the View Formula as %1.</source>
+          <target>Gibt die Feldnr. des in Bezug stehenden Datensatzes an, um dessen Wert in der Ansichtsformel mit %1 zu verwenden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related to Field No. - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2218592507 - Field 1054655779 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Related to Field No.</source>
           <target>Bezug zu Feldnr.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related to Field No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 2310168453 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Fieldno. of the related record to use its value in the View Formula as %2.</source>
+          <target>Gibt die Feldnr. des in Bezug stehenden Datensatzes an, um dessen Wert in der Ansichtsformel mit %2 zu verwenden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related to Field No. 2 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2218592507 - Field 2310168453 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Related to Field No. 2</source>
@@ -4077,11 +4143,23 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related to Field No. 2 - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 2947865070 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Fieldno. of the related record to use its value in the View Formula as %3.</source>
+          <target>Gibt die Feldnr. des in Bezug stehenden Datensatzes an, um dessen Wert in der Ansichtsformel mit %3 zu verwenden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related to Field No. 3 - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2218592507 - Field 2947865070 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Related to Field No. 3</source>
           <target>Bezug zu Feld Nr. 3</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related to Field No. 3 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 2778956047 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Fieldno. of the related record to use its value in the View Formula as %4.</source>
+          <target>Gibt die Feldnr. des in Bezug stehenden Datensatzes an, um dessen Wert in der Ansichtsformel mit %4 zu verwenden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related to Field No. 4 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2218592507 - Field 2778956047 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Related to Field No. 4</source>
@@ -4089,11 +4167,23 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related to Field No. 4 - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 3416652664 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Fieldno. of the related record to use its value in the View Formula as %5.</source>
+          <target>Gibt die Feldnr. des in Bezug stehenden Datensatzes an, um dessen Wert in der Ansichtsformel mit %5 zu verwenden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related to Field No. 5 - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2218592507 - Field 3416652664 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Related to Field No. 5</source>
           <target>Bezug zu Feld Nr. 5</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related to Field No. 5 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 4054349281 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Fieldno. of the related record to use its value in the View Formula as %6.</source>
+          <target>Gibt die Feldnr. des in Bezug stehenden Datensatzes an, um dessen Wert in der Ansichtsformel mit %6 zu verwenden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related to Field No. 6 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2218592507 - Field 4054349281 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Related to Field No. 6</source>
@@ -4101,11 +4191,23 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related to Field No. 6 - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 397078602 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Fieldno. of the related record to use its value in the View Formula as %7.</source>
+          <target>Gibt die Feldnr. des in Bezug stehenden Datensatzes an, um dessen Wert in der Ansichtsformel mit %7 zu verwenden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related to Field No. 7 - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2218592507 - Field 397078602 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Related to Field No. 7</source>
           <target>Bezug zu Feld Nr. 7</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related to Field No. 7 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 305247319 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Mapping line to which the current line is related. Use "Related to Field No." to use its value for relation.</source>
+          <target>Gibt die Mapping-Zeile an, zu der die aktuelle Zeile in Bezug steht. Benutzen Sie "Bezug zu Feldnr.", um den Wert in der Ansichtsformel zu nutzen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related to Position - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2218592507 - Field 305247319 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Related to Position</source>
@@ -4137,6 +4239,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Source Field Name - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 3160832348 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Field No. of the field to be exported.</source>
+          <target>Feldnummer des zu exportierenden Feldes.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Source Field No. - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2218592507 - Field 3160832348 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Field No.</source>
           <target>Quellfeldnr.</target>
@@ -4148,6 +4256,12 @@
           <target>Quelltabellenname</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Source Table Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 76420432 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Table No. of table to be exported.</source>
+          <target>Nr. der Tabelle, die das zu exportierende Feld enthält.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Source Table No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2218592507 - Field 76420432 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Table No.</source>
@@ -4173,11 +4287,23 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Underline - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 4137353997 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import with Field validation.</source>
+          <target>Import mit Feldvalidierung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Validation - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2218592507 - Field 4137353997 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Validation</source>
           <target>Validierung</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Validation - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 2968160613 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use WHERE statement. %1..%7 = Related To FieldNo of related Record, %8 = Datefilter, %9 = PeriodFilter</source>
+          <target>Benutzen Sie eine WHERE - Abfrage. %1..%7 = Bezug zu Feldnr. des in Bezug stehenden Datensatzes, %8 = Datumsfilter, %9 = Periodenfilter</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field View Formula - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2218592507 - Field 2968160613 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>View Formula</source>
@@ -4197,11 +4323,23 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Method RunExcelDefinition - NamedType ErrNoMappingFoundLabel</note>
         </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 3133801257 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Only available for Exports</source>
+          <target>Nur für Exporte verfügbar.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Company - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2422338026 - Field 3133801257 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Company</source>
           <target>Mandant</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Company - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 487643378 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set to true when you want to import or export CSV Files instad of Excel Files. No Sheet functionality.</source>
+          <target>Setzen die dieses Feld auf Wahr, um im csv Format zu im- und exportieren.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field CSV - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Field 487643378 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>CSV Import</source>
@@ -4209,11 +4347,23 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field CSV - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 462835751 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Possible Values: Semicolon [;], Comma [,] and Pipe [|]. Only used vor CSV Import/Export.</source>
+          <target>Mögliche Werte sind: Semicolon [;], Comma [,] and Pipe [|]. Nur bei csv Format benötigt.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field CSV Delimiter - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2422338026 - Field 462835751 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>CSV Delimiter</source>
           <target>CSV Trennzeichen</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field CSV Delimiter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 995090288 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Init Value for Date Filter</source>
+          <target>Initialwert des Datumsfilters</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Date Filter - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Field 995090288 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Date Filter</source>
@@ -4251,11 +4401,23 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Detail Table No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 1596065452 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specify the row number where the data container begins.</source>
+          <target>Gibt die Zeilennr. an, bei der in der Datei der Datencontailner beginnt.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field First Data Row - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2422338026 - Field 1596065452 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>First Data Row</source>
           <target>Erste Datenzeile</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field First Data Row - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 1264658323 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set to true if you want to import new Records. All destination primary key fields must be served with valid data. You can use features on Line level to calculate next Line No. or to get a Number out of a No. Series.</source>
+          <target>Setzen Sie diesen Wert auf Wahr, um neue Datensätze zu erzeugen. Alle Primärschlüsselfelder müssen dafür vorhanden sein. Es exitieren Funktionalitäten auf Zeilenebene, die eine Berechnung von Primärschlüsselfeldern erlaubt, z.B. Nummernserie oder Zeilennummernberechnung.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Import Only - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Field 1264658323 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Import Only</source>
@@ -4263,11 +4425,23 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Import Only - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 1849301049 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specify the comumn no, which contains data for every record. All records without data in this column will not be imported.</source>
+          <target>Gibt die Spaltennr. an, die für jeden zu importierenden Datensatz einen Wert enthält. Sobald diese Spalte keinen Wert mehr enthält, stoppt der Import.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Import Reference Column No. - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2422338026 - Field 1849301049 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Import Reference Column No.</source>
           <target>Import Referenz Spaltennr.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Import Reference Column No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 2459737095 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specify the Sheet name to be imported from an Excel file.</source>
+          <target>Gibt den Tabellennamen (Sheet Name) an, der importiert werden soll.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Import Sheet Name - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Field 2459737095 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Import Sheet Name</source>
@@ -4280,6 +4454,12 @@
           <target>Schlüssel</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Key - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 31410331 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use this field to specify the key Number for sorting primary table.</source>
+          <target>Geben Sie die Tabellenschlüsselnr. an, nach der die Datensätze sortiert werden sollen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Key Index - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Field 31410331 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Key Index</source>
@@ -4395,6 +4575,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field New Tab per Record - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 437835620 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Allows to Import Fields without Header Info Validation.</source>
+          <target>Erlaubt den Import von Feldänderungen ohne Prüfung der Berichtsnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field No Header Info - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2422338026 - Field 437835620 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>No Header Info</source>
           <target>Export ohne Kopfinformation</target>
@@ -4472,6 +4658,12 @@
           <target>Offen,Freigegeben</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Status - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 2968160613 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>View Formula is only used for Export. Use for example "WHERE(field name=CONST(%1))". Placeholders: %1=Parameter Value, %6=Date Filter Value, %7=Period Filter Value</source>
+          <target>Die Ansichtsformel wird nur für den Export benötigt. Beispiel:"WHERE(field name=CONST(%1))". Platzhalter: %1=Parameterwert, %6=Datumsfilter, %7=Periodenfilter</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field View Formula - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Field 2968160613 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>View Formula</source>
@@ -10257,24 +10449,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISTVTimeCalculations - Method CheckDate - NamedType C_PSA_StartDateMissingErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 3282823319 - Method 2178280897 - NamedType 1180359359" size-unit="char" translate="yes" xml:space="preserve">
-          <source>HIS Update Job Queue for SAP Absence</source>
-          <target>HIS Aufgabenwarteschlange aktualisieren für SAP Absence</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpgradeTagDefinition - Method UpdateJobQueue - NamedType TagNameLok</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3282823319 - Method 365219391 - NamedType 1180359359" size-unit="char" translate="yes" xml:space="preserve">
-          <source>HIS Update Adv. Planning Level in Jobs to "Job"</source>
-          <target>HIS Anzahlungsplanebene in Projekten auf "Projekt" setzen</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpgradeTagDefinition - Method UpdateJobs - NamedType TagNameLok</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3282823319 - Method 3893172872 - NamedType 1180359359" size-unit="char" translate="yes" xml:space="preserve">
-          <source>HIS Update Report Selections to Master Layout</source>
-          <target>HIS Berichtsauswahl auf Masterlayout umstellen</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpgradeTagDefinition - Method UpdateReportSelections - NamedType TagNameLok</note>
-        </trans-unit>
         <trans-unit id="Codeunit 3801623964 - Method 2964737010 - NamedType 335623757" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 is related to %2 %3 and/or %5 is related to %2 %6. Your identification is setup to process from %2 %4.</source>
           <target>%1 bezieht sich auf %2 %3 und/oder %5 bezieht sich auf %2 %6. Ihre Identifikation ist so eingestellt, dass von %2 %4 verarbeitet wird.</target>
@@ -12321,18 +12495,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - Action Reopen - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 3955040463 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Category_Process</source>
-          <target>Kategorie Prozess</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - Action Category_Process - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3955040463 - Action 2234406979 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Category_Report</source>
-          <target>Kategorie Report</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - Action Category_Report - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 442030181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Excel Mapping List</source>
           <target>Excel Mapping Übersicht</target>
@@ -12429,12 +12591,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Subpage - Control Related to Field No. 7 - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 342875074 - Action 56735747 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Position</source>
-          <target>Position</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Subpage - Action Position - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 342875074 - Action 575672917 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Decrease Position</source>
           <target>Position verringern</target>
@@ -12452,12 +12608,6 @@
           <target>Excel Mappings</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mappings - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2654644390 - Action 4125097576 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Card</source>
-          <target>Karte</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mappings - Action Card - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2654644390 - Action 36190024 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Export</source>
@@ -18153,11 +18303,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISX2Excel - Method GetKeyValuesForRecRef - NamedType SubStrTxt</note>
         </trans-unit>
-        <trans-unit id="Report 2645057153 - Method 1418396712 - NamedType 1904354539" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 2645057153 - Method 1908160996 - NamedType 1904354539" size-unit="char" translate="yes" xml:space="preserve">
           <source>Import file</source>
           <target>Datei importieren</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISX2Excel - Method ImportExcelFile - NamedType ImportFileLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISX2Excel - Method ImportExcelFileToExcelBuffer - NamedType ImportFileLbl</note>
         </trans-unit>
         <trans-unit id="Report 2645057153 - Method 496308052 - NamedType 3051314275" size-unit="char" translate="yes" xml:space="preserve">
           <source>SUM(%1%2:%3%4)</source>
@@ -20487,6 +20637,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISResource Card - Action HISEquipment Responsibility - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 498612512 - Control 3651228874 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1580859378">
+          <source>Specifies whether the resource is a person or a machine.</source>
+          <target>Gibt an, ob die Ressource eine Person oder eine Maschine ist.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISResource Card - Control KVSType - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="PageExtension 498612512 - Control 2148358533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1580859378">
           <source>Job Reporting</source>
           <target>Projektauswertung</target>
@@ -20654,12 +20810,6 @@
           <target>aWF Aufgabenaktivitäten</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension PSAJobPLRoleCenterExt - Control aWF - To-do Activities - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 3530299767 - NamedType 3752334001" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 3530299767">
-          <source>You must enter an Excel worksheet name.</source>
-          <target>Sie müssen einen Excel-Arbeitsblattnamen angeben.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension 50300.ExcelBuffer.TableExt.al - NamedType Text002</note>
         </trans-unit>
         <trans-unit id="TableExtension 1173187927 - Field 47657272 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
           <source>Description 2</source>

@@ -161,7 +161,14 @@ page 50020 "HISExcel Mapping Card"
             }
             group(HISImport)
             {
-                field("Import Only"; Rec."Import Only") { }
+                field("Import Only"; Rec."Import Only")
+                {
+                    trigger OnValidate()
+                    begin
+                        if rec."Import Only" then
+                            SetLinesToImport();
+                    end;
+                }
                 field("Run Insert Trigger"; Rec."Run Insert Trigger") { }
                 field("Delayed Insert"; Rec."Delayed Insert") { }
                 field("First Data Row"; Rec."First Data Row") { }
@@ -355,6 +362,15 @@ page 50020 "HISExcel Mapping Card"
                         end;
                     end;
                 }
+                action("Set all Fields to Import")
+                {
+                    Caption = 'Set all Fields to Type Import';
+                    Image = ImportCodes;
+                    trigger OnAction()
+                    begin
+                        SetLinesToImport();
+                    end;
+                }
                 action("Export Mapping")
                 {
                     Caption = 'Mapping Exportieren';
@@ -474,5 +490,18 @@ page 50020 "HISExcel Mapping Card"
             if Rec."View Formula" <> '' then
                 Rec."View Formula" := CopyStr(Rec."View Formula" + ')', 1, 250);
         end;
+    end;
+
+    local procedure SetLinesToImport()
+    var
+        ExMapLine: Record "HISExcel Mapping";
+        ConfirmLabel: Label 'Do you want to set %1 Mapping Lines to Type "Import"?';
+    begin
+        ExMapLine.SetRange("Report No.", Rec."Nr.");
+        ExMapLine.SetRange("Field Type", enum::HISExcelMappingFieldType::Export);
+        ExMapLine.SetRange(Formula, '');
+        if ExMapLine.FindSet() then
+            if Confirm(ConfirmLabel, false, ExMapLine.Count) then
+                ExMapLine.ModifyAll("Field Type", enum::HISExcelMappingFieldType::Input, true);
     end;
 }
