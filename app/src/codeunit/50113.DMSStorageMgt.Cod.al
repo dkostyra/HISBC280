@@ -60,6 +60,13 @@ codeunit 50113 HISDMSStorageMgt
                     else
                         exit;
                 end;
+            Database::"KVSADVAdvance Planning Entry":
+                case dataSourceFunction of
+                    dataSourceFunction::KVSGetAdvPlanNoForJobAndExtNo:
+                        GetAdvPlanEntriesForJobAndCustRefNo(SourceRecord, result);
+                    else
+                        exit;
+                end;
             Database::"Time Sheet Line":
                 case dataSourceFunction of
                     dataSourceFunction::KVSTimeSheetWeek:
@@ -70,9 +77,9 @@ codeunit 50113 HISDMSStorageMgt
                         exit;
                 end;
             Database::"Sales Header", Database::"Purchase Header", Database::"Purchase Header Archive",
-                    Database::"Sales Shipment Header", Database::"Sales Invoice Header", Database::"Sales Cr.Memo Header",
-                    Database::"Purch. Rcpt. Header", Database::"Purch. Inv. Header", Database::"Purch. Cr. Memo Hdr.",
-                    Database::"Return Shipment Header", Database::"Return Receipt Header":
+                Database::"Sales Shipment Header", Database::"Sales Invoice Header", Database::"Sales Cr.Memo Header",
+                Database::"Purch. Rcpt. Header", Database::"Purch. Inv. Header", Database::"Purch. Cr. Memo Hdr.",
+                Database::"Return Shipment Header", Database::"Return Receipt Header":
                 begin
                     if not (dataSourceFunction = dataSourceFunction::KVSGetTransaction) then
                         exit;
@@ -129,6 +136,22 @@ codeunit 50113 HISDMSStorageMgt
             exit;
 
         Result := Resource.Name;
+    end;
+
+    local procedure GetAdvPlanEntriesForJobAndCustRefNo(var SourceTable: RecordRef; Result: Text)
+    var
+        RelatedAdvancePlanningEntry: Record "KVSADVAdvance Planning Entry";
+        AdvancePlanningEntry: Record "KVSADVAdvance Planning Entry";
+    begin
+        SourceTable.SetTable(AdvancePlanningEntry);
+        RelatedAdvancePlanningEntry.SetRange("Advance Chain Entry No.", AdvancePlanningEntry."Advance Chain Entry No.");
+        RelatedAdvancePlanningEntry.SetRange("HISCustomer Reference No.", AdvancePlanningEntry."HISCustomer Reference No.");
+        if not RelatedAdvancePlanningEntry.FindSet() then
+            exit;
+
+        repeat
+            AddValueToResult(Result, Format(RelatedAdvancePlanningEntry."Entry No."));
+        until RelatedAdvancePlanningEntry.Next() = 0;
     end;
 
     local procedure GetCustomerNo(var SourceTable: RecordRef; var Result: Text)
@@ -247,6 +270,7 @@ codeunit 50113 HISDMSStorageMgt
 
     var
         DocStorageSetup: Record KVSDMSDocumentStorageSetup;
+        GlobalDocumentStorageProcessor: Codeunit KVSDMSDocumentStorageProcessor;
         ResultList: List of [Text];
         InitializedStorageSetup: Boolean;
 
@@ -715,6 +739,41 @@ codeunit 50113 HISDMSStorageMgt
         end;
 
         exit(DocStorageSetup."Multivalue Separator");
+    end;
+
+    local procedure UpdateTagsForAdvancePlanningEntry(Rec: Record "KVSADVAdvance Planning Entry")
+    var
+        StorageDefintion: Record KVSDMSStorageDefinition;
+        RecRef: RecordRef;
+    begin
+        RecRef.GetTable(Rec);
+        if not GlobalDocumentStorageProcessor.FindStorageDefinitionForSourceRecord(RecRef, StorageDefintion, true) then
+            exit;
+
+        GlobalDocumentStorageProcessor.UpdateTagsForAllFilesRelatedToRecord(Rec, StorageDefintion, false);
+    end;
+    #endregion
+
+    #region Subscriber
+    [EventSubscriber(ObjectType::Table, Database::"KVSADVAdvance Planning Entry", OnAfterInsertEvent, '', false, false)]
+    local procedure UpdateDMSTagsForAdvPlanningEntryOnAfterInsert(var Rec: Record "KVSADVAdvance Planning Entry")
+    begin
+        UpdateTagsForAdvancePlanningEntry(Rec);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"KVSADVAdvance Planning Entry", OnAfterDeleteEvent, '', false, false)]
+    local procedure UpdateDMSTagsForAdvPlanningEntryOnAfterDelete(var Rec: Record "KVSADVAdvance Planning Entry")
+    begin
+        UpdateTagsForAdvancePlanningEntry(Rec);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"KVSADVAdvance Planning Entry", OnAfterModifyEvent, '', false, false)]
+    local procedure UpdateDMSTagsForAdvPlanningEntryOnAfterModify(var Rec: Record "KVSADVAdvance Planning Entry"; var xRec: Record "KVSADVAdvance Planning Entry")
+    begin
+        if Rec."HISCustomer Reference No." = xRec."HISCustomer Reference No." then
+            exit;
+
+        UpdateTagsForAdvancePlanningEntry(Rec);
     end;
     #endregion
 }

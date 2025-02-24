@@ -26925,6 +26925,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension HISDataSourceFunctions - EnumValue KVSCRKVendorNo - Property Caption</note>
         </trans-unit>
+        <trans-unit id="EnumExtension 3824382426 - EnumValue 2322786810 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3058911876">
+          <source>Get Adv. Plan Entries for Job and Ext. No.</source>
+          <target>Anzahlungsplannr. nach Anzahlungsstrang und Kundenreferenznr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension HISDataSourceFunctions - EnumValue KVSGetAdvPlanNoForJobAndExtNo - Property Caption</note>
+        </trans-unit>
         <trans-unit id="EnumExtension 3824382426 - EnumValue 393367064 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3058911876">
           <source>Get Transaction</source>
           <target>Get Vorgang</target>

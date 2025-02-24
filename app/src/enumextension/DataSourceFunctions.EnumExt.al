@@ -40,4 +40,8 @@ enumextension 50007 HISDataSourceFunctions extends KVSDMSDataSourceFunctions
     {
         Caption = 'Get Transaction';
     }
+    value(50310; KVSGetAdvPlanNoForJobAndExtNo)
+    {
+        Caption = 'Get Adv. Plan Entries for Job and Ext. No.';
+    }
 }
