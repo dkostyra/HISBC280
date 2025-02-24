@@ -54,6 +54,7 @@ table 50018 "HISExcel Mapping"
         field(30; "Add Totals"; Boolean)
         {
             Caption = 'Add Totals';
+            ToolTip = 'Creates a cell with the sum of the column.';
         }
         field(31; "Hide Column"; Boolean)
         {
@@ -62,6 +63,7 @@ table 50018 "HISExcel Mapping"
         field(100; "Source Table No."; Integer)
         {
             Caption = 'Source Table No.';
+            ToolTip = 'Table No. of table to be exported.';
             TableRelation = AllObjWithCaption."Object ID" where("Object Type" = const(Table));
 
             trigger OnValidate()
@@ -120,6 +122,7 @@ table 50018 "HISExcel Mapping"
         field(102; "Source Field No."; Integer)
         {
             Caption = 'Source Field No.';
+            ToolTip = 'Field No. of the field to be exported.';
             TableRelation = Field."No." where(TableNo = field("Source Table No."));
 
             trigger OnValidate()
@@ -147,6 +150,7 @@ table 50018 "HISExcel Mapping"
         {
             Caption = 'Destination Table No.';
             TableRelation = AllObjWithCaption."Object ID" where("Object Type" = const(Table));
+            ToolTip = 'Only relevant for Import. Specifies the destination Table No.';
         }
         field(105; "Destination Table Name"; Text[30])
         {
@@ -159,6 +163,7 @@ table 50018 "HISExcel Mapping"
         {
             Caption = 'Destination Field No.';
             TableRelation = Field."No." where(TableNo = field("Destination Table No."));
+            ToolTip = 'Only relevant for Import. Specifies the destination Field No.';
         }
         field(107; "Destination Field Name"; Text[80])
         {
@@ -171,10 +176,12 @@ table 50018 "HISExcel Mapping"
         field(108; Validation; Boolean)
         {
             Caption = 'Validation';
+            ToolTip = 'Import with Field validation.';
         }
         field(109; "Detail Total"; Boolean)
         {
             Caption = 'Detail Total';
+            ToolTip = 'Only relevant for Datail Table. Creates a Cell with sum of values.';
 
             trigger OnValidate()
             begin
@@ -185,18 +192,22 @@ table 50018 "HISExcel Mapping"
         field(110; "View Formula"; Text[250])
         {
             Caption = 'View Formula';
+            ToolTip = 'Use WHERE statement. %1..%7 = Related To FieldNo of related Record, %8 = Datefilter, %9 = PeriodFilter';
         }
         field(111; "Find first Record"; Boolean)
         {
             Caption = 'Find first Record';
+            ToolTip = 'Finds the first record in the table';
         }
         field(112; "Find last Record"; Boolean)
         {
             Caption = 'Find last Record';
+            ToolTip = 'Finds the last record in the table.';
         }
         field(113; "Count"; Boolean)
         {
             Caption = 'Count';
+            ToolTip = 'If this field is activated, the record count will be exported.';
         }
         field(115; "Skip Record when empty"; Boolean)
         {
@@ -205,10 +216,12 @@ table 50018 "HISExcel Mapping"
         field(120; "Import Order"; Integer)
         {
             Caption = 'Import Order';
+            ToolTip = 'Use Integer values to specify the import order.';
         }
         field(130; "Import Deletion"; Enum HISExcelMappingDeleteOption)
         {
             Caption = 'Import Deletion';
+            ToolTip = 'Warning, this option can cause Data loss. Imported Records or Fields will be deleted in your Database.';
         }
         field(140; "Import No. Series Code"; Code[20])
         {
@@ -218,6 +231,7 @@ table 50018 "HISExcel Mapping"
         field(200; "Related to Position"; Integer)
         {
             Caption = 'Related to Position';
+            ToolTip = 'Specifies the Mapping line to which the current line is related. Use "Related to Field No." to use its value for relation.';
 
             trigger OnValidate()
             var
@@ -239,6 +253,7 @@ table 50018 "HISExcel Mapping"
         field(201; "Related to Field No."; Integer)
         {
             Caption = 'Related to Field No.';
+            ToolTip = 'Specifies the Fieldno. of the related record to use its value in the View Formula as %1.';
 
             trigger OnLookup()
             var
@@ -252,6 +267,7 @@ table 50018 "HISExcel Mapping"
         field(202; "Related to Field No. 2"; Integer)
         {
             Caption = 'Related to Field No. 2';
+            ToolTip = 'Specifies the Fieldno. of the related record to use its value in the View Formula as %2.';
 
             trigger OnLookup()
             var
@@ -265,6 +281,7 @@ table 50018 "HISExcel Mapping"
         field(203; "Related to Field No. 3"; Integer)
         {
             Caption = 'Related to Field No. 3';
+            ToolTip = 'Specifies the Fieldno. of the related record to use its value in the View Formula as %3.';
 
             trigger OnLookup()
             var
@@ -278,6 +295,7 @@ table 50018 "HISExcel Mapping"
         field(204; "Related to Field No. 4"; Integer)
         {
             Caption = 'Related to Field No. 4';
+            ToolTip = 'Specifies the Fieldno. of the related record to use its value in the View Formula as %4.';
 
             trigger OnLookup()
             var
@@ -291,6 +309,7 @@ table 50018 "HISExcel Mapping"
         field(205; "Related to Field No. 5"; Integer)
         {
             Caption = 'Related to Field No. 5';
+            ToolTip = 'Specifies the Fieldno. of the related record to use its value in the View Formula as %5.';
 
             trigger OnLookup()
             var
@@ -304,10 +323,28 @@ table 50018 "HISExcel Mapping"
         field(206; "Related to Field No. 6"; Integer)
         {
             Caption = 'Related to Field No. 6';
+            ToolTip = 'Specifies the Fieldno. of the related record to use its value in the View Formula as %6.';
+            trigger OnLookup()
+            var
+                FieldNumber: Integer;
+            begin
+                FieldNumber := LookUpRelated();
+                if FieldNumber <> 0 then
+                    "Related to Field No. 6" := FieldNumber;
+            end;
         }
         field(207; "Related to Field No. 7"; Integer)
         {
             Caption = 'Related to Field No. 7';
+            ToolTip = 'Specifies the Fieldno. of the related record to use its value in the View Formula as %7.';
+            trigger OnLookup()
+            var
+                FieldNumber: Integer;
+            begin
+                FieldNumber := LookUpRelated();
+                if FieldNumber <> 0 then
+                    "Related to Field No. 7" := FieldNumber;
+            end;
         }
         field(211; "Related Field Name"; Text[100])
         {

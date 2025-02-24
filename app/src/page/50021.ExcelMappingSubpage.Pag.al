@@ -235,30 +235,28 @@ page 50021 "HISExcel Mapping Subpage"
     {
         area(Processing)
         {
-            group(Position)
+
+            action("Increase Position")
             {
-                Caption = 'Position';
-                action("Increase Position")
-                {
-                    Caption = 'Increase Position';
-                    Image = MoveDown;
+                Caption = 'Increase Position';
+                Image = MoveDown;
 
-                    trigger OnAction()
-                    begin
-                        IncreasePos();
-                    end;
-                }
-                action("Decrease Position")
-                {
-                    Caption = 'Decrease Position';
-                    Image = MoveUp;
-
-                    trigger OnAction()
-                    begin
-                        DecreasePos();
-                    end;
-                }
+                trigger OnAction()
+                begin
+                    IncreasePos();
+                end;
             }
+            action("Decrease Position")
+            {
+                Caption = 'Decrease Position';
+                Image = MoveUp;
+
+                trigger OnAction()
+                begin
+                    DecreasePos();
+                end;
+            }
+
         }
     }
 
