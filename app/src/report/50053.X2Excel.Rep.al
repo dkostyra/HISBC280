@@ -55,12 +55,15 @@ report 50053 HISX2Excel
             trigger OnAfterGetRecord()
             var
                 RecRef: RecordRef;
-                FieldRef1, FieldRef2, FieldRef3, FieldRef4, FieldRef5, FieldRef6, FieldRef7 : FieldRef;
+                FieldRef: array[7] of FieldRef;
+
                 f: Dialog;
                 MainRow: Integer;
                 SubStrTxt: Label '''';
                 BookExists: Boolean;
-                KeyValue1CurrentRec, KeyValue1OldRec, KeyValueForNewSheet, FieldRefText1, FieldRefText2, FieldRefText3, FieldRefText4, FieldRefText5, FieldRefText6, FieldRefText7 : Text[50];
+                KeyValue1CurrentRec, KeyValue1OldRec, KeyValueForNewSheet : Text[50];
+                FieldRefText: Array[7] of Text[50];
+
             begin
                 if not IsImport then begin
                     GlobalLanguage(1033);
@@ -129,10 +132,10 @@ report 50053 HISX2Excel
 
                         GlobalLanguage(1033);
                         if ExMapHeader."Main Field No." <> 0 then begin
-                            FieldRef1 := RecRef.Field(ExMapHeader."Main Field No.");
-                            FieldRefText1 := Format(FieldRef1.Value);
-                            KeyValue1CurrentRec := FieldRefText1;
-                            KeyValue1OldRec := FieldRefText1;
+                            FieldRef[1] := RecRef.Field(ExMapHeader."Main Field No.");
+                            FieldRefText[1] := Format(FieldRef[1].Value);
+                            KeyValue1CurrentRec := FieldRefText[1];
+                            KeyValue1OldRec := FieldRefText[1];
                         end;
                         GlobalLanguage(1031);
                         f.Open('Daten werden exportiert: Zeile #######1# Spalte #######2#');
@@ -149,76 +152,76 @@ report 50053 HISX2Excel
                             NextColumn := 1;
                             GlobalLanguage(1033);
                             if ExMapHeader."Main Field No." <> 0 then begin
-                                FieldRef1 := RecRef.Field(ExMapHeader."Main Field No.");
-                                FieldRefText1 := Format(FieldRef1.Value);
-                                if Format(FieldRef1.Type) in ['Integer', 'Decimal'] then begin
-                                    if (FieldRefText1 = '') then
-                                        FieldRefText1 := '0';
+                                FieldRef[1] := RecRef.Field(ExMapHeader."Main Field No.");
+                                FieldRefText[1] := Format(FieldRef[1].Value);
+                                if Format(FieldRef[1].Type) in ['Integer', 'Decimal'] then begin
+                                    if (FieldRefText[1] = '') then
+                                        FieldRefText[1] := '0';
                                 end else
-                                    if StrPos(FieldRefText1, SubStrTxt) <> 0 then
-                                        FieldRefText1 := DelChr(FieldRefText1, '<', SubStrTxt);
+                                    if StrPos(FieldRefText[1], SubStrTxt) <> 0 then
+                                        FieldRefText[1] := DelChr(FieldRefText[1], '<', SubStrTxt);
                             end;
                             if ExMapHeader."Main Field 2 No." <> 0 then begin
-                                FieldRef2 := RecRef.Field(ExMapHeader."Main Field 2 No.");
-                                FieldRefText2 := Format(FieldRef2.Value);
-                                if Format(FieldRef2.Type) in ['Integer', 'Decimal'] then
-                                    if (FieldRefText2 = '') then
-                                        FieldRefText2 := '0';
+                                FieldRef[2] := RecRef.Field(ExMapHeader."Main Field 2 No.");
+                                FieldRefText[2] := Format(FieldRef[2].Value);
+                                if Format(FieldRef[2].Type) in ['Integer', 'Decimal'] then
+                                    if (FieldRefText[2] = '') then
+                                        FieldRefText[2] := '0';
                             end;
                             if ExMapHeader."Main Field 3 No." <> 0 then begin
-                                FieldRef3 := RecRef.Field(ExMapHeader."Main Field 3 No.");
-                                FieldRefText3 := Format(FieldRef3.Value);
-                                if Format(FieldRef3.Type) in ['Integer', 'Decimal'] then
-                                    if (FieldRefText3 = '') then
-                                        FieldRefText3 := '0';
+                                FieldRef[3] := RecRef.Field(ExMapHeader."Main Field 3 No.");
+                                FieldRefText[3] := Format(FieldRef[3].Value);
+                                if Format(FieldRef[3].Type) in ['Integer', 'Decimal'] then
+                                    if (FieldRefText[3] = '') then
+                                        FieldRefText[3] := '0';
                             end;
                             if ExMapHeader."Main Field 4 No." <> 0 then begin
-                                FieldRef4 := RecRef.Field(ExMapHeader."Main Field 4 No.");
-                                FieldRefText4 := Format(FieldRef4.Value);
-                                if Format(FieldRef4.Type) in ['Integer', 'Decimal'] then
-                                    if (FieldRefText4 = '') then
-                                        FieldRefText4 := '0';
+                                FieldRef[4] := RecRef.Field(ExMapHeader."Main Field 4 No.");
+                                FieldRefText[4] := Format(FieldRef[4].Value);
+                                if Format(FieldRef[4].Type) in ['Integer', 'Decimal'] then
+                                    if (FieldRefText[4] = '') then
+                                        FieldRefText[4] := '0';
                             end;
                             if ExMapHeader."Main Field 5 No." <> 0 then begin
-                                FieldRef5 := RecRef.Field(ExMapHeader."Main Field 5 No.");
-                                FieldRefText5 := Format(FieldRef5.Value);
-                                if Format(FieldRef5.Type) in ['Integer', 'Decimal'] then
-                                    if (FieldRefText5 = '') then
-                                        FieldRefText5 := '0';
+                                FieldRef[5] := RecRef.Field(ExMapHeader."Main Field 5 No.");
+                                FieldRefText[5] := Format(FieldRef[5].Value);
+                                if Format(FieldRef[5].Type) in ['Integer', 'Decimal'] then
+                                    if (FieldRefText[5] = '') then
+                                        FieldRefText[5] := '0';
                             end;
                             if ExMapHeader."Main Field 6 No." <> 0 then begin
-                                FieldRef6 := RecRef.Field(ExMapHeader."Main Field 6 No.");
-                                FieldRefText6 := Format(FieldRef6.Value);
-                                if Format(FieldRef6.Type) in ['Integer', 'Decimal'] then
-                                    if (FieldRefText6 = '') then
-                                        FieldRefText6 := '0';
+                                FieldRef[6] := RecRef.Field(ExMapHeader."Main Field 6 No.");
+                                FieldRefText[6] := Format(FieldRef[6].Value);
+                                if Format(FieldRef[6].Type) in ['Integer', 'Decimal'] then
+                                    if (FieldRefText[6] = '') then
+                                        FieldRefText[6] := '0';
                             end;
                             if ExMapHeader."Main Field 7 No." <> 0 then begin
-                                FieldRef7 := RecRef.Field(ExMapHeader."Main Field 7 No.");
-                                FieldRefText7 := Format(FieldRef7.Value);
-                                if Format(FieldRef7.Type) in ['Integer', 'Decimal'] then
-                                    if (FieldRefText7 = '') then
-                                        FieldRefText7 := '0';
+                                FieldRef[7] := RecRef.Field(ExMapHeader."Main Field 7 No.");
+                                FieldRefText[7] := Format(FieldRef[7].Value);
+                                if Format(FieldRef[7].Type) in ['Integer', 'Decimal'] then
+                                    if (FieldRefText[7] = '') then
+                                        FieldRefText[7] := '0';
                             end;
                             GlobalLanguage(1031);
-                            KeyValue1CurrentRec := FieldRefText1;
+                            KeyValue1CurrentRec := FieldRefText[1];
                             if ExMapHeader."New Tab Main Field Ref." <> 0 then begin
                                 if ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field No." then
-                                    KeyValueForNewSheet := FieldRefText1;
+                                    KeyValueForNewSheet := FieldRefText[1];
                                 if ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 2 No." then
-                                    KeyValueForNewSheet := FieldRefText2;
+                                    KeyValueForNewSheet := FieldRefText[2];
                                 if ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 3 No." then
-                                    KeyValueForNewSheet := FieldRefText3;
+                                    KeyValueForNewSheet := FieldRefText[3];
                                 if ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 4 No." then
-                                    KeyValueForNewSheet := FieldRefText4;
+                                    KeyValueForNewSheet := FieldRefText[4];
                                 if ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 5 No." then
-                                    KeyValueForNewSheet := FieldRefText5;
+                                    KeyValueForNewSheet := FieldRefText[5];
                                 if ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 6 No." then
-                                    KeyValueForNewSheet := FieldRefText6;
+                                    KeyValueForNewSheet := FieldRefText[6];
                                 if ExMapHeader."New Tab Main Field Ref." = ExMapHeader."Main Field 7 No." then
-                                    KeyValueForNewSheet := FieldRefText7;
+                                    KeyValueForNewSheet := FieldRefText[7];
                             end else
-                                KeyValueForNewSheet := FieldRefText1;
+                                KeyValueForNewSheet := FieldRefText[1];
 
                             if ExMapHeader."New Tab per Record" then
                                 if KeyValue1CurrentRec <> KeyValue1OldRec then begin
@@ -234,18 +237,18 @@ report 50053 HISX2Excel
                                     Row := 6;
                                     InsertHeader();
                                     IsHeadline := true;
-                                    EnterCellMapped(Row, NextColumn, FieldRefText1, FieldRefText2, FieldRefText3, FieldRefText4, FieldRefText5, FieldRefText6, FieldRefText7);
+                                    EnterCellMapped(Row, NextColumn, FieldRefText);
                                     IsHeadline := false;
                                     Row += 1;
                                     MainRow := Row;
                                 end;
-                            EnterCellMapped(Row, NextColumn, FieldRefText1, FieldRefText2, FieldRefText3, FieldRefText4, FieldRefText5, FieldRefText6, FieldRefText7);
+                            EnterCellMapped(Row, NextColumn, FieldRefText);
                             WriteKeys(Row, RecRef.RecordId);
                             f.Update(1, Row);
                             f.Update(2, NextColumn);
                             if ExMapHeader."Detail Table No." <> 0 then begin
                                 Row += 1;
-                                if InsertMappedDetails(NextColumn, Row, false, FieldRefText1, FieldRefText2, FieldRefText3, FieldRefText4, FieldRefText5, FieldRefText6, FieldRefText7, ExMapHeader."Detail Table No.", MainRow) then
+                                if InsertMappedDetails(NextColumn, Row, false, FieldRefText, ExMapHeader."Detail Table No.", MainRow) then
                                     Row += 1;
                             end;
                         until RecRef.Next() = 0;
@@ -679,12 +682,12 @@ report 50053 HISX2Excel
         ColumnNo += 1;
     end;
 
-    local procedure EnterCellMapped(RowNo: Integer; var ColumnNo: Integer; pKey1: Text[250]; pKey2: Text[250]; pKey3: Text[250]; pKey4: Text[250]; pKey5: Text[250]; pKey6: Text[250]; pKey7: Text[250])
+    local procedure EnterCellMapped(RowNo: Integer; var ColumnNo: Integer; pKey: array[7] of Text[250])
     begin
         if IsHeadline then
-            InsertMappedField(ColumnNo, RowNo, true, pKey1, pKey2, pKey3, pKey4, pKey5, pKey6, pKey7)
+            InsertMappedField(ColumnNo, RowNo, true, pKey)
         else
-            InsertMappedField(ColumnNo, RowNo, false, pKey1, pKey2, pKey3, pKey4, pKey5, pKey6, pKey7);
+            InsertMappedField(ColumnNo, RowNo, false, pKey);
     end;
 
     local procedure EnterFormula(RowNo: Integer; var ColumnNo: Integer; CellValue: Text[250]; Bold: Boolean; UnderLine: Boolean; NumberFormat: Text[30])
@@ -727,7 +730,7 @@ report 50053 HISX2Excel
 #pragma warning restore
     end;
 
-    local procedure GetKeysForRefRec(var pKey1: Text[250]; var pKey2: Text[250]; var pKey3: Text[250]; var pKey4: Text[250]; var pKey5: Text[250]; var pKey6: Text[250]; var pKey7: Text[250]; var pExMap: Record "HISExcel Mapping") RefRecFound: Boolean
+    local procedure GetKeysForRefRec(var pKeys: array[7] of Text[250]; var pExMap: Record "HISExcel Mapping") RefRecFound: Boolean
     var
         pRefExMap: Record "HISExcel Mapping";
         RefRecRef: RecordRef;
@@ -738,56 +741,53 @@ report 50053 HISX2Excel
         RefFieldRef5: FieldRef;
         RefFieldRef6: FieldRef;
         RefFieldRef7: FieldRef;
+        i: Integer;
     begin
         GlobalLanguage(1033);
         if pExMap."Related to Position" <> 0 then begin
 
             pRefExMap.Get(ExMapHeader."Nr.", pExMap."Related to Position");
             if pRefExMap."Related to Position" <> 0 then
-                RefRecFound := GetKeysForRefRec(pKey1, pKey2, pKey3, pKey4, pKey5, pKey6, pKey7, pRefExMap);
+                RefRecFound := GetKeysForRefRecAI(pKeys, pRefExMap);
             if RefRecFound then
                 exit(RefRecFound);
             RefRecRef.Open(pRefExMap."Source Table No.");
             if CompName <> '' then
                 RefRecRef.ChangeCompany(CompName);
-            RefRecRef.SetView(StrSubstNo(pRefExMap."View Formula", pKey1, pKey2, pKey3, pKey4, pKey5, pKey6, pKey7, DateFilterText, PeriodFilterText));
+            RefRecRef.SetView(StrSubstNo(pRefExMap."View Formula", pKeys[1], pKeys[2], pKeys[3], pKeys[4], pKeys[5], pKeys[6], pKeys[7], DateFilterText, PeriodFilterText));
             if not RefRecRef.IsEmpty then begin
                 if pRefExMap."Find last Record" then
                     RefRecRef.FindLast()
                 else
                     RefRecRef.FindFirst();
-                pKey1 := '';
-                pKey2 := '';
-                pKey3 := '';
-                pKey4 := '';
-                pKey5 := '';
-                pKey6 := '';
-                pKey7 := '';
+                for i := 1 to ArrayLen(pKeys) do
+                    pKeys[i] := '';
+
                 RefFieldRef1 := RefRecRef.Field(pExMap."Related to Field No.");
-                pKey1 := Format(RefFieldRef1.Value);
+                pKeys[1] := Format(RefFieldRef1.Value);
                 if pExMap."Related to Field No. 2" <> 0 then begin
                     RefFieldRef2 := RefRecRef.Field(pExMap."Related to Field No. 2");
-                    pKey2 := Format(RefFieldRef2.Value);
+                    pKeys[2] := Format(RefFieldRef2.Value);
                 end;
                 if pExMap."Related to Field No. 3" <> 0 then begin
                     RefFieldRef3 := RefRecRef.Field(pExMap."Related to Field No. 3");
-                    pKey3 := Format(RefFieldRef3.Value);
+                    pKeys[3] := Format(RefFieldRef3.Value);
                 end;
                 if pExMap."Related to Field No. 4" <> 0 then begin
                     RefFieldRef4 := RefRecRef.Field(pExMap."Related to Field No. 4");
-                    pKey4 := Format(RefFieldRef4.Value);
+                    pKeys[4] := Format(RefFieldRef4.Value);
                 end;
                 if pExMap."Related to Field No. 5" <> 0 then begin
                     RefFieldRef5 := RefRecRef.Field(pExMap."Related to Field No. 5");
-                    pKey5 := Format(RefFieldRef5.Value);
+                    pKeys[5] := Format(RefFieldRef5.Value);
                 end;
                 if pExMap."Related to Field No. 6" <> 0 then begin
                     RefFieldRef6 := RefRecRef.Field(pExMap."Related to Field No. 6");
-                    pKey6 := Format(RefFieldRef6.Value);
+                    pKeys[6] := Format(RefFieldRef6.Value);
                 end;
                 if pExMap."Related to Field No. 7" <> 0 then begin
                     RefFieldRef7 := RefRecRef.Field(pExMap."Related to Field No. 7");
-                    pKey7 := Format(RefFieldRef7.Value);
+                    pKeys[7] := Format(RefFieldRef7.Value);
                 end;
             end;
             RefRecRef.Close();
@@ -798,7 +798,71 @@ report 50053 HISX2Excel
         exit(RefRecFound);
     end;
 
-    local procedure GetKeyValues(var pKey1: Text[250]; var pKey2: Text[250]; var pKey3: Text[250]; var pKey4: Text[250]; var pKey5: Text[250]; var pKey6: Text[250]; var pKey7: Text[250]; var pExcelBuf: Record "Excel Buffer"): Boolean
+    local procedure GetKeysForRefRecAI(var pKeys: array[7] of Text[250]; var pExMap: Record "HISExcel Mapping") RefRecFound: Boolean
+    var
+        pRefExMap: Record "HISExcel Mapping";
+        RefRecRef: RecordRef;
+        RefFieldRef: FieldRef;
+        i: Integer;
+    begin
+        GlobalLanguage(1033);
+        if pExMap."Related to Position" = 0 then begin
+            RefRecFound := true;
+            exit;
+        end;
+
+        pRefExMap.Get(ExMapHeader."Nr.", pExMap."Related to Position");
+        if pRefExMap."Related to Position" <> 0 then
+            if GetKeysForRefRecAI(pKeys, pRefExMap) then
+                exit(true);
+
+        RefRecRef.Open(pRefExMap."Source Table No.");
+        if CompName <> '' then
+            RefRecRef.ChangeCompany(CompName);
+
+        RefRecRef.SetView(StrSubstNo(pRefExMap."View Formula", pKeys[1], pKeys[2], pKeys[3], pKeys[4], pKeys[5], pKeys[6], pKeys[7], DateFilterText, PeriodFilterText));
+        if not RefRecRef.IsEmpty then begin
+            if pRefExMap."Find last Record" then
+                RefRecRef.FindLast()
+            else
+                RefRecRef.FindFirst();
+
+            for i := 1 to 7 do
+                if (i = 1) or (FieldNoByIndex(pExMap, i) <> 0) then begin
+                    RefFieldRef := RefRecRef.Field(FieldNoByIndex(pRefExMap, i));
+                    pKeys[i] := Format(RefFieldRef.Value);
+                end else
+                    pKeys[i] := '';
+        end;
+
+        RefRecRef.Close();
+        GlobalLanguage(1031);
+        RefRecFound := true;
+    end;
+
+    local procedure FieldNoByIndex(pExMap: Record "HISExcel Mapping"; Index: Integer): Integer
+    begin
+        case Index of
+            1:
+                exit(pExMap."Related to Field No.");
+            2:
+                exit(pExMap."Related to Field No. 2");
+            3:
+                exit(pExMap."Related to Field No. 3");
+            4:
+                exit(pExMap."Related to Field No. 4");
+            5:
+                exit(pExMap."Related to Field No. 5");
+            6:
+                exit(pExMap."Related to Field No. 6");
+            7:
+                exit(pExMap."Related to Field No. 7");
+            else
+                exit(0); // Rückgabe 0, wenn der Index außerhalb des zulässigen Bereichs liegt
+        end;
+    end;
+
+    local procedure GetKeyValues(var pKey: array[7] of Text[250]; var pExcelBuf: Record "Excel Buffer"): Boolean
     var
         TempExcelBufLoc: Record "Excel Buffer" temporary;
         CurrCol: Integer;
@@ -814,26 +878,26 @@ report 50053 HISX2Excel
 
         pExcelBuf.Get(CurrRow, CurrCol);
         if ExMapHeader."Main Field No." <> 0 then
-            pKey1 := GetFieldValueForKeyFieldFromBuffer(TempExcelBufLoc, pExcelBuf, ExMapHeader."Nr.", ExMapHeader."Main Table No.", ExMapHeader."Main Field No.");
+            pKey[1] := GetFieldValueForKeyFieldFromBuffer(TempExcelBufLoc, pExcelBuf, ExMapHeader."Nr.", ExMapHeader."Main Table No.", ExMapHeader."Main Field No.");
 
         if ExMapHeader."Main Field 2 No." <> 0 then
-            pKey2 := GetFieldValueForKeyFieldFromBuffer(TempExcelBufLoc, pExcelBuf, ExMapHeader."Nr.", ExMapHeader."Main Table No.", ExMapHeader."Main Field 2 No.");
+            pKey[2] := GetFieldValueForKeyFieldFromBuffer(TempExcelBufLoc, pExcelBuf, ExMapHeader."Nr.", ExMapHeader."Main Table No.", ExMapHeader."Main Field 2 No.");
 
         if ExMapHeader."Main Field 3 No." <> 0 then
-            pKey3 := GetFieldValueForKeyFieldFromBuffer(TempExcelBufLoc, pExcelBuf, ExMapHeader."Nr.", ExMapHeader."Main Table No.", ExMapHeader."Main Field 3 No.");
+            pKey[3] := GetFieldValueForKeyFieldFromBuffer(TempExcelBufLoc, pExcelBuf, ExMapHeader."Nr.", ExMapHeader."Main Table No.", ExMapHeader."Main Field 3 No.");
 
         if ExMapHeader."Main Field 4 No." <> 0 then
-            pKey4 := GetFieldValueForKeyFieldFromBuffer(TempExcelBufLoc, pExcelBuf, ExMapHeader."Nr.", ExMapHeader."Main Table No.", ExMapHeader."Main Field 4 No.");
+            pKey[4] := GetFieldValueForKeyFieldFromBuffer(TempExcelBufLoc, pExcelBuf, ExMapHeader."Nr.", ExMapHeader."Main Table No.", ExMapHeader."Main Field 4 No.");
 
         if ExMapHeader."Main Field 5 No." <> 0 then
-            pKey5 := GetFieldValueForKeyFieldFromBuffer(TempExcelBufLoc, pExcelBuf, ExMapHeader."Nr.", ExMapHeader."Main Table No.", ExMapHeader."Main Field 5 No.");
+            pKey[5] := GetFieldValueForKeyFieldFromBuffer(TempExcelBufLoc, pExcelBuf, ExMapHeader."Nr.", ExMapHeader."Main Table No.", ExMapHeader."Main Field 5 No.");
 
         if ExMapHeader."Main Field 6 No." <> 0 then
-            pKey6 := GetFieldValueForKeyFieldFromBuffer(TempExcelBufLoc, pExcelBuf, ExMapHeader."Nr.", ExMapHeader."Main Table No.", ExMapHeader."Main Field 6 No.");
+            pKey[6] := GetFieldValueForKeyFieldFromBuffer(TempExcelBufLoc, pExcelBuf, ExMapHeader."Nr.", ExMapHeader."Main Table No.", ExMapHeader."Main Field 6 No.");
 
         if ExMapHeader."Main Field 7 No." <> 0 then
-            pKey7 := GetFieldValueForKeyFieldFromBuffer(TempExcelBufLoc, pExcelBuf, ExMapHeader."Nr.", ExMapHeader."Main Table No.", ExMapHeader."Main Field 7 No.");
-        exit(pKey1 <> '');
+            pKey[7] := GetFieldValueForKeyFieldFromBuffer(TempExcelBufLoc, pExcelBuf, ExMapHeader."Nr.", ExMapHeader."Main Table No.", ExMapHeader."Main Field 7 No.");
+        exit(pKey[1] <> '');
     end;
 
     local procedure GetFieldValueForKeyFieldFromBuffer(var TempExcelBuffer: record "Excel Buffer" temporary; var pExcelBuf: Record "Excel Buffer"; ReportNo: Integer; SourceTableNo: integer; SourceFieldNo: Integer): Text[250]
@@ -841,9 +905,9 @@ report 50053 HISX2Excel
         ExMap: Record "HISExcel Mapping";
     begin
         ExMap.Reset();
-        ExMap.SetRange("Report No.", ExMapHeader."Nr.");
-        ExMap.SetRange("Source Table No.", ExMapHeader."Main Table No.");
-        ExMap.SetRange("Source Field No.", ExMapHeader."Main Field 7 No.");
+        ExMap.SetRange("Report No.", ReportNo);
+        ExMap.SetRange("Source Table No.", SourceTableNo);
+        ExMap.SetRange("Source Field No.", SourceFieldNo);
         if ExMap.FindFirst() then begin
             TempExcelBuffer.Reset();
             TempExcelBuffer.SetRange("Row No.", pExcelBuf."Row No.");
@@ -909,7 +973,7 @@ report 50053 HISX2Excel
         RefRecRef.Close();
     end;
 
-    local procedure GetKeyValuesForRecRef(pRecID: RecordId; var pKey1: Text[250]; var pKey2: Text[250]; var pKey3: Text[250]; var pKey4: Text[250]; var pKey5: Text[250]; var pKey6: Text[250]; var pKey7: Text[250])
+    local procedure GetKeyValuesForRecRef(pRecID: RecordId; var pKey: array[7] of Text[250])
     var
         lRecRef: RecordRef;
         FieldRef: FieldRef;
@@ -927,21 +991,21 @@ report 50053 HISX2Excel
             Clear(FieldRef);
             FieldRef := KeyRef.FieldIndex(Counter);
             if Counter = 1 then begin
-                pKey1 := Format(FieldRef.Value);
-                pKey1 := DelChr(pKey1, '<', SubStrTxt);
+                pKey[1] := Format(FieldRef.Value);
+                pKey[1] := DelChr(pKey[1], '<', SubStrTxt);
             end;
             if Counter = 2 then
-                pKey2 := Format(FieldRef.Value);
+                pKey[2] := Format(FieldRef.Value);
             if Counter = 3 then
-                pKey3 := Format(FieldRef.Value);
+                pKey[3] := Format(FieldRef.Value);
             if Counter = 4 then
-                pKey4 := Format(FieldRef.Value);
+                pKey[4] := Format(FieldRef.Value);
             if Counter = 5 then
-                pKey5 := Format(FieldRef.Value);
+                pKey[5] := Format(FieldRef.Value);
             if Counter = 6 then
-                pKey6 := Format(FieldRef.Value);
+                pKey[6] := Format(FieldRef.Value);
             if Counter = 7 then
-                pKey7 := Format(FieldRef.Value);
+                pKey[7] := Format(FieldRef.Value);
         end;
     end;
 
@@ -1087,7 +1151,8 @@ report 50053 HISX2Excel
         FieldType: Text[30];
         OptionValue: Text[100];
         lNewTxt, lOldTxt, OptionString, RecIDText : Text[250];
-        tKey1, tKey2, tKey3, tKey4, tKey5, tKey6, tKey7 : Text[250];
+        //tKey1, tKey2, tKey3, tKey4, tKey5, tKey6, tKey7 : Text[250];
+        tKeys: array[7] of Text[250];
         ValueVariant: Variant;
     begin
 
@@ -1116,16 +1181,16 @@ report 50053 HISX2Excel
                             IsRelatedToMainTable := true;
                             if ExMap."Source Field No." <> 0 then begin
                                 Evaluate(lRecID, Format(GetRecRef(TempExcelBuf)));
-                                GetKeyValuesForRecRef(lRecID, tKey1, tKey2, tKey3, tKey4, tKey5, tKey6, tKey7);
+                                GetKeyValuesForRecRef(lRecID, tKeys);
                                 if ExMap."Related to Position" <> 0 then begin
                                     ExMapTmp := ExMap;
-                                    GetKeysForRefRec(tKey1, tKey2, tKey3, tKey4, tKey5, tKey6, tKey7, ExMapTmp);
+                                    GetKeysForRefRecAI(tKeys, ExMapTmp);
                                 end;
 
                                 RecRef.Open(ExMap."Source Table No.");
                                 if CompName <> '' then
                                     RecRef.ChangeCompany(CompName);
-                                RecRef.SetView(StrSubstNo(ExMap."View Formula", tKey1, tKey2, tKey3, tKey4, tKey5, tKey6, tKey7, DateFilterText, PeriodFilterText));
+                                RecRef.SetView(StrSubstNo(ExMap."View Formula", tKeys[1], tKeys[2], tKeys[3], tKeys[4], tKeys[5], tKeys[6], tKeys[7], DateFilterText, PeriodFilterText));
                             end;
                         end else begin
                             RecIDText := '';
@@ -1138,31 +1203,32 @@ report 50053 HISX2Excel
                             end else begin
                                 // Get RecID from Import Fields
                                 IdFromImport := true;
-                                GetKeyValues(tKey1, tKey2, tKey3, tKey4, tKey5, tKey6, tKey7, TempExcelBuf);
+                                GetKeyValues(tKeys, TempExcelBuf);
                                 RecRef.Open(ExMap."Source Table No.");
                                 if CompName <> '' then
                                     RecRef.ChangeCompany(CompName);
                                 if ExMap."Source Table No." = ExMapHeader."Main Table No." then
-                                    RecRef.SetView(StrSubstNo(ExMap."View Formula", tKey1, tKey2, tKey3, tKey4, tKey5, tKey6, tKey7, DateFilterText, PeriodFilterText))
+                                    RecRef.SetView(StrSubstNo(ExMap."View Formula", tKeys[1], tKeys[2], tKeys[3], tKeys[4], tKeys[5], tKeys[6], tKeys[7], DateFilterText, PeriodFilterText))
                                 else begin
                                     KeyRef := RecRef.KeyIndex(1);
                                     for l := 1 to KeyRef.FieldCount do begin
                                         FieldRef := KeyRef.FieldIndex(l);
+
                                         case l of
                                             1:
-                                                FieldRef.Value := tKey1;
+                                                FieldRef.Value := tKeys[1];
                                             2:
-                                                FieldRef.Value := tKey2;
+                                                FieldRef.Value := tKeys[2];
                                             3:
-                                                FieldRef.Value := tKey3;
+                                                FieldRef.Value := tKeys[3];
                                             4:
-                                                FieldRef.Value := tKey4;
+                                                FieldRef.Value := tKeys[4];
                                             5:
-                                                FieldRef.Value := tKey5;
+                                                FieldRef.Value := tKeys[5];
                                             6:
-                                                FieldRef.Value := tKey6;
+                                                FieldRef.Value := tKeys[6];
                                             7:
-                                                FieldRef.Value := tKey7;
+                                                FieldRef.Value := tKeys[7];
                                         end; //CASE
                                     end;
                                     if RecRef.IsEmpty then begin
@@ -1775,7 +1841,7 @@ report 50053 HISX2Excel
         NextColumn := 1;
     end;
 
-    local procedure InsertMappedDetails(var pColumnNo: Integer; var pRowNo: Integer; pHeadline: Boolean; pKey1: Text[250]; pKey2: Text[250]; pKey3: Text[250]; pKey4: Text[250]; pKey5: Text[250]; pKey6: Text[250]; pKey7: Text[250]; pSourceTable: Integer; MainRowNo: Integer): Boolean
+    local procedure InsertMappedDetails(var pColumnNo: Integer; var pRowNo: Integer; pHeadline: Boolean; pKey: array[7] of Text[250]; pSourceTable: Integer; MainRowNo: Integer): Boolean
     var
         ExMap: Record "HISExcel Mapping";
         ExMapLoc: Record "HISExcel Mapping";
@@ -1790,13 +1856,9 @@ report 50053 HISX2Excel
         lInt: Integer;
         SumLbl: Label 'SUM(%1%2:%3%4)';
         FieldType: Text[30];
-        tKey1: Text[250];
-        tKey2: Text[250];
-        tKey3: Text[250];
-        tKey4: Text[250];
-        tKey5: Text[250];
-        tKey6: Text[250];
-        tKey7: Text[250];
+        i: Integer;
+
+        tKey: array[7] of Text[250];
     begin
         BeginRowNo := pRowNo;
         ExMap.Reset();
@@ -1832,23 +1894,19 @@ report 50053 HISX2Excel
                                 begin
                                     if ExMap."Related to Position" <> 0 then begin
                                         ExMapLoc := ExMap;
-                                        tKey1 := pKey1;
-                                        tKey2 := pKey2;
-                                        tKey3 := pKey3;
-                                        tKey4 := pKey4;
-                                        tKey5 := pKey5;
-                                        tKey6 := pKey6;
-                                        tKey7 := pKey7;
-                                        GetKeysForRefRec(tKey1, tKey2, tKey3, tKey4, tKey5, tKey6, tKey7, ExMapLoc);
+                                        for i := 1 to ArrayLen(pKey) do
+                                            tKey[i] := pKey[i];
+
+                                        GetKeysForRefRecAI(tKey, ExMapLoc);
                                         RecRef.Open(ExMap."Source Table No.");
                                         if CompName <> '' then
                                             RecRef.ChangeCompany(CompName);
-                                        RecRef.SetView(StrSubstNo(ExMap."View Formula", tKey1, tKey2, tKey3, tKey4, tKey5, tKey6, tKey7, DateFilterText, PeriodFilterText));
+                                        RecRef.SetView(StrSubstNo(ExMap."View Formula", tKey[1], tKey[2], tKey[3], tKey[4], tKey[5], tKey[6], tKey[7], DateFilterText, PeriodFilterText));
                                     end else begin
                                         RecRef.Open(ExMap."Source Table No.");
                                         if CompName <> '' then
                                             RecRef.ChangeCompany(CompName);
-                                        RecRef.SetView(StrSubstNo(ExMap."View Formula", pKey1, pKey2, pKey3, pKey4, pKey5, pKey6, pKey7, '', DateFilterText, PeriodFilterText));
+                                        RecRef.SetView(StrSubstNo(ExMap."View Formula", pKey[1], pKey[2], pKey[3], pKey[4], pKey[5], pKey[6], pKey[7], '', DateFilterText, PeriodFilterText));
                                     end;
                                     if not RecRef.IsEmpty then begin
                                         RecRef.FindSet();
@@ -1908,23 +1966,19 @@ report 50053 HISX2Excel
                                 if ExMap."Source Field No." <> 0 then begin
                                     if ExMap."Related to Position" <> 0 then begin
                                         ExMapLoc := ExMap;
-                                        tKey1 := pKey1;
-                                        tKey2 := pKey2;
-                                        tKey3 := pKey3;
-                                        tKey4 := pKey4;
-                                        tKey5 := pKey5;
-                                        tKey6 := pKey6;
-                                        tKey7 := pKey7;
-                                        GetKeysForRefRec(tKey1, tKey2, tKey3, tKey4, tKey5, tKey6, tKey7, ExMapLoc);
+                                        for i := 1 to ArrayLen(pKey) do
+                                            tKey[i] := pKey[i];
+
+                                        GetKeysForRefRecAI(tKey, ExMapLoc);
                                         RecRef.Open(ExMap."Source Table No.");
                                         if CompName <> '' then
                                             RecRef.ChangeCompany(CompName);
-                                        RecRef.SetView(StrSubstNo(ExMap."View Formula", tKey1, tKey2, tKey3, tKey4, tKey5, tKey6, tKey7, DateFilterText, PeriodFilterText));
+                                        RecRef.SetView(StrSubstNo(ExMap."View Formula", tKey[1], tKey[2], tKey[3], tKey[4], tKey[5], tKey[6], tKey[7], DateFilterText, PeriodFilterText));
                                     end else begin
                                         RecRef.Open(ExMap."Source Table No.");
                                         if CompName <> '' then
                                             RecRef.ChangeCompany(CompName);
-                                        RecRef.SetView(StrSubstNo(ExMap."View Formula", pKey1, pKey2, pKey3, pKey4, pKey5, pKey6, pKey7, '', DateFilterText, PeriodFilterText));
+                                        RecRef.SetView(StrSubstNo(ExMap."View Formula", pKey[1], pKey[2], pKey[3], pKey[4], pKey[5], pKey[6], pKey[7], '', DateFilterText, PeriodFilterText));
                                     end;
                                     if not RecRef.IsEmpty then begin
                                         RecRef.FindSet();
@@ -1997,7 +2051,7 @@ report 50053 HISX2Excel
         exit(bDetailsWritten);
     end;
 
-    local procedure InsertMappedField(var pColumnNo: Integer; pRowNo: Integer; pHeadline: Boolean; pKey1: Text[250]; pKey2: Text[250]; pKey3: Text[250]; pKey4: Text[250]; pKey5: Text[250]; pKey6: Text[250]; pKey7: Text[250]): Boolean
+    local procedure InsertMappedField(var pColumnNo: Integer; pRowNo: Integer; pHeadline: Boolean; pKey: array[7] of Text[250]): Boolean
     var
         ExMap: Record "HISExcel Mapping";
         TempExMap: Record "HISExcel Mapping";
@@ -2009,13 +2063,8 @@ report 50053 HISX2Excel
         lDec: Decimal;
         lInt: Integer;
         FieldType: Text[30];
-        tKey1: Text[250];
-        tKey2: Text[250];
-        tKey3: Text[250];
-        tKey4: Text[250];
-        tKey5: Text[250];
-        tKey6: Text[250];
-        tKey7: Text[250];
+        i: Integer;
+        tKey: array[7] of Text[250];
     begin
         ExMap.Reset();
         ExMap.SetRange("Report No.", ReportNo);
@@ -2049,23 +2098,19 @@ report 50053 HISX2Excel
                                     if not RelatedToDetail then
                                         if ExMap."Related to Position" <> 0 then begin
                                             TempExMap := ExMap;
-                                            tKey1 := pKey1;
-                                            tKey2 := pKey2;
-                                            tKey3 := pKey3;
-                                            tKey4 := pKey4;
-                                            tKey5 := pKey5;
-                                            tKey6 := pKey6;
-                                            tKey7 := pKey7;
-                                            GetKeysForRefRec(tKey1, tKey2, tKey3, tKey4, tKey5, tKey6, tKey7, TempExMap);
+                                            for i := 1 to ArrayLen(pKey) do
+                                                tKey[i] := pKey[i];
+
+                                            GetKeysForRefRecAI(tKey, TempExMap);
                                             RecRef.Open(ExMap."Source Table No.");
                                             if CompName <> '' then
                                                 RecRef.ChangeCompany(CompName);
-                                            RecRef.SetView(StrSubstNo(ExMap."View Formula", tKey1, tKey2, tKey3, tKey4, tKey5, tKey6, tKey7, DateFilterText, PeriodFilterText));
+                                            RecRef.SetView(StrSubstNo(ExMap."View Formula", tKey[1], tKey[2], tKey[3], tKey[4], tKey[5], tKey[6], tKey[7], DateFilterText, PeriodFilterText));
                                         end else begin
                                             RecRef.Open(ExMap."Source Table No.");
                                             if CompName <> '' then
                                                 RecRef.ChangeCompany(CompName);
-                                            RecRef.SetView(StrSubstNo(ExMap."View Formula", pKey1, pKey2, pKey3, pKey4, pKey5, pKey6, pKey7, '', DateFilterText, PeriodFilterText));
+                                            RecRef.SetView(StrSubstNo(ExMap."View Formula", pKey[1], pKey[2], pKey[3], pKey[4], pKey[5], pKey[6], pKey[7], '', DateFilterText, PeriodFilterText));
                                         end;
                                     if not RelatedToDetail then
                                         if not RecRef.IsEmpty then begin
@@ -2125,23 +2170,19 @@ report 50053 HISX2Excel
                                 if ExMap."Source Field No." <> 0 then begin
                                     if ExMap."Related to Position" <> 0 then begin
                                         TempExMap := ExMap;
-                                        tKey1 := pKey1;
-                                        tKey2 := pKey2;
-                                        tKey3 := pKey3;
-                                        tKey4 := pKey4;
-                                        tKey5 := pKey5;
-                                        tKey6 := pKey6;
-                                        tKey7 := pKey7;
-                                        GetKeysForRefRec(tKey1, tKey2, tKey3, tKey4, tKey5, tKey6, tKey7, TempExMap);
+                                        for i := 1 to ArrayLen(pKey) do
+                                            tKey[i] := pKey[i];
+
+                                        GetKeysForRefRecAI(tKey, TempExMap);
                                         RecRef.Open(ExMap."Source Table No.");
                                         if CompName <> '' then
                                             RecRef.ChangeCompany(CompName);
-                                        RecRef.SetView(StrSubstNo(ExMap."View Formula", tKey1, tKey2, tKey3, tKey4, tKey5, tKey6, tKey7, DateFilterText, PeriodFilterText));
+                                        RecRef.SetView(StrSubstNo(ExMap."View Formula", tKey[1], tKey[2], tKey[3], tKey[4], tKey[5], tKey[6], tKey[7], DateFilterText, PeriodFilterText));
                                     end else begin
                                         RecRef.Open(ExMap."Source Table No.");
                                         if CompName <> '' then
                                             RecRef.ChangeCompany(CompName);
-                                        RecRef.SetView(StrSubstNo(ExMap."View Formula", pKey1, pKey2, pKey3, pKey4, pKey5, pKey6, pKey7, '', DateFilterText, PeriodFilterText));
+                                        RecRef.SetView(StrSubstNo(ExMap."View Formula", pKey[1], pKey[2], pKey[3], pKey[4], pKey[5], pKey[6], pKey[7], '', DateFilterText, PeriodFilterText));
                                     end;
                                     if not RecRef.IsEmpty then begin
                                         if ExMap."Find last Record" then
@@ -2202,6 +2243,7 @@ report 50053 HISX2Excel
     local procedure IsRelatedToDetail(pExMap: Record "HISExcel Mapping"): Boolean
     var
         lExMap: Record "HISExcel Mapping";
+
     begin
         lExMap.SetRange("Report No.", pExMap."Report No.");
         lExMap.SetRange(Position, pExMap."Related to Position");
@@ -2213,10 +2255,11 @@ report 50053 HISX2Excel
 
     local procedure SetHeadlines()
     var
+        lKey: array[7] of Text[250];
     begin
         if not IsImport then begin
             IsHeadline := true;
-            EnterCellMapped(Row, NextColumn, '', '', '', '', '', '', '');
+            EnterCellMapped(Row, NextColumn, lKey);
             IsHeadline := false;
         end;
     end;
