@@ -52,8 +52,6 @@ report 50039 "HISJob Evaluation 2 Excel"
 
     trigger OnPostReport()
     begin
-        // TODO HIS CreateBookandOpenInExcel
-        // ExcelBuf.CreateBookAndOpenExcel('', 'Projektauswertung', '', CompanyName, UserId);
         DownloadAndOpenExcel(TempExcelBuf, 'Projektauswertung');
     end;
 
