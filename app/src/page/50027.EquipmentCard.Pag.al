@@ -422,6 +422,7 @@ page 50027 "HISEquipment Card"
         }
         area(FactBoxes)
         {
+            part(DocumentFilesFactbox; "CDC Document Files Factbox") { }
             part(KVSDMSDocuments; KVSDMSDocumentsFactbox) { }
             systempart(Links; Links)
             {
@@ -1051,6 +1052,8 @@ page 50027 "HISEquipment Card"
             HideHidden := false;
         CurrPage.SpareParts.Page.HideHiddenSpareParts(HideHidden);
         CurrPage.SpareParts.Page.Update(false);
+        CurrPage.KVSDMSDocuments.Page.SetSourceRecord(Rec);
+
     end;
 
     trigger OnAfterGetRecord()
@@ -1105,11 +1108,14 @@ page 50027 "HISEquipment Card"
     end;
 
     trigger OnOpenPage()
+    var
+        CDCContiniaLicenseMgt: Codeunit "CDC Continia License Mgt.";
     begin
         Rec.SetDateFilter();
-        // TODO KVS ECM Integration
-        // FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::HISEquipment, 2);
-        // QueryActive := ECMManagementLoc.ECMActive(DATABASE::HISEquipment, 1);
+        CurrPage.KVSDMSDocuments.Page.SetSourceRecord(Rec);
+        if CDCContiniaLicenseMgt.HasLicenseAccessToDC() then
+            CurrPage.DocumentFilesFactbox.Page.SetDocument(Database::HISEquipment, 0, Rec."Equipment No.", 0, false);
+
 
         ShowDimCode := Rec.Type = Rec.Type::Dimension;
         EditEquipment := Rec.Type = Rec.Type::Resource;

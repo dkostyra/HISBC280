@@ -30,9 +30,23 @@ page 50064 HISGuarantors
         }
         area(FactBoxes)
         {
-            // ToDo KVS ECM File Plan Integration
 
             systempart(Notes; Notes) { }
+            part(DocumentFilesFactbox; "CDC Document Files Factbox") { }
+            part(KVSDMSDocuments; KVSDMSDocumentsFactbox) { }
         }
     }
+    trigger OnOpenPage()
+    var
+        CDCContiniaLicenseMgt: Codeunit "CDC Continia License Mgt.";
+    begin
+        CurrPage.KVSDMSDocuments.Page.SetSourceRecord(Rec);
+        if CDCContiniaLicenseMgt.HasLicenseAccessToDC() then
+            CurrPage.DocumentFilesFactbox.Page.SetDocument(Database::HISGuarantor, 0, Rec."No.", 0, false);
+    end;
+
+    trigger OnAfterGetCurrRecord()
+    begin
+        CurrPage.KVSDMSDocuments.Page.SetSourceRecord(Rec);
+    end;
 }
