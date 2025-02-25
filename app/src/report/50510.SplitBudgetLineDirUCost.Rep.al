@@ -377,8 +377,7 @@ report 50510 "Split Budget Line Dir. U. Cost"
         TransferExtendedText: Codeunit KVSPSATransferExtendedText;
     begin
         if not SaveExtTxt then
-            // ToDo : Uncomment with BC Version 25.1
-            //TransferExtendedText.TransferExtendedTextsFromTypeToBudgetline(NewPSAJobBudgetLineVar);
+            TransferExtendedText.TransferExtendedTextsFromTypeToBudgetline(NewPSAJobBudgetLineVar);
         exit;
 
         OldPSPJobTextLineLoc.SetRange("Table Name", OldPSPJobTextLineLoc."Table Name"::"PSA Job Budgetline"); //BudgetLine

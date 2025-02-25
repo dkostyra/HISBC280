@@ -2,6 +2,14 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
 {
     layout
     {
+        addfirst(FactBoxes)
+
+        {
+            part(DocumentFilesFactbox; "CDC Document Files Factbox") { ApplicationArea = All; }
+            part(KVSDMSDocuments; KVSDMSDocumentsFactbox) { ApplicationArea = All; }
+
+
+        }
         modify("KVSPSAADVWork Package Code")
         {
             trigger OnAfterAfterLookup(Selected: RecordRef)
@@ -121,6 +129,7 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
                 ApplicationArea = All;
             }
         }
+
     }
 
     actions
@@ -222,8 +231,13 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
     }
 
     trigger OnOpenPage()
+    var
+        CDCContiniaLicenseMgt: Codeunit "CDC Continia License Mgt.";
     begin
         TotalSalesAmount := CalcSalesAmountPSP();
+        CurrPage.KVSDMSDocuments.Page.SetSourceRecord(Rec);
+        if CDCContiniaLicenseMgt.HasLicenseAccessToDC() then
+            CurrPage.DocumentFilesFactbox.Page.SetRecId(Database::"KVSADVAdvance Planning Entry", Rec.RecordId, false);
     end;
 
 
@@ -245,11 +259,7 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
 
     trigger OnAfterGetCurrRecord()
     begin
-        // TODO KVS ECM
-        //if FilePlanActive then begin
-        //    CurrPage.FilePlan.PAGE.InitECMBridge(TABLENAME, GETPOSITION(FALSE), 0, 0, TRUE, CurrPage.OBJECTID);
-        //    CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-        //end;
+        CurrPage.KVSDMSDocuments.Page.SetSourceRecord(Rec);
     end;
 
     var

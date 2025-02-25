@@ -12,12 +12,12 @@ table 50041 HISNonstockItemImport
         field(2; "Manufacturer Code"; Code[10])
         {
             Caption = 'Manufacturer Code';
-            TableRelation = Manufacturer.Code;
+            //TableRelation = Manufacturer.Code;
         }
         field(3; "Vendor No."; Code[20])
         {
             Caption = 'Vendor No.';
-            TableRelation = Vendor."No.";
+            //TableRelation = Vendor."No.";
 
         }
         field(4; "Vendor Item No."; Code[50])
@@ -34,7 +34,7 @@ table 50041 HISNonstockItemImport
         field(6; "Unit of Measure"; Code[10])
         {
             Caption = 'Unit of Measure';
-            TableRelation = "Unit of Measure";
+            //TableRelation = "Unit of Measure";
 
         }
         field(7; "Published Cost"; Decimal)
@@ -95,6 +95,44 @@ table 50041 HISNonstockItemImport
         {
             Caption = 'Item Template Code';
             TableRelation = "Item Templ.";
+        }
+        field(50000; "HISDescription 2"; Text[50])
+        {
+            Caption = 'Description 2';
+            DataClassification = CustomerContent;
+            Description = 'HIS';
+        }
+
+        field(50002; HISGTIN; Text[20])
+        {
+            Caption = 'GTIN';
+            DataClassification = CustomerContent;
+            Description = 'HIS';
+        }
+        field(50003; HISObsolete; Boolean)
+        {
+            Caption = 'Obsolete';
+            DataClassification = CustomerContent;
+            Description = 'HIS';
+        }
+        field(50004; HISTreated; Boolean)
+        {
+            Caption = 'Treated';
+            DataClassification = CustomerContent;
+            Description = 'HIS';
+        }
+        field(50010; "HISCreation DateTime"; DateTime)
+        {
+            Caption = 'Creation DateTime';
+            DataClassification = CustomerContent;
+            Description = 'HIS';
+            Editable = false;
+        }
+        field(50020; "HISQty. per Unit of Measure"; Decimal)
+        {
+            Caption = 'Qty. per Unit of Measure';
+            DataClassification = CustomerContent;
+            BlankZero = true;
         }
     }
 

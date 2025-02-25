@@ -1,8 +1,9 @@
-// TODO KVS ECM File Plan integration, HitListByPart
 pageextension 50049 "HISPosted Sales Invoice" extends "Posted Sales Invoice"
 {
     layout
     {
+
+
         addafter("Payment Method Code")
         {
             field("HISPosting Description"; Rec."Posting Description")
@@ -10,8 +11,17 @@ pageextension 50049 "HISPosted Sales Invoice" extends "Posted Sales Invoice"
                 ApplicationArea = All;
                 Editable = false;
             }
+
         }
+        addfirst(FactBoxes)
+
+        {
+            part(DocumentFilesFactbox; "CDC Document Files Factbox") { ApplicationArea = all; }
+
+        }
+
     }
+
     actions
     {
         addafter(ActivityLog)
@@ -36,5 +46,14 @@ pageextension 50049 "HISPosted Sales Invoice" extends "Posted Sales Invoice"
             {
             }
         }
+
     }
+    trigger OnOpenPage()
+    var
+        CDCContiniaLicenseMgt: Codeunit "CDC Continia License Mgt.";
+    begin
+        if CDCContiniaLicenseMgt.HasLicenseAccessToDC() then
+            CurrPage.DocumentFilesFactbox.Page.SetDocument(Database::"HISGuarantee Statement", 0, Rec."No.", 0, false);
+    end;
+
 }

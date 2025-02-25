@@ -176,6 +176,8 @@ page 50061 "HISPurchase Order List Edit"
                               "Date Filter" = field("Date Filter");
                 Visible = true;
             }
+            part(DocumentFilesFactbox; "CDC Document Files Factbox") { }
+            part(KVSDMSDocuments; KVSDMSDocumentsFactbox) { }
             systempart(Links; Links)
             {
                 Visible = false;
@@ -546,20 +548,25 @@ page 50061 "HISPurchase Order List Edit"
             }
         }
     }
-    // TODO KVS ECM Integration Fileplan
     trigger OnOpenPage()
     var
         PurchasesPayablesSetup: Record "Purchases & Payables Setup";
+        CDCContiniaLicenseMgt: Codeunit "CDC Continia License Mgt.";
+        DocTypeEnum: Enum "Purchase Document Type";
     begin
         Rec.SetSecurityFilterOnRespCenter();
-
+        DocTypeEnum := DocTypeEnum::Order;
         JobQueueActive := PurchasesPayablesSetup.JobQueueActive();
+        CurrPage.KVSDMSDocuments.Page.SetSourceRecord(Rec);
+        if CDCContiniaLicenseMgt.HasLicenseAccessToDC() then
+            CurrPage.DocumentFilesFactbox.Page.SetDocument(Database::"Purchase Header", DocTypeEnum.AsInteger(), Rec."No.", 0, false);
     end;
 
     trigger OnAfterGetCurrRecord()
     begin
         SetControlAppearance();
         CurrPage.IncomingDocAttachFactBox.Page.LoadDataFromRecord(Rec);
+        CurrPage.KVSDMSDocuments.Page.SetSourceRecord(Rec);
     end;
 
     var

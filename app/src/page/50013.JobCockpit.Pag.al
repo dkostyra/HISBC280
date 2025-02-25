@@ -1033,8 +1033,7 @@ page 50013 "HISJob Cockpit"
                         PageBudgetLinesWithToDoLoc: Page "KVSPSABudget Lines with To-do";
                     begin
                         Clear(PageBudgetLinesWithToDoLoc);
-                        //TODO New PSA
-                        //PageBudgetLinesWithToDoLoc.DefJobNo(Rec."No.");
+                        PageBudgetLinesWithToDoLoc.SetJobNo(Rec."No.");
                         PageBudgetLinesWithToDoLoc.RunModal();
                     end;
                 }
@@ -1180,7 +1179,7 @@ page 50013 "HISJob Cockpit"
                         PagePSPJobBudToDoOverviewLoc: Page KVSPSAPSPJobBudgetToDoOverview;
                     begin
                         Clear(PagePSPJobBudToDoOverviewLoc);
-                        //TODO New PSA
+
                         // PagePSPJobBudToDoOverviewLoc.DefJobNo(Rec."No.");
                         PagePSPJobBudToDoOverviewLoc.RunModal();
                     end;

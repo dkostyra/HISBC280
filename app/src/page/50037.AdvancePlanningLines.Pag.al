@@ -180,14 +180,10 @@ page 50037 "HISAdvance Planning Lines"
                 Caption = 'Comments';
                 SubPageLink = "Advance Chain Entry No." = field("Advance Chain Entry No."), "Entry No." = field("Entry No.");
             }
-            // TODO KVS ECM
-            /*
-            part(FilePlan; HISFilePlan)
-            {
-                Caption = 'File Plan';
-                Description = 'ECM';
-            }
-            */
+
+            part(DocumentFilesFactbox; "CDC Document Files Factbox") { }
+            part(KVSDMSDocuments; KVSDMSDocumentsFactbox) { }
+
         }
     }
 
@@ -304,23 +300,19 @@ page 50037 "HISAdvance Planning Lines"
     trigger OnOpenPage()
     var
         AdvMgtBase: Codeunit KVSADVAdvanceMgtBase;
+        CDCContiniaLicenseMgt: Codeunit "CDC Continia License Mgt.";
     begin
         ShowJobTaskNo := AdvMgtBase.IsDefaultJobTaskIntegrationActive();
+        CurrPage.KVSDMSDocuments.Page.SetSourceRecord(Rec);
+        if CDCContiniaLicenseMgt.HasLicenseAccessToDC() then
+            CurrPage.DocumentFilesFactbox.Page.SetRecId(Database::"KVSADVAdvance Planning Entry", Rec.RecordId, false);
     end;
 
     trigger OnAfterGetCurrRecord()
     begin
         UpdateSums();
+        CurrPage.KVSDMSDocuments.Page.SetSourceRecord(Rec);
 
-        // TODO KVS ECM
-        /*
-        // START ECM001.stw
-        if FilePlanActive then begin
-            CurrPage.FilePlan.PAGE.InitECMBridge(TableName, GetPosition(false), 0, 0, true, CurrPage.ObjectId);
-            CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-        end;
-        // STOP ECM001.stw
-        */
     end;
 
     var
