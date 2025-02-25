@@ -4342,9 +4342,10 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field CSV - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Field 487643378 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>CSV Import</source>
-          <target>CSV Import</target>
+          <source>CSV Format</source>
+          <target>[NAB: REVIEW]CSV Import</target>
           <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Source has been modified.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field CSV - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Field 462835751 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
@@ -12345,6 +12346,13 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - NamedType ReleasedErr</note>
         </trans-unit>
+        <trans-unit id="Page 3955040463 - Method 3066895395 - NamedType 3751008792" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to set %1 Mapping Lines to Type "Import"?</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - Method SetLinesToImport - NamedType ConfirmLabel</note>
+        </trans-unit>
         <trans-unit id="Page 3955040463 - Method 1100084623 - NamedType 1195649509" size-unit="char" translate="yes" xml:space="preserve">
           <source>Update View Formula?</source>
           <target>Ansichtsformel aktualisieren?</target>
@@ -12470,6 +12478,13 @@
           <target>Alle Felder einfügen</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - Action Insert Fields - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3955040463 - Action 1937973432 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set all Fields to Type Import</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - Action Set all Fields to Import - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3955040463 - Action 36190024 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Export</source>
@@ -18548,6 +18563,18 @@
           <target>Gesperrt Kennzeichen auf Projekten aktualisieren</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Update Blocked on finish. Jobs - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2304778527 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Tags for Old Advance Planning Entries</source>
+          <target>Tags für alte Anzahlungsposten aktualisieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report UpdateTagsOldAdvPlanEntries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2304778527 - Method 1544076788 - NamedType 596622315" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No Search Definition for table %1 found!</source>
+          <target>Keine Suchdefinition für Tabelle %1 gefunden.</target>
+          <note from="Developer" annotates="general" priority="2">Table No Adv. PLanning Entry</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report UpdateTagsOldAdvPlanEntries - Method OnPreReport - NamedType NoSearchDefinitionFoundErr</note>
         </trans-unit>
         <trans-unit id="Query 3723527059 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Budget Lines Per Effort Type</source>
