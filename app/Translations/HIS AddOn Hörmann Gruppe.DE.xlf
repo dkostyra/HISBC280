@@ -4317,6 +4317,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2422338026 - Method 3741662343 - NamedType 1904354539" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import file</source>
+          <target>Datei importieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Method LocalImportExcelFileToExcelBuffer - NamedType ImportFileLbl</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Method 3962008401 - NamedType 3764383116" size-unit="char" translate="yes" xml:space="preserve">
+          <source>All Mapping Lines will be replaced. Do you want to continue?</source>
+          <target>Alle Mappingzeilen werden ersetzt. Möchten Sie fortfahren?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Method ReadDefinitionFromFile - NamedType ConfirmLbl</note>
+        </trans-unit>
         <trans-unit id="Table 2422338026 - Method 617914005 - NamedType 1143439836" size-unit="char" translate="yes" xml:space="preserve">
           <source>No Excel Import/Export Definition found for page %1.</source>
           <target>Es wurde keine Excel Mapping Definition gefunden für Seite %1.</target>
@@ -4342,7 +4354,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field CSV - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Field 487643378 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>CSV Import</source>
+          <source>CSV Format</source>
           <target>CSV Import</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field CSV - Property Caption</note>
@@ -4412,6 +4424,12 @@
           <target>Erste Datenzeile</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field First Data Row - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 2040636638 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Herder Row No.</source>
+          <target>Überschrift Zeilennr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Header Row No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Field 1264658323 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Set to true if you want to import new Records. All destination primary key fields must be served with valid data. You can use features on Line level to calculate next Line No. or to get a Number out of a No. Series.</source>
@@ -7682,6 +7700,42 @@
           <target>Bruttogewicht</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field Gross Weight - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 681645239 - Field 3649884590 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Creation DateTime</source>
+          <target>Erstellungszeitpunkt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field HISCreation DateTime - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 681645239 - Field 1714612074 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description 2</source>
+          <target>Beschreibung 2</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field HISDescription 2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 681645239 - Field 2990720578 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>GTIN</source>
+          <target>GTIN</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field HISGTIN - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 681645239 - Field 209226213 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Obsolete</source>
+          <target>Veraltet</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field HISObsolete - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 681645239 - Field 1022718244 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. per Unit of Measure</source>
+          <target>Menge pro Einheit</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field HISQty. per Unit of Measure - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 681645239 - Field 223991615 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Treated</source>
+          <target>Verarbeitet</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field HISTreated - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 681645239 - Field 568743302 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item No.</source>
@@ -12345,6 +12399,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - NamedType ReleasedErr</note>
         </trans-unit>
+        <trans-unit id="Page 3955040463 - Method 3066895395 - NamedType 3751008792" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to set %1 Mapping Lines to Type "Import"?</source>
+          <target>Möchten Sie %1 Mappingzeilen auf Typ Import setzen?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - Method SetLinesToImport - NamedType ConfirmLabel</note>
+        </trans-unit>
         <trans-unit id="Page 3955040463 - Method 1100084623 - NamedType 1195649509" size-unit="char" translate="yes" xml:space="preserve">
           <source>Update View Formula?</source>
           <target>Ansichtsformel aktualisieren?</target>
@@ -12471,6 +12531,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - Action Insert Fields - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3955040463 - Action 1937973432 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set all Fields to Type Import</source>
+          <target>Alle Felder auf Import setzen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - Action Set all Fields to Import - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3955040463 - Action 36190024 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Export</source>
           <target>Export</target>
@@ -12482,6 +12548,12 @@
           <target>Importieren</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - Action Import - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3955040463 - Action 2079234049 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Read Headlines from File</source>
+          <target>Lese Überschriften aus Datei</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - Action ReadHeadlines - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3955040463 - Action 4032263875 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Release</source>
