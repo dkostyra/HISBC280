@@ -312,6 +312,15 @@ page 50020 "HISExcel Mapping Card"
                     X2Excel.RunModal();
                 end;
             }
+            action(ReadHeadlines)
+            {
+                Caption = 'Read Headlines from File';
+                Image = ImportLog;
+                trigger OnAction()
+                begin
+                    rec.ReadDefinitionFromFile();
+                end;
+            }
             group(Edit)
             {
                 Caption = 'Edit';
