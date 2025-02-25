@@ -262,6 +262,11 @@ table 50017 "HISExcel Mapping Header"
             Caption = 'Post-Processing Codeunit';
             TableRelation = AllObjWithCaption."Object ID";
         }
+        field(79; "Header Row No."; Integer)
+        {
+            Caption = 'Herder Row No.';
+
+        }
         field(80; "First Data Row"; Integer)
         {
             Caption = 'First Data Row';
@@ -314,5 +319,66 @@ table 50017 "HISExcel Mapping Header"
 
         ExcelMappingList.SetTableView(Rec);
         ExcelMappingList.RunModal();
+    end;
+
+    internal procedure ReadDefinitionFromFile()
+    var
+        ExMapLine: Record "HISExcel Mapping";
+        TempExcelBuf: Record "Excel Buffer" temporary;
+        csvHandler: Codeunit "X2Excel CSV Handler";
+        ConfirmLbl: Label 'All Mapping Lines will be replaced. Do you want to continue?';
+    begin
+        rec.TestField("Header Row No.");
+        ExMapLine.SetRange("Report No.", rec."Nr.");
+        if not ExMapLine.IsEmpty then
+            if not Confirm(ConfirmLbl, true) then
+                exit;
+        ExMapLine.DeleteAll();
+        Clear(TempExcelBuf);
+        TempExcelBuf.DeleteAll();
+        if Rec.CSV then
+            csvHandler.ImportCSVToExcelBuffer(Rec, TempExcelBuf)
+        else
+            LocalImportExcelFileToExcelBuffer(TempExcelBuf);
+        ExMapLine.Reset();
+        TempExcelBuf.SetRange("Row No.", Rec."Header Row No.");
+        if TempExcelBuf.FindSet() then
+            repeat
+                ExMapLine.Init();
+                ExMapLine."Report No." := Rec."Nr.";
+                ExMapLine.Validate(Position, TempExcelBuf."Column No.");
+                ExMapLine.Headline := CopyStr(TempExcelBuf."Cell Value as Text", 1, MaxStrLen(ExMapLine.Headline));
+                ExMapLine.Insert();
+
+            until TempExcelBuf.Next = 0;
+
+
+        TempExcelBuf.CloseBook();
+
+    end;
+
+    local procedure LocalImportExcelFileToExcelBuffer(TempExcelBuffer: Record "Excel Buffer" temporary)
+    var
+        FileManagement: Codeunit "File Management";
+        TempBlob: Codeunit "Temp Blob";
+        FileInStream: InStream;
+        ImportFileLbl: Label 'Import file';
+        ErrorMessage, SheetName : Text;
+    begin
+        // Select file and import the file to tempBlob
+        FileManagement.BLOBImportWithFilter(TempBlob, ImportFileLbl, '', FileManagement.GetToFilterText('', '.xlsx'), 'xlsx');
+
+        // Select sheet from the excel file
+        TempBlob.CreateInStream(FileInStream);
+        SheetName := TempExcelBuffer.SelectSheetsNameStream(FileInStream);
+
+        // Open selected sheet
+        TempBlob.CreateInStream(FileInStream);
+        SheetName := Rec."Import Sheet Name";
+        ErrorMessage := TempExcelBuffer.OpenBookStream(FileInStream, SheetName);
+        if ErrorMessage <> '' then
+            Error(ErrorMessage);
+
+        TempExcelBuffer.ReadSheet();
     end;
 }

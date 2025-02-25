@@ -3598,6 +3598,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2422338026 - Method 3741662343 - NamedType 1904354539" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import file</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Method LocalImportExcelFileToExcelBuffer - NamedType ImportFileLbl</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Method 3962008401 - NamedType 3764383116" size-unit="char" translate="yes" xml:space="preserve">
+          <source>All Mapping Lines will be replaced. Do you want to continue?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Method ReadDefinitionFromFile - NamedType ConfirmLbl</note>
+        </trans-unit>
         <trans-unit id="Table 2422338026 - Method 617914005 - NamedType 1143439836" size-unit="char" translate="yes" xml:space="preserve">
           <source>No Excel Import/Export Definition found for page %1.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -3677,6 +3687,11 @@
           <source>First Data Row</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field First Data Row - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 2040636638 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Herder Row No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Header Row No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Field 1264658323 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Set to true if you want to import new Records. All destination primary key fields must be served with valid data. You can use features on Line level to calculate next Line No. or to get a Number out of a No. Series.</source>
@@ -6402,6 +6417,36 @@
           <source>Gross Weight</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field Gross Weight - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 681645239 - Field 3649884590 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Creation DateTime</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field HISCreation DateTime - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 681645239 - Field 1714612074 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description 2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field HISDescription 2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 681645239 - Field 2990720578 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>GTIN</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field HISGTIN - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 681645239 - Field 209226213 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Obsolete</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field HISObsolete - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 681645239 - Field 1022718244 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. per Unit of Measure</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field HISQty. per Unit of Measure - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 681645239 - Field 223991615 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Treated</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field HISTreated - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 681645239 - Field 568743302 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item No.</source>
@@ -10412,6 +10457,11 @@
           <source>Import</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - Action Import - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3955040463 - Action 2079234049 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Read Headlines from File</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - Action ReadHeadlines - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3955040463 - Action 4032263875 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Release</source>
