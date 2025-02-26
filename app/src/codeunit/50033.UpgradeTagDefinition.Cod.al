@@ -38,6 +38,15 @@ codeunit 50033 HISUpgradeTagDefinition
             UpgradeTag.SetUpgradeTag(InitHRFieldSettingSetup());
         if not UpgradeTag.HasUpgradeTag(ReplaceObsoleteFieldsInaWF()) then
             UpgradeTag.SetUpgradeTag(ReplaceObsoleteFieldsInaWF());
+        if not UpgradeTag.HasUpgradeTag(InitHandymanSetup()) then
+            UpgradeTag.SetUpgradeTag(InitHandymanSetup());
+    end;
+
+    internal procedure InitHandymanSetup(): Code[250]
+    var
+        TagNameLok: Label 'HIS InitHandymanSetup', Locked = true;
+    begin
+        exit(TagNameLok);
     end;
 
     internal procedure ReplaceObsoleteFieldsInaWF(): Code[250]
