@@ -1,7 +1,7 @@
 codeunit 50113 HISDMSStorageMgt
 {
     #region Events
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSDMSDocumentStorageProcessor, OnCalcDataSourceValueForFunctionElse, '', true, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSDMSDocumentStorageProcessor, OnCalcDataSourceValueForFunctionElse, '', false, false)]
     local procedure CalcOwnFunctionsOnCalcDataSourceValueForFunctionElse(var result: Text; sourceRec: Variant; dataSourceFunction: Enum KVSDMSDataSourceFunctions)
     var
         TypeHelper: Codeunit "Type Helper";

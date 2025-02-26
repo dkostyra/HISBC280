@@ -283,7 +283,7 @@ page 50076 "HISPurch. Order Lines HLG"
 
                         trigger OnAction()
                         begin
-                            ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec, ItemAvailFormsMgt.ByEvent())
+                            PurchAvailabilityMgt.ShowItemAvailabilityFromPurchLine(Rec, Enum::"Item Availability Type"::"Event");
                         end;
                     }
                     action(Period)
@@ -293,7 +293,7 @@ page 50076 "HISPurch. Order Lines HLG"
 
                         trigger OnAction()
                         begin
-                            ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec, ItemAvailFormsMgt.ByPeriod())
+                            PurchAvailabilityMgt.ShowItemAvailabilityFromPurchLine(Rec, Enum::"Item Availability Type"::Period);
                         end;
                     }
                     action("Variant")
@@ -303,7 +303,7 @@ page 50076 "HISPurch. Order Lines HLG"
 
                         trigger OnAction()
                         begin
-                            ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec, ItemAvailFormsMgt.ByVariant())
+                            PurchAvailabilityMgt.ShowItemAvailabilityFromPurchLine(Rec, Enum::"Item Availability Type"::Variant);
                         end;
                     }
                     action(Location)
@@ -314,7 +314,7 @@ page 50076 "HISPurch. Order Lines HLG"
 
                         trigger OnAction()
                         begin
-                            ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec, ItemAvailFormsMgt.ByLocation())
+                            PurchAvailabilityMgt.ShowItemAvailabilityFromPurchLine(Rec, Enum::"Item Availability Type"::Location);
                         end;
                     }
                     action("BOM Level")
@@ -324,7 +324,7 @@ page 50076 "HISPurch. Order Lines HLG"
 
                         trigger OnAction()
                         begin
-                            ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec, ItemAvailFormsMgt.ByBOM())
+                            PurchAvailabilityMgt.ShowItemAvailabilityFromPurchLine(Rec, Enum::"Item Availability Type"::BOM);
                         end;
                     }
                 }
@@ -572,7 +572,7 @@ page 50076 "HISPurch. Order Lines HLG"
                         Rec.ShowReservation();
                     end;
                 }
-                action(OrderTracking)
+                action(ActOrderTracking)
                 {
                     Caption = 'Order Tracking';
                     Image = OrderTracking;
@@ -675,7 +675,7 @@ page 50076 "HISPurch. Order Lines HLG"
 
     var
         PurchHeader: Record "Purchase Header";
-        ItemAvailFormsMgt: Codeunit "Item Availability Forms Mgt";
+        PurchAvailabilityMgt: Codeunit "Purch. Availability Mgt.";
         PurchaseProc: Codeunit KVSKBAPurchaseLib;
         PurchasePrice: Codeunit KVSKBAPurchasePriceLib;
         TransferExtendedText: Codeunit "Transfer Extended Text";
@@ -791,10 +791,10 @@ page 50076 "HISPurch. Order Lines HLG"
 
     internal procedure ShowTracking()
     var
-        TrackingForm: Page "Order Tracking";
+        OrderTracking: Page "Order Tracking";
     begin
-        TrackingForm.SetPurchLine(Rec);
-        TrackingForm.RunModal();
+        OrderTracking.SetVariantRec(Rec, Rec."No.", Rec."Outstanding Qty. (Base)", Rec."Expected Receipt Date", Rec."Expected Receipt Date");
+        OrderTracking.RunModal();
     end;
 
     internal procedure UpdateForm(SetSaveRecord: Boolean)

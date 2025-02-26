@@ -120,10 +120,15 @@ codeunit 50145 HISSalesQuoteEventSub
               TempDocHeaderBuffer.GetEmailCaption(), TempDocHdgBuffer.FormatDefault(),
               SalesPurchPerson2_EmailLoc, TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
+#pragma warning disable AL0432
         if TempDocHeaderBuffer."Company Home Page" <> '' then
+#pragma warning restore AL0432
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
-              TempDocHeaderBuffer.GetHomePageCaption(), TempDocHdgBuffer.FormatDefault(),
-              TempDocHeaderBuffer."Company Home Page", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+                TempDocHeaderBuffer.GetHomePageCaption(), TempDocHdgBuffer.FormatDefault(),
+#pragma warning disable AL0432
+                TempDocHeaderBuffer."Company Home Page",
+#pragma warning restore AL0432
+                TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         if DocHeader."Quote Valid Until Date" <> 0D then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,

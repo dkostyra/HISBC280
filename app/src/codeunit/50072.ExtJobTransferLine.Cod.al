@@ -20,7 +20,7 @@ codeunit 50072 HISExtKVSPSAJobTransferLine
     end;
 
 
-    [EventSubscriber(ObjectType::Report, Report::"KVSPSACreateTransferDocFromPSP", KVSPSAOnAfterCopyPSAJobBudgetLineToTransferLine, '', true, true)]
+    [EventSubscriber(ObjectType::Report, Report::"KVSPSACreateTransferDocFromPSP", KVSPSAOnAfterCopyPSAJobBudgetLineToTransferLine, '', false, false)]
     local procedure SetShipToAddressFromBudgetLineInTransferHeader(TransferLine: Record "Transfer Line"; JobBudgetLine: Record "KVSPSA Job Budget Line")
     var
         TransferHeader: Record "Transfer Header";

@@ -102,7 +102,7 @@ codeunit 50008 "HISWorkflow Nofification Mgt."
         if AWFWorkflowCommentLine.FindSet(false) then begin
             CommentText += CRStringChar + LFStringChar;
             repeat
-                CommentText += AWFWorkflowCommentLine.Text + CRStringChar + LFStringChar;
+                CommentText += AWFWorkflowCommentLine."Preview Text" + CRStringChar + LFStringChar;
             until AWFWorkflowCommentLine.Next() = 0;
         end;
 

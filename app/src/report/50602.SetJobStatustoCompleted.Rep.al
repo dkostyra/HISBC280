@@ -19,6 +19,7 @@ report 50602 "HISSet Job Status to Completed"
     Permissions = tabledata Job = rm,
                   tabledata "KVSPSAJob Evaluation Entry" = r;
     ProcessingOnly = true;
+    UsageCategory = None;
 
     dataset
     {
@@ -81,7 +82,7 @@ report 50602 "HISSet Job Status to Completed"
                 group(Optionen)
                 {
                     Caption = 'Options';
-                    field(EndDate; EndDate)
+                    field(EndDateCtrl; EndDate)
                     {
                         ApplicationArea = All;
                         Caption = 'Set Job Status to Completed until';

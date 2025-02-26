@@ -49,7 +49,7 @@ codeunit 59948 "HISECM EventSubs"
         //stop KVS001.mfe
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 80, 'OnAfterPostSalesDoc', '', false, true)]
+    [EventSubscriber(ObjectType::Codeunit, 80, OnAfterPostSalesDoc, '', false, false)]
 local procedure OnAfterPostSalesDocAssignCertificateOfAchievement(var SalesHeader: Record "Sales Header"; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line"; SalesShptHdrNo: Code[20]; RetRcpHdrNo: Code[20]; SalesInvHdrNo: Code[20]; SalesCrMemoHdrNo: Code[20])
     begin
         //start KVS001.mfe
