@@ -136,9 +136,9 @@ codeunit 50153 ImportPSPShortCalculation
     var
         BudgetEntry: Record "KVSPSA Job Budget Entry";
         BudgetLine: Record "KVSPSA Job Budget Line";
-        ResCost: Record "Resource Cost";
         ResGrp: Record "Resource Group";
         NextBudgetEntryNo: Integer;
+        NewPrice: Decimal;
     begin
         if StrPos(PSPLine."No.", 'ERLÖSE') <> 0 then begin
             BudgetLine.Reset();
@@ -232,20 +232,36 @@ codeunit 50153 ImportPSPShortCalculation
             BudgetEntry.Validate("Total Cost (LCY)", Round(Imp.Einstandspreis, 0.01));
             BudgetEntry.Modify(true);
             BudgetLine.Validate("Unit Cost (LCY)", Round(Imp.Einstandspreis, 0.01));
-            if (BudgetLine.Type = BudgetLine.Type::"Group (Resource)") and (Imp."Std_Nr." = 0) then
-                if ResGrp.Get(BudgetLine."No.") then begin
-                    ResCost.SetRange(Type, ResCost.Type::"Group(Resource)");
-                    ResCost.SetRange(Code, ResGrp."No.");
-                    if ResCost.FindLast() then begin
-                        BudgetEntry.Validate("Total Cost (LCY)", ResCost."Direct Unit Cost");
-                        BudgetEntry.Modify();
-                        BudgetLine.Validate("Direct Unit Cost (LCY)", ResCost."Direct Unit Cost");
-                        BudgetLine.Modify(true);
-                    end;
-                end;
+            if (BudgetLine.Type <> BudgetLine.Type::"Group (Resource)") or
+                (Imp."Std_Nr." <> 0)
+            then
+                exit;
+
+            if not ResGrp.Get(BudgetLine."No.") then
+                exit;
+
+            if GetLastDirectUnitCost(ResGrp."No.", newPrice) then begin
+                BudgetEntry.Validate("Total Cost (LCY)", newPrice);
+                BudgetEntry.Modify();
+                BudgetLine.Validate("Direct Unit Cost (LCY)", newPrice);
+                BudgetLine.Modify(true);
+            end;
         end;
     end;
 
+    local procedure GetLastDirectUnitCost(ResGrNo: code[20]; var newPrice: Decimal): Boolean
+    var
+        ResCost: Record "Resource Cost";
+    begin
+        ResCost.SetRange(Type, ResCost.Type::"Group(Resource)");
+
+        ResCost.SetRange(Code, ResGrNo);
+        if not rescost.FindLast() then
+            exit(false);
+        newPrice := rescost."Direct Unit Cost";
+        exit(true);
+        exit(true);
+    end;
 
     local procedure SortImport()
     var

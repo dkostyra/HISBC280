@@ -19,6 +19,8 @@ report 50053 HISX2Excel
             begin
                 RecIDCol := GetRecIDCol();
                 if IsImport then begin
+                    if not (ExMapHeader.company in ['', CompanyName]) then
+                        ExMapHeader.fielderror(company);
 
                     Clear(TempExcelBuf);
                     TempExcelBuf.DeleteAll();
@@ -33,6 +35,7 @@ report 50053 HISX2Excel
                             if ImportReportNo <> ReportNo then
                                 Error(WrongFileErr, ImportReportNo, ReportNo);
                         end;
+
                         PerformFieldImport();
                     end else
                         PerformFullImport();

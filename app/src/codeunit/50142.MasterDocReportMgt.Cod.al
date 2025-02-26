@@ -138,7 +138,7 @@ codeunit 50142 HISMasterDocReportMgt
         KVSKBADocumentTableType: Enum KVSKBADocumentTableType;
     begin
         // Add Certificate Line
-        TempKVSKBADocumentLineBuffer."Table Type" := KVSKBADocumentTableType::CustomTable1;
+        TempKVSKBADocumentLineBuffer."Table Type" := KVSKBADocumentTableType::HISCustomTable1;
         TempKVSKBADocumentLineBuffer."Line Type" := TempKVSKBADocumentLineBuffer."Line Type"::Default;
         TempKVSKBADocumentLineBuffer."Line No." := 10000;
         TempKVSKBADocumentLineBuffer."Detail Line No." := 0;
@@ -156,7 +156,7 @@ codeunit 50142 HISMasterDocReportMgt
         KVSKBADocumentTableType: Enum KVSKBADocumentTableType;
     begin
         // Add Footer Line
-        TempKVSKBADocumentLineBuffer."Table Type" := KVSKBADocumentTableType::CustomTable1;
+        TempKVSKBADocumentLineBuffer."Table Type" := KVSKBADocumentTableType::HISCustomTable1;
         TempKVSKBADocumentLineBuffer."Line Type" := TempKVSKBADocumentLineBuffer."Line Type"::DocFooterLine;
         TempKVSKBADocumentLineBuffer."Line No." := 10000;
         TempKVSKBADocumentLineBuffer."Detail Line No." := 0;

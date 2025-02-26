@@ -16,7 +16,7 @@ page 50007 "aWF Puchase Comments FactBox"
             {
                 field("Date"; Rec.Date) { }
                 field("Workflow Code"; Rec."Workflow Code") { }
-                field("Text"; Rec.Text) { }
+                field("Text"; Rec."Preview Text") { }
             }
         }
     }

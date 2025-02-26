@@ -5,7 +5,7 @@ page 50000 "HISTravel Expenses fix rate"
     Caption = 'Travel Expenses fix rate Freileitung';
     DeleteAllowed = false;
     InsertAllowed = false;
-    PageType = ListPlus;
+    PageType = List;
     SourceTable = "CRK Day Table";
     SourceTableView = sorting(Number, "Account No", "Part Account No");
     UsageCategory = Administration;

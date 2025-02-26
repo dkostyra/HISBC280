@@ -508,7 +508,7 @@ codeunit 50032 HISAZDCBridgeLib
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 6085706, 'OnBeforeShowAfterRegister', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, 6085706, OnBeforeShowAfterRegister, '', false, false)]
     local procedure ShowAdvanceDocInsteadRegularOnePurchRegisterOnBeforeShowAfterRegister(var Document: Record "CDC Document"; var Handled: Boolean)
     var
         PurchCrMemoHeader: Record "Purch. Cr. Memo Hdr.";
@@ -551,7 +551,7 @@ codeunit 50032 HISAZDCBridgeLib
             end;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 6085703, 'OnBeforeCalculateDueDate', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, 6085703, OnBeforeCalculateDueDate, '', false, false)]
     local procedure AutoFillAdvanceDocTypePurchFullCaptureOnBeforeCalculateDueDate(var Document: Record "CDC Document"; var Handled: Boolean)
     var
         "Field": Record "CDC Template Field";
@@ -564,7 +564,7 @@ codeunit 50032 HISAZDCBridgeLib
             FillAdvanceDocTypeByDefault(Document, Field);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 6085709, 'OnBeforeAutoMatchEnabled', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, 6085709, OnBeforeAutoMatchEnabled, '', false, false)]
     local procedure SupressAutoMatchForAdvanceDocumentsPurchDocMgtOnBeforeAutoMatchEnabled(var Document: Record "CDC Document"; var Result: Boolean; var IsHandled: Boolean)
     begin
         if not GetDocumentIsAdvanceDocument(Document) then
@@ -574,7 +574,7 @@ codeunit 50032 HISAZDCBridgeLib
         Result := false;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Purch. - Validation", 'OnBeforeValidateAmtAccounts', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Purch. - Validation", OnBeforeValidateAmtAccounts, '', false, false)]
     local procedure SupressAccountCheckForAdvanceDocumentsPurchDocValidateOnBeforeValidateAmtAccounts(var Document: Record "CDC Document"; Template: Record "CDC Template"; var IsValid: Boolean; var IsHandled: Boolean)
     begin
         if not GetDocumentIsAdvanceDocument(Document) then
@@ -588,7 +588,7 @@ codeunit 50032 HISAZDCBridgeLib
         DeleteDCCommentByText(Document."No.", NoLinesFoundTxt);
     end;
 
-    [EventSubscriber(ObjectType::Page, 6085702, 'OnOpenPageEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Page, 6085702, OnOpenPageEvent, '', false, false)]
     local procedure ForbidOrderMatchForAdvanceDocumentsPurchShowMatchOnBeforeOpenPurchInvoiceMatch(var Rec: Record "CDC Document")
     begin
         if not GetDocumentIsAdvanceDocument(Rec) then
@@ -597,7 +597,7 @@ codeunit 50032 HISAZDCBridgeLib
         Error(NoOrderMatchAllowedErr);
     end;
 
-    [EventSubscriber(ObjectType::Page, 6085704, 'OnOpenPageEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Page, 6085704, OnOpenPageEvent, '', false, false)]
     local procedure ForbidOrderMatchForAdvanceDocumentsPurchShowMatchOnBeforeOpenPurchCrMemoMatch(var Rec: Record "CDC Document")
     begin
         if not GetDocumentIsAdvanceDocument(Rec) then
@@ -606,7 +606,7 @@ codeunit 50032 HISAZDCBridgeLib
         Error(NoOrderMatchAllowedErr);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 6085575, 'OnBeforeRunLineCaptureCodeunit', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, 6085575, OnBeforeRunLineCaptureCodeunit, '', false, false)]
     local procedure SupressLineCapturingForAdvanceDocumentsCaptureEngineOnBeforeRunLineCaptureCodeunit(var Document: Record "CDC Document"; var Handled: Boolean)
     var
         DocCategory: Record "CDC Document Category";
@@ -620,7 +620,7 @@ codeunit 50032 HISAZDCBridgeLib
         Handled := true;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 6085706, 'OnBeforeRegisterDocument', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, 6085706, OnBeforeRegisterDocument, '', false, false)]
     local procedure SelectAdvPlanningEntriesOrApplyToInvoiceNoPurchRegisterOnBeforeRegisterDocument(var Document: Record "CDC Document")
     var
         FieldRule: Record "CDC Template Field Rule";
@@ -639,7 +639,7 @@ codeunit 50032 HISAZDCBridgeLib
             SelectApplyToInvoiceNoForAdvanceCreditMemo(Document);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 6085706, 'OnBeforeCreateWithoutMatchCreateLinesByHeaderAmounts2', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, 6085706, OnBeforeCreateWithoutMatchCreateLinesByHeaderAmounts2, '', false, false)]
     local procedure CreatePurchaseLinesForAdvanceDocumentPurchRegisterOnBeforeCreateWithoutMatchCreateLinesByHeaderAmounts(var Document: Record "CDC Document"; var PurchaseHeader: Record "Purchase Header"; PurchaserCode: Code[20]; var IsHandled: Boolean)
     var
         FieldRule: Record "CDC Template Field Rule";
@@ -655,7 +655,7 @@ codeunit 50032 HISAZDCBridgeLib
         IsHandled := true;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 6085706, 'OnBeforePurchHeaderInsert', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, 6085706, OnBeforePurchHeaderInsert, '', false, false)]
     local procedure SetAdvanceFieldsOnBeforePurchHeaderInsert(Document: Record "CDC Document"; var PurchHeader: Record "Purchase Header")
     begin
         if not GetDocumentIsAdvanceDocument(Document) then
