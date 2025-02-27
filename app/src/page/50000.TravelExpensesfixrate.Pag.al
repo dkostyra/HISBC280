@@ -168,7 +168,6 @@ page 50000 "HISTravel Expenses fix rate"
         BreakfastAmountTableLine: array[150] of Integer;
         DinnerTableLine: array[150] of Integer;
         i: Integer;
-        LastLine: Integer;
         LunchTableLine: array[150] of Integer;
         NextSeqVoucherNo: Integer;
         No1: Integer;
@@ -243,13 +242,6 @@ page 50000 "HISTravel Expenses fix rate"
                     until TELine.Next() = 0;
             end;
         end;
-        TELine3.Reset();
-        TELine3.SetRange("Account No.", TEDay."Account No");
-        TELine3.SetRange("Part Account No.", TEDay."Part Account No");
-        if TELine3.Find('+') then
-            LastLine := TELine3."Line No." + 20000
-        else
-            LastLine := 10000;
 
         for i := 1 to No1 do begin
             TEDay.Get(i, TEDay."Account No", TEDay."Part Account No");
