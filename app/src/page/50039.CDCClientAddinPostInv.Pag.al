@@ -33,15 +33,14 @@ page 50039 HISCDCClientAddinPostInv
     trigger OnOpenPage()
     var
         PercentageWidth: Decimal;
-        Zoom: Decimal;
+        ZoomDecimal: Decimal;
     begin
-        Zoom := GetCaptureUIZoom(ParentPage);
-        if Zoom > 0 then
-            CurrZoom := Zoom
+        ZoomDecimal := GetCaptureUIZoom(ParentPage);
+        if ZoomDecimal > 0 then
+            CurrZoom := ZoomDecimal
         else
             CurrZoom := 50;
 
-        ShowCaptureUI := not WebClientMgt.IsWebClient();
         ShowCaptureWebUI := WebClientMgt.IsWebClient();
 
         if NAVAppMgt.IsInstalledAsAnApp() then begin
@@ -92,13 +91,11 @@ page 50039 HISCDCClientAddinPostInv
         DocAttachMgt: Codeunit "CDC Document Attachment Mgt.";
         NAVAppMgt: Codeunit "CDC NAV App Mgt.";
         TIFFMgt: Codeunit "CDC TIFF Management";
-        UserPersonalization: Codeunit "CDC User Personalisation Mgt.";
         WebClientMgt: Codeunit "CDC Web Client Management";
         CaptureXmlDoc: Codeunit "CSC XML Document";
         AddInReady: Boolean;
         DisableCapture: Boolean;
         SendAllPendingCommands: Boolean;
-        ShowCaptureUI: Boolean;
         ShowCaptureWebUI: Boolean;
         Channel: Code[50];
         AddInPercentageWidth: Decimal;
@@ -284,7 +281,7 @@ page 50039 HISCDCClientAddinPostInv
         SendCommand(CaptureXmlDoc);
     end;
 
-    internal procedure HandleXmlCommand(Command: Text[1024]; var InXmlDoc: Codeunit "CSC XML Document")
+    internal procedure HandleXmlCommand(Command: Text; var InXmlDoc: Codeunit "CSC XML Document")
     var
         Document: Record "CDC Document";
         XmlLib: Codeunit "CDC Xml Library";

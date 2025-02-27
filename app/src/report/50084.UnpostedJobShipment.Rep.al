@@ -628,7 +628,6 @@ report 50084 "HIS Unposted Job - Shipment"
                             //ELSE
                             //  RefText := '';
 
-                            FirstPage := false;
                             //stop kpl00.mb
 
                             //start psa04.rd
@@ -727,12 +726,10 @@ report 50084 "HIS Unposted Job - Shipment"
 
                 trigger OnAfterGetRecord()
                 begin
-                    if Number > 1 then
+                    if Number > 1 then begin
                         CopyText := Text001;
-
-                    FirstPage := true;
-                    if Number > 1 then
                         OutputNo += 1;
+                    end;
                 end;
             }
 

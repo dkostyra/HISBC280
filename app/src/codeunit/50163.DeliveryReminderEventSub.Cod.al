@@ -4,9 +4,6 @@ codeunit 50163 KVSDeliveryReminderEventSub
 
     var
         CompanyInformation: Record "Company Information";
-        KVSKBADocumentLineFormat: Record KVSKBADocumentLineFormat;
-        KVSKBAReportUtilities: Codeunit KVSKBAReportUtilities;
-        FormatAdressComfort: Codeunit "Format Adress Comfort";
         HISMasterDocReportMgt: Codeunit HISMasterDocReportMgt;
         HISMasterDocSingleInstMgt: Codeunit HISMasterDocSingleInstMgt;
 

@@ -219,12 +219,6 @@ report 50075 "HISHBP PSA Job PSP Costs"
                     end;
                 }
 
-                trigger OnPreDataItem()
-                begin
-                    // START PSA017.stw
-                    LoopCounter += 1;
-                    // STOP PSA017.stw
-                end;
 
                 trigger OnAfterGetRecord()
                 var
@@ -248,9 +242,6 @@ report 50075 "HISHBP PSA Job PSP Costs"
 
             trigger OnPreDataItem()
             begin
-                // START PSA016.stw
-                LoopCounter := 0;
-                // STOP PSA017.stw
                 if ViewModus = ViewModus::Usage then
                     DocLabelText := txtDocLabelUsage
                 else
@@ -320,7 +311,6 @@ report 50075 "HISHBP PSA Job PSP Costs"
         EntryTotalFiltered: Decimal;
         EntryTotalQty: Decimal;
         EntryTotalQtyFiltered: Decimal;
-        LoopCounter: Integer;
         TypeOption: Integer;
         ArbeitsstatusCaption_Control1109600012Lbl: Label 'Work Status';
         ArbeitsstatusCaptionLbl: Label 'Work Status';
