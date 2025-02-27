@@ -898,9 +898,7 @@ report 50084 "HIS Unposted Job - Shipment"
         SalesPurchPerson: Record "Salesperson/Purchaser";
         FormatAddress: Codeunit "Format Address";
         KVSPSAFormatAddress: Codeunit KVSPSAFormatAddress;
-        _KVSV_: Boolean;
         Continue: Boolean;
-        FirstPage: Boolean;
         MoreLines: Boolean;
         PrintOnNotePaper: Boolean;
         PrintOutputBeginTotal: Boolean;
