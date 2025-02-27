@@ -294,7 +294,7 @@ permissionset 50000 HISAllHISObjects
         codeunit HISTimeSheetManagement = X,
         codeunit HISTimeSheetTravelExpensesMgt = X,
         codeunit HISTransferREsPerfToProjAcc = X,
-        codeunit "HISTravel Expenses Mgt." = X,
+        codeunit HISTravelExpensesMgt = X,
         codeunit HISTVTimeCalculations = X,
         codeunit HISUserManagement = X,
         codeunit HISUserSetupResponsibilityMgt = X,

@@ -13,7 +13,7 @@ pageextension 50307 "HISCRK Entry Part Account List" extends "CRK Entry Part Acc
                 trigger OnAction()
                 var
                     CRKSetup: Record "CRK Setup";
-                    TravelExpensesMgt: Codeunit "HISTravel Expenses Mgt.";
+                    TravelExpensesMgt: Codeunit HISTravelExpensesMgt;
                     OnlyTravelTypeErr: Label 'This function is only available for travel-type %1.';
                 begin
                     CRKSetup.Get();

@@ -1,6 +1,6 @@
 // TODO HIS Reisekosten Zur Zeit ist Comsol Modul im Einsatz, soll jedoch durch Continia Modul abgelöst werden
 
-codeunit 50001 "HISTravel Expenses Mgt."
+codeunit 50001 HISTravelExpensesMgt
 {
     internal procedure TEFixRates(var CRKPartAccountVar: Record "CRK Part Account")
     var
@@ -12,19 +12,11 @@ codeunit 50001 "HISTravel Expenses Mgt."
             exit;
 
         Clear(TravelExpensesFixRate);
-        TravelExpensesFixRate.Parameter(CRKPartAccountVar."Departure Date",
-                                CRKPartAccountVar."Arrival Date",
-                                CRKPartAccountVar."Account No.",
-                                CRKPartAccountVar."Part Account No.",
-                                CRKPartAccountVar."Travel-Type");
+        TravelExpensesFixRate.Parameter(CRKPartAccountVar."Departure Date", CRKPartAccountVar."Arrival Date", CRKPartAccountVar."Account No.", CRKPartAccountVar."Part Account No.");
         TravelExpensesFixRate.Berechnung(false);
         Commit();
         TravelExpensesFixRate.RunModal();
-        TravelExpensesFixRate.Parameter(CRKPartAccountVar."Departure Date",
-                                CRKPartAccountVar."Arrival Date",
-                                CRKPartAccountVar."Account No.",
-                                CRKPartAccountVar."Part Account No.",
-                                CRKPartAccountVar."Travel-Type");
+        TravelExpensesFixRate.Parameter(CRKPartAccountVar."Departure Date", CRKPartAccountVar."Arrival Date", CRKPartAccountVar."Account No.", CRKPartAccountVar."Part Account No.");
         TravelExpensesFixRate.Abspeichern();
         Clear(TravelExpensesFixRate);
     end;
