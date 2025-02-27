@@ -129,10 +129,6 @@ page 50000 "HISTravel Expenses fix rate"
         TESetup.TestField("Voucher Type Breakfast Amount");
         //Standard sollte Wizard Meals Tickmark sein => Mahlzeiten Eingabe mit Häkchen
         //Im Spaltenlayout sieht man alle felder
-        if TESetup."Wizard Meals Tickmark" then
-            MealTickmark := true
-        else
-            MealTickmark := false;
     end;
 
     trigger OnAfterGetRecord()
@@ -157,14 +153,11 @@ page 50000 "HISTravel Expenses fix rate"
         BreakfastEditable: Boolean;
         CostBreakfastEditable: Boolean;
         CostHotelEditable: Boolean;
-
         DinnerVisible: Boolean;
         FlatRate: Boolean;
         FlatRateEditable: Boolean;
         HotelDescriptionEditable: Boolean;
-
         LunchVisible: Boolean;
-        MealTickmark: Boolean;
         TypeBreakfastEditable: Boolean;
         ABrNo: Code[20];
         RANo: Code[20];
