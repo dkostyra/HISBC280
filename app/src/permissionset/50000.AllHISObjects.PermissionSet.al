@@ -454,7 +454,6 @@ permissionset 50000 HISAllHISObjects
         report "HISAdd Resources To Inventory" = X,
         report HISApplyDeleteRessourceName = X,
         report "HISAssembly Disposition List" = X,
-        report "HISAssign Equipment Documents" = X,
         report "HISBuild up Job Commission" = X,
         report "HISCalculate CashPool" = X,
         report "HISCompare Contact Vendor Mail" = X,

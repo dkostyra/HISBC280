@@ -9968,11 +9968,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISEquipment Card - Action Disposal - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2001824408 - Action 849723182 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>ECM Document Import</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISEquipment Card - Action Document Import - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 2001824408 - Action 3218716635 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Excel Export/Import</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -10027,11 +10022,6 @@
           <source>Copy Equipment</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISEquipment Card - Action Copy Equipment - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2001824408 - Action 3607823293 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Initial Doc Import</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISEquipment Card - Action Initial Doc Import - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2001824408 - Action 168787100 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Refersh Relations</source>
@@ -13542,11 +13532,6 @@
           <source>Unit of measure</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISAssembly Disposition List - ReportLabel UOMCaptionLbl</note>
-        </trans-unit>
-        <trans-unit id="Report 4046270767 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Assign Equipment Documents</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISAssign Equipment Documents - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2834649885 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Build up Job Commission</source>
