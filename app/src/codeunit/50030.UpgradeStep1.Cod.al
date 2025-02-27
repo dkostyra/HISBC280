@@ -86,9 +86,29 @@ codeunit 50030 "Upgrade Step1"
         // Replace Obsolete Fields In aWF
         ReplaceObsoleteFieldsInaWF();
         // TODO Zerberus
+
+        // Init Handyman Setup
+        InitHandymanSetup();
         // ENDE
         if GuiAllowed then
             Message('Skript beendet');
+    end;
+
+    local procedure InitHandymanSetup()
+    var
+        HandySetup: Record "GSG Handyman Add-in Settings";
+        UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
+        UpgradeTag: Codeunit "Upgrade Tag";
+    begin
+        if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.InitHandymanSetup()) then
+            exit;
+        if HandySetup.Get() then begin
+            UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.InitHandymanSetup());
+            exit;
+        end;
+        HandySetup.Init();
+        HandySetup.Insert(true);
+        UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.InitHandymanSetup());
     end;
 
     local procedure ReplaceObsoleteFieldsInaWF()

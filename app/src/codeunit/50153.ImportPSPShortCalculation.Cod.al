@@ -251,15 +251,16 @@ codeunit 50153 ImportPSPShortCalculation
 
     local procedure GetLastDirectUnitCost(ResGrNo: code[20]; var newPrice: Decimal): Boolean
     var
-        ResCost: Record "Resource Cost";
+        PriceList: Record "Price List Line";
     begin
-        ResCost.SetRange(Type, ResCost.Type::"Group(Resource)");
+        PriceList.SETRANGE("Source Type", Enum::"Price Source Type"::"All Vendors");
+        PriceList.SetRange("Asset Type", Enum::"Price Asset Type"::"Resource Group");
+        PriceList.SetRange("Asset No.", ResGrNo);
+        PriceList.SetRange(Status, Enum::"Price Status"::Active);
 
-        ResCost.SetRange(Code, ResGrNo);
-        if not rescost.FindLast() then
+        if not PriceList.FindLast() then
             exit(false);
-        newPrice := rescost."Direct Unit Cost";
-        exit(true);
+        newPrice := PriceList."Direct Unit Cost";
         exit(true);
     end;
 

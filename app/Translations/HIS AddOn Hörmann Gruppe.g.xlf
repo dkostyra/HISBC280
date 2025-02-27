@@ -7928,11 +7928,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISAgilesReplacementMgt - Method CheckMandatoryComment - NamedType CommentIsRequiredErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2188459121 - Method 417463723 - NamedType 3154490709" size-unit="char" translate="yes" xml:space="preserve">
-          <source>-- Decision Comment --</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISAgilesReplacementMgt - Method OnBeforeAddTextToAddToMyNoteInWriteNoteForPublicWorkflowComment - NamedType DecisionCommentTxt</note>
-        </trans-unit>
         <trans-unit id="Codeunit 1192171570 - NamedType 3114637384" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item %1 is not a BOM.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -9973,11 +9968,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISEquipment Card - Action Disposal - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2001824408 - Action 849723182 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>ECM Document Import</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISEquipment Card - Action Document Import - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 2001824408 - Action 3218716635 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Excel Export/Import</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -10032,11 +10022,6 @@
           <source>Copy Equipment</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISEquipment Card - Action Copy Equipment - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2001824408 - Action 3607823293 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Initial Doc Import</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISEquipment Card - Action Initial Doc Import - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2001824408 - Action 168787100 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Refersh Relations</source>
@@ -12243,6 +12228,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action F&amp;unctions - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2382584332 - Action 3006788121 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Order Tracking</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action ActOrderTracking - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2382584332 - Action 4198996472 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Explode BOM</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -12257,11 +12247,6 @@
           <source>Insert Extended Texts</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action InsertExtTexts - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2382584332 - Action 1661329771 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Order Tracking</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action OrderTracking - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2382584332 - Action 825293260 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Reserve</source>
@@ -13547,11 +13532,6 @@
           <source>Unit of measure</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISAssembly Disposition List - ReportLabel UOMCaptionLbl</note>
-        </trans-unit>
-        <trans-unit id="Report 4046270767 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Assign Equipment Documents</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISAssign Equipment Documents - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2834649885 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Build up Job Commission</source>
@@ -15113,10 +15093,10 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISSet Job Status to Completed - Control Optionen - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 17776095 - Control 845401037 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 17776095 - Control 3661700278 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Set Job Status to Completed until</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISSet Job Status to Completed - Control EndDate - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISSet Job Status to Completed - Control EndDateCtrl - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 536433636 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Trans. Res. Perf. f. Job Entry</source>
@@ -22702,6 +22682,11 @@
           <source>Received Not Invoiced</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension HISEvalTemplSourceTableType - EnumValue HISReceivedNotInvoiced - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 1711967879 - EnumValue 1283359066 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 1736209145">
+          <source>CustomTable1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension HISKVSKBADocumentTableType - EnumValue HISCustomTable1 - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 3992684681 - EnumValue 744046736 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2777345884">
           <source>Job Ledger Entry</source>

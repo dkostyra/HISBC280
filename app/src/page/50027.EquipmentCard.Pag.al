@@ -850,12 +850,6 @@ page 50027 "HISEquipment Card"
                         ExcelMappingHeader.RunExcelDefinition(Page::"HISEquipment Card");
                     end;
                 }
-                action("Document Import")
-                {
-                    Caption = 'ECM Document Import';
-                    Image = Attach;
-                    RunObject = report "HISAssign Equipment Documents";
-                }
             }
             group(Setup)
             {
@@ -907,28 +901,7 @@ page 50027 "HISEquipment Card"
                         Rec.UpdateReleations(Rec."Equipment No.");
                     end;
                 }
-                // action("Picture Import")
-                // {
-                //     Caption = 'Picture Import';
-                //     Image = Picture;
-                //     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                //     //PromotedCategory = "Report";
-                //     RunObject = Report "HISImport EquipmentPic";
-                // }
-                action("Initial Doc Import")
-                {
-                    Caption = 'Initial Doc Import';
-                    Enabled = false;
-                    Visible = false;
-                    Image = Import;
-                    trigger OnAction()
-                    var
-                        AssignEquipmentDocuments: Report "HISAssign Equipment Documents";
-                    begin
-                        AssignEquipmentDocuments.SetInitModus();
-                        AssignEquipmentDocuments.RunModal();
-                    end;
-                }
+
                 action("Add Resources for Document Check")
                 {
                     Caption = 'Add Resources for Document Check';

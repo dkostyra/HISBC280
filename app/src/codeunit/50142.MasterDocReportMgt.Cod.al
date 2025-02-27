@@ -132,7 +132,7 @@ codeunit 50142 HISMasterDocReportMgt
             AddCertificateLine(MasterDoc, DocumentHeaderBuffer, CompanyInfo);
     end;
 
-    procedure AddCertificateLine(var MasterDoc: Codeunit KVSKBAMasterDoc; TempKVSKBADocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer; var CompanyInfo: Record "Company Information")
+    procedure AddCertificateLine(var MasterDoc: Codeunit KVSKBAMasterDoc; TempKVSKBADocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer; var CompanyInfoPar: Record "Company Information")
     var
         TempKVSKBADocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary;
         KVSKBADocumentTableType: Enum KVSKBADocumentTableType;
@@ -143,9 +143,9 @@ codeunit 50142 HISMasterDocReportMgt
         TempKVSKBADocumentLineBuffer."Line No." := 10000;
         TempKVSKBADocumentLineBuffer."Detail Line No." := 0;
         TempKVSKBADocumentLineBuffer."Line Format String" := '';
-        if CompanyInfo."HISCertificate Picture".HasValue then begin
-            CompanyInfo.CalcFields("HISCertificate Picture");
-            TempKVSKBADocumentLineBuffer.Picture := CompanyInfo."HISCertificate Picture";
+        if CompanyInfoPar."HISCertificate Picture".HasValue then begin
+            CompanyInfoPar.CalcFields("HISCertificate Picture");
+            TempKVSKBADocumentLineBuffer.Picture := CompanyInfoPar."HISCertificate Picture";
             MasterDoc.AddDocLine(TempKVSKBADocumentHeaderBuffer, TempKVSKBADocumentLineBuffer);
         end;
     end;

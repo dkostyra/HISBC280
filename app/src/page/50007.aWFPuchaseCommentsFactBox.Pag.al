@@ -85,7 +85,7 @@ page 50007 "aWF Puchase Comments FactBox"
                                             Rec.Init();
                                             Rec."Line No." := iiNextLineNo;
                                             Rec.Date := DT2Date(lRecordLink.Created);
-                                            Rec.Text := NoteText;
+                                            Rec."Preview Text" := NoteText;
                                             Rec."Workflow Code" := aWFTodo."No.";
                                             Rec.Insert();
                                             iiNextLineNo += 10000;
