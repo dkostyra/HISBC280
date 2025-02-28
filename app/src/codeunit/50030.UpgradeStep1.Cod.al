@@ -85,7 +85,8 @@ codeunit 50030 "Upgrade Step1"
         InitHRFieldsettingSetup();
         // Replace Obsolete Fields In aWF
         ReplaceObsoleteFieldsInaWF();
-        // TODO Zerberus
+        // TODO Zerberus Allow Status Pending --> TRUE
+
 
         // Init Handyman Setup
         InitHandymanSetup();
