@@ -34,24 +34,17 @@ tableextension 50039 "HISJob Ledger Entry" extends "Job Ledger Entry"
         key(HISKey1; "HISOutline Agreement No.") { }
     }
 
-    [InherentPermissions(PermissionObjectType::TableData, Database::HISJobLedgerEntryAdd, 'D')]
-    internal procedure DeleteAdditionEntry()
-    var
-        JobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
-    begin
-        JobLedgerEntryAdd.Reset();
-        JobLedgerEntryAdd.SetRange(EntryNo, Rec."Entry No.");
-        JobLedgerEntryAdd.DeleteAll(true);
-    end;
-
     [InherentPermissions(PermissionObjectType::TableData, Database::HISJobLedgerEntryAdd, 'IM')]
     procedure GetAdditionEntry(var JobLedgerEntryAdd: Record HISJobLedgerEntryAdd);
+    var
+        OldJobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
     begin
         if not JobLedgerEntryAdd.Get(Rec."Entry No.") then begin
             JobLedgerEntryAdd.Init();
             JobLedgerEntryAdd.EntryNo := Rec."Entry No.";
             JobLedgerEntryAdd.Insert(false);
-        end;
+        end else
+            OldJobLedgerEntryAdd := JobLedgerEntryAdd;
         JobLedgerEntryAdd.JobNo := Rec."Job No.";
         JobLedgerEntryAdd.PostingDate := Rec."Posting Date";
         JobLedgerEntryAdd.GlobalDimension1Code := Rec."Global Dimension 1 Code";
@@ -64,6 +57,18 @@ tableextension 50039 "HISJob Ledger Entry" extends "Job Ledger Entry"
         JobLedgerEntryAdd.PhaseCode := Rec."KVSPSAPhase Code";
         JobLedgerEntryAdd.TaskCode := Rec."KVSPSATask Code";
         JobLedgerEntryAdd.StepCode := Rec."KVSPSAStep Code";
-        JobLedgerEntryAdd.Modify(false);
+
+        if Format(OldJobLedgerEntryAdd) <> Format(JobLedgerEntryAdd) then
+            JobLedgerEntryAdd.Modify(false);
+    end;
+
+    [InherentPermissions(PermissionObjectType::TableData, Database::HISJobLedgerEntryAdd, 'D')]
+    internal procedure DeleteAdditionEntry()
+    var
+        JobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
+    begin
+        JobLedgerEntryAdd.Reset();
+        JobLedgerEntryAdd.SetRange(EntryNo, Rec."Entry No.");
+        JobLedgerEntryAdd.DeleteAll(true);
     end;
 }

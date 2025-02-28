@@ -1,6 +1,6 @@
 #pragma warning disable AL0432 // RollingPlanning
 tableextension 50166 "HISKVSPSAFC Hist. Data" extends "KVSPSAFC Hist. Data"
-#pragma warning restore AL0432 
+#pragma warning restore AL0432
 {
     fields
     {
@@ -18,6 +18,27 @@ tableextension 50166 "HISKVSPSAFC Hist. Data" extends "KVSPSAFC Hist. Data"
         }
     }
 
+    [InherentPermissions(PermissionObjectType::TableData, Database::HISFCHistDataAdd, 'IM')]
+    procedure GetAdditionEntry(var FCHistDataAdd: Record HISFCHistDataAdd);
+    var
+        OldFCHistDataAdd: Record HISFCHistDataAdd;
+    begin
+        if not FCHistDataAdd.Get(Rec."Entry No.") then begin
+            FCHistDataAdd.Init();
+            FCHistDataAdd.EntryNo := Rec."Entry No.";
+            FCHistDataAdd.Insert(false);
+        end else
+            OldFCHistDataAdd := FCHistDataAdd;
+        FCHistDataAdd.TableNo := Rec."Table No.";
+        FCHistDataAdd.JobForecastNo := Rec."Job Forecast No.";
+        FCHistDataAdd.JobForecastLineNo := Rec."Job Forecast Line No.";
+        FCHistDataAdd.JobForecastDetailLineNo := Rec.HISJobForecastDetailLineNo;
+        FCHistDataAdd.BudgetLineNo := Rec."HISBudget Line No.";
+
+        if Format(OldFCHistDataAdd) <> Format(FCHistDataAdd) then
+            FCHistDataAdd.Modify(false);
+    end;
+
     [InherentPermissions(PermissionObjectType::TableData, Database::HISFCHistDataAdd, 'D')]
     internal procedure DeleteAdditionEntry()
     var
@@ -26,21 +47,5 @@ tableextension 50166 "HISKVSPSAFC Hist. Data" extends "KVSPSAFC Hist. Data"
         FCHistDataAdd.Reset();
         FCHistDataAdd.SetRange(EntryNo, Rec."Entry No.");
         FCHistDataAdd.DeleteAll(true);
-    end;
-
-    [InherentPermissions(PermissionObjectType::TableData, Database::HISFCHistDataAdd, 'IM')]
-    procedure GetAdditionEntry(var FCHistDataAdd: Record HISFCHistDataAdd);
-    begin
-        if not FCHistDataAdd.Get(Rec."Entry No.") then begin
-            FCHistDataAdd.Init();
-            FCHistDataAdd.EntryNo := Rec."Entry No.";
-            FCHistDataAdd.Insert(false);
-        end;
-        FCHistDataAdd.TableNo := Rec."Table No.";
-        FCHistDataAdd.JobForecastNo := Rec."Job Forecast No.";
-        FCHistDataAdd.JobForecastLineNo := Rec."Job Forecast Line No.";
-        FCHistDataAdd.JobForecastDetailLineNo := Rec.HISJobForecastDetailLineNo;
-        FCHistDataAdd.BudgetLineNo := Rec."HISBudget Line No.";
-        FCHistDataAdd.Modify(false);
     end;
 }

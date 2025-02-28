@@ -1,23 +1,16 @@
 tableextension 50208 "HISKVSPSA Job Account Entry" extends "KVSPSA Job Account Entry"
 {
-    [InherentPermissions(PermissionObjectType::TableData, Database::HISJobAccountEntryAdd, 'D')]
-    internal procedure DeleteAdditionEntry()
-    var
-        JobAccountEntryAdd: Record HISJobAccountEntryAdd;
-    begin
-        JobAccountEntryAdd.Reset();
-        JobAccountEntryAdd.SetRange(EntryNo, Rec."Entry No.");
-        JobAccountEntryAdd.DeleteAll(true);
-    end;
-
     [InherentPermissions(PermissionObjectType::TableData, Database::HISJobAccountEntryAdd, 'IM')]
     procedure GetAdditionEntry(var JobAccountEntryAdd: Record HISJobAccountEntryAdd);
+    var
+        OldJobAccountEntryAdd: Record HISJobAccountEntryAdd;
     begin
         if not JobAccountEntryAdd.Get(Rec."Entry No.") then begin
             JobAccountEntryAdd.Init();
             JobAccountEntryAdd.EntryNo := Rec."Entry No.";
             JobAccountEntryAdd.Insert(false);
-        end;
+        end else
+            OldJobAccountEntryAdd := JobAccountEntryAdd;
         JobAccountEntryAdd.JobNo := Rec."Job No.";
         JobAccountEntryAdd.Date := Rec.Date;
         JobAccountEntryAdd.JobBudgetName := Rec."Job Budget Name";
@@ -26,7 +19,19 @@ tableextension 50208 "HISKVSPSA Job Account Entry" extends "KVSPSA Job Account E
         JobAccountEntryAdd.SalesJobAccountNo := Rec."Sales Job Account No.";
         JobAccountEntryAdd.GlobalDimension1Code := Rec."Global Dimension 1 Code";
         JobAccountEntryAdd.GlobalDimension2Code := Rec."Global Dimension 2 Code";
-        JobAccountEntryAdd.Modify(false);
+
+        if Format(OldJobAccountEntryAdd) <> Format(JobAccountEntryAdd) then
+            JobAccountEntryAdd.Modify(false);
+    end;
+
+    [InherentPermissions(PermissionObjectType::TableData, Database::HISJobAccountEntryAdd, 'D')]
+    internal procedure DeleteAdditionEntry()
+    var
+        JobAccountEntryAdd: Record HISJobAccountEntryAdd;
+    begin
+        JobAccountEntryAdd.Reset();
+        JobAccountEntryAdd.SetRange(EntryNo, Rec."Entry No.");
+        JobAccountEntryAdd.DeleteAll(true);
     end;
 
     internal procedure GetGeneralProductPostingGroup(): Code[20]
