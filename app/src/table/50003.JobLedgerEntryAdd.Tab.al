@@ -159,7 +159,7 @@ table 50003 HISJobLedgerEntryAdd
             MaintainSqlIndex = false;
             SumIndexFields = OverheadLevel1LCY, OverheadLevel2LCY, AdministrationOverheadLCY, SalesOverheadLCY, RiskOverheadLCY, InterestOverheadLCY, TotalCostWithOverheadLCY;
         }
-        key(key4; JobNo, JobAccountNo, PostingDate, EntryType, GlobalDimension1Code, GlobalDimension2Code)
+        key(key4; JobNo, JobAccountNo, PostingDate, EntryType, GlobalDimension1Code, GlobalDimension2Code, ADVDepositCode)
         {
             Description = 'used in JobAccScheduleManagement Mgt';
             MaintainSqlIndex = false;
