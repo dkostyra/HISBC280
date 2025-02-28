@@ -628,7 +628,6 @@ report 50084 "HIS Unposted Job - Shipment"
                             //ELSE
                             //  RefText := '';
 
-                            FirstPage := false;
                             //stop kpl00.mb
 
                             //start psa04.rd
@@ -727,12 +726,10 @@ report 50084 "HIS Unposted Job - Shipment"
 
                 trigger OnAfterGetRecord()
                 begin
-                    if Number > 1 then
+                    if Number > 1 then begin
                         CopyText := Text001;
-
-                    FirstPage := true;
-                    if Number > 1 then
                         OutputNo += 1;
+                    end;
                 end;
             }
 
@@ -901,9 +898,7 @@ report 50084 "HIS Unposted Job - Shipment"
         SalesPurchPerson: Record "Salesperson/Purchaser";
         FormatAddress: Codeunit "Format Address";
         KVSPSAFormatAddress: Codeunit KVSPSAFormatAddress;
-        _KVSV_: Boolean;
         Continue: Boolean;
-        FirstPage: Boolean;
         MoreLines: Boolean;
         PrintOnNotePaper: Boolean;
         PrintOutputBeginTotal: Boolean;

@@ -26,13 +26,6 @@ page 50000 "HISTravel Expenses fix rate"
                 {
                     Caption = 'Private Übernachtung';
                     Editable = FlatRateEditable;
-
-                    trigger OnValidate()
-                    begin
-                        if Rec.Number = 1 then
-                            if FlatRate then
-                                Error(Text001);
-                    end;
                 }
                 field("HISLodging fix rate"; Rec."HISLodging fix rate") { }
                 field("HISLodging fix rate taxable"; Rec."HISLodging fix rate taxable") { }
@@ -129,10 +122,6 @@ page 50000 "HISTravel Expenses fix rate"
         TESetup.TestField("Voucher Type Breakfast Amount");
         //Standard sollte Wizard Meals Tickmark sein => Mahlzeiten Eingabe mit Häkchen
         //Im Spaltenlayout sieht man alle felder
-        if TESetup."Wizard Meals Tickmark" then
-            MealTickmark := true
-        else
-            MealTickmark := false;
     end;
 
     trigger OnAfterGetRecord()
@@ -154,20 +143,8 @@ page 50000 "HISTravel Expenses fix rate"
         TETravelType: Record "CRK Travel Type";
         TEVouchtype: Record "CRK Voucher Type";
         IntegrationInterface: Codeunit "CRK Integration Interface";
-        BreakfastEditable: Boolean;
-        CostBreakfastEditable: Boolean;
-        CostHotelEditable: Boolean;
-
-        DinnerVisible: Boolean;
-        FlatRate: Boolean;
         FlatRateEditable: Boolean;
-        HotelDescriptionEditable: Boolean;
-
-        LunchVisible: Boolean;
-        MealTickmark: Boolean;
-        TypeBreakfastEditable: Boolean;
         ABrNo: Code[20];
-        RANo: Code[20];
         Shortcutdimcode: array[8] of Code[20];
         FromDate: Date;
         SDay: Date;
@@ -175,22 +152,19 @@ page 50000 "HISTravel Expenses fix rate"
         BreakfastAmountTableLine: array[150] of Integer;
         DinnerTableLine: array[150] of Integer;
         i: Integer;
-        LastLine: Integer;
         LunchTableLine: array[150] of Integer;
         NextSeqVoucherNo: Integer;
         No1: Integer;
-        "No.": Integer;
+        No2: Integer;
         NoAlt: Integer;
         RNo: Integer;
         WithBreakTableLine: array[150] of Integer;
-        Text001: Label 'Please insert costs for lodging starting with the second day. Otherwise you cannot allocate the breakfast costs.';
         Text002: Label 'You entered in voucher type %1 valid in %2 the quantity %3.\';
         Text004: Label 'In case of confirmation the quantity will be reduced to 1';
         Text005: Label 'Process terminated';
         Abzug: Option " ",Sachbezug,"Pauschale Versteuerung",Komplettabzug;
         DefaultBreakfast: Option " ",Sachbezug,"Pauschale Versteuerung",Komplettabzug;
         DefaultBreakfastAB: Option " ",Sachbezug,"Pauschale Versteuerung",Komplettabzug;
-        PayedByTable: array[150] of Option Privat,Arbeitgeber,"Kreditkarte 1","Kreditkarte 2";
         Errortext: Text[250];
 
     internal procedure Abspeichern()
@@ -250,13 +224,6 @@ page 50000 "HISTravel Expenses fix rate"
                     until TELine.Next() = 0;
             end;
         end;
-        TELine3.Reset();
-        TELine3.SetRange("Account No.", TEDay."Account No");
-        TELine3.SetRange("Part Account No.", TEDay."Part Account No");
-        if TELine3.Find('+') then
-            LastLine := TELine3."Line No." + 20000
-        else
-            LastLine := 10000;
 
         for i := 1 to No1 do begin
             TEDay.Get(i, TEDay."Account No", TEDay."Part Account No");
@@ -628,7 +595,7 @@ page 50000 "HISTravel Expenses fix rate"
         AccountType := AccountType::Undefined;
         if TETravel.Get(Rec."Account No", Rec."Part Account No") then
             IntegrationInterface.PartAccount_Automatism(TETravel, TETravel, 1);
-        for "No." := 1 to No1 do
+        for No2 := 1 to No1 do
             if TEDay.FindFirst() then begin
                 repeat
                     if (AccountType = AccountType::NotTaxable) and TEDay."Three Month Travel" then
@@ -655,7 +622,7 @@ page 50000 "HISTravel Expenses fix rate"
         TELine3.SetRange("Part Account No.", Rec."Part Account No");
         TELine3.SetRange("Voucher Type", TETravel."Voucher Type Lodging");
 
-        for "No." := 1 to No1 do
+        for No2 := 1 to No1 do
             if TEDay.FindFirst() then
                 repeat
                     TELine3.SetRange(TELine3.Date, TEDay.Day);
@@ -706,9 +673,6 @@ page 50000 "HISTravel Expenses fix rate"
         TESetup.TestField("VoucherType Htl. w/o Brkf. ab.");
         TESetup.TestField("Voucher Type Breakfast Amount");
         //IF TESetup."Wizard Meals Tickmark"  THEN BEGIN
-        DinnerVisible := true;
-        LunchVisible := true;
-        DinnerVisible := true;
         if TEDay.FindFirst() then
             if No1 <> 0 then begin
                 SDay := CalcDate('<-1D>', FromDate);
@@ -737,7 +701,7 @@ page 50000 "HISTravel Expenses fix rate"
                         if TEVouchtype."Payed By" = TEVouchtype."Payed By"::Private then
                             TEDay."Paid By" := TEDay."Paid By"::Privat
                         else
-                            TEDay."Paid By" := PayedByTable::Arbeitgeber;
+                            TEDay."Paid By" := TEDay."Paid By"::Arbeitgeber;
                     TEDay."Type Breakfast" := Rec."Type Breakfast"::" ";
                     TEDay."Type Lunch" := Rec."Type Lunch"::" ";
                     TEDay."Type Dinner" := Rec."Type Dinner"::" ";
@@ -747,11 +711,8 @@ page 50000 "HISTravel Expenses fix rate"
                     TEDay."Full Accomodation" := false;
                     TEDay."Flat Rate Accomodation" := false;
                     TEDay."Daily Kilometer Flat" := false;
-                    //CRK8.13.00.03 Beginn
                     TEDay."Cost Hotel" := 0;
                     TEDay."Cost Breakfast" := 0;
-
-                    //CRK8.13.00.03 Ende
 
                     if TELine.Find('-') then
                         repeat
@@ -848,29 +809,23 @@ page 50000 "HISTravel Expenses fix rate"
                                     end;
                                     TEDay."Line No. Breakfast Deduction" := TELine."Line No.";
                                 end;
-                                // Start KVS001.LUDU
                                 if i <> 1 then
                                     TEDay.Validate("Flat Rate Accomodation", true);
 
-                                //Start KVSxxx.YZH
                                 if (TELine.Date = TETravel."Arrival Date")
                                   or (TELine.Date = TETravel."Departure Date")
                                 then begin
-                                    //Stop KVSxxx.YZH
                                     if TELine."Voucher Type" = TESetup."HISVoucherTypeLodging fix rate" then // Verpfl. Pauschale Freileitung
                                         TEDay."HISLodging fix rate" := TELine."Amount (LCY)";
                                     if TELine."Voucher Type" = TESetup."HISVoucherType Lodging taxable" then // Verpfl. Pauschale steuerpfl. Freileitung
                                         TEDay."HISLodging fix rate taxable" := TELine."Amount (LCY)";
-                                    //Start KVSxxx.YZH
                                 end else begin
                                     if TELine."Voucher Type" = TESetup."HISVouchTypeLodging fix rate 2" then // Verpfl. Pauschale Freileitung
                                         TEDay."HISLodging fix rate" := TELine."Amount (LCY)";
                                     if TELine."Voucher Type" = TESetup."HISVoucherTypeLodgingtaxable 2" then // Verpfl. Pauschale steuerpfl. Freileitung
                                         TEDay."HISLodging fix rate taxable" := TELine."Amount (LCY)";
                                 end;
-                                //Stop KVSxxx.YZH
                                 CalcLodgFixRateTaxedFromDayTable(TEDay, TELine);
-                                // Stop KVS001.LUDU
                             end;
                             if TELine."Voucher Type" <> TETravel."Voucher Type Lodging" then
                                 TELine.Delete();
@@ -880,35 +835,6 @@ page 50000 "HISTravel Expenses fix rate"
                                     TETravel.Modify();
                                 end;
                         until TELine.Next() = 0;
-
-                    //    TELine.RESET;
-                    //    TELine.SETFILTER("Voucher Type",'%1|%2',
-                    //             TETravel."Voucher Type Driving",TETravel."Voucher Type Lodging");
-                    //    TELine.SETRANGE("Account No.",TEDay."Account No");
-                    //    TELine.SETRANGE("Part Account No.","Part Account No");
-                    //    TELine.SETRANGE(TELine.Date,TEDay.Day);
-                    //    IF TETravel."Kilometers Balanced" = TETravel."Kilometers Balanced"::Daily THEN BEGIN
-                    //      IF TELine.FIND('-') THEN
-                    //        REPEAT
-                    //          IF TETravel."Kilometers Balanced" = TETravel."Kilometers Balanced"::Daily THEN BEGIN
-                    //            IF (TELine."Voucher Type" = TETravel."Voucher Type Driving") THEN BEGIN
-                    //              TEDay."Daily Kilometer Flat" := TRUE;
-                    //              TEDay."Daily Kilometer" := TELine.Quantity;
-                    //              TELine.DELETE(TRUE);
-                    //            END;
-                    //          END;
-                    //
-                    //            IF (TELine."Voucher Type" = TETravel."Voucher Type Lodging") AND (TELine."Time From" = 0T) THEN BEGIN
-                    //              TEDay."Full Accomodation" := TRUE;
-                    //
-                    //            END;
-                    //
-                    //
-                    //        UNTIL TELine.NEXT = 0;
-                    //    END;
-                    //    IF TEDay."Currency Rate" = 0 THEN
-                    //      TEDay."Currency Rate" := 1;
-                    //    TEDay."Amount (LCY)" := (TEDay."Cost Hotel" + TEDay."Cost Breakfast") / TEDay."Currency Rate";
                     TEDay.Modify();
                 end;
             end else
@@ -927,24 +853,19 @@ page 50000 "HISTravel Expenses fix rate"
         CRKRateLoc.SetRange("Voucher Type", TESetup."Voucher Type Boarding");
         CRKRateLoc.SetRange(Display, true);
         CRKRateLoc.SetRange(Country, CRKLinePar."Country Code");
-        // CRKRateLoc.SETRANGE("Expenses Group",CRKLinePar."Expenses Group");
         CRKRateLoc.SetFilter("Valid From", '<%1', CRKLinePar.Date);
         if CRKRateLoc.FindFirst() then begin
             if not CRKDayPar."Flat Rate Accomodation" then
                 TaxfreeAmtLoc := 0
             else
                 TaxfreeAmtLoc := CRKRateLoc."Taxfree Amount";
-            //Start KVSxxx.YZH
             CRKPartAccountLoc.Get(CRKLinePar."Account No.", CRKLinePar."Part Account No.");
             if (CRKDayPar.Day = CRKPartAccountLoc."Departure Date")
               or (CRKDayPar.Day = CRKPartAccountLoc."Arrival Date")
             then
-                //Stop KVSxxx.YZH
                 TEDay."HISLodging fix rate taxed" := TESetup."HISDaily Total" - (TEDay."HISLodging fix rate" + TEDay."HISLodging fix rate taxable" + TaxfreeAmtLoc)
-            //Start KVSxxx.YZH
             else
                 TEDay."HISLodging fix rate taxed" := TESetup."HISDaily Total 2" - (TEDay."HISLodging fix rate" + TEDay."HISLodging fix rate taxable" + TaxfreeAmtLoc);
-            //Stop KVSxxx.YZH
         end;
     end;
 
@@ -968,33 +889,17 @@ page 50000 "HISTravel Expenses fix rate"
                     DefaultBreakfastAB := DefaultBreakfastAB::Sachbezug;
     end;
 
-    internal procedure Parameter(Date1: Date; Date2: Date; AccountNo: Code[20]; TravelNo: Integer; TravelType: Code[20])
+    internal procedure Parameter(Date1: Date; Date2: Date; AccountNo: Code[20]; TravelNo: Integer)
     begin
-
         FromDate := Date1;
         UntilDate := Date2;
         ABrNo := AccountNo;
         RNo := TravelNo;
-        RANo := TravelType;
     end;
 
     internal procedure SetfieldstoEditable()
     begin
-        if Rec.Number = 1 then begin
-            CostBreakfastEditable := true;
-            TypeBreakfastEditable := true;
-            FlatRateEditable := false;
-            BreakfastEditable := true;
-            CostHotelEditable := false;
-            HotelDescriptionEditable := false;
-        end else begin
-            FlatRateEditable := true;
-            CostHotelEditable := true;
-            CostBreakfastEditable := true;
-            TypeBreakfastEditable := true;
-            BreakfastEditable := true;
-            HotelDescriptionEditable := true;
-        end;
+        FlatRateEditable := Rec.Number <> 1;
     end;
 
 }

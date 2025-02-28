@@ -4,8 +4,6 @@ codeunit 50164 KVSIssPurchOrderConfRemEvntSub
 
     var
         CompanyInformation: Record "Company Information";
-        KVSKBADocumentLineFormat: Record KVSKBADocumentLineFormat;
-        KVSKBAReportUtilities: Codeunit KVSKBAReportUtilities;
         HISMasterDocReportMgt: Codeunit HISMasterDocReportMgt;
         HISMasterDocSingleInstMgt: Codeunit HISMasterDocSingleInstMgt;
 

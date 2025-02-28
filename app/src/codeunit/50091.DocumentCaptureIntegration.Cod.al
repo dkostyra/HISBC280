@@ -349,7 +349,7 @@ codeunit 50091 HISDocumentCaptureIntegration
 
     // TODO HIS Document Capture Event beantragen
     //[EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Purch. Doc. - Management", OnCheckMatchedToQtyAfterSetFilterPurchDocMatch, '', false, false)]
-    local procedure ExcludeOrderConfirmationMatchPurchDocManagementOnCheckMatchedToQtyAfterSetFilterPurchDocMatch(PurchaseLine: Record "Purchase Line"; OnTrigger: Option OnDelete,OnValidateQty; var PurchDocMatch: Record "CDC Purch. Doc. Match")
+    local procedure ExcludeOrderConfirmationMatchPurchDocManagementOnCheckMatchedToQtyAfterSetFilterPurchDocMatch(PurchaseLine: Record "Purchase Line"; var PurchDocMatch: Record "CDC Purch. Doc. Match")
     begin
         PurchDocMatch.SetRange("HISDocument Type", PurchDocMatch."HISDocument Type"::Default);
     end;
