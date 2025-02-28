@@ -1,5 +1,8 @@
 codeunit 50035 HISJobEvaluationTemplateMgt
 {
+    var
+        FilterMustBeTransferredToAdditionEntryMsg: Label 'There is a filter on %1 with filter group %3, which has not been transferred to the addition entry: %2. (See Codeunit 50035)';
+
     local procedure CalcCommitment(var JobAcc: Record "KVSPSAJob Account"; var JobEvalTemplLine: Record KVSPSAJobEvaluationTemplateLi) ColValue: Decimal;
     begin
         ColValue := 0;
@@ -49,7 +52,7 @@ codeunit 50035 HISJobEvaluationTemplateMgt
         Resource.Reset();
         Resource.SetRange(KVSPSAExternal, true);
         Resource.SetRange("KVSPSAUse Purch. Inv. Ledger", true);
-        if Resource.Findset() then
+        if Resource.FindSet() then
             repeat
                 if i = 1 then
                     ResFilter.Append(Resource."No.")
@@ -97,23 +100,58 @@ codeunit 50035 HISJobEvaluationTemplateMgt
         exit(ColValue);
     end;
 
+    local procedure CheckFilters(var CopyForCheckingFiltersJobLedgerEntry: Record "Job Ledger Entry"; FilterGroupNumber: Integer)
+    begin
+        CopyForCheckingFiltersJobLedgerEntry.FilterGroup := FilterGroupNumber;
+        if CopyForCheckingFiltersJobLedgerEntry.GetFilters <> '' then
+            Message(FilterMustBeTransferredToAdditionEntryMsg, CopyForCheckingFiltersJobLedgerEntry.TableCaption, CopyForCheckingFiltersJobLedgerEntry.GetFilters, FilterGroupNumber);
+        CopyForCheckingFiltersJobLedgerEntry.FilterGroup := 0;
+    end;
+
     local procedure CopyFiltersFromJobAccountEntryToJobAccountEntryAdd(var KVSPSAJobAccountEntry: Record "KVSPSA Job Account Entry"; var JobAccountEntryAdd: Record HISJobAccountEntryAdd)
+    var
+        CopyForCheckingFiltersKVSPSAJobAccountEntry: Record "KVSPSA Job Account Entry";
     begin
         KVSPSAJobAccountEntry.CopyFilter(Active, JobAccountEntryAdd.Active);
         KVSPSAJobAccountEntry.CopyFilter("Job Account No.", JobAccountEntryAdd.JobAccountNo);
         KVSPSAJobAccountEntry.CopyFilter("Sales Job Account No.", JobAccountEntryAdd.SalesJobAccountNo);
         KVSPSAJobAccountEntry.CopyFilter(Date, JobAccountEntryAdd.Date);
         KVSPSAJobAccountEntry.CopyFilter("Job No.", JobAccountEntryAdd.JobNo);
+
+        CopyForCheckingFiltersKVSPSAJobAccountEntry.Copy(KVSPSAJobAccountEntry);
+        CopyForCheckingFiltersKVSPSAJobAccountEntry.SetRange(Active);
+        CopyForCheckingFiltersKVSPSAJobAccountEntry.SetRange("Job Account No.");
+        CopyForCheckingFiltersKVSPSAJobAccountEntry.SetRange("Sales Job Account No.");
+        CopyForCheckingFiltersKVSPSAJobAccountEntry.SetRange("Date");
+        CopyForCheckingFiltersKVSPSAJobAccountEntry.SetRange("Job No.");
+        if CopyForCheckingFiltersKVSPSAJobAccountEntry.GetFilters <> '' then
+            Message(FilterMustBeTransferredToAdditionEntryMsg, CopyForCheckingFiltersKVSPSAJobAccountEntry.TableCaption, CopyForCheckingFiltersKVSPSAJobAccountEntry.GetFilters, 0);
     end;
 
     local procedure CopyFiltersFromJobLedgerEntryToJobLEdgerEntryAdd(var JobLedgerEntry: Record "Job Ledger Entry"; var JobLedgerEntryAdd: Record HISJobLedgerEntryAdd)
+    var
+        CopyForCheckingFiltersJobLedgerEntry: Record "Job Ledger Entry";
     begin
         JobLedgerEntry.CopyFilter("Job No.", JobLedgerEntryAdd.JobNo);
+        JobLedgerEntry.FilterGroup := 2;
         JobLedgerEntryAdd.FilterGroup := 2;
-        JobLedgerEntry.CopyFilter("KVSPSAJob No.", JobLedgerEntryAdd.JobNo);
+        JobLedgerEntry.CopyFilter("Job No.", JobLedgerEntryAdd.JobNo);
         JobLedgerEntryAdd.FilterGroup := 0;
+        JobLedgerEntry.FilterGroup := 0;
         JobLedgerEntry.CopyFilter("Entry Type", JobLedgerEntryAdd.EntryType);
         JobLedgerEntry.CopyFilter("Posting Date", JobLedgerEntryAdd.PostingDate);
+
+        CopyForCheckingFiltersJobLedgerEntry.Copy(JobLedgerEntry);
+        CopyForCheckingFiltersJobLedgerEntry.SetRange("Job No.");
+        CopyForCheckingFiltersJobLedgerEntry.FilterGroup := 2;
+        CopyForCheckingFiltersJobLedgerEntry.SetRange("Job No.");
+        CopyForCheckingFiltersJobLedgerEntry.FilterGroup := 0;
+        CopyForCheckingFiltersJobLedgerEntry.SetRange("Entry Type");
+        CopyForCheckingFiltersJobLedgerEntry.SetRange("Posting Date");
+        CopyForCheckingFiltersJobLedgerEntry.SetRange("KVSPSAJob No.");
+
+        CheckFilters(CopyForCheckingFiltersJobLedgerEntry, 0);
+        CheckFilters(CopyForCheckingFiltersJobLedgerEntry, 2);
     end;
 
     local procedure GetTotalCostWithAdditionTypeJobAccountEntry(var JobEvaluationTemplateLi: Record KVSPSAJobEvaluationTemplateLi; var KVSPSAJobAccountEntry: Record "KVSPSA Job Account Entry"): Decimal;
