@@ -182,9 +182,10 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
                 ApplicationArea = All;
                 Caption = 'Guarantee Statements';
                 RunObject = page "HISGuarantee Statement List";
+                Image = ContactReference;
             }
         }
-        addafter(Action13)
+        addafter(Reopen)
         {
             group(HISEditGroup)
             {

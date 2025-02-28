@@ -10031,7 +10031,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 1450242751 - NamedType 3289074182" size-unit="char" translate="yes" xml:space="preserve">
           <source>There is a filter on %1 with filter group %3, which has not been transferred to the addition entry: %2. (See Codeunit 50035)</source>
-          <target>Es gibt einen Filter auf %1 mit Filtergruppe 3, der noch nicht auf den Zuschlagsposten übertragen wurde: %3. (Siehe Codeunit 50035)</target>
+          <target>Es gibt einen Filter auf %1 mit Filtergruppe %3, der noch nicht auf den Zuschlagsposten übertragen wurde: %2. (Siehe Codeunit 50035)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobEvaluationTemplateMgt - NamedType FilterMustBeTransferredToAdditionEntryMsg</note>
