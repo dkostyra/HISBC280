@@ -85,7 +85,10 @@ codeunit 50030 "Upgrade Step1"
         InitHRFieldsettingSetup();
         // Replace Obsolete Fields In aWF
         ReplaceObsoleteFieldsInaWF();
-        // TODO Zerberus Allow Status Pending --> TRUE
+        // Zerberus Allow Status Pending --> TRUE
+        AllowZerberusStatusPendingInSAPSetup();
+        // MWST Zeitraum kontrollieren DEAKTIVIERT
+        DeactivateVATPeriodControlInGLSetup();
 
 
         // Init Handyman Setup
@@ -93,6 +96,40 @@ codeunit 50030 "Upgrade Step1"
         // ENDE
         if GuiAllowed then
             Message('Skript beendet');
+    end;
+
+    local procedure DeactivateVATPeriodControlInGLSetup()
+
+    var
+        GLSetup: Record "General Ledger Setup";
+        UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
+        UpgradeTag: Codeunit "Upgrade Tag";
+    begin
+        if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.DeactivateVATPeriodControlInGLSetup()) then
+            exit;
+        if not GLSetup.Get() then
+            exit;
+        if GLSetup."Control VAT Period" <> GLSetup."Control VAT Period"::Disabled then begin
+            GLSetup."Control VAT Period" := GLSetup."Control VAT Period"::Disabled;
+            GLSetup.Modify();
+        end;
+        UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.DeactivateVATPeriodControlInGLSetup());
+    end;
+
+    local procedure AllowZerberusStatusPendingInSAPSetup();
+    var
+        SAPSetup: Record "HISSAP Interface Setup";
+        UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
+        UpgradeTag: Codeunit "Upgrade Tag";
+    begin
+        if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.AllowZerberusStatusPendingInSAPSetup()) then
+            exit;
+
+        if not SAPSetup.Get() then
+            exit;
+        SAPSetup."Allow using Pending Status" := true;
+        SAPSetup.Modify();
+        UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.AllowZerberusStatusPendingInSAPSetup());
     end;
 
     local procedure InitHandymanSetup()

@@ -40,6 +40,24 @@ codeunit 50033 HISUpgradeTagDefinition
             UpgradeTag.SetUpgradeTag(ReplaceObsoleteFieldsInaWF());
         if not UpgradeTag.HasUpgradeTag(InitHandymanSetup()) then
             UpgradeTag.SetUpgradeTag(InitHandymanSetup());
+        if not UpgradeTag.HasUpgradeTag(AllowZerberusStatusPendingInSAPSetup()) then
+            UpgradeTag.SetUpgradeTag(AllowZerberusStatusPendingInSAPSetup());
+        if not UpgradeTag.HasUpgradeTag(DeactivateVATPeriodControlInGLSetup()) then
+            UpgradeTag.SetUpgradeTag(DeactivateVATPeriodControlInGLSetup());
+    end;
+
+    internal procedure DeactivateVATPeriodControlInGLSetup(): Code[250]
+    var
+        TagNameLok: Label 'Deactivate "Control VAT Period" in G/L Setup', Locked = true;
+    begin
+        exit(TagNameLok);
+    end;
+
+    internal procedure AllowZerberusStatusPendingInSAPSetup(): Code[250]
+    var
+        TagNameLok: Label 'Allow using Status Pending Zerberus', Locked = true;
+    begin
+        exit(TagNameLok);
     end;
 
     internal procedure InitHandymanSetup(): Code[250]
