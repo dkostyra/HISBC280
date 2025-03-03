@@ -21,6 +21,7 @@ page 50500 HISAdditionSetup
                 field(OverheadLevel1NotInUnitCost; Rec.OverheadLevel1NotInUnitCost) { }
                 field("Commit after every"; Rec."Commit after every") { }
                 field("Last committed EntryNo"; Rec."Last committed EntryNo") { }
+                field("Last committed Job No"; Rec."Last committed Job No") { }
             }
         }
         area(FactBoxes)

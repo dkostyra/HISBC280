@@ -58,6 +58,10 @@ table 50500 HISAdditionSetup
         {
             Caption = 'Last Committed Entry No.';
         }
+        field(52; "Last committed Job No"; Code[20])
+        {
+            Caption = 'Last Committed Job No.';
+        }
     }
 
     keys
