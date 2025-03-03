@@ -57,6 +57,11 @@ tableextension 50053 HISPurchasesPayablesSetup extends "Purchases & Payables Set
             Caption = 'Always continue Workflow';
             DataClassification = CustomerContent;
         }
+        field(50032; "HISaWF Status Restart"; Integer)
+        {
+            Caption = 'aWF Status Restart';
+            DataClassification = CustomerContent;
+        }
         field(50040; "HISMail Address Order Conf."; Text[50])
         {
             Caption = 'Mail Address Order Conf.';
