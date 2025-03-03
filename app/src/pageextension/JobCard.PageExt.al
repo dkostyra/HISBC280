@@ -114,6 +114,13 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                 ApplicationArea = All;
             }
         }
+        addlast("Invoice and Shipping")
+        {
+            field(HISPartialFinalInvAgreement; Rec.HISPartialFinalInvAgreement)
+            {
+                ApplicationArea = All;
+            }
+        }
         addafter(Status)
         {
             field("HISJob Loss Reason Code"; Rec."HISJob Loss Reason Code")

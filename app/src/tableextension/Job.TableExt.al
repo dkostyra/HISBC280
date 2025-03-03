@@ -448,6 +448,11 @@ tableextension 50038 HISJob extends Job
             DataClassification = CustomerContent;
             Editable = false;
         }
+        field(50101; "HISPartialFinalInvAgreement"; Boolean)
+        {
+            Caption = 'Partial Final Invoice Agreement';
+            DataClassification = CustomerContent;
+        }
         field(50500; "HISIndividual Field Caption 1"; Text[50])
         {
             Caption = 'Individual Field Caption 1';
