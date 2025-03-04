@@ -89,6 +89,8 @@ codeunit 50030 "Upgrade Step1"
         AllowZerberusStatusPendingInSAPSetup();
         // MWST Zeitraum kontrollieren DEAKTIVIERT
         DeactivateVATPeriodControlInGLSetup();
+        // Remove Allow VAT Date from VATSetup
+        RemoveAllowVATDateFromVATSetup();
 
 
         // Init Handyman Setup
@@ -96,6 +98,24 @@ codeunit 50030 "Upgrade Step1"
         // ENDE
         if GuiAllowed then
             Message('Skript beendet');
+    end;
+
+    local procedure RemoveAllowVATDateFromVATSetup()
+    var
+        VATSetup: Record "VAT Setup";
+        UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
+        UpgradeTag: Codeunit "Upgrade Tag";
+    begin
+        if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.RemoveAllowVATDateFromVATSetup()) then
+            exit;
+        if not VATSetup.Get() then
+            exit;
+        if VATSetup."Allow VAT Date From" <> 0D then
+            VATSetup."Allow VAT Date From" := 0D;
+        if VATSetup."Allow VAT Date To" <> 0D then
+            VATSetup."Allow VAT Date To" := 0D;
+        VATSetup.Modify();
+        UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.RemoveAllowVATDateFromVATSetup());
     end;
 
     local procedure DeactivateVATPeriodControlInGLSetup()

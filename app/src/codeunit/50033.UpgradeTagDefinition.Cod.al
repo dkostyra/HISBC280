@@ -44,6 +44,15 @@ codeunit 50033 HISUpgradeTagDefinition
             UpgradeTag.SetUpgradeTag(AllowZerberusStatusPendingInSAPSetup());
         if not UpgradeTag.HasUpgradeTag(DeactivateVATPeriodControlInGLSetup()) then
             UpgradeTag.SetUpgradeTag(DeactivateVATPeriodControlInGLSetup());
+        if not UpgradeTag.HasUpgradeTag(RemoveAllowVATDateFromVATSetup()) then
+            UpgradeTag.SetUpgradeTag(RemoveAllowVATDateFromVATSetup());
+    end;
+
+    internal procedure RemoveAllowVATDateFromVATSetup(): Code[250]
+    var
+        TagNameLok: Label 'Remove Allow VAT Date From and To in VAT Setup';
+    begin
+        exit(TagNameLok);
     end;
 
     internal procedure DeactivateVATPeriodControlInGLSetup(): Code[250]
@@ -221,5 +230,9 @@ codeunit 50033 HISUpgradeTagDefinition
         PerCompanyUpgradeTags.add(UpdateJobQueue());
         PerCompanyUpgradeTags.Add(InitHRFieldSettingSetup());
         PerCompanyUpgradeTags.Add(ReplaceObsoleteFieldsInaWF());
+        PerCompanyUpgradeTags.Add(InitHandymanSetup());
+        PerCompanyUpgradeTags.Add(AllowZerberusStatusPendingInSAPSetup());
+        PerCompanyUpgradeTags.Add(DeactivateVATPeriodControlInGLSetup());
+        PerCompanyUpgradeTags.Add(RemoveAllowVATDateFromVATSetup());
     end;
 }
