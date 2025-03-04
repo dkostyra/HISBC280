@@ -758,6 +758,30 @@ table 50012 HISEquipment
         {
             Caption = 'Contract Latest Term. Date';
         }
+        field(50067; "Contract actual Ending Date"; Date)
+        {
+            Caption = 'Contract actual Ending Date';
+        }
+        field(50068; "Contract km at Handover"; Integer)
+        {
+            Caption = 'Contract km at Handover';
+        }
+        field(50069; "Contract km upon Return"; Integer)
+        {
+            Caption = 'Contract km upon Return';
+        }
+        field(50070; "Contract Release Amount"; Decimal)
+        {
+            Caption = 'Contract Release Amount';
+        }
+        field(50071; "Contract Exemption Limit"; Decimal)
+        {
+            Caption = 'Contract Exemption Limit';
+        }
+        field(50080; "Private Use"; Boolean)
+        {
+            Caption = 'Private Use';
+        }
     }
 
     keys

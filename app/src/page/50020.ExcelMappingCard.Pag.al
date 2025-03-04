@@ -172,6 +172,7 @@ page 50020 "HISExcel Mapping Card"
                 field("Run Insert Trigger"; Rec."Run Insert Trigger") { }
                 field("Delayed Insert"; Rec."Delayed Insert") { }
                 field("First Data Row"; Rec."First Data Row") { }
+                field("Header Row No."; Rec."Header Row No.") { }
                 field("No Header Info"; Rec."No Header Info") { }
                 field("Import Reference Column No."; Rec."Import Reference Column No.") { }
                 field("Import Sheet Name"; Rec."Import Sheet Name") { }

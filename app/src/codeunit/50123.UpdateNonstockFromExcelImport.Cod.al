@@ -3,9 +3,22 @@ codeunit 50123 UpdateNonstockFromExcelImport
     TableNo = HISNonstockItemImport;
 
     trigger OnRun()
+    var
+        ImportSheet: page "HISNonstock Item Import Sheet";
+        ConfirmLabel: Label 'Do you want to verify imported data?';
+        CancelLabel: Label 'Import canceled';
     begin
         if Rec.IsEmpty then
             exit;
+        ImportSheet.LookupMode := true;
+        if Confirm(ConfirmLabel, true) then begin
+            GetItemNoFromExistigItemForImport(Rec);
+            if ImportSheet.RunModal() = Action::LookupCancel then begin
+                Rec.DeleteAll();
+                Message(CancelLabel);
+                exit;
+            end;
+        end;
         Rec.LockTable();
         UpdateNonstockItemFromImport(Rec);
         Rec.DeleteAll();
@@ -39,10 +52,27 @@ codeunit 50123 UpdateNonstockFromExcelImport
         end;
     end;
 
+    local procedure GetItemNoFromExistigItemForImport(var NonstockItemImport: Record HISNonstockItemImport)
+    var
+        Item: Record Item;
+    begin
+        if NonstockItemImport.FindSet() then
+            repeat
+                if (NonstockItemImport."Vendor Item No." = '') or (NonstockItemImport."Vendor No." = '') then
+                    exit;
+                Item.SetRange("Vendor Item No.", NonstockItemImport."Vendor Item No.");
+                Item.SetRange("Vendor No.", NonstockItemImport."Vendor No.");
+                if Item.FindFirst() then
+                    NonstockItemImport."Item No." := Item."No.";
+                NonstockItemImport."Unit of Measure" := MapUnitOfMeasure(NonstockItemImport."Unit of Measure");
+                NonstockItemImport.Modify();
+            until NonstockItemImport.Next() = 0;
+    end;
+
     local procedure CreateNonstockItem(var ImpNonstock: Record HISNonstockItemImport; NonstockItem: Record "Nonstock Item")
     begin
         NonstockItem.Init();
-        NonstockItem.TransferFields(ImpNonstock);
+        NonstockItem.TransferFields(ImpNonstock, true);
         NonstockItem.Insert(true);
     end;
 
@@ -66,6 +96,12 @@ codeunit 50123 UpdateNonstockFromExcelImport
             NonstockItem."Unit of Measure" := MapUnitOfMeasure(ImpNonstock."Unit of Measure");
         if ImpNonstock."Unit Price" <> 0 then
             NonstockItem."Unit Price" := ImpNonstock."Unit Price";
+        if ImpNonstock."HISQty. per Unit of Measure" <> 0 then
+            NonstockItem."HISQty. per Unit of Measure" := ImpNonstock."HISQty. per Unit of Measure";
+        if ImpNonstock."HISDescription 2" <> '' then
+            NonstockItem."HISQty. per Unit of Measure" := ImpNonstock."HISQty. per Unit of Measure";
+        if ImpNonstock.HISGTIN <> '' then
+            NonstockItem.HISGTIN := ImpNonstock.HISGTIN;
         NonstockItem.Modify();
     end;
 

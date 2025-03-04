@@ -26,6 +26,7 @@ report 50500 HISUpdateAddition
                 trigger OnPreDataItem()
                 begin
                     LockTable();
+                    AdditionSetup.Get();
                 end;
 
                 trigger OnAfterGetRecord()
@@ -35,7 +36,9 @@ report 50500 HISUpdateAddition
 
                     DIPurchaseLine.HISInitOutStandingAmountWithOverhead();
                     DIPurchaseLine.Modify(false);
+
                 end;
+
             }
             dataitem("Job Document Line"; "KVSPSAJob Document Line")
             {
@@ -176,6 +179,29 @@ report 50500 HISUpdateAddition
                 begin
                     Modify(false);
                 end;
+
+                trigger OnPostDataItem()
+                begin
+                    if DoCommit then begin
+                        AdditionSetup."Last committed Job No" := Job."No.";
+                        AdditionSetup.Modify();
+                        Commit();
+                    end;
+                end;
+            }
+        }
+    }
+    requestpage
+    {
+        layout
+        {
+            area(Content)
+            {
+                field(CommitJob; DoCommit)
+                {
+                    Caption = 'Commit each Job';
+                    ApplicationArea = all;
+                }
             }
         }
     }
@@ -201,10 +227,12 @@ report 50500 HISUpdateAddition
 
     var
         UserSetup: Record "User Setup";
+        AdditionSetup: Record HISAdditionSetup;
         UpdateAdditionManualSubscribers: Codeunit HISAdditionManualSubscribers;
-        GlobalHideMessage: Boolean;
+        GlobalHideMessage, DoCommit : Boolean;
         StartUpdateQst: Label 'This batch updates all records, for which additions are calculated, based on the actual additions. This may take a while, based on the no. of records. Do you want to start the batch?';
         SuccessMsg: Label 'The batch has been successful.';
+
 
     internal procedure SetHideMEssage()
     begin

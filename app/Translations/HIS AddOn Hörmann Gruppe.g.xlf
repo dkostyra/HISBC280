@@ -148,6 +148,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISAdditionSetup - Field Last committed EntryNo - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 4148437283 - Field 562015412 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Committed Job No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdditionSetup - Field Last committed Job No - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4148437283 - Field 595942194 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Overhead Level 1 Not in Unit Cost</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -2058,6 +2063,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment - Field Category Description - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 822750188 - Field 4207996865 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contract actual Ending Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment - Field Contract actual Ending Date - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 822750188 - Field 1735888779 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Contract Begin Date</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -2073,6 +2083,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment - Field Contract Ending Date - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 822750188 - Field 3779054810 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contract Exemption Limit</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment - Field Contract Exemption Limit - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 822750188 - Field 1394399786 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Contract First Registr. Date</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -2082,6 +2097,16 @@
           <source>Contract Gross List Price</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment - Field Contract Gross List Price - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 822750188 - Field 2245297432 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contract km at Handover</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment - Field Contract km at Handover - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 822750188 - Field 2349569326 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contract km upon Return</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment - Field Contract km upon Return - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 822750188 - Field 1068469663 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Contract Latest Term. Date</source>
@@ -2102,6 +2127,11 @@
           <source>Contract No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment - Field Contract No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 822750188 - Field 220302737 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contract Release Amount</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment - Field Contract Release Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 822750188 - Field 1530008820 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Contract running Time</source>
@@ -2297,6 +2327,11 @@
           <source>Posted Purchase Invoice No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment - Field Posted Purchase Invoice No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 822750188 - Field 3121382682 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Private Use</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment - Field Private Use - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 822750188 - Field 231643163 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Product Group Code</source>
@@ -8913,6 +8948,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Job Transfer Posting Mgt. - NamedType C_KVS_UsageMissingErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 4272042070 - Method 1665861916 - NamedType 3751008792" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to verify imported data?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit UpdateNonstockFromExcelImport - Method OnRun - NamedType ConfirmLabel</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4272042070 - Method 1665861916 - NamedType 3779497356" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import canceled</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit UpdateNonstockFromExcelImport - Method OnRun - NamedType CancelLabel</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2233341061 - Method 2820259336 - NamedType 2902364427" size-unit="char" translate="yes" xml:space="preserve">
           <source>Please specify csv delimiter in Field "View Formula"</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -11982,6 +12027,11 @@
           <source>Location Document Texts</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISLocation Document Texts - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2725638462 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Nonstock Item Import Sheet</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISNonstock Item Import Sheet - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 408665388 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Outline Agreement Card</source>
@@ -15238,6 +15288,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISUpdateAddition - NamedType SuccessMsg</note>
         </trans-unit>
+        <trans-unit id="Report 2703194945 - Control 1776896898 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Commit each Job</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpdateAddition - Control CommitJob - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 1538382484 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Write Budget Change Log</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -18468,6 +18523,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISOutline Agreement No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2726803303 - Field 1708500822 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
+          <source>Partial Final Invoice Agreement</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISPartialFinalInvAgreement - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2726803303 - Field 2557594890 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
           <source>Penalized</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -21037,6 +21097,11 @@
           <source>Archiving Purchase Invoice</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchasesPayablesSetup - Field HISArchiving Purchase Invoice - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 215911584 - Field 3453485187 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
+          <source>aWF Status Restart</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchasesPayablesSetup - Field HISaWF Status Restart - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 215911584 - Field 85872903 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
           <source>Check Dimension on Post</source>
