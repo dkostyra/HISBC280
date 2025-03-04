@@ -50,7 +50,7 @@ codeunit 50033 HISUpgradeTagDefinition
 
     internal procedure RemoveAllowVATDateFromVATSetup(): Code[250]
     var
-        TagNameLok: Label 'Remove Allow VAT Date From and To in VAT Setup';
+        TagNameLok: Label 'Remove Allow VAT Date From and To in VAT Setup', Locked = true;
     begin
         exit(TagNameLok);
     end;
