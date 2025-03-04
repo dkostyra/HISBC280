@@ -10737,6 +10737,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sub Job Transfer Posting Mgt. - NamedType C_KVS_UsageMissingErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 4272042070 - Method 1665861916 - NamedType 3751008792" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to verify imported data?</source>
+          <target>Möchten Sie die eingelesenen Daten prüfen?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit UpdateNonstockFromExcelImport - Method OnRun - NamedType ConfirmLabel</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4272042070 - Method 1665861916 - NamedType 3779497356" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import canceled</source>
+          <target>Import abgebrochen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit UpdateNonstockFromExcelImport - Method OnRun - NamedType CancelLabel</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2233341061 - Method 2820259336 - NamedType 2902364427" size-unit="char" translate="yes" xml:space="preserve">
           <source>Please specify csv delimiter in Field "View Formula"</source>
           <target>Bitte geben Sie das csv Trennzeichen (; oder ,) im Feld Ansichtsformel an</target>
@@ -14420,6 +14432,12 @@
           <target>Standort Belegtextübersetzungen</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISLocation Document Texts - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2725638462 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Nonstock Item Import Sheet</source>
+          <target>Lieferantenkatalog Import</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISNonstock Item Import Sheet - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 408665388 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Outline Agreement Card</source>
