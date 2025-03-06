@@ -140,6 +140,8 @@ codeunit 50035 HISJobEvaluationTemplateMgt
         JobLedgerEntry.FilterGroup := 0;
         JobLedgerEntry.CopyFilter("Entry Type", JobLedgerEntryAdd.EntryType);
         JobLedgerEntry.CopyFilter("Posting Date", JobLedgerEntryAdd.PostingDate);
+        JobLedgerEntry.CopyFilter("KVSPSAJob Account No.", JobLedgerEntryAdd.JobAccountNo);
+        JobLedgerEntry.CopyFilter("KVSADVDeposit Code", JobLedgerEntryAdd.ADVDepositCode);
 
         CopyForCheckingFiltersJobLedgerEntry.Copy(JobLedgerEntry);
         CopyForCheckingFiltersJobLedgerEntry.SetRange("Job No.");
@@ -148,7 +150,8 @@ codeunit 50035 HISJobEvaluationTemplateMgt
         CopyForCheckingFiltersJobLedgerEntry.FilterGroup := 0;
         CopyForCheckingFiltersJobLedgerEntry.SetRange("Entry Type");
         CopyForCheckingFiltersJobLedgerEntry.SetRange("Posting Date");
-        CopyForCheckingFiltersJobLedgerEntry.SetRange("KVSPSAJob No.");
+        CopyForCheckingFiltersJobLedgerEntry.SetRange("KVSPSAJob Account No.");
+        CopyForCheckingFiltersJobLedgerEntry.SetRange("KVSADVDeposit Code");
 
         CheckFilters(CopyForCheckingFiltersJobLedgerEntry, 0);
         CheckFilters(CopyForCheckingFiltersJobLedgerEntry, 2);
