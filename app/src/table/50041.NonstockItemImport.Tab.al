@@ -8,6 +8,7 @@ table 50041 HISNonstockItemImport
         field(1; "Entry No."; Integer)
         {
             Caption = 'Entry No.';
+            AutoIncrement = true;
         }
         field(2; "Manufacturer Code"; Code[10])
         {
