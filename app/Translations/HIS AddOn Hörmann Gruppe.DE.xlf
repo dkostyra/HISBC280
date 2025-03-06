@@ -18783,6 +18783,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">XmlPort HISImport HR Cockpit Data - Property Caption</note>
         </trans-unit>
+        <trans-unit id="XmlPort 1024275488 - Method 3956036725 - NamedType 2511267075" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Incoming Request</source>
+          <target>Eingehende Anfrage</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">XmlPort HISImport HR Cockpit Data - Method OnInitXmlPort - NamedType IncomingRequestLabel</note>
+        </trans-unit>
+        <trans-unit id="XmlPort 1024275488 - Method 1908907723 - NamedType 3780111337" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 Records Received</source>
+          <target>%1 Datensätze empfangen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">XmlPort HISImport HR Cockpit Data - Method OnPostXmlPort - NamedType RecordsReceivedLabel</note>
+        </trans-unit>
         <trans-unit id="XmlPort 971377017 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Import Travel Expense Accounting Data</source>
           <target>Reisekosten importieren</target>
@@ -22502,6 +22514,12 @@
           <target>Budgetsperre in Auftrag</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISBudget Block in Order - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2326893307 - Field 4285541412 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
+          <source>Calculate Break Time in ZDE Header</source>
+          <target>Pausenzeit in ZDE Zeiterfassung berechnen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISCalculateBreakTimeZDEHeader - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2326893307 - Field 1949020214 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
           <source>Confirm Release On Close Job Card</source>

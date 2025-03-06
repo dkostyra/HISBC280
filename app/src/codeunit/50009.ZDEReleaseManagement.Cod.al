@@ -35,7 +35,11 @@ codeunit 50009 HISZDEReleaseManagement
     var
         ZDEHeaderLoc: Record "KVSPSAZDE-Header";
         ZDELineLoc: Record "KVSPSAZDE-Line";
+        JobsSetup: Record "Jobs Setup";
     begin
+        JobsSetup.Get();
+        if not JobsSetup.HISCalculateBreakTimeZDEHeader then
+            exit;
         ZDEHeaderLoc.SetRange("No.", ZDELinePar."ZDE No.");
         ZDEHeaderLoc.SetRange(Date, ZDELinePar.Date);
         if ZDEHeaderLoc.FindFirst() then begin  //suche alle Zeilen zu der ZDE Karte

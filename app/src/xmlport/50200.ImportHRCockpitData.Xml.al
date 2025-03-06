@@ -1,12 +1,16 @@
 xmlport 50200 "HISImport HR Cockpit Data"
 {
     Caption = 'Import HR Cockpit Data';
-    FieldDelimiter = '<None>';
-    FieldSeparator = ';';
-    Format = VariableText;
+    //FieldDelimiter = '<None>';
+    //FieldSeparator = ';';
+    //RecordSeparator = '<CR/LF>';
+    Format = Xml;
     FormatEvaluate = Xml;
-    RecordSeparator = '<CR/LF>';
-    //UseDefaultNamespace = true;
+    Encoding = UTF8;
+    XmlVersionNo = V10;
+    Direction = Import;
+
+    UseDefaultNamespace = true;
 
     schema
     {
@@ -36,7 +40,7 @@ xmlport 50200 "HISImport HR Cockpit Data"
                     trigger OnAfterAssignVariable()
                     begin
                         if employeenoinput <> '' then
-                            inchrdataline."Employee No." := DelChr(employeenoinput, '<', '0');
+                            inchrdataline."Employee No." := CopyStr(DelChr(employeenoinput, '<', '0'), 1, MaxStrLen(inchrdataline."Employee No."));
                     end;
                 }
                 fieldelement(Abbrev; inchrdataline.Abbreviation)
@@ -133,7 +137,7 @@ xmlport 50200 "HISImport HR Cockpit Data"
                     trigger OnAfterAssignVariable()
                     begin
                         if costcenterinput <> '' then
-                            inchrdataline."Cost Center Code" := DelChr(costcenterinput, '<', '0');
+                            inchrdataline."Cost Center Code" := CopyStr(DelChr(costcenterinput, '<', '0'), 1, maxstrlen(inchrdataline."Cost Center Code"));
                     end;
                 }
                 textelement(inactivedateinput)
@@ -184,15 +188,19 @@ xmlport 50200 "HISImport HR Cockpit Data"
     }
 
     trigger OnInitXmlPort()
+    var
+        IncomingRequestLabel: Label 'Incoming Request';
     begin
-        HISMgt.InsertSAPProtocol('HRDATA', Enum::HISSAPDirection::Incoming, Enum::HISSAPActionType::Transfer, 'Incoming Request', 0);
+        HISMgt.InsertSAPProtocol('HRDATA', Enum::HISSAPDirection::Incoming, Enum::HISSAPActionType::Transfer, IncomingRequestLabel, 0);
         Commit();
         iCounter := 0;
     end;
 
     trigger OnPostXmlPort()
+    var
+        RecordsReceivedLabel: Label '%1 Records Received';
     begin
-        HISMgt.InsertSAPProtocol('HRDATA', Enum::HISSAPDirection::Incoming, Enum::HISSAPActionType::Transfer, StrSubstNo('%1 Records received', iCounter), IncHRHeaderNo);
+        HISMgt.InsertSAPProtocol('HRDATA', Enum::HISSAPDirection::Incoming, Enum::HISSAPActionType::Transfer, StrSubstNo(RecordsReceivedLabel, iCounter), IncHRHeaderNo);
     end;
 
     var

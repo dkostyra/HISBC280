@@ -85,6 +85,11 @@ tableextension 50055 "HISJobs Setup" extends "Jobs Setup"
             DataClassification = CustomerContent;
             Description = 'HIS391';
         }
+        field(50120; "HISCalculateBreakTimeZDEHeader"; Boolean)
+        {
+            Caption = 'Calculate Break Time in ZDE Header';
+            DataClassification = CustomerContent;
+        }
         field(50500; "HISIgnoreNoSeries Job Template"; Boolean)
         {
             Caption = 'Ignore No. Series Job Template';

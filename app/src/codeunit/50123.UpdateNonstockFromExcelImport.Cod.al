@@ -12,7 +12,8 @@ codeunit 50123 UpdateNonstockFromExcelImport
             exit;
         ImportSheet.LookupMode := true;
         if Confirm(ConfirmLabel, true) then begin
-            GetItemNoFromExistigItemForImport(Rec);
+            //GetItemNoFromExistigItemForImport(Rec);
+            Commit();
             if ImportSheet.RunModal() = Action::LookupCancel then begin
                 Rec.DeleteAll();
                 Message(CancelLabel);
