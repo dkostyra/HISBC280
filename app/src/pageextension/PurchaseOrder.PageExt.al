@@ -2,6 +2,22 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
 {
     layout
     {
+        modify("KVSPSAJob No.")
+        {
+            trigger OnAfterValidate()
+            var
+                Job: record Job;
+            begin
+                if rec."KVSPSAJob No." = '' then
+                    exit;
+                if rec."KVSPSAJob No." <> xRec."KVSPSAJob No." then
+                    if Job.Get(rec."KVSPSAJob No.") then begin
+                        rec.validate("Responsibility Center", Job."Person Responsible");
+                        rec.Modify();
+                    end;
+
+            end;
+        }
         modify(General)
         {
             Editable = not Rec.HISFinishEntry or not GlobalUseFinishEntry;
@@ -375,4 +391,5 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
         end;
         CurrPage.HISTodoGrpExpandedViewSubf.Page.DummyOnTimer();
     end;
+
 }
