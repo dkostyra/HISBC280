@@ -48,4 +48,17 @@ pageextension 50246 "HISKVSPSAZDE-Card" extends "KVSPSAZDE-Card"
             }
         }
     }
+    trigger OnOpenPage()
+    var
+        UserSetup: Record "User Setup";
+    begin
+        if not UserSetup.Get(UserId) then
+            exit;
+        if UserSetup."HISCost Center Filter ZDE" = '' then
+            exit;
+        rec.FilterGroup(2);
+        rec.SetFilter("Shortcut Dimension 1 Code", UserSetup."HISCost Center Filter ZDE");
+        rec.FilterGroup(0);
+
+    end;
 }

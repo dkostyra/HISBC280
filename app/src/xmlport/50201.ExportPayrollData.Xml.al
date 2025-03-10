@@ -1,11 +1,12 @@
 xmlport 50201 "HISExport Payroll Data"
 {
-    Caption = 'Export Payroll Data';
-    Direction = Export;
-    FieldDelimiter = '<none>';
-    FieldSeparator = ';';
-    Format = VariableText;
-    RecordSeparator = '<cr/lf>';
+    Format = Xml;
+    FormatEvaluate = Xml;
+    Encoding = UTF8;
+    XmlVersionNo = V10;
+    Direction = Import;
+
+    UseDefaultNamespace = true;
     //UseDefaultNamespace = true;
     UseRequestPage = false;
 
