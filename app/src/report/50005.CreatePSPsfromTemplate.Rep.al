@@ -1,6 +1,7 @@
 report 50005 "HISCreate PSPs from Template"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Create PSPs from Template';
     ProcessingOnly = true;
 

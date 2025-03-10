@@ -1,6 +1,7 @@
 page 50801 "HISOutline Agreements"
 {
     ApplicationArea = All;
+    UsageCategory = Lists;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------

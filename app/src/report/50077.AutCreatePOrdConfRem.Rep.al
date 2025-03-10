@@ -1,6 +1,7 @@
 report 50077 "Aut. Create P.Ord. Conf. Rem."
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Aut. Create P.Ord. Conf. Rem.';
     // ToDo : Check if Object still needed
     /*

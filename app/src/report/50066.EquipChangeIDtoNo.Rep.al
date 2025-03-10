@@ -1,6 +1,7 @@
 report 50066 HISEquip_Change_IDtoNo
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Equip_Change_IDtoNo';
     ProcessingOnly = true;
     dataset

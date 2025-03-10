@@ -1,6 +1,7 @@
 report 50058 HISTransResPerffJobEntry
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Trans. Res. Perf. f. Job Entry';
     Permissions = tabledata HISRefUnitPostingSetup = r,
 tabledata "Res. Ledger Entry" = r;

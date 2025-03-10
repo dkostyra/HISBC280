@@ -1,6 +1,7 @@
 report 50062 "HISUpdate Nonstock Items"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Update Nonstock Items';
     ProcessingOnly = true;
     dataset

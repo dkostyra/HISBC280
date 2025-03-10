@@ -1,8 +1,7 @@
 report 50070 "HISCreate BudgetViewLines"
 {
     ApplicationArea = All;
-    // HIS?
-
+    UsageCategory = None;
     Caption = 'Create BudgetViewLines';
     ProcessingOnly = true;
     UseRequestPage = false;

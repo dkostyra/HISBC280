@@ -1,6 +1,7 @@
 page 50601 "HISJob Forecast Entries"
 {
     ApplicationArea = All;
+    UsageCategory = Lists;
     Caption = 'Job Forecast Entries';
     Editable = false;
     PageType = List;

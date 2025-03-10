@@ -1,8 +1,7 @@
 report 50063 "HISWrite Budget Change Log"
 {
     ApplicationArea = All;
-    // HIS?
-
+    UsageCategory = None;
     Caption = 'Write Budget Change Log';
     ProcessingOnly = true;
     UseRequestPage = false;

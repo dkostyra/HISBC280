@@ -11,6 +11,7 @@ report 50037 "Set Salespers./Purch. blocked"
     Caption = 'Set Salespers./Purch. blocked';
     ProcessingOnly = true;
     UseRequestPage = false;
+    UsageCategory = None;
 
     dataset
     {

@@ -1,6 +1,7 @@
 page 50014 "HISLicense Permissions"
 {
     ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'License Permissions';
     Editable = false;
     PageType = List;

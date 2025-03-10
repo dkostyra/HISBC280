@@ -1,15 +1,9 @@
 page 50103 "HISHR Job Activities"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'HR Job Activities';
     /*
-// ---------------------------------------------------------------
-// KUMAVISION
-// ---------------------------------------------------------------
-// No. Date        Dev     ToDo         Description
-// ---------------------------------------------------------------
-// 000 2021-11-29  stw     82           Created
-//                         153          Add new "Lost Jobs"-Stack
 
 Caption = 'Activities';
 PageType = CardPart;

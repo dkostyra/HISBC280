@@ -1,6 +1,7 @@
 report 50008 "HISOrder Opening"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Order Opening';
     DefaultLayout = RDLC;
     PreviewMode = PrintLayout;

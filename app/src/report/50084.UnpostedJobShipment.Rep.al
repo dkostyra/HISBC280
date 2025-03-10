@@ -6,6 +6,7 @@ report 50084 "HIS Unposted Job - Shipment"
     DefaultLayout = RDLC;
     PreviewMode = PrintLayout;
     RDLCLayout = './src/layout/HISUnpostedJobShipment.rdlc';
+    UsageCategory = None;
     // TODO: Neuer Job Posted Bericht basiert auch auf dem Master Layout.
     // ggfs. angleichen oder zurück zum Standard.
     dataset

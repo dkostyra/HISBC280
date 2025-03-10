@@ -1,6 +1,7 @@
 report 50115 "Set Job Closing Invoice Date"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Set Job Closing Invoice Date';
     // HIS.DAKO 2023-10-23  New Object for JQ
 

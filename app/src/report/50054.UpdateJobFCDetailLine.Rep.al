@@ -1,6 +1,7 @@
 report 50054 "HISUpdate Job FC Detail Line"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     // HIS130_tmp
 
     Caption = 'Update Job Forecast Detail Line';

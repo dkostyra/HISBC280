@@ -1,8 +1,8 @@
 report 50065 "HISEquipment per Resource"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Equipment per Resource';
-    // HIS?
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/EquipmentperResource.rdlc';
     dataset

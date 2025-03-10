@@ -3,6 +3,7 @@ report 50061 "HISCreate Mandantory Audit"
     ApplicationArea = All;
     Caption = 'Create Mandantory Audit';
     ProcessingOnly = true;
+    UsageCategory = None;
     dataset
     {
         dataitem("Audit Type"; "HISAudit Type")

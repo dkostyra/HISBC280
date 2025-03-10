@@ -10,6 +10,7 @@ report 50014 "HISCopy Job"
 
     Caption = 'Copy Job';
     ProcessingOnly = true;
+    UsageCategory = None;
 
     dataset
     {

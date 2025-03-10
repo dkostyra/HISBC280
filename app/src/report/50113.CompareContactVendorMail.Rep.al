@@ -1,6 +1,7 @@
 report 50113 "HISCompare Contact Vendor Mail"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Compare Contact Vendor Mail';
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/CompareContactVendorMail.rdlc';

@@ -1,6 +1,7 @@
 page 50800 "HISOutline Agreement Setup"
 {
     ApplicationArea = All;
+    UsageCategory = Administration;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------

@@ -1,6 +1,7 @@
 page 50108 "HISRef. Unit Posting Setup"
 {
     ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Ref. Unit Posting Setup';
     PageType = List;
     SourceTable = HISRefUnitPostingSetup;

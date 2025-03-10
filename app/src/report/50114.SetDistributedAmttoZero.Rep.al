@@ -1,6 +1,7 @@
 report 50114 "Set Distributed Amt. to Zero"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Set Distributed Amt. to Zero';
     // ToDo : Check if Object still needed
     // HIS.DAKO  2023-10-20  New Report

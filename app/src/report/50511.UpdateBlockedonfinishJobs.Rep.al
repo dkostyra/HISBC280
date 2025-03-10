@@ -1,12 +1,7 @@
 report 50511 "Update Blocked on finish. Jobs"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-18  stw     540          Created
+    UsageCategory = None;
 
     Caption = 'Update Blocked on finish. Jobs';
     ProcessingOnly = true;

@@ -1,6 +1,7 @@
 page 50112 "CashPool G/L Account Mapping"
 {
     ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'CashPool G/L Account Mapping';
     PageType = List;
     SourceTable = "HISG/L Account Mapping CshPool";

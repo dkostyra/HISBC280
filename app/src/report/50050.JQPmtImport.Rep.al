@@ -6,6 +6,7 @@ report 50050 "HISJQ Pmt. Import"
 
     ProcessingOnly = true;
     UseRequestPage = false;
+    UsageCategory = None;
 
     dataset
     {

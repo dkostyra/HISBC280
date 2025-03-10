@@ -3,6 +3,7 @@ report 50094 HISAddPSPtoJob
     ApplicationArea = All;
     Caption = 'AddPSPtoJob';
     ProcessingOnly = true;
+    UsageCategory = None;
     dataset
     {
         dataitem(Job; Job)

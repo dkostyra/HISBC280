@@ -1,6 +1,7 @@
 report 50057 "HISItem/Value Entry Correction"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Item/Value Entry Correction';
     DefaultLayout = RDLC;
     Permissions = tabledata "Item Ledger Entry" = rm,

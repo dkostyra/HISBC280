@@ -1,6 +1,7 @@
 page 50111 "HISAudit Work Package Filters"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Work Package Filter';
     PageType = List;
     SourceTable = "HISAudit Work Package Filter";

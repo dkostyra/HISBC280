@@ -1,6 +1,7 @@
 report 50085 "HISSet Company Contact"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Set Company Contact';
     ProcessingOnly = true;
     dataset

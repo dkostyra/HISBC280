@@ -1,12 +1,7 @@
 report 50800 "Create Job Accrual Suggestion"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-18  stw     39           created
+    UsageCategory = None;
 
     Caption = 'Create Job Accrual Suggestion';
     ProcessingOnly = true;

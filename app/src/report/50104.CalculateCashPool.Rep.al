@@ -3,6 +3,7 @@ report 50104 "HISCalculate CashPool"
     ApplicationArea = All;
     Caption = 'Calculate CashPool';
     ProcessingOnly = true;
+    UsageCategory = None;
     dataset
     {
         dataitem("G/L Account"; "G/L Account")

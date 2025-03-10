@@ -4,40 +4,7 @@ report 50073 "HISHBP PSA Job PSP"
     Caption = 'HBP PSA Job PSP';
     // ToDo HIS: Check if Object still needed
 
-    // ---------------------------------------------------------------
-    // KUMAVISION AG
-    // Module : KUMAVISION project (PSA)
-    // ---------------------------------------------------------------
-    // PSA Job PSP
-    // ---------------------------------------------------------------
-    // Dev  Name
-    // ---------------------------------------------------------------
-    // alle
-    // cdl  Christian Dunkel
-    // mr   Michael Romano
-    // ms
-    // rd
-    // stw  Stephan Weidmann
-    // ---------------------------------------------------------------
-    // No. Date        Dev  ToDo         Description
-    // ---------------------------------------------------------------
-    // 01  2002-06-11  SF                created
-    // 02  2003-11-20  mr                ShowBudgetLines := TRUE
-    // 03  2004-04-23  mr                BugFix: Printing with BudgetLines: Qty PSPLine was wrong, SalesAmount + CostAmount in SumLine was wrong
-    // 04  2004-11-09  mr                BugFix: wrong ActualCost in budgetlines, if they were not budgeted
-    //                                               ActualCost had no SumLine
-    // 05  2005-11-08  mr                ST7-0121 PSP-Lines without Budgetlines: Redesign
-    // 06  2006-01-23  mr                ST7-0177 BugFix
-    // 07  2007-07-13  mr   1038         BudgetTextLines
-    // 08  2007-01-15  mr   1038         New Key for BudgetTextLines
-    // 09  2007-09-07  ms   3042         Sections - Budget Lines: New Fields placed
-    // 10  2008-05-26  mr                Sums enlarged
-    // 11  2008-06-17  mr                Preparation for 6.0: TextConst Page changed into Text001
-    // 12  2008-07-02  Alle 3            Hidden fields added for report transformation. Code added for Loop Counter.
-    // 13  2008-11-27  mr                Heading-Sum
-    // 14  2009-12-10  mr   3249         (LCY) in Header
-    // 15  2015-08-28  dde  78           Layout Customizations "PSPLineText" & "BudgetLineText"
-    // 016 2016-06-16  stw  1122         Delete Obsolete IS-Service-Tier Code
+    UsageCategory = None;
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/HBPPSAJobPSP.rdlc';
 
