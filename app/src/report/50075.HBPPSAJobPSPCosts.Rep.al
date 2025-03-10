@@ -1,6 +1,7 @@
 report 50075 "HISHBP PSA Job PSP Costs"
 {
     ApplicationArea = All;
+    UsageCategory = ReportsAndAnalysis;
     Caption = 'HBP PSA Job PSP Costs';
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/HBPPSAJobPSPCosts.rdlc';

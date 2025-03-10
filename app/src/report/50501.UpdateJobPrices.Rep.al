@@ -2,19 +2,7 @@ report 50501 "HISUpdate Job Prices"
 {
     ApplicationArea = All;
     Caption = 'Update Job Prices';
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-18  stw     1306         created
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSTECHNIK GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS219  2021-03-03  DAKO    200046106    Assign new Field "Price Source Document No."
+    UsageCategory = None;
     DefaultLayout = RDLC;
     Permissions = tabledata "Job Ledger Entry" = rm,
                   tabledata "Res. Ledger Entry" = rm;

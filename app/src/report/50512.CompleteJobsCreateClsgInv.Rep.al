@@ -3,6 +3,7 @@ report 50512 HISCompleteJobsCreateClsgInv
     ApplicationArea = All;
     Caption = 'Complete Jobs/Create Closing Invoice';
     ProcessingOnly = true;
+    UsageCategory = None;
 
     dataset
     {

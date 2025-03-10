@@ -1,6 +1,7 @@
 report 50060 "HWS - Job Shipment Pack List"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'HWS - Job Shipment Pack List';
     //TODO MasterDoc? Check if Object still needed
     /*

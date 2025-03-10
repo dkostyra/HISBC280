@@ -1,6 +1,7 @@
 page 50047 "HISaWF - Time of Absence Edit"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'aWF - Time of Absence Edit';
     DeleteAllowed = false;
     InsertAllowed = false;

@@ -2,12 +2,7 @@ report 50006 "Directory Folder Constr. Mgt."
 {
     ApplicationArea = All;
     Caption = 'Directory Folder Construction management';
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-19  stw     172          Created
+    UsageCategory = None;
     DefaultLayout = RDLC;
     PreviewMode = PrintLayout;
     RDLCLayout = './src/layout/DirectoryFolderConstrMgt.rdlc';

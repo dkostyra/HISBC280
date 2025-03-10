@@ -1,6 +1,7 @@
 page 50207 "HISPayroll Data Buffer List"
 {
     ApplicationArea = All;
+    UsageCategory = Lists;
     Caption = 'Payroll Data Buffer List';
     DeleteAllowed = false;
     InsertAllowed = false;

@@ -1,6 +1,7 @@
 page 50116 HISSupplementNumbers
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Supplement Numbers';
     PageType = List;
     SourceTable = HISSupplementNumber;

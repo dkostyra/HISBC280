@@ -1,6 +1,7 @@
 report 50091 "HISSave Job Report To File"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Save Job Report To File';
     ProcessingOnly = true;
 

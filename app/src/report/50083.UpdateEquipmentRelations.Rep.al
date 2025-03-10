@@ -1,6 +1,7 @@
 report 50083 "HISUpdate Equipment Relations"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Update Equipment Relations';
     ProcessingOnly = true;
 

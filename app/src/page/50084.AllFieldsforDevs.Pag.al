@@ -5,6 +5,7 @@ page 50084 "HISAll Fields for Devs"
     Editable = false;
     PageType = List;
     SourceTable = "Field";
+    UsageCategory = None;
 
     layout
     {

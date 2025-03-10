@@ -119,6 +119,7 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
                 {
                     ApplicationArea = All;
                     Caption = 'Keep Description';
+                    Image = Description;
 
                     trigger OnAction()
                     var
@@ -131,6 +132,7 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
                 {
                     ApplicationArea = All;
                     Caption = 'Overwrite Description';
+                    Image = UpdateDescription;
 
                     trigger OnAction()
                     var

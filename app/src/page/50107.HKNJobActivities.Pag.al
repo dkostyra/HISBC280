@@ -1,6 +1,7 @@
 page 50107 "HISHKN Job Activities"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'HKN Job Activities';
     /*
 // ---------------------------------------------------------------

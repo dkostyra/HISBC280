@@ -1,29 +1,11 @@
 report 50110 "Job Eval. Input - Period Comp."
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Job Eval. Input - Period Comp.';
     // ToDo : Check if Object still needed
     /*
-    // ---------------------------------------------------------------
-    // KUMAVISION AG
-    // Module : KUMAVISION project (PSA)
-    // ---------------------------------------------------------------
-    // Job Evaluation
-    // ---------------------------------------------------------------
-    // Dev  Name
-    // ---------------------------------------------------------------
-    // dde  Daniel Detzel
-    // mr   Michael Romano
-    // stw  Stephan Weidmann
-    // ---------------------------------------------------------------
-    // No. Date        Dev  ToDo         Description
-    // ---------------------------------------------------------------
-    // 00  2008-07-25  stw  3128         created
-    // 01  2012-04-23  mr   BugFix       PreviewVariable: Use [2] to Test if User has marked in ReqPage
-    // 02  2012-04-27  dde  37           RDLC created
-    // 004 2016-02-24  stw  QA           Delete Unused Variables
-    // 005 2016-06-14  stw  1122         RDLC, IDs
-    // 006 2018-08-21  stw  2016         Add Toolstips, Apply Guidelines
+
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/JobEvalInputPeriodComp.rdlc';
 

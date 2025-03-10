@@ -1,6 +1,7 @@
 page 50114 "HISEquipment Missing Resources"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Equipment missing Occ. Safety';
     DeleteAllowed = false;
     Editable = false;

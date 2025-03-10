@@ -1,12 +1,7 @@
 report 50012 "HISDelete Job Eval. Templates"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-19  stw     214          Created
+    UsageCategory = None;
 
     Caption = 'Delete Job Eval. Templates';
     ProcessingOnly = true;

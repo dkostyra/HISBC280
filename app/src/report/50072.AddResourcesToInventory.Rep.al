@@ -1,6 +1,7 @@
 report 50072 "HISAdd Resources To Inventory"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Add Resources To Inventory';
     ProcessingOnly = true;
     UseRequestPage = false;

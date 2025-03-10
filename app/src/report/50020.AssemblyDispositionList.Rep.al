@@ -2,24 +2,7 @@ report 50020 "HISAssembly Disposition List"
 {
     ApplicationArea = All;
     Caption = 'Assembly Disposition List';
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-19  stw     955          Created
-    //                         751          Layoutadaption
-    //                         1048         Insert Description 2
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS096  2020-07-02  DAKO    100056838    Paper width enlarged to 21,5cm
-    //                                              New Field "Item No."
-    // 002 HIS120  2020-09-09  DAKO    100059451    Layout Column TotalQuantity width changed.
-    // 003 HIS144  2020-10-27  DAKO    100061266    New Field Description 2 of Header
+    UsageCategory = None;
     DefaultLayout = RDLC;
     PreviewMode = PrintLayout;
     RDLCLayout = './src/layout/AssemblyDispositionList.rdlc';

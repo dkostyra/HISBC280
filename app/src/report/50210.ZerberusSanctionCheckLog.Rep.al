@@ -4,6 +4,7 @@ report 50210 "HISZerberus Sanction Check Log"
     Caption = 'Zerberus Sanction Check Log';
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/ZerberusSanctionCheckLog.rdlc';
+    UsageCategory = None;
 
 
     dataset

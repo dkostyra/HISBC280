@@ -1,12 +1,7 @@
 report 50801 "Create Job DeAccr. Suggestion"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-18  stw     39           created
+    UsageCategory = None;
 
     Caption = 'Create Job De Accrual Suggestion';
     ProcessingOnly = true;

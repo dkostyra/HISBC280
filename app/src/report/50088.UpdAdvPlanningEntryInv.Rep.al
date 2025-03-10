@@ -1,6 +1,7 @@
 report 50088 "Upd. Adv. Planning Entry Inv."
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Upd. Adv. Planning Entry Inv.';
     // TODO AZ: Wird nicht migriert, da vermutlich aktuell verwendet, um Felder zu korrigieren.
     /*

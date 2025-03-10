@@ -2,6 +2,7 @@
 report 50601 "HISDelete Job Forecasts"
 {
     ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Delete Job Forecasts';
     // ---------------------------------------------------------------
     // KUMAVISION
