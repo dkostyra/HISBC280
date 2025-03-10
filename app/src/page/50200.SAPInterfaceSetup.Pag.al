@@ -92,6 +92,14 @@ page 50200 "HISSAP Interface Setup"
                 RunPageView = sorting("Entry No.")
                               order(descending);
             }
+            action("Incoming SAP HR Data")
+            {
+                Caption = 'Incoming SAP HR Data';
+                Image = PersonInCharge;
+                RunObject = Page "Incoming HR Cockpit Data Card";
+                RunPageView = sorting("Entry No.") order(descending);
+
+            }
         }
         area(Promoted)
         {

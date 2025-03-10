@@ -10,6 +10,7 @@ page 50202 "Incoming HR Cockpit Data Card"
     SourceTable = HISSAPIncomingHRCockpitDataHdr;
     UsageCategory = Documents;
 
+
     layout
     {
         area(Content)
@@ -103,6 +104,15 @@ page 50202 "Incoming HR Cockpit Data Card"
             }
         }
     }
+    trigger OnOpenPage()
+
+    var
+        UserSetup: Record "User Setup";
+    begin
+        if not UserSetup.GET(UserId) then
+            exit;
+        UserSetup.TestField("HISSAP Interface Administrator");
+    end;
 
     var
         C_TrasferDataQst: Label 'Do you want to transfer the HR Data?';

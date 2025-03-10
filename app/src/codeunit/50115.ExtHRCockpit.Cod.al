@@ -205,9 +205,9 @@ codeunit 50115 HISExtHRCockpit
         HRCockpit.ShowShortcutDimCode(ShortCutDimArrLoc);
         Resource.Validate("Global Dimension 1 Code", ShortCutDimArrLoc[1]);
         Resource.Validate("Global Dimension 2 Code", ShortCutDimArrLoc[2]);
-
-        if HRCockpit."KVSPSATC Vendor No." <> '' then
-            Resource.Validate("Vendor No.", HRCockpit."KVSPSATC Vendor No.");
+        // Causes error while resource is internal
+        //if HRCockpit."KVSPSATC Vendor No." <> '' then
+        //    Resource.Validate("Vendor No.", HRCockpit."KVSPSATC Vendor No.");
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSATCOnFillFieldsAfterGetCRKEmployee2, '', false, false)]

@@ -1,9 +1,6 @@
 xmlport 50200 "HISImport HR Cockpit Data"
 {
     Caption = 'Import HR Cockpit Data';
-    //FieldDelimiter = '<None>';
-    //FieldSeparator = ';';
-    //RecordSeparator = '<CR/LF>';
     Format = Xml;
     FormatEvaluate = Xml;
     Encoding = UTF8;
