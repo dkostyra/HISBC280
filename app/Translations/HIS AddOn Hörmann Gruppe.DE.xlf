@@ -15165,6 +15165,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISSAP Interface Setup - Action County Code Mapping - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1062103446 - Action 84182682 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Incoming SAP HR Data</source>
+          <target>Eingehende SAP HR Daten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISSAP Interface Setup - Action Incoming SAP HR Data - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1062103446 - Action 934215983 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payroll Data Buffer</source>
           <target>Lohndatenpuffer</target>
@@ -18758,12 +18764,6 @@
           <target>Abwesenheitsdaten exportieren</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">XmlPort HISExport Absence Data - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="XmlPort 4191262269 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Export Payroll Data</source>
-          <target>Zahlungsdaten exportieren</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">XmlPort HISExport Payroll Data - Property Caption</note>
         </trans-unit>
         <trans-unit id="XmlPort 55230288 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Import General Ledger Data</source>
@@ -27185,7 +27185,7 @@
         </trans-unit>
         <trans-unit id="Enum 4261644994 - EnumValue 4224198349 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Transfer</source>
-          <target>Umlagerung</target>
+          <target>Übertragung</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISSAPActionType - EnumValue Transfer - Property Caption</note>
         </trans-unit>
