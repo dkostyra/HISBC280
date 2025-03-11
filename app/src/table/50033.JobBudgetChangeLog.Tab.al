@@ -92,7 +92,7 @@ table 50033 "HISJob Budget Change Log"
         DecNewValue: Decimal;
         DecOldValue: Decimal;
         KeyString: Text[250];
-        WhereLabel: Label 'WHERE(%1)';
+        WhereLabel: Label 'WHERE(%1)', Locked = true;
     begin
         if ChangeLogEntry."Table No." <> Database::KVSPSAJobPSPLine then
             exit;

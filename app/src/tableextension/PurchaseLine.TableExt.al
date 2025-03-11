@@ -68,13 +68,10 @@ tableextension 50014 HISPurchaseLine extends "Purchase Line"
 
             trigger OnValidate()
             var
-                ErrorMsgText: Text;
-                Text039: Label 'cannot be more than %1.';
-                Percent1Label: Label '%1 ';
+                CannotBeGreaterErr: Label '%1 cannot be more than %2.';
             begin
-                ErrorMsgText := Percent1Label + StrSubstNo(Text039, xRec."HISActual Quantity");
                 if "HISActual Quantity" > xRec."HISActual Quantity" then
-                    Error(ErrorMsgText, FieldCaption("HISActual Quantity"));
+                    Error(CannotBeGreaterErr, FieldCaption("HISActual Quantity"), xRec."HISActual Quantity");
             end;
         }
         field(50001; "HISOrder Line Relationship"; Integer)
