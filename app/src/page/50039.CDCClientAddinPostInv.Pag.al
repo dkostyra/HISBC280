@@ -145,7 +145,9 @@ page 50039 HISCDCClientAddinPostInv
             exit;
         end else
             if (FileName = '') and not WebClientMgt.IsWebClient() then begin
+#pragma warning disable AA0139
                 FileName := TempFile.GetClientFilePath();
+#pragma warning restore AA0139
                 CaptureAddinLib.BuildSetImageCommand(FileName, true, CaptureXmlDoc);
             end else
                 if Document."File Type" = Document."File Type"::XML then
@@ -192,11 +194,11 @@ page 50039 HISCDCClientAddinPostInv
         CaptureAddinLib.BuildSetActivePageCommand(PageNo, Format(PageNo), CaptureXmlDoc);
     end;
 
-    internal procedure ParsePageText(PageText: Text[30])
+    internal procedure ParsePageText(PageTextPar: Text[30])
     var
         NewPageNo: Integer;
     begin
-        if Evaluate(NewPageNo, PageText) then;
+        if Evaluate(NewPageNo, PageTextPar) then;
 
         Document.CalcFields("No. of Pages");
         if (NewPageNo <= 0) or (NewPageNo > Document."No. of Pages") then
@@ -283,7 +285,7 @@ page 50039 HISCDCClientAddinPostInv
 
     internal procedure HandleXmlCommand(Command: Text; var InXmlDoc: Codeunit "CSC XML Document")
     var
-        Document: Record "CDC Document";
+        CDCDocument: Record "CDC Document";
         XmlLib: Codeunit "CDC Xml Library";
         DocumentElement: Codeunit "CSC XML Node";
         DocumentNo: Code[20];
@@ -306,14 +308,17 @@ page 50039 HISCDCClientAddinPostInv
 
             'ZoomTextChanged':
                 begin
+#pragma warning disable AA0139
                     CurrentZoomText := XmlLib.GetNodeText(DocumentElement, 'Text');
+#pragma warning restore AA0139
                     if Evaluate(CurrZoom, DelChr(CurrentZoomText, '=', '%')) then;
                     Zoom(CurrZoom, true);
                 end;
 
             'PageTextChanged':
+#pragma warning disable AA0139
                 ParsePageText(XmlLib.GetNodeText(DocumentElement, 'Text'));
-
+#pragma warning restore AA0139
             'ChangePage':
                 UpdateCurrPageNo(XmlLib.Text2Int(XmlLib.GetNodeText(DocumentElement, 'NewPageNo')));
 
@@ -322,9 +327,11 @@ page 50039 HISCDCClientAddinPostInv
 
             'DropdownOptionSelected':
                 begin
+#pragma warning disable AA0139
                     DocumentNo := XmlLib.GetNodeText(DocumentElement, 'File');
-                    Document.Get(DocumentNo);
-                    DisplayDocument(Document);
+#pragma warning restore AA0139
+                    CDCDocument.Get(DocumentNo);
+                    DisplayDocument(CDCDocument);
                 end;
         end;
 

@@ -58,11 +58,15 @@ report 50037 "Set Salespers./Purch. blocked"
         RecordLink.Init();
         RecordLink."Link ID" := 0;
         RecordLink."Record ID" := RecRef.RecordId;
+#pragma warning disable AA0139
         RecordLink.URL1 := GetUrl(ClientType::Current, CompanyName, ObjectType::Page, Page::"Salesperson/Purchaser Card");
+#pragma warning restore AA0139
         RecordLink.Type := RecordLink.Type::Note;
         RecordLink.Created := CurrentDateTime;
+#pragma warning disable AA0139
         RecordLink."User ID" := UserId;
         RecordLink.Company := CompanyName;
+#pragma warning restore AA0139
         RecordLink.Notify := true;
         RecordLink.Note.CreateOutStream(OStr);
         //SetText(BlockedForLeavingDateTxt, RecordLink);

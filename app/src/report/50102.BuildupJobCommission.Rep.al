@@ -199,7 +199,7 @@ report 50102 "HISBuild up Job Commission"
                     group("Daten für Buchblatt:")
                     {
                         Caption = 'Data for Journal:';
-                        field(PostDate; PostDate)
+                        field(PostDateCtrl; PostDate)
                         {
                             ApplicationArea = All;
                             Caption = 'Posting Date';
@@ -281,8 +281,12 @@ report 50102 "HISBuild up Job Commission"
         GLAccount: Record "G/L Account";
         FilterTokens: Codeunit "Filter Tokens";
     begin
+#pragma warning disable AA0139
         FilterTokens.MakeDateFilter(DateFilterText);
+#pragma warning restore AA0139
         GLAccount.SetFilter("Date Filter", DateFilterText);
+#pragma warning disable AA0139
         DocDateFilter := GLAccount.GetFilter("Date Filter");
+#pragma warning restore AA0139
     end;
 }

@@ -635,7 +635,9 @@ report 50084 "HIS Unposted Job - Shipment"
                             if Indention = 0 then
                                 IndentStr := ''
                             else
+#pragma warning disable AA0139
                                 IndentStr := PadStr(IndentStr, (Indention - 1) * 2);
+#pragma warning restore AA0139
                             //stop psa04.rd
                         end;
                     }
@@ -781,12 +783,14 @@ report 50084 "HIS Unposted Job - Shipment"
                     Job.Init();
 
                 PlaceOfPerformance := "Ship-to Name";
+#pragma warning disable AA0139
                 if "Ship-to Address" <> '' then
                     PlaceOfPerformance := StrSubstNo('%1, %2', PlaceOfPerformance, "Ship-to Address");
                 if "Ship-to Address 2" <> '' then
                     PlaceOfPerformance := StrSubstNo('%1, %2', PlaceOfPerformance, "Ship-to Address 2");
                 if "Ship-to City" <> '' then
                     PlaceOfPerformance := StrSubstNo('%1, %2 %3', PlaceOfPerformance, "Ship-to Post Code", "Ship-to City");
+#pragma warning restore AA0139
             end;
         }
         dataitem(StaticData; "Integer")
@@ -808,12 +812,12 @@ report 50084 "HIS Unposted Job - Shipment"
                 group(Optionen)
                 {
                     Caption = 'Options';
-                    field(NoOfCopies; NoOfCopies)
+                    field(NoOfCopiesFld; NoOfCopies)
                     {
                         ApplicationArea = All;
                         Caption = 'No. of Copies';
                     }
-                    field(PrintOnNotePaper; PrintOnNotePaper)
+                    field(PrintOnNotePaperFld; PrintOnNotePaper)
                     {
                         ApplicationArea = All;
                         Caption = 'Print on Notepaper';
@@ -867,7 +871,9 @@ report 50084 "HIS Unposted Job - Shipment"
         // start kvs001.nu
         CompanyAddr[1] := CompanyInfo.Name;
         CompanyAddr[2] := CompanyInfo."Name 2";
+#pragma warning disable AA0139
         CompanyAddr[3] := StrSubstNo('%1, %2 %3', CompanyInfo.Address, CompanyInfo."Post Code", CompanyInfo.City);
+#pragma warning restore AA0139
         // stop kvs001.nu
     end;
 
@@ -958,7 +964,6 @@ report 50084 "HIS Unposted Job - Shipment"
         ShipToAddressCaptionLbl: Label 'Ship-to Address';
         Text000: Label 'Salesperson';
         Text001: Label 'COPY';
-        Text003: Label 'Page %1';
         WorkPackageCaptionLbl: Label 'Work Package';
         DocCaption: Text[20];
         SalesPersonText: Text[20];
@@ -982,11 +987,13 @@ report 50084 "HIS Unposted Job - Shipment"
                 SenderWindow := CompanyInfo.KVSKBALetterShortAddress
             else
                 // stop kvs001.nu
+#pragma warning disable AA0139
                 SenderWindow :=
                   CompanyInfo.Name + '   ' +
                   CompanyInfo.Address + '   ' +
                   CompanyInfo."Post Code" + ' ' +
                   CompanyInfo.City + ' ' +
                   CompanyInfo.County;
+#pragma warning restore AA0139
     end;
 }

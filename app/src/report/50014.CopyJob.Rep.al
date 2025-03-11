@@ -58,7 +58,7 @@ report 50014 "HISCopy Job"
                 group(Options)
                 {
                     Caption = 'Options';
-                    field(SourceJobNo; SourceJobNo)
+                    field(SourceJobNoCtrl; SourceJobNo)
                     {
                         ApplicationArea = All;
                         Caption = 'Source Job No.';

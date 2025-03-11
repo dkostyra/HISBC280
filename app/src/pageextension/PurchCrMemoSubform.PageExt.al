@@ -57,6 +57,7 @@ pageextension 50044 "HISPurch. Cr. Memo Subform" extends "Purch. Cr. Memo Subfor
                     ApplicationArea = All;
                     Caption = 'Keep Description';
                     ToolTip = 'Saves the value, so that the user is not asked if the purchase lines have to be recreated.';
+                    Image = Description;
                     trigger OnAction()
                     var
                         SingleInstanceManagement: Codeunit HISSingleInstanceManagement;
@@ -69,6 +70,7 @@ pageextension 50044 "HISPurch. Cr. Memo Subform" extends "Purch. Cr. Memo Subfor
                     ApplicationArea = All;
                     Caption = 'Overwrite Description';
                     ToolTip = 'Saves the value, so that the user is not asked if the purchase lines have to be recreated.';
+                    Image = UpdateDescription;
 
                     trigger OnAction()
                     var

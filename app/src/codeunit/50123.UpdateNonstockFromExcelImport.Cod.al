@@ -52,24 +52,24 @@ codeunit 50123 UpdateNonstockFromExcelImport
             NonstockItem.Modify();
         end;
     end;
-
-    local procedure GetItemNoFromExistigItemForImport(var NonstockItemImport: Record HISNonstockItemImport)
-    var
-        Item: Record Item;
-    begin
-        if NonstockItemImport.FindSet() then
-            repeat
-                if (NonstockItemImport."Vendor Item No." = '') or (NonstockItemImport."Vendor No." = '') then
-                    exit;
-                Item.SetRange("Vendor Item No.", NonstockItemImport."Vendor Item No.");
-                Item.SetRange("Vendor No.", NonstockItemImport."Vendor No.");
-                if Item.FindFirst() then
-                    NonstockItemImport."Item No." := Item."No.";
-                NonstockItemImport."Unit of Measure" := MapUnitOfMeasure(NonstockItemImport."Unit of Measure");
-                NonstockItemImport.Modify();
-            until NonstockItemImport.Next() = 0;
-    end;
-
+    /*
+        local procedure GetItemNoFromExistigItemForImport(var NonstockItemImport: Record HISNonstockItemImport)
+        var
+            Item: Record Item;
+        begin
+            if NonstockItemImport.FindSet() then
+                repeat
+                    if (NonstockItemImport."Vendor Item No." = '') or (NonstockItemImport."Vendor No." = '') then
+                        exit;
+                    Item.SetRange("Vendor Item No.", NonstockItemImport."Vendor Item No.");
+                    Item.SetRange("Vendor No.", NonstockItemImport."Vendor No.");
+                    if Item.FindFirst() then
+                        NonstockItemImport."Item No." := Item."No.";
+                    NonstockItemImport."Unit of Measure" := MapUnitOfMeasure(NonstockItemImport."Unit of Measure");
+                    NonstockItemImport.Modify();
+                until NonstockItemImport.Next() = 0;
+        end;
+    */
     local procedure CreateNonstockItem(var ImpNonstock: Record HISNonstockItemImport; NonstockItem: Record "Nonstock Item")
     begin
         NonstockItem.Init();

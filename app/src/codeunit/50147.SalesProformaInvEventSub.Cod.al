@@ -20,7 +20,7 @@ codeunit 50147 HISSalesProformaInvEventSub
         if not JobSetup.Get() then
             exit;
         if HISMasterDocSingleInstMgt.GetPrintCustomCaption() then
-            MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_Doc_CaptionToken(), JobSetup."HISSales Proforma Invoice Caption");
+            MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_Doc_CaptionToken(), JobSetup."HISSales Proforma Inv. Caption");
     end;
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesProformainvoice, OnBeforeCreateDocumentHeading, '', false, false)]

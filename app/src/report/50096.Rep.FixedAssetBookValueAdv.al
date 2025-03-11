@@ -397,34 +397,34 @@ report 50096 "Fixed Asset - Book Value Adv."
                 {
                     Caption = 'Options';
 
-                    field(DeprBookCode; DeprBookCode)
+                    field(DeprBookCodeFld; DeprBookCode)
                     {
                         ApplicationArea = All;
                         Caption = 'Depreciation Book';
                         TableRelation = "Depreciation Book";
                     }
-                    field(StartingDate; StartingDate)
+                    field(StartingDateFld; StartingDate)
                     {
                         ApplicationArea = All;
                         Caption = 'Starting Date';
                     }
-                    field(EndingDate; EndingDate)
+                    field(EndingDateFld; EndingDate)
                     {
                         ApplicationArea = All;
                         Caption = 'Ending Date';
                     }
-                    field(GroupTotals; GroupTotals)
+                    field(GroupTotalsFld; GroupTotals)
                     {
                         ApplicationArea = All;
                         Caption = 'Group Totals';
                         OptionCaption = ' ,FA Class,FA Subclass,FA Location,Main Asset,Global Dimension 1,Global Dimension 2,FA Posting Group,FA Class/Subclass';
                     }
-                    field(PrintDetails; PrintDetails)
+                    field(PrintDetailsFld; PrintDetails)
                     {
                         ApplicationArea = All;
                         Caption = 'Print per Fixed Asset';
                     }
-                    field(BudgetReport; BudgetReport)
+                    field(BudgetReportFld; BudgetReport)
                     {
                         ApplicationArea = All;
                         Caption = 'Budget Report';
@@ -547,20 +547,20 @@ report 50096 "Fixed Asset - Book Value Adv."
         MainHeadLineText: Text[100];
         FAFilter: Text[250];
 
-    local procedure AddPostingType(PostingType: Option "Write-Down",Appreciation,"Custom 1","Custom 2")
+    local procedure AddPostingType(PostingTypePar: Option "Write-Down",Appreciation,"Custom 1","Custom 2")
     var
         k: Integer;
         l: Integer;
     begin
-        k := PostingType + 3;
-        case PostingType of
-            PostingType::"Write-Down":
+        k := PostingTypePar + 3;
+        case PostingTypePar of
+            PostingTypePar::"Write-Down":
                 FAPostingTypeSetup.Get(DeprBookCode, FAPostingTypeSetup."FA Posting Type"::"Write-Down");
-            PostingType::Appreciation:
+            PostingTypePar::Appreciation:
                 FAPostingTypeSetup.Get(DeprBookCode, FAPostingTypeSetup."FA Posting Type"::Appreciation);
-            PostingType::"Custom 1":
+            PostingTypePar::"Custom 1":
                 FAPostingTypeSetup.Get(DeprBookCode, FAPostingTypeSetup."FA Posting Type"::"Custom 1");
-            PostingType::"Custom 2":
+            PostingTypePar::"Custom 2":
                 FAPostingTypeSetup.Get(DeprBookCode, FAPostingTypeSetup."FA Posting Type"::"Custom 2");
         end;
         if FAPostingTypeSetup."Depreciation Type" then
@@ -757,12 +757,12 @@ report 50096 "Fixed Asset - Book Value Adv."
         end;
     end;
 
-    local procedure GetStartingDate(StartingDate: Date): Date
+    local procedure GetStartingDate(StartingDatePar: Date): Date
     begin
-        if StartingDate <= 00000101D then
+        if StartingDatePar <= 00000101D then
             exit(0D)
         else
-            exit(StartingDate - 1);
+            exit(StartingDatePar - 1);
     end;
 
     local procedure MakeMainGroupHeadLine()

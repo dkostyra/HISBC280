@@ -73,7 +73,7 @@ report 50091 "HISSave Job Report To File"
                         ApplicationArea = All;
                         Caption = 'Manual Choice of Reporting Type';
                     }
-                    field(ReportingTypeAmtChoice; ReportingTypeAmtChoice)
+                    field(ReportingTypeAmtChoiceFld; ReportingTypeAmtChoice)
                     {
                         ApplicationArea = All;
                         AutoFormatExpression = '';
@@ -81,7 +81,7 @@ report 50091 "HISSave Job Report To File"
                         Caption = 'Order Value (LCY) for Extended Reporting';
                         ToolTip = 'This Value will only be respected, if the reporting type "By Order Value" is chosen.';
                     }
-                    field(UpdateJobAccEntries; UpdateJobAccEntries)
+                    field(UpdateJobAccEntriesFld; UpdateJobAccEntries)
                     {
                         ApplicationArea = All;
                         Caption = 'Update Job Account Entries';
@@ -89,7 +89,7 @@ report 50091 "HISSave Job Report To File"
                     group(Projektkontenschema)
                     {
                         Caption = 'Job Account Schedule';
-                        field(DateFilter; DateFilter)
+                        field(DateFilterFld; DateFilter)
                         {
                             ApplicationArea = All;
                             Caption = 'Date Filter';
@@ -107,7 +107,7 @@ report 50091 "HISSave Job Report To File"
                             ApplicationArea = All;
                             Caption = 'Show Error';
                         }
-                        field(UseAlternativeLayout; UseAlternativeLayout)
+                        field(UseAlternativeLayoutFld; UseAlternativeLayout)
                         {
                             ApplicationArea = All;
                             Caption = 'Use Alternative Job Account Schedule';
@@ -118,14 +118,14 @@ report 50091 "HISSave Job Report To File"
                                 FillJobAccInfo();
                             end;
                         }
-                        field(JobAccScheduleName; JobAccScheduleName)
+                        field(JobAccScheduleNameFld; JobAccScheduleName)
                         {
                             ApplicationArea = All;
                             Caption = 'Account Schedule Name';
                             Editable = false;
                             Visible = AltLayoutVisible;
                         }
-                        field(JobColumnLayoutName; JobColumnLayoutName)
+                        field(JobColumnLayoutNameFld; JobColumnLayoutName)
                         {
                             ApplicationArea = All;
                             Caption = 'Column Layout Name';
@@ -136,13 +136,13 @@ report 50091 "HISSave Job Report To File"
                     group("Abgespeckte Projektauswertung")
                     {
                         Caption = 'Slim Job Reporting';
-                        field(MinRemBudgetFilter; MinRemBudgetFilter)
+                        field(MinRemBudgetFilterFld; MinRemBudgetFilter)
                         {
                             ApplicationArea = All;
                             BlankZero = true;
                             Caption = 'Min. Remaining Budget';
                         }
-                        field(MaxRemBudgetFilter; MaxRemBudgetFilter)
+                        field(MaxRemBudgetFilterFld; MaxRemBudgetFilter)
                         {
                             ApplicationArea = All;
                             BlankZero = true;
@@ -152,13 +152,13 @@ report 50091 "HISSave Job Report To File"
                     group("Erweiterte Projektauswertung")
                     {
                         Caption = 'Extended Job Reporting';
-                        field(MinJobResultFullCostFilter; MinJobResultFullCostFilter)
+                        field(MinJobResultFullCostFilterFld; MinJobResultFullCostFilter)
                         {
                             ApplicationArea = All;
                             BlankZero = true;
                             Caption = 'Min. Job Result to Full Cost';
                         }
-                        field(MaxJobResultFullCostFilter; MaxJobResultFullCostFilter)
+                        field(MaxJobResultFullCostFilterFld; MaxJobResultFullCostFilter)
                         {
                             ApplicationArea = All;
                             BlankZero = true;
