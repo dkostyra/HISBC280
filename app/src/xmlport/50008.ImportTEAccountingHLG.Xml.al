@@ -130,10 +130,10 @@ xmlport 50008 "HISImport TE Accounting HLG"
                 // --> Neues Modul einsetzbar? Import Datei gleich?
                 trigger OnAfterInsertRecord()
                 var
-                    GetActivityLoc: Codeunit "KVSPSAGet Activity Management";
-                    rWorkPackage: Record "KVSPSAWork Package";
-                    rPSPLine: Record "KVSPSAJobPSPLine";
                     rBudgetLine: Record "KVSPSA Job Budget Line";
+                    rPSPLine: Record KVSPSAJobPSPLine;
+                    rWorkPackage: Record "KVSPSAWork Package";
+                    GetActivityLoc: Codeunit "KVSPSAGet Activity Management";
                 begin
                     if "Gen. Journal Line"."Account Type" = "Gen. Journal Line"."Account Type"::"G/L Account" then
                         if "Gen. Journal Line"."Shortcut Dimension 2 Code" <> '' then begin
@@ -156,21 +156,19 @@ xmlport 50008 "HISImport TE Accounting HLG"
                             // TODO KVS Call GetActivity istead?
                             // GetActivityLoc.GetActForGenJnlLine("Gen. Journal Line");
                             "Gen. Journal Line".Validate("KVSPSAWork Package Code");
-                            "Gen. Journal Line".Modify;
+                            "Gen. Journal Line".Modify();
                         end;
 
                     if KFZCode <> '' then begin
                         CheckCostCenter(KFZCode);
-                        "Gen. Journal Line".Modify;
+                        "Gen. Journal Line".Modify();
                     end;
                 end;
             }
         }
     }
 
-    requestpage
-    {
-    }
+    requestpage { }
 
     trigger OnPreXmlPort()
     begin
