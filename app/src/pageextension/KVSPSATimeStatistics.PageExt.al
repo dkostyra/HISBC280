@@ -2,7 +2,7 @@ pageextension 50245 HISKVSPSATimeStatistics extends "KVSPSATime Statistics"
 {
     layout
     {
-        addafter(DayBalanceCtrl)
+        addafter(DayBalance)
         {
             field(HISMonthBalance; MonthBalance)
             {
@@ -10,9 +10,7 @@ pageextension 50245 HISKVSPSATimeStatistics extends "KVSPSATime Statistics"
                 Caption = 'Month Balance';
                 DecimalPlaces = 2 : 2;
             }
-        }
-        addafter(PostedMonthCtrl)
-        {
+
             field(HISPlanMonth; PlanMonth)
             {
                 ApplicationArea = All;

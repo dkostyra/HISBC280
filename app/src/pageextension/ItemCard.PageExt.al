@@ -165,6 +165,7 @@ pageextension 50014 "HISItem Card" extends "Item Card"
                 {
                     ApplicationArea = All;
                     Caption = 'Current Item';
+                    Image = Item;
 
                     trigger OnAction()
                     begin
@@ -175,6 +176,7 @@ pageextension 50014 "HISItem Card" extends "Item Card"
                 {
                     ApplicationArea = All;
                     Caption = 'All Items';
+                    Image = ItemLines;
 
                     trigger OnAction()
                     begin

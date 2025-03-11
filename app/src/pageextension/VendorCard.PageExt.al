@@ -90,6 +90,7 @@ pageextension 50011 "HISVendor Card" extends "Vendor Card"
             {
                 ApplicationArea = All;
                 Caption = 'Audit Sequence Setup';
+                Image = SetPriorities;
 
                 trigger OnAction()
                 var

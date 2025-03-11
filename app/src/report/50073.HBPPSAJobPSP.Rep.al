@@ -3,7 +3,9 @@ report 50073 "HISHBP PSA Job PSP"
     ApplicationArea = All;
     Caption = 'HBP PSA Job PSP';
     // ToDo HIS: Check if Object still needed
-
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Unused Hörmann Bauplan?';
+    ObsoleteTag = '25.5';
     UsageCategory = None;
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/HBPPSAJobPSP.rdlc';
