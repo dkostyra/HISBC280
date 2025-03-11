@@ -1112,7 +1112,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Parameters!PSA_Job_PSP_Header__Version_No__.Value</Value>
+                                  <Value>=Fields!PSA_Job_PSP_Header__Version_No__.Value</Value>
                                   <Style>
                                     <FontSize>9pt</FontSize>
                                   </Style>
@@ -1252,7 +1252,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=PArameters!PSA_Job_PSP_Header_BudgetstatusCaption.Value</Value>
+                                  <Value>=Parameters!PSA_Job_PSP_Header_BudgetstatusCaption.Value</Value>
                                   <Style>
                                     <FontSize>9pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1916,7 +1916,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Parameters!EnddatumCaption.Value</Value>
+                                  <Value>=Parameters!EnddatumCaptionLbl.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -2495,7 +2495,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Parameters!EnddatumCaption.Value</Value>
+                                  <Value>=Parameters!EnddatumCaptionLbl.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -2999,7 +2999,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Parameters!PSA_Job_Budget_Line__No__Caption.Value</Value>
+                                  <Value>=Parameters!PSAJobBudgetLine_NoCaption.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
