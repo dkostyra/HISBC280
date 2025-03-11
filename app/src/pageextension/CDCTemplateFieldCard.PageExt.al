@@ -35,7 +35,9 @@ pageextension 50639 "HISCDC Template Field Card" extends "CDC Template Field Car
                     begin
                         Template.Get(Rec."Template No.");
                         DocCat.Get(Template."Category Code");
+#pragma warning disable AA0139
                         exit(RecIDMgt.LookupField(Text, DocCat."Destination Header Table No.", false));
+#pragma warning restore AA0139
                     end;
 
                     trigger OnValidate()
@@ -78,7 +80,9 @@ pageextension 50639 "HISCDC Template Field Card" extends "CDC Template Field Car
 
                         CDCTemplate.Get(Rec."Template No.");
                         CDCDocumentCategory.Get(CDCTemplate."Category Code");
+#pragma warning disable AA0139
                         exit(RecIDMgt.LookupField(Text, CDCDocumentCategory."Destination Line Table No.", false));
+#pragma warning restore AA0139
                     end;
                 }
                 field(HISToleranceallowedAbsolute; Rec.HISToleranceallowedAbsolute)

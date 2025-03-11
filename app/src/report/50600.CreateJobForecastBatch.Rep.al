@@ -83,7 +83,7 @@ report 50600 "HISCreate Job Forecast Batch"
                         Caption = 'Minimum Order Value';
                         MinValue = 0;
                     }
-                    field(IndividualFCDescription; IndividualFCDescription)
+                    field(IndividualFCDescriptionFld; IndividualFCDescription)
                     {
                         ApplicationArea = All;
                         Caption = 'Default forecast description';

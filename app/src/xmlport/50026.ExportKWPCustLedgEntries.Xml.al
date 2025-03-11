@@ -140,7 +140,9 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
 
                     trigger OnBeforePassVariable()
                     begin
+#pragma warning disable AA0139
                         descr := TextFormat("Export KWP".Description);
+#pragma warning restore AA0139
                         if descr = '' then
                             descr := EmptyText;
                     end;

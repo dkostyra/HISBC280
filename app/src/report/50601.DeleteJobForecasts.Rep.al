@@ -45,7 +45,7 @@ report 50601 "HISDelete Job Forecasts"
                 group(Optionen)
                 {
                     Caption = 'Options';
-                    field(JustShow; JustShow)
+                    field(JustShowCtrl; JustShow)
                     {
                         ApplicationArea = All;
                         Caption = 'Just Show';

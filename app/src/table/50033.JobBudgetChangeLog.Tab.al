@@ -92,6 +92,7 @@ table 50033 "HISJob Budget Change Log"
         DecNewValue: Decimal;
         DecOldValue: Decimal;
         KeyString: Text[250];
+        WhereLabel: Label 'WHERE(%1)';
     begin
         if ChangeLogEntry."Table No." <> Database::KVSPSAJobPSPLine then
             exit;
@@ -99,9 +100,11 @@ table 50033 "HISJob Budget Change Log"
             exit;
         RecFound := false;
         if RecRef.Get(ChangeLogEntry."Record ID") then begin
+#pragma warning disable AA0139
             KeyString := RecRef.GetPosition(true);
+#pragma warning restore AA0139
 
-            JobPSPLine.SetView(StrSubstNo('WHERE(%1)', KeyString));
+            JobPSPLine.SetView(StrSubstNo(WhereLabel, KeyString));
             if JobPSPLine.FindFirst() then begin
                 RecFound := true;
                 JobBudEntry.Init();

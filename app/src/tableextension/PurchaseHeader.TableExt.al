@@ -129,7 +129,9 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
                     "HISaWF Status Name" := ''
                 else
                     if aWFStatus.Get("HISaWF Status Code") then
+#pragma warning disable AA0139
                         "HISaWF Status Name" := aWFTextTranslationMgt.GetTextFieldTranslationDescription(Database::"aWF - Status Level", WorkflowStatusLevel.FieldNo(Name), 0, '', "HISaWF Status Code", false, false)
+#pragma warning restore AA0139
                     else
                         "HISaWF Status Name" := '';
             end;

@@ -229,13 +229,17 @@ report 50075 "HISHBP PSA Job PSP Costs"
                     if Indentation = 0 then
                         IndentStr := ''
                     else
+#pragma warning disable AA0139
                         IndentStr := PadStr(IndentStr, (Indentation - 1) * 2);
+#pragma warning restore AA0139
 
                     // START PSA017.stw
                     TypeOption := Type;
                     RecordRefloc.Open(Database::KVSPSAJobPSPLine);
                     typeFieldRefloc := RecordRefloc.Field(FieldNo(Type)); // Type
-                    TypeOptionString := SelectStr((TypeOption + 1), typeFieldRefloc.OptionString());
+#pragma warning disable AA0139
+                    TypeOptionString := SelectStr((TypeOption + 1), typeFieldRefloc.OptionMembers());
+#pragma warning restore AA0139
                     // STOP PSA017.stw
                     CalculateVariables();
                 end;

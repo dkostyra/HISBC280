@@ -376,9 +376,10 @@ report 50510 "Split Budget Line Dir. U. Cost"
         OldPSPJobTextLineLoc: Record "KVSPSAPSP Job Text Line";
         TransferExtendedText: Codeunit KVSPSATransferExtendedText;
     begin
-        if not SaveExtTxt then
+        if not SaveExtTxt then begin
             TransferExtendedText.TransferExtendedTextsFromTypeToBudgetline(NewPSAJobBudgetLineVar);
-        exit;
+            exit;
+        end;
 
         OldPSPJobTextLineLoc.SetRange("Table Name", OldPSPJobTextLineLoc."Table Name"::"PSA Job Budgetline"); //BudgetLine
         OldPSPJobTextLineLoc.SetRange("Job No.", PSAJobBudgetLine."Job No.");

@@ -56,7 +56,9 @@ table 50025 "HISAudit Line"
 
                 if AuditCode."Default Description" <> '' then
                     if (Comment = '') or (StrPos(AuditCode."Default Description", Comment) <> 0) then
+#pragma warning disable AA0139
                         Comment := SelectStr(Rating, AuditCode."Default Description");
+#pragma warning restore AA0139
 
                 "Weightning Value" := ((Percent * "Weightning Factor") / 100);
                 if Percent <= 40 then begin

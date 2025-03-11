@@ -71,8 +71,12 @@ xmlport 50201 "HISExport Payroll Data"
     end;
 
     trigger OnPostXmlPort()
+    var
+        MsgText: Text;
+        MsgTextLabel: Label '%1 Records sent';
     begin
-        HISMgt.InsertSAPProtocol('PAYDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, StrSubstNo('%1 Records sent', iCounter), iTransNo);  //dako++
+        MsgText := StrSubstNo(MsgTextLabel, iCounter);
+        HISMgt.InsertSAPProtocol('PAYDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, MsgText, iTransNo);
     end;
 
     var

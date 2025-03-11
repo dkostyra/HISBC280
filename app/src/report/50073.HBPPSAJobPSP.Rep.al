@@ -321,14 +321,16 @@ report 50073 "HISHBP PSA Job PSP"
                     if Indentation = 0 then
                         IndentStr := ''
                     else
+#pragma warning disable AA0139
                         IndentStr := PadStr(IndentStr, (Indentation - 1) * 2);
+#pragma warning restore AA0139
 
-                    // START PSA017.stw
                     TypeOption := Type;
                     RecordRefloc.Open(Database::KVSPSAJobPSPLine);
                     typeFieldRefloc := RecordRefloc.Field(FieldNo(Type)); // Type
-                    TypeOptionString := SelectStr((TypeOption + 1), typeFieldRefloc.OptionString);
-                    // STOP PSA017.stw
+#pragma warning disable AA0139
+                    TypeOptionString := SelectStr((TypeOption + 1), typeFieldRefloc.OptionMembers())
+#pragma warning restore AA0139
                 end;
             }
 
@@ -358,12 +360,12 @@ report 50073 "HISHBP PSA Job PSP"
                 group(Optionen)
                 {
                     Caption = 'Options';
-                    field(ShowBudgetLines; ShowBudgetLines)
+                    field(ShowBudgetLinesFld; ShowBudgetLines)
                     {
                         ApplicationArea = All;
                         Caption = 'Show Budget lines';
                     }
-                    field(ShowLedgerEntries; ShowLedgerEntries)
+                    field(ShowLedgerEntriesFld; ShowLedgerEntries)
                     {
                         ApplicationArea = All;
                         Caption = 'Show Job Ledger Entries';
