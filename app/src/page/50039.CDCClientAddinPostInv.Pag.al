@@ -111,7 +111,7 @@ page 50039 HISCDCClientAddinPostInv
 
     internal procedure UpdateImage()
     var
-        DocumentAttachment: Record "CDC Document";
+        //DocumentAttachment: Record "CDC Document";
         "Page": Record "CDC Document Page";
         TempFile: Record "CDC Temp File" temporary;
         HasImage: Boolean;

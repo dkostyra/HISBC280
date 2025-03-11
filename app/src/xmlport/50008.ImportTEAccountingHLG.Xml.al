@@ -13,10 +13,10 @@ xmlport 50008 "HISImport TE Accounting HLG"
         textelement(Root)
         {
             MinOccurs = Zero;
-            tableelement("Gen. Journal Line"; "Gen. Journal Line")
+            tableelement(GenJournalLine; "Gen. Journal Line")
             {
                 XmlName = 'GenJournalLine';
-                fieldelement(PostingDate; "Gen. Journal Line"."Posting Date") { }
+                fieldelement(PostingDate; GenJournalLine."Posting Date") { }
                 textelement(doctypeinput)
                 {
                     XmlName = 'DocType';
@@ -26,7 +26,7 @@ xmlport 50008 "HISImport TE Accounting HLG"
                         case doctypeinput of
                             'Rechnung':
 
-                                "Gen. Journal Line"."Document Type" := "Gen. Journal Line"."Document Type"::Invoice;
+                                GenJournalLine."Document Type" := GenJournalLine."Document Type"::Invoice;
                         end;
                     end;
                 }
@@ -34,12 +34,12 @@ xmlport 50008 "HISImport TE Accounting HLG"
                 {
                     XmlName = 'empty';
                 }
-                fieldelement(DocDate; "Gen. Journal Line"."Document Date") { }
-                fieldelement(DocNo; "Gen. Journal Line"."Document No.")
+                fieldelement(DocDate; GenJournalLine."Document Date") { }
+                fieldelement(DocNo; GenJournalLine."Document No.")
                 {
                     trigger OnAfterAssignField()
                     begin
-                        "Gen. Journal Line"."External Document No." := 'HRWORKS-' + "Gen. Journal Line"."Document No.";
+                        GenJournalLine."External Document No." := 'HRWORKS-' + GenJournalLine."Document No.";
                     end;
                 }
                 textelement(accounttypeinput)
@@ -51,12 +51,12 @@ xmlport 50008 "HISImport TE Accounting HLG"
                         case accounttypeinput of
                             'Kreditor':
 
-                                "Gen. Journal Line"."Account Type" := "Gen. Journal Line"."Account Type"::Vendor;
+                                GenJournalLine."Account Type" := GenJournalLine."Account Type"::Vendor;
                         end;
                     end;
                 }
-                fieldelement(AccountNo; "Gen. Journal Line"."Account No.") { }
-                fieldelement(Description; "Gen. Journal Line".Description) { }
+                fieldelement(AccountNo; GenJournalLine."Account No.") { }
+                fieldelement(Description; GenJournalLine.Description) { }
                 textelement(costcentercode)
                 {
                     XmlName = 'CostCenter';
@@ -66,15 +66,15 @@ xmlport 50008 "HISImport TE Accounting HLG"
                         CheckCostCenter(costcentercode);
                     end;
                 }
-                fieldelement(AmountLCY; "Gen. Journal Line"."Amount (LCY)") { }
-                fieldelement(AmountLCY2; "Gen. Journal Line"."Amount (LCY)") { }
+                fieldelement(AmountLCY; GenJournalLine."Amount (LCY)") { }
+                fieldelement(AmountLCY2; GenJournalLine."Amount (LCY)") { }
                 textelement(emptyline2)
                 {
                     XmlName = 'EmptyLine2';
                 }
-                fieldelement(EmptyLine3; "Gen. Journal Line"."VAT Bus. Posting Group") { }
-                fieldelement(GenProdPostGroup; "Gen. Journal Line"."VAT Prod. Posting Group") { }
-                fieldelement(CostObject; "Gen. Journal Line"."Shortcut Dimension 2 Code")
+                fieldelement(EmptyLine3; GenJournalLine."VAT Bus. Posting Group") { }
+                fieldelement(GenProdPostGroup; GenJournalLine."VAT Prod. Posting Group") { }
+                fieldelement(CostObject; GenJournalLine."Shortcut Dimension 2 Code")
                 {
                     FieldValidate = Yes;
                 }
@@ -109,7 +109,7 @@ xmlport 50008 "HISImport TE Accounting HLG"
 
                     trigger OnBeforePassVariable()
                     begin
-                        "Gen. Journal Line".Correction := correctioninput = 'Ja';
+                        GenJournalLine.Correction := correctioninput = 'Ja';
                     end;
                 }
 
@@ -121,10 +121,10 @@ xmlport 50008 "HISImport TE Accounting HLG"
                 trigger OnBeforeInsertRecord()
                 begin
 
-                    "Gen. Journal Line"."Line No." := LineNo + 10000;
-                    LineNo := "Gen. Journal Line"."Line No.";
-                    "Gen. Journal Line"."Journal Template Name" := GenJnlTemplName;
-                    "Gen. Journal Line"."Journal Batch Name" := GenJnlBatchName;
+                    GenJournalLine."Line No." := LineNo + 10000;
+                    LineNo := GenJournalLine."Line No.";
+                    GenJournalLine."Journal Template Name" := GenJnlTemplName;
+                    GenJournalLine."Journal Batch Name" := GenJnlBatchName;
                 end;
                 // TODO HIS, ggf. Funktionalität auslagern: Check, if still necessary
                 // --> Neues Modul einsetzbar? Import Datei gleich?
@@ -134,34 +134,35 @@ xmlport 50008 "HISImport TE Accounting HLG"
                     rPSPLine: Record KVSPSAJobPSPLine;
                     rWorkPackage: Record "KVSPSAWork Package";
                     GetActivityLoc: Codeunit "KVSPSAGet Activity Management";
+                    DummyWorkTypeCode: Code[10];
+                    DummyText: Text[100];
                 begin
-                    if "Gen. Journal Line"."Account Type" = "Gen. Journal Line"."Account Type"::"G/L Account" then
-                        if "Gen. Journal Line"."Shortcut Dimension 2 Code" <> '' then begin
-                            "Gen. Journal Line".Validate("Job No.", "Gen. Journal Line"."Shortcut Dimension 2 Code");
-                            "Gen. Journal Line".Validate("Job Quantity", 1);
-                            "Gen. Journal Line"."KVSPSAWork Package Code" := 'S RK SONSTIGE EK';
-                            rWorkPackage.Get("Gen. Journal Line"."KVSPSAWork Package Code");
-                            rPSPLine.SetRange("Job No.", "Gen. Journal Line"."Job No.");
+                    if GenJournalLine."Account Type" = GenJournalLine."Account Type"::"G/L Account" then
+                        if GenJournalLine."Shortcut Dimension 2 Code" <> '' then begin
+                            GenJournalLine.Validate("Job No.", GenJournalLine."Shortcut Dimension 2 Code");
+                            GenJournalLine.Validate("Job Quantity", 1);
+                            GenJournalLine."KVSPSAWork Package Code" := 'S RK SONSTIGE EK';
+                            rWorkPackage.Get(GenJournalLine."KVSPSAWork Package Code");
+                            rPSPLine.SetRange("Job No.", GenJournalLine."Job No.");
                             rPSPLine.SetRange(Type, rPSPLine.Type::"Work Package");
-                            rPSPLine.SetRange("No.", "Gen. Journal Line"."KVSPSAWork Package Code");
+                            rPSPLine.SetRange("No.", GenJournalLine."KVSPSAWork Package Code");
                             rPSPLine.SetRange(Active, true);
                             if rPSPLine.FindLast() then;
-                            rBudgetLine.SetRange("Job No.", "Gen. Journal Line"."Job No.");
+                            rBudgetLine.SetRange("Job No.", GenJournalLine."Job No.");
                             rBudgetLine.SetRange("PSP Line No.", rPSPLine."Line No.");
                             rBudgetLine.SetRange(Type, rBudgetLine.Type::"G/L Account");
                             rBudgetLine.SetRange(Active, true);
                             if rBudgetLine.FindFirst() then;
                             GetActivityLoc.SetHideDialogForms(true);
                             GetActivityLoc.SetChosenRecords(rWorkPackage, rPSPLine, rBudgetLine);
-                            // TODO KVS Call GetActivity istead?
-                            // GetActivityLoc.GetActForGenJnlLine("Gen. Journal Line");
-                            "Gen. Journal Line".Validate("KVSPSAWork Package Code");
-                            "Gen. Journal Line".Modify();
+                            GetActivityLoc.GetActivity(GenJournalLine."Job No.", '', GenJournalLine."KVSPSAWork Package Code", GenJournalLine."KVSPSAPhase Code", GenJournalLine."KVSPSATask Code", GenJournalLine."KVSPSAStep Code", DummyText, KVSPSAActType::" ", DummyWorkTypeCode, GenJournalLine."KVSPSABudget Line No.", GenJournalLine."KVSPSATo-Do No.19", 3);
+                            GenJournalLine.Validate("KVSPSAWork Package Code");
+                            GenJournalLine.Modify();
                         end;
 
                     if KFZCode <> '' then begin
                         CheckCostCenter(KFZCode);
-                        "Gen. Journal Line".Modify();
+                        GenJournalLine.Modify();
                     end;
                 end;
             }
@@ -201,13 +202,13 @@ xmlport 50008 "HISImport TE Accounting HLG"
             KFZCode := pCostCenterCode;
             DimVal.CalcFields("HISJob No.", "HISJob Cost center");
             pCostCenterCode := '';
-            "Gen. Journal Line".Validate("Job No.", DimVal."HISJob No.");
-            "Gen. Journal Line".Validate("Shortcut Dimension 1 Code", DimVal."HISJob Cost center");
-            "Gen. Journal Line".Validate("KVSPSAWork Package Code", 'X-KOSTEN');
-            "Gen. Journal Line".Validate("Job Quantity", 1);
-            "Gen. Journal Line".Validate("HISShortcut Dimension 3 Code", DimVal.Code);
+            GenJournalLine.Validate("Job No.", DimVal."HISJob No.");
+            GenJournalLine.Validate("Shortcut Dimension 1 Code", DimVal."HISJob Cost center");
+            GenJournalLine.Validate("KVSPSAWork Package Code", 'X-KOSTEN');
+            GenJournalLine.Validate("Job Quantity", 1);
+            GenJournalLine.Validate("HISShortcut Dimension 3 Code", DimVal.Code);
         end else begin
-            "Gen. Journal Line".Validate("Shortcut Dimension 1 Code", pCostCenterCode);
+            GenJournalLine.Validate("Shortcut Dimension 1 Code", pCostCenterCode);
             KFZCode := '';
         end;
     end;

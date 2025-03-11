@@ -194,42 +194,50 @@ page 50105 HISHKNHRManagementActivities
             {
                 Caption = 'HR Cockpit';
                 RunObject = page "KVSPSAHR Cockpit";
+                Image = HRSetup;
             }
             action("Eingehende HR-Daten Übersicht")
             {
                 Caption = 'Eingehende HR-Daten Übersicht';
                 RunObject = page "Incoming HR Cockpit Data List";
+                Image = ImportDatabase;
             }
 
             action("Incoming SAP G/L Data")
             {
                 Caption = 'Incoming SAP G/L Data';
                 RunObject = page "HISIncoming SAP G/L Data List";
+                Image = ImportDatabase;
             }
             action("Open Entries")
             {
                 Caption = 'Open Entries';
                 RunObject = page OpenEntriesTVX;
+                Image = EntriesList;
             }
             action(Employees)
             {
                 Caption = 'Employees';
                 RunObject = page EmployeeListTVX;
+                Image = Employee;
             }
             action("Time Processing")
             {
                 Caption = 'Time Processing';
                 RunObject = page TimeProcessingTVX;
+                Image = Timeline;
             }
             action("Employee Planning")
             {
                 Caption = 'Employee Planning';
                 RunObject = page EmployeePlanningTVX;
+                Image = Planning;
             }
             action(Periodenbewertung)
             {
                 Caption = 'Periodenbewertung';
                 RunObject = page PeriodEvaluateTVX;
+                Image = PeriodEntries;
             }
         }
     }

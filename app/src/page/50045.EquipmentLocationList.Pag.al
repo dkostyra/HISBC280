@@ -41,6 +41,7 @@ page 50045 EquipmentLocationList
             action("Update Location List")
             {
                 Caption = 'Update Location List';
+                image = Refresh;
                 trigger OnAction()
                 var
                     Location: Record Location;

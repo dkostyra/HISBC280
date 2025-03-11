@@ -77,6 +77,7 @@ page 50019 "HISDimension Mapping Card"
             {
                 Caption = 'Übersicht';
                 RunObject = page "HISDimension Mapping List";
+                Image = MapSetup;
             }
         }
     }

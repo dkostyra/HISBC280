@@ -16653,15 +16653,15 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSATimeSheetCard - Control HISResource Name - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3506187434 - Control 2875671152 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2883424968">
-          <source>Month Balance</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSATimeStatistics - Control HISMonthBalance - Property Caption</note>
-        </trans-unit>
         <trans-unit id="PageExtension 3506187434 - Control 2262993918 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2883424968">
           <source>Vacation Balance</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSATimeStatistics - Control HISHolidayBalance - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3506187434 - Control 2875671152 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2883424968">
+          <source>Month Balance</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSATimeStatistics - Control HISMonthBalance - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3506187434 - Control 661157019 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2883424968">
           <source>Planned Month</source>
@@ -17317,6 +17317,16 @@
           <source>Comments</source>
           <note from="Developer" annotates="general" priority="2">Bemerkungen</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransferOrder - Control PSPCommentSheetView - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2168964159 - Action 2003963893 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1849231761">
+          <source>View the list of pages that have been customized for the user role.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISUserPersonalization - Action HISCustomizedPages - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2168964159 - Action 2003963893 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1849231761">
+          <source>Customized Pages</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISUserPersonalization - Action HISCustomizedPages - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1525114158 - Action 2259558609 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4055858012">
           <source>Audit Sequence Setup</source>
