@@ -150,14 +150,11 @@ codeunit 50162 HISPurchaseOrderEventSub
               TempDocHeaderBuffer.GetEmailCaption(), TempDocHdgBuffer.FormatDefault(),
               SalesPurchPerson2_EmailLoc, TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
-#pragma warning disable AL0432
-        if TempDocHeaderBuffer."Company Home Page" <> '' then
-#pragma warning restore AL0432
+        if TempDocHeaderBuffer.HISGetHomePage() <> '' then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
-              TempDocHeaderBuffer.GetHomePageCaption(), TempDocHdgBuffer.FormatDefault(),
-#pragma warning disable AL0432
-              TempDocHeaderBuffer."Company Home Page", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
-#pragma warning restore AL0432
+                TempDocHeaderBuffer.GetHomePageCaption(), TempDocHdgBuffer.FormatDefault(),
+                TempDocHeaderBuffer.HISGetHomePage(),
+                TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Intralogistics then begin
             Textbuffer1 := GetOrderNoAddition(DocHeader);
