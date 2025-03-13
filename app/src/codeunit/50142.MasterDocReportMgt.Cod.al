@@ -6,7 +6,11 @@ codeunit 50142 HISMasterDocReportMgt
         KVSKBADocumentLineFormat: Record KVSKBADocumentLineFormat;
         HISMasterDocSingleInstMgt: Codeunit HISMasterDocSingleInstMgt;
 
+        TextBlockArray: array[200] of Text;
+        BlockNo: Integer;
+
         ReportIDTxt: Label 'Report %1', MaxLength = 20, Locked = true;
+        MaxOfSupportedTextBlocksErr: Label 'The maximum of %1 supported text blocks (%2) is reached.';
 
     internal procedure CheckCompanyLocation(var CompanyInformation: Record "Company Information"; var HISCompanyLocation: Record "HISCompany Location"; LanguageCode: Code[10]): Boolean;
     var
@@ -138,7 +142,7 @@ codeunit 50142 HISMasterDocReportMgt
         KVSKBADocumentTableType: Enum KVSKBADocumentTableType;
     begin
         // Add Certificate Line
-        TempKVSKBADocumentLineBuffer."Table Type" := KVSKBADocumentTableType::HISCustomTable1;
+        TempKVSKBADocumentLineBuffer."Table Type" := KVSKBADocumentTableType::HISFooterTable;
         TempKVSKBADocumentLineBuffer."Line Type" := TempKVSKBADocumentLineBuffer."Line Type"::Default;
         TempKVSKBADocumentLineBuffer."Line No." := 10000;
         TempKVSKBADocumentLineBuffer."Detail Line No." := 0;
@@ -156,7 +160,7 @@ codeunit 50142 HISMasterDocReportMgt
         KVSKBADocumentTableType: Enum KVSKBADocumentTableType;
     begin
         // Add Footer Line
-        TempKVSKBADocumentLineBuffer."Table Type" := KVSKBADocumentTableType::HISCustomTable1;
+        TempKVSKBADocumentLineBuffer."Table Type" := KVSKBADocumentTableType::HISFooterTable;
         TempKVSKBADocumentLineBuffer."Line Type" := TempKVSKBADocumentLineBuffer."Line Type"::DocFooterLine;
         TempKVSKBADocumentLineBuffer."Line No." := 10000;
         TempKVSKBADocumentLineBuffer."Detail Line No." := 0;
@@ -171,4 +175,88 @@ codeunit 50142 HISMasterDocReportMgt
         exit(StrSubstNo(ReportIDTxt, TempDocumentHeaderBuffer."Report ID"));
     end;
 
+    procedure FindExtTextBlocks(DocHeaderBuffer: Record KVSKBADocumentHeaderBuffer; ExtTextNoPar: Code[20]) NoOfBlocks: Integer
+    var
+        ExtTextHdrLoc: Record "Extended Text Header";
+        ExtTextLineLoc:
+                Record "Extended Text Line";
+    begin
+        // Search and save ext. ext lines
+        BlockNo := 0;
+        NoOfBlocks := 0;
+        Clear(TextBlockArray);
+
+        if DocHeaderBuffer."Report ID" = 0 then
+            exit(0);
+        if ExtTextNoPar = '' then
+            exit(0);
+
+        ExtTextHdrLoc.Reset();
+        ExtTextHdrLoc.SetRange("Table Name", ExtTextHdrLoc."Table Name"::"Standard Text");
+        ExtTextHdrLoc.SetRange("No.", ExtTextNoPar);
+        ExtTextHdrLoc.SetCurrentKey("Table Name", "No.", "Language Code", "All Language Codes", "Starting Date", "Ending Date");
+        ExtTextHdrLoc.SetRange("Starting Date", 0D, DocHeaderBuffer."Doc Date");
+        ExtTextHdrLoc.SetFilter("Ending Date", '%1..|%2', DocHeaderBuffer."Doc Date", 0D);
+        if DocHeaderBuffer."Language Code" = '' then begin
+            ExtTextHdrLoc.SetRange("Language Code", '');
+            if not ExtTextHdrLoc.FindLast() then
+                exit(0);
+        end else begin
+            ExtTextHdrLoc.SetRange("Language Code", DocHeaderBuffer."Language Code");
+            if not ExtTextHdrLoc.FindLast() then begin
+                ExtTextHdrLoc.SetRange("All Language Codes", TRUE);
+                ExtTextHdrLoc.SetRange("Language Code", '');
+                if not ExtTextHdrLoc.FindLast() then
+                    exit(0);
+            end;
+        end;
+
+        BlockNo := 1;
+
+        repeat
+            ExtTextLineLoc.Reset();
+            ExtTextLineLoc.SetRange("Table Name", ExtTextHdrLoc."Table Name");
+            ExtTextLineLoc.SetRange("No.", ExtTextHdrLoc."No.");
+            ExtTextLineLoc.SetRange("Text No.", ExtTextHdrLoc."Text No.");
+            ExtTextLineLoc.SetRange("Language Code", ExtTextHdrLoc."Language Code");
+
+            if not ExtTextLineLoc.FindSet(false) then
+                exit;
+            repeat
+                // While we have a Space-Separator, we append the text otherwise we start a new block
+                if ExtTextLineLoc.KVSKBAFormattedText.HasValue then
+                    if TextBlockArray[BlockNo] = '' then begin
+                        TextBlockArray[BlockNo] := ExtTextLineLoc.KVSKBAGetBlobText();
+                        BlockNo := BlockNo + 1;
+                    end else begin
+                        BlockNo := BlockNo + 1;
+                        TextBlockArray[BlockNo] := ExtTextLineLoc.KVSKBAGetBlobText();
+                        BlockNo := BlockNo + 1;
+                    end;
+
+                if TextBlockArray[BlockNo] = '' then
+                    TextBlockArray[BlockNo] := ExtTextLineLoc.Text
+                else
+                    TextBlockArray[BlockNo] := TextBlockArray[BlockNo] + ' ' + ExtTextLineLoc.Text;
+
+                if ExtTextLineLoc.KVSKBASeparator <> ExtTextLineLoc.KVSKBASeparator::Space then
+                    BlockNo := BlockNo + 1;
+
+            until (ExtTextLineLoc.Next() = 0) or (BlockNo > ARRAYLEN(TextBlockArray));
+        until (ExtTextLineLoc.Next() = 0) or (BlockNo > ARRAYLEN(TextBlockArray));
+
+        if (BlockNo <= ARRAYLEN(TextBlockArray)) and (ExtTextLineLoc.KVSKBASeparator = ExtTextLineLoc.KVSKBASeparator::Space) then
+            BlockNo := BlockNo + 1;
+        if BlockNo > ARRAYLEN(TextBlockArray) then
+            Message(MaxOfSupportedTextBlocksErr, ARRAYLEN(TextBlockArray), ExtTextNoPar);
+        NoOfBlocks := BlockNo - 1;
+    end;
+
+    procedure GetExtTextBlockLine(BlockNoPar: Integer) TextBlockRet: Text
+    begin
+        TextBlockRet := '';
+        if (BlockNoPar > 0) and (BlockNoPar <= ArrayLen(TextBlockArray)) then
+            TextBlockRet := TextBlockArray[BlockNoPar];
+        exit;
+    end;
 }

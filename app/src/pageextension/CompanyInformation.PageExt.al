@@ -41,6 +41,10 @@ pageextension 50001 "HISCompany Information" extends "Company Information"
                 {
                     ApplicationArea = All;
                 }
+                field(HISPurchOrderFooterExtTextCode; Rec.HISPurchOrderFooterExtTextCode)
+                {
+                    ApplicationArea = All;
+                }
             }
         }
     }

@@ -1154,7 +1154,7 @@
 	Code.GetHeadingFormat(Code.GetLineDataDirect(Fields!LineFields.Value, "DocHeading_Col1Format"),4)))</Value>
                                                     <Style>
                                                       <FontFamily>=Code.GetDefaultFont()</FontFamily>
-                                                      <FontSize>=Code.GetDefaultFontSize(-1)</FontSize>
+                                                      <FontSize>=Code.GetDefaultFontSize(1)</FontSize>
                                                       <FontWeight>=Code.GetHeadingFormat2(Fields!LineFields.Value, "DocHeading_Col1Format", 1)</FontWeight>
                                                     </Style>
                                                   </TextRun>
@@ -1198,7 +1198,7 @@
 	Code.GetHeadingFormat(Code.GetLineDataDirect(Fields!LineFields.Value, "DocHeading_Col2Format"),4)))</Value>
                                                     <Style>
                                                       <FontFamily>=Code.GetDefaultFont()</FontFamily>
-                                                      <FontSize>=Code.GetDefaultFontSize(-1)</FontSize>
+                                                      <FontSize>=Code.GetDefaultFontSize(1)</FontSize>
                                                       <FontWeight>=Code.GetHeadingFormat2(Fields!LineFields.Value, "DocHeading_Col2Format", 1)</FontWeight>
                                                     </Style>
                                                   </TextRun>
@@ -36668,7 +36668,7 @@
                                   <FilterExpression>=CStr(Fields!TableType.Value)</FilterExpression>
                                   <Operator>Equal</Operator>
                                   <FilterValues>
-                                    <FilterValue>="CustomTable1"</FilterValue>
+                                    <FilterValue>="HISFooterTable"</FilterValue>
                                   </FilterValues>
                                 </Filter>
                               </Filters>

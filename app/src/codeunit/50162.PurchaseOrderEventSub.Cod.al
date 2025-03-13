@@ -33,17 +33,19 @@ codeunit 50162 HISPurchaseOrderEventSub
     [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseOrder, OnDocFooterFinished, '', false, false)]
     local procedure OnDocFooterFinished(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var MasterDoc: Codeunit "KVSKBAMasterDoc")
     var
-        KVSKBADocumentTextTranslation: Record KVSKBADocumentTextTranslation;
+        NoOfBlocks: Integer;
+        i: Integer;
     begin
-        // Add Purchase Order Informations
-        KVSKBADocumentTextTranslation.GetLanguage(DocumentHeaderBuffer."Language Code");
-        if KVSKBADocumentTextTranslation.HISPurchaseOrderAfterText <> '' then
-            // MasterDoc.AddDocFooterLine(
-            //     DocumentHeaderBuffer, KVSKBADocumentTextTranslation.HISPurchaseOrderAfterText,
-            //     KVSKBADocumentLineFormat.GetLineFormatDefault(DocumentHeaderBuffer."Report ID", KVSKBADocumentLineFormat."Line Type"::DocFooterLine),
-            //     TempDocumentLineBuffer."Text Type"::"Long Text");
-            // To ensure the text is printed ant the end of the document
-            HISMasterDocReportMgt.AddHISFooterLine(MasterDoc, DocumentHeaderBuffer, KVSKBADocumentTextTranslation.HISPurchaseOrderAfterText);
+        // Add Purchase Order Informations by extended Text block to HIS footer
+        CompanyInformation.Get();
+        if CompanyInformation.HISPurchOrderFooterExtTextCode <> '' then begin
+            NoOfBlocks := HISMasterDocReportMgt.FindExtTextBlocks(DocumentHeaderBuffer, CompanyInformation.HISPurchOrderFooterExtTextCode);
+            i := 1;
+            while (i <= NoOfBlocks) do begin
+                HISMasterDocReportMgt.AddHISFooterLine(MasterDoc, DocumentHeaderBuffer, HISMasterDocReportMgt.GetExtTextBlockLine(i));
+                i += 1;
+            end;
+        end;
 
         // Add Certificate Picture, if defined 
         HISMasterDocReportMgt.AddCertificatePicture(DocumentHeaderBuffer, MasterDoc)
