@@ -9689,7 +9689,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page HISEffortRanges - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1838946343 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Effort Types</source>
+          <source>Project Effort Types</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISEffortTypes - Property Caption</note>
         </trans-unit>

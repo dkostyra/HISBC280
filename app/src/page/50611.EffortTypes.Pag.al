@@ -1,10 +1,11 @@
 page 50611 HISEffortTypes
 {
     ApplicationArea = All;
-    Caption = 'Effort Types';
+    Caption = 'Project Effort Types';
     PageType = List;
     SourceTable = HISEffortType;
     UsageCategory = Administration;
+
 
     layout
     {

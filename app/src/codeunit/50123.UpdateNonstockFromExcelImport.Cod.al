@@ -31,6 +31,8 @@ codeunit 50123 UpdateNonstockFromExcelImport
     begin
         if ImpNonstock.FindSet() then
             repeat
+                NonstockItem.Reset();
+                Clear(NonstockItem);
                 if GetNonstockItem(NonstockItem, ImpNonstock."Vendor No.", ImpNonstock."Vendor Item No.") then
                     UpdateNonstockItem(ImpNonstock, NonstockItem)
                 else
@@ -123,10 +125,7 @@ codeunit 50123 UpdateNonstockFromExcelImport
     begin
         NonstockItem.SetRange("Vendor Item No.", VendorItemNo);
         NonstockItem.SetRange("Vendor No.", VendorNo);
-        if not NonstockItem.FindFirst() then
-            exit(false)
-        else
-            exit(true);
+        Exit(not NonstockItem.IsEmpty);
     end;
 
 }

@@ -6,16 +6,16 @@ reportextension 50001 HISPSACreatePurchaseDocFromPSP extends KVSPSACreatePurchas
         {
             trigger OnAfterPreDataItem()
             var
-                lastBudgetLine: record "KVSPSA Job Budget Line";
+                lastBudgetLine: Record "KVSPSA Job Budget Line";
                 First: Boolean;
                 UseActionPerShippingLociationErr: Label 'Budget lines with different Shipping locations cannot be created in one step. Please use the action multiple times.';
             begin
                 First := true;
                 // sorted by vendor no.
-                if findset() then begin
+                if FindSet() then begin
                     repeat
                         if not First then
-                            if lastbudgetline."Purchase By Vendor" = "Purchase By Vendor" then
+                            if lastBudgetLine."Purchase By Vendor" = "Purchase By Vendor" then
                                 if (lastBudgetLine."HISShip-to Customer No." <> "HISShip-to Customer No.") or
                                      (lastBudgetLine."HISShip-to Vendor No." <> "HISShip-to Vendor No.") or
                                      (lastBudgetLine."HISShip-to Customer Address" <> "HISShip-to Customer Address") or
@@ -26,9 +26,9 @@ reportextension 50001 HISPSACreatePurchaseDocFromPSP extends KVSPSACreatePurchas
                                     Error(UseActionPerShippingLociationErr);
                         First := false;
                         lastBudgetLine := "KVSPSA Job Budget Line";
-                    until next() = 0;
+                    until Next() = 0;
 
-                    findset();
+                    FindSet();
                 end;
             end;
         }

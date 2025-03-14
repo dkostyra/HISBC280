@@ -1,4 +1,4 @@
-reportextension 50000 HISPSACreateJobEvaluatTemplate extends 5025990
+reportextension 50000 HISPSACreateJobEvaluatTemplate extends KVSPSACreateJobEvaluatTemplate
 {
     dataset
     {

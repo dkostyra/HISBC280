@@ -4,7 +4,7 @@ report 50060 "HWS - Job Shipment Pack List"
     UsageCategory = None;
     Caption = 'HWS - Job Shipment Pack List';
     //TODO MasterDoc? Check if Object still needed
-    /*
+
     // ---------------------------------------------------------------
     // KUMAVISION AG
     // Module : KUMAVISION project (PSA)
@@ -71,7 +71,6 @@ report 50060 "HWS - Job Shipment Pack List"
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/HWSJobShipmentPackList.rdlc';
 
-    Caption = 'Unposted Job - Shipment';
     PreviewMode = PrintLayout;
 
     dataset
@@ -336,7 +335,7 @@ report 50060 "HWS - Job Shipment Pack List"
                     column(DocHeader_ShipmentDate; "Job Document Header"."Shipment Date")
                     {
                     }
-                    column(DocHeader_YourOrder; "Job Document Header"."Your order")
+                    column(DocHeader_YourOrder; "Job Document Header"."HISYour order")
                     {
                     }
                     column(DocHeader_JobNo; "Job Document Header"."Job No.")
@@ -345,10 +344,10 @@ report 50060 "HWS - Job Shipment Pack List"
                     column(DocHeader_CustomerNo; "Job Document Header"."Sell-to Customer No.")
                     {
                     }
-                    column(DocHeader_OrderNo; "Job Document Header"."Order No.")
+                    column(DocHeader_OrderNo; "Job Document Header"."HISOrder No.")
                     {
                     }
-                    column(DocHeader_ShippingContact; "Job Document Header"."Shipping Contact")
+                    column(DocHeader_ShippingContact; "Job Document Header"."HISShipping Contact")
                     {
                     }
                     column(PurchPerson_Name; PurchPerson_Name)
@@ -393,7 +392,7 @@ report 50060 "HWS - Job Shipment Pack List"
                     column(JobDescriptionCaption; C_KVS_JobDescCaptionLbl)
                     {
                     }
-                    dataitem("Job Document Line"; "Job Document Line")
+                    dataitem("Job Document Line"; "KVSPSAJob Document Line")
                     {
                         DataItemLink = "Document Type" = FIELD("Document Type"), "Document No." = FIELD("No.");
                         DataItemLinkReference = "Job Document Header";
@@ -455,7 +454,7 @@ report 50060 "HWS - Job Shipment Pack List"
                             column(OutputItem_WPCode; "Job Document Line"."Work Package Code")
                             {
                             }
-                            column(OutputItem_InvType; Format("Job Document Line"."Invoicing Type"))
+                            column(OutputItem_InvType; Format("Job Document Line"."KVSPSAInvoicing Type"))
                             {
                             }
                             column(OutputItem_PosNo; "Job Document Line"."Position No.")
@@ -557,7 +556,7 @@ report 50060 "HWS - Job Shipment Pack List"
                             SetRange("Line No.", 0, "Line No.");
                         end;
                     }
-                    dataitem("Job Shipment Pallet Line"; "Job Shipment Pallet Line")
+                    dataitem("Job Shipment Pallet Line"; "HISJob Shipment Pallet Line")
                     {
                         DataItemLink = "Document Type" = FIELD("Document Type"), "Document No." = FIELD("No.");
                         DataItemLinkReference = "Job Document Header";
@@ -628,7 +627,8 @@ report 50060 "HWS - Job Shipment Pack List"
 
             trigger OnAfterGetRecord()
             begin
-                CurrReport.Language := Language.GetLanguageID("Language Code");
+                CurrReport.Language := GlobalLanguage;
+                //Language.GetLanguageID("Language Code");
                 // HIS109.DAKO++
                 CheckCompanyLocationLanguage("Language Code");
                 // HIS109.DAKO--
@@ -721,7 +721,7 @@ report 50060 "HWS - Job Shipment Pack List"
                 //  ReferenceText := FIELDCAPTION("Your Reference");
                 // stop kvs002.nu
 
-                FormatAddr.JobShptShipTo(ShipToAddr, "Job Document Header");
+                KVSPSAFormatAddr.JobShptShipTo(ShipToAddr, "Job Document Header");
 
                 // start kvs001.nu
                 // start kvs002.nu
@@ -742,10 +742,10 @@ report 50060 "HWS - Job Shipment Pack List"
                 // stop kvs002.nu
                 // stop kvs001.nu
                 // start kvs002.nu
-                if Purchaser.Get("Purchaser Code") then begin
+                if Purchaser.Get("HISPurchaser Code") then begin
                     PurchPerson_Name := Purchaser.Name;
                     PurchPerson_PhoneNo := Purchaser."Phone No.";
-                    PurchPerson_FaxNo := Purchaser."Fax No.";
+                    PurchPerson_FaxNo := Purchaser.KVSKBAFaxNo;
                     PurchPerson_Email := Purchaser."E-Mail";
                 end;
                 if PurchPerson_PhoneNo = '' then begin
@@ -801,10 +801,12 @@ report 50060 "HWS - Job Shipment Pack List"
                     field(NoOfCopies; NoOfCopies)
                     {
                         Caption = 'No. of Copies';
+                        ApplicationArea = All;
                     }
                     field(PrintOnNotePaper; PrintOnNotePaper)
                     {
                         Caption = 'Print on Notepaper';
+                        ApplicationArea = All;
                     }
                 }
             }
@@ -880,6 +882,7 @@ report 50060 "HWS - Job Shipment Pack List"
         SalesSetup: Record "Sales & Receivables Setup";
         Language: Record Language;
         DimensionSetEntry: Record "Dimension Set Entry";
+        KVSPSAFormatAddr: Codeunit KVSPSAFormatAddress;
         FormatAddr: Codeunit "Format Address";
         ShipToAddr: array[10] of Text[50];
         CompanyAddrLeft: array[10] of Text[50];
@@ -930,12 +933,13 @@ report 50060 "HWS - Job Shipment Pack List"
         ShippingAgentCaptionLbl: Label 'Ship. Agent';
         Purchaser: Record "Salesperson/Purchaser";
         ShippingAgent: Record "Shipping Agent";
-        CompanyLocation: Record "Company Location";
+        CompanyLocation: Record "HISCompany Location";
         JobsSetup: Record "Jobs Setup";
         GLSetup: Record "General Ledger Setup";
         TypeOfPrint: Option "ohne Preise","mit Preisen",Packschein;
         DocCaption: Text[30];
-        ReportUtils: Codeunit "Report Utilities";
+        ReportUtils: Codeunit KVSKBAReportUtilities;
+
         DocNoCaptionLbl: Label 'Shipment no.';
         ShipmentDateCaptionLbl: Label 'Shipment date';
         YourOrderCaptionLbl: Label 'Your order';
@@ -964,7 +968,7 @@ report 50060 "HWS - Job Shipment Pack List"
         C_KVS_TotalCaptionLbl: Label 'Total %1 excl. VAT';
         TotalCaption: Text[30];
         C_KVS_JobDescCaptionLbl: Label 'Job';
-        JobDescription: Text[50];
+        JobDescription: Text[100];
         BinCodeLbl: Label 'Bin Code';
         QtyPerUomLbl: Label 'Qty. per UOM';
 
@@ -972,8 +976,8 @@ report 50060 "HWS - Job Shipment Pack List"
     begin
         if not PrintOnNotePaper then begin
             // start kvs001.nu
-            if CompanyInfo."Letter Short Address" <> '' then begin
-                SenderWindow := CompanyInfo."Letter Short Address";
+            if CompanyInfo.KVSKBALetterShortAddress <> '' then begin
+                SenderWindow := CompanyInfo.KVSKBALetterShortAddress;
             end else begin
                 // stop kvs001.nu
                 SenderWindow :=
@@ -996,7 +1000,7 @@ report 50060 "HWS - Job Shipment Pack List"
     begin
         // start kvs002.nu
         UserSetupLoc.Get(UserId);
-        if CompanyLocation.Get(UserSetupLoc."Company Location Code") then begin
+        if CompanyLocation.Get(UserSetupLoc."HISCompany Location Code") then begin
             CompanyInfo.Name := CompanyLocation.Name;
             CompanyInfo."Name 2" := CompanyLocation."Name 2";
             CompanyInfo.Address := CompanyLocation.Address;
@@ -1042,22 +1046,25 @@ report 50060 "HWS - Job Shipment Pack List"
     end;
 
     local procedure CalculateCosts()
+    var
+        iUnitCostLong: Decimal;
+        iUnitCostShort: Decimal;
     begin
         // start kvs004.nu
-        if JobsSetup."Overhead Surcharge %" <> 0 then begin
+        if JobsSetup."HISOverhead Surcharge %" <> 0 then begin
             //"Job Document Line"."Unit Cost (LCY)" := "Job Document Line"."Unit Cost (LCY)" + (("Job Document Line"."Unit Cost (LCY)" / 100) * JobsSetup."Overhead surcharge %");
-            "Job Document Line"."Unit Cost (LCY)" := Round("Job Document Line"."Unit Cost (LCY)" + (("Job Document Line"."Unit Cost (LCY)" / 100) * JobsSetup."Overhead Surcharge %"), 0.01);
+            "Job Document Line"."Unit Cost (LCY)" := Round("Job Document Line"."Unit Cost (LCY)" + (("Job Document Line"."Unit Cost (LCY)" / 100) * JobsSetup."HISOverhead Surcharge %"), 0.01);
             //"Job Document Line"."Total Cost (LCY)" := "Job Document Line"."Total Cost (LCY)" + (("Job Document Line"."Total Cost (LCY)" / 100) * JobsSetup."Overhead surcharge %");
             "Job Document Line"."Total Cost (LCY)" := "Job Document Line"."Unit Cost (LCY)" * "Job Document Line"."Quantity (Base)";
         end;
         // HIS079.DAKO++
 
-        iUnitCostLong := ROUND("Job Document Line"."Unit Cost (LCY)",0.001);
-        iUnitCostShort := ROUND("Job Document Line"."Unit Cost (LCY)",0.01);
+        iUnitCostLong := ROUND("Job Document Line"."Unit Cost (LCY)", 0.001);
+        iUnitCostShort := ROUND("Job Document Line"."Unit Cost (LCY)", 0.01);
         IF iUnitCostLong - iUnitCostShort < 0.005 THEN
-          "Job Document Line"."Unit Cost (LCY)" := ROUND("Job Document Line"."Unit Cost (LCY)",0.01,'<')
+            "Job Document Line"."Unit Cost (LCY)" := ROUND("Job Document Line"."Unit Cost (LCY)", 0.01, '<')
         ELSE
-          "Job Document Line"."Unit Cost (LCY)" := ROUND("Job Document Line"."Unit Cost (LCY)",0.01,'>');
+            "Job Document Line"."Unit Cost (LCY)" := ROUND("Job Document Line"."Unit Cost (LCY)", 0.01, '>');
         //"Job Document Line"."Total Cost (LCY)" := ROUND("Job Document Line"."Total Cost (LCY)",0.01,'=');
 
         // HIS079.DAKO--
@@ -1065,20 +1072,16 @@ report 50060 "HWS - Job Shipment Pack List"
         // stop kvs004.nu
     end;
 
-    local procedure _HIS_()
-    begin
-    end;
-
     local procedure CheckCompanyLocationLanguage(pLanguageCode: Code[10])
     var
-        rLocDocText: Record "Location Document Text";
+        rLocDocText: Record "HISLocation Document Text";
         UserSetupLoc: Record "User Setup";
     begin
         // HIS109.Dako++
         if pLanguageCode = '' then
             exit;
         UserSetupLoc.Get(UserId);
-        if CompanyLocation.Get(UserSetupLoc."Company Location Code") then begin
+        if CompanyLocation.Get(UserSetupLoc."HISCompany Location Code") then begin
             CompanyLocation.CalcFields("Footer Logo");
             rLocDocText.SetRange("Company Location Code", CompanyLocation.Code);
             rLocDocText.SetRange("Language Code", pLanguageCode);
@@ -1105,5 +1108,5 @@ report 50060 "HWS - Job Shipment Pack List"
         end;
         // HIS109.Dako++
     end;
-    */
+
 }
