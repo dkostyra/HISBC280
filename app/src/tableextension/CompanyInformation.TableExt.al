@@ -25,6 +25,12 @@ tableextension 50017 "HISCompany Information" extends "Company Information"
             MaxValue = 60;
             DataClassification = CustomerContent;
         }
+        field(50004; "HISPurchOrderFooterExtTextCode"; Code[20])
+        {
+            Caption = 'Purchase Order Footer Ext. Text Code', Comment = 'Textbaustein Fusstext EK Bestellung';
+            DataClassification = CustomerContent;
+            TableRelation = "Standard Text".Code;
+        }
         field(50010; "House Number"; Text[10])
         {
             Caption = 'House Number';

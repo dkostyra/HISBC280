@@ -1,0 +1,119 @@
+codeunit 50154 HISReminderEventSub
+{
+    // MasterDoc Sales Quote Event Subscriber
+
+    var
+        CompanyInformation: Record "Company Information";
+        HISMasterDocReportMgt: Codeunit HISMasterDocReportMgt;
+        HISMasterDocSingleInstMgt: Codeunit HISMasterDocSingleInstMgt;
+
+
+    // Document Header 
+
+    [EventSubscriber(ObjectType::Report, Report::KVSKBAReminder, OnBeforeAddDocHeader, '', false, false)]
+    local procedure OnBeforeAddDocHeader(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var DocumentHeader: Record "Issued Reminder Header"; var MasterDoc: Codeunit "KVSKBAMasterDoc")
+    begin
+        // Update/Init document info
+        HISMasterDocSingleInstMgt.InitDocumentInfo();
+    end;
+
+    [EventSubscriber(ObjectType::Report, Report::KVSKBAReminder, OnBeforeCreateDocumentHeading, '', false, false)]
+    local procedure OnBeforeCreateDocumentHeading(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var Handled: Boolean; var DocumentHeader: Record "Issued Reminder Header"; var MasterDoc: Codeunit KVSKBAMasterDoc)
+    begin
+        // Replace standart heading
+        Handled := true;
+        CreateDocumentHeadingHIS(DocumentHeaderBuffer, DocumentHeader, MasterDoc);
+    end;
+
+    // Document Footer
+
+    [EventSubscriber(ObjectType::Report, Report::KVSKBAReminder, OnDocFooterFinished, '', false, false)]
+    local procedure OnDocFooterFinished(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var MasterDoc: Codeunit "KVSKBAMasterDoc")
+    begin
+        // Add Certificate Picture, if defined 
+        HISMasterDocReportMgt.AddCertificatePicture(DocumentHeaderBuffer, MasterDoc)
+    end;
+
+    // Local functions
+
+    local procedure CreateDocumentHeadingHIS(var TempDocHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocHeader: Record "Issued Reminder Header"; var MasterDoc: Codeunit KVSKBAMasterDoc)
+    var
+        TempDocHdgBuffer: Record KVSKBADocumentHeadingBuffer temporary;
+        SalesPurchPerson2_FaxNoLoc: Text[30];
+        SalesPurchPerson2_PhoneNoLoc: Text[30];
+        SalesPurchPerson2_NameLoc: Text[50];
+        SalesPurchPerson_NameLoc: Text[50];
+        SalesPurchPerson2_EmailLoc: Text[80];
+    begin
+        HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
+
+        MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+            TempDocHeaderBuffer."Doc No. Caption", TempDocHdgBuffer.FormatBoldWhiteSmoke(),
+            DocHeader."No.", TempDocHdgBuffer.FormatBoldWhiteSmoke(), '', '', '', '', '', '');
+
+        MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+          TempDocHeaderBuffer.GetCustomerCaption(), TempDocHdgBuffer.FormatDefault(),
+          DocHeader."Customer No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+
+        //if DocHeader."Your Reference" <> '' then
+        MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+          CopyStr(DocHeader.FieldCaption(DocHeader."Your Reference"), 1, 100), TempDocHdgBuffer.FormatDefault(),
+          DocHeader."Your Reference", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+
+        if DocHeader."VAT Registration No." <> '' then
+            MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+              CopyStr(DocHeader.FieldCaption(DocHeader."VAT Registration No."), 1, 100), TempDocHdgBuffer.FormatDefault(),
+              DocHeader."VAT Registration No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+
+        // Spacer
+        MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+            '', TempDocHdgBuffer.FormatDefault(), '', TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+
+
+        // Retrieve Contact Person Info
+        MasterDoc.GetSalesPurchasePersonInformation(KVSKBAPrintSalesperson::"Salesperson Code1", DocHeader."OPP Salesperson Code", '',
+                                     DocHeader.KVSKBAAssignedUserID, SalesPurchPerson_NameLoc, SalesPurchPerson2_NameLoc,
+                                     SalesPurchPerson2_PhoneNoLoc, SalesPurchPerson2_FaxNoLoc, SalesPurchPerson2_EmailLoc, HISMasterDocReportMgt.GetReportIDAsText(TempDocHeaderBuffer));
+
+        if SalesPurchPerson_NameLoc <> '' then
+            MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+              TempDocHeaderBuffer.GetSalesPersonCaption(), TempDocHdgBuffer.FormatDefault(),
+              SalesPurchPerson_NameLoc, TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+
+        if SalesPurchPerson2_NameLoc <> '' then
+            MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+              TempDocHeaderBuffer.GetClerkCaption(), TempDocHdgBuffer.FormatDefault(),
+              SalesPurchPerson2_NameLoc, TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+
+        if SalesPurchPerson2_PhoneNoLoc <> '' then
+            MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+              TempDocHeaderBuffer.GetPhoneNoCaption(), TempDocHdgBuffer.FormatDefault(),
+              SalesPurchPerson2_PhoneNoLoc, TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+
+        if SalesPurchPerson2_FaxNoLoc <> '' then
+            MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+              TempDocHeaderBuffer.GetFaxNoCaption(), TempDocHdgBuffer.FormatDefault(),
+              SalesPurchPerson2_FaxNoLoc, TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+
+        if SalesPurchPerson2_EmailLoc <> '' then
+            MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+              TempDocHeaderBuffer.GetEmailCaption(), TempDocHdgBuffer.FormatDefault(),
+              SalesPurchPerson2_EmailLoc, TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+
+        if TempDocHeaderBuffer.HISGetHomePage() <> '' then
+            MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+                TempDocHeaderBuffer.GetHomePageCaption(), TempDocHdgBuffer.FormatDefault(),
+                TempDocHeaderBuffer.HISGetHomePage(),
+                TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+
+        if DocHeader."Posting Date" <> 0D then
+            MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+              CopyStr(DocHeader.FieldCaption("Posting Date"), 1, 100), TempDocHdgBuffer.FormatDefault(),
+              Format(DocHeader."Posting Date", 0, 0), TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+
+        if DocHeader."Due Date" <> 0D then
+            MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+              CopyStr(DocHeader.FieldCaption("Due Date"), 1, 100), TempDocHdgBuffer.FormatDefault(),
+              Format(DocHeader."Due Date", 0, 0), TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+    end;
+}
