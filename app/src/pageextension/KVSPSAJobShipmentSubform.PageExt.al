@@ -4,6 +4,10 @@ pageextension 50216 HISKVSPSAJobShipmentSubform extends "KVSPSAJob Shipment Subf
     {
         addlast(RepeaterControl)
         {
+            field(HISStepDescription; Rec.HISStepDescription)
+            {
+                ApplicationArea = All;
+            }
             field("HISNet Weight"; Rec."Net Weight")
             {
                 ApplicationArea = All;

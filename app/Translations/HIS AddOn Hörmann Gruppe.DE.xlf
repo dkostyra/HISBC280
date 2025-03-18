@@ -27664,6 +27664,24 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISWorkStatus - EnumValue ReleasedForTransfer - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 3437655958 - Field 2247650346 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1506548980">
+          <source>Step Description</source>
+          <target>Teil-Akt. Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSA Job Budget Line - Field HISStepDescription - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 4170200607 - Field 2247650346 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 51771377">
+          <source>Step Description</source>
+          <target>Teil-Akt. Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAInvoiceSuggestionLine - Field HISStepDescription - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 384958852 - Field 2247650346 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 227881118">
+          <source>Step Description</source>
+          <target>Teil-Akt. Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobDocumentLine - Field HISStepDescription - Property Caption</note>
+        </trans-unit>
       </group>
     </body>
   </file>

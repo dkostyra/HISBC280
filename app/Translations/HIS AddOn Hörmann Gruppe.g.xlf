@@ -19378,6 +19378,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSA Job Budget Line - Field HISShipmentMethodCode - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 3437655958 - Field 2247650346 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1506548980">
+          <source>Step Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSA Job Budget Line - Field HISStepDescription - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 3437655958 - Field 3836837112 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1506548980">
           <source>Supplement Number</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -19542,6 +19547,11 @@
           <source>Use No. from Employee for Vendor</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAHR Cockpit Setup - Field HISUseNofromEmployeeVendor - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 4170200607 - Field 2247650346 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 51771377">
+          <source>Step Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAInvoiceSuggestionLine - Field HISStepDescription - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 766797043 - Field 4052536709 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1127323301">
           <source>Order No.</source>
@@ -19792,6 +19802,11 @@
           <source>Include in Project Control</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobColumnLayout - Field HISInclude in Project Control - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 384958852 - Field 2247650346 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 227881118">
+          <source>Step Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobDocumentLine - Field HISStepDescription - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 384958852 - Field 698918230 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 227881118">
           <source>Total gross weight</source>
