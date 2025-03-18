@@ -8488,6 +8488,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISKWPManagement - Method FindPDFFile - NamedType BEDILbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 544576170 - NamedType 3834063547" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The maximum of %1 supported text blocks (%2) is reached.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType MaxOfSupportedTextBlocksErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3599785740 - NamedType 213800150" size-unit="char" translate="yes" xml:space="preserve">
           <source>Reference Date for Audit Sequence too old.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -15318,6 +15323,236 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 2411428814" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bin Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType BinCodeLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 3721516825" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contact</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType ClerkCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 4064851116" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Our VAT Reg. No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType CompanyInfo_VATRegNoCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 4036938315" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Continued</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType ContinuedCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 2486251868" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType CustomerCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 3937387347" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType CustomerNoCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 1054687078" size-unit="char" translate="yes" xml:space="preserve">
+          <source>internal SHIPMENT</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType C_KVS_IntShipmentCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 1742868769" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType C_KVS_JobDescCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 2123863220" size-unit="char" translate="yes" xml:space="preserve">
+          <source>PACKING NOTE</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType C_KVS_PackingCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 55632661" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total %1 excl. VAT</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType C_KVS_TotalCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 2821403300" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Amount in %1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType C_KVS_TotalCostCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 1858003200" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit Cost in %1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType C_KVS_UnitCostCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 817831222" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType DescriptionCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 2593559584" size-unit="char" translate="yes" xml:space="preserve">
+          <source>PACKING LIST</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType DocCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 3112881028" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType DocDateCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 2833281111" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipment no.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType DocNoCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 595034892" size-unit="char" translate="yes" xml:space="preserve">
+          <source>E-Mail</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType EMailCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 674998214" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fax</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType FaxNoCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 4272535733" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Header Dimensions</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType HeaderDimCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 936076308" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Home Page</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType HomepageCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 4113829893" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType JobCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 3112546586" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType JobShipPalletLine_DescriptionCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 1418734405" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Measures</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType JobShipPalletLine_MeasuresCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 2509382264" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Position</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType JobShipPalletLine_PosCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 680008560" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType JobShipPalletLine_QtyCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 3802259609" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType JobShipPalletLine_UoMCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 2872290500" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Weight kg</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType JobShipPalletLine_WeightCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 3211442742" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType No_CaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 2219219549" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Order No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType OrderNoCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 650077689" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Page</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType PageCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 1928308579" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Phone</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType PhoneNoCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 2919953239" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Position</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType PositionCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 3037909084" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType QtyCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 3457490978" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. per UOM</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType QtyPerUomLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 4217840372" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipment date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType ShipmentDateCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 2908275396" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. to Ship</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType ShipmentQtyCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 1915237209" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ship. Agent</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType ShippingAgentCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 319427301" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ship-to Address</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType ShipToAddressCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 3114637384" size-unit="char" translate="yes" xml:space="preserve">
+          <source>COPY</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType Text001</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 95063322" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Page %1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType Text003</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 879915381" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit of Measure</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType UoMCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - NamedType 2898266517" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Your order</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType YourOrderCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - ReportDataItem 3117789297 - Property 1806354803" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Shipment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - ReportDataItem Job Document Header - Property RequestFilterHeading</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - Control 2653493796 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Options</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - Control Optionen - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - Control 2578066365 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. of Copies</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - Control NoOfCopies - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 4256935887 - Control 2319262346 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Print on Notepaper</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - Control PrintOnNotePaper - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 3384575090 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Eval. Input - Period Comp.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -17528,6 +17763,11 @@
           <note from="Developer" annotates="general" priority="2">Masterbeleg Logo Rand links (mm)</note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field HISMasterDocLogoPaddingLeft - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 3153959643 - Field 1136482696 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3469146285">
+          <source>Purchase Order Footer Ext. Text Code</source>
+          <note from="Developer" annotates="general" priority="2">Textbaustein Fusstext EK Bestellung</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field HISPurchOrderFooterExtTextCode - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 3153959643 - Field 3610862521 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3469146285">
           <source>House Number</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -18157,6 +18397,11 @@
           <source>No. of Attributes</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISItem - Field HISNo. of Attributes - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3880373065 - Field 415506258 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
+          <source>Parent Category</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISItem - Field HISParent Category - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3880373065 - Field 1909860263 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
           <source>Qty. to Complete PSA Budget</source>
@@ -18822,11 +19067,6 @@
           <source>Footer Text Right 7</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKBADocumentTextTranslation - Field HISFooter Text Right 7 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 189500197 - Field 1685586434 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 416096881">
-          <source>Purchase Order After Text</source>
-          <note from="Developer" annotates="general" priority="2">Nachtext EK-Bestellung</note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKBADocumentTextTranslation - Field HISPurchaseOrderAfterText - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2535578152 - Field 2343907588 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3989418642">
           <source>Advance Credit Memo No.</source>
@@ -22673,6 +22913,31 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISTimeSource - EnumValue WorkTemplate - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Enum 2934706665 - EnumValue 545346504 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delivered</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISWorkStatus - EnumValue Delivered - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2934706665 - EnumValue 1985858733 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delivery Date confirmed</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISWorkStatus - EnumValue DeliveryDateConfirmed - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2934706665 - EnumValue 2671640037 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delivery Date deviating</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISWorkStatus - EnumValue DeliveryDateDeviating - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2934706665 - EnumValue 356416822 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>In Progress</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISWorkStatus - EnumValue InProgress - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2934706665 - EnumValue 144963103 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Released for Transfer</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISWorkStatus - EnumValue ReleasedForTransfer - Property Caption</note>
+        </trans-unit>
         <trans-unit id="EnumExtension 3824382426 - EnumValue 1678521641 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3058911876">
           <source>Travel Expenses Vendor Name</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -22752,11 +23017,6 @@
           <source>Received Not Invoiced</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension HISEvalTemplSourceTableType - EnumValue HISReceivedNotInvoiced - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="EnumExtension 1711967879 - EnumValue 1283359066 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 1736209145">
-          <source>CustomTable1</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension HISKVSKBADocumentTableType - EnumValue HISCustomTable1 - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 3992684681 - EnumValue 744046736 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2777345884">
           <source>Job Ledger Entry</source>

@@ -110,6 +110,14 @@ tableextension 50009 HISItem extends Item
             DataClassification = CustomerContent;
             TableRelation = HISEffortType;
         }
+        field(50001; "HISParent Category"; Code[20])
+        {
+            Caption = 'Parent Category';
+            Editable = false;
+            FieldClass = FlowField;
+            CalcFormula = lookup("Item Category"."Parent Category" where(Code = field("Item Category Code")));
+        }
+
     }
 
     trigger OnBeforeInsert()
