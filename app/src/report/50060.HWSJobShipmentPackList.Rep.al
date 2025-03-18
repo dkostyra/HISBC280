@@ -1,7 +1,6 @@
 report 50060 "HWS - Job Shipment Pack List"
 {
     ApplicationArea = All;
-    UsageCategory = None;
     Caption = 'HWS - Job Shipment Pack List';
     //TODO MasterDoc? Check if Object still needed
 
@@ -69,482 +68,176 @@ report 50060 "HWS - Job Shipment Pack List"
     // 002 HIS109  2020-08-12  DAKO    100057653    New Function "CheckCompanyLocationLanguage"
     // 003 HIS120  2020-09-09  DAKO    100059451    New Rounding Logic for Unit Cost and Totals
     DefaultLayout = RDLC;
-    RDLCLayout = './src/layout/HWSJobShipmentPackList.rdlc';
-
     PreviewMode = PrintLayout;
+    RDLCLayout = './src/layout/HWSJobShipmentPackList.rdlc';
+    UsageCategory = None;
 
     dataset
     {
         dataitem("Job Document Header"; "KVSPSAJob Document Header")
         {
-            DataItemTableView = SORTING("Document Type", "No.");
+            DataItemTableView = sorting("Document Type", "No.");
             RequestFilterFields = "No.";
             RequestFilterHeading = 'Job Shipment';
-            column(DocType; "Document Type")
-            {
-            }
-            column(DocHeader_No; "No.")
-            {
-            }
-            column(No_Text; No_Text)
-            {
-            }
+            column(DocHeader_No; "No.") { }
+            column(DocType; "Document Type") { }
+            column(No_Text; No_Text) { }
             dataitem(CopyLoop; "Integer")
             {
-                DataItemTableView = SORTING(Number);
+                DataItemTableView = sorting(Number);
                 dataitem(PageLoop; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
-                    column(DocHeader_Sell_to_Customer_No__; "Job Document Header"."Sell-to Customer No.")
-                    {
-                    }
-                    column(PageNo; StrSubstNo(Text003, Format(CurrReport.PageNo)))
-                    {
-                    }
-                    column(DocDate; Format("Job Document Header"."Document Date", 0, 4))
-                    {
-                    }
-                    column(DocHeader_NoPL; "Job Document Header"."No.")
-                    {
-                    }
-                    column(CopyText; CopyText)
-                    {
-                    }
-                    column(ShipToAddr1; ShipToAddr[1])
-                    {
-                    }
-                    column(ShipToAddr2; ShipToAddr[2])
-                    {
-                    }
-                    column(ShipToAddr3; ShipToAddr[3])
-                    {
-                    }
-                    column(ShipToAddr4; ShipToAddr[4])
-                    {
-                    }
-                    column(ShipToAddr5; ShipToAddr[5])
-                    {
-                    }
-                    column(ShipToAddr6; ShipToAddr[6])
-                    {
-                    }
-                    column(ShipToAddr7; ShipToAddr[7])
-                    {
-                    }
-                    column(ShipToAddr8; ShipToAddr[8])
-                    {
-                    }
-                    column(ShipToAddr9; ShipToAddr[9])
-                    {
-                    }
-                    column(ShipToAddr10; ShipToAddr[10])
-                    {
-                    }
-                    column(SenderWindow; SenderWindow)
-                    {
-                    }
-                    column(CompanyInfoLeft_Picture; CompanyInfoLeft.Picture)
-                    {
-                    }
-                    column(CompanyInfoCenter_Picture; CompanyInfoCenter.Picture)
-                    {
-                    }
-                    column(CompanyInfoRight_Picture; CompanyInfoRight.Picture)
-                    {
-                    }
-                    column(OutputNo; OutputNo)
-                    {
-                    }
-                    column(PrintOnNote; Format(PrintOnNotePaper))
-                    {
-                    }
-                    column(NoOfCopies; NoOfCopies)
-                    {
-                    }
-                    column(CustomerCaption; CustomerCaptionLbl)
-                    {
-                    }
-                    column(DocDateCaption; DocDateCaptionLbl)
-                    {
-                    }
-                    column(HomepageCaption; HomepageCaptionLbl)
-                    {
-                    }
-                    column(EMailCaption; EMailCaptionLbl)
-                    {
-                    }
-                    column(FaxNoCaption; FaxNoCaptionLbl)
-                    {
-                    }
-                    column(PhoneNoCaption; PhoneNoCaptionLbl)
-                    {
-                    }
-                    column(DocCaption; DocCaption)
-                    {
-                    }
-                    column(PageCaption; PageCaptionLbl)
-                    {
-                    }
-                    column(FooterLogo; CompanyLocation."Footer Logo")
-                    {
-                    }
-                    column(FooterText_Left1; CompanyLocation."Footer Text Left 1")
-                    {
-                    }
-                    column(FooterText_Left2; CompanyLocation."Footer Text Left 2")
-                    {
-                    }
-                    column(FooterText_Left3; CompanyLocation."Footer Text Left 3")
-                    {
-                    }
-                    column(FooterText_Left4; CompanyLocation."Footer Text Left 4")
-                    {
-                    }
-                    column(FooterText_Left5; CompanyLocation."Footer Text Left 5")
-                    {
-                    }
-                    column(FooterText_Left6; CompanyLocation."Footer Text Left 6")
-                    {
-                    }
-                    column(FooterText_Left7; CompanyLocation."Footer Text Left 7")
-                    {
-                    }
-                    column(FooterText_Left8; CompanyLocation."Footer Text Left 8")
-                    {
-                    }
-                    column(FooterText_Left9; CompanyLocation."Footer Text Left 9")
-                    {
-                    }
-                    column(FooterText_CenterLeft1; CompanyLocation."Footer Text Center-Left 1")
-                    {
-                    }
-                    column(FooterText_CenterLeft2; CompanyLocation."Footer Text Center-Left 2")
-                    {
-                    }
-                    column(FooterText_CenterLeft3; CompanyLocation."Footer Text Center-Left 3")
-                    {
-                    }
-                    column(FooterText_CenterLeft4; CompanyLocation."Footer Text Center-Left 4")
-                    {
-                    }
-                    column(FooterText_CenterLeft5; CompanyLocation."Footer Text Center-Left 5")
-                    {
-                    }
-                    column(FooterText_CenterLeft6; CompanyLocation."Footer Text Center-Left 6")
-                    {
-                    }
-                    column(FooterText_CenterLeft7; CompanyLocation."Footer Text Center-Left 7")
-                    {
-                    }
-                    column(FooterText_CenterRight1; CompanyLocation."Footer Text Center-Right 1")
-                    {
-                    }
-                    column(FooterText_CenterRight2; CompanyLocation."Footer Text Center-Right 2")
-                    {
-                    }
-                    column(FooterText_CenterRight3; CompanyLocation."Footer Text Center-Right 3")
-                    {
-                    }
-                    column(FooterText_CenterRight4; CompanyLocation."Footer Text Center-Right 4")
-                    {
-                    }
-                    column(FooterText_CenterRight5; CompanyLocation."Footer Text Center-Right 5")
-                    {
-                    }
-                    column(FooterText_CenterRight6; CompanyLocation."Footer Text Center-Right 6")
-                    {
-                    }
-                    column(FooterText_CenterRight7; CompanyLocation."Footer Text Center-Right 7")
-                    {
-                    }
-                    column(FooterText_Right1; CompanyLocation."Footer Text Right 1")
-                    {
-                    }
-                    column(FooterText_Right2; CompanyLocation."Footer Text Right 2")
-                    {
-                    }
-                    column(FooterText_Right3; CompanyLocation."Footer Text Right 3")
-                    {
-                    }
-                    column(FooterText_Right4; CompanyLocation."Footer Text Right 4")
-                    {
-                    }
-                    column(FooterText_Right5; CompanyLocation."Footer Text Right 5")
-                    {
-                    }
-                    column(FooterText_Right6; CompanyLocation."Footer Text Right 6")
-                    {
-                    }
-                    column(FooterText_Right7; CompanyLocation."Footer Text Right 7")
-                    {
-                    }
-                    column(FooterText_Right8; CompanyLocation."Footer Text Right 8")
-                    {
-                    }
-                    column(FooterText_Right9; CompanyLocation."Footer Text Right 9")
-                    {
-                    }
-                    column(PageLoop_Number; Number)
-                    {
-                    }
-                    column(ContinuedCaption; ContinuedCaptionLbl)
-                    {
-                    }
-                    column(TypeOfPrint; TypeOfPrint)
-                    {
-                    }
-                    column(CompanyAddrBlockLeft; ReportUtils.GetAddrBlockFromArray(CompanyAddrLeft))
-                    {
-                    }
-                    column(CompanyAddrBlockRight; ReportUtils.GetAddrBlockFromArray(CompanyAddrRight))
-                    {
-                    }
-                    column(DestAddrBlock; ReportUtils.GetAddrBlockFromArray(ShipToAddr))
-                    {
-                    }
-                    column(DocNoCaption; DocNoCaptionLbl)
-                    {
-                    }
-                    column(ShippingAgentCaption; ShippingAgentCaptionLbl)
-                    {
-                    }
-                    column(ShipmentDateCaption; ShipmentDateCaptionLbl)
-                    {
-                    }
-                    column(YourOrderCaption; YourOrderCaptionLbl)
-                    {
-                    }
-                    column(CustomerNoCaption; CustomerNoCaptionLbl)
-                    {
-                    }
-                    column(OrderNoCaption; OrderNoCaptionLbl)
-                    {
-                    }
-                    column(ClerkCaption; ClerkCaptionLbl)
-                    {
-                    }
-                    column(JobCaption; JobCaptionLbl)
-                    {
-                    }
-                    column(CompanyInfo_VATRegNoCaption; CompanyInfo_VATRegNoCaptionLbl)
-                    {
-                    }
-                    column(ShippingAgent_Name; ShippingAgent.Name)
-                    {
-                    }
-                    column(DocHeader_ShipmentDate; "Job Document Header"."Shipment Date")
-                    {
-                    }
-                    column(DocHeader_YourOrder; "Job Document Header"."HISYour order")
-                    {
-                    }
-                    column(DocHeader_JobNo; "Job Document Header"."Job No.")
-                    {
-                    }
-                    column(DocHeader_CustomerNo; "Job Document Header"."Sell-to Customer No.")
-                    {
-                    }
-                    column(DocHeader_OrderNo; "Job Document Header"."HISOrder No.")
-                    {
-                    }
-                    column(DocHeader_ShippingContact; "Job Document Header"."HISShipping Contact")
-                    {
-                    }
-                    column(PurchPerson_Name; PurchPerson_Name)
-                    {
-                    }
-                    column(PurchPerson_PhoneNo; PurchPerson_PhoneNo)
-                    {
-                    }
-                    column(PurchPerson_FaxNo; PurchPerson_FaxNo)
-                    {
-                    }
-                    column(PurchPerson_Email; PurchPerson_Email)
-                    {
-                    }
-                    column(CompanyInfo_Homepage; CompanyInfo."Home Page")
-                    {
-                    }
-                    column(CompanyInfo_VATRegNo; CompanyInfo."VAT Registration No.")
-                    {
-                    }
-                    column(PosCaption_JobShipPalletLine; JobShipPalletLine_PosCaptionLbl)
-                    {
-                    }
-                    column(QtyCaption_JobShipPalletLine; JobShipPalletLine_QtyCaptionLbl)
-                    {
-                    }
-                    column(UoMCaption_JobShipPalletLine; JobShipPalletLine_UoMCaptionLbl)
-                    {
-                    }
-                    column(MeasuresCaption_JobShipPalletLine; JobShipPalletLine_MeasuresCaptionLbl)
-                    {
-                    }
-                    column(WeightCaption_JobShipPalletLine; JobShipPalletLine_WeightCaptionLbl)
-                    {
-                    }
-                    column(DescriptionCaption_JobShipPalletLine; JobShipPalletLine_DescriptionCaptionLbl)
-                    {
-                    }
-                    column(DocHeader_JobDescription; JobDescription)
-                    {
-                    }
-                    column(JobDescriptionCaption; C_KVS_JobDescCaptionLbl)
-                    {
-                    }
+                    DataItemTableView = sorting(Number) where(Number = const(1));
+                    column(ClerkCaption; ClerkCaptionLbl) { }
+                    column(CompanyAddrBlockLeft; ReportUtils.GetAddrBlockFromArray(CompanyAddrLeft)) { }
+                    column(CompanyAddrBlockRight; ReportUtils.GetAddrBlockFromArray(CompanyAddrRight)) { }
+                    column(CompanyInfo_Homepage; CompanyInfo."Home Page") { }
+                    column(CompanyInfo_VATRegNo; CompanyInfo."VAT Registration No.") { }
+                    column(CompanyInfo_VATRegNoCaption; CompanyInfo_VATRegNoCaptionLbl) { }
+                    column(CompanyInfoCenter_Picture; CompanyInfoCenter.Picture) { }
+                    column(CompanyInfoLeft_Picture; CompanyInfoLeft.Picture) { }
+                    column(CompanyInfoRight_Picture; CompanyInfoRight.Picture) { }
+                    column(ContinuedCaption; ContinuedCaptionLbl) { }
+                    column(CopyText; CopyText) { }
+                    column(CustomerCaption; CustomerCaptionLbl) { }
+                    column(CustomerNoCaption; CustomerNoCaptionLbl) { }
+                    column(DescriptionCaption_JobShipPalletLine; JobShipPalletLine_DescriptionCaptionLbl) { }
+                    column(DestAddrBlock; ReportUtils.GetAddrBlockFromArray(ShipToAddr)) { }
+                    column(DocCaption; DocCaption) { }
+                    column(DocDate; Format("Job Document Header"."Document Date", 0, 4)) { }
+                    column(DocDateCaption; DocDateCaptionLbl) { }
+                    column(DocHeader_CustomerNo; "Job Document Header"."Sell-to Customer No.") { }
+                    column(DocHeader_JobDescription; JobDescription) { }
+                    column(DocHeader_JobNo; "Job Document Header"."Job No.") { }
+                    column(DocHeader_NoPL; "Job Document Header"."No.") { }
+                    column(DocHeader_OrderNo; "Job Document Header"."HISOrder No.") { }
+                    column(DocHeader_Sell_to_Customer_No__; "Job Document Header"."Sell-to Customer No.") { }
+                    column(DocHeader_ShipmentDate; "Job Document Header"."Shipment Date") { }
+                    column(DocHeader_ShippingContact; "Job Document Header"."HISShipping Contact") { }
+                    column(DocHeader_YourOrder; "Job Document Header"."HISYour order") { }
+                    column(DocNoCaption; DocNoCaptionLbl) { }
+                    column(EMailCaption; EMailCaptionLbl) { }
+                    column(FaxNoCaption; FaxNoCaptionLbl) { }
+                    column(FooterLogo; CompanyLocation."Footer Logo") { }
+                    column(FooterText_CenterLeft1; CompanyLocation."Footer Text Center-Left 1") { }
+                    column(FooterText_CenterLeft2; CompanyLocation."Footer Text Center-Left 2") { }
+                    column(FooterText_CenterLeft3; CompanyLocation."Footer Text Center-Left 3") { }
+                    column(FooterText_CenterLeft4; CompanyLocation."Footer Text Center-Left 4") { }
+                    column(FooterText_CenterLeft5; CompanyLocation."Footer Text Center-Left 5") { }
+                    column(FooterText_CenterLeft6; CompanyLocation."Footer Text Center-Left 6") { }
+                    column(FooterText_CenterLeft7; CompanyLocation."Footer Text Center-Left 7") { }
+                    column(FooterText_CenterRight1; CompanyLocation."Footer Text Center-Right 1") { }
+                    column(FooterText_CenterRight2; CompanyLocation."Footer Text Center-Right 2") { }
+                    column(FooterText_CenterRight3; CompanyLocation."Footer Text Center-Right 3") { }
+                    column(FooterText_CenterRight4; CompanyLocation."Footer Text Center-Right 4") { }
+                    column(FooterText_CenterRight5; CompanyLocation."Footer Text Center-Right 5") { }
+                    column(FooterText_CenterRight6; CompanyLocation."Footer Text Center-Right 6") { }
+                    column(FooterText_CenterRight7; CompanyLocation."Footer Text Center-Right 7") { }
+                    column(FooterText_Left1; CompanyLocation."Footer Text Left 1") { }
+                    column(FooterText_Left2; CompanyLocation."Footer Text Left 2") { }
+                    column(FooterText_Left3; CompanyLocation."Footer Text Left 3") { }
+                    column(FooterText_Left4; CompanyLocation."Footer Text Left 4") { }
+                    column(FooterText_Left5; CompanyLocation."Footer Text Left 5") { }
+                    column(FooterText_Left6; CompanyLocation."Footer Text Left 6") { }
+                    column(FooterText_Left7; CompanyLocation."Footer Text Left 7") { }
+                    column(FooterText_Left8; CompanyLocation."Footer Text Left 8") { }
+                    column(FooterText_Left9; CompanyLocation."Footer Text Left 9") { }
+                    column(FooterText_Right1; CompanyLocation."Footer Text Right 1") { }
+                    column(FooterText_Right2; CompanyLocation."Footer Text Right 2") { }
+                    column(FooterText_Right3; CompanyLocation."Footer Text Right 3") { }
+                    column(FooterText_Right4; CompanyLocation."Footer Text Right 4") { }
+                    column(FooterText_Right5; CompanyLocation."Footer Text Right 5") { }
+                    column(FooterText_Right6; CompanyLocation."Footer Text Right 6") { }
+                    column(FooterText_Right7; CompanyLocation."Footer Text Right 7") { }
+                    column(FooterText_Right8; CompanyLocation."Footer Text Right 8") { }
+                    column(FooterText_Right9; CompanyLocation."Footer Text Right 9") { }
+                    column(HomepageCaption; HomepageCaptionLbl) { }
+                    column(JobCaption; JobCaptionLbl) { }
+                    column(JobDescriptionCaption; C_KVS_JobDescCaptionLbl) { }
+                    column(MeasuresCaption_JobShipPalletLine; JobShipPalletLine_MeasuresCaptionLbl) { }
+                    column(NoOfCopies; NoOfCopiesLoc) { }
+                    column(OrderNoCaption; OrderNoCaptionLbl) { }
+                    column(OutputNo; OutputNo) { }
+                    column(PageCaption; PageCaptionLbl) { }
+                    column(PageLoop_Number; Number) { }
+                    column(PageNo; StrSubstNo(Text003, Format(CurrReport.PageNo()))) { }
+                    column(PhoneNoCaption; PhoneNoCaptionLbl) { }
+                    column(PosCaption_JobShipPalletLine; JobShipPalletLine_PosCaptionLbl) { }
+                    column(PrintOnNote; Format(PrintOnNotePaper)) { }
+                    column(PurchPerson_Email; PurchPerson_Email) { }
+                    column(PurchPerson_FaxNo; PurchPerson_FaxNo) { }
+                    column(PurchPerson_Name; PurchPerson_Name) { }
+                    column(PurchPerson_PhoneNo; PurchPerson_PhoneNo) { }
+                    column(QtyCaption_JobShipPalletLine; JobShipPalletLine_QtyCaptionLbl) { }
+                    column(SenderWindow; SenderWindow) { }
+                    column(ShipmentDateCaption; ShipmentDateCaptionLbl) { }
+                    column(ShippingAgent_Name; ShippingAgent.Name) { }
+                    column(ShippingAgentCaption; ShippingAgentCaptionLbl) { }
+                    column(ShipToAddr1; ShipToAddr[1]) { }
+                    column(ShipToAddr2; ShipToAddr[2]) { }
+                    column(ShipToAddr3; ShipToAddr[3]) { }
+                    column(ShipToAddr4; ShipToAddr[4]) { }
+                    column(ShipToAddr5; ShipToAddr[5]) { }
+                    column(ShipToAddr6; ShipToAddr[6]) { }
+                    column(ShipToAddr7; ShipToAddr[7]) { }
+                    column(ShipToAddr8; ShipToAddr[8]) { }
+                    column(ShipToAddr9; ShipToAddr[9]) { }
+                    column(ShipToAddr10; ShipToAddr[10]) { }
+                    column(TypeOfPrint; TypeOfPrint) { }
+                    column(UoMCaption_JobShipPalletLine; JobShipPalletLine_UoMCaptionLbl) { }
+                    column(WeightCaption_JobShipPalletLine; JobShipPalletLine_WeightCaptionLbl) { }
+                    column(YourOrderCaption; YourOrderCaptionLbl) { }
                     dataitem("Job Document Line"; "KVSPSAJob Document Line")
                     {
-                        DataItemLink = "Document Type" = FIELD("Document Type"), "Document No." = FIELD("No.");
+                        DataItemLink = "Document Type" = field("Document Type"), "Document No." = field("No.");
                         DataItemLinkReference = "Job Document Header";
-                        DataItemTableView = SORTING("Document Type", "Document No.", "Line No.");
-                        column(UoMCaption; UoMCaptionLbl)
-                        {
-                        }
-                        column(DescriptionCaption; DescriptionCaptionLbl)
-                        {
-                        }
-                        column(No_Caption; No_CaptionLbl)
-                        {
-                        }
-                        column(QtyCaption; QtyCaptionLbl)
-                        {
-                        }
-                        column(PositionCaption; PositionCaptionLbl)
-                        {
-                        }
-                        column(Job_Document_Line_Document_Type; "Document Type")
-                        {
-                        }
-                        column(Job_Document_Line_Document_No_; "Document No.")
-                        {
-                        }
-                        column(Job_Document_Line_Line_No_; "Line No.")
-                        {
-                        }
-                        column(UnitCostCaption; UnitCostCaption)
-                        {
-                        }
-                        column(TotalCostCaption; TotalCostCaption)
-                        {
-                        }
-                        column(BinCodeLbl; BinCodeLbl)
-                        {
-                        }
-                        column(QtyPerUomLbl; QtyPerUomLbl)
-                        {
-                        }
+                        DataItemTableView = sorting("Document Type", "Document No.", "Line No.");
+                        column(BinCodeLbl; BinCodeLbl) { }
+                        column(DescriptionCaption; DescriptionCaptionLbl) { }
+                        column(Job_Document_Line_Document_No_; "Document No.") { }
+                        column(Job_Document_Line_Document_Type; "Document Type") { }
+                        column(Job_Document_Line_Line_No_; "Line No.") { }
+                        column(No_Caption; No_CaptionLbl) { }
+                        column(PositionCaption; PositionCaptionLbl) { }
+                        column(QtyCaption; QtyCaptionLbl) { }
+                        column(QtyPerUomLbl; QtyPerUomLbl) { }
+                        column(TotalCostCaption; TotalCostCaption) { }
+                        column(UnitCostCaption; UnitCostCaption) { }
+                        column(UoMCaption; UoMCaptionLbl) { }
                         dataitem(OutputItem; "Integer")
                         {
-                            DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
-                            column(OutputItem_Description; "Job Document Line".Description)
-                            {
-                            }
-                            column(OutputItem_No; "Job Document Line"."No.")
-                            {
-                            }
-                            column(OutputItem_UnitOfMeasure; "Job Document Line"."Unit of Measure")
-                            {
-                            }
-                            column(OutputItem_Quantity; "Job Document Line".Quantity)
-                            {
-                            }
-                            column(OutputItem_QtyToPerform; "Job Document Line"."Quantity to perform")
-                            {
-                            }
-                            column(OutputItem_WPCode; "Job Document Line"."Work Package Code")
-                            {
-                            }
-                            column(OutputItem_InvType; Format("Job Document Line"."KVSPSAInvoicing Type"))
-                            {
-                            }
-                            column(OutputItem_PosNo; "Job Document Line"."Position No.")
-                            {
-                            }
-                            column(PrintOutputItem; PrintOutputItem)
-                            {
-                            }
-                            column(OutputItem_Number; Number)
-                            {
-                            }
-                            column(OutputItem_Description2; "Job Document Line"."Description 2")
-                            {
-                            }
-                            column(OutputItem_UnitCost; "Job Document Line"."Unit Cost (LCY)")
-                            {
-                            }
-                            column(OutputItem_TotalCost; "Job Document Line"."Total Cost (LCY)")
-                            {
-                            }
-                            column(L_BinCode; "Job Document Line"."Bin Code")
-                            {
-                            }
-                            column(L_QtyPerUOM; "Job Document Line"."Qty. per Unit of Measure")
-                            {
-                            }
-                            column(L_UOM; "Job Document Line"."Unit of Measure Code")
-                            {
-                            }
-
-                            trigger OnAfterGetRecord()
-                            begin
-                                //start kpl00.mb
-                                if "Job Document Line".Type <> "Job Document Line".Type::Item then
-                                    CurrReport.Break;
-                                //stop kpl00.mb
-
-                                // Start psa08.dde, psa010.tmi
-                                PrintOutputItem := true;
-                                // Stop psa08.dde, psa010.tmi
-
-                                // start kvs004.nu
-                                CalculateCosts;
-                                // stop kvs004.nu
-                                // start kvs002.nu
-                                SetCostFields;
-                                // stop kvs002.nu
-                            end;
+                            DataItemTableView = sorting(Number) where(Number = const(1));
+                            column(L_BinCode; "Job Document Line"."Bin Code") { }
+                            column(L_QtyPerUOM; "Job Document Line"."Qty. per Unit of Measure") { }
+                            column(L_UOM; "Job Document Line"."Unit of Measure Code") { }
+                            column(OutputItem_Description; "Job Document Line".Description) { }
+                            column(OutputItem_Description2; "Job Document Line"."Description 2") { }
+                            column(OutputItem_InvType; Format("Job Document Line"."KVSPSAInvoicing Type")) { }
+                            column(OutputItem_No; "Job Document Line"."No.") { }
+                            column(OutputItem_Number; Number) { }
+                            column(OutputItem_PosNo; "Job Document Line"."Position No.") { }
+                            column(OutputItem_QtyToPerform; "Job Document Line"."Quantity to perform") { }
+                            column(OutputItem_Quantity; "Job Document Line".Quantity) { }
+                            column(OutputItem_TotalCost; "Job Document Line"."Total Cost (LCY)") { }
+                            column(OutputItem_UnitCost; "Job Document Line"."Unit Cost (LCY)") { }
+                            column(OutputItem_UnitOfMeasure; "Job Document Line"."Unit of Measure") { }
+                            column(OutputItem_WPCode; "Job Document Line"."Work Package Code") { }
+                            column(PrintOutputItem; PrintOutputItem) { }
 
                             trigger OnPreDataItem()
                             begin
-                                // Start psa08.dde, psa010.tmi
-                                PrintOutputHeading := false;
-                                PrintOutputBeginTotal := false;
-                                PrintOutputGLAccount := false;
                                 PrintOutputItem := false;
-                                PrintOutputRess := false;
-                                PrintOutputComment := false;
-                                PrintOutputEndTotal := false;
-                                // Stop psa08.dde, psa010.tmi
+                            end;
+
+                            trigger OnAfterGetRecord()
+                            begin
+                                if "Job Document Line".Type <> "Job Document Line".Type::Item then
+                                    CurrReport.Break();
+                                PrintOutputItem := true;
+                                CalculateCosts();
+                                SetCostFields();
                             end;
                         }
-
-                        trigger OnAfterGetRecord()
-                        begin
-                            //PostedDocDim2.SETRANGE("Table ID",DATABASE::"Sales Shipment Line");
-                            //PostedDocDim2.SETRANGE("Document No.","Sales Shipment Line"."Document No.");
-                            //PostedDocDim2.SETRANGE("Line No.","Sales Shipment Line"."Line No.");
-
-                            //start kpl00.mb
-                            //IF Indention = 0 THEN
-                            //  IndentStr := ''
-                            //ELSE
-                            //  IndentStr := PADSTR(IndentStr, (Indention - 1) * 2);
-
-                            //IF "Cross-Reference No." <> '' THEN
-                            //  RefText := 'Ref: '+ "Cross-Reference No."
-                            //ELSE
-                            //  RefText := '';
-
-                            FirstPage := false;
-                            //stop kpl00.mb
-
-                            //start psa04.rd
-                            if Indention = 0 then
-                                IndentStr := ''
-                            else
-                                IndentStr := PadStr(IndentStr, (Indention - 1) * 2);
-                            //stop psa04.rd
-                        end;
 
                         trigger OnPreDataItem()
                         begin
@@ -552,70 +245,40 @@ report 50060 "HWS - Job Shipment Pack List"
                             while MoreLines and (Description = '') and ("No." = '') and (Quantity = 0) do
                                 MoreLines := Next(-1) <> 0;
                             if not MoreLines then
-                                CurrReport.Break;
+                                CurrReport.Break();
                             SetRange("Line No.", 0, "Line No.");
+                        end;
+
+                        trigger OnAfterGetRecord()
+                        begin
+
+
+                            if Indention = 0 then
+                                IndentStr := ''
+                            else
+#pragma warning disable AA0139
+                                IndentStr := PadStr(IndentStr, (Indention - 1) * 2);
+#pragma warning restore AA0139
                         end;
                     }
                     dataitem("Job Shipment Pallet Line"; "HISJob Shipment Pallet Line")
                     {
-                        DataItemLink = "Document Type" = FIELD("Document Type"), "Document No." = FIELD("No.");
+                        DataItemLink = "Document Type" = field("Document Type"), "Document No." = field("No.");
                         DataItemLinkReference = "Job Document Header";
-                        DataItemTableView = SORTING("Document Type", "Document No.", "Line No.");
-                        column(LineNo_JobShipPalletLine; "Line No.")
-                        {
-                        }
-                        column(PosNo_JobShipPalletLine; Position)
-                        {
-                        }
-                        column(Quantity_JobShipPalletLine; Quantity)
-                        {
-                        }
-                        column(UoM_JobShipPalletLine; "Unit of Measure")
-                        {
-                        }
-                        column(Measures_JobShipPalletLine; Measures)
-                        {
-                        }
-                        column(Weight_JobShipPalletLine; Weight)
-                        {
-                        }
-                        column(Description_JobShipPalletLine; Description)
-                        {
-                        }
+                        DataItemTableView = sorting("Document Type", "Document No.", "Line No.");
+                        column(Description_JobShipPalletLine; Description) { }
+                        column(LineNo_JobShipPalletLine; "Line No.") { }
+                        column(Measures_JobShipPalletLine; Measures) { }
+                        column(PosNo_JobShipPalletLine; Position) { }
+                        column(Quantity_JobShipPalletLine; Quantity) { }
+                        column(UoM_JobShipPalletLine; "Unit of Measure") { }
+                        column(Weight_JobShipPalletLine; Weight) { }
                     }
                 }
 
-                trigger OnAfterGetRecord()
-                begin
-                    if Number > 1 then
-                        CopyText := Text001;
-                    CurrReport.PageNo := 1;
-
-                    //start kpl00.mb
-                    FirstPage := true;
-                    //stop kpl00.mb
-                    // Start psa08.dde, psa010.tmi
-                    if Number > 1 then begin
-                        OutputNo += 1;
-                    end;
-                    // Stop psa08.dde, psa010.tmi
-
-                    // start kvs004.nu
-                    TotalAmount := 0;
-                    // stop kvs004.nu
-                end;
-
-                trigger OnPostDataItem()
-                begin
-                    // start kvs002.nu
-                    //IF NOT CurrReport.PREVIEW THEN
-                    //  ShptCountPrinted.RUN("Sales Shipment Header");
-                    // stop kvs002.nu
-                end;
-
                 trigger OnPreDataItem()
                 begin
-                    NoOfLoops := 1 + Abs(NoOfCopies);
+                    NoOfLoops := 1 + Abs(NoOfCopiesLoc);
                     CopyText := '';
                     SetRange(Number, 1, NoOfLoops);
 
@@ -623,167 +286,100 @@ report 50060 "HWS - Job Shipment Pack List"
                     OutputNo := 1;
                     // Stop psa08.dde, psa010.tmi
                 end;
+
+                trigger OnAfterGetRecord()
+                begin
+                    if Number > 1 then
+                        CopyText := Text001;
+                    CurrReport.PageNo := 1;
+
+                    if Number > 1 then
+                        OutputNo += 1;
+                    TotalAmount := 0;
+                end;
+
+
             }
+
+            trigger OnPreDataItem()
+            begin
+                if SenderWindow = '' then
+                    Info();
+            end;
 
             trigger OnAfterGetRecord()
             begin
                 CurrReport.Language := GlobalLanguage;
-                //Language.GetLanguageID("Language Code");
-                // HIS109.DAKO++
                 CheckCompanyLocationLanguage("Language Code");
-                // HIS109.DAKO--
-                // HIS079.DAKO++
                 No_Text := "No.";
-                // HIS079.DAKO--
-                // start kvs002.nu + kvs005.nu
                 case TypeOfPrint of
                     TypeOfPrint::"ohne Preise":
                         begin
                             DocCaption := DocCaptionLbl;
                             UnitCostCaption := '';
                             TotalCostCaption := '';
-                            // start kvs006.nu
                             JobDescription := '';
-                            // stop kvs006.nu
                         end;
                     TypeOfPrint::"mit Preisen":
                         begin
                             DocCaption := C_KVS_IntShipmentCaptionLbl;
-                            // HIS079.DAKO++
                             No_Text += '-I';
-                            // HIS079.DAKO--
-                            // start kvs004.nu
-                            //UnitCostCaption := C_KVS_UnitCostCaptionLbl;
-                            //TotalCostCaption := C_KVS_TotalCostCaptionLbl;
                             UnitCostCaption := StrSubstNo(C_KVS_UnitCostCaptionLbl, GLSetup."Currency Code For EURO");
                             TotalCostCaption := StrSubstNo(C_KVS_TotalCostCaptionLbl, GLSetup."Currency Code For EURO");
-                            // stop kvs004.nu
-                            // start kvs006.nu
                             JobDescription := '';
-                            // stop kvs006.nu
                         end;
                     TypeOfPrint::Packschein:
                         begin
                             DocCaption := C_KVS_PackingCaptionLbl;
                             UnitCostCaption := '';
                             TotalCostCaption := '';
-                            // start kvs006.nu
                             CalcFields("Job Description");
                             JobDescription := "Job Description";
-                            // stop kvs006.nu
                         end;
                 end;
-                // stop kvs002.nu + kvs005.nu
 
-                // start PSA012.tmi
-                // start kvs002.nu
-                //DocTextTranslation.GetLanguage("Language Code");
-                // stop kvs002.nu
-                // stop PSA012.tmi
-
-                // start psa010.tmi
-                //FormatAddr.Company(CompanyAddr,CompanyInfo);
-
-                if not PrintOnNotePaper then begin
+                if not PrintOnNotePaper then
                     case SalesSetup."Logo Position on Documents" of
                         SalesSetup."Logo Position on Documents"::Left,
                         SalesSetup."Logo Position on Documents"::Center:
-                            begin
-                                FormatAddr.Company(CompanyAddrRight, CompanyInfo);
-                            end;
+
+                            FormatAddr.Company(CompanyAddrRight, CompanyInfo);
                         SalesSetup."Logo Position on Documents"::Right,
                         SalesSetup."Logo Position on Documents"::"No Logo":
-                            begin
-                                FormatAddr.Company(CompanyAddrLeft, CompanyInfo);
-                            end;
-                    end;
-                end else begin
+
+                            FormatAddr.Company(CompanyAddrLeft, CompanyInfo);
+                    end
+                else begin
                     Clear(CompanyInfoLeft.Picture);
                     Clear(CompanyInfoCenter.Picture);
                     Clear(CompanyInfoRight.Picture);
                 end;
-                // start psa011.tmi
                 if PrintOnNotePaper then
                     Clear(CompanyInfo.Picture);
-                // stop psa010.tmi, psa011.tmi
-
-                // start kvs002.nu
-                //IF "Salesperson Code" = '' THEN BEGIN
-                //  SalesPurchPerson.INIT;
-                //  SalesPersonText := '';
-                //END ELSE BEGIN
-                //  SalesPurchPerson.GET("Salesperson Code");
-                //  SalesPersonText := Text000;
-                //END;
-                //IF "Your Reference" = '' THEN
-                //  ReferenceText := ''
-                //ELSE
-                //  ReferenceText := FIELDCAPTION("Your Reference");
-                // stop kvs002.nu
-
                 KVSPSAFormatAddr.JobShptShipTo(ShipToAddr, "Job Document Header");
 
-                // start kvs001.nu
-                // start kvs002.nu
-                //IF NOT Job.GET("Job No.") THEN BEGIN
-                //  Job.INIT;
-                //END;
-
-                // PlaceOfPerformance := "Ship-to Name";
-                // IF "Ship-to Address" <> '' THEN BEGIN
-                //  PlaceOfPerformance := STRSUBSTNO('%1, %2',PlaceOfPerformance,"Ship-to Address");
-                // END;
-                // IF "Ship-to Address 2" <> '' THEN BEGIN
-                //  PlaceOfPerformance := STRSUBSTNO('%1, %2',PlaceOfPerformance,"Ship-to Address 2");
-                // END;
-                // IF "Ship-to City" <> '' THEN BEGIN
-                //  PlaceOfPerformance := STRSUBSTNO('%1, %2 %3',PlaceOfPerformance,"Ship-to Post Code","Ship-to City");
-                // END;
-                // stop kvs002.nu
-                // stop kvs001.nu
-                // start kvs002.nu
                 if Purchaser.Get("HISPurchaser Code") then begin
                     PurchPerson_Name := Purchaser.Name;
                     PurchPerson_PhoneNo := Purchaser."Phone No.";
                     PurchPerson_FaxNo := Purchaser.KVSKBAFaxNo;
                     PurchPerson_Email := Purchaser."E-Mail";
                 end;
-                if PurchPerson_PhoneNo = '' then begin
+                if PurchPerson_PhoneNo = '' then
                     PurchPerson_PhoneNo := CompanyInfo."Phone No.";
-                end;
-                if PurchPerson_FaxNo = '' then begin
+                if PurchPerson_FaxNo = '' then
                     PurchPerson_FaxNo := CompanyInfo."Fax No.";
-                end;
-                if PurchPerson_Email = '' then begin
+                if PurchPerson_Email = '' then
                     PurchPerson_Email := CompanyInfo."E-Mail";
-                end;
 
-                if not ShippingAgent.Get("Shipping Agent Code") then begin
-                    ShippingAgent.Init;
-                end;
-                // stop kvs002.nu
-            end;
-
-            trigger OnPreDataItem()
-            begin
-                // start psa010.tmi
-                //CompanyInfo.GET;
-                // stop psa010.tmi
-                // start kvs002.nu
-                if SenderWindow = '' then
-                    // stop kvs002.nu
-                    Info;
+                if not ShippingAgent.Get("Shipping Agent Code") then
+                    ShippingAgent.Init();
             end;
         }
         dataitem(StaticData; "Integer")
         {
-            DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
-            column(LogoPicture; CompanyInfo.Picture)
-            {
-            }
-            column(LogoPos; LogoPos)
-            {
-            }
+            DataItemTableView = sorting(Number) where(Number = const(1));
+            column(LogoPicture; CompanyInfo.Picture) { }
+            column(LogoPos; LogoPos) { }
         }
     }
 
@@ -793,43 +389,34 @@ report 50060 "HWS - Job Shipment Pack List"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Optionen)
                 {
                     Caption = 'Options';
-                    field(NoOfCopies; NoOfCopies)
+                    field(NoOfCopies; NoOfCopiesLoc)
                     {
+                        ApplicationArea = All;
                         Caption = 'No. of Copies';
-                        ApplicationArea = All;
                     }
-                    field(PrintOnNotePaper; PrintOnNotePaper)
+                    field(PrintOnNotePaperCtrl; PrintOnNotePaper)
                     {
-                        Caption = 'Print on Notepaper';
                         ApplicationArea = All;
+                        Caption = 'Print on Notepaper';
                     }
                 }
             }
         }
-
-        actions
-        {
-        }
     }
 
-    labels
-    {
-    }
+    labels { }
 
     trigger OnInitReport()
     begin
-        // start psa010.tmi, psa011.tmi
-        CompanyInfo.Get;
-        SalesSetup.Get;
-        // start kvs004.nu
-        JobsSetup.Get;
-        GLSetup.Get;
-        // stop kvs004.nu
+        CompanyInfo.Get();
+        SalesSetup.Get();
+        JobsSetup.Get();
+        GLSetup.Get();
 
         LogoPos := 0;
         case SalesSetup."Logo Position on Documents" of
@@ -837,168 +424,134 @@ report 50060 "HWS - Job Shipment Pack List"
                 ;
             SalesSetup."Logo Position on Documents"::Left:
                 begin
-                    CompanyInfoLeft.Get;
-                    //CompanyInfoLeft.CALCFIELDS(Picture);
+                    CompanyInfoLeft.Get();
+                    CompanyInfoLeft.CALCFIELDS(Picture);
                     LogoPos := 1;
                 end;
             SalesSetup."Logo Position on Documents"::Center:
                 begin
-                    CompanyInfoCenter.Get;
-                    //CompanyInfoCenter.CALCFIELDS(Picture);
+                    CompanyInfoCenter.Get();
+                    CompanyInfoCenter.CALCFIELDS(Picture);
                     LogoPos := 2;
                 end;
             SalesSetup."Logo Position on Documents"::Right:
                 begin
-                    CompanyInfoRight.Get;
-                    //CompanyInfoRight.CALCFIELDS(Picture);
+                    CompanyInfoRight.Get();
+                    CompanyInfoRight.CALCFIELDS(Picture);
                     LogoPos := 3;
                 end;
         end;
 
         if LogoPos > 0 then
             CompanyInfo.CalcFields(Picture);
-        // psa010.tmi, stop psa011.tmi
-
-        // start kvs001.nu
-        // start kvs002.nu
-        //CompanyAddr[1] := CompanyInfo.Name;
-        //CompanyAddr[2] := CompanyInfo."Name 2";
-        //CompanyAddr[3] := STRSUBSTNO('%1, %2 %3',CompanyInfo.Address,CompanyInfo."Post Code",CompanyInfo.City);
-        // stop kvs002.nu
-        // stop kvs001.nu
-
-        // Start kvs002.nu
-        CheckCompanyLocationAddr;
-        // Stop kvs002.nu
+        CheckCompanyLocationAddr();
     end;
 
     var
-        Text001: Label 'COPY';
-        Text003: Label 'Page %1';
         CompanyInfo: Record "Company Information";
-        CompanyInfoLeft: Record "Company Information";
         CompanyInfoCenter: Record "Company Information";
+        CompanyInfoLeft: Record "Company Information";
         CompanyInfoRight: Record "Company Information";
-        SalesSetup: Record "Sales & Receivables Setup";
-        Language: Record Language;
-        DimensionSetEntry: Record "Dimension Set Entry";
-        KVSPSAFormatAddr: Codeunit KVSPSAFormatAddress;
-        FormatAddr: Codeunit "Format Address";
-        ShipToAddr: array[10] of Text[50];
-        CompanyAddrLeft: array[10] of Text[50];
-        CompanyAddrRight: array[10] of Text[50];
-        CopyText: Text[30];
-        No_Text: Text[40];
-        DimText: Text[120];
-        OldDimText: Text[75];
-        SenderWindow: Text[200];
-        IndentStr: Text[30];
-        NoOfCopies: Integer;
-        NoOfLoops: Integer;
-        MoreLines: Boolean;
-        ShowCustAddr: Boolean;
-        ShowInternalInfo: Boolean;
-        Continue: Boolean;
-        FirstPage: Boolean;
-        PrintOnNotePaper: Boolean;
-        OutputNo: Integer;
-        PrintShipToAddr: Boolean;
-        PrintOutputHeading: Boolean;
-        PrintOutputBeginTotal: Boolean;
-        PrintOutputGLAccount: Boolean;
-        PrintOutputItem: Boolean;
-        PrintOutputRess: Boolean;
-        PrintOutputComment: Boolean;
-        PrintOutputEndTotal: Boolean;
-        ReservationEntryCounter: Integer;
-        PrintReservationEntryHeader: Boolean;
-        CustomerCaptionLbl: Label 'Customer';
-        DocDateCaptionLbl: Label 'Date';
-        HomepageCaptionLbl: Label 'Home Page';
-        EMailCaptionLbl: Label 'E-Mail';
-        FaxNoCaptionLbl: Label 'Fax';
-        PhoneNoCaptionLbl: Label 'Phone';
-        DocCaptionLbl: Label 'PACKING LIST';
-        PageCaptionLbl: Label 'Page';
-        HeaderDimCaptionLbl: Label 'Header Dimensions';
-        UoMCaptionLbl: Label 'Unit of Measure';
-        DescriptionCaptionLbl: Label 'Description';
-        No_CaptionLbl: Label 'No.';
-        QtyCaptionLbl: Label 'Qty.';
-        PositionCaptionLbl: Label 'Position';
-        ShipmentQtyCaptionLbl: Label 'Qty. to Ship';
-        ShipToAddressCaptionLbl: Label 'Ship-to Address';
-        ContinuedCaptionLbl: Label 'Continued';
-        LogoPos: Integer;
-        ShippingAgentCaptionLbl: Label 'Ship. Agent';
-        Purchaser: Record "Salesperson/Purchaser";
-        ShippingAgent: Record "Shipping Agent";
+        GLSetup: Record "General Ledger Setup";
         CompanyLocation: Record "HISCompany Location";
         JobsSetup: Record "Jobs Setup";
-        GLSetup: Record "General Ledger Setup";
-        TypeOfPrint: Option "ohne Preise","mit Preisen",Packschein;
-        DocCaption: Text[30];
+        SalesSetup: Record "Sales & Receivables Setup";
+        Purchaser: Record "Salesperson/Purchaser";
+        ShippingAgent: Record "Shipping Agent";
+        FormatAddr: Codeunit "Format Address";
         ReportUtils: Codeunit KVSKBAReportUtilities;
+        KVSPSAFormatAddr: Codeunit KVSPSAFormatAddress;
+
+        MoreLines: Boolean;
+        PrintOnNotePaper: Boolean;
+
+        PrintOutputItem: Boolean;
+
+        TotalAmount: Decimal;
+        LogoPos: Integer;
+        NoOfCopiesLoc: Integer;
+        NoOfLoops: Integer;
+        OutputNo: Integer;
+        BinCodeLbl: Label 'Bin Code';
+        C_KVS_IntShipmentCaptionLbl: Label 'internal SHIPMENT';
+        C_KVS_JobDescCaptionLbl: Label 'Job';
+        C_KVS_PackingCaptionLbl: Label 'PACKING NOTE';
+        C_KVS_TotalCostCaptionLbl: Label 'Amount in %1';
+        C_KVS_UnitCostCaptionLbl: Label 'Unit Cost in %1';
+        ClerkCaptionLbl: Label 'Contact';
+        CompanyInfo_VATRegNoCaptionLbl: Label 'Our VAT Reg. No.';
+        ContinuedCaptionLbl: Label 'Continued';
+        CustomerCaptionLbl: Label 'Customer';
+        CustomerNoCaptionLbl: Label 'Customer No.';
+        DescriptionCaptionLbl: Label 'Description';
+        DocCaptionLbl: Label 'PACKING LIST';
+        DocDateCaptionLbl: Label 'Date';
 
         DocNoCaptionLbl: Label 'Shipment no.';
-        ShipmentDateCaptionLbl: Label 'Shipment date';
-        YourOrderCaptionLbl: Label 'Your order';
-        CustomerNoCaptionLbl: Label 'Customer No.';
-        OrderNoCaptionLbl: Label 'Order No.';
-        ClerkCaptionLbl: Label 'Contact';
-        PurchPerson_PhoneNo: Text[30];
-        PurchPerson_Email: Text[80];
-        PurchPerson_FaxNo: Text[30];
-        PurchPerson_Name: Text[50];
+        EMailCaptionLbl: Label 'E-Mail';
+        FaxNoCaptionLbl: Label 'Fax';
+        HomepageCaptionLbl: Label 'Home Page';
         JobCaptionLbl: Label 'Job No.';
-        CompanyInfo_VATRegNoCaptionLbl: Label 'Our VAT Reg. No.';
+        JobShipPalletLine_DescriptionCaptionLbl: Label 'Description';
+        JobShipPalletLine_MeasuresCaptionLbl: Label 'Measures';
         JobShipPalletLine_PosCaptionLbl: Label 'Position';
         JobShipPalletLine_QtyCaptionLbl: Label 'Qty.';
         JobShipPalletLine_UoMCaptionLbl: Label 'Unit';
-        JobShipPalletLine_MeasuresCaptionLbl: Label 'Measures';
         JobShipPalletLine_WeightCaptionLbl: Label 'Weight kg';
-        JobShipPalletLine_DescriptionCaptionLbl: Label 'Description';
-        C_KVS_IntShipmentCaptionLbl: Label 'internal SHIPMENT';
-        C_KVS_PackingCaptionLbl: Label 'PACKING NOTE';
-        C_KVS_UnitCostCaptionLbl: Label 'Unit Cost in %1';
-        C_KVS_TotalCostCaptionLbl: Label 'Amount in %1';
-        UnitCostCaption: Text[30];
-        TotalCostCaption: Text[30];
-        TotalAmount: Decimal;
-        C_KVS_TotalCaptionLbl: Label 'Total %1 excl. VAT';
-        TotalCaption: Text[30];
-        C_KVS_JobDescCaptionLbl: Label 'Job';
-        JobDescription: Text[100];
-        BinCodeLbl: Label 'Bin Code';
+        No_CaptionLbl: Label 'No.';
+        OrderNoCaptionLbl: Label 'Order No.';
+        PageCaptionLbl: Label 'Page';
+        PhoneNoCaptionLbl: Label 'Phone';
+        PositionCaptionLbl: Label 'Position';
+        QtyCaptionLbl: Label 'Qty.';
         QtyPerUomLbl: Label 'Qty. per UOM';
+        ShipmentDateCaptionLbl: Label 'Shipment date';
+        ShippingAgentCaptionLbl: Label 'Ship. Agent';
+        Text001: Label 'COPY';
+        Text003: Label 'Page %1';
+        UoMCaptionLbl: Label 'Unit of Measure';
+        YourOrderCaptionLbl: Label 'Your order';
+        TypeOfPrint: Option "ohne Preise","mit Preisen",Packschein;
+        CopyText: Text[30];
+        DocCaption: Text[30];
+        IndentStr: Text[30];
+        PurchPerson_FaxNo: Text[30];
+        PurchPerson_PhoneNo: Text[30];
+        TotalCostCaption: Text[30];
+        UnitCostCaption: Text[30];
+        No_Text: Text[40];
+        CompanyAddrLeft: array[10] of Text[50];
+        CompanyAddrRight: array[10] of Text[50];
+        PurchPerson_Name: Text[50];
+        ShipToAddr: array[10] of Text[50];
+        PurchPerson_Email: Text[80];
+        JobDescription: Text[100];
+        SenderWindow: Text;
 
-    local procedure Info()
+    local procedure CalculateCosts()
+    var
+        iUnitCostLong: Decimal;
+        iUnitCostShort: Decimal;
     begin
-        if not PrintOnNotePaper then begin
-            // start kvs001.nu
-            if CompanyInfo.KVSKBALetterShortAddress <> '' then begin
-                SenderWindow := CompanyInfo.KVSKBALetterShortAddress;
-            end else begin
-                // stop kvs001.nu
-                SenderWindow :=
-                  CompanyInfo.Name + '   ' +
-                  CompanyInfo.Address + '   ' +
-                  CompanyInfo."Post Code" + ' ' +
-                  CompanyInfo.City + ' ' +
-                  CompanyInfo.County;
-            end;
+        if JobsSetup."HISOverhead Surcharge %" <> 0 then begin
+            "Job Document Line"."Unit Cost (LCY)" := Round("Job Document Line"."Unit Cost (LCY)" + (("Job Document Line"."Unit Cost (LCY)" / 100) * JobsSetup."HISOverhead Surcharge %"), 0.01);
+            "Job Document Line"."Total Cost (LCY)" := "Job Document Line"."Unit Cost (LCY)" * "Job Document Line"."Quantity (Base)";
         end;
-    end;
 
-    local procedure _KVSF_()
-    begin
+        iUnitCostLong := Round("Job Document Line"."Unit Cost (LCY)", 0.001);
+        iUnitCostShort := Round("Job Document Line"."Unit Cost (LCY)", 0.01);
+        if iUnitCostLong - iUnitCostShort < 0.005 then
+            "Job Document Line"."Unit Cost (LCY)" := Round("Job Document Line"."Unit Cost (LCY)", 0.01, '<')
+        else
+            "Job Document Line"."Unit Cost (LCY)" := Round("Job Document Line"."Unit Cost (LCY)", 0.01, '>');
+
+        TotalAmount := TotalAmount + "Job Document Line"."Total Cost (LCY)";
     end;
 
     local procedure CheckCompanyLocationAddr()
     var
         UserSetupLoc: Record "User Setup";
     begin
-        // start kvs002.nu
         UserSetupLoc.Get(UserId);
         if CompanyLocation.Get(UserSetupLoc."HISCompany Location Code") then begin
             CompanyInfo.Name := CompanyLocation.Name;
@@ -1015,61 +568,6 @@ report 50060 "HWS - Job Shipment Pack List"
             SenderWindow := CompanyLocation."Letter Short Address";
             CompanyLocation.CalcFields("Footer Logo");
         end;
-        // stop kvs002.nu
-    end;
-
-    local procedure SetCostFields()
-    begin
-        // start kvs002.nu
-        case TypeOfPrint of
-            TypeOfPrint::"ohne Preise":
-                begin
-                    "Job Document Line"."Unit Cost (LCY)" := 0;
-                    "Job Document Line"."Total Cost (LCY)" := 0;
-                    // start kvs004.nu
-                    TotalAmount := 0;
-                    // stop kvs004.nu
-                end;
-            TypeOfPrint::"mit Preisen":
-                begin
-                end;
-            TypeOfPrint::Packschein:
-                begin
-                    "Job Document Line"."Unit Cost (LCY)" := 0;
-                    "Job Document Line"."Total Cost (LCY)" := 0;
-                    // start kvs004.nu
-                    TotalAmount := 0;
-                    // stop kvs004.nu
-                end;
-        end;
-        // stop kvs002.nu
-    end;
-
-    local procedure CalculateCosts()
-    var
-        iUnitCostLong: Decimal;
-        iUnitCostShort: Decimal;
-    begin
-        // start kvs004.nu
-        if JobsSetup."HISOverhead Surcharge %" <> 0 then begin
-            //"Job Document Line"."Unit Cost (LCY)" := "Job Document Line"."Unit Cost (LCY)" + (("Job Document Line"."Unit Cost (LCY)" / 100) * JobsSetup."Overhead surcharge %");
-            "Job Document Line"."Unit Cost (LCY)" := Round("Job Document Line"."Unit Cost (LCY)" + (("Job Document Line"."Unit Cost (LCY)" / 100) * JobsSetup."HISOverhead Surcharge %"), 0.01);
-            //"Job Document Line"."Total Cost (LCY)" := "Job Document Line"."Total Cost (LCY)" + (("Job Document Line"."Total Cost (LCY)" / 100) * JobsSetup."Overhead surcharge %");
-            "Job Document Line"."Total Cost (LCY)" := "Job Document Line"."Unit Cost (LCY)" * "Job Document Line"."Quantity (Base)";
-        end;
-        // HIS079.DAKO++
-
-        iUnitCostLong := ROUND("Job Document Line"."Unit Cost (LCY)", 0.001);
-        iUnitCostShort := ROUND("Job Document Line"."Unit Cost (LCY)", 0.01);
-        IF iUnitCostLong - iUnitCostShort < 0.005 THEN
-            "Job Document Line"."Unit Cost (LCY)" := ROUND("Job Document Line"."Unit Cost (LCY)", 0.01, '<')
-        ELSE
-            "Job Document Line"."Unit Cost (LCY)" := ROUND("Job Document Line"."Unit Cost (LCY)", 0.01, '>');
-        //"Job Document Line"."Total Cost (LCY)" := ROUND("Job Document Line"."Total Cost (LCY)",0.01,'=');
-
-        // HIS079.DAKO--
-        TotalAmount := TotalAmount + "Job Document Line"."Total Cost (LCY)";
-        // stop kvs004.nu
     end;
 
     local procedure CheckCompanyLocationLanguage(pLanguageCode: Code[10])
@@ -1077,7 +575,6 @@ report 50060 "HWS - Job Shipment Pack List"
         rLocDocText: Record "HISLocation Document Text";
         UserSetupLoc: Record "User Setup";
     begin
-        // HIS109.Dako++
         if pLanguageCode = '' then
             exit;
         UserSetupLoc.Get(UserId);
@@ -1085,7 +582,7 @@ report 50060 "HWS - Job Shipment Pack List"
             CompanyLocation.CalcFields("Footer Logo");
             rLocDocText.SetRange("Company Location Code", CompanyLocation.Code);
             rLocDocText.SetRange("Language Code", pLanguageCode);
-            if rLocDocText.FindFirst then begin
+            if rLocDocText.FindFirst() then begin
                 CompanyLocation."Footer Text Left 1" := rLocDocText."Footer Text Left 1";
                 CompanyLocation."Footer Text Left 2" := rLocDocText."Footer Text Left 2";
                 CompanyLocation."Footer Text Left 3" := rLocDocText."Footer Text Left 3";
@@ -1106,7 +603,39 @@ report 50060 "HWS - Job Shipment Pack List"
                 CompanyLocation."Footer Text Right 9" := rLocDocText."Footer Text Right 9";
             end;
         end;
-        // HIS109.Dako++
     end;
 
+    local procedure Info()
+    begin
+        if not PrintOnNotePaper then
+            if CompanyInfo.KVSKBALetterShortAddress <> '' then
+                SenderWindow := CompanyInfo.KVSKBALetterShortAddress
+            else
+                SenderWindow :=
+                  CompanyInfo.Name + '   ' +
+                  CompanyInfo.Address + '   ' +
+                  CompanyInfo."Post Code" + ' ' +
+                  CompanyInfo.City + ' ' +
+                  CompanyInfo.County;
+    end;
+
+    local procedure SetCostFields()
+    begin
+        case TypeOfPrint of
+            TypeOfPrint::"ohne Preise":
+                begin
+                    "Job Document Line"."Unit Cost (LCY)" := 0;
+                    "Job Document Line"."Total Cost (LCY)" := 0;
+                    TotalAmount := 0;
+                end;
+            TypeOfPrint::"mit Preisen":
+                ;
+            TypeOfPrint::Packschein:
+                begin
+                    "Job Document Line"."Unit Cost (LCY)" := 0;
+                    "Job Document Line"."Total Cost (LCY)" := 0;
+                    TotalAmount := 0;
+                end;
+        end;
+    end;
 }
