@@ -94,7 +94,7 @@ codeunit 50030 "Upgrade Step1"
 
 
         // Init Handyman Setup
-        InitHandymanSetup();
+        //InitHandymanSetup();
         // ENDE
         if GuiAllowed then
             Message('Skript beendet');
@@ -152,22 +152,22 @@ codeunit 50030 "Upgrade Step1"
         UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.AllowZerberusStatusPendingInSAPSetup());
     end;
 
-    local procedure InitHandymanSetup()
-    var
-        HandySetup: Record "GSG Handyman Add-in Settings";
-        UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
-        UpgradeTag: Codeunit "Upgrade Tag";
-    begin
-        if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.InitHandymanSetup()) then
-            exit;
-        if HandySetup.Get() then begin
-            UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.InitHandymanSetup());
-            exit;
-        end;
-        HandySetup.Init();
-        HandySetup.Insert(true);
-        UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.InitHandymanSetup());
-    end;
+    // local procedure InitHandymanSetup()
+    // var
+    //     HandySetup: Record "GSG Handyman Add-in Settings";
+    //     UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
+    //     UpgradeTag: Codeunit "Upgrade Tag";
+    // begin
+    //     if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.InitHandymanSetup()) then
+    //         exit;
+    //     if HandySetup.Get() then begin
+    //         UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.InitHandymanSetup());
+    //         exit;
+    //     end;
+    //     HandySetup.Init();
+    //     HandySetup.Insert(true);
+    //     UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.InitHandymanSetup());
+    // end;
 
     local procedure ReplaceObsoleteFieldsInaWF()
     var
