@@ -46,6 +46,15 @@ codeunit 50033 HISUpgradeTagDefinition
             UpgradeTag.SetUpgradeTag(DeactivateVATPeriodControlInGLSetup());
         if not UpgradeTag.HasUpgradeTag(RemoveAllowVATDateFromVATSetup()) then
             UpgradeTag.SetUpgradeTag(RemoveAllowVATDateFromVATSetup());
+        if not UpgradeTag.HasUpgradeTag(DeleteObsolteteCUFromDCTemplate()) then
+            UpgradeTag.SetUpgradeTag(DeleteObsolteteCUFromDCTemplate());
+    end;
+
+    internal procedure DeleteObsolteteCUFromDCTemplate(): Code[250]
+    var
+        TagNameLok: Label 'Remove Codeunit 50002 in Step1 from CDC Template', Locked = true;
+    begin
+        exit(TagNameLok);
     end;
 
     internal procedure RemoveAllowVATDateFromVATSetup(): Code[250]
@@ -234,5 +243,6 @@ codeunit 50033 HISUpgradeTagDefinition
         PerCompanyUpgradeTags.Add(AllowZerberusStatusPendingInSAPSetup());
         PerCompanyUpgradeTags.Add(DeactivateVATPeriodControlInGLSetup());
         PerCompanyUpgradeTags.Add(RemoveAllowVATDateFromVATSetup());
+        PerCompanyUpgradeTags.Add(DeleteObsolteteCUFromDCTemplate());
     end;
 }

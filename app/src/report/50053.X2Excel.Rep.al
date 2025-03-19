@@ -1125,11 +1125,13 @@ report 50053 HISX2Excel
 
         // Select sheet from the excel file
         TempBlob.CreateInStream(FileInStream);
-        SheetName := TempExcelBuffer.SelectSheetsNameStream(FileInStream);
+        SheetName := ExMapHeader."Import Sheet Name";
+        if SheetName = '' then
+            SheetName := TempExcelBuffer.SelectSheetsNameStream(FileInStream);
 
         // Open selected sheet
         TempBlob.CreateInStream(FileInStream);
-        SheetName := ExMapHeader."Import Sheet Name";
+
         ErrorMessage := TempExcelBuf.OpenBookStream(FileInStream, SheetName);
         if ErrorMessage <> '' then
             Error(ErrorMessage);

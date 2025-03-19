@@ -51,13 +51,14 @@ pageextension 50639 "HISCDC Template Field Card" extends "CDC Template Field Car
                         CurrPage.Update(true);
                     end;
                 }
+                //Editable = IsTypeEditable(Rec.Type::Line);
                 field(HISCompareLineField; CompareLineField)
                 {
                     ApplicationArea = All;
 #pragma warning disable AL0432    // TODO KVS DC - replace with CaptionClass = GetDestFieldCaption(1);
                     CaptionClass = HISGetDestFieldCaption(1);
 #pragma warning restore AL0432
-                    Editable = Rec.Type = Rec.Type::Line;
+
 
                     trigger OnValidate()
                     var
@@ -68,6 +69,7 @@ pageextension 50639 "HISCDC Template Field Card" extends "CDC Template Field Car
                         CDCDocumentCategory.Get(CDCTemplate."Category Code");
                         Rec.Validate("HISCompare with Line Field No.", RecIDMgt.GetFieldID(CDCDocumentCategory."Destination Line Table No.", CompareLineField));
                         CurrPage.Update(true);
+
                     end;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -85,25 +87,29 @@ pageextension 50639 "HISCDC Template Field Card" extends "CDC Template Field Car
 #pragma warning restore AA0139
                     end;
                 }
+                //Editable = Rec."Data Type" = Rec."Data Type"::Number;
                 field(HISToleranceallowedAbsolute; Rec.HISToleranceallowedAbsolute)
                 {
                     ApplicationArea = All;
-                    Editable = Rec."Data Type" = Rec."Data Type"::Number;
+
                 }
+                //Editable = Rec."Data Type" = Rec."Data Type"::Number;
                 field(HISToleranceallowedPercentage; Rec.HISToleranceallowedPercentage)
                 {
                     ApplicationArea = All;
-                    Editable = Rec."Data Type" = Rec."Data Type"::Number;
+
                 }
+                // Editable = Rec."Data Type" = Rec."Data Type"::Date;
                 field("HISToleranceAllowedDateForw."; Rec.HISToleranceAllowedDateForward)
                 {
                     ApplicationArea = All;
-                    Editable = Rec."Data Type" = Rec."Data Type"::Date;
+
                 }
+                // Editable = Rec."Data Type" = Rec."Data Type"::Date;
                 field(HISToleranceallowedDateback; Rec.HISToleranceallowedDateback)
                 {
                     ApplicationArea = All;
-                    Editable = Rec."Data Type" = Rec."Data Type"::Date;
+
                 }
             }
         }
@@ -132,6 +138,11 @@ pageextension 50639 "HISCDC Template Field Card" extends "CDC Template Field Car
         IsOrderConfirmation: Boolean;
         CompareHeaderField: Text[250];
         CompareLineField: Text[250];
+
+    //local procedure IsTypeEditable(DataType: option Header,Line): Boolean
+    //begin
+    //    exit(Rec."Data Type" = DataType);
+    //end;
 
     [Obsolete('Use Default GetDestFieldCaption from CDC,', '23.1')]
     local procedure HISGetDestFieldCaption(FieldType: option Header,Line) FieldCap: Text[250]
