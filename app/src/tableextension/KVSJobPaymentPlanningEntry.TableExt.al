@@ -117,6 +117,11 @@ tableextension 50040 HISKVSJobPaymentPlanningEntry extends KVSPSAJobPaymentPlann
             Editable = false;
             FieldClass = FlowField;
         }
+        field(50022; "HISDescription 2"; Text[100])
+        {
+            Caption = 'Description 2';
+            DataClassification = CustomerContent;
+        }
     }
 
     local procedure HISSetCustRefForJobPlanEntry(var JobPlanEntry: Record KVSPSAJobPaymentPlanningEntry)
@@ -141,6 +146,7 @@ tableextension 50040 HISKVSJobPaymentPlanningEntry extends KVSPSAJobPaymentPlann
             if KVSPSAJobPSPLine.FindFirst() then begin
                 JobPlanEntry."HISCustomer Reference No." := KVSPSAJobPSPLine."HISCustomer Reference";
                 JobPlanEntry.Description := KVSPSAJobPSPLine.Description;
+                JobPlanEntry."HISDescription 2" := KVSPSAJobPSPLine."Description 2";
             end;
         end;
     end;
