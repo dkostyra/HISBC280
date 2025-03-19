@@ -96,6 +96,13 @@ pageextension 50015 "HISItem List" extends "Item List"
                 ApplicationArea = All;
             }
         }
+        addafter("Item Category Code")
+        {
+            field("HISParent Category"; Rec."HISParent Category")
+            {
+                ApplicationArea = All;
+            }
+        }
         addfirst(factboxes)
         {
             part("Item Picture FactBox"; "Item Picture")

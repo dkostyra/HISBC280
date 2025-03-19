@@ -23,6 +23,13 @@ tableextension 50149 HISKVSPSAJobDocumentLine extends "KVSPSAJob Document Line"
             DecimalPlaces = 0 : 5;
             Editable = false;
         }
+        field(50004; "HISStepDescription"; Text[100])
+        {
+            Caption = 'Step Description';
+            Editable = false;
+            FieldClass = FlowField;
+            CalcFormula = lookup(KVSPSAStep.Description where(Code = field("Step Code")));
+        }
     }
 
     local procedure CalcTotalGrossWeight()

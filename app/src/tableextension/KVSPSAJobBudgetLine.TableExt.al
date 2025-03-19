@@ -500,6 +500,13 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             Editable = false;
             FieldClass = FlowField;
         }
+        field(50617; "HISStepDescription"; Text[100])
+        {
+            Caption = 'Step Description';
+            Editable = false;
+            FieldClass = FlowField;
+            CalcFormula = lookup(KVSPSAStep.Description where(Code = field("Step Code")));
+        }
     }
 
     internal procedure GetGeneralProductPostingGroup(): Code[20]

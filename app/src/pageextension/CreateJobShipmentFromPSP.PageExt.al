@@ -145,6 +145,18 @@ pageextension 50249 HISCreateJobShipmentFromPSP extends KVSPSACreateJobShipmentF
                 Visible = false;
             }
         }
+        addafter(Description)
+        {
+            field("Step Code"; Rec."Step Code")
+            {
+                ApplicationArea = All;
+                Editable = false;
+            }
+            field(HISStepDescription; Rec.HISStepDescription)
+            {
+                ApplicationArea = All;
+            }
+        }
     }
 
     trigger OnOpenPage()

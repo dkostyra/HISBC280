@@ -120,6 +120,13 @@ pageextension 50014 "HISItem Card" extends "Item Card"
                 }
             }
         }
+        addafter("Item Category Code")
+        {
+            field("HISParent Category"; Rec."HISParent Category")
+            {
+                ApplicationArea = All;
+            }
+        }
     }
     actions
     {
