@@ -138,7 +138,7 @@ codeunit 50113 HISDMSStorageMgt
         Result := Resource.Name;
     end;
 
-    local procedure GetAdvPlanEntriesForJobAndCustRefNo(var SourceTable: RecordRef; Result: Text)
+    local procedure GetAdvPlanEntriesForJobAndCustRefNo(var SourceTable: RecordRef; var Result: Text)
     var
         RelatedAdvancePlanningEntry: Record "KVSADVAdvance Planning Entry";
         AdvancePlanningEntry: Record "KVSADVAdvance Planning Entry";
@@ -211,7 +211,7 @@ codeunit 50113 HISDMSStorageMgt
 
         repeat
             if Result <> '' then
-                Result += AddMultiValueSeperator();
+                Result += GetMultiValueSeperator();
 
             Result += Format(AdvancePlanningEntry."Entry No.");
         until AdvancePlanningEntry.Next() = 0;
@@ -724,33 +724,58 @@ codeunit 50113 HISDMSStorageMgt
             exit;
 
         if Result <> '' then
-            AddMultiValueSeperator();
+            Result += GetMultiValueSeperator();
 
         Result += NewValue;
         ResultList.Add(NewValue);
     end;
 
-    local procedure AddMultiValueSeperator(): Text;
+    local procedure GetMultiValueSeperator(): Text;
+    begin
+        GetDocStorageSetup();
+        exit(DocStorageSetup."Multivalue Separator");
+    end;
+
+    local procedure GetDocStorageSetup()
     begin
         if not InitializedStorageSetup then begin
             DocStorageSetup.Get();
             DocStorageSetup.TestField("Multivalue Separator");
             InitializedStorageSetup := true;
         end;
-
-        exit(DocStorageSetup."Multivalue Separator");
     end;
 
     local procedure UpdateTagsForAdvancePlanningEntry(Rec: Record "KVSADVAdvance Planning Entry")
     var
+        defaultSearchDefinition: Record KVSDMSDocSearchDefinition;
         StorageDefintion: Record KVSDMSStorageDefinition;
+        PurchSubform: Page "Purch. Invoice Subform";
         RecRef: RecordRef;
+        NoDefaultSearchDefinitionErr: Label 'No matching default Search Definition found.';
     begin
+        exit;
         RecRef.GetTable(Rec);
         if not GlobalDocumentStorageProcessor.FindStorageDefinitionForSourceRecord(RecRef, StorageDefintion, true) then
             exit;
 
-        GlobalDocumentStorageProcessor.UpdateTagsForAllFilesRelatedToRecord(Rec, StorageDefintion, false);
+        GetDocStorageSetup();
+        if not docStorageSetup."Always show files by Search D." then
+            GlobalDocumentStorageProcessor.UpdateTagsForAllFilesRelatedToRecord(RecRef, StorageDefintion, true)
+        else
+            if not GetDefaultSearchDefinitionForSourceRecord(defaultSearchDefinition, RecRef) then
+                Error(NoDefaultSearchDefinitionErr)
+            else
+                GlobalDocumentStorageProcessor.UpdateTagsForAllFilesRelatedToRecord(RecRef, StorageDefintion, defaultSearchDefinition, true);
+    end;
+
+    local procedure GetDefaultSearchDefinitionForSourceRecord(var defaultSearchDefinition: Record KVSDMSDocSearchDefinition; sourceRecord: RecordRef) isFound: Boolean
+    var
+        docStorageProcessor: Codeunit KVSDMSDocumentStorageProcessor;
+    begin
+        defaultSearchDefinition.Reset();
+        isFound := docStorageProcessor.FindSearchDefinitionForSourceRecord(sourceRecord, defaultSearchDefinition);
+        if not isFound then
+            exit(defaultSearchDefinition.TryGetDefaultSearchDefinitionForSourceTable(sourceRecord.Number));
     end;
     #endregion
 
