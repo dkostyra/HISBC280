@@ -95,9 +95,26 @@ codeunit 50030 "Upgrade Step1"
 
         // Init Handyman Setup
         InitHandymanSetup();
+
+        // Delete obsolete CU from DC Template
+        DeleteObsolteteCUFromDCTemplate();
+
         // ENDE
         if GuiAllowed then
             Message('Skript beendet');
+    end;
+
+    local procedure DeleteObsolteteCUFromDCTemplate();
+    var
+        DCTemplate: Record "CDC Template";
+        UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
+        UpgradeTag: Codeunit "Upgrade Tag";
+    begin
+        if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.DeleteObsolteteCUFromDCTemplate()) then
+            exit;
+        DCTemplate.SETRANGE("Codeunit ID: After Step 1", 50002);
+        DCTemplate.ModifyAll("Codeunit ID: After Step 1", 0);
+        UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.DeleteObsolteteCUFromDCTemplate());
     end;
 
     local procedure RemoveAllowVATDateFromVATSetup()
