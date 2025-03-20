@@ -15963,6 +15963,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISG/L Account Card - Control HISJob Reporting - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 2954090619 - Action 3768562643 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1178495463">
+          <source>Update Costs</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISGaeb Quote - Action UpdateCosts - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 2136654903 - Action 718772731 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2583272393">
           <source>CSV Import</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -21757,6 +21762,11 @@
           <source>Ship-to Customer No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension TransferHeader.TableExt.al - Field HISShip-to Customer No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1890266026 - Field 2934706665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 151805736">
+          <source>Work Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension TransferHeader.TableExt.al - Field HISWorkStatus - Property Caption</note>
         </trans-unit>
         <trans-unit id="Profile 2412472491 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Hörmann Projekttest</source>

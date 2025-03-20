@@ -2,6 +2,13 @@ pageextension 50154 HISTransferOrder extends "Transfer Order"
 {
     layout
     {
+        addlast(General)
+        {
+            field(HISWorkStatus; Rec.HISWorkStatus)
+            {
+                ApplicationArea = All;
+            }
+        }
         addlast(factboxes)
         {
             part(PSPCommentSheetView; HISTransferOrderCommentFactbox)
