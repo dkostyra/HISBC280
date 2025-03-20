@@ -95,7 +95,7 @@ codeunit 50030 "Upgrade Step1"
 
         // Init Handyman Setup
 
-        InitHandymanSetup();
+        //InitHandymanSetup();
 
         // Delete obsolete CU from DC Template
         DeleteObsolteteCUFromDCTemplate();

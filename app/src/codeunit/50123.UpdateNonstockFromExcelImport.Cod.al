@@ -125,7 +125,7 @@ codeunit 50123 UpdateNonstockFromExcelImport
     begin
         NonstockItem.SetRange("Vendor Item No.", VendorItemNo);
         NonstockItem.SetRange("Vendor No.", VendorNo);
-        Exit(not NonstockItem.IsEmpty);
+        Exit(NonstockItem.FindFirst());
     end;
 
 }
