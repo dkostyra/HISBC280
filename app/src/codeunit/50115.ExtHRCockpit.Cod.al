@@ -215,6 +215,10 @@ codeunit 50115 HISExtHRCockpit
     var
         ShortCutDimArrLoc: array[8] of Code[20];
     begin
+        if CRKEmployee.IsEmpty then
+            exit;
+        if CRKEmployee."No." = '' then
+            exit;
         Clear(ShortCutDimArrLoc);
         KVSPSAHRCockpit.ShowShortcutDimCode(ShortCutDimArrLoc);
         CRKEmployee.Validate("Shortcut Dimension 1 Code", ShortCutDimArrLoc[1]);
