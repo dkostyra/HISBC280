@@ -44,5 +44,10 @@ tableextension 50019 "TransferHeader.TableExt.al" extends "Transfer Header"
                 end;
             end;
         }
+        field(50002; "HISWorkStatus"; Enum HISWorkStatus)
+        {
+            Caption = 'Work Status';
+            DataClassification = CustomerContent;
+        }
     }
 }
