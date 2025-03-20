@@ -220,7 +220,6 @@
       "name": "HIS_AddOn Agiles",
       "publisher": "Hörmann Informationssysteme",
       "version": "25.2.0.20250121"
-<<<<<<< HEAD
     },
     {
       "id": "68e13fa3-217a-4be0-9141-99e5bf0ca818",
@@ -245,8 +244,6 @@
       "name": "KUMAVISION project GAEB Bridge",
       "publisher": "Kumavision AG",
       "version": "25.2.0.0"
-=======
->>>>>>> 375adbe9946a19127106e7dd20cfc57369f9c7c6
     }
   ],
   "idRanges": [
