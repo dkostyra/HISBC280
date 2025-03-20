@@ -6,9 +6,6 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
 
         {
             part(DocumentFilesFactbox; "CDC Document Files Factbox") { ApplicationArea = All; }
-            part(KVSDMSDocuments; KVSDMSDocumentsFactbox) { ApplicationArea = All; }
-
-
         }
         modify("KVSPSAADVWork Package Code")
         {
@@ -231,13 +228,8 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
     }
 
     trigger OnOpenPage()
-    var
-        CDCContiniaLicenseMgt: Codeunit "CDC Continia License Mgt.";
     begin
         TotalSalesAmount := CalcSalesAmountPSP();
-        CurrPage.KVSDMSDocuments.Page.SetSourceRecord(Rec);
-        if CDCContiniaLicenseMgt.HasLicenseAccessToDC() then
-            CurrPage.DocumentFilesFactbox.Page.SetRecId(Database::"KVSADVAdvance Planning Entry", Rec.RecordId, false);
     end;
 
 
@@ -258,8 +250,11 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
     end;
 
     trigger OnAfterGetCurrRecord()
+    var
+        CDCContiniaLicenseMgt: Codeunit "CDC Continia License Mgt.";
     begin
-        CurrPage.KVSDMSDocuments.Page.SetSourceRecord(Rec);
+        if CDCContiniaLicenseMgt.HasLicenseAccessToDC() then
+            CurrPage.DocumentFilesFactbox.Page.SetRecId(Database::"KVSADVAdvance Planning Entry", Rec.RecordId, false);
     end;
 
     var
