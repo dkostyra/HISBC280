@@ -232,8 +232,19 @@
       "name": "Handyman Field-Service Management for Dynamics 365 Business Central",
       "publisher": "GSGroup AS",
       "version": "2.0.0.20"
+    },
+    {
+      "id": "bde295aa-f0f1-4be9-9f14-9063e133abec",
+      "name": "GAEB Interface and Calculation",
+      "publisher": "Kumavision AG",
+      "version": "25.5.261.0"
+    },
+    {
+      "id": "f80755f2-ab16-45e6-a585-2278001e31af",
+      "name": "KUMAVISION project GAEB Bridge",
+      "publisher": "Kumavision AG",
+      "version": "25.2.0.0"
     }
-
   ],
   "idRanges": [
     {
