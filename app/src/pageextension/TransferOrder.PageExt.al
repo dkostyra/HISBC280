@@ -22,5 +22,18 @@ pageextension 50154 HISTransferOrder extends "Transfer Order"
                     "Line No." = field("Line No.");
             }
         }
+        addafter("Transfer-to Contact")
+        {
+            field("HISShip-to Customer No."; Rec."HISShip-to Customer No.")
+            {
+                ApplicationArea = All;
+                Caption = 'Ship-to Customer No.';
+            }
+            field("HISShip-to Customer Address"; Rec."HISShip-to Customer Address")
+            {
+                ApplicationArea = All;
+                Caption = 'Ship-to Code';
+            }
+        }
     }
 }

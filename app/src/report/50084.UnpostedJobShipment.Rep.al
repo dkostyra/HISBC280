@@ -745,7 +745,7 @@ report 50084 "HIS Unposted Job - Shipment"
             var
                 Language: Codeunit Language;
             begin
-                CurrReport.Language := Language.GetLanguageId("Language Code");
+                CurrReport.Language := Language.GetLanguageIdOrDefault("Language Code");
 
                 DocTextTranslation.GetLanguage("Language Code");
 

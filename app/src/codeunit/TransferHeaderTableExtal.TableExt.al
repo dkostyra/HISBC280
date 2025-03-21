@@ -49,5 +49,15 @@ tableextension 50019 "TransferHeader.TableExt.al" extends "Transfer Header"
             Caption = 'Work Status';
             DataClassification = CustomerContent;
         }
+        modify("Transfer-to Code")
+        {
+            trigger OnAfterValidate()
+            begin
+                if rec."HISShip-to Customer No." <> '' then
+                    rec.Validate("HISShip-to Customer No.");
+                if rec."HISShip-to Customer Address" <> '' then
+                    rec.Validate("HISShip-to Customer Address");
+            end;
+        }
     }
 }
