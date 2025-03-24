@@ -16328,6 +16328,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISItemAttributeValueList - Control HISSelectedKey - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3027528750 - Control 251997724 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3820934101">
+          <source>Shows remaining quantity of active Job Budget Lines.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISItemAvailByLocation - Control Job demand - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3027528750 - Control 251997724 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3820934101">
+          <source>Job demand</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISItemAvailByLocation - Control Job demand - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 709570435 - NamedType 3623905210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 709570435">
           <source>No PSP Header exists for Job %1</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -17078,6 +17088,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPostedSalesInvoiceSubform - Action HIS_OpenLinkedOrder - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3828381893 - Control 2239835931 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2367133653">
+          <source>Ship-to Customer Address</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPostedTrasferRecptLines - Control HISShipToCustomerAddress - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3828381893 - Control 3922357082 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2367133653">
+          <source>Ship-to Customer No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPostedTrasferRecptLines - Control HISShipToCustomerNo - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 2163745197 - Action 1922250458 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3353361819">
           <source>Lost</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -17538,10 +17558,30 @@
           <note from="Developer" annotates="general" priority="2">%1 = Customer No.</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISShipToAddressList - Method OnClosePage - NamedType CopyAdressQst</note>
         </trans-unit>
+        <trans-unit id="PageExtension 2196711192 - Control 2239835931 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 225830225">
+          <source>Ship-to Customer Address</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransferLines - Control HISShipToCustomerAddress - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2196711192 - Control 3922357082 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 225830225">
+          <source>Ship-to Customer No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransferLines - Control HISShipToCustomerNo - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1902814169 - Control 2205788654 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 66664215">
           <source>Comments</source>
           <note from="Developer" annotates="general" priority="2">Bemerkungen</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransferOrder - Control PSPCommentSheetView - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1902814169 - Control 1074984072 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 66664215">
+          <source>Ship-to Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransferOrder - Control HISShip-to Customer Address - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1902814169 - Control 2882562711 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 66664215">
+          <source>Ship-to Customer No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransferOrder - Control HISShip-to Customer No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 2168964159 - Action 2003963893 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1849231761">
           <source>View the list of pages that have been customized for the user role.</source>
@@ -21813,6 +21853,26 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTime Sheet Detail - Field HISWork Package Code - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 4120301889 - Field 3696864655 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 558353423">
+          <source>Ship-to Address Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTransferLine - Field HISShip-to Address Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 4120301889 - Field 2882562711 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 558353423">
+          <source>Ship-to Customer No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTransferLine - Field HISShip-to Customer No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2985039433 - Field 3696864655 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1903112923">
+          <source>Ship-to Address Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTransferRecptLine - Field HISShip-to Address Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2985039433 - Field 2882562711 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1903112923">
+          <source>Ship-to Customer No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTransferRecptLine - Field HISShip-to Customer No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2485117024 - Field 265339678 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 337631938">
           <source>All Vendors visible</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -22927,6 +22987,31 @@
           <source>Work Template</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISTimeSource - EnumValue WorkTemplate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2934706665 - EnumValue 545346504 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delivered</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISWorkStatus - EnumValue Delivered - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2934706665 - EnumValue 1985858733 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delivery Date confirmed</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISWorkStatus - EnumValue DeliveryDateConfirmed - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2934706665 - EnumValue 2671640037 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delivery Date deviating</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISWorkStatus - EnumValue DeliveryDateDeviating - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2934706665 - EnumValue 356416822 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>In Progress</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISWorkStatus - EnumValue InProgress - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2934706665 - EnumValue 144963103 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Released for Transfer</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISWorkStatus - EnumValue ReleasedForTransfer - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 3824382426 - EnumValue 1678521641 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3058911876">
           <source>Travel Expenses Vendor Name</source>
