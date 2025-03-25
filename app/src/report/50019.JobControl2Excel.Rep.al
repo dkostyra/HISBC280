@@ -19,7 +19,7 @@ report 50019 "HISJob Control 2 Excel"
             begin
                 Job.KVSPSASetSecurityFilterOnRespCenter();
                 JobReportingSetup.Get();
-                SetFilter(Status, '<>%1&', Enum::"Job Status"::Completed);
+                SetFilter(Status, '<>%1', Enum::"Job Status"::Completed);
                 Window.Open(
                   'Projektcontrolling Export' +
                   '@1@@@@@@@@@@@@@@@@@@@@@\');
