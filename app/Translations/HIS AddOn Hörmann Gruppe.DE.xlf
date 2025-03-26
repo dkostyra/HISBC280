@@ -10557,6 +10557,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISTVTimeCalculations - Method CheckDate - NamedType C_PSA_StartDateMissingErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3282823319 - Method 3826827021 - NamedType 1180359359" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Replace KVSPSACreatedAt with SystemCreatedAt in Agiles Workflow</source>
+          <target>Ersetzt KVSPSAErstellt am mit SystemErtellt am in aWF</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpgradeTagDefinition - Method ReplaceObsoleteCreatedOnInaWF - NamedType TagNameLok</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3801623964 - Method 2964737010 - NamedType 335623757" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 is related to %2 %3 and/or %5 is related to %2 %6. Your identification is setup to process from %2 %4.</source>
           <target>%1 bezieht sich auf %2 %3 und/oder %5 bezieht sich auf %2 %6. Ihre Identifikation ist so eingestellt, dass von %2 %4 verarbeitet wird.</target>
@@ -20396,6 +20402,18 @@
           <target>Einkauf (MW)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISOPP Vendor Ledger Entries - Control HISPurchase (LCY) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2902158871 - Action 345202923 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4123018908">
+          <source>VAT AT- VIES Declaration XML</source>
+          <target>Zusammenfassende Meldung XML</target>
+          <note from="Developer" annotates="general" priority="2">en-US=VAT - VIES Declaration XML|de-DE=Zusammenfassende Meldung AT</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISOPPFinance - Action HISVATVIESDeclarationXml - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2902158871 - Control 2731606405 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4123018908">
+          <source>aWF To-do Activities</source>
+          <target>aWF Aufgabenaktivitäten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISOPPFinance - Control aWF - To-do Activities - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1270601244 - Control 51948442 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1548000686">
           <source>Created by Username</source>

@@ -48,6 +48,15 @@ codeunit 50033 HISUpgradeTagDefinition
             UpgradeTag.SetUpgradeTag(RemoveAllowVATDateFromVATSetup());
         if not UpgradeTag.HasUpgradeTag(DeleteObsolteteCUFromDCTemplate()) then
             UpgradeTag.SetUpgradeTag(DeleteObsolteteCUFromDCTemplate());
+        if not UpgradeTag.HasUpgradeTag(ReplaceObsoleteCreatedOnInaWF()) then
+            UpgradeTag.SetUpgradeTag(ReplaceObsoleteCreatedOnInaWF());
+    end;
+
+    internal procedure ReplaceObsoleteCreatedOnInaWF(): Code[250]
+    var
+        TagNameLok: Label 'Replace KVSPSACreatedAt with SystemCreatedAt in Agiles Workflow';
+    begin
+        exit(TagNameLok);
     end;
 
     internal procedure DeleteObsolteteCUFromDCTemplate(): Code[250]
@@ -244,5 +253,6 @@ codeunit 50033 HISUpgradeTagDefinition
         PerCompanyUpgradeTags.Add(DeactivateVATPeriodControlInGLSetup());
         PerCompanyUpgradeTags.Add(RemoveAllowVATDateFromVATSetup());
         PerCompanyUpgradeTags.Add(DeleteObsolteteCUFromDCTemplate());
+        PerCompanyUpgradeTags.Add(ReplaceObsoleteCreatedOnInaWF());
     end;
 }
