@@ -99,9 +99,31 @@ codeunit 50030 "Upgrade Step1"
 
         // Delete obsolete CU from DC Template
         DeleteObsolteteCUFromDCTemplate();
+        // Replace obsolete Field KVSPSACreated at
+        ReplaceObsoleteCreatedOnInaWF();
         // ENDE
         if GuiAllowed then
             Message('Skript beendet');
+    end;
+
+    local procedure ReplaceObsoleteCreatedOnInaWF()
+    var
+        aWFTableCoditionLine: Record "aWF - Table Condition Line";
+        Purchheader: Record "Purchase Header";
+        UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
+        UpgradeTag: Codeunit "Upgrade Tag";
+        ToDoTemplateDataTransfer: DataTransfer;
+    begin
+        if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.ReplaceObsoleteCreatedOnInaWF()) then
+            exit;
+
+        ToDoTemplateDataTransfer.SetTables(Database::"aWF - Table Condition Line", Database::"aWF - Table Condition Line");
+        ToDoTemplateDataTransfer.AddSourceFilter(aWFTableCoditionLine.FieldNo("Table ID"), '%1', Database::"Purchase Header");
+        ToDoTemplateDataTransfer.AddSourceFilter(aWFTableCoditionLine.FieldNo("Field ID"), '%1', Purchheader.FieldNo("KVSPSACreated on"));
+        ToDoTemplateDataTransfer.AddConstantValue(Purchheader.FieldNo(SystemCreatedBy), aWFTableCoditionLine.FieldNo("Field ID"));
+        ToDoTemplateDataTransfer.CopyFields();
+
+        UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.ReplaceObsoleteCreatedOnInaWF());
     end;
 
     local procedure DeleteObsolteteCUFromDCTemplate();
