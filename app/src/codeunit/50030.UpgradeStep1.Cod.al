@@ -89,9 +89,10 @@ codeunit 50030 "Upgrade Step1"
         AllowZerberusStatusPendingInSAPSetup();
         // MWST Zeitraum kontrollieren DEAKTIVIERT
         DeactivateVATPeriodControlInGLSetup();
+
         // Remove Allow VAT Date from VATSetup
         RemoveAllowVATDateFromVATSetup();
-
+        RemoveAllowVATDateFromUserSetup();
 
         // Init Handyman Setup
 
@@ -154,7 +155,23 @@ codeunit 50030 "Upgrade Step1"
         if VATSetup."Allow VAT Date To" <> 0D then
             VATSetup."Allow VAT Date To" := 0D;
         VATSetup.Modify();
+
         UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.RemoveAllowVATDateFromVATSetup());
+    end;
+
+    local procedure RemoveAllowVATDateFromUserSetup()
+    var
+        UserSetup: Record "User Setup";
+        UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
+        UpgradeTag: Codeunit "Upgrade Tag";
+    begin
+        if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.RemoveAllowVATDateFromUserSetup()) then
+            exit;
+
+        UserSetup.Modifyall("Allow VAT Date From", 0D);
+        UserSetup.Modifyall("Allow VAT Date To", 0D);
+
+        UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.RemoveAllowVATDateFromUserSetup());
     end;
 
     local procedure DeactivateVATPeriodControlInGLSetup()
@@ -290,22 +307,44 @@ codeunit 50030 "Upgrade Step1"
     begin
         if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.UpdateReportSelections()) then
             exit;
+
+        UpdateReportSelection(ReportUsage::"VAT Statement", Report::"VAT Statement");
+        UpdateReportSelection(ReportUsage::"VAT Statement Schedule", Report::"VAT Statement Schedule");
+        UpdateReportSelection(ReportUsage::"Sales VAT Acc. Proof", Report::"G/L - VAT Reconciliation");
+        UpdateReportSelection(ReportUsage::Reminder, Report::KVSKBAReminder);
+        UpdateReportSelection(ReportUsage::"OPP-Advice", Report::"OPP Payment Advice");
+        UpdateReportSelection(ReportUsage::"OPP-Mandate", Report::"OPP SEPA DD Mandate");
+        UpdateReportSelection(ReportUsage::"OPP-BalAck_Cust", Report::"OPP Cust Balance Acknowledgt.");
+        UpdateReportSelection(ReportUsage::"OPP-BalAck_Vend", Report::"OPP Vend Balance Acknowledgt.");
+
         UpdateReportSelection(ReportUsage::KVSPSAPostedJobShipment, Report::"KVSPSAPosted Job - Shipment");
         UpdateReportSelection(ReportUsage::KVSPSAJobShipment, Report::"KVSPSAUnposted Job - Shipment");
+        UpdateReportSelection(ReportUsage::KVSPSAJobVendorShipment, Report::"KVSPSAUnposted Job - Shipment");
+        UpdateReportSelection(ReportUsage::KVSPSAPostedJobVendorShipment, Report::"KVSPSAPosted Job - Shipment");
+
         UpdateReportSelection(ReportUsage::"S.Quote", Report::KVSKBASalesQuote);
         UpdateReportSelection(ReportUsage::"S.Order", Report::KVSKBAOrderConfirmation);
         UpdateReportSelection(ReportUsage::"S.Invoice", Report::KVSKBASalesInvoice);
         UpdateReportSelection(ReportUsage::"KVSADVS.Adv.Invoice", Report::KVSKBASalesInvoice);
         UpdateReportSelection(ReportUsage::"KVSADVS.Adv.Cl.Cr.Memo", Report::KVSKBASalesInvoice);
+        UpdateReportSelection(ReportUsage::"S.Quote", Report::KVSKBASalesQuote);
+        UpdateReportSelection(ReportUsage::"S.Order", Report::KVSKBAOrderConfirmation);
+        UpdateReportSelection(ReportUsage::"S.Invoice", Report::KVSKBASalesInvoice);
+        UpdateReportSelection(ReportUsage::"S.Invoice Draft", Report::KVSKBASalesDraftInvoice);
         UpdateReportSelection(ReportUsage::"S.Cr.Memo", Report::KVSKBASalesCreditMemo);
         UpdateReportSelection(ReportUsage::"S.Shipment", Report::KVSKBASalesShipment);
         UpdateReportSelection(ReportUsage::"S.Blanket", Report::KVSKBABlanketSalesOrder);
         UpdateReportSelection(ReportUsage::"S.Arch.Quote", Report::KVSKBAArchivedSalesQuote);
         UpdateReportSelection(ReportUsage::"S.Arch.Order", Report::KVSKBAArchivedSalesOrder);
-        UpdateReportSelection(ReportUsage::"S.Return", Report::KVSKBASalesReturnReceipt);
+        UpdateReportSelection(ReportUsage::"S.Return", Report::KVSKBASalesReturnOrderConf);
+        UpdateReportSelection(ReportUsage::"Pro Forma S. Invoice", Report::KVSKBASalesProformainvoice);
+        UpdateReportSelection(ReportUsage::"KVSADVS.Adv.Cr.Memo", Report::KVSKBASalesCreditMemo);
+        //UpdateReportSelection(ReportUsage::HISSalesProFormaCreditMemo, Report::); // TODO HIS - füllen mit pro forma GS
+
         UpdateReportSelection(ReportUsage::"P.Quote", Report::KVSKBAPurchaseQuote);
         UpdateReportSelection(ReportUsage::"P.Order", Report::KVSKBAPurchaseOrder);
         UpdateReportSelection(ReportUsage::"P.Invoice", Report::KVSKBAPurchaseInvoice);
+
         UpdateReportSelection(ReportUsage::"P.Cr.Memo", Report::KVSKBAPurchaseCreditMemo);
         UpdateReportSelection(ReportUsage::"P.Receipt", Report::KVSKBAPurchaseReceipt);
         UpdateReportSelection(ReportUsage::"P.Blanket", Report::KVSKBABlanketPurchaseOrder);
@@ -313,6 +352,7 @@ codeunit 50030 "Upgrade Step1"
         UpdateReportSelection(ReportUsage::"P.Arch.Order", Report::KVSKBAArchivedPurchaseOrder);
         UpdateReportSelection(ReportUsage::"P.Ret.Shpt.", Report::KVSKBAPurchReturnShipment);
         UpdateReportSelection(ReportUsage::"P.Return", Report::KVSKBAPurchaseReturnOrder);
+
         UpdateReportSelection(ReportUsage::"SM.Quote", Report::KVSKBAServiceQuote);
         UpdateReportSelection(ReportUsage::"SM.Order", Report::KVSKBAServiceOrder);
         UpdateReportSelection(ReportUsage::"SM.Invoice", Report::KVSKBAServiceInvoice);
@@ -320,10 +360,14 @@ codeunit 50030 "Upgrade Step1"
         UpdateReportSelection(ReportUsage::"SM.Shipment", Report::KVSKBAServiceShipment);
         UpdateReportSelection(ReportUsage::"SM.Contract Quote", Report::KVSKBAServiceContractQuote);
         UpdateReportSelection(ReportUsage::"SM.Contract", Report::KVSKBAServiceContract);
+
         UpdateReportSelection(ReportUsage::"Phys.Invt.Order", Report::KVSKBATransferShipment);
-        UpdateReportSelection(ReportUsage::"Pro Forma S. Invoice", Report::KVSKBASalesProformainvoice);
-        UpdateReportSelection(ReportUsage::"KVSADVS.Adv.Cr.Memo", Report::KVSKBASalesCreditMemo);
-        UpdateReportSelection(ReportUsage::HISSalesProFormaCreditMemo, 0); // TODO HIS - füllen mit pro forma GS
+
+        UpdateReportSelection(ReportUsage::"Prod.Order", Report::"Prod. Order - Job Card");
+        UpdateReportSelection(ReportUsage::M1, Report::"Prod. Order - Job Card");
+        UpdateReportSelection(ReportUsage::M2, Report::"Prod. Order - Mat. Requisition");
+        UpdateReportSelection(ReportUsage::M3, Report::"Prod. Order - Shortage List");
+
         //UpdateReportSelection(ReportUsage::"Phys.Invt.Rec.",
 
         UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.UpdateReportSelections());

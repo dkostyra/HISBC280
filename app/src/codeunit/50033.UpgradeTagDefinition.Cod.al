@@ -73,6 +73,13 @@ codeunit 50033 HISUpgradeTagDefinition
         exit(TagNameLok);
     end;
 
+    internal procedure RemoveAllowVATDateFromUserSetup(): Code[250]
+    var
+        TagNameLok: Label 'Remove Allow VAT Date From and To in User Setup', Locked = true;
+    begin
+        exit(TagNameLok);
+    end;
+
     internal procedure DeactivateVATPeriodControlInGLSetup(): Code[250]
     var
         TagNameLok: Label 'Deactivate "Control VAT Period" in G/L Setup', Locked = true;
@@ -230,7 +237,6 @@ codeunit 50033 HISUpgradeTagDefinition
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
     local procedure OnGetPerCompanyUpgradeTagsUpgradeTag(var PerCompanyUpgradeTags: List of [Code[250]])
     begin
-
         PerCompanyUpgradeTags.Add(SetExtendedPurchasePrices());
         PerCompanyUpgradeTags.Add(SetExtendedSalesPrices());
         PerCompanyUpgradeTags.Add(DeleteEmptyItemPurchasePrices());
@@ -252,6 +258,7 @@ codeunit 50033 HISUpgradeTagDefinition
         PerCompanyUpgradeTags.Add(AllowZerberusStatusPendingInSAPSetup());
         PerCompanyUpgradeTags.Add(DeactivateVATPeriodControlInGLSetup());
         PerCompanyUpgradeTags.Add(RemoveAllowVATDateFromVATSetup());
+        PerCompanyUpgradeTags.Add(RemoveAllowVATDateFromUserSetup());
         PerCompanyUpgradeTags.Add(DeleteObsolteteCUFromDCTemplate());
         PerCompanyUpgradeTags.Add(ReplaceObsoleteCreatedOnInaWF());
     end;
