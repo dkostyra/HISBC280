@@ -28,9 +28,23 @@ codeunit 50123 UpdateNonstockFromExcelImport
     local procedure UpdateNonstockItemFromImport(var ImpNonstock: Record HISNonstockItemImport)
     var
         NonstockItem: Record "Nonstock Item";
+        NoOfRecords: Integer;
+        MyCounter: Integer;
+        window: Dialog;
+        WindowLbl: Label 'Importing #######1 of #######2 records';
     begin
+
+        NoOfRecords := ImpNonstock.Count;
+        if GuiAllowed then begin
+            window.Open(WindowLbl);
+            window.Update(2, NoOfRecords);
+        end;
+
         if ImpNonstock.FindSet() then
             repeat
+                MyCounter += 1;
+                if GuiAllowed then
+                    window.update(1, MyCounter);
                 NonstockItem.Reset();
                 Clear(NonstockItem);
                 if GetNonstockItem(NonstockItem, ImpNonstock."Vendor No.", ImpNonstock."Vendor Item No.") then
@@ -39,6 +53,8 @@ codeunit 50123 UpdateNonstockFromExcelImport
                     CreateNonstockItem(ImpNonstock, NonstockItem);
                 GetItemNoFromExistigItem(NonstockItem);
             until ImpNonstock.Next() = 0;
+        if GuiAllowed then
+            window.Close();
     end;
 
     local procedure GetItemNoFromExistigItem(var NonstockItem: Record "Nonstock Item")

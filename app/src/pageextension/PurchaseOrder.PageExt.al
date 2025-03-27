@@ -12,7 +12,7 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
                     exit;
                 if rec."KVSPSAJob No." <> xRec."KVSPSAJob No." then
                     if Job.Get(rec."KVSPSAJob No.") then begin
-                        rec.validate("Responsibility Center", Job."Person Responsible");
+                        rec.validate("Responsibility Center", Job."KVSPSAResponsibility Center");
                         rec.Modify();
                     end;
 
