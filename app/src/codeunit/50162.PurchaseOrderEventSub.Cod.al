@@ -4,6 +4,7 @@ codeunit 50162 HISPurchaseOrderEventSub
 
     var
         CompanyInformation: Record "Company Information";
+        KVSKBADocumentLineFormat: Record KVSKBADocumentLineFormat;
         HISMasterDocReportMgt: Codeunit HISMasterDocReportMgt;
         HISMasterDocSingleInstMgt: Codeunit HISMasterDocSingleInstMgt;
 
@@ -15,9 +16,35 @@ codeunit 50162 HISPurchaseOrderEventSub
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseOrder, OnBeforeAddDocHeader, '', false, false)]
     local procedure OnBeforeAddDocHeader(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var DocumentHeader: Record "Purchase Header"; var MasterDoc: Codeunit "KVSKBAMasterDoc")
+    var
+        PurchaseLine: Record "Purchase Line";
+        LastJobNo: Code[20];
     begin
         // Update/Init document info
         HISMasterDocSingleInstMgt.InitDocumentInfo();
+        if HISMasterDocSingleInstMgt.GetHidePrices() then begin
+            MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_UnitPriceCaptionToken(), '');
+            MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_AmountCaptionToken(), '');
+            MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_VAT_PrintTotalsToken(), '0');
+        end;
+
+        // Check for different JobNos in Lines
+        LastJobNo := '';
+        HISMasterDocSingleInstMgt.SetPrintJobNoInLines(false);
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", DocumentHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", DocumentHeader."No.");
+        PurchaseLine.SetFilter("Job No.", '<>%1', '');
+        if PurchaseLine.FindSet(false) then
+            repeat
+                if LastJobNo = '' then
+                    LastJobNo := PurchaseLine."Job No."
+                else
+                    if LastJobNo <> PurchaseLine."Job No." then begin
+                        HISMasterDocSingleInstMgt.SetPrintJobNoInLines(true);
+                        exit;
+                    end;
+            until PurchaseLine.Next() = 0;
     end;
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseOrder, OnBeforeCreateDocumentHeading, '', false, false)]
@@ -26,6 +53,27 @@ codeunit 50162 HISPurchaseOrderEventSub
         // Replace standart heading
         Handled := true;
         CreateDocumentHeadingHIS(DocumentHeaderBuffer, DocumentHeader, MasterDoc);
+    end;
+
+    // Document Lines
+
+    [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseOrder, OnBeforeAddDocumentLine, '', false, false)]
+    local procedure OnBeforeAddDocumentLine(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Purchase Header"; var DocumentLine: Record "Purchase Line"; var MasterDoc: Codeunit KVSKBAMasterDoc)
+    begin
+        if HISMasterDocSingleInstMgt.GetHidePrices() then begin
+            MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_DocLine_UnitPriceToken(), '');
+            MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_DocLine_LineAmountToken(), '');
+        end;
+    end;
+
+    [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseOrder, OnAfterAddDocumentLine, '', false, false)]
+    local procedure OnAfterAddDocumentLine(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Purchase Header"; var DocumentLine: Record "Purchase Line"; var MasterDoc: Codeunit KVSKBAMasterDoc)
+    begin
+        if HISMasterDocSingleInstMgt.GetPrintJobNoInLines() then
+            if DocumentLine."Job No." <> '' then
+                MasterDoc.AddDocLine_Text(DocumentHeaderBuffer, DocumentLineBuffer."Table Type", DocumentLineBuffer."Line No.", KVSKBADocumentLineType::CommentLine,
+                    CopyStr(DocumentLine.FieldCaption("Job No.") + ': ' + DocumentLine."Job No.", 1, 250),
+                    KVSKBADocumentLineFormat.GetLineFormatDefaultIndent(DocumentHeaderBuffer."Report ID", KVSKBADocumentLineType::CommentLine, DocumentLine.KVSKBAIndentation));
     end;
 
     // Document Footer
@@ -79,9 +127,10 @@ codeunit 50162 HISPurchaseOrderEventSub
                 DocHeader."HISVendor Quote No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         if DocHeader."KVSPSAJob No." <> '' then
-            MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
-                copystr(DocHeader.FieldCaption("KVSPSAJob No."), 1, 100), TempDocHdgBuffer.FormatDefault(),
-                DocHeader."KVSPSAJob No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+            if not HISMasterDocSingleInstMgt.GetPrintJobNoInLines() then
+                MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+                    copystr(DocHeader.FieldCaption("KVSPSAJob No."), 1, 100), TempDocHdgBuffer.FormatDefault(),
+                    DocHeader."KVSPSAJob No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         DocHeader.CalcFields("KVSPSAJob Description");
         if DocHeader."KVSPSAJob Description" <> '' then
