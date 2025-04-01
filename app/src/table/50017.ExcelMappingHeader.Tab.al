@@ -228,6 +228,13 @@ table 50017 "HISExcel Mapping Header"
             Caption = 'CSV Delimiter';
             ToolTip = 'Possible Values: Semicolon [;], Comma [,] and Pipe [|]. Only used vor CSV Import/Export.';
         }
+        field(47; "File Encoding"; Option)
+        {
+            Caption = 'File Encoding';
+            InitValue = WINDOWS;
+            OptionCaption = 'MS-DOS,UTF-8,UTF-16,WINDOWS';
+            OptionMembers = "MS-DOS","UTF-8","UTF-16",WINDOWS;
+        }
         field(50; Status; Option)
         {
             Caption = 'Status';
@@ -325,7 +332,7 @@ table 50017 "HISExcel Mapping Header"
     var
         ExMapLine: Record "HISExcel Mapping";
         TempExcelBuf: Record "Excel Buffer" temporary;
-        csvHandler: Codeunit "X2Excel CSV Handler";
+        csvHandler: Codeunit "HISX2Excel CSV Handler";
         ConfirmLbl: Label 'All Mapping Lines will be replaced. Do you want to continue?';
     begin
         rec.TestField("Header Row No.");
