@@ -26,6 +26,10 @@ pageextension 50069 "HISJob Journal" extends "Job Journal"
                 end;
             end;
         }
+        modify("Location Code")
+        {
+            Visible = true;
+        }
         addafter("No.")
         {
             field(HISGetObjectName; Rec.GetObjectName())

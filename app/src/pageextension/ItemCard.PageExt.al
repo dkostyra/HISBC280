@@ -8,6 +8,11 @@ pageextension 50014 "HISItem Card" extends "Item Card"
             {
                 ApplicationArea = All;
             }
+            field("Alternative Item No."; Rec."Alternative Item No.")
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
         }
         modify("Description 2")
         {
@@ -86,10 +91,7 @@ pageextension 50014 "HISItem Card" extends "Item Card"
 
         addlast(ItemTracking)
         {
-            field("Alternative Item No."; Rec."Alternative Item No.")
-            {
-                ApplicationArea = All;
-            }
+
             field("HISEPlan No."; Rec."HISEPlan No.")
             {
                 ApplicationArea = All;
