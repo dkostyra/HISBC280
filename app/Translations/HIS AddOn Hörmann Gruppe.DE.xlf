@@ -4455,6 +4455,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Detail Table No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 2364795791 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>File Encoding</source>
+          <target>Dateicodierung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field File Encoding - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 2364795791 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>MS-DOS,UTF-8,UTF-16,WINDOWS</source>
+          <target>MS-DOS,UTF-8,UTF-16,WINDOWS</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field File Encoding - Property OptionCaption</note>
+        </trans-unit>
         <trans-unit id="Table 2422338026 - Field 1596065452 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specify the row number where the data container begins.</source>
           <target>Gibt die Zeilennr. an, bei der in der Datei der Datencontailner beginnt.</target>
@@ -10533,6 +10545,12 @@
           <note from="Developer" annotates="general" priority="2">Sie dürfen für Ressource %1 keine Zeiten erfassen, buchen oder ändern.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISTimeManagement - Method CheckOtherResourceDimFilter - NamedType NoTimeEntryErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1747147213 - Method 1343326635 - NamedType 1456561386" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please check the Time Sheet, more than 24 hours have been recorded for at least 1 day.</source>
+          <target>Bitte prüfen Sie die Zeiterfassung, es wurden mehr als 24 Stunden an einem Tag erfasst. </target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISTimeSheetManagement - Method HISPSAOnBeforeSubmitLines - NamedType Max24HrsResDayErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1257745207 - NamedType 428548045" size-unit="char" translate="yes" xml:space="preserve">
           <source>There are multiple TE Employees with %1 = %2. This is not valid.</source>
           <target>Es gibt mehrere Reisekostenmitarbeiter, die im Feld %1 den Wert %2 haben. Dies darf nicht sein.</target>
@@ -10604,6 +10622,30 @@
           <target>-- %1: %2: Manuell abgeschlossen von %3 --</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISWorkflow Nofification Mgt. - Method CreateRecordNotesOnAfterCalcWorkflowStatus - NamedType ManualCompleteTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1919324211 - Method 2820259336 - NamedType 2902364427" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please specify csv delimiter in Field Delimiter</source>
+          <target>Bitte geben Sie das Trennzeichen für die csv Datei an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISX2Excel CSV Handler - Method ExportCSVFile - NamedType lblDelimiterError</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1919324211 - Method 3067363973 - NamedType 2902364427" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please specify csv delimiter in Field Delimiter</source>
+          <target>Bitte geben Sie das Trennzeichen für die csv Datei an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISX2Excel CSV Handler - Method ExportCSVFromExcelBuffer - NamedType lblDelimiterError</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1919324211 - Method 1592837505 - NamedType 2902364427" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please specify csv delimiter in Field Delimiter</source>
+          <target>Bitte geben Sie das Trennzeichen für die csv Datei an.q</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISX2Excel CSV Handler - Method ImportCSVToExcelBuffer - NamedType lblDelimiterError</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1919324211 - Method 2991249774 - NamedType 2902364427" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please specify csv delimiter in Field Delimiter</source>
+          <target>Bitte geben Sie das Trennzeichen für die csv Datei an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISX2Excel CSV Handler - Method ImportCSVWithBlob - NamedType lblDelimiterError</note>
         </trans-unit>
         <trans-unit id="Codeunit 1040453429 - NamedType 71578458" size-unit="char" translate="yes" xml:space="preserve">
           <source>No approval account was found.  This is required for the activated vacation approval.</source>
@@ -10767,23 +10809,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit UpdateNonstockFromExcelImport - Method OnRun - NamedType CancelLabel</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2233341061 - Method 2820259336 - NamedType 2902364427" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Please specify csv delimiter in Field "View Formula"</source>
-          <target>Bitte geben Sie das csv Trennzeichen (; oder ,) im Feld Ansichtsformel an</target>
+        <trans-unit id="Codeunit 4272042070 - Method 1922407460 - NamedType 1767065522" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Importing #######1 of #######2 records</source>
+          <target>Importiere #######1 von #######2 Datensätzen</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit X2Excel CSV Handler - Method ExportCSVFile - NamedType lblDelimiterError</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2233341061 - Method 3067363973 - NamedType 2902364427" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Please specify csv delimiter in Field "View Formula"</source>
-          <target>Bitte geben Sie das csv Trennzeichen (; oder ,) im Feld Ansichtsformel an</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit X2Excel CSV Handler - Method ExportCSVFromExcelBuffer - NamedType lblDelimiterError</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2233341061 - Method 1592837505 - NamedType 2902364427" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Please specify csv delimiter in Field "View Formula"</source>
-          <target>Bitte geben Sie das csv Trennzeichen (; oder ,) im Feld Ansichtsformel an</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit X2Excel CSV Handler - Method ImportCSVToExcelBuffer - NamedType lblDelimiterError</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit UpdateNonstockFromExcelImport - Method UpdateNonstockItemFromImport - NamedType WindowLbl</note>
         </trans-unit>
         <trans-unit id="Page 3436730465 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Add Contacts to Mailing Group</source>
