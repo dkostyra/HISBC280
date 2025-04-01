@@ -50,6 +50,11 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
         {
             Visible = true;
         }
+        modify("Ship-to Contact")
+
+        {
+            Editable = not Rec.HISFinishEntry or not GlobalUseFinishEntry or not (ShipToOptions <> ShipToOptions::"Custom Address");
+        }
         addafter("Quote No.")
         {
             field("HISVendor Quote No."; Rec."HISVendor Quote No.")
@@ -146,6 +151,7 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
                 {
                     ApplicationArea = All;
                 }
+
             }
         }
         addafter("Ship-to Contact")
