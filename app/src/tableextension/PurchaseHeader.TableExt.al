@@ -16,6 +16,20 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
                         Rec."HISCompany Contact No." := Contact."Company No.";
             end;
         }
+        modify("KVSPSAJob No.")
+        {
+            trigger OnAfterValidate()
+            var
+                JobLoc: Record Job;
+                Vend: Record Vendor;
+                UserMgt: Codeunit HISUserManagement;
+            begin
+                Vend.Get("Buy-from Vendor No.");
+                if JobLoc.Get(Rec."KVSPSAJob No.") then;
+                if "Responsibility Center" <> UserMgt.GetJobRespCenter(Enum::DocumentTypesResponsible::Purchase, JobLoc."KVSPSAResponsibility Center", Vend."Responsibility Center") then
+                    Rec.Validate("Responsibility Center", UserMgt.GetJobRespCenter(Enum::DocumentTypesResponsible::Purchase, JobLoc."KVSPSAResponsibility Center", Vend."Responsibility Center"));
+            end;
+        }
         modify("Posting Date")
         {
             trigger OnAfterValidate()
@@ -34,23 +48,6 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
                     Validate("Document Date", "Posting Date");
             end;
         }
-
-        modify("KVSPSAJob No.")
-        {
-            trigger OnAfterValidate()
-            var
-                PurchaseHeaderLoc: Record "Purchase Header";
-                UserMgt: Codeunit HISUserManagement;
-                JobLoc: Record Job;
-                Vend: record Vendor;
-            begin
-                Vend.Get("Buy-from Vendor No.");
-                PurchaseHeaderLoc := Rec;
-                IF "Responsibility Center" <> UserMgt.GetJobRespCenter(Enum::DocumentTypesResponsible::Purchase, JobLoc."KVSPSAResponsibility Center", Vend."Responsibility Center") THEN
-                    Rec.VALIDATE("Responsibility Center", UserMgt.GetJobRespCenter(Enum::DocumentTypesResponsible::Purchase, JobLoc."KVSPSAResponsibility Center", Vend."Responsibility Center"));
-            end;
-        }
-
         field(50000; HISFinishEntry; Boolean)
         {
             Caption = 'Finish Entry';
@@ -58,8 +55,8 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
 
             trigger OnValidate()
             var
-                ReleasePurchaseDocumentLoc: Codeunit "Release Purchase Document";
                 KVSKBAMandatoryFieldsLib: Codeunit KVSKBAMandatoryFieldsLib;
+                ReleasePurchaseDocumentLoc: Codeunit "Release Purchase Document";
             begin
                 if HISFinishEntry then begin
                     HISFinishEntry := false;
@@ -199,7 +196,7 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
 
             trigger OnValidate()
             begin
-                SetShipToAddressOnValidate(rec.FieldNo("HISShip-to Customer No."))
+                SetShipToAddressOnValidate(Rec.FieldNo("HISShip-to Customer No."))
             end;
         }
         field(50061; "HISShip-toCustomerAddress Code"; Code[10])
@@ -211,7 +208,7 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
 
             trigger OnValidate()
             begin
-                SetShipToAddressOnValidate(rec.FieldNo("HISShip-toCustomerAddress Code"));
+                SetShipToAddressOnValidate(Rec.FieldNo("HISShip-toCustomerAddress Code"));
             end;
         }
         field(50062; "HISShip-to Vendor No."; Code[20])
@@ -223,7 +220,7 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
 
             trigger OnValidate()
             begin
-                SetShipToAddressOnValidate(rec.FieldNo("HISShip-to Vendor No."));
+                SetShipToAddressOnValidate(Rec.FieldNo("HISShip-to Vendor No."));
             end;
         }
         field(50063; "HISShip-to Vendor Address Code"; Code[10])
@@ -235,7 +232,7 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
 
             trigger OnValidate()
             begin
-                SetShipToAddressOnValidate(rec.FieldNo("HISShip-to Vendor Address Code"));
+                SetShipToAddressOnValidate(Rec.FieldNo("HISShip-to Vendor Address Code"));
             end;
         }
         field(50064; "HISCustomer Reference"; Code[30])
@@ -518,38 +515,38 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
     local procedure SetShipToAddressOnValidate(pFieldNo: Integer)
     var
         rCustomer: Record Customer;
-        rVendor: Record Vendor;
-        rShipToAddress: Record "Ship-to Address";
         rVendorOrderAddress: Record "Order Address";
+        rShipToAddress: Record "Ship-to Address";
+        rVendor: Record Vendor;
     begin
         case pFieldNo of
-            rec.FieldNo("HISShip-to Customer No."):
+            Rec.FieldNo("HISShip-to Customer No."):
                 if rCustomer.Get("HISShip-to Customer No.") then begin
-                    rec.SetShipToAddress(rCustomer.Name, rCustomer."Name 2", rCustomer.Address, rCustomer."Address 2", rCustomer.City, rCustomer."Post Code", rCustomer.County, rCustomer."Country/Region Code");
-                    rec."HISShip-to Vendor No." := '';
-                    rec."HISShip-to Vendor Address Code" := '';
-                    rec."HISShip-toCustomerAddress Code" := '';
-                    rec."Ship-to Contact" := rCustomer.Contact;
+                    Rec.SetShipToAddress(rCustomer.Name, rCustomer."Name 2", rCustomer.Address, rCustomer."Address 2", rCustomer.City, rCustomer."Post Code", rCustomer.County, rCustomer."Country/Region Code");
+                    Rec."HISShip-to Vendor No." := '';
+                    Rec."HISShip-to Vendor Address Code" := '';
+                    Rec."HISShip-toCustomerAddress Code" := '';
+                    Rec."Ship-to Contact" := rCustomer.Contact;
                 end;
-            rec.FieldNo("HISShip-toCustomerAddress Code"):
+            Rec.FieldNo("HISShip-toCustomerAddress Code"):
                 if rShipToAddress.Get("HISShip-to Customer No.", "HISShip-toCustomerAddress Code") then begin
-                    rec.SetShipToAddress(rShipToAddress.Name, rShipToAddress."Name 2", rShipToAddress.Address, rShipToAddress."Address 2", rShipToAddress.City, rShipToAddress."Post Code", rShipToAddress.County, rShipToAddress."Country/Region Code");
-                    rec."HISShip-to Vendor No." := '';
-                    rec."HISShip-to Vendor Address Code" := '';
-                    rec."Ship-to Contact" := rShipToAddress.Contact;
+                    Rec.SetShipToAddress(rShipToAddress.Name, rShipToAddress."Name 2", rShipToAddress.Address, rShipToAddress."Address 2", rShipToAddress.City, rShipToAddress."Post Code", rShipToAddress.County, rShipToAddress."Country/Region Code");
+                    Rec."HISShip-to Vendor No." := '';
+                    Rec."HISShip-to Vendor Address Code" := '';
+                    Rec."Ship-to Contact" := rShipToAddress.Contact;
                 end;
-            rec.FieldNo("HISShip-to Vendor No."):
+            Rec.FieldNo("HISShip-to Vendor No."):
                 if rVendor.Get("HISShip-to Vendor No.") then begin
-                    rec.SetShipToAddress(rVendor.Name, rVendor."Name 2", rVendor.Address, rVendor."Address 2", rVendor.City, rVendor."Post Code", rVendor.County, rVendor."Country/Region Code");
-                    rec."HISShip-to Customer No." := '';
-                    rec."HISShip-toCustomerAddress Code" := '';
-                    rec."HISShip-to Vendor Address Code" := '';
-                    rec."Ship-to Contact" := rVendor.Contact;
+                    Rec.SetShipToAddress(rVendor.Name, rVendor."Name 2", rVendor.Address, rVendor."Address 2", rVendor.City, rVendor."Post Code", rVendor.County, rVendor."Country/Region Code");
+                    Rec."HISShip-to Customer No." := '';
+                    Rec."HISShip-toCustomerAddress Code" := '';
+                    Rec."HISShip-to Vendor Address Code" := '';
+                    Rec."Ship-to Contact" := rVendor.Contact;
                 end;
 
-            rec.FieldNo("HISShip-to Vendor Address Code"):
+            Rec.FieldNo("HISShip-to Vendor Address Code"):
                 if rVendorOrderAddress.Get("HISShip-to Vendor No.", "HISShip-to Vendor Address Code") then begin
-                    rec.SetShipToAddress(rVendorOrderAddress.Name, rVendorOrderAddress."Name 2", rVendorOrderAddress.Address, rVendorOrderAddress."Address 2", rVendorOrderAddress.City, rVendorOrderAddress."Post Code", rVendorOrderAddress.County, rVendorOrderAddress."Country/Region Code");
+                    Rec.SetShipToAddress(rVendorOrderAddress.Name, rVendorOrderAddress."Name 2", rVendorOrderAddress.Address, rVendorOrderAddress."Address 2", rVendorOrderAddress.City, rVendorOrderAddress."Post Code", rVendorOrderAddress.County, rVendorOrderAddress."Country/Region Code");
                     Rec."HISShip-to Customer No." := '';
                     Rec."HISShip-toCustomerAddress Code" := '';
                     Rec."Ship-to Contact" := rVendorOrderAddress.Contact;
