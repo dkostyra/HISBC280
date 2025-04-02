@@ -2,6 +2,10 @@ pageextension 50038 HISJobList extends "Job List"
 {
     layout
     {
+        modify("KVSPSA Responsibility Center")
+        {
+            Visible = true;
+        }
         addafter("Project Manager")
         {
             field("HISPost. Sales CrM. Amount Adv."; Rec.HISPostSalesCrMAmountAdv)

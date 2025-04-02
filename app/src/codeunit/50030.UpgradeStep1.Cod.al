@@ -1,4 +1,4 @@
-codeunit 50030 "Upgrade Step1"
+codeunit 50030 "HISUpgrade Step1"
 // Vor Migration im Altsystem
 // - ggf. Artikelpreise löschen ohne Artikelnummer mit Typ Artikel
 
@@ -102,9 +102,57 @@ codeunit 50030 "Upgrade Step1"
         DeleteObsolteteCUFromDCTemplate();
         // Replace obsolete Field KVSPSACreated at
         ReplaceObsoleteCreatedOnInaWF();
+        // Obsoletes Feld KVSKBAInternal ersetzen durch HISInternal
+        SetHISInternalFromKVSKBAInternalForContact();
+        // Create Job Queue Entries for TempVision
+        CreateJobQueueForTempvision();
+
         // ENDE
+
         if GuiAllowed then
             Message('Skript beendet');
+    end;
+
+    local procedure CreateJobQueueForTempvision()
+    var
+        JobQueueEntry: Record "Job Queue Entry";
+        UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
+        UpgradeTag: Codeunit "Upgrade Tag";
+    begin
+        exit;
+        if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.CreateJobQueueForTempvision()) then
+            exit;
+        if CompanyName in ['Hörmann Automationsservice',
+                           'Hörmann Energy Solutions',
+                           'Hörmann Kommunikation Netze',
+                           'Hörmann Logistik',
+                           'Hörmann Logistik Systeme AT',
+                           'Hörmann Warnsysteme'] then begin
+            JobQueueEntry.ScheduleJobQueueEntryForLater(70000, CurrentDateTime, 'TEMPVISION', 'IMPORT');
+            JobQueueEntry.ScheduleJobQueueEntryForLater(70000, CurrentDateTime, 'TEMPVISION', 'EXPORT');
+            JobQueueEntry.ScheduleJobQueueEntryForLater(70001, CurrentDateTime, 'TEMPVISION', '');
+            JobQueueEntry.ScheduleJobQueueEntryForLater(70004, CurrentDateTime, 'TEMPVISION', '');
+            JobQueueEntry.ScheduleJobQueueEntryForLater(60000, CurrentDateTime, 'TEMPVISION', '');
+        end;
+        UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.CreateJobQueueForTempvision());
+    end;
+
+    local procedure SetHISInternalFromKVSKBAInternalForContact()
+    var
+        Cont: Record Contact;
+        UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
+        UpgradeTag: Codeunit "Upgrade Tag";
+    begin
+        if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.SetHISInternalFromKVSKBAInternalForContact()) then
+            exit;
+
+        if Cont.FindSet(true) then
+            repeat
+                Cont.HISInternal := Cont."KVSKBA Internal";
+                Cont.Modify();
+            until Cont.Next() = 0;
+
+        UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.SetHISInternalFromKVSKBAInternalForContact());
     end;
 
     local procedure ReplaceObsoleteCreatedOnInaWF()
@@ -120,7 +168,7 @@ codeunit 50030 "Upgrade Step1"
 
         ToDoTemplateDataTransfer.SetTables(Database::"aWF - Table Condition Line", Database::"aWF - Table Condition Line");
         ToDoTemplateDataTransfer.AddSourceFilter(aWFTableCoditionLine.FieldNo("Table ID"), '%1', Database::"Purchase Header");
-        ToDoTemplateDataTransfer.AddSourceFilter(aWFTableCoditionLine.FieldNo("Field ID"), '%1', Purchheader.FieldNo("KVSPSACreated on"));
+        ToDoTemplateDataTransfer.AddSourceFilter(aWFTableCoditionLine.FieldNo("Field ID"), '%1', Purchheader.FieldNo("KVSPSACreated On"));
         ToDoTemplateDataTransfer.AddConstantValue(Purchheader.FieldNo(SystemCreatedBy), aWFTableCoditionLine.FieldNo("Field ID"));
         ToDoTemplateDataTransfer.CopyFields();
 
@@ -135,7 +183,7 @@ codeunit 50030 "Upgrade Step1"
     begin
         if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.DeleteObsolteteCUFromDCTemplate()) then
             exit;
-        DCTemplate.SETRANGE("Codeunit ID: After Step 1", 50002);
+        DCTemplate.SetRange("Codeunit ID: After Step 1", 50002);
         DCTemplate.ModifyAll("Codeunit ID: After Step 1", 0);
         UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.DeleteObsolteteCUFromDCTemplate());
     end;
@@ -168,8 +216,8 @@ codeunit 50030 "Upgrade Step1"
         if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.RemoveAllowVATDateFromUserSetup()) then
             exit;
 
-        UserSetup.Modifyall("Allow VAT Date From", 0D);
-        UserSetup.Modifyall("Allow VAT Date To", 0D);
+        UserSetup.ModifyAll("Allow VAT Date From", 0D);
+        UserSetup.ModifyAll("Allow VAT Date To", 0D);
 
         UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.RemoveAllowVATDateFromUserSetup());
     end;

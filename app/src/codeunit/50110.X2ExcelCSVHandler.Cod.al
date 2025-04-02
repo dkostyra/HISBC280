@@ -102,32 +102,43 @@ codeunit 50110 "HISX2Excel CSV Handler"
         TempCSVBuffer: Record "CSV Buffer" temporary;
         TempBlob: Codeunit "Temp Blob";
         InS: InStream;
-        InStream: InStream;
+        //InStream: InStream;
         OutS: OutStream;
         lblDelimiterError: Label 'Please specify csv delimiter in Field Delimiter';
         Filename: Text;
 
+
     begin
+        GlobalLanguage(1031);
         if (ExMapHeader."CSV Delimiter" <> ';') and (ExMapHeader."CSV Delimiter" <> ',') and (ExMapHeader."CSV Delimiter" <> '|') then
             Error(lblDelimiterError);
         if UploadIntoStream('CSV File', '', '', Filename, InS) then begin
-
-            TempBlob.CreateOutStream(OutS);
-            CopyStream(OutS, InS);
-
-            InS.ResetPosition();
             case ExMapHeader."File Encoding" of
                 ExMapHeader."File Encoding"::WINDOWS:
-                    TempBlob.CreateInStream(InStream, TextEncoding::Windows);
+                    TempBlob.CreateOutStream(OutS, TextEncoding::Windows);
                 ExMapHeader."File Encoding"::"UTF-8":
-                    TempBlob.CreateInStream(InStream, TextEncoding::UTF8);
+                    TempBlob.CreateOutStream(OutS, TextEncoding::UTF8);
                 ExMapHeader."File Encoding"::"MS-DOS":
-                    TempBlob.CreateInStream(InStream, TextEncoding::MSDos);
+                    TempBlob.CreateOutStream(OutS, TextEncoding::MSDos);
                 ExMapHeader."File Encoding"::"UTF-16":
-                    TempBlob.CreateInStream(InStream, TextEncoding::UTF16);
+                    TempBlob.CreateOutStream(OutS, TextEncoding::UTF16);
 
             end;
-            TempCSVBuffer.LoadDataFromStream(InStream, CopyStr(ExMapHeader."CSV Delimiter", 1, 1), '"');
+            CopyStream(OutS, InS);
+
+            case ExMapHeader."File Encoding" of
+                ExMapHeader."File Encoding"::WINDOWS:
+                    TempBlob.CreateInStream(InS, TextEncoding::Windows);
+                ExMapHeader."File Encoding"::"UTF-8":
+                    TempBlob.CreateInStream(InS, TextEncoding::UTF8);
+                ExMapHeader."File Encoding"::"MS-DOS":
+                    TempBlob.CreateInStream(InS, TextEncoding::MSDos);
+                ExMapHeader."File Encoding"::"UTF-16":
+                    TempBlob.CreateInStream(InS, TextEncoding::UTF16);
+
+            end;
+
+            TempCSVBuffer.LoadDataFromStream(InS, CopyStr(ExMapHeader."CSV Delimiter", 1, 1), '"');
 
 
             if TempCSVBuffer.FindSet() then

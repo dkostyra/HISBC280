@@ -8,6 +8,10 @@ pageextension 50109 "HISContact Card" extends "Contact Card"
             {
                 ApplicationArea = All;
             }
+            field(HISInternal; Rec.HISInternal)
+            {
+                ApplicationArea = All;
+            }
             field(HISSystemCreatedBy; UserManagement.GetUserByID(Rec.SystemCreatedBy))
             {
                 ApplicationArea = All;

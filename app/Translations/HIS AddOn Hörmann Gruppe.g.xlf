@@ -8813,10 +8813,20 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISTVTimeCalculations - Method CheckDate - NamedType C_PSA_StartDateMissingErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3282823319 - Method 378889219 - NamedType 1180359359" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Creates Job Queue Entries for TempVision Codeunits</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpgradeTagDefinition - Method CreateJobQueueForTempvision - NamedType TagNameLok</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3282823319 - Method 3826827021 - NamedType 1180359359" size-unit="char" translate="yes" xml:space="preserve">
           <source>Replace KVSPSACreatedAt with SystemCreatedAt in Agiles Workflow</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpgradeTagDefinition - Method ReplaceObsoleteCreatedOnInaWF - NamedType TagNameLok</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3282823319 - Method 775796989 - NamedType 1180359359" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set HIS Internal from obsolete Field KVSKBA Internal for Contacts</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpgradeTagDefinition - Method SetHISInternalFromKVSKBAInternalForContact - NamedType TagNameLok</note>
         </trans-unit>
         <trans-unit id="Codeunit 3801623964 - Method 2964737010 - NamedType 335623757" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 is related to %2 %3 and/or %5 is related to %2 %6. Your identification is setup to process from %2 %4.</source>
@@ -17857,6 +17867,11 @@
           <source>Blocked</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISContact - Field HISBlocked - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1648717998 - Field 3611317511 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3993128796">
+          <source>Internal</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISContact - Field HISInternal - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1648717998 - Field 3969427497 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3993128796">
           <source>Last Date Purchase</source>

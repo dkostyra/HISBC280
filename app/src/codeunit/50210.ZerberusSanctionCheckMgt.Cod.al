@@ -558,9 +558,9 @@ codeunit 50210 HISZerberusSanctionCheckMgt
 
     local procedure FullCheck()
     var
-        TempCustomerLoc: Record Customer temporary;
+        CustomerLoc: Record Customer;
         SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
-        TempVendorLoc: Record Vendor temporary;
+        VendorLoc: Record Vendor;
         LastTransactionNoLoc: Code[20];
     begin
         LastTransactionNoLoc := '';
@@ -571,12 +571,12 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         // Fill Protocoll
         CurrTransactionNo := GetNextTransactionNo();
         TransactionBlockArr[1] := CurrTransactionNo;
-        if FillProtocolFromVend(TempVendorLoc) then
+        if FillProtocolFromVend(VendorLoc) then
             Commit();
         // Check Customer
         // Fill Protocoll
         CurrTransactionNo := GetNextTransactionNo();
-        if FillProtocolFromCust(TempCustomerLoc) then
+        if FillProtocolFromCust(CustomerLoc) then
             Commit();
         TransactionBlockArr[2] := CurrTransactionNo;
 

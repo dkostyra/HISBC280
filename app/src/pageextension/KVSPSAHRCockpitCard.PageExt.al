@@ -4,7 +4,7 @@ pageextension 50238 "HISKVSPSAHR Cockpit Card" extends "KVSPSAHR Cockpit Card"
     {
         modify("User ID")
         {
-            Editable = (Rec.Type = Rec.Type::New) and not EditSAPFields;
+            Editable = true;
         }
 
         modify(Gender)

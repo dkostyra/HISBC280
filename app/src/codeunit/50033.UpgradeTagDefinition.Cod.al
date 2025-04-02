@@ -1,5 +1,12 @@
 codeunit 50033 HISUpgradeTagDefinition
 {
+    internal procedure ActivateContinia(): Code[250]
+    var
+        TagNameTok: Label 'HIS Activate Continia', Locked = true;
+    begin
+        exit(TagNameTok);
+    end;
+
     internal procedure AddAllUpgradeTagsForInstallCompany()
     var
         UpgradeTag: Codeunit "Upgrade Tag";
@@ -50,39 +57,15 @@ codeunit 50033 HISUpgradeTagDefinition
             UpgradeTag.SetUpgradeTag(DeleteObsolteteCUFromDCTemplate());
         if not UpgradeTag.HasUpgradeTag(ReplaceObsoleteCreatedOnInaWF()) then
             UpgradeTag.SetUpgradeTag(ReplaceObsoleteCreatedOnInaWF());
+        if not UpgradeTag.HasUpgradeTag(SetHISInternalFromKVSKBAInternalForContact()) then
+            UpgradeTag.SetUpgradeTag(SetHISInternalFromKVSKBAInternalForContact());
+        if not UpgradeTag.HasUpgradeTag(CreateJobQueueForTempvision()) then
+            UpgradeTag.SetUpgradeTag(CreateJobQueueForTempvision());
     end;
 
-    internal procedure ReplaceObsoleteCreatedOnInaWF(): Code[250]
+    internal procedure CreateJobQueueForTempvision(): Code[250]
     var
-        TagNameLok: Label 'Replace KVSPSACreatedAt with SystemCreatedAt in Agiles Workflow';
-    begin
-        exit(TagNameLok);
-    end;
-
-    internal procedure DeleteObsolteteCUFromDCTemplate(): Code[250]
-    var
-        TagNameLok: Label 'Remove Codeunit 50002 in Step1 from CDC Template', Locked = true;
-    begin
-        exit(TagNameLok);
-    end;
-
-    internal procedure RemoveAllowVATDateFromVATSetup(): Code[250]
-    var
-        TagNameLok: Label 'Remove Allow VAT Date From and To in VAT Setup', Locked = true;
-    begin
-        exit(TagNameLok);
-    end;
-
-    internal procedure RemoveAllowVATDateFromUserSetup(): Code[250]
-    var
-        TagNameLok: Label 'Remove Allow VAT Date From and To in User Setup', Locked = true;
-    begin
-        exit(TagNameLok);
-    end;
-
-    internal procedure DeactivateVATPeriodControlInGLSetup(): Code[250]
-    var
-        TagNameLok: Label 'Deactivate "Control VAT Period" in G/L Setup', Locked = true;
+        TagNameLok: Label 'Creates Job Queue Entries for TempVision Codeunits';
     begin
         exit(TagNameLok);
     end;
@@ -94,65 +77,9 @@ codeunit 50033 HISUpgradeTagDefinition
         exit(TagNameLok);
     end;
 
-    internal procedure InitHandymanSetup(): Code[250]
+    internal procedure CheckNewPriceLists(): Code[250]
     var
-        TagNameLok: Label 'HIS InitHandymanSetup', Locked = true;
-    begin
-        exit(TagNameLok);
-    end;
-
-    internal procedure ReplaceObsoleteFieldsInaWF(): Code[250]
-    var
-        TagNameLok: Label 'HIS ReplaceObsoleteFieldsInaWF', Locked = true;
-    begin
-        exit(TagNameLok);
-    end;
-
-    internal procedure InitHRFieldSettingSetup(): Code[250]
-    var
-        TagNameLok: Label 'HIS Init HR Fieldsetting Setup', Locked = true;
-    begin
-        exit(TagNameLok);
-    end;
-
-    internal procedure UpdateJobQueue(): Code[250]
-    var
-        TagNameLok: Label 'HIS Update Job Queue for SAP Absence', Locked = true;
-    begin
-        exit(TagNameLok);
-    end;
-
-    internal procedure UpdateJobs(): Code[250]
-    var
-        TagNameLok: Label 'HIS Update Adv. Planning Level in Jobs to "Job"', Locked = true;
-    begin
-        exit(TagNameLok);
-    end;
-
-    internal procedure UpdateReportSelections(): Code[250]
-    var
-        TagNameLok: Label 'HIS Update Report Selections to Master Layout', Locked = true;
-    begin
-        exit(TagNameLok);
-    end;
-
-    internal procedure UpdatePurchSetup(): Code[250]
-    var
-        TagNameTok: Label 'HIS Update Purchases & Payables Setup', Locked = true;
-    begin
-        exit(TagNameTok);
-    end;
-
-    internal procedure UpdateSalesSetup(): Code[250]
-    var
-        TagNameTok: label 'HIS Update Sales & Receivables Setup', Locked = true;
-    begin
-        exit(TagNameTok);
-    end;
-
-    internal procedure UpdateGLAccountSetup(): Code[250]
-    var
-        TagNameTok: Label 'HIS Update G/L Account Setup', Locked = true;
+        TagNameTok: Label 'HIS Check and activate new price list', Locked = true;
     begin
         exit(TagNameTok);
     end;
@@ -164,32 +91,67 @@ codeunit 50033 HISUpgradeTagDefinition
         exit(TagNameTok);
     end;
 
-    internal procedure ActivateContinia(): Code[250]
+    internal procedure DeactivateVATPeriodControlInGLSetup(): Code[250]
     var
-        TagNameTok: Label 'HIS Activate Continia', Locked = true;
+        TagNameLok: Label 'Deactivate "Control VAT Period" in G/L Setup', Locked = true;
+    begin
+        exit(TagNameLok);
+    end;
+
+    internal procedure DeleteEmptyItemPurchasePrices(): Code[250]
+    var
+        TagNameTok: Label 'HIS Delete empty Purchase prices', Locked = true;
     begin
         exit(TagNameTok);
     end;
 
-    internal procedure UpdateaWFJobQueue(): Code[250]
+    internal procedure DeleteObsolteteCUFromDCTemplate(): Code[250]
     var
-        TagNameTok: Label 'HIS Update aWF Job Queue', Locked = true;
+        TagNameLok: Label 'Remove Codeunit 50002 in Step1 from CDC Template', Locked = true;
     begin
-        exit(TagNameTok);
+        exit(TagNameLok);
     end;
 
-    internal procedure UpdateJobsSetup(): Code[250]
+    internal procedure InitHandymanSetup(): Code[250]
     var
-        TagNameTok: Label 'HIS Update Jobs Setup', Locked = true;
+        TagNameLok: Label 'HIS InitHandymanSetup', Locked = true;
     begin
-        exit(TagNameTok);
+        exit(TagNameLok);
     end;
 
-    internal procedure UpdateCompanyInformation(): Code[250]
+    internal procedure InitHRFieldSettingSetup(): Code[250]
     var
-        TagNameTok: Label 'HIS Update Company Information', Locked = true;
+        TagNameLok: Label 'HIS Init HR Fieldsetting Setup', Locked = true;
     begin
-        exit(TagNameTok);
+        exit(TagNameLok);
+    end;
+
+    internal procedure RemoveAllowVATDateFromUserSetup(): Code[250]
+    var
+        TagNameLok: Label 'Remove Allow VAT Date From and To in User Setup', Locked = true;
+    begin
+        exit(TagNameLok);
+    end;
+
+    internal procedure RemoveAllowVATDateFromVATSetup(): Code[250]
+    var
+        TagNameLok: Label 'Remove Allow VAT Date From and To in VAT Setup', Locked = true;
+    begin
+        exit(TagNameLok);
+    end;
+
+    internal procedure ReplaceObsoleteCreatedOnInaWF(): Code[250]
+    var
+        TagNameLok: Label 'Replace KVSPSACreatedAt with SystemCreatedAt in Agiles Workflow';
+    begin
+        exit(TagNameLok);
+    end;
+
+    internal procedure ReplaceObsoleteFieldsInaWF(): Code[250]
+    var
+        TagNameLok: Label 'HIS ReplaceObsoleteFieldsInaWF', Locked = true;
+    begin
+        exit(TagNameLok);
     end;
 
     internal procedure SetExtendedPurchasePrices(): Code[250]
@@ -206,20 +168,6 @@ codeunit 50033 HISUpgradeTagDefinition
         exit(TagNameTok);
     end;
 
-    internal procedure UpdateAdditions(): Code[250]
-    var
-        TagNameTok: Label 'HIS Update Additions', Locked = true;
-    begin
-        exit(TagNameTok);
-    end;
-
-    internal procedure DeleteEmptyItemPurchasePrices(): Code[250]
-    var
-        TagNameTok: Label 'HIS Delete empty Purchase prices', Locked = true;
-    begin
-        exit(TagNameTok);
-    end;
-
     internal procedure SetFeatureToNewPriceLogic(): Code[250]
     var
         TagNameTok: Label 'HIS Set Feature to new Price logic', Locked = true;
@@ -227,9 +175,79 @@ codeunit 50033 HISUpgradeTagDefinition
         exit(TagNameTok);
     end;
 
-    internal procedure CheckNewPriceLists(): Code[250]
+    internal procedure SetHISInternalFromKVSKBAInternalForContact(): Code[250]
     var
-        TagNameTok: Label 'HIS Check and activate new price list', Locked = true;
+        TagNameLok: Label 'Set HIS Internal from obsolete Field KVSKBA Internal for Contacts';
+    begin
+        exit(TagNameLok);
+    end;
+
+    internal procedure UpdateAdditions(): Code[250]
+    var
+        TagNameTok: Label 'HIS Update Additions', Locked = true;
+    begin
+        exit(TagNameTok);
+    end;
+
+    internal procedure UpdateaWFJobQueue(): Code[250]
+    var
+        TagNameTok: Label 'HIS Update aWF Job Queue', Locked = true;
+    begin
+        exit(TagNameTok);
+    end;
+
+    internal procedure UpdateCompanyInformation(): Code[250]
+    var
+        TagNameTok: Label 'HIS Update Company Information', Locked = true;
+    begin
+        exit(TagNameTok);
+    end;
+
+    internal procedure UpdateGLAccountSetup(): Code[250]
+    var
+        TagNameTok: Label 'HIS Update G/L Account Setup', Locked = true;
+    begin
+        exit(TagNameTok);
+    end;
+
+    internal procedure UpdateJobQueue(): Code[250]
+    var
+        TagNameLok: Label 'HIS Update Job Queue for SAP Absence', Locked = true;
+    begin
+        exit(TagNameLok);
+    end;
+
+    internal procedure UpdateJobs(): Code[250]
+    var
+        TagNameLok: Label 'HIS Update Adv. Planning Level in Jobs to "Job"', Locked = true;
+    begin
+        exit(TagNameLok);
+    end;
+
+    internal procedure UpdateJobsSetup(): Code[250]
+    var
+        TagNameTok: Label 'HIS Update Jobs Setup', Locked = true;
+    begin
+        exit(TagNameTok);
+    end;
+
+    internal procedure UpdatePurchSetup(): Code[250]
+    var
+        TagNameTok: Label 'HIS Update Purchases & Payables Setup', Locked = true;
+    begin
+        exit(TagNameTok);
+    end;
+
+    internal procedure UpdateReportSelections(): Code[250]
+    var
+        TagNameLok: Label 'HIS Update Report Selections to Master Layout', Locked = true;
+    begin
+        exit(TagNameLok);
+    end;
+
+    internal procedure UpdateSalesSetup(): Code[250]
+    var
+        TagNameTok: Label 'HIS Update Sales & Receivables Setup', Locked = true;
     begin
         exit(TagNameTok);
     end;
@@ -251,7 +269,7 @@ codeunit 50033 HISUpgradeTagDefinition
         PerCompanyUpgradeTags.Add(UpdateGLAccountSetup());
         PerCompanyUpgradeTags.Add(UpdateReportSelections());
         PerCompanyUpgradeTags.Add(UpdateJobs());
-        PerCompanyUpgradeTags.add(UpdateJobQueue());
+        PerCompanyUpgradeTags.Add(UpdateJobQueue());
         PerCompanyUpgradeTags.Add(InitHRFieldSettingSetup());
         PerCompanyUpgradeTags.Add(ReplaceObsoleteFieldsInaWF());
         PerCompanyUpgradeTags.Add(InitHandymanSetup());
@@ -261,5 +279,7 @@ codeunit 50033 HISUpgradeTagDefinition
         PerCompanyUpgradeTags.Add(RemoveAllowVATDateFromUserSetup());
         PerCompanyUpgradeTags.Add(DeleteObsolteteCUFromDCTemplate());
         PerCompanyUpgradeTags.Add(ReplaceObsoleteCreatedOnInaWF());
+        PerCompanyUpgradeTags.Add(SetHISInternalFromKVSKBAInternalForContact());
+        PerCompanyUpgradeTags.Add(CreateJobQueueForTempvision());
     end;
 }

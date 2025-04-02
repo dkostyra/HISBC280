@@ -114,6 +114,10 @@ tableextension 50079 HISContact extends Contact
             Editable = false;
             FieldClass = FlowField;
         }
+        field(50026; HISInternal; Boolean)
+        {
+            Caption = 'Internal';
+        }
         field(90000; "HISVendor No. Filter"; Code[20])
         {
             CalcFormula = lookup("Contact Business Relation"."No." where("Contact No." = field("No."),

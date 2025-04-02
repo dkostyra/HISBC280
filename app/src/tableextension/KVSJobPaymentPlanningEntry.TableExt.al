@@ -9,6 +9,13 @@ tableextension 50040 HISKVSJobPaymentPlanningEntry extends KVSPSAJobPaymentPlann
                 HISSetCustRefForJobPlanEntry(Rec);
             end;
         }
+        modify("Source Work Package Code")
+        {
+            trigger OnAfterValidate()
+            begin
+                HISSetCustRefForJobPlanEntry(Rec);
+            end;
+        }
         modify("Milestone Passed")
         {
             trigger OnAfterValidate()
@@ -139,6 +146,7 @@ tableextension 50040 HISKVSJobPaymentPlanningEntry extends KVSPSAJobPaymentPlann
         if KVSPSAJobPSPLine.FindFirst() then begin
             JobPlanEntry."HISCustomer Reference No." := KVSPSAJobPSPLine."HISCustomer Reference";
             JobPlanEntry.Description := KVSPSAJobPSPLine.Description;
+            JobPlanEntry."HISDescription 2" := KVSPSAJobPSPLine."Description 2";
         end else begin
             KVSPSAJobPSPLine.SetRange("Phase Code"); // Phase, task, step added - Work package alone may not be unique enough
             KVSPSAJobPSPLine.SetRange("Task Code");
