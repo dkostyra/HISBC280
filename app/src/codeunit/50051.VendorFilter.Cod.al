@@ -24,7 +24,7 @@ codeunit 50051 HISVendorFilter
         rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
             Contact.FilterGroup := 50000;
-            Contact.SetRange("KVSKBA Internal", false);
+            Contact.SetRange("HISInternal", false);
             Contact.FilterGroup := 0;
         end;
     end;
