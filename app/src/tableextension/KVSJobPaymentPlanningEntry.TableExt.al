@@ -131,6 +131,12 @@ tableextension 50040 HISKVSJobPaymentPlanningEntry extends KVSPSAJobPaymentPlann
         }
     }
 
+    trigger OnModify()
+    begin
+        if (Rec.Description = '') or (Rec."HISCustomer Reference No." = '') then
+            HISSetCustRefForJobPlanEntry(Rec);
+    end;
+
     local procedure HISSetCustRefForJobPlanEntry(var JobPlanEntry: Record KVSPSAJobPaymentPlanningEntry)
     var
         KVSPSAJobPSPLine: Record KVSPSAJobPSPLine;
@@ -175,5 +181,4 @@ tableextension 50040 HISKVSJobPaymentPlanningEntry extends KVSPSAJobPaymentPlann
             Rec."Step Code" := FromJobPlanningEntry."Step Code";
         end;
     end;
-
 }
