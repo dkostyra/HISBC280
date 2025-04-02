@@ -1,0 +1,267 @@
+codeunit 50158 HISUpgradeStep2
+
+{
+    trigger OnRun()
+    var
+        ConfirmMgt: Codeunit "Confirm Management";
+    begin
+        if ConfirmMgt.GetResponseOrDefault('Dieser Upgrade Step muss für jeden Mandanten separat ausgeführt werden. Möchten Sie starten?', true) then
+            PerformUpgradeStep2();
+    end;
+
+    local procedure ActivateContinia()
+    var
+        // UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
+        // UpgradeTag: Codeunit "Upgrade Tag";
+        ConfirmMgt: Codeunit "Confirm Management";
+        ContiniaSetup: Page "CSC Solution Mgt. (Onprem)";
+    begin
+        // if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.ActivateContinia()) then
+        //     exit;
+        if not ConfirmMgt.GetResponseOrDefault('Möchten Sie Continia Lösungen aktivieren?', false) then
+            exit;
+        ContiniaSetup.RunModal();
+        // UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.ActivateContinia());
+    end;
+
+    local procedure CheckNewPriceLists();
+    var
+        PriceListHeader: Record "Price List Header";
+        PriceListLine: Record "Price List Line";
+        // UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
+        // UpgradeTag: Codeunit "Upgrade Tag";
+        ConfirmMgt: Codeunit "Confirm Management";
+        PriceListManagement: Codeunit "Price List Management";
+        CountAllCustomers, CountAllVendors, NoOfPriceListHeaders : Integer;
+    begin
+        // if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.CheckNewPriceLists()) then
+        //     exit;
+        if ConfirmMgt.GetResponseOrDefault('Preise bereinigen und prüfen?', true) then
+            exit;
+        PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::Vendor);
+        PriceListLine.SetRange("Source No.", '');
+        if not PriceListLine.IsEmpty then begin
+            CountAllVendors := PriceListLine.Count();
+            PriceListLine.ModifyAll("Source Type", PriceListLine."Source Type"::"All Vendors");
+        end;
+        Message('%1 Preislistenzeilen ohne Kreditor auf "Alle Kreditoren" umgestellt', CountAllVendors);
+
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::Customer);
+        PriceListLine.SetRange("Source No.", '');
+        if not PriceListLine.IsEmpty then begin
+            CountAllCustomers := PriceListLine.Count();
+            PriceListLine.ModifyAll("Source Type", PriceListLine."Source Type"::"All Customers");
+        end;
+        Message('%1 Preislistenzeilen ohne Debitor auf "Alle Debitoren" umgestellt', CountAllCustomers);
+
+        if PriceListHeader.FindSet() then begin
+            NoOfPriceListHeaders := PriceListHeader.Count();
+            repeat
+                PriceListManagement.ActivateDraftLines(PriceListHeader);
+            until PriceListHeader.Next() = 0;
+        end;
+        Message('Es wurden für %1 Preislistenköpfe die Preiszeilen aktiviert', NoOfPriceListHeaders);
+
+        // UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.CheckNewPriceLists());
+    end;
+
+    local procedure CreateJobQueueForTempvision()
+    var
+        JobQueueEntry: Record "Job Queue Entry";
+        ConfirmMgt: Codeunit "Confirm Management";
+    // UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
+    // UpgradeTag: Codeunit "Upgrade Tag";
+    begin
+        // if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.CreateJobQueueForTempvision()) then
+        //     exit;
+        if CompanyName in ['Hörmann Automationsservice',
+                           'Hörmann Energy Solutions',
+                           'Hörmann Kommunikation Netze',
+                           'Hörmann Logistik',
+                           'Hörmann Logistik Systeme AT',
+                           'Hörmann Warnsysteme'] then
+            if ConfirmMgt.GetResponseOrDefault('Möchten Sie die TempVision Job Queues einrichten?', true) then begin
+
+                JobQueueEntry.ScheduleJobQueueEntryForLater(70000, CurrentDateTime, 'TEMPVISION', 'IMPORT');
+                JobQueueEntry.ScheduleJobQueueEntryForLater(70000, CurrentDateTime, 'TEMPVISION', 'EXPORT');
+                JobQueueEntry.ScheduleJobQueueEntryForLater(70001, CurrentDateTime, 'TEMPVISION', '');
+                JobQueueEntry.ScheduleJobQueueEntryForLater(70004, CurrentDateTime, 'TEMPVISION', '');
+                JobQueueEntry.ScheduleJobQueueEntryForLater(60000, CurrentDateTime, 'TEMPVISION', '');
+            end;
+        // UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.CreateJobQueueForTempvision());
+    end;
+
+    // Unterstützes Setup
+
+    local procedure CreateOPPSetup()
+    var
+        // UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
+        // UpgradeTag: Codeunit "Upgrade Tag";
+        ConfirmMgt: Codeunit "Confirm Management";
+        OPPAnalysisTools: Codeunit "OPP Analysis Tools";
+        OPPFATools: Codeunit "OPP FA Tools";
+        oppPaymentExport: Codeunit "OPP Pmt. Export Tools";
+        oppPaymentImport: Codeunit "OPP Pmt. Import Tools";
+    begin
+        // if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.CreateOPPSetup()) then
+        //     exit;
+        if ConfirmMgt.GetResponseOrDefault('Möchten Sie OPP Zahlungsimport Einrichtungsdaten erstellen?', true) then
+            oppPaymentImport.Installation_Initialize();
+        if ConfirmMgt.GetResponseOrDefault('Möchten Sie OPP Zahlungsexport Einrichtungsdaten erstellen?', true) then
+            oppPaymentExport.SetupPaymentExport();
+        if ConfirmMgt.GetResponseOrDefault('Möchten Sie OPP Anlagen Einrichtungsdaten erstellen?', true) then
+            OPPFATools.SetupFA();
+        if ConfirmMgt.GetResponseOrDefault('Möchten Sie OPP Bilanz und Umsatzsteuer Einrichtungsdaten erstellen?', true) then
+            OPPAnalysisTools.SetupAnalysis();
+        // UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.CreateOPPSetup());
+    end;
+
+    local procedure InitHandymanSetup()
+    var
+        HandySetup: Record "GSG Handyman Add-in Settings";
+        ConfirmMgt: Codeunit "Confirm Management";
+    // UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
+    // UpgradeTag: Codeunit "Upgrade Tag";
+    begin
+        // if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.InitHandymanSetup()) then
+        //     exit;
+        if HandySetup.Get() then
+            // UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.InitHandymanSetup());
+            exit;
+        if ConfirmMgt.GetResponseOrDefault('Möchten Sie Handyman Setup initialisieren?', true) then begin
+            HandySetup.Init();
+            HandySetup.Insert(true);
+        end;
+        // UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.InitHandymanSetup());
+    end;
+
+    local procedure PerformUpgradeStep2()
+    begin
+        // Nach migration
+
+        // - Funktionsverwaltung neue Preisfindung aktivieren und Daten migrieren
+        SetFeatureToNewPriceLogic();
+
+        // - Preise ohne Kreitor müssen auf "Alle Kreditoren" umgestellt werden
+        // - Preise ohne Debitor müssen auf "Alle Debitoren" umgestellt werden
+        // - Die Preislisteköpfe müssen über Funktion geprüft werden.
+        CheckNewPriceLists();
+
+        // - Zuschlagsberechnung
+        UpdateAdditions();
+
+        // - Firmendaten Benutzuererfahrung auf Premium setzen.
+        UpdateCompanyInformation();
+
+        // - Aufgabenwarteschlangenposten für aWF
+        // Workflow Einirchtung Funktion Aufgabenwarteschlangenposten initialisieren
+        UpdateaWFJobQueue();
+
+        // - OPPlus aktivieren
+        // Continia Lösungsverwaltung Lösung OPPlus aktivieren
+        // Mandant Art Produktiv checken
+        ActivateContinia();
+
+        // - OPPLus Lizenzinformationen Aktionen Module einrichten
+        // Zlg. Import Einrichtungsdaten erstellen überall wo es geht
+        CreateOPPSetup();
+        // - Benutzerkarte Kontakt-Email (macht Thomas)
+
+        // - 2 E-Mail Konten einrichten
+        // SMTP-Konten Anonym
+        // - Kontoname Benutzer
+        // Absendder Akt. benutzer
+        //ServerURL  owa.ad-hac.eu
+        // Port 25
+        // Auth Anonymous
+        // kein SSL
+        // Standard ist Benutzer Konto, nicht anonym
+        //noreply@hoermann-grupe.com für Anonym
+
+        //CreateSMTPMailConfig();
+
+        // Init Handyman Setup
+
+        InitHandymanSetup();
+
+        CreateJobQueueForTempvision();
+
+        // ENDE
+
+        if GuiAllowed then
+            Message('Skript beendet');
+    end;
+
+    // Kann nicht automatisiert erfolgen
+    local procedure SetFeatureToNewPriceLogic();
+    var
+        FeatureDataUpdateStatus: Record "Feature Data Update Status";
+        // UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
+        // UpgradeTag: Codeunit "Upgrade Tag";
+        ConfirmMgt: Codeunit "Confirm Management";
+        FeatureMgt: Codeunit "Feature Management Facade";
+    begin
+        // if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.SetFeatureToNewPriceLogic()) then
+        //     exit;
+        if ConfirmMgt.GetResponseOrDefault('Neues Feature Preisfindung aktivieren?', true) then
+            exit;
+        if FeatureDataUpdateStatus.Get('SalesPrices', CompanyName) then
+            if FeatureDataUpdateStatus."Feature Status" in
+              [FeatureDataUpdateStatus."Feature Status"::Incomplete,
+               FeatureDataUpdateStatus."Feature Status"::Pending] then
+                FeatureMgt.Update(FeatureDataUpdateStatus);
+        // UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.SetFeatureToNewPriceLogic());
+    end;
+
+    local procedure UpdateAdditions()
+
+    var
+        // UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
+        // UpgradeTag: Codeunit "Upgrade Tag";
+        ConfirmMgt: Codeunit "Confirm Management";
+    begin
+        // if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.UpdateAdditions()) then
+        // exit;
+        if ConfirmMgt.GetResponseOrDefault('Möchten Sie die Zuschläge aktualisieren?', true) then
+            exit;
+        Report.RunModal(Report::HISUpdateAddition, true, false);
+        // UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.UpdateAdditions());
+    end;
+
+    // Manuell starten
+    local procedure UpdateaWFJobQueue()
+    var
+        aWFSetup: Record "aWF - Workflow Setup";
+        // UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
+        // UpgradeTag: Codeunit "Upgrade Tag";
+        ConfirmMgt: Codeunit "Confirm Management";
+    begin
+        // if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.UpdateaWFJobQueue()) then
+        //     exit;
+        if not ConfirmMgt.GetResponseOrDefault('Möchten Sie die aWF Workflow Aufgabenwarteschlangenposten erzeugen?', false) then
+            exit;
+        aWFSetup.CreateCueSetup();
+        // UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.UpdateaWFJobQueue());
+    end;
+
+    local procedure UpdateCompanyInformation()
+    var
+        CompInf: Record "Company Information";
+        ApplicationAreaMgmtFacade: Codeunit "Application Area Mgmt. Facade";
+        // UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
+        // UpgradeTag: Codeunit "Upgrade Tag";
+        ConfirmMgt: Codeunit "Confirm Management";
+        Experience: Text;
+    begin
+        // if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.UpdateCompanyInformation()) then
+        //     exit;
+        if not ConfirmMgt.GetResponseOrDefault('Möchten Sie in den Firmendaten die Benutzererfahrung ändern?', false) then
+            exit;
+        if CompInf.Get() then begin
+            ApplicationAreaMgmtFacade.GetExperienceTierCurrentCompany(Experience);
+            ApplicationAreaMgmtFacade.LookupExperienceTier(Experience);
+        end;
+        // UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.UpdateCompanyInformation());
+    end;
+}
