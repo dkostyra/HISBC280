@@ -2,6 +2,13 @@ pageextension 50190 HISKVSPSAJobPaymPlanningChart extends KVSPSAJobPaymentPlanni
 {
     layout
     {
+        addafter(Description)
+        {
+            field("HISDescription 2"; Rec."HISDescription 2")
+            {
+                ApplicationArea = All;
+            }
+        }
         addafter(WorkPackageCode)
         {
             field("HISG/L Account No."; Rec."HISG/L Account No.")
