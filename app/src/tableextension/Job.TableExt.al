@@ -358,6 +358,11 @@ tableextension 50038 HISJob extends Job
             DataClassification = CustomerContent;
             TableRelation = KVSKBAProductCommissionGroup;
         }
+        field(50079; "HISNo. of AGV"; Integer)
+        {
+            Caption = 'No. of AGV';
+            DataClassification = CustomerContent;
+        }
         field(50080; "HISNo. of Ports"; Decimal)
         {
             Caption = 'No. of Ports';
@@ -410,6 +415,11 @@ tableextension 50038 HISJob extends Job
             Caption = 'PL IT Name';
             Editable = false;
             FieldClass = FlowField;
+        }
+        field(50089; "HISNo. of Pick-Robots"; integer)
+        {
+            Caption = 'No. of Pick-Robots';
+            DataClassification = CustomerContent;
         }
         field(50090; "HISAudit Result"; Decimal)
         {

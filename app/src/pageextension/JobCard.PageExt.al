@@ -377,6 +377,16 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     ApplicationArea = All;
                     Visible = HLGFieldVisible;
                 }
+                field("HISNo. of Pick-Robots"; Rec."HISNo. of Pick-Robots")
+                {
+                    ApplicationArea = All;
+                    Visible = HLGFieldVisible;
+                }
+                field("HISNo. of AGV"; Rec."HISNo. of AGV")
+                {
+                    ApplicationArea = All;
+                    Visible = HLGFieldVisible;
+                }
                 field(HISPenalized; Rec.HISPenalized)
                 {
                     ApplicationArea = All;
