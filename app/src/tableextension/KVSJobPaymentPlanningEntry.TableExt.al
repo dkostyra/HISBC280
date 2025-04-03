@@ -133,7 +133,7 @@ tableextension 50040 HISKVSJobPaymentPlanningEntry extends KVSPSAJobPaymentPlann
 
     trigger OnModify()
     begin
-        if (Rec.Description = '') or (Rec."HISCustomer Reference No." = '') then
+        if (Rec.Description = '') or (Rec."HISCustomer Reference No." = '') and (Rec."Work Package Code" <> '') then
             HISSetCustRefForJobPlanEntry(Rec);
     end;
 
