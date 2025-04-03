@@ -71,4 +71,26 @@ codeunit 50012 "HIS Events"
         ToSalesHeader."HISFinish Entry" := false;
         ToSalesHeader."HISUnpDocument to archive ECM" := false;
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSATime Sheet Management", KVSPSAOnAfterOnCopyPrevTimeSheetLinesOnBeforeCopyLineTimeSheetManagement, '', false, false)]
+    local procedure "KVSPSATime Sheet Management_KVSPSAOnAfterOnCopyPrevTimeSheetLinesOnBeforeCopyLineTimeSheetManagement"(var TimeSheetLine: Record "Time Sheet Line"; Job: Record Job; var IsHandled: Boolean)
+    var
+        NewTimesheetLine: Record "Time Sheet Line";
+    begin
+        // Nur erste Spalten des vorherigen Nachweises kopieren
+        NewTimesheetLine.Init();
+        NewTimesheetLine."Line No." := TimesheetLine."Line No.";
+        NewTimesheetLine.Validate("Time Sheet Starting Date", TimesheetLine."Time Sheet Starting Date");
+        NewTimesheetLine.Validate(Type, TimeSheetLine.Type);
+        NewTimesheetLine.Validate("Job No.", TimeSheetLine."Job No.");
+        NewTimesheetLine.Validate("Job Task No.", TimeSheetLine."Job Task No.");
+        NewTimesheetLine.Validate("Work Type Code", TimeSheetLine."Work Type Code");
+        NewTimesheetLine.Description := TimeSheetLine.Description;
+        NewTimesheetLine.Validate("KVSPSAPhase Code", TimeSheetLine."KVSPSAPhase Code");
+        NewTimesheetLine.Validate("KVSPSAWork Package Code", TimeSheetLine."KVSPSAWork Package Code");
+        NewTimesheetLine."KVSPSAJob Description" := TimeSheetLine."KVSPSAJob Description";
+
+        TimeSheetLine := NewTimesheetLine;
+        TimeSheetLine.Modify();
+    end;
 }

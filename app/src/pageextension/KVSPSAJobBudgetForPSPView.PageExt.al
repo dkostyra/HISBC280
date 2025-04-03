@@ -1,7 +1,13 @@
 pageextension 50224 HISKVSPSAJobBudgetForPSPView extends KVSPSAJobBudgetForPSPView
 {
+
     layout
     {
+        modify(WorkTypeCode)
+        {
+            Visible = true;
+        }
+
         addafter(Priority)
         {
             field("HISSupplement Number"; Rec."HISSupplement Number")
@@ -189,7 +195,6 @@ pageextension 50224 HISKVSPSAJobBudgetForPSPView extends KVSPSAJobBudgetForPSPVi
                 ApplicationArea = All;
                 Caption = 'Modified by Username';
             }
-
         }
     }
     actions
