@@ -119,7 +119,8 @@ tableextension 50143 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
 
     trigger OnInsert()
     begin
-        CheckSAPInterfaceActive();
+        if Rec.Type = Rec.Type::New then
+            CheckSAPInterfaceActive();
     end;
 
     var
