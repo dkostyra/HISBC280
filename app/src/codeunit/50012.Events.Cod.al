@@ -79,6 +79,7 @@ codeunit 50012 "HIS Events"
     begin
         // Nur erste Spalten des vorherigen Nachweises kopieren
         NewTimesheetLine.Init();
+        NewTimesheetLine.Validate("Time Sheet No.", TimesheetLine."Time Sheet No.");
         NewTimesheetLine."Line No." := TimesheetLine."Line No.";
         NewTimesheetLine.Validate("Time Sheet Starting Date", TimesheetLine."Time Sheet Starting Date");
         NewTimesheetLine.Validate(Type, TimeSheetLine.Type);
