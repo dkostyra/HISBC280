@@ -2,7 +2,7 @@
   "id": "598290e2-a4b7-4545-9b5e-cd2e9b19d9db",
   "name": "HIS AddOn Agiles",
   "publisher": "Hörmann Informationssysteme",
-  "version": "25.2.0.20250121",
+  "version": "25.5.0.20250404",
   "brief": "Agiles Fields",
   "description": "Fields in Agiles, App as Runtime",
   "privacyStatement": "https://www.hoermann-gruppe.com/de/datenschutz",
@@ -38,7 +38,7 @@
      ],
   "screenshots": [],
   "platform": "25.0.0.0",
-  "application": "25.2.0.0",
+  "application": "25.5.0.0",
  
   "features": [
     "TranslationFile", 
