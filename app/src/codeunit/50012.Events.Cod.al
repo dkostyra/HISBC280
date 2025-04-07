@@ -93,4 +93,12 @@ codeunit 50012 "HIS Events"
         TimeSheetLine := NewTimesheetLine;
         TimeSheetLine.Modify();
     end;
+
+    [Obsolete('Delete after correct setup of continia settings', '25.5')]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"CSC Localization Management", OnAfterGetLocalization, '', false, false)]
+    local procedure SetLocalizationIfEmptyAfterGetLocalization(var Localization: Code[50])
+    begin
+        if Localization = '' then
+            Localization := 'DE';
+    end;
 }

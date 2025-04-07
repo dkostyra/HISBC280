@@ -157,7 +157,18 @@ codeunit 50121 HISExtPSAJobPSPLine
         JobPSPLine."Work Status" := WorkPackage."HISWork Status";
 
         JobPSPLine.HISAddendum := WorkPackage.HISAddendum;
+        // TODO HIS: an andere Stelle verlagern, wird bei Anlage PSP im Nachhinein nochmals geprüft und erzeugt Fehler
+        //JobPSPLine."Sales Budget Blocked" := WorkPackage."HISSales Budget Blocked";
+    end;
 
-        JobPSPLine."Sales Budget Blocked" := WorkPackage."HISSales Budget Blocked";
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSACopyPSPTemplateMgmt, KVSPSAOnAfterCopyPSPLineFromTemplate, '', false, false)]
+    local procedure KVSPSAOnAfterCopyPSPLineFromTemplate(var JobPSPLineTemplate: Record "KVSPSA Job PSP Line Template"; var NewJobPSPLine: Record KVSPSAJobPSPLine)
+    var
+        WorkPackage: Record "KVSPSAWork Package";
+    begin
+        if JobPSPLineTemplate.Type <> JobPSPLineTemplate.Type::"Work Package" then
+            exit;
+        if WorkPackage.Get(JobPSPLineTemplate."No.") then
+            NewJobPSPLine."Sales Budget Blocked" := WorkPackage."HISSales Budget Blocked";
     end;
 }

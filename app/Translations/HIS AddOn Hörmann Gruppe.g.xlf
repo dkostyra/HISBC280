@@ -16748,6 +16748,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJob Forecast List - Action HISJobReporting - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1604351236 - Control 1296115914 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 137809926">
+          <source>Specifies the location that will be used to filter the entries in the window.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJob Inventory Take - Control LoationFilter - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1604351236 - Control 1296115914 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 137809926">
+          <source>Location Filter</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJob Inventory Take - Control LoationFilter - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1027987267 - Action 3974670016 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 313949797">
           <source>Update Job Budget Lines</source>
           <note from="Developer" annotates="general" priority="2"></note>
