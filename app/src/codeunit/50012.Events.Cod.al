@@ -101,4 +101,11 @@ codeunit 50012 "HIS Events"
         if Localization = '' then
             Localization := 'DE';
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAAdvancePaymentPlanMgt, KVSPSAOnBeforeModifySalesLine, '', false, false)]
+
+    local procedure MyProcedure(JobPaymentPlanningEntry: Record KVSPSAJobPaymentPlanningEntry; var SalesLine: Record "Sales Line")
+    begin
+        // TODO HIS: Implement Transfer of HIS Fields
+    end;
 }

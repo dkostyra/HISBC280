@@ -139,6 +139,8 @@ codeunit 50158 HISUpgradeStep2
     local procedure PerformUpgradeStep2()
     begin
         // Nach migration
+        // Anzahlungszeilen Typ Verkauf in Zahlungsplan kopieren
+        MovePrepaymentLines();
 
         // - Funktionsverwaltung neue Preisfindung aktivieren und Daten migrieren
         SetFeatureToNewPriceLogic();
@@ -263,5 +265,78 @@ codeunit 50158 HISUpgradeStep2
             ApplicationAreaMgmtFacade.LookupExperienceTier(Experience);
         end;
         // UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.UpdateCompanyInformation());
+    end;
+
+    local procedure MovePrepaymentLines()
+    var
+        AdvLine: Record "KVSADVAdvance Planning Entry";
+        PayLine: Record KVSPSAJobPaymentPlanningEntry;
+        WorkPackage: Record "KVSPSAWork Package";
+        ConfirmMgt: Codeunit "Confirm Management";
+    begin
+        AdvLine.SetRange("Planing Type", 3);
+        AdvLine.SetRange("Source Account Type", AdvLine."Source Account Type"::Customer);
+        if AdvLine.FindSet(true) then begin
+            if not ConfirmMgt.GetResponseOrDefault('Möchten Sie %1 Anzahlungszeilen Typ Verkauf in den Zahlplan übernehmen?', false) then
+                exit;
+
+            repeat
+                PayLine.Init();
+                PayLine.SetSkipMessage(true);
+                PayLine."Bill-to Customer No." := AdvLine."Source Account No.";
+                //PayLine."Currency Code" := AdvLine.
+                PayLine.Description := AdvLine.Description;
+                Payline."Dimension Set ID" := AdvLine."Dimension Set ID";
+                //PayLine."Doc. Line No. (Re-Calc.)" := AdvLine.
+                //PayLine."Doc. No. (Re-Calc.)"
+                //PayLine."Doc. Type (Re-Calc.)"
+                PayLine."Invoice Date (Planned)" := AdvLine."Date of Invoice";
+                PayLine."Invoice Line No." := AdvLine."Source Line No.";
+                PayLine."Invoice No." := AdvLine."Advance Invoice No.";
+                PayLine."Invoice Type" := PayLine."Invoice Type"::"G/L Account";
+                PayLine."Is Milestone" := AdvLine."KVSPSAADVMilestone passed";
+                PayLine."Job No." := AdvLine."Job No.";
+                PayLine."Job Responsible" := AdvLine."Person Responsible";
+                PayLine."Milestone Passed" := AdvLine."KVSPSAADVMilestone passed";
+                PayLine."Net Amount" := AdvLine."Adv.Amount";
+                PayLine."Net Amount (LCY)" := AdvLine."Adv.Amount (LCY)";
+                //PayLine."No. of Invoice" := AdvLine.
+                PayLine."Payment Terms Code" := AdvLine."Payment Terms Code";
+                PayLine."Phase Code" := AdvLine."KVSPSAADVPhase Code";
+                PayLine."Planning Type" := PayLine."Planning Type"::Invoice;
+                PayLine."PSPJob Budget Name" := AdvLine.KVSPSAADVPSPJobBudgetName;
+                PayLine."PSPLine No." := AdvLine."KVSPSAADVPSPLineNo.";
+                PayLine."PSPVersion No." := AdvLine."KVSPSAADVPSPVersionNo.";
+                PayLine."Rate %" := AdvLine."Percent of Amount";
+                //PayLine."Refer to Sales" := AdvLine.
+                //PayLine."Refer to Sales (Re-Calc.)"
+                PayLine."Sell-to Customer No." := AdvLine."Source Account No.";
+                PayLine."Shortcut Dimension 1 Code" := AdvLine."Shortcut Dimension 1 Code";
+                PayLine."Shortcut Dimension 2 Code" := AdvLine."Shortcut Dimension 2 Code";
+                PayLine."Source Invoicing Type" := PayLine."Source Invoicing Type"::Milestone;
+                PayLine."Source Phase Code" := AdvLine."KVSPSAADVPhase Code";
+                PayLine."Source Step Code" := AdvLine."KVSPSAADVStep Code";
+                PayLine."Source Subtype" := PayLine."Source Subtype"::"PSP-Line";
+                PayLine."Source Task Code" := AdvLine."KVSPSAADVTask Code";
+                PayLine."Source Work Package Code" := AdvLine."KVSPSAADVWork Package Code";
+                if WorkPackage.Get(AdvLine."KVSPSAADVWork Package Code") then
+                    PayLine."Source WP Description" := WorkPackage.Description;
+                PayLine."Step Code" := AdvLine."KVSPSAADVStep Code";
+                PayLine."Task Code" := AdvLine."KVSPSAADVTask Code";
+                //PayLine."Transfer in Invoice Suggestion" := 
+                PayLine."Work Package Code" := AdvLine."KVSPSAADVWork Package Code";
+                if WorkPackage.Get(AdvLine."KVSPSAADVWork Package Code") then
+                    PayLine."WP Description" := WorkPackage.Description;
+                PayLine."HISCustomer Reference No." := AdvLine."HISCustomer Reference No.";
+                PayLine."HISDescription 2" := AdvLine."Description 2";
+                PayLine."HISG/L Account No." := AdvLine."HISG/L Account No.";
+                PayLine."HISGuarantee Statement No." := AdvLine."HISGuarantee Statement No.";
+                PayLine."HISMilestone Date" := AdvLine."HISMilestone Date";
+                PayLine."HISMilestone UserID" := AdvLine."HISMilestone UserID";
+                PayLine."HISPurch. Inv. Posting Date" := AdvLine."HISPurch. Inv. Posting Date";
+                PayLine.insert();
+
+            until AdvLine.next() = 0;
+        end;
     end;
 }
