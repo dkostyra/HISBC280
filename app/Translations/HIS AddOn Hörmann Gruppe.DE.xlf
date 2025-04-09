@@ -10407,6 +10407,30 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSAP Execute Import HR Data - NamedType C_XMLError</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2371345612 - Method 956930792 - NamedType 2511267075" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Web Service Connection established</source>
+          <target>Verbindung mit Webdienst hergestellt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSAP Execute Import HR Data - Method RunImport - NamedType IncomingRequestLabel</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2371345612 - Method 956930792 - NamedType 1358130648" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calling XMLPort HISImport HR Cockpit Data</source>
+          <target>XML Port Import HR Cockpitdaten gestartet</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSAP Execute Import HR Data - Method RunImport - NamedType CallingXMLPortLabel</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2371345612 - Method 956930792 - NamedType 626813522" size-unit="char" translate="yes" xml:space="preserve">
+          <source>XMLPort Error: %1</source>
+          <target>XMLPort Fehler: %1</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSAP Execute Import HR Data - Method RunImport - NamedType XMLPortErrorLabel</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2371345612 - Method 956930792 - NamedType 3888314285" size-unit="char" translate="yes" xml:space="preserve">
+          <source>XMLPort Success</source>
+          <target>XMLPort erfogreich ausgeführt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSAP Execute Import HR Data - Method RunImport - NamedType XMLPortSuccess</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1626445738 - NamedType 3767940711" size-unit="char" translate="yes" xml:space="preserve">
           <source>No records found for export</source>
           <target>Keine Datensätze zum Einlesen gefunden.</target>
@@ -18994,8 +19018,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">XmlPort HISImport HR Cockpit Data - Property Caption</note>
         </trans-unit>
         <trans-unit id="XmlPort 1024275488 - Method 3956036725 - NamedType 2511267075" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Incoming Request</source>
-          <target>Eingehende Anfrage</target>
+          <source>XMLPort Incoming Request</source>
+          <target>XMLPort Eingehende Anfrage</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">XmlPort HISImport HR Cockpit Data - Method OnInitXmlPort - NamedType IncomingRequestLabel</note>
         </trans-unit>
