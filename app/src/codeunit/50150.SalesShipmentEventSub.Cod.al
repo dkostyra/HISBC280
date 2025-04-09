@@ -14,6 +14,14 @@ codeunit 50150 HISSalesShipmentEventSub
     begin
         // Update/Init document info
         HISMasterDocSingleInstMgt.InitDocumentInfo();
+        HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
+
+        // Replace/Hide Captions
+        if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then begin
+            MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_Shipment_OrderQuantityCaptionToken(), '');
+            MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_Shipment_ShippedQuantityCaptionToken(), '');
+            MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_Shipment_OutstandingQuantityCaptionToken(), '');
+        end;
     end;
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesShipment, OnBeforeCreateDocumentHeading, '', false, false)]
@@ -24,11 +32,34 @@ codeunit 50150 HISSalesShipmentEventSub
         CreateDocumentHeadingHIS(DocumentHeaderBuffer, DocumentHeader, MasterDoc);
     end;
 
+    // Document Line
+
+    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesShipment, OnBeforeAddDocumentLine, '', false, false)]
+    local procedure KVSPSAOnBeforeAddDocumentLine(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Sales Shipment Header"; var DocumentLine: Record "Sales Shipment Line"; var MasterDoc: Codeunit KVSKBAMasterDoc)
+    begin
+        HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
+
+        // Replace/Hide Values
+        if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then begin
+            //MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_DocLine_QuantityToken(), Format(DocumentLine.Quantity));
+            MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_DocLine_QuantityOrigToken(), '');
+            MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_DocLine_QuantityShippedToken(), '');
+            MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_DocLine_QuantityOutstandingToken(), '');
+        end;
+    end;
+
+
     // Document Footer
 
-    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesShipment, OnDocFooterFinished, '', false, false)]
-    local procedure OnDocFooterFinished(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var MasterDoc: Codeunit "KVSKBAMasterDoc")
+    [EventSubscriber(ObjectType::Report, Report::"KVSKBASalesShipment", OnDocFooterFinished, '', false, false)]
+    local procedure OnDocFooterFinished(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var DocumentHeader: Record "Sales Shipment Header"; var MasterDoc: Codeunit "KVSKBAMasterDoc")
     begin
+        HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
+
+        // Add additional ShipmentInfos
+        if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then
+            HISMasterDocReportMgt.AddAdditionalBaseShipmentInfo(DocumentHeaderBuffer, MasterDoc, DocumentHeader."Shipping Agent Code", '');
+
         // Add Certificate Picture, if defined 
         HISMasterDocReportMgt.AddCertificatePicture(DocumentHeaderBuffer, MasterDoc)
     end;
