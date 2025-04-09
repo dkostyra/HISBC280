@@ -1,22 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:am="http://schemas.microsoft.com/sqlserver/reporting/authoringmetadata">
-  <rd:ReportUnitType>Cm</rd:ReportUnitType>
-  <rd:ReportID>47629a02-a59a-4066-a059-0ce680127f59</rd:ReportID>
-  <am:AuthoringMetadata>
-    <am:CreatedBy>
-      <am:Name>PBIRB</am:Name>
-      <am:Version>15.7.1813.16</am:Version>
-    </am:CreatedBy>
-    <am:UpdatedBy>
-      <am:Name>PBIRB</am:Name>
-      <am:Version>15.7.1813.16</am:Version>
-    </am:UpdatedBy>
-    <am:LastModifiedTimestamp>2024-12-17T12:59:50.3792562Z</am:LastModifiedTimestamp>
-  </am:AuthoringMetadata>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
-      <rd:SecurityType>None</rd:SecurityType>
       <ConnectionProperties>
         <DataProvider>SQL</DataProvider>
         <ConnectString />
@@ -338,7 +324,7 @@
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>3.4cm</Height>
+                                    <Height>3.2cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -370,6 +356,41 @@
                                       </TablixCell>
                                     </TablixCells>
                                   </TablixRow>
+                                  <TablixRow>
+                                    <Height>0.2cm</Height>
+                                    <TablixCells>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="HISAdditionalAddressInfo">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Code.GetDocumentDataBlank("HISAdditionalAddressInfo")</Value>
+                                                    <MarkupType>HTML</MarkupType>
+                                                    <Style>
+                                                      <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                                                      <FontSize>=Code.GetDefaultFontSize(0)</FontSize>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style />
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>4mm</PaddingRight>
+                                              <PaddingTop>1pt</PaddingTop>
+                                              <PaddingBottom>1pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                          <rd:Selected>true</rd:Selected>
+                                        </CellContents>
+                                      </TablixCell>
+                                    </TablixCells>
+                                  </TablixRow>
                                 </TablixRows>
                               </TablixBody>
                               <TablixColumnHierarchy>
@@ -385,6 +406,7 @@
                                   <TablixMember>
                                     <KeepTogether>true</KeepTogether>
                                   </TablixMember>
+                                  <TablixMember />
                                 </TablixMembers>
                               </TablixRowHierarchy>
                               <DataSetName>DataSet_Result</DataSetName>
@@ -36497,7 +36519,25 @@
                               <TablixBody>
                                 <TablixColumns>
                                   <TablixColumn>
-                                    <Width>18cm</Width>
+                                    <Width>2cm</Width>
+                                  </TablixColumn>
+                                  <TablixColumn>
+                                    <Width>2cm</Width>
+                                  </TablixColumn>
+                                  <TablixColumn>
+                                    <Width>3cm</Width>
+                                  </TablixColumn>
+                                  <TablixColumn>
+                                    <Width>2.5cm</Width>
+                                  </TablixColumn>
+                                  <TablixColumn>
+                                    <Width>2.5cm</Width>
+                                  </TablixColumn>
+                                  <TablixColumn>
+                                    <Width>2.5cm</Width>
+                                  </TablixColumn>
+                                  <TablixColumn>
+                                    <Width>3.5cm</Width>
                                   </TablixColumn>
                                 </TablixColumns>
                                 <TablixRows>
@@ -36530,8 +36570,15 @@
                                               <PaddingBottom>2pt</PaddingBottom>
                                             </Style>
                                           </Textbox>
+                                          <ColSpan>7</ColSpan>
                                         </CellContents>
                                       </TablixCell>
+                                      <TablixCell />
+                                      <TablixCell />
+                                      <TablixCell />
+                                      <TablixCell />
+                                      <TablixCell />
+                                      <TablixCell />
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
@@ -36569,6 +36616,291 @@
                                               <PaddingBottom>2pt</PaddingBottom>
                                             </Style>
                                           </Textbox>
+                                          <ColSpan>7</ColSpan>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell />
+                                      <TablixCell />
+                                      <TablixCell />
+                                      <TablixCell />
+                                      <TablixCell />
+                                      <TablixCell />
+                                    </TablixCells>
+                                  </TablixRow>
+                                  <TablixRow>
+                                    <Height>0.35cm</Height>
+                                    <TablixCells>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="HIS_FT7_Header1">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Code.GetLineDataDirect(Fields!LineFields.Value,"HISFooterCol1")</Value>
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,5)</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,3)</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style />
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                                <Width>0.3pt</Width>
+                                              </Border>
+                                              <BottomBorder>
+                                                <Style>=Code.GetLineDataDirect(Fields!LineFields.Value,"HISFooterBorderBottom")</Style>
+                                              </BottomBorder>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>2pt</PaddingTop>
+                                              <PaddingBottom>2pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="HIS_FT7_Header2">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Code.GetLineDataDirect(Fields!LineFields.Value,"HISFooterCol2")</Value>
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,5)</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,3)</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style />
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                                <Width>0.3pt</Width>
+                                              </Border>
+                                              <BottomBorder>
+                                                <Style>=Code.GetLineDataDirect(Fields!LineFields.Value,"HISFooterBorderBottom")</Style>
+                                              </BottomBorder>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>2pt</PaddingTop>
+                                              <PaddingBottom>2pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="HIS_FT7_Header3">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Code.GetLineDataDirect(Fields!LineFields.Value,"HISFooterCol3")</Value>
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,5)</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,3)</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style />
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                                <Width>0.3pt</Width>
+                                              </Border>
+                                              <BottomBorder>
+                                                <Style>=Code.GetLineDataDirect(Fields!LineFields.Value,"HISFooterBorderBottom")</Style>
+                                              </BottomBorder>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>2pt</PaddingTop>
+                                              <PaddingBottom>2pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="HIS_FT7_Header4">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Code.GetLineDataDirect(Fields!LineFields.Value,"HISFooterCol4")</Value>
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,5)</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,3)</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style />
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                                <Width>0.3pt</Width>
+                                              </Border>
+                                              <BottomBorder>
+                                                <Style>=Code.GetLineDataDirect(Fields!LineFields.Value,"HISFooterBorderBottom")</Style>
+                                              </BottomBorder>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>2pt</PaddingTop>
+                                              <PaddingBottom>2pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="HIS_FT7_Header5">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Code.GetLineDataDirect(Fields!LineFields.Value,"HISFooterCol5")</Value>
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,5)</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,3)</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style />
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                                <Width>0.3pt</Width>
+                                              </Border>
+                                              <BottomBorder>
+                                                <Style>=Code.GetLineDataDirect(Fields!LineFields.Value,"HISFooterBorderBottom")</Style>
+                                              </BottomBorder>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>2pt</PaddingTop>
+                                              <PaddingBottom>2pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="HIS_FT7_Header6">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Code.GetLineDataDirect(Fields!LineFields.Value,"HISFooterCol6")</Value>
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,5)</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,3)</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style />
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                                <Width>0.3pt</Width>
+                                              </Border>
+                                              <BottomBorder>
+                                                <Style>=Code.GetLineDataDirect(Fields!LineFields.Value,"HISFooterBorderBottom")</Style>
+                                              </BottomBorder>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>2pt</PaddingTop>
+                                              <PaddingBottom>2pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="HIS_FT7_Header7">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Code.GetLineDataDirect(Fields!LineFields.Value,"HISFooterCol7")</Value>
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,5)</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,3)</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style />
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                                <Width>0.3pt</Width>
+                                              </Border>
+                                              <BottomBorder>
+                                                <Style>=Code.GetLineDataDirect(Fields!LineFields.Value,"HISFooterBorderBottom")</Style>
+                                              </BottomBorder>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>2pt</PaddingTop>
+                                              <PaddingBottom>2pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
                                         </CellContents>
                                       </TablixCell>
                                     </TablixCells>
@@ -36589,12 +36921,19 @@
                                               </Border>
                                             </Style>
                                           </Image>
+                                          <ColSpan>7</ColSpan>
                                         </CellContents>
                                       </TablixCell>
+                                      <TablixCell />
+                                      <TablixCell />
+                                      <TablixCell />
+                                      <TablixCell />
+                                      <TablixCell />
+                                      <TablixCell />
                                     </TablixCells>
                                   </TablixRow>
                                   <TablixRow>
-                                    <Height>1.34cm</Height>
+                                    <Height>0.99cm</Height>
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
@@ -36624,14 +36963,27 @@
                                               <PaddingBottom>2pt</PaddingBottom>
                                             </Style>
                                           </Textbox>
+                                          <ColSpan>7</ColSpan>
                                         </CellContents>
                                       </TablixCell>
+                                      <TablixCell />
+                                      <TablixCell />
+                                      <TablixCell />
+                                      <TablixCell />
+                                      <TablixCell />
+                                      <TablixCell />
                                     </TablixCells>
                                   </TablixRow>
                                 </TablixRows>
                               </TablixBody>
                               <TablixColumnHierarchy>
                                 <TablixMembers>
+                                  <TablixMember />
+                                  <TablixMember />
+                                  <TablixMember />
+                                  <TablixMember />
+                                  <TablixMember />
+                                  <TablixMember />
                                   <TablixMember />
                                 </TablixMembers>
                               </TablixColumnHierarchy>
@@ -36646,6 +36998,11 @@
                                       <TablixMember>
                                         <Visibility>
                                           <Hidden>=IIF(CStr(Fields!DocLine_LineType.Value)="DocFooterLine", False, True)</Hidden>
+                                        </Visibility>
+                                      </TablixMember>
+                                      <TablixMember>
+                                        <Visibility>
+                                          <Hidden>=IIF(CStr(Fields!DocLine_LineType.Value)="StandardLine", False, True)</Hidden>
                                         </Visibility>
                                       </TablixMember>
                                       <TablixMember>
@@ -36672,6 +37029,11 @@
                                   </FilterValues>
                                 </Filter>
                               </Filters>
+                              <SortExpressions>
+                                <SortExpression>
+                                  <Value>=Fields!EntryNo.Value</Value>
+                                </SortExpression>
+                              </SortExpressions>
                               <Top>127cm</Top>
                               <Left>1.588cm</Left>
                               <Height>2.99cm</Height>
@@ -36924,7 +37286,6 @@
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="Textbox20">
-                                            <rd:DefaultName>Textbox20</rd:DefaultName>
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -36947,6 +37308,7 @@
                                                 </Style>
                                               </Paragraph>
                                             </Paragraphs>
+                                            <rd:DefaultName>Textbox20</rd:DefaultName>
                                             <Style>
                                               <PaddingLeft>2pt</PaddingLeft>
                                               <PaddingRight>2pt</PaddingRight>
@@ -36959,7 +37321,6 @@
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="Textbox21">
-                                            <rd:DefaultName>Textbox21</rd:DefaultName>
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -36982,6 +37343,7 @@
                                                 </Style>
                                               </Paragraph>
                                             </Paragraphs>
+                                            <rd:DefaultName>Textbox21</rd:DefaultName>
                                             <Style>
                                               <PaddingLeft>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,7)</PaddingLeft>
                                               <PaddingRight>2pt</PaddingRight>
@@ -36994,7 +37356,6 @@
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="Textbox22">
-                                            <rd:DefaultName>Textbox22</rd:DefaultName>
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -37017,6 +37378,7 @@
                                                 </Style>
                                               </Paragraph>
                                             </Paragraphs>
+                                            <rd:DefaultName>Textbox22</rd:DefaultName>
                                             <Style>
                                               <PaddingLeft>2pt</PaddingLeft>
                                               <PaddingRight>2pt</PaddingRight>
@@ -37044,6 +37406,11 @@
                                   </TablixMember>
                                   <TablixMember>
                                     <Group Name="Details" />
+                                    <Visibility>
+                                      <Hidden>=IIF(Code.GetStaticData("HISLayoutVariant") &lt;&gt; "10",
+     False,
+	 IIF(Code.GetLineDataDirect(Fields!LineFields.Value,"HISIndentation") &gt; "1", True, False))</Hidden>
+                                    </Visibility>
                                   </TablixMember>
                                   <TablixMember>
                                     <KeepWithGroup>Before</KeepWithGroup>
@@ -37073,7 +37440,7 @@
                               <Width>18cm</Width>
                               <ZIndex>45</ZIndex>
                               <Visibility>
-                                <Hidden>=IIF(CStr(Fields!TableType.Value)&gt;"" AND Code.GetDocumentData("HISPrintListOfTotals")&gt;"0", FALSE,TRUE)</Hidden>
+                                <Hidden>=IIF(CStr(Fields!TableType.Value)&gt;"" AND Code.GetDocumentDataBlank("HISPrintListOfTotals")&gt;"0", FALSE,TRUE)</Hidden>
                               </Visibility>
                               <Style>
                                 <Border>
@@ -39239,7 +39606,6 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>0cm</Top>
               <Height>0.1cm</Height>
               <Width>0.3cm</Width>
               <Visibility>
@@ -39269,7 +39635,6 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>0cm</Top>
               <Left>0.4cm</Left>
               <Height>0.1cm</Height>
               <Width>0.3cm</Width>
@@ -39442,7 +39807,6 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>0cm</Top>
               <Left>0.8cm</Left>
               <Height>0.1cm</Height>
               <Width>0.3cm</Width>
@@ -39474,7 +39838,6 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>0cm</Top>
               <Left>1.2cm</Left>
               <Height>0.1cm</Height>
               <Width>0.3cm</Width>
@@ -41411,9 +41774,15 @@ Public Function IsZeroLineDataDirect(ByVal LineData As String, ByVal Key As Stri
     Return True
 End Function
 
-Public Function IsZeroString(ByVal Value As String)
+Public Function IsZeroString(Value As String)
    If Value = "" then
       Return True
+   End If
+   If not IsNumeric(Value)
+      ' Remove separator chars to get a value independen from country format, if numeric check fails
+      Value = Replace(Value, ",", "")
+      Value = Replace(Value, ".", "")
+      Value = Replace(Value, "-", "")
    End If
    If IsNumeric(Value)
       Dim Dec as Decimal
@@ -41455,4 +41824,6 @@ End Function
 </Code>
   <Language>=User!Language</Language>
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Cm</rd:ReportUnitType>
+  <rd:ReportID>47629a02-a59a-4066-a059-0ce680127f59</rd:ReportID>
 </Report>

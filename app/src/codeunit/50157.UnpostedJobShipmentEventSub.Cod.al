@@ -14,6 +14,16 @@ codeunit 50157 HISUnpostedJobShipmentEventSub
     begin
         // Update/Init document info
         HISMasterDocSingleInstMgt.InitDocumentInfo();
+        HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
+
+        // Replace/Hide Captions
+        if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then begin
+            KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_QuantityCaptionToken(), TempKVSKBADocumentHeaderBuffer.GetQuantityCaption());
+            KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_Shipment_OrderQuantityCaptionToken(), '');
+            KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_Shipment_ShippedQuantityCaptionToken(), '');
+            if JobDocumentHeader."HISShipping Contact" <> '' then
+                KVSKBAMasterDoc.AddCustomFieldValue('HISAdditionalAddressInfo', HISMasterDocReportMgt.FormatBoldRed(JobDocumentHeader."HISShipping Contact"));
+        end;
     end;
 
     [EventSubscriber(ObjectType::Report, Report::"KVSPSAUnposted Job - Shipment", KVSPSAOnBeforeCreateDocumentHeading, '', false, false)]
@@ -24,11 +34,36 @@ codeunit 50157 HISUnpostedJobShipmentEventSub
         CreateDocumentHeadingHIS(TempKVSKBADocumentHeaderBuffer, JobDocumentHeader, KVSKBAMasterDoc);
     end;
 
+    // Document Line
+
+    [EventSubscriber(ObjectType::Report, Report::"KVSPSAUnposted Job - Shipment", KVSPSAOnBeforeAddDocumentLine, '', false, false)]
+    local procedure KVSPSAOnBeforeAddDocumentLine(var TempKVSKBADocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var TempKVSKBADocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var JobDocumentHeader: Record "KVSPSAJob Document Header"; var JobDocumentLine: Record "KVSPSAJob Document Line"; var KVSKBAMasterDoc: Codeunit KVSKBAMasterDoc)
+    begin
+        HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
+
+        // Replace/Hide Values
+        if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then begin
+            KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_DocLine_QuantityToken(), Format(JobDocumentLine.Quantity));
+            KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_DocLine_QuantityOrigToken(), '');
+            KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_DocLine_QuantityShippedToken(), '');
+            KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_DocLine_QuantityOutstandingToken(), '');
+        end;
+    end;
+
+
     // Document Footer
 
     [EventSubscriber(ObjectType::Report, Report::"KVSPSAUnposted Job - Shipment", KVSPSAOnDocFooterFinished, '', false, false)]
-    local procedure OnDocFooterFinished(var TempKVSKBADocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var KVSKBAMasterDoc: Codeunit "KVSKBAMasterDoc")
+    local procedure OnDocFooterFinished(var TempKVSKBADocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var JobDocumentHeader: Record "KVSPSAJob Document Header"; var KVSKBAMasterDoc: Codeunit "KVSKBAMasterDoc")
     begin
+        HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
+
+        if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then begin
+            // Add additional ShipmentInfos
+            HISMasterDocReportMgt.AddAdditionalBaseShipmentInfo(TempKVSKBADocumentHeaderBuffer, KVSKBAMasterDoc, JobDocumentHeader."Shipping Agent Code", JobDocumentHeader."HISShipping Contact");
+            HISMasterDocReportMgt.AddAdditionalPalletAssignmentInfo(TempKVSKBADocumentHeaderBuffer, KVSKBAMasterDoc, false, JobDocumentHeader."No.");
+        end;
+
         // Add Certificate Picture, if defined 
         HISMasterDocReportMgt.AddCertificatePicture(TempKVSKBADocumentHeaderBuffer, KVSKBAMasterDoc)
     end;

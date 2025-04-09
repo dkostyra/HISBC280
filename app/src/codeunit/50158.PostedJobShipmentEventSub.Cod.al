@@ -14,6 +14,16 @@ codeunit 50158 HISPostedJobShipmentEventSub
     begin
         // Update/Init document info
         HISMasterDocSingleInstMgt.InitDocumentInfo();
+        HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
+
+        // Replace/Hide Captions
+        if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then begin
+            KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_QuantityCaptionToken(), TempKVSKBADocumentHeaderBuffer.GetQuantityCaption());
+            KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_Shipment_OrderQuantityCaptionToken(), '');
+            KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_Shipment_ShippedQuantityCaptionToken(), '');
+            if PostedJobDocumentHeader."HISShipping Contact" <> '' then
+                KVSKBAMasterDoc.AddCustomFieldValue('HISAdditionalAddressInfo', HISMasterDocReportMgt.FormatBoldRed(PostedJobDocumentHeader."HISShipping Contact"));
+        end;
     end;
 
     [EventSubscriber(ObjectType::Report, Report::"KVSPSAPosted Job - Shipment", KVSPSAOnBeforeCreateDocumentHeading, '', false, false)]
@@ -24,11 +34,36 @@ codeunit 50158 HISPostedJobShipmentEventSub
         CreateDocumentHeadingHIS(TempKVSKBADocumentHeaderBuffer, PostedJobDocumentHeader, KVSKBAMasterDoc);
     end;
 
+    // Document Line
+
+    [EventSubscriber(ObjectType::Report, Report::"KVSPSAPosted Job - Shipment", KVSPSAOnBeforeAddDocumentLine, '', false, false)]
+    local procedure KVSPSAOnBeforeAddDocumentLine(var TempKVSKBADocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var TempKVSKBADocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var PostedJobDocumentHeader: Record KVSPSAPostedJobDocumentHeader; var PostedJobDocumentLine: Record "KVSPSAPosted Job Document Line"; var KVSKBAMasterDoc: Codeunit KVSKBAMasterDoc)
+    begin
+        HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
+
+        // Replace/Hide Values
+        if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then begin
+            KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_DocLine_QuantityToken(), Format(PostedJobDocumentLine.Quantity));
+            KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_DocLine_QuantityOrigToken(), '');
+            KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_DocLine_QuantityShippedToken(), '');
+            KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_DocLine_QuantityOutstandingToken(), '');
+        end;
+    end;
+
+
     // Document Footer
 
     [EventSubscriber(ObjectType::Report, Report::"KVSPSAPosted Job - Shipment", KVSPSAOnDocFooterFinished, '', false, false)]
-    local procedure OnDocFooterFinished(var TempKVSKBADocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var KVSKBAMasterDoc: Codeunit "KVSKBAMasterDoc")
+    local procedure OnDocFooterFinished(var TempKVSKBADocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var PostedJobDocumentHeader: Record "KVSPSAPostedJobDocumentHeader"; var KVSKBAMasterDoc: Codeunit "KVSKBAMasterDoc")
     begin
+        HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
+
+        if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then begin
+            // Add additional ShipmentInfos
+            HISMasterDocReportMgt.AddAdditionalBaseShipmentInfo(TempKVSKBADocumentHeaderBuffer, KVSKBAMasterDoc, PostedJobDocumentHeader."Shipping Agent Code", PostedJobDocumentHeader."HISShipping Contact");
+            HISMasterDocReportMgt.AddAdditionalPalletAssignmentInfo(TempKVSKBADocumentHeaderBuffer, KVSKBAMasterDoc, true, PostedJobDocumentHeader."No.");
+        end;
+
         // Add Certificate Picture, if defined 
         HISMasterDocReportMgt.AddCertificatePicture(TempKVSKBADocumentHeaderBuffer, KVSKBAMasterDoc)
     end;

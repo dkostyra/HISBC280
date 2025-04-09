@@ -50,8 +50,14 @@ codeunit 50165 HISPurchaseReturnOrderEventSub
     // Document Footer
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseReturnOrder, OnDocFooterFinished, '', false, false)]
-    local procedure OnDocFooterFinished(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var MasterDoc: Codeunit "KVSKBAMasterDoc")
+    local procedure OnDocFooterFinished(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var DocumentHeader: Record "Purchase Header"; var MasterDoc: Codeunit "KVSKBAMasterDoc")
     begin
+        HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
+
+        if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then
+            // Add additional ShipmentInfos
+            HISMasterDocReportMgt.AddAdditionalBaseShipmentInfo(DocumentHeaderBuffer, MasterDoc, DocumentHeader.KVSKBAShippingAgentCode, '');
+
         // Add Certificate Picture, if defined 
         HISMasterDocReportMgt.AddCertificatePicture(DocumentHeaderBuffer, MasterDoc)
     end;
@@ -61,16 +67,22 @@ codeunit 50165 HISPurchaseReturnOrderEventSub
     local procedure CreateDocumentHeadingHIS(var TempDocHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocHeader: Record "Purchase Header"; var MasterDoc: Codeunit KVSKBAMasterDoc)
     var
         Vendor: Record Vendor;
+        PurchaseLine: Record "Purchase Line";
         TempDocHdgBuffer: Record KVSKBADocumentHeadingBuffer temporary;
         SalesPurchPerson2_FaxNoLoc: Text[30];
         SalesPurchPerson2_PhoneNoLoc: Text[30];
         SalesPurchPerson2_NameLoc: Text[50];
         SalesPurchPerson_NameLoc: Text[50];
         SalesPurchPerson2_EmailLoc: Text[80];
+        OrderNo: Code[20];
     begin
         HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
         if not Vendor.Get(DocHeader."Pay-to Vendor No.") then
             Clear(Vendor);
+        OrderNo := '';
+
+        if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then
+            OrderNo := FindPurchaseOrderNo(DocHeader);
 
         MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
             TempDocHeaderBuffer."Doc No. Caption", TempDocHdgBuffer.FormatBoldWhiteSmoke(),
@@ -111,6 +123,11 @@ codeunit 50165 HISPurchaseReturnOrderEventSub
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
               CopyStr(Vendor.FieldCaption("Our Account No."), 1, 100), TempDocHdgBuffer.FormatDefault(),
               Vendor."Our Account No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+
+        if OrderNo <> '' then
+            MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+                Copystr(PurchaseLine.FieldCaption("Order No."), 1, 100), TempDocHdgBuffer.FormatDefault(),
+                OrderNo, TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         // Spacer
         MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
@@ -159,5 +176,27 @@ codeunit 50165 HISPurchaseReturnOrderEventSub
                 TempDocHeaderBuffer.GetHomePageCaption(), TempDocHdgBuffer.FormatDefault(),
                 TempDocHeaderBuffer.HISGetHomePage(),
                 TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+    end;
+
+    local procedure FindPurchaseOrderNo(var DocHeader: Record "Purchase Header") OrderNo: Code[20]
+    var
+        PurchaseLine: Record "Purchase Line";
+    begin
+        OrderNo := '';
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", DocHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", DocHeader."No.");
+        PurchaseLine.SetFilter("Order No.", '<>%1', '');
+        if PurchaseLine.FindSet() then
+            repeat
+                if OrderNo = '' then
+                    OrderNo := PurchaseLine."Order No."
+                else
+                    if OrderNo <> PurchaseLine."Order No." then begin
+                        OrderNo := '';
+                        exit(OrderNo);
+                    end;
+            until PurchaseLine.Next() = 0;
+        exit(OrderNo);
     end;
 }

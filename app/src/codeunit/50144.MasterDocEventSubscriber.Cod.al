@@ -111,6 +111,10 @@ codeunit 50144 HISMasterDocEventSubscriber
             if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then
                 MasterDocFieldData.AddValueText(DocumentHeaderBuffer.GetLayout_DocLine_VATToken(), '');
         end;
+        // Add Indentation/Level to Bundle/Subtotal Footer
+        if DocumentHeaderBuffer."Report ID" = Report::KVSKBASalesQuote then
+            if DocumentLineBuffer."Line Type" in [KVSKBADocumentLineType::SubtotalHeader, KVSKBADocumentLineType::BundleHeader, KVSKBADocumentLineType::SubtotalBundleFooter] then
+                MasterDocFieldData.AddValueText('HISIndentation', Format(DocumentLineBuffer.Indentation));
     end;
 
     [EventSubscriber(ObjectType::Table, Database::KVSKBAMasterDocumentWizard, OnAfterFillTemptable, '', false, false)]

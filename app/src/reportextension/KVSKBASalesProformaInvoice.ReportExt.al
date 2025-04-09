@@ -6,6 +6,8 @@ reportextension 50003 HISKVSKBASalesProformaInvoice extends KVSKBASalesProformai
         {
             trigger OnBeforePreDataItem()
             begin
+                SingleInstanceMgt.SetPrintInvoicedPositionsOnly(PrintInvoicedPositionsOnly);
+                SingleInstanceMgt.SetQuantityType(GlobalQuantityType);
                 if not PrintStandardCaption then
                     SingleInstanceMgt.SetPrintCustomCaption(true);
             end;
@@ -18,6 +20,12 @@ reportextension 50003 HISKVSKBASalesProformaInvoice extends KVSKBASalesProformai
         {
             addlast(Options)
             {
+                field(PrintInvoicedPositionsOnlyField; PrintInvoicedPositionsOnly)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Print invoiced positions only', Comment = 'Nur abgerechnete Positionen andrucken';
+                    ToolTip = ' ', Locked = true;
+                }
                 field(PrintStandardCaption; PrintStandardCaption)
                 {
                     ApplicationArea = All;
@@ -27,6 +35,7 @@ reportextension 50003 HISKVSKBASalesProformaInvoice extends KVSKBASalesProformai
                 }
             }
         }
+
         trigger OnOpenPage()
         var
             SalesSetup: Record "Sales & Receivables Setup";
@@ -38,11 +47,13 @@ reportextension 50003 HISKVSKBASalesProformaInvoice extends KVSKBASalesProformai
 
     trigger OnPostReport()
     begin
+        SingleInstanceMgt.SetPrintInvoicedPositionsOnly(false);
         SingleInstanceMgt.SetPrintCustomCaption(false);
     end;
 
     var
         SingleInstanceMgt: Codeunit HISMasterDocSingleInstMgt;
+        PrintInvoicedPositionsOnly: Boolean;
         PrintStandardCaption: Boolean;
         GlobalPrintStandardCaptionVisible: Boolean;
 }
