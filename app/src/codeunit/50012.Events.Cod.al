@@ -5,21 +5,33 @@ codeunit 50012 "HIS Events"
     var
         SalesHead: Record "Sales Header";
         SalesLine: Record "Sales Line";
+        UserSetup: Record "User Setup";
+        DoModify: Boolean;
     begin
+        DoModify := false;
         if JobPaymentPlanningEntry.FindSet() then
             repeat
                 SalesLine.SetRange(KVSPSAEntryNoJobPaymPlanEntry, JobPaymentPlanningEntry."Entry No.");
                 if SalesLine.FindSet() then
                     repeat
                         SalesLine."HISCustomer Reference" := JobPaymentPlanningEntry."HISCustomer Reference No.";
-                        SalesLine.Modify(false);
+                        DoModify := true;
                     until SalesLine.Next() = 0;
 
                 SalesHead := SalesLine.GetSalesHeader();
-                If SalesHead."Your Reference" = '' then begin
+                if SalesHead."Your Reference" = '' then begin
                     SalesHead."Your Reference" := JobPaymentPlanningEntry."HISCustomer Reference No.";
-                    SalesHead.Modify();
+                    DoModify := true;
                 end;
+                if JobPaymentPlanningEntry."HISMilestone UserID" <> '' then begin
+                    UserSetup.get(JobPaymentPlanningEntry."HISMilestone UserID");
+                    if UserSetup."Salespers./Purch. Code" <> '' then begin
+                        SalesHeader.Validate("Salesperson Code", UserSetup."Salespers./Purch. Code");
+                        DoModify := true;
+                    end;
+                end;
+                if DoModify then
+                    SalesHeader.Modify(false);
             until JobPaymentPlanningEntry.Next() = 0;
     end;
 
