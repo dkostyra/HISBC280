@@ -75,24 +75,24 @@ codeunit 50012 "HIS Events"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSATime Sheet Management", KVSPSAOnAfterOnCopyPrevTimeSheetLinesOnBeforeCopyLineTimeSheetManagement, '', false, false)]
     local procedure "KVSPSATime Sheet Management_KVSPSAOnAfterOnCopyPrevTimeSheetLinesOnBeforeCopyLineTimeSheetManagement"(var TimeSheetLine: Record "Time Sheet Line"; Job: Record Job; var IsHandled: Boolean)
     var
-        TmpNewTimesheetLine: Record "Time Sheet Line" temporary;
+        TempNewTimesheetLine: Record "Time Sheet Line" temporary;
     begin
         // Nur erste Spalten des vorherigen Nachweises kopieren
-        TmpNewTimesheetLine.Init();
-        TmpNewTimesheetLine."Time Sheet No." := TimeSheetLine."Time Sheet No.";
-        TmpNewTimesheetLine."Line No." := TimeSheetLine."Line No.";
-        TmpNewTimesheetLine.Insert();
-        TmpNewTimesheetLine.Validate("Time Sheet Starting Date", TimeSheetLine."Time Sheet Starting Date");
-        TmpNewTimesheetLine.Validate(Type, TimeSheetLine.Type);
-        TmpNewTimesheetLine.Validate("Job No.", TimeSheetLine."Job No.");
-        TmpNewTimesheetLine.Validate("Job Task No.", TimeSheetLine."Job Task No.");
-        TmpNewTimesheetLine.Validate("Work Type Code", TimeSheetLine."Work Type Code");
-        TmpNewTimesheetLine.Description := TimeSheetLine.Description;
-        TmpNewTimesheetLine.Validate("KVSPSAPhase Code", TimeSheetLine."KVSPSAPhase Code");
-        TmpNewTimesheetLine.Validate("KVSPSAWork Package Code", TimeSheetLine."KVSPSAWork Package Code");
-        TmpNewTimesheetLine."KVSPSAJob Description" := TimeSheetLine."KVSPSAJob Description";
+        TempNewTimesheetLine.Init();
+        TempNewTimesheetLine."Time Sheet No." := TimeSheetLine."Time Sheet No.";
+        TempNewTimesheetLine."Line No." := TimeSheetLine."Line No.";
+        TempNewTimesheetLine.Insert();
+        TempNewTimesheetLine.Validate("Time Sheet Starting Date", TimeSheetLine."Time Sheet Starting Date");
+        TempNewTimesheetLine.Validate(Type, TimeSheetLine.Type);
+        TempNewTimesheetLine.Validate("Job No.", TimeSheetLine."Job No.");
+        TempNewTimesheetLine.Validate("Job Task No.", TimeSheetLine."Job Task No.");
+        TempNewTimesheetLine.Validate("Work Type Code", TimeSheetLine."Work Type Code");
+        TempNewTimesheetLine.Description := TimeSheetLine.Description;
+        TempNewTimesheetLine.Validate("KVSPSAPhase Code", TimeSheetLine."KVSPSAPhase Code");
+        TempNewTimesheetLine.Validate("KVSPSAWork Package Code", TimeSheetLine."KVSPSAWork Package Code");
+        TempNewTimesheetLine."KVSPSAJob Description" := TimeSheetLine."KVSPSAJob Description";
 
-        TimeSheetLine := TmpNewTimesheetLine;
+        TimeSheetLine := TempNewTimesheetLine;
         TimeSheetLine.Modify();
     end;
 
