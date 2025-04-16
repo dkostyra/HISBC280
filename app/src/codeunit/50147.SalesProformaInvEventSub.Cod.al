@@ -31,6 +31,25 @@ codeunit 50147 HISSalesProformaInvEventSub
         CreateDocumentHeadingHIS(DocumentHeaderBuffer, DocumentHeader, MasterDoc);
     end;
 
+    // Document Lines
+
+    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesProformainvoice, OnBeforeCheckForPageAndBlockBreak, '', false, false)]
+    local procedure OnBeforeCheckForPageAndBlockBreak(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentHeader: Record "Sales Header"; var DocumentLine: Record "Sales Line"; var skipLine: Boolean; var isHandled: Boolean; var MasterDoc: Codeunit KVSKBAMasterDoc)
+    begin
+        // Hide not invoiced/shipped positions depending on the selected quantity type
+        if HISMasterDocSingleInstMgt.GetPrintInvoicedPositionsOnly() then begin
+            if DocumentLine.Type in [DocumentLine.Type::Item, DocumentLine.Type::"G/L Account", DocumentLine.Type::"Fixed Asset"] then
+                if not HasLineAmount(DocumentLine, HISMasterDocSingleInstMgt.GetQuantityType()) then //  DocumentLine."Line Amount" = 0 then
+                    skipLine := true;
+            if DocumentLine.Type in [DocumentLine.Type::KVSKBABundle, DocumentLine.Type::KVSKBASubtotal] then
+                if not BundleSubtotalHasLineAmount(DocumentLine, HISMasterDocSingleInstMgt.GetQuantityType()) then
+                    skipLine := true;
+            if DocumentLine.Type in [DocumentLine.Type::KVSKBAEndSubtotalBundle] then
+                if not TotalHasLineAmount(DocumentLine, HISMasterDocSingleInstMgt.GetQuantityType()) then
+                    skipLine := true;
+        end;
+    end;
+
     // Document Footer
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesProformainvoice, OnDocFooterFinished, '', false, false)]
@@ -59,7 +78,7 @@ codeunit 50147 HISSalesProformaInvEventSub
 
         if DocHeader."KVSPSAJob No." <> '' then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
-                Copystr(DocHeader.FieldCaption("KVSPSAJob No."), 1, 100), TempDocHdgBuffer.FormatDefault(),
+                CopyStr(DocHeader.FieldCaption("KVSPSAJob No."), 1, 100), TempDocHdgBuffer.FormatDefault(),
                 DocHeader."KVSPSAJob No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
@@ -129,4 +148,61 @@ codeunit 50147 HISSalesProformaInvEventSub
                 TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
     end;
 
+    local procedure BundleSubtotalHasLineAmount(DocumentLine: Record "Sales Line"; QuantityType: Option): Boolean
+    var
+        SalesLine: Record "Sales Line";
+    begin
+        // Check Bundle/Subtotal header line for amounts/qty to consider
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", DocumentLine."Document Type");
+        SalesLine.SetRange("Document No.", DocumentLine."Document No.");
+        SalesLine.SetFilter("Line No.", '>%1', DocumentLine."Line No.");
+        if SalesLine.FindSet(false) then
+            repeat
+                if SalesLine.KVSKBAIndentation <= DocumentLine.KVSKBAIndentation then
+                    // no more lines found in substructure
+                    exit(false);
+                if HasLineAmount(SalesLine, QuantityType) then // SalesLine."Line Amount" <> 0 then
+                    exit(true);
+            until SalesLine.Next() = 0;
+        exit(false);
+    end;
+
+    local procedure TotalHasLineAmount(DocumentLine: Record "Sales Line"; QuantityType: Option): Boolean
+    var
+        SalesLine: Record "Sales Line";
+    begin
+        // Check total line for amounts/qty to consider (backwards)
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", DocumentLine."Document Type");
+        SalesLine.SetRange("Document No.", DocumentLine."Document No.");
+        SalesLine.SetFilter("Line No.", '<%1', DocumentLine."Line No.");
+        if SalesLine.FindLast() then
+            repeat
+                if SalesLine.KVSKBAIndentation <= DocumentLine.KVSKBAIndentation then
+                    // no more lines found in substructure
+                    exit(false);
+                if HasLineAmount(SalesLine, QuantityType) then // SalesLine."Line Amount" <> 0 then
+                    exit(true);
+            until SalesLine.Next(-1) = 0;
+        exit(false);
+    end;
+
+    local procedure HasLineAmount(DocumentLine: Record "Sales Line"; QuantityType: Option): Boolean
+    begin
+        // Check line for amount/qty to consider
+        if DocumentLine."Line Amount" <> 0 then
+            case QuantityType of
+                0: // Standard
+                    if DocumentLine.Quantity <> 0 then
+                        exit(true);
+                1: // Qty to invoice
+                    if DocumentLine."Qty. to Invoice" <> 0 then
+                        exit(true);
+                2: // Qty to ship
+                    if DocumentLine."Qty. to Ship" <> 0 then
+                        exit(true);
+            end;
+        exit(false);
+    end;
 }

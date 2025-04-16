@@ -1149,7 +1149,7 @@ report 50053 HISX2Excel
         lRecID: RecordId;
         RecRef: RecordRef;
         FieldRef: FieldRef;
-        IdFromImport, IsRelatedToMainTable, lBool, lOldBool : Boolean;
+        IdFromImport, IsRelatedToMainTable, lBool, lOldBool, SkipCurrentRecord : Boolean;
         DateValue, OldDateValue : Date;
         DateTimeValue, OldDateTimeValue : Datetime;
         lDec, lOldDec : Decimal;
@@ -1185,6 +1185,7 @@ report 50053 HISX2Excel
                     if ExMap."Field Type" = ExMap."Field Type"::Input then begin
                         IdFromImport := false;
                         IsRelatedToMainTable := false;
+                        SkipCurrentRecord := false;
                         if (ExMapHeader."Main Table No." <> ExMap."Source Table No.") and (ExMapHeader."Detail Table No." <> ExMap."Source Table No.") then begin
                             IsRelatedToMainTable := true;
                             if ExMap."Source Field No." <> 0 then begin
@@ -1206,8 +1207,10 @@ report 50053 HISX2Excel
                                 RecIDText := GetRecRef(TempExcelBuf);
                             if RecIDText <> '' then begin
                                 Evaluate(lRecID, Format(RecIDText));
-                                RecRef.Get(lRecID);
-                                RecRef.SetRecFilter();
+                                if RecRef.Get(lRecID) then
+                                    RecRef.SetRecFilter()
+                                else
+                                    SkipCurrentRecord := true;
                             end else begin
                                 // Get RecID from Import Fields
                                 IdFromImport := true;
@@ -1247,206 +1250,208 @@ report 50053 HISX2Excel
                                 end;
                             end;
                         end;
-                        if (StrPos(GetRecRef(TempExcelBuf), ExMap."Source Table Name") <> 0) or (IsRelatedToMainTable) or (IdFromImport) then
-                            if not RecRef.IsEmpty then begin
-                                if RecRef.Count <> 1 then begin
-                                    ExMap.CalcFields("Destination Table Name");
-                                    Message('%1....%2', RecRef.GetFilters, lRecID);
-                                    Error(ImpReferenceErr, RecRef.GetFilters, ExMap."Destination Table Name");
-                                end;
-                                if ExMap."Find last Record" then
-                                    RecRef.FindLast()
-                                else
-                                    RecRef.FindFirst();
-                                if ExMap."Import Deletion" = ExMap."Import Deletion"::Record then begin
-                                    RecRef.Delete(ExMap.Validation);
-                                    NoOfDeletedrecords += 1;
-                                end else begin
-                                    FieldRef := RecRef.Field(ExMap."Destination Field No.");
-                                    FieldType := Format(FieldRef.Type);
-                                    FieldClass := Format(FieldRef.Class);
-                                    if FieldClass = 'FlowField' then
-                                        FieldRef.CalcField();
+                        if not SkipCurrentRecord then
+                            if (StrPos(GetRecRef(TempExcelBuf), ExMap."Source Table Name") <> 0) or (IsRelatedToMainTable) or (IdFromImport) then
+                                if (not RecRef.IsEmpty) then begin
+                                    if RecRef.Count <> 1 then begin
+                                        ExMap.CalcFields("Destination Table Name");
+                                        Message('%1....%2', RecRef.GetFilters, lRecID);
+                                        Error(ImpReferenceErr, RecRef.GetFilters, ExMap."Destination Table Name");
+                                    end;
+                                    if ExMap."Find last Record" then
+                                        RecRef.FindLast()
+                                    else
+                                        RecRef.FindFirst();
+                                    if ExMap."Import Deletion" = ExMap."Import Deletion"::Record then begin
+                                        RecRef.Delete(ExMap.Validation);
+                                        NoOfDeletedrecords += 1;
+                                    end else begin
+                                        FieldRef := RecRef.Field(ExMap."Destination Field No.");
+                                        FieldType := Format(FieldRef.Type);
+                                        FieldClass := Format(FieldRef.Class);
+                                        if FieldClass = 'FlowField' then
+                                            FieldRef.CalcField();
 
-                                    case FieldType of
-                                        'Date':
+                                        case FieldType of
+                                            'Date':
 
-                                            if ExMap."Import Deletion" = ExMap."Import Deletion"::"Field Value" then begin
-                                                DateValue := 0D;
-                                                if ExMap.Validation then
-                                                    FieldRef.Validate(DateValue)
-                                                else
-                                                    FieldRef.Value := DateValue;
-                                                NoOfChangedFields += 1;
-                                            end else begin
-                                                ValueVariant := TempExcelBuf."Cell Value as Text";
-                                                Evaluate(DateValue, TempExcelBuf."Cell Value as Text");
-                                                ValueVariant := FieldRef.Value;
-                                                OldDateValue := ValueVariant;
-                                                if DateValue <> OldDateValue then begin
+                                                if ExMap."Import Deletion" = ExMap."Import Deletion"::"Field Value" then begin
+                                                    DateValue := 0D;
                                                     if ExMap.Validation then
                                                         FieldRef.Validate(DateValue)
                                                     else
                                                         FieldRef.Value := DateValue;
                                                     NoOfChangedFields += 1;
+                                                end else begin
+                                                    ValueVariant := TempExcelBuf."Cell Value as Text";
+                                                    Evaluate(DateValue, TempExcelBuf."Cell Value as Text");
+                                                    ValueVariant := FieldRef.Value;
+                                                    OldDateValue := ValueVariant;
+                                                    if DateValue <> OldDateValue then begin
+                                                        if ExMap.Validation then
+                                                            FieldRef.Validate(DateValue)
+                                                        else
+                                                            FieldRef.Value := DateValue;
+                                                        NoOfChangedFields += 1;
+                                                    end;
                                                 end;
-                                            end;
-                                        'DateTime':
+                                            'DateTime':
 
-                                            if ExMap."Import Deletion" = ExMap."Import Deletion"::"Field Value" then begin
-                                                DateTimeValue := CreateDateTime(0D, 0T);
-                                                if ExMap.Validation then
-                                                    FieldRef.Validate(DateTimeValue)
-                                                else
-                                                    FieldRef.Value := DateTimeValue;
-                                                NoOfChangedFields += 1;
-                                            end else begin
-                                                ValueVariant := TempExcelBuf."Cell Value as Text";
-                                                Evaluate(DateTimeValue, TempExcelBuf."Cell Value as Text");
-                                                ValueVariant := FieldRef.Value;
-                                                OldDateTimeValue := ValueVariant;
-                                                if DateTimeValue <> OldDateTimeValue then begin
+                                                if ExMap."Import Deletion" = ExMap."Import Deletion"::"Field Value" then begin
+                                                    DateTimeValue := CreateDateTime(0D, 0T);
                                                     if ExMap.Validation then
                                                         FieldRef.Validate(DateTimeValue)
                                                     else
                                                         FieldRef.Value := DateTimeValue;
                                                     NoOfChangedFields += 1;
+                                                end else begin
+                                                    ValueVariant := TempExcelBuf."Cell Value as Text";
+                                                    Evaluate(DateTimeValue, TempExcelBuf."Cell Value as Text");
+                                                    ValueVariant := FieldRef.Value;
+                                                    OldDateTimeValue := ValueVariant;
+                                                    if DateTimeValue <> OldDateTimeValue then begin
+                                                        if ExMap.Validation then
+                                                            FieldRef.Validate(DateTimeValue)
+                                                        else
+                                                            FieldRef.Value := DateTimeValue;
+                                                        NoOfChangedFields += 1;
+                                                    end;
                                                 end;
-                                            end;
-                                        'Integer':
+                                            'Integer':
 
-                                            if ExMap."Import Deletion" = ExMap."Import Deletion"::"Field Value" then begin
-                                                lInt := 0;
-                                                if ExMap.Validation then
-                                                    FieldRef.Validate(lInt)
-                                                else
-                                                    FieldRef.Value := lInt;
-                                                NoOfChangedFields += 1;
-                                            end else begin
-                                                Evaluate(lInt, TempExcelBuf."Cell Value as Text");
-                                                ValueVariant := FieldRef.Value;
-                                                lOldInt := ValueVariant;
-                                                if ExMap."Change Sign" then
-                                                    lInt := lInt * (-1);
-                                                if lInt <> lOldInt then begin
+                                                if ExMap."Import Deletion" = ExMap."Import Deletion"::"Field Value" then begin
+                                                    lInt := 0;
                                                     if ExMap.Validation then
                                                         FieldRef.Validate(lInt)
                                                     else
                                                         FieldRef.Value := lInt;
                                                     NoOfChangedFields += 1;
+                                                end else begin
+                                                    Evaluate(lInt, TempExcelBuf."Cell Value as Text");
+                                                    ValueVariant := FieldRef.Value;
+                                                    lOldInt := ValueVariant;
+                                                    if ExMap."Change Sign" then
+                                                        lInt := lInt * (-1);
+                                                    if lInt <> lOldInt then begin
+                                                        if ExMap.Validation then
+                                                            FieldRef.Validate(lInt)
+                                                        else
+                                                            FieldRef.Value := lInt;
+                                                        NoOfChangedFields += 1;
+                                                    end;
                                                 end;
-                                            end;
-                                        'Decimal':
+                                            'Decimal':
 
-                                            if ExMap."Import Deletion" = ExMap."Import Deletion"::"Field Value" then begin
-                                                lDec := 0;
-                                                if ExMap.Validation then
-                                                    FieldRef.Validate(lDec)
-                                                else
-                                                    FieldRef.Value := lDec;
-                                                NoOfChangedFields += 1;
-                                            end else begin
-                                                Evaluate(lDec, TempExcelBuf."Cell Value as Text");
-                                                ValueVariant := FieldRef.Value;
-                                                lOldDec := ValueVariant;
-                                                if ExMap."Change Sign" then
-                                                    lDec := lDec * (-1);
-                                                if lDec <> lOldDec then begin
+                                                if ExMap."Import Deletion" = ExMap."Import Deletion"::"Field Value" then begin
+                                                    lDec := 0;
                                                     if ExMap.Validation then
                                                         FieldRef.Validate(lDec)
                                                     else
                                                         FieldRef.Value := lDec;
                                                     NoOfChangedFields += 1;
+                                                end else begin
+                                                    Evaluate(lDec, TempExcelBuf."Cell Value as Text");
+                                                    ValueVariant := FieldRef.Value;
+                                                    lOldDec := ValueVariant;
+                                                    if ExMap."Change Sign" then
+                                                        lDec := lDec * (-1);
+                                                    if lDec <> lOldDec then begin
+                                                        if ExMap.Validation then
+                                                            FieldRef.Validate(lDec)
+                                                        else
+                                                            FieldRef.Value := lDec;
+                                                        NoOfChangedFields += 1;
+                                                    end;
                                                 end;
-                                            end;
-                                        'Boolean':
+                                            'Boolean':
 
-                                            if ExMap."Import Deletion" = ExMap."Import Deletion"::"Field Value" then begin
-                                                lBool := false;
-                                                if ExMap.Validation then
-                                                    FieldRef.Validate(lBool)
-                                                else
-                                                    FieldRef.Value := lBool;
-                                                NoOfChangedFields += 1;
-                                            end else begin
-                                                ValueVariant := FieldRef.Value;
-                                                lOldBool := ValueVariant;
-                                                lBool := false;
-                                                case UpperCase(TempExcelBuf."Cell Value as Text") of
-                                                    'JA', 'YES', 'TRUE', '1':
-                                                        lBool := true;
-                                                end;//CASE
-                                                if lBool <> lOldBool then begin
+                                                if ExMap."Import Deletion" = ExMap."Import Deletion"::"Field Value" then begin
+                                                    lBool := false;
                                                     if ExMap.Validation then
                                                         FieldRef.Validate(lBool)
                                                     else
                                                         FieldRef.Value := lBool;
                                                     NoOfChangedFields += 1;
-                                                end;
-                                            end;
-                                        'Option':
-
-                                            if ExMap."Import Deletion" = ExMap."Import Deletion"::"Field Value" then begin
-                                                lInt := 0;
-                                                if ExMap.Validation then
-                                                    FieldRef.Validate(lInt)
-                                                else
-                                                    FieldRef.Value := lInt;
-                                                NoOfChangedFields += 1;
-                                            end else begin
-                                                ValueVariant := FieldRef.Value;
-                                                //EVALUATE(lOldTxt,ValueVariant);
-                                                lOldTxt := Format(ValueVariant);
-#pragma warning disable AA0139
-                                                OptionString := FieldRef.OptionCaption;
-#pragma warning restore
-                                                Evaluate(lNewTxt, TempExcelBuf."Cell Value as Text");
-                                                if StrPos(OptionString, lNewTxt) <> 0 then begin
-                                                    j := 1;
-                                                    for k := 1 to StrLen(OptionString) do
-                                                        if OptionString[k] = ',' then
-                                                            j += 1;
-                                                    for k := 1 to j do begin
-#pragma warning disable AA0139
-                                                        OptionValue := SelectStr(k, OptionString);
-#pragma warning restore
-                                                        if OptionValue = lNewTxt then
-                                                            OptionPos := k;
-                                                    end;
-                                                    if lOldTxt <> lNewTxt then begin
+                                                end else begin
+                                                    ValueVariant := FieldRef.Value;
+                                                    lOldBool := ValueVariant;
+                                                    lBool := false;
+                                                    case UpperCase(TempExcelBuf."Cell Value as Text") of
+                                                        'JA', 'YES', 'TRUE', '1':
+                                                            lBool := true;
+                                                    end;//CASE
+                                                    if lBool <> lOldBool then begin
                                                         if ExMap.Validation then
-                                                            FieldRef.Validate(OptionPos - 1)
+                                                            FieldRef.Validate(lBool)
                                                         else
-                                                            FieldRef.Value := OptionPos - 1;
+                                                            FieldRef.Value := lBool;
                                                         NoOfChangedFields += 1;
                                                     end;
                                                 end;
-                                            end;
-                                        else
-                                            if ExMap."Import Deletion" = ExMap."Import Deletion"::"Field Value" then begin
-                                                lOldTxt := '';
-                                                if ExMap.Validation then
-                                                    FieldRef.Validate(lOldTxt)
-                                                else
-                                                    FieldRef.Value := lOldTxt;
-                                                NoOfChangedFields += 1;
-                                            end else begin
-                                                ValueVariant := FieldRef.Value;
-                                                lOldTxt := ValueVariant;
-                                                if TempExcelBuf."Cell Value as Text" <> lOldTxt then begin
+                                            'Option':
+
+                                                if ExMap."Import Deletion" = ExMap."Import Deletion"::"Field Value" then begin
+                                                    lInt := 0;
                                                     if ExMap.Validation then
-                                                        FieldRef.Validate(CopyStr(TempExcelBuf."Cell Value as Text", 1, FieldRef.Length))
+                                                        FieldRef.Validate(lInt)
                                                     else
-                                                        FieldRef.Value := Format(CopyStr(TempExcelBuf."Cell Value as Text", 1, FieldRef.Length));
+                                                        FieldRef.Value := lInt;
                                                     NoOfChangedFields += 1;
+                                                end else begin
+                                                    ValueVariant := FieldRef.Value;
+                                                    //EVALUATE(lOldTxt,ValueVariant);
+                                                    lOldTxt := Format(ValueVariant);
+#pragma warning disable AA0139
+                                                    OptionString := FieldRef.OptionCaption;
+#pragma warning restore
+                                                    Evaluate(lNewTxt, TempExcelBuf."Cell Value as Text");
+                                                    if StrPos(OptionString, lNewTxt) <> 0 then begin
+                                                        j := 1;
+                                                        for k := 1 to StrLen(OptionString) do
+                                                            if OptionString[k] = ',' then
+                                                                j += 1;
+                                                        for k := 1 to j do begin
+#pragma warning disable AA0139
+                                                            OptionValue := SelectStr(k, OptionString);
+#pragma warning restore
+                                                            if OptionValue = lNewTxt then
+                                                                OptionPos := k;
+                                                        end;
+                                                        if lOldTxt <> lNewTxt then begin
+                                                            if ExMap.Validation then
+                                                                FieldRef.Validate(OptionPos - 1)
+                                                            else
+                                                                FieldRef.Value := OptionPos - 1;
+                                                            NoOfChangedFields += 1;
+                                                        end;
+                                                    end;
                                                 end;
-                                            end;
-                                    end;//CASE
-                                    RecRef.Modify();
+                                            else
+                                                if ExMap."Import Deletion" = ExMap."Import Deletion"::"Field Value" then begin
+                                                    lOldTxt := '';
+                                                    if ExMap.Validation then
+                                                        FieldRef.Validate(lOldTxt)
+                                                    else
+                                                        FieldRef.Value := lOldTxt;
+                                                    NoOfChangedFields += 1;
+                                                end else begin
+                                                    ValueVariant := FieldRef.Value;
+                                                    lOldTxt := ValueVariant;
+                                                    if TempExcelBuf."Cell Value as Text" <> lOldTxt then begin
+                                                        if ExMap.Validation then
+                                                            FieldRef.Validate(CopyStr(TempExcelBuf."Cell Value as Text", 1, FieldRef.Length))
+                                                        else
+                                                            FieldRef.Value := Format(CopyStr(TempExcelBuf."Cell Value as Text", 1, FieldRef.Length));
+                                                        NoOfChangedFields += 1;
+                                                    end;
+                                                end;
+                                        end;//CASE
+                                        RecRef.Modify();
+                                    end;
                                 end;
-                            end;
                         //RecRef.CLOSE;
                         RecRef.Close();
+
                     end;
                 end;
             until TempExcelBuf.Next() = 0;

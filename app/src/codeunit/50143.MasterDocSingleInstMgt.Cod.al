@@ -9,6 +9,10 @@ codeunit 50143 "HISMasterDocSingleInstMgt"
         GlobalCompanyInformation: Record "Company Information";
         GlobalPrintCustomCaption: Boolean;
         GlobalPrintListOfTotals: Boolean;
+        GlobalHidePrices: Boolean;
+        GlobalPrintInvoicedPositionsOnly: Boolean;
+        GlobalQuantityType: Option;
+        GlobalPrintJobNoInLines: Boolean;
 
     internal procedure InitDocumentInfo()
     begin
@@ -40,5 +44,45 @@ codeunit 50143 "HISMasterDocSingleInstMgt"
     internal procedure GetPrintListOfTotals(): Boolean
     begin
         exit(GlobalPrintListOfTotals);
+    end;
+
+    internal procedure SetHidePrices(HidePrices: Boolean)
+    begin
+        GlobalHidePrices := HidePrices;
+    end;
+
+    internal procedure GetHidePrices(): Boolean
+    begin
+        exit(GlobalHidePrices);
+    end;
+
+    internal procedure SetPrintInvoicedPositionsOnly(NewValue: Boolean)
+    begin
+        GlobalPrintInvoicedPositionsOnly := NewValue;
+    end;
+
+    internal procedure GetPrintInvoicedPositionsOnly(): Boolean
+    begin
+        exit(GlobalPrintInvoicedPositionsOnly);
+    end;
+
+    internal procedure SetQuantityType(NewValue: Option)
+    begin
+        GlobalQuantityType := NewValue;
+    end;
+
+    internal procedure GetQuantityType(): Option
+    begin
+        exit(GlobalQuantityType);
+    end;
+
+    internal procedure SetPrintJobNoInLines(PrintJobNoInLines: Boolean)
+    begin
+        GlobalPrintJobNoInLines := PrintJobNoInLines;
+    end;
+
+    internal procedure GetPrintJobNoInLines(): Boolean
+    begin
+        exit(GlobalPrintJobNoInLines);
     end;
 }
