@@ -3,32 +3,36 @@ codeunit 50012 "HIS Events"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnAfterCopyArchSalesLine, '', false, false)]
     local procedure "Copy Document Mgt._OnAfterCopyArchSalesLine"(ToSalesHeader: Record "Sales Header"; var ToSalesLine: Record "Sales Line"; FromSalesLineArchive: Record "Sales Line Archive"; IncludeHeader: Boolean; RecalculateLines: Boolean)
     var
-        FromArchSalesHeader: Record "Sales Header Archive";
+        SalesHead: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        UserSetup: Record "User Setup";
+        DoModify: Boolean;
     begin
-        if IncludeHeader then begin
-            // Header
-            FromArchSalesHeader.Get(FromSalesLineArchive."Document Type", FromSalesLineArchive."Document No.", FromSalesLineArchive."Doc. No. Occurrence");
-            ToSalesHeader."HISCompany Contact No." := FromArchSalesHeader."HISCompany Contact No.";
-            ToSalesHeader."HISCompany Location Code" := FromArchSalesHeader."HISCompany Location Code";
+        DoModify := false;
+        if JobPaymentPlanningEntry.FindSet() then
+            repeat
+                SalesLine.SetRange(KVSPSAEntryNoJobPaymPlanEntry, JobPaymentPlanningEntry."Entry No.");
+                if SalesLine.FindSet() then
+                    repeat
+                        SalesLine."HISCustomer Reference" := JobPaymentPlanningEntry."HISCustomer Reference No.";
+                        DoModify := true;
+                    until SalesLine.Next() = 0;
 
-            // Lines
-            ToSalesLine."HISCustomer Reference" := FromSalesLineArchive."HISCustomer Reference";
-        end else begin
-            ToSalesHeader."HISCompany Contact No." := '';
-            ToSalesLine."HISCustomer Reference" := '';
-        end;
-
-        ToSalesHeader."HISFinish Entry" := false;
-        ToSalesHeader."HISUnpDocument to archive ECM" := false;
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnAfterCopySalesLineFromSalesDocSalesLine, '', false, false)]
-    local procedure "Copy Document Mgt._OnAfterCopySalesLineFromSalesDocSalesLine"(ToSalesHeader: Record "Sales Header"; var ToSalesLine: Record "Sales Line"; var FromSalesLine: Record "Sales Line"; IncludeHeader: Boolean; RecalculateLines: Boolean)
-    begin
-        if IncludeHeader then
-            ToSalesLine."HISCustomer Reference" := FromSalesLine."HISCustomer Reference"
-        else
-            ToSalesLine."HISCustomer Reference" := '';
+                SalesHead := SalesLine.GetSalesHeader();
+                if SalesHead."Your Reference" = '' then begin
+                    SalesHead."Your Reference" := JobPaymentPlanningEntry."HISCustomer Reference No.";
+                    DoModify := true;
+                end;
+                if JobPaymentPlanningEntry."HISMilestone UserID" <> '' then begin
+                    UserSetup.get(JobPaymentPlanningEntry."HISMilestone UserID");
+                    if UserSetup."Salespers./Purch. Code" <> '' then begin
+                        SalesHeader.Validate("Salesperson Code", UserSetup."Salespers./Purch. Code");
+                        DoModify := true;
+                    end;
+                end;
+                if DoModify then
+                    SalesHeader.Modify(false);
+            until JobPaymentPlanningEntry.Next() = 0;
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnCopySalesDocWithHeader, '', false, false)]
