@@ -2,7 +2,7 @@
   "id": "954ddd8a-6323-427b-ac03-ff6169d83c6f",
   "name": "HIS AddOn Hörmann Gruppe",
   "publisher": "Hörmann Informationssysteme",
-  "version": "25.2.1.20250251",
+  "version": "25.5.0.20250404",
   "brief": "Hörmann Functionality",
   "description": "All functionality needed by Hörmann Group.",
   "privacyStatement": "https://www.hoermann-gruppe.com/de/datenschutz",
@@ -15,7 +15,7 @@
       "id": "b0c41a2d-9ebe-4773-a22f-86bd69e75949",
       "name": "ELSTER VAT Localization for Germany",
       "publisher": "Microsoft",
-      "version": "25.2.0.0"
+      "version": "25.5.0.0"
     },
     {
       "id": "e08603bf-f8b6-47f6-8e48-2443bbf4a8ea",
@@ -99,49 +99,49 @@
       "id": "afea8649-f294-4f48-8c27-6b8a0dcd1337",
       "name": "TempVision",
       "publisher": "Tempras GmbH & Co. KG",
-      "version": "2024.7.2.2"
+      "version": "2025.2.7.0"
     },
     {
       "id": "50ebf609-7f57-460a-8d79-da404ff2d330",
       "name": "Travel Expenses",
       "publisher": "Comsol Unternehmenslösungen AG",
-      "version": "25.13.5.5"
+      "version": "25.13.5.12"
     },
     {
       "id": "7440ceed-cac8-4919-9058-abf1b289e521",
       "name": "DMS and ECM Interface",
       "publisher": "Kumavision AG",
-      "version": "25.2.614.0"
+      "version": "25.5.664.0"
     },
     {
       "id": "bff07a0c-ab47-4ad9-ba73-aceb7366d1a7",
       "name": "Advance Payment",
       "publisher": "Kumavision AG",
-      "version": "25.2.1167.0"
+      "version": "25.5.1334.0"
     },
     {
       "id": "8109c482-d5a0-4243-985c-6d7865f1ed01",
       "name": "KUMAVISION Advance Payment Doc. Capture Bridge",
       "publisher": "Kumavision AG",
-      "version": "25.0.100.0"
+      "version": "25.5.108.0"
     },
     {
       "id": "2c03e548-534c-4aaa-9127-c190168991a0",
       "name": "KUMAVISION base",
       "publisher": "Kumavision AG",
-      "version": "25.2.3199.0"
+      "version": "25.5.3679.0"
     },
     {
       "id": "2b6ee9f5-d5ac-4624-beee-d0c03606b396",
       "name": "KUMAVISION Core",
       "publisher": "Kumavision AG",
-      "version": "25.2.641.0"
+      "version": "25.5.702.0"
     },
     {
       "id": "6003a675-2260-430c-9145-66701a1cf8e3",
       "name": "KUMAVISION project",
       "publisher": "Kumavision AG",
-      "version": "25.2.2851.0"
+      "version": "25.5.3292.0"
     },
     {
       "id": "db4c57f0-ec6c-4f31-a3d0-6a1e8e3b7431",
@@ -153,79 +153,79 @@
       "id": "ca605aca-d6df-42aa-9297-5c8300eb3ba1",
       "name": "KUMAVISION project Advance Payment Bridge",
       "publisher": "Kumavision AG",
-      "version": "25.2.380.0"
+      "version": "25.5.425.0"
     },
     {
       "id": "455dece7-1d10-4cb0-aca9-ceb124d5b9d8",
       "name": "KUMAVISION project Document Capture Bridge",
       "publisher": "Kumavision AG",
-      "version": "25.0.130.0"
+      "version": "25.5.20.0"
     },
     {
       "id": "7c6c5234-656e-4b15-97ff-25a31122a19c",
       "name": "KUMAVISION project OPplus Bridge",
       "publisher": "Kumavision AG",
-      "version": "25.2.319.0"
+      "version": "25.5.371.0"
     },
     {
       "id": "6e258a6f-aa1e-4fd9-b93d-562e46607731",
       "name": "KUMAVISION project TempVision Bridge",
       "publisher": "Kumavision AG",
-      "version": "25.2.283.0"
+      "version": "25.5.316.0"
     },
     {
       "id": "aa9a123c-f9c5-44aa-bbd8-3dbb3f01d048",
       "name": "KUMAVISION project Travel Expenses Bridge",
       "publisher": "Kumavision AG",
-      "version": "25.2.283.0"
+      "version": "25.5.316.0"
     },
     {
       "id": "3b340856-8721-4bf4-b088-f84791f1d0e5",
       "name": "DMS and ECM Interface Advance Payment Bridge",
       "publisher": "Kumavision AG",
-      "version": "25.0.15.0"
+      "version": "25.4.19.0"
     },
     {
       "id": "9a7d3dff-ac22-44bc-974f-370af133d54c",
       "name": "DMS and ECM Interface Document Capture Bridge",
       "publisher": "Kumavision AG",
-      "version": "25.2.19.0"
+      "version": "25.4.33.0"
     },
     {
       "id": "fcd94503-aeea-4360-a97b-d2f18cdf0be2",
       "name": "DMS and ECM Interface OPplus Bridge",
       "publisher": "Kumavision AG",
-      "version": "25.0.30.0"
+      "version": "25.4.35.0"
     },
     {
       "id": "9e2bd259-5426-44a8-a46b-e8fcd3e10b89",
       "name": "KUMAVISION project DMS and ECM Bridge",
       "publisher": "Kumavision AG",
-      "version": "25.2.260.0"
+      "version": "25.5.293.0"
     },
     {
       "id": "b9c3fc91-da64-4ccc-abb8-748748f668f1",
       "name": "Document Capture Add-On Multiline Recognition",
       "publisher": "Kumavision AG",
-      "version": "25.0.11.0"
+      "version": "25.4.12.0"
     },
     {
       "id": "69c504c7-97fb-475c-a8a4-8772f9fe0d99",
       "name": "DMS and ECM Interface SharePoint Add-On",
       "publisher": "Kumavision AG",
-      "version": "25.2.61.0"
+      "version": "25.4.65.0"
     },
     {
       "id": "598290e2-a4b7-4545-9b5e-cd2e9b19d9db",
       "name": "HIS_AddOn Agiles",
       "publisher": "Hörmann Informationssysteme",
-      "version": "25.2.0.20250121"
+      "version": "25.5.0.20250404"
     },
     {
       "id": "68e13fa3-217a-4be0-9141-99e5bf0ca818",
       "name": "Email - SMTP Connector",
       "publisher": "Microsoft",
-      "version": "25.2.0.0"
+      "version": "25.5.0.0"
     },
     {
       "id": "924993a9-dcd2-4910-bb7b-c6e8245a4ae7",
@@ -243,7 +243,7 @@
       "id": "f80755f2-ab16-45e6-a585-2278001e31af",
       "name": "KUMAVISION project GAEB Bridge",
       "publisher": "Kumavision AG",
-      "version": "25.2.0.0"
+      "version": "25.5.295.0"
     }
   ],
   "idRanges": [
@@ -257,8 +257,8 @@
     }
   ],
   "screenshots": [],
-  "platform": "24.0.0.0",
-  "application": "24.4.0.0",
+  "platform": "25.0.0.0",
+  "application": "25.5.0.0",
   "features": [
     "TranslationFile",
     "NoImplicitWith",
@@ -269,6 +269,6 @@
     "allowDownloadingSource": true,
     "includeSourceInSymbolFile": true
   },
-  "runtime": "13.0",
+  "runtime": "14.0",
   "target": "Cloud"
 }
