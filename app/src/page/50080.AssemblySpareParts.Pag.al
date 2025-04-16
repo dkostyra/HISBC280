@@ -21,7 +21,7 @@ page 50080 "HISAssembly Spare Parts"
                     var
                         AssHeader: Record "Assembly Header";
                     begin
-                        if AssHeader.Get(Rec."No.") then
+                        if AssHeader.Get(enum::"Assembly Document Type"::Order, Rec."No.") then
                             Rec."Location Code" := AssHeader."Location Code";
                     end;
                 }
@@ -33,7 +33,7 @@ page 50080 "HISAssembly Spare Parts"
                     trigger OnValidate()
                     begin
                         if Rec.Type = Enum::HISAssemblySparePartType::SparePart then
-                            if AssHeader.Get(AssHeader."Document Type"::Order, Rec."No.") then
+                            if AssHeader.Get(enum::"Assembly Document Type"::Order, Rec."No.") then
                                 Rec."Total Quantity" := AssHeader."Quantity to Assemble (Base)" * Rec.Quantity;
                     end;
                 }

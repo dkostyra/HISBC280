@@ -1177,10 +1177,11 @@ codeunit 50006 "HISEPlan Mgt"
         CurrXMLNode1: XmlNode;
         XMLNode1: XmlNode;
         TempXMLNodeList: XmlNodeList;
+        XmlText: XmlText;
     begin
-        e := CurrXMLNode.AsXmlElement();
         CurrXMLNode1 := CurrXMLNode;
         if CurrXMLNode1.IsXmlElement then begin
+            e := CurrXMLNode.AsXmlElement();
             CurrElementName := copystr(e.Name, 1, 50); //CurrXMLNode1.Name;
             if CurrElementName = 'Properties' then begin
                 NextEplanNo += 1;
@@ -1203,61 +1204,65 @@ codeunit 50006 "HISEPlan Mgt"
         end;
         // Attribute':
         if CurrXMLNode1.IsXmlAttribute then
-            Evaluate(CurrAttrib, CurrXMLNode1.AsXmlElement().InnerText);
+            Evaluate(CurrAttrib, CurrXMLNode1.AsXmlAttribute().Value);
+        //AsXmlElement().InnerText);
         //'Text':
         if CurrXMLNode1.IsXmlText then begin
+            XmlText := CurrXMLNode1.AsXmlText();
             case CurrAttrib of
                 1:
 #pragma warning disable AA0139        
-                    rEPlan."EPlan No." := CurrXMLNode1.AsXmlElement().InnerText;
+                    rEPlan."EPlan No." := XmlText.Value;
+                //CurrXMLNode1.AsXmlElement().InnerText;
+                //AsXmlElement().;
 #pragma warning restore AA0139
                 2:
 #pragma warning disable AA0139        
-                    rEPlan."Item No." := CurrXMLNode1.AsXmlElement().InnerText;
+                    rEPlan."Item No." := XmlText.Value;
 #pragma warning restore AA0139                
                 3:
 #pragma warning disable AA0139        
-                    rEPlan."Vendor Item No." := CurrXMLNode1.AsXmlElement().InnerText;
+                    rEPlan."Vendor Item No." := XmlText.Value;
 #pragma warning restore AA0139                
                 4:
 #pragma warning disable AA0139        
-                    rEPlan."Description 2" := CurrXMLNode1.AsXmlElement().InnerText;
+                    rEPlan."Description 2" := XmlText.Value;
 #pragma warning restore AA0139                
                 5:
 #pragma warning disable AA0139        
-                    rEPlan."Vendor Short" := CurrXMLNode1.AsXmlElement().InnerText;
+                    rEPlan."Vendor Short" := XmlText.Value;
 #pragma warning restore AA0139                
                 6:
 #pragma warning disable AA0139        
-                    rEPlan.Vendor := CurrXMLNode1.AsXmlElement().InnerText;
+                    rEPlan.Vendor := XmlText.Value;
 #pragma warning restore AA0139                
                 7:
 #pragma warning disable AA0139        
-                    rEPlan."EPlan Description" := CurrXMLNode1.AsXmlElement().InnerText;
+                    rEPlan."EPlan Description" := XmlText.Value;
 #pragma warning restore AA0139                
                 8:
 #pragma warning disable AA0139        
-                    rEPlan."EPlan Description ENU" := CurrXMLNode1.AsXmlElement().InnerText;
+                    rEPlan."EPlan Description ENU" := XmlText.Value;
 #pragma warning restore AA0139                
                 9:
 #pragma warning disable AA0139        
-                    rEPlan."Eplan Description 2" := CurrXMLNode1.AsXmlElement().InnerText;
+                    rEPlan."Eplan Description 2" := XmlText.Value;
 #pragma warning restore AA0139                
                 10:
 #pragma warning disable AA0139        
-                    rEPlan."Eplan Description 2 ENU" := CurrXMLNode1.AsXmlElement().InnerText;
+                    rEPlan."Eplan Description 2 ENU" := XmlText.Value;
 #pragma warning restore AA0139                
                 11:
 #pragma warning disable AA0139
-                    rEPlan."Spare Part" := CurrXMLNode1.AsXmlElement().InnerText;
+                    rEPlan."Spare Part" := XmlText.Value;
 #pragma warning restore AA0139
                 12:
 #pragma warning disable AA0139
-                    rEPlan."Unit of Measure" := CurrXMLNode1.AsXmlElement().InnerText;
+                    rEPlan."Unit of Measure" := XmlText.Value;
 #pragma warning restore AA0139
                 13:
 
-                    if CurrXMLNode1.AsXmlElement().InnerText = '0' then
+                    if XmlText.Value = '0' then
                         rEPlan.Blocked := false
                     else
                         rEPlan.Blocked := true;

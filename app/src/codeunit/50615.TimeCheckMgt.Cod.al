@@ -29,6 +29,7 @@ codeunit 50615 HISTimeCheckMgt
         TempKVSPSAZDELine.FindSet(false);
         repeat
             if ShouldLineBeCopied(TempKVSPSAZDELine."Job No.") then begin
+                //Projekt/Projektbeschreibung/Aufgabenr./Arbeitspaket/Beschreibung
                 KVSPSAZDELine.Init();
                 KVSPSAZDELine.Validate("ZDE No.", ZDEResNo);
                 KVSPSAZDELine.Validate(Date, ZDEDate);

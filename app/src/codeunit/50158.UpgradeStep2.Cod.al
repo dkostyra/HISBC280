@@ -1,4 +1,4 @@
-codeunit 50158 HISUpgradeStep2
+codeunit 50159 HISUpgradeStep2
 
 {
     trigger OnRun()
