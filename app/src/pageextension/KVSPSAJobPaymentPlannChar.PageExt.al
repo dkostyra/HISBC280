@@ -2,6 +2,14 @@ pageextension 50190 HISKVSPSAJobPaymPlanningChart extends KVSPSAJobPaymentPlanni
 {
     layout
     {
+        addlast(FactBoxes)
+        {
+            part(KVSDMSDocuments; KVSDMSDocumentsFactbox)
+            {
+                ApplicationArea = All;
+            }
+
+        }
         addafter(Description)
         {
             field("HISDescription 2"; Rec."HISDescription 2")
@@ -53,7 +61,6 @@ pageextension 50190 HISKVSPSAJobPaymPlanningChart extends KVSPSAJobPaymentPlanni
             }
         }
     }
-
     actions
     {
         addlast(Processing)
@@ -110,7 +117,12 @@ pageextension 50190 HISKVSPSAJobPaymPlanningChart extends KVSPSAJobPaymentPlanni
             }
         }
     }
-
     var
         HISEnterNoOfCopiesTxt: Label 'Enter quantity of copies', Comment = 'Bitte Anzahl Kopien eingeben';
+
+    trigger OnAfterGetCurrRecord()
+    var
+    begin
+        CurrPage.KVSDMSDocuments.Page.SetSourceRecord(Rec);
+    end;
 }

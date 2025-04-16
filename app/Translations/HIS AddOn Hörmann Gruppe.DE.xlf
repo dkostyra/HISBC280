@@ -10209,6 +10209,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType MaxOfSupportedTextBlocksErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 544576170 - NamedType 1273546809" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pallet Assignment</source>
+          <target>Palettenzuordnung</target>
+          <note from="Developer" annotates="general" priority="2">Palletenzuordnung</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType PalletAssignmentCaptionLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3599785740 - NamedType 213800150" size-unit="char" translate="yes" xml:space="preserve">
           <source>Reference Date for Audit Sequence too old.</source>
           <target>Das Referenzdatum für die Audit Sequenz ist zu alt.</target>
@@ -10406,6 +10412,30 @@
           <target>Die importierte XML Struktur konnte nicht übergeben werden.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSAP Execute Import HR Data - NamedType C_XMLError</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2371345612 - Method 956930792 - NamedType 2511267075" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Web Service Connection established</source>
+          <target>Verbindung mit Webdienst hergestellt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSAP Execute Import HR Data - Method RunImport - NamedType IncomingRequestLabel</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2371345612 - Method 956930792 - NamedType 1358130648" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calling XMLPort HISImport HR Cockpit Data</source>
+          <target>XML Port Import HR Cockpitdaten gestartet</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSAP Execute Import HR Data - Method RunImport - NamedType CallingXMLPortLabel</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2371345612 - Method 956930792 - NamedType 626813522" size-unit="char" translate="yes" xml:space="preserve">
+          <source>XMLPort Error: %1</source>
+          <target>XMLPort Fehler: %1</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSAP Execute Import HR Data - Method RunImport - NamedType XMLPortErrorLabel</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2371345612 - Method 956930792 - NamedType 3888314285" size-unit="char" translate="yes" xml:space="preserve">
+          <source>XMLPort Success</source>
+          <target>XMLPort erfogreich ausgeführt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSAP Execute Import HR Data - Method RunImport - NamedType XMLPortSuccess</note>
         </trans-unit>
         <trans-unit id="Codeunit 1626445738 - NamedType 3767940711" size-unit="char" translate="yes" xml:space="preserve">
           <source>No records found for export</source>
@@ -18994,8 +19024,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">XmlPort HISImport HR Cockpit Data - Property Caption</note>
         </trans-unit>
         <trans-unit id="XmlPort 1024275488 - Method 3956036725 - NamedType 2511267075" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Incoming Request</source>
-          <target>Eingehende Anfrage</target>
+          <source>XMLPort Incoming Request</source>
+          <target>XMLPort Eingehende Anfrage</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">XmlPort HISImport HR Cockpit Data - Method OnInitXmlPort - NamedType IncomingRequestLabel</note>
         </trans-unit>
@@ -20097,6 +20127,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJob Forecast List - Action HISJobReporting - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1604351236 - Control 1296115914 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 137809926">
+          <source>Specifies the location that will be used to filter the entries in the window.</source>
+          <target>Bestimmt den Lagerort, der zur Filterung der Einträge im Fenster dient.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJob Inventory Take - Control LoationFilter - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1604351236 - Control 1296115914 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 137809926">
+          <source>Location Filter</source>
+          <target>Lagerortfilter</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJob Inventory Take - Control LoationFilter - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1027987267 - Action 3974670016 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 313949797">
           <source>Update Job Budget Lines</source>
           <target>Budgetzeilen aktualisieren</target>
@@ -20576,6 +20618,18 @@
           <target>Lief.-an Debitornr.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPostedTrasferRecptLines - Control HISShipToCustomerNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1180997771 - Action 2402612664 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1211261581">
+          <source>Update Unit Price and Weight</source>
+          <target>Preise und Gewichte aktualisieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISProductionBOM - Action HISUpdateDescriptionInBOMLine - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1180997771 - Action 1591000021 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1211261581">
+          <source>Update Unit Price and Weight</source>
+          <target>Preise und Gewichte aktualisieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISProductionBOM - Action HISUpdateUnitPriceAndWeight - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 2163745197 - Action 1922250458 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3353361819">
           <source>Lost</source>
@@ -24850,8 +24904,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISProductionBOMLine - Field HISTotal Gross Weight - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 993364225 - Field 1597505316 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2624288207">
-          <source>Total Weight</source>
-          <target>Gesamtgewicht</target>
+          <source>Total Net Weight</source>
+          <target>Gesamtgewicht netto</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISProductionBOMLine - Field HISTotal Weight - Property Caption</note>
         </trans-unit>
@@ -27812,6 +27866,30 @@
           <target>Projektforecastposten</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension KVSPSAJobAccSchedColEntryType - EnumValue HISJobForecastEntries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="ReportExtension 654972539 - Control 2955735466 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 3352206349">
+          <source>Hide Prices</source>
+          <target>Preis ausblenden</target>
+          <note from="Developer" annotates="general" priority="2">Preise nicht ausgeben</note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBAPurchaseOrder - Control HidePrices - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="ReportExtension 486871279 - NamedType 421143921" size-unit="char" translate="yes" xml:space="preserve" al-object-target="ReportExtension 486871279">
+          <source>Option print invoiced positions only cannot be combined with option print zero quantity lines.</source>
+          <target>Option Drucke nur berechnete Positionen kann nicht mit Option Drucke Nullmengenzeilen kombiniert werden.</target>
+          <note from="Developer" annotates="general" priority="2">Die Option nur abgerechnete Positionen andrucken kann nicht mit der Option Preise mit Menge 0 drucken kombiniert werden.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesInvoice - NamedType PrintInvoicedPositionsOnlyErr</note>
+        </trans-unit>
+        <trans-unit id="ReportExtension 486871279 - Control 3279145892 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 1521724337">
+          <source>Print invoiced positions only</source>
+          <target>Drucke</target>
+          <note from="Developer" annotates="general" priority="2">Nur abgerechnete Positionen andrucken</note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesInvoice - Control PrintInvoicedPositionsOnlyField - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="ReportExtension 1544162705 - Control 3279145892 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 3790759695">
+          <source>Print invoiced positions only</source>
+          <target>Drucke nur berechnete Positionen</target>
+          <note from="Developer" annotates="general" priority="2">Nur abgerechnete Positionen andrucken</note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesProformaInvoice - Control PrintInvoicedPositionsOnlyField - Property Caption</note>
         </trans-unit>
         <trans-unit id="ReportExtension 1544162705 - Control 2351977680 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 3790759695">
           <source>Print Standard Caption</source>

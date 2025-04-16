@@ -186,7 +186,7 @@ xmlport 50200 "HISImport HR Cockpit Data"
 
     trigger OnInitXmlPort()
     var
-        IncomingRequestLabel: Label 'Incoming Request';
+        IncomingRequestLabel: Label 'XMLPort Incoming Request';
     begin
         HISMgt.InsertSAPProtocol('HRDATA', Enum::HISSAPDirection::Incoming, Enum::HISSAPActionType::Transfer, IncomingRequestLabel, 0);
         Commit();

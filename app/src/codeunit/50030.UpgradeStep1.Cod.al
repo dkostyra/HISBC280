@@ -288,7 +288,7 @@ codeunit 50030 "HISUpgrade Step1"
         ToDoTemplateDataTransfer.AddSourceFilter(aWFToDoTemplate.FieldNo("Employee Table ID"), '%1', Database::"Purchase Header");
         ToDoTemplateDataTransfer.AddSourceFilter(aWFToDoTemplate.FieldNo("Employee Field ID"), '%1', Purchheader.FieldNo("KVSPSACreated By"));
         //ToDoTemplateDataTransfer.AddFieldValue(Purchheader.FieldNo(SystemCreatedBy), aWFToDoTemplate.FieldNo("Employee Field ID"));
-        ToDoTemplateDataTransfer.AddConstantValue(Purchheader.FieldNo(SystemCreatedBy), aWFToDoTemplate.FieldNo("Employee Field ID"));
+        ToDoTemplateDataTransfer.AddConstantValue(Purchheader.FieldNo("Assigned User ID"), aWFToDoTemplate.FieldNo("Employee Field ID"));
         ToDoTemplateDataTransfer.CopyFields();
 
         UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.ReplaceObsoleteFieldsInaWF());

@@ -34,7 +34,7 @@ tableextension 50169 HISProductionBOMLine extends "Production BOM Line"
         }
         field(50003; "HISTotal Weight"; Decimal)
         {
-            Caption = 'Total Weight';
+            Caption = 'Total Net Weight';
             DataClassification = CustomerContent;
         }
         field(50004; "HISDirect Unit Cost"; Decimal)

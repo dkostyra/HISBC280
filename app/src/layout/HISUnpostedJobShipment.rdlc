@@ -1,5 +1,16 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:cl="http://schemas.microsoft.com/sqlserver/reporting/2010/01/componentdefinition" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:am="http://schemas.microsoft.com/sqlserver/reporting/authoringmetadata">
+  <am:AuthoringMetadata>
+    <am:CreatedBy>
+      <am:Name>MSRB</am:Name>
+      <am:Version>15.0.20283.0</am:Version>
+    </am:CreatedBy>
+    <am:UpdatedBy>
+      <am:Name>MSRB</am:Name>
+      <am:Version>15.0.20283.0</am:Version>
+    </am:UpdatedBy>
+    <am:LastModifiedTimestamp>2025-04-14T09:42:16.6513427Z</am:LastModifiedTimestamp>
+  </am:AuthoringMetadata>
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
@@ -51,7 +62,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!CustomerCaption.Value</Value>
+                                                        <Value>=Fields!CustomerCaption.Value</Value>
                                                         <Style>
                                                           <FontFamily>Calibri</FontFamily>
                                                           <FontSize>9pt</FontSize>
@@ -85,7 +96,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!ShipToAddr1.Value</Value>
+                                                        <Value>=Fields!ShipToAddr1.Value</Value>
                                                         <Style>
                                                           <FontFamily>Calibri</FontFamily>
                                                           <FontSize>9pt</FontSize>
@@ -118,7 +129,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!ShipToAddr2.Value</Value>
+                                                        <Value>=Fields!ShipToAddr2.Value</Value>
                                                         <Style>
                                                           <FontFamily>Calibri</FontFamily>
                                                           <FontSize>9pt</FontSize>
@@ -151,7 +162,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!ShipToAddr3.Value</Value>
+                                                        <Value>=Fields!ShipToAddr3.Value</Value>
                                                         <Style>
                                                           <FontFamily>Calibri</FontFamily>
                                                           <FontSize>9pt</FontSize>
@@ -184,7 +195,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!ShipToAddr4.Value</Value>
+                                                        <Value>=Fields!ShipToAddr4.Value</Value>
                                                         <Style>
                                                           <FontFamily>Calibri</FontFamily>
                                                           <FontSize>9pt</FontSize>
@@ -217,7 +228,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!ShipToAddr5.Value</Value>
+                                                        <Value>=Fields!ShipToAddr5.Value</Value>
                                                         <Style>
                                                           <FontFamily>Calibri</FontFamily>
                                                           <FontSize>9pt</FontSize>
@@ -250,7 +261,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!ShipToAddr6.Value</Value>
+                                                        <Value>=Fields!ShipToAddr6.Value</Value>
                                                         <Style>
                                                           <FontFamily>Calibri</FontFamily>
                                                           <FontSize>9pt</FontSize>
@@ -283,7 +294,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!ShipToAddr7.Value</Value>
+                                                        <Value>=Fields!ShipToAddr7.Value</Value>
                                                         <Style>
                                                           <FontFamily>Calibri</FontFamily>
                                                           <FontSize>9pt</FontSize>
@@ -316,7 +327,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!ShipToAddr8.Value</Value>
+                                                        <Value>=Fields!ShipToAddr8.Value</Value>
                                                         <Style>
                                                           <FontFamily>Calibri</FontFamily>
                                                           <FontSize>9pt</FontSize>
@@ -418,7 +429,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Headertext_Text.Value</Value>
+                                                    <Value>=Fields!Headertext_Text.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -512,7 +523,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!DocCaption.Value</Value>
+                                                    <Value>=Fields!DocCaption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>14pt</FontSize>
@@ -542,7 +553,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!DocHeader_NoPL.Value</Value>
+                                                    <Value>=Fields!DocHeader_NoPL.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>14pt</FontSize>
@@ -577,7 +588,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=FIELDS!CopyText.Value</Value>
+                                                    <Value>=FIELDS!CopyText.Value</Value>
                                                     <Style>
                                                       <FontStyle>Italic</FontStyle>
                                                       <FontFamily>Calibri</FontFamily>
@@ -615,7 +626,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontStyle>Italic</FontStyle>
                                                       <FontSize>9pt</FontSize>
@@ -645,7 +656,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontStyle>Italic</FontStyle>
                                                       <FontSize>9pt</FontSize>
@@ -724,7 +735,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!DocDateCaption.Value</Value>
+                                                    <Value>=Fields!DocDateCaption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -747,7 +758,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!DocDate.Value</Value>
+                                                    <Value>=Fields!DocDate.Value</Value>
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -768,13 +779,14 @@
                                     <TablixCells>
                                       <TablixCell>
                                         <CellContents>
-                                          <Textbox Name="textbox314">
+                                          <Textbox Name="Textbox5">
+                                            <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!PageNo.Value</Value>
+                                                    <Value />
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -786,6 +798,7 @@
                                                 </Style>
                                               </Paragraph>
                                             </Paragraphs>
+                                            <rd:DefaultName>Textbox5</rd:DefaultName>
                                             <Style>
                                               <VerticalAlign>Bottom</VerticalAlign>
                                             </Style>
@@ -846,7 +859,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -876,7 +889,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -911,7 +924,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!IndividualFieldCaption1_Job.Value</Value>
+                                                    <Value>=Fields!IndividualFieldCaption1_Job.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -943,7 +956,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!IndividualFieldValue1_Job.Value</Value>
+                                                    <Value>=Fields!IndividualFieldValue1_Job.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -980,7 +993,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!IndividualFieldCaption2_Job.Value</Value>
+                                                    <Value>=Fields!IndividualFieldCaption2_Job.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -1012,7 +1025,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!IndividualFieldValue2_Job.Value</Value>
+                                                    <Value>=Fields!IndividualFieldValue2_Job.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -1049,7 +1062,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!IndividualFieldCaption3_Job.Value</Value>
+                                                    <Value>=Fields!IndividualFieldCaption3_Job.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -1081,7 +1094,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!IndividualFieldValue3_Job.Value</Value>
+                                                    <Value>=Fields!IndividualFieldValue3_Job.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -1118,7 +1131,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!IndividualFieldCaption4_Job.Value</Value>
+                                                    <Value>=Fields!IndividualFieldCaption4_Job.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -1150,7 +1163,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!IndividualFieldValue4_Job.Value</Value>
+                                                    <Value>=Fields!IndividualFieldValue4_Job.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -1187,7 +1200,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!IndividualFieldCaption5_Job.Value</Value>
+                                                    <Value>=Fields!IndividualFieldCaption5_Job.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -1219,7 +1232,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!IndividualFieldValue5_Job.Value</Value>
+                                                    <Value>=Fields!IndividualFieldValue5_Job.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -1256,7 +1269,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!IndividualFieldCaption6_Job.Value</Value>
+                                                    <Value>=Fields!IndividualFieldCaption6_Job.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -1288,7 +1301,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!IndividualFieldValue6_Job.Value</Value>
+                                                    <Value>=Fields!IndividualFieldValue6_Job.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -1325,7 +1338,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!C_KVS_OrderNo_Caption.Value</Value>
+                                                    <Value>=Fields!C_KVS_OrderNo_Caption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -1357,7 +1370,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!DocHeader_Job_No__.Value</Value>
+                                                    <Value>=Fields!DocHeader_Job_No__.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -1394,7 +1407,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!C_KVS_PlaceOfPerformance_Caption.Value</Value>
+                                                    <Value>=Fields!C_KVS_PlaceOfPerformance_Caption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -1426,7 +1439,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!PlaceOfPerformance.Value</Value>
+                                                    <Value>=Fields!PlaceOfPerformance.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -1463,7 +1476,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -1493,7 +1506,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -1528,7 +1541,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">Filler</Value>
+                                                    <Value>Filler</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -1560,7 +1573,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <Color>Red</Color>
@@ -1669,7 +1682,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!DocCaption.Value+Chr(177)+
+                                                    <Value>=Fields!DocCaption.Value+Chr(177)+
 Fields!DocHeader_No.Value+Chr(177)+
 Fields!CopyText.Value +Chr(177)+
 Fields!DocDateCaption.Value +Chr(177)+
@@ -1723,7 +1736,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=IIF(Code.IsNewPage(Fields!DocHeader_No.Value,Fields!OutputNo.Value,0),TRUE,FALSE)</Value>
+                                                    <Value>=IIF(Code.IsNewPage(Fields!DocHeader_No.Value,Fields!OutputNo.Value,0),TRUE,FALSE)</Value>
                                                     <Style>
                                                       <Color>Red</Color>
                                                     </Style>
@@ -1753,7 +1766,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <Color>Red</Color>
                                                     </Style>
@@ -1821,7 +1834,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=True</Value>
+                                                    <Value>=True</Value>
                                                     <Style>
                                                       <Color>Red</Color>
                                                     </Style>
@@ -1894,7 +1907,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!LineText_Text.Value</Value>
+                                                    <Value>=Fields!LineText_Text.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -1928,7 +1941,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -2021,7 +2034,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!HeaderDimCaption.Value</Value>
+                                                    <Value>=Fields!HeaderDimCaption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2050,7 +2063,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!DimText.Value</Value>
+                                                    <Value>=Fields!DimText.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2085,7 +2098,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -2113,7 +2126,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!DimText.Value</Value>
+                                                    <Value>=Fields!DimText.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2193,7 +2206,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ShipToAddressCaption.Value</Value>
+                                                    <Value>=Fields!ShipToAddressCaption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2227,7 +2240,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ShipToAddr1.Value</Value>
+                                                    <Value>=Fields!ShipToAddr1.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2260,7 +2273,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ShipToAddr2.Value</Value>
+                                                    <Value>=Fields!ShipToAddr2.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2293,7 +2306,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ShipToAddr3.Value</Value>
+                                                    <Value>=Fields!ShipToAddr3.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2326,7 +2339,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ShipToAddr4.Value</Value>
+                                                    <Value>=Fields!ShipToAddr4.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2359,7 +2372,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ShipToAddr5.Value</Value>
+                                                    <Value>=Fields!ShipToAddr5.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2392,7 +2405,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ShipToAddr6.Value</Value>
+                                                    <Value>=Fields!ShipToAddr6.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2425,7 +2438,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ShipToAddr7.Value</Value>
+                                                    <Value>=Fields!ShipToAddr7.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2458,7 +2471,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ShipToAddr8.Value</Value>
+                                                    <Value>=Fields!ShipToAddr8.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2491,7 +2504,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ShipToAddr9.Value</Value>
+                                                    <Value>=Fields!ShipToAddr9.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2524,7 +2537,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ShipToAddr10.Value</Value>
+                                                    <Value>=Fields!ShipToAddr10.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2658,7 +2671,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!RegardsText.Value</Value>
+                                                    <Value>=Fields!RegardsText.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2691,7 +2704,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CompanyInfo_Name.Value</Value>
+                                                    <Value>=Fields!CompanyInfo_Name.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2726,7 +2739,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -2759,7 +2772,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!SalesPurchPerson_Name.Value</Value>
+                                                    <Value>=Fields!SalesPurchPerson_Name.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2869,7 +2882,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=FIRST(Fields!PositionCaption.Value)</Value>
+                                                    <Value>=FIRST(Fields!PositionCaption.Value)</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2910,7 +2923,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=FIRST(Fields!BeschreibungCaption.Value)</Value>
+                                                    <Value>=FIRST(Fields!BeschreibungCaption.Value)</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -2951,7 +2964,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -2991,7 +3004,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3031,7 +3044,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3071,7 +3084,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3111,7 +3124,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3157,7 +3170,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3196,7 +3209,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3235,7 +3248,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3274,7 +3287,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3313,7 +3326,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3352,7 +3365,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3391,7 +3404,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3435,7 +3448,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style />
                                                   </TextRun>
                                                 </TextRuns>
@@ -3468,7 +3481,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Header2Text_Text.Value</Value>
+                                                    <Value>=Fields!Header2Text_Text.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -3510,7 +3523,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontStyle>Italic</FontStyle>
                                                       <FontSize>8pt</FontSize>
@@ -3552,7 +3565,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -3587,7 +3600,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!OutputHeading_Description.Value</Value>
+                                                    <Value>=Fields!OutputHeading_Description.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -3628,7 +3641,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3669,7 +3682,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!OutputBeginTotal_PosNo.Value</Value>
+                                                    <Value>=Fields!OutputBeginTotal_PosNo.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -3704,7 +3717,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!OutputBeginTotal_Description.Value</Value>
+                                                    <Value>=Fields!OutputBeginTotal_Description.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -3745,7 +3758,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -3786,7 +3799,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!OutputGLAccount_PosNo.Value</Value>
+                                                    <Value>=Fields!OutputGLAccount_PosNo.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -3821,7 +3834,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!OutputGLAccount_Description.Value</Value>
+                                                    <Value>=Fields!OutputGLAccount_Description.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -3861,7 +3874,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -3900,7 +3913,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -3934,7 +3947,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!OutputGLAccount_Description2.Value</Value>
+                                                    <Value>=Fields!OutputGLAccount_Description2.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -3974,7 +3987,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -4013,7 +4026,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!OutputItem_PosNo.Value</Value>
+                                                    <Value>=Fields!OutputItem_PosNo.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -4048,7 +4061,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!OutputItem_Description.Value</Value>
+                                                    <Value>=Fields!OutputItem_Description.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -4088,7 +4101,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -4127,7 +4140,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -4161,7 +4174,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!OutputItem_Description2.Value</Value>
+                                                    <Value>=Fields!OutputItem_Description2.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -4201,7 +4214,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -4240,7 +4253,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!OutputRess_PosNo.Value</Value>
+                                                    <Value>=Fields!OutputRess_PosNo.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -4275,7 +4288,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!OutputRess_Description.Value</Value>
+                                                    <Value>=Fields!OutputRess_Description.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -4315,7 +4328,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -4354,7 +4367,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -4388,7 +4401,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!OutputRess_Description2.Value</Value>
+                                                    <Value>=Fields!OutputRess_Description2.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -4428,7 +4441,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -4467,7 +4480,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -4502,7 +4515,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!OutputComment_Description.Value</Value>
+                                                    <Value>=Fields!OutputComment_Description.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -4542,7 +4555,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -4582,7 +4595,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!OutputEndTotal_PosNo.Value</Value>
+                                                    <Value>=Fields!OutputEndTotal_PosNo.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -4617,7 +4630,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!OutputEndTotal_Description.Value</Value>
+                                                    <Value>=Fields!OutputEndTotal_Description.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -4658,7 +4671,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -4699,7 +4712,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -4733,7 +4746,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!FootText_Text.Value</Value>
+                                                    <Value>=Fields!FootText_Text.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4774,7 +4787,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -4814,7 +4827,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -4849,7 +4862,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Reservation_Entry__Serial_No__Caption.Value</Value>
+                                                    <Value>=Fields!Reservation_Entry__Serial_No__Caption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>7pt</FontSize>
@@ -4884,7 +4897,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Reservation_Entry__Lot_No__Caption.Value</Value>
+                                                    <Value>=Fields!Reservation_Entry__Lot_No__Caption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>7pt</FontSize>
@@ -4921,7 +4934,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!ShipmentQtyCaption.Value</Value>
+                                                    <Value>=Fields!ShipmentQtyCaption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>7pt</FontSize>
@@ -4957,7 +4970,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style />
                                                   </TextRun>
                                                 </TextRuns>
@@ -4988,7 +5001,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -5028,7 +5041,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -5063,7 +5076,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Reservation_Entry__Serial_No__.Value</Value>
+                                                    <Value>=Fields!Reservation_Entry__Serial_No__.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>7pt</FontSize>
@@ -5097,7 +5110,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Reservation_Entry__Lot_No__.Value</Value>
+                                                    <Value>=Fields!Reservation_Entry__Lot_No__.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>7pt</FontSize>
@@ -5133,7 +5146,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!Qty_in_UnitOfMeasure.Value</Value>
+                                                    <Value>=Fields!Qty_in_UnitOfMeasure.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>7pt</FontSize>
@@ -5169,7 +5182,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style />
                                                   </TextRun>
                                                 </TextRuns>
@@ -5200,7 +5213,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -5239,7 +5252,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">Filler</Value>
+                                                    <Value>Filler</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -5275,7 +5288,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Color>Red</Color>
@@ -5308,7 +5321,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Color>Red</Color>
@@ -5341,7 +5354,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Color>Red</Color>
@@ -5374,7 +5387,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>7pt</FontSize>
                                                       <Color>Red</Color>
@@ -5409,7 +5422,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <Color>Red</Color>
                                                     </Style>
@@ -5441,7 +5454,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <Color>Red</Color>
@@ -5644,7 +5657,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">Filler</Value>
+                                                    <Value>Filler</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -5678,7 +5691,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <Color>Red</Color>
@@ -5711,7 +5724,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <Color>Red</Color>
@@ -5744,7 +5757,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <Color>Red</Color>
@@ -5777,7 +5790,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <Color>Red</Color>
@@ -5810,7 +5823,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <Color>Red</Color>
@@ -5848,7 +5861,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!C_KVS_General_Caption.Value</Value>
+                                                    <Value>=Fields!C_KVS_General_Caption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -5883,7 +5896,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -5915,7 +5928,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -5947,7 +5960,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -5979,7 +5992,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -6011,7 +6024,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -6048,7 +6061,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -6080,7 +6093,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -6112,7 +6125,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -6144,7 +6157,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -6176,7 +6189,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -6208,7 +6221,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -6245,7 +6258,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!C_KVS_Deficit_Caption.Value</Value>
+                                                    <Value>=Fields!C_KVS_Deficit_Caption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -6278,7 +6291,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -6323,7 +6336,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -6355,7 +6368,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -6400,7 +6413,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -6432,7 +6445,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -6464,7 +6477,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -6496,7 +6509,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -6528,7 +6541,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -6560,7 +6573,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -6597,7 +6610,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!C_KVS_ResidualPower_Caption.Value</Value>
+                                                    <Value>=Fields!C_KVS_ResidualPower_Caption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -6630,7 +6643,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -6675,7 +6688,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -6707,7 +6720,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -6796,7 +6809,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value EvaluationMode="Auto">=Fields!C_KVS_Performance_Caption.Value</Value>
+                                      <Value>=Fields!C_KVS_Performance_Caption.Value</Value>
                                       <Style>
                                         <FontFamily>Calibri</FontFamily>
                                         <FontSize>9pt</FontSize>
@@ -6845,7 +6858,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!C_KVS_Vendor_Caption.Value</Value>
+                                                        <Value>=Fields!C_KVS_Vendor_Caption.Value</Value>
                                                         <Style>
                                                           <FontFamily>Calibri</FontFamily>
                                                           <FontSize>9pt</FontSize>
@@ -6879,7 +6892,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!CompanyAddr1.Value</Value>
+                                                        <Value>=Fields!CompanyAddr1.Value</Value>
                                                         <Style>
                                                           <FontFamily>Calibri</FontFamily>
                                                           <FontSize>9pt</FontSize>
@@ -6912,7 +6925,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!CompanyAddr2.Value</Value>
+                                                        <Value>=Fields!CompanyAddr2.Value</Value>
                                                         <Style>
                                                           <FontFamily>Calibri</FontFamily>
                                                           <FontSize>9pt</FontSize>
@@ -6945,7 +6958,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!CompanyAddr3.Value</Value>
+                                                        <Value>=Fields!CompanyAddr3.Value</Value>
                                                         <Style>
                                                           <FontFamily>Calibri</FontFamily>
                                                           <FontSize>9pt</FontSize>
@@ -6978,7 +6991,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto" />
+                                                        <Value />
                                                         <Style>
                                                           <FontSize>9pt</FontSize>
                                                         </Style>
@@ -7010,7 +7023,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!CompanyInfo__Phone_No__Caption.Value + "  " + Fields!CompanyInfo__Phone_No__.Value</Value>
+                                                        <Value>=Fields!CompanyInfo__Phone_No__Caption.Value + "  " + Fields!CompanyInfo__Phone_No__.Value</Value>
                                                         <Style>
                                                           <FontFamily>Calibri</FontFamily>
                                                           <FontSize>8pt</FontSize>
@@ -7043,7 +7056,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!CompanyInfo__Fax_No__Caption.Value + "  " + Fields!CompanyInfo__Fax_No__.Value</Value>
+                                                        <Value>=Fields!CompanyInfo__Fax_No__Caption.Value + "  " + Fields!CompanyInfo__Fax_No__.Value</Value>
                                                         <Style>
                                                           <FontFamily>Calibri</FontFamily>
                                                           <FontSize>8pt</FontSize>
@@ -7061,6 +7074,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                                   <PaddingBottom>1pt</PaddingBottom>
                                                 </Style>
                                               </Textbox>
+                                              <rd:Selected>true</rd:Selected>
                                             </CellContents>
                                           </TablixCell>
                                         </TablixCells>
@@ -7076,7 +7090,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!CompanyInfo__E_Mail_.Value</Value>
+                                                        <Value>=Fields!CompanyInfo__E_Mail_.Value</Value>
                                                         <Style>
                                                           <FontFamily>Calibri</FontFamily>
                                                           <FontSize>8pt</FontSize>
@@ -7109,7 +7123,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value EvaluationMode="Auto">=Fields!CompanyInfo__Home_Page_.Value</Value>
+                                                        <Value>=Fields!CompanyInfo__Home_Page_.Value</Value>
                                                         <Style>
                                                           <FontFamily>Calibri</FontFamily>
                                                           <FontSize>8pt</FontSize>
@@ -7225,7 +7239,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -7257,7 +7271,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -7289,7 +7303,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -7321,7 +7335,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -7353,7 +7367,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -7385,7 +7399,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -7422,7 +7436,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!C_KVS_PresenterAcceptance_Caption.Value</Value>
+                                                    <Value>=Fields!C_KVS_PresenterAcceptance_Caption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -7458,7 +7472,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -7490,7 +7504,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -7522,7 +7536,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -7554,7 +7568,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -7591,7 +7605,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -7623,7 +7637,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -7655,7 +7669,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -7687,7 +7701,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -7719,7 +7733,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -7751,7 +7765,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -7788,7 +7802,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!C_KVS_DateSignature_Caption.Value</Value>
+                                                    <Value>=Fields!C_KVS_DateSignature_Caption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -7821,7 +7835,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -7858,7 +7872,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -7890,7 +7904,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!C_KVS_Name_Caption.Value</Value>
+                                                    <Value>=Fields!C_KVS_Name_Caption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -7923,7 +7937,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -7963,7 +7977,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -7995,7 +8009,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -8027,7 +8041,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -8059,7 +8073,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -8091,7 +8105,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -8123,7 +8137,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!C_KVS_BlockLetters_Caption.Value</Value>
+                                                    <Value>=Fields!C_KVS_BlockLetters_Caption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -8162,7 +8176,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!C_KVS_Acceptance_Caption.Value</Value>
+                                                    <Value>=Fields!C_KVS_Acceptance_Caption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -8198,7 +8212,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -8230,7 +8244,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -8262,7 +8276,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -8294,7 +8308,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>8pt</FontSize>
                                                     </Style>
@@ -8332,7 +8346,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -8364,7 +8378,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -8396,7 +8410,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -8428,7 +8442,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -8460,7 +8474,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -8492,7 +8506,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>8pt</FontSize>
                                                     </Style>
@@ -8530,7 +8544,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!C_KVS_DateSignature_Caption.Value</Value>
+                                                    <Value>=Fields!C_KVS_DateSignature_Caption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -8563,7 +8577,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -8600,7 +8614,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -8632,7 +8646,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!C_KVS_Name_Caption.Value</Value>
+                                                    <Value>=Fields!C_KVS_Name_Caption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>9pt</FontSize>
@@ -8665,7 +8679,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>8pt</FontSize>
                                                     </Style>
@@ -8706,7 +8720,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -8738,7 +8752,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -8770,7 +8784,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -8802,7 +8816,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -8834,7 +8848,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto" />
+                                                    <Value />
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -8866,7 +8880,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!C_KVS_BlockLetters_Caption.Value</Value>
+                                                    <Value>=Fields!C_KVS_BlockLetters_Caption.Value</Value>
                                                     <Style>
                                                       <FontFamily>Calibri</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -9021,7 +9035,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Cstr(First(Fields!NoOfCopies.Value))</Value>
+                                  <Value>=Cstr(First(Fields!NoOfCopies.Value))</Value>
                                   <Style>
                                     <Color>Red</Color>
                                   </Style>
@@ -9051,7 +9065,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Convert.ToBase64String(Last(Fields!LogoPicture.Value))</Value>
+                                  <Value>=Convert.ToBase64String(Last(Fields!LogoPicture.Value))</Value>
                                   <Style>
                                     <FontSize>2pt</FontSize>
                                     <Color>White</Color>
@@ -9082,7 +9096,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value EvaluationMode="Auto">=Last(Fields!LogoPos.Value)</Value>
+                                  <Value>=Last(Fields!LogoPos.Value)</Value>
                                   <Style>
                                     <FontSize>2pt</FontSize>
                                     <Color>White</Color>
@@ -9162,7 +9176,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto" />
+                      <Value />
                       <Style>
                         <Color>Red</Color>
                       </Style>
@@ -9192,7 +9206,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Fields!CompanyAddrLeft1.Value</Value>
+                      <Value>=Fields!CompanyAddrLeft1.Value</Value>
                       <Style>
                         <FontFamily>Calibri</FontFamily>
                         <FontSize>9pt</FontSize>
@@ -9224,7 +9238,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Fields!CompanyAddrLeft2.Value</Value>
+                      <Value>=Fields!CompanyAddrLeft2.Value</Value>
                       <Style>
                         <FontFamily>Calibri</FontFamily>
                         <FontSize>9pt</FontSize>
@@ -9255,7 +9269,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Fields!CompanyAddrLeft3.Value</Value>
+                      <Value>=Fields!CompanyAddrLeft3.Value</Value>
                       <Style>
                         <FontFamily>Calibri</FontFamily>
                         <FontSize>9pt</FontSize>
@@ -9286,7 +9300,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Fields!CompanyAddrLeft4.Value</Value>
+                      <Value>=Fields!CompanyAddrLeft4.Value</Value>
                       <Style>
                         <FontFamily>Calibri</FontFamily>
                         <FontSize>9pt</FontSize>
@@ -9317,7 +9331,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Fields!CompanyAddrLeft5.Value</Value>
+                      <Value>=Fields!CompanyAddrLeft5.Value</Value>
                       <Style>
                         <FontFamily>Calibri</FontFamily>
                         <FontSize>9pt</FontSize>
@@ -9348,7 +9362,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Fields!CompanyAddrLeft6.Value</Value>
+                      <Value>=Fields!CompanyAddrLeft6.Value</Value>
                       <Style>
                         <FontFamily>Calibri</FontFamily>
                         <FontSize>9pt</FontSize>
@@ -9379,7 +9393,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Fields!CompanyAddrRight1.Value</Value>
+                      <Value>=Fields!CompanyAddrRight1.Value</Value>
                       <Style>
                         <FontFamily>Calibri</FontFamily>
                         <FontSize>9pt</FontSize>
@@ -9411,7 +9425,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Fields!CompanyAddrRight2.Value</Value>
+                      <Value>=Fields!CompanyAddrRight2.Value</Value>
                       <Style>
                         <FontFamily>Calibri</FontFamily>
                         <FontSize>9pt</FontSize>
@@ -9442,7 +9456,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Fields!CompanyAddrRight3.Value</Value>
+                      <Value>=Fields!CompanyAddrRight3.Value</Value>
                       <Style>
                         <FontFamily>Calibri</FontFamily>
                         <FontSize>9pt</FontSize>
@@ -9473,7 +9487,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Fields!CompanyAddrRight4.Value</Value>
+                      <Value>=Fields!CompanyAddrRight4.Value</Value>
                       <Style>
                         <FontFamily>Calibri</FontFamily>
                         <FontSize>9pt</FontSize>
@@ -9504,7 +9518,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Fields!CompanyAddrRight5.Value</Value>
+                      <Value>=Fields!CompanyAddrRight5.Value</Value>
                       <Style>
                         <FontFamily>Calibri</FontFamily>
                         <FontSize>9pt</FontSize>
@@ -9535,7 +9549,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Fields!CompanyAddrRight6.Value</Value>
+                      <Value>=Fields!CompanyAddrRight6.Value</Value>
                       <Style>
                         <FontFamily>Calibri</FontFamily>
                         <FontSize>9pt</FontSize>
@@ -9566,7 +9580,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(1,1) + "  " + Code.GetData(2,1)</Value>
+                      <Value>=Code.GetData(1,1) + "  " + Code.GetData(2,1)</Value>
                       <Style>
                         <FontSize>14pt</FontSize>
                         <FontWeight>Bold</FontWeight>
@@ -9594,7 +9608,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(3,1)</Value>
+                      <Value>=Code.GetData(3,1)</Value>
                       <Style>
                         <FontStyle>Italic</FontStyle>
                         <FontSize>9pt</FontSize>
@@ -9623,7 +9637,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(8,1)</Value>
+                      <Value>=Code.GetData(8,1)</Value>
                       <Style>
                         <FontSize>9pt</FontSize>
                       </Style>
@@ -9643,33 +9657,6 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
               <DataElementOutput>NoOutput</DataElementOutput>
               <Style />
             </Textbox>
-            <Textbox Name="PageNoInfo">
-              <CanGrow>true</CanGrow>
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(6,1) + " " + Cstr(Code.GetGroupPageNumber(ReportItems!NewPage.Value,Globals!PageNumber))</Value>
-                      <Style>
-                        <FontSize>9pt</FontSize>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style />
-                </Paragraph>
-              </Paragraphs>
-              <Top>2.5cm</Top>
-              <Left>14.2cm</Left>
-              <Height>0.1cm</Height>
-              <Width>1.5cm</Width>
-              <ZIndex>17</ZIndex>
-              <Visibility>
-                <Hidden>=IIF(Code.GetGroupPageNumber(ReportItems!NewPage.Value,Globals!PageNumber)&lt;&gt;1,FALSE,TRUE)</Hidden>
-              </Visibility>
-              <DataElementOutput>NoOutput</DataElementOutput>
-              <Style />
-            </Textbox>
             <Textbox Name="DocDateInfo">
               <CanGrow>true</CanGrow>
               <KeepTogether>true</KeepTogether>
@@ -9677,7 +9664,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(4,1) + "                 " + CStr(Code.GetData(5,1))</Value>
+                      <Value>=Code.GetData(4,1) + "                 " + CStr(Code.GetData(5,1))</Value>
                       <Style>
                         <FontSize>9pt</FontSize>
                       </Style>
@@ -9706,7 +9693,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(7,1) + "                 "</Value>
+                      <Value>=Code.GetData(7,1) + "                 "</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -9734,7 +9721,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto" />
+                      <Value />
                       <Style>
                         <Color>Red</Color>
                       </Style>
@@ -9763,7 +9750,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto" />
+                      <Value />
                       <Style>
                         <Color>Red</Color>
                       </Style>
@@ -9848,7 +9835,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(7,1)</Value>
+                      <Value>=Code.GetData(7,1)</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                         <Color>Red</Color>
@@ -9881,7 +9868,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto" />
+                      <Value />
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -9914,7 +9901,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(7,1)</Value>
+                      <Value>=Code.GetData(7,1)</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -9947,7 +9934,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(11,1)</Value>
+                      <Value>=Code.GetData(11,1)</Value>
                       <Style>
                         <FontFamily>Calibri</FontFamily>
                         <FontSize>6pt</FontSize>
@@ -9983,7 +9970,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(12,1)</Value>
+                      <Value>=Code.GetData(12,1)</Value>
                       <Style>
                         <FontFamily>Calibri</FontFamily>
                         <FontSize>6pt</FontSize>
@@ -10018,7 +10005,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(13,1)</Value>
+                      <Value>=Code.GetData(13,1)</Value>
                       <Style>
                         <FontFamily>Calibri</FontFamily>
                         <FontSize>6pt</FontSize>
@@ -10053,7 +10040,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(14,1)</Value>
+                      <Value>=Code.GetData(14,1)</Value>
                       <Style>
                         <FontFamily>Calibri</FontFamily>
                         <FontSize>6pt</FontSize>
@@ -10088,7 +10075,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(15,1)</Value>
+                      <Value>=Code.GetData(15,1)</Value>
                       <Style>
                         <FontFamily>Calibri</FontFamily>
                         <FontSize>6pt</FontSize>
@@ -10123,7 +10110,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(16,1)</Value>
+                      <Value>=Code.GetData(16,1)</Value>
                       <Style>
                         <FontFamily>Calibri</FontFamily>
                         <FontSize>6pt</FontSize>
@@ -10158,7 +10145,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(17,1)</Value>
+                      <Value>=Code.GetData(17,1)</Value>
                       <Style>
                         <FontFamily>Calibri</FontFamily>
                         <FontSize>6pt</FontSize>
@@ -10194,7 +10181,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(18,1)</Value>
+                      <Value>=Code.GetData(18,1)</Value>
                       <Style>
                         <FontFamily>Calibri</FontFamily>
                         <FontSize>6pt</FontSize>
@@ -10229,7 +10216,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(19,1)</Value>
+                      <Value>=Code.GetData(19,1)</Value>
                       <Style>
                         <FontFamily>Calibri</FontFamily>
                         <FontSize>6pt</FontSize>
@@ -10264,7 +10251,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(20,1)</Value>
+                      <Value>=Code.GetData(20,1)</Value>
                       <Style>
                         <FontFamily>Calibri</FontFamily>
                         <FontSize>6pt</FontSize>
@@ -10301,7 +10288,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(21,1)</Value>
+                      <Value>=Code.GetData(21,1)</Value>
                       <Style>
                         <FontFamily>Calibri</FontFamily>
                         <FontSize>6pt</FontSize>
@@ -10338,7 +10325,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(22,1)</Value>
+                      <Value>=Code.GetData(22,1)</Value>
                       <Style>
                         <FontFamily>Calibri</FontFamily>
                         <FontSize>6pt</FontSize>
@@ -10375,7 +10362,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(23,1)</Value>
+                      <Value>=Code.GetData(23,1)</Value>
                       <Style>
                         <FontFamily>Calibri</FontFamily>
                         <FontSize>6pt</FontSize>
@@ -10412,7 +10399,7 @@ Fields!FooterText_Right7.Value + Chr(177)</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value EvaluationMode="Auto">=Code.GetData(24,1)</Value>
+                      <Value>=Code.GetData(24,1)</Value>
                       <Style>
                         <FontFamily>Calibri</FontFamily>
                         <FontSize>6pt</FontSize>

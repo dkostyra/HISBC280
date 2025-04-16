@@ -132,6 +132,10 @@ pageextension 50086 "HISPurchases & Payables Setup" extends "Purchases & Payable
                 {
                     ApplicationArea = All;
                 }
+                field("HISaWF Status Restart"; Rec."HISaWF Status Restart")
+                {
+                    ApplicationArea = All;
+                }
             }
         }
     }

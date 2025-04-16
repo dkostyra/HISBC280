@@ -2,6 +2,7 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
 {
     layout
     {
+
         modify("KVSPSAJob No.")
         {
             trigger OnAfterValidate()
@@ -101,6 +102,9 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
             {
                 ApplicationArea = All;
             }
+        }
+        addafter(Prepayment)
+        {
             group(HISWorkflow)
             {
                 Caption = 'Workflow';
@@ -186,6 +190,7 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
                 Caption = 'Workflow Notes';
             }
         }
+
     }
     actions
     {

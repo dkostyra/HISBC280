@@ -24,6 +24,27 @@ codeunit 50148 HISSalesInvoiceEventSub
         CreateDocumentHeadingHIS(DocumentHeaderBuffer, DocumentHeader, MasterDoc);
     end;
 
+    // Document Lines
+
+    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesInvoice, OnBeforeCheckForPageAndBlockBreak, '', false, false)]
+    local procedure OnBeforeCheckForPageAndBlockBreak(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentHeader: Record "Sales Invoice Header"; var DocumentLine: Record "Sales Invoice Line"; var skipLine: Boolean; var isHandled: Boolean; var MasterDoc: Codeunit KVSKBAMasterDoc)
+    begin
+        // Hide not invoiced positions
+        if HISMasterDocSingleInstMgt.GetPrintInvoicedPositionsOnly() then begin
+            // if DocumentLine.Type in [DocumentLine.Type::Item, DocumentLine.Type::"G/L Account", DocumentLine.Type::"Fixed Asset"] then
+            //     if DocumentLine."Line Amount" = 0 then
+            //         skipLine := true;
+            if DocumentLine.Type in [DocumentLine.Type::KVSKBABundle, DocumentLine.Type::KVSKBASubtotal] then
+                if not BundleSubtotalHasLineAmount(DocumentLine) then
+                    skipLine := true;
+            if DocumentLine.Type in [DocumentLine.Type::KVSKBAEndSubtotalBundle] then begin
+                DocumentLine.CalcFields(KVSKBASubtotal);
+                if DocumentLine.KVSKBASubtotal = 0 then
+                    skipLine := true;
+            end;
+        end;
+    end;
+
     // Document Footer
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesInvoice, OnDocFooterFinished, '', false, false)]
@@ -122,4 +143,21 @@ codeunit 50148 HISSalesInvoiceEventSub
                 TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
     end;
 
+    local procedure BundleSubtotalHasLineAmount(DocumentLine: Record "Sales Invoice Line"): Boolean
+    var
+        SalesInvoiceLine: Record "Sales Invoice Line";
+    begin
+        SalesInvoiceLine.Reset();
+        SalesInvoiceLine.SetRange("Document No.", DocumentLine."Document No.");
+        SalesInvoiceLine.SetFilter("Line No.", '>%1', DocumentLine."Line No.");
+        if SalesInvoiceLine.FindSet(false) then
+            repeat
+                if SalesInvoiceLine.KVSKBAIndentation <= DocumentLine.KVSKBAIndentation then
+                    // no more lines found in substructure
+                    exit(false);
+                if SalesInvoiceLine."Line Amount" <> 0 then
+                    exit(true);
+            until SalesInvoiceLine.Next() = 0;
+        exit(false);
+    end;
 }
