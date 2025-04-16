@@ -17,7 +17,7 @@ pageextension 50266 HISProductionBOM extends "Production BOM"
             action(HISUpdateDescriptionInBOMLine)
             {
                 ApplicationArea = All;
-                Caption = 'Update Unit Price and Weight';
+                Caption = 'Update Description';
                 Image = UpdateDescription;
                 trigger OnAction()
                 begin
