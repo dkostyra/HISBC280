@@ -129,6 +129,12 @@ tableextension 50040 HISKVSJobPaymentPlanningEntry extends KVSPSAJobPaymentPlann
             Caption = 'Description 2';
             DataClassification = CustomerContent;
         }
+        // Liefer- und Leistungsdatum
+        field(50023; "HISDate of Invoice"; Date)
+        {
+            Caption = 'Efficiency Date';
+            DataClassification = CustomerContent;
+        }
     }
 
     trigger OnModify()

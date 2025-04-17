@@ -9,6 +9,7 @@ tableextension 50000 HISKVSADVAdvancePlanningEntry extends "KVSADVAdvance Planni
                 HISSetCustRefForAdvPlanEntry(Rec);
             end;
         }
+        // Liefer- und Leistungsdatum
         modify("Date of Invoice")
         {
             Caption = 'Efficiency Date';
