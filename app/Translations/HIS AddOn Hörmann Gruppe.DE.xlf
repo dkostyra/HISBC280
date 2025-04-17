@@ -20235,6 +20235,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobHeader - Action HISJobReporting - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3795491591 - NamedType 292230939" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3795491591">
+          <source>Enter quantity of copies</source>
+          <target>Bitte Anzahl Kopien eingeben</target>
+          <note from="Developer" annotates="general" priority="2">Bitte Anzahl Kopien eingeben</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobPaymPlanningChart - NamedType HISEnterNoOfCopiesTxt</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3795491591 - Action 120615749 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2240584668">
+          <source>Copy selected Lines</source>
+          <target>Ausgewählte Zeilen kopieren</target>
+          <note from="Developer" annotates="general" priority="2">Ausgewählte Zeilen kopieren</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobPaymPlanningChart - Action HISCopySelectedLines - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 784850669 - Action 340545597 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2044450619">
           <source>Print Finishing Message</source>
           <target>Drucken Fertigmeldung</target>
@@ -20499,6 +20511,48 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISOPPFinance - Control aWF - To-do Activities - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1594531722 - Action 757088914 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4262576120">
+          <source>Fill Payroll Journal/ Build Value Car. Fwd.</source>
+          <target>Lohn-Buch.-Blatt füllen / Vorträge bilden</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPeriodEvaluateTVX - Action HISFill Payroll Journal/ Build Value Car. Fwd. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1594531722 - Action 757088914 - Method 1377591017 - NamedType 12522710" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1594531722">
+          <source>Process-Number not correct</source>
+          <target>Vorgangsnummer nicht korrekt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPeriodEvaluateTVX - Action HISFill Payroll Journal/ Build Value Car. Fwd. - Method OnAction - NamedType TgError001</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1594531722 - Action 757088914 - Method 1377591017 - NamedType 3032096772" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1594531722">
+          <source>Process-Number not avaible</source>
+          <target>Vorgangsnummer nicht verfügbar</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPeriodEvaluateTVX - Action HISFill Payroll Journal/ Build Value Car. Fwd. - Method OnAction - NamedType TgError003</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1594531722 - Action 757088914 - Method 1377591017 - NamedType 1119006921" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1594531722">
+          <source>Process-Number has to be a sum</source>
+          <target>Vorgangsnummer muss eine Summe sein</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPeriodEvaluateTVX - Action HISFill Payroll Journal/ Build Value Car. Fwd. - Method OnAction - NamedType TgError004</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1594531722 - Action 757088914 - Method 1377591017 - NamedType 3385901636" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1594531722">
+          <source>TV/S/PAY</source>
+          <target>TV/Z/LOHN</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPeriodEvaluateTVX - Action HISFill Payroll Journal/ Build Value Car. Fwd. - Method OnAction - NamedType TgField010</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1594531722 - Action 757088914 - Method 1377591017 - NamedType 1573081418" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1594531722">
+          <source>Do you want to start the &lt;payroll integration / build values car. fwd.&gt; for the prodecure-number %1?</source>
+          <target>Wollen Sie Übergabe Lohn / Vorträge bilden für die Vorgangsnr. %1 starten? Beachten Sie bitte, dass die Personenfilter aus der Zusammenstellung erneut gesetzt werden müssen, wenn die Vortragsbildung auch entsprechend gefiltert werden soll!</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPeriodEvaluateTVX - Action HISFill Payroll Journal/ Build Value Car. Fwd. - Method OnAction - NamedType TgText008</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1594531722 - Action 757088914 - Method 1377591017 - NamedType 3564253046" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1594531722">
+          <source>The selected period is not equal the calendar period - do you want to continue?</source>
+          <target>Der ausgewählte Periodenzeitraum entspricht NICHT einem Kalendermonat - möchten Sie trotzdem fortfahren?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPeriodEvaluateTVX - Action HISFill Payroll Journal/ Build Value Car. Fwd. - Method OnAction - NamedType TgText059</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1270601244 - Control 51948442 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1548000686">
           <source>Created by Username</source>
           <target>Erstellt von</target>
@@ -20620,8 +20674,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPostedTrasferRecptLines - Control HISShipToCustomerNo - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1180997771 - Action 2402612664 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1211261581">
-          <source>Update Unit Price and Weight</source>
-          <target>Preise und Gewichte aktualisieren</target>
+          <source>Update Description</source>
+          <target>Beschreibungen aktualisieren</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISProductionBOM - Action HISUpdateDescriptionInBOMLine - Property Caption</note>
         </trans-unit>
@@ -21842,6 +21896,18 @@
           <target>Verantwortlich Name</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISDimension Value - Field HISResponsible Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1542371618 - Field 1268330878 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 528656736">
+          <source>Agiles Substitute No.</source>
+          <target>Agiles Vertreter Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISEmployeeFieldLineTVX - Field HISAgiles Substitute No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1542371618 - Field 1530703539 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 528656736">
+          <source>Agiles Subtitute Name</source>
+          <target>Agiles Vertreter Name</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISEmployeeFieldLineTVX - Field HISAgiles Subtitute Name - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3057190802 - Field 4263715682 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2257636781">
           <source>FA Posting Type Dim. Value</source>
@@ -27359,49 +27425,49 @@
         </trans-unit>
         <trans-unit id="Enum 3384838131 - EnumValue 2394826289 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>At the customer (charged)</source>
-          <target>Beim Kunden (kostenpflichtig)</target>
+          <target>beim Kunden (belastet)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISGuaranteeStatementStatus - EnumValue At the customer (charged) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 3384838131 - EnumValue 1481297009 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Expired</source>
-          <target>Abgelaufen</target>
+          <target>abgelaufen</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISGuaranteeStatementStatus - EnumValue Expired - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 3384838131 - EnumValue 3814524839 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>In the house (charged)</source>
-          <target>Im Haus (kostenpflichtig)</target>
+          <target>Im Haus (belastet)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISGuaranteeStatementStatus - EnumValue In the house (charged) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 3384838131 - EnumValue 2184465564 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Not yet applied</source>
-          <target>Noch nicht angewendet</target>
+          <target>Noch nicht beantragt</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISGuaranteeStatementStatus - EnumValue Not yet applied - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 3384838131 - EnumValue 4246799128 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Reclaimed</source>
-          <target>Zurückgewonnen</target>
+          <target>zurückgefordert</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISGuaranteeStatementStatus - EnumValue Reclaimed - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 3384838131 - EnumValue 3741122412 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Requested</source>
-          <target>Angefordert</target>
+          <target>beantragt</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISGuaranteeStatementStatus - EnumValue Requested - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 3384838131 - EnumValue 3792257926 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Returned (discharged)</source>
-          <target>Zurückgegeben (entlassen)</target>
+          <target>Zurückgegeben (entlastet)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISGuaranteeStatementStatus - EnumValue Returned (discharged) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 3384838131 - EnumValue 3367655529 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sent via courier</source>
-          <target>Per Kurier verschickt</target>
+          <target>versendet über Kurier</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISGuaranteeStatementStatus - EnumValue Sent via courier - Property Caption</note>
         </trans-unit>

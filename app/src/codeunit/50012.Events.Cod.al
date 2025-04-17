@@ -1,39 +1,5 @@
 codeunit 50012 "HIS Events"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnAfterCopyArchSalesLine, '', false, false)]
-    local procedure "Copy Document Mgt._OnAfterCopyArchSalesLine"(ToSalesHeader: Record "Sales Header"; var ToSalesLine: Record "Sales Line"; FromSalesLineArchive: Record "Sales Line Archive"; IncludeHeader: Boolean; RecalculateLines: Boolean)
-    var
-        SalesHead: Record "Sales Header";
-        SalesLine: Record "Sales Line";
-        UserSetup: Record "User Setup";
-        DoModify: Boolean;
-    begin
-        DoModify := false;
-        if JobPaymentPlanningEntry.FindSet() then
-            repeat
-                SalesLine.SetRange(KVSPSAEntryNoJobPaymPlanEntry, JobPaymentPlanningEntry."Entry No.");
-                if SalesLine.FindSet() then
-                    repeat
-                        SalesLine."HISCustomer Reference" := JobPaymentPlanningEntry."HISCustomer Reference No.";
-                        DoModify := true;
-                    until SalesLine.Next() = 0;
-
-                SalesHead := SalesLine.GetSalesHeader();
-                if SalesHead."Your Reference" = '' then begin
-                    SalesHead."Your Reference" := JobPaymentPlanningEntry."HISCustomer Reference No.";
-                    DoModify := true;
-                end;
-                if JobPaymentPlanningEntry."HISMilestone UserID" <> '' then begin
-                    UserSetup.get(JobPaymentPlanningEntry."HISMilestone UserID");
-                    if UserSetup."Salespers./Purch. Code" <> '' then begin
-                        SalesHeader.Validate("Salesperson Code", UserSetup."Salespers./Purch. Code");
-                        DoModify := true;
-                    end;
-                end;
-                if DoModify then
-                    SalesHeader.Modify(false);
-            until JobPaymentPlanningEntry.Next() = 0;
-    end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnCopySalesDocWithHeader, '', false, false)]
     local procedure "Copy Document Mgt._OnCopySalesDocWithHeader"(FromDocType: Option; FromDocNo: Code[20]; var ToSalesHeader: Record "Sales Header"; FromDocOccurenceNo: Integer; FromDocVersionNo: Integer; var FromSalesHeader: Record "Sales Header")
@@ -58,7 +24,10 @@ codeunit 50012 "HIS Events"
     var
         SalesHead: Record "Sales Header";
         SalesLine: Record "Sales Line";
+        UserSetup: Record "User Setup";
+        DoModify: Boolean;
     begin
+        DoModify := false;
         if JobPaymentPlanningEntry.FindSet() then
             repeat
                 SalesLine.SetRange(KVSPSAEntryNoJobPaymPlanEntry, JobPaymentPlanningEntry."Entry No.");
@@ -76,13 +45,33 @@ codeunit 50012 "HIS Events"
                     repeat
                         SalesLine.SetHideValidationDialog(true);
                         SalesLine."HISCustomer Reference" := JobPaymentPlanningEntry."HISCustomer Reference No.";
+
+                        DoModify := true;
+                    until SalesLine.Next() = 0;
+
+                SalesHead := SalesLine.GetSalesHeader();
+                if SalesHead."Your Reference" = '' then begin
+                    SalesHead."Your Reference" := JobPaymentPlanningEntry."HISCustomer Reference No.";
+                    DoModify := true;
+                end;
+                if JobPaymentPlanningEntry."HISMilestone UserID" <> '' then begin
+                    UserSetup.get(JobPaymentPlanningEntry."HISMilestone UserID");
+                    if UserSetup."Salespers./Purch. Code" <> '' then begin
+                        SalesHeader.Validate("Salesperson Code", UserSetup."Salespers./Purch. Code");
+                        DoModify := true;
+                    end;
+
                         if (JobPaymentPlanningEntry."HISDate of Invoice" <> 0D) then
                             SalesLine."Posting Date" := JobPaymentPlanningEntry."HISDate of Invoice";
                         SalesLine.Modify(false);
                     until SalesLine.Next() = 0;
+
                 end;
+                if DoModify then
+                    SalesHeader.Modify(false);
             until JobPaymentPlanningEntry.Next() = 0;
     end;
+
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSATime Sheet Management", KVSPSAOnAfterOnCopyPrevTimeSheetLinesOnBeforeCopyLineTimeSheetManagement, '', false, false)]
     local procedure "KVSPSATime Sheet Management_KVSPSAOnAfterOnCopyPrevTimeSheetLinesOnBeforeCopyLineTimeSheetManagement"(var TimeSheetLine: Record "Time Sheet Line"; Job: Record Job; var IsHandled: Boolean)
@@ -126,4 +115,20 @@ codeunit 50012 "HIS Events"
         if JobPaymentPlanningEntry."HISDate of Invoice" <> 0D then
             SalesLine."Posting Date" := JobPaymentPlanningEntry."HISDate of Invoice";
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSATime Sheet Line-Post", KVSPSAOnBeforeTimeSheetPosting, '', false, false)]
+    local procedure y()
+    begin
+
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSATime Sheet Line-Post", KVSPSAOnAfterCheckTimeSheetLine, '', false, false)]
+    local procedure x(var TimeSheetLine: Record "Time Sheet Line")
+    var
+        Stop: Boolean;
+    begin
+        Stop := True;
+
+    end;
+
 }

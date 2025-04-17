@@ -544,4 +544,14 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
             DimensionManagement.SaveDefaultDim(Database::"KVSPSAHR Cockpit", KVSPSAHRCockpit."Employee No.", 1, HRCockpitDataLineVar."Cost Center Code");
         end;
     end;
+
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnBeforeConfirmStartUpdate, '', false, false)]
+    local procedure MyProcedure(var HRCockpit: Record "KVSPSAHR Cockpit"; var StartUpdate: Boolean; var IsHandled: Boolean)
+    begin
+        if not GuiAllowed then begin
+            StartUpdate := true;
+            IsHandled := true;
+        end;
+
+    end;
 }
