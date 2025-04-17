@@ -35,6 +35,10 @@ pageextension 50190 HISKVSPSAJobPaymPlanningChart extends KVSPSAJobPaymentPlanni
             {
                 ApplicationArea = All;
             }
+            field("HISDate of Invoice"; Rec."HISDate of Invoice")
+            {
+                ApplicationArea = All;
+            }
             field("HISMilestone Date"; Rec."HISMilestone Date")
             {
                 ApplicationArea = All;
