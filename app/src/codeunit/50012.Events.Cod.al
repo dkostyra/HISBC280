@@ -27,7 +27,6 @@ codeunit 50012 "HIS Events"
         UserSetup: Record "User Setup";
         DoModify: Boolean;
     begin
-        DoModify := false;
         if JobPaymentPlanningEntry.FindSet() then
             repeat
                 SalesLine.SetRange(KVSPSAEntryNoJobPaymPlanEntry, JobPaymentPlanningEntry."Entry No.");
@@ -45,30 +44,11 @@ codeunit 50012 "HIS Events"
                     repeat
                         SalesLine.SetHideValidationDialog(true);
                         SalesLine."HISCustomer Reference" := JobPaymentPlanningEntry."HISCustomer Reference No.";
-
-                        DoModify := true;
-                    until SalesLine.Next() = 0;
-
-                SalesHead := SalesLine.GetSalesHeader();
-                if SalesHead."Your Reference" = '' then begin
-                    SalesHead."Your Reference" := JobPaymentPlanningEntry."HISCustomer Reference No.";
-                    DoModify := true;
-                end;
-                if JobPaymentPlanningEntry."HISMilestone UserID" <> '' then begin
-                    UserSetup.get(JobPaymentPlanningEntry."HISMilestone UserID");
-                    if UserSetup."Salespers./Purch. Code" <> '' then begin
-                        SalesHeader.Validate("Salesperson Code", UserSetup."Salespers./Purch. Code");
-                        DoModify := true;
-                    end;
-
                         if (JobPaymentPlanningEntry."HISDate of Invoice" <> 0D) then
                             SalesLine."Posting Date" := JobPaymentPlanningEntry."HISDate of Invoice";
                         SalesLine.Modify(false);
                     until SalesLine.Next() = 0;
-
                 end;
-                if DoModify then
-                    SalesHeader.Modify(false);
             until JobPaymentPlanningEntry.Next() = 0;
     end;
 
