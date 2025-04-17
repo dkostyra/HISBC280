@@ -16863,6 +16863,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobHeader - Action HISJobReporting - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3795491591 - NamedType 292230939" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3795491591">
+          <source>Enter quantity of copies</source>
+          <note from="Developer" annotates="general" priority="2">Bitte Anzahl Kopien eingeben</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobPaymPlanningChart - NamedType HISEnterNoOfCopiesTxt</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3795491591 - Action 120615749 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2240584668">
+          <source>Copy selected Lines</source>
+          <note from="Developer" annotates="general" priority="2">Ausgewählte Zeilen kopieren</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobPaymPlanningChart - Action HISCopySelectedLines - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 784850669 - Action 340545597 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2044450619">
           <source>Print Finishing Message</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -17083,6 +17093,41 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISOPPFinance - Control aWF - To-do Activities - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1594531722 - Action 757088914 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4262576120">
+          <source>Fill Payroll Journal/ Build Value Car. Fwd.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPeriodEvaluateTVX - Action HISFill Payroll Journal/ Build Value Car. Fwd. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1594531722 - Action 757088914 - Method 1377591017 - NamedType 12522710" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1594531722">
+          <source>Process-Number not correct</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPeriodEvaluateTVX - Action HISFill Payroll Journal/ Build Value Car. Fwd. - Method OnAction - NamedType TgError001</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1594531722 - Action 757088914 - Method 1377591017 - NamedType 3032096772" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1594531722">
+          <source>Process-Number not avaible</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPeriodEvaluateTVX - Action HISFill Payroll Journal/ Build Value Car. Fwd. - Method OnAction - NamedType TgError003</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1594531722 - Action 757088914 - Method 1377591017 - NamedType 1119006921" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1594531722">
+          <source>Process-Number has to be a sum</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPeriodEvaluateTVX - Action HISFill Payroll Journal/ Build Value Car. Fwd. - Method OnAction - NamedType TgError004</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1594531722 - Action 757088914 - Method 1377591017 - NamedType 3385901636" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1594531722">
+          <source>TV/S/PAY</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPeriodEvaluateTVX - Action HISFill Payroll Journal/ Build Value Car. Fwd. - Method OnAction - NamedType TgField010</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1594531722 - Action 757088914 - Method 1377591017 - NamedType 1573081418" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1594531722">
+          <source>Do you want to start the &lt;payroll integration / build values car. fwd.&gt; for the prodecure-number %1?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPeriodEvaluateTVX - Action HISFill Payroll Journal/ Build Value Car. Fwd. - Method OnAction - NamedType TgText008</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1594531722 - Action 757088914 - Method 1377591017 - NamedType 3564253046" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1594531722">
+          <source>The selected period is not equal the calendar period - do you want to continue?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPeriodEvaluateTVX - Action HISFill Payroll Journal/ Build Value Car. Fwd. - Method OnAction - NamedType TgText059</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1270601244 - Control 51948442 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1548000686">
           <source>Created by Username</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -17184,7 +17229,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPostedTrasferRecptLines - Control HISShipToCustomerNo - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1180997771 - Action 2402612664 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1211261581">
-          <source>Update Unit Price and Weight</source>
+          <source>Update Description</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISProductionBOM - Action HISUpdateDescriptionInBOMLine - Property Caption</note>
         </trans-unit>
@@ -18202,6 +18247,16 @@
           <source>Responsible Name</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISDimension Value - Field HISResponsible Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1542371618 - Field 1268330878 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 528656736">
+          <source>Agiles Substitute No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISEmployeeFieldLineTVX - Field HISAgiles Substitute No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1542371618 - Field 1530703539 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 528656736">
+          <source>Agiles Subtitute Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISEmployeeFieldLineTVX - Field HISAgiles Subtitute Name - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3057190802 - Field 4263715682 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2257636781">
           <source>FA Posting Type Dim. Value</source>
