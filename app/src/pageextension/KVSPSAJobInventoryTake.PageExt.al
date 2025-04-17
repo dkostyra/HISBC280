@@ -12,10 +12,7 @@ pageextension 50260 "HISKVSPSAJob Inventory Take" extends "KVSPSAJob Inventory T
                 ToolTip = 'Specifies the location that will be used to filter the entries in the window.';
 
                 trigger OnValidate()
-                var
-                    FilterTokens: Codeunit "Filter Tokens";
                 begin
-                    FilterTokens.MakeDateFilter(LocationFilter);
                     Rec.SetFilter("Location Code", LocationFilter);
                     CurrPage.Update();
                 end;

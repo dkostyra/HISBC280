@@ -31,9 +31,21 @@ codeunit 50012 "HIS Events"
         if JobPaymentPlanningEntry.FindSet() then
             repeat
                 SalesLine.SetRange(KVSPSAEntryNoJobPaymPlanEntry, JobPaymentPlanningEntry."Entry No.");
-                if SalesLine.FindSet() then
+                if SalesLine.FindSet() then begin
+                    SalesHead := SalesLine.GetSalesHeader();
+                    if SalesHead."Your Reference" = '' then begin
+                        SalesHeader.SetHideValidationDialog(true);
+                        SalesHead."Your Reference" := JobPaymentPlanningEntry."HISCustomer Reference No.";
+                        if (JobPaymentPlanningEntry."HISDate of Invoice" <> 0D) then begin
+                            SalesHead."KVSPSAEfficiency Period" := Format(JobPaymentPlanningEntry."HISDate of Invoice");
+                            SalesHead.Validate("Posting Date", JobPaymentPlanningEntry."HISDate of Invoice");
+                        end;
+                        SalesHead.Modify(false);
+                    end;
                     repeat
+                        SalesLine.SetHideValidationDialog(true);
                         SalesLine."HISCustomer Reference" := JobPaymentPlanningEntry."HISCustomer Reference No.";
+
                         DoModify := true;
                     until SalesLine.Next() = 0;
 
@@ -48,6 +60,12 @@ codeunit 50012 "HIS Events"
                         SalesHeader.Validate("Salesperson Code", UserSetup."Salespers./Purch. Code");
                         DoModify := true;
                     end;
+
+                        if (JobPaymentPlanningEntry."HISDate of Invoice" <> 0D) then
+                            SalesLine."Posting Date" := JobPaymentPlanningEntry."HISDate of Invoice";
+                        SalesLine.Modify(false);
+                    until SalesLine.Next() = 0;
+
                 end;
                 if DoModify then
                     SalesHeader.Modify(false);
@@ -88,12 +106,14 @@ codeunit 50012 "HIS Events"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAAdvancePaymentPlanMgt, KVSPSAOnBeforeModifySalesLine, '', false, false)]
-
     local procedure HISAdvPaymentPlanFieldsToSalesLine(JobPaymentPlanningEntry: Record KVSPSAJobPaymentPlanningEntry; var SalesLine: Record "Sales Line")
     begin
+        //ToDo        
         SalesLine."HISCustomer Reference" := JobPaymentPlanningEntry."HISCustomer Reference No.";
         SalesLine.Description := JobPaymentPlanningEntry.Description;
         SalesLine."Description 2" := CopyStr(JobPaymentPlanningEntry."HISDescription 2", 1, MaxStrLen(SalesLine."Description 2"));
+        if JobPaymentPlanningEntry."HISDate of Invoice" <> 0D then
+            SalesLine."Posting Date" := JobPaymentPlanningEntry."HISDate of Invoice";
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSATime Sheet Line-Post", KVSPSAOnBeforeTimeSheetPosting, '', false, false)]
