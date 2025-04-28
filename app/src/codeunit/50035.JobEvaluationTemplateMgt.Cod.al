@@ -117,6 +117,11 @@ codeunit 50035 HISJobEvaluationTemplateMgt
         KVSPSAJobAccountEntry.CopyFilter("Sales Job Account No.", JobAccountEntryAdd.SalesJobAccountNo);
         KVSPSAJobAccountEntry.CopyFilter(Date, JobAccountEntryAdd.Date);
         KVSPSAJobAccountEntry.CopyFilter("Job No.", JobAccountEntryAdd.JobNo);
+        KVSPSAJobAccountEntry.FilterGroup := 2;
+        JobAccountEntryAdd.FilterGroup := 2;
+        KVSPSAJobAccountEntry.CopyFilter("Job No.", JobAccountEntryAdd.JobNo);
+        KVSPSAJobAccountEntry.FilterGroup := 0;
+        JobAccountEntryAdd.FilterGroup := 0;
 
         CopyForCheckingFiltersKVSPSAJobAccountEntry.Copy(KVSPSAJobAccountEntry);
         CopyForCheckingFiltersKVSPSAJobAccountEntry.SetRange(Active);
