@@ -386,7 +386,6 @@
                                               <PaddingBottom>1pt</PaddingBottom>
                                             </Style>
                                           </Textbox>
-                                          <rd:Selected>true</rd:Selected>
                                         </CellContents>
                                       </TablixCell>
                                     </TablixCells>
@@ -37409,7 +37408,7 @@
                                     <Visibility>
                                       <Hidden>=IIF(Code.GetStaticData("HISLayoutVariant") &lt;&gt; "10",
      False,
-	 IIF(Code.GetLineDataDirect(Fields!LineFields.Value,"HISIndentation") &gt; "1", True, False))</Hidden>
+	 IIF((Code.GetLineDataDirect(Fields!LineFields.Value,"HISIndentation") &gt; "1") OR (Code.GetLineDataDirect(Fields!LineFields.Value,"HISPrintTotalLine") &lt; "1"), True, False))</Hidden>
                                     </Visibility>
                                   </TablixMember>
                                   <TablixMember>

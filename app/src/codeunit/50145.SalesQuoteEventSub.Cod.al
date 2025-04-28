@@ -38,6 +38,14 @@ codeunit 50145 HISSalesQuoteEventSub
         HISMasterDocReportMgt.AddCertificatePicture(DocumentHeaderBuffer, MasterDoc)
     end;
 
+    // Document Line
+
+    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesQuote, OnBeforeAddDocumentLine, '', false, false)]
+    local procedure OnBeforeAddDocumentLine(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Sales Header"; var DocumentLine: Record "Sales Line"; var MasterDoc: Codeunit KVSKBAMasterDoc)
+    begin
+        MasterDoc.AddCustomFieldValue('HISPrintTotalLine', Format(DocumentLine."HISList of Totals", 0, 2));
+    end;
+
     // Local functions
 
     local procedure CreateDocumentHeadingHIS(var TempDocHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocHeader: Record "Sales Header"; var MasterDoc: Codeunit KVSKBAMasterDoc)

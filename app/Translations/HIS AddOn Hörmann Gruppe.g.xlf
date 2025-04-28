@@ -19333,6 +19333,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSJobPaymentPlanningEntry - Field HISCustomer Reference No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 1671838980 - Field 2211432314 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2006383124">
+          <source>Efficiency Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSJobPaymentPlanningEntry - Field HISDate of Invoice - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 1671838980 - Field 1714612074 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2006383124">
           <source>Description 2</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -21987,6 +21992,11 @@
           <source>Customer Reference</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSalesLine - Field HISCustomer Reference - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3535036216 - Field 1190056372 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
+          <source>List of Totals</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSalesLine - Field HISList of Totals - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1641306818 - Field 3726274734 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3399585325">
           <source>Release Limit Amount</source>

@@ -14,5 +14,24 @@ pageextension 50041 "HISSales Quote Subform" extends "Sales Quote Subform"
                 ApplicationArea = All;
             }
         }
+        addlast(Control1)
+        {
+            field("HISList of Totals"; Rec."HISList of Totals")
+            {
+                ApplicationArea = All;
+                Editable = ListOfTotalsEditable;
+            }
+        }
     }
+
+    trigger OnAfterGetRecord()
+    begin
+        if Rec.Type = Rec.Type::KVSKBAEndSubtotalBundle then
+            ListOfTotalsEditable := true
+        else
+            ListOfTotalsEditable := false;
+    end;
+
+    var
+        ListOfTotalsEditable: Boolean;
 }

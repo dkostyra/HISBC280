@@ -41,6 +41,11 @@ tableextension 50012 HISSalesLine extends "Sales Line"
                 end;
             end;
         }
+        field(50001; "HISList of Totals"; Boolean)
+        {
+            Caption = 'List of Totals';
+            DataClassification = CustomerContent;
+        }
     }
     trigger OnInsert()
     begin
