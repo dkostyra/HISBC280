@@ -54,6 +54,11 @@ tableextension 50207 HISKVSPSAWorkPackage extends "KVSPSAWork Package"
             Caption = 'Addendum';
             DataClassification = CustomerContent;
         }
+        field(50612; HISTransJobEntryToPSATempVis; Boolean)
+        {
+            Caption = 'Transfer Job Entry to Interface PSA-TempVision';
+            DataClassification = CustomerContent;
+        }
     }
     keys
     {

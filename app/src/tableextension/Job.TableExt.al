@@ -38,12 +38,20 @@ tableextension 50038 HISJob extends Job
         {
             trigger OnAfterValidate()
             var
+                KVSPSAJobTemplate: Record "KVSPSAJob Template";
                 Customer: Record Customer;
                 UserSetupMgt: Codeunit "User Setup Management";
             begin
-                if Customer.Get(Rec."Sell-to Customer No.") then
-                    if Rec."KVSPSAResponsibility Center" = '' then
-                        Rec."KVSPSAResponsibility Center" := UserSetupMgt.GetRespCenter(6, Customer."Responsibility Center")
+                // Prio 1: Projektvorlage
+                if Rec."KVSPSAResponsibility Center" = '' then
+                    if KVSPSAJobTemplate.get(rec."KVSPSAPSP Job Template Code") then
+                        if KVSPSAJobTemplate."HISResponsibility Center" <> '' then
+                            Rec."KVSPSAResponsibility Center" := KVSPSAJobTemplate."HISResponsibility Center";
+
+                // Prio 2: Einstellung Debitor    
+                if Rec."KVSPSAResponsibility Center" = '' then
+                    if Customer.Get(Rec."Sell-to Customer No.") then
+                        Rec."KVSPSAResponsibility Center" := UserSetupMgt.GetRespCenter(6, Customer."Responsibility Center");
             end;
         }
         modify(Status)

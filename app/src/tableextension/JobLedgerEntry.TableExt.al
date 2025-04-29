@@ -21,6 +21,18 @@ tableextension 50039 "HISJob Ledger Entry" extends "Job Ledger Entry"
             Editable = false;
             FieldClass = FlowField;
         }
+        field(50003; "HISTransToPSATempVision"; Boolean)
+        {
+            Caption = 'Transfer to PSA TempVision Interface';
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
+        field(50004; "HISTransToPSATempVisionDT"; DateTime)
+        {
+            Caption = 'Transfer Datetime to PSA TempVision Interface';
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
         field(50800; "HISOutline Agreement No."; Code[20])
         {
             Caption = 'Outline Agreement No.';
