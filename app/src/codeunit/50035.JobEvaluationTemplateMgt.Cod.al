@@ -3,48 +3,49 @@ codeunit 50035 HISJobEvaluationTemplateMgt
     var
         FilterMustBeTransferredToAdditionEntryMsg: Label 'There is a filter on %1 with filter group %3, which has not been transferred to the addition entry: %2. (See Codeunit 50035)';
 
-    local procedure CalcCommitment(var JobAcc: Record "KVSPSAJob Account"; var JobEvalTemplLine: Record KVSPSAJobEvaluationTemplateLi) ColValue: Decimal;
+    local procedure CalcCommitment(var KVSPSAJobAccount: Record "KVSPSAJob Account"; var KVSPSAJobEvaluationTemplateLi: Record KVSPSAJobEvaluationTemplateLi) ColValue: Decimal;
     begin
         ColValue := 0;
 
-        JobEvalTemplLine.CopyFilter("Date Filter", JobAcc."Date Filter");
-        JobAcc.SetFilter("Job Filter", JobEvalTemplLine."Job No.");
-        JobAcc.SetAutoCalcFields("Commitment (LCY)");
-        if JobAcc.FindSet(false) then
+        KVSPSAJobEvaluationTemplateLi.CopyFilter("Date Filter", KVSPSAJobAccount."Date Filter");
+        KVSPSAJobAccount.SetFilter("Job Filter", KVSPSAJobEvaluationTemplateLi."Job No.");
+        KVSPSAJobAccount.SetAutoCalcFields("Commitment (LCY)");
+        if KVSPSAJobAccount.FindSet(false) then
             repeat
-                ColValue := ColValue + JobAcc."Commitment (LCY)";
-            until JobAcc.Next() = 0;
+                ColValue := ColValue + KVSPSAJobAccount."Commitment (LCY)";
+            until KVSPSAJobAccount.Next() = 0;
 
         exit(ColValue);
     end;
 
-    local procedure CalcForecast(var JobEvaluationTemplateLi: Record KVSPSAJobEvaluationTemplateLi) ColValue: Decimal;
+    local procedure CalcForecast(var KVSPSAJobEvaluationTemplateLi: Record KVSPSAJobEvaluationTemplateLi) ColValue: Decimal;
     var
-        PSPLine: Record KVSPSAJobPSPLine;
+        KVSPSAJobPSPLine: Record KVSPSAJobPSPLine;
         FCAmount: Decimal;
     begin
         ColValue := 0;
         FCAmount := 0;
 
-        PSPLine.Reset();
-        PSPLine.SetRange("Job No.", JobEvaluationTemplateLi."Job No.");
-        PSPLine.SetRange(Active, true);
-        PSPLine.SetRange(Type, PSPLine.Type::"Work Package");
-        PSPLine.CalcSums(HISTotalCostLCYFC, HISTotalPriceLCYFC);
-        if not JobEvaluationTemplateLi.Costline then
-            FCAmount := PSPLine.HISTotalPriceLCYFC
+        KVSPSAJobPSPLine.Reset();
+        KVSPSAJobPSPLine.SetRange("Job No.", KVSPSAJobEvaluationTemplateLi."Job No.");
+        KVSPSAJobPSPLine.SetRange(Active, true);
+        KVSPSAJobPSPLine.SetRange(Type, KVSPSAJobPSPLine.Type::"Work Package");
+        KVSPSAJobPSPLine.CalcSums(HISTotalCostLCYFC, HISTotalPriceLCYFC);
+        if not KVSPSAJobEvaluationTemplateLi.Costline then
+            FCAmount := KVSPSAJobPSPLine.HISTotalPriceLCYFC
         else
-            FCAmount := PSPLine.HISTotalCostLCYFC;
+            FCAmount := KVSPSAJobPSPLine.HISTotalCostLCYFC;
 
         ColValue := FCAmount;
     end;
 
-    local procedure CalcNotInvRes(var JobAcc: Record "KVSPSAJob Account"; var JobEvalTemplLine: Record KVSPSAJobEvaluationTemplateLi; StartDate: Date; EndDate: Date) ColValue: Decimal;
+    local procedure CalcNotInvRes(var KVSPSAJobAccount: Record "KVSPSAJob Account"; var KVSPSAJobEvaluationTemplateLi: Record KVSPSAJobEvaluationTemplateLi; StartDate: Date; EndDate: Date) ColValue: Decimal;
     var
         JobLedgerEntry: Record "Job Ledger Entry";
         Resource: Record Resource;
         i: Integer;
-        ResFilter: TextBuilder;
+        JobAccountFilter, ResFilter : TextBuilder;
+        NewFilterToken: TExt;
     begin
         ColValue := 0;
 
@@ -61,17 +62,30 @@ codeunit 50035 HISJobEvaluationTemplateMgt
                 i := i + 1;
             until Resource.Next() = 0;
 
+        i := 1;
+        NewFilterToken := '';
+        if KVSPSAJobAccount.FindSet() then
+            repeat
+                if KVSPSAJobAccount.Totaling = '' then
+                    NewFilterToken := KVSPSAJobAccount."No."
+                else
+                    NewFilterToken := KVSPSAJobAccount.Totaling;
+
+                if i = 1 then
+                    JobAccountFilter.Append(NewFilterToken)
+                else
+                    JobAccountFilter.Append('|' + NewFilterToken);
+                i := i + 1;
+            until KVSPSAJobAccount.Next() = 0;
+
         JobLedgerEntry.SetCurrentKey("Job No.", "Entry Type", "KVSPSAJob Account No.", Type, "Posting Date");
         JobLedgerEntry.FilterGroup(2);
-        JobLedgerEntry.SetFilter("Job No.", JobEvalTemplLine."Job No.");
+        JobLedgerEntry.SetFilter("Job No.", KVSPSAJobEvaluationTemplateLi."Job No.");
         JobLedgerEntry.FilterGroup(0);
-        JobLedgerEntry.SetRange("Entry Type", JobLedgerEntry."Entry Type"::Usage);
-        if JobAcc.Totaling = '' then
-            JobLedgerEntry.SetRange("KVSPSAJob Account No.", JobAcc."No.")
-        else
-            JobLedgerEntry.SetFilter("KVSPSAJob Account No.", JobAcc.Totaling);
+        JobLedgerEntry.SetRange("Entry Type", Enum::"Job Journal Line Entry Type"::Usage);
+        JobLedgerEntry.SetFilter("KVSPSAJob Account No.", JobAccountFilter.ToText());
         JobLedgerEntry.SetRange(JobLedgerEntry."Posting Date", StartDate, EndDate);
-        JobLedgerEntry.SetRange(Type, JobLedgerEntry.Type::Resource);
+        JobLedgerEntry.SetRange(Type, Enum::"Job Journal Line Type"::Resource);
         JobLedgerEntry.SetFilter("No.", ResFilter.ToText());
         JobLedgerEntry.SetRange(KVSPSAPostPurchInvLedgEntry, 0);
         JobLedgerEntry.SetRange("KVSPSAAdd. Purch. Entry Link", 0);
@@ -85,18 +99,17 @@ codeunit 50035 HISJobEvaluationTemplateMgt
         exit(ColValue);
     end;
 
-    local procedure CalcRecNotInv(var JobAcc: Record "KVSPSAJob Account"; var JobEvalTemplLine: Record KVSPSAJobEvaluationTemplateLi) ColValue: Decimal;
+    local procedure CalcRecNotInv(var KVSPSAJobAccount: Record "KVSPSAJob Account"; var KVSPSAJobEvaluationTemplateLi: Record KVSPSAJobEvaluationTemplateLi) ColValue: Decimal;
     begin
-
         ColValue := 0;
 
-        JobEvalTemplLine.CopyFilter("Date Filter", JobAcc."Date Filter");
-        JobAcc.SetFilter("Job Filter", JobEvalTemplLine."Job No.");
-        JobAcc.SetAutoCalcFields("HISAmt. Rcd. Not Inv. (LCY)");
-        if JobAcc.FindSet(false) then
+        KVSPSAJobEvaluationTemplateLi.CopyFilter("Date Filter", KVSPSAJobAccount."Date Filter");
+        KVSPSAJobAccount.SetFilter("Job Filter", KVSPSAJobEvaluationTemplateLi."Job No.");
+        KVSPSAJobAccount.SetAutoCalcFields("HISAmt. Rcd. Not Inv. (LCY)");
+        if KVSPSAJobAccount.FindSet(false) then
             repeat
-                ColValue := ColValue + JobAcc."HISAmt. Rcd. Not Inv. (LCY)";
-            until JobAcc.Next() = 0;
+                ColValue := ColValue + KVSPSAJobAccount."HISAmt. Rcd. Not Inv. (LCY)";
+            until KVSPSAJobAccount.Next() = 0;
         exit(ColValue);
     end;
 
@@ -162,12 +175,12 @@ codeunit 50035 HISJobEvaluationTemplateMgt
         CheckFilters(CopyForCheckingFiltersJobLedgerEntry, 2);
     end;
 
-    local procedure GetTotalCostWithAdditionTypeJobAccountEntry(var JobEvaluationTemplateLi: Record KVSPSAJobEvaluationTemplateLi; var KVSPSAJobAccountEntry: Record "KVSPSA Job Account Entry"): Decimal;
+    local procedure GetTotalCostWithAdditionTypeJobAccountEntry(var KVSPSAJobEvaluationTemplateLi: Record KVSPSAJobEvaluationTemplateLi; var KVSPSAJobAccountEntry: Record "KVSPSA Job Account Entry"): Decimal;
     var
         JobAccountEntryAdd: Record HISJobAccountEntryAdd;
     begin
         CopyFiltersFromJobAccountEntryToJobAccountEntryAdd(KVSPSAJobAccountEntry, JobAccountEntryAdd);
-        case JobEvaluationTemplateLi."HISAddition Type" of
+        case KVSPSAJobEvaluationTemplateLi."HISAddition Type" of
             Enum::HISAdditionType::Normal:
                 begin
                     KVSPSAJobAccountEntry.CalcSums("Total Cost (LCY)");
@@ -209,7 +222,7 @@ codeunit 50035 HISJobEvaluationTemplateMgt
                     exit(JobAccountEntryAdd.TotalCostWithOverheadLCY);
                 end;
             else
-                JobEvaluationTemplateLi.FieldError("HISAddition Type");
+                KVSPSAJobEvaluationTemplateLi.FieldError("HISAddition Type");
         end;
     end;
 
@@ -267,12 +280,12 @@ codeunit 50035 HISJobEvaluationTemplateMgt
         end;
     end;
 
-    local procedure GetTotalPriceWithAdditionTypeJobAccountEntry(var JobEvalationTemplateLi: Record KVSPSAJobEvaluationTemplateLi; var KVSPSAJobAccountEntry: Record "KVSPSA Job Account Entry"): Decimal;
+    local procedure GetTotalPriceWithAdditionTypeJobAccountEntry(var KVSPSAJobEvaluationTemplateLi: Record KVSPSAJobEvaluationTemplateLi; var KVSPSAJobAccountEntry: Record "KVSPSA Job Account Entry"): Decimal;
     var
         JobAccountEntryAdd: Record HISJobAccountEntryAdd;
     begin
         CopyFiltersFromJobAccountEntryToJobAccountEntryAdd(KVSPSAJobAccountEntry, JobAccountEntryAdd);
-        case JobEvalationTemplateLi."HISAddition Type" of
+        case KVSPSAJobEvaluationTemplateLi."HISAddition Type" of
             Enum::HISAdditionType::Normal:
                 begin
                     KVSPSAJobAccountEntry.CalcSums("Total Price (LCY)");
@@ -314,7 +327,7 @@ codeunit 50035 HISJobEvaluationTemplateMgt
                     exit(JobAccountEntryAdd.TotalCostWithOverheadLCY);
                 end;
             else
-                JobEvalationTemplateLi.FieldError("HISAddition Type");
+                KVSPSAJobEvaluationTemplateLi.FieldError("HISAddition Type");
         end;
     end;
 
@@ -322,7 +335,7 @@ codeunit 50035 HISJobEvaluationTemplateMgt
     var
         JobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
     begin
-        JobLedgerEntry.SetRange("Entry Type", JobLedgerEntry."Entry Type"::Sale);
+        JobLedgerEntry.SetRange("Entry Type", Enum::"Job Journal Line Entry Type"::Sale);
 
         CopyFiltersFromJobLedgerEntryToJobLEdgerEntryAdd(JobLedgerEntry, JobLedgerEntryAdd);
 
@@ -372,6 +385,25 @@ codeunit 50035 HISJobEvaluationTemplateMgt
         end;
     end;
 
+    local procedure SetJobAccRowFilters(var KVSPSAJobAccount: Record "KVSPSAJob Account"; var KVSPSAJobEvaluationTemplateLi: Record KVSPSAJobEvaluationTemplateLi)
+    var
+        TotalingKVSPSAJobAccount: Record "KVSPSAJob Account";
+    begin
+        case KVSPSAJobEvaluationTemplateLi.TotalingType of
+            Enum::KVSPSAJobEvalTotalingType::Account:
+                begin
+                    KVSPSAJobAccount.SetFilter("No.", KVSPSAJobEvaluationTemplateLi.Totaling);
+                    KVSPSAJobAccount.SetRange("Account Type", Enum::"G/L Account Type"::Posting);
+                end;
+            Enum::KVSPSAJobEvalTotalingType::TotalAccounts:
+                begin
+                    TotalingKVSPSAJobAccount.Get(CopyStr(KVSPSAJobEvaluationTemplateLi.Totaling, 1, MaxStrLen(TotalingKVSPSAJobAccount."No.")));
+                    KVSPSAJobAccount.SetFilter("No.", TotalingKVSPSAJobAccount.Totaling);
+                    KVSPSAJobAccount.SetRange("Account Type", Enum::"G/L Account Type"::Posting);
+                end;
+        end;
+    end;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAJobEvaluationTemplateMgt, KVSPSAOnAfterCalculatedColValueBeforeTraceCalculationInCalcJob, '', false, false)]
     local procedure CalcWithAdditionOnCalcJob(var JobEvaluationTemplateLine: Record KVSPSAJobEvaluationTemplateLi; var JobLedgerEntry: Record "Job Ledger Entry"; EvaluationBook: Record "KVSPSAEvaluation Book"; var AmountFieldNo: Integer; var ColValue: Decimal)
     begin
@@ -403,14 +435,15 @@ codeunit 50035 HISJobEvaluationTemplateMgt
     [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAJobEvaluationTemplateMgt, KVSPSAOnElseCalcCellValueSourceType, '', false, false)]
     local procedure HandleNewHISSourceTablesKVSPSAOnElseCalcCellValueSourceType(var JobEvaluationTemplateLine: Record KVSPSAJobEvaluationTemplateLi; var JobAccount: Record "KVSPSAJob Account"; StartDate: Date; EndDate: Date; var Result: Decimal)
     begin
+        SetJobAccRowFilters(JobAccount, JobEvaluationTemplateLine);
         case JobEvaluationTemplateLine.SourceTable of
-            JobEvaluationTemplateLine.SourceTable::HISCommitment:
+            Enum::KVSPSAEvalTemplSourceTableType::HISCommitment:
                 Result := Result + CalcCommitment(JobAccount, JobEvaluationTemplateLine);
-            JobEvaluationTemplateLine.SourceTable::HISReceivedNotInvoiced:
+            Enum::KVSPSAEvalTemplSourceTableType::HISReceivedNotInvoiced:
                 Result := Result + CalcRecNotInv(JobAccount, JobEvaluationTemplateLine);
-            JobEvaluationTemplateLine.SourceTable::HISNotInvoicedResource:
+            Enum::KVSPSAEvalTemplSourceTableType::HISNotInvoicedResource:
                 Result := Result + CalcNotInvRes(JobAccount, JobEvaluationTemplateLine, StartDate, EndDate);
-            JobEvaluationTemplateLine.SourceTable::HISForecast:
+            Enum::KVSPSAEvalTemplSourceTableType::HISForecast:
                 Result := Result + CalcForecast(JobEvaluationTemplateLine);
         end;
     end;
