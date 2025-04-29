@@ -416,7 +416,10 @@ codeunit 50030 "HISUpgrade Step1"
         UpdateReportSelection(ReportUsage::M2, Report::"Prod. Order - Mat. Requisition");
         UpdateReportSelection(ReportUsage::M3, Report::"Prod. Order - Shortage List");
 
-        //UpdateReportSelection(ReportUsage::"Phys.Invt.Rec.",
+        // DACH
+        UpdateReportSelectionDACH(ReportUsage::"VAT Statement", Report::"VAT Statement Germany");
+        UpdateReportSelectionDACH(ReportUsage::"VAT Statement Schedule", Report::"VAT Statement Schedule");
+        UpdateReportSelectionDACH(ReportUsage::"Sales VAT Acc. Proof", Report::"G/L - VAT Reconciliation");
 
         UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.UpdateReportSelections());
     end;
@@ -430,6 +433,18 @@ codeunit 50030 "HISUpgrade Step1"
         if ReportSelection.FindFirst() then begin
             ReportSelection.Validate("Report ID", ReportID);
             ReportSelection.Modify();
+        end;
+    end;
+
+    local procedure UpdateReportSelectionDACH(ReportUsage: Enum Microsoft.Foundation.Reporting."Report Selection Usage"; ReportID: Integer)
+    var
+        ReportSelectionDACH: Record "DACH Report Selections";
+    begin
+        // Updates only the first report.
+        ReportSelectionDACH.SetRange(Usage, ReportUsage);
+        if ReportSelectionDACH.FindFirst() then begin
+            ReportSelectionDACH.Validate("Report ID", ReportID);
+            ReportSelectionDACH.Modify();
         end;
     end;
 

@@ -4,11 +4,6 @@ pageextension 50258 "HISKVSPSAWork Package" extends "KVSPSAWork Package"
     {
         addafter(General)
         {
-            field("HISGen. Prod. Posting Group"; Rec."HISGen. Prod. Posting Group")
-            {
-                ApplicationArea = All;
-            }
-
             group("Hörmann")
             {
                 Caption = 'Hörmann', Locked = true;
@@ -45,6 +40,14 @@ pageextension 50258 "HISKVSPSAWork Package" extends "KVSPSAWork Package"
                     ApplicationArea = All;
                 }
                 field("HISHierarchy 2"; Rec."HISHierarchy 2")
+                {
+                    ApplicationArea = All;
+                }
+                field("HISGen. Prod. Posting Group"; Rec."HISGen. Prod. Posting Group")
+                {
+                    ApplicationArea = All;
+                }
+                field(HISTransJobEntryToPSATempVis; Rec.HISTransJobEntryToPSATempVis)
                 {
                     ApplicationArea = All;
                 }

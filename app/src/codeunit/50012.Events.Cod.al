@@ -24,8 +24,6 @@ codeunit 50012 "HIS Events"
     var
         SalesHead: Record "Sales Header";
         SalesLine: Record "Sales Line";
-        UserSetup: Record "User Setup";
-        DoModify: Boolean;
     begin
         if JobPaymentPlanningEntry.FindSet() then
             repeat
@@ -107,8 +105,18 @@ codeunit 50012 "HIS Events"
     var
         Stop: Boolean;
     begin
-        Stop := True;
-
+        Stop := true;
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSATime Sheet Line-Post", KVSPSAOnAfterCheckTimeSheetLine, '', false, false)]
+    local procedure "KVSPSATime Sheet Line-Post_KVSPSAOnAfterCheckTimeSheetLine"(var TimeSheetLine: Record "Time Sheet Line")
+    var
+        KVSPSAWorkPackage: Record "KVSPSAWork Package";
+        Err_WorkPackageNotAllowed: Label 'Work Package %1 not allowed for Posting in %2';
+    begin
+        if KVSPSAWorkPackage.get(TimeSheetLine."KVSPSAWork Package Code") then
+            if KVSPSAWorkPackage.KVSPSATVNoTransferToTempVision then
+                error(Err_WorkPackageNotAllowed, TimeSheetLine."KVSPSAWork Package Code", TimeSheetLine.TableCaption);
+    end;
 }
+

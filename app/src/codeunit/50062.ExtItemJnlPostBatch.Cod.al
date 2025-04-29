@@ -1,5 +1,8 @@
 codeunit 50062 "HISExt. Item Jnl.-Post Batch"
 {
+
+    Permissions = tabledata "Item ledger entry" = rm;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Batch", OnAfterPostWhseJnlLine, '', false, false)]
     local procedure UpdateShelfAfterPostWhseJnlLine(ItemJournalLine: Record "Item Journal Line"; CommitIsSuppressed: Boolean)
     var
@@ -78,6 +81,4 @@ codeunit 50062 "HISExt. Item Jnl.-Post Batch"
         ItemLedgerEntry."Description 2" := Item."Description 2";
         ItemLedgerEntry.Modify();
     end;
-
-
 }

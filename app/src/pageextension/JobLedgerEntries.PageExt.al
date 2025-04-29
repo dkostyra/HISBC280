@@ -27,6 +27,16 @@ pageextension 50039 "HISJob Ledger Entries" extends "Job Ledger Entries"
                 ApplicationArea = All;
                 Editable = false;
             }
+            field("HISTransToPSATempVision"; rec.HISTransToPSATempVision)
+            {
+                ApplicationArea = All;
+                Editable = false;
+            }
+            field(HISTransToPSATempVisionDT; rec.HISTransToPSATempVisionDT)
+            {
+                ApplicationArea = All;
+                Editable = false;
+            }
         }
         addafter("Ledger Entry No.")
         {
