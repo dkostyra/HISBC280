@@ -27977,7 +27977,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1671838980 - Field 2211432314 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2006383124">
           <source>Efficiency Date</source>
-          <target state="new"></target>
+          <target state="new">Leistungszeitraum</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSJobPaymentPlanningEntry - Field HISDate of Invoice - Property Caption</note>
         </trans-unit>
