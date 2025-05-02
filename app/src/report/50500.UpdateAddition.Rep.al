@@ -104,7 +104,7 @@ report 50500 HISUpdateAddition
 
                     trigger OnAfterGetRecord()
                     begin
-                        Validate("Direct Unit Cost (LCY)");
+                        UpdateUnitCost();
                         Modify(false);
                     end;
                 }
