@@ -2,7 +2,7 @@
   "id": "954ddd8a-6323-427b-ac03-ff6169d83c6f",
   "name": "HIS AddOn Hörmann Gruppe",
   "publisher": "Hörmann Informationssysteme",
-  "version": "25.5.0.20250430",
+  "version": "25.5.0.20250431",
   "brief": "Hörmann Functionality",
   "description": "All functionality needed by Hörmann Group.",
   "privacyStatement": "https://www.hoermann-gruppe.com/de/datenschutz",
@@ -100,12 +100,6 @@
       "name": "TempVision",
       "publisher": "Tempras GmbH & Co. KG",
       "version": "2025.2.7.0"
-    },
-    {
-      "id": "4225df94-7b44-41b7-8b2a-f77a28184820",
-      "name": "TempVision Hörmann",
-      "publisher": "Tempras GmbH & Co. KG",
-      "version": "25.0.0.0"
     },
     {
       "id": "50ebf609-7f57-460a-8d79-da404ff2d330",
