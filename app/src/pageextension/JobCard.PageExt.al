@@ -505,6 +505,17 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                 }
             }
         }
+        addafter("KVSPSACreateNewVersion")
+        {
+            action(HISForecastCreationBatch)
+            {
+                ApplicationArea = All;
+                Caption = 'Create Forecast Batch';
+                Ellipsis = true;
+                Image = CreateLinesFromJob;
+                RunObject = report HISCreateJobForecastBatch;
+            }
+        }
         addafter(Action26)
         {
             group(HISAction50021)

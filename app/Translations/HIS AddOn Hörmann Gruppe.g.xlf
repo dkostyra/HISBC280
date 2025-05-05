@@ -13818,41 +13818,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISCreate BudgetViewLines - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 1172038858 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create Job Forecast Batch</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISCreate Job Forecast Batch - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Report 1172038858 - ReportDataItem 2818324089 - Method 3715240 - NamedType 556461611" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Forecasts %1 to %2 has been created.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISCreate Job Forecast Batch - ReportDataItem Job - Method OnPostDataItem - NamedType SucessMsg</note>
-        </trans-unit>
-        <trans-unit id="Report 1172038858 - ReportDataItem 2818324089 - Method 3715240 - NamedType 1498190269" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Forecast %1 has been created.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISCreate Job Forecast Batch - ReportDataItem Job - Method OnPostDataItem - NamedType SucessSingleMsg</note>
-        </trans-unit>
-        <trans-unit id="Report 1172038858 - Control 2653493796 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Options</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISCreate Job Forecast Batch - Control Optionen - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Report 1172038858 - Control 394749414 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Check for Open Forecast</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISCreate Job Forecast Batch - Control CheckForOpenForecast - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Report 1172038858 - Control 748397328 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Default forecast description</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISCreate Job Forecast Batch - Control IndividualFCDescriptionFld - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Report 1172038858 - Control 1054059645 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Minimum Order Value</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISCreate Job Forecast Batch - Control OrderValueLowerLimit - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Report 3100426242 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create KWP Export</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -13877,6 +13842,31 @@
           <source>Create PSPs from Template</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISCreate PSPs from Template - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 3516554 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Job Forecast Batch</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISCreateJobForecastBatch - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 3516554 - ReportDataItem 2818324089 - Method 3715240 - NamedType 556461611" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Forecasts for projects %1 to %2 have been created.</source>
+          <note from="Developer" annotates="general" priority="2">%1 First Project number, %2 Last Project Number</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISCreateJobForecastBatch - ReportDataItem Job - Method OnPostDataItem - NamedType SucessMsg</note>
+        </trans-unit>
+        <trans-unit id="Report 3516554 - ReportDataItem 2818324089 - Method 3715240 - NamedType 1498190269" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Forecast for project %1 has been created.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Project Number</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISCreateJobForecastBatch - ReportDataItem Job - Method OnPostDataItem - NamedType SucessSingleMsg</note>
+        </trans-unit>
+        <trans-unit id="Report 3516554 - Control 2653493796 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Options</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISCreateJobForecastBatch - Control Optionen - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 3516554 - Control 1054059645 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Minimum Order Value</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISCreateJobForecastBatch - Control OrderValueLowerLimit - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2935318753 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delete Job Eval. Templates</source>
@@ -16443,6 +16433,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJob Card - Action HISLinkedJobs - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 709570435 - Action 2765351784 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4010542053">
+          <source>Create Forecast Batch</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJob Card - Action HISForecastCreationBatch - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 709570435 - Action 3867931637 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4010542053">
           <source>Copy multiple Jobs</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -16572,6 +16567,11 @@
           <source>Copy multiple Jobs</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobList - Action HISCopy Jobs - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 554754129 - Action 2765351784 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2273701615">
+          <source>Create Forecast Batch</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobList - Action HISForecastCreationBatch - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 554754129 - Action 185447725 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2273701615">
           <source>Excel Export/Import</source>
@@ -16723,11 +16723,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAG/L Integration Codes - Control HISText for Job Reporting - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 4256226394 - Action 594993490 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2962887112">
-          <source>Create Forecast Batch</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJob Forecast Card - Action HISKVS_CreationBatch - Property Caption</note>
-        </trans-unit>
         <trans-unit id="PageExtension 4256226394 - Action 2097090425 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2962887112">
           <source>Delete Open Forecasts</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -16752,16 +16747,6 @@
           <source>Budget Lines</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJob Forecast Card - Control HISForecastDetails - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3336111580 - Action 594993490 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2554794318">
-          <source>Create Forecast Batch</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJob Forecast List - Action HISKVS_CreationBatch - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3336111580 - Action 3731088090 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2554794318">
-          <source>Delete Open Forecasts</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJob Forecast List - Action HISKVS_DeleteBatch - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3336111580 - Action 2187018224 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2554794318">
           <source>Release Status</source>
@@ -18722,6 +18707,11 @@
           <source>Final Invoice Created</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISFinal Invoice Created - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2726803303 - Field 1006063717 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
+          <source>Forecast Finished</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISForecastFinished - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2726803303 - Field 1052630814 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
           <source>Goods in /h</source>

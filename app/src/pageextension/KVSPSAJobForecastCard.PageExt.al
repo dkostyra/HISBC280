@@ -122,14 +122,6 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
     {
         addafter(CreateForecast)
         {
-            action(HISKVS_CreationBatch)
-            {
-                ApplicationArea = All;
-                Caption = 'Create Forecast Batch';
-                Ellipsis = true;
-                Image = CreateLinesFromJob;
-                RunObject = report "HISCreate Job Forecast Batch";
-            }
             action("KVS_DeleteBatch#")
             {
                 ApplicationArea = All;

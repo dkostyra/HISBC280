@@ -114,22 +114,6 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
     {
         addfirst(Processing)
         {
-            action(HISKVS_CreationBatch)
-            {
-                ApplicationArea = All;
-                Caption = 'Create Forecast Batch';
-                Ellipsis = true;
-                Image = CreateLinesFromJob;
-                RunObject = report "HISCreate Job Forecast Batch";
-            }
-            action(HISKVS_DeleteBatch)
-            {
-                ApplicationArea = All;
-                Caption = 'Delete Open Forecasts';
-                Ellipsis = true;
-                Image = Delete;
-                RunObject = report "HISDelete Job Forecasts";
-            }
             action(HIS_Release)
             {
                 ApplicationArea = All;
@@ -205,12 +189,6 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
                         HISJobReportingSubscribers.PrintJobReporting(JobLoc);
                     end;
                 }
-            }
-        }
-        addfirst(Category_New)
-        {
-            actionref(HISKVS_CreationBatch_Promoted; HISKVS_CreationBatch)
-            {
             }
         }
         addlast(Category_Process)

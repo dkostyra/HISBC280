@@ -1230,6 +1230,10 @@ report 50610 "HISJob Reporting"
         if not ShowIntAcc then
             exit;
 
+        // Planwert aus aktueller version
+        // IST auch aus aktueller version
+        // Forecast aus Version mit haken Uprsungsbudget
+
         IntAccDebitActual := CalcInternalAccountingActual(JobNoPar, JobReportingSetup."Internal Accounting Debit");
         IntAccCreditActual := CalcInternalAccountingActual(JobNoPar, JobReportingSetup."Internal Accounting Credit");
         IntAccDebitPlan := CalcInternalAccountingPlan(JobNoPar, JobReportingSetup."Internal Accounting Debit");

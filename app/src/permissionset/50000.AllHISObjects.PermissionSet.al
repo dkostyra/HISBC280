@@ -461,7 +461,7 @@ permissionset 50000 HISAllHISObjects
         report "HISCopy Job" = X,
         report "HISCopy Jobs" = X,
         report "HISCreate BudgetViewLines" = X,
-        report "HISCreate Job Forecast Batch" = X,
+        report HISCreateJobForecastBatch = X,
         report "HISCreate KWP Export" = X,
         report "HISCreate Mandantory Audit" = X,
         report "HISCreate PSPs from Template" = X,

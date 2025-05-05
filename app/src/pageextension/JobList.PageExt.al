@@ -430,6 +430,17 @@ pageextension 50038 HISJobList extends "Job List"
                 RunObject = report "HISCopy Jobs";
             }
         }
+        addafter("KVSPSA CreateNewVersion")
+        {
+            action(HISForecastCreationBatch)
+            {
+                ApplicationArea = All;
+                Caption = 'Create Forecast Batch';
+                Ellipsis = true;
+                Image = CreateLinesFromJob;
+                RunObject = report HISCreateJobForecastBatch;
+            }
+        }
         addafter("<Action9>")
         {
             group(HISAction50016)

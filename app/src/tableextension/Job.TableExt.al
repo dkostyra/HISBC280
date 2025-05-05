@@ -228,6 +228,11 @@ tableextension 50038 HISJob extends Job
             Caption = 'Planned Ending Date';
             DataClassification = CustomerContent;
         }
+        field(50006; HISForecastFinished; Boolean)
+        {
+            Caption = 'Forecast Finished';
+            DataClassification = CustomerContent;
+        }
         field(50040; "HISBusiness Area"; Code[20])
         {
             Caption = 'Business Area';
