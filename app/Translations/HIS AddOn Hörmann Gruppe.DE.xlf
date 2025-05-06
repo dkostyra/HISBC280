@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
   <file datatype="xml" source-language="en-US" target-language="de-DE" original="HIS AddOn Hörmann Gruppe.g.xlf">
     <body>
@@ -9459,6 +9459,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit ForeCast Budgetline Management - Method UpdatePSPLineFromReleasedForecastLine - NamedType NoPSPLineFoundMsg</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1308405559 - Method 511874843 - NamedType 1662667104" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Package %1 not allowed for Posting in %2</source>
+          <target>Arbeitspaket %1 darf nicht in %2 gebucht werden</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HIS Events - Method KVSPSATime Sheet Line-Post_KVSPSAOnAfterCheckTimeSheetLine - NamedType Err_WorkPackageNotAllowed</note>
+        </trans-unit>
         <trans-unit id="Codeunit 884933931 - NamedType 1035195588" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to update Dimensions in Purchase Documents ?</source>
           <target>Möchten Sie die Dimensionen in Einkaufsbelegen aktualisieren?</target>
@@ -10070,6 +10076,12 @@
           <target>Arbeitspaket %1 konnte nicht gefunden werden.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISImport PSP with Budget - NamedType WorkPackageNotFoundLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3661102871 - Method 3047411103 - NamedType 426805000" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No TempVision Employee has been found, which is connected to the resource %1 by field %2.</source>
+          <target>Es konnte kein TempVision Mitarbeiter gefunden werden, der über das Feld %2 mit der Ressource %1 verbunden ist.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = ResourceNo,%2 = EmployeeTVX.FieldCaption("Employee No. - Resource")</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISInterfacePSATempVision - Method GetEmployeeNo - NamedType NoTVEmployeeFoundByResNoErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 3047016798 - Method 3153185419 - NamedType 4008318432" size-unit="char" translate="yes" xml:space="preserve">
           <source>For Job %1 a deactivation was already posted.</source>
@@ -16677,6 +16689,78 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISDelete Job Forecasts - Control JustShowCtrl - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 1483322993 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Disposition List</source>
+          <target>Dispositionsliste</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDisposition List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1483322993 - ReportLabel 3968232691" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bin</source>
+          <target>Lagerplatz</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDisposition List - ReportLabel BinCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1483322993 - ReportLabel 3977322473" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Comment</source>
+          <target>Bemerkung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDisposition List - ReportLabel CommentCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1483322993 - ReportLabel 3038781316" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description 2</source>
+          <target>Beschreibung 2</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDisposition List - ReportLabel Description2CaptLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1483322993 - ReportLabel 927674430" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <target>Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDisposition List - ReportLabel DescriptionCaptLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1483322993 - ReportLabel 1360298526" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No.</source>
+          <target>Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDisposition List - ReportLabel FANoCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1483322993 - ReportLabel 581024604" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item no.</source>
+          <target>Artikel- Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDisposition List - ReportLabel ItemNoCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1483322993 - ReportLabel 83590345" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Page</source>
+          <target>Seite</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDisposition List - ReportLabel PageCaptLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1483322993 - ReportLabel 895313959" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quantity per</source>
+          <target>Komponentenmenge</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDisposition List - ReportLabel QtyPerUnitCaptionPbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1483322993 - ReportLabel 1451131734" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Qty.</source>
+          <target>Gesamt- menge</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDisposition List - ReportLabel RemQtyCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1483322993 - ReportLabel 3337055126" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Disposition list</source>
+          <target>Dispositionsliste</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDisposition List - ReportLabel ReportCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1483322993 - ReportLabel 879915381" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit of measure</source>
+          <target>Einheit</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDisposition List - ReportLabel UoMCaptionLbl</note>
+        </trans-unit>
         <trans-unit id="Report 3499107495 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Eplan Import Export</source>
           <target>Eplan Import/Export</target>
@@ -22899,6 +22983,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob Ledger Entry - Field HISPrice Source Document No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 3952083504 - Field 2138243403 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 53801266">
+          <source>Transfer to PSA TempVision Interface</source>
+          <target>An PSA TempVisision Interface übertragen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob Ledger Entry - Field HISTransToPSATempVision - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3952083504 - Field 3906404219 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 53801266">
+          <source>Transfer Datetime to PSA TempVision Interface</source>
+          <target>Datum-Uhrzeit an PSA Tempvision Interface übertragen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob Ledger Entry - Field HISTransToPSATempVisionDT - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 4085021146 - Field 4251229607 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 769040136">
           <source>Lost Jobs as PM</source>
           <target>Verlorene Projekte als PL</target>
@@ -23198,6 +23294,12 @@
           <target>Kundenreferenznr.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSJobPaymentPlanningEntry - Field HISCustomer Reference No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1671838980 - Field 2211432314 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2006383124">
+          <source>Efficiency Date</source>
+          <target>Leistungszeitraum</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSJobPaymentPlanningEntry - Field HISDate of Invoice - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1671838980 - Field 1714612074 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2006383124">
           <source>Description 2</source>
@@ -24740,6 +24842,12 @@
           <target>Verkaufsbudget Fixiert</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAWorkPackage - Field HISSales Budget Blocked - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1297737279 - Field 3105095702 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2819733521">
+          <source>Transfer Job Entry to Interface PSA-TempVision</source>
+          <target>Projektposten an PSA TempVision Interface übertragen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAWorkPackage - Field HISTransJobEntryToPSATempVis - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1297737279 - Field 2182051033 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2819733521">
           <source>Work Status</source>
@@ -26385,6 +26493,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSalesLine - Field HISCustomer Reference - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 3535036216 - Field 1190056372 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
+          <source>List of Totals</source>
+          <target>Titelzusammenstellung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSalesLine - Field HISList of Totals - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 1641306818 - Field 3726274734 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3399585325">
           <source>Release Limit Amount</source>
           <target>Freigabelimit Betrag</target>
@@ -27974,18 +28088,6 @@
           <target>Budgetzeilen mit unterschiedlichen Lieferorten können nicht in einem Schritt erstellt werden. Bitte benutzen Sie die Funktion für jeden Lieferort</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISPSACreatePurchaseDocFromPSP - Change KVSPSA Job Budget Line - Method OnAfterPreDataItem - NamedType UseActionPerShippingLociationErr</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 1671838980 - Field 2211432314 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2006383124">
-          <source>Efficiency Date</source>
-          <target state="new">Leistungszeitraum</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSJobPaymentPlanningEntry - Field HISDate of Invoice - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 3535036216 - Field 1190056372 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
-          <source>List of Totals</source>
-          <target>Titelzusammenstellung</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSalesLine - Field HISList of Totals - Property Caption</note>
         </trans-unit>
       </group>
     </body>
