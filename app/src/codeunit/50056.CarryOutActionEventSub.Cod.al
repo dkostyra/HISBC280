@@ -5,8 +5,6 @@ codeunit 50056 HISCarryOutActionEventSub
     var
         JobBudgetLine: Record "KVSPSA Job Budget Line";
     begin
-        ProdOrderLine.Validate("KVSPSAJob No.", RequisitionLine."KVSPSAJob No.");
-
         if not GetJobBudgetLine(JobBudgetLine, RequisitionLine) then
             exit;
         ProdOrderLine."HISKVSPSATo-Do No." := JobBudgetLine."To-Do No.";
