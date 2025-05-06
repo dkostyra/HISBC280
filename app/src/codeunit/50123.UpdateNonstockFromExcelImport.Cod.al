@@ -63,6 +63,7 @@ codeunit 50123 UpdateNonstockFromExcelImport
     begin
         if (NonstockItem."Vendor Item No." = '') or (NonstockItem."Vendor No." = '') then
             exit;
+        Item.SetCurrentKey("Vendor Item No.", "Vendor No.");
         Item.SetRange("Vendor Item No.", NonstockItem."Vendor Item No.");
         Item.SetRange("Vendor No.", NonstockItem."Vendor No.");
         if Item.FindFirst() then begin
@@ -139,9 +140,10 @@ codeunit 50123 UpdateNonstockFromExcelImport
 
     local procedure GetNonstockItem(var NonstockItem: Record "Nonstock Item"; VendorNo: Code[20]; VendorItemNo: Text): Boolean
     begin
+        NonstockItem.SetCurrentKey("Vendor No.", "Vendor Item No.");
         NonstockItem.SetRange("Vendor Item No.", VendorItemNo);
         NonstockItem.SetRange("Vendor No.", VendorNo);
-        Exit(NonstockItem.FindFirst());
+        exit(NonstockItem.FindFirst());
     end;
 
 }
