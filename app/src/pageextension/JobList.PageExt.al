@@ -526,7 +526,6 @@ pageextension 50038 HISJobList extends "Job List"
                         HISJobReportingSubscribers.PrintDirectoryConstrMgt(Rec);
                     end;
                 }
-
                 action(HISOrderOpening)
                 {
                     ApplicationArea = All;
@@ -535,14 +534,12 @@ pageextension 50038 HISJobList extends "Job List"
 
                     trigger OnAction()
                     var
-                        JobLoc: Record Job;
+                        Job: Record Job;
                     begin
-                        // START KVS001.stw
                         Rec.TestField("No.");
-                        JobLoc := Rec;
-                        JobLoc.SetRecFilter();
-                        Report.RunModal(Report::"HISOrder Opening", true, false, JobLoc);
-                        // STOP KVS001.stw
+                        Job := Rec;
+                        Job.SetRecFilter();
+                        Report.RunModal(Report::"HISOrder Opening", true, false, Job);
                     end;
                 }
                 action("HISRecord Count")
@@ -550,8 +547,6 @@ pageextension 50038 HISJobList extends "Job List"
                     ApplicationArea = All;
                     Caption = 'Record Count';
                     Image = Questionaire;
-                    //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedCategory = "Report";
 
                     trigger OnAction()
                     var
@@ -564,22 +559,18 @@ pageextension 50038 HISJobList extends "Job List"
         }
         addfirst(Category_Report)
         {
-            actionref(HISJobReporting_Promoted; HISJobReporting)
-            {
-            }
-            actionref(HISDirectoryContrMgt_Promoted; HISDirectoryContrMgt)
-            {
-            }
+            actionref(HISJobReporting_Promoted; HISJobReporting) { }
+            actionref(HISDirectoryContrMgt_Promoted; HISDirectoryContrMgt) { }
 
-            actionref(HISOrderOpening_Promoted; HISOrderOpening)
-            {
-            }
+            actionref(HISOrderOpening_Promoted; HISOrderOpening) { }
+        }
+        addafter("KVSPSA CreateNewVersion_Promoted")
+        {
+            actionref(HISForecastCreationBatchPromoted; HISForecastCreationBatch) { }
         }
         addlast(Category_Report)
         {
-            actionref("HISJob Costs_Promoted"; "HISJob Costs")
-            {
-            }
+            actionref("HISJob Costs_Promoted"; "HISJob Costs") { }
         }
     }
     views

@@ -16623,6 +16623,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISCreateJobForecastBatch - Control Optionen - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 3516554 - Control 748397328 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Default wbs description</source>
+          <target>Vorgabe PSP-Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISCreateJobForecastBatch - Control IndividualFCDescriptionFld - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 3516554 - Control 1054059645 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Minimum Order Value</source>
           <target>Mindestauftragssumme</target>

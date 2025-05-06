@@ -10,7 +10,7 @@ report 50600 HISCreateJobForecastBatch
         dataitem(Job; Job)
         {
             DataItemTableView = where(
-                Status = const("Job status"::Open));
+                Status = const("Job Status"::Open));
             RequestFilterFields = "No.", "KVSPSAResponsibility Center", "Person Responsible", HISForecastFinished;
 
             trigger OnPreDataItem()
@@ -21,8 +21,8 @@ report 50600 HISCreateJobForecastBatch
 
             trigger OnAfterGetRecord()
             var
-                KVSPSAJobPSPHeader: Record KVSPSAJobPSPHeader;
-                CopyPSP: Report "KVSPSACopy PSP";
+                KVSPSAJobPSPHeader, OldKVSPSAJobPSPHeader, NewKVSPSAJobPSPHeader : Record KVSPSAJobPSPHeader;
+                KVSPSACopyPSP: Report "KVSPSACopy PSP";
             begin
                 if GlobalJobstatisticMgt.CalcOrderValueLCY(Job, Enum::HISOrderValueAmountType::Both, '') < GlobalOrderValueLowerLimit then
                     CurrReport.Skip();
@@ -33,17 +33,21 @@ report 50600 HISCreateJobForecastBatch
                 if KVSPSAJobPSPHeader.IsEmpty then
                     exit;
 
-                if GlobalFirstNo = '' then
-                    GlobalFirstNo := Job."No.";
-                GlobalLastNo := Job."No.";
+                KVSPSACopyPSP.CreateNewPSPVersionWithoutRequestPage(Job."No.");
+                KVSPSACopyPSP.RunModal();
 
-                CopyPSP.CreateNewPSPVersion(Job."No.");
-                CopyPSP.UseRequestPage := false;
-                CopyPSP.RunModal();
+                if KVSPSACopyPSP.IsNewVersionCreated(OldKVSPSAJobPSPHeader, NewKVSPSAJobPSPHeader) then begin
+                    if GlobalFirstNo = '' then
+                        GlobalFirstNo := Job."No.";
+                    GlobalLastNo := Job."No.";
 
-                if Job.HISForecastFinished then begin
-                    Job.HISForecastFinished := false;
-                    job.Modify(false);
+                    NewKVSPSAJobPSPHeader.Description := GlobalIndividualDescription;
+                    NewKVSPSAJobPSPHeader.Modify(false);
+
+                    if Job.HISForecastFinished then begin
+                        Job.HISForecastFinished := false;
+                        Job.Modify(false);
+                    end;
                 end;
             end;
 
@@ -78,6 +82,11 @@ report 50600 HISCreateJobForecastBatch
                         Caption = 'Minimum Order Value';
                         MinValue = 0;
                     }
+                    field(IndividualFCDescriptionFld; GlobalIndividualDescription)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Default wbs description';
+                    }
                 }
             }
         }
@@ -101,4 +110,5 @@ report 50600 HISCreateJobForecastBatch
         GlobalJobstatisticMgt: Codeunit "HISJob Statistic Mgt.";
         GlobalFirstNo, GlobalLastNo : Code[20];
         GlobalOrderValueLowerLimit: Decimal;
+        GlobalIndividualDescription: Text[100];
 }
