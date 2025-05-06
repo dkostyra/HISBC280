@@ -36,7 +36,7 @@ codeunit 50159 HISUpgradeStep2
     begin
         // if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.CheckNewPriceLists()) then
         //     exit;
-        if ConfirmMgt.GetResponseOrDefault('Preise bereinigen und prüfen?', true) then
+        if not ConfirmMgt.GetResponseOrDefault('Preise bereinigen und prüfen?', true) then
             exit;
         PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::Vendor);
         PriceListLine.SetRange("Source No.", '');
@@ -141,33 +141,41 @@ codeunit 50159 HISUpgradeStep2
         // Nach migration
         // Anzahlungszeilen Typ Verkauf in Zahlungsplan kopieren
         MovePrepaymentLines();
+        Commit();
 
         // - Funktionsverwaltung neue Preisfindung aktivieren und Daten migrieren
         SetFeatureToNewPriceLogic();
+        Commit();
 
         // - Preise ohne Kreitor müssen auf "Alle Kreditoren" umgestellt werden
         // - Preise ohne Debitor müssen auf "Alle Debitoren" umgestellt werden
         // - Die Preislisteköpfe müssen über Funktion geprüft werden.
         CheckNewPriceLists();
+        Commit();
 
         // - Zuschlagsberechnung
         UpdateAdditions();
+        Commit();
 
         // - Firmendaten Benutzuererfahrung auf Premium setzen.
         UpdateCompanyInformation();
+        Commit();
 
         // - Aufgabenwarteschlangenposten für aWF
         // Workflow Einirchtung Funktion Aufgabenwarteschlangenposten initialisieren
         UpdateaWFJobQueue();
+        Commit();
 
         // - OPPlus aktivieren
         // Continia Lösungsverwaltung Lösung OPPlus aktivieren
         // Mandant Art Produktiv checken
         ActivateContinia();
+        Commit();
 
         // - OPPLus Lizenzinformationen Aktionen Module einrichten
         // Zlg. Import Einrichtungsdaten erstellen überall wo es geht
         CreateOPPSetup();
+        Commit();
         // - Benutzerkarte Kontakt-Email (macht Thomas)
 
         // - 2 E-Mail Konten einrichten
@@ -186,8 +194,10 @@ codeunit 50159 HISUpgradeStep2
         // Init Handyman Setup
 
         InitHandymanSetup();
+        Commit();
 
         CreateJobQueueForTempvision();
+        Commit();
 
         // ENDE
 
@@ -206,7 +216,7 @@ codeunit 50159 HISUpgradeStep2
     begin
         // if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.SetFeatureToNewPriceLogic()) then
         //     exit;
-        if ConfirmMgt.GetResponseOrDefault('Neues Feature Preisfindung aktivieren?', true) then
+        if not ConfirmMgt.GetResponseOrDefault('Neues Feature Preisfindung aktivieren?', true) then
             exit;
         if FeatureDataUpdateStatus.Get('SalesPrices', CompanyName) then
             if FeatureDataUpdateStatus."Feature Status" in
@@ -225,7 +235,7 @@ codeunit 50159 HISUpgradeStep2
     begin
         // if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.UpdateAdditions()) then
         // exit;
-        if ConfirmMgt.GetResponseOrDefault('Möchten Sie die Zuschläge aktualisieren?', true) then
+        if not ConfirmMgt.GetResponseOrDefault('Möchten Sie die Zuschläge aktualisieren?', true) then
             exit;
         Report.RunModal(Report::HISUpdateAddition, true, false);
         // UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.UpdateAdditions());
@@ -273,15 +283,22 @@ codeunit 50159 HISUpgradeStep2
         PayLine: Record KVSPSAJobPaymentPlanningEntry;
         WorkPackage: Record "KVSPSAWork Package";
         ConfirmMgt: Codeunit "Confirm Management";
+        NextEntryNo: Integer;
+        ConfirmDeleteLabel: Label 'Möchten Sie %1 Anzahlungszeilen Typ Verkauf im Anzahlungsplan löschen?', Locked = true;
+        ConfirmProcessLabel: Label 'Möchten Sie %1 Anzahlungszeilen Typ Verkauf in den Zahlplan übernehmen?', Locked = true;
     begin
         AdvLine.SetRange("Planing Type", 3);
         AdvLine.SetRange("Source Account Type", AdvLine."Source Account Type"::Customer);
         if AdvLine.FindSet(true) then begin
-            if not ConfirmMgt.GetResponseOrDefault('Möchten Sie %1 Anzahlungszeilen Typ Verkauf in den Zahlplan übernehmen?', false) then
+            if not ConfirmMgt.GetResponseOrDefault(StrSubstNo(ConfirmProcessLabel, AdvLine.Count()), false) then
                 exit;
+            if PayLine.FindLast() then
+                NextEntryNo := PayLine."Entry No.";
 
             repeat
+                NextEntryNo += 1;
                 PayLine.Init();
+                PayLine."Entry No." := NextEntryNo;
                 PayLine.SetSkipMessage(true);
                 PayLine."Bill-to Customer No." := AdvLine."Source Account No.";
                 //PayLine."Currency Code" := AdvLine.
@@ -334,9 +351,11 @@ codeunit 50159 HISUpgradeStep2
                 PayLine."HISMilestone Date" := AdvLine."HISMilestone Date";
                 PayLine."HISMilestone UserID" := AdvLine."HISMilestone UserID";
                 PayLine."HISPurch. Inv. Posting Date" := AdvLine."HISPurch. Inv. Posting Date";
-                PayLine.insert();
+                PayLine.insert(true);
 
             until AdvLine.next() = 0;
+            if ConfirmMgt.GetResponseOrDefault(StrSubstNo(ConfirmDeleteLabel, AdvLine.Count()), false) then
+                AdvLine.DeleteAll();
         end;
     end;
 }
