@@ -105,6 +105,7 @@ codeunit 50142 HISMasterDocReportMgt
     procedure ShowJobIndividualInformation(CompanyInformation: Record "Company Information"): Boolean
     begin
         case CompanyInformation.HISMasterDocLayoutVariant of
+            CompanyInformation.HISMasterDocLayoutVariant::KommunikationNetze,
             CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme,
             CompanyInformation.HISMasterDocLayoutVariant::BauPlan:
                 exit(true);
