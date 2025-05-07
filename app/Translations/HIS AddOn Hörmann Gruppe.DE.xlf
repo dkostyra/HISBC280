@@ -14511,6 +14511,30 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJobBudgetEntryAdd - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 930937815 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Project Forecast Wizard</source>
+          <target>Projektprognoseassistent</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobForecastWizard - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 930937815 - Action 2667510389 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>If you click this action, the job will be marked with forecast finished.</source>
+          <target>Wenn diese Aktion aktiviert wird, wird im Projekt die Prognose als beendet markiert.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobForecastWizard - Action Finish - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 930937815 - Action 2667510389 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Finish</source>
+          <target>Beenden</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobForecastWizard - Action Finish - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 930937815 - Action 2880539089 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open Forecast</source>
+          <target>Öffne Prognose</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobForecastWizard - Action OpenForecast - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 154275783 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Ledger Addition Entries</source>
           <target>Projektposten Zuschlagssätze</target>
@@ -19803,6 +19827,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJob Card - Action HISForecastCreationBatch - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 709570435 - Action 2092074795 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4010542053">
+          <source>Process Forecast</source>
+          <target>Prognose durchführen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJob Card - Action HISProcessForecastWizard - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 709570435 - Action 3867931637 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4010542053">
           <source>Copy multiple Jobs</source>
           <target>Mehrere Projekte kopieren</target>
@@ -19934,6 +19964,12 @@
           <target>Es sind keine Projekte mit %1 verknüpft.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobList - NamedType TextSubJobExists</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 554754129 - Action 2092074795 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2273701615">
+          <source>Process Forecast</source>
+          <target>Prognose durchführen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobList - Action HISProcessForecastWizard - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 554754129 - Action 13127067 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2273701615">
           <source>Job Addition Rates</source>
@@ -22989,11 +23025,17 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob Ledger Entry - Field HISTransToPSATempVisionDT - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 4085021146 - Field 4251229607 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 769040136">
+        <trans-unit id="TableExtension 4085021146 - Field 1636506312 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 769040136">
+          <source>Forecast Pending</source>
+          <target>Prognose ausstehend</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobCue - Field HISFieldsWithoutForecast - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 4085021146 - Field 493700223 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 769040136">
           <source>Lost Jobs as PM</source>
           <target>Verlorene Projekte als PL</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobCue - Field HISLost Jobs as PM - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobCue - Field HISLostJobsAsPM - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1855686298 - Field 1922250458 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1537641792">
           <source>Lost</source>

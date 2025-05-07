@@ -374,6 +374,20 @@ pageextension 50038 HISJobList extends "Job List"
     }
     actions
     {
+        addlast("KVSPSA Forecast")
+        {
+            action(HISProcessForecastWizard)
+            {
+                ApplicationArea = All;
+                Caption = 'Process Forecast';
+                Image = Forecast;
+
+                trigger OnAction()
+                begin
+                    Rec.HISStartForecastProcess();
+                end;
+            }
+        }
         addafter(History)
         {
             group("Hörmann")
@@ -571,6 +585,10 @@ pageextension 50038 HISJobList extends "Job List"
         addlast(Category_Report)
         {
             actionref("HISJob Costs_Promoted"; "HISJob Costs") { }
+        }
+        addlast(Category_Category8)
+        {
+            actionref(HISProcessForecastWizardPromoted; HISProcessForecastWizard) { }
         }
     }
     views
