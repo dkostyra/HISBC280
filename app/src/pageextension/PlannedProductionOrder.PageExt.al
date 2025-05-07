@@ -33,4 +33,25 @@ pageextension 50076 HISPlannedProductionOrder extends "Planned Production Order"
             }
         }
     }
+    actions
+    {
+        addlast("O&rder")
+        {
+            action("Disposition List")
+
+
+            {
+                ApplicationArea = All;
+                Image = PrintReport;
+                trigger OnAction()
+                var
+                    ProdOrder: Record "Production Order";
+                begin
+                    ProdOrder.SetRange(Status, Rec.Status);
+                    ProdOrder.SetRange("No.", Rec."No.");
+                    Report.RunModal(Report::"HISDisposition List", true, false, ProdOrder);
+                end;
+            }
+        }
+    }
 }

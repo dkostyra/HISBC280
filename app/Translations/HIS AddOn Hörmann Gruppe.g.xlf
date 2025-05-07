@@ -13903,6 +13903,66 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISDelete Job Forecasts - Control JustShowCtrl - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 1483322993 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Disposition List</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDisposition List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1483322993 - ReportLabel 3968232691" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bin</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDisposition List - ReportLabel BinCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1483322993 - ReportLabel 3977322473" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Comment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDisposition List - ReportLabel CommentCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1483322993 - ReportLabel 3038781316" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description 2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDisposition List - ReportLabel Description2CaptLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1483322993 - ReportLabel 927674430" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDisposition List - ReportLabel DescriptionCaptLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1483322993 - ReportLabel 1360298526" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDisposition List - ReportLabel FANoCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1483322993 - ReportLabel 581024604" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item no.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDisposition List - ReportLabel ItemNoCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1483322993 - ReportLabel 83590345" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Page</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDisposition List - ReportLabel PageCaptLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1483322993 - ReportLabel 895313959" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quantity per</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDisposition List - ReportLabel QtyPerUnitCaptionPbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1483322993 - ReportLabel 1451131734" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Qty.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDisposition List - ReportLabel RemQtyCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1483322993 - ReportLabel 3337055126" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Disposition list</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDisposition List - ReportLabel ReportCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 1483322993 - ReportLabel 879915381" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit of measure</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDisposition List - ReportLabel UoMCaptionLbl</note>
+        </trans-unit>
         <trans-unit id="Report 3499107495 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Eplan Import Export</source>
           <note from="Developer" annotates="general" priority="2"></note>
