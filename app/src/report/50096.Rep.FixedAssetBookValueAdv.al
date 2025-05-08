@@ -9,28 +9,10 @@ report 50096 "Fixed Asset - Book Value Adv."
 
     dataset
     {
-        dataitem("Fixed Asset"; "Fixed Asset")
+        dataitem(FixedAssetDI; "Fixed Asset")
         {
             RequestFilterFields = "No.", "FA Class Code", "FA Subclass Code", "Budgeted Asset";
-            column("AbgängeCaption_Control1000000011"; AbgängeCaption_Control1000000011Lbl) { }
-            column("AbgängeCaption"; AbgängeCaptionLbl) { }
-            column("ZugängeCaption_Control1000000010"; ZugängeCaption_Control1000000010Lbl) { }
-            column("ZugängeCaption"; ZugängeCaptionLbl) { }
-            column(AbschreibungenCaption; AbschreibungenCaptionLbl) { }
-            column(AnschaffungskostenCaption; AnschaffungskostenCaptionLbl) { }
             column(BookValueAtEndingDate; BookValueAtEndingDate)
-            {
-                AutoFormatType = 1;
-            }
-            column(BookValueAtEndingDate_Control66; BookValueAtEndingDate)
-            {
-                AutoFormatType = 1;
-            }
-            column(BookValueAtEndingDate_Control67; BookValueAtEndingDate)
-            {
-                AutoFormatType = 1;
-            }
-            column(BookValueAtEndingDate_Control1000000020; BookValueAtEndingDate)
             {
                 AutoFormatType = 1;
             }
@@ -38,23 +20,8 @@ report 50096 "Fixed Asset - Book Value Adv."
             {
                 AutoFormatType = 1;
             }
-            column(BookValueAtStartingDate_Control63; BookValueAtStartingDate)
-            {
-                AutoFormatType = 1;
-            }
-            column(BookValueAtStartingDate_Control64; BookValueAtStartingDate)
-            {
-                AutoFormatType = 1;
-            }
-            column(BookValueAtStartingDate_Control1000000021; BookValueAtStartingDate)
-            {
-                AutoFormatType = 1;
-            }
-            column(BuchwerteCaption; BuchwerteCaptionLbl) { }
             column(BudgetReport; BudgetReport) { }
             column(COMPANYNAME; CompanyName) { }
-            column(CurrReport_PAGENO; CurrReport.PageNo()) { }
-            column(CurrReport_PAGENOCaption; CurrReport_PAGENOCaptionLbl) { }
             column(DeprBookText; DeprBookText) { }
             column(DisposalAmounts_1_; DisposalAmounts[1])
             {
@@ -65,91 +32,30 @@ report 50096 "Fixed Asset - Book Value Adv."
                 AutoFormatType = 1;
             }
             column(EmptyString; '') { }
-            column(EmptyString_Control1000000017; '') { }
-            column(EmptyString_Control1000000018; '') { }
-            column(EndGroup; "HISEnd Group") { }
             column(FADescription; FADescription) { }
             column(FANo; FANo) { }
             column(Fixed_Asset__No__; "No.") { }
-            column(Fixed_Asset__TABLECAPTION__________FAFilter; "Fixed Asset".TableCaption + ': ' + FAFilter) { }
+            column(Fixed_Asset__TABLECAPTION__________FAFilter; FixedAssetDI.TableCaption + ': ' + FAFilter) { }
             column(Fixed_Asset_Component_of_Main_Asset; "Component of Main Asset") { }
-            column(Fixed_Asset_Description; Description) { }
+            column(Fixed_Asset_Description; Description)
+            {
+                IncludeCaption = true;
+            }
             column(Fixed_Asset_FA_Class_Code; "FA Class Code") { }
             column(Fixed_Asset_FA_Location_Code; "FA Location Code") { }
             column(Fixed_Asset_FA_Posting_Group; "FA Posting Group") { }
             column(Fixed_Asset_FA_Subclass_Code; "FA Subclass Code") { }
             column(Fixed_Asset_Global_Dimension_1_Code; "Global Dimension 1 Code") { }
             column(Fixed_Asset_Global_Dimension_2_Code; "Global Dimension 2 Code") { }
-            column(FORMAT_Text002__________GroupHeadLine_; Format(Text002 + ': ' + GroupHeadLine)) { }
-            column(FORMAT_TODAY_0_4_; Format(Today, 0, 4)) { }
-            column(GesamtCaption; GesamtCaptionLbl) { }
+            column(FORMAT_Text002__________GroupHeadLine_; Format(TotalTxt + ': ' + GroupHeadLine)) { }
             column(GroupCodeName; GroupCodeName) { }
-            column(GroupDisposalAmounts_1_; GroupDisposalAmounts[1])
-            {
-                AutoFormatType = 1;
-            }
-            column(GroupDisposalAmounts_2_; GroupDisposalAmounts[2])
-            {
-                AutoFormatType = 1;
-            }
             column(GroupFieldIndex; GroupFieldIndex) { }
             column(GroupHeadLine; GroupHeadLine) { }
-            column(GroupNetChangeAmounts_1____GroupReclassAmount; GroupNetChangeAmounts[1] - GroupReclassAmount)
-            {
-                AutoFormatType = 1;
-            }
-            column(GroupNetChangeAmounts_2_; GroupNetChangeAmounts[2])
-            {
-                AutoFormatType = 1;
-            }
-            column(GroupReclassAmount_GroupNetChangeAmounts_4_; GroupReclassAmount + GroupNetChangeAmounts[4])
-            {
-                AutoFormatType = 1;
-            }
-            column(GroupStartAmounts_1_; GroupStartAmounts[1])
-            {
-                AutoFormatType = 1;
-            }
-            column(GroupStartAmounts_2_; GroupStartAmounts[2])
-            {
-                AutoFormatType = 1;
-            }
             column(GroupTotals; Format(GroupTotals)) { }
             column(HeadLineText_1_; HeadLineText[1]) { }
-            column(HeadLineText_1__Control1000000001; HeadLineText[1]) { }
             column(HeadLineText_2_; HeadLineText[2]) { }
-            column(HeadLineText_2__Control1000000003; HeadLineText[2]) { }
-            column(HeadLineText_2__Control1000000005; HeadLineText[2]) { }
             column(HeadLineText_3_; HeadLineText[3]) { }
-            column(MainGroupDisposalAmounts_1_; MainGroupDisposalAmounts[1])
-            {
-                AutoFormatType = 1;
-            }
-            column(MainGroupDisposalAmounts_2_; MainGroupDisposalAmounts[2])
-            {
-                AutoFormatType = 1;
-            }
             column(MainGroupHeadLine; MainGroupHeadLine) { }
-            column(MainGroupNetChangeAmounts_1____MainGroupReclassAmount; MainGroupNetChangeAmounts[1] - MainGroupReclassAmount)
-            {
-                AutoFormatType = 1;
-            }
-            column(MainGroupNetChangeAmounts_2_; MainGroupNetChangeAmounts[2])
-            {
-                AutoFormatType = 1;
-            }
-            column(MainGroupReclassAmount_MainGroupNetChangeAmounts_4_; MainGroupReclassAmount + MainGroupNetChangeAmounts[4])
-            {
-                AutoFormatType = 1;
-            }
-            column(MainGroupStartAmounts_1_; MainGroupStartAmounts[1])
-            {
-                AutoFormatType = 1;
-            }
-            column(MainGroupStartAmounts_2_; MainGroupStartAmounts[2])
-            {
-                AutoFormatType = 1;
-            }
             column(MainHeadLineText; MainHeadLineText) { }
             column(NetChangeAmounts_1____ReclassAmount; NetChangeAmounts[1] - ReclassAmount)
             {
@@ -173,28 +79,8 @@ report 50096 "Fixed Asset - Book Value Adv."
                 AutoFormatType = 1;
             }
             column(StartGroup; "HISStart Group") { }
-            column(Text002__________MainGroupHeadLine; Text002 + ': ' + MainGroupHeadLine) { }
-            column(TotalDisposalAmounts_1_; TotalDisposalAmounts[1])
-            {
-                AutoFormatType = 1;
-            }
-            column(TotalDisposalAmounts_2_; TotalDisposalAmounts[2])
-            {
-                AutoFormatType = 1;
-            }
-            column(TotalEndingAmounts_1__GroupNetChangeAmounts_4_; TotalEndingAmounts[1] + GroupNetChangeAmounts[4])
-            {
-                AutoFormatType = 1;
-            }
-            column(TotalEndingAmounts_1__MainGroupNetChangeAmounts_4_; TotalEndingAmounts[1] + MainGroupNetChangeAmounts[4])
-            {
-                AutoFormatType = 1;
-            }
+            column(Text002__________MainGroupHeadLine; TotalTxt + ': ' + MainGroupHeadLine) { }
             column(TotalEndingAmounts_1__NetChangeAmounts_4_; TotalEndingAmounts[1] + NetChangeAmounts[4])
-            {
-                AutoFormatType = 1;
-            }
-            column(TotalEndingAmounts_1__TotalNetChangeAmounts_4_; TotalEndingAmounts[1] + TotalNetChangeAmounts[4])
             {
                 AutoFormatType = 1;
             }
@@ -202,40 +88,6 @@ report 50096 "Fixed Asset - Book Value Adv."
             {
                 AutoFormatType = 1;
             }
-            column(TotalEndingAmounts_2__Control60; TotalEndingAmounts[2])
-            {
-                AutoFormatType = 1;
-            }
-            column(TotalEndingAmounts_2__Control61; TotalEndingAmounts[2])
-            {
-                AutoFormatType = 1;
-            }
-            column(TotalEndingAmounts_2__Control1000000022; TotalEndingAmounts[2])
-            {
-                AutoFormatType = 1;
-            }
-            column(TotalNetChangeAmounts_1____TotalReclassAmount; TotalNetChangeAmounts[1] - TotalReclassAmount)
-            {
-                AutoFormatType = 1;
-            }
-            column(TotalNetChangeAmounts_2_; TotalNetChangeAmounts[2])
-            {
-                AutoFormatType = 1;
-            }
-            column(TotalReclassAmount_TotalNetChangeAmounts_4_; TotalReclassAmount + TotalNetChangeAmounts[4])
-            {
-                AutoFormatType = 1;
-            }
-            column(TotalStartAmounts_1_; TotalStartAmounts[1])
-            {
-                AutoFormatType = 1;
-            }
-            column(TotalStartAmounts_2_; TotalStartAmounts[2])
-            {
-                AutoFormatType = 1;
-            }
-            column(Umbuchungen__ZuschreibungenCaption; Umbuchungen__ZuschreibungenCaptionLbl) { }
-            column(USERID; UserId) { }
 
             trigger OnPreDataItem()
             begin
@@ -289,7 +141,7 @@ report 50096 "Fixed Asset - Book Value Adv."
                         Modify();
                     until Next() = 0;
 
-                FAClassFilter := COPYSTR(GetFilter("FA Class Code"), 1, StrLen(FAClassFilter));
+                FAClassFilter := CopyStr(GetFilter("FA Class Code"), 1, StrLen(FAClassFilter));
                 if GroupTotals = GroupTotals::"FA Class/Subclass" then
                     if FAClass.Find('-') then
                         repeat
@@ -307,10 +159,12 @@ report 50096 "Fixed Asset - Book Value Adv."
 
                 if "HISStart Group" then
                     MakeMainGroupHeadLine();
-
             end;
 
             trigger OnAfterGetRecord()
+            var
+                ModifiedinFAErr: Label '%1 has been modified in fixed asset %2';
+
             begin
                 if not FADeprBook.Get("No.", DeprBookCode) then
                     CurrReport.Skip();
@@ -319,7 +173,7 @@ report 50096 "Fixed Asset - Book Value Adv."
 
                 if GroupTotals = GroupTotals::"FA Posting Group" then
                     if "FA Posting Group" <> FADeprBook."FA Posting Group" then
-                        Error(Text007, FieldCaption("FA Posting Group"), "No.");
+                        Error(ModifiedinFAErr, FieldCaption("FA Posting Group"), "No.");
 
                 BeforeAmount := 0;
                 EndingAmount := 0;
@@ -347,15 +201,15 @@ report 50096 "Fixed Asset - Book Value Adv."
                     if StartingDate <= 00000101D then
                         StartAmounts[i] := 0
                     else
-                        StartAmounts[i] := FAGenReport.CalcFAPostedAmount("No.", PostingType, Period1, StartingDate,
+                        StartAmounts[i] := FAGenReport.CalcFAPostedAmount("No.", PostingType, Period::"Before Starting Date", StartingDate,
                           EndingDate, DeprBookCode, BeforeAmount, EndingAmount, false, true);
                     NetChangeAmounts[i] :=
                       FAGenReport.CalcFAPostedAmount(
-                        "No.", PostingType, Period2, StartingDate, EndingDate,
+                        "No.", PostingType, Period::"Net Change", StartingDate, EndingDate,
                         DeprBookCode, BeforeAmount, EndingAmount, false, true);
                     if i = 1 then
                         ReclassAmount := FAGenReport.CalcFAPostedAmount(
-                          "No.", PostingType, Period2, StartingDate, EndingDate,
+                          "No.", PostingType, Period::"Net Change", StartingDate, EndingDate,
                           DeprBookCode, 0, 0, true, true);
 
                     if GetPeriodDisposal() then
@@ -379,8 +233,7 @@ report 50096 "Fixed Asset - Book Value Adv."
 
             trigger OnPostDataItem()
             begin
-                if IsServiceTier then
-                    CreateTotals();
+                CreateTotals();
             end;
         }
     }
@@ -442,30 +295,43 @@ report 50096 "Fixed Asset - Book Value Adv."
         end;
     }
 
-    labels { }
+    labels
+    {
+        PageLbl = 'Page';
+        AdditionLbl = 'Additions';
+        DisposalLbl = 'Dispatchs';
+        ReclassificationsLbl = 'Reclassifications/ Appreciations';
+        DepreciationsLbl = 'Depreciations';
+        AcquisitionCostsLbl = 'Acquisition Costs';
+        BookValueLbl = 'Book Values';
+        TotalLbl = 'Total';
+    }
 
     trigger OnPreReport()
+    var
+        BudgetReportTxt: Label '(Budget Report)';
+        HeadLineTxt: Label 'Fixed Asset - Book Value Advanced';
     begin
+        GLSetup.Get();
+
         NumberOfTypes := 6;
         DeprBook.Get(DeprBookCode);
         if GroupTotals = GroupTotals::"FA Posting Group" then
-            FAGenReport.SetFAPostingGroup("Fixed Asset", DeprBook.Code);
-        FAGenReport.AppendFAPostingFilter("Fixed Asset", StartingDate, EndingDate);
-        FAFilter := CopyStr("Fixed Asset".GetFilters, 1, MaxStrLen(FAFilter));
-        MainHeadLineText := Text000;
+            FAGenReport.SetFAPostingGroup(FixedAssetDI, DeprBook.Code);
+        FAGenReport.AppendFAPostingFilter(FixedAssetDI, StartingDate, EndingDate);
+        FAFilter := CopyStr(FixedAssetDI.GetFilters, 1, MaxStrLen(FAFilter));
+        MainHeadLineText := HeadLineTxt;
         if BudgetReport then
-            MainHeadLineText := CopyStr(StrSubstNo('%1 %2', MainHeadLineText, Text001), 1, StrLen(MainHeadLineText));
-        DeprBookText := CopyStr(StrSubstNo('%1%2 %3', DeprBook.TableCaption, ':', DeprBookCode), 1, StrLen(DeprBookText));
+            MainHeadLineText := CopyStr(StrSubstNo('%1 %2', MainHeadLineText, BudgetReportTxt), 1, StrLen(MainHeadLineText));
+        DeprBookText := StrSubstNo('%1%2 %3', DeprBook.TableCaption, ':', DeprBookCode);
         MakeGroupTotalText();
         FAGenReport.ValidateDates(StartingDate, EndingDate);
         MakeDateText();
         MakeHeadLine();
         if PrintDetails then begin
-            FANo := CopyStr("Fixed Asset".FieldCaption("No."), 1, StrLen(FANo));
-            FADescription := CopyStr("Fixed Asset".FieldCaption(Description), 1, StrLen(FADescription));
+            FANo := FixedAssetDI.FieldCaption("No.");
+            FADescription := FixedAssetDI.FieldCaption(Description);
         end;
-        Period1 := Period1::"Before Starting Date";
-        Period2 := Period2::"Net Change";
     end;
 
     var
@@ -478,74 +344,28 @@ report 50096 "Fixed Asset - Book Value Adv."
         FASetup: Record "FA Setup";
         FASubclass: Record "FA Subclass";
         FA: Record "Fixed Asset";
-        GLSetup: Record "General Ledger Setup";
         BudgetDepreciation: Codeunit "Budget Depreciation";
         FAGenReport: Codeunit "FA General Report";
-        BudgetReport: Boolean;
-        PrintDetails: Boolean;
+        BudgetReport, PrintDetails : Boolean;
         DeprBookCode: Code[10];
-        AcquisitionDate: Date;
-        DisposalDate: Date;
-        EndingDate: Date;
-        StartingDate: Date;
-        BeforeAmount: Decimal;
-        BookValueAtEndingDate: Decimal;
-        BookValueAtStartingDate: Decimal;
-        DisposalAmounts: array[6] of Decimal;
-        EndingAmount: Decimal;
-        GroupDisposalAmounts: array[6] of Decimal;
-        GroupNetChangeAmounts: array[6] of Decimal;
-        GroupReclassAmount: Decimal;
-        GroupStartAmounts: array[6] of Decimal;
-        MainGroupDisposalAmounts: array[6] of Decimal;
-        MainGroupNetChangeAmounts: array[6] of Decimal;
-        MainGroupReclassAmount: Decimal;
-        MainGroupStartAmounts: array[6] of Decimal;
-        NetChangeAmounts: array[6] of Decimal;
-        ReclassAmount: Decimal;
-        StartAmounts: array[6] of Decimal;
-        TotalDisposalAmounts: array[6] of Decimal;
-        TotalEndingAmounts: array[6] of Decimal;
-        TotalNetChangeAmounts: array[6] of Decimal;
-        TotalReclassAmount: Decimal;
-        TotalStartAmounts: array[6] of Decimal;
-        GroupFieldIndex: Integer;
-        i: Integer;
-        j: Integer;
-        NumberOfTypes: Integer;
-        PostingType: Integer;
-        "AbgängeCaption_Control1000000011Lbl": Label 'Dispatchs';
-        "AbgängeCaptionLbl": Label 'Dispatchs';
-        AbschreibungenCaptionLbl: Label 'Depreciations';
-        AnschaffungskostenCaptionLbl: Label 'Acquisition Costs';
-        BuchwerteCaptionLbl: Label 'Book Values';
-        CurrReport_PAGENOCaptionLbl: Label 'Page';
-        GesamtCaptionLbl: Label 'Total';
-        Text000: Label 'Fixed Asset - Book Value Advanced';
-        Text001: Label '(Budget Report)';
-        Text002: Label 'Total';
-        Text003: Label 'Group Totals';
-        Text004: Label 'Status';
-        Text007: Label '%1 has been modified in fixed asset %2';
-        Umbuchungen__ZuschreibungenCaptionLbl: Label 'Reclassifications/ Appreciations';
-        "ZugängeCaption_Control1000000010Lbl": Label 'Additions';
-        "ZugängeCaptionLbl": Label 'Additions';
+        AcquisitionDate, DisposalDate, EndingDate, StartingDate : Date;
+        BeforeAmount, BookValueAtEndingDate, BookValueAtStartingDate, EndingAmount, GroupReclassAmount, MainGroupReclassAmount, ReclassAmount : Decimal;
+        DisposalAmounts, GroupDisposalAmounts, GroupNetChangeAmounts, GroupStartAmounts, MainGroupDisposalAmounts, MainGroupNetChangeAmounts : array[6] of Decimal;
+        NetChangeAmounts, StartAmounts, TotalDisposalAmounts, TotalEndingAmounts, TotalStartAmounts : array[6] of Decimal;
+        GroupFieldIndex, i, j, NumberOfTypes, PostingType : Integer;
+        TotalTxt: Label 'Total';
         GroupTotals: Option " ","FA Class","FA Subclass","FA Location","Main Asset","Global Dimension 1","Global Dimension 2","FA Posting Group","FA Class/Subclass";
-        Period1: Option "Before Starting Date","Net Change","at Ending Date";
-        Period2: Option "Before Starting Date","Net Change","at Ending Date";
-        EndText: Text[30];
-        StartText: Text[30];
-        StartTextYear: Text[30];
-        DeprBookText: Text[50];
-        FADescription: Text[50];
-        FANo: Text[50];
-        GroupHeadLine: Text[50];
+        Period: Option "Before Starting Date","Net Change","at Ending Date";
+        FADescription, FANo, DeprBookText : Text;
+        EndText, StartText, StartTextYear : Text[30];
+        GroupHeadLine, MainGroupHeadLine : Text[50];
         HeadLineText: array[10] of Text[50];
-        MainGroupHeadLine: Text[50];
-        FAClassFilter: Text[80];
-        GroupCodeName: Text[80];
+        FAClassFilter, GroupCodeName : Text[80];
         MainHeadLineText: Text[100];
         FAFilter: Text[250];
+
+    var
+        GLSetup: Record "General Ledger Setup";
 
     local procedure AddPostingType(PostingTypePar: Option "Write-Down",Appreciation,"Custom 1","Custom 2")
     var
@@ -578,15 +398,17 @@ report 50096 "Fixed Asset - Book Value Adv."
         end;
     end;
 
-    local procedure SkipRecord(): Boolean
+    local procedure CreateTotals()
     begin
-        AcquisitionDate := FADeprBook."Acquisition Date";
-        DisposalDate := FADeprBook."Disposal Date";
-        exit(
-          "Fixed Asset".Inactive or
-          (AcquisitionDate = 0D) or
-          (AcquisitionDate > EndingDate) and (EndingDate > 0D) or
-          (DisposalDate > 0D) and (DisposalDate < StartingDate))
+        for j := 1 to NumberOfTypes do
+            TotalEndingAmounts[j] :=
+              TotalStartAmounts[j] + TotalDisposalAmounts[j];
+        BookValueAtEndingDate := 0;
+        BookValueAtStartingDate := 0;
+        for j := 1 to NumberOfTypes do begin
+            BookValueAtEndingDate := BookValueAtEndingDate + TotalEndingAmounts[j];
+            BookValueAtStartingDate := BookValueAtStartingDate + TotalStartAmounts[j];
+        end;
     end;
 
     local procedure GetPeriodDisposal(): Boolean
@@ -597,28 +419,11 @@ report 50096 "Fixed Asset - Book Value Adv."
         exit(false);
     end;
 
-    local procedure MakeGroupTotalText()
+    local procedure GetStartingDate(StartingDatePar: Date): Date
     begin
-        case GroupTotals of
-            GroupTotals::"FA Class":
-                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("FA Class Code"), 1, StrLen(GroupCodeName));
-            GroupTotals::"FA Subclass":
-                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("FA Subclass Code"), 1, StrLen(GroupCodeName));
-            GroupTotals::"FA Location":
-                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("FA Location Code"), 1, StrLen(GroupCodeName));
-            GroupTotals::"Main Asset":
-                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("Main Asset/Component"), 1, StrLen(GroupCodeName));
-            GroupTotals::"Global Dimension 1":
-                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("Global Dimension 1 Code"), 1, StrLen(GroupCodeName));
-            GroupTotals::"Global Dimension 2":
-                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("Global Dimension 2 Code"), 1, StrLen(GroupCodeName));
-            GroupTotals::"FA Posting Group":
-                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("FA Posting Group"), 1, StrLen(GroupCodeName));
-            GroupTotals::"FA Class/Subclass":
-                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("FA Class Code") + '/' + "Fixed Asset".FieldCaption("FA Subclass Code"), 1, StrLen(GroupCodeName));
-        end;
-        if GroupCodeName <> '' then
-            GroupCodeName := CopyStr(StrSubstNo('%1%2 %3', Text003, ':', GroupCodeName), 1, StrLen(GroupCodeName));
+        if StartingDatePar <= 00000101D then
+            exit(0D);
+        exit(StartingDatePar - 1);
     end;
 
     local procedure MakeDateText()
@@ -626,13 +431,6 @@ report 50096 "Fixed Asset - Book Value Adv."
         StartText := StrSubstNo('%1', StartingDate - 1);
         EndText := StrSubstNo('%1', EndingDate);
         StartTextYear := StrSubstNo('%1', StartingDate);
-    end;
-
-    local procedure MakeHeadLine()
-    begin
-        HeadLineText[1] := StrSubstNo('%1     %2', Text004, StartTextYear);
-        HeadLineText[2] := StrSubstNo('%1     %2', Text004, EndText);
-        HeadLineText[3] := StrSubstNo('%1     %2', Text004, StartText);
     end;
 
     local procedure MakeGroupHeadLine()
@@ -648,127 +446,97 @@ report 50096 "Fixed Asset - Book Value Adv."
                 // Start gl02.sk
                 // Start gl02.sk
 
-                if FAClass.Get("Fixed Asset"."FA Class Code") then
+                if FAClass.Get(FixedAssetDI."FA Class Code") then
                     GroupHeadLine := Format(FAClass.Name)
                 else
                     // Stop gl02.sk
-                    GroupHeadLine := Format("Fixed Asset"."FA Class Code");
+                    GroupHeadLine := Format(FixedAssetDI."FA Class Code");
             GroupTotals::"FA Subclass":
                 // Start gl02.sk
                 // Start gl02.sk
 
-                if FASubclass.Get("Fixed Asset"."FA Subclass Code") then
+                if FASubclass.Get(FixedAssetDI."FA Subclass Code") then
                     GroupHeadLine := Format(FASubclass.Name)
                 else
                     // Stop gl02.sk
-                    GroupHeadLine := Format("Fixed Asset"."FA Subclass Code");
+                    GroupHeadLine := Format(FixedAssetDI."FA Subclass Code");
             GroupTotals::"FA Location":
                 // Start gl02.sk
                 // Start gl02.sk
 
-                if FALocation.Get("Fixed Asset"."FA Location Code") then
+                if FALocation.Get(FixedAssetDI."FA Location Code") then
                     GroupHeadLine := Format(FALocation.Name)
                 else
                     // Stop gl02.sk
-                    GroupHeadLine := Format("Fixed Asset"."FA Location Code");
+                    GroupHeadLine := Format(FixedAssetDI."FA Location Code");
             GroupTotals::"Main Asset":
                 begin
                     FA."Main Asset/Component" := FA."Main Asset/Component"::"Main Asset";
                     GroupHeadLine :=
-                      Format(StrSubstNo('%1 %2', Format(FA."Main Asset/Component"), "Fixed Asset"."Component of Main Asset"));
-                    if "Fixed Asset"."Component of Main Asset" = '' then
+                      Format(StrSubstNo('%1 %2', Format(FA."Main Asset/Component"), FixedAssetDI."Component of Main Asset"));
+                    if FixedAssetDI."Component of Main Asset" = '' then
                         GroupHeadLine := Format(StrSubstNo('%1 %2', GroupHeadLine, '*****'));
                 end;
             GroupTotals::"Global Dimension 1":
-                // Start gl02.sk
-                begin
-                    GLSetup.Get();
-                    if DimValue.Get(GLSetup."Global Dimension 1 Code", "Fixed Asset"."Global Dimension 1 Code") then
-                        GroupHeadLine := Format(DimValue.Name)
-                    else
-                        // Stop gl02.sk
-                        GroupHeadLine := Format("Fixed Asset"."Global Dimension 1 Code");
-                end;
-            GroupTotals::"Global Dimension 2":
-                // Start gl02.sk
-                begin
-                    GLSetup.Get();
-                    if DimValue.Get(GLSetup."Global Dimension 2 Code", "Fixed Asset"."Global Dimension 2 Code") then
-                        GroupHeadLine := Format(DimValue.Name)
-                    else
-                        // Stop gl02.sk
-                        GroupHeadLine := Format("Fixed Asset"."Global Dimension 2 Code");
-                end;
-            GroupTotals::"FA Posting Group":
-                GroupHeadLine := Format("Fixed Asset"."FA Posting Group");
-            GroupTotals::"FA Class/Subclass":
 
-                //start gl01.sst
-                if FASubclass.Get("Fixed Asset"."FA Subclass Code") then
-                    //FASubclass.GET("Fixed Asset"."FA Subclass Code");
-                    //stop gl01.sst
+                if DimValue.Get(GLSetup."Global Dimension 1 Code", FixedAssetDI."Global Dimension 1 Code") then
+                    GroupHeadLine := Format(DimValue.Name)
+                else
+                    GroupHeadLine := Format(FixedAssetDI."Global Dimension 1 Code");
+            GroupTotals::"Global Dimension 2":
+
+                if DimValue.Get(GLSetup."Global Dimension 2 Code", FixedAssetDI."Global Dimension 2 Code") then
+                    GroupHeadLine := Format(DimValue.Name)
+                else
+                    GroupHeadLine := Format(FixedAssetDI."Global Dimension 2 Code");
+            GroupTotals::"FA Posting Group":
+                GroupHeadLine := Format(FixedAssetDI."FA Posting Group");
+            GroupTotals::"FA Class/Subclass":
+                if FASubclass.Get(FixedAssetDI."FA Subclass Code") then
                     GroupHeadLine := Format(FASubclass.Name);
         end;
         if GroupHeadLine = '' then
             GroupHeadLine := Format('*****');
     end;
 
-    local procedure UpdateTotals()
+    local procedure MakeGroupTotalText()
+    var
+        GroupTotalTxt: Label 'Group Totals: %1';
     begin
-        for j := 1 to NumberOfTypes do begin
-            GroupStartAmounts[j] := GroupStartAmounts[j] + StartAmounts[j];
-            GroupNetChangeAmounts[j] := GroupNetChangeAmounts[j] + NetChangeAmounts[j];
-            GroupDisposalAmounts[j] := GroupDisposalAmounts[j] + DisposalAmounts[j];
-            MainGroupStartAmounts[j] := MainGroupStartAmounts[j] + StartAmounts[j];
-            MainGroupNetChangeAmounts[j] := MainGroupNetChangeAmounts[j] + NetChangeAmounts[j];
-            MainGroupDisposalAmounts[j] := MainGroupDisposalAmounts[j] + DisposalAmounts[j];
-            TotalStartAmounts[j] := TotalStartAmounts[j] + StartAmounts[j];
-            TotalNetChangeAmounts[j] := TotalNetChangeAmounts[j] + NetChangeAmounts[j];
-            TotalDisposalAmounts[j] := TotalDisposalAmounts[j] + DisposalAmounts[j];
+        case GroupTotals of
+            GroupTotals::"FA Class":
+                GroupCodeName := CopyStr(FixedAssetDI.FieldCaption("FA Class Code"), 1, StrLen(GroupCodeName));
+            GroupTotals::"FA Subclass":
+                GroupCodeName := CopyStr(FixedAssetDI.FieldCaption("FA Subclass Code"), 1, StrLen(GroupCodeName));
+            GroupTotals::"FA Location":
+                GroupCodeName := CopyStr(FixedAssetDI.FieldCaption("FA Location Code"), 1, StrLen(GroupCodeName));
+            GroupTotals::"Main Asset":
+                GroupCodeName := CopyStr(FixedAssetDI.FieldCaption("Main Asset/Component"), 1, StrLen(GroupCodeName));
+            GroupTotals::"Global Dimension 1":
+                GroupCodeName := CopyStr(FixedAssetDI.FieldCaption("Global Dimension 1 Code"), 1, StrLen(GroupCodeName));
+            GroupTotals::"Global Dimension 2":
+                GroupCodeName := CopyStr(FixedAssetDI.FieldCaption("Global Dimension 2 Code"), 1, StrLen(GroupCodeName));
+            GroupTotals::"FA Posting Group":
+                GroupCodeName := CopyStr(FixedAssetDI.FieldCaption("FA Posting Group"), 1, StrLen(GroupCodeName));
+            GroupTotals::"FA Class/Subclass":
+                GroupCodeName := CopyStr(FixedAssetDI.FieldCaption("FA Class Code") + '/' + FixedAssetDI.FieldCaption("FA Subclass Code"), 1, StrLen(GroupCodeName));
         end;
-        GroupReclassAmount := GroupReclassAmount + ReclassAmount;
-        MainGroupReclassAmount := MainGroupReclassAmount + ReclassAmount;
-        TotalReclassAmount := TotalReclassAmount + ReclassAmount;
+        if GroupCodeName <> '' then
+            GroupCodeName := CopyStr(StrSubstNo(GroupTotalTxt, GroupCodeName), 1, StrLen(GroupCodeName));
     end;
 
-    local procedure CreateGroupTotals()
+    local procedure MakeHeadLine()
+    var
+        HeadLineTok: Label 'Status     %1', Locked = true;
     begin
-        for j := 1 to NumberOfTypes do
-            TotalEndingAmounts[j] :=
-              GroupStartAmounts[j] + GroupNetChangeAmounts[j] + GroupDisposalAmounts[j];
-        BookValueAtEndingDate := 0;
-        BookValueAtStartingDate := 0;
-        for j := 1 to NumberOfTypes do begin
-            BookValueAtEndingDate := BookValueAtEndingDate + TotalEndingAmounts[j];
-            BookValueAtStartingDate := BookValueAtStartingDate + GroupStartAmounts[j];
-        end;
-    end;
-
-    local procedure CreateTotals()
-    begin
-        for j := 1 to NumberOfTypes do
-            TotalEndingAmounts[j] :=
-              TotalStartAmounts[j] + TotalNetChangeAmounts[j] + TotalDisposalAmounts[j];
-        BookValueAtEndingDate := 0;
-        BookValueAtStartingDate := 0;
-        for j := 1 to NumberOfTypes do begin
-            BookValueAtEndingDate := BookValueAtEndingDate + TotalEndingAmounts[j];
-            BookValueAtStartingDate := BookValueAtStartingDate + TotalStartAmounts[j];
-        end;
-    end;
-
-    local procedure GetStartingDate(StartingDatePar: Date): Date
-    begin
-        if StartingDatePar <= 00000101D then
-            exit(0D)
-        else
-            exit(StartingDatePar - 1);
+        HeadLineText[1] := StrSubstNo(HeadLineTok, StartTextYear);
+        HeadLineText[2] := StrSubstNo(HeadLineTok, EndText);
+        HeadLineText[3] := StrSubstNo(HeadLineTok, StartText);
     end;
 
     local procedure MakeMainGroupHeadLine()
     begin
         for j := 1 to NumberOfTypes do begin
-            MainGroupStartAmounts[j] := 0;
             MainGroupNetChangeAmounts[j] := 0;
             MainGroupDisposalAmounts[j] := 0;
         end;
@@ -776,13 +544,21 @@ report 50096 "Fixed Asset - Book Value Adv."
         case GroupTotals of
             GroupTotals::"FA Class/Subclass":
 
-                //start gl01.sst
-                if FAClass.Get("Fixed Asset"."FA Class Code") then
-                    //FAClass.GET("FA Class Code");
-                    //stop gl01.sst
+                if FAClass.Get(FixedAssetDI."FA Class Code") then
                     MainGroupHeadLine := Format(FAClass.Name);
         end;
         if MainGroupHeadLine = '' then
             MainGroupHeadLine := Format('*****');
+    end;
+
+    local procedure SkipRecord(): Boolean
+    begin
+        AcquisitionDate := FADeprBook."Acquisition Date";
+        DisposalDate := FADeprBook."Disposal Date";
+        exit(
+          FixedAssetDI.Inactive or
+          (AcquisitionDate = 0D) or
+          (AcquisitionDate > EndingDate) and (EndingDate > 0D) or
+          (DisposalDate > 0D) and (DisposalDate < StartingDate))
     end;
 }

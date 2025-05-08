@@ -4278,9 +4278,6 @@ End Function
         <Field Name="Text001">
           <DataField>Text001</DataField>
         </Field>
-        <Field Name="Text001_________FORMAT_CurrReport_PAGENO_">
-          <DataField>Text001_________FORMAT_CurrReport_PAGENO_</DataField>
-        </Field>
         <Field Name="ArbeitsstatusCaption">
           <DataField>ArbeitsstatusCaption</DataField>
         </Field>

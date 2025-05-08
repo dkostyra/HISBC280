@@ -3,10 +3,6 @@ report 50500 HISUpdateAddition
     ApplicationArea = All;
     Caption = 'Update Addition';
     Permissions = tabledata "Job Ledger Entry" = rm,
-                  tabledata HISJobForecastDetailLine = rm,
-#pragma warning disable AL0432 // RollingPlanning
-                  tabledata "KVSPSAJob Forecast Line" = rm,
-#pragma warning restore AL0432
                   tabledata "KVSPSA Job Budget Entry" = rm,
                   tabledata KVSPSAJobPSPLine = rm,
                   tabledata "KVSPSA Job Account Entry" = rm;
@@ -118,39 +114,6 @@ report 50500 HISUpdateAddition
                 end;
             }
             dataitem("PSA Job Budget Entry"; "KVSPSA Job Budget Entry")
-            {
-                DataItemLink = "Job No." = field("No.");
-                DataItemTableView = sorting("Job No.");
-
-                trigger OnPreDataItem()
-                begin
-                    LockTable();
-                end;
-
-                trigger OnAfterGetRecord()
-                begin
-                    Modify(false);
-                end;
-            }
-
-#pragma warning disable AL0432 // RollingPlanning
-            dataitem("Job Forecast Line"; "KVSPSAJob Forecast Line")
-#pragma warning restore AL0432
-            {
-                DataItemLink = "Job No." = field("No.");
-                DataItemTableView = sorting("Job No.");
-
-                trigger OnPreDataItem()
-                begin
-                    LockTable();
-                end;
-
-                trigger OnAfterGetRecord()
-                begin
-                    Modify(false);
-                end;
-            }
-            dataitem("Job Forecast Detail Line"; HISJobForecastDetailLine)
             {
                 DataItemLink = "Job No." = field("No.");
                 DataItemTableView = sorting("Job No.");

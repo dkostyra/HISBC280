@@ -17,9 +17,6 @@ report 50091 "HISSave Job Report To File"
                 JobReportingLoc: Report "HISJob Reporting";
                 TempBlob: Codeunit "Temp Blob";
                 MyOutstream: OutStream;
-                ClientFileNameLoc: Text;
-                ExtensionLoc: Text;
-                ServerfileNameLoc: Text;
             begin
 
                 JobLoc := Job;

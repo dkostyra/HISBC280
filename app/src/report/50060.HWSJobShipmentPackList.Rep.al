@@ -91,7 +91,9 @@ report 50060 "HWS - Job Shipment Pack List"
                     column(ClerkCaption; ClerkCaptionLbl) { }
                     column(CompanyAddrBlockLeft; ReportUtils.GetAddrBlockFromArray(CompanyAddrLeft)) { }
                     column(CompanyAddrBlockRight; ReportUtils.GetAddrBlockFromArray(CompanyAddrRight)) { }
+#pragma warning disable AL0432
                     column(CompanyInfo_Homepage; CompanyInfo."Home Page") { }
+#pragma warning restore AL0432
                     column(CompanyInfo_VATRegNo; CompanyInfo."VAT Registration No.") { }
                     column(CompanyInfo_VATRegNoCaption; CompanyInfo_VATRegNoCaptionLbl) { }
                     column(CompanyInfoCenter_Picture; CompanyInfoCenter.Picture) { }
@@ -564,7 +566,9 @@ report 50060 "HWS - Job Shipment Pack List"
             CompanyInfo."Fax No." := CompanyLocation."Fax No.";
             CompanyInfo."Country/Region Code" := CompanyLocation."Country/Region Code";
             CompanyInfo."E-Mail" := CompanyLocation."E-Mail";
-            CompanyInfo."Home Page" := CopyStr(CompanyLocation."Home Page", 1, 80);
+#pragma warning disable AL0432
+            CompanyInfo."Home Page" := CopyStr(CompanyLocation."Home Page", 1, maxstrlen(companyinfo."Home Page"));
+#pragma warning restore AL0432
             SenderWindow := CompanyLocation."Letter Short Address";
             CompanyLocation.CalcFields("Footer Logo");
         end;

@@ -214,20 +214,6 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
     }
     actions
     {
-        addafter(BudgetResources)
-        {
-            action(HISForecastEntries)
-            {
-                Caption = 'Job Forecast Entries';
-                ApplicationArea = All;
-                Image = Entries;
-#pragma warning disable AL0432 // TODO HIS Forecast  Replace by Rolling Planning
-                RunObject = page "HISJob Forecast Entries";
-#pragma warning restore AL0432
-                RunPageView = sorting("Job No.");
-                RunPageLink = "Job No." = field("No.");
-            }
-        }
         addlast(Processing)
         {
             group(HISHoermann)

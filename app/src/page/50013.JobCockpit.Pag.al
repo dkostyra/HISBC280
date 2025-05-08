@@ -1555,9 +1555,6 @@ page 50013 "HISJob Cockpit"
     var
         EffortRangeBuffer, EffortTypeExternalBuffer, EffortTypeInternalBuffer, EffortTypeTravelCostBuffer : Record HISJobReportingBuffer;
         JobReportingSetup: Record HISJobReportingSetup;
-#pragma warning disable AL0432 // TODO HIS Forecast: - Rolling Planning?
-        JobForecastHeader: Record "KVSPSAJob Forecast Header";
-#pragma warning restore AL0432 
         OutlineAgreementSetup: Record "HISOutline Agreement Setup";
         AccSchedManagement: Codeunit KVSPSAJobAccSchedManagement;
         JobStatisticMgt: Codeunit "HISJob Statistic Mgt.";
@@ -1615,15 +1612,6 @@ page 50013 "HISJob Cockpit"
         ForecastResultPerc: Text;
         PlanResultPerc: Text;
 
-    local procedure GetJobForecast(JobPar: Record Job): Boolean
-    begin
-        Clear(JobForecastHeader);
-        JobForecastHeader.Reset();
-        JobForecastHeader.SetCurrentKey("Job No.", "Forecast Status", "Release Date");
-        JobForecastHeader.SetRange("Job No.", JobPar."No.");
-        JobForecastHeader.SetRange("Forecast Status", JobForecastHeader."Forecast Status"::Released);
-        exit(JobForecastHeader.FindLast());
-    end;
 
     local procedure CreateSoPBuffer(JobPar: Record Job)
     var

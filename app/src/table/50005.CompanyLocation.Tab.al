@@ -66,7 +66,7 @@ table 50005 "HISCompany Location"
             Caption = 'E-Mail';
             ExtendedDatatype = EMail;
         }
-        field(19; "Home Page"; Text[90])
+        field(19; "Home Page"; Text[255])
         {
             Caption = 'Home Page';
             ExtendedDatatype = URL;
