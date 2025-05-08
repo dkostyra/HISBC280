@@ -16,6 +16,7 @@ codeunit 50142 HISMasterDocReportMgt
         ReportIDTxt: Label 'Report %1', MaxLength = 20, Locked = true;
         MaxOfSupportedTextBlocksErr: Label 'The maximum of %1 supported text blocks (%2) is reached.';
 
+        ContactPersonCaptionLbl: Label 'Contact Person', Comment = 'Ansprechpartner', MaxLength = 50;
         AdvPaymentServicesCaptionLbl: Label 'Provided Services', Comment = 'Angearbeitete Leistung:';
         HISAdvPaymentsCaptionLbl: Label 'Advance Payments', Comment = 'Anzahlungen';
         HISAdvPaymentPostingDateCaptionLbl: Label 'Date', Comment = 'Datum';
@@ -444,6 +445,11 @@ codeunit 50142 HISMasterDocReportMgt
     ///////////////////////////////////////////////////////////////////////////////////////////////
     // Global Captions	
     ///////////////////////////////////////////////////////////////////////////////////////////////
+
+    procedure GetContactPersonCaption(): Text[50]
+    begin
+        exit(ContactPersonCaptionLbl);
+    end;
 
     procedure GetAdvPaymentServicesCaption(): Text
     begin

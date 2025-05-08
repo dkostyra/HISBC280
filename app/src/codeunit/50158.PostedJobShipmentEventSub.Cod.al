@@ -127,7 +127,7 @@ codeunit 50158 HISPostedJobShipmentEventSub
 
         if SalesPurchPerson2_NameLoc <> '' then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
-              TempDocHeaderBuffer.GetClerkCaption(), TempDocHdgBuffer.FormatDefault(),
+              HISMasterDocReportMgt.GetContactPersonCaption(), TempDocHdgBuffer.FormatDefault(),
               SalesPurchPerson2_NameLoc, TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         if SalesPurchPerson2_PhoneNoLoc <> '' then

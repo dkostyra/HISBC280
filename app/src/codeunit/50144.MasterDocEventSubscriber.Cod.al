@@ -100,6 +100,15 @@ codeunit 50144 HISMasterDocEventSubscriber
         end;
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSKBAMasterDoc, OnAfterGetSalesPurchasePersonInformation, '', false, false)]
+    local procedure OnAfterGetSalesPurchasePersonInformation(PrintSalesPurchPerson: Enum KVSKBAPrintSalesPerson; SalesPurchPersonCode: Code[20]; SalesPurchPersonCode2: Code[20]; AssignedUserID: Code[50]; var SalesPurchPersonName: Text[50]; var SalesPurchPerson2Name: Text[50]; var PhoneNo: Text[30]; var FaxNo: Text[30]; var Email: Text[80]; ReportID: Integer)
+    begin
+        // Hide salesperson name if identically to clerk name 
+        if SalesPurchPersonName = SalesPurchPerson2Name then
+            SalesPurchPersonName := '';
+    end;
+
+
     [EventSubscriber(ObjectType::Table, Database::KVSKBADocumentLineBuffer, OnAfterBuildFieldDataList, '', false, false)]
     local procedure OnAfterBuildFieldDataList(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer; var MasterDocGlobalData: Codeunit KVSKBAMasterDocGlobalData; var MasterDocFieldData: Codeunit KVSKBAMasterDocFieldData; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer)
     var
