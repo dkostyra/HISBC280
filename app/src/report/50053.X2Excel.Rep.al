@@ -53,6 +53,8 @@ report 50053 HISX2Excel
                 end;
                 if ((StrPos(ExMapHeader."View Formula", '%1') <> 0) and (ParameterValue = '')) then
                     Error('Bitte Parameterwert angeben');
+                if ((StrPos(ExMapHeader."View Formula", '%2') <> 0) and (ParameterValue = '')) then
+                    Error('Bitte Parameterwert 2 angeben');
                 if ((StrPos(ExMapHeader."View Formula", '%6') <> 0) and (DateFilterText = '')) then
                     Error('Bitte Datumsfilter angeben');
                 PeriodFilterText := GetPeriodFilterText();
@@ -394,9 +396,11 @@ report 50053 HISX2Excel
         DateFilterText: Text[100];
         DateFilterValueCaption: Text[100];
         ParameterValue: Text[100];
+        ParameterValue2: Text[100];
         ParameterValueCaption: Text[100];
+        ParameterValueCaption2: Text[100];
 
-    procedure SetMainTable(pTableNo: Integer; pFieldNo: Integer; pReportNo: Integer; pImport: Boolean; pParameter: Text[100]; pParameterCaption: Text[100])
+    procedure SetMainTable(pTableNo: Integer; pFieldNo: Integer; pReportNo: Integer; pImport: Boolean; pParameter: Text[100]; pParameterCaption: Text[100]; pParameter2: Text[100]; pParameterCaption2: Text[100])
     begin
         ExMapHeader.Get(pReportNo);
         ExMapHeader.CalcFields("Parameter Field Name", "Date Filter Field Name");
@@ -404,6 +408,8 @@ report 50053 HISX2Excel
         IsImport := pImport;
         ParameterValue := pParameter;
         ParameterValueCaption := ExMapHeader."Parameter Field Name";
+        ParameterValue2 := pParameter2
+        ParameterValueCaption2 := ExMapHeader.
         DateFilterText := ExMapHeader."Date Filter";
         DateFilterValueCaption := ExMapHeader."Date Filter Field Name";
         if (IsImport) and (ExMapHeader."Parameter Field No." = 0) then
