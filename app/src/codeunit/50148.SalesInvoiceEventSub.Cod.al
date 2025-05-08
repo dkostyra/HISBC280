@@ -1,6 +1,6 @@
 codeunit 50148 HISSalesInvoiceEventSub
 {
-    // MasterDoc Sales Quote Event Subscriber
+    // MasterDoc Sales Invoice Event Subscriber
 
     var
         CompanyInformation: Record "Company Information";
@@ -14,6 +14,18 @@ codeunit 50148 HISSalesInvoiceEventSub
     begin
         // Update/Init document info
         HISMasterDocSingleInstMgt.InitDocumentInfo();
+
+        // Add AZ-List captions
+        if HISMasterDocSingleInstMgt.GetShowAdvance() then begin
+            MasterDoc.AddCustomFieldValue('HISAdvPaymentServicesCaption', HISMasterDocReportMgt.GetAdvPaymentServicesCaption());
+            MasterDoc.AddCustomFieldValue('HISAdvPaymentsCaption', HISMasterDocReportMgt.GetAdvPaymentsCaption());
+            MasterDoc.AddCustomFieldValue('HISAdvPaymentPostingDateCaption', HISMasterDocReportMgt.GetAdvPaymentDateCaption());
+            MasterDoc.AddCustomFieldValue('HISAdvPaymentDocumentNoCaption', HISMasterDocReportMgt.GetAdvPaymentDocumentNoCaption());
+            MasterDoc.AddCustomFieldValue('HISAdvPaymentNetAmountCaption', HISMasterDocReportMgt.GetAdvPaymentNetAmountCaption());
+            MasterDoc.AddCustomFieldValue('HISAdvPaymentVATAmountCaption', HISMasterDocReportMgt.GetAdvPaymentVATAmountCaption());
+            MasterDoc.AddCustomFieldValue('HISAdvPaymentGrossAmountCaption', HISMasterDocReportMgt.GetAdvPaymentGrossAmountCaption());
+            MasterDoc.AddCustomFieldValue('HISAdvPaymentDateCaption', HISMasterDocReportMgt.GetAdvPaymentDateCaption());
+        end;
     end;
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesInvoice, OnBeforeCreateDocumentHeading, '', false, false)]
@@ -46,6 +58,14 @@ codeunit 50148 HISSalesInvoiceEventSub
     end;
 
     // Document Footer
+
+    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesInvoice, OnPostDataItemDocFooterText, '', false, false)]
+    local procedure OnPostDataItemDocFooterText(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Sales Invoice Header"; var MasterDoc: Codeunit KVSKBAMasterDoc)
+    begin
+        // Add Prepayments List
+        if HISMasterDocSingleInstMgt.GetShowAdvance() then
+            AddAdvPaymentsList(DocumentHeaderBuffer, DocumentLineBuffer, DocumentHeader, MasterDoc);
+    end;
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesInvoice, OnDocFooterFinished, '', false, false)]
     local procedure OnDocFooterFinished(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var MasterDoc: Codeunit "KVSKBAMasterDoc")
@@ -159,5 +179,57 @@ codeunit 50148 HISSalesInvoiceEventSub
                     exit(true);
             until SalesInvoiceLine.Next() = 0;
         exit(false);
+    end;
+
+    local procedure AddAdvPaymentsList(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Sales Invoice Header"; var MasterDoc: Codeunit KVSKBAMasterDoc)
+    var
+        TempCustLedgerEntry: Record "Cust. Ledger Entry" temporary;
+        AdvNetTotal: Decimal;
+        AdvGrossTotal: Decimal;
+    begin
+        // Add Prepayments List
+        if CollectAdvCustLedgerEntries(TempCustLedgerEntry, DocumentHeader, AdvNetTotal, AdvGrossTotal) then
+            if TempCustLedgerEntry.FindSet(false) then
+                repeat
+                    TempCustLedgerEntry.CalcFields(Amount, "KVSADVNet Amount");
+                    HISMasterDocReportMgt.AddHISAdvPaymentLine(MasterDoc, DocumentHeaderBuffer,
+                        HISMasterDocReportMgt.FormatAmount(AdvNetTotal, DocumentHeader."Currency Code"),
+                        HISMasterDocReportMgt.FormatAmount(AdvGrossTotal, DocumentHeader."Currency Code"),
+                        Format(TempCustLedgerEntry."Posting Date"),
+                        TempCustLedgerEntry."Document No.",
+                        HISMasterDocReportMgt.FormatAmount(TempCustLedgerEntry."KVSADVNet Amount", DocumentHeader."Currency Code"),
+                        HISMasterDocReportMgt.FormatAmount(TempCustLedgerEntry.Amount - TempCustLedgerEntry."KVSADVNet Amount", DocumentHeader."Currency Code"),
+                        HISMasterDocReportMgt.FormatAmount(TempCustLedgerEntry.Amount, DocumentHeader."Currency Code"),
+                        Format(TempCustLedgerEntry."Closed at Date"));
+                until TempCustLedgerEntry.Next() = 0;
+    end;
+
+    local procedure CollectAdvCustLedgerEntries(var TempCustLedgerEntry: Record "Cust. Ledger Entry" temporary; DocumentHeader: Record "Sales Invoice Header"; var AdvNetTotal: Decimal; var AdvGrossTotal: Decimal): Boolean
+    var
+        Job: Record Job;
+        CustLedgerEntry: Record "Cust. Ledger Entry";
+    begin
+        // Collect prepayment entries
+        TempCustLedgerEntry.DeleteAll(false);
+        Clear(TempCustLedgerEntry);
+        if Job.Get(DocumentHeader."KVSPSAJob No.") then begin
+            CustLedgerEntry.Reset();
+            CustLedgerEntry.SetCurrentKey("Customer No.", "KVSADVAdvance Document Type", KVSADVAdvance, "KVSPSAJob No.", "Posting Date");
+            CustLedgerEntry.SetRange("Customer No.", DocumentHeader."Bill-to Customer No.");
+            CustLedgerEntry.SetRange(KVSADVAdvance, true);
+            CustLedgerEntry.SetRange("KVSPSAJob No.", Job."No.");
+            CustLedgerEntry.SetFilter("KVSADVAdvance Document Type", '%1|%2', CustLedgerEntry."KVSADVAdvance Document Type"::AdvInvoice, CustLedgerEntry."KVSADVAdvance Document Type"::"AdvCredit Memo");
+            CustLedgerEntry.SetFilter("Posting Date", '..%1', DocumentHeader."Posting Date");
+
+            if CustLedgerEntry.Find('-') then
+                repeat
+                    CustLedgerEntry.CalcFields(Amount, "KVSADVNet Amount");
+                    TempCustLedgerEntry := CustLedgerEntry;
+                    TempCustLedgerEntry.Insert();
+                    AdvGrossTotal += CustLedgerEntry.Amount;
+                    AdvNetTotal += CustLedgerEntry."KVSADVNet Amount";
+                until CustLedgerEntry.Next() = 0;
+        end;
+        exit(not TempCustLedgerEntry.IsEmpty());
     end;
 }

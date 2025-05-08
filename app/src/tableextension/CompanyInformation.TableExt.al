@@ -31,6 +31,11 @@ tableextension 50017 "HISCompany Information" extends "Company Information"
             DataClassification = CustomerContent;
             TableRelation = "Standard Text".Code;
         }
+        field(50005; "HISEnableAdvEntriesOnInv"; Boolean)
+        {
+            Caption = 'Enable Advance Entries on Adv. Invoice', Comment = 'Anzahlungsposten auf AZ Rechnungen aktivieren';
+            DataClassification = CustomerContent;
+        }
         field(50010; "House Number"; Text[10])
         {
             Caption = 'House Number';

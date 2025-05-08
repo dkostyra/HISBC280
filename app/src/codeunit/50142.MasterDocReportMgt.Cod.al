@@ -4,6 +4,7 @@ codeunit 50142 HISMasterDocReportMgt
     var
         CompanyInfo: Record "Company Information";
         KVSKBADocumentLineFormat: Record KVSKBADocumentLineFormat;
+        AutoFormat: Codeunit "Auto Format";
         HISMasterDocSingleInstMgt: Codeunit HISMasterDocSingleInstMgt;
 
         TextBlockArray: array[200] of Text;
@@ -14,6 +15,16 @@ codeunit 50142 HISMasterDocReportMgt
 
         ReportIDTxt: Label 'Report %1', MaxLength = 20, Locked = true;
         MaxOfSupportedTextBlocksErr: Label 'The maximum of %1 supported text blocks (%2) is reached.';
+
+        AdvPaymentServicesCaptionLbl: Label 'Provided Services', Comment = 'Angearbeitete Leistung:';
+        HISAdvPaymentsCaptionLbl: Label 'Advance Payments', Comment = 'Anzahlungen';
+        HISAdvPaymentPostingDateCaptionLbl: Label 'Date', Comment = 'Datum';
+        HISAdvPaymentDocumentNoCaptionLbl: Label 'Doc. No.', Comment = 'Belegnr.';
+        HISAdvPaymentNetAmountCaptionLbl: Label 'Net Amount', Comment = 'Betrag netto';
+        HISAdvPaymentVATAmountCaptionLbl: Label 'VAT Amount', Comment = 'MwSt. Betrag';
+        HISAdvPaymentGrossAmountCaptionLbl: Label 'Gross Amount', Comment = 'Betrag brutto';
+        HISAdvPaymentDateCaptionLbl: Label 'Payment', Comment = 'Bezahlt am';
+
 
 
     ///////////////////////////////////////////////////////////////////////////////////////////////
@@ -43,6 +54,11 @@ codeunit 50142 HISMasterDocReportMgt
     procedure FormatBoldRed(TextToFormat: Text): Text
     begin
         exit('<b><font color="#FF0000">' + TextToFormat + '</font></b>');
+    end;
+
+    procedure FormatAmount(Amount: Decimal; CurrencyCode: Code[10]): Text
+    begin
+        exit(Format(Amount, 0, AutoFormat.ResolveAutoFormat("Auto Format"::AmountFormat, CurrencyCode)));
     end;
 
 
@@ -310,6 +326,29 @@ codeunit 50142 HISMasterDocReportMgt
         MasterDoc.AddDocLine(TempKVSKBADocumentHeaderBuffer, TempKVSKBADocumentLineBuffer);
     end;
 
+    procedure AddHISAdvPaymentLine(var MasterDoc: Codeunit KVSKBAMasterDoc; TempKVSKBADocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer; TotalNetAmount: Text; TotalGrossAmount: Text; PostingDate: Text; DocumentNo: Text; NetAmount: Text; VATAmount: Text; GrossAmount: Text; PaymentDate: Text)
+    var
+        TempKVSKBADocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary;
+        KVSKBADocumentTableType: Enum KVSKBADocumentTableType;
+    begin
+        // Add Footer Line
+        TempKVSKBADocumentLineBuffer."Table Type" := KVSKBADocumentTableType::HISAdvPaymentsList;
+        TempKVSKBADocumentLineBuffer."Line Type" := KVSKBADocumentLineType::StandardLine;
+        TempKVSKBADocumentLineBuffer."Line No." := 20000;
+        TempKVSKBADocumentLineBuffer."Detail Line No." := 0;
+        TempKVSKBADocumentLineBuffer."Line Format String" := KVSKBADocumentLineFormat.GetLineFormatDefault(TempKVSKBADocumentHeaderBuffer."Report ID", KVSKBADocumentLineFormat."Line Type"::CommentLine);
+        MasterDoc.AddCustomFieldValue('HISAdvPaymentServicesTotalNet', TotalNetAmount);
+        MasterDoc.AddCustomFieldValue('HISAdvPaymentServicesTotalGross', TotalGrossAmount);
+        MasterDoc.AddCustomFieldValue('HISAdvPaymentPostingDate', PostingDate);
+        MasterDoc.AddCustomFieldValue('HISAdvPaymentDocumentNo', DocumentNo);
+        MasterDoc.AddCustomFieldValue('HISAdvPaymentNetAmount', NetAmount);
+        MasterDoc.AddCustomFieldValue('HISAdvPaymentVATAmount', VATAmount);
+        MasterDoc.AddCustomFieldValue('HISAdvPaymentGrossAmount', GrossAmount);
+        MasterDoc.AddCustomFieldValue('HISAdvPaymentDate', PaymentDate);
+        MasterDoc.AddDocLine(TempKVSKBADocumentHeaderBuffer, TempKVSKBADocumentLineBuffer);
+    end;
+
+
     procedure GetReportIDAsText(TempDocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary): Text
     begin
         // Format ReportID for the new "great" KBA function
@@ -399,5 +438,50 @@ codeunit 50142 HISMasterDocReportMgt
         if (BlockNoPar > 0) and (BlockNoPar <= ArrayLen(TextBlockArray)) then
             TextBlockRet := TextBlockArray[BlockNoPar];
         exit;
+    end;
+
+
+    ///////////////////////////////////////////////////////////////////////////////////////////////
+    // Global Captions	
+    ///////////////////////////////////////////////////////////////////////////////////////////////
+
+    procedure GetAdvPaymentServicesCaption(): Text
+    begin
+        exit(AdvPaymentServicesCaptionLbl);
+    end;
+
+    procedure GetAdvPaymentsCaption(): Text
+    begin
+        exit(HISAdvPaymentsCaptionLbl);
+    end;
+
+    procedure GetAdvPaymentPostingDateCaption(): Text
+    begin
+        exit(HISAdvPaymentPostingDateCaptionLbl);
+    end;
+
+    procedure GetAdvPaymentDocumentNoCaption(): Text
+    begin
+        exit(HISAdvPaymentDocumentNoCaptionLbl);
+    end;
+
+    procedure GetAdvPaymentNetAmountCaption(): Text
+    begin
+        exit(HISAdvPaymentNetAmountCaptionLbl);
+    end;
+
+    procedure GetAdvPaymentVATAmountCaption(): Text
+    begin
+        exit(HISAdvPaymentVATAmountCaptionLbl);
+    end;
+
+    procedure GetAdvPaymentGrossAmountCaption(): Text
+    begin
+        exit(HISAdvPaymentGrossAmountCaptionLbl);
+    end;
+
+    procedure GetAdvPaymentDateCaption(): Text
+    begin
+        exit(HISAdvPaymentDateCaptionLbl);
     end;
 }
