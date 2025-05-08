@@ -42,11 +42,13 @@ codeunit 50029 HISImportAdvance
                         SkipRecord := true;
                 end;
                 case rec."Planing Type" of
-                    rec."Planing Type"::Advance:
+                    Enum::KVSADVAdvancePlanningType::Advance:
                         AdvImport.SetRange("Planing Type", AdvImport."Planing Type"::Anzahlung);
-                    rec."Planing Type"::"Closing Invoice":
+                    Enum::KVSADVAdvancePlanningType::"Closing Invoice":
                         AdvImport.SetRange("Planing Type", AdvImport."Planing Type"::"Schlussrechnung");
+#pragma warning disable AL0603
                     3:
+#pragma warning restore AL0603
                         AdvImport.SetRange("Planing Type", AdvImport."Planing Type"::"VK-Rechnung");
                 end;
                 if AdvImport.FindSet() then begin

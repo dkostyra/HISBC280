@@ -796,9 +796,7 @@ report 50610 "HISJob Reporting"
 
     var
         JobReportingSetup: Record HISJobReportingSetup;
-#pragma warning disable AL0432
         GlobalKVSPSAJobForecastHeader: Record "KVSPSAJob Forecast Header";
-#pragma warning restore AL0432
         AnalysisView: Record "Analysis View";
         GeneralLedgerSetup: Record "General Ledger Setup";
         OutlineAgreementSetup: Record "HISOutline Agreement Setup";
@@ -1061,9 +1059,7 @@ report 50610 "HISJob Reporting"
 
     local procedure CalcForecastOrderValue(): Decimal
     var
-#pragma warning disable AL0432
         JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
-#pragma warning restore AL0432
     begin
         JobForecastLineLoc.Reset();
         JobForecastLineLoc.SetRange("Job Forecast No.", GlobalKVSPSAJobForecastHeader."No.");
@@ -1074,9 +1070,7 @@ report 50610 "HISJob Reporting"
 
     local procedure CalcForeCastSOP(EffortRangePar: Record HISEffortRange; var QtyVar: Decimal; var UnitCostVar: Decimal; var TotalCostVar: Decimal)
     var
-#pragma warning disable AL0432
         KKVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line";
-#pragma warning restore AL0432
     begin
         QtyVar := 0;
         UnitCostVar := 0;
@@ -1086,18 +1080,12 @@ report 50610 "HISJob Reporting"
 
         KKVSPSAJobForecastLine.Reset();
         KKVSPSAJobForecastLine.SetRange("Job Forecast No.", GlobalKVSPSAJobForecastHeader."No.");
-#pragma warning disable AL0432
         KKVSPSAJobForecastLine.SetRange("HISEffort Range Code", EffortRangePar.Code);
-#pragma warning restore AL0432
         KKVSPSAJobForecastLine.SetFilter("Starting Date", DateFilterWoStartingDate);
-#pragma warning disable AL0432
         KKVSPSAJobForecastLine.CalcSums("H EAC", HISFCTotalCostWithOhLCY);
-#pragma warning restore AL0432
 
         QtyVar := KKVSPSAJobForecastLine."H EAC";
-#pragma warning disable AL0432
         TotalCostVar := KKVSPSAJobForecastLine.HISFCTotalCostWithOhLCY;
-#pragma warning restore AL0432
         CalcPriceByQtyTotal(QtyVar, TotalCostVar, UnitCostVar);
     end;
 
@@ -1148,9 +1136,7 @@ report 50610 "HISJob Reporting"
 
     local procedure CalcInternalAccountingFromForecastEntry(JobNoPar: Code[20]; JobAccNoFilterPar: Text): Decimal
     var
-#pragma warning disable AL0432  // TODO Forecast: - Rolling Planning
         JobForecastEntry: Record HISJobForecastEntry;
-#pragma warning restore AL0432 
     begin
         JobForecastEntry.Reset();
         JobForecastEntry.SetCurrentKey("Job No.", "Job Account No.");

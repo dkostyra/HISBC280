@@ -639,9 +639,7 @@ report 50019 "HISJob Control 2 Excel"
 
     local procedure CalcForecastOrderValue(): Decimal
     var
-#pragma warning disable AL0432
         KVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line";
-#pragma warning restore AL0432
     begin
         KVSPSAJobForecastLine.Reset();
         KVSPSAJobForecastLine.SetRange("Job Forecast No.", JobForecastHeader."No.");
