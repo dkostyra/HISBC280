@@ -1,0 +1,79 @@
+codeunit 50029 HISImportAdvance
+{
+    TableNo = "KVSADVAdvance Planning Entry";
+
+    trigger OnRun()
+    var
+        AdvImport: Record HISAdvanceImport;
+        SkipRecord: Boolean;
+        NoMod: Integer;
+        NoSkipped: Integer;
+        NoNotFound: Integer;
+        NoOfDuplicates: Integer;
+        TestRun: Boolean;
+    begin
+        if not AdvImport.IsEmpty then
+            if Confirm('Delete Imported Records?', false) then begin
+                AdvImport.DeleteAll();
+                exit;
+            end;
+        if Confirm('Test run?') then
+            TestRun := true;
+
+        if Rec.FindSet() then
+            repeat
+                SkipRecord := false;
+                AdvImport.SetRange("Job No.", Rec."Job No.");
+                AdvImport.SetRange("Date of Invoice", rec."Date of Invoice");
+                AdvImport.SetRange("Adv. Amount", Rec."Adv.Amount");
+                AdvImport.SetRange("Advance Invoice No.", Rec."Advance Invoice No.");
+                AdvImport.SetRange("Source Account No.", Rec."Source Account No.");
+                AdvImport.SetRange("Work Package Code", Rec."KVSPSAADVWork Package Code");
+                AdvImport.SetRange(Description, Rec.Description);
+
+                case rec."Source Table ID" of
+                    167:
+                        AdvImport.SetRange("Source Type", AdvImport."Source Type"::Projekt);
+                    36:
+                        AdvImport.SetRange("Source Type", AdvImport."Source Type"::Verkauf);
+                    38:
+                        AdvImport.SetRange("Source Type", AdvImport."Source Type"::Einkauf);
+                    else
+                        SkipRecord := true;
+                end;
+                case rec."Planing Type" of
+                    rec."Planing Type"::Advance:
+                        AdvImport.SetRange("Planing Type", AdvImport."Planing Type"::Anzahlung);
+                    rec."Planing Type"::"Closing Invoice":
+                        AdvImport.SetRange("Planing Type", AdvImport."Planing Type"::"Schlussrechnung");
+                    3:
+                        AdvImport.SetRange("Planing Type", AdvImport."Planing Type"::"VK-Rechnung");
+                end;
+                if AdvImport.FindSet() then begin
+
+                    if AdvImport.Count <> 1 then begin
+                        NoOfDuplicates += 1;
+                        SkipRecord := true;
+                    end;
+                end else begin
+                    SkipRecord := true;
+                    NoNotFound += 1;
+                end;
+                if not SkipRecord then begin
+                    Rec."Description 2" := AdvImport."Description 2";
+                    Rec."HISCustomer Reference No." := AdvImport."Customer Reference No.";
+                    Rec."HISMilestone UserID" := AdvImport."Milestone UserID";
+                    Rec."HISGuarantee Statement No." := AdvImport."Guarantee Statement No.";
+                    Rec."HISMilestone Date" := AdvImport."Milestone Date";
+                    if not TestRun then
+                        Rec.Modify();
+                    NoMod += 1;
+
+                end else
+                    NoSkipped += 1;
+
+            until rec.next() = 0;
+        Message('No Mod: %1, No Skipped %2, No not Found: %3, Duplicates: %4', NoMod, NoSkipped, NoNotFound, NoOfDuplicates);
+    end;
+
+}

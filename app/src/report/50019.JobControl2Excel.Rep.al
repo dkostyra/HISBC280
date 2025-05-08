@@ -309,8 +309,12 @@ report 50019 "HISJob Control 2 Excel"
                 Window.Close();
                 FileNameWithoutExtension := StrSubstNo(ExcelFileName, CompanyName, CurrentDateTime);
                 FileNameWithoutExtension := FileManagement.StripNotsupportChrInFileName(FileNameWithoutExtension);
+                TempExcelBuffer.CreateNewBook(CopyStr(FileNameWithoutExtension, 1, 250));
+                TempExcelBuffer.WriteSheet(FileNameWithoutExtension, CompanyName(), UserId());
+                TempExcelBuffer.CloseBook();
                 TempExcelBuffer.SetFriendlyFilename(FileNameWithoutExtension);
                 TempExcelBuffer.OpenExcel();
+
             end;
         }
     }
