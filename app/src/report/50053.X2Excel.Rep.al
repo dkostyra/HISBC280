@@ -403,13 +403,13 @@ report 50053 HISX2Excel
     procedure SetMainTable(pTableNo: Integer; pFieldNo: Integer; pReportNo: Integer; pImport: Boolean; pParameter: Text[100]; pParameterCaption: Text[100]; pParameter2: Text[100]; pParameterCaption2: Text[100])
     begin
         ExMapHeader.Get(pReportNo);
-        ExMapHeader.CalcFields("Parameter Field Name", "Date Filter Field Name");
+        ExMapHeader.CalcFields("Parameter Field Name", "Parameter Field Name 2", "Date Filter Field Name");
         ReportNo := pReportNo;
         IsImport := pImport;
         ParameterValue := pParameter;
         ParameterValueCaption := ExMapHeader."Parameter Field Name";
         ParameterValue2 := pParameter2
-        ParameterValueCaption2 := ExMapHeader.
+        ParameterValueCaption2 := ExMapHeader."Parameter Field Name 2";
         DateFilterText := ExMapHeader."Date Filter";
         DateFilterValueCaption := ExMapHeader."Date Filter Field Name";
         if (IsImport) and (ExMapHeader."Parameter Field No." = 0) then
