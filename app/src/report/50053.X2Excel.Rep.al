@@ -668,6 +668,7 @@ report 50053 HISX2Excel
     begin
         TempExcelBufPar.SetFriendlyFilename(ExMapHeader.Description);
         TempExcelBufPar.OpenExcel();
+
     end;
 
     local procedure EnterCell(RowNo: Integer; var ColumnNo: Integer; CellValue: Text[250]; Bold: Boolean; Itallic: Boolean; UnderLine: Boolean; CellType: Option Number,Text,Date,Time; NumberFormat: Text[30])

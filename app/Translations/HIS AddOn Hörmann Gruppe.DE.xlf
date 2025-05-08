@@ -225,6 +225,318 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISAdditionSetup - Field SalesOverheadAddition - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 273711559 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>AdvanceImport</source>
+          <target>Anzahlung Import</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 2104629747 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Adv. Amount</source>
+          <target>Anzahlungsbetrag</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Adv. Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 3229969174 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Advance Credit Memo No.</source>
+          <target>Anzahlungsgutschriftsnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Advance Credit Memo No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 3354597440 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Advance Invoice No.</source>
+          <target>Anzahlungsrechnungsnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Advance Invoice No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 3844911025 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Canceled</source>
+          <target>Abgebrochen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Canceled - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 3528494634 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correction for Entry No.</source>
+          <target>Korrektur für Lfd. Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Correction for Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 2694225881 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cumulative Advance</source>
+          <target>Kumulative Anzahlung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Cumulative Advance - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 4198939294 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Currency Code</source>
+          <target>Währungscode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Currency Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 1267938108 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer Reference No.</source>
+          <target>Kundenreferenznr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Customer Reference No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 1738779080 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Date of Invoice</source>
+          <target>Rechnungsdatum</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Date of Invoice - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <target>Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 47657272 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description 2</source>
+          <target>Beschreibung 2</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Description 2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 3322554545 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dimension Set ID</source>
+          <target>Dimensionssatz-ID</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Dimension Set ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry No.</source>
+          <target>Lfd. Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 3852983238 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>G/L Account No.</source>
+          <target>Sachkontonr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field G/L Account No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 516219324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Guarantee Statement No.</source>
+          <target>Bürgschaftsnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Guarantee Statement No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 2689408829 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Guarantee Statement Status</source>
+          <target>Bürgschaftsstatus</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Guarantee Statement Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 2114157676 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>HOAI Adv. Payment</source>
+          <target>HOAI Anzahlung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field HOAI Adv. Payment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 652212798 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>In Invoice Suggestion</source>
+          <target>In Rechnungsvorschlag</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field In Invoice Suggestion - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 2114104744 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Is Milestone</source>
+          <target>Meilenstein</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Is Milestone - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 1908272084 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job No.</source>
+          <target>Projektnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Job No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 2434828228 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job No. Filter</source>
+          <target>Projektnr.-Filter</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Job No. Filter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 1961417950 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Milestone Date</source>
+          <target>Datum Meilenstein</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Milestone Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 4001914010 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Milestone Passed</source>
+          <target></target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Milestone Passed - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 3671194958 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Milestone UserID</source>
+          <target></target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Milestone UserID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 966740350 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payment Terms Code</source>
+          <target>Zahlungsbedingungscode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Payment Terms Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 848279810 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Percent of Amount</source>
+          <target>Betragsanteil %</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Percent of Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 174948766 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Phase Code</source>
+          <target>Hauptaktivitätscode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Phase Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 3819107645 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Planing Type</source>
+          <target>Planungstyp</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Planing Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 4123174252 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posted Closure Inv. No.</source>
+          <target>Gebuchte Schlussrechnungsnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Posted Closure Inv. No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 3710982960 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posting Date</source>
+          <target>Buchungsdatum</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Posting Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 304272296 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Prices Including VAT</source>
+          <target>Preise inkl. MwSt.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Prices Including VAT - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 422133763 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purch. Inv. Posting Date</source>
+          <target>Buchungsdatum Einkauf</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Purch. Inv. Posting Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 543136813 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Remaining Amount</source>
+          <target>Einkauf Restbetrag</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Purchase Remaining Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 2889047738 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Refer to Purchase</source>
+          <target>Bezug zum Einkauf</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Refer to Purchase - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 2464213063 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Refer to Sales</source>
+          <target>Bezug zum Verkauf</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Refer to Sales - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 2975378708 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Remaining Amount</source>
+          <target>Restbetrag</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Remaining Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 1577567912 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shortcut Dimension 1 Code</source>
+          <target>Shortcut Dimensionscode 1</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Shortcut Dimension 1 Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 1003760969 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shortcut Dimension 2 Code</source>
+          <target>Shortcut Dimensionscode 2</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Shortcut Dimension 2 Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 2359518493 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Account No.</source>
+          <target>Quell Kontonr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Source Account No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 2921449507 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Invoicing Type</source>
+          <target>Quell Phasencode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Source Invoicing Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 312545736 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Line No.</source>
+          <target>Herkunftszeilennr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Source Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 1882905478 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source No.</source>
+          <target>Herkunftsnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Source No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 926382433 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Phase Code</source>
+          <target>Quell Phasencode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Source Phase Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 2161682182 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Step Code</source>
+          <target>Quell Stufencode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Source Step Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 205345179 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Subtype</source>
+          <target>Herkunftsunterart</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Source Subtype - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 3320749839 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Task Code</source>
+          <target>Quell Taskcode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Source Task Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 1753214751 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Type</source>
+          <target>Herkunftsart</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Source Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 695448973 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Work Package Code</source>
+          <target>Quell Arbeitspaket</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Source Work Package Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 3988896369 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Step Code</source>
+          <target>Teilaktivität</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Step Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 1791699764 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Task Code</source>
+          <target>Unteraktivität</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Task Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 273711559 - Field 3587809642 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Package Code</source>
+          <target>Arbeitspaketcode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Work Package Code - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1566540914 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Assembly Spare Part</source>
           <target>Montagezubehör</target>
