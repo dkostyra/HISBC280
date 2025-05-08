@@ -53,7 +53,7 @@ report 50053 HISX2Excel
                 end;
                 if ((StrPos(ExMapHeader."View Formula", '%1') <> 0) and (ParameterValue = '')) then
                     Error('Bitte Parameterwert angeben');
-                if ((StrPos(ExMapHeader."View Formula", '%2') <> 0) and (ParameterValue = '')) then
+                if ((StrPos(ExMapHeader."View Formula", '%2') <> 0) and (ParameterValue2 = '')) then
                     Error('Bitte Parameterwert 2 angeben');
                 if ((StrPos(ExMapHeader."View Formula", '%6') <> 0) and (DateFilterText = '')) then
                     Error('Bitte Datumsfilter angeben');
@@ -80,7 +80,7 @@ report 50053 HISX2Excel
                     if CompName <> '' then
                         RecRef.ChangeCompany(CompName);
                     //MESSAGE(STRSUBSTNO(ExMapHeader."View Formula",ParameterValue,'','','','',DateFilterText,PeriodFilterText));
-                    RecRef.SetView(StrSubstNo(ExMapHeader."View Formula", ParameterValue, '', '', '', '', DateFilterText, PeriodFilterText));
+                    RecRef.SetView(StrSubstNo(ExMapHeader."View Formula", ParameterValue, ParameterValue2, '', '', '', DateFilterText, PeriodFilterText));
                     if ExMapHeader."Key Index" <> 0 then
                         RecRef.CurrentKeyIndex(ExMapHeader."Key Index");
                     GlobalLanguage(1031);
@@ -311,6 +311,31 @@ report 50053 HISX2Excel
                             end;
                         end;
                     }
+                    field("Parameter Value 2"; ParameterValue2)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Parameter Value 2';
+                        CaptionClass = '1,5,,' + ParameterValueCaption2;
+                        Visible = bShowParameter;
+
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            RecRef: RecordRef;
+                            FldRef: FieldRef;
+                            VarRecRef: Variant;
+                        begin
+                            RecRef.Open(ExMapHeader."Main Table No.");
+                            VarRecRef := RecRef;
+
+                            if Page.RunModal(0, VarRecRef) = Action::LookupOK then begin
+                                GlobalLanguage(1033);
+                                RecRef := VarRecRef;
+                                FldRef := RecRef.Field(ExMapHeader."Parameter Field No. 2");
+                                ParameterValue2 := Format(FldRef.Value);
+                                GlobalLanguage(1031);
+                            end;
+                        end;
+                    }
                     field("Date Filter Text"; DateFilterText)
                     {
                         ApplicationArea = All;
@@ -484,6 +509,8 @@ report 50053 HISX2Excel
                                     case CopyStr(ExMap.Formula, 1, 2) of
                                         '%1':
                                             CurrValueText := ParameterValue;
+                                        '%2':
+                                            CurrValueText := ParameterValue2;
                                         '%6':
                                             begin
                                                 CurrValueText := DateFilterText;
@@ -1633,6 +1660,8 @@ report 50053 HISX2Excel
                                         end;
                                     '%1':
                                         CurrCellValueText := ParameterValue;
+                                    '%2':
+                                        CurrCellValueText := ParameterValue2;
                                     else
                                         CurrCellValueText := ExMap.Formula;
                                 end;

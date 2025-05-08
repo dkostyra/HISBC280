@@ -145,6 +145,46 @@ page 50020 "HISExcel Mapping Card"
                         end;
                     end;
                 }
+                field("Parameter Field No. 2"; Rec."Parameter Field No. 2")
+                {
+                    DrillDownPageId = "Fields Lookup";
+                    Lookup = true;
+                    LookupPageId = "Fields Lookup";
+
+                    trigger OnValidate()
+                    begin
+                        ValidateViewFormula();
+                        CurrPage.Update();
+                    end;
+                }
+                field("Parameter Field Name 2"; Rec."Parameter Field Name 2") { }
+                field("Parameter Field Value 2"; Rec."Parameter Field Value 2")
+                {
+                    ToolTip = '%2 for Header View Filter';
+
+                    trigger OnValidate()
+                    begin
+                        ValidateViewFormula();
+                    end;
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        RecRef: RecordRef;
+                        FldRef: FieldRef;
+                        VarRecRef: Variant;
+                    begin
+                        RecRef.Open(Rec."Main Table No.");
+                        VarRecRef := RecRef;
+
+                        if Page.RunModal(0, VarRecRef) = Action::LookupOK then begin
+                            GlobalLanguage(1033);
+                            RecRef := VarRecRef;
+                            FldRef := RecRef.Field(Rec."Parameter Field No. 2");
+                            Rec."Parameter Field Value 2" := FldRef.Value;
+                            GlobalLanguage(1031);
+                        end;
+                    end;
+                }
                 field("Date Filter"; Rec."Date Filter")
                 {
                     ToolTip = '%6 for Header View Filter, %6 for Line View Filter ';
@@ -491,6 +531,13 @@ page 50020 "HISExcel Mapping Card"
                 Rec.CalcFields("Parameter Field Name");
                 Rec."View Formula" := CopyStr(StrSubstNo(WhereConstLbl, Rec."Parameter Field Name") + '%1)', 1, 250);
             end;
+            if Rec."Parameter Field No. 2" <> 0 then
+                if Rec."View Formula" = '' then begin
+                    Rec.CalcFields("Parameter Field Name 2");
+                    Rec."View Formula" := CopyStr(StrSubstNo(WhereConstLbl, Rec."Parameter Field Name 2") + '%2)', 1, 250);
+                end else
+                    Rec."View Formula" := CopyStr(Rec."View Formula" + (StrSubstNo(FilterLbl, Rec."Parameter Field Name 2") + '%2'), 1, 250);
+
             if Rec."Date Filter Field No." <> 0 then begin
                 Rec.CalcFields("Date Filter Field Name");
                 if Rec."View Formula" = '' then
