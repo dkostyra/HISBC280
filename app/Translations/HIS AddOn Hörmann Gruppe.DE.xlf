@@ -365,13 +365,13 @@
         </trans-unit>
         <trans-unit id="Table 273711559 - Field 4001914010 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Milestone Passed</source>
-          <target></target>
+          <target>Meilenstein erreicht</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Milestone Passed - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 273711559 - Field 3671194958 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Milestone UserID</source>
-          <target></target>
+          <target>Meilenstein UserID</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISAdvanceImport - Field Milestone UserID - Property Caption</note>
         </trans-unit>
@@ -4989,17 +4989,35 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Parameter Field Name - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 2935986546 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Parameter Field Name 2</source>
+          <target>Parameter Feldname 2</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Parameter Field Name 2 - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2422338026 - Field 4135253528 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Parameter Field No.</source>
           <target>Parameter Feldnr.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Parameter Field No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 2926292746 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Parameter Field No.</source>
+          <target>Parameter Feldnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Parameter Field No. 2 - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2422338026 - Field 923369236 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Parameter Field Value</source>
           <target>Parameter Feldwert</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Parameter Field Value - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 2526641830 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Parameter Field Value 2</source>
+          <target>Parameter Feldwert 2</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Parameter Field Value 2 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Field 1393553527 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Period Filter</source>
@@ -5044,8 +5062,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Status - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Field 2968160613 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View Formula is only used for Export. Use for example "WHERE(field name=CONST(%1))". Placeholders: %1=Parameter Value, %6=Date Filter Value, %7=Period Filter Value</source>
-          <target>Die Ansichtsformel wird nur für den Export benötigt. Beispiel:"WHERE(field name=CONST(%1))". Platzhalter: %1=Parameterwert, %6=Datumsfilter, %7=Periodenfilter</target>
+          <source>View Formula is only used for Export. Use for example "WHERE(field name=CONST(%1))". Placeholders: %1=Parameter Value, %2=Parameter Value 2, %6=Date Filter Value, %7=Period Filter Value</source>
+          <target>Die Ansichtsformel wird nur für den Export benötigt. Beispiel:"WHERE(field name=CONST(%1))". Platzhalter: %1=Parameterwert, %2=Parameterwert 2, %6=Datumsfilter, %7=Periodenfilter</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field View Formula - Property ToolTip</note>
         </trans-unit>
@@ -12903,6 +12921,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - Control Parameter Field Value - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 3955040463 - Control 2526641830 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%2 for Header View Filter</source>
+          <target>%2 für Kopfansichtsfilter 2</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - Control Parameter Field Value 2 - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 3955040463 - Control 1393553527 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>%7 for Header View Filter, %7 for Line View Filter</source>
           <target>%7 für Kopfansichtsfilter, %7 für Zeilenansichtsfilter</target>
@@ -17541,11 +17565,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Control 2 Excel - NamedType ValuePercTxt</note>
         </trans-unit>
-        <trans-unit id="Report 3113622609 - ReportDataItem 2818324089 - Method 3715240 - NamedType 2499179930" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 3113622609 - Method 3952523484 - NamedType 2499179930" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 Jobs %2</source>
           <target>%1 Projekte %2</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Control 2 Excel - ReportDataItem Job - Method OnPostDataItem - NamedType ExcelFileName</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Control 2 Excel - Method CreateFilname - NamedType ExcelFileName</note>
         </trans-unit>
         <trans-unit id="Report 3113622609 - Control 2249016605 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Export Input Fields</source>
@@ -18836,6 +18860,12 @@
           <target>Parameterwert</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISX2Excel - Control Parameter Value - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2645057153 - Control 535282732 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Parameter Value 2</source>
+          <target>Parameterwert 2</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISX2Excel - Control Parameter Value 2 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 653138759 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Zerberus Sanction Check Log</source>
