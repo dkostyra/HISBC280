@@ -408,7 +408,7 @@ report 50053 HISX2Excel
         IsImport := pImport;
         ParameterValue := pParameter;
         ParameterValueCaption := ExMapHeader."Parameter Field Name";
-        ParameterValue2 := pParameter2
+        ParameterValue2 := pParameter2;
         ParameterValueCaption2 := ExMapHeader."Parameter Field Name 2";
         DateFilterText := ExMapHeader."Date Filter";
         DateFilterValueCaption := ExMapHeader."Date Filter Field Name";
