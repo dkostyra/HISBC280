@@ -29,6 +29,10 @@ report 50019 "HISJob Control 2 Excel"
 
                 TempExcelBuffer.DeleteAll();
                 Clear(TempExcelBuffer);
+
+                // Excel initialisiern
+                TempExcelBuffer.CreateNewBook(CreateFilname());
+
                 EnterCell2(1, 1, 'Projektcontrolling', true, true, false, 1);
                 EnterCell2(2, 1, 'Erstellungsdatum', true, true, false, 1);
                 EnterCell2(2, 2, StrSubstNo('%1.%2.%3', Date2DMY(Today, 1), Date2DMY(Today, 2), Date2DMY(Today, 3)), true, true, false, 2);
@@ -300,21 +304,17 @@ report 50019 "HISJob Control 2 Excel"
                 Window.Update(1, Round(RecNo / TotalRecNo * 10000, 1));
             end;
 
-            trigger OnPostDataItem() // DI Job
+            trigger OnPostDataItem()
             var
-                FileManagement: Codeunit "File Management";
-                ExcelFileName: Label '%1 Jobs %2';
-                FileNameWithoutExtension: Text;
+                FileName: Text;
             begin
                 Window.Close();
-                FileNameWithoutExtension := StrSubstNo(ExcelFileName, CompanyName, CurrentDateTime);
-                FileNameWithoutExtension := FileManagement.StripNotsupportChrInFileName(FileNameWithoutExtension);
-                TempExcelBuffer.CreateNewBook(CopyStr(FileNameWithoutExtension, 1, 250));
-                TempExcelBuffer.WriteSheet(FileNameWithoutExtension, CompanyName(), UserId());
-                TempExcelBuffer.CloseBook();
-                TempExcelBuffer.SetFriendlyFilename(FileNameWithoutExtension);
-                TempExcelBuffer.OpenExcel();
+                FileName := CreateFilname();
 
+                TempExcelBuffer.WriteSheet(Filename, CompanyName(), UserId());
+                TempExcelBuffer.CloseBook();
+                TempExcelBuffer.SetFriendlyFilename(FileName);
+                TempExcelBuffer.OpenExcel();
             end;
         }
     }
@@ -429,12 +429,21 @@ report 50019 "HISJob Control 2 Excel"
         i_Global: Integer;
         j_Global: Integer;
 
+    local procedure CreateFilname() FileNameWithoutExtension: Text[250]
+    var
+        FileManagement: Codeunit "File Management";
+        ExcelFileName: Label '%1 Jobs %2';
+    begin
+        FileNameWithoutExtension := StrSubstNo(ExcelFileName, CompanyName, CurrentDateTime);
+        FileNameWithoutExtension := FileManagement.StripNotsupportChrInFileName(FileNameWithoutExtension);
+    end;
+
     local procedure EnterCell(RowNo: Integer; var ColumnNo: Integer; CellValue: Text; Bold: Boolean; Itallic: Boolean; UnderLine: Boolean; CellType: Option Number,Text,Date,Time)
     begin
         TempExcelBuffer.Init();
         TempExcelBuffer.Validate("Row No.", RowNo);
         TempExcelBuffer.Validate("Column No.", ColumnNo);
-        TempExcelBuffer."Cell Value as Text" := CopyStr(CellValue, 1, MaxStrLen(TempExcelBuffer."Cell Value as Text"));
+        TempExcelBuffer."Cell Value as Text" := CopyStr(CellValue, 1, MAXStrLen(TempExcelBuffer."Cell Value as Text"));
         TempExcelBuffer.Formula := '';
         TempExcelBuffer.Bold := Bold;
         TempExcelBuffer.Underline := UnderLine;
