@@ -1133,7 +1133,7 @@ report 50019 "HISJob Control 2 Excel"
         TempExcelBuffer.Init();
         TempExcelBuffer.Validate("Row No.", RowNo);
         TempExcelBuffer.Validate("Column No.", ColumnNo);
-        TempExcelBuffer."Cell Value as Text" := CopyStr(CellValue, 1, StrLen(TempExcelBuffer."Cell Value as Text"));
+        TempExcelBuffer."Cell Value as Text" := CopyStr(CellValue, 1, MaxStrLen(TempExcelBuffer."Cell Value as Text"));
         TempExcelBuffer.Formula := '';
         TempExcelBuffer.Bold := Bold;
         TempExcelBuffer.Underline := UnderLine;
