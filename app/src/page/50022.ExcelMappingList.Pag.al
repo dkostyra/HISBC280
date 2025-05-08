@@ -57,7 +57,7 @@ page 50022 "HISExcel Mapping List"
                     X2Excel: Report HISX2Excel;
                 begin
                     Rec.CalcFields("Parameter Field Name");
-                    X2Excel.SetMainTable(Rec."Main Table No.", Rec."Main Field No.", Rec."Nr.", false, Rec."Parameter Field Value", Rec."Parameter Field Name");
+                    X2Excel.SetMainTable(Rec."Main Table No.", Rec."Main Field No.", Rec."Nr.", false, Rec."Parameter Field Value", Rec."Parameter Field Name", Rec."Parameter Field Value 2", Rec."Parameter Field Name 2");
                     X2Excel.RunModal();
                 end;
             }
@@ -71,7 +71,7 @@ page 50022 "HISExcel Mapping List"
                     X2Excel: Report HISX2Excel;
                 begin
                     Rec.CalcFields("Parameter Field Name");
-                    X2Excel.SetMainTable(Rec."Main Table No.", Rec."Main Field No.", Rec."Nr.", true, Rec."Parameter Field Value", Rec."Parameter Field Name");
+                    X2Excel.SetMainTable(Rec."Main Table No.", Rec."Main Field No.", Rec."Nr.", true, Rec."Parameter Field Value", Rec."Parameter Field Name", Rec."Parameter Field Value 2", Rec."Parameter Field Name 2");
                     X2Excel.RunModal();
                 end;
             }
