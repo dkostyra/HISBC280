@@ -206,18 +206,18 @@ pageextension 50013 "HISVendor Ledger Entries" extends "Vendor Ledger Entries"
         if (TextTotal <> '') and (TextMaxLength >= (StrLen(TextTotal) + 2)) then
             if Print then begin
                 if StrPos(TextTotal, DotsLbl) = 0 then
-                    TextTotal := CopyStr(TextTotal + DotsLbl, 1, strlen(TextTotal));
+                    TextTotal := CopyStr(TextTotal + DotsLbl, 1, Maxstrlen(TextTotal));
             end else
-                TextTotal := CopyStr(TextTotal + CommaLbl, 1, strlen(TextTotal));
+                TextTotal := CopyStr(TextTotal + CommaLbl, 1, Maxstrlen(TextTotal));
         if not Print then begin
             if (StrLen(TextTotal + Format(TextNew))) > TextMaxLength then
                 TextTotal := TextTotal + CopyStr(DotsLbl, 1, TextMaxLength - StrLen(TextTotal))
             else
-                TextTotal := CopyStr(TextTotal + Format(TextNew), 1, strlen(TextTotal));
+                TextTotal := CopyStr(TextTotal + Format(TextNew), 1, Maxstrlen(TextTotal));
         end else
             if TextTotal <> '' then begin
                 if StrPos(TextTotal, DotsLbl) = 0 then
-                    TextTotal := Copystr(TextTotal + DotsLbl, 1, strlen(TextTotal));
+                    TextTotal := Copystr(TextTotal + DotsLbl, 1, Maxstrlen(TextTotal));
             end else
                 TextTotal := Format(TextNew);
     end;

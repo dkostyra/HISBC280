@@ -289,7 +289,7 @@ report 50096 "Fixed Asset - Book Value Adv."
                         Modify();
                     until Next() = 0;
 
-                FAClassFilter := COPYSTR(GetFilter("FA Class Code"), 1, StrLen(FAClassFilter));
+                FAClassFilter := COPYSTR(GetFilter("FA Class Code"), 1, MaxStrLen(FAClassFilter));
                 if GroupTotals = GroupTotals::"FA Class/Subclass" then
                     if FAClass.Find('-') then
                         repeat
@@ -454,15 +454,15 @@ report 50096 "Fixed Asset - Book Value Adv."
         FAFilter := CopyStr("Fixed Asset".GetFilters, 1, MaxStrLen(FAFilter));
         MainHeadLineText := Text000;
         if BudgetReport then
-            MainHeadLineText := CopyStr(StrSubstNo('%1 %2', MainHeadLineText, Text001), 1, StrLen(MainHeadLineText));
-        DeprBookText := CopyStr(StrSubstNo('%1%2 %3', DeprBook.TableCaption, ':', DeprBookCode), 1, StrLen(DeprBookText));
+            MainHeadLineText := CopyStr(StrSubstNo('%1 %2', MainHeadLineText, Text001), 1, MaxStrLen(MainHeadLineText));
+        DeprBookText := CopyStr(StrSubstNo('%1%2 %3', DeprBook.TableCaption, ':', DeprBookCode), 1, MaxStrLen(DeprBookText));
         MakeGroupTotalText();
         FAGenReport.ValidateDates(StartingDate, EndingDate);
         MakeDateText();
         MakeHeadLine();
         if PrintDetails then begin
-            FANo := CopyStr("Fixed Asset".FieldCaption("No."), 1, StrLen(FANo));
-            FADescription := CopyStr("Fixed Asset".FieldCaption(Description), 1, StrLen(FADescription));
+            FANo := CopyStr("Fixed Asset".FieldCaption("No."), 1, MaxStrLen(FANo));
+            FADescription := CopyStr("Fixed Asset".FieldCaption(Description), 1, MaxStrLen(FADescription));
         end;
         Period1 := Period1::"Before Starting Date";
         Period2 := Period2::"Net Change";
@@ -601,24 +601,24 @@ report 50096 "Fixed Asset - Book Value Adv."
     begin
         case GroupTotals of
             GroupTotals::"FA Class":
-                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("FA Class Code"), 1, StrLen(GroupCodeName));
+                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("FA Class Code"), 1, MaxStrLen(GroupCodeName));
             GroupTotals::"FA Subclass":
-                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("FA Subclass Code"), 1, StrLen(GroupCodeName));
+                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("FA Subclass Code"), 1, MaxStrLen(GroupCodeName));
             GroupTotals::"FA Location":
-                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("FA Location Code"), 1, StrLen(GroupCodeName));
+                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("FA Location Code"), 1, MaxStrLen(GroupCodeName));
             GroupTotals::"Main Asset":
-                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("Main Asset/Component"), 1, StrLen(GroupCodeName));
+                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("Main Asset/Component"), 1, MaxStrLen(GroupCodeName));
             GroupTotals::"Global Dimension 1":
-                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("Global Dimension 1 Code"), 1, StrLen(GroupCodeName));
+                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("Global Dimension 1 Code"), 1, MaxStrLen(GroupCodeName));
             GroupTotals::"Global Dimension 2":
-                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("Global Dimension 2 Code"), 1, StrLen(GroupCodeName));
+                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("Global Dimension 2 Code"), 1, MaxStrLen(GroupCodeName));
             GroupTotals::"FA Posting Group":
-                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("FA Posting Group"), 1, StrLen(GroupCodeName));
+                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("FA Posting Group"), 1, MaxStrLen(GroupCodeName));
             GroupTotals::"FA Class/Subclass":
-                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("FA Class Code") + '/' + "Fixed Asset".FieldCaption("FA Subclass Code"), 1, StrLen(GroupCodeName));
+                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("FA Class Code") + '/' + "Fixed Asset".FieldCaption("FA Subclass Code"), 1, MaxStrLen(GroupCodeName));
         end;
         if GroupCodeName <> '' then
-            GroupCodeName := CopyStr(StrSubstNo('%1%2 %3', Text003, ':', GroupCodeName), 1, StrLen(GroupCodeName));
+            GroupCodeName := CopyStr(StrSubstNo('%1%2 %3', Text003, ':', GroupCodeName), 1, MaxStrLen(GroupCodeName));
     end;
 
     local procedure MakeDateText()
