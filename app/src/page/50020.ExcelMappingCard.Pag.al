@@ -526,24 +526,22 @@ page 50020 "HISExcel Mapping Card"
                 if not Confirm(ConfUpdateQst, true) then
                     exit;
             Rec."View Formula" := '';
-
-            if Rec."Parameter Field No." <> 0 then begin
-                Rec.CalcFields("Parameter Field Name");
-                Rec."View Formula" := CopyStr(StrSubstNo(WhereConstLbl, Rec."Parameter Field Name") + '%1)', 1, 250);
-            end;
+            Rec.CalcFields("Parameter Field Name", "Parameter Field Name 2");
+            if Rec."Parameter Field No." <> 0 then
+                Rec."View Formula" := StrSubstNo(WhereConstLbl, Rec."Parameter Field Name") + '%1)';
             if Rec."Parameter Field No. 2" <> 0 then
                 if Rec."View Formula" = '' then begin
                     Rec.CalcFields("Parameter Field Name 2");
-                    Rec."View Formula" := CopyStr(StrSubstNo(WhereConstLbl, Rec."Parameter Field Name 2") + '%2)', 1, 250);
+                    Rec."View Formula" := StrSubstNo(WhereConstLbl, Rec."Parameter Field Name 2") + '%2)';
                 end else
-                    Rec."View Formula" := CopyStr(Rec."View Formula" + (StrSubstNo(FilterLbl, Rec."Parameter Field Name 2") + '%2'), 1, 250);
+                    Rec."View Formula" := Rec."View Formula" + (StrSubstNo(FilterLbl, Rec."Parameter Field Name 2") + '%2)');
 
             if Rec."Date Filter Field No." <> 0 then begin
                 Rec.CalcFields("Date Filter Field Name");
                 if Rec."View Formula" = '' then
-                    Rec."View Formula" := CopyStr(StrSubstNo(WhereFilterLbl, Rec."Date Filter Field Name") + '%6)', 1, 250)
+                    Rec."View Formula" := StrSubstNo(WhereFilterLbl, Rec."Date Filter Field Name") + '%6)'
                 else
-                    Rec."View Formula" := CopyStr(Rec."View Formula" + StrSubstNo(FilterLbl, Rec."Date Filter Field Name") + '%6)', 1, 250);
+                    Rec."View Formula" := Rec."View Formula" + StrSubstNo(FilterLbl, Rec."Date Filter Field Name") + '%6)';
             end;
             if Rec."View Formula" <> '' then
                 Rec."View Formula" := CopyStr(Rec."View Formula" + ')', 1, 250);
