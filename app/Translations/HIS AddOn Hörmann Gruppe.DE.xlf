@@ -21245,7 +21245,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 3967116276 - Action 1449810699 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2437096118">
           <source>Edit</source>
-          <target>Bearbeiten</target>
+          <target>Erfassung</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Invoice - Action HISEditGroup - Property Caption</note>
         </trans-unit>

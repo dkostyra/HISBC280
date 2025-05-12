@@ -13243,6 +13243,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Incoming HR Cockpit Data Subf. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 4100395033 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>IncomingHRCockpitDataList</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page IncomingHRCockpitDataList - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4100395033 - Action 4125097576 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Card</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page IncomingHRCockpitDataList - Action Card - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2893123008 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Insurance Scopes of Coverage</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -17872,6 +17882,11 @@
           <source>Update Work Package and Qty. from Purch. Inv. Ledger Entry</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Order Subform - Action HISUpdateWorkPackageAndQtyFromPurchInvLedgerEntry - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2787624114 - Action 3218716635 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4165496608">
+          <source>Excel Export/Import</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Price List - Action Excel Export/Import - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3624240641 - Action 185447725 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2033306735">
           <source>Excel Import/Export</source>
