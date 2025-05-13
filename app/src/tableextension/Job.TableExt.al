@@ -753,10 +753,16 @@ tableextension 50038 HISJob extends Job
     end;
 
     internal procedure HISStartForecastProcess()
+    var
+        Job: Record Job;
     begin
         Rec.TestField(HISForecastFinished, false);
+        Job := Rec;
+        Job.FilterGroup := 2;
+        Job.SetRecFilter();
+        Job.FilterGroup := 0;
 
-        Page.RunModal(Page::HISJobForecastWizard);
+        Page.RunModal(Page::HISJobForecastWizard, Job);
     end;
 
     local procedure CheckOpenPurchaseOrders()

@@ -8608,11 +8608,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJob Posting Approval Mgt. - Method IsJobPostingAllowed - NamedType C_NoPostingAllowedErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 3567019266 - Method 2268517016 - NamedType 2202775794" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Forecast can only be calculated by column layout %1 = %2.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobAccSchedManagement - Method GetInfosFromForecastEntries - NamedType C_KVS_UnsupportedCombErr</note>
-        </trans-unit>
         <trans-unit id="Codeunit 1450242751 - NamedType 3289074182" size-unit="char" translate="yes" xml:space="preserve">
           <source>There is a filter on %1 with filter group %3, which has not been transferred to the addition entry: %2. (See Codeunit 50035)</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -11683,26 +11678,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Control Commitment - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2407518768 - Control 3350162917 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>FC Costs (LCY)</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Control FC Costs LCY - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2407518768 - Control 283624594 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>FC Order Value (LCY)</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Control FC Order Value LCY - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2407518768 - Control 2376836987 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>FC Result (%)</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Control FC Result % - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2407518768 - Control 73729806 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>FC Result (LCY)</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Control FC Result LCY - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 2407518768 - Control 1664477886 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Forecast External Effort</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -12063,15 +12038,15 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action PSP with budget (Active Positions only) - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2407518768 - Action 3995595742 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Not invoiced Job Ledger Entry</source>
+        <trans-unit id="Page 2407518768 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Category_Process</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action &lt;Action1903103106&gt; - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action Category_Process - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2407518768 - Action 3837981481 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Job Controlling Overview</source>
+        <trans-unit id="Page 2407518768 - Action 2234406979 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Category_Report</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action &lt;Action5025876&gt; - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action Category_Report - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2407518768 - Action 3431446675 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Directory Folder Construction Management</source>
@@ -12107,6 +12082,16 @@
           <source>Job Plan / Actual Comparison</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action Job Plan / Actual Comparison - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2407518768 - Action 4187711177 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Controlling Overview</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action JobControllingOverview - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2407518768 - Action 188117714 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Not invoiced Job Ledger Entry</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action NotInvoicedJobLedgerEntry - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2407518768 - Action 2145402126 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Projektauswertung</source>
@@ -14028,26 +14013,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISDelete Job Eval. Templates - NamedType DeleteTemplatesQst</note>
         </trans-unit>
-        <trans-unit id="Report 2777628688 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Delete Job Forecasts</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISDelete Job Forecasts - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Report 2777628688 - ReportLabel 253704284" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open Forecasts</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISDelete Job Forecasts - ReportLabel ReportCaption</note>
-        </trans-unit>
-        <trans-unit id="Report 2777628688 - Control 2653493796 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Options</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISDelete Job Forecasts - Control Optionen - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Report 2777628688 - Control 1000175126 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Just Show</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISDelete Job Forecasts - Control JustShowCtrl - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Report 1483322993 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Disposition List</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -14492,11 +14457,6 @@
           <source>#,##0.00</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Control 2 Excel - NamedType tNumFormat</note>
-        </trans-unit>
-        <trans-unit id="Report 3113622609 - NamedType 3518221393" size-unit="char" translate="yes" xml:space="preserve">
-          <source>%1%</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Control 2 Excel - NamedType ValuePercTxt</note>
         </trans-unit>
         <trans-unit id="Report 3113622609 - ReportDataItem 2818324089 - Method 3715240 - NamedType 2499179930" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 Jobs %2</source>
@@ -19998,11 +19958,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJob Forecast Header - Field HISDegreeOfCompletion - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 2580685903 - Field 142960141 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1751906017">
-          <source>Job Responsible Substitute Name</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJob Forecast Header - Field HISJob Responsible Subst. Name - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 2580685903 - Field 2385531648 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1751906017">
           <source>Job Person Responsible</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -20017,11 +19972,6 @@
           <source>Job Responsibility Center</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJob Forecast Header - Field HISJobResponsibilityCenter - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2580685903 - Field 2841626362 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1751906017">
-          <source>Job Responsible Name</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJob Forecast Header - Field HISJobResponsibleName - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2580685903 - Field 3779775700 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1751906017">
           <source>Project Phase</source>

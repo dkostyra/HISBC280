@@ -1150,7 +1150,6 @@ page 50013 "HISJob Cockpit"
                     begin
                         Clear(PagePSPJobBudToDoOverviewLoc);
 
-                        // PagePSPJobBudToDoOverviewLoc.DefJobNo(Rec."No.");
                         PagePSPJobBudToDoOverviewLoc.RunModal();
                     end;
                 }
@@ -1564,8 +1563,6 @@ page 50013 "HISJob Cockpit"
         EffortTypeExternalBuffer."Actual Total Cost (LCY)" := ActualAmtPar;
         CalcPriceByQtyTotal(EffortTypeExternalBuffer."Actual Qty.", EffortTypeExternalBuffer."Actual Total Cost (LCY)", EffortTypeExternalBuffer."Actual Unit Cost (LCY)");
 
-        CalcForeCastByEffortType(EffortTypePar, EffortTypeExternalBuffer."Forecast Qty.", EffortTypeExternalBuffer."Forecast Unit Cost (LCY)", EffortTypeExternalBuffer."Forecast Total Cost (LCY)");
-
         if EffortTypePar."Use Diff. in Rem Budget" then
             EffortTypeExternalBuffer."Difference (LCY)" := EffortTypeExternalBuffer."Plan Total Cost (LCY)" - EffortTypeExternalBuffer."Actual Total Cost (LCY)"
         else
@@ -1588,7 +1585,6 @@ page 50013 "HISJob Cockpit"
         EffortTypeInternalBuffer."Actual Total Cost (LCY)" := ActualAmtPar;
         CalcPriceByQtyTotal(EffortTypeInternalBuffer."Actual Qty.", EffortTypeInternalBuffer."Actual Total Cost (LCY)", EffortTypeInternalBuffer."Actual Unit Cost (LCY)");
 
-        CalcForeCastByEffortType(EffortTypePar, EffortTypeInternalBuffer."Forecast Qty.", EffortTypeInternalBuffer."Forecast Unit Cost (LCY)", EffortTypeInternalBuffer."Forecast Total Cost (LCY)");
         EffortTypeInternalBuffer.Insert(true);
     end;
 
@@ -1606,7 +1602,6 @@ page 50013 "HISJob Cockpit"
         EffortRangeBuffer."Actual Total Cost (LCY)" := ActualAmtPar;
         CalcPriceByQtyTotal(EffortRangeBuffer."Actual Qty.", EffortRangeBuffer."Actual Total Cost (LCY)", EffortRangeBuffer."Actual Unit Cost (LCY)");
 
-        CalcForeCastSOP(EffortRangePar, EffortRangeBuffer."Forecast Qty.", EffortRangeBuffer."Forecast Unit Cost (LCY)", EffortRangeBuffer."Forecast Total Cost (LCY)");
         EffortRangePar.Insert(true);
     end;
 
@@ -1625,7 +1620,6 @@ page 50013 "HISJob Cockpit"
         EffortTypeTravelCostBuffer."Actual Total Cost (LCY)" := ActualAmtPar;
         CalcPriceByQtyTotal(EffortTypeTravelCostBuffer."Actual Qty.", EffortTypeTravelCostBuffer."Actual Total Cost (LCY)", EffortTypeTravelCostBuffer."Actual Unit Cost (LCY)");
 
-        CalcForeCastByEffortType(EffortTypePar, EffortTypeTravelCostBuffer."Forecast Qty.", EffortTypeTravelCostBuffer."Forecast Unit Cost (LCY)", EffortTypeTravelCostBuffer."Forecast Total Cost (LCY)");
         EffortTypeTravelCostBuffer.Insert(true);
     end;
 
@@ -1726,30 +1720,6 @@ page 50013 "HISJob Cockpit"
         PSAJobPSPLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
         PSAJobPSPLineLoc.CalcSums("Total Price (LCY)");
         exit(PSAJobPSPLineLoc."Total Price (LCY)");
-    end;
-
-    local procedure CalcForeCastByEffortType(EffortTypePar: Record HISEffortType; var QtyVar: Decimal; var UnitCostVar: Decimal; var TotalCostVar: Decimal)
-    var
-        JobForecastDetailLineLoc: Record HISJobForecastDetailLine;
-    begin
-        QtyVar := 0;
-        UnitCostVar := 0;
-        TotalCostVar := 0;
-        if JobForecastHeader."No." = '' then
-            exit;
-
-        JobForecastDetailLineLoc.Reset();
-        JobForecastDetailLineLoc.SetRange("Job Forecast No.", JobForecastHeader."No.");
-        JobForecastDetailLineLoc.SetRange("Effort Type Code", EffortTypePar.Code);
-        // START KVS014.stw
-        JobForecastDetailLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
-        // STOP KVS014.stw
-        // START KVS007.stw
-        JobForecastDetailLineLoc.CalcSums("H EAC", FCTotalCostWithOhLCY);
-        QtyVar := JobForecastDetailLineLoc."H EAC";
-        TotalCostVar := JobForecastDetailLineLoc.FCTotalCostWithOhLCY;
-        // STOP KVS007.stw
-        CalcPriceByQtyTotal(QtyVar, TotalCostVar, UnitCostVar);
     end;
 
     local procedure CalcOpenOrderValueLCY(pJobNo: Code[20]): Decimal

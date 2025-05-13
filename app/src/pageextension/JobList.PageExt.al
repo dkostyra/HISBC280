@@ -385,6 +385,7 @@ pageextension 50038 HISJobList extends "Job List"
                 trigger OnAction()
                 begin
                     Rec.HISStartForecastProcess();
+                    CurrPage.Update(false);
                 end;
             }
         }
