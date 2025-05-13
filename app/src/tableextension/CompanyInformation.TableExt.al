@@ -36,6 +36,16 @@ tableextension 50017 "HISCompany Information" extends "Company Information"
             Caption = 'Enable Advance Entries on Adv. Invoice', Comment = 'Anzahlungsposten auf AZ Rechnungen aktivieren';
             DataClassification = CustomerContent;
         }
+        field(50006; "HISHideCompanyAddress"; Boolean)
+        {
+            Caption = 'Hide Company Address on Doc. Header', Comment = 'Firmenadresse im Belegkopf nicht anzeigen';
+            DataClassification = CustomerContent;
+        }
+        field(50007; "HISHideVATInfoInDocLines"; Boolean)
+        {
+            Caption = 'Hide VAT Info in Document Lines', Comment = 'MwSt.-Satz in Belegzeilen nicht anzeigen';
+            DataClassification = CustomerContent;
+        }
         field(50010; "House Number"; Text[10])
         {
             Caption = 'House Number';
