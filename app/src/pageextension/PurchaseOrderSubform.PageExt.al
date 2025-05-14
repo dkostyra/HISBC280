@@ -183,6 +183,41 @@ pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
                 end;
             }
         }
+        addfirst("F&unctions")
+        {
+            group(HISDescription)
+            {
+                Caption = 'Description ...';
+
+                action(HISKeepDescription)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Keep Description';
+                    ToolTip = 'Saves the value, so that the user is not asked if the purchase lines have to be recreated.';
+                    Image = Description;
+                    trigger OnAction()
+                    var
+                        SingleInstanceManagement: Codeunit HISSingleInstanceManagement;
+                    begin
+                        SingleInstanceManagement.SetDecision(Enum::HISDescriptionChoice::KeepDescription);
+                    end;
+                }
+                action(HISOverwriteDescription)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Overwrite Description';
+                    ToolTip = 'Saves the value, so that the user is not asked if the purchase lines have to be recreated.';
+                    Image = UpdateDescription;
+
+                    trigger OnAction()
+                    var
+                        SingleInstanceManagement: Codeunit HISSingleInstanceManagement;
+                    begin
+                        SingleInstanceManagement.SetDecision(Enum::HISDescriptionChoice::OverwriteDescription);
+                    end;
+                }
+            }
+        }
         addlast("F&unctions")
         {
             // This function substitutes the modification on Field "KVSPSAPurch. Inv. Led. Entries" OnDrillDown (function KVSPSAShowPurchInvLederEntries)
