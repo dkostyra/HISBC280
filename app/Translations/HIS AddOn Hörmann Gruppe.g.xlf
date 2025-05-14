@@ -17878,6 +17878,31 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Order Subform - Action HISEquipment Group - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1064808063 - Action 961016440 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+          <source>Description ...</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Order Subform - Action HISDescription - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1064808063 - Action 2478828337 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+          <source>Saves the value, so that the user is not asked if the purchase lines have to be recreated.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Order Subform - Action HISKeepDescription - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1064808063 - Action 2478828337 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+          <source>Keep Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Order Subform - Action HISKeepDescription - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1064808063 - Action 2992903377 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+          <source>Saves the value, so that the user is not asked if the purchase lines have to be recreated.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Order Subform - Action HISOverwriteDescription - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1064808063 - Action 2992903377 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+          <source>Overwrite Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Order Subform - Action HISOverwriteDescription - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1064808063 - Action 1797425271 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Update Work Package and Qty. from Purch. Inv. Ledger Entry</source>
           <note from="Developer" annotates="general" priority="2"></note>
