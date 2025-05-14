@@ -4,4 +4,8 @@ enumextension 50008 HISKVSKBADocumentTableType extends KVSKBADocumentTableType
     {
         Caption = 'HISFooterTable', Locked = true;
     }
+    value(50001; HISAdvPaymentsList)
+    {
+        Caption = 'HISAdvPaymentsList', Locked = true;
+    }
 }

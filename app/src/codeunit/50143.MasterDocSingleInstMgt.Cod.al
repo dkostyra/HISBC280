@@ -11,6 +11,7 @@ codeunit 50143 "HISMasterDocSingleInstMgt"
         GlobalPrintListOfTotals: Boolean;
         GlobalHidePrices: Boolean;
         GlobalPrintInvoicedPositionsOnly: Boolean;
+        GlobalShowAdvance: Boolean;
         GlobalQuantityType: Option;
         GlobalPrintJobNoInLines: Boolean;
 
@@ -64,6 +65,16 @@ codeunit 50143 "HISMasterDocSingleInstMgt"
     internal procedure GetPrintInvoicedPositionsOnly(): Boolean
     begin
         exit(GlobalPrintInvoicedPositionsOnly);
+    end;
+
+    internal procedure SetShowAdvance(NewValue: Boolean)
+    begin
+        GlobalShowAdvance := NewValue;
+    end;
+
+    internal procedure GetShowAdvance(): Boolean
+    begin
+        exit(GlobalShowAdvance);
     end;
 
     internal procedure SetQuantityType(NewValue: Option)

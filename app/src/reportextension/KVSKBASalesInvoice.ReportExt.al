@@ -6,7 +6,8 @@ reportextension 50006 HISKVSKBASalesInvoice extends KVSKBASalesInvoice
         {
             trigger OnBeforePreDataItem()
             begin
-                SingleInstanceMgt.SetPrintInvoicedPositionsOnly(PrintInvoicedPositionsOnly);
+                SingleInstanceMgt.SetPrintInvoicedPositionsOnly(HISPrintInvoicedPositionsOnly);
+                SingleInstanceMgt.SetShowAdvance(HISShowAdvance);
             end;
         }
     }
@@ -17,7 +18,7 @@ reportextension 50006 HISKVSKBASalesInvoice extends KVSKBASalesInvoice
         {
             addlast(Options)
             {
-                field(PrintInvoicedPositionsOnlyField; PrintInvoicedPositionsOnly)
+                field(HISPrintInvoicedPositionsOnlyField; HISPrintInvoicedPositionsOnly)
                 {
                     ApplicationArea = All;
                     Caption = 'Print invoiced positions only', Comment = 'Nur abgerechnete Positionen andrucken';
@@ -26,17 +27,30 @@ reportextension 50006 HISKVSKBASalesInvoice extends KVSKBASalesInvoice
 
                     trigger OnValidate()
                     begin
-                        if GlobalShowZeroQuantityLines and PrintInvoicedPositionsOnly then
+                        if GlobalShowZeroQuantityLines and HISPrintInvoicedPositionsOnly then
                             Error(PrintInvoicedPositionsOnlyErr);
                     end;
+                }
+                field(HISShowAdvanceField; HISShowAdvance)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Show Advance Entries', Comment = 'Anzahlungsposten anzeigen';
+                    ToolTip = ' ', Locked = true;
+                    Visible = HISShowAdvanceVisible;
                 }
             }
         }
 
+        trigger OnOpenPage()
+        begin
+            CompanyInformation.GetRecordOnce();
+            HISShowAdvanceVisible := CompanyInformation.HISEnableAdvEntriesOnInv;
+        end;
+
         trigger OnClosePage()
         begin
-            if GlobalShowZeroQuantityLines and PrintInvoicedPositionsOnly then begin
-                PrintInvoicedPositionsOnly := false;
+            if GlobalShowZeroQuantityLines and HISPrintInvoicedPositionsOnly then begin
+                HISPrintInvoicedPositionsOnly := false;
                 Error(PrintInvoicedPositionsOnlyErr);
             end;
         end;
@@ -48,7 +62,10 @@ reportextension 50006 HISKVSKBASalesInvoice extends KVSKBASalesInvoice
     end;
 
     var
+        CompanyInformation: Record "Company Information";
         SingleInstanceMgt: Codeunit HISMasterDocSingleInstMgt;
-        PrintInvoicedPositionsOnly: Boolean;
+        HISPrintInvoicedPositionsOnly: Boolean;
+        HISShowAdvance: Boolean;
+        HISShowAdvanceVisible: Boolean;
         PrintInvoicedPositionsOnlyErr: Label 'Option print invoiced positions only cannot be combined with option print zero quantity lines.', Comment = 'Die Option nur abgerechnete Positionen andrucken kann nicht mit der Option Preise mit Menge 0 drucken kombiniert werden.';
 }
