@@ -69,7 +69,7 @@ tableextension 50020 "HISUser Setup" extends "User Setup"
                     if HISResponsibilityCenterFilter = '' then
                         HISResponsibilityCenterFilter := rRespCenter.Code
                     else
-                        HISResponsibilityCenterFilter := CopyStr(HISResponsibilityCenterFilter + '|' + rRespCenter.Code, 1, StrLen(HISResponsibilityCenterFilter));
+                        HISResponsibilityCenterFilter := CopyStr(HISResponsibilityCenterFilter + '|' + rRespCenter.Code, 1, MaxStrLen(HISResponsibilityCenterFilter));
                 end;
             end;
         }

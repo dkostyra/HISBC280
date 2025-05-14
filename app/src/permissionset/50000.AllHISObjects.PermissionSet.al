@@ -161,6 +161,8 @@ permissionset 50000 HISAllHISObjects
         tabledata "Equipment Location" = RIMD,
         table "HISAdvanceImport" = X,
         tabledata "HISAdvanceImport" = RIMD,
+        table "HISTimeSheet Import Mapping" = X,
+        tabledata "HISTimeSheet Import Mapping" = RIMD,
         codeunit "Ext. JobEvaluationJnlPost Line" = X,
         codeunit "Ext. PSA Job PSP Line Template" = X,
         codeunit "Ext. Release Purchase Document" = X,

@@ -212,7 +212,9 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
                 Image = ContactReference;
             }
         }
-        addafter(Reopen)
+        //addafter(Reopen)
+
+        addfirst("F&unctions")
         {
             group(HISEditGroup)
             {
@@ -255,6 +257,17 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
                         end;
                     end;
                 }
+            }
+        }
+        addfirst(Category_Process)
+        {
+            actionref(HISFinishENtryPromoted; "HISFinish Entry")
+            {
+
+            }
+            actionref(HISEditDocumentPromoted; "HISEdit Document")
+            {
+
             }
         }
         addlast("F&unctions")

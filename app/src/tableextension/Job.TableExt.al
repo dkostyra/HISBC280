@@ -51,7 +51,8 @@ tableextension 50038 HISJob extends Job
                 // Prio 2: Einstellung Debitor    
                 if Rec."KVSPSAResponsibility Center" = '' then
                     if Customer.Get(Rec."Sell-to Customer No.") then
-                        Rec."KVSPSAResponsibility Center" := UserSetupMgt.GetRespCenter(6, Customer."Responsibility Center");
+                        if Customer."Responsibility Center" <> '' then
+                            Rec."KVSPSAResponsibility Center" := UserSetupMgt.GetRespCenter(6, Customer."Responsibility Center");
             end;
         }
         modify(Status)

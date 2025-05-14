@@ -77,11 +77,11 @@ report 50008 "HISOrder Opening"
 
                 PlaceOfPerformance := "Ship-to Name";
                 if "Ship-to Address" <> '' then
-                    PlaceOfPerformance := Copystr(StrSubstNo('%1, %2', PlaceOfPerformance, "Ship-to Address"), 1, strlen(PlaceOfPerformance));
+                    PlaceOfPerformance := Copystr(StrSubstNo('%1, %2', PlaceOfPerformance, "Ship-to Address"), 1, Maxstrlen(PlaceOfPerformance));
                 if "Ship-to Address 2" <> '' then
-                    PlaceOfPerformance := CopyStr(StrSubstNo('%1, %2', PlaceOfPerformance, "Ship-to Address 2"), 1, strlen(PlaceOfPerformance));
+                    PlaceOfPerformance := CopyStr(StrSubstNo('%1, %2', PlaceOfPerformance, "Ship-to Address 2"), 1, Maxstrlen(PlaceOfPerformance));
                 if "Ship-to City" <> '' then
-                    PlaceOfPerformance := CopyStr(StrSubstNo('%1, %2 %3', PlaceOfPerformance, "Ship-to Post Code", "Ship-to City"), 1, strlen(PlaceOfPerformance));
+                    PlaceOfPerformance := CopyStr(StrSubstNo('%1, %2 %3', PlaceOfPerformance, "Ship-to Post Code", "Ship-to City"), 1, Maxstrlen(PlaceOfPerformance));
             end;
         }
         dataitem(StaticData; "Integer")
