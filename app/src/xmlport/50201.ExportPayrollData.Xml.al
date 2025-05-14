@@ -4,7 +4,7 @@ xmlport 50201 "HISExport Payroll Data"
     FormatEvaluate = Xml;
     Encoding = UTF8;
     XmlVersionNo = V10;
-    Direction = Import;
+    Direction = Export;
 
     UseDefaultNamespace = true;
     //UseDefaultNamespace = true;
@@ -66,7 +66,7 @@ xmlport 50201 "HISExport Payroll Data"
 
     trigger OnInitXmlPort()
     begin
-        HISMgt.InsertSAPProtocol('PAYDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, 'Incoming Request', 0);
+        HISMgt.InsertSAPProtocol('PAYDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, 'Incoming Request for XMLPort', 0);
         iTransNo := HISMgt.GetNextSAPTransNo('PAYDATA');
     end;
 

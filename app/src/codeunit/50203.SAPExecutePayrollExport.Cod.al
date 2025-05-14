@@ -1,6 +1,7 @@
 codeunit 50203 "HISSAP Execute Payroll Export"
 {
     var
+        HISMgt: Codeunit "HIS Management";
         C_NoRecordsFoundError: Label 'No records found for export';
         C_ParameterErr: Label 'The Paramter DatePar and AccUnitPar must have a value';
         C_XMLError: Label 'The imported XML structure could not be transfered.';
@@ -30,7 +31,7 @@ codeunit 50203 "HISSAP Execute Payroll Export"
             end;
 
         SAPInterfaceSetupLoc.CheckInterfaceAdmin();
-
+        HISMgt.InsertSAPProtocol('PAYDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, 'Starting Payroll Export', 0);
         // Convert DatePar from DataType text to date
         // Format value for DatePar = MMYYYY
         DayLoc := 1;
@@ -45,9 +46,15 @@ codeunit 50203 "HISSAP Execute Payroll Export"
             ExportPayrollDataVar.SetTableView(SAPPayrollDataExpBufferLoc);
             if ExportPayrollDataVar.Export() then
                 exit(true)
-            else
+            else begin
+                HISMgt.InsertSAPProtocol('PAYDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, 'Error: XMLPort failed.', 0);
+                Commit();
                 Error(C_XMLError);
-        end else
+            end;
+        end else begin
+            HISMgt.InsertSAPProtocol('PAYDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, 'Error: No Data found', 0);
+            Commit();
             Error(C_NoRecordsFoundError);
+        end;
     end;
 }
