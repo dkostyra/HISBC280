@@ -1569,6 +1569,8 @@ page 50013 "HISJob Cockpit"
             EffortTypeExternalBuffer."Difference (LCY)" := 0;
 
         EffortTypeExternalBuffer.Insert(true);
+        CalcForeCastSOP(EffortRangePar, EffortRangeBuffer."Forecast Qty.", EffortRangeBuffer."Forecast Unit Cost (LCY)", EffortRangeBuffer."Forecast Total Cost (LCY)");
+        EffortRangeBuffer.Insert(true);
     end;
 
     local procedure AddInHouseEffort(EffortTypePar: Record HISEffortType; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)

@@ -118,7 +118,7 @@ codeunit 50160 HISInterfacePSATempVision
         JobLedgerEntry: Record "Job Ledger Entry";
     begin
         JobLedgerEntry.Get(EntryNo);
-        JobLedgerEntry.KVSPSATVTransferredTempVision := TransferredTimeStamp;
+        JobLedgerEntry.HISTransToPSATempVisionDT := TransferredTimeStamp;
         JobLedgerEntry.Modify();
     end;
 

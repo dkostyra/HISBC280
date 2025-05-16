@@ -164,7 +164,7 @@ report 50039 "HISJob Evaluation 2 Excel"
         TempExcelBuf.Init();
         TempExcelBuf.Validate("Row No.", RowNo);
         TempExcelBuf.Validate("Column No.", ColumnNo);
-        TempExcelBuf."Cell Value as Text" := CopyStr(CellValue, 1, Strlen(TempExcelBuf."Cell Value as Text"));
+        TempExcelBuf."Cell Value as Text" := CopyStr(CellValue, 1, MaxStrlen(TempExcelBuf."Cell Value as Text"));
         TempExcelBuf.Formula := '';
         TempExcelBuf.Bold := Bold;
         TempExcelBuf.Underline := UnderLine;

@@ -311,6 +311,9 @@ codeunit 50159 HISUpgradeStep2
                 PayLine."Invoice Line No." := AdvLine."Source Line No.";
                 PayLine."Invoice No." := AdvLine."Advance Invoice No.";
                 PayLine."Invoice Type" := PayLine."Invoice Type"::"G/L Account";
+#pragma warning disable AL0432
+                PayLine."HISG/L Account No." := AdvLine."HISG/L Account No.";
+#pragma warning restore
                 PayLine."Is Milestone" := AdvLine."KVSPSAADVMilestone passed";
                 PayLine."Job No." := AdvLine."Job No.";
                 PayLine."Job Responsible" := AdvLine."Person Responsible";

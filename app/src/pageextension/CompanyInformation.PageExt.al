@@ -45,6 +45,18 @@ pageextension 50001 "HISCompany Information" extends "Company Information"
                 {
                     ApplicationArea = All;
                 }
+                field(HISHideCompanyAddress; Rec.HISHideCompanyAddress)
+                {
+                    ApplicationArea = All;
+                }
+                field(HISHideVATInfoInDocLines; Rec.HISHideVATInfoInDocLines)
+                {
+                    ApplicationArea = All;
+                }
+                field(HISEnableAdvEntriesOnInv; Rec.HISEnableAdvEntriesOnInv)
+                {
+                    ApplicationArea = All;
+                }
             }
         }
     }

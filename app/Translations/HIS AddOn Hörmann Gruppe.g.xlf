@@ -4158,15 +4158,30 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Parameter Field Name - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 2935986546 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Parameter Field Name 2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Parameter Field Name 2 - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2422338026 - Field 4135253528 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Parameter Field No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Parameter Field No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 2926292746 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Parameter Field No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Parameter Field No. 2 - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2422338026 - Field 923369236 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Parameter Field Value</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Parameter Field Value - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 2526641830 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Parameter Field Value 2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Parameter Field Value 2 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Field 1393553527 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Period Filter</source>
@@ -4204,7 +4219,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Status - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Field 2968160613 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>View Formula is only used for Export. Use for example "WHERE(field name=CONST(%1))". Placeholders: %1=Parameter Value, %6=Date Filter Value, %7=Period Filter Value</source>
+          <source>View Formula is only used for Export. Use for example "WHERE(field name=CONST(%1))". Placeholders: %1=Parameter Value, %2=Parameter Value 2, %6=Date Filter Value, %7=Period Filter Value</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field View Formula - Property ToolTip</note>
         </trans-unit>
@@ -7913,6 +7928,81 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISTimeCheckStage - Field Minimum Break (H.) - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3933512823 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>TimeSheet Import</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTimeSheet Import - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3933512823 - Field 3192175264 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTimeSheet Import - Field Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3933512823 - Field 1498446062 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Employee</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTimeSheet Import - Field Employee - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3933512823 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTimeSheet Import - Field Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3933512823 - Field 1333289741 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Hours</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTimeSheet Import - Field Hours - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3933512823 - Field 1908272084 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTimeSheet Import - Field Job No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3933512823 - Field 3961767479 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Resource No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTimeSheet Import - Field Resource No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3933512823 - Field 2189298821 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Package</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTimeSheet Import - Field Work Package - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3933512823 - Field 3587809642 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Package Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTimeSheet Import - Field Work Package Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3933512823 - Field 2260402711 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Package Incoming</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTimeSheet Import - Field Work Package Incoming - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 509034123 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>TimeSheet Import Mapping</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTimeSheet Import Mapping - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 509034123 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTimeSheet Import Mapping - Field Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 509034123 - Field 185091783 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Incoming Value</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTimeSheet Import Mapping - Field Incoming Value - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 509034123 - Field 1161213912 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Internal Value</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTimeSheet Import Mapping - Field Internal Value - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 509034123 - Field 1878130204 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTimeSheet Import Mapping - Field Type - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2693783241 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>User Responsibility</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -8693,6 +8783,51 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISKWPManagement - Method FindPDFFile - NamedType BEDILbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 544576170 - NamedType 3028499189" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Provided Services</source>
+          <note from="Developer" annotates="general" priority="2">Angearbeitete Leistung:</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType AdvPaymentServicesCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 544576170 - NamedType 4059573347" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contact Person</source>
+          <note from="Developer" annotates="general" priority="2">Ansprechpartner</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType ContactPersonCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 544576170 - NamedType 2633668645" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payment</source>
+          <note from="Developer" annotates="general" priority="2">Bezahlt am</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISAdvPaymentDateCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 544576170 - NamedType 3268688827" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Doc. No.</source>
+          <note from="Developer" annotates="general" priority="2">Belegnr.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISAdvPaymentDocumentNoCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 544576170 - NamedType 172847803" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Gross Amount</source>
+          <note from="Developer" annotates="general" priority="2">Betrag brutto</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISAdvPaymentGrossAmountCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 544576170 - NamedType 127655568" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Net Amount</source>
+          <note from="Developer" annotates="general" priority="2">Betrag netto</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISAdvPaymentNetAmountCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 544576170 - NamedType 3803266085" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Date</source>
+          <note from="Developer" annotates="general" priority="2">Datum</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISAdvPaymentPostingDateCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 544576170 - NamedType 402979208" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Advance Payments</source>
+          <note from="Developer" annotates="general" priority="2">Anzahlungen</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISAdvPaymentsCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 544576170 - NamedType 964585100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT Amount</source>
+          <note from="Developer" annotates="general" priority="2">MwSt. Betrag</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISAdvPaymentVATAmountCaptionLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 544576170 - NamedType 3834063547" size-unit="char" translate="yes" xml:space="preserve">
           <source>The maximum of %1 supported text blocks (%2) is reached.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -9002,6 +9137,11 @@
           <source>You are not allowed to enter, post or change times for resource %1.</source>
           <note from="Developer" annotates="general" priority="2">Sie dürfen für Ressource %1 keine Zeiten erfassen, buchen oder ändern.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISTimeManagement - Method CheckOtherResourceDimFilter - NamedType NoTimeEntryErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3933512823 - NamedType 355874264" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New data was found, please map missing values in table Timesheet Mapping (%1)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISTimeSheet Import - NamedType txtDataMissing</note>
         </trans-unit>
         <trans-unit id="Codeunit 1747147213 - Method 1343326635 - NamedType 1456561386" size-unit="char" translate="yes" xml:space="preserve">
           <source>Please check the Time Sheet, more than 24 hours have been recorded for at least 1 day.</source>
@@ -10672,6 +10812,11 @@
           <source>%1 for Header View Filter</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - Control Parameter Field Value - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3955040463 - Control 2526641830 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%2 for Header View Filter</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISExcel Mapping Card - Control Parameter Field Value 2 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3955040463 - Control 1393553527 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>%7 for Header View Filter, %7 for Line View Filter</source>
@@ -13108,6 +13253,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Incoming HR Cockpit Data Subf. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 4100395033 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>IncomingHRCockpitDataList</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page IncomingHRCockpitDataList - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4100395033 - Action 4125097576 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Card</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page IncomingHRCockpitDataList - Action Card - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2893123008 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Insurance Scopes of Coverage</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -14461,7 +14616,7 @@
         <trans-unit id="Report 3113622609 - ReportDataItem 2818324089 - Method 3715240 - NamedType 2499179930" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 Jobs %2</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Control 2 Excel - ReportDataItem Job - Method OnPostDataItem - NamedType ExcelFileName</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Control 2 Excel - Method CreateFilname - NamedType ExcelFileName</note>
         </trans-unit>
         <trans-unit id="Report 3113622609 - Control 2249016605 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Export Input Fields</source>
@@ -15532,6 +15687,11 @@
           <source>Parameter Value</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISX2Excel - Control Parameter Value - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2645057153 - Control 535282732 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Parameter Value 2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISX2Excel - Control Parameter Value 2 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 653138759 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Zerberus Sanction Check Log</source>
@@ -17628,10 +17788,40 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Order Subform - Action HISEquipment Group - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1064808063 - Action 961016440 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+          <source>Description ...</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Order Subform - Action HISDescription - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1064808063 - Action 2478828337 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+          <source>Saves the value, so that the user is not asked if the purchase lines have to be recreated.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Order Subform - Action HISKeepDescription - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1064808063 - Action 2478828337 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+          <source>Keep Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Order Subform - Action HISKeepDescription - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1064808063 - Action 2992903377 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+          <source>Saves the value, so that the user is not asked if the purchase lines have to be recreated.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Order Subform - Action HISOverwriteDescription - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1064808063 - Action 2992903377 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
+          <source>Overwrite Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Order Subform - Action HISOverwriteDescription - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1064808063 - Action 1797425271 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Update Work Package and Qty. from Purch. Inv. Ledger Entry</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Order Subform - Action HISUpdateWorkPackageAndQtyFromPurchInvLedgerEntry - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2787624114 - Action 3218716635 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4165496608">
+          <source>Excel Export/Import</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Price List - Action Excel Export/Import - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3624240641 - Action 185447725 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2033306735">
           <source>Excel Import/Export</source>
@@ -18032,6 +18222,21 @@
           <source>Certificate Picture</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field HISCertificate Picture - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3153959643 - Field 2029566398 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3469146285">
+          <source>Enable Advance Entries on Adv. Invoice</source>
+          <note from="Developer" annotates="general" priority="2">Anzahlungsposten auf AZ Rechnungen aktivieren</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field HISEnableAdvEntriesOnInv - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3153959643 - Field 308441541 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3469146285">
+          <source>Hide Company Address on Doc. Header</source>
+          <note from="Developer" annotates="general" priority="2">Firmenadresse im Belegkopf nicht anzeigen</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field HISHideCompanyAddress - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3153959643 - Field 3673479351 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3469146285">
+          <source>Hide VAT Info in Document Lines</source>
+          <note from="Developer" annotates="general" priority="2">MwSt.-Satz in Belegzeilen nicht anzeigen</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field HISHideVATInfoInDocLines - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3153959643 - Field 123988408 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3469146285">
           <source>MasterDoc Footer Variant</source>
@@ -23273,6 +23478,21 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISStatusSignal - EnumValue Yellow - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Enum 2294234439 - EnumValue 1498446062 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Employee</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISTimeSheetImportType - EnumValue Employee - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2294234439 - EnumValue 2818324089 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISTimeSheetImportType - EnumValue Job - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2294234439 - EnumValue 2189298821 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Package</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISTimeSheetImportType - EnumValue Work Package - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Enum 2897387214 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Time Source</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -23428,10 +23648,15 @@
           <note from="Developer" annotates="general" priority="2">Die Option nur abgerechnete Positionen andrucken kann nicht mit der Option Preise mit Menge 0 drucken kombiniert werden.</note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesInvoice - NamedType PrintInvoicedPositionsOnlyErr</note>
         </trans-unit>
-        <trans-unit id="ReportExtension 486871279 - Control 3279145892 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 1521724337">
+        <trans-unit id="ReportExtension 486871279 - Control 3049283862 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 1521724337">
           <source>Print invoiced positions only</source>
           <note from="Developer" annotates="general" priority="2">Nur abgerechnete Positionen andrucken</note>
-          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesInvoice - Control PrintInvoicedPositionsOnlyField - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesInvoice - Control HISPrintInvoicedPositionsOnlyField - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="ReportExtension 486871279 - Control 2938216459 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 1521724337">
+          <source>Show Advance Entries</source>
+          <note from="Developer" annotates="general" priority="2">Anzahlungsposten anzeigen</note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesInvoice - Control HISShowAdvanceField - Property Caption</note>
         </trans-unit>
         <trans-unit id="ReportExtension 1544162705 - Control 3279145892 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 3790759695">
           <source>Print invoiced positions only</source>

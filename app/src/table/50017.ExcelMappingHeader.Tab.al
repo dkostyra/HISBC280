@@ -68,7 +68,7 @@ table 50017 "HISExcel Mapping Header"
         field(10; "View Formula"; Text[250])
         {
             Caption = 'View Formula';
-            ToolTip = 'View Formula is only used for Export. Use for example "WHERE(field name=CONST(%1))". Placeholders: %1=Parameter Value, %6=Date Filter Value, %7=Period Filter Value';
+            ToolTip = 'View Formula is only used for Export. Use for example "WHERE(field name=CONST(%1))". Placeholders: %1=Parameter Value, %2=Parameter Value 2, %6=Date Filter Value, %7=Period Filter Value';
         }
         field(11; "Date Filter"; Text[100])
         {
@@ -198,6 +198,23 @@ table 50017 "HISExcel Mapping Header"
             Caption = 'Period Filter';
             OptionCaption = ' ,Day,Week,Month,Quarter,Year';
             OptionMembers = " ",Day,Week,Month,Quarter,Year;
+        }
+        field(36; "Parameter Field No. 2"; Integer)
+        {
+            Caption = 'Parameter Field No.';
+            TableRelation = Field."No." where(TableNo = field("Main Table No."));
+        }
+        field(37; "Parameter Field Name 2"; Text[100])
+        {
+            CalcFormula = lookup(Field.FieldName where(TableNo = field("Main Table No."),
+                                                        "No." = field("Parameter Field No. 2")));
+            Caption = 'Parameter Field Name 2';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(38; "Parameter Field Value 2"; Text[100])
+        {
+            Caption = 'Parameter Field Value 2';
         }
         field(40; "New Tab per Record"; Boolean)
         {

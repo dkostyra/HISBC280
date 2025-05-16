@@ -141,7 +141,7 @@ report 50096 "Fixed Asset - Book Value Adv."
                         Modify();
                     until Next() = 0;
 
-                FAClassFilter := CopyStr(GetFilter("FA Class Code"), 1, StrLen(FAClassFilter));
+                FAClassFilter := CopyStr(GetFilter("FA Class Code"), 1, MaxStrLen(FAClassFilter));
                 if GroupTotals = GroupTotals::"FA Class/Subclass" then
                     if FAClass.Find('-') then
                         repeat
@@ -322,7 +322,7 @@ report 50096 "Fixed Asset - Book Value Adv."
         FAFilter := CopyStr(FixedAssetDI.GetFilters, 1, MaxStrLen(FAFilter));
         MainHeadLineText := HeadLineTxt;
         if BudgetReport then
-            MainHeadLineText := CopyStr(StrSubstNo('%1 %2', MainHeadLineText, BudgetReportTxt), 1, StrLen(MainHeadLineText));
+            MainHeadLineText := CopyStr(StrSubstNo('%1 %2', MainHeadLineText, BudgetReportTxt), 1, MaxStrLen(MainHeadLineText));
         DeprBookText := StrSubstNo('%1%2 %3', DeprBook.TableCaption, ':', DeprBookCode);
         MakeGroupTotalText();
         FAGenReport.ValidateDates(StartingDate, EndingDate);
