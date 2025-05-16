@@ -14613,7 +14613,7 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Control 2 Excel - NamedType tNumFormat</note>
         </trans-unit>
-        <trans-unit id="Report 3113622609 - ReportDataItem 2818324089 - Method 3715240 - NamedType 2499179930" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 3113622609 - Method 3952523484 - NamedType 2499179930" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 Jobs %2</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Control 2 Excel - Method CreateFilname - NamedType ExcelFileName</note>
