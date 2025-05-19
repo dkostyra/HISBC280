@@ -18,18 +18,22 @@ codeunit 50014 "HISNonstockItemMgt"
 
     internal procedure OnAfterImportNSItem()
     var
-        Item: Record Item;
+        //Item: Record Item;
         NonstockItem: Record "Nonstock Item";
-        NonstockItem2: Record "Nonstock Item";
-        ItemNo: Code[20];
+        //NonstockItem2: Record "Nonstock Item";
+        //ItemNo: Code[20];
         ItemUpdateTxt: Label 'Updating Items: ####################1# ####################2#';
     begin
-        f.Open(ItemUpdateTxt);
+        if GuiAllowed then
+            f.Open(ItemUpdateTxt);
         NonstockItem.SetRange(HISTreated, false);
-        if NonstockItem.FindSet(true) then
+        if NonstockItem.FindLast() then
             repeat
-                f.Update(1, NonstockItem."Vendor No.");
-                f.Update(2, NonstockItem."Vendor Item No.");
+                if GuiAllowed then begin
+                    f.Update(1, NonstockItem."Vendor No.");
+                    f.Update(2, NonstockItem."Vendor Item No.");
+                end;
+                /* Kann nicht vorkommen, da Katalogartikel keine Duplikate (Vendor/VendorItemNo) zulassen.
                 ItemNo := '';
                 NonstockItem2.Reset();
                 NonstockItem2.SetCurrentKey("Vendor No.", "Vendor Item No.");
@@ -51,10 +55,14 @@ codeunit 50014 "HISNonstockItemMgt"
                     NonstockItem."Item No." := ItemNo;
                     NonstockItem.Modify();
                 end;
+                */
                 UpdateItemFromNonstock(NonstockItem);
-            until NonstockItem.Next() = 0;
+            until NonstockItem.Next(-1) = 0;
+        Commit();
+        NonstockItem.SetRange("Item No.", '<>%1', '');
         NonstockItem.ModifyAll(HISTreated, true);
-        f.Close();
+        if GuiAllowed then
+            f.Close();
     end;
 
     internal procedure UpdateItemFromNonstock(Nonstock2: Record "Nonstock Item")
@@ -63,11 +71,21 @@ codeunit 50014 "HISNonstockItemMgt"
         ItemTemplate: Record "Item Templ.";
         ItemUnitOfMeasure: Record "Item Unit of Measure";
         UnitOfMeasure: Record "Unit of Measure";
+        DirectCost: Decimal;
     begin
-        if not NewItem.Get(Nonstock2."Item No.") then
-            exit;
         if (Nonstock2."Vendor No." = '') or (Nonstock2."Vendor Item No." = '') then
             exit;
+        if not NewItem.Get(Nonstock2."Item No.") then begin
+            NewItem.SetCurrentKey("Vendor Item No.", "Vendor No.");
+            NewItem.SetRange("Vendor No.", Nonstock2."Vendor No.");
+            NewItem.SetRange("Vendor Item No.", Nonstock2."Vendor Item No.");
+            if not NewItem.FindFirst() then
+                exit
+            else begin
+                Nonstock2."Item No." := NewItem."No.";
+                Nonstock2.Modify();
+            end;
+        end;
 
         if not UnitOfMeasure.Get(Nonstock2."Unit of Measure") then begin
             UnitOfMeasure.Code := Nonstock2."Unit of Measure";
@@ -76,7 +94,10 @@ codeunit 50014 "HISNonstockItemMgt"
         if not ItemUnitOfMeasure.Get(Nonstock2."Item No.", Nonstock2."Unit of Measure") then begin
             ItemUnitOfMeasure."Item No." := Nonstock2."Item No.";
             ItemUnitOfMeasure.Code := Nonstock2."Unit of Measure";
-            ItemUnitOfMeasure."Qty. per Unit of Measure" := 1;
+            if Nonstock2."HISQty. per Unit of Measure" = 0 then
+                ItemUnitOfMeasure."Qty. per Unit of Measure" := 1
+            else
+                ItemUnitOfMeasure."Qty. per Unit of Measure" := Nonstock2."HISQty. per Unit of Measure";
             ItemUnitOfMeasure.Insert();
         end;
         // START KVS001.stw
@@ -91,14 +112,19 @@ codeunit 50014 "HISNonstockItemMgt"
                 NewItem."VAT Prod. Posting Group" := ItemTemplate."VAT Prod. Posting Group";
         end;
         // STOP KVS001.stw
+        if Nonstock2."Negotiated Cost" <> 0 then
+            DirectCost := Nonstock2."Negotiated Cost"
+        else
+            DirectCost := Nonstock2."Published Cost";
         NewItem.Description := Nonstock2.Description;
         NewItem.Validate(Description, NewItem.Description);
+        NewItem."Description 2" := Nonstock2."HISDescription 2";
         NewItem.Validate("Base Unit of Measure", Nonstock2."Unit of Measure");
         NewItem."Unit Price" := Nonstock2."Unit Price";
-        NewItem."Unit Cost" := Nonstock2."Negotiated Cost";
-        NewItem."Last Direct Cost" := Nonstock2."Negotiated Cost";
+        NewItem."Unit Cost" := DirectCost;
+        NewItem."Last Direct Cost" := DirectCost;
         if NewItem."Costing Method" = NewItem."Costing Method"::Standard then
-            NewItem."Standard Cost" := Nonstock2."Negotiated Cost";
+            NewItem."Standard Cost" := DirectCost;
         NewItem."Vendor No." := Nonstock2."Vendor No.";
         NewItem."Vendor Item No." := Nonstock2."Vendor Item No.";
         if Nonstock2."Net Weight" <> 0 then
@@ -116,6 +142,8 @@ codeunit 50014 "HISNonstockItemMgt"
             NewItem.GTIN := CopyStr(Nonstock2.HISGTIN, 1, 14);
 
         NewItem.Modify(true);
+        Nonstock2.HISTreated := true;
+        Nonstock2.Modify();
 
         if CheckLicensePermission(Database::"Item Vendor") then
             NonstockItemVend(Nonstock2);
@@ -201,6 +229,13 @@ codeunit 50014 "HISNonstockItemMgt"
     begin
         // ggfs. einschränken auf importiere Artikel oder ....?
         NonStock2.testfield("HISQty. per Unit of Measure");
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Catalog Item Management", OnCreateNewItemOnBeforeItemModify, '', false, false)]
+    local procedure TransferAdditionalFieldsOnCreateNewItem(var Item: Record Item; NonstockItem: Record "Nonstock Item")
+    begin
+        Item."Description 2" := NonstockItem."HISDescription 2";
+        Item.GTIN := CopyStr(NonstockItem.HISGTIN, 1, MaxStrLen(Item.GTIN));
     end;
 
     #region OldPriceLogic
@@ -327,12 +362,15 @@ codeunit 50014 "HISNonstockItemMgt"
     end;
 
     local procedure FindOrCreateNewPurchasePriceListHeader(NonstockItem: Record "Nonstock Item"; var PriceListHeader: Record "Price List Header"): Boolean
+    var
+        DescriptionLabel: Label 'Nonstock Import %1';
     begin
+        PriceListHeader.SetCurrentKey(Status, "Price Type", "Source Group", "Source Type", "Source No.", "Currency Code", "Starting Date", "Ending Date");
         PriceListHeader.SetRange("Source Group", Enum::"Price Source Group"::Vendor);
         PriceListHeader.SetRange("Source Type", Enum::"Price Source Type"::Vendor);
         PriceListHeader.SetRange("Source No.", NonstockItem."Vendor No.");
         PriceListHeader.SetFilter(Status, '<>%1', Enum::"Price Status"::Inactive);
-        PriceListHeader.SetFilter("Starting Date", '<%1|%2', WorkDate(), 0D);
+        PriceListHeader.SetFilter("Starting Date", '<=%1|%2', WorkDate(), 0D);
         PriceListHeader.SetFilter("Ending Date", '>=%1|%2', WorkDate(), 0D);
         if not PriceListHeader.FindLast() then begin
             PriceListHeader.Init();
@@ -345,6 +383,7 @@ codeunit 50014 "HISNonstockItemMgt"
             PriceListHeader.Validate("Price Includes VAT", false);
             PriceListHeader.Validate("Currency Code", '');
             PriceListHeader.Validate("Amount Type", Enum::"Price Amount Type"::Any);
+            PriceListHeader.Description := StrSubstNo(DescriptionLabel, CurrentDateTime);
             PriceListHeader.Insert(true);
             CheckPurchasePriceList(PriceListHeader);
             exit(false);
@@ -398,9 +437,9 @@ codeunit 50014 "HISNonstockItemMgt"
         PriceListLine.SetRange("KVSKBAPriceUnit(Purchase)", NonstockItem."HISQty. per Unit of Measure");
         PriceListLine.SetRange("Ending Date", 0D);
         if PriceListLine.FindLast() then begin
-            if PriceListLine."Direct Unit Cost" <> NonstockItem."Unit Price" then
+            if PriceListLine."Direct Unit Cost" <> DirectCost then
                 if (PriceListLine."Ending Date" = 0D) and ((PriceListLine."Starting Date" < WorkDate()) or (PriceListLine."Starting Date" = 0D)) then begin
-                    PriceListLine.Validate("Direct Unit Cost", NonstockItem."Unit Price");
+                    PriceListLine.Validate("Direct Unit Cost", DirectCost);
                     PriceListLine.Modify();
                 end else
                     CreateNewPurchasePriceListLine(PriceListHeader.Code, NonstockItem, DirectCost);

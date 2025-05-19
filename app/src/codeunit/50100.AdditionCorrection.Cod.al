@@ -44,7 +44,9 @@ codeunit 50100 "Addition Correction"
         ConfirmManagement: Codeunit "Confirm Management";
         UpdateAdditionManualSubscribers: Codeunit HISAdditionManualSubscribers;
         WithCheck: Boolean;
+        WithWindow: Boolean;
         CheckValuesQst: Label 'Do you want to check the values?';
+        ShowWindowQst: Label 'Do you want to see a progress window?';
 
     begin
         // needed for report, check before failing too late
@@ -58,13 +60,13 @@ codeunit 50100 "Addition Correction"
             exit;
 
         WithCheck := ConfirmManagement.GetResponseOrDefault(CheckValuesQst, true);
-
+        WithWindow := ConfirmManagement.GetResponseOrDefault(ShowWindowQst, false);
         AdditionSetup.OverheadLevel1NotInUnitCost := true;
         AdditionSetup.Modify();
 
         BindSubscription(UpdateAdditionManualSubscribers);
 
-        HandleJobLedgerEntries(WithCheck);
+        HandleJobLedgerEntries(WithCheck, WithWindow);
 
         UnbindSubscription(UpdateAdditionManualSubscribers);
         StartUpdateReport();
@@ -79,7 +81,7 @@ codeunit 50100 "Addition Correction"
         HISUpdateAddition.RunModal()
     end;
 
-    local procedure HandleJobLedgerEntries(WithCheck: Boolean)
+    local procedure HandleJobLedgerEntries(WithCheck: Boolean; WithWindow: Boolean)
     var
         AdditionSetup: Record HISAdditionSetup;
         OrgJobLedgerEntryRecordRef: RecordRef;
@@ -88,6 +90,7 @@ codeunit 50100 "Addition Correction"
         MyFilter: Text;
         LastEntryNo: integer;
         CurrEntryNo: Integer;
+        Window: Dialog;
     begin
         AdditionSetup.Get();
         AdditionSetup.TestField("Commit after every");
@@ -102,6 +105,10 @@ codeunit 50100 "Addition Correction"
 
         // Do portions until current Entry No equals last Entry No.              
         AdditionSetup.LockTable();
+        if WithWindow then begin
+            Window.Open('Last Entry %1, Current Entry %2');
+            Window.Update(1, LastEntryNo);
+        end;
         repeat
             MyFilter := StrSubstNo(FilterString, AdditionSetup."Last committed EntryNo" + 1, AdditionSetup."Last committed EntryNo" + AdditionSetup."Commit after every");
             OrgJobLedgerEntryRecordRef.SetView(MyFilter);
@@ -111,10 +118,14 @@ codeunit 50100 "Addition Correction"
                 until OrgJobLedgerEntryRecordRef.Next() = 0;
             EntryNoFieldRef := OrgJobLedgerEntryRecordRef.Field(1);
             CurrEntryNo := EntryNoFieldRef.Value;
+            if WithWindow then
+                Window.Update(2, CurrEntryNo);
             AdditionSetup."Last committed EntryNo" := CurrEntryNo;
             AdditionSetup.Modify();
             Commit();
         until CurrEntryNo = LastEntryNo;
+        if WithWindow then
+            Window.Close();
     end;
 
     local procedure UpdateResLedgerEntryFromJobLedgerEntry(JobLedgerEntry: Record "Job Ledger Entry")

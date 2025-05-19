@@ -11,6 +11,8 @@ codeunit 50033 HISUpgradeTagDefinition
     var
         UpgradeTag: Codeunit "Upgrade Tag";
     begin
+        if not UpgradeTag.HasUpgradeTag(ReplaceObsoleteFieldsinaWFTemplate()) then
+            UpgradeTag.SetUpgradeTag(ReplaceObsoleteFieldsinaWFTemplate());
         if not UpgradeTag.HasUpgradeTag(SetExtendedPurchasePrices()) then
             UpgradeTag.SetUpgradeTag(SetExtendedPurchasePrices());
         if not UpgradeTag.HasUpgradeTag(SetExtendedSalesPrices()) then
@@ -61,6 +63,13 @@ codeunit 50033 HISUpgradeTagDefinition
             UpgradeTag.SetUpgradeTag(SetHISInternalFromKVSKBAInternalForContact());
         if not UpgradeTag.HasUpgradeTag(CreateJobQueueForTempvision()) then
             UpgradeTag.SetUpgradeTag(CreateJobQueueForTempvision());
+    end;
+
+    internal procedure ReplaceObsoleteFieldsinaWFTemplate(): Code[250]
+    var
+        TagNameLok: Label 'Replaces obsolete Editing page IDs in aWF Templates';
+    begin
+        exit(TagNameLok);
     end;
 
     internal procedure CreateJobQueueForTempvision(): Code[250]
@@ -281,5 +290,6 @@ codeunit 50033 HISUpgradeTagDefinition
         PerCompanyUpgradeTags.Add(ReplaceObsoleteCreatedOnInaWF());
         PerCompanyUpgradeTags.Add(SetHISInternalFromKVSKBAInternalForContact());
         PerCompanyUpgradeTags.Add(CreateJobQueueForTempvision());
+        PerCompanyUpgradeTags.Add(ReplaceObsoleteFieldsinaWFTemplate());
     end;
 }

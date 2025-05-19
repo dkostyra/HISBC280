@@ -865,17 +865,4 @@ codeunit 50005 "HIS Management"
         Filename := FileMgt.GetSafeFileName(Companyname + FileName);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"No. Series", OnSetNoSeriesLineFilters, '', false, false)]
-    local procedure Test(var NoSeriesLine: Record "No. Series Line")
-    var
-        MyNoSer: Record "No. Series";
-    begin
-        // TODO HIS Remove, when error is fixed by MS
-        if MyNoSer.Get(NoSeriesLine.GetFilter("Series Code")) then
-            exit;
-
-        NoSeriesLine.SetRange("Series Code");
-
-
-    end;
 }
