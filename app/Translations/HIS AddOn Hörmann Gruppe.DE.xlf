@@ -16319,7 +16319,7 @@
         </trans-unit>
         <trans-unit id="Report 2778702216 - ReportLabel 1877187315" size-unit="char" translate="yes" xml:space="preserve">
           <source>Page</source>
-          <target>[Seite</target>
+          <target>Seite</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Fixed Asset - Book Value Adv. - ReportLabel PageLbl</note>
         </trans-unit>

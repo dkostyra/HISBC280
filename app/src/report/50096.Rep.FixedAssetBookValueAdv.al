@@ -260,11 +260,13 @@ report 50096 "Fixed Asset - Book Value Adv."
                     {
                         ApplicationArea = All;
                         Caption = 'Starting Date';
+                        ShowMandatory = true;
                     }
                     field(EndingDateFld; EndingDate)
                     {
                         ApplicationArea = All;
                         Caption = 'Ending Date';
+                        ShowMandatory = true;
                     }
                     field(GroupTotalsFld; GroupTotals)
                     {
