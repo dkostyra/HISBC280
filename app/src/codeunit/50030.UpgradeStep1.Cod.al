@@ -105,7 +105,8 @@ codeunit 50030 "HISUpgrade Step1"
         // Obsoletes Feld KVSKBAInternal ersetzen durch HISInternal
         SetHISInternalFromKVSKBAInternalForContact();
         // Create Job Queue Entries for TempVision
-        CreateJobQueueForTempvision();
+        //CreateJobQueueForTempvision();
+        ReplaceObsoleteFieldsinaWFTemplate();
 
         // ENDE
 
@@ -113,30 +114,53 @@ codeunit 50030 "HISUpgrade Step1"
             Message('Skript beendet');
     end;
 
-    local procedure CreateJobQueueForTempvision()
+    local procedure ReplaceObsoleteFieldsinaWFTemplate()
     var
-        JobQueueEntry: Record "Job Queue Entry";
+        aWFTemplate: Record "aWF - Workflow Template";
         UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
         UpgradeTag: Codeunit "Upgrade Tag";
+        ToDoTemplateDataTransfer: DataTransfer;
     begin
-        exit;
-        if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.CreateJobQueueForTempvision()) then
+        if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.ReplaceObsoleteFieldsinaWFTemplate()) then
             exit;
-        if CompanyName in ['Hörmann Automationsservice',
-                           'Hörmann Energy Solutions',
-                           'Hörmann Kommunikation Netze',
-                           'Hörmann Logistik',
-                           'Hörmann Logistik Systeme AT',
-                           'Hörmann Warnsysteme'] then begin
-            JobQueueEntry.ScheduleJobQueueEntryForLater(70000, CurrentDateTime, 'TEMPVISION', 'IMPORT');
-            JobQueueEntry.ScheduleJobQueueEntryForLater(70000, CurrentDateTime, 'TEMPVISION', 'EXPORT');
-            JobQueueEntry.ScheduleJobQueueEntryForLater(70001, CurrentDateTime, 'TEMPVISION', '');
-            JobQueueEntry.ScheduleJobQueueEntryForLater(70004, CurrentDateTime, 'TEMPVISION', '');
-            JobQueueEntry.ScheduleJobQueueEntryForLater(60000, CurrentDateTime, 'TEMPVISION', '');
-        end;
-        UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.CreateJobQueueForTempvision());
+
+        ToDoTemplateDataTransfer.SetTables(Database::"aWF - Workflow Template", Database::"aWF - Workflow Template");
+        ToDoTemplateDataTransfer.AddSourceFilter(aWFTemplate.FieldNo("Editing Form ID"), '6085706');
+        ToDoTemplateDataTransfer.AddConstantValue(51, aWFTemplate.FieldNo("Editing Form ID"));
+        ToDoTemplateDataTransfer.CopyFields();
+
+        Clear(ToDoTemplateDataTransfer);
+        ToDoTemplateDataTransfer.SetTables(Database::"aWF - Workflow Template", Database::"aWF - Workflow Template");
+        ToDoTemplateDataTransfer.AddSourceFilter(aWFTemplate.FieldNo("Editing Form ID"), '6085707');
+        ToDoTemplateDataTransfer.AddConstantValue(52, aWFTemplate.FieldNo("Editing Form ID"));
+        ToDoTemplateDataTransfer.CopyFields();
+
+        UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.ReplaceObsoleteFieldsinaWFTemplate());
     end;
 
+    /*    local procedure CreateJobQueueForTempvision()
+        var
+            JobQueueEntry: Record "Job Queue Entry";
+            UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
+            UpgradeTag: Codeunit "Upgrade Tag";
+        begin
+            if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.CreateJobQueueForTempvision()) then
+                exit;
+            if CompanyName in ['Hörmann Automationsservice',
+                               'Hörmann Energy Solutions',
+                               'Hörmann Kommunikation Netze',
+                               'Hörmann Logistik',
+                               'Hörmann Logistik Systeme AT',
+                               'Hörmann Warnsysteme'] then begin
+                JobQueueEntry.ScheduleJobQueueEntryForLater(70000, CurrentDateTime, 'TEMPVISION', 'IMPORT');
+                JobQueueEntry.ScheduleJobQueueEntryForLater(70000, CurrentDateTime, 'TEMPVISION', 'EXPORT');
+                JobQueueEntry.ScheduleJobQueueEntryForLater(70001, CurrentDateTime, 'TEMPVISION', '');
+                JobQueueEntry.ScheduleJobQueueEntryForLater(70004, CurrentDateTime, 'TEMPVISION', '');
+                JobQueueEntry.ScheduleJobQueueEntryForLater(60000, CurrentDateTime, 'TEMPVISION', '');
+            end;
+            UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.CreateJobQueueForTempvision());
+        end;
+    */
     local procedure SetHISInternalFromKVSKBAInternalForContact()
     var
         Cont: Record Contact;

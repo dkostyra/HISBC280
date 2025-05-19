@@ -14,7 +14,7 @@ codeunit 50123 UpdateNonstockFromExcelImport
         if Confirm(ConfirmLabel, true) then begin
             //GetItemNoFromExistigItemForImport(Rec);
             Commit();
-            if ImportSheet.RunModal() = Action::LookupCancel then begin
+            if ImportSheet.RunModal() <> Action::LookupOK then begin
                 Rec.DeleteAll();
                 Message(CancelLabel);
                 exit;
@@ -28,12 +28,13 @@ codeunit 50123 UpdateNonstockFromExcelImport
     local procedure UpdateNonstockItemFromImport(var ImpNonstock: Record HISNonstockItemImport)
     var
         NonstockItem: Record "Nonstock Item";
+        NonstockItemSetup: Record "Nonstock Item Setup";
         NoOfRecords: Integer;
         MyCounter: Integer;
         window: Dialog;
         WindowLbl: Label 'Importing #######1 of #######2 records';
     begin
-
+        NonstockItemSetup.Get();
         NoOfRecords := ImpNonstock.Count;
         if GuiAllowed then begin
             window.Open(WindowLbl);
@@ -48,19 +49,24 @@ codeunit 50123 UpdateNonstockFromExcelImport
                 NonstockItem.Reset();
                 Clear(NonstockItem);
                 if GetNonstockItem(NonstockItem, ImpNonstock."Vendor No.", ImpNonstock."Vendor Item No.") then
-                    UpdateNonstockItem(ImpNonstock, NonstockItem)
+                    UpdateNonstockItem(ImpNonstock, NonstockItem, NonstockItemSetup."HISUpdate Price only")
                 else
                     CreateNonstockItem(ImpNonstock, NonstockItem);
                 GetItemNoFromExistigItem(NonstockItem);
             until ImpNonstock.Next() = 0;
         if GuiAllowed then
             window.Close();
+        if NonstockItemSetup."HISImport Price List update" then
+            if MyCounter <> 0 then
+                Codeunit.Run(Codeunit::HISNonstockItemMgt);
     end;
 
     local procedure GetItemNoFromExistigItem(var NonstockItem: Record "Nonstock Item")
     var
         Item: Record Item;
     begin
+        if NonstockItem."Item No." <> '' then
+            exit;
         if (NonstockItem."Vendor Item No." = '') or (NonstockItem."Vendor No." = '') then
             exit;
         Item.SetCurrentKey("Vendor Item No.", "Vendor No.");
@@ -93,35 +99,48 @@ codeunit 50123 UpdateNonstockFromExcelImport
     begin
         NonstockItem.Init();
         NonstockItem.TransferFields(ImpNonstock, true);
+        NonstockItem.HISTreated := false;
         NonstockItem.Insert(true);
     end;
 
-    local procedure UpdateNonstockItem(ImpNonstock: Record HISNonstockItemImport; var NonstockItem: Record "Nonstock Item")
+    local procedure UpdateNonstockItem(ImpNonstock: Record HISNonstockItemImport; var NonstockItem: Record "Nonstock Item"; PriceOnly: Boolean)
     begin
+        if ImpNonstock."Negotiated Cost" <> 0 then
+            NonstockItem."Negotiated Cost" := ImpNonstock."Negotiated Cost";
+        if ImpNonstock."Published Cost" <> 0 then
+            NonstockItem."Published Cost" := ImpNonstock."Published Cost";
+        if ImpNonstock."Unit Price" <> 0 then
+            NonstockItem."Unit Price" := ImpNonstock."Unit Price";
+        NonstockItem.HISTreated := false;
+        if PriceOnly then begin
+            NonstockItem.Modify();
+            exit;
+        end;
+
+
         if ImpNonstock."Bar Code" <> '' then
             NonstockItem."Bar Code" := ImpNonstock."Bar Code";
         if ImpNonstock.Description <> '' then
             NonstockItem.Description := ImpNonstock.Description;
+        if ImpNonstock."HISDescription 2" <> '' then
+            NonstockItem."HISDescription 2" := ImpNonstock."HISDescription 2";
         if ImpNonstock."Gross Weight" <> 0 then
             NonstockItem."Gross Weight" := ImpNonstock."Gross Weight";
         if ImpNonstock."Manufacturer Code" <> '' then
             NonstockItem."Manufacturer Code" := ImpNonstock."Manufacturer Code";
-        if ImpNonstock."Negotiated Cost" <> 0 then
-            NonstockItem."Negotiated Cost" := ImpNonstock."Negotiated Cost";
         if ImpNonstock."Net Weight" <> 0 then
             NonstockItem."Net Weight" := ImpNonstock."Net Weight";
-        if ImpNonstock."Published Cost" <> 0 then
-            NonstockItem."Published Cost" := ImpNonstock."Published Cost";
         if ImpNonstock."Unit of Measure" <> '' then
             NonstockItem."Unit of Measure" := MapUnitOfMeasure(ImpNonstock."Unit of Measure");
-        if ImpNonstock."Unit Price" <> 0 then
-            NonstockItem."Unit Price" := ImpNonstock."Unit Price";
         if ImpNonstock."HISQty. per Unit of Measure" <> 0 then
-            NonstockItem."HISQty. per Unit of Measure" := ImpNonstock."HISQty. per Unit of Measure";
-        if ImpNonstock."HISDescription 2" <> '' then
-            NonstockItem."HISQty. per Unit of Measure" := ImpNonstock."HISQty. per Unit of Measure";
+            NonstockItem."HISQty. per Unit of Measure" := ImpNonstock."HISQty. per Unit of Measure"
+        else
+            if NonstockItem."HISQty. per Unit of Measure" = 0 then
+                NonstockItem."HISQty. per Unit of Measure" := 1;
+
         if ImpNonstock.HISGTIN <> '' then
             NonstockItem.HISGTIN := ImpNonstock.HISGTIN;
+
         NonstockItem.Modify();
     end;
 

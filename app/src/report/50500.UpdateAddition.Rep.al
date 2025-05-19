@@ -104,6 +104,16 @@ report 50500 HISUpdateAddition
                         Modify(false);
                     end;
                 }
+                dataitem(PSPLineInteger; Integer)
+                {
+                    MaxIteration = 1;
+                    DataItemTableView = sorting(Number);
+
+                    trigger OnAfterGetRecord()
+                    begin
+                        "PSA Job PSP-Header".UpdateBudgetQuantityForWBSLines();
+                    end;
+                }
 
                 trigger OnAfterGetRecord()
                 begin

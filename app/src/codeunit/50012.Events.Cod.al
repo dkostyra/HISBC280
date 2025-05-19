@@ -113,5 +113,12 @@ codeunit 50012 "HIS Events"
             if KVSPSAWorkPackage.KVSPSATVNoTransferToTempVision then
                 error(Err_WorkPackageNotAllowed, TimeSheetLine."KVSPSAWork Package Code", TimeSheetLine.TableCaption);
     end;
-}
 
+    [EventSubscriber(ObjectType::Table, Database::Job, OnBeforeSellToCustomerNoUpdated, '', false, false)]
+    local procedure Job_OnBeforeSellToCustomerNoUpdated(var Job: Record Job; var xJob: Record Job; CallingFieldNo: Integer; var IsHandled: Boolean; var SkipSellToContact: Boolean)
+    begin
+        if (Job."Sell-to Customer No." <> xJob."Sell-to Customer No.") then
+            if (xJob."KVSPSAResponsibility Center" <> '') and (Job."KVSPSAResponsibility Center" <> xJob."KVSPSAResponsibility Center") then
+                Job."KVSPSAResponsibility Center" := xJob."KVSPSAResponsibility Center";
+    end;
+}

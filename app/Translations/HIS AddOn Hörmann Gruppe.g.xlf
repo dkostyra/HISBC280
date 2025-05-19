@@ -8158,6 +8158,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Addition Correction - Method OnRun - NamedType CheckValuesQst</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2977387526 - Method 1665861916 - NamedType 553967211" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to see a progress window?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Addition Correction - Method OnRun - NamedType ShowWindowQst</note>
+        </trans-unit>
         <trans-unit id="Codeunit 53109582 - NamedType 1986319261" size-unit="char" translate="yes" xml:space="preserve">
           <source>You have no permission to release this document.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -8868,6 +8873,11 @@
           <note from="Developer" annotates="general" priority="2">%1 = Code of price list.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISNonstockItemMgt - Method CheckForDuplicatePrices - NamedType DuplicatePricesFoundMsg</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3630468970 - Method 1729404117 - NamedType 3093731364" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Nonstock Import %1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISNonstockItemMgt - Method FindOrCreateNewPurchasePriceListHeader - NamedType DescriptionLabel</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3630468970 - Method 4026405964 - NamedType 3350928328" size-unit="char" translate="yes" xml:space="preserve">
           <source>Updating Items: ####################1# ####################2#</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -9177,6 +9187,11 @@
           <source>Replace KVSPSACreatedAt with SystemCreatedAt in Agiles Workflow</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpgradeTagDefinition - Method ReplaceObsoleteCreatedOnInaWF - NamedType TagNameLok</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3282823319 - Method 3853370133 - NamedType 1180359359" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Replaces obsolete Editing page IDs in aWF Templates</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpgradeTagDefinition - Method ReplaceObsoleteFieldsinaWFTemplate - NamedType TagNameLok</note>
         </trans-unit>
         <trans-unit id="Codeunit 3282823319 - Method 775796989 - NamedType 1180359359" size-unit="char" translate="yes" xml:space="preserve">
           <source>Set HIS Internal from obsolete Field KVSKBA Internal for Contacts</source>
@@ -21017,6 +21032,36 @@
           <source>Vendor Name</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISNonstock Item - Field HISVendor Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3152974465 - Field 2782372019 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4003827319">
+          <source>Is this Field activated, the System tries to find an existing Item for the Nonstock Item by filtering the Items by Vendor No. and Vendor Item No. Deactivate for faster Import.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISNonstockItemSetup - Field HISConnect Item - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3152974465 - Field 2782372019 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4003827319">
+          <source>Connect exiting Items</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISNonstockItemSetup - Field HISConnect Item - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3152974465 - Field 1879939275 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4003827319">
+          <source>Creates or updates price lists for existing items when Nonstock Item Import with post processing Codeunit 50123 is executed. A new draft price list will be created in case no editable price list for this vendor was found. Deactivate for faster import.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISNonstockItemSetup - Field HISImport Price List update - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3152974465 - Field 1879939275 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4003827319">
+          <source>Import Price List update</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISNonstockItemSetup - Field HISImport Price List update - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3152974465 - Field 3994167774 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4003827319">
+          <source>Defines, how existing Nonstock Items will be updated. Is this Field is activated, only the Price Information will be updated on Nonstoch Items, otherwise all Fields will be updated. Activate for faster Import.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISNonstockItemSetup - Field HISUpdate Price only - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3152974465 - Field 3994167774 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4003827319">
+          <source>Import Prices only</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISNonstockItemSetup - Field HISUpdate Price only - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 780914711 - Field 3554471278 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2412684425">
           <source>Guarantee Statement No.</source>
