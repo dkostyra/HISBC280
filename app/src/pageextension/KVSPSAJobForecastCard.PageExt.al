@@ -120,25 +120,6 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
     }
     actions
     {
-        addafter(CreateForecast)
-        {
-            action(HISKVS_CreationBatch)
-            {
-                ApplicationArea = All;
-                Caption = 'Create Forecast Batch';
-                Ellipsis = true;
-                Image = CreateLinesFromJob;
-                RunObject = report "HISCreate Job Forecast Batch";
-            }
-            action("KVS_DeleteBatch#")
-            {
-                ApplicationArea = All;
-                Caption = 'Delete Open Forecasts';
-                Ellipsis = true;
-                Image = Delete;
-                RunObject = report "HISDelete Job Forecasts";
-            }
-        }
         addafter(Print)
         {
             action("HISExcel Export/Import")
@@ -177,9 +158,7 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
         }
         addfirst(Category_Report)
         {
-            actionref(HISJobReporting_Promoted; HISJobReporting)
-            {
-            }
+            actionref(HISJobReporting_Promoted; HISJobReporting) { }
         }
     }
 

@@ -38,17 +38,17 @@ tableextension 50038 HISJob extends Job
         {
             trigger OnAfterValidate()
             var
-                KVSPSAJobTemplate: Record "KVSPSAJob Template";
                 Customer: Record Customer;
+                KVSPSAJobTemplate: Record "KVSPSAJob Template";
                 UserSetupMgt: Codeunit "User Setup Management";
             begin
                 // Prio 1: Projektvorlage
                 if Rec."KVSPSAResponsibility Center" = '' then
-                    if KVSPSAJobTemplate.get(rec."KVSPSAPSP Job Template Code") then
+                    if KVSPSAJobTemplate.Get(Rec."KVSPSAPSP Job Template Code") then
                         if KVSPSAJobTemplate."HISResponsibility Center" <> '' then
                             Rec."KVSPSAResponsibility Center" := KVSPSAJobTemplate."HISResponsibility Center";
 
-                // Prio 2: Einstellung Debitor    
+                // Prio 2: Einstellung Debitor
                 if Rec."KVSPSAResponsibility Center" = '' then
                     if Customer.Get(Rec."Sell-to Customer No.") then
                         if Customer."Responsibility Center" <> '' then
@@ -72,7 +72,6 @@ tableextension 50038 HISJob extends Job
                     end;
                 end;
             end;
-
         }
         field(50000; "HISPostings Allowed Until"; Date)
         {
@@ -144,6 +143,11 @@ tableextension 50038 HISJob extends Job
             Caption = 'Lost';
             DataClassification = CustomerContent;
             Editable = false;
+        }
+        field(50006; HISForecastFinished; Boolean)
+        {
+            Caption = 'Forecast Finished';
+            DataClassification = CustomerContent;
         }
         field(50008; HISPriority; Option)
         {
@@ -235,15 +239,17 @@ tableextension 50038 HISJob extends Job
             DataClassification = CustomerContent;
             TableRelation = "HISBusiness Area";
         }
-        field(50041; "HISDimensionsInPSPmissing"; Boolean)
+        field(50041; HISDimensionsInPSPmissing; Boolean)
         {
+            CalcFormula = exist(KVSPSAJobPSPLine where(
+                "Job No." = field("No."),
+                "Version No." = field("KVSPSAActive Version No."),
+                Type = const("Work Package"),
+                "No." = filter(<> ''),
+                "Dimension Set ID" = const(0)));
             Caption = 'Dimensions in PSP missing';
+            Editable = false;
             FieldClass = FlowField;
-            CalcFormula = Exist("KVSPSAJobPSPLine" WHERE("Job No." = FIELD("No."),
-                                                    "Version No." = FIELD("KVSPSAActive Version No."),
-                                                    Type = CONST("Work Package"),
-                                                    "No." = FILTER(<> ''),
-                                                    "Dimension Set ID" = CONST(0)));
         }
         field(50050; "HISJob Content"; Text[250])
         {
@@ -425,7 +431,7 @@ tableextension 50038 HISJob extends Job
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50089; "HISNo. of Pick-Robots"; integer)
+        field(50089; "HISNo. of Pick-Robots"; Integer)
         {
             Caption = 'No. of Pick-Robots';
             DataClassification = CustomerContent;
@@ -467,7 +473,7 @@ tableextension 50038 HISJob extends Job
             DataClassification = CustomerContent;
             Editable = false;
         }
-        field(50101; "HISPartialFinalInvAgreement"; Boolean)
+        field(50101; HISPartialFinalInvAgreement; Boolean)
         {
             Caption = 'Partial Final Invoice Agreement';
             DataClassification = CustomerContent;
@@ -619,6 +625,7 @@ tableextension 50038 HISJob extends Job
     keys
     {
         key(HISKey1; HISLost) { }
+        key(HISKey2; HISForecastFinished) { }
     }
 
     trigger OnInsert()
@@ -649,23 +656,6 @@ tableextension 50038 HISJob extends Job
         NoSeriesCode: Code[20];
         InternalErrorErr: Label 'Internal Error. Parameter is not valid.';
 
-    internal procedure AssistEditWithoutWriting(JobVar: Record Job): Boolean
-    var
-        JobsSetup: Record "Jobs Setup";
-        SingleInstanceMgtLoc: Codeunit HISSingleInstanceManagement;
-        NoSeries: Codeunit "No. Series";
-        SelectedNumberSeries: Boolean;
-    begin
-        JobsSetup.Get();
-        JobsSetup.TestField("Job Nos.");
-        SelectedNumberSeries := NoSeries.LookupRelatedNoSeries(JobsSetup."Job Nos.", Rec."No. Series");
-        if SelectedNumberSeries then
-            SingleInstanceMgtLoc.SetJobNoSeries(Rec."No. Series")
-        else
-            SingleInstanceMgtLoc.SetJobNoSeries('');
-        exit(SelectedNumberSeries);
-    end;
-
     procedure GetIndividualFieldCaption2(IndividualFieldNumber: Integer): Text
     var
         IndividualFieldCaptionTxt: Label 'Individual Field %1';
@@ -683,6 +673,31 @@ tableextension 50038 HISJob extends Job
     procedure HISSetNoSeriesForNewJob(NewValue: Code[20])
     begin
         NoSeriesCode := NewValue;
+    end;
+
+    internal procedure AssistEditWithoutWriting(JobVar: Record Job): Boolean
+    var
+        JobsSetup: Record "Jobs Setup";
+        SingleInstanceMgtLoc: Codeunit HISSingleInstanceManagement;
+        NoSeries: Codeunit "No. Series";
+        SelectedNumberSeries: Boolean;
+    begin
+        JobsSetup.Get();
+        JobsSetup.TestField("Job Nos.");
+        SelectedNumberSeries := NoSeries.LookupRelatedNoSeries(JobsSetup."Job Nos.", Rec."No. Series");
+        if SelectedNumberSeries then
+            SingleInstanceMgtLoc.SetJobNoSeries(Rec."No. Series")
+        else
+            SingleInstanceMgtLoc.SetJobNoSeries('');
+        exit(SelectedNumberSeries);
+    end;
+
+    internal procedure CheckUserPermissionJobStatus()
+    var
+        UserSetup: Record "User Setup";
+    begin
+        UserSetup.Get(UserId);
+        UserSetup.TestField("HISSet Job Status to Completed", true);
     end;
 
     internal procedure CreateJobShipment(JobPar: Record Job)
@@ -725,6 +740,32 @@ tableextension 50038 HISJob extends Job
         end;
     end;
 
+    internal procedure HISShowChangeLogEntries()
+    var
+        ChangeLogEntry: Record "Change Log Entry";
+    begin
+        ChangeLogEntry.SetCurrentKey("Table No.", "Primary Key Field 1 Value");
+        ChangeLogEntry.Ascending(false);
+        ChangeLogEntry.FilterGroup(2);
+        ChangeLogEntry.SetRange("Table No.", Database::Job);
+        ChangeLogEntry.SetRange("Primary Key Field 1 Value", Rec."No.");
+        ChangeLogEntry.FilterGroup(0);
+        Page.RunModal(Page::"Change Log Entries", ChangeLogEntry);
+    end;
+
+    internal procedure HISStartForecastProcess()
+    var
+        Job: Record Job;
+    begin
+        Rec.TestField(HISForecastFinished, false);
+
+        Job := Rec;
+        Job.FilterGroup := 2;
+        Job.SetRecFilter();
+        Job.FilterGroup := 0;
+        Page.RunModal(Page::HISJobForecastWizard, Job);
+    end;
+
     local procedure CheckOpenPurchaseOrders()
     var
         PurchaseLineLoc: Record "Purchase Line";
@@ -736,14 +777,6 @@ tableextension 50038 HISJob extends Job
         PurchaseLineLoc.SetFilter("Outstanding Quantity", '<>0');
         if not PurchaseLineLoc.IsEmpty then
             Message(PurchOrdersExistMsg);
-    end;
-
-    internal procedure CheckUserPermissionJobStatus()
-    var
-        UserSetup: Record "User Setup";
-    begin
-        UserSetup.Get(UserId);
-        UserSetup.TestField("HISSet Job Status to Completed", true);
     end;
 
     local procedure GetIndividualFieldCaption(FieldNoPar: Integer): Text
@@ -764,18 +797,5 @@ tableextension 50038 HISJob extends Job
             6:
                 exit("HISIndividual Field Caption 6");
         end;
-    end;
-
-    internal procedure HISShowChangeLogEntries()
-    var
-        ChangeLogEntry: record "Change log entry";
-    begin
-        ChangeLogEntry.SETCURRENTKEY("Table No.", "Primary Key Field 1 Value");
-        ChangeLogEntry.ASCENDING(FALSE);
-        ChangeLogEntry.FILTERGROUP(2);
-        ChangeLogEntry.SETRANGE("Table No.", DATABASE::Job);
-        ChangeLogEntry.SETRANGE("Primary Key Field 1 Value", Rec."No.");
-        ChangeLogEntry.FILTERGROUP(0);
-        PAGE.RUNMODAL(PAGE::"Change Log Entries", ChangeLogEntry);
     end;
 }

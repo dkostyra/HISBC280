@@ -1,9 +1,9 @@
 report 50091 "HISSave Job Report To File"
 {
     ApplicationArea = All;
-    UsageCategory = None;
     Caption = 'Save Job Report To File';
     ProcessingOnly = true;
+    UsageCategory = None;
 
     dataset
     {
@@ -14,12 +14,9 @@ report 50091 "HISSave Job Report To File"
             trigger OnAfterGetRecord()
             var
                 JobLoc: Record Job;
-                JobReportingLoc: Report "HISJob Reporting";
+                JobReportingLoc: Report HISJobReporting;
                 TempBlob: Codeunit "Temp Blob";
                 MyOutstream: OutStream;
-                ClientFileNameLoc: Text;
-                ExtensionLoc: Text;
-                ServerfileNameLoc: Text;
             begin
 
                 JobLoc := Job;
@@ -206,9 +203,7 @@ report 50091 "HISSave Job Report To File"
         ReportLayoutTypeChoice: Enum HISReportLayoutTypeChoice;
         SaveAsFileType: Enum HISSaveAsFileType;
         ShowErrorKVSPSAJobAccSchCellCalcErrType: Enum KVSPSAJobAccSchCellCalcErrType;
-        C_ClientPathErr: Label 'Path %1 cannot be found.';
         C_EnterPathErr: Label 'Please enter path.';
-        C_FolderDlg: Label 'Save Job Reports to';
         DateFilter: Text;
         SaveToPath: Text;
 

@@ -22,12 +22,6 @@ codeunit 50610 "HISJob Reporting Subscribers"
     begin
         JobLoc := JobVar;
         JobLoc.SetRecFilter();
-        Report.Run(Report::"HISJob Reporting", true, true, JobLoc);
-    end;
-
-    [EventSubscriber(ObjectType::Page, Page::"Job Card", OnAfterActionEvent, HISProjectLabelConstr, false, false)]
-    local procedure PrintProjectLblConstrFolderFromPageJobCard(var Rec: Record Job)
-    begin
-        PrintProjectLblConstrFolder(Rec);
+        Report.Run(Report::HISJobReporting, true, true, JobLoc);
     end;
 }

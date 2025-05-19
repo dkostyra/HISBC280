@@ -14,7 +14,7 @@ table 50024 "HISAudit Header"
 
             trigger OnValidate()
             begin
-                TestField(Status, Status::Open);
+                TestStatusOpen();
             end;
         }
         field(2; Description; Text[250])
@@ -23,7 +23,7 @@ table 50024 "HISAudit Header"
 
             trigger OnValidate()
             begin
-                TestField(Status, Status::Open);
+                TestStatusOpen();
             end;
         }
         field(3; "Audit Type Code"; Code[20])
@@ -38,7 +38,7 @@ table 50024 "HISAudit Header"
                 AuditType: Record "HISAudit Type";
             begin
                 if not IsTemporary then begin
-                    TestField(Status, Status::Open);
+                    TestStatusOpen();
                     AuditLine.SetRange("Audit No.", "No.");
                     if AuditLine.FindFirst() then
                         if not Confirm(Text001, true, "No.") then
@@ -78,7 +78,7 @@ table 50024 "HISAudit Header"
             trigger OnValidate()
             begin
                 if not IsTemporary then begin
-                    TestField(Status, Status::Open);
+                    TestStatusOpen();
                     if "Audit Type" <> xRec."Audit Type" then
                         Validate("Audit Reference", '');
                 end;
@@ -102,7 +102,7 @@ table 50024 "HISAudit Header"
                 Job: Record Job;
                 Vendor: Record Vendor;
             begin
-                TestField(Status, Status::Open);
+                TestStatusOpen();
                 if "Audit Reference" = '' then
                     "Reference Name" := ''
                 else
@@ -137,14 +137,14 @@ table 50024 "HISAudit Header"
             Caption = 'Document Type';
             trigger OnValidate()
             begin
-                TestField(Status, Status::Open);
+                TestStatusOpen();
                 if "Document Type" <> xRec."Document Type" then
                     "Document No." := '';
                 if "Audit Type" = "Audit Type"::Customer then
-                    if "Document Type" in ["Document Type"::"Posted Purch. Invoice", "Document Type"::"Purchase Invoice", "Document Type"::"Purchase Rcpt.", "Document Type"::Quote, "Document Type"::"Purchase Order"] then
+                    if "Document Type" in [Enum::HISAuditDocumentType::"Posted Purch. Invoice", Enum::HISAuditDocumentType::"Purchase Invoice", Enum::HISAuditDocumentType::"Purchase Rcpt.", Enum::HISAuditDocumentType::Quote, Enum::HISAuditDocumentType::"Purchase Order"] then
                         Error(Text004, Format("Document Type"));
                 if "Audit Type" = "Audit Type"::Vendor then
-                    if "Document Type" in ["Document Type"::"Posted Sales Invoice", "Document Type"::"Sales Invoice", "Document Type"::"Sales Shipment"] then
+                    if "Document Type" in [Enum::HISAuditDocumentType::"Posted Sales Invoice", Enum::HISAuditDocumentType::"Sales Invoice", Enum::HISAuditDocumentType::"Sales Shipment"] then
                         Error(Text005, Format("Document Type"));
             end;
         }
@@ -200,8 +200,7 @@ table 50024 "HISAudit Header"
                 SalesShipHeader: Record "Sales Shipment Header";
                 JobNo: Code[20];
             begin
-
-                TestField(Status, Status::Open);
+                TestStatusOpen();
                 TestField("Audit Type");
 
                 if "Document No." <> '' then begin
@@ -215,7 +214,7 @@ table 50024 "HISAudit Header"
                 end;
                 if "Document No." <> '' then begin
                     case "Document Type" of
-                        "Document Type"::"Posted Purch. Invoice":
+                        Enum::HISAuditDocumentType::"Posted Purch. Invoice":
                             begin
                                 PurchInvHeader.Get("Document No.");
                                 PurchInvHeader.CalcFields(Amount);
@@ -252,9 +251,9 @@ table 50024 "HISAudit Header"
                                     if Job.Get("Job No.") then
                                         "Responsible Resource No." := Job."Person Responsible";
                             end;
-                        "Document Type"::"Purchase Invoice":
+                        Enum::HISAuditDocumentType::"Purchase Invoice":
                             begin
-                                PurchHeader.Get(PurchHeader."Document Type"::Invoice, "Document No.");
+                                PurchHeader.Get(Enum::"Purchase Document Type"::Invoice, "Document No.");
                                 PurchHeader.CalcFields(Amount);
                                 if (not IsTemporary) and ("Audit Reference" = '') then begin
                                     case "Audit Type" of
@@ -291,9 +290,9 @@ table 50024 "HISAudit Header"
                                         "Responsible Resource No." := Job."Person Responsible";
                             end;
 
-                        "Document Type"::Quote:
+                        Enum::HISAuditDocumentType::Quote:
                             begin
-                                PurchHeader.Get(PurchHeader."Document Type"::Quote, "Document No.");
+                                PurchHeader.Get(Enum::"Purchase Document Type"::Quote, "Document No.");
                                 PurchHeader.CalcFields(Amount);
                                 if (not IsTemporary) and ("Audit Reference" = '') then begin
                                     case "Audit Type" of
@@ -329,9 +328,9 @@ table 50024 "HISAudit Header"
                                     if Job.Get("Job No.") then
                                         "Responsible Resource No." := Job."Person Responsible";
                             end;
-                        "Document Type"::"Purchase Order":
+                        Enum::HISAuditDocumentType::"Purchase Order":
                             begin
-                                PurchHeader.Get(PurchHeader."Document Type"::Order, "Document No.");
+                                PurchHeader.Get(Enum::"Purchase Document Type"::Order, "Document No.");
                                 PurchHeader.CalcFields(Amount);
                                 if (not IsTemporary) and ("Audit Reference" = '') then begin
                                     case "Audit Type" of
@@ -368,7 +367,7 @@ table 50024 "HISAudit Header"
                                         "Responsible Resource No." := Job."Person Responsible";
                             end;
 
-                        "Document Type"::"Purchase Rcpt.":
+                        Enum::HISAuditDocumentType::"Purchase Rcpt.":
                             begin
                                 PurchRcptHeader.Get("Document No.");
                                 if (not IsTemporary) and ("Audit Reference" = '') then begin
@@ -398,7 +397,7 @@ table 50024 "HISAudit Header"
                                     if Job.Get("Job No.") then
                                         "Responsible Resource No." := Job."Person Responsible";
                             end;
-                        "Document Type"::"Posted Sales Invoice":
+                        Enum::HISAuditDocumentType::"Posted Sales Invoice":
                             begin
                                 SalesInvHeader.Get("Document No.");
                                 SalesInvHeader.CalcFields(Amount);
@@ -426,9 +425,9 @@ table 50024 "HISAudit Header"
                                 if Job.Get("Job No.") then
                                     "Responsible Resource No." := Job."Person Responsible";
                             end;
-                        "Document Type"::"Sales Invoice":
+                        Enum::HISAuditDocumentType::"Sales Invoice":
                             begin
-                                SalesHeader.Get(SalesHeader."Document Type"::Invoice, "Document No.");
+                                SalesHeader.Get(Enum::"Sales Document Type"::Invoice, "Document No.");
                                 SalesHeader.CalcFields(Amount);
                                 if (not IsTemporary) and ("Audit Reference" = '') then begin
                                     case "Audit Type" of
@@ -455,7 +454,7 @@ table 50024 "HISAudit Header"
                                     "Responsible Resource No." := Job."Person Responsible";
                             end;
 
-                        "Document Type"::"Sales Shipment":
+                        Enum::HISAuditDocumentType::"Sales Shipment":
                             begin
                                 SalesShipHeader.Get("Document No.");
                                 if (not IsTemporary) and ("Audit Reference" = '') then begin
@@ -495,9 +494,9 @@ table 50024 "HISAudit Header"
         field(9; "User ID"; Code[50])
         {
             Caption = 'User ID';
-            Editable = false;
             DataClassification = EndUserIdentifiableInformation;
-            TableRelation = user."User Name";
+            Editable = false;
+            TableRelation = User."User Name";
             ValidateTableRelation = false;
         }
         field(10; Status; Enum HISAuditStatus)
@@ -519,7 +518,7 @@ table 50024 "HISAudit Header"
                 if Status = Status::Released then begin
                     TestField("Audit Reference");
                     TestField(Description);
-                    if "Document Type" <> "Document Type"::Empty then
+                    if "Document Type" <> Enum::HISAuditDocumentType::Empty then
                         TestField("Document No.");
                     AuditLine.SetRange("Audit No.", "No.");
                     if AuditLine.FindSet() then begin
@@ -676,6 +675,11 @@ table 50024 "HISAudit Header"
             Clustered = true;
         }
         key(Key2; "Audit Type Code", "Audit Type", "Audit Reference") { }
+        key(Key3; "Audit Type", "Audit Reference", "Relevant to Assessment", Date, Optional, Status)
+        {
+            MaintainSqlIndex = false;
+            SumIndexFields = Rating;
+        }
     }
 
     trigger OnInsert()
@@ -688,7 +692,7 @@ table 50024 "HISAudit Header"
     var
         AuditLine: Record "HISAudit Line";
     begin
-        TestField(Status, Status::Open);
+        TestStatusOpen();
         AuditLine.SetRange("Audit No.", "No.");
         AuditLine.DeleteAll();
     end;
@@ -710,17 +714,17 @@ table 50024 "HISAudit Header"
         SalesShptLine: Record "Sales Shipment Line";
     begin
 
-        if "Document Type" = "Document Type"::"Purchase Invoice" then begin
+        if "Document Type" = Enum::HISAuditDocumentType::"Purchase Invoice" then begin
             PurchInvHeader.SetRange("Pre-Assigned No.", "Document No.");
             if PurchInvHeader.FindLast() then
                 DocNo := PurchInvHeader."No.";
         end;
-        if "Document Type" = "Document Type"::"Sales Invoice" then begin
+        if "Document Type" = Enum::HISAuditDocumentType::"Sales Invoice" then begin
             SalesInvHeader.SetRange("Pre-Assigned No.", "Document No.");
             if SalesInvHeader.FindLast() then
                 DocNo := SalesInvHeader."No.";
         end;
-        if "Document Type" = "Document Type"::"Purchase Rcpt." then begin
+        if "Document Type" = Enum::HISAuditDocumentType::"Purchase Rcpt." then begin
             PurchRcptLine.SetRange("Document No.", "Document No.");
             PurchRcptLine.SetFilter("Qty. Invoiced (Base)", '>%1', 0);
             if PurchRcptLine.FindFirst() then begin
@@ -730,7 +734,7 @@ table 50024 "HISAudit Header"
                     DocNo := PurchInvLine."Document No.";
             end;
         end;
-        if "Document Type" = "Document Type"::"Sales Shipment" then begin
+        if "Document Type" = Enum::HISAuditDocumentType::"Sales Shipment" then begin
             SalesShptLine.SetRange("Document No.", "Document No.");
             SalesShptLine.SetFilter("Qty. Invoiced (Base)", '>%1', 0);
             if SalesShptLine.FindFirst() then begin
@@ -741,7 +745,7 @@ table 50024 "HISAudit Header"
             end;
         end;
 
-        if "Document Type" in ["Document Type"::"Posted Purch. Invoice", "Document Type"::"Posted Sales Invoice"] then
+        if "Document Type" in [Enum::HISAuditDocumentType::"Posted Purch. Invoice", Enum::HISAuditDocumentType::"Posted Sales Invoice"] then
             DocNo := "Document No.";
     end;
 
@@ -759,7 +763,7 @@ table 50024 "HISAudit Header"
 
     procedure TestStatusOpen()
     begin
-        TestField(Status, Status::Open);
+        TestField(Status, Enum::HISAuditStatus::Open);
     end;
 
     local procedure SendAlertMail()

@@ -88,8 +88,9 @@ tableextension 50165 HISKVSPSAJobForecastLine extends "KVSPSAJob Forecast Line"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum(HISJobForecastDetailLine.FCOverheadLevel1LCY where("Job Forecast No." = field("Job Forecast No."),
-                                                                                            "Job Forecast Line No." = field("Line No.")));
+            CalcFormula = sum(HISJobForecastDetailLine.FCOverheadLevel1LCY where(
+                "Job Forecast No." = field("Job Forecast No."),
+                "Job Forecast Line No." = field("Line No.")));
             Caption = 'Forecast Detail Line Overhead Level 1 (LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -99,8 +100,9 @@ tableextension 50165 HISKVSPSAJobForecastLine extends "KVSPSAJob Forecast Line"
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum(HISJobForecastDetailLine.HISFCOverheadLevel2LCY where("Job Forecast No." = field("Job Forecast No."),
-                                                                                            "Job Forecast Line No." = field("Line No.")));
+            CalcFormula = sum(HISJobForecastDetailLine.HISFCOverheadLevel2LCY where(
+                "Job Forecast No." = field("Job Forecast No."),
+                "Job Forecast Line No." = field("Line No.")));
             Caption = 'Forecast Detail Line Overhead Level 2 (LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -296,5 +298,4 @@ tableextension 50165 HISKVSPSAJobForecastLine extends "KVSPSAJob Forecast Line"
         WorkPackage.Get(Rec."Work Package Code");
         exit(WorkPackage.GetGeneralProductPostingGroup());
     end;
-
 }

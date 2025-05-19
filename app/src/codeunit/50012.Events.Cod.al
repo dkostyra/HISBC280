@@ -94,20 +94,6 @@ codeunit 50012 "HIS Events"
             SalesLine."Posting Date" := JobPaymentPlanningEntry."HISDate of Invoice";
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSATime Sheet Line-Post", KVSPSAOnBeforeTimeSheetPosting, '', false, false)]
-    local procedure y()
-    begin
-
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSATime Sheet Line-Post", KVSPSAOnAfterCheckTimeSheetLine, '', false, false)]
-    local procedure x(var TimeSheetLine: Record "Time Sheet Line")
-    var
-        Stop: Boolean;
-    begin
-        Stop := true;
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSATime Sheet Line-Post", KVSPSAOnAfterCheckTimeSheetLine, '', false, false)]
     local procedure "KVSPSATime Sheet Line-Post_KVSPSAOnAfterCheckTimeSheetLine"(var TimeSheetLine: Record "Time Sheet Line")
     var

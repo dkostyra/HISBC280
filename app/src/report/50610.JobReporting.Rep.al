@@ -1,11 +1,11 @@
-report 50610 "HISJob Reporting"
+report 50610 HISJobReporting
 {
     ApplicationArea = All;
-    UsageCategory = ReportsAndAnalysis;
     Caption = 'Job Reporting';
     DefaultLayout = RDLC;
     PreviewMode = PrintLayout;
     RDLCLayout = './src/layout/JobReporting.rdlc';
+    UsageCategory = ReportsAndAnalysis;
 
     dataset
     {
@@ -1154,7 +1154,7 @@ report 50610 "HISJob Reporting"
     var
 #pragma warning disable AL0432  // TODO Forecast: - Rolling Planning
         JobForecastEntry: Record HISJobForecastEntry;
-#pragma warning restore AL0432 
+#pragma warning restore AL0432
     begin
         JobForecastEntry.Reset();
         JobForecastEntry.SetCurrentKey("Job No.", "Job Account No.");
@@ -1229,6 +1229,10 @@ report 50610 "HISJob Reporting"
         ShowIntAcc := (JobReportingSetup."Internal Accounting Credit" + JobReportingSetup."Internal Accounting Debit") <> '';
         if not ShowIntAcc then
             exit;
+
+        // Planwert aus aktueller version
+        // IST auch aus aktueller version
+        // Forecast aus Version mit haken Uprsungsbudget
 
         IntAccDebitActual := CalcInternalAccountingActual(JobNoPar, JobReportingSetup."Internal Accounting Debit");
         IntAccCreditActual := CalcInternalAccountingActual(JobNoPar, JobReportingSetup."Internal Accounting Credit");
@@ -1310,7 +1314,6 @@ report 50610 "HISJob Reporting"
         JobAccScheduleLineLoc: Record "KVSPSAJob Acc. Schedule Line";
         JobColumnLayoutLoc: Record "KVSPSAJob Column Layout";
         DecimalLoc: Decimal;
-        TextLoc: Text;
     begin
         if (MinJobResultFullCostFilter = 0) and
            (MaxJobResultFullCostFilter = 0)
@@ -1336,7 +1339,8 @@ report 50610 "HISJob Reporting"
         DecimalLoc := AccSchedManagement.CalcCell(JobAccScheduleLineLoc, JobColumnLayoutLoc, false);
 
         if ((MinJobResultFullCostFilter <> 0) and (DecimalLoc < MinJobResultFullCostFilter)) or
-           ((MaxJobResultFullCostFilter <> 0) and (DecimalLoc > MaxJobResultFullCostFilter)) then
+           ((MaxJobResultFullCostFilter <> 0) and (DecimalLoc > MaxJobResultFullCostFilter))
+        then
             CurrReport.Skip();
     end;
 

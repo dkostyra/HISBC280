@@ -224,16 +224,22 @@ tableextension 50014 HISPurchaseLine extends "Purchase Line"
         OrigPurchaseLine: Record "Purchase Line";
         InitOutstandingAmounts, OrigPurchaseLineSet : Boolean;
 
-    local procedure GetFAPostingTypeDim()
-    var
-        FaPostingDimLoc: Record "HISFA Posting Type Dimensions";
-        DimensionManagement: Codeunit DimensionManagement;
+    procedure HISGetOrigPurchaseLine(var PurchaseLine: Record "Purchase Line"): Boolean
     begin
-        if Rec.Type <> Enum::"Purchase Line Type"::"Fixed Asset" then
-            exit;
+        PurchaseLine := OrigPurchaseLine;
+        exit(OrigPurchaseLineSet);
+    end;
 
-        FaPostingDimLoc.AssignFAPostingDim(Enum::"Gen. Journal Line FA Posting Type"::"Acquisition Cost", false, Rec."Dimension Set ID");
-        DimensionManagement.UpdateGlobalDimFromDimSetID(Rec."Dimension Set ID", Rec."Shortcut Dimension 1 Code", Rec."Shortcut Dimension 2 Code");
+    procedure HISResetOrigPurchaseLine()
+    begin
+        Clear(OrigPurchaseLine);
+        OrigPurchaseLineSet := false;
+    end;
+
+    procedure HISSetOrigPurchaseLine(PurchaseLine: Record "Purchase Line")
+    begin
+        OrigPurchaseLine := PurchaseLine;
+        OrigPurchaseLineSet := true;
     end;
 
     internal procedure GetInitOutstandingAmounts(): Boolean
@@ -279,7 +285,9 @@ tableextension 50014 HISPurchaseLine extends "Purchase Line"
         PurchInvLedgerEntry.SetRange("Purch. Doc. Type", "Document Type");
         PurchInvLedgerEntry.SetRange("Purch. Doc. No.", "Document No.");
         PurchInvLedgerEntry.SetRange("Purch. Doc. Line No.", "Line No.");
+#pragma warning disable AA0210
         PurchInvLedgerEntry.SetRange("Job No.", "Job No.");
+#pragma warning restore AA0210
         PurchInvLedgerEntry.FindFirst();
 
         Rec.Validate("KVSPSAWork Package Code", PurchInvLedgerEntry."Work Package Code");
@@ -304,21 +312,15 @@ tableextension 50014 HISPurchaseLine extends "Purchase Line"
         Rec.Modify();
     end;
 
-    procedure HISSetOrigPurchaseLine(PurchaseLine: Record "Purchase Line")
+    local procedure GetFAPostingTypeDim()
+    var
+        FaPostingDimLoc: Record "HISFA Posting Type Dimensions";
+        DimensionManagement: Codeunit DimensionManagement;
     begin
-        OrigPurchaseLine := PurchaseLine;
-        OrigPurchaseLineSet := true;
-    end;
+        if Rec.Type <> Enum::"Purchase Line Type"::"Fixed Asset" then
+            exit;
 
-    procedure HISResetOrigPurchaseLine()
-    begin
-        Clear(OrigPurchaseLine);
-        OrigPurchaseLineSet := false;
-    end;
-
-    procedure HISGetOrigPurchaseLine(var PurchaseLine: Record "Purchase Line"): Boolean
-    begin
-        PurchaseLine := OrigPurchaseLine;
-        exit(OrigPurchaseLineSet);
+        FaPostingDimLoc.AssignFAPostingDim(Enum::"Gen. Journal Line FA Posting Type"::"Acquisition Cost", false, Rec."Dimension Set ID");
+        DimensionManagement.UpdateGlobalDimFromDimSetID(Rec."Dimension Set ID", Rec."Shortcut Dimension 1 Code", Rec."Shortcut Dimension 2 Code");
     end;
 }
