@@ -289,7 +289,7 @@ report 50096 "Fixed Asset - Book Value Adv."
                         Modify();
                     until Next() = 0;
 
-                FAClassFilter := COPYSTR(GetFilter("FA Class Code"), 1, MaxStrLen(FAClassFilter));
+                FAClassFilter := CopyStr(GetFilter("FA Class Code"), 1, MaxStrLen(FAClassFilter));
                 if GroupTotals = GroupTotals::"FA Class/Subclass" then
                     if FAClass.Find('-') then
                         repeat
@@ -307,7 +307,6 @@ report 50096 "Fixed Asset - Book Value Adv."
 
                 if "HISStart Group" then
                     MakeMainGroupHeadLine();
-
             end;
 
             trigger OnAfterGetRecord()
@@ -578,15 +577,17 @@ report 50096 "Fixed Asset - Book Value Adv."
         end;
     end;
 
-    local procedure SkipRecord(): Boolean
+    local procedure CreateTotals()
     begin
-        AcquisitionDate := FADeprBook."Acquisition Date";
-        DisposalDate := FADeprBook."Disposal Date";
-        exit(
-          "Fixed Asset".Inactive or
-          (AcquisitionDate = 0D) or
-          (AcquisitionDate > EndingDate) and (EndingDate > 0D) or
-          (DisposalDate > 0D) and (DisposalDate < StartingDate))
+        for j := 1 to NumberOfTypes do
+            TotalEndingAmounts[j] :=
+              TotalStartAmounts[j] + TotalNetChangeAmounts[j] + TotalDisposalAmounts[j];
+        BookValueAtEndingDate := 0;
+        BookValueAtStartingDate := 0;
+        for j := 1 to NumberOfTypes do begin
+            BookValueAtEndingDate := BookValueAtEndingDate + TotalEndingAmounts[j];
+            BookValueAtStartingDate := BookValueAtStartingDate + TotalStartAmounts[j];
+        end;
     end;
 
     local procedure GetPeriodDisposal(): Boolean
@@ -597,28 +598,12 @@ report 50096 "Fixed Asset - Book Value Adv."
         exit(false);
     end;
 
-    local procedure MakeGroupTotalText()
+    local procedure GetStartingDate(StartingDatePar: Date): Date
     begin
-        case GroupTotals of
-            GroupTotals::"FA Class":
-                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("FA Class Code"), 1, MaxStrLen(GroupCodeName));
-            GroupTotals::"FA Subclass":
-                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("FA Subclass Code"), 1, MaxStrLen(GroupCodeName));
-            GroupTotals::"FA Location":
-                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("FA Location Code"), 1, MaxStrLen(GroupCodeName));
-            GroupTotals::"Main Asset":
-                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("Main Asset/Component"), 1, MaxStrLen(GroupCodeName));
-            GroupTotals::"Global Dimension 1":
-                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("Global Dimension 1 Code"), 1, MaxStrLen(GroupCodeName));
-            GroupTotals::"Global Dimension 2":
-                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("Global Dimension 2 Code"), 1, MaxStrLen(GroupCodeName));
-            GroupTotals::"FA Posting Group":
-                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("FA Posting Group"), 1, MaxStrLen(GroupCodeName));
-            GroupTotals::"FA Class/Subclass":
-                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("FA Class Code") + '/' + "Fixed Asset".FieldCaption("FA Subclass Code"), 1, MaxStrLen(GroupCodeName));
-        end;
-        if GroupCodeName <> '' then
-            GroupCodeName := CopyStr(StrSubstNo('%1%2 %3', Text003, ':', GroupCodeName), 1, MaxStrLen(GroupCodeName));
+        if StartingDatePar <= 00000101D then
+            exit(0D)
+        else
+            exit(StartingDatePar - 1);
     end;
 
     local procedure MakeDateText()
@@ -626,13 +611,6 @@ report 50096 "Fixed Asset - Book Value Adv."
         StartText := StrSubstNo('%1', StartingDate - 1);
         EndText := StrSubstNo('%1', EndingDate);
         StartTextYear := StrSubstNo('%1', StartingDate);
-    end;
-
-    local procedure MakeHeadLine()
-    begin
-        HeadLineText[1] := StrSubstNo('%1     %2', Text004, StartTextYear);
-        HeadLineText[2] := StrSubstNo('%1     %2', Text004, EndText);
-        HeadLineText[3] := StrSubstNo('%1     %2', Text004, StartText);
     end;
 
     local procedure MakeGroupHeadLine()
@@ -713,56 +691,35 @@ report 50096 "Fixed Asset - Book Value Adv."
             GroupHeadLine := Format('*****');
     end;
 
-    local procedure UpdateTotals()
+    local procedure MakeGroupTotalText()
     begin
-        for j := 1 to NumberOfTypes do begin
-            GroupStartAmounts[j] := GroupStartAmounts[j] + StartAmounts[j];
-            GroupNetChangeAmounts[j] := GroupNetChangeAmounts[j] + NetChangeAmounts[j];
-            GroupDisposalAmounts[j] := GroupDisposalAmounts[j] + DisposalAmounts[j];
-            MainGroupStartAmounts[j] := MainGroupStartAmounts[j] + StartAmounts[j];
-            MainGroupNetChangeAmounts[j] := MainGroupNetChangeAmounts[j] + NetChangeAmounts[j];
-            MainGroupDisposalAmounts[j] := MainGroupDisposalAmounts[j] + DisposalAmounts[j];
-            TotalStartAmounts[j] := TotalStartAmounts[j] + StartAmounts[j];
-            TotalNetChangeAmounts[j] := TotalNetChangeAmounts[j] + NetChangeAmounts[j];
-            TotalDisposalAmounts[j] := TotalDisposalAmounts[j] + DisposalAmounts[j];
+        case GroupTotals of
+            GroupTotals::"FA Class":
+                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("FA Class Code"), 1, MaxStrLen(GroupCodeName));
+            GroupTotals::"FA Subclass":
+                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("FA Subclass Code"), 1, MaxStrLen(GroupCodeName));
+            GroupTotals::"FA Location":
+                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("FA Location Code"), 1, MaxStrLen(GroupCodeName));
+            GroupTotals::"Main Asset":
+                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("Main Asset/Component"), 1, MaxStrLen(GroupCodeName));
+            GroupTotals::"Global Dimension 1":
+                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("Global Dimension 1 Code"), 1, MaxStrLen(GroupCodeName));
+            GroupTotals::"Global Dimension 2":
+                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("Global Dimension 2 Code"), 1, MaxStrLen(GroupCodeName));
+            GroupTotals::"FA Posting Group":
+                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("FA Posting Group"), 1, MaxStrLen(GroupCodeName));
+            GroupTotals::"FA Class/Subclass":
+                GroupCodeName := CopyStr("Fixed Asset".FieldCaption("FA Class Code") + '/' + "Fixed Asset".FieldCaption("FA Subclass Code"), 1, MaxStrLen(GroupCodeName));
         end;
-        GroupReclassAmount := GroupReclassAmount + ReclassAmount;
-        MainGroupReclassAmount := MainGroupReclassAmount + ReclassAmount;
-        TotalReclassAmount := TotalReclassAmount + ReclassAmount;
+        if GroupCodeName <> '' then
+            GroupCodeName := CopyStr(StrSubstNo('%1%2 %3', Text003, ':', GroupCodeName), 1, MaxStrLen(GroupCodeName));
     end;
 
-    local procedure CreateGroupTotals()
+    local procedure MakeHeadLine()
     begin
-        for j := 1 to NumberOfTypes do
-            TotalEndingAmounts[j] :=
-              GroupStartAmounts[j] + GroupNetChangeAmounts[j] + GroupDisposalAmounts[j];
-        BookValueAtEndingDate := 0;
-        BookValueAtStartingDate := 0;
-        for j := 1 to NumberOfTypes do begin
-            BookValueAtEndingDate := BookValueAtEndingDate + TotalEndingAmounts[j];
-            BookValueAtStartingDate := BookValueAtStartingDate + GroupStartAmounts[j];
-        end;
-    end;
-
-    local procedure CreateTotals()
-    begin
-        for j := 1 to NumberOfTypes do
-            TotalEndingAmounts[j] :=
-              TotalStartAmounts[j] + TotalNetChangeAmounts[j] + TotalDisposalAmounts[j];
-        BookValueAtEndingDate := 0;
-        BookValueAtStartingDate := 0;
-        for j := 1 to NumberOfTypes do begin
-            BookValueAtEndingDate := BookValueAtEndingDate + TotalEndingAmounts[j];
-            BookValueAtStartingDate := BookValueAtStartingDate + TotalStartAmounts[j];
-        end;
-    end;
-
-    local procedure GetStartingDate(StartingDatePar: Date): Date
-    begin
-        if StartingDatePar <= 00000101D then
-            exit(0D)
-        else
-            exit(StartingDatePar - 1);
+        HeadLineText[1] := StrSubstNo('%1     %2', Text004, StartTextYear);
+        HeadLineText[2] := StrSubstNo('%1     %2', Text004, EndText);
+        HeadLineText[3] := StrSubstNo('%1     %2', Text004, StartText);
     end;
 
     local procedure MakeMainGroupHeadLine()
@@ -784,5 +741,16 @@ report 50096 "Fixed Asset - Book Value Adv."
         end;
         if MainGroupHeadLine = '' then
             MainGroupHeadLine := Format('*****');
+    end;
+
+    local procedure SkipRecord(): Boolean
+    begin
+        AcquisitionDate := FADeprBook."Acquisition Date";
+        DisposalDate := FADeprBook."Disposal Date";
+        exit(
+          "Fixed Asset".Inactive or
+          (AcquisitionDate = 0D) or
+          (AcquisitionDate > EndingDate) and (EndingDate > 0D) or
+          (DisposalDate > 0D) and (DisposalDate < StartingDate))
     end;
 }

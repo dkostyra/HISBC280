@@ -77,7 +77,7 @@ table 50012 HISEquipment
                     if Resource.Get("No.") then begin
                         Resource.TestField(Blocked, false);
                         Description := Resource.Name;
-                        Responsible := copystr(Resource."HISAgiles Substitute No.", 1, maxstrlen(Responsible));
+                        Responsible := CopyStr(Resource."HISAgiles Substitute No.", 1, MaxStrLen(Responsible));
                     end;
 
                 if Type = Type::Dimension then begin
@@ -303,27 +303,32 @@ table 50012 HISEquipment
         }
         field(31; "Test Overdue"; Boolean)
         {
-            CalcFormula = exist("HISEquipment Check Entry" where(Date = field(filter("Date Filter")),
-                                                               "Equipment No." = field("Equipment No."),
-                                                               Open = const(true)));
+            CalcFormula = exist("HISEquipment Check Entry" where(
+                Date = field(filter("Date Filter")),
+                "Equipment No." = field("Equipment No."),
+                Open = const(true)));
             Caption = 'Test overdue';
             Editable = false;
             FieldClass = FlowField;
         }
+#pragma warning disable AA0232
         field(32; "Latest Test Date"; Date)
+#pragma warning restore AA0232
         {
-            CalcFormula = max("HISEquipment Check Entry".Date where("Equipment No." = field("Equipment No."),
-                                                                  "Entry Type" = const(Test),
-                                                                  Open = const(false)));
+            CalcFormula = max("HISEquipment Check Entry".Date where(
+                "Equipment No." = field("Equipment No."),
+                "Entry Type" = const(Test),
+                Open = const(false)));
             Caption = 'Latest Test Date';
             Editable = false;
             FieldClass = FlowField;
         }
         field(33; "Next Test Date"; Date)
         {
-            CalcFormula = min("HISEquipment Check Entry".Date where("Equipment No." = field("Equipment No."),
-                                                                  "Entry Type" = const(Test),
-                                                                  Open = const(true)));
+            CalcFormula = min("HISEquipment Check Entry".Date where(
+                "Equipment No." = field("Equipment No."),
+                "Entry Type" = const(Test),
+                Open = const(true)));
             Caption = 'Next Test Date';
             Editable = false;
             FieldClass = FlowField;
@@ -591,9 +596,9 @@ table 50012 HISEquipment
         {
             Caption = 'Insert UserID';
             DataClassification = EndUserIdentifiableInformation;
+            Editable = false;
             TableRelation = User."User Name";
             ValidateTableRelation = false;
-            Editable = false;
         }
         field(50010; "Trigger Test Type"; Code[10])
         {
@@ -797,7 +802,7 @@ table 50012 HISEquipment
     trigger OnInsert()
     var
         GLSetup: Record "General Ledger Setup";
-        NoSeries: codeunit "No. Series";
+        NoSeries: Codeunit "No. Series";
     begin
         if "Equipment No." = '' then begin
             GLSetup.Get();
@@ -1270,5 +1275,4 @@ table 50012 HISEquipment
         UserSetup.TestField("KVSPSAResource No.");
         exit(UserSetup."KVSPSAResource No.");
     end;
-
 }

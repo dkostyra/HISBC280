@@ -153,7 +153,7 @@ table 50003 HISJobLedgerEntryAdd
             Description = 'used in JobEvaluationTemplate Mgt';
             SumIndexFields = OverheadLevel1LCY, OverheadLevel2LCY, AdministrationOverheadLCY, SalesOverheadLCY, RiskOverheadLCY, InterestOverheadLCY, TotalCostWithOverheadLCY;
         }
-        key(Key3; JobNo, EntryType, PostingDate, WorkPackageCode, PhaseCode, TaskCode, StepCode, BudgetLineNo)
+        key(Key3; JobNo, EntryType, PostingDate, WorkPackageCode, PhaseCode, TaskCode, StepCode, BudgetLineNo, ADVDepositCode)
         {
             Description = 'Used for flowfield in JobBudgetline';
             MaintainSqlIndex = false;

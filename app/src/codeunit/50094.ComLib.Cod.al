@@ -18,7 +18,9 @@ codeunit 50094 HISComLib
                 exit(false);
 
         SalesInvLine.SetRange("Document No.", SalesInvHeader."No.");
+#pragma warning disable AA0210
         SalesInvLine.SetFilter(Quantity, '<>%1', 0);
+#pragma warning restore AA0210
         SalesInvLine.FindFirst();
         JobLedgerEntry.Reset();
         JobLedgerEntry.SetRange("Job No.", JobPar."No.");

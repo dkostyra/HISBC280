@@ -2,9 +2,17 @@ pageextension 50203 HISPSAProjectManagerActivit extends KVSPSAProjectManagerActi
 {
     layout
     {
+        addlast(MyJobsasJobManager)
+        {
+            field(HISFieldsWithoutForecast; Rec.HISFieldsWithoutForecast)
+            {
+                ApplicationArea = All;
+                DrillDownPageId = "Job List";
+            }
+        }
         addafter(CompletedJobsasPM)
         {
-            field("HISLost Jobs as PM"; Rec."HISLost Jobs as PM")
+            field(HISLostJobsAsPM; Rec.HISLostJobsAsPM)
             {
                 ApplicationArea = All;
                 DrillDownPageId = "Job List";

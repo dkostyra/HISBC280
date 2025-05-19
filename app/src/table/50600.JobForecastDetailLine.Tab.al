@@ -692,6 +692,11 @@ table 50600 HISJobForecastDetailLine
             SumIndexFields = "H EAC", "Sales Profit EAC";
         }
         key(key3; "Job No.") { }
+        key(Key4; "Job Forecast No.", "Job Forecast Line No.")
+        {
+            MaintainSqlIndex = false;
+            SumIndexFields = FCOverheadLevel1LCY, HISFCOverheadLevel2LCY;
+        }
     }
 
     trigger OnInsert()
@@ -722,7 +727,7 @@ table 50600 HISJobForecastDetailLine
         KVSPSAFCHistData.SetCurrentKey("Job Forecast No.", "Job Forecast Line No.");
         KVSPSAFCHistData.SetRange("Job Forecast No.", "Job Forecast No.");
         KVSPSAFCHistData.SetRange("Job Forecast Line No.", "Job Forecast Line No.");
-#pragma warning disable AL0432 // RollingPlanning        
+#pragma warning disable AL0432 // RollingPlanning
         KVSPSAFCHistData.SetRange(HISJobForecastDetailLineNo, "Detail Line No.");
 #pragma warning restore AL0432
         KVSPSAFCHistData.DeleteAll();
@@ -769,13 +774,13 @@ table 50600 HISJobForecastDetailLine
     procedure CalcUsgTotalCostwoOH(): Decimal
     var
         FCHIstDataAdd: Record HISFCHistDataAdd;
-#pragma warning disable AL0432 // RollingPlanning        
+#pragma warning disable AL0432 // RollingPlanning
         KVSPSAFCHistData: Record "KVSPSAFC Hist. Data";
 #pragma warning restore AL0432
     begin
         KVSPSAFCHistData.SetRange("Job Forecast No.", Rec."Job Forecast No.");
         KVSPSAFCHistData.SetRange("Job Forecast Line No.", Rec."Job Forecast Line No.");
-#pragma warning disable AL0432 // RollingPlanning        
+#pragma warning disable AL0432 // RollingPlanning
         KVSPSAFCHistData.SetRange(HISJobForecastDetailLineNo, Rec."Detail Line No.");
 #pragma warning restore AL0432
         KVSPSAFCHistData.SetRange("Table No.", Database::"Job Ledger Entry");
@@ -872,7 +877,7 @@ table 50600 HISJobForecastDetailLine
     local procedure UpdateForecastLine(SourcePar: Option All,"H Forecast","MC Forecast","Sales Profit Forecast")
     var
         JobForecastDetailLine: Record HISJobForecastDetailLine;
-#pragma warning disable AL0432 // RollingPlanning        
+#pragma warning disable AL0432 // RollingPlanning
         KVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line";
 #pragma warning restore AL0432
     begin

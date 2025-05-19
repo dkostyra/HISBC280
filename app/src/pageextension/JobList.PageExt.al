@@ -374,6 +374,21 @@ pageextension 50038 HISJobList extends "Job List"
     }
     actions
     {
+        addlast("KVSPSA Forecast")
+        {
+            action(HISProcessForecastWizard)
+            {
+                ApplicationArea = All;
+                Caption = 'Process Forecast';
+                Image = Forecast;
+
+                trigger OnAction()
+                begin
+                    Rec.HISStartForecastProcess();
+                    CurrPage.Update();
+                end;
+            }
+        }
         addafter(History)
         {
             group("Hörmann")
@@ -428,6 +443,17 @@ pageextension 50038 HISJobList extends "Job List"
                 Caption = 'Copy multiple Jobs';
                 Image = Process;
                 RunObject = report "HISCopy Jobs";
+            }
+        }
+        addafter("KVSPSA CreateNewVersion")
+        {
+            action(HISForecastCreationBatch)
+            {
+                ApplicationArea = All;
+                Caption = 'Create Forecast Batch';
+                Ellipsis = true;
+                Image = CreateLinesFromJob;
+                RunObject = report HISCreateJobForecastBatch;
             }
         }
         addafter("<Action9>")
@@ -515,7 +541,6 @@ pageextension 50038 HISJobList extends "Job List"
                         HISJobReportingSubscribers.PrintDirectoryConstrMgt(Rec);
                     end;
                 }
-
                 action(HISOrderOpening)
                 {
                     ApplicationArea = All;
@@ -553,22 +578,18 @@ pageextension 50038 HISJobList extends "Job List"
         }
         addfirst(Category_Report)
         {
-            actionref(HISJobReporting_Promoted; HISJobReporting)
-            {
-            }
-            actionref(HISDirectoryContrMgt_Promoted; HISDirectoryContrMgt)
-            {
-            }
+            actionref(HISJobReporting_Promoted; HISJobReporting) { }
+            actionref(HISDirectoryContrMgt_Promoted; HISDirectoryContrMgt) { }
 
-            actionref(HISOrderOpening_Promoted; HISOrderOpening)
-            {
-            }
+            actionref(HISOrderOpening_Promoted; HISOrderOpening) { }
         }
         addlast(Category_Report)
         {
-            actionref("HISJob Costs_Promoted"; "HISJob Costs")
-            {
-            }
+            actionref("HISJob Costs_Promoted"; "HISJob Costs") { }
+        }
+        addlast(Category_Category8)
+        {
+            actionref(HISProcessForecastWizardPromoted; HISProcessForecastWizard) { }
         }
     }
     views

@@ -12,6 +12,10 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     CurrPage.Update();
             end;
         }
+        addlast("KVSPSA Planning")
+        {
+            field(HISForecastFinished; Rec.HISForecastFinished) { ApplicationArea = All; }
+        }
         addafter(Status)
         {
             field(HISLost; Rec.HISLost)
@@ -257,23 +261,22 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                 field(AdvanceBalance; CalcAdvanceBalance())
                 {
                     ApplicationArea = All;
-                    caption = 'Advance Balance';
+                    Caption = 'Advance Balance';
                     trigger OnLookup(var Text: Text): Boolean
                     var
+                        JobLedgerEntry: Record "Job Ledger Entry";
                         JobsSetup: Record "Jobs Setup";
-                        JobLedgerEntry: record "Job Ledger Entry";
                         JobLedgerEntryList: Page "Job Ledger Entries";
                     begin
-                        JobsSetup.GET();
-                        JobLedgerEntry.SETRANGE("Job No.", Rec."No.");
-                        IF JobsSetup.HISAdvProdPostingGroupFilter <> '' THEN
-                            JobLedgerEntry.SETFILTER("Gen. Prod. Posting Group", JobsSetup.HISAdvProdPostingGroupFilter)
-                        ELSE
-                            JobLedgerEntry.SETFILTER("KVSADVDeposit Code", '<>%1', '');
-                        JobLedgerEntryList.SETTABLEVIEW(JobLedgerEntry);
-                        JobLedgerEntryList.RUNMODAL();
+                        JobsSetup.Get();
+                        JobLedgerEntry.SetRange("Job No.", Rec."No.");
+                        if JobsSetup.HISAdvProdPostingGroupFilter <> '' then
+                            JobLedgerEntry.SetFilter("Gen. Prod. Posting Group", JobsSetup.HISAdvProdPostingGroupFilter)
+                        else
+                            JobLedgerEntry.SetFilter("KVSADVDeposit Code", '<>%1', '');
+                        JobLedgerEntryList.SetTableView(JobLedgerEntry);
+                        JobLedgerEntryList.RunModal();
                     end;
-
                 }
             }
             group(HISHoermannLogistik)
@@ -505,6 +508,32 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                 }
             }
         }
+        addafter(KVSPSACreateNewVersion)
+        {
+            action(HISForecastCreationBatch)
+            {
+                ApplicationArea = All;
+                Caption = 'Create Forecast Batch';
+                Ellipsis = true;
+                Image = CreateLinesFromJob;
+                RunObject = report HISCreateJobForecastBatch;
+            }
+        }
+        addlast("KVSPSA Forecast")
+        {
+            action(HISProcessForecastWizard)
+            {
+                ApplicationArea = All;
+                Caption = 'Process Forecast';
+                Image = Forecast;
+
+                trigger OnAction()
+                begin
+                    Rec.HISStartForecastProcess();
+                    CurrPage.Update();
+                end;
+            }
+        }
         addafter(Action26)
         {
             group(HISAction50021)
@@ -670,39 +699,25 @@ pageextension 50037 "HISJob Card" extends "Job Card"
         }
         addlast(Category_Process)
         {
-            actionref(HISLinkedJobs_Promoted; HISLinkedJobs)
-            {
-            }
-            actionref(HISKVS_JobAdditionRates_Promoted; HISKVS_JobAdditionRates)
-            {
-            }
-            actionref(HISCopyJob_Promoted; HISCopyJob)
-            {
-            }
+            actionref(HISLinkedJobs_Promoted; HISLinkedJobs) { }
+            actionref(HISKVS_JobAdditionRates_Promoted; HISKVS_JobAdditionRates) { }
+            actionref(HISCopyJob_Promoted; HISCopyJob) { }
         }
         addfirst(Category_Report)
         {
-            actionref(HISJobReporting_Promoted; HISJobReporting)
-            {
-            }
-            actionref(HISDirectoryContrMgt_Promoted; HISDirectoryContrMgt)
-            {
-            }
-            actionref(HISProjectLabelConstr_Promoted; HISProjectLabelConstr)
-            {
-            }
-            actionref(HISOrderOpening_Promoted; HISOrderOpening)
-            {
-            }
-            actionref(HISCreateJobShipment_Promoted; HISCreateJobShipment)
-            {
-            }
+            actionref(HISJobReporting_Promoted; HISJobReporting) { }
+            actionref(HISDirectoryContrMgt_Promoted; HISDirectoryContrMgt) { }
+            actionref(HISProjectLabelConstr_Promoted; HISProjectLabelConstr) { }
+            actionref(HISOrderOpening_Promoted; HISOrderOpening) { }
+            actionref(HISCreateJobShipment_Promoted; HISCreateJobShipment) { }
         }
         addlast(Category_Report)
         {
-            actionref("HISJob Costs_Promoted"; "HISJob Costs")
-            {
-            }
+            actionref("HISJob Costs_Promoted"; "HISJob Costs") { }
+        }
+        addlast(Category_Category10)
+        {
+            actionref(HISProcessForecastWizardPromoted; HISProcessForecastWizard) { }
         }
     }
     trigger OnOpenPage()
@@ -728,6 +743,22 @@ pageextension 50037 "HISJob Card" extends "Job Card"
         SkipPageClosingConfirm: Boolean;
         HISText001: Label 'No PSP Header exists for Job %1';
         TextSubJobExists: Label 'No Jobs are linked to %1.';
+
+    local procedure CalcAdvanceBalance(): Decimal
+    var
+        JobLedgerEntry: Record "Job Ledger Entry";
+        JobsSetup: Record "Jobs Setup";
+    begin
+        JobsSetup.Get();
+        JobLedgerEntry.SetRange("Job No.", Rec."No.");
+        if JobsSetup.HISAdvProdPostingGroupFilter <> '' then
+            JobLedgerEntry.SetFilter("Gen. Prod. Posting Group", '%1', JobsSetup.HISAdvProdPostingGroupFilter)
+        else
+            JobLedgerEntry.SetFilter("KVSADVDeposit Code", '<> %1', '');
+
+        JobLedgerEntry.CalcSums("Line Amount (LCY)");
+        exit(JobLedgerEntry."Line Amount (LCY)");
+    end;
 
     local procedure HandleUserInteractionOnClosePage(var CloseAction: Action): Boolean
     var
@@ -766,21 +797,5 @@ pageextension 50037 "HISJob Card" extends "Job Card"
     begin
         JobSetup.Get();
         HLGFieldVisible := JobSetup."HISUse HLG Job Fields";
-    end;
-
-    local procedure CalcAdvanceBalance(): Decimal
-    var
-        JobsSetup: Record "Jobs Setup";
-        JobLedgerEntry: Record "Job Ledger Entry";
-    begin
-        JobsSetup.GET();
-        JobLedgerEntry.SETRANGE("Job No.", Rec."No.");
-        IF JobsSetup.HISAdvProdPostingGroupFilter <> '' THEN
-            JobLedgerEntry.SETFILTER("Gen. Prod. Posting Group", '%1', JobsSetup.HISAdvProdPostingGroupFilter)
-        ELSE
-            JobLedgerEntry.SETFILTER("KVSADVDeposit Code", '<> %1', '');
-
-        JobLedgerEntry.CALCSUMS("Line Amount (LCY)");
-        EXIT(JobLedgerEntry."Line Amount (LCY)");
     end;
 }
