@@ -139,8 +139,8 @@ codeunit 50159 HISUpgradeStep2
     local procedure PerformUpgradeStep2()
     begin
         // Nach migration
-        // Anzahlungszeilen Typ Verkauf in Zahlungsplan kopieren
-        MovePrepaymentLines();
+        // - Firmendaten Benutzuererfahrung auf Premium setzen.
+        UpdateCompanyInformation();
         Commit();
 
         // - Funktionsverwaltung neue Preisfindung aktivieren und Daten migrieren
@@ -153,18 +153,11 @@ codeunit 50159 HISUpgradeStep2
         CheckNewPriceLists();
         Commit();
 
-        // - Zuschlagsberechnung
-        UpdateAdditions();
+
+        // Anzahlungszeilen Typ Verkauf in Zahlungsplan kopieren
+        MovePrepaymentLines();
         Commit();
 
-        // - Firmendaten Benutzuererfahrung auf Premium setzen.
-        UpdateCompanyInformation();
-        Commit();
-
-        // - Aufgabenwarteschlangenposten für aWF
-        // Workflow Einirchtung Funktion Aufgabenwarteschlangenposten initialisieren
-        UpdateaWFJobQueue();
-        Commit();
 
         // - OPPlus aktivieren
         // Continia Lösungsverwaltung Lösung OPPlus aktivieren
@@ -195,10 +188,17 @@ codeunit 50159 HISUpgradeStep2
 
         InitHandymanSetup();
         Commit();
-
+        // - Aufgabenwarteschlangenposten fürTempVision
         CreateJobQueueForTempvision();
         Commit();
+        // - Aufgabenwarteschlangenposten für aWF
+        // Workflow Einirchtung Funktion Aufgabenwarteschlangenposten initialisieren
+        UpdateaWFJobQueue();
+        Commit();
 
+        // - Zuschlagsberechnung
+        UpdateAdditions();
+        Commit();
         // ENDE
 
         if GuiAllowed then
@@ -235,9 +235,15 @@ codeunit 50159 HISUpgradeStep2
     begin
         // if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.UpdateAdditions()) then
         // exit;
-        if not ConfirmMgt.GetResponseOrDefault('Möchten Sie die Zuschläge aktualisieren?', true) then
-            exit;
-        Report.RunModal(Report::HISUpdateAddition, true, false);
+
+        if not ConfirmMgt.GetResponseOrDefault('Möchten Sie die Zuschläge aus den Einstandspreisen herausrechnen und die Zuschläge aktualisieren?') then begin
+            if not ConfirmMgt.GetResponseOrDefault('Möchten Sie nur die Zuschläge aktualisieren?', true) then
+                exit
+            else
+                Report.RunModal(Report::HISUpdateAddition, true, false);
+        end else
+            if not Codeunit.Run(Codeunit::"Addition Correction") then
+                Message(GetLastErrorText);
         // UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.UpdateAdditions());
     end;
 
