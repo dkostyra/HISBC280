@@ -14211,30 +14211,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Control Commitment - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2407518768 - Control 3350162917 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>FC Costs (LCY)</source>
-          <target>FC Kosten (MW)</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Control FC Costs LCY - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2407518768 - Control 283624594 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>FC Order Value (LCY)</source>
-          <target>FC Auftragswert (MW)</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Control FC Order Value LCY - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2407518768 - Control 2376836987 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>FC Result (%)</source>
-          <target>FC Ergebnis (%)</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Control FC Result % - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2407518768 - Control 73729806 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>FC Result (LCY)</source>
-          <target>FC Ergebnis (MW)</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Control FC Result LCY - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 2407518768 - Control 1664477886 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Forecast External Effort</source>
           <target>FC Betrag Fremdleistungen</target>
@@ -14667,17 +14643,17 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action PSP with budget (Active Positions only) - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2407518768 - Action 3995595742 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Not invoiced Job Ledger Entry</source>
-          <target>Nicht abgerechnete Projektleistung</target>
+        <trans-unit id="Page 2407518768 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Category_Process</source>
+          <target>Kategorie Prozess</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action &lt;Action1903103106&gt; - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action Category_Process - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2407518768 - Action 3837981481 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Job Controlling Overview</source>
-          <target>Projektcontrolling Übersicht</target>
+        <trans-unit id="Page 2407518768 - Action 2234406979 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Category_Report</source>
+          <target>Kategorie Report</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action &lt;Action5025876&gt; - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action Category_Report - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2407518768 - Action 3431446675 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Directory Folder Construction Management</source>
@@ -14720,6 +14696,18 @@
           <target>Projekt Plan / Ist Vergleich</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action Job Plan / Actual Comparison - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2407518768 - Action 4187711177 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Controlling Overview</source>
+          <target>Projektcontrolling Übersicht</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action JobControllingOverview - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2407518768 - Action 188117714 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Not invoiced Job Ledger Entry</source>
+          <target>Nicht abgerechnete Projektleistung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJob Cockpit - Action NotInvoicedJobLedgerEntry - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2407518768 - Action 2145402126 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Projektauswertung</source>
@@ -17037,30 +17025,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISDelete Job Eval. Templates - NamedType DeleteTemplatesQst</note>
         </trans-unit>
-        <trans-unit id="Report 2777628688 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Delete Job Forecasts</source>
-          <target>Projekt Forecast löschen</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISDelete Job Forecasts - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Report 2777628688 - ReportLabel 253704284" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open Forecasts</source>
-          <target>Offene Forecasts</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISDelete Job Forecasts - ReportLabel ReportCaption</note>
-        </trans-unit>
-        <trans-unit id="Report 2777628688 - Control 2653493796 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Options</source>
-          <target>Optionen</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISDelete Job Forecasts - Control Optionen - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Report 2777628688 - Control 1000175126 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Just Show</source>
-          <target>Nur Anzeigen</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISDelete Job Forecasts - Control JustShowCtrl - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Report 1483322993 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Disposition List</source>
           <target>Dispositionsliste</target>
@@ -17595,12 +17559,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Control 2 Excel - NamedType tNumFormat</note>
         </trans-unit>
-        <trans-unit id="Report 3113622609 - NamedType 3518221393" size-unit="char" translate="yes" xml:space="preserve">
-          <source>%1%</source>
-          <target>%1%</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Control 2 Excel - NamedType ValuePercTxt</note>
-        </trans-unit>
         <trans-unit id="Report 3113622609 - Method 3952523484 - NamedType 2499179930" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 Jobs %2</source>
           <target>%1 Projekte %2</target>
@@ -17649,575 +17607,575 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Evaluation 2 Excel - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Reporting</source>
           <target>Projektauswertung</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - NamedType 4061489884" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - NamedType 4061489884" size-unit="char" translate="yes" xml:space="preserve">
           <source>* ERROR *</source>
           <target>* FEHLER *</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - NamedType ERRORTxt</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - NamedType ERRORTxt</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - NamedType 930714932" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - NamedType 930714932" size-unit="char" translate="yes" xml:space="preserve">
           <source>Invoicing Status (%1)</source>
           <target>Abrechnungsstand (%1)</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - NamedType InvoicingStatusTxt</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - NamedType InvoicingStatusTxt</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - NamedType 1618793145" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - NamedType 1618793145" size-unit="char" translate="yes" xml:space="preserve">
           <source>(Millions)</source>
           <target>(Millionen)</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - NamedType MillionsTxt</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - NamedType MillionsTxt</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - NamedType 4214591813" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - NamedType 4214591813" size-unit="char" translate="yes" xml:space="preserve">
           <source>No Forecast</source>
           <target>Keine Vorschau</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - NamedType NoPreviewTxt</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - NamedType NoPreviewTxt</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - NamedType 2793143544" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - NamedType 2793143544" size-unit="char" translate="yes" xml:space="preserve">
           <source>Not Available</source>
           <target>Nicht verfügbar</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - NamedType NotAvailableTxt</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - NamedType NotAvailableTxt</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - NamedType 2994457118" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - NamedType 2994457118" size-unit="char" translate="yes" xml:space="preserve">
           <source>Forecast %1</source>
           <target>Vorschau %1</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - NamedType PreviewTxt</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - NamedType PreviewTxt</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - NamedType 2298045967" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - NamedType 2298045967" size-unit="char" translate="yes" xml:space="preserve">
           <source>(Thousands)</source>
           <target>(Tausender)</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - NamedType ThousandsTxt</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - NamedType ThousandsTxt</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - NamedType 3518221393" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - NamedType 3518221393" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1%</source>
           <target>%1%</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - NamedType ValuePercTxt</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - NamedType ValuePercTxt</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 122296144" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 122296144" size-unit="char" translate="yes" xml:space="preserve">
           <source>Actual</source>
           <target>Ist</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel ActualLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel ActualLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 1049028103" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 1049028103" size-unit="char" translate="yes" xml:space="preserve">
           <source>Plus Overheads</source>
           <target>Zzgl. Gemeinkosten</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel AddOverHeadLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel AddOverHeadLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 1245862610" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 1245862610" size-unit="char" translate="yes" xml:space="preserve">
           <source>Amount</source>
           <target>Betrag</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel AmountLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel AmountLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 3412516812" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 3412516812" size-unit="char" translate="yes" xml:space="preserve">
           <source>Amount</source>
           <target>Betrag</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel AmountOrderLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel AmountOrderLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 2614864200" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 2614864200" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bonus Accrual:</source>
           <target>Bonusrückstellung:</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel BonusValueLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel BonusValueLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 2157491286" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 2157491286" size-unit="char" translate="yes" xml:space="preserve">
           <source>Costs:</source>
           <target>Kosten:</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel CostsLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel CostsLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 1291998944" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 1291998944" size-unit="char" translate="yes" xml:space="preserve">
           <source>Company:</source>
           <target>Firma:</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel CustNameLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel CustNameLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 978258554" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 978258554" size-unit="char" translate="yes" xml:space="preserve">
           <source>Customer data:</source>
           <target>Kundendaten:</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel CustomerDataLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel CustomerDataLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 1542941690" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 1542941690" size-unit="char" translate="yes" xml:space="preserve">
           <source>Date</source>
           <target>Datum</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel DateLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel DateLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 3365468162" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 3365468162" size-unit="char" translate="yes" xml:space="preserve">
           <source>Department</source>
           <target>Kostenstelle</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel DepartmentLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel DepartmentLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 3569966352" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 3569966352" size-unit="char" translate="yes" xml:space="preserve">
           <source>Description</source>
           <target>Beschreibung</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel DescriptionLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel DescriptionLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 1457921233" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 1457921233" size-unit="char" translate="yes" xml:space="preserve">
           <source>Difference</source>
           <target>Differenz</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel DiffLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel DiffLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 1721277456" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 1721277456" size-unit="char" translate="yes" xml:space="preserve">
           <source>Document No.</source>
           <target>Belegnr.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel DocumentNoLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel DocumentNoLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 3069537540" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 3069537540" size-unit="char" translate="yes" xml:space="preserve">
           <source>Evaluation status</source>
           <target>Bewertungsstand</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel EvaluationStatusLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel EvaluationStatusLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 2217223237" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 2217223237" size-unit="char" translate="yes" xml:space="preserve">
           <source>External Effort</source>
           <target>Fremdleister</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel ExternalEffortLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel ExternalEffortLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 3845494019" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 3845494019" size-unit="char" translate="yes" xml:space="preserve">
           <source>Forecast</source>
           <target>Absatzplanung</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel ForecastLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel ForecastLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 1479948027" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 1479948027" size-unit="char" translate="yes" xml:space="preserve">
           <source>Hrs.</source>
           <target>Std.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel HoursLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel HoursLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 2032614851" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 2032614851" size-unit="char" translate="yes" xml:space="preserve">
           <source>Internal Accounting Credit</source>
           <target>ILV Entlastung</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel InternalAccCreditLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel InternalAccCreditLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 4126432710" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 4126432710" size-unit="char" translate="yes" xml:space="preserve">
           <source>Internal Accounting Debit</source>
           <target>ILV Belastung</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel InternalAccDebitLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel InternalAccDebitLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 1283316629" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 1283316629" size-unit="char" translate="yes" xml:space="preserve">
           <source>Internal Effort Employees</source>
           <target>Eigenleistung Mitarbeiter</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel InternalEffortEmployeeLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel InternalEffortEmployeeLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 1240520006" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 1240520006" size-unit="char" translate="yes" xml:space="preserve">
           <source>Internal Effort Hours</source>
           <target>Eigenleistung Stunden</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel InternalEffortHoursLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel InternalEffortHoursLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 556555995" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 556555995" size-unit="char" translate="yes" xml:space="preserve">
           <source>Internal Effort</source>
           <target>Eigenleistung</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel InternalEffortLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel InternalEffortLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 2431676065" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 2431676065" size-unit="char" translate="yes" xml:space="preserve">
           <source>Invoiced</source>
           <target>Fakturiert</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel InvoicedLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel InvoicedLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 3291808455" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 3291808455" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Data</source>
           <target>Projektdaten:</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel JobDataLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel JobDataLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 850995595" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 850995595" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Life Span</source>
           <target>Projektlaufzeit</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel JobDateLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel JobDateLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 1503565334" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 1503565334" size-unit="char" translate="yes" xml:space="preserve">
           <source>TDA (Winningoutposting)</source>
           <target>TDA (Gewinnausbuchungen)</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel JobEvalTDALbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel JobEvalTDALbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 2860241546" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 2860241546" size-unit="char" translate="yes" xml:space="preserve">
           <source>Value Corrections</source>
           <target>Wertberichtigungen</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel JobEvalValCorLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel JobEvalValCorLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 4095617870" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 4095617870" size-unit="char" translate="yes" xml:space="preserve">
           <source>Value In Progress</source>
           <target>Bestand unfertige Leistungen</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel JobEvalValueInProgressLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel JobEvalValueInProgressLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 3160730998" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 3160730998" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Name:</source>
           <target>Projektname:</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel JobNameLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel JobNameLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 3184947576" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 3184947576" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Number:</source>
           <target>Projektnummer:</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel JobNoLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel JobNoLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 1431408535" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 1431408535" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job No.</source>
           <target>Projektnr.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel JobNoOrdLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel JobNoOrdLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 1784698640" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 1784698640" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Margin:</source>
           <target>Projektrendite:</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel MarginLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel MarginLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 1699930592" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 1699930592" size-unit="char" translate="yes" xml:space="preserve">
           <source>Open Order (Cost Price)</source>
           <target>Offene Bestellungen (Selbstkosten)</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel OpenOrderLvl2Lbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel OpenOrderLvl2Lbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 1644209353" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 1644209353" size-unit="char" translate="yes" xml:space="preserve">
           <source>Open Purchase Orders</source>
           <target>Offene Bestellungen</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel OpenPurchOrdersLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel OpenPurchOrdersLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 1095348740" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 1095348740" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order Date</source>
           <target>Auftragsdatum</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel OrderDateLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel OrderDateLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 3502463022" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 3502463022" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order Value (Plan) incl. Bonus Value (Plan)</source>
           <target>Auftragswert (Plan) inkl. Bonusrückstellung (Plan)</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel OrderValBonusLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel OrderValBonusLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 3933710897" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 3933710897" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order Value:</source>
           <target>Auftragswert:</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel OrderValueLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel OrderValueLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 4075704472" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 4075704472" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order Value (Plan)</source>
           <target>Auftragswert (Plan)</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel OrderValuePlanLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel OrderValuePlanLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 714724445" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 714724445" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order Value (incl. Addenda):</source>
           <target>Auftragswert (inkl. Nachträge):</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel OrderValueWithAddendumLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel OrderValueWithAddendumLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 2809913303" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 2809913303" size-unit="char" translate="yes" xml:space="preserve">
           <source>Outline Agreement No.:</source>
           <target>Vertragsnummer:</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel OutlineAgreementNoLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel OutlineAgreementNoLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 650077689" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 650077689" size-unit="char" translate="yes" xml:space="preserve">
           <source>Page</source>
           <target>Seite</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel PageCaptionLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel PageCaptionLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 1097184056" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 1097184056" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payment Receipt</source>
           <target>Zahlungseingang</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel PaymentReceiptLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel PaymentReceiptLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 3907230771" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 3907230771" size-unit="char" translate="yes" xml:space="preserve">
           <source>Plan</source>
           <target>Planen</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel PlanLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel PlanLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 497094002" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 497094002" size-unit="char" translate="yes" xml:space="preserve">
           <source>Planned Purchases:</source>
           <target>Geplante Bestellungen:</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel PlannedPurchasesLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel PlannedPurchasesLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 3641497745" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 3641497745" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Commitment</source>
           <target>Bestellobligo</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel PurchCommitmentCapLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel PurchCommitmentCapLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 2822072263" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 2822072263" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Commitment:</source>
           <target>Bestellobligo:</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel PurchCommitmentLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel PurchCommitmentLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 3259830970" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 3259830970" size-unit="char" translate="yes" xml:space="preserve">
           <source>Quantity</source>
           <target>Menge</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel QtyLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel QtyLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 1347989765" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 1347989765" size-unit="char" translate="yes" xml:space="preserve">
           <source>Quote Value:</source>
           <target>Angebotswert:</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel QuoteValueLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel QuoteValueLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 1991406419" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 1991406419" size-unit="char" translate="yes" xml:space="preserve">
           <source>Realized Addenda:</source>
           <target>Realisierte Nachträge:</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel RealAddLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel RealAddLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 487242108" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 487242108" size-unit="char" translate="yes" xml:space="preserve">
           <source>Remaining Amount</source>
           <target>Restbetrag</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel RemAmtLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel RemAmtLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 3991016023" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 3991016023" size-unit="char" translate="yes" xml:space="preserve">
           <source>Max. available remaining budget</source>
           <target>Max. verfügbares Restbudget</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel RemBudgetLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel RemBudgetLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 3337055126" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 3337055126" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Reporting</source>
           <target>Projektauswertung</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel ReportCaptionLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel ReportCaptionLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 931938674" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 931938674" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Responsible:</source>
           <target>Projektleiter:</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel ResponsibleLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel ResponsibleLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 2648446973" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 2648446973" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ressources</source>
           <target>Ressourcen</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel RessourceLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel RessourceLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 3691381949" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 3691381949" size-unit="char" translate="yes" xml:space="preserve">
           <source>Result:</source>
           <target>Ergebnis:</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel ResultLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel ResultLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 2578397243" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 2578397243" size-unit="char" translate="yes" xml:space="preserve">
           <source>Performance Sections / Types</source>
           <target>Leistungsbereiche / -arten</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel SectionsOfPerformanceLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel SectionsOfPerformanceLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 3644245445" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 3644245445" size-unit="char" translate="yes" xml:space="preserve">
           <source>Contact Customer:</source>
           <target>Ansprechpartner Kunde:</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel ShipToContactLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel ShipToContactLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 3503418342" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 3503418342" size-unit="char" translate="yes" xml:space="preserve">
           <source>Cost Center</source>
           <target>Kostenstelle</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel ShortcutDimLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel ShortcutDimLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 2005725088" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 2005725088" size-unit="char" translate="yes" xml:space="preserve">
           <source>Statistics</source>
           <target>Statistik</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel StatisticLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel StatisticLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 4246447768" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 4246447768" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sum Total Effort incl. int. Posting incl. Purchase Commitment (Actual)</source>
           <target>Summe Gesamtleistung inkl. IBU/ILV zzgl. Bestellobligo (IST)</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel SumTotalEffortInclCommitmentLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel SumTotalEffortInclCommitmentLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 962301889" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 962301889" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sum Total Effort</source>
           <target>Summe Gesamtleistung</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel SumTotalEffortLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel SumTotalEffortLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 2772987805" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 2772987805" size-unit="char" translate="yes" xml:space="preserve">
           <source>Total Cost incl. Overhead</source>
           <target>Selbstkosten</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel TotalCostLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel TotalCostLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 2205956736" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 2205956736" size-unit="char" translate="yes" xml:space="preserve">
           <source>Total Effort</source>
           <target>Gesamtleistung</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel TotalEffortLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel TotalEffortLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 2410138484" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 2410138484" size-unit="char" translate="yes" xml:space="preserve">
           <source>Total</source>
           <target>Gesamt</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel TotalLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel TotalLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 1747662503" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 1747662503" size-unit="char" translate="yes" xml:space="preserve">
           <source>Total Order Value</source>
           <target>Auftragseingang</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel TotalOrderValueLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel TotalOrderValueLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 2653693067" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 2653693067" size-unit="char" translate="yes" xml:space="preserve">
           <source>Travel Costs</source>
           <target>Reisekosten</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel TravelCostLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel TravelCostLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 3675848865" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 3675848865" size-unit="char" translate="yes" xml:space="preserve">
           <source>Cost incl. OH vl2</source>
           <target>Preis inkl. GK</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel UnitCostLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel UnitCostLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 1163969659" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 1163969659" size-unit="char" translate="yes" xml:space="preserve">
           <source>Vendor Name</source>
           <target>Kreditorenname</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel VendorNameLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel VendorNameLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - ReportLabel 2193582545" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - ReportLabel 2193582545" size-unit="char" translate="yes" xml:space="preserve">
           <source>Vendor No.</source>
           <target>Kreditorennr.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - ReportLabel VendorNoLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - ReportLabel VendorNoLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - Control 2346885236 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - Control 2346885236 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Options</source>
           <target>Optionen</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control Options - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - Control Options - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - Control 2857803130 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - Control 2857803130 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Extended Job Reporting</source>
           <target>Erweiterte Projektauswertung</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control ExtendedReportGroup - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - Control ExtendedReportGroup - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - Control 39945437 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - Control 39945437 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Max. Job Result to Full Cost</source>
           <target>Maximales Projektergebnis zu Vollkosten</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control MaxJobResultFullCostFilterCtrl - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - Control MaxJobResultFullCostFilterCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - Control 3337491391 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - Control 3337491391 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Min. Job Result to Full Cost</source>
           <target>Minimales Projektergebnis zu Vollkosten</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control MinJobResultFullCostFilterCtrl - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - Control MinJobResultFullCostFilterCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - Control 4076562078 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - Control 4076562078 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Account Schedule</source>
           <target>Projektkontenschema</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control JobAccountScheduleCtrl - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - Control JobAccountScheduleCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - Control 2813339295 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - Control 2813339295 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Date Filter</source>
           <target>Datumsfilter</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control DateFilterCtrl - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - Control DateFilterCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - Control 4294305295 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - Control 4294305295 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Account Schedule Name</source>
           <target>Kontenschemaname</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control JobAccScheduleNameCtrl - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - Control JobAccScheduleNameCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - Control 650264327 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - Control 650264327 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Column Layout Name</source>
           <target>Spaltenlayoutname</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control JobColumnLayoutNameCtrl - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - Control JobColumnLayoutNameCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - Control 228374066 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - Control 228374066 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Show Error</source>
           <target>Fehler anzeigen</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control ShowErrorKVSPSAJobAccSchCellCalcErrTypeCtrl - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - Control ShowErrorKVSPSAJobAccSchCellCalcErrTypeCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - Control 413532561 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - Control 413532561 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Use Alternative Job Account Schedule</source>
           <target>Alternatives Projektkontenschema verwenden</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control UseAlternativeLayoutCtrl - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - Control UseAlternativeLayoutCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - Control 1338410016 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - Control 1338410016 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>This Value will only be respected, if the reporting type "By Order Value" is chosen.</source>
           <target>Der Wert wird nur berücksichtigt, wenn die Auswertungsart "nach Auftragswert" gewählt wird.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control ReportingTypeAmtChoiceCtrl - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - Control ReportingTypeAmtChoiceCtrl - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - Control 1338410016 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - Control 1338410016 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order Value (LCY) for Extended Reporting</source>
           <target>Auftragswert (MW) für umfangreiche Auswertung</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control ReportingTypeAmtChoiceCtrl - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - Control ReportingTypeAmtChoiceCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - Control 2867647512 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - Control 2867647512 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Manual Choice of Reporting Type</source>
           <target>Manuelle Wahl der Auswertungsart</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control ReportingTypeChoiceCtrl - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - Control ReportingTypeChoiceCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - Control 1809264806 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - Control 1809264806 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Slim Job Reporting</source>
           <target>Abgespeckte Projektauswertung</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control SlimReportGroup - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - Control SlimReportGroup - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - Control 1428425710 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - Control 1428425710 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Max. Remaining Budget</source>
           <target>Maximales Restbudget</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control MaxRemBudgetFilterCtrl - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - Control MaxRemBudgetFilterCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - Control 2274530880 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - Control 2274530880 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Min. Remaining Budget</source>
           <target>Minimales Restbudget</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control MinRemBudgetFilterCtrl - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - Control MinRemBudgetFilterCtrl - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 2148358533 - Control 842954776 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Report 4289121253 - Control 842954776 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Update Job Account Entries</source>
           <target>Projektkontoposten aktualisieren</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISJob Reporting - Control UpdateJobAccEntriesCtrl - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISJobReporting - Control UpdateJobAccEntriesCtrl - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 286248925 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>JQ Pmt. Import</source>
@@ -18435,23 +18393,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISSave Job Report To File - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Report 3494117097 - NamedType 1209482351" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Path %1 cannot be found.</source>
-          <target>Pfad %1 kann nicht gefunden werden.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISSave Job Report To File - NamedType C_ClientPathErr</note>
-        </trans-unit>
         <trans-unit id="Report 3494117097 - NamedType 1557345424" size-unit="char" translate="yes" xml:space="preserve">
           <source>Please enter path.</source>
           <target>Bitte einen Pfad angeben.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISSave Job Report To File - NamedType C_EnterPathErr</note>
-        </trans-unit>
-        <trans-unit id="Report 3494117097 - NamedType 917495439" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Save Job Reports to</source>
-          <target>Projektauswertungen speichern in</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISSave Job Report To File - NamedType C_FolderDlg</note>
         </trans-unit>
         <trans-unit id="Report 3494117097 - Control 2653493796 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Options</source>
@@ -24261,12 +24207,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJob Forecast Header - Field HISDegreeOfCompletion - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 2580685903 - Field 142960141 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1751906017">
-          <source>Job Responsible Substitute Name</source>
-          <target>Projektverantwortlich Vertretung Name</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJob Forecast Header - Field HISJob Responsible Subst. Name - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 2580685903 - Field 2385531648 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1751906017">
           <source>Job Person Responsible</source>
           <target>Projektverantwortlich</target>
@@ -24284,12 +24224,6 @@
           <target>Projektzuständigkeitseinheitencode</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJob Forecast Header - Field HISJobResponsibilityCenter - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2580685903 - Field 2841626362 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1751906017">
-          <source>Job Responsible Name</source>
-          <target>Projektverantwortlich Name</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJob Forecast Header - Field HISJobResponsibleName - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2580685903 - Field 3779775700 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1751906017">
           <source>Project Phase</source>

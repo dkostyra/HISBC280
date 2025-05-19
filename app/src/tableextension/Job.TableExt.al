@@ -242,11 +242,12 @@ tableextension 50038 HISJob extends Job
         }
         field(50041; HISDimensionsInPSPmissing; Boolean)
         {
-            CalcFormula = exist(KVSPSAJobPSPLine where("Job No." = field("No."),
-                                                    "Version No." = field("KVSPSAActive Version No."),
-                                                    Type = const("Work Package"),
-                                                    "No." = filter(<> ''),
-                                                    "Dimension Set ID" = const(0)));
+            CalcFormula = exist(KVSPSAJobPSPLine where(
+                "Job No." = field("No."),
+                "Version No." = field("KVSPSAActive Version No."),
+                Type = const("Work Package"),
+                "No." = filter(<> ''),
+                "Dimension Set ID" = const(0)));
             Caption = 'Dimensions in PSP missing';
             Editable = false;
             FieldClass = FlowField;
@@ -758,6 +759,7 @@ tableextension 50038 HISJob extends Job
         Job: Record Job;
     begin
         Rec.TestField(HISForecastFinished, false);
+
         Job := Rec;
         Job.FilterGroup := 2;
         Job.SetRecFilter();

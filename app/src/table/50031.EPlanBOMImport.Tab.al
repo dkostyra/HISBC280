@@ -120,9 +120,9 @@ table 50031 "HISEPlan BOM Import"
         field(151; "Creation UserID"; Code[50])
         {
             Caption = 'Creation User ID';
-            TableRelation = user."User Name";
             DataClassification = EndUserIdentifiableInformation;
             Editable = false;
+            TableRelation = User."User Name";
             ValidateTableRelation = false;
         }
         field(152; "No. of Errors"; Integer)
@@ -285,11 +285,14 @@ table 50031 "HISEPlan BOM Import"
             Caption = 'Item Description';
             Editable = false;
         }
+#pragma warning disable AA0232
         field(50022; "Last Error"; Text[250])
+#pragma warning restore AA0232
         {
-            CalcFormula = max("HISEPlan Log".Description where("Import Entry No." = field("Entry No."),
-                                                             Type = const(Error),
-                                                             "BOM No." = filter(<> '')));
+            CalcFormula = max("HISEPlan Log".Description where(
+                "Import Entry No." = field("Entry No."),
+                Type = const(Error),
+                "BOM No." = filter(<> '')));
             Caption = 'Last Error';
             Editable = false;
             FieldClass = FlowField;
@@ -314,9 +317,9 @@ table 50031 "HISEPlan BOM Import"
             "Ship-to Job Address" := false;
         end;
         "Creation DateTime" := CurrentDateTime;
-#pragma warning disable AA0139        
+#pragma warning disable AA0139
         "Creation UserID" := UserId;
-#pragma warning restore AA0139        
+#pragma warning restore AA0139
     end;
 
     var

@@ -1275,7 +1275,7 @@ page 50013 "HISJob Cockpit"
                     Rec.TestField("No.");
                     JobLoc := Rec;
                     JobLoc.SetRecFilter();
-                    Report.RunModal(Report::"HISJob Reporting", true, false, JobLoc);
+                    Report.RunModal(Report::HISJobReporting, true, false, JobLoc);
                 end;
             }
             group(HISHoermann)

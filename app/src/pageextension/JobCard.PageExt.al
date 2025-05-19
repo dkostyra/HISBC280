@@ -530,6 +530,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                 trigger OnAction()
                 begin
                     Rec.HISStartForecastProcess();
+
                     CurrPage.Update(false);
                 end;
             }

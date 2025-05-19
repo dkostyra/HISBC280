@@ -289,7 +289,6 @@ table 50017 "HISExcel Mapping Header"
         field(79; "Header Row No."; Integer)
         {
             Caption = 'Herder Row No.';
-
         }
         field(80; "First Data Row"; Integer)
         {
@@ -329,31 +328,15 @@ table 50017 "HISExcel Mapping Header"
         ExcelMapping.DeleteAll();
     end;
 
-    internal procedure RunExcelDefinition(PageToExportID: Integer)
-    var
-        ExcelMappingList: Page "HISExcel Mapping List";
-        ErrNoMappingFoundLabel: Label 'No Excel Import/Export Definition found for page %1.';
-    begin
-        Rec.FilterGroup(2);
-        Rec.SetRange("Page ID", PageToExportID);
-        Rec.SetRange(Status, Rec.Status::Released);
-        Rec.FilterGroup(0);
-        if not Rec.FindFirst() then
-            Error(ErrNoMappingFoundLabel, PageToExportID);
-
-        ExcelMappingList.SetTableView(Rec);
-        ExcelMappingList.RunModal();
-    end;
-
     internal procedure ReadDefinitionFromFile()
     var
-        ExMapLine: Record "HISExcel Mapping";
         TempExcelBuf: Record "Excel Buffer" temporary;
+        ExMapLine: Record "HISExcel Mapping";
         csvHandler: Codeunit "HISX2Excel CSV Handler";
         ConfirmLbl: Label 'All Mapping Lines will be replaced. Do you want to continue?';
     begin
-        rec.TestField("Header Row No.");
-        ExMapLine.SetRange("Report No.", rec."Nr.");
+        Rec.TestField("Header Row No.");
+        ExMapLine.SetRange("Report No.", Rec."Nr.");
         if not ExMapLine.IsEmpty then
             if not Confirm(ConfirmLbl, true) then
                 exit;
@@ -373,12 +356,25 @@ table 50017 "HISExcel Mapping Header"
                 ExMapLine.Validate(Position, TempExcelBuf."Column No.");
                 ExMapLine.Headline := CopyStr(TempExcelBuf."Cell Value as Text", 1, MaxStrLen(ExMapLine.Headline));
                 ExMapLine.Insert();
-
-            until TempExcelBuf.Next = 0;
-
+            until TempExcelBuf.Next() = 0;
 
         TempExcelBuf.CloseBook();
+    end;
 
+    internal procedure RunExcelDefinition(PageToExportID: Integer)
+    var
+        ExcelMappingList: Page "HISExcel Mapping List";
+        ErrNoMappingFoundLabel: Label 'No Excel Import/Export Definition found for page %1.';
+    begin
+        Rec.FilterGroup(2);
+        Rec.SetRange("Page ID", PageToExportID);
+        Rec.SetRange(Status, Rec.Status::Released);
+        Rec.FilterGroup(0);
+        if not Rec.FindFirst() then
+            Error(ErrNoMappingFoundLabel, PageToExportID);
+
+        ExcelMappingList.SetTableView(Rec);
+        ExcelMappingList.RunModal();
     end;
 
     local procedure LocalImportExcelFileToExcelBuffer(TempExcelBuffer: Record "Excel Buffer" temporary)

@@ -1,11 +1,11 @@
-report 50610 "HISJob Reporting"
+report 50610 HISJobReporting
 {
     ApplicationArea = All;
-    UsageCategory = ReportsAndAnalysis;
     Caption = 'Job Reporting';
     DefaultLayout = RDLC;
     PreviewMode = PrintLayout;
     RDLCLayout = './src/layout/JobReporting.rdlc';
+    UsageCategory = ReportsAndAnalysis;
 
     dataset
     {
@@ -1296,7 +1296,6 @@ report 50610 "HISJob Reporting"
         JobAccScheduleLineLoc: Record "KVSPSAJob Acc. Schedule Line";
         JobColumnLayoutLoc: Record "KVSPSAJob Column Layout";
         DecimalLoc: Decimal;
-        TextLoc: Text;
     begin
         if (MinJobResultFullCostFilter = 0) and
            (MaxJobResultFullCostFilter = 0)
@@ -1322,7 +1321,8 @@ report 50610 "HISJob Reporting"
         DecimalLoc := AccSchedManagement.CalcCell(JobAccScheduleLineLoc, JobColumnLayoutLoc, false);
 
         if ((MinJobResultFullCostFilter <> 0) and (DecimalLoc < MinJobResultFullCostFilter)) or
-           ((MaxJobResultFullCostFilter <> 0) and (DecimalLoc > MaxJobResultFullCostFilter)) then
+           ((MaxJobResultFullCostFilter <> 0) and (DecimalLoc > MaxJobResultFullCostFilter))
+        then
             CurrReport.Skip();
     end;
 

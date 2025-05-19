@@ -21,7 +21,7 @@ report 50600 HISCreateJobForecastBatch
 
             trigger OnAfterGetRecord()
             var
-                KVSPSAJobPSPHeader, OldKVSPSAJobPSPHeader, NewKVSPSAJobPSPHeader : Record KVSPSAJobPSPHeader;
+                KVSPSAJobPSPHeader, NewKVSPSAJobPSPHeader, OldKVSPSAJobPSPHeader : Record KVSPSAJobPSPHeader;
                 KVSPSACopyPSP: Report "KVSPSACopy PSP";
             begin
                 if GlobalJobstatisticMgt.CalcOrderValueLCY(Job, Enum::HISOrderValueAmountType::Both, '') < GlobalOrderValueLowerLimit then

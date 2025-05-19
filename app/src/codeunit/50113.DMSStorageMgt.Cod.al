@@ -353,7 +353,14 @@ codeunit 50113 HISDMSStorageMgt
     end;
 
     local procedure GetTransactionsFromPurchaseCrMemoHeader(var SourceTable: RecordRef; var Result: Text)
-	@@ -367,26 +213,91 @@
+    var
+        PurchCrMemoHeader: Record "Purch. Cr. Memo Hdr.";
+        PurchCrMemoLine: Record "Purch. Cr. Memo Line";
+    begin
+        Clear(ResultList);
+        SourceTable.SetTable(PurchCrMemoHeader);
+        if PurchCrMemoHeader."No." <> '' then
+            AddValueToResult(Result, PurchCrMemoHeader."No.");
         if PurchCrMemoHeader."Return Order No." <> '' then
             AddValueToResult(Result, PurchCrMemoHeader."Return Order No.");
         if PurchCrMemoHeader."Pre-Assigned No." <> '' then
@@ -374,21 +381,169 @@ codeunit 50113 HISDMSStorageMgt
     local procedure GetTransactionsFromPurchaseInvoice(var SourceTable: RecordRef; var Result: Text)
     var
         PurchInvHeader: Record "Purch. Inv. Header";
-	@@ -454,6 +365,58 @@ codeunit 50113 HISDMSStorageMgt
+        PurchInvLine: Record "Purch. Inv. Line";
+    begin
+        Clear(ResultList);
+        SourceTable.SetTable(PurchInvHeader);
+        if PurchInvHeader."No." <> '' then
+            AddValueToResult(Result, PurchInvHeader."No.");
+
+        if PurchInvHeader."Quote No." <> '' then
+            AddValueToResult(Result, PurchInvHeader."Quote No.");
+
+        if PurchInvHeader."Order No." <> '' then
+            AddValueToResult(Result, PurchInvHeader."Order No.");
+
+        if PurchInvHeader."Pre-Assigned No." <> '' then
+            AddValueToResult(Result, PurchInvHeader."Pre-Assigned No.");
+
+        PurchInvLine.SetRange("Document No.", PurchInvHeader."No.");
+        if not PurchInvLine.FindSet() then
+            exit;
+
+        repeat
+            if PurchInvLine."Order No." <> '' then
+                AddValueToResult(Result, PurchInvLine."Order No.");
+
+            if PurchInvLine."Receipt No." <> '' then
+                AddValueToResult(Result, PurchInvLine."Receipt No.");
+
+            if PurchInvLine."Blanket Order No." <> '' then
+                AddValueToResult(Result, PurchInvLine."Blanket Order No.");
+        until PurchInvLine.Next() = 0;
+    end;
+
+    local procedure GetTransactionsFromPurchaseRcpt(var SourceTable: RecordRef; var Result: Text)
+    var
+        PurchRcptHeader: Record "Purch. Rcpt. Header";
+        PurchRcptLine: Record "Purch. Rcpt. Line";
+    begin
+        Clear(ResultList);
+        SourceTable.SetTable(PurchRcptHeader);
+        if PurchRcptHeader."No." <> '' then
+            AddValueToResult(Result, PurchRcptHeader."No.");
+
+        if PurchRcptHeader."Quote No." <> '' then
+            AddValueToResult(Result, PurchRcptHeader."Quote No.");
+
+        if PurchRcptHeader."Order No." <> '' then
+            AddValueToResult(Result, PurchRcptHeader."Order No.");
+
+        PurchRcptLine.SetRange("Document No.", PurchRcptHeader."No.");
+        if not PurchRcptLine.FindSet() then
+            exit;
+
+        repeat
+            if PurchRcptLine."Order No." <> '' then
+                AddValueToResult(Result, PurchRcptLine."Order No.");
+
+            if PurchRcptLine."Sales Order No." <> '' then
+                AddValueToResult(Result, PurchRcptLine."Sales Order No.");
+
+            if PurchRcptLine."Blanket Order No." <> '' then
+                AddValueToResult(Result, PurchRcptLine."Blanket Order No.");
         until PurchRcptLine.Next() = 0;
     end;
 
     local procedure GetTransactionsFromSalesCrMemo(var SourceTable: RecordRef; var Result: Text)
     var
         SalesCrMemoHeader: Record "Sales Cr.Memo Header";
-	@@ -486,6 +449,42 @@ codeunit 50113 HISDMSStorageMgt
+        SalesCrMemoLine: Record "Sales Cr.Memo Line";
+    begin
+        Clear(ResultList);
+        SourceTable.SetTable(SalesCrMemoHeader);
+        if SalesCrMemoHeader."No." <> '' then
+            AddValueToResult(Result, SalesCrMemoHeader."No.");
+
+        if SalesCrMemoHeader."Pre-Assigned No." <> '' then
+            AddValueToResult(Result, SalesCrMemoHeader."Pre-Assigned No.");
+
+        if SalesCrMemoHeader."Return Order No." <> '' then
+            AddValueToResult(Result, SalesCrMemoHeader."Return Order No.");
+
+        SalesCrMemoLine.SetRange("Document No.", SalesCrMemoHeader."No.");
+        if not SalesCrMemoLine.FindSet() then
+            exit;
+
+        repeat
+            if SalesCrMemoLine."Order No." <> '' then
+                AddValueToResult(Result, SalesCrMemoLine."Order No.");
+
+            if SalesCrMemoLine."Return Receipt No." <> '' then
+                AddValueToResult(Result, SalesCrMemoLine."Return Receipt No.");
+
+            if SalesCrMemoLine."Blanket Order No." <> '' then
+                AddValueToResult(Result, SalesCrMemoLine."Blanket Order No.");
         until SalesCrMemoLine.Next() = 0;
     end;
 
     local procedure GetTransactionsFromSalesInvoice(var SourceTable: RecordRef; var Result: Text)
     var
         SalesInvoiceHeader: Record "Sales Invoice Header";
-	@@ -556,234 +555,219 @@ codeunit 50113 HISDMSStorageMgt
+        SalesInvoiceLine: Record "Sales Invoice Line";
+    begin
+        Clear(ResultList);
+        SourceTable.SetTable(SalesInvoiceHeader);
+        if SalesInvoiceHeader."No." <> '' then
+            AddValueToResult(Result, SalesInvoiceHeader."No.");
+
+        if SalesInvoiceHeader."Quote No." <> '' then
+            AddValueToResult(Result, SalesInvoiceHeader."Quote No.");
+
+        if SalesInvoiceHeader."Order No." <> '' then
+            AddValueToResult(Result, SalesInvoiceHeader."Order No.");
+
+        if SalesInvoiceHeader."Pre-Assigned No." <> '' then
+            AddValueToResult(Result, SalesInvoiceHeader."Pre-Assigned No.");
+
+        SalesInvoiceLine.SetRange("Document No.", SalesInvoiceHeader."No.");
+        if not SalesInvoiceLine.FindSet() then
+            exit;
+
+        repeat
+            if SalesInvoiceLine."Order No." <> '' then
+                AddValueToResult(Result, SalesInvoiceLine."Order No.");
+
+            if SalesInvoiceLine."Shipment No." <> '' then
+                AddValueToResult(Result, SalesInvoiceLine."Shipment No.");
+
+            if SalesInvoiceLine."Blanket Order No." <> '' then
+                AddValueToResult(Result, SalesInvoiceLine."Blanket Order No.");
+
+            if SalesInvoiceLine."Job No." <> '' then
+                AddValueToResult(Result, SalesInvoiceLine."Job No.");
+        until SalesInvoiceLine.Next() = 0;
+    end;
+
+    local procedure GetTransactionsFromSalesShipment(var SourceTable: RecordRef; var Result: Text)
+    var
+        SalesShipmentHeader: Record "Sales Shipment Header";
+        SalesShipmentLine: Record "Sales Shipment Line";
+    begin
+        Clear(ResultList);
+        SourceTable.SetTable(SalesShipmentHeader);
+        if SalesShipmentHeader."No." <> '' then
+            AddValueToResult(Result, SalesShipmentHeader."No.");
+
+        if SalesShipmentHeader."Quote No." <> '' then
+            AddValueToResult(Result, SalesShipmentHeader."Quote No.");
+
+        if SalesShipmentHeader."Order No." <> '' then
+            AddValueToResult(Result, SalesShipmentHeader."Order No.");
+
+        SalesShipmentLine.SetRange("Document No.", SalesShipmentHeader."No.");
+        if not SalesShipmentLine.FindSet() then
+            exit;
+
+        repeat
+            if SalesShipmentLine."Order No." <> '' then
+                AddValueToResult(Result, SalesShipmentLine."Order No.");
+
+            if SalesShipmentLine."Purchase Order No." <> '' then
+                AddValueToResult(Result, SalesShipmentLine."Purchase Order No.");
+
+            if SalesShipmentLine."Blanket Order No." <> '' then
+                AddValueToResult(Result, SalesShipmentLine."Blanket Order No.");
         until SalesShipmentLine.Next() = 0;
     end;
 
@@ -586,8 +741,8 @@ codeunit 50113 HISDMSStorageMgt
         defaultSearchDefinition: Record KVSDMSDocSearchDefinition;
         StorageDefintion: Record KVSDMSStorageDefinition;
         PurchSubform: Page "Purch. Invoice Subform";
-                          RecRef: RecordRef;
-                          NoDefaultSearchDefinitionErr: Label 'No matching default Search Definition found.';
+        RecRef: RecordRef;
+        NoDefaultSearchDefinitionErr: Label 'No matching default Search Definition found.';
     begin
         exit;
         RecRef.GetTable(Rec);
@@ -623,14 +778,16 @@ codeunit 50113 HISDMSStorageMgt
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"KVSADVAdvance Planning Entry", OnAfterDeleteEvent, '', false, false)]
-	@@ -792,6 +776,12 @@ codeunit 50113 HISDMSStorageMgt
+    local procedure UpdateDMSTagsForAdvPlanningEntryOnAfterDelete(var Rec: Record "KVSADVAdvance Planning Entry")
+    begin
         UpdateTagsForAdvancePlanningEntry(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"KVSADVAdvance Planning Entry", OnAfterModifyEvent, '', false, false)]
     local procedure UpdateDMSTagsForAdvPlanningEntryOnAfterModify(var Rec: Record "KVSADVAdvance Planning Entry"; var xRec: Record "KVSADVAdvance Planning Entry")
     begin
-	@@ -800,5 +790,4 @@ codeunit 50113 HISDMSStorageMgt
+        if Rec."HISCustomer Reference No." = xRec."HISCustomer Reference No." then
+            exit;
 
         UpdateTagsForAdvancePlanningEntry(Rec);
     end;

@@ -87,14 +87,17 @@ tableextension 50079 HISContact extends Contact
             Editable = false;
             FieldClass = FlowField;
         }
+#pragma warning disable AA0232
         field(50022; "HISLast opt. Audit No."; Integer)
+#pragma warning restore AA0232
         {
-            CalcFormula = max("HISAudit Header"."No." where("Audit Type" = const(Contact),
-                                                          "Audit Reference" = field("No."),
-                                                          "Relevant to Assessment" = const(true),
-                                                          Date = field("Date Filter"),
-                                                          Optional = const(true),
-                                                          Status = const(Released)));
+            CalcFormula = max("HISAudit Header"."No." where(
+                "Audit Type" = const(Contact),
+                "Audit Reference" = field("No."),
+                "Relevant to Assessment" = const(true),
+                Date = field("Date Filter"),
+                Optional = const(true),
+                Status = const(Released)));
             Caption = 'Last opt. Audit No.';
             Editable = false;
             FieldClass = FlowField;
@@ -117,6 +120,7 @@ tableextension 50079 HISContact extends Contact
         field(50026; HISInternal; Boolean)
         {
             Caption = 'Internal';
+            DataClassification = CustomerContent;
         }
         field(90000; "HISVendor No. Filter"; Code[20])
         {
