@@ -1,10 +1,10 @@
 page 50013 "HISJob Cockpit"
 {
     ApplicationArea = All;
+    UsageCategory = Lists;
     Caption = 'Job Controling';
     PageType = List;
     SourceTable = Job;
-    UsageCategory = Lists;
 
     layout
     {
@@ -94,6 +94,12 @@ page 50013 "HISJob Cockpit"
                     BlankZero = true;
                     Caption = 'Actual Order Value (LCY)';
                 }
+                field("FC Order Value LCY"; ForecastOrderValueLCY)
+                {
+                    BlankZero = true;
+                    Caption = 'FC Order Value (LCY)';
+                    Visible = false;
+                }
                 field("Open Order Value LCY"; OpenOrderValueLCY)
                 {
                     Caption = 'Open Order Value (LCY)';
@@ -133,6 +139,12 @@ page 50013 "HISJob Cockpit"
                     BlankZero = true;
                     Caption = 'Actual Costs (LCY)';
                 }
+                field("FC Costs LCY"; ForecastCostsLCY)
+                {
+                    BlankZero = true;
+                    Caption = 'FC Costs (LCY)';
+                    Visible = false;
+                }
                 field("Plan Result LCY"; PlanResultLCY)
                 {
                     BlankZero = true;
@@ -144,14 +156,31 @@ page 50013 "HISJob Cockpit"
                     BlankZero = true;
                     Caption = 'Actual Result (LCY)';
                 }
+                field("FC Result LCY"; ForecastResultLCY)
+                {
+                    BlankZero = true;
+                    Caption = 'FC Result (LCY)';
+                    Visible = false;
+                }
                 field("Plan Result %"; PlanResultPerc)
                 {
+                    //The property BlankZero is only supported on fields of type BigInteger, Boolean, Integer, Decimal, Duration, Enum, and Option.
+                    //BlankZero = true;
                     Caption = 'Plan Result (%)';
                     Visible = false;
                 }
                 field("Actual Result %"; ActualResultPerc)
                 {
+                    //The property BlankZero is only supported on fields of type BigInteger, Boolean, Integer, Decimal, Duration, Enum, and Option.
+                    //BlankZero = true;
                     Caption = 'Actual Result (%)';
+                }
+                field("FC Result %"; ForecastResultPerc)
+                {
+                    //The property BlankZero is only supported on fields of type BigInteger, Boolean, Integer, Decimal, Duration, Enum, and Option.
+                    //BlankZero = true;
+                    Caption = 'FC Result (%)';
+                    Visible = false;
                 }
                 field(Commitment; Commitment)
                 {
@@ -765,7 +794,7 @@ page 50013 "HISJob Cockpit"
     {
         area(Navigation)
         {
-            group(Job)
+            group("Job")
             {
                 Caption = 'Job';
                 Image = Job;
@@ -1017,6 +1046,7 @@ page 50013 "HISJob Cockpit"
                 }
                 action(KVSADVAdvancePaymentPlan)
                 {
+                    ApplicationArea = All;
                     Caption = 'Advance Planning';
                     Image = PaymentDays;
                     ToolTip = 'Shows all sales-side Advance Payment Planning Charts related to this job where you can plan and create Advance Invoices.';
@@ -1150,6 +1180,7 @@ page 50013 "HISJob Cockpit"
                     begin
                         Clear(PagePSPJobBudToDoOverviewLoc);
 
+                        // PagePSPJobBudToDoOverviewLoc.DefJobNo(Rec."No.");
                         PagePSPJobBudToDoOverviewLoc.RunModal();
                     end;
                 }
@@ -1213,7 +1244,7 @@ page 50013 "HISJob Cockpit"
                     Rec.KVSPSAPrintMasterData();
                 end;
             }
-            action(NotInvoicedJobLedgerEntry)
+            action("<Action1903103106>")
             {
                 Caption = 'Not invoiced Job Ledger Entry';
                 Image = "Report";
@@ -1253,7 +1284,7 @@ page 50013 "HISJob Cockpit"
                     Rec.KVSPSAPrintJobComparison();
                 end;
             }
-            action(JobControllingOverview)
+            action("<Action5025876>")
             {
                 Caption = 'Job Controlling Overview';
                 Image = "Report";
@@ -1283,6 +1314,7 @@ page 50013 "HISJob Cockpit"
                 Caption = 'Hörmann', Locked = true;
                 action(HISDirectoryContrMgt)
                 {
+                    ApplicationArea = All;
                     Caption = 'Directory Folder Construction Management';
                     Image = "Report";
 
@@ -1295,6 +1327,7 @@ page 50013 "HISJob Cockpit"
                 }
                 action(HISProjectLabelConstr)
                 {
+                    ApplicationArea = All;
                     Caption = 'Project label construction folder';
                     Image = "Report";
 
@@ -1326,26 +1359,54 @@ page 50013 "HISJob Cockpit"
         {
             group(Category_Process)
             {
-                Caption = 'Category_Process';
-                actionref(PSP_Promoted; PSP) { }
-                actionref("PSP with budget &view_Promoted"; "PSP with budget &view") { }
-                actionref("Excel Export_Promoted"; "Excel Export") { }
-                actionref("&Job Budget / Actual Comparison_Promoted"; "&Job Budget / Actual Comparison") { }
-                actionref(Statistics_Promoted; Statistics) { }
-                actionref("Ledger E&ntries_Promoted"; "Ledger E&ntries") { }
-                actionref("D&ocuments_Promoted"; "D&ocuments") { }
+                actionref(PSP_Promoted; PSP)
+                {
+                }
+                actionref("PSP with budget &view_Promoted"; "PSP with budget &view")
+                {
+                }
+                actionref("Excel Export_Promoted"; "Excel Export")
+                {
+                }
+                actionref("&Job Budget / Actual Comparison_Promoted"; "&Job Budget / Actual Comparison")
+                {
+                }
+                actionref(Statistics_Promoted; Statistics)
+                {
+                }
+                actionref("Ledger E&ntries_Promoted"; "Ledger E&ntries")
+                {
+                }
+                actionref("D&ocuments_Promoted"; "D&ocuments")
+                {
+                }
             }
             group(Category_Report)
             {
-                Caption = 'Category_Report';
-                actionref(Projektauswertung_Promoted; Projektauswertung) { }
-                actionref(DirectoryContrMgt_Promoted; HISDirectoryContrMgt) { }
-                actionref(ProjectLabelConstr_Promoted; HISProjectLabelConstr) { }
-                actionref(OrderOpening_Promoted; OrderOpening) { }
-                actionref(NotInvoicedJobLedgerEntryPromoted; NotInvoicedJobLedgerEntry) { }
-                actionref("Job - Differing Quantities_Promoted"; "Job - Differing Quantities") { }
-                actionref("Job Plan / Actual Comparison_Promoted"; "Job Plan / Actual Comparison") { }
-                actionref(JobControllingOverviewPromoted; JobControllingOverview) { }
+                actionref(Projektauswertung_Promoted; Projektauswertung)
+                {
+                }
+                actionref(DirectoryContrMgt_Promoted; HISDirectoryContrMgt)
+                {
+                }
+                actionref(ProjectLabelConstr_Promoted; HISProjectLabelConstr)
+                {
+                }
+                actionref(OrderOpening_Promoted; OrderOpening)
+                {
+                }
+                actionref("<Action1903103106>_Promoted"; "<Action1903103106>")
+                {
+                }
+                actionref("Job - Differing Quantities_Promoted"; "Job - Differing Quantities")
+                {
+                }
+                actionref("Job Plan / Actual Comparison_Promoted"; "Job Plan / Actual Comparison")
+                {
+                }
+                actionref("<Action5025876>_Promoted"; "<Action5025876>")
+                {
+                }
             }
         }
     }
@@ -1409,6 +1470,17 @@ page 50013 "HISJob Cockpit"
         else
             // HIS062.dako--
             CalcResult(ActualOrderValueLCY, ActualCostsLCY, ActualResultLCY, ActualResultPerc);
+
+        if GetJobForecast(Rec) then begin
+            ForecastOrderValueLCY := CalcForecastOrderValue();
+            ForecastCostsLCY := -CalcForecastCosts();
+            CalcResult(ForecastOrderValueLCY, ForecastCostsLCY, ForecastResultLCY, ForecastResultPerc);
+        end else begin
+            ForecastCostsLCY := 0;
+            ForecastOrderValueLCY := 0;
+            ForecastResultLCY := 0;
+            ForecastResultPerc := '';
+        end;
 
         CreateSoPBuffer(Rec);
         CreateEffortBuffers(Rec);
@@ -1483,9 +1555,10 @@ page 50013 "HISJob Cockpit"
     var
         EffortRangeBuffer, EffortTypeExternalBuffer, EffortTypeInternalBuffer, EffortTypeTravelCostBuffer : Record HISJobReportingBuffer;
         JobReportingSetup: Record HISJobReportingSetup;
+        JobForecastHeader: Record "KVSPSAJob Forecast Header";
         OutlineAgreementSetup: Record "HISOutline Agreement Setup";
-        JobStatisticMgt: Codeunit "HISJob Statistic Mgt.";
         AccSchedManagement: Codeunit KVSPSAJobAccSchedManagement;
+        JobStatisticMgt: Codeunit "HISJob Statistic Mgt.";
         SelectionFilterManagement: Codeunit SelectionFilterManagement;
         UseDateFilter: Boolean;
         ActualBonusValueLCY: Decimal;
@@ -1501,10 +1574,13 @@ page 50013 "HISJob Cockpit"
         AddendumValueLCY: Decimal;
         ColumnValuesDisplayed: array[10, 10] of Decimal;
         Commitment: Decimal;
+        ForecastCostsLCY: Decimal;
         ForecastLCY_ExtEff: Decimal;
+        ForecastOrderValueLCY: Decimal;
         ForecastQty_IntEff: Decimal;
         ForecastQty_SoP: Decimal;
         ForecastQty_TravCost: Decimal;
+        ForecastResultLCY: Decimal;
         ForecastTotalPriceLCY_IntEff: Decimal;
         ForecastTotalPriceLCY_SoP: Decimal;
         ForecastTotalPriceLCY_TravCost: Decimal;
@@ -1534,58 +1610,72 @@ page 50013 "HISJob Cockpit"
         ColumnTextDisplayed: array[10, 10] of Text;
         DateFilter: Text;
         DateFilterWoStartingDate: Text;
+        ForecastResultPerc: Text;
         PlanResultPerc: Text;
 
-    internal procedure GetSelectionFilter(): Text
+    local procedure GetJobForecast(JobPar: Record Job): Boolean
+    begin
+        Clear(JobForecastHeader);
+        JobForecastHeader.Reset();
+        JobForecastHeader.SetCurrentKey("Job No.", "Forecast Status", "Release Date");
+        JobForecastHeader.SetRange("Job No.", JobPar."No.");
+        JobForecastHeader.SetRange("Forecast Status", JobForecastHeader."Forecast Status"::Released);
+        exit(JobForecastHeader.FindLast());
+    end;
+
+    local procedure CreateSoPBuffer(JobPar: Record Job)
     var
-        JobLoc: Record Job;
-        RecRefLoc: RecordRef;
+        EffortRangeLoc: Record HISEffortRange;
+        PSPLinesPerEffortRangeLoc: Query HISPSPLinesPerEffortRange;
     begin
-        CurrPage.SetSelectionFilter(JobLoc);
-        RecRefLoc.GetTable(JobLoc);
-        exit(SelectionFilterManagement.GetSelectionFilter(RecRefLoc, JobLoc.FieldNo("No.")));
+        Clear(PSPLinesPerEffortRangeLoc);
+        PSPLinesPerEffortRangeLoc.SetFilter(JobNoFilter, JobPar."No.");
+        PSPLinesPerEffortRangeLoc.SetFilter(DateFilter, DateFilter);
+        PSPLinesPerEffortRangeLoc.SetFilter(StartingDateFilter, DateFilterWoStartingDate);
+        PSPLinesPerEffortRangeLoc.Open();
+        while PSPLinesPerEffortRangeLoc.Read() do begin
+            EffortRangeLoc.Get(PSPLinesPerEffortRangeLoc.Effort_Range_Code);
+            AddSoP(
+            EffortRangeLoc,
+            PSPLinesPerEffortRangeLoc.Sum_Quantity, PSPLinesPerEffortRangeLoc.Sum_PSP_Total_Cost_with_Oh_LCY,
+            PSPLinesPerEffortRangeLoc.Sum_Usage_Quantity_Base, PSPLinesPerEffortRangeLoc.Sum_Usg_Total_Cost_with_Oh_LCY);
+            EntryNo := EntryNo + 1;
+        end;
     end;
 
-    internal procedure SetSelection(var JobPar: Record Job)
+    local procedure CreateEffortBuffers(JobPar: Record Job)
+    var
+        EffortType: Record HISEffortType;
+        BudgetLinesPerEffortType: Query HISBudgetLinesPerEffortType;
     begin
-        CurrPage.SetSelectionFilter(JobPar);
-    end;
-
-    local procedure AddExtEffort(EffortTypePar: Record HISEffortType; PlanAmtPar: Decimal; ActualAmtPar: Decimal)
-    begin
-        EffortTypeExternalBuffer.Init();
-        EffortTypeExternalBuffer."Entry No." := EntryNo;
-        EffortTypeExternalBuffer.Validate("Effort Type Code", EffortTypePar.Code);
-
-        EffortTypeExternalBuffer."Plan Total Cost (LCY)" := PlanAmtPar;
-        CalcPriceByQtyTotal(EffortTypeExternalBuffer."Plan Qty.", EffortTypeExternalBuffer."Plan Total Cost (LCY)", EffortTypeExternalBuffer."Plan Unit Cost (LCY)");
-
-        EffortTypeExternalBuffer."Actual Total Cost (LCY)" := ActualAmtPar;
-        CalcPriceByQtyTotal(EffortTypeExternalBuffer."Actual Qty.", EffortTypeExternalBuffer."Actual Total Cost (LCY)", EffortTypeExternalBuffer."Actual Unit Cost (LCY)");
-
-        if EffortTypePar."Use Diff. in Rem Budget" then
-            EffortTypeExternalBuffer."Difference (LCY)" := EffortTypeExternalBuffer."Plan Total Cost (LCY)" - EffortTypeExternalBuffer."Actual Total Cost (LCY)"
-        else
-            EffortTypeExternalBuffer."Difference (LCY)" := 0;
-
-        EffortTypeExternalBuffer.Insert(true);
-    end;
-
-    local procedure AddInHouseEffort(EffortTypePar: Record HISEffortType; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
-    begin
-        EffortTypeInternalBuffer.Init();
-        EffortTypeInternalBuffer."Entry No." := EntryNo;
-        EffortTypeInternalBuffer.Validate("Effort Type Code", EffortTypePar.Code);
-
-        EffortTypeInternalBuffer."Plan Qty." := PlanQtyPar;
-        EffortTypeInternalBuffer."Plan Total Cost (LCY)" := PlanAmtPar;
-        CalcPriceByQtyTotal(EffortTypeInternalBuffer."Plan Qty.", EffortTypeInternalBuffer."Plan Total Cost (LCY)", EffortTypeInternalBuffer."Plan Unit Cost (LCY)");
-
-        EffortTypeInternalBuffer."Actual Qty." := ActualQtyPar;
-        EffortTypeInternalBuffer."Actual Total Cost (LCY)" := ActualAmtPar;
-        CalcPriceByQtyTotal(EffortTypeInternalBuffer."Actual Qty.", EffortTypeInternalBuffer."Actual Total Cost (LCY)", EffortTypeInternalBuffer."Actual Unit Cost (LCY)");
-
-        EffortTypeInternalBuffer.Insert(true);
+        Clear(BudgetLinesPerEffortType);
+        BudgetLinesPerEffortType.SetFilter(JobNoFilter, JobPar."No.");
+        BudgetLinesPerEffortType.SetFilter(DateFilter, DateFilter);
+        BudgetLinesPerEffortType.SetFilter(StartingDateFilter, DateFilterWoStartingDate);
+        BudgetLinesPerEffortType.Open();
+        while BudgetLinesPerEffortType.Read() do begin
+            EffortType.Get(BudgetLinesPerEffortType.Effort_Type_Code);
+            case EffortType."Effort Source" of
+                Enum::HISEffortSourceType::Internal:
+                    AddInHouseEffort(
+                    EffortType,
+                    BudgetLinesPerEffortType.Sum_Quantity_Base, BudgetLinesPerEffortType.Sum_Budget_Total_Cost_w_Oh_LCY,  // PlanMenge und PlanEK Betrag
+                    BudgetLinesPerEffortType.Sum_Usage_Qty_Base, BudgetLinesPerEffortType.Sum_Usg_Total_Cost_with_Oh_LCY); // Verbrauch zu Verkaufsbetrag
+                Enum::HISEffortSourceType::External:
+                    AddExtEffort(EffortType,
+                    BudgetLinesPerEffortType.Sum_Budget_Total_Cost_w_Oh_LCY,  // PlanEK Betrag
+                    BudgetLinesPerEffortType.Sum_Usg_Total_Cost_with_Oh_LCY); // Verbrauch zu EK Betrag
+                                                                              // START KVS013.stw
+                Enum::HISEffortSourceType::TravelCost:
+                    AddTravelCosts(EffortType,
+                    BudgetLinesPerEffortType.Sum_Quantity_Base, BudgetLinesPerEffortType.Sum_Budget_Total_Cost_w_Oh_LCY,  // PlanMenge und PlanEK Betrag
+                    BudgetLinesPerEffortType.Sum_Usage_Qty_Base, BudgetLinesPerEffortType.Sum_Usg_Total_Cost_with_Oh_LCY); // Verbrauch zu Verkaufsbetrag
+                                                                                                                           // STOP KVS013.stw
+                else
+                    EffortType.TestField("Effort Source");
+            end;
+            EntryNo := EntryNo + 1;
+        end;
     end;
 
     local procedure AddSoP(EffortRangePar: Record HISEffortRange; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
@@ -1602,7 +1692,48 @@ page 50013 "HISJob Cockpit"
         EffortRangeBuffer."Actual Total Cost (LCY)" := ActualAmtPar;
         CalcPriceByQtyTotal(EffortRangeBuffer."Actual Qty.", EffortRangeBuffer."Actual Total Cost (LCY)", EffortRangeBuffer."Actual Unit Cost (LCY)");
 
-        EffortRangePar.Insert(true);
+        CalcForeCastSOP(EffortRangePar, EffortRangeBuffer."Forecast Qty.", EffortRangeBuffer."Forecast Unit Cost (LCY)", EffortRangeBuffer."Forecast Total Cost (LCY)");
+        EffortRangeBuffer.Insert(true);
+    end;
+
+    local procedure AddInHouseEffort(EffortTypePar: Record HISEffortType; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
+    begin
+        EffortTypeInternalBuffer.Init();
+        EffortTypeInternalBuffer."Entry No." := EntryNo;
+        EffortTypeInternalBuffer.Validate("Effort Type Code", EffortTypePar.Code);
+
+        EffortTypeInternalBuffer."Plan Qty." := PlanQtyPar;
+        EffortTypeInternalBuffer."Plan Total Cost (LCY)" := PlanAmtPar;
+        CalcPriceByQtyTotal(EffortTypeInternalBuffer."Plan Qty.", EffortTypeInternalBuffer."Plan Total Cost (LCY)", EffortTypeInternalBuffer."Plan Unit Cost (LCY)");
+
+        EffortTypeInternalBuffer."Actual Qty." := ActualQtyPar;
+        EffortTypeInternalBuffer."Actual Total Cost (LCY)" := ActualAmtPar;
+        CalcPriceByQtyTotal(EffortTypeInternalBuffer."Actual Qty.", EffortTypeInternalBuffer."Actual Total Cost (LCY)", EffortTypeInternalBuffer."Actual Unit Cost (LCY)");
+
+        CalcForeCastByEffortType(EffortTypePar, EffortTypeInternalBuffer."Forecast Qty.", EffortTypeInternalBuffer."Forecast Unit Cost (LCY)", EffortTypeInternalBuffer."Forecast Total Cost (LCY)");
+        EffortTypeInternalBuffer.Insert(true);
+    end;
+
+    local procedure AddExtEffort(EffortTypePar: Record HISEffortType; PlanAmtPar: Decimal; ActualAmtPar: Decimal)
+    begin
+        EffortTypeExternalBuffer.Init();
+        EffortTypeExternalBuffer."Entry No." := EntryNo;
+        EffortTypeExternalBuffer.Validate("Effort Type Code", EffortTypePar.Code);
+
+        EffortTypeExternalBuffer."Plan Total Cost (LCY)" := PlanAmtPar;
+        CalcPriceByQtyTotal(EffortTypeExternalBuffer."Plan Qty.", EffortTypeExternalBuffer."Plan Total Cost (LCY)", EffortTypeExternalBuffer."Plan Unit Cost (LCY)");
+
+        EffortTypeExternalBuffer."Actual Total Cost (LCY)" := ActualAmtPar;
+        CalcPriceByQtyTotal(EffortTypeExternalBuffer."Actual Qty.", EffortTypeExternalBuffer."Actual Total Cost (LCY)", EffortTypeExternalBuffer."Actual Unit Cost (LCY)");
+
+        CalcForeCastByEffortType(EffortTypePar, EffortTypeExternalBuffer."Forecast Qty.", EffortTypeExternalBuffer."Forecast Unit Cost (LCY)", EffortTypeExternalBuffer."Forecast Total Cost (LCY)");
+
+        if EffortTypePar."Use Diff. in Rem Budget" then
+            EffortTypeExternalBuffer."Difference (LCY)" := EffortTypeExternalBuffer."Plan Total Cost (LCY)" - EffortTypeExternalBuffer."Actual Total Cost (LCY)"
+        else
+            EffortTypeExternalBuffer."Difference (LCY)" := 0;
+
+        EffortTypeExternalBuffer.Insert(true);
     end;
 
     local procedure AddTravelCosts(EffortTypePar: Record HISEffortType; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
@@ -1620,7 +1751,272 @@ page 50013 "HISJob Cockpit"
         EffortTypeTravelCostBuffer."Actual Total Cost (LCY)" := ActualAmtPar;
         CalcPriceByQtyTotal(EffortTypeTravelCostBuffer."Actual Qty.", EffortTypeTravelCostBuffer."Actual Total Cost (LCY)", EffortTypeTravelCostBuffer."Actual Unit Cost (LCY)");
 
+        CalcForeCastByEffortType(EffortTypePar, EffortTypeTravelCostBuffer."Forecast Qty.", EffortTypeTravelCostBuffer."Forecast Unit Cost (LCY)", EffortTypeTravelCostBuffer."Forecast Total Cost (LCY)");
         EffortTypeTravelCostBuffer.Insert(true);
+    end;
+
+    local procedure CalcResult(SalePar: Decimal; CostPar: Decimal; var ResultVar: Decimal; var ResultPercVar: Text)
+    var
+        ResultPercLoc: Decimal;
+    begin
+        ResultVar := SalePar + CostPar;
+        if SalePar <> 0 then
+            ResultPercLoc := Round(ResultVar / SalePar * 100, 0.1)
+        else
+            ResultPercLoc := 0;
+        ResultPercVar := StrSubstNo(C_KVS_ValuePercTxt, Format(ResultPercLoc, 0, '<Sign><Integer Thousand><Decimals,2>'));
+    end;
+
+    local procedure CalcPriceByQtyTotal(QtyPar: Decimal; TotalPar: Decimal; var UnitVar: Decimal)
+    begin
+        if QtyPar <> 0 then
+            UnitVar := TotalPar / QtyPar
+        else
+            UnitVar := 0;
+        UnitVar := Round(UnitVar, 0.01);
+    end;
+
+    local procedure CalcPlanCosts(JobPar: Record Job) TotalRetVal: Decimal
+    var
+        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
+    begin
+        PSAJobPSPLineLoc.Reset();
+        PSAJobPSPLineLoc.SetRange("Job No.", JobPar."No.");
+        PSAJobPSPLineLoc.SetRange(Active, true);
+        PSAJobPSPLineLoc.SetRange(Type, PSAJobPSPLineLoc.Type::"Work Package");
+        PSAJobPSPLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
+        PSAJobPSPLineLoc.SetFilter("Date Filter", DateFilter);
+        PSAJobPSPLineLoc.SetAutoCalcFields(HISBudgetTotalCostWithOhLCY);
+        if PSAJobPSPLineLoc.FindSet(false) then
+            repeat
+                TotalRetVal := TotalRetVal + PSAJobPSPLineLoc.HISBudgetTotalCostWithOhLCY;
+            until PSAJobPSPLineLoc.Next() = 0;
+    end;
+
+    local procedure CalcActualCosts(JobPar: Record Job): Decimal
+    var
+        JobLEdgerEntryAdd: Record HISJobLedgerEntryAdd;
+    begin
+        JobLEdgerEntryAdd.Reset();
+        JobLEdgerEntryAdd.SetRange(JobNo, JobPar."No.");
+        JobLEdgerEntryAdd.SetRange(EntryType, Enum::"Job Journal Line Entry Type"::Usage);
+        JobLEdgerEntryAdd.SetFilter(PostingDate, DateFilter);
+        JobLEdgerEntryAdd.CalcSums(TotalCostWithOverheadLCY);
+        exit(JobLEdgerEntryAdd.TotalCostWithOverheadLCY);
+    end;
+
+    local procedure CalcForecastOrderValue(): Decimal
+    var
+        JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
+    begin
+        JobForecastLineLoc.Reset();
+        JobForecastLineLoc.SetRange("Job Forecast No.", JobForecastHeader."No.");
+        JobForecastLineLoc.SetRange(Type, JobForecastLineLoc.Type::"Work Package");
+        JobForecastLineLoc.CalcSums("Sales Profit EAC");
+        exit(JobForecastLineLoc."Sales Profit EAC");
+    end;
+
+    local procedure CalcForecastCosts(): Decimal
+    var
+        JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
+    begin
+        JobForecastLineLoc.Reset();
+        JobForecastLineLoc.SetRange("Job Forecast No.", JobForecastHeader."No.");
+        JobForecastLineLoc.SetRange(Type, JobForecastLineLoc.Type::"Work Package");
+        JobForecastLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
+        JobForecastLineLoc.CalcSums(HISFCTotalCostWithOhLCY);
+        exit(JobForecastLineLoc.HISFCTotalCostWithOhLCY);
+    end;
+
+    local procedure CalcForeCastSOP(EffortRangePar: Record HISEffortRange; var QtyVar: Decimal; var UnitCostVar: Decimal; var TotalCostVar: Decimal)
+    var
+        JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
+    begin
+        QtyVar := 0;
+        UnitCostVar := 0;
+        TotalCostVar := 0;
+        if JobForecastHeader."No." = '' then
+            exit;
+
+        JobForecastLineLoc.Reset();
+        JobForecastLineLoc.SetRange("Job Forecast No.", JobForecastHeader."No.");
+        JobForecastLineLoc.SetRange("HISEffort Range Code", EffortRangePar.Code);
+        JobForecastLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
+
+        JobForecastLineLoc.CalcSums("H EAC", HISFCTotalCostWithOhLCY);
+        QtyVar := JobForecastLineLoc."H EAC";
+        TotalCostVar := JobForecastLineLoc.HISFCTotalCostWithOhLCY;
+
+        CalcPriceByQtyTotal(QtyVar, TotalCostVar, UnitCostVar);
+    end;
+
+    local procedure CalcForeCastByEffortType(EffortTypePar: Record HISEffortType; var QtyVar: Decimal; var UnitCostVar: Decimal; var TotalCostVar: Decimal)
+    var
+        JobForecastDetailLineLoc: Record HISJobForecastDetailLine;
+    begin
+        QtyVar := 0;
+        UnitCostVar := 0;
+        TotalCostVar := 0;
+        if JobForecastHeader."No." = '' then
+            exit;
+
+        JobForecastDetailLineLoc.Reset();
+        JobForecastDetailLineLoc.SetRange("Job Forecast No.", JobForecastHeader."No.");
+        JobForecastDetailLineLoc.SetRange("Effort Type Code", EffortTypePar.Code);
+        // START KVS014.stw
+        JobForecastDetailLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
+        // STOP KVS014.stw
+        // START KVS007.stw
+        JobForecastDetailLineLoc.CalcSums("H EAC", FCTotalCostWithOhLCY);
+        QtyVar := JobForecastDetailLineLoc."H EAC";
+        TotalCostVar := JobForecastDetailLineLoc.FCTotalCostWithOhLCY;
+        // STOP KVS007.stw
+        CalcPriceByQtyTotal(QtyVar, TotalCostVar, UnitCostVar);
+    end;
+
+    local procedure CalcPlannedCommitment(JobPar: Record Job) PlannedCommitRetVal: Decimal
+    var
+        EffortTypeLoc: Record HISEffortType;
+        PSAJobBudgetLineLoc: Record "KVSPSA Job Budget Line";
+        PlannedAmtLoc: Decimal;
+    begin
+        EffortTypeLoc.Reset();
+        EffortTypeLoc.SetRange("Effort Source", EffortTypeLoc."Effort Source"::External);
+        if not EffortTypeLoc.FindSet(false) then
+            exit(0);
+
+        repeat
+            PSAJobBudgetLineLoc.Reset();
+            PSAJobBudgetLineLoc.SetRange("Job No.", JobPar."No.");
+            PSAJobBudgetLineLoc.SetRange(Active, true);
+            PSAJobBudgetLineLoc.SetRange("HISEffort Type Code", EffortTypeLoc.Code);
+            PSAJobBudgetLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
+            PSAJobBudgetLineLoc.SetAutoCalcFields(HISBudgetTotalCostWithOhLCY, HISUsageTotalCostWithOhLCY, HISCommitmentWOHLvl2LCY);
+            if PSAJobBudgetLineLoc.FindSet(false) then
+                repeat
+                    PlannedAmtLoc :=
+                        PSAJobBudgetLineLoc.HISBudgetTotalCostWithOhLCY -
+                        PSAJobBudgetLineLoc.HISUsageTotalCostWithOhLCY -
+                        PSAJobBudgetLineLoc.HISCommitmentWOHLvl2LCY;
+                    if PlannedAmtLoc > 0 then
+                        PlannedCommitRetVal := PlannedCommitRetVal + PlannedAmtLoc;
+                until PSAJobBudgetLineLoc.Next() = 0;
+        until EffortTypeLoc.Next() = 0;
+        exit(PlannedCommitRetVal);
+    end;
+
+    local procedure CalcBonusValuePlanLCY(JobPar: Record Job): Decimal
+    var
+        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
+    begin
+        if OutlineAgreementSetup."Work Package Accruals" = '' then
+            exit(0);
+        PSAJobPSPLineLoc.Reset();
+        PSAJobPSPLineLoc.SetRange("Job No.", JobPar."No.");
+        PSAJobPSPLineLoc.SetRange(Active, true);
+        PSAJobPSPLineLoc.SetRange("No.", OutlineAgreementSetup."Work Package Accruals");
+        // START KVS014.stw
+        PSAJobPSPLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
+        // STOP KVS014.stw
+        PSAJobPSPLineLoc.CalcSums("Total Price (LCY)");
+        exit(PSAJobPSPLineLoc."Total Price (LCY)");
+    end;
+
+    local procedure CalcBonusValueActualLCY(JobPar: Record Job): Decimal
+    var
+        JobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
+    begin
+        if OutlineAgreementSetup."Work Package Accruals" = '' then
+            exit(0);
+
+        JobLedgerEntryAdd.Reset();
+        JobLedgerEntryAdd.SetRange(JobNo, JobPar."No.");
+        JobLedgerEntryAdd.SetRange(WorkPackageCode, OutlineAgreementSetup."Work Package Accruals");
+        JobLedgerEntryAdd.SetFilter(PostingDate, DateFilter);
+        JobLedgerEntryAdd.CalcSums(TotalCostWithOverheadLCY);
+        exit(JobLedgerEntryAdd.TotalCostWithOverheadLCY);
+    end;
+
+    local procedure GetValueFromJobEvaluationEntry(var JobVar: Record Job; GLIntegrationCodeFilterPar: Text): Decimal
+    var
+        JobEvaluationEntryLoc: Record "KVSPSAJob Evaluation Entry";
+        ActivationAmtLoc: Decimal;
+        i: Integer;
+    begin
+        if GLIntegrationCodeFilterPar = '' then
+            exit(0);
+
+        for i := 0 to 1 do begin
+            JobEvaluationEntryLoc.Reset();
+            JobEvaluationEntryLoc.SetRange("Job No.", JobVar."No.");
+            JobEvaluationEntryLoc.SetFilter("G/L Integration", GLIntegrationCodeFilterPar);
+            JobEvaluationEntryLoc.SetFilter("Posting Date", DateFilter);
+            JobEvaluationEntryLoc.SetRange("Evaluation Type", i);
+            JobEvaluationEntryLoc.CalcSums("Post. Evaluation Amount");
+            if i = 0 then
+                ActivationAmtLoc := JobEvaluationEntryLoc."Post. Evaluation Amount"
+            else
+                ActivationAmtLoc := ActivationAmtLoc - JobEvaluationEntryLoc."Post. Evaluation Amount";
+        end;
+        exit(ActivationAmtLoc);
+    end;
+
+    local procedure CalcOpenSalesAmtLCY(pJobNo: Code[20]): Decimal
+    var
+        lCustLEntry: Record "Cust. Ledger Entry";
+        OpenAmt: Decimal;
+    begin
+        lCustLEntry.SetRange("KVSPSAJob No.", pJobNo);
+        lCustLEntry.SetRange(Open, true);
+        lCustLEntry.SetAutoCalcFields("Remaining Amt. (LCY)");
+        if lCustLEntry.FindSet() then
+            repeat
+                OpenAmt += lCustLEntry."Remaining Amt. (LCY)";
+            until lCustLEntry.Next() = 0;
+        exit(OpenAmt);
+    end;
+
+    local procedure CalcSalesAmtLCY(pJobNo: Code[20]): Decimal
+    var
+        CustLedgerEntry: Record "Cust. Ledger Entry";
+        SalesAmt: Decimal;
+    begin
+        CustLedgerEntry.SetRange("KVSPSAJob No.", pJobNo);
+        CustLedgerEntry.SetAutoCalcFields("Amount (LCY)");
+        if CustLedgerEntry.FindSet() then
+            repeat
+                SalesAmt += CustLedgerEntry."Amount (LCY)";
+            until CustLedgerEntry.Next() = 0;
+        exit(SalesAmt);
+    end;
+
+    local procedure SetAddFilter()
+    begin
+        if not UseDateFilter then
+            DateFilter := Rec.GetFilter("Starting Date")
+        else
+            DateFilter := Rec.GetFilter("Posting Date Filter");
+        if Rec.GetRangeMax("Posting Date Filter") = 0D then
+            DateFilter := Format(Rec.GetRangeMin("Posting Date Filter")) + '..' + Format(DMY2Date(31, 12, Date2DMY(WorkDate(), 3)));
+        if Rec.GetRangeMax("Posting Date Filter") <> 0D then
+            DateFilterWoStartingDate := '..' + Format(Rec.GetRangeMax("Posting Date Filter"))
+        else
+            DateFilterWoStartingDate := '';
+    end;
+
+    internal procedure SetSelection(var JobPar: Record Job)
+    begin
+        CurrPage.SetSelectionFilter(JobPar);
+    end;
+
+    internal procedure GetSelectionFilter(): Text
+    var
+        JobLoc: Record Job;
+        RecRefLoc: RecordRef;
+    begin
+        CurrPage.SetSelectionFilter(JobLoc);
+        RecRefLoc.GetTable(JobLoc);
+        exit(SelectionFilterManagement.GetSelectionFilter(RecRefLoc, JobLoc.FieldNo("No.")));
     end;
 
     local procedure CalcAccSchedule()
@@ -1680,249 +2076,17 @@ page 50013 "HISJob Cockpit"
         j_Global := j;
     end;
 
-    local procedure CalcActualCosts(JobPar: Record Job): Decimal
-    var
-        JobLEdgerEntryAdd: Record HISJobLedgerEntryAdd;
-    begin
-        JobLEdgerEntryAdd.Reset();
-        JobLEdgerEntryAdd.SetRange(JobNo, JobPar."No.");
-        JobLEdgerEntryAdd.SetRange(EntryType, Enum::"Job Journal Line Entry Type"::Usage);
-        JobLEdgerEntryAdd.SetFilter(PostingDate, DateFilter);
-        JobLEdgerEntryAdd.CalcSums(TotalCostWithOverheadLCY);
-        exit(JobLEdgerEntryAdd.TotalCostWithOverheadLCY);
-    end;
-
-    local procedure CalcBonusValueActualLCY(JobPar: Record Job): Decimal
-    var
-        JobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
-    begin
-        if OutlineAgreementSetup."Work Package Accruals" = '' then
-            exit(0);
-
-        JobLedgerEntryAdd.Reset();
-        JobLedgerEntryAdd.SetRange(JobNo, JobPar."No.");
-        JobLedgerEntryAdd.SetRange(WorkPackageCode, OutlineAgreementSetup."Work Package Accruals");
-        JobLedgerEntryAdd.SetFilter(PostingDate, DateFilter);
-        JobLedgerEntryAdd.CalcSums(TotalCostWithOverheadLCY);
-        exit(JobLedgerEntryAdd.TotalCostWithOverheadLCY);
-    end;
-
-    local procedure CalcBonusValuePlanLCY(JobPar: Record Job): Decimal
-    var
-        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
-    begin
-        if OutlineAgreementSetup."Work Package Accruals" = '' then
-            exit(0);
-        PSAJobPSPLineLoc.Reset();
-        PSAJobPSPLineLoc.SetRange("Job No.", JobPar."No.");
-        PSAJobPSPLineLoc.SetRange(Active, true);
-        PSAJobPSPLineLoc.SetRange("No.", OutlineAgreementSetup."Work Package Accruals");
-        PSAJobPSPLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
-        PSAJobPSPLineLoc.CalcSums("Total Price (LCY)");
-        exit(PSAJobPSPLineLoc."Total Price (LCY)");
-    end;
-
     local procedure CalcOpenOrderValueLCY(pJobNo: Code[20]): Decimal
     var
         rPurchLine: Record "Purchase Line";
     begin
+
         rPurchLine.SetRange("Document Type", rPurchLine."Document Type"::Order);
         rPurchLine.SetRange("Job No.", pJobNo);
         rPurchLine.SetFilter("Outstanding Qty. (Base)", '<>%1', 0);
         rPurchLine.SetFilter(Type, '<>%1', 0);
         rPurchLine.CalcSums("Outstanding Amt. Ex. VAT (LCY)");
         exit(rPurchLine."Outstanding Amt. Ex. VAT (LCY)");
-    end;
-
-    local procedure CalcOpenSalesAmtLCY(pJobNo: Code[20]): Decimal
-    var
-        lCustLEntry: Record "Cust. Ledger Entry";
-        OpenAmt: Decimal;
-    begin
-        lCustLEntry.SetRange("KVSPSAJob No.", pJobNo);
-        lCustLEntry.SetRange(Open, true);
-        lCustLEntry.SetAutoCalcFields("Remaining Amt. (LCY)");
-        if lCustLEntry.FindSet() then
-            repeat
-                OpenAmt += lCustLEntry."Remaining Amt. (LCY)";
-            until lCustLEntry.Next() = 0;
-        exit(OpenAmt);
-    end;
-
-    local procedure CalcPlanCosts(JobPar: Record Job) TotalRetVal: Decimal
-    var
-        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
-    begin
-        PSAJobPSPLineLoc.Reset();
-        PSAJobPSPLineLoc.SetRange("Job No.", JobPar."No.");
-        PSAJobPSPLineLoc.SetRange(Active, true);
-        PSAJobPSPLineLoc.SetRange(Type, PSAJobPSPLineLoc.Type::"Work Package");
-        PSAJobPSPLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
-        PSAJobPSPLineLoc.SetFilter("Date Filter", DateFilter);
-        PSAJobPSPLineLoc.SetAutoCalcFields(HISBudgetTotalCostWithOhLCY);
-        if PSAJobPSPLineLoc.FindSet(false) then
-            repeat
-                TotalRetVal := TotalRetVal + PSAJobPSPLineLoc.HISBudgetTotalCostWithOhLCY;
-            until PSAJobPSPLineLoc.Next() = 0;
-    end;
-
-    local procedure CalcPlannedCommitment(JobPar: Record Job) PlannedCommitRetVal: Decimal
-    var
-        EffortTypeLoc: Record HISEffortType;
-        PSAJobBudgetLineLoc: Record "KVSPSA Job Budget Line";
-        PlannedAmtLoc: Decimal;
-    begin
-        EffortTypeLoc.Reset();
-        EffortTypeLoc.SetRange("Effort Source", EffortTypeLoc."Effort Source"::External);
-        if not EffortTypeLoc.FindSet(false) then
-            exit(0);
-
-        repeat
-            PSAJobBudgetLineLoc.Reset();
-            PSAJobBudgetLineLoc.SetRange("Job No.", JobPar."No.");
-            PSAJobBudgetLineLoc.SetRange(Active, true);
-            PSAJobBudgetLineLoc.SetRange("HISEffort Type Code", EffortTypeLoc.Code);
-            PSAJobBudgetLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
-            PSAJobBudgetLineLoc.SetAutoCalcFields(HISBudgetTotalCostWithOhLCY, HISUsageTotalCostWithOhLCY, HISCommitmentWOHLvl2LCY);
-            if PSAJobBudgetLineLoc.FindSet(false) then
-                repeat
-                    PlannedAmtLoc :=
-                        PSAJobBudgetLineLoc.HISBudgetTotalCostWithOhLCY -
-                        PSAJobBudgetLineLoc.HISUsageTotalCostWithOhLCY -
-                        PSAJobBudgetLineLoc.HISCommitmentWOHLvl2LCY;
-                    if PlannedAmtLoc > 0 then
-                        PlannedCommitRetVal := PlannedCommitRetVal + PlannedAmtLoc;
-                until PSAJobBudgetLineLoc.Next() = 0;
-        until EffortTypeLoc.Next() = 0;
-        exit(PlannedCommitRetVal);
-    end;
-
-    local procedure CalcPriceByQtyTotal(QtyPar: Decimal; TotalPar: Decimal; var UnitVar: Decimal)
-    begin
-        if QtyPar <> 0 then
-            UnitVar := TotalPar / QtyPar
-        else
-            UnitVar := 0;
-        UnitVar := Round(UnitVar, 0.01);
-    end;
-
-    local procedure CalcResult(SalePar: Decimal; CostPar: Decimal; var ResultVar: Decimal; var ResultPercVar: Text)
-    var
-        ResultPercLoc: Decimal;
-    begin
-        ResultVar := SalePar + CostPar;
-        if SalePar <> 0 then
-            ResultPercLoc := Round(ResultVar / SalePar * 100, 0.1)
-        else
-            ResultPercLoc := 0;
-        ResultPercVar := StrSubstNo(C_KVS_ValuePercTxt, Format(ResultPercLoc, 0, '<Sign><Integer Thousand><Decimals,2>'));
-    end;
-
-    local procedure CalcSalesAmtLCY(pJobNo: Code[20]): Decimal
-    var
-        CustLedgerEntry: Record "Cust. Ledger Entry";
-        SalesAmt: Decimal;
-    begin
-        CustLedgerEntry.SetRange("KVSPSAJob No.", pJobNo);
-        CustLedgerEntry.SetAutoCalcFields("Amount (LCY)");
-        if CustLedgerEntry.FindSet() then
-            repeat
-                SalesAmt += CustLedgerEntry."Amount (LCY)";
-            until CustLedgerEntry.Next() = 0;
-        exit(SalesAmt);
-    end;
-
-    local procedure CreateEffortBuffers(JobPar: Record Job)
-    var
-        EffortType: Record HISEffortType;
-        BudgetLinesPerEffortType: Query HISBudgetLinesPerEffortType;
-    begin
-        Clear(BudgetLinesPerEffortType);
-        BudgetLinesPerEffortType.SetFilter(JobNoFilter, JobPar."No.");
-        BudgetLinesPerEffortType.SetFilter(DateFilter, DateFilter);
-        BudgetLinesPerEffortType.SetFilter(StartingDateFilter, DateFilterWoStartingDate);
-        BudgetLinesPerEffortType.Open();
-        while BudgetLinesPerEffortType.Read() do begin
-            EffortType.Get(BudgetLinesPerEffortType.Effort_Type_Code);
-            case EffortType."Effort Source" of
-                Enum::HISEffortSourceType::Internal:
-                    AddInHouseEffort(
-                    EffortType,
-                    BudgetLinesPerEffortType.Sum_Quantity_Base, BudgetLinesPerEffortType.Sum_Budget_Total_Cost_w_Oh_LCY,  // PlanMenge und PlanEK Betrag
-                    BudgetLinesPerEffortType.Sum_Usage_Qty_Base, BudgetLinesPerEffortType.Sum_Usg_Total_Cost_with_Oh_LCY); // Verbrauch zu Verkaufsbetrag
-                Enum::HISEffortSourceType::External:
-                    AddExtEffort(EffortType,
-                    BudgetLinesPerEffortType.Sum_Budget_Total_Cost_w_Oh_LCY,  // PlanEK Betrag
-                    BudgetLinesPerEffortType.Sum_Usg_Total_Cost_with_Oh_LCY); // Verbrauch zu EK Betrag
-                                                                              // START KVS013.stw
-                Enum::HISEffortSourceType::TravelCost:
-                    AddTravelCosts(EffortType,
-                    BudgetLinesPerEffortType.Sum_Quantity_Base, BudgetLinesPerEffortType.Sum_Budget_Total_Cost_w_Oh_LCY,  // PlanMenge und PlanEK Betrag
-                    BudgetLinesPerEffortType.Sum_Usage_Qty_Base, BudgetLinesPerEffortType.Sum_Usg_Total_Cost_with_Oh_LCY); // Verbrauch zu Verkaufsbetrag
-                                                                                                                           // STOP KVS013.stw
-                else
-                    EffortType.TestField("Effort Source");
-            end;
-            EntryNo := EntryNo + 1;
-        end;
-    end;
-
-    local procedure CreateSoPBuffer(JobPar: Record Job)
-    var
-        EffortRangeLoc: Record HISEffortRange;
-        PSPLinesPerEffortRangeLoc: Query HISPSPLinesPerEffortRange;
-    begin
-        Clear(PSPLinesPerEffortRangeLoc);
-        PSPLinesPerEffortRangeLoc.SetFilter(JobNoFilter, JobPar."No.");
-        PSPLinesPerEffortRangeLoc.SetFilter(DateFilter, DateFilter);
-        PSPLinesPerEffortRangeLoc.SetFilter(StartingDateFilter, DateFilterWoStartingDate);
-        PSPLinesPerEffortRangeLoc.Open();
-        while PSPLinesPerEffortRangeLoc.Read() do begin
-            EffortRangeLoc.Get(PSPLinesPerEffortRangeLoc.Effort_Range_Code);
-            AddSoP(
-            EffortRangeLoc,
-            PSPLinesPerEffortRangeLoc.Sum_Quantity, PSPLinesPerEffortRangeLoc.Sum_PSP_Total_Cost_with_Oh_LCY,
-            PSPLinesPerEffortRangeLoc.Sum_Usage_Quantity_Base, PSPLinesPerEffortRangeLoc.Sum_Usg_Total_Cost_with_Oh_LCY);
-            EntryNo := EntryNo + 1;
-        end;
-    end;
-
-    local procedure GetValueFromJobEvaluationEntry(var JobVar: Record Job; GLIntegrationCodeFilterPar: Text): Decimal
-    var
-        KVSPSAJobEvaluationEntry: Record "KVSPSAJob Evaluation Entry";
-        ActivationAmount: Decimal;
-        i: Integer;
-    begin
-        if GLIntegrationCodeFilterPar = '' then
-            exit(0);
-
-        for i := 0 to 1 do begin
-            KVSPSAJobEvaluationEntry.Reset();
-            KVSPSAJobEvaluationEntry.SetRange("Job No.", JobVar."No.");
-            KVSPSAJobEvaluationEntry.SetFilter("G/L Integration", GLIntegrationCodeFilterPar);
-            KVSPSAJobEvaluationEntry.SetFilter("Posting Date", DateFilter);
-            KVSPSAJobEvaluationEntry.SetRange("Evaluation Type", i);
-            KVSPSAJobEvaluationEntry.CalcSums("Post. Evaluation Amount");
-            if i = 0 then
-                ActivationAmount := KVSPSAJobEvaluationEntry."Post. Evaluation Amount"
-            else
-                ActivationAmount := ActivationAmount - KVSPSAJobEvaluationEntry."Post. Evaluation Amount";
-        end;
-        exit(ActivationAmount);
-    end;
-
-    local procedure SetAddFilter()
-    begin
-        if not UseDateFilter then
-            DateFilter := Rec.GetFilter("Starting Date")
-        else
-            DateFilter := Rec.GetFilter("Posting Date Filter");
-        if Rec.GetRangeMax("Posting Date Filter") = 0D then
-            DateFilter := Format(Rec.GetRangeMin("Posting Date Filter")) + '..' + Format(DMY2Date(31, 12, Date2DMY(WorkDate(), 3)));
-        if Rec.GetRangeMax("Posting Date Filter") <> 0D then
-            DateFilterWoStartingDate := '..' + Format(Rec.GetRangeMax("Posting Date Filter"))
-        else
-            DateFilterWoStartingDate := '';
     end;
 
     local procedure SetGLIntegration(pJobNo: Code[20])

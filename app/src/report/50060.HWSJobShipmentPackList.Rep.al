@@ -254,7 +254,6 @@ report 50060 "HWS - Job Shipment Pack List"
                         trigger OnAfterGetRecord()
                         begin
 
-
                             if Indention = 0 then
                                 IndentStr := ''
                             else
@@ -299,8 +298,6 @@ report 50060 "HWS - Job Shipment Pack List"
                         OutputNo += 1;
                     TotalAmount := 0;
                 end;
-
-
             }
 
             trigger OnPreDataItem()
@@ -427,19 +424,19 @@ report 50060 "HWS - Job Shipment Pack List"
             SalesSetup."Logo Position on Documents"::Left:
                 begin
                     CompanyInfoLeft.Get();
-                    CompanyInfoLeft.CALCFIELDS(Picture);
+                    CompanyInfoLeft.CalcFields(Picture);
                     LogoPos := 1;
                 end;
             SalesSetup."Logo Position on Documents"::Center:
                 begin
                     CompanyInfoCenter.Get();
-                    CompanyInfoCenter.CALCFIELDS(Picture);
+                    CompanyInfoCenter.CalcFields(Picture);
                     LogoPos := 2;
                 end;
             SalesSetup."Logo Position on Documents"::Right:
                 begin
                     CompanyInfoRight.Get();
-                    CompanyInfoRight.CALCFIELDS(Picture);
+                    CompanyInfoRight.CalcFields(Picture);
                     LogoPos := 3;
                 end;
         end;
@@ -514,6 +511,7 @@ report 50060 "HWS - Job Shipment Pack List"
         UoMCaptionLbl: Label 'Unit of Measure';
         YourOrderCaptionLbl: Label 'Your order';
         TypeOfPrint: Option "ohne Preise","mit Preisen",Packschein;
+        SenderWindow: Text;
         CopyText: Text[30];
         DocCaption: Text[30];
         IndentStr: Text[30];
@@ -528,7 +526,6 @@ report 50060 "HWS - Job Shipment Pack List"
         ShipToAddr: array[10] of Text[50];
         PurchPerson_Email: Text[80];
         JobDescription: Text[100];
-        SenderWindow: Text;
 
     local procedure CalculateCosts()
     var
@@ -567,7 +564,7 @@ report 50060 "HWS - Job Shipment Pack List"
             CompanyInfo."Country/Region Code" := CompanyLocation."Country/Region Code";
             CompanyInfo."E-Mail" := CompanyLocation."E-Mail";
 #pragma warning disable AL0432
-            CompanyInfo."Home Page" := CopyStr(CompanyLocation."Home Page", 1, maxstrlen(companyinfo."Home Page"));
+            CompanyInfo."Home Page" := CopyStr(CompanyLocation."Home Page", 1, MaxStrLen(CompanyInfo."Home Page"));
 #pragma warning restore AL0432
             SenderWindow := CompanyLocation."Letter Short Address";
             CompanyLocation.CalcFields("Footer Logo");

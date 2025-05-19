@@ -56,8 +56,13 @@ report 50019 "HISJob Control 2 Excel"
             trigger OnAfterGetRecord() // DI Job
             var
                 rResource: Record Resource;
-                HISForecastCalculations: Codeunit HISForecastCalculations;
-                ColAdd1, ColAdd2, ColAdd3, Column, ColumnSpace, i, j : Integer;
+                ColAdd1: Integer;
+                ColAdd2: Integer;
+                ColAdd3: Integer;
+                Column: Integer;
+                ColumnSpace: Integer;
+                i: Integer;
+                j: Integer;
                 FieldString: Text;
             begin
                 Job.KVSPSACalcIndicators();
@@ -78,18 +83,27 @@ report 50019 "HISJob Control 2 Excel"
                 PlanOrderValueLCY := OrderValueLCY + AddendumValueLCY;
                 PlanBonusValueLCY := CalcBonusValuePlanLCY(Job);
                 PlanCostsLCY := -CalcPlanCosts(Job);
-                HISForecastCalculations.CalcResult(PlanOrderValueLCY, PlanCostsLCY, PlanResultLCY, PlanResultPerc);
+                CalcResult(PlanOrderValueLCY, PlanCostsLCY, PlanResultLCY, PlanResultPerc);
 
                 // - Ist
                 ActualOrderValueLCY := -JobStatisticMgt.CalcActualOrderValue(Job, DateFilter, true);
                 ActualBonusValueLCY := -CalcBonusValueActualLCY(Job);
                 ActualCostsLCY := -CalcActualCosts(Job);
                 if JobReportingSetup."Calc Actual Result from Plan" then
-                    HISForecastCalculations.CalcResult(PlanOrderValueLCY, ActualCostsLCY, ActualResultLCY, ActualResultPerc)
+                    CalcResult(PlanOrderValueLCY, ActualCostsLCY, ActualResultLCY, ActualResultPerc)
                 else
-                    HISForecastCalculations.CalcResult(ActualOrderValueLCY, ActualCostsLCY, ActualResultLCY, ActualResultPerc);
+                    CalcResult(ActualOrderValueLCY, ActualCostsLCY, ActualResultLCY, ActualResultPerc);
 
-                HISForecastCalculations.CalcForecastValues(job, ForecastOrderValueLCY, forecastcostslcy, ForecastResultLCY, ForecastResultPerc, DateFilterWoStartingDate);
+                if GetJobForecast(Job) then begin
+                    ForecastOrderValueLCY := CalcForecastOrderValue();
+                    ForecastCostsLCY := -CalcForecastCosts();
+                    CalcResult(ForecastOrderValueLCY, ForecastCostsLCY, ForecastResultLCY, ForecastResultPerc);
+                end else begin
+                    ForecastCostsLCY := 0;
+                    ForecastOrderValueLCY := 0;
+                    ForecastResultLCY := 0;
+                    ForecastResultPerc := '';
+                end;
 
                 CreateSoPBuffer(Job);
                 CreateEffortBuffers(Job);
@@ -400,6 +414,7 @@ report 50019 "HISJob Control 2 Excel"
         ForecastQty_TravCost: Decimal;
         ForecastTotalPriceLCY_TravCost: Decimal;
         ColumnValuesDisplayed: array[10, 10] of Decimal;
+        ValuePercTxt: Label '%1%';
         NoOfColumns: Integer;
         bShowAddFields: Boolean;
         bShowJobFields: Boolean;
@@ -440,6 +455,15 @@ report 50019 "HISJob Control 2 Excel"
         ColumnNo += 1;
     end;
 
+    local procedure GetJobForecast(Job: Record Job): Boolean
+    begin
+        Clear(JobForecastHeader);
+        JobForecastHeader.Reset();
+        JobForecastHeader.SetCurrentKey("Job No.", "Forecast Status", "Release Date");
+        JobForecastHeader.SetRange("Job No.", Job."No.");
+        JobForecastHeader.SetRange("Forecast Status", JobForecastHeader."Forecast Status"::Released);
+        exit(JobForecastHeader.FindLast());
+    end;
 
     local procedure CreateSoPBuffer(Job: Record Job)
     var
@@ -572,7 +596,17 @@ report 50019 "HISJob Control 2 Excel"
         EffortTypeTravelCostBuffer.Insert(true);
     end;
 
-
+    local procedure CalcResult(SaleAmount: Decimal; CostAmount: Decimal; var Result: Decimal; var ResultPercentAsText: Text)
+    var
+        ResultPercentAsDecimal: Decimal;
+    begin
+        Result := SaleAmount + CostAmount;
+        if SaleAmount <> 0 then
+            ResultPercentAsDecimal := Round(Result / SaleAmount * 100, 0.1)
+        else
+            ResultPercentAsDecimal := 0;
+        ResultPercentAsText := StrSubstNo(ValuePercTxt, Format(ResultPercentAsDecimal, 0, '<Sign><Integer Thousand><Decimals,2>'));
+    end;
 
     local procedure CalcPriceByQtyTotal(Quantity: Decimal; TotalAmount: Decimal; var UnitAmount: Decimal)
     begin
@@ -612,8 +646,34 @@ report 50019 "HISJob Control 2 Excel"
         exit(HISJobLedgerEntryAdd.TotalCostWithOverheadLCY);
     end;
 
+    local procedure CalcForecastOrderValue(): Decimal
+    var
+#pragma warning disable AL0432
+        KVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line";
+#pragma warning restore AL0432
+    begin
+        KVSPSAJobForecastLine.Reset();
+        KVSPSAJobForecastLine.SetRange("Job Forecast No.", JobForecastHeader."No.");
+        KVSPSAJobForecastLine.SetRange(Type, KVSPSAJobForecastLine.Type::"Work Package");
+        KVSPSAJobForecastLine.CalcSums("Sales Profit EAC");
+        exit(KVSPSAJobForecastLine."Sales Profit EAC");
+    end;
 
-
+    local procedure CalcForecastCosts(): Decimal
+    var
+#pragma warning disable AL0432
+        KVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line";
+#pragma warning restore AL0432
+    begin
+        KVSPSAJobForecastLine.Reset();
+        KVSPSAJobForecastLine.SetRange("Job Forecast No.", JobForecastHeader."No.");
+        KVSPSAJobForecastLine.SetRange(Type, KVSPSAJobForecastLine.Type::"Work Package");
+        KVSPSAJobForecastLine.SetFilter("Starting Date", DateFilterWoStartingDate);
+#pragma warning disable AL0432
+        KVSPSAJobForecastLine.CalcSums(HISFCTotalCostWithOhLCY);
+        exit(KVSPSAJobForecastLine.HISFCTotalCostWithOhLCY);
+#pragma warning restore AL0432
+    end;
 
     local procedure CalcForeCastSOP(EffortRange: Record HISEffortRange; var Quantity: Decimal; var UnitCost: Decimal; var TotalCost: Decimal)
     var
