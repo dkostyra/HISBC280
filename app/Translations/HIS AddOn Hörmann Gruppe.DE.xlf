@@ -16071,6 +16071,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Build up Individual Commission - Control inpComRate - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 4030837609 - Control 3958651056 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source> ,Amount excl. VAT,Profit</source>
+          <target> ,Netto,Deckungsbeitrag</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Build up Individual Commission - Control inpComRate - Property OptionCaption</note>
+        </trans-unit>
         <trans-unit id="Report 4030837609 - Control 1902593102 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Product Code</source>
           <target>Produkt Code</target>
@@ -19100,12 +19106,6 @@
           <target>KOPIE</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType Text001</note>
-        </trans-unit>
-        <trans-unit id="Report 4256935887 - NamedType 95063322" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Page %1</source>
-          <target>Seite %1</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - NamedType Text003</note>
         </trans-unit>
         <trans-unit id="Report 4256935887 - NamedType 879915381" size-unit="char" translate="yes" xml:space="preserve">
           <source>Unit of Measure</source>

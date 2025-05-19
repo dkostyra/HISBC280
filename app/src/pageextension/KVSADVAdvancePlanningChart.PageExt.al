@@ -344,20 +344,4 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
         VendorLedgerEntry.CalcFields("Remaining Amt. (LCY)");
         exit(VendorLedgerEntry."Remaining Amt. (LCY)");
     end;
-
-    local procedure CalcExpRcptDatePurch(): Date;
-    var
-        PaymentTerms: Record "Payment Terms";
-    begin
-        if Rec."Payment Terms Code" = '' then
-            exit(0D);
-
-        if not PaymentTerms.Get(Rec."Payment Terms Code") then
-            exit(0D);
-        if Rec."HISPosting Date" <> 0D then
-            exit(CalcDate(PaymentTerms."Due Date Calculation", Rec."HISPosting Date"));
-        if Rec."Date of Invoice" <> 0D then
-            exit(CalcDate(PaymentTerms."Due Date Calculation", Rec."Date of Invoice"));
-        exit(0D);
-    end;
 }

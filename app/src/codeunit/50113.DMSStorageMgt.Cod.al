@@ -740,7 +740,6 @@ codeunit 50113 HISDMSStorageMgt
     var
         defaultSearchDefinition: Record KVSDMSDocSearchDefinition;
         StorageDefintion: Record KVSDMSStorageDefinition;
-        PurchSubform: Page "Purch. Invoice Subform";
         RecRef: RecordRef;
         NoDefaultSearchDefinitionErr: Label 'No matching default Search Definition found.';
     begin
