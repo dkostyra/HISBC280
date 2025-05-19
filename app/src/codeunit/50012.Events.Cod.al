@@ -95,15 +95,6 @@ codeunit 50012 "HIS Events"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSATime Sheet Line-Post", KVSPSAOnAfterCheckTimeSheetLine, '', false, false)]
-    local procedure x(var TimeSheetLine: Record "Time Sheet Line")
-    var
-        Stop: Boolean;
-    begin
-        Stop := true;
-        if stop then;
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSATime Sheet Line-Post", KVSPSAOnAfterCheckTimeSheetLine, '', false, false)]
     local procedure "KVSPSATime Sheet Line-Post_KVSPSAOnAfterCheckTimeSheetLine"(var TimeSheetLine: Record "Time Sheet Line")
     var
         KVSPSAWorkPackage: Record "KVSPSAWork Package";
