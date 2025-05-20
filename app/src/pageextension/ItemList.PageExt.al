@@ -117,7 +117,7 @@ pageextension 50015 "HISItem List" extends "Item List"
     {
         addafter(ApplyTemplate)
         {
-            action("HISEPlan Import Worksheet")
+            action(HISEPlanImportWorksheet)
             {
                 ApplicationArea = All;
                 Caption = 'EPlan Import Worksheet';

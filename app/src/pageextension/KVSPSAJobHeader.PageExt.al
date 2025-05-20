@@ -25,20 +25,18 @@ pageextension 50257 HISKVSPSAJobHeader extends KVSPSAJobPSPHeader
                     trigger OnAction()
                     var
                         Job: Record Job;
-                        JobReportingSubscribers: Codeunit "HISJob Reporting Subscribers";
+                        JobReportingMgt: Codeunit HISJobReportingMgt;
                     begin
                         Rec.TestField("Job No.");
                         Job.Get(Rec."Job No.");
-                        JobReportingSubscribers.PrintJobReporting(Job);
+                        JobReportingMgt.PrintJobReporting(Job);
                     end;
                 }
             }
         }
         addfirst(Category_Report)
         {
-            actionref(HISJobReporting_Promoted; HISJobReporting)
-            {
-            }
+            actionref(HISJobReporting_Promoted; HISJobReporting) { }
         }
     }
 }

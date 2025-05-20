@@ -3,22 +3,6 @@ codeunit 50000 HISConvertEnum
     var
         NoConvertErr: Label 'No convert from %1 to %2', Comment = '%1 = From Enum or Option, %2 = to Enum or Option';
 
-    internal procedure ConvertFromBudgetLineTypeToHIsForecastEntryType(BudgetLineType: Enum KVSPSAJobBudgetLineType): Enum HISForecastEntryType
-    begin
-        case BudgetLineType of
-            Enum::KVSPSAJobBudgetLineType::Resource:
-                exit(Enum::HISForecastEntryType::Resource);
-            Enum::KVSPSAJobBudgetLineType::Item:
-                exit(Enum::HISForecastEntryType::Item);
-            Enum::KVSPSAJobBudgetLineType::"G/L Account":
-                exit(Enum::HISForecastEntryType::GLAccount);
-            Enum::KVSPSAJobBudgetLineType::"Group (Resource)":
-                exit(Enum::HISForecastEntryType::GroupResource);
-            else
-                Error('NoConvertFrom %1 to %2', 'KVSPSAJobBudgetLineType', 'HISForecastEntryType');
-        end;
-    end;
-
     internal procedure ConvertFromPurchaseLineTypeToKVSPSAActType(PurchaseLineType: Enum "Purchase Line Type"): Enum KVSPSAActType
     begin
         case PurchaseLineType of

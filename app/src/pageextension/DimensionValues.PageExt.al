@@ -58,7 +58,7 @@ pageextension 50093 "HISDimension Values" extends "Dimension Values"
     {
         addafter("Indent Dimension Values")
         {
-            action("HISDimension Mapping")
+            action(HISDimensionMapping)
             {
                 ApplicationArea = All;
                 Caption = 'Dimension Mapping';

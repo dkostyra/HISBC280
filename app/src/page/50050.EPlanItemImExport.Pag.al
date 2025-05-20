@@ -64,7 +64,7 @@ page 50050 "HISEPlan Item Im-/Export"
     {
         area(Creation)
         {
-            action("Import EPlan Items")
+            action(ImportEPlanItems)
             {
                 Caption = 'Import EPlan Items';
                 Image = Import;
@@ -76,7 +76,7 @@ page 50050 "HISEPlan Item Im-/Export"
                     EplanMgt.ImportEPlanItemXMLFile(tFilename);
                 end;
             }
-            action("Check Eplan Items")
+            action(CheckEplanItems)
             {
                 Caption = 'Check Eplan Import';
                 Image = Check;
@@ -86,7 +86,7 @@ page 50050 "HISEPlan Item Im-/Export"
                     EplanMgt.CheckItems();
                 end;
             }
-            action("Create Eplan Items")
+            action(CreateEplanItems)
             {
                 Caption = 'Create EPlan Items';
                 Image = UpdateDescription;
@@ -96,7 +96,7 @@ page 50050 "HISEPlan Item Im-/Export"
                     EplanMgt.CreateItems();
                 end;
             }
-            action("Export all EPlan Items")
+            action(ExportAllEPlanItems)
             {
                 Caption = 'All EPlan Items';
                 Image = ExportFile;
@@ -106,7 +106,7 @@ page 50050 "HISEPlan Item Im-/Export"
                     EplanMgt.CreateEplanItemXMLFile();
                 end;
             }
-            action("Export changed EPlan Items")
+            action(ExportChangedEPlanItems)
             {
                 Caption = 'Changed EPlan Items';
                 Image = Export;
@@ -116,7 +116,7 @@ page 50050 "HISEPlan Item Im-/Export"
                     EplanMgt.BuildChangedEPlanItemXMLFile('');
                 end;
             }
-            action("Create Export xml File")
+            action(CreateExportXmlFile)
             {
                 Caption = 'Create XML File';
                 Image = Save;
@@ -129,7 +129,7 @@ page 50050 "HISEPlan Item Im-/Export"
                     EplanMgt.WriteEplanXmlFile(tFilename);
                 end;
             }
-            action("View Log")
+            action(ViewLog)
             {
                 Caption = 'View Log';
                 Image = Log;
@@ -137,7 +137,7 @@ page 50050 "HISEPlan Item Im-/Export"
                 RunPageView = sorting("Entry No.")
                               order(ascending);
             }
-            action("Eplan Field Mapping")
+            action(EplanFieldMapping)
             {
                 Caption = 'EPlan Fieldmapping';
                 Image = Map;
@@ -159,27 +159,17 @@ page 50050 "HISEPlan Item Im-/Export"
         {
             group(Category_Process)
             {
-                actionref("Import EPlan Items_Promoted"; "Import EPlan Items")
-                {
-                }
-                actionref("Check Eplan Items_Promoted"; "Check Eplan Items")
-                {
-                }
-                actionref("Create Eplan Items_Promoted"; "Create Eplan Items")
-                {
-                }
+                Caption = 'Category_Process';
+                actionref(ImportEPlanItems_Promoted; ImportEPlanItems) { }
+                actionref(CheckEplanItems_Promoted; CheckEplanItems) { }
+                actionref(CreateEplanItems_Promoted; CreateEplanItems) { }
             }
             group(Category_Report)
             {
-                actionref("Export all EPlan Items_Promoted"; "Export all EPlan Items")
-                {
-                }
-                actionref("Export changed EPlan Items_Promoted"; "Export changed EPlan Items")
-                {
-                }
-                actionref("Create Export xml File_Promoted"; "Create Export xml File")
-                {
-                }
+                Caption = 'Category_Report';
+                actionref(ExportAllEPlanItems_Promoted; ExportAllEPlanItems) { }
+                actionref(ExportChangedEPlanItems_Promoted; ExportChangedEPlanItems) { }
+                actionref(CreateExportXmlFile_Promoted; CreateExportXmlFile) { }
             }
         }
     }

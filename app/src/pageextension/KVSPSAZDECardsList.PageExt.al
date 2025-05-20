@@ -1,11 +1,10 @@
 pageextension 50264 "HISKVSPSAZDE-Cards List" extends "KVSPSAZDE-Cards List"
 {
-
     actions
     {
         addfirst(Reporting)
         {
-            action("HISTime Card")
+            action(HISTimeCard)
             {
                 ApplicationArea = All;
                 Caption = 'Time Card';
@@ -41,9 +40,7 @@ pageextension 50264 "HISKVSPSAZDE-Cards List" extends "KVSPSAZDE-Cards List"
         }
         addfirst(Category_Report)
         {
-            actionref("HISTime Card_Promoted"; "HISTime Card")
-            {
-            }
+            actionref(HISTimeCard_Promoted; HISTimeCard) { }
         }
     }
     trigger OnOpenPage()
@@ -54,9 +51,8 @@ pageextension 50264 "HISKVSPSAZDE-Cards List" extends "KVSPSAZDE-Cards List"
             exit;
         if UserSetup."HISCost Center Filter ZDE" = '' then
             exit;
-        rec.FilterGroup(2);
-        rec.SetFilter("Shortcut Dimension 1 Code", UserSetup."HISCost Center Filter ZDE");
-        rec.FilterGroup(0);
-
+        Rec.FilterGroup(2);
+        Rec.SetFilter("Shortcut Dimension 1 Code", UserSetup."HISCost Center Filter ZDE");
+        Rec.FilterGroup(0);
     end;
 }

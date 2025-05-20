@@ -27,12 +27,12 @@ pageextension 50039 "HISJob Ledger Entries" extends "Job Ledger Entries"
                 ApplicationArea = All;
                 Editable = false;
             }
-            field("HISTransToPSATempVision"; rec.HISTransToPSATempVision)
+            field(HISTransToPSATempVision; Rec.HISTransToPSATempVision)
             {
                 ApplicationArea = All;
                 Editable = false;
             }
-            field(HISTransToPSATempVisionDT; rec.HISTransToPSATempVisionDT)
+            field(HISTransToPSATempVisionDT; Rec.HISTransToPSATempVisionDT)
             {
                 ApplicationArea = All;
                 Editable = false;
@@ -62,7 +62,7 @@ pageextension 50039 "HISJob Ledger Entries" extends "Job Ledger Entries"
                 RunObject = page HISJobLedgerEntryAdd;
                 RunPageLink = EntryNo = field("Entry No.");
             }
-            action("HISRecord Count")
+            action(HISRecordCount)
             {
                 ApplicationArea = All;
                 Caption = 'Record Count';

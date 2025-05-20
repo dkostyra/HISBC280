@@ -56,32 +56,6 @@ codeunit 50501 HISAdditionManagement
         end;
     end;
 
-    local procedure CalculateAdditionsInForecastDetailLine(var JobForecastDetailLine: Record HISJobForecastDetailLine)
-    var
-        Item: Record Item;
-    begin
-        if (JobForecastDetailLine.Type = Enum::KVSPSAJobBudgetLineType::Item) and
-           (JobForecastDetailLine."No." <> '')
-        then
-            Item.Get(JobForecastDetailLine."No.");
-        CalculateFields(
-          JobForecastDetailLine."Job No.", JobForecastDetailLine.GetGeneralProductPostingGroup(), JobForecastDetailLine."Starting Date", JobForecastDetailLine."Total EAC", Item."Indirect Cost %",
-          JobForecastDetailLine.FCOverheadLevel1LCY, JobForecastDetailLine.HISFCOverheadLevel2LCY, JobForecastDetailLine.FCTotalCostWithOhLCY,
-          JobForecastDetailLine.FCSalesOverheadLCY, JobForecastDetailLine.FCAdministrationOhLCY, JobForecastDetailLine.FCRiskOverheadLCY, JobForecastDetailLine.FCInterestOverheadLCY);
-    end;
-
-#pragma warning disable AL0432 // RollingPlanning
-    local procedure CalculateAdditionsInJobForecastLine(var KVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line")
-#pragma warning restore AL0432
-    begin
-        CalculateFields(
-          KVSPSAJobForecastLine."Job No.", KVSPSAJobForecastLine.GetGeneralProductPostingGroup(), KVSPSAJobForecastLine."Starting Date", KVSPSAJobForecastLine."Total EAC", 0,
-#pragma warning disable AL0432 // RollingPlanning          
-          KVSPSAJobForecastLine.HISFCOverheadLevel1LCY, KVSPSAJobForecastLine.HISFCOverheadLevel2LCY, KVSPSAJobForecastLine.HISFCTotalCostWithOhLCY,
-          KVSPSAJobForecastLine.HISFCSalesOverheadLCY, KVSPSAJobForecastLine.HISFCAdministrationOhLCY, KVSPSAJobForecastLine.HISFCRiskOverheadLCY, KVSPSAJobForecastLine.HISFCInterestOverheadLCY);
-#pragma warning restore AL0432
-    end;
-
     local procedure CalculateAdditionsInPSAJobPSPLine(var KVSPSAJobPSPLine: Record KVSPSAJobPSPLine)
     begin
         CalculateFields(
@@ -233,19 +207,6 @@ codeunit 50501 HISAdditionManagement
         exit(Round(BaseValue, GlobalGeneralLedgerSetup."Amount Rounding Precision"));
     end;
 
-#pragma warning disable AL0432 // RollingPlanning
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Line", OnBeforeInsertEvent, '', false, false)]
-    local procedure CalculateAdditionsBeforeInsertJobForecastLine(var Rec: Record "KVSPSAJob Forecast Line")
-#pragma warning restore AL0432 
-    begin
-        if Rec.IsTemporary then
-            exit;
-
-        if Rec.CurrentCompany <> CompanyName then
-            Error(CompanyNotHandledErr);
-        CalculateAdditionsInJobForecastLine(Rec);
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeInsertEvent, '', false, false)]
     local procedure CalculateAdditionsBeforeInsertPSAJobPSPLine(var Rec: Record KVSPSAJobPSPLine)
     begin
@@ -255,30 +216,6 @@ codeunit 50501 HISAdditionManagement
         if Rec.CurrentCompany <> CompanyName then
             Error(CompanyNotHandledErr);
         CalculateAdditionsInPSAJobPSPLine(Rec);
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::HISJobForecastDetailLine, OnBeforeModifyEvent, '', false, false)]
-    local procedure CalculateAdditionsBeforeModifyForecastDetailLine(var Rec: Record HISJobForecastDetailLine; var xRec: Record HISJobForecastDetailLine)
-    begin
-        if Rec.IsTemporary then
-            exit;
-
-        if Rec.CurrentCompany <> CompanyName then
-            Error(CompanyNotHandledErr);
-        CalculateAdditionsInForecastDetailLine(Rec);
-    end;
-
-#pragma warning disable AL0432 // RollingPlanning
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Line", OnBeforeModifyEvent, '', false, false)]
-    local procedure CalculateAdditionsBeforeModifyJobForecastLine(var Rec: Record "KVSPSAJob Forecast Line"; var xRec: Record "KVSPSAJob Forecast Line")
-#pragma warning restore AL0432
-    begin
-        if Rec.IsTemporary then
-            exit;
-
-        if Rec.CurrentCompany <> CompanyName then
-            Error(CompanyNotHandledErr);
-        CalculateAdditionsInJobForecastLine(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeModifyEvent, '', false, false)]
@@ -339,18 +276,6 @@ codeunit 50501 HISAdditionManagement
             Error(UnsupportedFieldNotSupportedErr, Rec.FieldCaption("Overhead Rate"), '');
     end;
 
-    #region KVSPSAFCHistData
-#pragma warning disable AL0432
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAFC Hist. Data", OnAfterDeleteEvent, '', false, false)]
-    local procedure DeleteAdditionEntryAfterDeleteFCHistData(var Rec: Record "KVSPSAFC Hist. Data")
-#pragma warning restore AL0432
-    begin
-        if Rec.IsTemporary then
-            exit;
-
-        Rec.DeleteAdditionEntry();
-    end;
-    #endregion
     #region JobBudgetEntry
     [InherentPermissions(PermissionObjectType::TableData, Database::HISJobBudgetEntryAdd, 'M')]
     local procedure CalculateAdditionsInPSAJobBudgetEntry(var KVSPSAJobBudgetEntry: Record "KVSPSA Job Budget Entry")

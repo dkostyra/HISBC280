@@ -107,7 +107,7 @@ pageextension 50110 "HISContact List" extends "Contact List"
     {
         addafter("Launch &Web Source")
         {
-            action("HISNew Audit")
+            action(HISNewAudit)
             {
                 ApplicationArea = All;
                 Caption = 'New Audit';

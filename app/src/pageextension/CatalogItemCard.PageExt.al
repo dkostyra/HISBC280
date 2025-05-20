@@ -48,7 +48,7 @@ pageextension 50131 "HISCatalog Item Card" extends "Catalog Item Card"
     {
         addafter("&Create Item")
         {
-            action("HISUpdate Item")
+            action(HISUpdateItem)
             {
                 ApplicationArea = All;
                 Caption = 'Update Items';
@@ -56,12 +56,12 @@ pageextension 50131 "HISCatalog Item Card" extends "Catalog Item Card"
 
                 trigger OnAction()
                 var
-                    HISNonstockItemMgtLoc: Codeunit "HISNonstockItemMgt";
+                    HISNonstockItemMgtLoc: Codeunit HISNonstockItemMgt;
                 begin
                     HISNonstockItemMgtLoc.OnAfterImportNSItem();
                 end;
             }
-            action("HISDelete Obsolete Nonstock Items")
+            action(HISDeleteObsoleteNonstockItems)
             {
                 ApplicationArea = All;
                 Caption = 'Delete Obsolete Nonstock Items';
@@ -69,12 +69,12 @@ pageextension 50131 "HISCatalog Item Card" extends "Catalog Item Card"
 
                 trigger OnAction()
                 var
-                    HISNonstockItemMgtLoc: Codeunit "HISNonstockItemMgt";
+                    HISNonstockItemMgtLoc: Codeunit HISNonstockItemMgt;
                 begin
                     HISNonstockItemMgtLoc.DeleteObsoleteNSItems();
                 end;
             }
-            action("HISExcel Export/Import")
+            action(HISExcelExportImport)
             {
                 ApplicationArea = All;
                 Caption = 'Excel Import/Export';
@@ -90,15 +90,11 @@ pageextension 50131 "HISCatalog Item Card" extends "Catalog Item Card"
         }
         addfirst(Category_Process)
         {
-            actionref("HISExcel Export/Import_Promoted"; "HISExcel Export/Import")
-            {
-            }
+            actionref(HISExcelExportImport_Promoted; HISExcelExportImport) { }
         }
         addlast(Category_Process)
         {
-            actionref("HISUpdate Item_Promoted"; "HISUpdate Item")
-            {
-            }
+            actionref(HISUpdateItem_Promoted; HISUpdateItem) { }
         }
     }
 }

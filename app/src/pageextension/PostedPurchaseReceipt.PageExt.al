@@ -4,7 +4,7 @@ pageextension 50053 "HISPosted Purchase Receipt" extends "Posted Purchase Receip
     {
         addafter(Approvals)
         {
-            action("HISNew Audit")
+            action(HISNewAudit)
             {
                 ApplicationArea = All;
                 Caption = 'New Audit';

@@ -1,10 +1,10 @@
 page 50009 "HISCompany Location Card"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Company Location Card';
     PageType = Card;
     SourceTable = "HISCompany Location";
+    UsageCategory = Administration;
 
     layout
     {
@@ -107,7 +107,7 @@ page 50009 "HISCompany Location Card"
     {
         area(Processing)
         {
-            action("Doc. Text Translation")
+            action(DocumentTextTranslation)
             {
                 Caption = 'Document Text Translatiions';
                 Image = Translations;

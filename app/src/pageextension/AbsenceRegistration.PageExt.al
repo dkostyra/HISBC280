@@ -4,7 +4,7 @@ pageextension 50121 "HISAbsence Registration" extends "Absence Registration"
     {
         addfirst(Processing)
         {
-            action("HISEdit Replacement by")
+            action(HISEditReplacementBy)
             {
                 ApplicationArea = All;
                 Caption = 'Edit Replacement by';

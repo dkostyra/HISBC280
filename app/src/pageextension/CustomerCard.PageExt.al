@@ -43,7 +43,7 @@ pageextension 50008 "HISCustomer Card" extends "Customer Card"
     {
         addafter("F&unctions")
         {
-            action("HISNew Audit")
+            action(HISNewAudit)
             {
                 ApplicationArea = All;
                 Caption = 'New Audit';

@@ -4,17 +4,17 @@ pageextension 50035 "HISResource Card" extends "Resource Card"
     {
         modify(Type)
         {
-            Visible = false;
             Enabled = false;
+            Visible = false;
         }
-        addafter(type)
+        addafter(Type)
         {
             field(KVSType; Rec.Type)
             {
-                ValuesAllowed = Person, Machine;
                 ApplicationArea = Jobs;
                 Importance = Promoted;
                 ToolTip = 'Specifies whether the resource is a person or a machine.';
+                ValuesAllowed = Person, Machine;
             }
         }
         modify("Personal Data")
@@ -131,7 +131,7 @@ pageextension 50035 "HISResource Card" extends "Resource Card"
     {
         addafter(Action69)
         {
-            action("HISEquipment Card")
+            action(HISEquipmentCard)
             {
                 ApplicationArea = All;
                 Caption = 'Equipment Card';
@@ -154,7 +154,7 @@ pageextension 50035 "HISResource Card" extends "Resource Card"
                     end;
                 end;
             }
-            action("HISEquipment Responsibility")
+            action(HISEquipmentResponsibility)
             {
                 ApplicationArea = All;
                 Caption = 'Equipment Responsibility';
@@ -174,9 +174,7 @@ pageextension 50035 "HISResource Card" extends "Resource Card"
         }
         addfirst(Category_Process)
         {
-            actionref("HISEquipment Card_Promoted"; "HISEquipment Card")
-            {
-            }
+            actionref(HISEquipmentCard_Promoted; HISEquipmentCard) { }
         }
     }
 }

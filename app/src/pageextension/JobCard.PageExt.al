@@ -469,7 +469,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
             group("Hörmann")
             {
                 Caption = 'Hörmann', Locked = true;
-                action("HISGuarantee Statements")
+                action(HISGuaranteeStatements)
                 {
                     ApplicationArea = All;
                     Caption = 'Guarantee Statements';
@@ -530,7 +530,8 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                 trigger OnAction()
                 begin
                     Rec.HISStartForecastProcess();
-                    CurrPage.Update();
+
+                    CurrPage.Update(false);
                 end;
             }
         }
@@ -568,14 +569,14 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                         CopyJobLoc.RunModal();
                     end;
                 }
-                action("HISCopy Jobs")
+                action(HISCopyJobs)
                 {
                     ApplicationArea = All;
                     Caption = 'Copy multiple Jobs';
                     Image = Process;
                     RunObject = report "HISCopy Jobs";
                 }
-                action("HISNew Audit")
+                action(HISNewAudit)
                 {
                     ApplicationArea = All;
                     Caption = 'New Audit';
@@ -588,7 +589,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                         AuditMgt.CreateAuditFct(Enum::HISAuditType::Job, Rec."No.", Enum::HISAuditDocumentType::Empty, '', '', Rec."Starting Date", Rec."No.");
                     end;
                 }
-                action("HISExcel Export/Import")
+                action(HISExcelExportImport)
                 {
                     ApplicationArea = All;
                     Caption = 'Excel Export/Import';
@@ -605,7 +606,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
         }
         addafter("Send Job Quote")
         {
-            action("HISJob Costs")
+            action(HISJobCosts)
             {
                 ApplicationArea = All;
                 Caption = 'Job Costs';
@@ -637,9 +638,9 @@ pageextension 50037 "HISJob Card" extends "Job Card"
 
                     trigger OnAction()
                     var
-                        JobReportingSubscribers: Codeunit "HISJob Reporting Subscribers";
+                        JobReportingMgt: Codeunit HISJobReportingMgt;
                     begin
-                        JobReportingSubscribers.PrintJobReporting(Rec);
+                        JobReportingMgt.PrintJobReporting(Rec);
                     end;
                 }
                 action(HISDirectoryContrMgt)
@@ -650,9 +651,9 @@ pageextension 50037 "HISJob Card" extends "Job Card"
 
                     trigger OnAction()
                     var
-                        HISJobReportingSubscribers: Codeunit "HISJob Reporting Subscribers";
+                        JobReportingMgt: Codeunit HISJobReportingMgt;
                     begin
-                        HISJobReportingSubscribers.PrintDirectoryConstrMgt(Rec);
+                        JobReportingMgt.PrintDirectoryConstrMgt(Rec);
                     end;
                 }
                 action(HISProjectLabelConstr)
@@ -663,9 +664,9 @@ pageextension 50037 "HISJob Card" extends "Job Card"
 
                     trigger OnAction()
                     var
-                        HISJobReportingSub: Codeunit "HISJob Reporting Subscribers";
+                        JobReportingMgt: Codeunit HISJobReportingMgt;
                     begin
-                        HISJobReportingSub.PrintProjectLblConstrFolder(Rec);
+                        JobReportingMgt.PrintProjectLblConstrFolder(Rec);
                     end;
                 }
                 action(HISOrderOpening)
@@ -713,7 +714,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
         }
         addlast(Category_Report)
         {
-            actionref("HISJob Costs_Promoted"; "HISJob Costs") { }
+            actionref(HISJobCosts_Promoted; HISJobCosts) { }
         }
         addlast(Category_Category10)
         {

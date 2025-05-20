@@ -1,10 +1,10 @@
 page 50058 "HISEPlan BOM Import"
 {
     ApplicationArea = All;
-    UsageCategory = Tasks;
     Caption = 'EPlan BOM Import';
     PageType = List;
     SourceTable = "HISEPlan BOM Import";
+    UsageCategory = Tasks;
     layout
     {
         area(Content)
@@ -106,7 +106,7 @@ page 50058 "HISEPlan BOM Import"
     {
         area(Creation)
         {
-            action("Import EPlan BOM")
+            action(ImportEPlanBOM)
             {
                 Caption = 'Import EPlan BOM';
                 Image = Import;
@@ -120,7 +120,7 @@ page 50058 "HISEPlan BOM Import"
                     EplanManagement.CheckBOM(false);
                 end;
             }
-            action("Check Eplan BOM")
+            action(CheckEplanBOM)
             {
                 Caption = 'Check Eplan Import';
                 Image = Check;
@@ -130,7 +130,7 @@ page 50058 "HISEPlan BOM Import"
                     EplanManagement.CheckBOM(true);
                 end;
             }
-            action("Update Eplan BOM")
+            action(UpdateEplanBOM)
             {
                 Caption = 'Update EPlan BOM';
                 Image = UpdateDescription;
@@ -143,7 +143,7 @@ page 50058 "HISEPlan BOM Import"
                     EplanManagement.CheckBOM(true);
                 end;
             }
-            action("View Log")
+            action(ViewLog)
             {
                 Caption = 'View Log';
                 Image = Log;
@@ -151,7 +151,7 @@ page 50058 "HISEPlan BOM Import"
                 RunPageView = sorting("Entry No.")
                               order(ascending);
             }
-            action("Eplan Field Mapping")
+            action(EplanFieldMapping)
             {
                 Caption = 'EPlan Fieldmapping';
                 Image = Map;
@@ -167,7 +167,7 @@ page 50058 "HISEPlan BOM Import"
                     EplanMappingEntryList.RunModal();
                 end;
             }
-            action("Copy Line")
+            action(CopyLine)
             {
                 Caption = 'Copy Line';
                 Image = CopyBOM;
@@ -191,21 +191,15 @@ page 50058 "HISEPlan BOM Import"
         {
             group(Category_Process)
             {
-                actionref("Import EPlan BOM_Promoted"; "Import EPlan BOM")
-                {
-                }
-                actionref("Check Eplan BOM_Promoted"; "Check Eplan BOM")
-                {
-                }
-                actionref("Update Eplan BOM_Promoted"; "Update Eplan BOM")
-                {
-                }
+                Caption = 'Category_Process';
+                actionref(ImportEPlanBOM_Promoted; ImportEPlanBOM) { }
+                actionref(CheckEplanBOM_Promoted; CheckEplanBOM) { }
+                actionref(UpdateEplanBOM_Promoted; UpdateEplanBOM) { }
             }
             group(Category_Report)
             {
-                actionref("View Log_Promoted"; "View Log")
-                {
-                }
+                Caption = 'Category_Report';
+                actionref(ViewLog_Promoted; ViewLog) { }
             }
         }
     }

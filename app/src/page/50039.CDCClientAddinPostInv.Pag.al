@@ -35,6 +35,7 @@ page 50039 HISCDCClientAddinPostInv
         PercentageWidth: Decimal;
         ZoomDecimal: Decimal;
     begin
+        ParentPage := 0;
         ZoomDecimal := GetCaptureUIZoom(ParentPage);
         if ZoomDecimal > 0 then
             CurrZoom := ZoomDecimal
@@ -88,26 +89,19 @@ page 50039 HISCDCClientAddinPostInv
         Document: Record "CDC Document";
         TempDoc: Record "CDC Temp. Document" temporary;
         CaptureAddinLib: Codeunit "CDC Capture RTC Library";
-        DocAttachMgt: Codeunit "CDC Document Attachment Mgt.";
         NAVAppMgt: Codeunit "CDC NAV App Mgt.";
         TIFFMgt: Codeunit "CDC TIFF Management";
         WebClientMgt: Codeunit "CDC Web Client Management";
         CaptureXmlDoc: Codeunit "CSC XML Document";
         AddInReady: Boolean;
-        DisableCapture: Boolean;
         SendAllPendingCommands: Boolean;
         ShowCaptureWebUI: Boolean;
-        Channel: Code[50];
         AddInPercentageWidth: Decimal;
-        AddInPixelWidth: Decimal;
-        CurrZoom: Decimal;
-        CurrentPageNo: Integer;
-        ParentPage: Integer;
+        AddInPixelWidth, CurrZoom : Decimal;
+        CurrentPageNo, ParentPage : Integer;
         PageText: Label ' of %1';
         CaptureUISource: Text;
         CurrentZoomText: Text[30];
-        HeaderFieldsFormName: Text[50];
-        LineFieldsFormName: Text[50];
 
     internal procedure UpdateImage()
     var
@@ -236,13 +230,6 @@ page 50039 HISCDCClientAddinPostInv
             CurrPage.CaptureUIWeb.SourceValueChanged(CaptureUISource);
 
         Clear(CaptureXmlDoc);
-    end;
-
-    internal procedure SetConfig(NewHeaderFieldsFormName: Text[50]; NewLineFieldsFormName: Text[50]; NewChannel: Code[50])
-    begin
-        HeaderFieldsFormName := NewHeaderFieldsFormName;
-        LineFieldsFormName := NewLineFieldsFormName;
-        Channel := NewChannel;
     end;
 
     internal procedure HandleSimpleCommand(Command: Text[1024])
@@ -381,21 +368,6 @@ page 50039 HISCDCClientAddinPostInv
             CaptureAddinLib.BuildSetImageDataCommand(ImageDataUrl, true, CaptureXmlDoc);
     end;
 
-    internal procedure SetSendAllPendingCommands(NewSendAllPendingCommands: Boolean)
-    begin
-        SendAllPendingCommands := NewSendAllPendingCommands;
-    end;
-
-    internal procedure SetDisableCapture(NewDisableCapture: Boolean)
-    begin
-        DisableCapture := NewDisableCapture;
-    end;
-
-    internal procedure SetParentPage(ParentPageID: Text)
-    begin
-        Evaluate(ParentPage, CopyStr(ParentPageID, 6, StrLen(ParentPageID) - 5));
-    end;
-
     internal procedure ClearImage()
     begin
         CaptureAddinLib.BuildClearImageCommand(CaptureXmlDoc);
@@ -419,12 +391,6 @@ page 50039 HISCDCClientAddinPostInv
         CaptureAddinLib.BuildSetDropdownOptionValuesCommand(TempDoc, CaptureXmlDoc);
     end;
 
-    internal procedure Reload()
-    begin
-        SetDropdownMenu();
-        UpdateImage();
-        SendCommand(CaptureXmlDoc);
-    end;
 
     local procedure OnControlAddInEvent(Index: Integer; Data: Variant)
     var

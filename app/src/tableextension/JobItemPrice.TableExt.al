@@ -1,4 +1,4 @@
-#pragma warning disable AL0432 // NewPrices
+#pragma warning disable AL0432 // OldPriceLogic
 tableextension 50097 HISJobItemPrice extends "Job Item Price"
 #pragma warning restore AL0432
 {

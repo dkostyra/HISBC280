@@ -2,8 +2,8 @@ table 50601 HISJobForecastEntry
 {
     Caption = 'Job Forecast Entry';
     DataClassification = CustomerContent;
-    DrillDownPageId = "HISJob Forecast Entries";
-    LookupPageId = "HISJob Forecast Entries";
+    ObsoleteState = Pending;
+    ObsoleteReason = 'No more use of job forecast.';
 
     fields
     {
@@ -16,15 +16,11 @@ table 50601 HISJobForecastEntry
         {
             Caption = 'Forecast No.';
             Editable = false;
-#pragma warning disable AL0432 // RollingPlanning
-            TableRelation = "KVSPSAJob Forecast Header";
-#pragma warning restore AL0432
         }
         field(15; "Job No."; Code[20])
         {
             Caption = 'Job No.';
             Editable = false;
-            TableRelation = Job;
         }
         field(20; Type; Enum HISForecastEntryType)
         {

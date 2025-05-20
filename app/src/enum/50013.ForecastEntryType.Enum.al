@@ -1,6 +1,8 @@
 enum 50013 HISForecastEntryType
 {
     Caption = 'Forecast Entry Type';
+    ObsoleteReason = 'REmoved';
+    ObsoleteState = Pending;
 
     value(0; Resource) { Caption = 'Resource'; }
     value(1; Item) { Caption = 'Item'; }

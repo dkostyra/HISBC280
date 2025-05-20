@@ -1,13 +1,13 @@
 page 50066 "HISGuarantee ChangeLog Sub"
 {
     ApplicationArea = All;
-    UsageCategory = None;
     Caption = 'Change Log';
     PageType = ListPart;
     SourceTable = "Change Log Entry";
     SourceTableView = sorting("Table No.", "Date and Time")
                       order(descending)
-                      where("Table No." = const(50034));
+                      where("Table No." = const(Database::"HISGuarantee Statement"));
+    UsageCategory = None;
 
     layout
     {

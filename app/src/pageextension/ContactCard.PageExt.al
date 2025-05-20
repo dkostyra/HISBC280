@@ -88,7 +88,7 @@ pageextension 50109 "HISContact Card" extends "Contact Card"
     {
         addafter("Print Cover &Sheet")
         {
-            action("HISNew Audit")
+            action(HISNewAudit)
             {
                 ApplicationArea = All;
                 Caption = 'New Audit';

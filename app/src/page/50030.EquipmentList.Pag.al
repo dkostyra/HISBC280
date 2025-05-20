@@ -107,7 +107,7 @@ page 50030 "HISEquipment List"
                 {
                     Caption = 'Create from';
                     Image = Setup;
-                    action("Choose Fixed Asset")
+                    action(ChooseFixedAsset)
                     {
                         Caption = 'New Fixed Asset';
                         Image = FixedAssets;
@@ -124,7 +124,7 @@ page 50030 "HISEquipment List"
                             end;
                         end;
                     }
-                    action("Choose Resource")
+                    action(ChooseResource)
                     {
                         Caption = 'New Resource';
                         Image = Resource;
@@ -141,7 +141,7 @@ page 50030 "HISEquipment List"
                             end;
                         end;
                     }
-                    action("Choose Dimension")
+                    action(ChooseDimension)
                     {
                         Caption = 'New Dimension';
                         Image = Dimensions;
@@ -158,7 +158,7 @@ page 50030 "HISEquipment List"
                             end;
                         end;
                     }
-                    action("Choose Post. Purch.-Invoice")
+                    action(ChoosePostPurchInvoice)
                     {
                         Caption = 'New from Post. Purch.-Invoice';
                         Image = NewInvoice;
@@ -175,7 +175,7 @@ page 50030 "HISEquipment List"
                             end;
                         end;
                     }
-                    action("Choose from Purchase Order")
+                    action(ChooseFromPurchaseOrder)
                     {
                         Caption = 'New from Purchase Order';
                         Image = "Order";
@@ -194,7 +194,7 @@ page 50030 "HISEquipment List"
                             end;
                         end;
                     }
-                    action("Choose from Arch. Purch. Order")
+                    action(ChooseFromArchPurchOrder)
                     {
                         Caption = 'New from Arch. Purch. Order';
                         Image = Archive;
@@ -218,12 +218,12 @@ page 50030 "HISEquipment List"
             group(Process)
             {
                 Caption = 'Process';
-                action("Insert new Test")
+                action(InsertNewTest)
                 {
                     Caption = 'Insert new test';
-                    Enabled = Rec.Type <> Rec.Type::Document;
+                    Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
                     Image = NewToDo;
-                    Visible = Rec.Type <> Rec.Type::Document;
+                    Visible = Rec.Type <> Enum::HISEquipmentType::Document;
 
                     trigger OnAction()
                     var
@@ -251,9 +251,9 @@ page 50030 "HISEquipment List"
                                         EquipmentCheckEntry.Date := Today;
                                         EquipmentCheckEntry."Test Type" := EquipmentTestType.Code;
                                         EquipmentCheckEntry.Open := true;
-#pragma warning disable AA0139        
+#pragma warning disable AA0139
                                         EquipmentCheckEntry."User ID" := UserId;
-#pragma warning restore AA0139                                        
+#pragma warning restore AA0139
                                         EquipmentCheckEntry."Internal Test" := EquipmentTestType."Internal Test";
                                         EquipmentCheckEntry."Test Responsibility" := EquipmentTestType."Test Responsibility";
                                         if EquipmentCheckEntry."Test Responsibility" = '' then
@@ -269,12 +269,12 @@ page 50030 "HISEquipment List"
                         end;
                     end;
                 }
-                action("Handing Over")
+                action(HandingOver)
                 {
                     Caption = 'Handing Over';
-                    Enabled = Rec.Type <> Rec.Type::Document;
+                    Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
                     Image = PersonInCharge;
-                    Visible = Rec.Type <> Rec.Type::Document;
+                    Visible = Rec.Type <> Enum::HISEquipmentType::Document;
 
                     trigger OnAction()
                     var
@@ -304,9 +304,9 @@ page 50030 "HISEquipment List"
                 action(Repair)
                 {
                     Caption = 'Repair';
-                    Enabled = Rec.Type <> Rec.Type::Document;
+                    Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
                     Image = ServiceSetup;
-                    Visible = Rec.Type <> Rec.Type::Document;
+                    Visible = Rec.Type <> Enum::HISEquipmentType::Document;
 
                     trigger OnAction()
                     var
@@ -323,9 +323,9 @@ page 50030 "HISEquipment List"
                                 EquipmentCheckEntry."Entry Type" := EquipmentCheckEntry."Entry Type"::Repair;
                                 EquipmentCheckEntry."Entry Date" := Today;
                                 EquipmentCheckEntry.Date := Today;
-#pragma warning disable AA0139        
+#pragma warning disable AA0139
                                 EquipmentCheckEntry."User ID" := UserId;
-#pragma warning restore AA0139                                
+#pragma warning restore AA0139
                                 EquipmentCheckEntry.Insert();
                                 Equipment.Status_old := Equipment.Status_old::"under repair";
                                 Equipment.Status := Equipment.Status::UnderRepair;
@@ -336,9 +336,9 @@ page 50030 "HISEquipment List"
                 action(Disposal)
                 {
                     Caption = 'Disposal';
-                    Enabled = Rec.Type <> Rec.Type::Document;
+                    Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
                     Image = DeleteExpiredComponents;
-                    Visible = Rec.Type <> Rec.Type::Document;
+                    Visible = Rec.Type <> Enum::HISEquipmentType::Document;
 
                     trigger OnAction()
                     var
@@ -350,16 +350,16 @@ page 50030 "HISEquipment List"
                             exit;
                         if Equipment.FindSet() then
                             repeat
-                                if Rec.Type = Rec.Type::Resource then
+                                if Rec.Type = Enum::HISEquipmentType::Resource then
                                     Error(ErrTypeResource, EquipmentCheckEntry."Entry Type"::Scrapped);
                                 EquipmentCheckEntry.Init();
                                 EquipmentCheckEntry."Equipment No." := Equipment."Equipment No.";
                                 EquipmentCheckEntry."Entry Type" := EquipmentCheckEntry."Entry Type"::Scrapped;
                                 EquipmentCheckEntry."Entry Date" := Today;
                                 EquipmentCheckEntry.Date := Today;
-#pragma warning disable AA0139        
+#pragma warning disable AA0139
                                 EquipmentCheckEntry."User ID" := UserId;
-#pragma warning restore AA0139                                
+#pragma warning restore AA0139
                                 EquipmentCheckEntry.Insert();
                                 EquipmentCheckEntry.Reset();
                                 EquipmentCheckEntry.SetRange("Equipment No.", Equipment."Equipment No.");
@@ -380,15 +380,15 @@ page 50030 "HISEquipment List"
             group(Return)
             {
                 Caption = 'Return';
-                Enabled = Rec.Type <> Rec.Type::Document;
+                Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
                 Image = Return;
-                Visible = Rec.Type <> Rec.Type::Document;
-                action("Return to Location")
+                Visible = Rec.Type <> Enum::HISEquipmentType::Document;
+                action(ReturnToLocation)
                 {
                     Caption = 'Return to Location';
-                    Enabled = Rec.Type <> Rec.Type::Document;
+                    Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
                     Image = ReturnShipment;
-                    Visible = Rec.Type <> Rec.Type::Document;
+                    Visible = Rec.Type <> Enum::HISEquipmentType::Document;
 
                     trigger OnAction()
                     var
@@ -413,9 +413,9 @@ page 50030 "HISEquipment List"
                                     EquipmentCheckEntry."Entry Type" := EquipmentCheckEntry."Entry Type"::Return;
                                     EquipmentCheckEntry."Entry Date" := Today;
                                     EquipmentCheckEntry.Date := Today;
-#pragma warning disable AA0139        
+#pragma warning disable AA0139
                                     EquipmentCheckEntry."User ID" := UserId;
-#pragma warning restore AA0139                                    
+#pragma warning restore AA0139
                                     EquipmentCheckEntry."Handover to Resource No." := Location."HISWhse. Clerk No.";
                                     EquipmentCheckEntry."Handover to Resouce Name" := Location."HISWhse. Clerk Name";
                                     EquipmentCheckEntry."Location Code" := Location.Code;
@@ -437,12 +437,12 @@ page 50030 "HISEquipment List"
                         end;
                     end;
                 }
-                action("Return to Owner")
+                action(ReturnToOwner)
                 {
                     Caption = 'Return to Owner';
-                    Enabled = Rec.Type <> Rec.Type::Document;
+                    Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
                     Image = ReturnCustomerBill;
-                    Visible = Rec.Type <> Rec.Type::Document;
+                    Visible = Rec.Type <> Enum::HISEquipmentType::Document;
 
                     trigger OnAction()
                     var
@@ -459,9 +459,9 @@ page 50030 "HISEquipment List"
                                 EquipmentCheckEntry."Entry Type" := EquipmentCheckEntry."Entry Type"::Return;
                                 EquipmentCheckEntry."Entry Date" := Today;
                                 EquipmentCheckEntry.Date := Today;
-#pragma warning disable AA0139        
+#pragma warning disable AA0139
                                 EquipmentCheckEntry."User ID" := UserId;
-#pragma warning restore AA0139                                
+#pragma warning restore AA0139
                                 EquipmentCheckEntry."Handover to Resource No." := '';
                                 EquipmentCheckEntry."Handover to Resouce Name" := '';
                                 EquipmentCheckEntry."Location Code" := '';
@@ -486,7 +486,7 @@ page 50030 "HISEquipment List"
                     RunObject = page "HISEquipment Card";
                     RunPageOnRec = true;
                 }
-                action("Excel Export/Import")
+                action(ExcelExportImport)
                 {
                     Caption = 'Excel Export/Import';
                     Image = Excel;
@@ -497,7 +497,7 @@ page 50030 "HISEquipment List"
                         ExcelMappingHeader.RunExcelDefinition(Page::"HISEquipment Card");
                     end;
                 }
-                action("Upcoming Tests")
+                action(UpcomingTests)
                 {
                     Caption = 'Upcoming Tests';
                     Image = Overdue;
@@ -513,7 +513,7 @@ page 50030 "HISEquipment List"
                         EquipmentEntryList.RunModal();
                     end;
                 }
-                action("Equipment Entries")
+                action(EquipmentEntries)
                 {
                     Caption = 'Equipment Entries';
                     Image = EntriesList;
@@ -522,7 +522,7 @@ page 50030 "HISEquipment List"
                     RunPageView = sorting("Equipment No.", "Entry No.")
                                   order(descending);
                 }
-                action("Who does not own Test Type ")
+                action(WhoDoesNotOwnTestType)
                 {
                     Caption = 'Who does not own Test Type..';
                     Image = WorkCenterAbsence;
@@ -562,7 +562,7 @@ page 50030 "HISEquipment List"
             group(Setup)
             {
                 Caption = 'Setup';
-                action("Test Types")
+                action(TestTypes)
                 {
                     Caption = 'Test Types';
                     Image = TaskQualityMeasure;
@@ -576,7 +576,7 @@ page 50030 "HISEquipment List"
                     RunPageView = sorting(Code)
                                   order(ascending);
                 }
-                action("Spare Parts")
+                action(SpareParts)
                 {
                     Caption = 'Spare Parts';
                     Image = ExtendedDataEntry;
@@ -584,7 +584,7 @@ page 50030 "HISEquipment List"
                     RunPageView = sorting("No.", Code)
                                   where("Equipment No." = const(0));
                 }
-                action("Copy Equipment")
+                action(CopyEquipment)
                 {
                     Caption = 'Copy Equipment';
                     Image = Copy;
@@ -601,7 +601,7 @@ page 50030 "HISEquipment List"
             group("Action")
             {
                 Caption = 'Action';
-                action("Assign Car")
+                action(AssignCar)
                 {
                     Caption = 'Assign Car';
                     Image = Receipt;
@@ -629,7 +629,7 @@ page 50030 "HISEquipment List"
                                 until Equipment.Next() = 0;
                     end;
                 }
-                action("Assign Responsible")
+                action(AssignResponsible)
                 {
                     Caption = 'Assign Responsible';
                     Image = PersonInCharge;
@@ -655,7 +655,7 @@ page 50030 "HISEquipment List"
                                 until Equipment.Next() = 0;
                     end;
                 }
-                action("Hand-Over Protocol")
+                action(HandOverProtocol)
                 {
                     Caption = 'Handover Protocol';
                     Image = PrintAcknowledgement;
@@ -685,7 +685,7 @@ page 50030 "HISEquipment List"
                         EquipmentPerResource.RunModal();
                     end;
                 }
-                action("Update Contract Run Time")
+                action(UpdateContractRunTimeAction)
                 {
                     Caption = 'Update Contract Run Time';
                     Image = UntrackedQuantity;
@@ -701,33 +701,19 @@ page 50030 "HISEquipment List"
         {
             group(Category_Process)
             {
-                actionref("Insert new Test_Promoted"; "Insert new Test")
-                {
-                }
-                actionref("Handing Over_Promoted"; "Handing Over")
-                {
-                }
-                actionref(Repair_Promoted; Repair)
-                {
-                }
-                actionref(Disposal_Promoted; Disposal)
-                {
-                }
-                actionref("Return to Location_Promoted"; "Return to Location")
-                {
-                }
-                actionref("Return to Owner_Promoted"; "Return to Owner")
-                {
-                }
-                actionref(Card_Promoted; Card)
-                {
-                }
+                Caption = 'Category_Process';
+                actionref(InsertNewTest_Promoted; InsertNewTest) { }
+                actionref(HandingOver_Promoted; HandingOver) { }
+                actionref(Repair_Promoted; Repair) { }
+                actionref(Disposal_Promoted; Disposal) { }
+                actionref(ReturnToLocation_Promoted; ReturnToLocation) { }
+                actionref(ReturnToOwner_Promoted; ReturnToOwner) { }
+                actionref(Card_Promoted; Card) { }
             }
             group(Category_Report)
             {
-                actionref("Upcoming Tests_Promoted"; "Upcoming Tests")
-                {
-                }
+                Caption = 'Category_Report';
+                actionref(UpcomingTests_Promoted; UpcomingTests) { }
             }
         }
     }
@@ -738,12 +724,12 @@ page 50030 "HISEquipment List"
         if (not UserSetup."HISEquipment Admin") then begin
             Rec.FilterGroup(2);
             if (not UserSetup."HISAllow Equipment License") and (not UserSetup."HISAllow Equipment OccSafety") then
-                Rec.SetFilter(Type, '<>%1&<>%2', Rec.Type::License, Rec.Type::"Occupational Safety")
+                Rec.SetFilter(Type, '<>%1&<>%2', Enum::HISEquipmentType::License, Enum::HISEquipmentType::"Occupational Safety")
             else
                 if (not UserSetup."HISAllow Equipment License") then
-                    Rec.SetFilter(Type, '<>%1', Rec.Type::License);
+                    Rec.SetFilter(Type, '<>%1', Enum::HISEquipmentType::License);
             if (not UserSetup."HISAllow Equipment OccSafety") then
-                Rec.SetFilter(Type, '<>%1', Rec.Type::"Occupational Safety");
+                Rec.SetFilter(Type, '<>%1', Enum::HISEquipmentType::"Occupational Safety");
             Rec.FilterGroup(0);
         end;
     end;

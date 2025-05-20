@@ -385,7 +385,7 @@ pageextension 50038 HISJobList extends "Job List"
                 trigger OnAction()
                 begin
                     Rec.HISStartForecastProcess();
-                    CurrPage.Update();
+                    CurrPage.Update(false);
                 end;
             }
         }
@@ -437,7 +437,7 @@ pageextension 50038 HISJobList extends "Job List"
         }
         addafter(CopyJob)
         {
-            action("HISCopy Jobs")
+            action(HISCopyJobs)
             {
                 ApplicationArea = All;
                 Caption = 'Copy multiple Jobs';
@@ -470,7 +470,7 @@ pageextension 50038 HISJobList extends "Job List"
                     RunObject = report HISCompleteJobsCreateClsgInv;
                     RunPageOnRec = true;
                 }
-                action("HISExcel Export/Import")
+                action(HISExcelExportImport)
                 {
                     ApplicationArea = All;
                     Caption = 'Excel Export/Import';
@@ -487,7 +487,7 @@ pageextension 50038 HISJobList extends "Job List"
         }
         addafter("Send Job Quote")
         {
-            action("HISJob Costs")
+            action(HISJobCosts)
             {
                 ApplicationArea = All;
                 Caption = 'Job Costs';
@@ -524,9 +524,9 @@ pageextension 50038 HISJobList extends "Job List"
 
                     trigger OnAction()
                     var
-                        JobReportingSubscribers: Codeunit "HISJob Reporting Subscribers";
+                        JobReportingMgt: Codeunit HISJobReportingMgt;
                     begin
-                        JobReportingSubscribers.PrintJobReporting(Rec);
+                        JobReportingMgt.PrintJobReporting(Rec);
                     end;
                 }
                 action(HISDirectoryContrMgt)
@@ -536,9 +536,9 @@ pageextension 50038 HISJobList extends "Job List"
                     Image = "Report";
                     trigger OnAction()
                     var
-                        HISJobReportingSubscribers: Codeunit "HISJob Reporting Subscribers";
+                        JobReportingMgt: Codeunit HISJobReportingMgt;
                     begin
-                        HISJobReportingSubscribers.PrintDirectoryConstrMgt(Rec);
+                        JobReportingMgt.PrintDirectoryConstrMgt(Rec);
                     end;
                 }
                 action(HISOrderOpening)
@@ -549,23 +549,19 @@ pageextension 50038 HISJobList extends "Job List"
 
                     trigger OnAction()
                     var
-                        JobLoc: Record Job;
+                        Job: Record Job;
                     begin
-                        // START KVS001.stw
                         Rec.TestField("No.");
-                        JobLoc := Rec;
-                        JobLoc.SetRecFilter();
-                        Report.RunModal(Report::"HISOrder Opening", true, false, JobLoc);
-                        // STOP KVS001.stw
+                        Job := Rec;
+                        Job.SetRecFilter();
+                        Report.RunModal(Report::"HISOrder Opening", true, false, Job);
                     end;
                 }
-                action("HISRecord Count")
+                action(HISRecordCount)
                 {
                     ApplicationArea = All;
                     Caption = 'Record Count';
                     Image = Questionaire;
-                    //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedCategory = "Report";
 
                     trigger OnAction()
                     var
@@ -583,9 +579,13 @@ pageextension 50038 HISJobList extends "Job List"
 
             actionref(HISOrderOpening_Promoted; HISOrderOpening) { }
         }
+        addafter("KVSPSA CreateNewVersion_Promoted")
+        {
+            actionref(HISForecastCreationBatchPromoted; HISForecastCreationBatch) { }
+        }
         addlast(Category_Report)
         {
-            actionref("HISJob Costs_Promoted"; "HISJob Costs") { }
+            actionref(HISJobCosts_Promoted; HISJobCosts) { }
         }
         addlast(Category_Category8)
         {

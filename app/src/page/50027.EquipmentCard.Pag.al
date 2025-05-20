@@ -1,12 +1,12 @@
 page 50027 "HISEquipment Card"
 {
     ApplicationArea = All;
-    UsageCategory = None;
     Caption = 'Equipment Card';
     PageType = Card;
     SourceTable = HISEquipment;
     SourceTableView = sorting("Equipment No.")
                       order(ascending);
+    UsageCategory = None;
 
     layout
     {
@@ -29,21 +29,15 @@ page 50027 "HISEquipment Card"
                     begin
                         UserSetup.Get(UserId);
                         if (not UserSetup."HISEquipment Admin") then begin
-                            if Rec.Type = Rec.Type::"Occupational Safety" then
+                            if Rec.Type = Enum::HISEquipmentType::"Occupational Safety" then
                                 UserSetup.TestField("HISAllow Equipment OccSafety", true);
-                            if Rec.Type = Rec.Type::License then
+                            if Rec.Type = Enum::HISEquipmentType::License then
                                 UserSetup.TestField("HISAllow Equipment License", true);
                         end;
 
-                        if Rec.Type = Rec.Type::Dimension then
-                            ShowDimCode := true
-                        else
-                            ShowDimCode := false;
+                        ShowDimCode := Rec.Type = Enum::HISEquipmentType::Dimension;
 
-                        if Rec.Type in [Rec.Type::Resource, Rec.Type::Document] then
-                            EditEquipment := false
-                        else
-                            EditEquipment := true;
+                        EditEquipment := not (Rec.Type in [Enum::HISEquipmentType::Resource, Enum::HISEquipmentType::Document]);
 
                         CurrPage.Update();
                     end;
@@ -75,30 +69,30 @@ page 50027 "HISEquipment Card"
                 }
                 group(Control50093)
                 {
-                    Enabled = Rec.Type <> Rec.Type::Document;
+                    Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
                     ShowCaption = false;
-                    Visible = Rec.Type <> Rec.Type::Document;
+                    Visible = Rec.Type <> Enum::HISEquipmentType::Document;
                     field("Dimension Code"; Rec."Dimension Code")
                     {
                         Editable = ShowDimCode;
-                        Enabled = Rec.Type <> Rec.Type::Document;
-                        Visible = Rec.Type <> Rec.Type::Document;
+                        Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
+                        Visible = Rec.Type <> Enum::HISEquipmentType::Document;
                     }
                     field("No."; Rec."No.")
                     {
-                        Enabled = Rec.Type <> Rec.Type::Document;
-                        Visible = Rec.Type <> Rec.Type::Document;
+                        Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
+                        Visible = Rec.Type <> Enum::HISEquipmentType::Document;
                     }
                 }
                 group(Control50101)
                 {
-                    Enabled = Rec.Type <> Rec.Type::Document;
+                    Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
                     ShowCaption = false;
-                    Visible = Rec.Type <> Rec.Type::Document;
+                    Visible = Rec.Type <> Enum::HISEquipmentType::Document;
                     field("Vendor No."; Rec."Vendor No.")
                     {
-                        Enabled = Rec.Type <> Rec.Type::Document;
-                        Visible = Rec.Type <> Rec.Type::Document;
+                        Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
+                        Visible = Rec.Type <> Enum::HISEquipmentType::Document;
 
                         trigger OnValidate()
                         begin
@@ -107,41 +101,41 @@ page 50027 "HISEquipment Card"
                     }
                     field("Vendor Name"; Rec."Vendor Name")
                     {
-                        Enabled = Rec.Type <> Rec.Type::Document;
-                        Visible = Rec.Type <> Rec.Type::Document;
+                        Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
+                        Visible = Rec.Type <> Enum::HISEquipmentType::Document;
                     }
                     field("Tool Type"; Rec."Tool Type")
                     {
                         Editable = EditEquipment;
-                        Enabled = Rec.Type <> Rec.Type::Document;
-                        Visible = Rec.Type <> Rec.Type::Document;
+                        Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
+                        Visible = Rec.Type <> Enum::HISEquipmentType::Document;
                     }
                     field(Model; Rec.Model)
                     {
                         Editable = EditEquipment;
-                        Enabled = Rec.Type <> Rec.Type::Document;
+                        Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
                         Importance = Additional;
-                        Visible = Rec.Type <> Rec.Type::Document;
+                        Visible = Rec.Type <> Enum::HISEquipmentType::Document;
                     }
                     field(Manufacturer; Rec.Manufacturer)
                     {
                         Editable = EditEquipment;
-                        Enabled = Rec.Type <> Rec.Type::Document;
+                        Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
                         Importance = Additional;
-                        Visible = Rec.Type <> Rec.Type::Document;
+                        Visible = Rec.Type <> Enum::HISEquipmentType::Document;
                     }
                     field("Serial No. Manufacturer"; Rec."Serial No. Manufacturer")
                     {
                         Editable = EditEquipment;
-                        Enabled = Rec.Type <> Rec.Type::Document;
+                        Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
                         Importance = Additional;
-                        Visible = Rec.Type <> Rec.Type::Document;
+                        Visible = Rec.Type <> Enum::HISEquipmentType::Document;
                     }
                     field("Serial No."; Rec."Serial No.")
                     {
                         Editable = EditEquipment;
-                        Enabled = Rec.Type <> Rec.Type::Document;
-                        Visible = Rec.Type <> Rec.Type::Document;
+                        Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
+                        Visible = Rec.Type <> Enum::HISEquipmentType::Document;
                     }
                     field("Category Code"; Rec."Category Code")
                     {
@@ -157,9 +151,9 @@ page 50027 "HISEquipment Card"
                 }
                 group(Control50087)
                 {
-                    Enabled = Rec.Type <> Rec.Type::Document;
+                    Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
                     ShowCaption = false;
-                    Visible = Rec.Type <> Rec.Type::Document;
+                    Visible = Rec.Type <> Enum::HISEquipmentType::Document;
                     field("Item Category Code"; Rec."Item Category Code") { }
                     field("Item Category Description"; Rec."Item Category Description") { }
                     field("Product Group Code"; Rec."Product Group Code") { }
@@ -167,33 +161,33 @@ page 50027 "HISEquipment Card"
                     field(Accessories; Rec.Accessories)
                     {
                         Editable = EditEquipment;
-                        Enabled = Rec.Type <> Rec.Type::Document;
+                        Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
                         Importance = Additional;
                         MultiLine = true;
-                        Visible = Rec.Type <> Rec.Type::Document;
+                        Visible = Rec.Type <> Enum::HISEquipmentType::Document;
                     }
                     field("Acquisition date"; Rec."Acquisition date")
                     {
                         Editable = EditEquipment;
-                        Enabled = Rec.Type <> Rec.Type::Document;
-                        Visible = Rec.Type <> Rec.Type::Document;
+                        Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
+                        Visible = Rec.Type <> Enum::HISEquipmentType::Document;
                     }
                     field("Purchase Price"; Rec."Purchase Price")
                     {
-                        Enabled = Rec.Type <> Rec.Type::Document;
-                        Visible = Rec.Type <> Rec.Type::Document;
+                        Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
+                        Visible = Rec.Type <> Enum::HISEquipmentType::Document;
                     }
                     field("Only internal use"; Rec."Only internal use")
                     {
                         Editable = EditEquipment;
-                        Enabled = Rec.Type <> Rec.Type::Document;
+                        Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
                         Importance = Additional;
-                        Visible = Rec.Type <> Rec.Type::Document;
+                        Visible = Rec.Type <> Enum::HISEquipmentType::Document;
                     }
                     field("Belongs to Equipment No."; Rec."Belongs to Equipment No.")
                     {
-                        Enabled = Rec.Type <> Rec.Type::Document;
-                        Visible = Rec.Type <> Rec.Type::Document;
+                        Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
+                        Visible = Rec.Type <> Enum::HISEquipmentType::Document;
                     }
                     field(Status_old; Rec.Status_old)
                     {
@@ -227,7 +221,7 @@ page 50027 "HISEquipment Card"
             group("Test and Responsibility")
             {
                 Caption = 'Test and Responsibility';
-                Visible = Rec.Type <> Rec.Type::Document;
+                Visible = Rec.Type <> Enum::HISEquipmentType::Document;
                 field("Test Mandatory"; Rec."Test Mandatory") { }
                 field("Test Overdue"; Rec."Test Overdue") { }
                 field("Internal Test"; Rec."Internal Test") { }
@@ -298,8 +292,8 @@ page 50027 "HISEquipment Card"
             group(Relations)
             {
                 Caption = 'Relations';
-                Enabled = Rec.Type <> Rec.Type::Document;
-                Visible = Rec.Type <> Rec.Type::Document;
+                Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
+                Visible = Rec.Type <> Enum::HISEquipmentType::Document;
                 field("Order No."; Rec."Order No.")
                 {
                     AssistEdit = true;
@@ -398,13 +392,13 @@ page 50027 "HISEquipment Card"
                 UpdatePropagation = SubPart;
                 Visible = ShowEntries;
             }
-            part(SpareParts; "HISEquipment Spare Parts Sub")
+            part(EquipmentSparePartsSub; "HISEquipment Spare Parts Sub")
             {
                 Caption = 'SpareParts';
-                Enabled = Rec.Type <> Rec.Type::Document;
+                Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
                 SubPageLink = "No." = field("Equipment No.");
                 SubPageView = sorting("No.", Code);
-                Visible = Rec.Type <> Rec.Type::Document;
+                Visible = Rec.Type <> Enum::HISEquipmentType::Document;
             }
             group(Control50107)
             {
@@ -414,9 +408,9 @@ page 50027 "HISEquipment Card"
 #pragma warning restore AW0009
                 {
                     Caption = 'Picture';
-                    Enabled = Rec.Type <> Rec.Type::Document;
+                    Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
                     Importance = Standard;
-                    Visible = Rec.Type <> Rec.Type::Document;
+                    Visible = Rec.Type <> Enum::HISEquipmentType::Document;
                 }
             }
         }
@@ -436,17 +430,17 @@ page 50027 "HISEquipment Card"
     {
         area(Navigation)
         {
-            group("New Equipment")
+            group(NewEquipment)
             {
                 Caption = 'New Equipment';
-                Enabled = Rec.Type <> Rec.Type::Document;
+                Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
                 Image = ProductDesign;
-                Visible = Rec.Type <> Rec.Type::Document;
-                group("Create from")
+                Visible = Rec.Type <> Enum::HISEquipmentType::Document;
+                group(CreateFrom)
                 {
                     Caption = 'Create from';
                     Image = Setup;
-                    action("Choose Fixed Asset")
+                    action(ChooseFixedAsset)
                     {
                         Caption = 'New Fixed Asset';
                         Image = FixedAssets;
@@ -463,7 +457,7 @@ page 50027 "HISEquipment Card"
                             end;
                         end;
                     }
-                    action("Choose Resource")
+                    action(ChooseResource)
                     {
                         Caption = 'New Resource';
                         Image = Resource;
@@ -480,7 +474,7 @@ page 50027 "HISEquipment Card"
                             end;
                         end;
                     }
-                    action("Choose Dimension")
+                    action(ChooseDimension)
                     {
                         Caption = 'New Dimension';
                         Image = Dimensions;
@@ -497,7 +491,7 @@ page 50027 "HISEquipment Card"
                             end;
                         end;
                     }
-                    action("Choose Post. Purch.-Invoice")
+                    action(ChoosePostPurchInvoice)
                     {
                         Caption = 'New from Post. Purch.-Invoice';
                         Image = NewInvoice;
@@ -514,7 +508,7 @@ page 50027 "HISEquipment Card"
                             end;
                         end;
                     }
-                    action("Choose from Purchase Order")
+                    action(ChooseFromPurchaseOrder)
                     {
                         Caption = 'New from Purchase Order';
                         Image = "Order";
@@ -533,7 +527,7 @@ page 50027 "HISEquipment Card"
                             end;
                         end;
                     }
-                    action("Choose from Arch. Purch. Order")
+                    action(ChooseFromArchPurchOrder)
                     {
                         Caption = 'New from Arch. Purch. Order';
                         Image = Archive;
@@ -557,7 +551,7 @@ page 50027 "HISEquipment Card"
             group(Information)
             {
                 Caption = 'Information';
-                action("Equipment List")
+                action(EquipmentList)
                 {
                     Caption = 'Equipment List';
                     Image = EmployeeAgreement;
@@ -567,7 +561,7 @@ page 50027 "HISEquipment Card"
                         Equipment: Record HISEquipment;
                         EquipmentList: Page "HISEquipment List";
                     begin
-                        if Rec.Type = Rec.Type::Resource then
+                        if Rec.Type = Enum::HISEquipmentType::Resource then
                             Equipment.SetRange(Responsible, Rec."No.")
                         else
                             Equipment.SetRange(Responsible, Rec.Responsible);
@@ -576,7 +570,7 @@ page 50027 "HISEquipment Card"
                         EquipmentList.RunModal();
                     end;
                 }
-                action("Upcoming Tests")
+                action(UpcomingTests)
                 {
                     Caption = 'Upcoming Tests';
                     Image = Overdue;
@@ -592,7 +586,7 @@ page 50027 "HISEquipment Card"
                         EquipmentEntryList.RunModal();
                     end;
                 }
-                action("Equipment Entries")
+                action(EquipmentEntries)
                 {
                     Caption = 'Equipment Entries';
                     Image = EntriesList;
@@ -601,29 +595,28 @@ page 50027 "HISEquipment Card"
                     RunPageView = sorting("Equipment No.", "Entry No.")
                                   order(descending);
                 }
-                action("Missing Occ. Saety")
+                action(MissingOccSafety)
                 {
-                    Caption = 'Missing Occ. Saety';
+                    Caption = 'Missing Occ. Safety';
                     Image = ServiceItem;
                     RunObject = page "HISEquipment Missing Resources";
                 }
                 action(Locations)
                 {
                     Caption = 'Locations';
-                    RunObject = page EquipmentLocationList;
                     Image = Bin;
-
+                    RunObject = page EquipmentLocationList;
                 }
             }
             group(Process)
             {
                 Caption = 'Process';
-                action("Insert new Test")
+                action(InsertNewTest)
                 {
                     Caption = 'Insert new test';
-                    Enabled = Rec.Type <> Rec.Type::Document;
+                    Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
                     Image = NewToDo;
-                    Visible = Rec.Type <> Rec.Type::Document;
+                    Visible = Rec.Type <> Enum::HISEquipmentType::Document;
 
                     trigger OnAction()
                     var
@@ -647,9 +640,9 @@ page 50027 "HISEquipment Card"
                             EquipmentCheckEntry.Date := Today;
                             EquipmentCheckEntry."Test Type" := EquipmentTestType.Code;
                             EquipmentCheckEntry.Open := true;
-#pragma warning disable AA0139        
+#pragma warning disable AA0139
                             EquipmentCheckEntry."User ID" := UserId;
-#pragma warning restore AA0139                            
+#pragma warning restore AA0139
                             EquipmentCheckEntry."Internal Test" := EquipmentTestType."Internal Test";
                             EquipmentCheckEntry."Test Responsibility" := EquipmentTestType."Test Responsibility";
                             if EquipmentCheckEntry."Test Responsibility" = '' then
@@ -662,12 +655,12 @@ page 50027 "HISEquipment Card"
                         end;
                     end;
                 }
-                action("Handing Over")
+                action(HandingOver)
                 {
                     Caption = 'Handing Over';
-                    Enabled = Rec.Type <> Rec.Type::Document;
+                    Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
                     Image = PersonInCharge;
-                    Visible = Rec.Type <> Rec.Type::Document;
+                    Visible = Rec.Type <> Enum::HISEquipmentType::Document;
 
                     trigger OnAction()
                     var
@@ -675,7 +668,7 @@ page 50027 "HISEquipment Card"
                         Resource: Record Resource;
                         ResourceList: Page "Resource List";
                     begin
-                        if Rec.Type in [Rec.Type::Resource, rec.type::"Occupational Safety"] then
+                        if Rec.Type in [Enum::HISEquipmentType::Resource, Enum::HISEquipmentType::"Occupational Safety"] then
                             Error(ErrTypeResource, Rec.Type, EquipmentCheckEntry."Entry Type"::Handover);
                         ResourceList.LookupMode(true);
                         if ResourceList.RunModal() = Action::LookupOK then begin
@@ -689,24 +682,24 @@ page 50027 "HISEquipment Card"
                 action(Repair)
                 {
                     Caption = 'Repair';
-                    Enabled = Rec.Type <> Rec.Type::Document;
+                    Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
                     Image = ServiceSetup;
-                    Visible = Rec.Type <> Rec.Type::Document;
+                    Visible = Rec.Type <> Enum::HISEquipmentType::Document;
 
                     trigger OnAction()
                     var
                         EquipmentCheckEntry: Record "HISEquipment Check Entry";
                     begin
-                        if Rec.Type in [Rec.Type::Resource, rec.type::"Occupational Safety"] then
-                            Error(ErrTypeResource, Rec.type, EquipmentCheckEntry."Entry Type"::Repair);
+                        if Rec.Type in [Enum::HISEquipmentType::Resource, Enum::HISEquipmentType::"Occupational Safety"] then
+                            Error(ErrTypeResource, Rec.Type, EquipmentCheckEntry."Entry Type"::Repair);
                         EquipmentCheckEntry.Init();
                         EquipmentCheckEntry."Equipment No." := Rec."Equipment No.";
                         EquipmentCheckEntry."Entry Type" := EquipmentCheckEntry."Entry Type"::Repair;
                         EquipmentCheckEntry."Entry Date" := Today;
                         EquipmentCheckEntry.Date := Today;
-#pragma warning disable AA0139        
+#pragma warning disable AA0139
                         EquipmentCheckEntry."User ID" := UserId;
-#pragma warning restore AA0139                        
+#pragma warning restore AA0139
                         EquipmentCheckEntry.Insert();
                         Rec.Status_old := Rec.Status_old::"under repair";
                         Rec.Status := Rec.Status::UnderRepair;
@@ -716,17 +709,17 @@ page 50027 "HISEquipment Card"
                 action(Disposal)
                 {
                     Caption = 'Disposal';
-                    Enabled = Rec.Type <> Rec.Type::Document;
+                    Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
                     Image = DeleteExpiredComponents;
-                    Visible = Rec.Type <> Rec.Type::Document;
+                    Visible = Rec.Type <> Enum::HISEquipmentType::Document;
 
                     trigger OnAction()
                     var
                         EquipmentCheckEntry: Record "HISEquipment Check Entry";
                     begin
 
-                        if Rec.Type in [Rec.Type::Resource, rec.type::"Occupational Safety"] then
-                            Error(ErrTypeResource, rec.Type, EquipmentCheckEntry."Entry Type"::Scrapped);
+                        if Rec.Type in [Enum::HISEquipmentType::Resource, Enum::HISEquipmentType::"Occupational Safety"] then
+                            Error(ErrTypeResource, Rec.Type, EquipmentCheckEntry."Entry Type"::Scrapped);
                         if not Confirm(ConfTextScrapped) then
                             exit;
                         EquipmentCheckEntry.Init();
@@ -734,9 +727,9 @@ page 50027 "HISEquipment Card"
                         EquipmentCheckEntry."Entry Type" := EquipmentCheckEntry."Entry Type"::Scrapped;
                         EquipmentCheckEntry."Entry Date" := Today;
                         EquipmentCheckEntry.Date := Today;
-#pragma warning disable AA0139        
+#pragma warning disable AA0139
                         EquipmentCheckEntry."User ID" := UserId;
-#pragma warning restore AA0139                        
+#pragma warning restore AA0139
                         EquipmentCheckEntry.Insert();
                         EquipmentCheckEntry.Reset();
                         EquipmentCheckEntry.SetRange("Equipment No.", Rec."Equipment No.");
@@ -755,24 +748,24 @@ page 50027 "HISEquipment Card"
                 group(Return)
                 {
                     Caption = 'Return';
-                    Enabled = Rec.Type <> Rec.Type::Document;
+                    Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
                     Image = Return;
-                    Visible = Rec.Type <> Rec.Type::Document;
-                    action("Return to Location")
+                    Visible = Rec.Type <> Enum::HISEquipmentType::Document;
+                    action(ReturnToLocation)
                     {
                         Caption = 'Return to Location';
-                        Enabled = Rec.Type <> Rec.Type::Document;
+                        Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
                         Image = ReturnShipment;
-                        Visible = Rec.Type <> Rec.Type::Document;
+                        Visible = Rec.Type <> Enum::HISEquipmentType::Document;
 
                         trigger OnAction()
                         var
-                            EquipmentCheckEntry: Record "HISEquipment Check Entry";
                             Location: Record "Equipment Location";
+                            EquipmentCheckEntry: Record "HISEquipment Check Entry";
                             Resource: Record Resource;
-                            LocationList: Page "EquipmentLocationList";
+                            LocationList: Page EquipmentLocationList;
                         begin
-                            if Rec.Type in [Rec.Type::Resource, rec.type::"Occupational Safety"] then
+                            if Rec.Type in [Enum::HISEquipmentType::Resource, Enum::HISEquipmentType::"Occupational Safety"] then
                                 Error(ErrTypeResource, Rec.Type, EquipmentCheckEntry."Entry Type"::Return);
                             LocationList.LookupMode(true);
                             if LocationList.RunModal() = Action::LookupOK then begin
@@ -783,9 +776,9 @@ page 50027 "HISEquipment Card"
                                 EquipmentCheckEntry."Entry Type" := EquipmentCheckEntry."Entry Type"::Return;
                                 EquipmentCheckEntry."Entry Date" := Today;
                                 EquipmentCheckEntry.Date := Today;
-#pragma warning disable AA0139        
+#pragma warning disable AA0139
                                 EquipmentCheckEntry."User ID" := UserId;
-#pragma warning restore AA0139                                
+#pragma warning restore AA0139
                                 EquipmentCheckEntry."Handover to Resource No." := Location."Whse. Clerk No.";
                                 EquipmentCheckEntry."Handover to Resouce Name" := Location."Whse. Clerk Name";
                                 EquipmentCheckEntry."Location Code" := Location.Code;
@@ -805,18 +798,18 @@ page 50027 "HISEquipment Card"
                             end;
                         end;
                     }
-                    action("Return to Owner")
+                    action(ReturnToOwner)
                     {
                         Caption = 'Return to Owner';
-                        Enabled = Rec.Type <> Rec.Type::Document;
+                        Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
                         Image = ReturnCustomerBill;
-                        Visible = Rec.Type <> Rec.Type::Document;
+                        Visible = Rec.Type <> Enum::HISEquipmentType::Document;
 
                         trigger OnAction()
                         var
                             EquipmentCheckEntry: Record "HISEquipment Check Entry";
                         begin
-                            if Rec.Type in [Rec.Type::Resource, rec.type::"Occupational Safety"] then
+                            if Rec.Type in [Enum::HISEquipmentType::Resource, Enum::HISEquipmentType::"Occupational Safety"] then
                                 Error(ErrTypeResource, Rec.Type, EquipmentCheckEntry."Entry Type"::Return);
                             EquipmentCheckEntry.Init();
                             EquipmentCheckEntry."Equipment No." := Rec."Equipment No.";
@@ -839,7 +832,7 @@ page 50027 "HISEquipment Card"
                         end;
                     }
                 }
-                action("Excel Export/Import")
+                action(ExcelExportImport)
                 {
                     Caption = 'Excel Export/Import';
                     Image = Excel;
@@ -854,7 +847,7 @@ page 50027 "HISEquipment Card"
             group(Setup)
             {
                 Caption = 'Setup';
-                action("Test Types")
+                action(TestTypes)
                 {
                     Caption = 'Test Types';
                     Image = TaskQualityMeasure;
@@ -868,17 +861,17 @@ page 50027 "HISEquipment Card"
                     RunPageView = sorting(Code)
                                   order(ascending);
                 }
-                action("Spare Parts")
+                action(SpareParts)
                 {
                     Caption = 'Spare Parts';
-                    Enabled = Rec.Type <> Rec.Type::Document;
+                    Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
                     Image = ExtendedDataEntry;
                     RunObject = page "HISEquipment Spare Parts";
                     RunPageView = sorting("No.", Code)
                                   where("No." = const(''));
-                    Visible = Rec.Type <> Rec.Type::Document;
+                    Visible = Rec.Type <> Enum::HISEquipmentType::Document;
                 }
-                action("Copy Equipment")
+                action(CopyEquipment)
                 {
                     Caption = 'Copy Equipment';
                     Image = Copy;
@@ -889,20 +882,19 @@ page 50027 "HISEquipment Card"
                             Rec.CopyEquipment(Rec);
                     end;
                 }
-                action("Refresh Relations")
+                action(RefreshRelations)
                 {
                     Caption = 'Refersh Relations';
-                    Enabled = Rec.Type <> Rec.Type::Document;
+                    Enabled = Rec.Type <> Enum::HISEquipmentType::Document;
                     Image = UpdateUnitCost;
-                    Visible = Rec.Type <> Rec.Type::Document;
+                    Visible = Rec.Type <> Enum::HISEquipmentType::Document;
 
                     trigger OnAction()
                     begin
                         Rec.UpdateReleations(Rec."Equipment No.");
                     end;
                 }
-
-                action("Add Resources for Document Check")
+                action(AddResourcesForDocumentCheck)
                 {
                     Caption = 'Add Resources for Document Check';
                     Image = AddContacts;
@@ -938,7 +930,7 @@ page 50027 "HISEquipment Card"
                         EquipmentPerResource.RunModal();
                     end;
                 }
-                action("Hand-Over Protocol")
+                action(HandOverProtocol)
                 {
                     Caption = 'Handover Protocol';
                     Image = PrintAcknowledgement;
@@ -959,103 +951,22 @@ page 50027 "HISEquipment Card"
         {
             group(Category_Process)
             {
-                actionref("Insert new Test_Promoted"; "Insert new Test")
-                {
-                }
-                actionref("Handing Over_Promoted"; "Handing Over")
-                {
-                }
-                actionref(Repair_Promoted; Repair)
-                {
-                }
-                actionref(Disposal_Promoted; Disposal)
-                {
-                }
-                actionref("Return to Location_Promoted"; "Return to Location")
-                {
-                }
-                actionref("Return to Owner_Promoted"; "Return to Owner")
-                {
-                }
+                Caption = 'Category_Process';
+                actionref(InsertNewTest_Promoted; InsertNewTest) { }
+                actionref(HandingOver_Promoted; HandingOver) { }
+                actionref(Repair_Promoted; Repair) { }
+                actionref(Disposal_Promoted; Disposal) { }
+                actionref(ReturnToLocation_Promoted; ReturnToLocation) { }
+                actionref(ReturnToOwner_Promoted; ReturnToOwner) { }
             }
             group(Category_Report)
             {
-                actionref("Equipment List_Promoted"; "Equipment List")
-                {
-                }
-                actionref("Upcoming Tests_Promoted"; "Upcoming Tests")
-                {
-                }
+                Caption = 'Category_Report';
+                actionref(EquipmentList_Promoted; EquipmentList) { }
+                actionref(UpcomingTests_Promoted; UpcomingTests) { }
             }
         }
     }
-
-    trigger OnAfterGetCurrRecord()
-    begin
-        if Rec.Type = Rec.Type::Dimension then
-            ShowDimCode := true
-        else
-            ShowDimCode := false;
-        if Rec.Type = Rec.Type::Resource then
-            EditEquipment := false
-        else
-            EditEquipment := true;
-        if Rec.Type = Rec.Type::Document then
-            ShowDocFields := true
-        else
-            ShowDocFields := false;
-
-        if Rec.Type = Rec.Type::"Occupational Safety" then
-            ShowASI := true
-        else
-            ShowASI := false;
-        ShowEntries := true;
-        UserSetup.Get(UserId);
-        if Rec.Type = Rec.Type::Document then
-            if UserSetup."HISEquipment Admin" then
-                ShowEntries := true
-            else
-                ShowEntries := false;
-
-        HideHidden := true;
-        UserSetup.Get(UserId);
-        if UserSetup."HISEquipment Admin" then
-            HideHidden := false;
-        if UserSetup."KVSPSAResource No." = Rec.Responsible then
-            HideHidden := false;
-        CurrPage.SpareParts.Page.HideHiddenSpareParts(HideHidden);
-        CurrPage.SpareParts.Page.Update(false);
-        CurrPage.KVSDMSDocuments.Page.SetSourceRecord(Rec);
-
-    end;
-
-    trigger OnAfterGetRecord()
-    begin
-        CurrPage.KVSDMSDocuments.Page.SetSourceRecord(Rec);
-
-        if Rec.Type = Rec.Type::Dimension then
-            ShowDimCode := true
-        else
-            ShowDimCode := false;
-        if Rec.Type = Rec.Type::Resource then
-            EditEquipment := false
-        else
-            EditEquipment := true;
-        if Rec.Type = Rec.Type::Document then
-            ShowDocFields := true
-        else
-            ShowDocFields := false;
-
-        if Rec.Type = Rec.Type::"Occupational Safety" then
-            ShowASI := true
-        else
-            ShowASI := false;
-        ShowEntries := true;
-        if Rec.Type = Rec.Type::Document then begin
-            UserSetup.Get(UserId);
-            ShowEntries := UserSetup."HISEquipment Admin";
-        end;
-    end;
 
     trigger OnInit()
     begin
@@ -1063,21 +974,14 @@ page 50027 "HISEquipment Card"
         if (not UserSetup."HISEquipment Admin") then begin
             Rec.FilterGroup(2);
             if (not UserSetup."HISAllow Equipment License") and (not UserSetup."HISAllow Equipment OccSafety") then
-                Rec.SetFilter(Type, '<>%1&<>%2', Rec.Type::License, Rec.Type::"Occupational Safety")
+                Rec.SetFilter(Type, '<>%1&<>%2', Enum::HISEquipmentType::License, Enum::HISEquipmentType::"Occupational Safety")
             else
                 if (not UserSetup."HISAllow Equipment License") then
-                    Rec.SetFilter(Type, '<>%1', Rec.Type::License);
+                    Rec.SetFilter(Type, '<>%1', Enum::HISEquipmentType::License);
             if (not UserSetup."HISAllow Equipment OccSafety") then
-                Rec.SetFilter(Type, '<>%1', Rec.Type::"Occupational Safety");
+                Rec.SetFilter(Type, '<>%1', Enum::HISEquipmentType::"Occupational Safety");
             Rec.FilterGroup(0);
         end;
-    end;
-
-    trigger OnNewRecord(BelowxRec: Boolean)
-    begin
-        Rec.Status_old := Rec.Status_old::new;
-        Rec.Status := Rec.Status::Ready;
-        Rec."Block Reason" := Rec."Block Reason"::Empty;
     end;
 
     trigger OnOpenPage()
@@ -1089,15 +993,79 @@ page 50027 "HISEquipment Card"
         if CDCContiniaLicenseMgt.HasLicenseAccessToDC() then
             CurrPage.DocumentFilesFactbox.Page.SetDocument(Database::HISEquipment, 0, Rec."Equipment No.", 0, false);
 
-
-        ShowDimCode := Rec.Type = Rec.Type::Dimension;
-        EditEquipment := Rec.Type = Rec.Type::Resource;
-        ShowDocFields := Rec.Type = Rec.Type::Document;
-        ShowASI := Rec.Type = Rec.Type::"Occupational Safety";
+        ShowDimCode := Rec.Type = Enum::HISEquipmentType::Dimension;
+        EditEquipment := Rec.Type <> Enum::HISEquipmentType::Resource;
+        ShowDocFields := Rec.Type = Enum::HISEquipmentType::Document;
+        ShowASI := Rec.Type = Enum::HISEquipmentType::"Occupational Safety";
         ShowEntries := true;
         UserSetup.Get(UserId);
-        if Rec.Type = Rec.Type::Document then
+        if Rec.Type = Enum::HISEquipmentType::Document then
             ShowEntries := UserSetup."HISEquipment Admin";
+    end;
+
+    trigger OnAfterGetRecord()
+    begin
+        CurrPage.KVSDMSDocuments.Page.SetSourceRecord(Rec);
+
+        ShowDimCode := Rec.Type = Enum::HISEquipmentType::Dimension;
+
+        EditEquipment := Rec.Type <> Enum::HISEquipmentType::Resource;
+
+        if Rec.Type = Enum::HISEquipmentType::Document then
+            ShowDocFields := true
+        else
+            ShowDocFields := false;
+
+        if Rec.Type = Enum::HISEquipmentType::"Occupational Safety" then
+            ShowASI := true
+        else
+            ShowASI := false;
+        ShowEntries := true;
+        if Rec.Type = Enum::HISEquipmentType::Document then begin
+            UserSetup.Get(UserId);
+            ShowEntries := UserSetup."HISEquipment Admin";
+        end;
+    end;
+
+    trigger OnNewRecord(BelowxRec: Boolean)
+    begin
+        Rec.Status_old := Rec.Status_old::new;
+        Rec.Status := Rec.Status::Ready;
+        Rec."Block Reason" := Rec."Block Reason"::Empty;
+    end;
+
+    trigger OnAfterGetCurrRecord()
+    begin
+        ShowDimCode := Rec.Type = Enum::HISEquipmentType::Dimension;
+
+        EditEquipment := Rec.Type <> Enum::HISEquipmentType::Resource;
+
+        if Rec.Type = Enum::HISEquipmentType::Document then
+            ShowDocFields := true
+        else
+            ShowDocFields := false;
+
+        if Rec.Type = Enum::HISEquipmentType::"Occupational Safety" then
+            ShowASI := true
+        else
+            ShowASI := false;
+        ShowEntries := true;
+        UserSetup.Get(UserId);
+        if Rec.Type = Enum::HISEquipmentType::Document then
+            if UserSetup."HISEquipment Admin" then
+                ShowEntries := true
+            else
+                ShowEntries := false;
+
+        HideHidden := true;
+        UserSetup.Get(UserId);
+        if UserSetup."HISEquipment Admin" then
+            HideHidden := false;
+        if UserSetup."KVSPSAResource No." = Rec.Responsible then
+            HideHidden := false;
+        CurrPage.EquipmentSparePartsSub.Page.HideHiddenSpareParts(HideHidden);
+        CurrPage.EquipmentSparePartsSub.Page.Update(false);
+        CurrPage.KVSDMSDocuments.Page.SetSourceRecord(Rec);
     end;
 
     var

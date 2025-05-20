@@ -39,7 +39,7 @@ page 50501 HISAdditions
         }
         area(Processing)
         {
-            action("Update Additions")
+            action(UpdateAdditions)
             {
                 Caption = 'Update Additions';
                 Image = ExecuteBatch;
@@ -48,14 +48,11 @@ page 50501 HISAdditions
         }
         area(Promoted)
         {
-            actionref(Rates_Promoted; Rates)
-            {
-            }
+            actionref(Rates_Promoted; Rates) { }
             group(Category_Process)
             {
-                actionref("Update Additions_Promoted"; "Update Additions")
-                {
-                }
+                Caption = 'Category_Process';
+                actionref(UpdateAdditions_Promoted; UpdateAdditions) { }
             }
         }
     }

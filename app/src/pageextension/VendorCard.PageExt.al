@@ -73,7 +73,7 @@ pageextension 50011 "HISVendor Card" extends "Vendor Card"
     {
         addafter(PayVendor)
         {
-            action("HISNew Audit")
+            action(HISNewAudit)
             {
                 ApplicationArea = All;
                 Caption = 'New Audit';
@@ -86,7 +86,7 @@ pageextension 50011 "HISVendor Card" extends "Vendor Card"
                     NewAuditManagment.CreateAuditFct(Enum::HISAuditType::Vendor, Rec."No.", Enum::HISAuditDocumentType::Empty, '', '', WorkDate(), '');
                 end;
             }
-            action("HISAudit Sequence Setup")
+            action(HISAuditSequenceSetup)
             {
                 ApplicationArea = All;
                 Caption = 'Audit Sequence Setup';

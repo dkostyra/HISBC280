@@ -1,7 +1,6 @@
 page 50061 "HISPurchase Order List Edit"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
     Caption = 'Purchase Orders';
     CardPageId = "Purchase Order";
     DeleteAllowed = false;
@@ -10,6 +9,7 @@ page 50061 "HISPurchase Order List Edit"
     PageType = List;
     SourceTable = "Purchase Header";
     SourceTableView = where("Document Type" = const(Order));
+    UsageCategory = Lists;
 
     layout
     {
@@ -233,7 +233,7 @@ page 50061 "HISPurchase Order List Edit"
                         ApprovalEntries.Run();
                     end;
                 }
-                action("Co&mments")
+                action(Comments)
                 {
                     Caption = 'Comments';
                     Image = ViewComments;
@@ -271,7 +271,7 @@ page 50061 "HISPurchase Order List Edit"
                     RunPageLink = "Prepayment Order No." = field("No.");
                     RunPageView = sorting("Prepayment Order No.");
                 }
-                action("Prepayment Credi&t Memos")
+                action(PrepaymentCreditMemos)
                 {
                     Caption = 'Prepayment Credit Memos';
                     Image = PrepaymentCreditMemo;
@@ -285,7 +285,7 @@ page 50061 "HISPurchase Order List Edit"
             {
                 Caption = 'Warehouse';
                 Image = Warehouse;
-                action("In&vt. Put-away/Pick Lines")
+                action(InvtPutAwayPickLines)
                 {
                     Caption = 'Invt. Put-away/Pick Lines';
                     Image = PickLines;
@@ -294,7 +294,7 @@ page 50061 "HISPurchase Order List Edit"
                                   "Source No." = field("No.");
                     RunPageView = sorting("Source Document", "Source No.", "Location Code");
                 }
-                action("Whse. Receipt Lines")
+                action(WhseReceiptLines)
                 {
                     Caption = 'Whse. Receipt Lines';
                     Image = ReceiptLines;
@@ -366,7 +366,7 @@ page 50061 "HISPurchase Order List Edit"
             {
                 Caption = 'Functions';
                 Image = "Action";
-                action("Send IC Purchase Order")
+                action(SendICPurchaseOrder)
                 {
                     AccessByPermission = tabledata "IC G/L Account" = R;
                     Caption = 'Send IC Purchase Order';
@@ -417,7 +417,7 @@ page 50061 "HISPurchase Order List Edit"
             {
                 Caption = 'Warehouse';
                 Image = Warehouse;
-                action("Create &Whse. Receipt")
+                action(CreateWhseReceipt)
                 {
                     AccessByPermission = tabledata "Warehouse Receipt Header" = R;
                     Caption = 'Create Whse. Receipt';
@@ -433,7 +433,7 @@ page 50061 "HISPurchase Order List Edit"
                             Rec.Init();
                     end;
                 }
-                action("Create Inventor&y Put-away/Pick")
+                action(CreateInventoryPutAwayPick)
                 {
                     AccessByPermission = tabledata "Posted Invt. Put-away Header" = R;
                     Caption = 'Create Inventory Put-away/Pick';
@@ -530,21 +530,12 @@ page 50061 "HISPurchase Order List Edit"
         {
             group(Category_Process)
             {
-                actionref(Post_Promoted; Post)
-                {
-                }
-                actionref(PostAndPrint_Promoted; PostAndPrint)
-                {
-                }
-                actionref(Statistics_Promoted; Statistics)
-                {
-                }
-                actionref(Print_Promoted; Print)
-                {
-                }
-                actionref(PostBatch_Promoted; PostBatch)
-                {
-                }
+                Caption = 'Category_Process';
+                actionref(Post_Promoted; Post) { }
+                actionref(PostAndPrint_Promoted; PostAndPrint) { }
+                actionref(Statistics_Promoted; Statistics) { }
+                actionref(Print_Promoted; Print) { }
+                actionref(PostBatch_Promoted; PostBatch) { }
             }
         }
     }

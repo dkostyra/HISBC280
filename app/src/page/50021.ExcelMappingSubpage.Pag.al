@@ -1,11 +1,11 @@
 page 50021 "HISExcel Mapping Subpage"
 {
     ApplicationArea = All;
-    UsageCategory = None;
     Caption = 'Excel Mapping Subpage';
     DelayedInsert = true;
     PageType = ListPart;
     SourceTable = "HISExcel Mapping";
+    UsageCategory = None;
 
     layout
     {
@@ -19,8 +19,8 @@ page 50021 "HISExcel Mapping Subpage"
                 }
                 field(ColID; ColID)
                 {
-                    Editable = false;
                     Caption = 'ColID';
+                    Editable = false;
                 }
                 field(Control60003; Rec.Position) { }
                 field(Headline; Rec.Headline) { }
@@ -235,8 +235,7 @@ page 50021 "HISExcel Mapping Subpage"
     {
         area(Processing)
         {
-
-            action("Increase Position")
+            action(IncreasePosition)
             {
                 Caption = 'Increase Position';
                 Image = MoveDown;
@@ -246,7 +245,7 @@ page 50021 "HISExcel Mapping Subpage"
                     IncreasePos();
                 end;
             }
-            action("Decrease Position")
+            action(DecreasePosition)
             {
                 Caption = 'Decrease Position';
                 Image = MoveUp;
@@ -256,7 +255,6 @@ page 50021 "HISExcel Mapping Subpage"
                     DecreasePos();
                 end;
             }
-
         }
     }
 
@@ -307,7 +305,7 @@ page 50021 "HISExcel Mapping Subpage"
                 if Rec."Source Table No." = xRec."Source Table No." then
                     if Rec."View Formula" = '' then
                         Rec."View Formula" := xRec."View Formula";
-#pragma warning restore                        
+#pragma warning restore
     end;
 
     trigger OnModifyRecord(): Boolean
@@ -341,8 +339,8 @@ page 50021 "HISExcel Mapping Subpage"
     var
         RecRef: RecordRef;
         FieldRef: FieldRef;
-        ViewFormula: Text;
         WhereConstLbl: Label 'WHERE(%1=CONST(';
+        ViewFormula: Text;
     begin
         if Rec."Related to Table No." = 0 then
             exit('');
@@ -389,9 +387,9 @@ page 50021 "HISExcel Mapping Subpage"
             ViewFormula := ViewFormula + StrSubstNo(ConstTok, FieldRef.Name) + '%7)';
         end;
         ViewFormula := ViewFormula + ')';
-        if strlen(ViewFormula) > 250 then
+        if StrLen(ViewFormula) > 250 then
             Message('Zu lang');
-        exit(copystr(ViewFormula, 1, 250));
+        exit(CopyStr(ViewFormula, 1, 250));
     end;
 
     local procedure ChangeRelation(pOldPos: Integer; pNewPos: Integer)

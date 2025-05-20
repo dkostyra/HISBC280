@@ -66,25 +66,25 @@ page 50200 "HISSAP Interface Setup"
     {
         area(Navigation)
         {
-            action("County Code Mapping")
+            action(CountyCodeMapping)
             {
                 Caption = 'County Code Mapping';
                 Image = MapSetup;
                 RunObject = page KVSPSATVACalendarSetup;
             }
-            action("Sanction Data Protocol")
+            action(SanctionDataProtocol)
             {
                 Caption = 'Sanction Data Protocol';
                 Image = CheckList;
                 RunObject = page "HISSanction Data Protocol";
             }
-            action("Payroll Data Buffer")
+            action(PayrollDataBuffer)
             {
                 Caption = 'Payroll Data Buffer';
                 Image = Journal;
                 RunObject = page "HISPayroll Data Buffer List";
             }
-            action("SAP Interface Protocol")
+            action(SAPInterfaceProtocol)
             {
                 Caption = 'SAP Interface Protocol';
                 Image = ElectronicRegister;
@@ -92,28 +92,22 @@ page 50200 "HISSAP Interface Setup"
                 RunPageView = sorting("Entry No.")
                               order(descending);
             }
-            action("Incoming SAP HR Data")
+            action(IncomingSAPHRData)
             {
                 Caption = 'Incoming SAP HR Data';
                 Image = PersonInCharge;
-                RunObject = Page IncomingHRCockpitDataList;
+                RunObject = page IncomingHRCockpitDataList;
                 RunPageView = sorting("Inc. G/L Data Header Entry No.") order(descending);
-
             }
         }
         area(Promoted)
         {
             group(Category_Process)
             {
-                actionref("County Code Mapping_Promoted"; "County Code Mapping")
-                {
-                }
-                actionref("Sanction Data Protocol_Promoted"; "Sanction Data Protocol")
-                {
-                }
-                actionref("Payroll Data Buffer_Promoted"; "Payroll Data Buffer")
-                {
-                }
+                Caption = 'Category_Process';
+                actionref(CountyCodeMapping_Promoted; CountyCodeMapping) { }
+                actionref(SanctionDataProtocol_Promoted; SanctionDataProtocol) { }
+                actionref(PayrollDataBuffer_Promoted; PayrollDataBuffer) { }
             }
         }
     }

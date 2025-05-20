@@ -19,7 +19,7 @@ pageextension 50060 "HISPosted Sales Invoices" extends "Posted Sales Invoices"
     {
         addafter(CancelInvoice)
         {
-            action("HISNew Audit")
+            action(HISNewAudit)
             {
                 ApplicationArea = All;
                 Caption = 'New Audit';

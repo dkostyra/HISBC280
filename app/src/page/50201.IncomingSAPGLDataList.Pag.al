@@ -1,13 +1,13 @@
 page 50201 "HISIncoming SAP G/L Data List"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
     Caption = 'Incoming SAP G/L Data List';
     DeleteAllowed = false;
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "HISSAP G/L Data Buffer";
+    UsageCategory = Lists;
 
     layout
     {
@@ -46,7 +46,7 @@ page 50201 "HISIncoming SAP G/L Data List"
     {
         area(Navigation)
         {
-            action("SAP Incoming G/L Data Error Log")
+            action(SAPIncomingGLDataErrorLog)
             {
                 Caption = 'SAP Incoming G/L Data Error Log';
                 Image = Log;
@@ -56,7 +56,7 @@ page 50201 "HISIncoming SAP G/L Data List"
         }
         area(Processing)
         {
-            action("Transfer G/L Data")
+            action(TransferGLData)
             {
                 Caption = 'Transfer G/L Data';
                 Image = TransferToLines;
@@ -96,7 +96,7 @@ page 50201 "HISIncoming SAP G/L Data List"
                     CurrPage.Update(false);
                 end;
             }
-            action("Ignore Error Log")
+            action(IgnoreErrorLog)
             {
                 Caption = 'Ignore Error Log';
                 Image = ClearLog;
@@ -115,26 +115,16 @@ page 50201 "HISIncoming SAP G/L Data List"
             {
                 Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
 
-                actionref("Transfer G/L Data_Promoted"; "Transfer G/L Data")
-                {
-                }
-                actionref(CheckCurrGLData_Promoted; CheckCurrGLData)
-                {
-                }
-                actionref(CheckAllGLData_Promoted; CheckAllGLData)
-                {
-                }
-                actionref("Ignore Error Log_Promoted"; "Ignore Error Log")
-                {
-                }
+                actionref(TransferGLData_Promoted; TransferGLData) { }
+                actionref(CheckCurrGLData_Promoted; CheckCurrGLData) { }
+                actionref(CheckAllGLData_Promoted; CheckAllGLData) { }
+                actionref(IgnoreErrorLog_Promoted; IgnoreErrorLog) { }
             }
             group(Category_Category4)
             {
                 Caption = 'General', Comment = 'Generated from the PromotedActionCategories property index 3.';
 
-                actionref("SAP Incoming G/L Data Error Log_Promoted"; "SAP Incoming G/L Data Error Log")
-                {
-                }
+                actionref(SAPIncomingGLDataErrorLog_Promoted; SAPIncomingGLDataErrorLog) { }
             }
         }
     }
