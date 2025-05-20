@@ -17984,7 +17984,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISReleased Production Orders - Control HISModifiedByName - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 862285518 - Action 684989457 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3698582500">
-          <source>DispositionList</source>
+          <source>Disposition List</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISReleasedProductionOrder - Action HISDispositionList - Property Caption</note>
         </trans-unit>
@@ -23642,11 +23642,6 @@
           <source>Pro Forma Credit Memo</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension HISReportSelectionUsageSales - EnumValue HISProFormaCreditMemo - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="EnumExtension 2860181809 - EnumValue 2711438888 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2860181809">
-          <source>Job Forecast Entries</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension KVSPSAJobAccSchedColEntryType - EnumValue HISJobForecastEntries - Property Caption</note>
         </trans-unit>
         <trans-unit id="ReportExtension 654972539 - Control 2955735466 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 3352206349">
           <source>Hide Prices</source>
