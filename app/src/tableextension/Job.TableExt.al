@@ -167,7 +167,7 @@ tableextension 50038 HISJob extends Job
         field(50010; HISPostSalesInvAmountAdv; Decimal)
         {
             CalcFormula = sum("Sales Invoice Line".Amount where("Job No." = field("No."),
-                                                                 "Prepayment Line" = const(true)));
+                                                                 KVSADVAdvance = const(true)));
             Caption = 'Post. Sales Inv. Amount Adv.';
             Editable = false;
             FieldClass = FlowField;
@@ -194,7 +194,7 @@ tableextension 50038 HISJob extends Job
         field(50014; HISPostSalesCrMAmountAdv; Decimal)
         {
             CalcFormula = sum("Sales Cr.Memo Line".Amount where("Job No." = field("No."),
-                                                                 "Prepayment Line" = const(true)));
+                                                                 KVSADVAdvance = const(true)));
             Caption = 'Post. Sales CrM. Amount Adv.';
             Editable = false;
             FieldClass = FlowField;

@@ -355,6 +355,7 @@ report 50019 "HISJob Control 2 Excel"
         ValuePercTxt: Label '%1%';
         ActualResultPerc, DateFilter, DateFilterWoStartingDate, ForecastResultPerc, PlanResultPerc : Text;
 
+
     local procedure AddExtEffort(EffortType: Record HISEffortType; PlanAmount: Decimal; ActualAmount: Decimal)
     var
         ForecastCalculations: Codeunit HISForecastCalculations;
