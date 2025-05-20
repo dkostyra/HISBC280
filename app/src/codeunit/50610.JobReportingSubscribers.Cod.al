@@ -1,27 +1,27 @@
 codeunit 50610 HISJobReportingMgt
 {
-    procedure PrintProjectLblConstrFolder(var JobVar: Record Job)
+    procedure PrintProjectLblConstrFolder(var ForJob: Record Job)
     var
-        JobLoc: Record Job;
+        Job: Record Job;
     begin
-        JobLoc.SetRange("No.", JobVar."No.");
-        Report.Run(Report::"Project Label Constr. Folder", true, true, JobLoc);
+        Job.SetRange("No.", ForJob."No.");
+        Report.Run(Report::"Project Label Constr. Folder", true, true, Job);
     end;
 
-    internal procedure PrintDirectoryConstrMgt(var JobVar: Record Job)
+    internal procedure PrintDirectoryConstrMgt(var ForJob: Record Job)
     var
-        JobLoc: Record Job;
+        Job: Record Job;
     begin
-        JobLoc.SetRange("No.", JobVar."No.");
-        Report.Run(Report::"Directory Folder Constr. Mgt.", true, true, JobLoc);
+        Job.SetRange("No.", ForJob."No.");
+        Report.Run(Report::"Directory Folder Constr. Mgt.", true, true, Job);
     end;
 
-    internal procedure PrintJobReporting(var JobVar: Record Job)
+    internal procedure PrintJobReporting(var ForJob: Record Job)
     var
-        JobLoc: Record Job;
+        Job: Record Job;
     begin
-        JobLoc := JobVar;
-        JobLoc.SetRecFilter();
-        Report.Run(Report::HISJobReporting, true, true, JobLoc);
+        Job := ForJob;
+        Job.SetRecFilter();
+        Report.Run(Report::HISJobReporting, true, true, Job);
     end;
 }
