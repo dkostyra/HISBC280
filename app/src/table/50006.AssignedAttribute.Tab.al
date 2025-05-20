@@ -16,9 +16,10 @@ table 50006 "HISAssigned Attribute"
         {
             Caption = 'Reference';
             NotBlank = true;
-            TableRelation = if ("Table No." = const(23)) Vendor
+            TableRelation =
+            if ("Table No." = const(Database::Vendor)) Vendor
             else
-            if ("Table No." = const(5026269)) "KVSPSAWork Package";
+            if ("Table No." = const(Database::"KVSPSAWork Package")) "KVSPSAWork Package";
         }
         field(3; "Sub Reference"; Integer)
         {

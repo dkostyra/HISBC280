@@ -123,10 +123,9 @@ pageextension 50125 "HISInsurance Card" extends "Insurance Card"
                 ApplicationArea = All;
                 SubPageLink = Code = field("No.");
                 SubPageView = sorting("Table No.", Code, "Line No.")
-                              where("Table No." = const(5628));
+                              where("Table No." = const(Database::Insurance));
             }
         }
-
         addafter(Control1905767507)
         {
             part(VendorDetailsFactBox; "Vendor Details FactBox")
@@ -156,7 +155,7 @@ pageextension 50125 "HISInsurance Card" extends "Insurance Card"
                 Caption = 'Formatted Preview';
                 Provider = HISInsuranceTextPart;
                 ShowFilter = false;
-                SubPageLink = "Table No." = const(5628),
+                SubPageLink = "Table No." = const(Database::Insurance),
                     Code = field(Code),
                     "Line No." = field("Line No.");
             }

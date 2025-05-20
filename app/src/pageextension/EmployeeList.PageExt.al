@@ -29,7 +29,7 @@ pageextension 50120 "HISEmployee List" extends "Employee List"
     {
         addafter("Con&fidential Info. Overview")
         {
-            action("HISRecord Count")
+            action(HISRecordCount)
             {
                 ApplicationArea = All;
                 Caption = 'Record Count';

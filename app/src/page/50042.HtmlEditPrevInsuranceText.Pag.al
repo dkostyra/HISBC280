@@ -4,7 +4,6 @@ page 50042 HISHtmlEditPrevInsuranceText
     Caption = 'HTML Editor Preview';
     PageType = CardPart;
     SourceTable = HISInsuranceTextLine;
-
     layout
     {
         area(Content)

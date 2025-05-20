@@ -4,7 +4,7 @@ pageextension 50272 HISPeriodEvaluateTVX extends PeriodEvaluateTVX
     {
         addafter("&Datev Payroll")
         {
-            action("HISFill Payroll Journal/ Build Value Car. Fwd.")
+            action(HISFillPayrollJournalBuildValueCarFwd)
             {
                 ApplicationArea = All;
                 Caption = 'Fill Payroll Journal/ Build Value Car. Fwd.';

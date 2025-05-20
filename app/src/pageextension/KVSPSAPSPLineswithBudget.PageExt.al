@@ -219,7 +219,7 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
             group(HISHoermann)
             {
                 Caption = 'Hörmann', Locked = true;
-                action("HISEPlan BOM Import")
+                action(HISEPlanBOMImport)
                 {
                     ApplicationArea = All;
                     Caption = 'EPlan Stückliste Import';
@@ -276,15 +276,11 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
         }
         addfirst(Category_Report)
         {
-            actionref(HISJobReporting_Promoted; HISJobReporting)
-            {
-            }
+            actionref(HISJobReporting_Promoted; HISJobReporting) { }
         }
         addlast(Category_Report)
         {
-            actionref(HISJobCosts_Promoted; HISJobCosts)
-            {
-            }
+            actionref(HISJobCosts_Promoted; HISJobCosts) { }
         }
     }
 

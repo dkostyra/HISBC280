@@ -1,13 +1,13 @@
 page 50028 "HISEquipment Entry SubPage"
 {
     ApplicationArea = All;
-    UsageCategory = None;
     Caption = 'Equipment Entry SubPage';
-    PageType = ListPart;
     InsertAllowed = false;
+    PageType = ListPart;
     SourceTable = "HISEquipment Check Entry";
     SourceTableView = sorting("Entry Date")
                       order(ascending);
+    UsageCategory = None;
 
     layout
     {
@@ -17,19 +17,18 @@ page 50028 "HISEquipment Entry SubPage"
             {
                 field("Equipment No."; Rec."Equipment No.")
                 {
-                    Visible = false;
                     Editable = false;
+                    Visible = false;
                 }
                 field("Entry No."; Rec."Entry No.")
                 {
-                    Visible = false;
                     Editable = false;
+                    Visible = false;
                 }
                 field("Entry Type"; Rec."Entry Type")
                 {
                     Editable = false;
                 }
-
                 field("Entry Date"; Rec."Entry Date")
                 {
                     Visible = false;
@@ -83,18 +82,18 @@ page 50028 "HISEquipment Entry SubPage"
                 }
                 field(Responsible; Rec.Responsible)
                 {
-                    Visible = false;
                     Editable = false;
+                    Visible = false;
                 }
                 field("Responsible Name"; Rec."Responsible Name")
                 {
-                    Visible = false;
                     Editable = false;
+                    Visible = false;
                 }
                 field("User ID"; Rec."User ID")
                 {
-                    Visible = false;
                     Editable = false;
+                    Visible = false;
                 }
             }
         }
@@ -107,7 +106,7 @@ page 50028 "HISEquipment Entry SubPage"
             group(Test)
             {
                 Caption = 'Test';
-                action("Calculate next Test")
+                action(CalculateNextTest)
                 {
                     Caption = 'Calculate next Test';
                     Image = NewToDo;
@@ -133,7 +132,7 @@ page 50028 "HISEquipment Entry SubPage"
                         Rec.Modify();
                     end;
                 }
-                action("not passed")
+                action(NotPassed)
                 {
                     Caption = 'not passed';
                     Image = ClearLog;

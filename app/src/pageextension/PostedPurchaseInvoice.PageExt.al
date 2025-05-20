@@ -149,7 +149,7 @@ pageextension 50055 "HISPosted Purchase Invoice" extends "Posted Purchase Invoic
     {
         addlast("&Invoice")
         {
-            action("HISNew Audit")
+            action(HISNewAudit)
             {
                 ApplicationArea = All;
                 Caption = 'New Audit';

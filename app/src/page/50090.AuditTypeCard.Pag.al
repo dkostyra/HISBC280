@@ -1,10 +1,10 @@
 page 50090 "HISAudit Type Card"
 {
     ApplicationArea = All;
-    UsageCategory = None;
     Caption = 'Audit Type Card';
     PageType = Card;
     SourceTable = "HISAudit Type";
+    UsageCategory = None;
 
     layout
     {
@@ -78,7 +78,7 @@ page 50090 "HISAudit Type Card"
                 RunPageView = sorting(Code, "Audit Type")
                               order(ascending);
             }
-            action("Sequenz Setup")
+            action(SequenceSetup)
             {
                 Caption = 'Sequence Setup';
                 Image = SetupLines;
@@ -87,7 +87,7 @@ page 50090 "HISAudit Type Card"
                               "Audit Type Code" = field(Code);
                 RunPageView = sorting("Audit Type", "Audit Type Code", "Audit Reference");
             }
-            action("Work Package Filter Setup")
+            action(WorkPackageFilterSetup)
             {
                 Caption = 'Work Package Filter Setup';
                 Image = FilterLines;
@@ -112,18 +112,11 @@ page 50090 "HISAudit Type Card"
         {
             group(Category_Process)
             {
-                actionref(List_Promoted; List)
-                {
-                }
-                actionref(Codes_Promoted; Codes)
-                {
-                }
-                actionref("Sequenz Setup_Promoted"; "Sequenz Setup")
-                {
-                }
-                actionref(Refresh_Promoted; Refresh)
-                {
-                }
+                Caption = 'Category_Process';
+                actionref(List_Promoted; List) { }
+                actionref(Codes_Promoted; Codes) { }
+                actionref(SequenceSetup_Promoted; SequenceSetup) { }
+                actionref(Refresh_Promoted; Refresh) { }
             }
         }
     }

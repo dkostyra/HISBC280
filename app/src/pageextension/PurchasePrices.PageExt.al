@@ -1,12 +1,12 @@
 #pragma warning disable AL0432 // OldPriceLogic
 pageextension 50149 "HISPurchase Prices" extends "Purchase Prices"
-#pragma warning restore AL0432 
+#pragma warning restore AL0432
 {
     actions
     {
         addfirst(processing)
         {
-            action("HISExcel Export/Import")
+            action(HISExcelExportImport)
             {
                 ApplicationArea = All;
                 Caption = 'Excel Import/Export';
@@ -18,15 +18,13 @@ pageextension 50149 "HISPurchase Prices" extends "Purchase Prices"
                 begin
 #pragma warning disable AL0432 // OldPriceLogic
                     ExcelMapHeader.RunExcelDefinition(Page::"Purchase Prices");
-#pragma warning restore AL0432 
+#pragma warning restore AL0432
                 end;
             }
         }
         addfirst(Category_Process)
         {
-            actionref("HISExcel Export/Import_Promoted"; "HISExcel Export/Import")
-            {
-            }
+            actionref(HISExcelExportImport_Promoted; HISExcelExportImport) { }
         }
     }
 }

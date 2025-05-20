@@ -1,7 +1,8 @@
 permissionset 50000 HISAllHISObjects
 {
     Assignable = true;
-    Permissions = table "Equipment Location" = X,
+    Permissions =
+        table "Equipment Location" = X,
         tabledata "Equipment Location" = RIMD,
         table HISAddition = X,
         tabledata HISAddition = RIMD,
@@ -370,10 +371,7 @@ permissionset 50000 HISAllHISObjects
         page HISGuarantors = X,
         page HISHKNHRManagementActivities = X,
         page "HISHKNHR ManagementRoleCenter" = X,
-        page "HISHKN Job Activities" = X,
-        page "HISHLG Advance Planning Chart" = X,
         page "HISHLG Budget View" = X,
-        page "HISHR Job Activities" = X,
         page "HISHR Job Role Center" = X,
         page "HISHR Job Time Activities" = X,
         page "HISHR Job Time Role Center" = X,

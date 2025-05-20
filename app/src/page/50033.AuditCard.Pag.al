@@ -115,7 +115,7 @@ page 50033 "HISAudit Card"
     {
         area(Processing)
         {
-            action("Excel Export/Import")
+            action(ExcelExportImport)
             {
                 Caption = 'Excel Export/Import';
                 Image = Excel;

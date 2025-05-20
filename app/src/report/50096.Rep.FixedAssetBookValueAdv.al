@@ -358,7 +358,7 @@ report 50096 "Fixed Asset - Book Value Adv."
         TotalTxt: Label 'Total';
         GroupTotals: Option " ","FA Class","FA Subclass","FA Location","Main Asset","Global Dimension 1","Global Dimension 2","FA Posting Group","FA Class/Subclass";
         Period: Option "Before Starting Date","Net Change","at Ending Date";
-        FADescription, FANo, DeprBookText : Text;
+        DeprBookText, FADescription, FANo : Text;
         EndText, StartText, StartTextYear : Text[30];
         GroupHeadLine, MainGroupHeadLine : Text[50];
         HeadLineText: array[10] of Text[50];
@@ -507,24 +507,24 @@ report 50096 "Fixed Asset - Book Value Adv."
     begin
         case GroupTotals of
             GroupTotals::"FA Class":
-                GroupCodeName := CopyStr(FixedAssetDI.FieldCaption("FA Class Code"), 1, StrLen(GroupCodeName));
+                GroupCodeName := CopyStr(FixedAssetDI.FieldCaption("FA Class Code"), 1, MaxStrLen(GroupCodeName));
             GroupTotals::"FA Subclass":
-                GroupCodeName := CopyStr(FixedAssetDI.FieldCaption("FA Subclass Code"), 1, StrLen(GroupCodeName));
+                GroupCodeName := CopyStr(FixedAssetDI.FieldCaption("FA Subclass Code"), 1, MaxStrLen(GroupCodeName));
             GroupTotals::"FA Location":
-                GroupCodeName := CopyStr(FixedAssetDI.FieldCaption("FA Location Code"), 1, StrLen(GroupCodeName));
+                GroupCodeName := CopyStr(FixedAssetDI.FieldCaption("FA Location Code"), 1, MaxStrLen(GroupCodeName));
             GroupTotals::"Main Asset":
-                GroupCodeName := CopyStr(FixedAssetDI.FieldCaption("Main Asset/Component"), 1, StrLen(GroupCodeName));
+                GroupCodeName := CopyStr(FixedAssetDI.FieldCaption("Main Asset/Component"), 1, MaxStrLen(GroupCodeName));
             GroupTotals::"Global Dimension 1":
-                GroupCodeName := CopyStr(FixedAssetDI.FieldCaption("Global Dimension 1 Code"), 1, StrLen(GroupCodeName));
+                GroupCodeName := CopyStr(FixedAssetDI.FieldCaption("Global Dimension 1 Code"), 1, MaxStrLen(GroupCodeName));
             GroupTotals::"Global Dimension 2":
-                GroupCodeName := CopyStr(FixedAssetDI.FieldCaption("Global Dimension 2 Code"), 1, StrLen(GroupCodeName));
+                GroupCodeName := CopyStr(FixedAssetDI.FieldCaption("Global Dimension 2 Code"), 1, MaxStrLen(GroupCodeName));
             GroupTotals::"FA Posting Group":
-                GroupCodeName := CopyStr(FixedAssetDI.FieldCaption("FA Posting Group"), 1, StrLen(GroupCodeName));
+                GroupCodeName := CopyStr(FixedAssetDI.FieldCaption("FA Posting Group"), 1, MaxStrLen(GroupCodeName));
             GroupTotals::"FA Class/Subclass":
-                GroupCodeName := CopyStr(FixedAssetDI.FieldCaption("FA Class Code") + '/' + FixedAssetDI.FieldCaption("FA Subclass Code"), 1, StrLen(GroupCodeName));
+                GroupCodeName := CopyStr(FixedAssetDI.FieldCaption("FA Class Code") + '/' + FixedAssetDI.FieldCaption("FA Subclass Code"), 1, MaxStrLen(GroupCodeName));
         end;
         if GroupCodeName <> '' then
-            GroupCodeName := CopyStr(StrSubstNo(GroupTotalTxt, GroupCodeName), 1, StrLen(GroupCodeName));
+            GroupCodeName := CopyStr(StrSubstNo(GroupTotalTxt, GroupCodeName), 1, MaxStrLen(GroupCodeName));
     end;
 
     local procedure MakeHeadLine()

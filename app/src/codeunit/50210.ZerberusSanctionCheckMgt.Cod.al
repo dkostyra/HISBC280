@@ -37,14 +37,14 @@ codeunit 50210 HISZerberusSanctionCheckMgt
     begin
         if not CheckSetupForWebservice() then
             exit;
-        if CustVar."HISSanction Check Status" = CustVar."HISSanction Check Status"::Pending then begin
+        if CustVar."HISSanction Check Status" = Enum::HISSanctionStatus::Pending then begin
             // Fill Protocoll
             CurrTransactionNo := GetNextTransactionNo();
             if FillProtocolFromCust(CustVar) then begin
                 //CustVar.Modify();
                 //Commit();
                 CustVar.KVSKBABlockedBy := CustVar.KVSKBABlockedBy::" ";
-                CustVar."HISSanction Check Status" := CustVar."HISSanction Check Status"::Pending;
+                CustVar."HISSanction Check Status" := Enum::HISSanctionStatus::Pending;
                 CustVar.Blocked := CustVar.Blocked::" ";
                 CustVar.Modify();
             end;
@@ -55,14 +55,14 @@ codeunit 50210 HISZerberusSanctionCheckMgt
     begin
         if not CheckSetupForWebservice() then
             exit;
-        if VendVar."HISSanction Check Status" = VendVar."HISSanction Check Status"::Pending then begin
+        if VendVar."HISSanction Check Status" = Enum::HISSanctionStatus::Pending then begin
             // Fill Protocoll
             CurrTransactionNo := GetNextTransactionNo();
             if FillProtocolFromVend(VendVar) then begin
                 //VendVar.Modify();
                 //Commit();
                 VendVar.KVSKBABlockedBy := VendVar.KVSKBABlockedBy::" ";
-                VendVar."HISSanction Check Status" := VendVar."HISSanction Check Status"::Pending;
+                VendVar."HISSanction Check Status" := Enum::HISSanctionStatus::Pending;
                 VendVar.Blocked := VendVar.Blocked::" ";
                 VendVar.Modify();
             end;
@@ -274,7 +274,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
             if EditRecordPar then
                 CustVar.Blocked := CustVar.Blocked::All
             else
-                CustVar."HISSanction Check Status" := CustVar."HISSanction Check Status"::Pending;
+                CustVar."HISSanction Check Status" := Enum::HISSanctionStatus::Pending;
         end;
     end;
 
@@ -288,7 +288,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
             if EditRecordPar then
                 VendVar.Blocked := VendVar.Blocked::All
             else
-                VendVar."HISSanction Check Status" := VendVar."HISSanction Check Status"::Pending;
+                VendVar."HISSanction Check Status" := Enum::HISSanctionStatus::Pending;
         end;
     end;
 
@@ -494,7 +494,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
                 SanctionDataProtocolLoc.Insert(true);
                 NewRecordsInserted := true;
                 // set sanction status
-                Customer."HISSanction Check Status" := Customer."HISSanction Check Status"::Pending;
+                Customer."HISSanction Check Status" := Enum::HISSanctionStatus::Pending;
                 Customer.Modify(false);
                 BlockCounterLoc += 1;
             end;
@@ -533,7 +533,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
                 NewRecordsInserted := true;
 
                 // set sanction status
-                Vendor."HISSanction Check Status" := Vendor."HISSanction Check Status"::Pending;
+                Vendor."HISSanction Check Status" := Enum::HISSanctionStatus::Pending;
                 Vendor.Modify(false);
                 BlockCounterLoc += 1;
             end;
@@ -808,7 +808,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         CheckSetup();
         if SAPInterfaceSetup."Sanction check active" then begin
             Rec.HISSanctionBlocked := true;
-            Rec."HISSanction Check Status" := Rec."HISSanction Check Status"::Pending;
+            Rec."HISSanction Check Status" := Enum::HISSanctionStatus::Pending;
         end else begin
             Rec."HISSkip Sanction Check" := true;
             Rec.HISSanctionBlocked := false;
@@ -823,7 +823,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         CheckSetup();
         if SAPInterfaceSetup."Sanction check active" then begin
             Rec.HISSanctionBlocked := true;
-            Rec."HISSanction Check Status" := Rec."HISSanction Check Status"::Pending;
+            Rec."HISSanction Check Status" := Enum::HISSanctionStatus::Pending;
         end else begin
             Rec."HISSkip Sanction Check" := true;
             Rec.HISSanctionBlocked := false;
@@ -846,7 +846,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
     local procedure SkipFullCheck(Customer: Record Customer): Boolean
     begin
         if (Customer.Blocked = Customer.Blocked::All) and
-           (Customer."HISSanction Check Status" = Customer."HISSanction Check Status"::Failed) and
+           (Customer."HISSanction Check Status" = Enum::HISSanctionStatus::Failed) and
            (Customer.HISSanctionBlocked)
         then
             exit(true);
@@ -872,7 +872,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
     local procedure SkipFullCheck(Vendor: Record Vendor): Boolean
     begin
         if (Vendor.Blocked = Vendor.Blocked::All) and
-           (Vendor."HISSanction Check Status" = Vendor."HISSanction Check Status"::Failed) and
+           (Vendor."HISSanction Check Status" = Enum::HISSanctionStatus::Failed) and
            (Vendor.HISSanctionBlocked)
         then
             exit(true);

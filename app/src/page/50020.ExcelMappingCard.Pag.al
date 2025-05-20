@@ -24,9 +24,9 @@ page 50020 "HISExcel Mapping Card"
                         j: Integer;
                         KeyIndex: Integer;
                         KeyRef: KeyRef;
-                        ViewFormula: Text[250];
                         ConstLbl: Label ',%1=CONST(';
-                        WhereConstLbl: label 'WHERE(%1=CONST(';
+                        WhereConstLbl: Label 'WHERE(%1=CONST(';
+                        ViewFormula: Text[250];
                     begin
                         if Rec."Main Table No." = 0 then
                             exit;
@@ -197,7 +197,6 @@ page 50020 "HISExcel Mapping Card"
                 field("Post-Processing Codeunit"; Rec."Post-Processing Codeunit") { }
                 field("Page ID"; Rec."Page ID") { }
                 field(Company; Rec.Company) { }
-
             }
             group(HISImport)
             {
@@ -205,7 +204,7 @@ page 50020 "HISExcel Mapping Card"
                 {
                     trigger OnValidate()
                     begin
-                        if rec."Import Only" then
+                        if Rec."Import Only" then
                             SetLinesToImport();
                     end;
                 }
@@ -360,14 +359,14 @@ page 50020 "HISExcel Mapping Card"
                 Image = ImportLog;
                 trigger OnAction()
                 begin
-                    rec.ReadDefinitionFromFile();
+                    Rec.ReadDefinitionFromFile();
                 end;
             }
             group(Edit)
             {
                 Caption = 'Edit';
                 Image = ExecuteBatch;
-                action("Insert Fields")
+                action(InsertFields)
                 {
                     Caption = 'Insert all Fields';
                     Image = Insert;
@@ -413,7 +412,7 @@ page 50020 "HISExcel Mapping Card"
                         end;
                     end;
                 }
-                action("Set all Fields to Import")
+                action(SetAllFieldsToImport)
                 {
                     Caption = 'Set all Fields to Type Import';
                     Image = ImportCodes;
@@ -422,9 +421,9 @@ page 50020 "HISExcel Mapping Card"
                         SetLinesToImport();
                     end;
                 }
-                action("Export Mapping")
+                action(ExportMapping)
                 {
-                    Caption = 'Mapping Exportieren';
+                    Caption = 'Export Mapping';
                     Image = ImportExport;
                     trigger OnAction()
                     var
@@ -436,9 +435,9 @@ page 50020 "HISExcel Mapping Card"
                         MappingXMLPort.Run();
                     end;
                 }
-                action("Import Mapping")
+                action(ImportMapping)
                 {
-                    Caption = 'Mapping Importieren';
+                    Caption = 'Import Mapping';
                     Image = ImportExport;
 
                     trigger OnAction()
@@ -448,7 +447,7 @@ page 50020 "HISExcel Mapping Card"
                         MappingXMLPort.Run();
                     end;
                 }
-                action("Copy Mapping")
+                action(CopyMappingAction)
                 {
                     Caption = 'Mapping kopieren';
                     Image = CopyWorksheet;
@@ -513,6 +512,19 @@ page 50020 "HISExcel Mapping Card"
         end;
     end;
 
+    local procedure SetLinesToImport()
+    var
+        ExMapLine: Record "HISExcel Mapping";
+        ConfirmLabel: Label 'Do you want to set %1 Mapping Lines to Type "Import"?';
+    begin
+        ExMapLine.SetRange("Report No.", Rec."Nr.");
+        ExMapLine.SetRange("Field Type", Enum::HISExcelMappingFieldType::Export);
+        ExMapLine.SetRange(Formula, '');
+        if ExMapLine.FindSet() then
+            if Confirm(ConfirmLabel, false, ExMapLine.Count) then
+                ExMapLine.ModifyAll("Field Type", Enum::HISExcelMappingFieldType::Input, true);
+    end;
+
     local procedure ValidateViewFormula()
     var
         ConfUpdateQst: Label 'Update View Formula?';
@@ -546,18 +558,5 @@ page 50020 "HISExcel Mapping Card"
             if Rec."View Formula" <> '' then
                 Rec."View Formula" := CopyStr(Rec."View Formula" + ')', 1, 250);
         end;
-    end;
-
-    local procedure SetLinesToImport()
-    var
-        ExMapLine: Record "HISExcel Mapping";
-        ConfirmLabel: Label 'Do you want to set %1 Mapping Lines to Type "Import"?';
-    begin
-        ExMapLine.SetRange("Report No.", Rec."Nr.");
-        ExMapLine.SetRange("Field Type", enum::HISExcelMappingFieldType::Export);
-        ExMapLine.SetRange(Formula, '');
-        if ExMapLine.FindSet() then
-            if Confirm(ConfirmLabel, false, ExMapLine.Count) then
-                ExMapLine.ModifyAll("Field Type", enum::HISExcelMappingFieldType::Input, true);
     end;
 }

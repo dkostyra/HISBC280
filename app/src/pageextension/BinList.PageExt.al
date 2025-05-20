@@ -4,7 +4,7 @@ pageextension 50150 "HISBin List" extends "Bin List"
     {
         addfirst(Processing)
         {
-            action("HISFilter on Avail. Items")
+            action(HISFilterOnAvailItems)
             {
                 ApplicationArea = All;
                 Caption = 'Filter on Avail. Items';
@@ -20,9 +20,7 @@ pageextension 50150 "HISBin List" extends "Bin List"
         }
         addlast(Category_New)
         {
-            actionref("HISFilter on Avail. Items_Promoted"; "HISFilter on Avail. Items")
-            {
-            }
+            actionref(HISFilterOnAvailItems_Promoted; HISFilterOnAvailItems) { }
         }
     }
 

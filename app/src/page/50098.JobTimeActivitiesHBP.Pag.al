@@ -1,10 +1,10 @@
 page 50098 "HISJob Time Activities HBP"
 {
     ApplicationArea = All;
-    UsageCategory = History;
     Caption = 'Aktivitäten';
     PageType = CardPart;
     SourceTable = "KVSPSAResource Cue";
+    UsageCategory = History;
 
     layout
     {
@@ -16,24 +16,21 @@ page 50098 "HISJob Time Activities HBP"
 
                 actions
                 {
-                    action("ZDE Card")
+                    action(ZDECard)
                     {
                         Caption = 'ZDE Card';
-                        Description = 'PSA004.stw New';
                         Image = TileYellow;
                         RunObject = page "KVSPSAZDE-Card";
                     }
-                    action("ZDE Time Recording")
+                    action(ZDETimeRecording)
                     {
                         Caption = 'ZDE Time Recording';
-                        Description = 'PSA004.stw Changed';
                         Image = TilePeople;
                         RunObject = page "KVSPSAZDE Time Recording";
                     }
                     action(TimeSheet)
                     {
                         Caption = 'Time Sheet';
-                        Description = 'PSA004.stw Changed';
                         Image = TileGreen;
                         RunObject = page "KVSPSATime Sheet List PSA";
                     }

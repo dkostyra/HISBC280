@@ -6,22 +6,19 @@ pageextension 50076 HISPlannedProductionOrder extends "Planned Production Order"
         {
             part(PSPCommentSheetView; HISProdOrderCommentFactbox)
             {
-                ApplicationArea = all;
+                ApplicationArea = All;
                 Caption = 'Comments', Comment = 'Bemerkungen';
                 Provider = ProdOrderLines;
-                UpdatePropagation = Both;
                 SubPageLink =
                     "Prod. Order No." = field("Prod. Order No."),
                     "Line No." = field("Line No.");
+                UpdatePropagation = Both;
             }
             part(BudgetLineTextFactbox; HISTextLinesFactbox)
             {
-                Visible = false;
-                ApplicationArea = all;
+                ApplicationArea = All;
                 Caption = 'Budget Line Texts', Comment = 'Budgetzeilentexte';
                 Provider = ProdOrderLines;
-                UpdatePropagation = Both;
-                SubPageView = where(active = const(true));
                 SubPageLink =
                     "Job No." = field("KVSPSAJob No."),
                     "Phase Code" = field(KVSPSAPhaseCode),
@@ -30,6 +27,9 @@ pageextension 50076 HISPlannedProductionOrder extends "Planned Production Order"
                     "Work Package Code" = field("KVSPSAWork Package Code"),
                     "To-Do No." = field("HISKVSPSATo-Do No."),
                     "Line No." = field("KVSPSAJob Budget Line No.");
+                SubPageView = where(Active = const(true));
+                UpdatePropagation = Both;
+                Visible = false;
             }
         }
     }
@@ -37,11 +37,11 @@ pageextension 50076 HISPlannedProductionOrder extends "Planned Production Order"
     {
         addlast("O&rder")
         {
-            action("Disposition List")
-
+            action(HISDispositionList)
 
             {
                 ApplicationArea = All;
+                Caption = 'Disposition List';
                 Image = PrintReport;
                 trigger OnAction()
                 var

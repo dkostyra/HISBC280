@@ -437,7 +437,7 @@ pageextension 50038 HISJobList extends "Job List"
         }
         addafter(CopyJob)
         {
-            action("HISCopy Jobs")
+            action(HISCopyJobs)
             {
                 ApplicationArea = All;
                 Caption = 'Copy multiple Jobs';
@@ -470,7 +470,7 @@ pageextension 50038 HISJobList extends "Job List"
                     RunObject = report HISCompleteJobsCreateClsgInv;
                     RunPageOnRec = true;
                 }
-                action("HISExcel Export/Import")
+                action(HISExcelExportImport)
                 {
                     ApplicationArea = All;
                     Caption = 'Excel Export/Import';
@@ -487,7 +487,7 @@ pageextension 50038 HISJobList extends "Job List"
         }
         addafter("Send Job Quote")
         {
-            action("HISJob Costs")
+            action(HISJobCosts)
             {
                 ApplicationArea = All;
                 Caption = 'Job Costs';
@@ -557,7 +557,7 @@ pageextension 50038 HISJobList extends "Job List"
                         Report.RunModal(Report::"HISOrder Opening", true, false, Job);
                     end;
                 }
-                action("HISRecord Count")
+                action(HISRecordCount)
                 {
                     ApplicationArea = All;
                     Caption = 'Record Count';
@@ -585,7 +585,7 @@ pageextension 50038 HISJobList extends "Job List"
         }
         addlast(Category_Report)
         {
-            actionref("HISJob Costs_Promoted"; "HISJob Costs") { }
+            actionref(HISJobCosts_Promoted; HISJobCosts) { }
         }
         addlast(Category_Category8)
         {

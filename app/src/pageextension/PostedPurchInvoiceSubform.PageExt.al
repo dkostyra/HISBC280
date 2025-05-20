@@ -34,7 +34,7 @@ pageextension 50056 HISPostedPurchInvoiceSubform extends "Posted Purch. Invoice 
     {
         addafter(DocAttach)
         {
-            action(HIS_ShowPurchOrder)
+            action(HISShowPurchOrder)
             {
                 ApplicationArea = All;
                 Caption = 'Show Purchase Order';
@@ -47,7 +47,7 @@ pageextension 50056 HISPostedPurchInvoiceSubform extends "Posted Purch. Invoice 
                     HISMgt.OpenRelatedPurchOrder(1, Rec."Document No.", Rec."Line No.", Rec."Order No.", Rec."Order Line No.");
                 end;
             }
-            action("HIS_Equipment Card")
+            action(HISEquipmentCard)
             {
                 ApplicationArea = All;
                 Caption = 'Equipment Card';
@@ -60,7 +60,7 @@ pageextension 50056 HISPostedPurchInvoiceSubform extends "Posted Purch. Invoice 
                     rEq.InsertFromPurchInv(Rec);
                 end;
             }
-            action("HISEquipment Group")
+            action(HISEquipmentGroup)
             {
                 ApplicationArea = All;
                 Caption = 'Equipment Group';

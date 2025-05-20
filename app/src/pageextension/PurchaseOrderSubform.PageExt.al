@@ -117,44 +117,9 @@ pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
     }
     actions
     {
-        //Unsupported feature: Code Insertion (VariableCollection) on "BlanketOrder(Action 29).OnAction".
-
-        //trigger (Variable: lPurchaseHeader)()
-        //Parameters and return type have not been exported.
-        //begin
-        /*
-        */
-        //end;
-
-        //Unsupported feature: Code Modification on "BlanketOrder(Action 29).OnAction".
-
-        //trigger OnAction()
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        TestField("Blanket Order No.");
-        PurchaseHeader.SetRange("No.","Blanket Order No.");
-        if not PurchaseHeader.IsEmpty then begin
-          BlanketPurchaseOrder.SetTableView(PurchaseHeader);
-          BlanketPurchaseOrder.Editable := false;
-          BlanketPurchaseOrder.Run;
-        end;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        TestField("Blanket Order No.");
-        lPurchaseHeader.SetRange("No.","Blanket Order No.");
-        if not PurchaseHeader.IsEmpty then begin
-          BlanketPurchaseOrder.SetTableView(lPurchaseHeader);
-        #5..7
-        */
-        //end;
         addafter("Item Tracking Lines")
         {
-            action("HISEquipment Card")
+            action(HISEquipmentCard)
             {
                 ApplicationArea = All;
                 Caption = 'Equipment Card';
@@ -167,7 +132,7 @@ pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
                     EquipmentLoc.InsertFromPurchOrder(Rec);
                 end;
             }
-            action("HISEquipment Group")
+            action(HISEquipmentGroup)
             {
                 ApplicationArea = All;
                 Caption = 'Equipment Group';
@@ -193,8 +158,8 @@ pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
                 {
                     ApplicationArea = All;
                     Caption = 'Keep Description';
-                    ToolTip = 'Saves the value, so that the user is not asked if the purchase lines have to be recreated.';
                     Image = Description;
+                    ToolTip = 'Saves the value, so that the user is not asked if the purchase lines have to be recreated.';
                     trigger OnAction()
                     var
                         SingleInstanceManagement: Codeunit HISSingleInstanceManagement;
@@ -206,8 +171,8 @@ pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
                 {
                     ApplicationArea = All;
                     Caption = 'Overwrite Description';
-                    ToolTip = 'Saves the value, so that the user is not asked if the purchase lines have to be recreated.';
                     Image = UpdateDescription;
+                    ToolTip = 'Saves the value, so that the user is not asked if the purchase lines have to be recreated.';
 
                     trigger OnAction()
                     var

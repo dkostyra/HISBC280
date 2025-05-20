@@ -9,7 +9,7 @@ pageextension 50159 "HISSales Credit Memos" extends "Sales Credit Memos"
                 Caption = 'Print';
                 Image = Print;
             }
-            action("HISProforma-Credit Memo")
+            action(HISProformaCreditMemo)
             {
                 ApplicationArea = All;
                 Caption = 'Proforma-Credit Memo';
@@ -27,9 +27,7 @@ pageextension 50159 "HISSales Credit Memos" extends "Sales Credit Memos"
         }
         addlast(Category_Report)
         {
-            actionref("HISProforma-Credit Memo_Promoted"; "HISProforma-Credit Memo")
-            {
-            }
+            actionref(HISProformaCreditMemo_Promoted; HISProformaCreditMemo) { }
         }
     }
 }

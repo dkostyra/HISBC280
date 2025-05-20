@@ -261,7 +261,8 @@ tableextension 50038 HISJob extends Job
         {
             Caption = 'Job Phase';
             DataClassification = CustomerContent;
-            TableRelation = HISAttribute.Code where("Table No." = const(167));
+            TableRelation = HISAttribute.Code where(
+                "Table No." = const(Database::Job));
         }
         field(50052; HISStrategy; Text[250])
         {

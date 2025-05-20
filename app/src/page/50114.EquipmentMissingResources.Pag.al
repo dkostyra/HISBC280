@@ -1,7 +1,6 @@
 page 50114 "HISEquipment Missing Resources"
 {
     ApplicationArea = All;
-    UsageCategory = None;
     Caption = 'Equipment missing Occ. Safety';
     DeleteAllowed = false;
     Editable = false;
@@ -10,6 +9,7 @@ page 50114 "HISEquipment Missing Resources"
     PageType = List;
     SourceTable = Resource;
     SourceTableTemporary = true;
+    UsageCategory = None;
 
     layout
     {
@@ -32,7 +32,7 @@ page 50114 "HISEquipment Missing Resources"
     {
         area(Creation)
         {
-            action("Create Equipment")
+            action(CreateEquipment)
             {
                 Caption = 'Create Equipment';
                 Image = CreateForm;
@@ -63,9 +63,8 @@ page 50114 "HISEquipment Missing Resources"
         {
             group(Category_Process)
             {
-                actionref("Create Equipment_Promoted"; "Create Equipment")
-                {
-                }
+                Caption = 'Category_Process';
+                actionref(CreateEquipment_Promoted; CreateEquipment) { }
             }
         }
     }

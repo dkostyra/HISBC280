@@ -2,21 +2,19 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
 {
     layout
     {
-
         modify("KVSPSAJob No.")
         {
             trigger OnAfterValidate()
             var
-                Job: record Job;
+                Job: Record Job;
             begin
-                if rec."KVSPSAJob No." = '' then
+                if Rec."KVSPSAJob No." = '' then
                     exit;
-                if rec."KVSPSAJob No." <> xRec."KVSPSAJob No." then
-                    if Job.Get(rec."KVSPSAJob No.") then begin
-                        rec.validate("Responsibility Center", Job."KVSPSAResponsibility Center");
-                        rec.Modify();
+                if Rec."KVSPSAJob No." <> xRec."KVSPSAJob No." then
+                    if Job.Get(Rec."KVSPSAJob No.") then begin
+                        Rec.Validate("Responsibility Center", Job."KVSPSAResponsibility Center");
+                        Rec.Modify();
                     end;
-
             end;
         }
         modify(General)
@@ -155,7 +153,6 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
                 {
                     ApplicationArea = All;
                 }
-
             }
         }
         addafter("Ship-to Contact")
@@ -190,7 +187,6 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
                 Caption = 'Workflow Notes';
             }
         }
-
     }
     actions
     {
@@ -204,12 +200,12 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
         }
         addlast(Documents)
         {
-            action("HISGuarantee Statements")
+            action(HISGuaranteeStatements)
             {
                 ApplicationArea = All;
                 Caption = 'Guarantee Statements';
-                RunObject = page "HISGuarantee Statement List";
                 Image = ContactReference;
+                RunObject = page "HISGuarantee Statement List";
             }
         }
         //addafter(Reopen)
@@ -221,7 +217,7 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
                 Caption = 'Edit';
                 Enabled = GlobalUseFinishEntry;
                 Visible = GlobalUseFinishEntry;
-                action("HISFinish Entry")
+                action(HISFinishEntryAction)
                 {
                     ApplicationArea = All;
                     Caption = 'Finish Entry';
@@ -237,7 +233,7 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
                         end;
                     end;
                 }
-                action("HISEdit Document")
+                action(HISEditDocument)
                 {
                     ApplicationArea = All;
                     Caption = 'Edit Document';
@@ -261,18 +257,12 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
         }
         addfirst(Category_Process)
         {
-            actionref(HISFinishENtryPromoted; "HISFinish Entry")
-            {
-
-            }
-            actionref(HISEditDocumentPromoted; "HISEdit Document")
-            {
-
-            }
+            actionref(HISFinishENtryPromoted; HISFinishEntryAction) { }
+            actionref(HISEditDocumentPromoted; HISEditDocument) { }
         }
         addlast("F&unctions")
         {
-            action("HISLine List")
+            action(HISLineList)
             {
                 ApplicationArea = All;
                 Caption = 'Line List';
@@ -288,7 +278,7 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
                     PurchOrderLinesHLG.RunModal();
                 end;
             }
-            action("HISNew Audit")
+            action(HISNewAudit)
             {
                 ApplicationArea = All;
                 Caption = 'New Audit';
@@ -335,7 +325,7 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
                     EquipmentList.RunModal();
                 end;
             }
-            action("HISEquipment Group")
+            action(HISEquipmentGroup)
             {
                 ApplicationArea = All;
                 Caption = 'Equipment Group';
@@ -355,12 +345,8 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
         }
         addlast(Category_New)
         {
-            actionref("HISFinish Entry_Promoted"; "HISFinish Entry")
-            {
-            }
-            actionref("HISEdit Document_Promoted"; "HISEdit Document")
-            {
-            }
+            actionref(HISFinishEntryAction_Promoted; HISFinishEntryAction) { }
+            actionref(HISEditDocument_Promoted; HISEditDocument) { }
         }
     }
 
@@ -415,5 +401,4 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
         end;
         CurrPage.HISTodoGrpExpandedViewSubf.Page.DummyOnTimer();
     end;
-
 }

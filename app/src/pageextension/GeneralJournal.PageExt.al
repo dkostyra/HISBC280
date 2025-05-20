@@ -21,7 +21,7 @@ pageextension 50019 "HISGeneral Journal" extends "General Journal"
         }
         addafter(ImportPayrollTransactions)
         {
-            action("HISExcel Export/Import")
+            action(HISExcelExportImport)
             {
                 ApplicationArea = All;
                 Caption = 'Excel Import/Export';
@@ -34,7 +34,7 @@ pageextension 50019 "HISGeneral Journal" extends "General Journal"
                     ExcelMappingHeader.RunExcelDefinition(Page::"General Journal");
                 end;
             }
-            action("HISHR Works Import")
+            action(HISHRWorksImport)
             {
                 ApplicationArea = All;
                 Caption = 'HR Works Import';
@@ -48,7 +48,7 @@ pageextension 50019 "HISGeneral Journal" extends "General Journal"
                     ImportTEAccountingLoc.Run();
                 end;
             }
-            action("HISHR Works Import HLG")
+            action(HISHRWorksImportHLG)
             {
                 ApplicationArea = All;
                 Caption = 'HR Works Import HLG';
@@ -65,17 +65,17 @@ pageextension 50019 "HISGeneral Journal" extends "General Journal"
         }
         addafter("Page")
         {
-            group("HISCash Pool")
+            group(HISCashPool)
             {
                 Caption = 'Cash Pool';
-                action("HISCash Pool Account Mapping")
+                action(HISCashPoolAccountMapping)
                 {
                     ApplicationArea = All;
                     Caption = 'Cash Pool Account Mapping';
                     Image = MapAccounts;
                     RunObject = page "CashPool G/L Account Mapping";
                 }
-                action("HISCalculate Cash Pool")
+                action(HISCalculateCashPool)
                 {
                     ApplicationArea = All;
                     Caption = 'Calculate Cash Pool';
@@ -93,15 +93,11 @@ pageextension 50019 "HISGeneral Journal" extends "General Journal"
         }
         addfirst(Category_Process)
         {
-            actionref("HISExcel Export/Import_Promoted"; "HISExcel Export/Import")
-            {
-            }
+            actionref(HISExcelExportImport_Promoted; HISExcelExportImport) { }
         }
         addlast(Category_Process)
         {
-            actionref(HISCSVImport_Promoted; HISCSVImport)
-            {
-            }
+            actionref(HISCSVImport_Promoted; HISCSVImport) { }
         }
     }
 }

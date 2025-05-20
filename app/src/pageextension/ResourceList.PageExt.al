@@ -91,7 +91,7 @@ pageextension 50036 "HISResource List" extends "Resource List"
     {
         addafter("&Resource")
         {
-            action("HISEquipment Card")
+            action(HISEquipmentCard)
             {
                 ApplicationArea = All;
                 Caption = 'Equipment Card';
@@ -114,7 +114,7 @@ pageextension 50036 "HISResource List" extends "Resource List"
                     end;
                 end;
             }
-            action("HISEquipment Responsibility")
+            action(HISEquipmentResponsibility)
             {
                 ApplicationArea = All;
                 Caption = 'Equipment Responsibility';
@@ -134,7 +134,7 @@ pageextension 50036 "HISResource List" extends "Resource List"
         }
         addafter("Create Time Sheets")
         {
-            action("HISRecord Count")
+            action(HISRecordCount)
             {
                 ApplicationArea = All;
                 Caption = 'Record Count';
@@ -150,9 +150,7 @@ pageextension 50036 "HISResource List" extends "Resource List"
         }
         addfirst(Category_Process)
         {
-            actionref("HISEquipment Card_Promoted"; "HISEquipment Card")
-            {
-            }
+            actionref(HISEquipmentCard_Promoted; HISEquipmentCard) { }
         }
     }
 }

@@ -146,31 +146,31 @@ page 50105 HISHKNHRManagementActivities
     {
         area(Processing)
         {
-            action("Time Sheet List")
+            action(TimeSheetList)
             {
                 Caption = 'Time Sheet List';
                 Image = "8ball";
                 RunObject = page "KVSPSATime Sheet List PSA";
             }
-            action("Create Time Sheets")
+            action(CreateTimeSheets)
             {
                 Caption = 'Create Time Sheets';
                 Image = "8ball";
                 RunObject = report "Create Time Sheets";
             }
-            action("Post Time Sheets")
+            action(PostTimeSheets)
             {
                 Caption = 'Post Time Sheets';
                 Image = PostedTimeSheet;
                 RunObject = codeunit "KVSPSATime Sheet Line-Post";
             }
-            action("ZDE Card")
+            action(ZDECard)
             {
                 Caption = 'ZDE Card';
                 Image = "8ball";
                 RunObject = page "KVSPSAZDE-Card";
             }
-            action("ZDE Time Recording")
+            action(ZDETimeRecording)
             {
                 Caption = 'ZDE Time Recording';
                 Image = "8ball";
@@ -183,61 +183,60 @@ page 50105 HISHKNHRManagementActivities
                 Image = "8ball";
                 RunObject = page "CRK List";
             }
-            action("TE New Account")
+            action(NewTravelExpenseAccount)
             {
                 Caption = 'TE New Account';
                 Image = "8ball";
                 RunObject = page "CRK Entry Account Card";
                 RunPageMode = Create;
             }
-            action("HR Cockpit")
+            action(HRCockpit)
             {
                 Caption = 'HR Cockpit';
-                RunObject = page "KVSPSAHR Cockpit";
                 Image = HRSetup;
+                RunObject = page "KVSPSAHR Cockpit";
             }
-            action("Eingehende HR-Daten Übersicht")
+            action(IncomingHRCockpitData)
             {
                 Caption = 'Eingehende HR-Daten Übersicht';
-                RunObject = page "Incoming HR Cockpit Data List";
                 Image = ImportDatabase;
+                RunObject = page "Incoming HR Cockpit Data List";
             }
-
-            action("Incoming SAP G/L Data")
+            action(IncomingSAPGLData)
             {
                 Caption = 'Incoming SAP G/L Data';
-                RunObject = page "HISIncoming SAP G/L Data List";
                 Image = ImportDatabase;
+                RunObject = page "HISIncoming SAP G/L Data List";
             }
-            action("Open Entries")
+            action(OpenEntries)
             {
                 Caption = 'Open Entries';
-                RunObject = page OpenEntriesTVX;
                 Image = EntriesList;
+                RunObject = page OpenEntriesTVX;
             }
             action(Employees)
             {
                 Caption = 'Employees';
-                RunObject = page EmployeeListTVX;
                 Image = Employee;
+                RunObject = page EmployeeListTVX;
             }
-            action("Time Processing")
+            action(TimeProcessing)
             {
                 Caption = 'Time Processing';
-                RunObject = page TimeProcessingTVX;
                 Image = Timeline;
+                RunObject = page TimeProcessingTVX;
             }
-            action("Employee Planning")
+            action(EmployeePlanning)
             {
                 Caption = 'Employee Planning';
-                RunObject = page EmployeePlanningTVX;
                 Image = Planning;
+                RunObject = page EmployeePlanningTVX;
             }
-            action(Periodenbewertung)
+            action(PeriodEvaluation)
             {
-                Caption = 'Periodenbewertung';
-                RunObject = page PeriodEvaluateTVX;
+                Caption = 'Period Evaluation';
                 Image = PeriodEntries;
+                RunObject = page PeriodEvaluateTVX;
             }
         }
     }
