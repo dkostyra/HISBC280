@@ -1,6 +1,4 @@
-#pragma warning disable AL0432 // Delete With BC26
 tableextension 50166 HISKVSPSAFCHistData extends "KVSPSAFC Hist. Data"
-#pragma warning restore AL0432
 {
     fields
     {

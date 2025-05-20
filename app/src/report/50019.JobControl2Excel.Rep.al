@@ -648,9 +648,7 @@ report 50019 "HISJob Control 2 Excel"
 
     local procedure CalcForecastOrderValue(): Decimal
     var
-#pragma warning disable AL0432
         KVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line";
-#pragma warning restore AL0432
     begin
         KVSPSAJobForecastLine.Reset();
         KVSPSAJobForecastLine.SetRange("Job Forecast No.", JobForecastHeader."No.");
@@ -661,25 +659,19 @@ report 50019 "HISJob Control 2 Excel"
 
     local procedure CalcForecastCosts(): Decimal
     var
-#pragma warning disable AL0432
         KVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line";
-#pragma warning restore AL0432
     begin
         KVSPSAJobForecastLine.Reset();
         KVSPSAJobForecastLine.SetRange("Job Forecast No.", JobForecastHeader."No.");
         KVSPSAJobForecastLine.SetRange(Type, KVSPSAJobForecastLine.Type::"Work Package");
         KVSPSAJobForecastLine.SetFilter("Starting Date", DateFilterWoStartingDate);
-#pragma warning disable AL0432
         KVSPSAJobForecastLine.CalcSums(HISFCTotalCostWithOhLCY);
         exit(KVSPSAJobForecastLine.HISFCTotalCostWithOhLCY);
-#pragma warning restore AL0432
     end;
 
     local procedure CalcForeCastSOP(EffortRange: Record HISEffortRange; var Quantity: Decimal; var UnitCost: Decimal; var TotalCost: Decimal)
     var
-#pragma warning disable AL0432
         KVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line";
-#pragma warning restore AL0432
     begin
         Quantity := 0;
         UnitCost := 0;
@@ -689,17 +681,11 @@ report 50019 "HISJob Control 2 Excel"
 
         KVSPSAJobForecastLine.Reset();
         KVSPSAJobForecastLine.SetRange("Job Forecast No.", JobForecastHeader."No.");
-#pragma warning disable AL0432
         KVSPSAJobForecastLine.SetRange("HISEffort Range Code", EffortRange.Code);
-#pragma warning restore AL0432
         KVSPSAJobForecastLine.SetFilter("Starting Date", DateFilterWoStartingDate);
-#pragma warning disable AL0432
         KVSPSAJobForecastLine.CalcSums("H EAC", HISFCTotalCostWithOhLCY);
-#pragma warning restore AL0432
         Quantity := KVSPSAJobForecastLine."H EAC";
-#pragma warning disable AL0432
         TotalCost := KVSPSAJobForecastLine.HISFCTotalCostWithOhLCY;
-#pragma warning restore AL0432
         CalcPriceByQtyTotal(Quantity, TotalCost, UnitCost);
     end;
 

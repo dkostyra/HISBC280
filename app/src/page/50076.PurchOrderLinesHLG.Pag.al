@@ -694,49 +694,28 @@ page 50076 "HISPurch. Order Lines HLG"
     internal procedure NewCalcDUCostLDiscPurchLines(var purchLineVar: Record "Purchase Line")
 
     var
-
         TempPriceCalcBufferLoc: Record KVSKBASalesPurchPriceCalcBuf temporary;
-
         PurchHeaderLoc: Record "Purchase Header";
-
         OldPurchLineLoc: Record "Purchase Line";
-
         PurchSetupLoc: Record "Purchases & Payables Setup";
-
         PurchPriceCalcLibLoc: Codeunit KVSKBAPurchPriceCalcLib;
-
     begin
-
         // This function is used in some subpages of table 39. It starts a new calculation of "Direct Unit Cost" and
-
         // "Line Discount %" of the marked lines of the page (records in variable purchLineVar)
-
         if purchLineVar.FindSet(true) then begin
-
             PurchSetupLoc.Get();
-
             purchLineVar.TestField("Document No.");
-
             PurchHeaderLoc.Get(purchLineVar."Document Type", purchLineVar."Document No.");
-
             // TempPriceCalcBufferLoc is used to collect all combinations of "Item No.", "Variant Code" etc.
-
             // for which direct unit costs and line discounts must be updated
-
             TempPriceCalcBufferLoc.Reset();
-
             TempPriceCalcBufferLoc.DeleteAll();
 
             repeat
-
                 if (purchLineVar.Type <> purchLineVar.Type::" ") and
-
                    (purchLineVar."No." <> '') and
-
                    (purchLineVar."Blanket Order No." = '')
-
                 then begin
-
                     OldPurchLineLoc := purchLineVar;
 
                     NewCalcDUCostLDiscPurchLine(purchLineVar, OldPurchLineLoc);
@@ -744,43 +723,28 @@ page 50076 "HISPurch. Order Lines HLG"
                     purchLineVar.Modify(true);
 
                     if PurchSetupLoc.KVSKBAImmedDirUnitCostUpdate and
-
                        (purchLineVar.Type = purchLineVar.Type::Item) and
-
                        (purchLineVar."No." <> '') and
-
                        (not (purchLineVar."Document Type" in
-
                              [purchLineVar."Document Type"::"Return Order", purchLineVar."Document Type"::"Credit Memo"]))
-
                     then
-
                         // Collect in TempPriceCalcBufferLoc all combinations of "Item No.", "Variant Code" etc.
-
                         // for which direct unit costs and line discounts must be updated
-
                         PurchPriceCalcLibLoc.CollectOtherItemsOfPurchDoc(
-
-                          PurchHeaderLoc, purchLineVar, true, // TRUE = Include combination of purchLineVar
-
-                          TempPriceCalcBufferLoc, false); // FALSE = Do not delete all buffer records
+                            PurchHeaderLoc, purchLineVar, true, // TRUE = Include combination of purchLineVar
+                            TempPriceCalcBufferLoc, false); // FALSE = Do not delete all buffer records
                 end;
             until purchLineVar.Next() = 0;
 
             TempPriceCalcBufferLoc.Reset();
 
             if TempPriceCalcBufferLoc.FindSet() then begin
-
                 repeat
-
                     // For the combination of "Item No.", "Variant Code" etc., update direct unit cost and
-
                     // line discount of all document lines
 
-#pragma warning disable AL0432
-
+#pragma warning disable AL0432 // OldPriceLogic
                     PurchPriceCalcLibLoc.UpdateItemPurchLinesDirectUnitCost(TempPriceCalcBufferLoc, PurchHeaderLoc);
-
 #pragma warning restore AL0432
                 until TempPriceCalcBufferLoc.Next() = 0;
 

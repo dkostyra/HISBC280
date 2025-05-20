@@ -1,4 +1,4 @@
-#pragma warning disable AL0432 // TODO HIS New PreisLogic move Action to new Page
+#pragma warning disable AL0432 // OldPriceLogic
 pageextension 50149 "HISPurchase Prices" extends "Purchase Prices"
 #pragma warning restore AL0432 
 {
@@ -16,7 +16,7 @@ pageextension 50149 "HISPurchase Prices" extends "Purchase Prices"
                 var
                     ExcelMapHeader: Record "HISExcel Mapping Header";
                 begin
-#pragma warning disable AL0432 
+#pragma warning disable AL0432 // OldPriceLogic
                     ExcelMapHeader.RunExcelDefinition(Page::"Purchase Prices");
 #pragma warning restore AL0432 
                 end;

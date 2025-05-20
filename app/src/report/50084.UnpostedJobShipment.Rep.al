@@ -52,7 +52,7 @@ report 50084 "HIS Unposted Job - Shipment"
                     column(CompanyInfo__E_Mail_Caption; CompanyInfo__E_Mail_CaptionLbl) { }
                     column(CompanyInfo__Fax_No__; CompanyInfo."Fax No.") { }
                     column(CompanyInfo__Fax_No__Caption; CompanyInfo__Fax_No__CaptionLbl) { }
-#pragma warning disable AL0432
+#pragma warning disable AL0432 // Remove with BC 2x
                     column(CompanyInfo__Home_Page_; CompanyInfo."Home Page") { }
 #pragma warning restore AL0432
                     column(CompanyInfo__Home_Page_Caption; CompanyInfo__Home_Page_CaptionLbl) { }

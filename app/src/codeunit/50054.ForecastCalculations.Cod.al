@@ -39,18 +39,14 @@ codeunit 50054 HISForecastCalculations
 
     local procedure CalcForecastCosts(var JobForecastHeader: Record "KVSPSAJob Forecast Header"; DateFilterWoStartingDate: TExt): Decimal
     var
-#pragma warning disable AL0432
         KVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line";
-#pragma warning restore AL0432
     begin
         KVSPSAJobForecastLine.Reset();
         KVSPSAJobForecastLine.SetRange("Job Forecast No.", JobForecastHeader."No.");
         KVSPSAJobForecastLine.SetRange(Type, KVSPSAJobForecastLine.Type::"Work Package");
         KVSPSAJobForecastLine.SetFilter("Starting Date", DateFilterWoStartingDate);
-#pragma warning disable AL0432
         KVSPSAJobForecastLine.CalcSums(HISFCTotalCostWithOhLCY);
         exit(KVSPSAJobForecastLine.HISFCTotalCostWithOhLCY);
-#pragma warning restore AL0432
     end;
 
     internal procedure CalcResult(SaleAmount: Decimal; CostAmount: Decimal; var Result: Decimal; var ResultPercentAsText: Text)

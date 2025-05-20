@@ -1,6 +1,4 @@
-#pragma warning disable AL0432 // DELETE with BC26
 tableextension 50164 "HISKVSPSAJob Forecast Header" extends "KVSPSAJob Forecast Header"
-#pragma warning restore AL0432
 {
     fields
     {

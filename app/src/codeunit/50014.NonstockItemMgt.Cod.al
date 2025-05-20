@@ -219,7 +219,7 @@ codeunit 50014 "HISNonstockItemMgt"
         if PriceCalculationMgt.IsExtendedPriceCalculationEnabled() then
             UpdatePurchPriceNewLogic(NonstockItem)
         else
-#pragma warning disable AL0432
+#pragma warning disable AL0432 // OldPriceLogic
             UpdatePurchPriceOldLogic(NonstockItem);
 #pragma warning restore AL0432
     end;
@@ -242,7 +242,7 @@ codeunit 50014 "HISNonstockItemMgt"
 
     local procedure CreateNewPurchasePrice(NonstockItem: Record "Nonstock Item"; DirectCost: Decimal)
     var
-#pragma warning disable AL0432
+#pragma warning disable AL0432 // OldPriceLogic
         KVSKBAPurchasePrice: Record KVSKBAPurchasePrice;
 #pragma warning restore AL0432
     begin
@@ -262,7 +262,7 @@ codeunit 50014 "HISNonstockItemMgt"
     local procedure UpdatePurchPriceOldLogic(NonstockItem: Record "Nonstock Item")
     var
         Item: Record Item;
-#pragma warning disable AL0432
+#pragma warning disable AL0432 // OldPriceLogic
         KVSKBAPurchasePrice: Record KVSKBAPurchasePrice;
 #pragma warning restore AL0432
         DirectCost: Decimal;
