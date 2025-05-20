@@ -64,7 +64,7 @@ codeunit 50148 HISSalesInvoiceEventSub
     begin
         // Add Prepayments List
         if HISMasterDocSingleInstMgt.GetShowAdvance() then
-            AddAdvPaymentsList(DocumentHeaderBuffer, DocumentLineBuffer, DocumentHeader, MasterDoc);
+            AddAdvPaymentsList(DocumentHeaderBuffer, DocumentHeader, MasterDoc);
     end;
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesInvoice, OnDocFooterFinished, '', false, false)]
@@ -181,7 +181,7 @@ codeunit 50148 HISSalesInvoiceEventSub
         exit(false);
     end;
 
-    local procedure AddAdvPaymentsList(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Sales Invoice Header"; var MasterDoc: Codeunit KVSKBAMasterDoc)
+    local procedure AddAdvPaymentsList(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentHeader: Record "Sales Invoice Header"; var MasterDoc: Codeunit KVSKBAMasterDoc)
     var
         TempCustLedgerEntry: Record "Cust. Ledger Entry" temporary;
         AdvNetTotal: Decimal;

@@ -81,7 +81,7 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
                     HISManagement.OpenRelatedPurchOrder(0, Rec."Document No.", Rec."Line No.", Rec."Order No.", Rec."Order Line No.");
                 end;
             }
-            action("HISEquipment Card")
+            action(HISEquipmentCard)
             {
                 ApplicationArea = All;
                 Caption = 'Equipment Card';
@@ -94,7 +94,7 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
                     rEq.InsertFromPurchOrder(Rec);
                 end;
             }
-            action("HISEquipment Group")
+            action(HISEquipmentGroup)
             {
                 ApplicationArea = All;
                 Caption = 'Equipment Group';
@@ -115,7 +115,7 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
             group("HISDescription..")
             {
                 Caption = 'Description..';
-                action("HISKeep Description")
+                action(HISKeepDescription)
                 {
                     ApplicationArea = All;
                     Caption = 'Keep Description';
@@ -128,7 +128,7 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
                         SingleInstanceManagement.SetDecision(Enum::HISDescriptionChoice::KeepDescription);
                     end;
                 }
-                action("HISOverwrite Description")
+                action(HISOverwriteDescription)
                 {
                     ApplicationArea = All;
                     Caption = 'Overwrite Description';

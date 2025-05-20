@@ -22,13 +22,13 @@ page 50101 "HISHR Job Time Activities"
 
                 actions
                 {
-                    action("ZDE Card")
+                    action(ZDECard)
                     {
                         Caption = 'ZDE Card';
                         Image = TileYellow;
                         RunObject = page "KVSPSAZDE-Card";
                     }
-                    action("ZDE Time Recording")
+                    action(ZDETimeRecording)
                     {
                         Caption = 'ZDE Time Recording';
                         Image = TilePeople;
@@ -42,7 +42,7 @@ page 50101 "HISHR Job Time Activities"
 
                 actions
                 {
-                    action("<Action5025852>")
+                    action(TravelRecording)
                     {
                         AccessByPermission = tabledata "CRK Account" = R;
                         Caption = 'Travel Recording';
@@ -57,7 +57,7 @@ page 50101 "HISHR Job Time Activities"
 
                 actions
                 {
-                    action("Page Soft-Terminal/T")
+                    action(PageSoftTerminalT)
                     {
                         Caption = 'Soft-Terminal Full-Client';
                         Image = TileCamera;

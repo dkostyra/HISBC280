@@ -26,7 +26,7 @@ pageextension 50123 "HISFixed Asset Card" extends "Fixed Asset Card"
     {
         addafter(Attachments)
         {
-            action("HISEquipment Card")
+            action(HISEquipmentCard)
             {
                 ApplicationArea = All;
                 Caption = 'Equipment Card';
@@ -52,9 +52,7 @@ pageextension 50123 "HISFixed Asset Card" extends "Fixed Asset Card"
         }
         addfirst(Category_Process)
         {
-            actionref("HISEquipment Card_Promoted"; "HISEquipment Card")
-            {
-            }
+            actionref(HISEquipmentCard_Promoted; HISEquipmentCard) { }
         }
     }
 }

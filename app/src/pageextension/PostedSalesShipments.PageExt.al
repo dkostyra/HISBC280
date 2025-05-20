@@ -4,7 +4,7 @@ pageextension 50059 "HISPosted Sales Shipments" extends "Posted Sales Shipments"
     {
         addafter(PrintCertificateofSupply)
         {
-            action("HISNew Audit")
+            action(HISNewAudit)
             {
                 ApplicationArea = All;
                 Caption = 'New Audit';

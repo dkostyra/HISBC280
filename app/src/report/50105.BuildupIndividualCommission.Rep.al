@@ -77,6 +77,7 @@ report 50105 "Build up Individual Commission"
                         {
                             ApplicationArea = All;
                             Caption = 'Commission Rate';
+                            OptionCaption = ' ,Amount excl. VAT,Profit';
                         }
                         field(inpComPercent; inpComPercentVar)
                         {

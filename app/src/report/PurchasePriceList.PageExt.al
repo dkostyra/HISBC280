@@ -4,11 +4,11 @@ pageextension 50094 "HISPurchase Price List" extends "Purchase Price List"
     {
         addfirst(Processing)
         {
-            action("Excel Export/Import")
+            action(ExcelExportImport)
             {
+                ApplicationArea = All;
                 Caption = 'Excel Export/Import';
                 Image = Excel;
-                ApplicationArea = All;
                 trigger OnAction()
                 var
                     ExcelMappingHeader: Record "HISExcel Mapping Header";

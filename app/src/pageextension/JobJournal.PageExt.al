@@ -50,7 +50,7 @@ pageextension 50069 "HISJob Journal" extends "Job Journal"
     {
         addafter(ItemTrackingLines)
         {
-            action("HISCodeunit BOM-Explode Job Journal")
+            action(HISCodeunitBOMExplodeJobJournal)
             {
                 ApplicationArea = All;
                 Caption = 'Explode BOM';
@@ -77,12 +77,8 @@ pageextension 50069 "HISJob Journal" extends "Job Journal"
         }
         addlast(Category_Process)
         {
-            actionref("HISCodeunit BOM-Explode Job Journal_Promoted"; "HISCodeunit BOM-Explode Job Journal")
-            {
-            }
-            actionref(HISCSVImport_Promoted; HISCSVImport)
-            {
-            }
+            actionref(HISCodeunitBOMExplodeJobJournal_Promoted; HISCodeunitBOMExplodeJobJournal) { }
+            actionref(HISCSVImport_Promoted; HISCSVImport) { }
         }
     }
     var

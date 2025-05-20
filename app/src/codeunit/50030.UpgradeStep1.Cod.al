@@ -626,7 +626,7 @@ codeunit 50030 "HISUpgrade Step1"
 
     local procedure DeleteEmptyItemPurchasePrices();
     var
-#pragma warning disable AL0432
+#pragma warning disable AL0432 // OldPriceLogic
         PurchPrice: Record "Purchase Price";
         ExtPurchPrice: Record KVSKBAPurchasePrice;
         UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;

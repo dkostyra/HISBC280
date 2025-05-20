@@ -26,7 +26,7 @@ pageextension 50278 HISKVSKBACommissionJournal extends KVSKBACommissionJournal
     {
         addafter("Build up Commission")
         {
-            action("HISBuild up Job Commission")
+            action(HISBuildUpJobCommission)
             {
                 ApplicationArea = All;
                 Caption = 'Build up Job Commission';
@@ -51,7 +51,7 @@ pageextension 50278 HISKVSKBACommissionJournal extends KVSKBACommissionJournal
                     Clear(buildUpCommissionLoc);
                 end;
             }
-            action("HISBuild up Individual Commission")
+            action(HISBuildUpIndividualCommission)
             {
                 ApplicationArea = All;
                 Caption = 'Build up Individual Commission';
@@ -60,7 +60,7 @@ pageextension 50278 HISKVSKBACommissionJournal extends KVSKBACommissionJournal
 
                 trigger OnAction()
                 var
-                    comJnlBatchLoc: Record "KVSKBACommissionJournalBatch";
+                    comJnlBatchLoc: Record KVSKBACommissionJournalBatch;
                     salesPersonLoc: Record "Salesperson/Purchaser";
                     buildUpCommissionLoc: Report "Build up Individual Commission";
                 begin
@@ -79,12 +79,8 @@ pageextension 50278 HISKVSKBACommissionJournal extends KVSKBACommissionJournal
         }
         addlast(Category_Process)
         {
-            actionref("HISBuild up Job Commission_Promoted"; "HISBuild up Job Commission")
-            {
-            }
-            actionref("HISBuild up Individual Commission_Promoted"; "HISBuild up Individual Commission")
-            {
-            }
+            actionref(HISBuildUpJobCommission_Promoted; HISBuildUpJobCommission) { }
+            actionref(HISBuildUpIndividualCommission_Promoted; HISBuildUpIndividualCommission) { }
         }
     }
 }

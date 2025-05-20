@@ -4,7 +4,7 @@ pageextension 50119 HISPurchaseOrderArchiveSubform extends "Purchase Order Archi
     {
         addafter("Co&mments")
         {
-            action("HISEquipment Card")
+            action(HISEquipmentCard)
             {
                 ApplicationArea = All;
                 Caption = 'Equipment Card';

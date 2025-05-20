@@ -1,12 +1,12 @@
 page 50089 "HISAudit To-Dos"
 {
     ApplicationArea = All;
-    UsageCategory = None;
     Caption = 'Audit To-Dos';
     Editable = false;
     PageType = List;
     SourceTable = "HISAudit Header";
     SourceTableTemporary = true;
+    UsageCategory = None;
 
     layout
     {
@@ -101,7 +101,7 @@ page 50089 "HISAudit To-Dos"
                     AuditMgt.CreateTempAudit(Rec, AuditTypeCode);
                 end;
             }
-            action("Create Audit")
+            action(CreateAudit)
             {
                 Caption = 'Create Audit';
                 Image = Confirm;
@@ -118,12 +118,9 @@ page 50089 "HISAudit To-Dos"
         {
             group(Category_Process)
             {
-                actionref(Refresh_Promoted; Refresh)
-                {
-                }
-                actionref("Create Audit_Promoted"; "Create Audit")
-                {
-                }
+                Caption = 'Category_Process';
+                actionref(Refresh_Promoted; Refresh) { }
+                actionref(CreateAudit_Promoted; CreateAudit) { }
             }
         }
     }

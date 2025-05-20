@@ -30,7 +30,7 @@ pageextension 50022 "HISSales Invoice" extends "Sales Invoice"
     {
         addafter(Approve)
         {
-            action("HISNew Audit")
+            action(HISNewAudit)
             {
                 ApplicationArea = All;
                 Caption = 'New Audit';

@@ -14,7 +14,7 @@ pageextension 50629 "HISOPP Cash Book Journal" extends "OPP Cash Book Journal"
     {
         addafter(Comment)
         {
-            action("HISExcel Export/Import")
+            action(HISExcelExportImport)
             {
                 ApplicationArea = All;
                 Caption = 'Excel Export/Import';
@@ -30,10 +30,7 @@ pageextension 50629 "HISOPP Cash Book Journal" extends "OPP Cash Book Journal"
         }
         addfirst(Category_Process)
         {
-            actionref("HISExcel Export/Import_Promoted"; "HISExcel Export/Import")
-            {
-            }
+            actionref(HISExcelExportImport_Promoted; HISExcelExportImport) { }
         }
     }
-
 }

@@ -119,18 +119,15 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
         }
         addafter("Buy-from Contact")
         {
-            Field("HISOrigin E-Mail Date"; Rec."HISOrigin E-Mail Date")
+            field("HISOrigin E-Mail Date"; Rec."HISOrigin E-Mail Date")
             {
-                ApplicationArea = all;
+                ApplicationArea = All;
             }
 
-
-            Field(HISOppInvoiceENtranceDate; Rec."OPP Invoice Entrance Date")
+            field(HISOppInvoiceENtranceDate; Rec."OPP Invoice Entrance Date")
             {
-                ApplicationArea = all;
+                ApplicationArea = All;
             }
-
-
         }
     }
     actions
@@ -145,7 +142,7 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
         }
         addafter("Co&mments")
         {
-            action("HISaWF Comments")
+            action(HISaWFComments)
             {
                 ApplicationArea = All;
                 Caption = 'aWF Comments';
@@ -167,7 +164,7 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
                 Caption = 'Edit';
                 Enabled = GlobalUseFinishEntry;
                 Visible = GlobalUseFinishEntry;
-                action("HISFinish Entry")
+                action(HISFinishEntryAction)
                 {
                     ApplicationArea = All;
                     Caption = 'Finish Entry';
@@ -183,7 +180,7 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
                         end;
                     end;
                 }
-                action("HISEdit Document")
+                action(HISEditDocument)
                 {
                     ApplicationArea = All;
                     Caption = 'Edit Document';
@@ -207,7 +204,7 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
         }
         addafter(Release)
         {
-            action("HISNew Audit")
+            action(HISNewAudit)
             {
                 ApplicationArea = All;
                 Caption = 'New Audit';
@@ -258,12 +255,8 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
         }
         addlast(Category_New)
         {
-            actionref("HISFinish Entry_Promoted"; "HISFinish Entry")
-            {
-            }
-            actionref("HISEdit Document_Promoted"; "HISEdit Document")
-            {
-            }
+            actionref(HISFinishEntry_Promoted; HISFinishEntryAction) { }
+            actionref(HISEditDocument_Promoted; HISEditDocument) { }
         }
     }
 

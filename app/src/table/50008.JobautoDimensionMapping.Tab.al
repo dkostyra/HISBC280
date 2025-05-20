@@ -62,18 +62,21 @@ table 50008 "HISJob auto. Dimension Mapping"
         }
         field(3; "Field Name Job"; Text[80])
         {
-            CalcFormula = lookup(Field."Field Caption" where(TableNo = const(167),
-                                                              "No." = field("Field No. Job")));
+            CalcFormula = lookup(Field."Field Caption" where(
+                TableNo = const(Database::Job),
+                "No." = field("Field No. Job")));
             Caption = 'Field Name Job';
             Editable = false;
             FieldClass = FlowField;
-            TableRelation = Field."Field Caption" where(TableNo = const(167),
-                                                         "No." = field("Field No. Job"));
+            TableRelation = Field."Field Caption" where(
+                TableNo = const(Database::Job),
+                "No." = field("Field No. Job"));
         }
         field(4; "Field No. Job"; Integer)
         {
             Caption = 'Field No. Job';
-            TableRelation = Field."No." where(TableNo = const(167));
+            TableRelation = Field."No." where(
+                TableNo = const(Database::Job));
 
             trigger OnValidate()
             begin

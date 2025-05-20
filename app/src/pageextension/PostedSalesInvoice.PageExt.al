@@ -2,8 +2,6 @@ pageextension 50049 "HISPosted Sales Invoice" extends "Posted Sales Invoice"
 {
     layout
     {
-
-
         addafter("Payment Method Code")
         {
             field("HISPosting Description"; Rec."Posting Description")
@@ -11,22 +9,19 @@ pageextension 50049 "HISPosted Sales Invoice" extends "Posted Sales Invoice"
                 ApplicationArea = All;
                 Editable = false;
             }
-
         }
-        addfirst(FactBoxes)
+        addfirst(factboxes)
 
         {
-            part(DocumentFilesFactbox; "CDC Document Files Factbox") { ApplicationArea = all; }
-
+            part(DocumentFilesFactbox; "CDC Document Files Factbox") { ApplicationArea = All; }
         }
-
     }
 
     actions
     {
         addafter(ActivityLog)
         {
-            action("HISNew Audit")
+            action(HISNewAudit)
             {
                 ApplicationArea = All;
                 Caption = 'New Audit';
@@ -42,11 +37,8 @@ pageextension 50049 "HISPosted Sales Invoice" extends "Posted Sales Invoice"
         }
         addlast(Category_Process)
         {
-            actionref("HISNew Audit_Promoted"; "HISNew Audit")
-            {
-            }
+            actionref(HISNewAudit_Promoted; HISNewAudit) { }
         }
-
     }
     trigger OnOpenPage()
     var
@@ -55,5 +47,4 @@ pageextension 50049 "HISPosted Sales Invoice" extends "Posted Sales Invoice"
         if CDCContiniaLicenseMgt.HasLicenseAccessToDC() then
             CurrPage.DocumentFilesFactbox.Page.SetDocument(Database::"HISGuarantee Statement", 0, Rec."No.", 0, false);
     end;
-
 }

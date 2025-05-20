@@ -494,14 +494,15 @@ report 50610 HISJobReporting
 
             trigger OnAfterGetRecord()
             var
-                PSAJobPSPHeaderLoc: Record KVSPSAJobPSPHeader;
+                KVSPSAJobPSPHeader: Record KVSPSAJobPSPHeader;
+                ForecastCalculations: Codeunit HISForecastCalculations;
             begin
                 EntryNo := 1;
 
                 if UpdateJobAccEntries then begin
-                    PSAJobPSPHeaderLoc.SetRange("Job No.", Job."No.");
-                    PSAJobPSPHeaderLoc.SetRange(Active, true);
-                    Report.RunModal(Report::KVSPSAUpdateJobAccountEntries, false, false, PSAJobPSPHeaderLoc);
+                    KVSPSAJobPSPHeader.SetRange("Job No.", Job."No.");
+                    KVSPSAJobPSPHeader.SetRange(Active, true);
+                    Report.RunModal(Report::KVSPSAUpdateJobAccountEntries, false, false, KVSPSAJobPSPHeader);
                 end;
 
                 EffortRangeBuffer.DeleteAll(false);
@@ -529,18 +530,7 @@ report 50610 HISJobReporting
                 GetReportingType();
 
                 // - Forecast
-                if GetJobForecast(Job) then begin
-                    ForecastOrderValueLCY := CalcForecastOrderValue();
-                    ForecastCostsLCY := -CalcForecastCosts();
-                    CalcResult(ForecastOrderValueLCY, ForecastCostsLCY, ForecastResultLCY, ForecastResultPerc);
-                    ForeCastTxt := StrSubstNo(PreviewTxt, GlobalKVSPSAJobForecastHeader."Release Date");
-                end else begin
-                    ForecastCostsLCY := 0;
-                    ForecastOrderValueLCY := 0;
-                    ForecastResultLCY := 0;
-                    ForecastResultPerc := '';
-                    ForeCastTxt := NoPreviewTxt;
-                end;
+                ForecastCalculations.CalcForecastValuesWithText(Job, ForecastOrderValueLCY, ForecastCostsLCY, ForecastResultLCY, ForecastResultPerc, DateFilter, ForeCastTxt);
 
                 CalcInternalAccountingValues("No.");
 
@@ -795,87 +785,82 @@ report 50610 HISJobReporting
     end;
 
     var
-        JobReportingSetup: Record HISJobReportingSetup;
-#pragma warning disable AL0432
-        GlobalKVSPSAJobForecastHeader: Record "KVSPSAJob Forecast Header";
-#pragma warning restore AL0432
         AnalysisView: Record "Analysis View";
         GeneralLedgerSetup: Record "General Ledger Setup";
+        JobReportingSetup: Record HISJobReportingSetup;
         OutlineAgreementSetup: Record "HISOutline Agreement Setup";
-        AccSchedManagement: Codeunit KVSPSAJobAccSchedManagement;
         JobStatisticMgt: Codeunit "HISJob Statistic Mgt.";
-        DateFilter: Text;
-        UserDateFilter: Text;
-        DateFilterWoStartingDate: Text;
-        EntryNo: Integer;
-        ReportingLayoutTypeChoice: Enum HISReportLayoutTypeChoice;
-        LastReportLayoutType, ReportLayoutType : Enum HISReportLayoutType;
-        ReportingTypeAmtChoice: Decimal;
-        OrderValueLCY: Decimal;
-        AddendumValueLCY: Decimal;
-        PlanOrderValueLCY: Decimal;
-        PlanBonusValueLCY: Decimal;
-        PlanCostsLCY: Decimal;
-        PlanResultLCY: Decimal;
-        PlanResultPerc: Text;
-        ActualOrderValueLCY: Decimal;
+        AccSchedManagement: Codeunit KVSPSAJobAccSchedManagement;
+        AltLayoutVisible: Boolean;
+        Bold_control: Boolean;
+        DoubleUnderline_control: Boolean;
+        Italic_control: Boolean;
+        LineShadowed: Boolean;
+        LineSkipped: Boolean;
+        ShowIntAcc: Boolean;
+        Underline_control: Boolean;
+        UpdateJobAccEntries: Boolean;
+        UseAlternativeLayout: Boolean;
+        JobAccScheduleName: Code[10];
+        JobColumnLayoutName: Code[10];
+        LastClosingDate: Date;
         ActualBonusValueLCY: Decimal;
         ActualCostsLCY: Decimal;
+        ActualOrderValueLCY: Decimal;
         ActualResultLCY: Decimal;
-        ActualResultPerc: Text;
-        ForecastOrderValueLCY: Decimal;
-        ForecastCostsLCY: Decimal;
-        ForecastResultLCY: Decimal;
-        ForecastResultPerc: Text;
-        PreviewTxt: Label 'Forecast %1';
-        NoPreviewTxt: Label 'No Forecast';
+        AddendumValueLCY: Decimal;
+        ColumnValuesDisplayed: Decimal;
         Commitment: Decimal;
-        PlannedCommitment: Decimal;
-        ForeCastTxt: Text;
-        LastClosingDate: Date;
+        ForecastCostsLCY: Decimal;
+        ForecastOrderValueLCY: Decimal;
+        ForecastResultLCY: Decimal;
+        GLIntegrationValue: Decimal;
+        IntAccCreditActual: Decimal;
+        IntAccCreditForecast: Decimal;
+        IntAccCreditPlan: Decimal;
+        IntAccDebitActual: Decimal;
+        IntAccDebitForecast: Decimal;
+        IntAccDebitPlan: Decimal;
         LastClosingAmount: Decimal;
-        InvoicingStatusTxt: Label 'Invoicing Status (%1)';
-        InvStatusCap: Text;
-        ValuePercTxt: Label '%1%';
+        MaxJobResultFullCostFilter: Decimal;
+        MaxRemBudgetFilter: Decimal;
+        MinJobResultFullCostFilter: Decimal;
+        MinRemBudgetFilter: Decimal;
+        OrderValueLCY: Decimal;
+        PlanBonusValueLCY: Decimal;
+        PlanCostsLCY: Decimal;
+        PlannedCommitment: Decimal;
+        PlanOrderValueLCY: Decimal;
+        PlanResultLCY: Decimal;
+        ReportingTypeAmtChoice: Decimal;
+        LastReportLayoutType, ReportLayoutType : Enum HISReportLayoutType;
+        ReportingLayoutTypeChoice: Enum HISReportLayoutTypeChoice;
         ShowErrorKVSPSAJobAccSchCellCalcErrType: Enum KVSPSAJobAccSchCellCalcErrType;
+        EntryNo: Integer;
+        GroupPageBreak: Integer;
+        NextPageGroupNo: Integer;
+        PageGroupNo: Integer;
+        ERRORTxt: Label '* ERROR *';
+        InvoicingStatusTxt: Label 'Invoicing Status (%1)';
+        MillionsTxt: Label '(Millions)';
+        NotAvailableTxt: Label 'Not Available';
+        ThousandsTxt: Label '(Thousands)';
+        ValuePercTxt: Label '%1%';
+        ActualResultPerc: Text;
+        DateFilter: Text;
+        DateFilterWoStartingDate: Text;
         Dim1Filter: Text;
         Dim2Filter: Text;
         Dim3Filter: Text;
         Dim4Filter: Text;
-        ColumnValuesDisplayed: Decimal;
+        ForecastResultPerc: Text;
+        ForeCastTxt: Text;
+        InvStatusCap: Text;
+        PlanResultPerc: Text;
+        UserDateFilter: Text;
         ColumnValuesAsText: Text[30];
         Header: Text[30];
         RoundingHeader: Text[30];
-        Bold_control: Boolean;
-        Italic_control: Boolean;
-        Underline_control: Boolean;
-        DoubleUnderline_control: Boolean;
-        PageGroupNo: Integer;
-        NextPageGroupNo: Integer;
-        LineShadowed: Boolean;
-        LineSkipped: Boolean;
-        ThousandsTxt: Label '(Thousands)';
-        MillionsTxt: Label '(Millions)';
-        ERRORTxt: Label '* ERROR *';
-        NotAvailableTxt: Label 'Not Available';
-        UpdateJobAccEntries: Boolean;
-        GLIntegrationValue: Decimal;
-        GroupPageBreak: Integer;
-        MaxRemBudgetFilter: Decimal;
-        MinRemBudgetFilter: Decimal;
-        MinJobResultFullCostFilter: Decimal;
-        MaxJobResultFullCostFilter: Decimal;
-        UseAlternativeLayout: Boolean;
-        AltLayoutVisible: Boolean;
-        JobColumnLayoutName: Code[10];
-        JobAccScheduleName: Code[10];
-        ShowIntAcc: Boolean;
-        IntAccCreditActual: Decimal;
-        IntAccDebitActual: Decimal;
-        IntAccCreditPlan: Decimal;
-        IntAccDebitPlan: Decimal;
-        IntAccCreditForecast: Decimal;
-        IntAccDebitForecast: Decimal;
 
     internal procedure SetOptions(
         NewDateFilter: Text;
@@ -908,18 +893,20 @@ report 50610 HISJobReporting
     end;
 
     local procedure AddExtEffort(EffortTypePar: Record HISEffortType; PlanAmtPar: Decimal; ActualAmtPar: Decimal)
+    var
+        ForecastCalculations: Codeunit HISForecastCalculations;
     begin
         EffortTypeExternalBuffer.Init();
         EffortTypeExternalBuffer."Entry No." := EntryNo;
         EffortTypeExternalBuffer.Validate("Effort Type Code", EffortTypePar.Code);
 
         EffortTypeExternalBuffer."Plan Total Cost (LCY)" := PlanAmtPar;
-        CalcPriceByQtyTotal(EffortTypeExternalBuffer."Plan Qty.", EffortTypeExternalBuffer."Plan Total Cost (LCY)", EffortTypeExternalBuffer."Plan Unit Cost (LCY)");
+        ForecastCalculations.CalcPriceByQtyTotal(EffortTypeExternalBuffer."Plan Qty.", EffortTypeExternalBuffer."Plan Total Cost (LCY)", EffortTypeExternalBuffer."Plan Unit Cost (LCY)");
 
         EffortTypeExternalBuffer."Actual Total Cost (LCY)" := ActualAmtPar;
-        CalcPriceByQtyTotal(EffortTypeExternalBuffer."Actual Qty.", EffortTypeExternalBuffer."Actual Total Cost (LCY)", EffortTypeExternalBuffer."Actual Unit Cost (LCY)");
+        ForecastCalculations.CalcPriceByQtyTotal(EffortTypeExternalBuffer."Actual Qty.", EffortTypeExternalBuffer."Actual Total Cost (LCY)", EffortTypeExternalBuffer."Actual Unit Cost (LCY)");
 
-        CalcForeCastByEffortType(EffortTypePar, EffortTypeExternalBuffer."Forecast Qty.", EffortTypeExternalBuffer."Forecast Unit Cost (LCY)", EffortTypeExternalBuffer."Forecast Total Cost (LCY)");
+        ForecastCalculations.CalcForeCastByEffortType(Job, EffortTypePar, EffortTypeExternalBuffer."Forecast Qty.", EffortTypeExternalBuffer."Forecast Unit Cost (LCY)", EffortTypeExternalBuffer."Forecast Total Cost (LCY)", DateFilterWoStartingDate);
 
         if EffortTypePar."Use Diff. in Rem Budget" then
             EffortTypeExternalBuffer."Difference (LCY)" := EffortTypeExternalBuffer."Plan Total Cost (LCY)" - EffortTypeExternalBuffer."Actual Total Cost (LCY)"
@@ -930,6 +917,8 @@ report 50610 HISJobReporting
     end;
 
     local procedure AddInHouseEffort(EffortTypePar: Record HISEffortType; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
+    var
+        ForecastCalculations: Codeunit HISForecastCalculations;
     begin
         EffortTypeInternalBuffer.Init();
         EffortTypeInternalBuffer."Entry No." := EntryNo;
@@ -937,17 +926,19 @@ report 50610 HISJobReporting
 
         EffortTypeInternalBuffer."Plan Qty." := PlanQtyPar;
         EffortTypeInternalBuffer."Plan Total Cost (LCY)" := PlanAmtPar;
-        CalcPriceByQtyTotal(EffortTypeInternalBuffer."Plan Qty.", EffortTypeInternalBuffer."Plan Total Cost (LCY)", EffortTypeInternalBuffer."Plan Unit Cost (LCY)");
+        ForecastCalculations.CalcPriceByQtyTotal(EffortTypeInternalBuffer."Plan Qty.", EffortTypeInternalBuffer."Plan Total Cost (LCY)", EffortTypeInternalBuffer."Plan Unit Cost (LCY)");
 
         EffortTypeInternalBuffer."Actual Qty." := ActualQtyPar;
         EffortTypeInternalBuffer."Actual Total Cost (LCY)" := ActualAmtPar;
-        CalcPriceByQtyTotal(EffortTypeInternalBuffer."Actual Qty.", EffortTypeInternalBuffer."Actual Total Cost (LCY)", EffortTypeInternalBuffer."Actual Unit Cost (LCY)");
+        ForecastCalculations.CalcPriceByQtyTotal(EffortTypeInternalBuffer."Actual Qty.", EffortTypeInternalBuffer."Actual Total Cost (LCY)", EffortTypeInternalBuffer."Actual Unit Cost (LCY)");
 
-        CalcForeCastByEffortType(EffortTypePar, EffortTypeInternalBuffer."Forecast Qty.", EffortTypeInternalBuffer."Forecast Unit Cost (LCY)", EffortTypeInternalBuffer."Forecast Total Cost (LCY)");
+        ForecastCalculations.CalcForeCastByEffortType(Job, EffortTypePar, EffortTypeInternalBuffer."Forecast Qty.", EffortTypeInternalBuffer."Forecast Unit Cost (LCY)", EffortTypeInternalBuffer."Forecast Total Cost (LCY)", DateFilterWoStartingDate);
         EffortTypeInternalBuffer.Insert(true);
     end;
 
     local procedure AddSoP(EffortRangePar: Record HISEffortRange; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
+    var
+        ForecastCalculations: Codeunit HISForecastCalculations;
     begin
 
         EffortRangeBuffer.Init();
@@ -956,17 +947,19 @@ report 50610 HISJobReporting
 
         EffortRangeBuffer."Plan Qty." := PlanQtyPar;
         EffortRangeBuffer."Plan Total Cost (LCY)" := PlanAmtPar;
-        CalcPriceByQtyTotal(EffortRangeBuffer."Plan Qty.", EffortRangeBuffer."Plan Total Cost (LCY)", EffortRangeBuffer."Plan Unit Cost (LCY)");
+        ForecastCalculations.CalcPriceByQtyTotal(EffortRangeBuffer."Plan Qty.", EffortRangeBuffer."Plan Total Cost (LCY)", EffortRangeBuffer."Plan Unit Cost (LCY)");
 
         EffortRangeBuffer."Actual Qty." := ActualQtyPar;
         EffortRangeBuffer."Actual Total Cost (LCY)" := ActualAmtPar;
-        CalcPriceByQtyTotal(EffortRangeBuffer."Actual Qty.", EffortRangeBuffer."Actual Total Cost (LCY)", EffortRangeBuffer."Actual Unit Cost (LCY)");
+        ForecastCalculations.CalcPriceByQtyTotal(EffortRangeBuffer."Actual Qty.", EffortRangeBuffer."Actual Total Cost (LCY)", EffortRangeBuffer."Actual Unit Cost (LCY)");
 
-        CalcForeCastSOP(EffortRangePar, EffortRangeBuffer."Forecast Qty.", EffortRangeBuffer."Forecast Unit Cost (LCY)", EffortRangeBuffer."Forecast Total Cost (LCY)");
+        ForecastCalculations.CalcForeCastSOP(Job, EffortRangePar, EffortRangeBuffer."Forecast Qty.", EffortRangeBuffer."Forecast Unit Cost (LCY)", EffortRangeBuffer."Forecast Total Cost (LCY)", DateFilterWoStartingDate);
         EffortRangeBuffer.Insert(true);
     end;
 
     local procedure AddTravelCosts(EffortTypePar: Record HISEffortType; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
+    var
+        ForecastCalculations: Codeunit HISForecastCalculations;
     begin
         EffortTypeTravelCostBuffer.Init();
         EffortTypeTravelCostBuffer."Entry No." := EntryNo;
@@ -974,14 +967,14 @@ report 50610 HISJobReporting
         if not EffortTypePar."Print Amount Only" then
             EffortTypeTravelCostBuffer."Plan Qty." := PlanQtyPar;
         EffortTypeTravelCostBuffer."Plan Total Cost (LCY)" := PlanAmtPar;
-        CalcPriceByQtyTotal(EffortTypeTravelCostBuffer."Plan Qty.", EffortTypeTravelCostBuffer."Plan Total Cost (LCY)", EffortTypeTravelCostBuffer."Plan Unit Cost (LCY)");
+        ForecastCalculations.CalcPriceByQtyTotal(EffortTypeTravelCostBuffer."Plan Qty.", EffortTypeTravelCostBuffer."Plan Total Cost (LCY)", EffortTypeTravelCostBuffer."Plan Unit Cost (LCY)");
 
         if not EffortTypePar."Print Amount Only" then
             EffortTypeTravelCostBuffer."Actual Qty." := ActualQtyPar;
         EffortTypeTravelCostBuffer."Actual Total Cost (LCY)" := ActualAmtPar;
-        CalcPriceByQtyTotal(EffortTypeTravelCostBuffer."Actual Qty.", EffortTypeTravelCostBuffer."Actual Total Cost (LCY)", EffortTypeTravelCostBuffer."Actual Unit Cost (LCY)");
+        ForecastCalculations.CalcPriceByQtyTotal(EffortTypeTravelCostBuffer."Actual Qty.", EffortTypeTravelCostBuffer."Actual Total Cost (LCY)", EffortTypeTravelCostBuffer."Actual Unit Cost (LCY)");
 
-        CalcForeCastByEffortType(EffortTypePar, EffortTypeTravelCostBuffer."Forecast Qty.", EffortTypeTravelCostBuffer."Forecast Unit Cost (LCY)", EffortTypeTravelCostBuffer."Forecast Total Cost (LCY)");
+        ForecastCalculations.CalcForeCastByEffortType(Job, EffortTypePar, EffortTypeTravelCostBuffer."Forecast Qty.", EffortTypeTravelCostBuffer."Forecast Unit Cost (LCY)", EffortTypeTravelCostBuffer."Forecast Total Cost (LCY)", DateFilterWoStartingDate);
         EffortTypeTravelCostBuffer.Insert(true);
     end;
 
@@ -1027,84 +1020,6 @@ report 50610 HISJobReporting
         exit(PSAJobPSPLineLoc."Total Price (LCY)");
     end;
 
-    local procedure CalcForeCastByEffortType(EffortTypePar: Record HISEffortType; var QtyVar: Decimal; var UnitCostVar: Decimal; var TotalCostVar: Decimal)
-    var
-        JobForecastDetailLineLoc: Record HISJobForecastDetailLine;
-    begin
-        QtyVar := 0;
-        UnitCostVar := 0;
-        TotalCostVar := 0;
-        if GlobalKVSPSAJobForecastHeader."No." = '' then
-            exit;
-
-        JobForecastDetailLineLoc.Reset();
-        JobForecastDetailLineLoc.SetRange("Job Forecast No.", GlobalKVSPSAJobForecastHeader."No.");
-        JobForecastDetailLineLoc.SetRange("Effort Type Code", EffortTypePar.Code);
-        JobForecastDetailLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
-        JobForecastDetailLineLoc.CalcSums("H EAC", FCTotalCostWithOhLCY);
-        QtyVar := JobForecastDetailLineLoc."H EAC";
-        TotalCostVar := JobForecastDetailLineLoc.FCTotalCostWithOhLCY;
-        CalcPriceByQtyTotal(QtyVar, TotalCostVar, UnitCostVar);
-    end;
-
-    local procedure CalcForecastCosts(): Decimal
-    var
-#pragma warning disable AL0432 // RollingPlanning
-        KVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line";
-#pragma warning restore AL0432
-    begin
-        KVSPSAJobForecastLine.Reset();
-        KVSPSAJobForecastLine.SetRange("Job Forecast No.", GlobalKVSPSAJobForecastHeader."No.");
-        KVSPSAJobForecastLine.SetRange(Type, KVSPSAJobForecastLine.Type::"Work Package");
-        KVSPSAJobForecastLine.SetFilter("Starting Date", DateFilterWoStartingDate);
-#pragma warning disable AL0432 // RollingPlanning
-        KVSPSAJobForecastLine.CalcSums(HISFCTotalCostWithOhLCY);
-        exit(KVSPSAJobForecastLine.HISFCTotalCostWithOhLCY);
-#pragma warning restore AL0432
-    end;
-
-    local procedure CalcForecastOrderValue(): Decimal
-    var
-#pragma warning disable AL0432
-        JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
-#pragma warning restore AL0432
-    begin
-        JobForecastLineLoc.Reset();
-        JobForecastLineLoc.SetRange("Job Forecast No.", GlobalKVSPSAJobForecastHeader."No.");
-        JobForecastLineLoc.SetRange(Type, JobForecastLineLoc.Type::"Work Package");
-        JobForecastLineLoc.CalcSums("Sales Profit EAC");
-        exit(JobForecastLineLoc."Sales Profit EAC");
-    end;
-
-    local procedure CalcForeCastSOP(EffortRangePar: Record HISEffortRange; var QtyVar: Decimal; var UnitCostVar: Decimal; var TotalCostVar: Decimal)
-    var
-#pragma warning disable AL0432
-        KKVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line";
-#pragma warning restore AL0432
-    begin
-        QtyVar := 0;
-        UnitCostVar := 0;
-        TotalCostVar := 0;
-        if GlobalKVSPSAJobForecastHeader."No." = '' then
-            exit;
-
-        KKVSPSAJobForecastLine.Reset();
-        KKVSPSAJobForecastLine.SetRange("Job Forecast No.", GlobalKVSPSAJobForecastHeader."No.");
-#pragma warning disable AL0432
-        KKVSPSAJobForecastLine.SetRange("HISEffort Range Code", EffortRangePar.Code);
-#pragma warning restore AL0432
-        KKVSPSAJobForecastLine.SetFilter("Starting Date", DateFilterWoStartingDate);
-#pragma warning disable AL0432
-        KKVSPSAJobForecastLine.CalcSums("H EAC", HISFCTotalCostWithOhLCY);
-#pragma warning restore AL0432
-
-        QtyVar := KKVSPSAJobForecastLine."H EAC";
-#pragma warning disable AL0432
-        TotalCostVar := KKVSPSAJobForecastLine.HISFCTotalCostWithOhLCY;
-#pragma warning restore AL0432
-        CalcPriceByQtyTotal(QtyVar, TotalCostVar, UnitCostVar);
-    end;
-
     local procedure CalcInternalAccountingActual(JobNoPar: Code[20]; JobAccNoPar: Code[20]): Decimal
     var
         JobAccountLoc: Record "KVSPSAJob Account";
@@ -1124,45 +1039,6 @@ report 50610 HISJobReporting
             else
                 JobAccountLoc.FieldError("Account Type");
         end;
-    end;
-
-    local procedure CalcInternalAccountingForecast(JobNoPar: Code[20]; JobAccNoPar: Code[20]): Decimal
-    var
-        JobAccountLoc: Record "KVSPSAJob Account";
-    begin
-        if JobAccNoPar = '' then
-            exit(0);
-
-        if not GetJobForecast(Job) then
-            exit;
-
-        JobAccountLoc.Get(JobAccNoPar);
-        case JobAccountLoc."Account Type" of
-            JobAccountLoc."Account Type"::Posting:
-                exit(CalcInternalAccountingFromForecastEntry(JobNoPar, JobAccountLoc."No."));
-            JobAccountLoc."Account Type"::"End-Total", JobAccountLoc."Account Type"::Total:
-                begin
-                    JobAccountLoc.TestField(Totaling);
-                    exit(CalcInternalAccountingFromForecastEntry(JobNoPar, JobAccountLoc.Totaling));
-                end;
-            else
-                JobAccountLoc.FieldError("Account Type");
-        end;
-    end;
-
-    local procedure CalcInternalAccountingFromForecastEntry(JobNoPar: Code[20]; JobAccNoFilterPar: Text): Decimal
-    var
-#pragma warning disable AL0432  // TODO Forecast: - Rolling Planning
-        JobForecastEntry: Record HISJobForecastEntry;
-#pragma warning restore AL0432
-    begin
-        JobForecastEntry.Reset();
-        JobForecastEntry.SetCurrentKey("Job No.", "Job Account No.");
-        JobForecastEntry.SetRange("Job No.", JobNoPar);
-        JobForecastEntry.SetFilter("Job Account No.", JobAccNoFilterPar);
-        JobForecastEntry.SetFilter(Date, DateFilterWoStartingDate);
-        JobForecastEntry.CalcSums(TotalCostWithOverheadLCY);
-        exit(-JobForecastEntry.TotalCostWithOverheadLCY);
     end;
 
     local procedure CalcInternalAccountingFromJobAccountEntry(JobNoPar: Code[20]; JobAccNoFilterPar: Text): Decimal
@@ -1214,6 +1090,8 @@ report 50610 HISJobReporting
     end;
 
     local procedure CalcInternalAccountingValues(JobNoPar: Code[20])
+    var
+        ForecastCalculations: Codeunit HISForecastCalculations;
     begin
         IntAccDebitActual := 0;
         IntAccCreditActual := 0;
@@ -1238,8 +1116,8 @@ report 50610 HISJobReporting
         IntAccCreditActual := CalcInternalAccountingActual(JobNoPar, JobReportingSetup."Internal Accounting Credit");
         IntAccDebitPlan := CalcInternalAccountingPlan(JobNoPar, JobReportingSetup."Internal Accounting Debit");
         IntAccCreditPlan := CalcInternalAccountingPlan(JobNoPar, JobReportingSetup."Internal Accounting Credit");
-        IntAccDebitForecast := CalcInternalAccountingForecast(JobNoPar, JobReportingSetup."Internal Accounting Debit");
-        IntAccCreditForecast := CalcInternalAccountingForecast(JobNoPar, JobReportingSetup."Internal Accounting Credit");
+        IntAccDebitForecast := ForecastCalculations.CalcInternalAccountingForecast(Job, JobReportingSetup."Internal Accounting Debit", DateFilterWoStartingDate);
+        IntAccCreditForecast := ForecastCalculations.CalcInternalAccountingForecast(Job, JobReportingSetup."Internal Accounting Credit", DateFilterWoStartingDate);
     end;
 
     local procedure CalcPlanCosts(JobPar: Record Job) TotalRetVal: Decimal
@@ -1286,15 +1164,6 @@ report 50610 HISJobReporting
                 until PSAJobBudgetLineLoc.Next() = 0;
         until EffortTypeLoc.Next() = 0;
         exit(PlannedCommitRetVal);
-    end;
-
-    local procedure CalcPriceByQtyTotal(QtyPar: Decimal; TotalPar: Decimal; var UnitVar: Decimal)
-    begin
-        if QtyPar <> 0 then
-            UnitVar := TotalPar / QtyPar
-        else
-            UnitVar := 0;
-        UnitVar := Round(UnitVar, 0.01);
     end;
 
     local procedure CalcResult(SalePar: Decimal; CostPar: Decimal; var ResultVar: Decimal; var ResultPercVar: Text)
@@ -1406,16 +1275,6 @@ report 50610 HISJobReporting
             JobColumnLayoutName := JobReportingSetup."Alt. Job Column Layout Name";
             JobAccScheduleName := JobReportingSetup."Alt. Job Acc. Schedule Name";
         end;
-    end;
-
-    local procedure GetJobForecast(JobPar: Record Job): Boolean
-    begin
-        Clear(GlobalKVSPSAJobForecastHeader);
-        GlobalKVSPSAJobForecastHeader.Reset();
-        GlobalKVSPSAJobForecastHeader.SetCurrentKey("Job No.", "Forecast Status", "Release Date");
-        GlobalKVSPSAJobForecastHeader.SetRange("Job No.", JobPar."No.");
-        GlobalKVSPSAJobForecastHeader.SetRange("Forecast Status", GlobalKVSPSAJobForecastHeader."Forecast Status"::Released);
-        exit(GlobalKVSPSAJobForecastHeader.FindLast());
     end;
 
     local procedure GetReportingType()

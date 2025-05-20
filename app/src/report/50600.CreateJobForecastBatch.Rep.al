@@ -1,5 +1,4 @@
 report 50600 HISCreateJobForecastBatch
-
 {
     ApplicationArea = All;
     Caption = 'Create Job Forecast Batch';

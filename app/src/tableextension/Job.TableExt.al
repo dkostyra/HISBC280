@@ -148,6 +148,7 @@ tableextension 50038 HISJob extends Job
         {
             Caption = 'Forecast Finished';
             DataClassification = CustomerContent;
+            Editable = false;
         }
         field(50008; HISPriority; Option)
         {
@@ -260,7 +261,8 @@ tableextension 50038 HISJob extends Job
         {
             Caption = 'Job Phase';
             DataClassification = CustomerContent;
-            TableRelation = HISAttribute.Code where("Table No." = const(167));
+            TableRelation = HISAttribute.Code where(
+                "Table No." = const(Database::Job));
         }
         field(50052; HISStrategy; Text[250])
         {
@@ -763,6 +765,7 @@ tableextension 50038 HISJob extends Job
         Job.FilterGroup := 2;
         Job.SetRecFilter();
         Job.FilterGroup := 0;
+
         Page.RunModal(Page::HISJobForecastWizard, Job);
     end;
 

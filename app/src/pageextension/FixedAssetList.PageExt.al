@@ -35,7 +35,7 @@ pageextension 50124 "HISFixed Asset List" extends "Fixed Asset List"
     {
         addafter(Statistics)
         {
-            action("HISEquipment Card")
+            action(HISEquipmentCard)
             {
                 ApplicationArea = All;
                 Caption = 'Equipment Card';
@@ -61,9 +61,7 @@ pageextension 50124 "HISFixed Asset List" extends "Fixed Asset List"
         }
         addfirst(Category_Process)
         {
-            actionref("HISEquipment Card_Promoted"; "HISEquipment Card")
-            {
-            }
+            actionref(HISEquipmentCard_Promoted; HISEquipmentCard) { }
         }
     }
 

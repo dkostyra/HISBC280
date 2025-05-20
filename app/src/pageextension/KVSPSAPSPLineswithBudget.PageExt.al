@@ -214,26 +214,12 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
     }
     actions
     {
-        addafter(BudgetResources)
-        {
-            action(HISForecastEntries)
-            {
-                Caption = 'Job Forecast Entries';
-                ApplicationArea = All;
-                Image = Entries;
-#pragma warning disable AL0432 // TODO HIS Forecast  Replace by Rolling Planning
-                RunObject = page "HISJob Forecast Entries";
-#pragma warning restore AL0432
-                RunPageView = sorting("Job No.");
-                RunPageLink = "Job No." = field("No.");
-            }
-        }
         addlast(Processing)
         {
             group(HISHoermann)
             {
                 Caption = 'Hörmann', Locked = true;
-                action("HISEPlan BOM Import")
+                action(HISEPlanBOMImport)
                 {
                     ApplicationArea = All;
                     Caption = 'EPlan Stückliste Import';
@@ -257,11 +243,11 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
                     trigger OnAction()
                     var
                         Job: Record Job;
-                        JobReportingSubscribers: Codeunit "HISJob Reporting Subscribers";
+                        JobReportingMgt: Codeunit HISJobReportingMgt;
                     begin
                         Rec.TestField("Job No.");
                         Job.Get(Rec."Job No.");
-                        JobReportingSubscribers.PrintJobReporting(Job);
+                        JobReportingMgt.PrintJobReporting(Job);
                     end;
                 }
                 action(HISJobCosts)
@@ -290,15 +276,11 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
         }
         addfirst(Category_Report)
         {
-            actionref(HISJobReporting_Promoted; HISJobReporting)
-            {
-            }
+            actionref(HISJobReporting_Promoted; HISJobReporting) { }
         }
         addlast(Category_Report)
         {
-            actionref(HISJobCosts_Promoted; HISJobCosts)
-            {
-            }
+            actionref(HISJobCosts_Promoted; HISJobCosts) { }
         }
     }
 

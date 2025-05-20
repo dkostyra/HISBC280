@@ -1,7 +1,6 @@
 page 50076 "HISPurch. Order Lines HLG"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
     Caption = 'Purch. Order Lines';
     DeleteAllowed = false;
     InsertAllowed = false;
@@ -9,6 +8,7 @@ page 50076 "HISPurch. Order Lines HLG"
     SourceTable = "Purchase Line";
     SourceTableView = sorting("Document Type", "Document No.", "Line No.")
                       where("Document Type" = const(Order));
+    UsageCategory = Lists;
 
     layout
     {
@@ -276,7 +276,7 @@ page 50076 "HISPurch. Order Lines HLG"
                 {
                     Caption = 'Item Availability by';
                     Image = ItemAvailability;
-                    action("Event")
+                    action(EventAction)
                     {
                         Caption = 'Event';
                         Image = "Event";
@@ -296,7 +296,7 @@ page 50076 "HISPurch. Order Lines HLG"
                             PurchAvailabilityMgt.ShowItemAvailabilityFromPurchLine(Rec, Enum::"Item Availability Type"::Period);
                         end;
                     }
-                    action("Variant")
+                    action(Variant)
                     {
                         Caption = 'Variant';
                         Image = ItemVariant;
@@ -317,7 +317,7 @@ page 50076 "HISPurch. Order Lines HLG"
                             PurchAvailabilityMgt.ShowItemAvailabilityFromPurchLine(Rec, Enum::"Item Availability Type"::Location);
                         end;
                     }
-                    action("BOM Level")
+                    action(BOMLevel)
                     {
                         Caption = 'BOM Level';
                         Image = BOMLevel;
@@ -328,7 +328,7 @@ page 50076 "HISPurch. Order Lines HLG"
                         end;
                     }
                 }
-                action("Reservation Entries")
+                action(ReservationEntries)
                 {
                     AccessByPermission = tabledata Item = R;
                     Caption = 'Reservation Entries';
@@ -339,7 +339,7 @@ page 50076 "HISPurch. Order Lines HLG"
                         Rec.ShowReservationEntries(true);
                     end;
                 }
-                action("Item Tracking Lines")
+                action(ItemTrackingLines)
                 {
                     Caption = 'Item Tracking Lines';
                     Image = ItemTrackingLines;
@@ -362,7 +362,7 @@ page 50076 "HISPurch. Order Lines HLG"
                         Rec.ShowDimensions();
                     end;
                 }
-                action("Co&mments")
+                action(Comments)
                 {
                     Caption = 'Comments';
                     Image = ViewComments;
@@ -395,42 +395,17 @@ page 50076 "HISPurch. Order Lines HLG"
                         Rec.ShowDeferrals(PurchHeader."Posting Date", PurchHeader."Currency Code")
                     end;
                 }
-                // action("Navigate Doc. Proc. ID")
-                // {
-                //     Caption = 'Navigate Doc. Proc. ID';
-                //     Image = Navigate;
-
-                //     trigger OnAction()
-                //     begin
-                //         NavigateDocProcID;
-                //     end;
-                // }
-                // action("S&ubcontracting Tracking")
-                // {
-                //     Caption = 'Subcontracting Tracking';
-                //     Image = SubcontractingWorksheet;
-                //     Visible = false;
-
-                //     trigger OnAction()
-                //     begin
-                //         // start kfw03.usc
-                //         ShowSubcontrTracking;
-                //         // stop kfw03.usc
-                //     end;
-                // }
-                action("Order C&onfirmations")
+                action(OrderConfirmations)
                 {
                     Caption = 'Order Confirmations';
                     Image = Documents;
 
                     trigger OnAction()
                     begin
-                        // start KFW14.MS
                         ShowPurchOrderConfirmations();
-                        // stop KFW14.MS
                     end;
                 }
-                action("&Beginning Text")
+                action(BeginningText)
                 {
                     Caption = 'Beginning Text';
                     Image = BeginningText;
@@ -443,101 +418,58 @@ page 50076 "HISPurch. Order Lines HLG"
                         // stop Kfw06.MS
                     end;
                 }
-                action("&Ending Text")
+                action(EndingText)
                 {
                     Caption = 'Ending Text';
                     Image = EndingText;
 
                     trigger OnAction()
                     begin
-                        // start kfw06.MS
-                        //ShowPurchDocText(1);  // 1: Ending Text
                         ShowPurchDocText(Enum::KVSKBATextPosition::"After Text");
-                        // stop Kfw06.MS
                     end;
                 }
-                action("Equipment Card")
+                action(EquipmentCard)
                 {
                     Caption = 'Equipment Card';
                     Image = MaintenanceRegistrations;
 
                     trigger OnAction()
                     var
-                        rEq: Record HISEquipment;
+                        Equipment: Record HISEquipment;
                     begin
-                        // HIS215.DAKO++
-                        rEq.InsertFromPurchOrder(Rec);
-                        // HIS215.DAKO--
+                        Equipment.InsertFromPurchOrder(Rec);
                     end;
                 }
                 group("Price/Dis&count Calculation")
                 {
                     Caption = 'Price/Discount Calculation';
                     Image = LineDiscount;
-                    action("&Price")
+                    action(Price)
                     {
                         Caption = 'Price';
                         Image = Price;
 
                         trigger OnAction()
                         begin
-                            // start kfw10.MS
                             ShowPurchPriceDiscCalc(0);  // 0: LineType::Price
-                            // stop kfw10.MS
                         end;
                     }
-                    action("&Line Discount")
+                    action(LineDiscount)
                     {
                         Caption = 'Line Discount';
                         Image = Discount;
 
                         trigger OnAction()
                         begin
-                            // start kfw10.MS
-                            ShowPurchPriceDiscCalc(1);  // 1: LineType::Line Discount
-                            // stop kfw10.MS
+                            ShowPurchPriceDiscCalc(1);
                         end;
                     }
                 }
-                // action("Purch. Inv. Ledger Entries")
-                // {
-                //     Caption = 'Purch. Inv. Ledger Entries';
-                //     Image = Entry;
-
-                //     trigger OnAction()
-                //     begin
-                //         ShowPurchInvLederEntries;
-                //     end;
-                // }
-                // action("Purchase Line Job Split")
-                // {
-                //     Caption = 'Purchase Line Job Split';
-                //     Image = Splitlines;
-
-                //     trigger OnAction()
-                //     begin
-                //         // Start psa22.ms
-                //         ShowPurchLineJobSplit;
-                //         // Stop psa22.ms
-                //     end;
-                // }
             }
             group("F&unctions")
             {
                 Caption = 'Functions';
                 Image = "Action";
-                // action("&Update Direct Unit Costs and Line Discounts")
-                // {
-                //     Caption = 'Update Direct Unit Costs and Line Discounts';
-                //     Image = RefreshDiscount;
-
-                //     trigger OnAction()
-                //     begin
-                //         // start TKFW15.MS
-                //         NewCalcDUnitCostLineDisc();
-                //         // stop TKFW15.MS
-                //     end;
-                // }
                 action(ExplodeBOMs)
                 {
                     AccessByPermission = tabledata "BOM Component" = R;
@@ -590,38 +522,9 @@ page 50076 "HISPurch. Order Lines HLG"
 
                     trigger OnAction()
                     begin
-                        // start KFW14.MS
                         CreatePurchOrderConfirmations();
-                        // stop KFW14.MS
                     end;
                 }
-                // group("Get &Work Package")
-                // {
-                //     Caption = 'Get Work Package';
-                //     Image = TransferToLines;
-                //     action("For &current Line")
-                //     {
-                //         Caption = 'For current Line';
-                //         Ellipsis = true;
-                //         Image = TransferToLines;
-
-                //         trigger OnAction()
-                //         begin
-                //             GetActivity;
-                //         end;
-                //     }
-                //     action("For &marked Lines")
-                //     {
-                //         Caption = 'For marked Lines';
-                //         Ellipsis = true;
-                //         Image = TransferToLines;
-
-                //         trigger OnAction()
-                //         begin
-                //             GetActivityForMarkedLines;
-                //         end;
-                //     }
-                // }
             }
             group("O&rder")
             {
@@ -631,7 +534,7 @@ page 50076 "HISPurch. Order Lines HLG"
                 {
                     Caption = 'Drop Shipment';
                     Image = Delivery;
-                    action("Sales &Order")
+                    action(SalesOrder)
                     {
                         AccessByPermission = tabledata "Sales Shipment Header" = R;
                         Caption = 'Sales Order';
@@ -643,7 +546,7 @@ page 50076 "HISPurch. Order Lines HLG"
                         end;
                     }
                 }
-                group("Speci&al Order")
+                group(SpecialOrder)
                 {
                     Caption = 'Special Order';
                     Image = SpecialOrder;
@@ -675,16 +578,15 @@ page 50076 "HISPurch. Order Lines HLG"
 
     var
         PurchHeader: Record "Purchase Header";
-        PurchAvailabilityMgt: Codeunit "Purch. Availability Mgt.";
         PurchaseProc: Codeunit KVSKBAPurchaseLib;
         PurchasePrice: Codeunit KVSKBAPurchasePriceLib;
+        PurchAvailabilityMgt: Codeunit "Purch. Availability Mgt.";
         TransferExtendedText: Codeunit "Transfer Extended Text";
         Text001: Label 'You cannot use the Explode BOM function because a prepayment of the purchase order has been invoiced.';
-        VendorName: Text[100];
         DocNoFilter: Text;
+        VendorName: Text[100];
         JobNoFilter: Text[250];
         VendNoFilter: Text[250];
-
 
     internal procedure ApproveCalcInvDisc()
     begin
@@ -694,49 +596,28 @@ page 50076 "HISPurch. Order Lines HLG"
     internal procedure NewCalcDUCostLDiscPurchLines(var purchLineVar: Record "Purchase Line")
 
     var
-
         TempPriceCalcBufferLoc: Record KVSKBASalesPurchPriceCalcBuf temporary;
-
         PurchHeaderLoc: Record "Purchase Header";
-
         OldPurchLineLoc: Record "Purchase Line";
-
         PurchSetupLoc: Record "Purchases & Payables Setup";
-
         PurchPriceCalcLibLoc: Codeunit KVSKBAPurchPriceCalcLib;
-
     begin
-
         // This function is used in some subpages of table 39. It starts a new calculation of "Direct Unit Cost" and
-
         // "Line Discount %" of the marked lines of the page (records in variable purchLineVar)
-
         if purchLineVar.FindSet(true) then begin
-
             PurchSetupLoc.Get();
-
             purchLineVar.TestField("Document No.");
-
             PurchHeaderLoc.Get(purchLineVar."Document Type", purchLineVar."Document No.");
-
             // TempPriceCalcBufferLoc is used to collect all combinations of "Item No.", "Variant Code" etc.
-
             // for which direct unit costs and line discounts must be updated
-
             TempPriceCalcBufferLoc.Reset();
-
             TempPriceCalcBufferLoc.DeleteAll();
 
             repeat
-
                 if (purchLineVar.Type <> purchLineVar.Type::" ") and
-
                    (purchLineVar."No." <> '') and
-
                    (purchLineVar."Blanket Order No." = '')
-
                 then begin
-
                     OldPurchLineLoc := purchLineVar;
 
                     NewCalcDUCostLDiscPurchLine(purchLineVar, OldPurchLineLoc);
@@ -744,43 +625,28 @@ page 50076 "HISPurch. Order Lines HLG"
                     purchLineVar.Modify(true);
 
                     if PurchSetupLoc.KVSKBAImmedDirUnitCostUpdate and
-
                        (purchLineVar.Type = purchLineVar.Type::Item) and
-
                        (purchLineVar."No." <> '') and
-
                        (not (purchLineVar."Document Type" in
-
                              [purchLineVar."Document Type"::"Return Order", purchLineVar."Document Type"::"Credit Memo"]))
-
                     then
-
                         // Collect in TempPriceCalcBufferLoc all combinations of "Item No.", "Variant Code" etc.
-
                         // for which direct unit costs and line discounts must be updated
-
                         PurchPriceCalcLibLoc.CollectOtherItemsOfPurchDoc(
-
-                          PurchHeaderLoc, purchLineVar, true, // TRUE = Include combination of purchLineVar
-
-                          TempPriceCalcBufferLoc, false); // FALSE = Do not delete all buffer records
+                            PurchHeaderLoc, purchLineVar, true, // TRUE = Include combination of purchLineVar
+                            TempPriceCalcBufferLoc, false); // FALSE = Do not delete all buffer records
                 end;
             until purchLineVar.Next() = 0;
 
             TempPriceCalcBufferLoc.Reset();
 
             if TempPriceCalcBufferLoc.FindSet() then begin
-
                 repeat
-
                     // For the combination of "Item No.", "Variant Code" etc., update direct unit cost and
-
                     // line discount of all document lines
 
-#pragma warning disable AL0432
-
+#pragma warning disable AL0432 // OldPriceLogic
                     PurchPriceCalcLibLoc.UpdateItemPurchLinesDirectUnitCost(TempPriceCalcBufferLoc, PurchHeaderLoc);
-
 #pragma warning restore AL0432
                 until TempPriceCalcBufferLoc.Next() = 0;
 
@@ -936,5 +802,4 @@ page 50076 "HISPurch. Order Lines HLG"
         PurchaseLine.Description := OriginalRecLoc.Description;
         PurchaseLine."Description 2" := OriginalRecLoc."Description 2";
     end;
-
 }

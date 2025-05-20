@@ -1,7 +1,6 @@
 page 50800 "HISOutline Agreement Setup"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
     // ---------------------------------------------------------------
     // KUMAVISION
     // ---------------------------------------------------------------
@@ -13,6 +12,7 @@ page 50800 "HISOutline Agreement Setup"
     DeleteAllowed = false;
     InsertAllowed = false;
     SourceTable = "HISOutline Agreement Setup";
+    UsageCategory = Administration;
 
     layout
     {
@@ -64,7 +64,7 @@ page 50800 "HISOutline Agreement Setup"
     {
         area(Processing)
         {
-            action("Startup Order &Flow Statistic")
+            action(StartupOrderFlowStatistic)
             {
                 Caption = 'Startup Order Flow Statistic';
                 Image = Setup;

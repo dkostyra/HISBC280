@@ -148,7 +148,6 @@ codeunit 50113 HISDMSStorageMgt
         RelatedAdvancePlanningEntry.SetRange("HISCustomer Reference No.", AdvancePlanningEntry."HISCustomer Reference No.");
         if not RelatedAdvancePlanningEntry.FindSet() then
             exit;
-
         repeat
             AddValueToResult(Result, Format(RelatedAdvancePlanningEntry."Entry No."));
         until RelatedAdvancePlanningEntry.Next() = 0;
@@ -208,11 +207,9 @@ codeunit 50113 HISDMSStorageMgt
         AdvancePlanningEntry.SetRange("HISGuarantee Statement No.", GuaranteeStatement."No.");
         if not AdvancePlanningEntry.FindSet() then
             exit;
-
         repeat
             if Result <> '' then
                 Result += GetMultiValueSeperator();
-
             Result += Format(AdvancePlanningEntry."Entry No.");
         until AdvancePlanningEntry.Next() = 0;
     end;
@@ -364,24 +361,18 @@ codeunit 50113 HISDMSStorageMgt
         SourceTable.SetTable(PurchCrMemoHeader);
         if PurchCrMemoHeader."No." <> '' then
             AddValueToResult(Result, PurchCrMemoHeader."No.");
-
         if PurchCrMemoHeader."Return Order No." <> '' then
             AddValueToResult(Result, PurchCrMemoHeader."Return Order No.");
-
         if PurchCrMemoHeader."Pre-Assigned No." <> '' then
             AddValueToResult(Result, PurchCrMemoHeader."Pre-Assigned No.");
-
         PurchCrMemoLine.SetRange("Document No.", PurchCrMemoHeader."No.");
         if not PurchCrMemoLine.FindSet() then
             exit;
-
         repeat
             if PurchCrMemoLine."Order No." <> '' then
                 AddValueToResult(Result, PurchCrMemoLine."Order No.");
-
             if PurchCrMemoLine."Return Shipment No." <> '' then
                 AddValueToResult(Result, PurchCrMemoLine."Return Shipment No.");
-
             if PurchCrMemoLine."Blanket Order No." <> '' then
                 AddValueToResult(Result, PurchCrMemoLine."Blanket Order No.");
         until PurchCrMemoLine.Next() = 0;
@@ -749,7 +740,6 @@ codeunit 50113 HISDMSStorageMgt
     var
         defaultSearchDefinition: Record KVSDMSDocSearchDefinition;
         StorageDefintion: Record KVSDMSStorageDefinition;
-        PurchSubform: Page "Purch. Invoice Subform";
         RecRef: RecordRef;
         NoDefaultSearchDefinitionErr: Label 'No matching default Search Definition found.';
     begin

@@ -81,7 +81,7 @@ codeunit 50142 HISMasterDocReportMgt
             CompanyInformation."Fax No." := HISCompanyLocation."Fax No.";
             CompanyInformation."Country/Region Code" := HISCompanyLocation."Country/Region Code";
             CompanyInformation."E-Mail" := HISCompanyLocation."E-Mail";
-#pragma warning disable AL0432 // TODO HIS- Remove Pragma with BC 27
+#pragma warning disable AL0432 // TODO Remove with BC 2x
             CompanyInformation."Home Page" := CopyStr(HISCompanyLocation."Home Page", 1, MaxStrLen(CompanyInformation."Home Page"));
 #pragma warning restore AL0432
             CompanyInformation.KVSKBALetterShortAddress := CopyStr(HISCompanyLocation."Letter Short Address", 1, 80);

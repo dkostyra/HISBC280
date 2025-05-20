@@ -68,7 +68,7 @@ pageextension 50162 "HISPurchase Order List" extends "Purchase Order List"
     {
         addafter("Co&mments")
         {
-            action("HISLine List")
+            action(HISLineList)
             {
                 ApplicationArea = All;
                 Caption = 'Line List';

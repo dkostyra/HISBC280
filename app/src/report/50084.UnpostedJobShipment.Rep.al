@@ -52,7 +52,7 @@ report 50084 "HIS Unposted Job - Shipment"
                     column(CompanyInfo__E_Mail_Caption; CompanyInfo__E_Mail_CaptionLbl) { }
                     column(CompanyInfo__Fax_No__; CompanyInfo."Fax No.") { }
                     column(CompanyInfo__Fax_No__Caption; CompanyInfo__Fax_No__CaptionLbl) { }
-#pragma warning disable AL0432
+#pragma warning disable AL0432 // Remove with BC 2x
                     column(CompanyInfo__Home_Page_; CompanyInfo."Home Page") { }
 #pragma warning restore AL0432
                     column(CompanyInfo__Home_Page_Caption; CompanyInfo__Home_Page_CaptionLbl) { }
@@ -551,17 +551,17 @@ report 50084 "HIS Unposted Job - Shipment"
 
                             trigger OnPreDataItem()
                             begin
-                                //start psa05.rd
                                 if not FooterText."Job Document" then
                                     CurrReport.Skip();
-                                //stop psa05.rd
                             end;
                         }
                         dataitem("Reservation Entry"; "Reservation Entry")
                         {
                             DataItemLink = "Source Subtype" = field("Document Type"), "Source ID" = field("Document No."), "Source Ref. No." = field("Line No.");
                             DataItemLinkReference = "Job Document Line";
-                            DataItemTableView = sorting("Source Type", "Source Subtype", "Source ID", "Source Batch Name", "Source Prod. Order Line", "Source Ref. No.", "Reservation Status", "Expected Receipt Date") where("Source Type" = const(5025921), "Item Tracking" = filter(> None));
+                            DataItemTableView =
+                                sorting("Source Type", "Source Subtype", "Source ID", "Source Batch Name", "Source Prod. Order Line", "Source Ref. No.", "Reservation Status", "Expected Receipt Date")
+                                where("Source Type" = const(Database::"KVSPSAJob Document Line"), "Item Tracking" = filter(> None));
                             column(PrintReservationEntryHeader; PrintReservationEntryHeader) { }
                             column(Qty_in_UnitOfMeasure; ("Qty. to Handle (Base)" / "Qty. per Unit of Measure") * -1) { }
                             column(Reservation_Entry__Lot_No__; "Lot No.") { }

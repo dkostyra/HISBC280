@@ -606,14 +606,14 @@ pageextension 50212 HISKVSPSAJobEvalTemplateList extends "KVSPSAJob Eval. Templa
             {
                 Caption = 'Job-Template';
                 Image = Template;
-                action("HISDelete Job Eval. Templates")
+                action(HISDeleteJobEvalTemplates)
                 {
                     ApplicationArea = All;
                     Caption = 'Delete Job Eval. Templates';
                     Image = Delete;
                     RunObject = report "HISDelete Job Eval. Templates";
                 }
-                action("HISExcel Export")
+                action(HISExcelExport)
                 {
                     ApplicationArea = All;
                     Caption = 'Excel Export';
@@ -624,9 +624,7 @@ pageextension 50212 HISKVSPSAJobEvalTemplateList extends "KVSPSAJob Eval. Templa
         }
         addlast(Category_Process)
         {
-            actionref("HISDelete Job Eval. Templates_Promoted"; "HISDelete Job Eval. Templates")
-            {
-            }
+            actionref(HISDeleteJobEvalTemplates_Promoted; HISDeleteJobEvalTemplates) { }
         }
     }
 

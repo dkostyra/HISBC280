@@ -39,7 +39,6 @@ report 50075 "HISHBP PSA Job PSP Costs"
             column(PSA_Job_PSP_Header_Description; Description) { }
             column(Resource_Name; Resource.Name) { }
             column(Text001; Text001) { }
-            column(Text001_________FORMAT_CurrReport_PAGENO_; Text001 + ' ' + Format(CurrReport.PageNo())) { }
             dataitem("PSA Job PSP Line"; KVSPSAJobPSPLine)
             {
                 CalcFields = "Subtotal Total Qty.";

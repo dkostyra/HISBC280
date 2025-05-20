@@ -10,7 +10,6 @@ page 50202 "Incoming HR Cockpit Data Card"
     SourceTable = HISSAPIncomingHRCockpitDataHdr;
     UsageCategory = Documents;
 
-
     layout
     {
         area(Content)
@@ -36,7 +35,7 @@ page 50202 "Incoming HR Cockpit Data Card"
     {
         area(Navigation)
         {
-            action("Incoming HR Data Error List")
+            action(IncomingHRDataErrorList)
             {
                 Caption = 'Incoming HR Data Error List';
                 Image = Log;
@@ -100,7 +99,7 @@ page 50202 "Incoming HR Cockpit Data Card"
             {
                 Caption = 'General', Comment = 'Generated from the PromotedActionCategories property index 3.';
 
-                actionref("Incoming HR Data Error List_Promoted"; "Incoming HR Data Error List") { }
+                actionref(IncomingHRDataErrorList_Promoted; IncomingHRDataErrorList) { }
             }
         }
     }
@@ -109,7 +108,7 @@ page 50202 "Incoming HR Cockpit Data Card"
     var
         UserSetup: Record "User Setup";
     begin
-        if not UserSetup.GET(UserId) then
+        if not UserSetup.Get(UserId) then
             exit;
         UserSetup.TestField("HISSAP Interface Administrator");
     end;

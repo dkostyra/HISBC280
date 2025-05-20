@@ -317,7 +317,7 @@ codeunit 50159 HISUpgradeStep2
                 PayLine."Invoice Line No." := AdvLine."Source Line No.";
                 PayLine."Invoice No." := AdvLine."Advance Invoice No.";
                 PayLine."Invoice Type" := PayLine."Invoice Type"::"G/L Account";
-#pragma warning disable AL0432
+#pragma warning disable AL0432 // TODO HIS - das eigene Feld ist pending? 
                 PayLine."HISG/L Account No." := AdvLine."HISG/L Account No.";
 #pragma warning restore
                 PayLine."Is Milestone" := AdvLine."KVSPSAADVMilestone passed";
@@ -355,7 +355,6 @@ codeunit 50159 HISUpgradeStep2
                     PayLine."WP Description" := WorkPackage.Description;
                 PayLine."HISCustomer Reference No." := AdvLine."HISCustomer Reference No.";
                 PayLine."HISDescription 2" := AdvLine."Description 2";
-                PayLine."HISG/L Account No." := AdvLine."HISG/L Account No.";
                 PayLine."HISGuarantee Statement No." := AdvLine."HISGuarantee Statement No.";
                 PayLine."HISMilestone Date" := AdvLine."HISMilestone Date";
                 PayLine."HISMilestone UserID" := AdvLine."HISMilestone UserID";
