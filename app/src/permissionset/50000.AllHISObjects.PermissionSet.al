@@ -256,7 +256,7 @@ permissionset 50000 HISAllHISObjects
         codeunit HISJobEvaluationMgt = X,
         codeunit HISJobEvaluationTemplateMgt = X,
         codeunit "HISJob Posting Approval Mgt." = X,
-        codeunit "HISJob Reporting Subscribers" = X,
+        codeunit HISJobReportingMgt = X,
         codeunit "HISJob Statistic Mgt." = X,
         codeunit HISJobStatusBudgetModifCheck = X,
         codeunit HISKVSKBAComLib = X,

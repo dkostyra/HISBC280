@@ -243,11 +243,11 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
                     trigger OnAction()
                     var
                         Job: Record Job;
-                        JobReportingSubscribers: Codeunit "HISJob Reporting Subscribers";
+                        JobReportingMgt: Codeunit HISJobReportingMgt;
                     begin
                         Rec.TestField("Job No.");
                         Job.Get(Rec."Job No.");
-                        JobReportingSubscribers.PrintJobReporting(Job);
+                        JobReportingMgt.PrintJobReporting(Job);
                     end;
                 }
                 action(HISJobCosts)

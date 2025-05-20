@@ -1,4 +1,4 @@
-codeunit 50610 "HISJob Reporting Subscribers"
+codeunit 50610 HISJobReportingMgt
 {
     procedure PrintProjectLblConstrFolder(var JobVar: Record Job)
     var

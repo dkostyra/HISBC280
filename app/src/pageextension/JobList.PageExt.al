@@ -524,9 +524,9 @@ pageextension 50038 HISJobList extends "Job List"
 
                     trigger OnAction()
                     var
-                        JobReportingSubscribers: Codeunit "HISJob Reporting Subscribers";
+                        JobReportingMgt: Codeunit HISJobReportingMgt;
                     begin
-                        JobReportingSubscribers.PrintJobReporting(Rec);
+                        JobReportingMgt.PrintJobReporting(Rec);
                     end;
                 }
                 action(HISDirectoryContrMgt)
@@ -536,9 +536,9 @@ pageextension 50038 HISJobList extends "Job List"
                     Image = "Report";
                     trigger OnAction()
                     var
-                        HISJobReportingSubscribers: Codeunit "HISJob Reporting Subscribers";
+                        JobReportingMgt: Codeunit HISJobReportingMgt;
                     begin
-                        HISJobReportingSubscribers.PrintDirectoryConstrMgt(Rec);
+                        JobReportingMgt.PrintDirectoryConstrMgt(Rec);
                     end;
                 }
                 action(HISOrderOpening)

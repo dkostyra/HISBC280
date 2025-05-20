@@ -1302,9 +1302,9 @@ page 50013 "HISJob Cockpit"
 
                     trigger OnAction()
                     var
-                        HISJobReportingSubscribers: Codeunit "HISJob Reporting Subscribers";
+                        JobReportingMgt: Codeunit HISJobReportingMgt;
                     begin
-                        HISJobReportingSubscribers.PrintDirectoryConstrMgt(Rec);
+                        JobReportingMgt.PrintDirectoryConstrMgt(Rec);
                     end;
                 }
                 action(HISProjectLabelConstr)
@@ -1314,9 +1314,9 @@ page 50013 "HISJob Cockpit"
 
                     trigger OnAction()
                     var
-                        HISJobReportingSub: Codeunit "HISJob Reporting Subscribers";
+                        JobReportingMgt: Codeunit HISJobReportingMgt;
                     begin
-                        HISJobReportingSub.PrintProjectLblConstrFolder(Rec);
+                        JobReportingMgt.PrintProjectLblConstrFolder(Rec);
                     end;
                 }
                 action(OrderOpening)
