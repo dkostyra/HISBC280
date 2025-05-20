@@ -435,7 +435,7 @@ report 50019 "HISJob Control 2 Excel"
         ExcelFileName: Label '%1 Jobs %2';
     begin
         FileNameWithoutExtension := StrSubstNo(ExcelFileName, CompanyName, CurrentDateTime);
-        FileNameWithoutExtension := FileManagement.StripNotsupportChrInFileName(FileNameWithoutExtension);
+        FileNameWithoutExtension := copystr(FileManagement.StripNotsupportChrInFileName(FileNameWithoutExtension), 1, MaxStrLen(FileNameWithoutExtension));
     end;
 
     local procedure EnterCell(RowNo: Integer; var ColumnNo: Integer; CellValue: Text; Bold: Boolean; Itallic: Boolean; UnderLine: Boolean; CellType: Option Number,Text,Date,Time)

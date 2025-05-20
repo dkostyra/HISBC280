@@ -355,7 +355,9 @@ codeunit 50159 HISUpgradeStep2
                     PayLine."WP Description" := WorkPackage.Description;
                 PayLine."HISCustomer Reference No." := AdvLine."HISCustomer Reference No.";
                 PayLine."HISDescription 2" := AdvLine."Description 2";
+#pragma warning disable AL0432
                 PayLine."HISG/L Account No." := AdvLine."HISG/L Account No.";
+#pragma warning restore
                 PayLine."HISGuarantee Statement No." := AdvLine."HISGuarantee Statement No.";
                 PayLine."HISMilestone Date" := AdvLine."HISMilestone Date";
                 PayLine."HISMilestone UserID" := AdvLine."HISMilestone UserID";

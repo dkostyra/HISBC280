@@ -1,10 +1,10 @@
 codeunit 50105 "HISTimeSheet Import"
 {
+#pragma warning disable AL0432
     var
         Map: Record "HISTimeSheet Import Mapping";
         DataMissing: Boolean;
         Counter: Integer;
-        LineNo: Integer;
         txtDataMissing: Label 'New data was found, please map missing values in table Timesheet Mapping (%1)';
 
     trigger OnRun()
@@ -47,7 +47,7 @@ codeunit 50105 "HISTimeSheet Import"
                         Data.Modify();
                     end;
                 end else begin
-                    Data."Resource No." := Data.Employee;
+                    Data."Resource No." := CopyStr(Data.Employee, 1, MaxStrLen(Data."Resource No."));
                     Data.Modify();
                 end;
                 // Check WorkPackage
@@ -63,7 +63,7 @@ codeunit 50105 "HISTimeSheet Import"
                         Data.Modify();
                     end;
                 end else begin
-                    Data."Work Package Code" := Data."Work Package";
+                    Data."Work Package Code" := CopyStr(Data."Work Package", 1, MaxStrLen(Data."Work Package Code"));
                     Data.Modify();
                 end;
                 // Check Job
@@ -122,6 +122,7 @@ codeunit 50105 "HISTimeSheet Import"
         Counter += 1;
     end;
 
+    /*
     local procedure MapValue(pType: Enum HISTimeSheetImportType; pValue: Code[20]) MappedValue: Code[20]
     var
         Mapping: Record "HISTimeSheet Import Mapping";
@@ -134,19 +135,16 @@ codeunit 50105 "HISTimeSheet Import"
         else
             exit(pValue);
     end;
-
+    */
     local procedure WriteTimeSheet()
     var
         Data: Record "HISTimeSheet Import";
-        Map: Record "HISTimeSheet Import Mapping";
         BudgetLine: Record "KVSPSA Job Budget Line";
         PSPLine: Record KVSPSAJobPSPLine;
         JnlBatch: Record KVSPSAJobTimeJournalBatch;
         JnlLine: Record KVSPSAJobTimeJournalLine;
-        //ResFindCost: Codeunit
         ResCost: Record "KVSPSAResource Cost";
         WorkPackage: Record "KVSPSAWork Package";
-        WP: Record "KVSPSAWork Package";
         Resource: Record Resource;
         ResGroup: Record "Resource Group";
         NextLineNo: Integer;
@@ -248,4 +246,5 @@ codeunit 50105 "HISTimeSheet Import"
         else
             exit(0);
     end;
+#pragma warning restore    
 }

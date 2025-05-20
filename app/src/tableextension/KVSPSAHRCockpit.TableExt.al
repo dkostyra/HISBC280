@@ -7,7 +7,6 @@ tableextension 50143 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
             trigger OnAfterValidate()
             var
                 EmployeeCRKRec: Record "CRK Employee";
-                ResourceLoc: Record Resource;
                 VendorRec: Record Vendor;
                 NoSeries: Codeunit "No. Series";
                 VendorExists: Boolean;

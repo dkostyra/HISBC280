@@ -46,8 +46,10 @@ codeunit 50029 HISImportAdvance
                         AdvImport.SetRange("Planing Type", AdvImport."Planing Type"::Anzahlung);
                     rec."Planing Type"::"Closing Invoice":
                         AdvImport.SetRange("Planing Type", AdvImport."Planing Type"::"Schlussrechnung");
+#pragma warning disable AL0603
                     3:
                         AdvImport.SetRange("Planing Type", AdvImport."Planing Type"::"VK-Rechnung");
+#pragma warning restore
                 end;
                 if AdvImport.FindSet() then begin
 
