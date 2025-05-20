@@ -178,6 +178,11 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
     requestpage
     {
     }
+    trigger OnInitXmlPort()
+    begin
+        "Export KWP".SetRange("Export No.", GlobalExportID);
+
+    end;
 
     var
         GlobalExportID: Integer;
@@ -199,6 +204,7 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
         txtdummy7 := '';
         txtdummy8 := '';
     end;
+
 
     local procedure DateFormat(pDate: Date): Text[10]
     begin
