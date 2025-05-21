@@ -15345,11 +15345,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action Dr&amp;op Shipment - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2382584332 - Action 3617415722 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 2382584332 - Action 3984890052 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sales Order</source>
           <target>Verkaufsauftrag</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action SalesOrder - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPurch. Order Lines HLG - Action SalesOrderAction - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2382584332 - Action 4043159441 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Special Order</source>
@@ -19694,6 +19694,12 @@
           <target>Wert abgleichen mit...</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISCDC Template Field Card - Control HISKVSCompareValues - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 964280210 - Control 2970649387 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4105952328">
+          <source>Vendor Name</source>
+          <target>Kreditorenname</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISCDCDocumentListWithImage - Control HISVendorName - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 4122830898 - Control 3206955126 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1732887520">
           <source>Created On</source>
