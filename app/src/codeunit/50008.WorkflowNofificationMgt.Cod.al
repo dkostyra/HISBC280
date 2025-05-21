@@ -44,8 +44,6 @@ codeunit 50008 "HISWorkflow Nofification Mgt."
         RecordRef: RecordRef;
         FieldRef: FieldRef;
         DocumentNo: Code[20];
-        PurchaseDocumentType: Enum "Purchase Document Type";
-        SalesDocumentType: Enum "Sales Document Type";
         DocumentType: Text;
     begin
         AWFToDoTemplate.Get(Todo."Reference Type No.", Todo."Template Code");
@@ -58,12 +56,14 @@ codeunit 50008 "HISWorkflow Nofification Mgt."
                 DocumentNo := FieldRef.Value;
                 FieldRef := RecordRef.Field(1); // Document Type
                 if Todo."Reference Type No." = Database::"Sales Header" then begin
-                    Evaluate(SalesDocumentType, FieldRef.Value);
-                    SalesHeader.Get(SalesDocumentType, DocumentNo);
+#pragma warning disable AL0719
+                    SalesHeader.Get(FieldRef.Value, DocumentNo);
+#pragma warning restore AL0719
                     DocumentType := Format(SalesHeader."Document Type");
                 end else begin
-                    Evaluate(PurchaseDocumentType, FieldRef.Value);
-                    PurchaseHeader.Get(PurchaseDocumentType, DocumentNo);
+#pragma warning disable AL0719
+                    PurchaseHeader.Get(FieldRef.Value, DocumentNo);
+#pragma warning restore AL0719
                     DocumentType := Format(PurchaseHeader."Document Type");
                 end;
             end;
