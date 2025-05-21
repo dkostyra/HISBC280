@@ -534,7 +534,7 @@ page 50076 "HISPurch. Order Lines HLG"
                 {
                     Caption = 'Drop Shipment';
                     Image = Delivery;
-                    action(SalesOrder)
+                    action(SalesOrderAction)
                     {
                         AccessByPermission = tabledata "Sales Shipment Header" = R;
                         Caption = 'Sales Order';
