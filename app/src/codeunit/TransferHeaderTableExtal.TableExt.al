@@ -19,7 +19,6 @@ tableextension 50019 "TransferHeader.TableExt.al" extends "Transfer Header"
                     Rec."Transfer-to City" := Customer.City;
                     Rec."Transfer-to County" := Customer.County;
                     Rec."Transfer-to Post Code" := Customer."Post Code";
-                    Rec."Transfer-to Code" := '';
                 end;
             end;
         }
@@ -40,7 +39,6 @@ tableextension 50019 "TransferHeader.TableExt.al" extends "Transfer Header"
                     Rec."Transfer-to City" := ShipToAddress.City;
                     Rec."Transfer-to County" := ShipToAddress.County;
                     Rec."Transfer-to Post Code" := ShipToAddress."Post Code";
-                    Rec."Transfer-to Code" := '';
                 end;
             end;
         }

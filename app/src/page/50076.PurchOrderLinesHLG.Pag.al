@@ -744,25 +744,25 @@ page 50076 "HISPurch. Order Lines HLG"
     local procedure OpenSalesOrderForm()
     var
         SalesHeader: Record "Sales Header";
-        SalesOrder: Page "Sales Order";
+        SalesOrderPage: Page "Sales Order";
     begin
         Rec.TestField("Sales Order No.");
         SalesHeader.SetRange("No.", Rec."Sales Order No.");
-        SalesOrder.SetTableView(SalesHeader);
-        SalesOrder.Editable := false;
-        SalesOrder.Run();
+        SalesOrderPage.SetTableView(SalesHeader);
+        SalesOrderPage.Editable := false;
+        SalesOrderPage.Run();
     end;
 
     local procedure OpenSpecOrderSalesOrderForm()
     var
         SalesHeader: Record "Sales Header";
-        SalesOrder: Page "Sales Order";
+        SalesOrderPage: Page "Sales Order";
     begin
         Rec.TestField("Special Order Sales No.");
         SalesHeader.SetRange("No.", Rec."Special Order Sales No.");
-        SalesOrder.SetTableView(SalesHeader);
-        SalesOrder.Editable := false;
-        SalesOrder.Run();
+        SalesOrderPage.SetTableView(SalesHeader);
+        SalesOrderPage.Editable := false;
+        SalesOrderPage.Run();
     end;
 
     local procedure ShowPurchDocText(positionPar: Enum KVSKBATextPosition)

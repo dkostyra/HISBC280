@@ -829,7 +829,7 @@ codeunit 50005 "HIS Management"
         TempPurchLine.Reset();
         if TempPurchLine.FindSet() then
             repeat
-                if lAmount < TempPurchLine.Amount then begin
+                if lAmount <= TempPurchLine.Amount then begin
                     lAmount := TempPurchLine.Amount;
                     lWorkPackage := TempPurchLine."KVSPSAWork Package Code";
                 end;

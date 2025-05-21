@@ -19575,6 +19575,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISAssembly Order - Control Spare Parts - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3230299638 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3913805295">
+          <source>aWF - Employees</source>
+          <target>aWF - Mitarbeiter</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISaWFEmployeeList - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 949880588 - Control 167175305 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3612534038">
           <source>Employee Name</source>
           <target>Mitarbeitername</target>
