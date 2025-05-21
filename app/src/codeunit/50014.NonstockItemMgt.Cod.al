@@ -233,9 +233,17 @@ codeunit 50014 "HISNonstockItemMgt"
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Catalog Item Management", OnCreateNewItemOnBeforeItemModify, '', false, false)]
     local procedure TransferAdditionalFieldsOnCreateNewItem(var Item: Record Item; NonstockItem: Record "Nonstock Item")
+    var
+        DircectCost: Decimal;
     begin
         Item."Description 2" := NonstockItem."HISDescription 2";
         Item.GTIN := CopyStr(NonstockItem.HISGTIN, 1, MaxStrLen(Item.GTIN));
+        if NonstockItem."Negotiated Cost" <> 0 then
+            DircectCost := NonstockItem."Negotiated Cost"
+        else
+            DircectCost := NonstockItem."Published Cost";
+
+        Item."Unit Cost" := DircectCost;
     end;
 
     #region OldPriceLogic
