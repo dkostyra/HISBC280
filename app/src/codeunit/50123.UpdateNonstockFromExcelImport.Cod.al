@@ -4,6 +4,7 @@ codeunit 50123 UpdateNonstockFromExcelImport
 
     trigger OnRun()
     var
+        NonstockItem: Record "Nonstock Item";
         ImportSheet: page "HISNonstock Item Import Sheet";
         ConfirmLabel: Label 'Do you want to verify imported data?';
         CancelLabel: Label 'Import canceled';
@@ -20,6 +21,7 @@ codeunit 50123 UpdateNonstockFromExcelImport
                 exit;
             end;
         end;
+        NonstockItem.ModifyAll(HISTreated, true);
         Rec.LockTable();
         UpdateNonstockItemFromImport(Rec);
         Rec.DeleteAll();
@@ -52,7 +54,8 @@ codeunit 50123 UpdateNonstockFromExcelImport
                     UpdateNonstockItem(ImpNonstock, NonstockItem, NonstockItemSetup."HISUpdate Price only")
                 else
                     CreateNonstockItem(ImpNonstock, NonstockItem);
-                GetItemNoFromExistigItem(NonstockItem);
+                if NonstockItemSetup."HISConnect Item" then
+                    GetItemNoFromExistigItem(NonstockItem);
             until ImpNonstock.Next() = 0;
         if GuiAllowed then
             window.Close();
