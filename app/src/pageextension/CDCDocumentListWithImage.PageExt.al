@@ -1,11 +1,5 @@
 pageextension 50640 HISCDCDocumentListWithImage extends "CDC Document List With Image"
 {
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS058  2020-02-04  DAKO    100050264    New Fields "E-Mail Subject", "E-Mail Date"
     layout
     {
         addafter("Delegated To User ID")
@@ -18,6 +12,22 @@ pageextension 50640 HISCDCDocumentListWithImage extends "CDC Document List With 
             {
                 ApplicationArea = All;
             }
+            field(HISVendorName; VendorName)
+            {
+                ApplicationArea = all;
+                Caption = 'Vendor Name';
+            }
         }
     }
+    trigger OnAfterGetRecord()
+    var
+        Vendor: Record Vendor;
+    begin
+        if Vendor.Get(rec."Source Record No.") then
+            VendorName := Vendor.Name;
+
+    end;
+
+    var
+        VendorName: Text[100];
 }
