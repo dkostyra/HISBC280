@@ -1,4 +1,4 @@
-page 50023 "HISRelease Limits"
+page 50023 HISReleaseLimits
 {
     ApplicationArea = All;
     Caption = 'Release Limits';

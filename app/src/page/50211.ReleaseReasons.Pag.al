@@ -1,4 +1,4 @@
-page 50211 "HISRelease Reasons"
+page 50211 HISReleaseReasons
 {
     ApplicationArea = All;
     UsageCategory = None;

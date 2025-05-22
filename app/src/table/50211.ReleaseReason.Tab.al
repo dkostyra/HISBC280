@@ -9,8 +9,8 @@ table 50211 "HISRelease Reason"
 
     Caption = 'Release Reason';
     DataClassification = CustomerContent;
-    DrillDownPageId = "HISRelease Reasons";
-    LookupPageId = "HISRelease Reasons";
+    DrillDownPageId = HISReleaseReasons;
+    LookupPageId = HISReleaseReasons;
 
     fields
     {

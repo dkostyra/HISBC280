@@ -61,7 +61,7 @@ pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
                 DrillDown = false;
                 Editable = false;
                 Lookup = true;
-                LookupPageId = "HISPurchase Line Relationships";
+                LookupPageId = HISPurchaseLineRelationships;
             }
         }
         addafter("Job Line Disc. Amount (LCY)")

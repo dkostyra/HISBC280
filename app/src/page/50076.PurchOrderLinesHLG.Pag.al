@@ -1,4 +1,4 @@
-page 50076 "HISPurch. Order Lines HLG"
+page 50076 HISPurchOrderLinesHLG
 {
     ApplicationArea = All;
     Caption = 'Purch. Order Lines';
@@ -684,24 +684,6 @@ page 50076 "HISPurch. Order Lines HLG"
         Codeunit.Run(Codeunit::"Purch.-Explode BOM", Rec);
     end;
 
-    // local procedure GetActivity()
-    // begin
-    //     // START PSA031.stw
-    //     GetActivitySingleLine;
-    //     CurrPage.Update;
-    //     // STOP PSA031.stw
-    // end;
-
-    // local procedure GetActivityForMarkedLines()
-    // var
-    //     PurchLineLoc: Record "Purchase Line";
-    // begin
-    //     // Start psa14.ms
-    //     CurrPage.SetSelectionFilter(PurchLineLoc);
-    //     GetActivityMultipleLines(PurchLineLoc);
-    //     CurrPage.Update;
-    //     // Stop psa14.ms
-    // end;
 
     local procedure GetVendorName(): Text[100]
     var

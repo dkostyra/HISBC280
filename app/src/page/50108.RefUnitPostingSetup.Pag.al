@@ -1,4 +1,4 @@
-page 50108 "HISRef. Unit Posting Setup"
+page 50108 HISRefUnitPostingSetup
 {
     ApplicationArea = All;
     UsageCategory = Administration;

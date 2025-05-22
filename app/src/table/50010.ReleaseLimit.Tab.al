@@ -2,8 +2,8 @@ table 50010 "HISRelease Limit"
 {
     Caption = 'Release Limit';
     DataClassification = CustomerContent;
-    DrillDownPageId = "HISRelease Limits";
-    LookupPageId = "HISRelease Limits";
+    DrillDownPageId = HISReleaseLimits;
+    LookupPageId = HISReleaseLimits;
 
     fields
     {

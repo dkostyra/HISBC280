@@ -1,4 +1,4 @@
-page 50024 "HISPurchase Invoice Archives"
+page 50024 HISPurchaseInvoiceArchives
 {
     ApplicationArea = All;
     UsageCategory = History;

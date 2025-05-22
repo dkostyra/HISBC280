@@ -1,4 +1,4 @@
-page 50006 "HISPurchase Line Relationships"
+page 50006 HISPurchaseLineRelationships
 {
     ApplicationArea = All;
     UsageCategory = None;
