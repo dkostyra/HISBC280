@@ -105,8 +105,8 @@ codeunit 50012 "HIS Events"
                 error(Err_WorkPackageNotAllowed, TimeSheetLine."KVSPSAWork Package Code", TimeSheetLine.TableCaption);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Job, OnBeforeSellToCustomerNoUpdated, '', false, false)]
-    local procedure Job_OnBeforeSellToCustomerNoUpdated(var Job: Record Job; var xJob: Record Job; CallingFieldNo: Integer; var IsHandled: Boolean; var SkipSellToContact: Boolean)
+    [EventSubscriber(ObjectType::Table, Database::Job, OnAfterSellToCustomerNoUpdated, '', false, false)]
+    local procedure Job_OnAfterSellToCustomerNoUpdated(var Job: Record Job; xJob: Record Job; SellToCustomer: Record Customer)
     begin
         if (Job."Sell-to Customer No." <> xJob."Sell-to Customer No.") then
             if (xJob."KVSPSAResponsibility Center" <> '') and (Job."KVSPSAResponsibility Center" <> xJob."KVSPSAResponsibility Center") then
