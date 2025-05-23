@@ -835,7 +835,7 @@ table 50012 HISEquipment
     end;
 
     var
-        QuantityEnter: Page "HISQuantity Enter";
+        QuantityEnter: Page HISQuantityEnter;
         EmptyDateFormula: DateFormula;
         BreakLabel: Label 'Processing has been interrupted.';
         ErrAlreadyExistsLabel: Label '%1 %2 %3 already exists!';

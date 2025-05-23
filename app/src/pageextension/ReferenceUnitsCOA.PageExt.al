@@ -9,7 +9,7 @@ pageextension 50158 HISReferenceUnitsCOA extends "Reference Units COA"
                 ApplicationArea = All;
                 Caption = 'Posting Setup';
                 Image = Setup;
-                RunObject = page "HISRef. Unit Posting Setup";
+                RunObject = page HISRefUnitPostingSetup;
                 RunPageLink = "Reference Unit Code" = field(Code);
             }
         }

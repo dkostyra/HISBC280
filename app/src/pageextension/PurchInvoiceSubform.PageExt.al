@@ -26,7 +26,7 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
                 BlankZero = true;
                 DrillDown = false;
                 Lookup = true;
-                LookupPageId = "HISPurchase Line Relationships";
+                LookupPageId = HISPurchaseLineRelationships;
             }
         }
         addafter("Deferral Code")

@@ -79,7 +79,7 @@ pageextension 50190 HISKVSPSAJobPaymPlanningChart extends KVSPSAJobPaymentPlanni
                 var
                     KVSPSAJobPaymentPlanningEntry: Record KVSPSAJobPaymentPlanningEntry;
                     NewKVSPSAJobPaymentPlanningEntry: Record KVSPSAJobPaymentPlanningEntry;
-                    QuantityEnter: Page "HISQuantity Enter";
+                    QuantityEnter: Page HISQuantityEnter;
                     CopyQty: Decimal;
                     i: Integer;
                     CopyQtyInt: Integer;

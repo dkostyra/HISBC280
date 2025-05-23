@@ -1,4 +1,4 @@
-page 50068 "HISQuantity Enter"
+page 50068 HISQuantityEnter
 {
     ApplicationArea = All;
     UsageCategory = None;

@@ -77,7 +77,7 @@ pageextension 50162 "HISPurchase Order List" extends "Purchase Order List"
                 trigger OnAction()
                 var
                     PurchaseLine: Record "Purchase Line";
-                    PurchOrderLinesHLG: Page "HISPurch. Order Lines HLG";
+                    PurchOrderLinesHLG: Page HISPurchOrderLinesHLG;
                 begin
                     PurchaseLine.SetRange("Document No.", Rec."No.");
                     PurchOrderLinesHLG.SetTableView(PurchaseLine);

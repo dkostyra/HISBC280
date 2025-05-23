@@ -3,8 +3,8 @@ table 50100 HISRefUnitPostingSetup
     Caption = 'Ref. Unit Posting Setup';
     DataCaptionFields = "Reference Unit Code";
     DataClassification = CustomerContent;
-    DrillDownPageId = "HISRef. Unit Posting Setup";
-    LookupPageId = "HISRef. Unit Posting Setup";
+    DrillDownPageId = HISRefUnitPostingSetup;
+    LookupPageId = HISRefUnitPostingSetup;
 
     fields
     {

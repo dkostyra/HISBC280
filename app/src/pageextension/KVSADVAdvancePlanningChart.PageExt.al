@@ -184,7 +184,7 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
                 var
                     KVSADVAdvancePlanningEntry: Record "KVSADVAdvance Planning Entry";
                     NewKVSADVAdvancePlanningEntry: Record "KVSADVAdvance Planning Entry";
-                    QuantityEnter: Page "HISQuantity Enter";
+                    QuantityEnter: Page HISQuantityEnter;
                     CopyQty: Decimal;
                     i: Integer;
                     CopyQtyInt: Integer;

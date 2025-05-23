@@ -1,4 +1,4 @@
-page 50061 "HISPurchase Order List Edit"
+page 50061 HISPurchaseOrderListEdit
 {
     ApplicationArea = All;
     Caption = 'Purchase Orders';

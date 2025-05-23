@@ -1,6 +1,6 @@
 tableextension 50051 HISCDCPurchaseLineRelationship extends "CDC Purchase Line Relationship"
 {
-    LookupPageId = "HISPurchase Line Relationships";
+    LookupPageId = HISPurchaseLineRelationships;
 
     fieldgroups
     {
