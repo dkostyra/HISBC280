@@ -1,4 +1,4 @@
-pageextension 50192 HISaWFToDoGroupSubform extends "aWF - To-do Group Subform"
+pageextension 50192 HISaWFToDoGroupSubform extends "aWF - To-do Grp. X. View Subf"
 {
     layout
     {
