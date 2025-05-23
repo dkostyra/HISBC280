@@ -366,6 +366,12 @@ codeunit 50030 "HISUpgrade Step1"
         //PlanningJob.AddConstantValue(job.fieldno("KVSPSAADVAdv.Planning Level"), Job."KVSPSAADVAdv.Planning Level"::Job);
         PlanningJob.CopyFields();
 
+        Clear(PlanningJob);
+        PlanningJob.SetTables(Database::Job, Database::Job);
+        PlanningJob.AddSourceFilter(Job.FieldNo(Status), '%1', 8);
+        PlanningJob.AddConstantValue(Job.Status::Completed, Job.FieldNo(Status));
+        PlanningJob.CopyFields();
+
         UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.UpdateJobs());
     end;
 
