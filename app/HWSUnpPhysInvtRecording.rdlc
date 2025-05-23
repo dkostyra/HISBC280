@@ -1,0 +1,322 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <Height>2in</Height>
+        <Style />
+      </Body>
+      <Width>6.5in</Width>
+      <Page>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="PageLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>PageLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>PageLbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="InventoryCaptionLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>InventoryCaptionLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>InventoryCaptionLbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="PhysInvReportCaptionLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>PhysInvReportCaptionLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>PhysInvReportCaptionLbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="DateRecorded_HdrCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>DateRecorded_HdrCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>DateRecorded_HdrCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="PersonRecorded_HdrCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>PersonRecorded_HdrCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>PersonRecorded_HdrCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="TimeRecorded_HdrCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>TimeRecorded_HdrCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>TimeRecorded_HdrCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Descr2_HdrCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Descr2_HdrCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Descr2_HdrCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="OrderNo2_HdrCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>OrderNo2_HdrCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>OrderNo2_HdrCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="PersResp2_HdrCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>PersResp2_HdrCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>PersResp2_HdrCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="RecordingNo2_HdrCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>RecordingNo2_HdrCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>RecordingNo2_HdrCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Status2_HdrCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Status2_HdrCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Status2_HdrCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="BinCode_LineCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>BinCode_LineCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>BinCode_LineCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Descr2_LineCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Descr2_LineCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Descr2_LineCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Descr_LineCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Descr_LineCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Descr_LineCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="ItemNo_LineCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>ItemNo_LineCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>ItemNo_LineCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="LocationCode_LineCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>LocationCode_LineCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>LocationCode_LineCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Qty_LineCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Qty_LineCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Qty_LineCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="UnitOfMeasure_LineCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>UnitOfMeasure_LineCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>UnitOfMeasure_LineCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="VariantCode_LineCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>VariantCode_LineCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>VariantCode_LineCaption</Prompt>
+    </ReportParameter>
+  </ReportParameters>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="DateRecorded_Hdr">
+          <DataField>DateRecorded_Hdr</DataField>
+        </Field>
+        <Field Name="OrderNo_Hdr">
+          <DataField>OrderNo_Hdr</DataField>
+        </Field>
+        <Field Name="PersonRecorded_Hdr">
+          <DataField>PersonRecorded_Hdr</DataField>
+        </Field>
+        <Field Name="RecordingNo_Hdr">
+          <DataField>RecordingNo_Hdr</DataField>
+        </Field>
+        <Field Name="TimeRecorded_Hdr">
+          <DataField>TimeRecorded_Hdr</DataField>
+        </Field>
+        <Field Name="COMPANYNAME">
+          <DataField>COMPANYNAME</DataField>
+        </Field>
+        <Field Name="Descr2_Hdr">
+          <DataField>Descr2_Hdr</DataField>
+        </Field>
+        <Field Name="OrderNo2_Hdr">
+          <DataField>OrderNo2_Hdr</DataField>
+        </Field>
+        <Field Name="PersResp2_Hdr">
+          <DataField>PersResp2_Hdr</DataField>
+        </Field>
+        <Field Name="RecordingNo2_Hdr">
+          <DataField>RecordingNo2_Hdr</DataField>
+        </Field>
+        <Field Name="Status2_Hdr">
+          <DataField>Status2_Hdr</DataField>
+        </Field>
+        <Field Name="BinCode_Line">
+          <DataField>BinCode_Line</DataField>
+        </Field>
+        <Field Name="Descr2_Line">
+          <DataField>Descr2_Line</DataField>
+        </Field>
+        <Field Name="Descr_Line">
+          <DataField>Descr_Line</DataField>
+        </Field>
+        <Field Name="ItemInventory_Line">
+          <DataField>ItemInventory_Line</DataField>
+        </Field>
+        <Field Name="ItemInventory_LineFormat">
+          <DataField>ItemInventory_LineFormat</DataField>
+        </Field>
+        <Field Name="ItemNo_Line">
+          <DataField>ItemNo_Line</DataField>
+        </Field>
+        <Field Name="LineNo_Line">
+          <DataField>LineNo_Line</DataField>
+        </Field>
+        <Field Name="LocationCode_Line">
+          <DataField>LocationCode_Line</DataField>
+        </Field>
+        <Field Name="OrderNo_Line">
+          <DataField>OrderNo_Line</DataField>
+        </Field>
+        <Field Name="Qty_Line">
+          <DataField>Qty_Line</DataField>
+        </Field>
+        <Field Name="Qty_LineFormat">
+          <DataField>Qty_LineFormat</DataField>
+        </Field>
+        <Field Name="RecNo_Line">
+          <DataField>RecNo_Line</DataField>
+        </Field>
+        <Field Name="UnitOfMeasure_Line">
+          <DataField>UnitOfMeasure_Line</DataField>
+        </Field>
+        <Field Name="VariantCode_Line">
+          <DataField>VariantCode_Line</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
+</Report>

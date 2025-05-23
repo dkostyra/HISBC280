@@ -16008,6 +16008,26 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HWS - Job Shipment Pack List - Control PrintOnNotePaperCtrl - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 4179797920 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Phys. Invt. Recording</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS_Unp. Phys. Invt. Recording - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 4179797920 - ReportLabel 2822905682" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Inventory</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS_Unp. Phys. Invt. Recording - ReportLabel InventoryCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4179797920 - ReportLabel 1877187315" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Page</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS_Unp. Phys. Invt. Recording - ReportLabel PageLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 4179797920 - ReportLabel 3057815691" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Phys. Inventory Recording</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HWS_Unp. Phys. Invt. Recording - ReportLabel PhysInvReportCaptionLbl</note>
+        </trans-unit>
         <trans-unit id="Report 3384575090 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Eval. Input - Period Comp.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -23688,11 +23708,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension HISReportSelectionUsageSales - EnumValue HISProFormaCreditMemo - Property Caption</note>
         </trans-unit>
-        <trans-unit id="ReportExtension 2993743175 - Control 2279221452 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 112250009">
-          <source>Hide Bundle Components</source>
-          <note from="Developer" annotates="general" priority="2">Bundlekomponenten ausblenden</note>
-          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBAOrderConfirmation - Control HideBundleComponents - Property Caption</note>
-        </trans-unit>
         <trans-unit id="ReportExtension 654972539 - Control 2955735466 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 3352206349">
           <source>Hide Prices</source>
           <note from="Developer" annotates="general" priority="2">Preise nicht ausgeben</note>
@@ -23702,11 +23717,6 @@
           <source>Option print invoiced positions only cannot be combined with option print zero quantity lines.</source>
           <note from="Developer" annotates="general" priority="2">Die Option nur abgerechnete Positionen andrucken kann nicht mit der Option Preise mit Menge 0 drucken kombiniert werden.</note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesInvoice - NamedType PrintInvoicedPositionsOnlyErr</note>
-        </trans-unit>
-        <trans-unit id="ReportExtension 486871279 - Control 2279221452 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 1521724337">
-          <source>Hide Bundle Components</source>
-          <note from="Developer" annotates="general" priority="2">Bundlekomponenten ausblenden</note>
-          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesInvoice - Control HideBundleComponents - Property Caption</note>
         </trans-unit>
         <trans-unit id="ReportExtension 486871279 - Control 3049283862 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 1521724337">
           <source>Print invoiced positions only</source>
@@ -23718,11 +23728,6 @@
           <note from="Developer" annotates="general" priority="2">Anzahlungsposten anzeigen</note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesInvoice - Control HISShowAdvanceField - Property Caption</note>
         </trans-unit>
-        <trans-unit id="ReportExtension 1544162705 - Control 2279221452 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 3790759695">
-          <source>Hide Bundle Components</source>
-          <note from="Developer" annotates="general" priority="2">Bundlekomponenten ausblenden</note>
-          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesProformaInvoice - Control HideBundleComponents - Property Caption</note>
-        </trans-unit>
         <trans-unit id="ReportExtension 1544162705 - Control 3279145892 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 3790759695">
           <source>Print invoiced positions only</source>
           <note from="Developer" annotates="general" priority="2">Nur abgerechnete Positionen andrucken</note>
@@ -23732,11 +23737,6 @@
           <source>Print Standard Caption</source>
           <note from="Developer" annotates="general" priority="2">Standard Caption andrucken</note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesProformaInvoice - Control PrintStandardCaption - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="ReportExtension 1133149146 - Control 2279221452 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 1515534392">
-          <source>Hide Bundle Components</source>
-          <note from="Developer" annotates="general" priority="2">Bundlekomponenten ausblenden</note>
-          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesQuote - Control HideBundleComponents - Property Caption</note>
         </trans-unit>
         <trans-unit id="ReportExtension 1133149146 - Control 2365380477 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 1515534392">
           <source>Print List Of Totals</source>
