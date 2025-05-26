@@ -110,6 +110,6 @@ codeunit 50012 "HIS Events"
     begin
         if (Job."Sell-to Customer No." <> xJob."Sell-to Customer No.") then
             if (xJob."KVSPSAResponsibility Center" <> '') and (Job."KVSPSAResponsibility Center" <> xJob."KVSPSAResponsibility Center") then
-                Job."KVSPSAResponsibility Center" := xJob."KVSPSAResponsibility Center";
+                Job.Validate("KVSPSAResponsibility Center", xJob."KVSPSAResponsibility Center");
     end;
 }
