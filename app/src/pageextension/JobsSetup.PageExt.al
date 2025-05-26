@@ -91,6 +91,10 @@ pageextension 50088 "HISJobs Setup" extends "Jobs Setup"
                 {
                     ApplicationArea = All;
                 }
+                field(HISAdvProdPostingGroupFilter; Rec.HISAdvProdPostingGroupFilter)
+                {
+                    ApplicationArea = All;
+                }
             }
         }
     }

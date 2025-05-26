@@ -44,5 +44,10 @@ pageextension 50022 "HISSales Invoice" extends "Sales Invoice"
                 end;
             }
         }
+
+        modify(ProformaInvoice)
+        {
+            Visible = true;
+        }
     }
 }
