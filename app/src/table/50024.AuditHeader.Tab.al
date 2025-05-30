@@ -189,7 +189,7 @@ table 50024 "HISAudit Header"
             trigger OnValidate()
             var
                 Contact: Record Contact;
-                AuditHeader: Record "HISAudit Header";
+                //AuditHeader: Record "HISAudit Header";
                 Job: Record Job;
                 Location: Record Location;
                 PurchInvHeader: Record "Purch. Inv. Header";
@@ -202,16 +202,17 @@ table 50024 "HISAudit Header"
             begin
                 TestStatusOpen();
                 TestField("Audit Type");
-
-                if "Document No." <> '' then begin
-                    AuditHeader.SetRange("Document Type", "Document Type");
-                    AuditHeader.SetRange("Document No.", "Document No.");
-                    AuditHeader.SetFilter("No.", '<>%1', "No.");
-                    AuditHeader.SetFilter("Audit Type Code", '<>%1', "Audit Type Code");
-                    if not AuditHeader.IsEmpty then
-                        if GuiAllowed then
-                            Message(Text003, "Document Type", "Document No.");
-                end;
+                /*
+                                if "Document No." <> '' then begin
+                                    AuditHeader.SetRange("Document Type", "Document Type");
+                                    AuditHeader.SetRange("Document No.", "Document No.");
+                                    AuditHeader.SetFilter("No.", '<>%1', "No.");
+                                    AuditHeader.SetFilter("Audit Type Code", '<>%1', "Audit Type Code");
+                                    if not AuditHeader.IsEmpty then
+                                        if GuiAllowed then
+                                            Message(Text003, "Document Type", "Document No.");
+                                end;
+                */
                 if "Document No." <> '' then begin
                     case "Document Type" of
                         Enum::HISAuditDocumentType::"Posted Purch. Invoice":

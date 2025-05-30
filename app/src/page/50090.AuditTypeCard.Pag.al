@@ -19,6 +19,7 @@ page 50090 "HISAudit Type Card"
                 field("Area"; Rec."Area") { }
                 field("Document Type"; Rec."Document Type") { }
                 field("Document No. Filter"; Rec."Document No. Filter") { }
+                field("Audit Period in Sequence Date"; Rec."Audit Period in Sequence Date") { }
                 field("Purchase Order Type"; Rec."Purchase Order Type") { }
                 field("Every Document"; Rec."Every Document") { }
                 field("Job Audit"; Rec."Job Audit") { }
