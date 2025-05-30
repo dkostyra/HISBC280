@@ -67,7 +67,7 @@ table 50022 "HISAudit Type"
         {
             Caption = 'Optional';
         }
-        field(41; "Job Status"; Enum "Job Status")
+        field(41; "Job Status"; Enum HISAuditJobStatus)
         {
             Caption = 'Job Status';
         }
@@ -129,6 +129,21 @@ table 50022 "HISAudit Type"
         {
             Caption = 'Job Type Filter';
             TableRelation = "KVSPSAJob Type";
+        }
+        field(56; "Audit Period in Sequence Date"; Boolean)
+        {
+            Caption = 'Audit Period in Sequence Date range';
+            trigger OnValidate()
+            var
+                AuditSeqenceSetup: Record "HISAudit Sequence Setup";
+                ConfirmLabel: Label 'All Sequences will be set to Period once. Do you want to continue? Period Always is also valid.';
+            begin
+                if "Audit Period in Sequence Date" then
+                    if Confirm(ConfirmLabel) then begin
+                        AuditSeqenceSetup.SetRange("Audit Type Code", Rec.Code);
+                        AuditSeqenceSetup.ModifyAll("Audit Period", enum::HISAuditPeriod::Once);
+                    end;
+            end;
         }
         field(100; "No. of Audts"; Integer)
         {

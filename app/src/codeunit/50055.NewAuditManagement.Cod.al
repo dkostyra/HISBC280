@@ -109,8 +109,12 @@ codeunit 50055 "HISNew Audit Management"
                 begin
                     Job.Get(NewJobNo);
                     KVSPSAJobBudgetStatus := Job.Status;
-                    if AuditType."Job Status" <> Job.Status then
-                        Error(JobStatusNotAllowedErr, Job.Status, AuditType.Code);
+                    if AuditType."Job Status" <> enum::HISAuditJobStatus::NotAvail then
+                        if AuditType."Job Status" = AuditType."Job Status"::Lost then
+                            Job.TestField(HISLost, true)
+                        else
+                            if AuditType."Job Status" <> Job.Status then
+                                Error(JobStatusNotAllowedErr, Job.Status, AuditType.Code);
                     AuditReferenceNo := Job."No.";
                 end;
         end;
@@ -287,9 +291,11 @@ codeunit 50055 "HISNew Audit Management"
         AuditType: Record "HISAudit Type";
         DateBegin: Date;
     begin
+        AuditType.Get(AuditSequenceSetup."Audit Type Code");
+        if AuditType."Audit Period in Sequence Date" then
+            ParameterDate := AuditSequenceSetup."Starting Date";
         if ParameterDate = 0D then
             ParameterDate := WorkDate();
-        AuditType.Get(AuditSequenceSetup."Audit Type Code");
         case AuditSequenceSetup."Audit Period" of
             Enum::HISAuditPeriod::Year:
                 DateBegin := DMY2Date(1, 1, Date2DMY(ParameterDate, 3));
@@ -413,9 +419,17 @@ codeunit 50055 "HISNew Audit Management"
     var
         Job: Record Job;
     begin
-        if not Job.Get(JobNo) then
+        if not Job.Get(JobNo) then begin
+            if AuditType."Job Audit" then
+                AuditCreation := false
+            else
+                AuditCreation := true;
             exit;
+        end;
         AuditCreation := CheckJobStatus(AuditType, Job."No.");
+        if AuditCreation then
+            if AuditType."Job Type Filter" <> '' then
+                AuditCreation := Job."KVSPSAJob Type" = AuditType."Job Type Filter";
         if AuditCreation then
             if (CheckAuditypeSetting and AuditType."Job Audit") or
                 not CheckAuditypeSetting
@@ -466,13 +480,39 @@ codeunit 50055 "HISNew Audit Management"
         if not Job.Get(JobNo) then
             exit(false);
 
-        lCreateAudit := true;
-        if AuditType."Job Status" <> Job.Status then
-            lCreateAudit := false;
-        if AuditType.IgnoreJobStatus then
+        if (AuditType.IgnoreJobStatus) or (AuditType."Job Status" = Enum::HISAuditJobStatus::NotAvail) then
+            exit(true);
+
+        if AuditType."Job Status" = enum::HISAuditJobStatus::Lost then
+            if (Job.Status = enum::"Job Status"::Completed) and (job.HISLost) then
+                exit(true)
+            else
+                exit(false);
+
+        if AuditType."Job Status" in [enum::HISAuditJobStatus::Planning, enum::HISAuditJobStatus::Quote, enum::HISAuditJobStatus::Open, enum::HISAuditJobStatus::Completed] then begin
+
             lCreateAudit := true;
+            if AuditType."Job Status" <> Job.Status then
+                lCreateAudit := false;
+        end;
 
         exit(lCreateAudit);
+    end;
+
+    local procedure SetJobStatusFilter(AuditType: Record "HISAudit Type"; var Job: Record Job)
+    begin
+        if (AuditType.IgnoreJobStatus) or (AuditType."Job Status" = Enum::HISAuditJobStatus::NotAvail) then
+            exit;
+
+        if AuditType."Job Status" = enum::HISAuditJobStatus::Lost then begin
+            Job.SetRange(Status, enum::"Job Status"::Completed);
+            Job.SetRange(HISLost, true);
+            exit;
+        end;
+
+        if AuditType."Job Status" in [enum::HISAuditJobStatus::Planning, enum::HISAuditJobStatus::Quote, enum::HISAuditJobStatus::Open, enum::HISAuditJobStatus::Completed] then
+            Job.SetRange(Status, AuditType."Job Status");
+
     end;
 
     local procedure CheckProfileQuest(QuestionnaireCode: Code[20]; ContactNo: Code[20]): Boolean
@@ -840,7 +880,7 @@ codeunit 50055 "HISNew Audit Management"
         Job.Reset();
         // Job Audit Job
         if not AuditType.IgnoreJobStatus then
-            Job.SetRange(Status, AuditType."Job Status");
+            SetJobStatusFilter(AuditType, Job);
 
         if AuditType."Job No. Filter" <> '' then
             Job.SetFilter("No.", '%1', AuditType."Job No. Filter");
@@ -989,17 +1029,17 @@ codeunit 50055 "HISNew Audit Management"
 
         if PurchInvHeader.FindLast() then
             repeat
+                CreateAudit := true;
                 AuditReference := '';
                 ContactNo := '';
                 if PurchInvHeader."KVSPSAJob No." = '' then
                     PurchInvHeader."KVSPSAJob No." := PurchInvHeader."HISaWF - Project No.";
-                CreateAudit := true;
                 if AuditType."Job Date Reference" = Enum::HISAuditJobDateReference::" " then
                     CreateAudit := PurchInvHeader."Document Date" >= CalculateDocDate(DateBegin, AuditType);
 
-                if CreateAudit then begin
+                if CreateAudit then
                     CheckJob(PurchInvHeader."KVSPSAJob No.", AuditType, true, AuditSequenceSetup, CreateAudit);
-
+                if CreateAudit then begin
                     if not Contact.Get(PurchInvHeader."HISCompany Contact No.") then
                         if not Contact.Get(PurchInvHeader."Buy-from Contact No.") then begin
                             if not Contact.Get(FindContactByBusinessRelation(Enum::"Contact Business Relation Link To Table"::Vendor, PurchInvHeader."Buy-from Vendor No.")) then
@@ -1009,50 +1049,55 @@ codeunit 50055 "HISNew Audit Management"
                             GetCompanyContact(Contact);
                     ContactNo := Contact."No.";
                     PurchInvHeader."HISCompany Contact No." := Contact."No.";
+                end;
 
-                    if CreateAudit then
-                        if AuditType."Profile Questionnaire Code" <> '' then
-                            CreateAudit := CheckProfileQuest(AuditType."Profile Questionnaire Code", ContactNo);
+                if CreateAudit then
+                    if AuditType."Profile Questionnaire Code" <> '' then
+                        CreateAudit := CheckProfileQuest(AuditType."Profile Questionnaire Code", ContactNo);
 
-                    PurchInvHeader.CalcFields(Amount);
-                    if CreateAudit then
-                        if PurchInvHeader.Amount < AuditSequenceSetup."Min. Net Amount" then
-                            CreateAudit := false;
-                    if CreateAudit then
-                        CreateAudit := CheckWorkPackageFilterPurchInv(PurchInvHeader, AuditType.Code);
+                PurchInvHeader.CalcFields(Amount);
+                if CreateAudit then
+                    if PurchInvHeader.Amount < AuditSequenceSetup."Min. Net Amount" then
+                        CreateAudit := false;
+                if CreateAudit then
+                    CreateAudit := CheckWorkPackageFilterPurchInv(PurchInvHeader, AuditType.Code);
 
-                    if CreateAudit then begin
-                        case AuditType.Type of
-                            Enum::HISAuditType::Contact:
-                                begin
-                                    if AuditSequenceSetup."Audit Reference" <> '' then
-                                        if Contact."No." <> AuditSequenceSetup."Audit Reference" then
+                if CreateAudit then begin
+                    case AuditType.Type of
+                        Enum::HISAuditType::Contact:
+                            begin
+                                if AuditSequenceSetup."Audit Reference" <> '' then
+                                    if Contact."No." <> AuditSequenceSetup."Audit Reference" then
+                                        CreateAudit := false;
+
+                                if CreateAudit then
+                                    AuditReference := Contact."No.";
+                            end;
+                        Enum::HISAuditType::Vendor:
+                            begin
+                                if AuditSequenceSetup."Audit Reference" <> '' then
+                                    if PurchInvHeader."Buy-from Vendor No." <> AuditSequenceSetup."Audit Reference" then
+                                        CreateAudit := false;
+                                if CreateAudit then
+                                    AuditReference := PurchInvHeader."Buy-from Vendor No.";
+                            end;
+                        Enum::HISAuditType::Job:
+                            if PurchInvHeader."KVSPSAJob No." <> '' then begin
+                                AuditReference := PurchInvHeader."KVSPSAJob No.";
+                                Job.Get(PurchInvHeader."KVSPSAJob No.");
+                                if (not AuditType.IgnoreJobStatus) or (AuditType."Job Status" <> enum::HISAuditJobStatus::NotAvail) then begin
+                                    if AuditType."Job Status" = enum::HISAuditJobStatus::Lost then
+                                        if not Job.HISLost then
                                             CreateAudit := false;
-
                                     if CreateAudit then
-                                        AuditReference := Contact."No.";
-                                end;
-                            Enum::HISAuditType::Vendor:
-                                begin
-                                    if AuditSequenceSetup."Audit Reference" <> '' then
-                                        if PurchInvHeader."Buy-from Vendor No." <> AuditSequenceSetup."Audit Reference" then
-                                            CreateAudit := false;
-                                    if CreateAudit then
-                                        AuditReference := PurchInvHeader."Buy-from Vendor No.";
-                                end;
-                            Enum::HISAuditType::Job:
-                                if PurchInvHeader."KVSPSAJob No." <> '' then begin
-                                    AuditReference := PurchInvHeader."KVSPSAJob No.";
-                                    Job.Get(PurchInvHeader."KVSPSAJob No.");
-                                    if not AuditType.IgnoreJobStatus then
                                         if Job.Status <> AuditType."Job Status" then
                                             CreateAudit := false;
-                                end else
-                                    CreateAudit := false;
-                        end;
-                        if CreateAudit then
-                            CheckAndInsertToDo(AuditType, AuditReference, PurchInvHeader."KVSPSAJob No.", Enum::HISAuditDocumentType::"Posted Purch. Invoice", PurchInvHeader."No.", DateBegin, AuditHeader, ContactNo);
+                                end;
+                            end else
+                                CreateAudit := false;
                     end;
+                    if CreateAudit then
+                        CheckAndInsertToDo(AuditType, AuditReference, PurchInvHeader."KVSPSAJob No.", Enum::HISAuditDocumentType::"Posted Purch. Invoice", PurchInvHeader."No.", DateBegin, AuditHeader, ContactNo);
                 end;
             until PurchInvHeader.Next(-1) = 0;
     end;
@@ -1105,9 +1150,9 @@ codeunit 50055 "HISNew Audit Management"
                 if PurchaseHeader."KVSPSAJob No." = '' then
                     PurchaseHeader."KVSPSAJob No." := PurchaseHeader."HISaWF - Project No.";
 
-                if CreateAudit then begin
+                if CreateAudit then
                     CheckJob(PurchaseHeader."KVSPSAJob No.", AuditType, true, AuditSequenceSetup, CreateAudit);
-
+                if CreateAudit then begin
                     if not Contact.Get(PurchaseHeader."HISCompany Contact No.") then
                         if not Contact.Get(PurchaseHeader."Buy-from Contact No.") then begin
                             if not Contact.Get(FindContactByBusinessRelation(Enum::"Contact Business Relation Link To Table"::Vendor, PurchaseHeader."Buy-from Vendor No.")) then
@@ -1117,51 +1162,55 @@ codeunit 50055 "HISNew Audit Management"
                             GetCompanyContact(Contact);
                     ContactNo := Contact."No.";
                     PurchaseHeader."HISCompany Contact No." := Contact."No.";
+                end;
+                if CreateAudit then
+                    if AuditType."Profile Questionnaire Code" <> '' then
+                        CreateAudit := CheckProfileQuest(AuditType."Profile Questionnaire Code", ContactNo);
 
-                    if CreateAudit then
-                        if AuditType."Profile Questionnaire Code" <> '' then
-                            CreateAudit := CheckProfileQuest(AuditType."Profile Questionnaire Code", ContactNo);
+                PurchaseHeader.CalcFields(Amount);
+                if CreateAudit then
+                    if PurchaseHeader.Amount < AuditSequenceSetup."Min. Net Amount" then
+                        CreateAudit := false;
 
-                    PurchaseHeader.CalcFields(Amount);
-                    if CreateAudit then
-                        if PurchaseHeader.Amount < AuditSequenceSetup."Min. Net Amount" then
-                            CreateAudit := false;
+                if CreateAudit then
+                    CreateAudit := CheckWorkPackageFilterPurchHeader(PurchaseHeader, AuditType.Code);
 
-                    if CreateAudit then
-                        CreateAudit := CheckWorkPackageFilterPurchHeader(PurchaseHeader, AuditType.Code);
+                if CreateAudit then begin
+                    case AuditType.Type of
+                        Enum::HISAuditType::Contact:
+                            begin
+                                if AuditSequenceSetup."Audit Reference" <> '' then
+                                    if Contact."No." <> AuditSequenceSetup."Audit Reference" then
+                                        CreateAudit := false;
 
-                    if CreateAudit then begin
-                        case AuditType.Type of
-                            Enum::HISAuditType::Contact:
-                                begin
-                                    if AuditSequenceSetup."Audit Reference" <> '' then
-                                        if Contact."No." <> AuditSequenceSetup."Audit Reference" then
+                                if CreateAudit then
+                                    AuditReference := Contact."No.";
+                            end;
+                        Enum::HISAuditType::Vendor:
+                            begin
+                                if AuditSequenceSetup."Audit Reference" <> '' then
+                                    if PurchaseHeader."Buy-from Vendor No." <> AuditSequenceSetup."Audit Reference" then
+                                        CreateAudit := false;
+                                if CreateAudit then
+                                    AuditReference := PurchaseHeader."Buy-from Vendor No.";
+                            end;
+                        Enum::HISAuditType::Job:
+                            if PurchaseHeader."KVSPSAJob No." <> '' then begin
+                                AuditReference := PurchaseHeader."KVSPSAJob No.";
+                                Job.Get(PurchaseHeader."KVSPSAJob No.");
+                                if (not AuditType.IgnoreJobStatus) or (AuditType."Job Status" <> enum::HISAuditJobStatus::NotAvail) then begin
+                                    if AuditType."Job Status" = enum::HISAuditJobStatus::Lost then
+                                        if not Job.HISLost then
                                             CreateAudit := false;
-
                                     if CreateAudit then
-                                        AuditReference := Contact."No.";
-                                end;
-                            Enum::HISAuditType::Vendor:
-                                begin
-                                    if AuditSequenceSetup."Audit Reference" <> '' then
-                                        if PurchaseHeader."Buy-from Vendor No." <> AuditSequenceSetup."Audit Reference" then
-                                            CreateAudit := false;
-                                    if CreateAudit then
-                                        AuditReference := PurchaseHeader."Buy-from Vendor No.";
-                                end;
-                            Enum::HISAuditType::Job:
-                                if PurchaseHeader."KVSPSAJob No." <> '' then begin
-                                    AuditReference := PurchaseHeader."KVSPSAJob No.";
-                                    Job.Get(PurchaseHeader."KVSPSAJob No.");
-                                    if not AuditType.IgnoreJobStatus then
                                         if Job.Status <> AuditType."Job Status" then
                                             CreateAudit := false;
-                                end else
-                                    CreateAudit := false;
-                        end;
-                        if CreateAudit then
-                            CheckAndInsertToDo(AuditType, AuditReference, PurchaseHeader."KVSPSAJob No.", AuditType."Document Type", PurchaseHeader."No.", DateBegin, AuditHeader, ContactNo);
+                                end;
+                            end else
+                                CreateAudit := false;
                     end;
+                    if CreateAudit then
+                        CheckAndInsertToDo(AuditType, AuditReference, PurchaseHeader."KVSPSAJob No.", AuditType."Document Type", PurchaseHeader."No.", DateBegin, AuditHeader, ContactNo);
                 end;
             until PurchaseHeader.Next(-1) = 0;
     end;
@@ -1239,9 +1288,14 @@ codeunit 50055 "HISNew Audit Management"
                                 if PurchRcptHeader."KVSPSAJob No." <> '' then begin
                                     AuditReference := PurchRcptHeader."KVSPSAJob No.";
                                     Job.Get(PurchRcptHeader."KVSPSAJob No.");
-                                    if not AuditType.IgnoreJobStatus then
-                                        if Job.Status <> AuditType."Job Status" then
-                                            CreateAudit := false;
+                                    if (not AuditType.IgnoreJobStatus) or (AuditType."Job Status" <> enum::HISAuditJobStatus::NotAvail) then begin
+                                        if AuditType."Job Status" = enum::HISAuditJobStatus::Lost then
+                                            if not Job.HISLost then
+                                                CreateAudit := false;
+                                        if CreateAudit then
+                                            if Job.Status <> AuditType."Job Status" then
+                                                CreateAudit := false;
+                                    end;
                                 end else
                                     CreateAudit := false;
                         end; // CASE
@@ -1343,9 +1397,14 @@ codeunit 50055 "HISNew Audit Management"
                                         CreateAudit := false
                                     else begin
                                         AuditReference := SalesInvoiceHeader."KVSPSAJob No.";
-                                        if not AuditType.IgnoreJobStatus then
-                                            if Job.Status <> AuditType."Job Status" then
-                                                CreateAudit := false;
+                                        if (not AuditType.IgnoreJobStatus) or (AuditType."Job Status" <> enum::HISAuditJobStatus::NotAvail) then begin
+                                            if AuditType."Job Status" = enum::HISAuditJobStatus::Lost then
+                                                if not Job.HISLost then
+                                                    CreateAudit := false;
+                                            if CreateAudit then
+                                                if Job.Status <> AuditType."Job Status" then
+                                                    CreateAudit := false;
+                                        end;
                                     end;
                                 end else
                                     CreateAudit := false;
@@ -1438,9 +1497,14 @@ codeunit 50055 "HISNew Audit Management"
                                         CreateAudit := false
                                     else begin
                                         AuditReference := SalesHeader."KVSPSAJob No.";
-                                        if not AuditType.IgnoreJobStatus then
-                                            if Job.Status <> AuditType."Job Status" then
-                                                CreateAudit := false;
+                                        if (not AuditType.IgnoreJobStatus) or (AuditType."Job Status" <> enum::HISAuditJobStatus::NotAvail) then begin
+                                            if AuditType."Job Status" = enum::HISAuditJobStatus::Lost then
+                                                if not Job.HISLost then
+                                                    CreateAudit := false;
+                                            if CreateAudit then
+                                                if Job.Status <> AuditType."Job Status" then
+                                                    CreateAudit := false;
+                                        end;
                                     end;
                                 end else
                                     CreateAudit := false;
@@ -1484,15 +1548,17 @@ codeunit 50055 "HISNew Audit Management"
                     if CreateAudit then
                         CheckJob(SalesShipmentHeader."KVSPSAJob No.", AuditType, false, AuditSequenceSetup, CreateAudit);
 
-                    if Contact.Get(SalesShipmentHeader."Sell-to Contact No.") then begin
-                        GetCompanyContact(Contact);
-                        ContactNo := Contact."No.";
-                    end;
-                    if SalesShipmentHeader."Sell-to Contact No." = '' then
-                        if not Contact.Get(FindContactByBusinessRelation(Enum::"Contact Business Relation Link To Table"::Customer, SalesShipmentHeader."Sell-to Customer No.")) then
-                            CreateAudit := false
-                        else
+                    if CreateAudit then
+                        if Contact.Get(SalesShipmentHeader."Sell-to Contact No.") then begin
+                            GetCompanyContact(Contact);
                             ContactNo := Contact."No.";
+                        end;
+                    if CreateAudit then
+                        if SalesShipmentHeader."Sell-to Contact No." = '' then
+                            if not Contact.Get(FindContactByBusinessRelation(Enum::"Contact Business Relation Link To Table"::Customer, SalesShipmentHeader."Sell-to Customer No.")) then
+                                CreateAudit := false
+                            else
+                                ContactNo := Contact."No.";
 
                     if CreateAudit then
                         if AuditType."Profile Questionnaire Code" <> '' then
@@ -1525,9 +1591,14 @@ codeunit 50055 "HISNew Audit Management"
                                         CreateAudit := false
                                     else begin
                                         AuditReference := SalesShipmentHeader."KVSPSAJob No.";
-                                        if not AuditType.IgnoreJobStatus then
-                                            if Job.Status <> AuditType."Job Status" then
-                                                CreateAudit := false;
+                                        if (not AuditType.IgnoreJobStatus) or (AuditType."Job Status" <> enum::HISAuditJobStatus::NotAvail) then begin
+                                            if AuditType."Job Status" = enum::HISAuditJobStatus::Lost then
+                                                if not Job.HISLost then
+                                                    CreateAudit := false;
+                                            if CreateAudit then
+                                                if Job.Status <> AuditType."Job Status" then
+                                                    CreateAudit := false;
+                                        end;
                                     end;
                                 end else
                                     CreateAudit := false;
@@ -1644,6 +1715,8 @@ codeunit 50055 "HISNew Audit Management"
 
         if Job.Get(JobNo) then begin
             TempAuditHeader."Job Status" := Job.Status;
+            if Job.HISLost then
+                TempAuditHeader."Job Status" := enum::HISAuditJobStatus::Lost;
             TempAuditHeader.Validate("Job No.", JobNo);
             TempAuditSequenceSetup.Init();
             if AuditType."Job Audit" then

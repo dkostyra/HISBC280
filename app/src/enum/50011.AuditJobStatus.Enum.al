@@ -6,5 +6,6 @@ enum 50011 HISAuditJobStatus
     value(1; Quote) { Caption = 'Quote'; }
     value(2; Open) { Caption = 'Open'; }
     value(3; Completed) { Caption = 'Completed'; }
-    value(4; "not available") { Caption = 'not available'; }
+    value(8; Lost) { Caption = 'Lost'; }
+    value(9; NotAvail) { Caption = 'not available'; }
 }
