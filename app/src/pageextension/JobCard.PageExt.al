@@ -262,7 +262,10 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                 {
                     ApplicationArea = All;
                     Caption = 'Advance Balance';
-                    trigger OnLookup(var Text: Text): Boolean
+                    editable = false;
+                    AssistEdit = true;
+
+                    trigger OnAssistEdit()
                     var
                         JobLedgerEntry: Record "Job Ledger Entry";
                         JobsSetup: Record "Jobs Setup";
