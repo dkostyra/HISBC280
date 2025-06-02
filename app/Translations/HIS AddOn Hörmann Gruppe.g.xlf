@@ -16383,6 +16383,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISBin List - Action HISFilterOnAvailItems - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 732063105 - Control 2731606405 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2592957935">
+          <source>aWF To-do Activities</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISBlank Role Center - Control aWF - To-do Activities - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1274580340 - Action 981806981 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 237703270">
           <source>Delete Obsolete Nonstock Items</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -17117,6 +17122,11 @@
           <source>Job automatic Dimension Mapping</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobs Setup - Action HISAutoDimMapping - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1087912955 - Control 2731606405 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 806909913">
+          <source>aWF To-do Activities</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobTime Posting RC - Control aWF - To-do Activities - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 50130912 - NamedType 292230939" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 50130912">
           <source>Enter quantity of copies</source>
