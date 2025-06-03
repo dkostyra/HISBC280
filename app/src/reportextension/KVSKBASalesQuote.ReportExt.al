@@ -6,8 +6,8 @@ reportextension 50004 HISKVSKBASalesQuote extends KVSKBASalesQuote
         {
             trigger OnBeforePreDataItem()
             begin
-                if PrintListOfTotals then
-                    SingleInstanceMgt.SetPrintListOfTotals(true);
+                SingleInstanceMgt.SetPrintListOfTotals(PrintListOfTotals);
+                SingleInstanceMgt.SetHideBundleComponents(HideBundleComponents);
             end;
         }
     }
@@ -23,7 +23,14 @@ reportextension 50004 HISKVSKBASalesQuote extends KVSKBASalesQuote
                     ApplicationArea = All;
                     Caption = 'Print List Of Totals', Comment = 'Titelzusammenstellung andrucken';
                     ToolTip = ' ', Locked = true;
-                    Visible = GlobalPrintListOfTotalsVisible;
+                    Visible = ShowHWSOptionFields;
+                }
+                field(HideBundleComponents; HideBundleComponents)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Hide Bundle Components', Comment = 'Bundlekomponenten ausblenden';
+                    ToolTip = ' ', Locked = true;
+                    Visible = ShowHWSOptionFields;
                 }
             }
         }
@@ -32,17 +39,19 @@ reportextension 50004 HISKVSKBASalesQuote extends KVSKBASalesQuote
             SalesSetup: Record "Sales & Receivables Setup";
         begin
             SalesSetup.Get();
-            GlobalPrintListOfTotalsVisible := SalesSetup."HISShow Proforma Caption Bool";
+            ShowHWSOptionFields := SalesSetup."HISShow Proforma Caption Bool";
         end;
     }
 
     trigger OnPostReport()
     begin
         SingleInstanceMgt.SetPrintListOfTotals(false);
+        SingleInstanceMgt.SetHideBundleComponents(false);
     end;
 
     var
         SingleInstanceMgt: Codeunit HISMasterDocSingleInstMgt;
         PrintListOfTotals: Boolean;
-        GlobalPrintListOfTotalsVisible: Boolean;
+        HideBundleComponents: Boolean;
+        ShowHWSOptionFields: Boolean;
 }

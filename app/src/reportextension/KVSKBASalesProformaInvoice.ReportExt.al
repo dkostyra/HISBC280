@@ -8,8 +8,8 @@ reportextension 50003 HISKVSKBASalesProformaInvoice extends KVSKBASalesProformai
             begin
                 SingleInstanceMgt.SetPrintInvoicedPositionsOnly(PrintInvoicedPositionsOnly);
                 SingleInstanceMgt.SetQuantityType(GlobalQuantityType);
-                if not PrintStandardCaption then
-                    SingleInstanceMgt.SetPrintCustomCaption(true);
+                SingleInstanceMgt.SetPrintCustomCaption(PrintStandardCaption);
+                SingleInstanceMgt.SetHideBundleComponents(HideBundleComponents);
             end;
         }
     }
@@ -31,7 +31,14 @@ reportextension 50003 HISKVSKBASalesProformaInvoice extends KVSKBASalesProformai
                     ApplicationArea = All;
                     Caption = 'Print Standard Caption', Comment = 'Standard Caption andrucken';
                     ToolTip = ' ', Locked = true;
-                    Visible = GlobalPrintStandardCaptionVisible;
+                    Visible = ShowHWSOptionFields;
+                }
+                field(HideBundleComponents; HideBundleComponents)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Hide Bundle Components', Comment = 'Bundlekomponenten ausblenden';
+                    ToolTip = ' ', Locked = true;
+                    Visible = ShowHWSOptionFields;
                 }
             }
         }
@@ -41,7 +48,7 @@ reportextension 50003 HISKVSKBASalesProformaInvoice extends KVSKBASalesProformai
             SalesSetup: Record "Sales & Receivables Setup";
         begin
             SalesSetup.Get();
-            GlobalPrintStandardCaptionVisible := SalesSetup."HISShow Proforma Caption Bool";
+            ShowHWSOptionFields := SalesSetup."HISShow Proforma Caption Bool";
         end;
     }
 
@@ -49,11 +56,13 @@ reportextension 50003 HISKVSKBASalesProformaInvoice extends KVSKBASalesProformai
     begin
         SingleInstanceMgt.SetPrintInvoicedPositionsOnly(false);
         SingleInstanceMgt.SetPrintCustomCaption(false);
+        SingleInstanceMgt.SetHideBundleComponents(false);
     end;
 
     var
         SingleInstanceMgt: Codeunit HISMasterDocSingleInstMgt;
         PrintInvoicedPositionsOnly: Boolean;
         PrintStandardCaption: Boolean;
-        GlobalPrintStandardCaptionVisible: Boolean;
+        HideBundleComponents: Boolean;
+        ShowHWSOptionFields: Boolean;
 }

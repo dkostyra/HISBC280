@@ -44,6 +44,7 @@ codeunit 50145 HISSalesQuoteEventSub
     local procedure OnBeforeAddDocumentLine(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Sales Header"; var DocumentLine: Record "Sales Line"; var MasterDoc: Codeunit KVSKBAMasterDoc)
     begin
         MasterDoc.AddCustomFieldValue('HISPrintTotalLine', Format(DocumentLine."HISList of Totals", 0, 2));
+        MasterDoc.AddCustomFieldValue('HISHideBundleComponent', Format(HideBundleComponent(DocumentLine), 0, 2));
     end;
 
     // Local functions
@@ -140,4 +141,20 @@ codeunit 50145 HISSalesQuoteEventSub
               Format(DocHeader."Quote Valid Until Date", 0, 1), TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
     end;
 
+    local procedure HideBundleComponent(DocumentLine: Record "Sales Line"): Boolean
+    var
+        SalesLine: Record "Sales Line";
+    begin
+        if not HISMasterDocSingleInstMgt.GetHideBundleComponents() then
+            exit;
+
+        SalesLine.Copy(DocumentLine);
+        repeat
+            if SalesLine.Type = SalesLine.Type::KVSKBABundle then
+                exit(true)
+            else
+                if SalesLine.Type in [SalesLine.Type::KVSKBAEndSubtotalBundle, SalesLine.Type::KVSKBASubtotal] then
+                    exit(false);
+        until SalesLine.Next(-1) = 0;
+    end;
 }

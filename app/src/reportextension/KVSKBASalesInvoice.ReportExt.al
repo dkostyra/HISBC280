@@ -8,6 +8,7 @@ reportextension 50006 HISKVSKBASalesInvoice extends KVSKBASalesInvoice
             begin
                 SingleInstanceMgt.SetPrintInvoicedPositionsOnly(HISPrintInvoicedPositionsOnly);
                 SingleInstanceMgt.SetShowAdvance(HISShowAdvance);
+                SingleInstanceMgt.SetHideBundleComponents(HideBundleComponents);
             end;
         }
     }
@@ -38,11 +39,22 @@ reportextension 50006 HISKVSKBASalesInvoice extends KVSKBASalesInvoice
                     ToolTip = ' ', Locked = true;
                     Visible = HISShowAdvanceVisible;
                 }
+                field(HideBundleComponents; HideBundleComponents)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Hide Bundle Components', Comment = 'Bundlekomponenten ausblenden';
+                    ToolTip = ' ', Locked = true;
+                    Visible = ShowHideBundleComponents;
+                }
             }
         }
 
         trigger OnOpenPage()
+        var
+            SalesSetup: Record "Sales & Receivables Setup";
         begin
+            SalesSetup.Get();
+            ShowHideBundleComponents := SalesSetup."HISShow Proforma Caption Bool";
             CompanyInformation.GetRecordOnce();
             HISShowAdvanceVisible := CompanyInformation.HISEnableAdvEntriesOnInv;
         end;
@@ -56,9 +68,11 @@ reportextension 50006 HISKVSKBASalesInvoice extends KVSKBASalesInvoice
         end;
     }
 
+
     trigger OnPostReport()
     begin
         SingleInstanceMgt.SetPrintInvoicedPositionsOnly(false);
+        SingleInstanceMgt.SetHideBundleComponents(false);
     end;
 
     var
@@ -67,5 +81,7 @@ reportextension 50006 HISKVSKBASalesInvoice extends KVSKBASalesInvoice
         HISPrintInvoicedPositionsOnly: Boolean;
         HISShowAdvance: Boolean;
         HISShowAdvanceVisible: Boolean;
+        HideBundleComponents: Boolean;
+        ShowHideBundleComponents: Boolean;
         PrintInvoicedPositionsOnlyErr: Label 'Option print invoiced positions only cannot be combined with option print zero quantity lines.', Comment = 'Die Option nur abgerechnete Positionen andrucken kann nicht mit der Option Preise mit Menge 0 drucken kombiniert werden.';
 }

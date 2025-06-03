@@ -36,6 +36,14 @@ codeunit 50148 HISSalesInvoiceEventSub
         CreateDocumentHeadingHIS(DocumentHeaderBuffer, DocumentHeader, MasterDoc);
     end;
 
+    // Document Line
+
+    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesInvoice, OnBeforeAddDocumentLine, '', false, false)]
+    local procedure OnBeforeAddDocumentLine(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Sales Invoice Header"; var DocumentLine: Record "Sales Invoice Line" temporary; var MasterDoc: Codeunit KVSKBAMasterDoc)
+    begin
+        MasterDoc.AddCustomFieldValue('HISHideBundleComponent', Format(HideBundleComponent(DocumentLine), 0, 2));
+    end;
+
     // Document Lines
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesInvoice, OnBeforeCheckForPageAndBlockBreak, '', false, false)]
@@ -231,5 +239,22 @@ codeunit 50148 HISSalesInvoiceEventSub
                 until CustLedgerEntry.Next() = 0;
         end;
         exit(not TempCustLedgerEntry.IsEmpty());
+    end;
+
+    local procedure HideBundleComponent(DocumentLine: Record "Sales Invoice Line"): Boolean
+    var
+        SalesLine: Record "Sales Line";
+    begin
+        if not HISMasterDocSingleInstMgt.GetHideBundleComponents() then
+            exit;
+
+        SalesLine.Copy(DocumentLine);
+        repeat
+            if SalesLine.Type = SalesLine.Type::KVSKBABundle then
+                exit(true)
+            else
+                if SalesLine.Type in [SalesLine.Type::KVSKBAEndSubtotalBundle, SalesLine.Type::KVSKBASubtotal] then
+                    exit(false);
+        until SalesLine.Next(-1) = 0;
     end;
 }
