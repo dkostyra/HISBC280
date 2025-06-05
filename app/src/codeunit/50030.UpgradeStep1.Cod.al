@@ -193,7 +193,7 @@ codeunit 50030 "HISUpgrade Step1"
         ToDoTemplateDataTransfer.SetTables(Database::"aWF - Table Condition Line", Database::"aWF - Table Condition Line");
         ToDoTemplateDataTransfer.AddSourceFilter(aWFTableCoditionLine.FieldNo("Table ID"), '%1', Database::"Purchase Header");
         ToDoTemplateDataTransfer.AddSourceFilter(aWFTableCoditionLine.FieldNo("Field ID"), '%1', Purchheader.FieldNo("KVSPSACreated On"));
-        ToDoTemplateDataTransfer.AddConstantValue(Purchheader.FieldNo(SystemCreatedBy), aWFTableCoditionLine.FieldNo("Field ID"));
+        ToDoTemplateDataTransfer.AddConstantValue(Purchheader.FieldNo(SystemCreatedAt), aWFTableCoditionLine.FieldNo("Field ID"));
         ToDoTemplateDataTransfer.CopyFields();
 
         UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.ReplaceObsoleteCreatedOnInaWF());
