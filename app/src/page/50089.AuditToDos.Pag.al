@@ -133,6 +133,7 @@ page 50089 "HISAudit To-Dos"
     trigger OnAfterGetRecord()
     var
         rAuditType: Record "HISAudit Type";
+        rAuditHeader: Record "HISAudit Header";
     begin
         if rAuditType.Get(Rec."Audit Type Code") then
             AuditNo := AuditMgt.GetExistingAudit(rAuditType,
@@ -140,7 +141,8 @@ page 50089 "HISAudit To-Dos"
                                                  Rec.Date,
                                                  Rec."Job No.",
                                                  Rec."Document Type",
-                                                 Rec."Document No.")
+                                                 Rec."Document No.",
+                                                 rAuditHeader)
         else
             AuditNo := 0;
     end;
