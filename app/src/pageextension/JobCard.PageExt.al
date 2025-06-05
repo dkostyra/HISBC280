@@ -452,6 +452,10 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                 {
                     ApplicationArea = All;
                 }
+                field(HISReplicated; Rec.HISReplicated)
+                {
+                    ApplicationArea = All;
+                }
             }
             group("HISJob Reporting")
             {

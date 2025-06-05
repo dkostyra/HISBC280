@@ -698,11 +698,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Header - NamedType Text002</note>
         </trans-unit>
-        <trans-unit id="Table 3143757644 - NamedType 95063322" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Note: Audit for %1 %2 already exists.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Header - NamedType Text003</note>
-        </trans-unit>
         <trans-unit id="Table 3143757644 - NamedType 732759939" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 not allowed for Customers</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -4442,6 +4437,21 @@
           <source>Total Cost including Overhead (LCY)</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISFCHistDataAdd - Field TotalCostWithOverheadLCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 776269545 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Federal Region</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISFederal Region - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 776269545 - Field 3004954119 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISFederal Region - Field Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 776269545 - Field 2961552353 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISFederal Region - Field Name - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2906463513 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>G/L Account Mapping CshPool</source>
@@ -11132,6 +11142,11 @@
           <source>FA Posting Type Dimensions</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISFA Posting Type Dimensions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1730987712 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Federal Regions</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISFederal Regions - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1766250005 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source> Fields</source>
@@ -19498,6 +19513,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISQuote Value (LCY) - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2726803303 - Field 750695937 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
+          <source>Replicated</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISReplicated - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2726803303 - Field 434471353 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
           <source>Request Date</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -21157,6 +21177,16 @@
           <source>Responsible Resource No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPhys.Invt.Record Header - Field HISResponsible Resource No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1244134017 - Field 2416795590 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3660300303">
+          <source>Federal Region Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPost Code - Field HISFederal Region Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1244134017 - Field 2913813852 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3660300303">
+          <source>Federal Region Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPost Code - Field HISFederal Region Name - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2562699328 - Field 4052536709 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1085530854">
           <source>Order No.</source>
