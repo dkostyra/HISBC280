@@ -33,6 +33,14 @@ codeunit 50146 HISSalesOrderEventSub
         HISMasterDocReportMgt.AddCertificatePicture(DocumentHeaderBuffer, MasterDoc)
     end;
 
+    // Document Line
+
+    [EventSubscriber(ObjectType::Report, Report::KVSKBAOrderConfirmation, OnBeforeAddDocumentLine, '', false, false)]
+    local procedure OnBeforeAddDocumentLine(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Sales Header"; var DocumentLine: Record "Sales Line"; var MasterDoc: Codeunit KVSKBAMasterDoc)
+    begin
+        MasterDoc.AddCustomFieldValue('HISHideBundleComponent', Format(HideBundleComponent(DocumentLine), 0, 2));
+    end;
+
     // Local functions
 
     local procedure CreateDocumentHeadingHIS(var TempDocHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocHeader: Record "Sales Header"; var MasterDoc: Codeunit KVSKBAMasterDoc)
@@ -120,5 +128,22 @@ codeunit 50146 HISSalesOrderEventSub
                 TempDocHeaderBuffer.GetHomePageCaption(), TempDocHdgBuffer.FormatDefault(),
                 TempDocHeaderBuffer.HISGetHomePage(),
                 TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+    end;
+
+    local procedure HideBundleComponent(DocumentLine: Record "Sales Line"): Boolean
+    var
+        SalesLine: Record "Sales Line";
+    begin
+        if not HISMasterDocSingleInstMgt.GetHideBundleComponents() then
+            exit;
+
+        SalesLine.Copy(DocumentLine);
+        repeat
+            if SalesLine.Type = SalesLine.Type::KVSKBABundle then
+                exit(true)
+            else
+                if SalesLine.Type in [SalesLine.Type::KVSKBAEndSubtotalBundle, SalesLine.Type::KVSKBASubtotal] then
+                    exit(false);
+        until SalesLine.Next(-1) = 0;
     end;
 }

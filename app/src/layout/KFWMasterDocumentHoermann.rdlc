@@ -9316,12 +9316,12 @@
                                               </TablixMember>
                                               <TablixMember>
                                                 <Visibility>
-                                                  <Hidden>=IIF((CStr(Fields!DocLine_LineType.Value) = "StandardLine") AND (CStr(Fields!TableType.Value)="MainTable"),FALSE,TRUE)</Hidden>
+                                                  <Hidden>=IIF((CStr(Fields!DocLine_LineType.Value) = "StandardLine") AND (CStr(Fields!TableType.Value)="MainTable"),IIF(Code.GetLineDataDirect(Fields!LineFields.Value,"HISHideBundleComponent") &lt; "1", FALSE, TRUE),TRUE)</Hidden>
                                                 </Visibility>
                                               </TablixMember>
                                               <TablixMember>
                                                 <Visibility>
-                                                  <Hidden>=IIF((CStr(Fields!DocLine_LineType.Value)="StandardLine") AND (CStr(Fields!TableType.Value)="MainTable"),FALSE,TRUE)</Hidden>
+                                                  <Hidden>=IIF((CStr(Fields!DocLine_LineType.Value)="StandardLine") AND (CStr(Fields!TableType.Value)="MainTable"),IIF(Code.GetLineDataDirect(Fields!LineFields.Value,"HISHideBundleComponent") &lt; "1", FALSE, TRUE),TRUE)</Hidden>
                                                 </Visibility>
                                               </TablixMember>
                                               <TablixMember>
@@ -38354,7 +38354,6 @@
                             </Border>
                           </Style>
                         </Rectangle>
-                        <rd:Selected>true</rd:Selected>
                       </CellContents>
                     </TablixCell>
                   </TablixCells>

@@ -14,6 +14,7 @@ codeunit 50143 "HISMasterDocSingleInstMgt"
         GlobalShowAdvance: Boolean;
         GlobalQuantityType: Option;
         GlobalPrintJobNoInLines: Boolean;
+        GlobalHideBundleComponents: Boolean;
 
     internal procedure InitDocumentInfo()
     begin
@@ -95,5 +96,15 @@ codeunit 50143 "HISMasterDocSingleInstMgt"
     internal procedure GetPrintJobNoInLines(): Boolean
     begin
         exit(GlobalPrintJobNoInLines);
+    end;
+
+    internal procedure SetHideBundleComponents(HideBundleComponents: Boolean)
+    begin
+        GlobalHideBundleComponents := HideBundleComponents;
+    end;
+
+    internal procedure GetHideBundleComponents(): Boolean
+    begin
+        exit(GlobalHideBundleComponents);
     end;
 }
