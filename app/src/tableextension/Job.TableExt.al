@@ -463,6 +463,12 @@ tableextension 50038 HISJob extends Job
             Editable = false;
             FieldClass = FlowField;
         }
+        field(50095; HISReplicated; Boolean)
+        {
+            Caption = 'Replicated';
+            Editable = false;
+            DataClassification = CustomerContent;
+        }
         field(50099; "HISCommission Posted (SP2)"; Boolean)
         {
             Caption = 'Commission Posted (SP2)';
