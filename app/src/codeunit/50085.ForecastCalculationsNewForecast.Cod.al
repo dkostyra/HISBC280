@@ -17,11 +17,11 @@ codeunit 50085 HISForecastCalcNewForecast
         JobBudgetLine.SetRange("Version No.", JobPSPHeader."Version No.");
         JobBudgetLine.SetRange("HISEffort Type Code", EffortType.Code);
         JobBudgetLine.SetFilter("Starting Date", DateFilterWoStartingDate);
-        JobBudgetLine.SetAutoCalcFields(Quantity, "Total Cost (LCY)");
+        JobBudgetLine.SetAutoCalcFields(Quantity, HISBudgetTotalCostWithOhLCY);
         if JobBudgetLine.FindSet() then
             repeat
                 Quantity += JobBudgetLine.Quantity;
-                TotalCost += JobBudgetLine."Total Cost (LCY)";
+                TotalCost += JobBudgetLine.HISBudgetTotalCostWithOhLCY;
             until JobBudgetLine.Next() = 0;
 
         CalcPriceByQtyTotal(Quantity, TotalCost, UnitCost);
@@ -44,10 +44,10 @@ codeunit 50085 HISForecastCalcNewForecast
         JobPSPLine.SetRange("Version No.", JobForecastPSPHeader."Version No.");
         JobPSPLine.SetRange("HISEffort Range Code", EffortRangePar.Code);
         JobPSPLine.SetFilter("Starting Date", DateFilterWoStartingDate);
-        JobPSPLine.CalcSums(Quantity, "Total Cost (LCY)");
+        JobPSPLine.CalcSums(Quantity, HISPSPTotalCostWithOhLCY);
 
         Quantity := JobPSPLine.Quantity;
-        TotalCost := JobPSPLine."Total Cost (LCY)";
+        TotalCost := JobPSPLine.HISPSPTotalCostWithOhLCY;
         CalcPriceByQtyTotal(Quantity, TotalCost, UnitCost);
     end;
 
@@ -128,7 +128,7 @@ codeunit 50085 HISForecastCalcNewForecast
         JobPSPLine.SetRange("Version No.", JobForecastPSPHeader."Version No.");
         JobPSPLine.SetRange(Type, JobPSPLine.Type::"Work Package");
         JobPSPLine.SetFilter("Starting Date", DateFilterWoStartingDate);
-        JobPSPLine.CalcSums("Total Cost (LCY)");
+        JobPSPLine.CalcSums(HISPSPTotalCostWithOhLCY);
         exit(JobPSPLine."Total Cost (LCY)");
     end;
 
@@ -154,8 +154,8 @@ codeunit 50085 HISForecastCalcNewForecast
         JobAccountEntry.SetRange("Job No.", JobNoPar);
         JobAccountEntry.SetFilter("Job Account No.", JobAccNoFilterPar);
         JobAccountEntry.SetFilter(Date, DateFilterWoStartingDate);
-        JobAccountEntry.CalcSums("Total Cost (LCY)");
-        exit(-JobAccountEntry."Total Cost (LCY)");
+        JobAccountEntry.CalcSums(HISTotalCostLCYwithOH);
+        exit(-JobAccountEntry.HISTotalCostLCYwithOH);
     end;
 
     local procedure GetJobForecastPSPHeader(Job: Record Job; var JobForecastPSPHeader: Record KVSPSAJobPSPHeader): Boolean
@@ -189,5 +189,31 @@ codeunit 50085 HISForecastCalcNewForecast
         JobForecastPSPHeader.SetRange(Active, true);
         JobForecastPSPHeader.FindFirst();
         exit(JobForecastPSPHeader.Next(-1) <> 0);
+    end;
+
+    local procedure GetOverHeadFactor(JobBudgetEntry: Record "KVSPSA Job Budget Entry"): Decimal
+    var
+        JobBudgetLine: Record "KVSPSA Job Budget Line";
+    begin
+        JobBudgetLine.Get(JobBudgetEntry."Job No.", JobBudgetEntry."Job Budget Name", JobBudgetEntry."Version No.", JobBudgetEntry."PSP Line No.", JobBudgetEntry."Line No.");
+        if JobBudgetLine."Total Cost (LCY)" <> 0 then
+            exit(JobBudgetLine.HISBudgetTotalCostWithOhLCY / JobBudgetLine."Total Cost (LCY)");
+
+        exit(1);
+    end;
+
+    [EventSubscriber(ObjectType::Report, Report::KVSPSAUpdateJobAccountEntries, OnBeforeInsertToBufferFromPSP, '', false, false)]
+    local procedure FillOverHeaderOnBeforeInsertToBufferFromPSP(JobPSPLine: Record KVSPSAJobPSPLine; var JobAccountEntry: Record "KVSPSA Job Account Entry")
+    begin
+        JobAccountEntry.HISTotalCostLCYwithOH := JobPSPLine.HISPSPTotalCostWithOhLCY;
+    end;
+
+    [EventSubscriber(ObjectType::Report, Report::KVSPSAUpdateJobAccountEntries, OnBeforeInsertToBufferFromBudgetEntry, '', false, false)]
+    local procedure FillOverHeaderOnBeforeInsertToBufferFromBudgetEntry(JobBudgetEntry: Record "KVSPSA Job Budget Entry"; var JobAccountEntry: Record "KVSPSA Job Account Entry"; IsCost: Boolean)
+    begin
+        if not IsCost then
+            exit;
+
+        JobAccountEntry.HISTotalCostLCYwithOH := JobAccountEntry."Total Cost (LCY)" * GetOverHeadFactor(JobBudgetEntry);
     end;
 }
