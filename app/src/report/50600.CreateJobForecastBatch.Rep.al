@@ -33,22 +33,22 @@ report 50600 HISCreateJobForecastBatch
                 if KVSPSAJobPSPHeader.IsEmpty then
                     exit;
 
-                KVSPSACopyPSP.CreateNewPSPVersionWithoutRequestPage(Job."No.");
+                // KVSPSACopyPSP.CreateNewPSPVersionWithoutRequestPage(Job."No.");
                 KVSPSACopyPSP.RunModal();
 
-                if KVSPSACopyPSP.IsNewVersionCreated(OldKVSPSAJobPSPHeader, NewKVSPSAJobPSPHeader) then begin
-                    if GlobalFirstNo = '' then
-                        GlobalFirstNo := Job."No.";
-                    GlobalLastNo := Job."No.";
+                // if KVSPSACopyPSP.IsNewVersionCreated(OldKVSPSAJobPSPHeader, NewKVSPSAJobPSPHeader) then begin
+                if GlobalFirstNo = '' then
+                    GlobalFirstNo := Job."No.";
+                GlobalLastNo := Job."No.";
 
-                    NewKVSPSAJobPSPHeader.Description := GlobalIndividualDescription;
-                    NewKVSPSAJobPSPHeader.Modify(false);
+                NewKVSPSAJobPSPHeader.Description := GlobalIndividualDescription;
+                NewKVSPSAJobPSPHeader.Modify(false);
 
-                    if Job.HISForecastFinished then begin
-                        Job.HISForecastFinished := false;
-                        Job.Modify(false);
-                    end;
+                if Job.HISForecastFinished then begin
+                    Job.HISForecastFinished := false;
+                    Job.Modify(false);
                 end;
+                // end;
             end;
 
             trigger OnPostDataItem()

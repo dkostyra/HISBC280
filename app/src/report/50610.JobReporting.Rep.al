@@ -495,7 +495,6 @@ report 50610 HISJobReporting
             trigger OnAfterGetRecord()
             var
                 KVSPSAJobPSPHeader: Record KVSPSAJobPSPHeader;
-                ForecastCalculations: Codeunit HISForecastCalculations;
             begin
                 EntryNo := 1;
 
@@ -511,8 +510,8 @@ report 50610 HISJobReporting
                 EffortTypeTravelCostBuffer.DeleteAll(false);
 
                 // Auftragseingang
-                OrderValueLCY := JobStatisticMgt.CalcOrderValueLCY(Job, Enum::HISOrderValueAmountType::Base, DateFilter);
-                AddendumValueLCY := JobStatisticMgt.CalcOrderValueLCY(Job, Enum::HISOrderValueAmountType::Addendum, DateFilter);
+                OrderValueLCY := JobStatisticFCMgt.CalcOrderValueLCY(Job, Enum::HISOrderValueAmountType::Base, DateFilter);
+                AddendumValueLCY := JobStatisticFCMgt.CalcOrderValueLCY(Job, Enum::HISOrderValueAmountType::Addendum, DateFilter);
 
                 // Kenngrößen
                 // - Plan
@@ -789,7 +788,9 @@ report 50610 HISJobReporting
         GeneralLedgerSetup: Record "General Ledger Setup";
         JobReportingSetup: Record HISJobReportingSetup;
         OutlineAgreementSetup: Record "HISOutline Agreement Setup";
+        ForecastCalculations: Codeunit HISForecastCalcNewForecast;
         JobStatisticMgt: Codeunit "HISJob Statistic Mgt.";
+        JobStatisticFCMgt: Codeunit "HISJob Statistic Mgt. FC";
         AccSchedManagement: Codeunit KVSPSAJobAccSchedManagement;
         AltLayoutVisible: Boolean;
         Bold_control: Boolean;
@@ -865,16 +866,16 @@ report 50610 HISJobReporting
     internal procedure SetOptions(
         NewDateFilter: Text;
         NewReportingLayoutTypeChoice: Enum HISReportLayoutTypeChoice;
-        NewReportingTypeAmtChoicePar: Decimal;
-        NewKVSPSAJobAccSchCellCalcErrType: Enum KVSPSAJobAccSchCellCalcErrType;
-        NewUpdateJobAccEntries: Boolean;
-        NewMaxRemBudgetFilter: Decimal;
-        NewMinRemBudgetFilter: Decimal;
-        NewMinJobResultFullCostFilter: Decimal;
-        NewMaxJobResultFullCostFilter: Decimal;
-        NewUseAlternativeLayout: Boolean;
-        NewJobColumnLayoutName: Code[10];
-        NewJobAccScheduleName: Code[10])
+                                          NewReportingTypeAmtChoicePar: Decimal;
+                                          NewKVSPSAJobAccSchCellCalcErrType: Enum KVSPSAJobAccSchCellCalcErrType;
+                                          NewUpdateJobAccEntries: Boolean;
+                                          NewMaxRemBudgetFilter: Decimal;
+                                          NewMinRemBudgetFilter: Decimal;
+                                          NewMinJobResultFullCostFilter: Decimal;
+                                          NewMaxJobResultFullCostFilter: Decimal;
+                                          NewUseAlternativeLayout: Boolean;
+                                          NewJobColumnLayoutName: Code[10];
+                                          NewJobAccScheduleName: Code[10])
     begin
         DateFilter := NewDateFilter;
         ReportingLayoutTypeChoice := NewReportingLayoutTypeChoice;
@@ -893,8 +894,6 @@ report 50610 HISJobReporting
     end;
 
     local procedure AddExtEffort(EffortTypePar: Record HISEffortType; PlanAmtPar: Decimal; ActualAmtPar: Decimal)
-    var
-        ForecastCalculations: Codeunit HISForecastCalculations;
     begin
         EffortTypeExternalBuffer.Init();
         EffortTypeExternalBuffer."Entry No." := EntryNo;
@@ -917,8 +916,6 @@ report 50610 HISJobReporting
     end;
 
     local procedure AddInHouseEffort(EffortTypePar: Record HISEffortType; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
-    var
-        ForecastCalculations: Codeunit HISForecastCalculations;
     begin
         EffortTypeInternalBuffer.Init();
         EffortTypeInternalBuffer."Entry No." := EntryNo;
@@ -937,8 +934,6 @@ report 50610 HISJobReporting
     end;
 
     local procedure AddSoP(EffortRangePar: Record HISEffortRange; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
-    var
-        ForecastCalculations: Codeunit HISForecastCalculations;
     begin
 
         EffortRangeBuffer.Init();
@@ -958,8 +953,6 @@ report 50610 HISJobReporting
     end;
 
     local procedure AddTravelCosts(EffortTypePar: Record HISEffortType; PlanQtyPar: Decimal; PlanAmtPar: Decimal; ActualQtyPar: Decimal; ActualAmtPar: Decimal)
-    var
-        ForecastCalculations: Codeunit HISForecastCalculations;
     begin
         EffortTypeTravelCostBuffer.Init();
         EffortTypeTravelCostBuffer."Entry No." := EntryNo;
@@ -1013,7 +1006,7 @@ report 50610 HISJobReporting
             exit(0);
         PSAJobPSPLineLoc.Reset();
         PSAJobPSPLineLoc.SetRange("Job No.", JobPar."No.");
-        PSAJobPSPLineLoc.SetRange(Active, true);
+        PSAJobPSPLineLoc.FindPlanVersion();
         PSAJobPSPLineLoc.SetRange("No.", OutlineAgreementSetup."Work Package Accruals");
         PSAJobPSPLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
         PSAJobPSPLineLoc.CalcSums("Total Price (LCY)");
@@ -1090,8 +1083,6 @@ report 50610 HISJobReporting
     end;
 
     local procedure CalcInternalAccountingValues(JobNoPar: Code[20])
-    var
-        ForecastCalculations: Codeunit HISForecastCalculations;
     begin
         IntAccDebitActual := 0;
         IntAccCreditActual := 0;
@@ -1126,7 +1117,7 @@ report 50610 HISJobReporting
     begin
         PSAJobPSPLineLoc.Reset();
         PSAJobPSPLineLoc.SetRange("Job No.", JobPar."No.");
-        PSAJobPSPLineLoc.SetRange(Active, true);
+        PSAJobPSPLineLoc.FindPlanVersion();
         PSAJobPSPLineLoc.SetRange(Type, PSAJobPSPLineLoc.Type::"Work Package");
         PSAJobPSPLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
         PSAJobPSPLineLoc.SetFilter("Date Filter", DateFilter);
@@ -1151,7 +1142,7 @@ report 50610 HISJobReporting
         repeat
             PSAJobBudgetLineLoc.Reset();
             PSAJobBudgetLineLoc.SetRange("Job No.", JobPar."No.");
-            PSAJobBudgetLineLoc.SetRange(Active, true);
+            PSAJobBudgetLineLoc.FindPlanVersion();
             PSAJobBudgetLineLoc.SetRange("HISEffort Type Code", EffortTypeLoc.Code);
             PSAJobBudgetLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
             PSAJobBudgetLineLoc.SetAutoCalcFields(HISBudgetTotalCostWithOhLCY, HISUsageTotalCostWithOhLCY, HISCommitmentWOHLvl2LCY);
