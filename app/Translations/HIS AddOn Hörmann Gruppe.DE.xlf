@@ -28569,6 +28569,12 @@
           <note from="Developer" annotates="general" priority="2">Bundlekomponenten ausblenden</note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesQuote - Control HideBundleComponents - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Codeunit 127932455 - Method 2866290073 - NamedType 3061749613" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You cannot create Job unless you specify a customer.\\Do you want to create customer(s) now?</source>
+          <target>Sie können Projekte nicht erstellen, solange Sie keinen Debitor angegeben haben.\\Möchten Sie jetzt einen Debitor erstellen?</target>
+          <note from="Developer" annotates="general" priority="2">Sie können Projekte nicht erstellen, solange Sie keinen Debitor angegeben haben.\\Möchten Sie jetzt einen Debitor erstellen?</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISKVSGAEBEventSub - Method CreateCustomerOnBeforeCreateJobAfterConfirmQuote - NamedType Text035</note>
+        </trans-unit>
       </group>
     </body>
   </file>
