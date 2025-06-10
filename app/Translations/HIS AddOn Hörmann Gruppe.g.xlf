@@ -19638,6 +19638,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob Ledger Entry - Field HISTransToPSATempVisionDT - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 3617036620 - Field 2293253996 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1041450618">
+          <source>Total Cost LCY with Overhead</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobAccountEntry - Field HISTotalCostLCYwithOH - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 4085021146 - Field 1636506312 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 769040136">
           <source>Forecast Pending</source>
           <note from="Developer" annotates="general" priority="2"></note>
