@@ -1178,6 +1178,7 @@ codeunit 50006 "HISEPlan Mgt"
         XMLNode1: XmlNode;
         TempXMLNodeList: XmlNodeList;
         XmlText: XmlText;
+        XmlValue: Text;
     begin
         CurrXMLNode1 := CurrXMLNode;
         if CurrXMLNode1.IsXmlElement then begin
@@ -1209,67 +1210,46 @@ codeunit 50006 "HISEPlan Mgt"
         //'Text':
         if CurrXMLNode1.IsXmlText then begin
             XmlText := CurrXMLNode1.AsXmlText();
-            case CurrAttrib of
-                1:
-#pragma warning disable AA0139        
-                    rEPlan."EPlan No." := XmlText.Value;
-                //CurrXMLNode1.AsXmlElement().InnerText;
-                //AsXmlElement().;
-#pragma warning restore AA0139
-                2:
-#pragma warning disable AA0139        
-                    rEPlan."Item No." := XmlText.Value;
-#pragma warning restore AA0139                
-                3:
-#pragma warning disable AA0139        
-                    rEPlan."Vendor Item No." := XmlText.Value;
-#pragma warning restore AA0139                
-                4:
-#pragma warning disable AA0139        
-                    rEPlan."Description 2" := XmlText.Value;
-#pragma warning restore AA0139                
-                5:
-#pragma warning disable AA0139        
-                    rEPlan."Vendor Short" := XmlText.Value;
-#pragma warning restore AA0139                
-                6:
-#pragma warning disable AA0139        
-                    rEPlan.Vendor := XmlText.Value;
-#pragma warning restore AA0139                
-                7:
-#pragma warning disable AA0139        
-                    rEPlan."EPlan Description" := XmlText.Value;
-#pragma warning restore AA0139                
-                8:
-#pragma warning disable AA0139        
-                    rEPlan."EPlan Description ENU" := XmlText.Value;
-#pragma warning restore AA0139                
-                9:
-#pragma warning disable AA0139        
-                    rEPlan."Eplan Description 2" := XmlText.Value;
-#pragma warning restore AA0139                
-                10:
-#pragma warning disable AA0139        
-                    rEPlan."Eplan Description 2 ENU" := XmlText.Value;
-#pragma warning restore AA0139                
-                11:
+            XmlValue := XMLText.Value;
+            if XmlValue <> '' then
+                case CurrAttrib of
+                    1:
 #pragma warning disable AA0139
-                    rEPlan."Spare Part" := XmlText.Value;
+                        rEPlan."EPlan No." := XmlValue;
+                    //CurrXMLNode1.AsXmlElement().InnerText;
+                    //AsXmlElement().;
+                    2:
+                        rEPlan."Item No." := XmlValue;
+                    3:
+                        rEPlan."Vendor Item No." := XmlValue;
+                    4:
+                        rEPlan."Description 2" := XmlValue;
+                    5:
+                        rEPlan."Vendor Short" := XmlValue;
+                    6:
+                        rEPlan.Vendor := XmlValue;
+                    7:
+                        rEPlan."EPlan Description" := XmlValue;
+                    8:
+                        rEPlan."EPlan Description ENU" := XmlValue;
+                    9:
+                        rEPlan."Eplan Description 2" := XmlValue;
+                    10:
+                        rEPlan."Eplan Description 2 ENU" := XmlValue;
+                    11:
+                        rEPlan."Spare Part" := XmlValue;
+                    12:
+                        rEPlan."Unit of Measure" := XmlValue;
 #pragma warning restore AA0139
-                12:
-#pragma warning disable AA0139
-                    rEPlan."Unit of Measure" := XmlText.Value;
-#pragma warning restore AA0139
-                13:
+                    13:
 
-                    if XmlText.Value = '0' then
-                        rEPlan.Blocked := false
-                    else
-                        rEPlan.Blocked := true;
-            end; //CASE
+                        if XmlValue = '0' then
+                            rEPlan.Blocked := false
+                        else
+                            rEPlan.Blocked := true;
+                end; //CASE
             rEPlan.Modify();
         end;
-        //end;  //CASE
         Commit();
     end;
 }
