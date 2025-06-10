@@ -8813,6 +8813,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobStatusBudgetModifCheck - Method SetJobLost - NamedType C_KVS_NoAllowancetoChangeStatusErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 127932455 - Method 2866290073 - NamedType 3061749613" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You cannot create Job unless you specify a customer.\\Do you want to create customer(s) now?</source>
+          <note from="Developer" annotates="general" priority="2">Sie können Projekte nicht erstellen, solange Sie keinen Debitor angegeben haben.\\Möchten Sie jetzt einen Debitor erstellen?</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISKVSGAEBEventSub - Method CreateCustomerOnBeforeCreateJobAfterConfirmQuote - NamedType Text035</note>
+        </trans-unit>
         <trans-unit id="Codeunit 4225617134 - Method 661585838 - NamedType 736363649" size-unit="char" translate="yes" xml:space="preserve">
           <source>The marked entries were canceled.</source>
           <note from="Developer" annotates="general" priority="2">Die markierten Posten wurden storniert.</note>
@@ -19632,6 +19637,11 @@
           <source>Transfer Datetime to PSA TempVision Interface</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob Ledger Entry - Field HISTransToPSATempVisionDT - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3617036620 - Field 2293253996 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1041450618">
+          <source>Total Cost LCY with Overhead</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobAccountEntry - Field HISTotalCostLCYwithOH - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 4085021146 - Field 1636506312 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 769040136">
           <source>Forecast Pending</source>

@@ -9,6 +9,7 @@ codeunit 50503 HISSingleInstanceManagement
         AllowUserJobStatusBudgetChangeOn: DateTime;
         GlobalDescriptionChoice: Enum HISDescriptionChoice;
         GLobalAscending: Boolean;
+        GlobalCustFromGAEBQuote: Boolean;
 
     internal procedure GetAllowUserJobStatusBudgetChange(): Boolean
     begin
@@ -89,5 +90,15 @@ codeunit 50503 HISSingleInstanceManagement
     internal procedure GetAscending(): Boolean
     begin
         exit(GLobalAscending);
+    end;
+
+    internal procedure SetCustFromGAEBQuote(CustFromGAEBQuote: Boolean)
+    begin
+        GlobalCustFromGAEBQuote := CustFromGAEBQuote;
+    end;
+
+    internal procedure GetCustFromGAEBQuote(): Boolean
+    begin
+        exit(GlobalCustFromGAEBQuote);
     end;
 }
