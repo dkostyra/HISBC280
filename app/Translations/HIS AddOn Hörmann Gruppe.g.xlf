@@ -8618,6 +8618,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExtPurchPost - Method CheckDimensions - NamedType ErrDimNotExists</note>
         </trans-unit>
+        <trans-unit id="Codeunit 162612917 - Method 3446271459 - NamedType 4214591813" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No Forecast</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISForecastCalcNewForecast - Method CalcForecastValuesWithText - NamedType NoPreviewTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 162612917 - Method 3446271459 - NamedType 2994457118" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Forecast %1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISForecastCalcNewForecast - Method CalcForecastValuesWithText - NamedType PreviewTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3199256397 - Method 3446271459 - NamedType 4214591813" size-unit="char" translate="yes" xml:space="preserve">
           <source>No Forecast</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -17143,6 +17153,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobs Setup - Action HISAutoDimMapping - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 2326893307 - Control 3452445781 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2556642749">
+          <source>Forecast</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobs Setup - Control Forecast - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1087912955 - Control 2731606405 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 806909913">
           <source>aWF To-do Activities</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -19647,6 +19662,16 @@
           <source>Send Alert to E-Mail</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobQueueCategory - Field HISSend Alert to E-Mail - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2326893307 - Field 1055495692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
+          <source>Forecast Value Version</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HIS Forecast Value Version - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2326893307 - Field 3434244364 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
+          <source>Plan Value Version</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HIS Plan Value Version - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2326893307 - Field 1705725306 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
           <source>Absence replacement from last absence</source>
