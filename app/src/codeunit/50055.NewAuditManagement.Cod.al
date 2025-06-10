@@ -196,9 +196,8 @@ codeunit 50055 "HISNew Audit Management"
             until AuditType.Next() = 0;
     end;
 
-    internal procedure GetExistingAudit(AuditType: Record "HISAudit Type"; AuditReferenceNo: Code[20]; Date: Date; JobNo: Code[20]; AuditDocumentType: Enum HISAuditDocumentType; DocumentNo: Code[20]): Integer
+    internal procedure GetExistingAudit(AuditType: Record "HISAudit Type"; AuditReferenceNo: Code[20]; dDate: Date; JobNo: Code[20]; AuditDocumentType: Enum HISAuditDocumentType; DocumentNo: Code[20]; var AuditHeader: Record "HISAudit Header" temporary): Integer
     var
-        AuditHeader: Record "HISAudit Header";
         AuditSequenceSetup: Record "HISAudit Sequence Setup";
         SequenceAvailable: Boolean;
     begin
@@ -212,7 +211,6 @@ codeunit 50055 "HISNew Audit Management"
         AuditHeader.SetRange("Audit Reference", AuditReferenceNo);
         if not AuditType.IgnoreJobStatus then
             AuditHeader.SetRange("Job Status", AuditType."Job Status");
-
         if AuditType."Every Document" then
             if not AuditType."Job Audit" then
                 if DocumentNo <> '' then begin
@@ -224,45 +222,11 @@ codeunit 50055 "HISNew Audit Management"
                 AuditHeader.SetRange("Job No.", JobNo);
 
         if not AuditType."Job Audit" then
-            if Date <> 0D then
-                AuditHeader.SetFilter(Date, '>=%1', Date);
+            if dDate <> 0D then
+                AuditHeader.SetFilter(Date, '>=%1', dDate);
 
         if AuditHeader.FindLast() then
-            exit(AuditHeader."No.");
-        exit(0);
-    end;
-
-    internal procedure GetExistingTempAudit(AuditType: Record "HISAudit Type"; AuditReferenceNo: Code[20]; dDate: Date; JobNo: Code[20]; AuditDocumentType: Enum HISAuditDocumentType; DocumentNo: Code[20]; var TempAuditHeader: Record "HISAudit Header" temporary): Integer
-    var
-        AuditSequenceSetup: Record "HISAudit Sequence Setup";
-        SequenceAvailable: Boolean;
-    begin
-        SequenceAvailable := GetAuditSequence(AuditType, AuditReferenceNo, AuditSequenceSetup);
-        if SequenceAvailable then
-            if AuditSequenceSetup."Audit Period" = Enum::HISAuditPeriod::Always then
-                exit(0);
-        TempAuditHeader.Reset();
-        TempAuditHeader.SetRange("Audit Type", AuditType.Type);
-        TempAuditHeader.SetRange("Audit Type Code", AuditType.Code);
-        TempAuditHeader.SetRange("Audit Reference", AuditReferenceNo);
-        if not AuditType.IgnoreJobStatus then
-            TempAuditHeader.SetRange("Job Status", AuditType."Job Status");
-        if AuditType."Every Document" then
-            if not AuditType."Job Audit" then
-                if DocumentNo <> '' then begin
-                    TempAuditHeader.SetRange("Document Type", AuditDocumentType);
-                    TempAuditHeader.SetRange("Document No.", DocumentNo);
-                end;
-        if AuditType."Job Audit" then
-            if JobNo <> '' then
-                TempAuditHeader.SetRange("Job No.", JobNo);
-
-        if not AuditType."Job Audit" then
-            if dDate <> 0D then
-                TempAuditHeader.SetFilter(Date, '>=%1', dDate);
-
-        if TempAuditHeader.FindLast() then
-            exit(TempAuditHeader."No.")
+            exit(AuditHeader."No.")
         else
             exit(0);
     end;
@@ -383,19 +347,22 @@ codeunit 50055 "HISNew Audit Management"
 
     local procedure CheckAndInsertToDo(prAuditType: Record "HISAudit Type"; pcAuditReference: Code[20]; pcJobNo: Code[20]; poDocumentType: Enum HISAuditDocumentType; pcDocumentNo: Code[20]; pDate: Date; var prTempAudit: Record "HISAudit Header"; ContNo: Code[20]): Integer
     var
-
+        AuditHeader: Record "HISAudit Header";
         ExDocNo: Integer;
     begin
         if pcAuditReference = '' then
             exit(-1);
+
         ExDocNo := GetExistingAudit(prAuditType,
-                  pcAuditReference,
-                  pDate,
-                  pcJobNo,
-                  poDocumentType,
-                  pcDocumentNo);
+                                pcAuditReference,
+                                pDate,
+                                pcJobNo,
+                                poDocumentType,
+                                pcDocumentNo,
+                                AuditHeader);
+
         if ExDocNo = 0 then
-            ExDocNo := GetExistingTempAudit(prAuditType,
+            ExDocNo := GetExistingAudit(prAuditType,
                                   pcAuditReference,
                                   pDate,
                                   pcJobNo,

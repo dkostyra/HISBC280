@@ -701,7 +701,6 @@ table 50024 "HISAudit Header"
     var
         Text001: Label 'Audit Lines for Audit %1 already exist. Do you want to replace the Audit Lines?';
         Text002: Label 'No Audit Lines found for Audit %1.';
-        Text003: Label 'Note: Audit for %1 %2 already exists.';
         Text004: Label '%1 not allowed for Customers';
         Text005: Label '%1 not allowed for Vendors';
 
