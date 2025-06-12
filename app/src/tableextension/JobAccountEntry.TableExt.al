@@ -4,7 +4,7 @@ tableextension 50057 HISJobAccountEntry extends "KVSPSA Job Account Entry"
     {
         field(50000; HISTotalCostLCYwithOH; Decimal)
         {
-            Caption = 'Total Cost LCY with Overhead';
+            Caption = 'Total Cost with Overhead (LCY)';
             DataClassification = ToBeClassified;
         }
     }
