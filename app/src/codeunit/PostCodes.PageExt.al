@@ -4,11 +4,11 @@ pageextension 50288 "HISPost Codes" extends "Post Codes"
     {
         addafter(County)
         {
-            field("HISFederal Region Code"; Rec."HISFederal Region Code")
+            field("HISDistrict Code"; Rec.HISDistrict)
             {
                 ApplicationArea = all;
             }
-            field("HISFederal Region Name"; Rec."HISFederal Region Name")
+            field("HISDistrict Name"; Rec."HISDistrict Name")
             {
                 Editable = false;
                 ApplicationArea = all;
