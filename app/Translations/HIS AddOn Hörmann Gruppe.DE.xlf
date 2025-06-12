@@ -2067,6 +2067,30 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISDimension Mapping - Field Responsible Type - Property OptionCaption</note>
         </trans-unit>
+        <trans-unit id="Table 154840064 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>District</source>
+          <target>Landkreis</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISDistrict - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 154840064 - Field 3004954119 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Code</source>
+          <target>Code</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISDistrict - Field Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 154840064 - Field 499448942 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>County</source>
+          <target>Bundesregion</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISDistrict - Field County - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 154840064 - Field 2961552353 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Name</source>
+          <target>Name</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISDistrict - Field Name - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1779544907 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Effort Range</source>
           <target>Leistungsbereich</target>
@@ -5324,24 +5348,6 @@
           <target>Gesamtkosten inkl. GK (MW)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISFCHistDataAdd - Field TotalCostWithOverheadLCY - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 776269545 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Federal Region</source>
-          <target>Bundesregion</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISFederal Region - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 776269545 - Field 3004954119 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Code</source>
-          <target>Code</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISFederal Region - Field Code - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 776269545 - Field 2961552353 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Name</source>
-          <target>Name</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISFederal Region - Field Name - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2906463513 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>G/L Account Mapping CshPool</source>
@@ -12207,6 +12213,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISDimension Mapping List - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 69406401 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Districts</source>
+          <target>Landkreise</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISDistricts - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2972486358 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Effort Ranges</source>
           <target>Leistungsbereiche</target>
@@ -12303,6 +12315,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISEPlan Item Im-/Export - Action CreateExportXmlFile - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3060094413 - Action 3684821992 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delete treated Entries</source>
+          <target>Verarbeitete Einträge löschen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISEPlan Item Im-/Export - Action DeleteTreatedEntries - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3060094413 - Action 3470347436 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>EPlan Fieldmapping</source>
           <target>EPlan Feldmapping</target>
@@ -12334,14 +12352,14 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page HISEPlan Item Im-/Export - Action ViewLog - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3060094413 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Category_Process</source>
-          <target>Kategorie Prozess</target>
+          <source>Item Import</source>
+          <target>Artikelimport</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISEPlan Item Im-/Export - Action Category_Process - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3060094413 - Action 2234406979 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Category_Report</source>
-          <target>Kategorie Report</target>
+          <source>Item Export</source>
+          <target>Artikel Export</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISEPlan Item Im-/Export - Action Category_Report - Property Caption</note>
         </trans-unit>
@@ -13388,12 +13406,6 @@
           <target>Anlagenbuchungsart Dimensionen</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISFA Posting Type Dimensions - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1730987712 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Federal Regions</source>
-          <target>Bundesregionen</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISFederal Regions - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1766250005 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source> Fields</source>
@@ -23566,7 +23578,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob Ledger Entry - Field HISTransToPSATempVisionDT - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3617036620 - Field 2293253996 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1041450618">
-          <source>Total Cost LCY with Overhead</source>
+          <source>Total Cost with Overhead (LCY)</source>
           <target>Gesamtkosten inkl. Zuschlag (MW)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobAccountEntry - Field HISTotalCostLCYwithOH - Property Caption</note>
@@ -25455,17 +25467,23 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPhys.Invt.Record Header - Field HISResponsible Resource No. - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 1244134017 - Field 2416795590 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3660300303">
-          <source>Federal Region Code</source>
-          <target>Bundesregion Code</target>
+        <trans-unit id="TableExtension 1244134017 - Field 154840064 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3660300303">
+          <source>District Code</source>
+          <target>Landkreis Code</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPost Code - Field HISFederal Region Code - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPost Code - Field HISDistrict - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 1244134017 - Field 2913813852 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3660300303">
-          <source>Federal Region Name</source>
-          <target>Bundesregion</target>
+        <trans-unit id="TableExtension 1244134017 - Field 154840064 - Method 2126772001 - NamedType 3440434102" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 1244134017">
+          <source>Do you want to overwrite Field %1 value %2 with value %3?</source>
+          <target>Möchten Sie Feld %1 mit Wert %2 mit Wert %3 überschreiben?</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPost Code - Field HISFederal Region Name - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPost Code - Field HISDistrict - Method OnValidate - NamedType ConfLabel</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1244134017 - Field 2680446797 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3660300303">
+          <source>District Name</source>
+          <target>Landkreis Name</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPost Code - Field HISDistrict Name - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2562699328 - Field 4052536709 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1085530854">
           <source>Order No.</source>
