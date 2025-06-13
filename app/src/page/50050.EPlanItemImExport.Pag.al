@@ -154,19 +154,33 @@ page 50050 "HISEPlan Item Im-/Export"
                     pMap.RunModal();
                 end;
             }
+            action(DeleteTreatedEntries)
+            {
+                Caption = 'Delete treated Entries';
+                Image = Delete;
+                trigger OnAction()
+
+                var
+                    EplanImport: Record "HISEPlan Item Im-/Export";
+                begin
+                    EplanImport.SetRange(Treated, true);
+                    EplanImport.DeleteAll();
+                end;
+            }
         }
         area(Promoted)
         {
             group(Category_Process)
             {
-                Caption = 'Category_Process';
+                Caption = 'Item Import';
                 actionref(ImportEPlanItems_Promoted; ImportEPlanItems) { }
                 actionref(CheckEplanItems_Promoted; CheckEplanItems) { }
                 actionref(CreateEplanItems_Promoted; CreateEplanItems) { }
+                actionref(EPlanFieldMapping_Promoted; EPlanFieldMapping) { }
             }
             group(Category_Report)
             {
-                Caption = 'Category_Report';
+                Caption = 'Item Export';
                 actionref(ExportAllEPlanItems_Promoted; ExportAllEPlanItems) { }
                 actionref(ExportChangedEPlanItems_Promoted; ExportChangedEPlanItems) { }
                 actionref(CreateExportXmlFile_Promoted; CreateExportXmlFile) { }
