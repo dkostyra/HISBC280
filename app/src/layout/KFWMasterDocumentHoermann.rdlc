@@ -9358,7 +9358,7 @@
                                                 <Visibility>
                                                   <Hidden>=IIF(CStr(Fields!DocLine_LineType.Value)="SubtotalHeader" OR
      CStr(Fields!DocLine_LineType.Value)="BundleHeader" OR
-     CStr(Fields!DocLine_LineType.Value)="SubtotalBundleFooter",FALSE,TRUE)</Hidden>
+     CStr(Fields!DocLine_LineType.Value)="SubtotalBundleFooter",IIF(Code.GetLineDataDirect(Fields!LineFields.Value,"HISHideBundleComponent") &gt; "0" AND CStr(Fields!DocLine_LineType.Value)="BundleHeader", TRUE, FALSE),TRUE)</Hidden>
                                                 </Visibility>
                                               </TablixMember>
                                               <TablixMember>
@@ -9368,7 +9368,7 @@
                                               </TablixMember>
                                               <TablixMember>
                                                 <Visibility>
-                                                  <Hidden>=IIF(Trim(Code.GetLineDataDirect(Fields!LineFields.Value,"DocLine_Description2")) &lt;&gt; "" ,FALSE,TRUE)</Hidden>
+                                                  <Hidden>=IIF(Trim(Code.GetLineDataDirect(Fields!LineFields.Value,"DocLine_Description2")) &lt;&gt; "" ,IIF(Code.GetLineDataDirect(Fields!LineFields.Value,"HISHideBundleComponent") &lt; "1", FALSE, TRUE),TRUE)</Hidden>
                                                 </Visibility>
                                               </TablixMember>
                                               <TablixMember>
