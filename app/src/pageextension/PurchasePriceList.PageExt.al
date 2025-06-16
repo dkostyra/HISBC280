@@ -4,7 +4,7 @@ pageextension 50094 "HISPurchase Price List" extends "Purchase Price List"
     {
         addfirst(Processing)
         {
-            action(ExcelExportImport)
+            action(HISExcelExportImport)
             {
                 ApplicationArea = All;
                 Caption = 'Excel Export/Import';
