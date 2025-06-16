@@ -1,4 +1,4 @@
-tableextension 50019 "TransferHeader.TableExt.al" extends "Transfer Header"
+tableextension 50019 "HISTransferHeader.TableExt.al" extends "Transfer Header"
 {
     fields
     {
@@ -42,7 +42,7 @@ tableextension 50019 "TransferHeader.TableExt.al" extends "Transfer Header"
                 end;
             end;
         }
-        field(50002; "HISWorkStatus"; Enum HISWorkStatus)
+        field(50002; HISWorkStatus; Enum HISWorkStatus)
         {
             Caption = 'Work Status';
             DataClassification = CustomerContent;

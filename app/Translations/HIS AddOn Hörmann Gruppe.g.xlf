@@ -14218,6 +14218,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISCalculate CashPool - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 2053664142 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Certificate of Entry</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISCertificate of Entry - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2053664142 - NamedType 3911830884" size-unit="char" translate="yes" xml:space="preserve">
+          <source>gemäß Rechnung / according to invoice %1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISCertificate of Entry - NamedType txtAccInv</note>
+        </trans-unit>
         <trans-unit id="Report 2355225748 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Compare Contact Vendor Mail</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -18028,10 +18038,10 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Order Subform - Action HISUpdateWorkPackageAndQtyFromPurchInvLedgerEntry - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 2787624114 - Action 4242702730 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4165496608">
+        <trans-unit id="PageExtension 2787624114 - Action 1724817880 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4165496608">
           <source>Excel Export/Import</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Price List - Action ExcelExportImport - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Price List - Action HISExcelExportImport - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3624240641 - Action 1724817880 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2033306735">
           <source>Excel Import/Export</source>
@@ -18307,16 +18317,6 @@
           <source>aWF To-do Activities</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension PSAJobPLRoleCenterExt - Control aWF - To-do Activities - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 1173187927 - Field 47657272 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Description 2</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension ExtItemLedgerEntry - Field Description 2 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 1173187927 - Field 4026608215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Common Item No.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension ExtItemLedgerEntry - Field HISCommon Item No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 670012340 - Field 289835766 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2355970358">
           <source>HISAgiles Substitute Name</source>
@@ -18802,6 +18802,16 @@
           <source>Agiles Subtitute Name</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISEmployeeFieldLineTVX - Field HISAgiles Subtitute Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2724392729 - Field 4026608215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
+          <source>Common Item No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISExtItemLedgerEntry - Field HISCommon Item No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2724392729 - Field 1714612074 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
+          <source>Description 2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISExtItemLedgerEntry - Field HISDescription 2 - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3057190802 - Field 4263715682 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2257636781">
           <source>FA Posting Type Dim. Value</source>
@@ -22538,6 +22548,21 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTime Sheet Detail - Field HISWork Package Code - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2371642504 - Field 1074984072 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 151805736">
+          <source>Ship-to Customer Address</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTransferHeader.TableExt.al - Field HISShip-to Customer Address - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2371642504 - Field 2882562711 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 151805736">
+          <source>Ship-to Customer No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTransferHeader.TableExt.al - Field HISShip-to Customer No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2371642504 - Field 2934706665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 151805736">
+          <source>Work Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTransferHeader.TableExt.al - Field HISWorkStatus - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 4120301889 - Field 3696864655 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 558353423">
           <source>Ship-to Address Code</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -22712,21 +22737,6 @@
           <source>Default Start Time ZDE</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISWorkHourTemplate - Field HISDefault Start Time ZDE - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 1890266026 - Field 1074984072 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 151805736">
-          <source>Ship-to Customer Address</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension TransferHeader.TableExt.al - Field HISShip-to Customer Address - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 1890266026 - Field 2882562711 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 151805736">
-          <source>Ship-to Customer No.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension TransferHeader.TableExt.al - Field HISShip-to Customer No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 1890266026 - Field 2934706665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 151805736">
-          <source>Work Status</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension TransferHeader.TableExt.al - Field HISWorkStatus - Property Caption</note>
         </trans-unit>
         <trans-unit id="Profile 2412472491 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Hörmann Projekttest</source>

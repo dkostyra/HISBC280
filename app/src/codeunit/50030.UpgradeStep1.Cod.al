@@ -370,6 +370,7 @@ codeunit 50030 "HISUpgrade Step1"
         PlanningJob.SetTables(Database::Job, Database::Job);
         PlanningJob.AddSourceFilter(Job.FieldNo(Status), '%1', 8);
         PlanningJob.AddConstantValue(Job.Status::Completed, Job.FieldNo(Status));
+        PlanningJob.AddConstantValue(true, Job.FieldNo(HISLost));
         PlanningJob.CopyFields();
 
         UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.UpdateJobs());
