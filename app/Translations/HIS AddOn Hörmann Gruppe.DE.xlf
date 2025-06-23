@@ -22563,17 +22563,17 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISEmployeeFieldLineTVX - Field HISAgiles Subtitute Name - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2724392729 - Field 47657272 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
+          <source>Description 2</source>
+          <target>Beschreibung 2</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISExtItemLedgerEntry - Field Description 2 - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2724392729 - Field 4026608215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
           <source>Common Item No.</source>
           <target>Gemeinsame Artikelnr.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISExtItemLedgerEntry - Field HISCommon Item No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2724392729 - Field 1714612074 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Description 2</source>
-          <target>Beschreibung 2</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISExtItemLedgerEntry - Field HISDescription 2 - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3057190802 - Field 4263715682 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2257636781">
           <source>FA Posting Type Dim. Value</source>

@@ -153,7 +153,7 @@ report 50111 "Abgleich Rueckstellungen Neu"
 
                 // ToDo
                 //column(JobEntry_Amount; "Job Ledger Entry"."Total Cost (LCY)" - "Job Ledger Entry"."Overhead Level 1 (LCY)") { }
-                column(JobEntry_Amount; "Job Ledger Entry"."Total Cost (LCY)" - JobLedgerEntryAdd.OverheadLevel1LCY) { }
+                column(JobEntry_Amount; "Job Ledger Entry"."Total Cost (LCY)") { } // Zuschlag Ebene 1 wurde bei Upgrade aus dem EP herausgerechnet.
                 column(JobEntry_Description; "Job Ledger Entry".Description) { }
                 column(JobEntry_EntryNo; "Job Ledger Entry"."Entry No.") { }
                 column(JobEntry_JobNo; "Job Ledger Entry"."Job No.") { }
@@ -202,9 +202,6 @@ report 50111 "Abgleich Rueckstellungen Neu"
                 ActAmtEK := 0;
                 DeActAmtEK := 0;
 
-                //DiffAN := CalcTotalDiff(Job."No.",IntCodeAN,GlobalActAmt,GlobalDeActAmt);
-                //DiffEK := CalcTotalDiff(Job."No.",IntCodeEK,GlobalActAmt,GlobalDeActAmt);
-                //TotalDiff := DiffAN + DiffEK;
                 CalcAmtRcpt(Job."No.");
                 CalcAmtResource(Job."No.");
                 if (TotalLineAmt = 0) and (TotalResAmt = 0) then
@@ -251,7 +248,6 @@ report 50111 "Abgleich Rueckstellungen Neu"
         TotalDiffEK: Decimal;
         TotalLineAmt: Decimal;
         TotalResAmt: Decimal;
-        NextEntryNo: Integer;
         JobDateFilter: Text;
         JobFilter: Text;
 
@@ -300,36 +296,4 @@ report 50111 "Abgleich Rueckstellungen Neu"
             until JobLEntry.Next() = 0;
     end;
 
-    local procedure CalcTotalDiff(JobNo: Code[20]; IntCode: Code[20]; var ActAmt: Decimal; var DeActAmt: Decimal): Decimal
-    var
-        GLIntegration: Record "KVSPSAG/L Integration Code";
-        JobEvalEntry: Record "KVSPSAJob Evaluation Entry";
-    begin
-        if NextEntryNo = 0 then
-            NextEntryNo := 1;
-        GLIntegration.SetRange("Eval. After Closing Invoice", true);
-        if GLIntegration.FindSet() then
-            repeat
-                JobEvalEntry.Reset();
-                JobEvalEntry.SetRange("Job No.", JobNo);
-                JobEvalEntry.SetRange("G/L Integration", GLIntegration.Code);
-                JobEvalEntry.SetRange("Evaluation Type", JobEvalEntry."Evaluation Type"::Activation);
-                JobEvalEntry.SetFilter("Posting Date", JobDateFilter);
-                if JobEvalEntry.FindSet() then
-                    repeat
-                        ActAmt += JobEvalEntry."Post. Evaluation Amount";
-                    until JobEvalEntry.Next() = 0;
-
-                JobEvalEntry.Reset();
-                JobEvalEntry.SetRange("Job No.", JobNo);
-                JobEvalEntry.SetRange("G/L Integration", GLIntegration.Code);
-                JobEvalEntry.SetRange("Evaluation Type", JobEvalEntry."Evaluation Type"::Deactivation);
-                JobEvalEntry.SetFilter("Posting Date", JobDateFilter);
-                if JobEvalEntry.FindSet() then
-                    repeat
-                        DeActAmt += JobEvalEntry."Post. Evaluation Amount";
-                    until JobEvalEntry.Next() = 0;
-            until GLIntegration.Next() = 0;
-        exit(ActAmt - DeActAmt);
-    end;
 }
