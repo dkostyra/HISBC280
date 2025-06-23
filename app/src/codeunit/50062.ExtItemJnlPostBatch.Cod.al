@@ -78,7 +78,7 @@ codeunit 50062 "HISExt. Item Jnl.-Post Batch"
             exit;
         if Item."Common Item No." <> '' then
             ItemLedgerEntry."HISCommon Item No." := Item."Common Item No.";
-        ItemLedgerEntry."HISDescription 2" := Item."Description 2";
+        ItemLedgerEntry."Description 2" := Item."Description 2";
         ItemLedgerEntry.Modify();
     end;
 }
