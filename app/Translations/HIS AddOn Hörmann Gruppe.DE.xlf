@@ -8031,6 +8031,54 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISLocation Document Text - Field Standard - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1283898465 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>MigrationTags</source>
+          <target>Migrations-Tags</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISMigrationTags - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1283898465 - Field 3133801257 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company</source>
+          <target>Mandant</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISMigrationTags - Field Company - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1283898465 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry No.</source>
+          <target>Lfd. Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISMigrationTags - Field Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1283898465 - Field 1561766673 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Execute</source>
+          <target>Ausführen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISMigrationTags - Field Execute - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1283898465 - Field 3577624388 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>FunctionCall</source>
+          <target>Funktionsaufruf</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISMigrationTags - Field FunctionCall - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1283898465 - Field 2179932424 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Output Message</source>
+          <target>Ausgabe</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISMigrationTags - Field Output Message - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1283898465 - Field 3208180638 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Processed</source>
+          <target>Verarbeitet</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISMigrationTags - Field Processed - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1283898465 - Field 2807378183 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Tag Name</source>
+          <target>Tag Name</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISMigrationTags - Field Tag Name - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 681645239 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>NonstockItemImport</source>
           <target>Katalogartikel Import</target>
@@ -15057,6 +15105,24 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISLocation Document Texts - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 4166110218 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>MigrationTagList</source>
+          <target>Migration Tag Liste</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISMigrationTagList - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4166110218 - Action 2548046014 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process selected Upgrade Tags</source>
+          <target>Selektierte Tasks ausführen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISMigrationTagList - Action ProcessUpgradeTags - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4166110218 - Action 2514717508 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Upgrade Tags</source>
+          <target>Migrations-Tags aktualisieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISMigrationTagList - Action UpdateUpgradeTags - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2725638462 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Nonstock Item Import Sheet</source>
           <target>Lieferantenkatalog Import</target>
@@ -20054,6 +20120,12 @@
           <target>Geändert von</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISFirm Planned Prod. Orders - Control HISModifiedByName - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1778305171 - Action 684989457 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1245108215">
+          <source>Disposition List</source>
+          <target>Dispositionsliste</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISFirmPlannedProdOrder - Action HISDispositionList - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1778305171 - Control 569181469 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1245108215">
           <source>Budget Line Texts</source>
