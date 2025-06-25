@@ -10,45 +10,47 @@ codeunit 50030 "HISUpgrade Step1"
     begin
         NavApp.GetCurrentModuleInfo(MyModuleInfo);
 
-        if MyModuleInfo.DataVersion <= Version.Create(23, 4, 287, 0) then;
-
-        UpdateAccessControl();
+        if MyModuleInfo.DataVersion >= Version.Create(25, 5, 1, 0) then;
+        //UpdateAccessControl();
         //InstallUpgradeMgt.PerDBSetReportExtLayoutAsStandardLayout();
     end;
+    /*  // Verlagert in Step2
+        local procedure UpdateAccessControl()
+        var
+            AccessControl: Record "Access Control";
+            UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
+            UpgradeTag: Codeunit "Upgrade Tag";
+        begin
+            if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.GetUpdateAccesscontrol()) then
+                exit;
 
-    local procedure UpdateAccessControl()
-    var
-        AccessControl: Record "Access Control";
-        UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
-        UpgradeTag: Codeunit "Upgrade Tag";
-    begin
-        if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.GetUpdateAccesscontrol()) then
-            exit;
+            if AccessControl.FindSet() then
+                repeat
+                    ValidateRoleid(AccessControl);
+                until AccessControl.Next() = 0;
 
-        if AccessControl.FindSet() then
-            repeat
-                ValidateRoleid(AccessControl);
-            until AccessControl.Next() = 0;
+            UpgradeTag.SetDatabaseUpgradeTag(UpgradeTagDefinitions.GetUpdateAccesscontrol());
+        end;
 
-        UpgradeTag.SetDatabaseUpgradeTag(UpgradeTagDefinitions.GetUpdateAccesscontrol());
-    end;
+        local procedure ValidateRoleid(AccessControl: Record "Access Control")
+        var
+            PermissionSetLookupRecord: Record "Aggregate Permission Set";
+            MyAccessControl: Record "Access Control";
+        begin
+            PermissionSetLookupRecord.SetRange("Role ID", AccessControl."Role ID");
+            if not PermissionSetLookupRecord.FindFirst() then
+                exit;
 
-    local procedure ValidateRoleid(AccessControl: Record "Access Control")
-    var
-        PermissionSetLookupRecord: Record "Aggregate Permission Set";
-    begin
-        PermissionSetLookupRecord.SetRange("Role ID", AccessControl."Role ID");
-        if not PermissionSetLookupRecord.FindFirst() then
-            exit;
+            if PermissionSetLookupRecord.Count > 1 then
+                exit;
 
-        if PermissionSetLookupRecord.Count > 1 then
-            exit;
-
-        AccessControl.Scope := PermissionSetLookupRecord.Scope;
-        AccessControl."App ID" := PermissionSetLookupRecord."App ID";
-        AccessControl.Modify();
-    end;
-
+            //AccessControl.Scope := PermissionSetLookupRecord.Scope;
+            //AccessControl."App ID" := PermissionSetLookupRecord."App ID";
+            //AccessControl.Modify();
+            if not MyAccessControl.Get(AccessControl."User Security ID", AccessControl."Role ID", AccessControl."Company Name", PermissionSetLookupRecord.Scope, PermissionSetLookupRecord."App ID") then
+                AccessControl.Rename(AccessControl."User Security ID", AccessControl."Role ID", AccessControl."Company Name", PermissionSetLookupRecord.Scope, PermissionSetLookupRecord."App ID");
+        end;
+    */
     trigger OnUpgradePerCompany()
     begin
         // Nach migration
