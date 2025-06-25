@@ -35,20 +35,23 @@ pageextension 50107 HISFirmPlannedProdOrder extends "Firm Planned Prod. Order"
     }
     actions
     {
-        addlast(reporting)
+        addlast("O&rder")
         {
-            action(DispositionList)
-            {
+            action(HISDispositionList)
 
+            {
                 ApplicationArea = All;
                 Caption = 'Disposition List';
-                Image = BOMRegisters;
+                Image = PrintReport;
                 trigger OnAction()
+                var
+                    ProdOrder: Record "Production Order";
                 begin
-                    Report.RunModal(Report::"HISDisposition List", true, false, Rec);
+                    ProdOrder.SetRange(Status, Rec.Status);
+                    ProdOrder.SetRange("No.", Rec."No.");
+                    Report.RunModal(Report::"HISDisposition List", true, false, ProdOrder);
                 end;
             }
-
         }
     }
 }
