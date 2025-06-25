@@ -11,7 +11,42 @@ codeunit 50030 "HISUpgrade Step1"
         NavApp.GetCurrentModuleInfo(MyModuleInfo);
 
         if MyModuleInfo.DataVersion <= Version.Create(23, 4, 287, 0) then;
+
+        UpdateAccessControl();
         //InstallUpgradeMgt.PerDBSetReportExtLayoutAsStandardLayout();
+    end;
+
+    local procedure UpdateAccessControl()
+    var
+        AccessControl: Record "Access Control";
+        UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
+        UpgradeTag: Codeunit "Upgrade Tag";
+    begin
+        if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.GetUpdateAccesscontrol()) then
+            exit;
+
+        if AccessControl.FindSet() then
+            repeat
+                ValidateRoleid(AccessControl);
+            until AccessControl.Next() = 0;
+
+        UpgradeTag.SetDatabaseUpgradeTag(UpgradeTagDefinitions.GetUpdateAccesscontrol());
+    end;
+
+    local procedure ValidateRoleid(AccessControl: Record "Access Control")
+    var
+        PermissionSetLookupRecord: Record "Aggregate Permission Set";
+    begin
+        PermissionSetLookupRecord.SetRange("Role ID", AccessControl."Role ID");
+        if not PermissionSetLookupRecord.FindFirst() then
+            exit;
+
+        if PermissionSetLookupRecord.Count > 1 then
+            exit;
+
+        AccessControl.Scope := PermissionSetLookupRecord.Scope;
+        AccessControl."App ID" := PermissionSetLookupRecord."App ID";
+        AccessControl.Modify();
     end;
 
     trigger OnUpgradePerCompany()
@@ -370,6 +405,7 @@ codeunit 50030 "HISUpgrade Step1"
         PlanningJob.SetTables(Database::Job, Database::Job);
         PlanningJob.AddSourceFilter(Job.FieldNo(Status), '%1', 8);
         PlanningJob.AddConstantValue(Job.Status::Completed, Job.FieldNo(Status));
+        PlanningJob.AddConstantValue(true, Job.FieldNo(HISLost));
         PlanningJob.CopyFields();
 
         UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.UpdateJobs());

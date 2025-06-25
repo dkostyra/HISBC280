@@ -1,4 +1,4 @@
-tableextension 50030 ExtItemLedgerEntry extends "Item Ledger entry"
+tableextension 50030 HISExtItemLedgerEntry extends "Item Ledger entry"
 {
     fields
     {

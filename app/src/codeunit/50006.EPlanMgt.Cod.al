@@ -25,7 +25,7 @@ codeunit 50006 "HISEPlan Mgt"
         ItemCreatedTxt: Label 'Item %1 created.';
         ItemExportTxt: Label 'Item %1 exported.';
         ItemImportTxt: Label 'Item %1 imported.';
-        CurrBOMElementName: Text[50];
+        CurrBOMElementName: Text;
         CurrFileName: Text[250];
         CurrGroupName: Text[250];
         CurrMainName: Text[250];
@@ -693,7 +693,7 @@ codeunit 50006 "HISEPlan Mgt"
         rEPlan.DeleteAll();
         rEPlan.SetRange(Treated, false);
         if rEPlan.FindSet() then
-            if Confirm('Es sind unbehandelte Importdaten vorhanden. Möchten Sie diese beibehalten?', true) then
+            if not Confirm('Es sind unbehandelte Importdaten vorhanden. Möchten Sie diese beibehalten?', true) then
                 rEPlan.DeleteAll();
         Commit();
         rEPlan.Reset();
@@ -706,13 +706,15 @@ codeunit 50006 "HISEPlan Mgt"
 #pragma warning restore        
             if XmlDocument.ReadFrom(InStream, XMLDoc) then begin
                 XMLDoc.GetRoot(Root);
-                Records := Root.GetChildElements();
+                Records := Root.GetChildElements('Part');
                 foreach Node in Records do begin
                     e := Node.AsXmlElement();
                     ReadChildNode(Node);
+                    //ReadXMLData(Node);
                 end;
                 CheckItems();
-            end;
+            end else
+                error('Cannot parse XML')
 
 
     end;
@@ -1038,12 +1040,13 @@ codeunit 50006 "HISEPlan Mgt"
         CurrXMLNode1: XmlNode;
         XMLNode1: XmlNode;
         TempXMLNodeList: XmlNodeList;
-        CurrAttribName: XmlText;
+        CurrAttribName: Text;
+        XmlValue: Text;
     begin
         CurrXMLNode1 := CurrXMLNode;
-        e := CurrXMLNode1.AsXmlElement();
         if CurrXMLNode1.IsXmlElement then begin
-            CurrBOMElementName := copystr(e.Name, 1, 50);
+            e := CurrXMLNode1.AsXmlElement();
+            CurrBOMElementName := e.Name;
             if CurrBOMElementName = 'Part' then begin
                 NextEplanNo += 1;
                 rEPlanBOM.Init();
@@ -1060,112 +1063,94 @@ codeunit 50006 "HISEPlan Mgt"
             end;
 
             TempXMLAttribList := e.Attributes();
-            foreach XMLAttrib in TempXMLAttribList do begin
-                XMLNode1 := XMLAttrib.AsXmlNode();
-                ReadBOMChildNode(XMLNode1);
-            end;
+            if TempXMLAttribList.Count <> 0 then
+                foreach XMLAttrib in TempXMLAttribList do begin
+                    XMLNode1 := XMLAttrib.AsXmlNode();
+                    ReadBOMChildNode(XMLNode1);
+                end;
             TempXMLNodeList := e.GetChildNodes();
-            foreach XMLNode1 in TempXMLNodeList do
-                ReadBOMChildNode(XMLNode1);
+            if TempXMLNodeList.Count <> 0 then
+                foreach XMLNode1 in TempXMLNodeList do
+                    ReadBOMChildNode(XMLNode1);
         end;
         if CurrXMLNode1.IsXmlAttribute then begin
             CurrBOMAttrib := CurrXMLNode1.AsXmlAttribute();
-            CurrAttribName := CurrXMLNode1.AsXmlText(); //Name;
-            case Format(CurrAttribName) of
-                'PartNumber':
-                    begin
+            CurrAttribName := CurrBOMAttrib.Name;
+            XmlValue := CurrBOMAttrib.Value;
 #pragma warning disable AA0139
-                        rEPlanBOM.PartNumber := CurrXMLNode1.AsXmlElement().InnerText; //Value;
-#pragma warning restore AA0139                        
-                        rEPlanBOM.Modify();
-                    end;
-                'ErpNumber':
-                    begin
+            if XmlValue <> '' then
+                //CurrAttribName := CurrXMLNode1.AsXmlText(); //Name;
+                //case Format(CurrAttribName) of
+                case CurrAttribName of
+                    'PartNumber':
+                        begin
 #pragma warning disable AA0139
-                        rEPlanBOM.ErpNumber := CurrXMLNode1.AsXmlElement().InnerText; //Value;
-#pragma warning restore AA0139                        
-                        rEPlanBOM.Modify();
-                    end;
-                'Amount':
-                    begin
-#pragma warning disable AA0139
-                        Evaluate(rEPlanBOM.Amount, CurrXMLNode1.AsXmlElement().InnerText); //Value);
-#pragma warning restore AA0139                        
-                        rEPlanBOM.Modify();
-                    end;
-                'Length':
-                    begin
-                        Evaluate(rEPlanBOM.Length, CurrXMLNode1.AsXmlElement().InnerText);
-                        rEPlanBOM.Modify();
-                    end;
-                'DeviceName':
-                    begin
-#pragma warning disable AA0139
-                        rEPlanBOM.DeviceName := CurrXMLNode1.AsXmlElement().InnerText;
-#pragma warning restore AA0139                        
-                        rEPlanBOM.Modify();
-                    end;
-                'EplanPropertyDescriptor':
-                    begin
-#pragma warning disable AA0139
-                        rEPlanBOM.EplanPropDescr := CurrXMLNode1.AsXmlElement().InnerText;
-#pragma warning restore AA0139                        
-                        rEPlanBOM.Modify();
-                    end;
-                'UserPropertyName':
-                    begin
-#pragma warning disable AA0139
-                        rEPlanBOM.UserPropName := CurrXMLNode1.AsXmlElement().InnerText;
+                            rEPlanBOM.PartNumber := XMLValue; //CurrXMLNode1.AsXmlElement().InnerText; //Value;
+                            rEPlanBOM.Modify();
+                        end;
+                    'ErpNumber':
+                        begin
+                            rEPlanBOM.ErpNumber := XMLValue; // CurrXMLNode1.AsXmlElement().InnerText; //Value;
+                            rEPlanBOM.Modify();
+                        end;
+                    'Amount':
+                        begin
+                            Evaluate(rEPlanBOM.Amount, XMLValue); //CurrXMLNode1.AsXmlElement().InnerText); //Value);
+                            rEPlanBOM.Modify();
+                        end;
+                    'Length':
+                        begin
+                            Evaluate(rEPlanBOM.Length, XMLValue); //CurrXMLNode1.AsXmlElement().InnerText);
+                            rEPlanBOM.Modify();
+                        end;
+                    'DeviceName':
+                        begin
+                            rEPlanBOM.DeviceName := XMLValue; //CurrXMLNode1.AsXmlElement().InnerText;
+                            rEPlanBOM.Modify();
+                        end;
+                    'EplanPropertyDescriptor':
+                        begin
+                            rEPlanBOM.EplanPropDescr := XMLValue; //CurrXMLNode1.AsXmlElement().InnerText;
+                            rEPlanBOM.Modify();
+                        end;
+                    'UserPropertyName':
+                        begin
+                            rEPlanBOM.UserPropName := XMLValue; //CurrXMLNode1.AsXmlElement().InnerText;
+                            rEPlanBOM.Modify();
+                        end;
+                    'PropertyType':
+                        begin
+                            rEPlanBOM.PropertyType := XMLValue; //CurrXMLNode1.AsXmlElement().InnerText;
+                            rEPlanBOM.Modify();
+                        end;
+                    'EplanPropertyValue':
+                        begin
+                            if rEPlanBOM.EplanPropDescr = '22026' then begin
+                                rEPlanBOM."Function Group" := XMLValue; //CurrXMLNode1.AsXmlElement().InnerText;
+                                rEPlanBOM."Work Package Code" := StrSubstNo('%1-%2', rEPlanBOM.ExternalGroupName, rEPlanBOM."Function Group");
+                            end else
+                                Evaluate(rEPlanBOM.Discontinued, XMLValue); //CurrXMLNode1.AsXmlElement().InnerText);
+                            rEPlanBOM.Modify();
+                        end;
+                    'value':
+                        begin
+                            if CurrBOMElementName = 'ExternalMainName' then
+                                CurrMainName := XMLValue; //CurrXMLNode1.AsXmlElement().InnerText;
+                            if CurrBOMElementName = 'ExternalGroupName' then
+                                CurrGroupName := XMLValue; //CurrXMLNode1.AsXmlElement().InnerText;
 #pragma warning restore AA0139
-                        rEPlanBOM.Modify();
-                    end;
-                'PropertyType':
-                    begin
-#pragma warning disable AA0139
-                        rEPlanBOM.PropertyType := CurrXMLNode1.AsXmlElement().InnerText;
-#pragma warning restore AA0139                        
-                        rEPlanBOM.Modify();
-                    end;
-                'EplanPropertyValue':
-                    begin
-                        if rEPlanBOM.EplanPropDescr = '22026' then begin
-#pragma warning disable AA0139
-                            rEPlanBOM."Function Group" := CurrXMLNode1.AsXmlElement().InnerText;
-#pragma warning restore AA0139
-#pragma warning disable AA0139
-                            rEPlanBOM."Work Package Code" := StrSubstNo('%1-%2', rEPlanBOM.ExternalGroupName, rEPlanBOM."Function Group");
-#pragma warning restore AA0139                            
-                        end else
-                            Evaluate(rEPlanBOM.Discontinued, CurrXMLNode1.AsXmlElement().InnerText);
-                        rEPlanBOM.Modify();
-                    end;
-                'value':
-                    begin
-                        if CurrBOMElementName = 'ExternalMainName' then
-#pragma warning disable AA0139
-                            CurrMainName := CurrXMLNode1.AsXmlElement().InnerText;
-#pragma warning restore AA0139                        
-                        if CurrBOMElementName = 'ExternalGroupName' then
-#pragma warning disable AA0139
-                            CurrGroupName := CurrXMLNode1.AsXmlElement().InnerText;
-#pragma warning restore AA0139                        
-                    end;
-                'amount':
-                    begin
-                        Evaluate(CurrGroupAmount, CurrXMLNode1.AsXmlElement().InnerText);
-                        rEPlanBOM.SetRange(ExternalMainName, CurrMainName);
-                        rEPlanBOM.SetRange(ExternalGroupName, CurrGroupName);
-                        if rEPlanBOM.FindSet(true) then
-                            rEPlanBOM.ModifyAll("Group Amount", CurrGroupAmount);
-                        rEPlanBOM.Reset();
-                    end;
-            end; //CASE
+                        end;
+                    'amount':
+                        begin
+                            Evaluate(CurrGroupAmount, XMLValue); //CurrXMLNode1.AsXmlElement().InnerText);
+                            rEPlanBOM.SetRange(ExternalMainName, CurrMainName);
+                            rEPlanBOM.SetRange(ExternalGroupName, CurrGroupName);
+                            if rEPlanBOM.FindSet(true) then
+                                rEPlanBOM.ModifyAll("Group Amount", CurrGroupAmount);
+                            rEPlanBOM.Reset();
+                        end;
+                end; //CASE
         end;
-        if CurrXMLNode1.IsXmlText then
-            case CurrBOMAttrib of
-            end; //CASE
-
-        Commit();
     end;
 
     local procedure ReadChildNode(CurrXMLNode: XmlNode)
@@ -1178,11 +1163,12 @@ codeunit 50006 "HISEPlan Mgt"
         XMLNode1: XmlNode;
         TempXMLNodeList: XmlNodeList;
         XmlText: XmlText;
+        XmlValue: Text;
     begin
         CurrXMLNode1 := CurrXMLNode;
         if CurrXMLNode1.IsXmlElement then begin
             e := CurrXMLNode.AsXmlElement();
-            CurrElementName := copystr(e.Name, 1, 50); //CurrXMLNode1.Name;
+            CurrElementName := copystr(e.Name, 1, 50);
             if CurrElementName = 'Properties' then begin
                 NextEplanNo += 1;
                 rEPlan.Init();
@@ -1194,82 +1180,101 @@ codeunit 50006 "HISEPlan Mgt"
             end;
 
             TempXMLAttribList := e.Attributes();
-            foreach XMLAttrib in TempXMLAttribList do begin
-                CurrXMLNode1 := XMLAttrib.AsXmlNode();
-                ReadChildNode(CurrXMLNode1);
-            end;
+            if TempXMLAttribList.Count <> 0 then
+                foreach XMLAttrib in TempXMLAttribList do begin
+                    XMLNode1 := XMLAttrib.AsXmlNode();
+                    ReadChildNode(XMLNode1);
+                end;
             TempXMLNodeList := e.GetChildNodes();
-            foreach XMLNode1 in TempXMLNodeList do
-                ReadChildNode(XMLNode1);
+            if TempXMLNodeList.Count <> 0 then
+                foreach XMLNode1 in TempXMLNodeList do
+                    ReadChildNode(XMLNode1);
         end;
-        // Attribute':
         if CurrXMLNode1.IsXmlAttribute then
             Evaluate(CurrAttrib, CurrXMLNode1.AsXmlAttribute().Value);
-        //AsXmlElement().InnerText);
-        //'Text':
         if CurrXMLNode1.IsXmlText then begin
             XmlText := CurrXMLNode1.AsXmlText();
-            case CurrAttrib of
-                1:
-#pragma warning disable AA0139        
-                    rEPlan."EPlan No." := XmlText.Value;
-                //CurrXMLNode1.AsXmlElement().InnerText;
-                //AsXmlElement().;
-#pragma warning restore AA0139
-                2:
-#pragma warning disable AA0139        
-                    rEPlan."Item No." := XmlText.Value;
-#pragma warning restore AA0139                
-                3:
-#pragma warning disable AA0139        
-                    rEPlan."Vendor Item No." := XmlText.Value;
-#pragma warning restore AA0139                
-                4:
-#pragma warning disable AA0139        
-                    rEPlan."Description 2" := XmlText.Value;
-#pragma warning restore AA0139                
-                5:
-#pragma warning disable AA0139        
-                    rEPlan."Vendor Short" := XmlText.Value;
-#pragma warning restore AA0139                
-                6:
-#pragma warning disable AA0139        
-                    rEPlan.Vendor := XmlText.Value;
-#pragma warning restore AA0139                
-                7:
-#pragma warning disable AA0139        
-                    rEPlan."EPlan Description" := XmlText.Value;
-#pragma warning restore AA0139                
-                8:
-#pragma warning disable AA0139        
-                    rEPlan."EPlan Description ENU" := XmlText.Value;
-#pragma warning restore AA0139                
-                9:
-#pragma warning disable AA0139        
-                    rEPlan."Eplan Description 2" := XmlText.Value;
-#pragma warning restore AA0139                
-                10:
-#pragma warning disable AA0139        
-                    rEPlan."Eplan Description 2 ENU" := XmlText.Value;
-#pragma warning restore AA0139                
-                11:
+            XmlValue := XMLText.Value;
 #pragma warning disable AA0139
-                    rEPlan."Spare Part" := XmlText.Value;
-#pragma warning restore AA0139
-                12:
-#pragma warning disable AA0139
-                    rEPlan."Unit of Measure" := XmlText.Value;
-#pragma warning restore AA0139
-                13:
+            if XmlValue <> '' then
+                case CurrAttrib of
+                    1:
+                        if rEPlan."EPlan No." = '' then begin
+                            rEPlan."EPlan No." := XmlValue;
+                            rEPlan.Modify();
+                        end;
+                    2:
+                        if rEPlan."Item No." = '' then begin
+                            rEPlan."Item No." := XmlValue;
+                            rEPlan.Modify();
+                        end;
+                    3:
+                        if rEPlan."Vendor Item No." = '' then begin
+                            rEPlan."Vendor Item No." := XmlValue;
+                            rEPlan.Modify();
+                        end;
+                    4:
+                        if rEPlan."Description 2" = '' then begin
+                            rEPlan."Description 2" := XmlValue;
+                            rEPlan.Modify();
+                        end;
+                    5:
+                        if rEPlan."Vendor Short" = '' then begin
+                            rEPlan."Vendor Short" := XmlValue;
+                            rEPlan.Modify();
+                        end;
+                    6:
+                        if rEPlan.Vendor = '' then begin
+                            rEPlan.Vendor := XmlValue;
+                            rEPlan.Modify();
 
-                    if XmlText.Value = '0' then
-                        rEPlan.Blocked := false
-                    else
-                        rEPlan.Blocked := true;
-            end; //CASE
-            rEPlan.Modify();
+                        end;
+
+                    7:
+                        if rEPlan."EPlan Description" = '' then begin
+                            rEPlan."EPlan Description" := XmlValue;
+                            rEPlan.Modify();
+                        end;
+                    8:
+                        if rEPlan."EPlan Description ENU" = '' then begin
+                            rEPlan."EPlan Description ENU" := XmlValue;
+                            rEPlan.Modify();
+                        end;
+                    9:
+                        if rEPlan."Eplan Description 2" = '' then begin
+                            rEPlan."Eplan Description 2" := XmlValue;
+                            rEPlan.Modify();
+                        end;
+                    10:
+                        if rEPlan."Eplan Description 2 ENU" = '' then begin
+                            rEPlan."Eplan Description 2 ENU" := XmlValue;
+                            rEPlan.Modify();
+                        end;
+                    11:
+                        if rEPlan."Spare Part" = '' then begin
+                            rEPlan."Spare Part" := XmlValue;
+                            rEPlan.Modify();
+                        end;
+                    12:
+                        if rEPlan."Unit of Measure" = '' then begin
+                            rEPlan."Unit of Measure" := XmlValue;
+                            rEPlan.Modify();
+                        end;
+#pragma warning restore AA0139
+                    13:
+
+                        if XmlValue = '0' then begin
+                            rEPlan.Blocked := false;
+                            rEPlan.Modify();
+                        end else
+                            if XmlValue = '1' then begin
+                                rEPlan.Blocked := true;
+                                rEPlan.Modify();
+                            end;
+
+                end; //CASE
         end;
-        //end;  //CASE
-        Commit();
     end;
+
+
 }

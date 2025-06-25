@@ -7,16 +7,16 @@ tableextension 50166 HISKVSPSAFCHistData extends "KVSPSAFC Hist. Data"
             Caption = 'Job Forecast Detail Line No.';
             DataClassification = CustomerContent;
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = 'No more use of job forecast.';
+            //ObsoleteState = Pending;
+            //ObsoleteReason = 'No more use of job forecast.';
         }
         field(50601; "HISBudget Line No."; Integer)
         {
             Caption = 'Budget Line No.';
             DataClassification = CustomerContent;
             Editable = false;
-            ObsoleteState = Pending;
-            ObsoleteReason = 'No more use of job forecast.';
+            //ObsoleteState = Pending;
+            //ObsoleteReason = 'No more use of job forecast.';
         }
     }
 }

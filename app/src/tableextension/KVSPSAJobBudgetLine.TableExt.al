@@ -589,4 +589,45 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
     begin
         CurrFieldNo := CurrentFieldNo;
     end;
+
+    internal procedure FindPlanVersion()
+    begin
+        GlobalJobSetup.GetRecordOnce();
+        case GlobalJobSetup."HIS Plan Value Version" of
+            GlobalJobSetup."HIS Plan Value Version"::"Active Version":
+                Rec.SetRange(Active, true);
+            GlobalJobSetup."HIS Plan Value Version"::"Origin Budget":
+                FindAndFilterOriginVersion();
+            GlobalJobSetup."HIS Plan Value Version"::"Previous Version":
+                FindAndFilterPrevVersion();
+        end;
+    end;
+
+    local procedure FindAndFilterOriginVersion()
+    var
+        JobPSPHeader: Record KVSPSAJobPSPHeader;
+    begin
+        JobPSPHeader.SetRange("Job No.", Rec."Job No.");
+        JobPSPHeader.SetRange("Origin Budget", true);
+        JobPSPHeader.FindFirst();
+
+        Rec.SetRange("Version No.", JobPSPHeader."Version No.");
+        Rec.SetRange("Job Budget Name", JobPSPHeader."Job Budget Name");
+    end;
+
+    local procedure FindAndFilterPrevVersion()
+    var
+        JobPSPHeader: Record KVSPSAJobPSPHeader;
+    begin
+        JobPSPHeader.SetRange("Job No.", Rec."Job No.");
+        JobPSPHeader.SetRange(Active, true);
+        JobPSPHeader.FindFirst();
+        JobPSPHeader.Next(-1);
+
+        Rec.SetRange("Version No.", JobPSPHeader."Version No.");
+        Rec.SetRange("Job Budget Name", JobPSPHeader."Job Budget Name");
+    end;
+
+    var
+        GlobalJobSetup: Record "Jobs Setup";
 }

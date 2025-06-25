@@ -4,6 +4,7 @@ codeunit 50154 HISReminderEventSub
 
     var
         CompanyInformation: Record "Company Information";
+        ReminderLevel: Record "Reminder Level";
         HISMasterDocReportMgt: Codeunit HISMasterDocReportMgt;
         HISMasterDocSingleInstMgt: Codeunit HISMasterDocSingleInstMgt;
 
@@ -15,6 +16,12 @@ codeunit 50154 HISReminderEventSub
     begin
         // Update/Init document info
         HISMasterDocSingleInstMgt.InitDocumentInfo();
+        // Use DocCaption from Setup
+        if ReminderLevel.Get(DocumentHeader."Reminder Terms Code", DocumentHeader."Reminder Level") then
+            if ReminderLevel."HISAlternative Headline" <> '' then begin
+                DocumentHeaderBuffer."Doc Caption" := ReminderLevel."HISAlternative Headline";
+                MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_Doc_CaptionToken(), ReminderLevel."HISAlternative Headline");
+            end;
     end;
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBAReminder, OnBeforeCreateDocumentHeading, '', false, false)]
@@ -39,6 +46,7 @@ codeunit 50154 HISReminderEventSub
     local procedure CreateDocumentHeadingHIS(var TempDocHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocHeader: Record "Issued Reminder Header"; var MasterDoc: Codeunit KVSKBAMasterDoc)
     var
         TempDocHdgBuffer: Record KVSKBADocumentHeadingBuffer temporary;
+        SalesPurchPersonCode: Code[20];
         SalesPurchPerson2_FaxNoLoc: Text[30];
         SalesPurchPerson2_PhoneNoLoc: Text[30];
         SalesPurchPerson2_NameLoc: Text[50];
@@ -71,13 +79,17 @@ codeunit 50154 HISReminderEventSub
 
 
         // Retrieve Contact Person Info
-        MasterDoc.GetSalesPurchasePersonInformation(KVSKBAPrintSalesperson::"Salesperson Code1", DocHeader."OPP Salesperson Code", '',
-                                     DocHeader.KVSKBAAssignedUserID, SalesPurchPerson_NameLoc, SalesPurchPerson2_NameLoc,
-                                     SalesPurchPerson2_PhoneNoLoc, SalesPurchPerson2_FaxNoLoc, SalesPurchPerson2_EmailLoc, HISMasterDocReportMgt.GetReportIDAsText(TempDocHeaderBuffer));
+        SalesPurchPersonCode := DocHeader."OPP Salesperson Code";
+        if SalesPurchPersonCode = '' then
+            if ReminderLevel.Get(DocHeader."Reminder Terms Code", DocHeader."Reminder Level") then
+                SalesPurchPersonCode := ReminderLevel."HISAlternative Salesperson";
+        MasterDoc.GetSalesPurchasePersonInformation(KVSKBAPrintSalesperson::"Salesperson Code1", SalesPurchPersonCode, '',
+            DocHeader.KVSKBAAssignedUserID, SalesPurchPerson_NameLoc, SalesPurchPerson2_NameLoc,
+            SalesPurchPerson2_PhoneNoLoc, SalesPurchPerson2_FaxNoLoc, SalesPurchPerson2_EmailLoc, HISMasterDocReportMgt.GetReportIDAsText(TempDocHeaderBuffer));
 
-        if SalesPurchPerson_NameLoc <> '' then
+        if (SalesPurchPerson_NameLoc <> '') and (SalesPurchPerson2_NameLoc = '') then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
-              TempDocHeaderBuffer.GetSalesPersonCaption(), TempDocHdgBuffer.FormatDefault(),
+              HISMasterDocReportMgt.GetContactPersonCaption(), TempDocHdgBuffer.FormatDefault(),
               SalesPurchPerson_NameLoc, TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         if SalesPurchPerson2_NameLoc <> '' then

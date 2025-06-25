@@ -95,6 +95,18 @@ pageextension 50088 "HISJobs Setup" extends "Jobs Setup"
                 {
                     ApplicationArea = All;
                 }
+                group(Forecast)
+                {
+                    Caption = 'Forecast';
+                    field("HIS Plan Value Version"; Rec."HIS Plan Value Version")
+                    {
+                        ApplicationArea = All;
+                    }
+                    field("HIS Forecast Value Version"; Rec."HIS Forecast Value Version")
+                    {
+                        ApplicationArea = All;
+                    }
+                }
             }
         }
     }

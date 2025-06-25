@@ -1,7 +1,8 @@
-table 50054 "HISFederal Region"
+table 50054 HISDistrict
 {
-    Caption = 'Federal Region';
+    Caption = 'District';
     DataClassification = CustomerContent;
+    LookupPageId = 50095;
 
     fields
     {
@@ -13,6 +14,10 @@ table 50054 "HISFederal Region"
         {
             Caption = 'Name';
             OptimizeForTextSearch = true;
+        }
+        field(3; "County"; Text[30])
+        {
+            Caption = 'County';
         }
     }
     keys

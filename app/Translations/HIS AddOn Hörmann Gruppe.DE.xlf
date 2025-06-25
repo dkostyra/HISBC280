@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
   <file datatype="xml" source-language="en-US" target-language="de-DE" original="HIS AddOn Hörmann Gruppe.g.xlf">
     <body>
@@ -2066,6 +2066,30 @@
           <target> ,Kreditor,Debitor,Kontakt,Ressource</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISDimension Mapping - Field Responsible Type - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 154840064 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>District</source>
+          <target>Landkreis</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISDistrict - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 154840064 - Field 3004954119 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Code</source>
+          <target>Code</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISDistrict - Field Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 154840064 - Field 499448942 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>County</source>
+          <target>Bundesregion</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISDistrict - Field County - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 154840064 - Field 2961552353 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Name</source>
+          <target>Name</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISDistrict - Field Name - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1779544907 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Effort Range</source>
@@ -5324,24 +5348,6 @@
           <target>Gesamtkosten inkl. GK (MW)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISFCHistDataAdd - Field TotalCostWithOverheadLCY - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 776269545 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Federal Region</source>
-          <target>Bundesregion</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISFederal Region - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 776269545 - Field 3004954119 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Code</source>
-          <target>Code</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISFederal Region - Field Code - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 776269545 - Field 2961552353 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Name</source>
-          <target>Name</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISFederal Region - Field Name - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2906463513 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>G/L Account Mapping CshPool</source>
@@ -10341,6 +10347,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExtPurchPost - Method CheckDimensions - NamedType ErrDimNotExists</note>
         </trans-unit>
+        <trans-unit id="Codeunit 162612917 - Method 3446271459 - NamedType 4214591813" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No Forecast</source>
+          <target>Keine Vorschau</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISForecastCalcNewForecast - Method CalcForecastValuesWithText - NamedType NoPreviewTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 162612917 - Method 3446271459 - NamedType 2994457118" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Forecast %1</source>
+          <target>Vorschau %1</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISForecastCalcNewForecast - Method CalcForecastValuesWithText - NamedType PreviewTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3199256397 - Method 3446271459 - NamedType 4214591813" size-unit="char" translate="yes" xml:space="preserve">
           <source>No Forecast</source>
           <target>Keine Vorschau</target>
@@ -10562,6 +10580,12 @@
           <target>Sie haben laut Benutzereinrichtung, Feld %1, keine Erlaubnis zum Ändern des Projektstatus.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobStatusBudgetModifCheck - Method SetJobLost - NamedType C_KVS_NoAllowancetoChangeStatusErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 127932455 - Method 2866290073 - NamedType 3061749613" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You cannot create Job unless you specify a customer.\\Do you want to create customer(s) now?</source>
+          <target>Sie können Projekte nicht erstellen, solange Sie keinen Debitor angegeben haben.\\Möchten Sie jetzt einen Debitor erstellen?</target>
+          <note from="Developer" annotates="general" priority="2">Sie können Projekte nicht erstellen, solange Sie keinen Debitor angegeben haben.\\Möchten Sie jetzt einen Debitor erstellen?</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISKVSGAEBEventSub - Method CreateCustomerOnBeforeCreateJobAfterConfirmQuote - NamedType Text035</note>
         </trans-unit>
         <trans-unit id="Codeunit 4225617134 - Method 661585838 - NamedType 736363649" size-unit="char" translate="yes" xml:space="preserve">
           <source>The marked entries were canceled.</source>
@@ -12189,6 +12213,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISDimension Mapping List - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 69406401 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Districts</source>
+          <target>Landkreise</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISDistricts - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2972486358 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Effort Ranges</source>
           <target>Leistungsbereiche</target>
@@ -12285,6 +12315,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISEPlan Item Im-/Export - Action CreateExportXmlFile - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3060094413 - Action 3684821992 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delete treated Entries</source>
+          <target>Verarbeitete Einträge löschen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISEPlan Item Im-/Export - Action DeleteTreatedEntries - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3060094413 - Action 3470347436 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>EPlan Fieldmapping</source>
           <target>EPlan Feldmapping</target>
@@ -12316,14 +12352,14 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page HISEPlan Item Im-/Export - Action ViewLog - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3060094413 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Category_Process</source>
-          <target>Kategorie Prozess</target>
+          <source>Item Import</source>
+          <target>Artikelimport</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISEPlan Item Im-/Export - Action Category_Process - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3060094413 - Action 2234406979 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Category_Report</source>
-          <target>Kategorie Report</target>
+          <source>Item Export</source>
+          <target>Artikel Export</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISEPlan Item Im-/Export - Action Category_Report - Property Caption</note>
         </trans-unit>
@@ -13370,12 +13406,6 @@
           <target>Anlagenbuchungsart Dimensionen</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISFA Posting Type Dimensions - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1730987712 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Federal Regions</source>
-          <target>Bundesregionen</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISFederal Regions - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1766250005 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source> Fields</source>
@@ -17031,6 +17061,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISCalculate CashPool - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 2053664142 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Certificate of Entry</source>
+          <target>Gelangensbestätigung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISCertificate of Entry - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2053664142 - NamedType 3911830884" size-unit="char" translate="yes" xml:space="preserve">
+          <source>gemäß Rechnung / according to invoice %1</source>
+          <target>gemäß Rechnung / according to invoice %1</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISCertificate of Entry - NamedType txtAccInv</note>
+        </trans-unit>
         <trans-unit id="Report 2355225748 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Compare Contact Vendor Mail</source>
           <target>Kontakt/Kreditor Mailadresse vergleichen</target>
@@ -20565,6 +20607,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobs Setup - Action HISAutoDimMapping - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 2326893307 - Control 3452445781 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2556642749">
+          <source>Forecast</source>
+          <target>Absatzplanung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobs Setup - Control Forecast - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1087912955 - Control 2731606405 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 806909913">
           <source>aWF To-do Activities</source>
           <target>aWF Aufgabenaktivitäten</target>
@@ -21597,11 +21645,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Order Subform - Action HISUpdateWorkPackageAndQtyFromPurchInvLedgerEntry - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 2787624114 - Action 4242702730 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4165496608">
+        <trans-unit id="PageExtension 2787624114 - Action 1724817880 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4165496608">
           <source>Excel Export/Import</source>
           <target>Excel Export/Import</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Price List - Action ExcelExportImport - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Price List - Action HISExcelExportImport - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3624240641 - Action 1724817880 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2033306735">
           <source>Excel Import/Export</source>
@@ -21932,18 +21980,6 @@
           <target>aWF Aufgabenaktivitäten</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension PSAJobPLRoleCenterExt - Control aWF - To-do Activities - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 1173187927 - Field 47657272 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Description 2</source>
-          <target>Beschreibung 2</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension ExtItemLedgerEntry - Field Description 2 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 1173187927 - Field 4026608215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
-          <source>Common Item No.</source>
-          <target>Gemeinsame Artikelnr.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension ExtItemLedgerEntry - Field HISCommon Item No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 670012340 - Field 289835766 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2355970358">
           <source>HISAgiles Substitute Name</source>
@@ -22526,6 +22562,18 @@
           <target>Agiles Vertreter Name</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISEmployeeFieldLineTVX - Field HISAgiles Subtitute Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2724392729 - Field 47657272 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
+          <source>Description 2</source>
+          <target>Beschreibung 2</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISExtItemLedgerEntry - Field Description 2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2724392729 - Field 4026608215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
+          <source>Common Item No.</source>
+          <target>Gemeinsame Artikelnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISExtItemLedgerEntry - Field HISCommon Item No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3057190802 - Field 4263715682 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2257636781">
           <source>FA Posting Type Dim. Value</source>
@@ -23541,6 +23589,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob Ledger Entry - Field HISTransToPSATempVisionDT - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 3617036620 - Field 2293253996 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1041450618">
+          <source>Total Cost with Overhead (LCY)</source>
+          <target>Gesamtkosten inkl. Zuschlag (MW)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobAccountEntry - Field HISTotalCostLCYwithOH - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 4085021146 - Field 1636506312 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 769040136">
           <source>Forecast Pending</source>
           <target>Prognose ausstehend</target>
@@ -23570,6 +23624,18 @@
           <target>Empfänger E-Mail Adresse</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobQueueCategory - Field HISSend Alert to E-Mail - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2326893307 - Field 1055495692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
+          <source>Forecast Value Version</source>
+          <target>Forecastwert Version</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HIS Forecast Value Version - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2326893307 - Field 3434244364 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
+          <source>Plan Value Version</source>
+          <target>Planwert Version</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HIS Plan Value Version - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2326893307 - Field 1705725306 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
           <source>Absence replacement from last absence</source>
@@ -25413,17 +25479,23 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPhys.Invt.Record Header - Field HISResponsible Resource No. - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 1244134017 - Field 2416795590 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3660300303">
-          <source>Federal Region Code</source>
-          <target>Bundesregion Code</target>
+        <trans-unit id="TableExtension 1244134017 - Field 154840064 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3660300303">
+          <source>District Code</source>
+          <target>Landkreis Code</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPost Code - Field HISFederal Region Code - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPost Code - Field HISDistrict - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 1244134017 - Field 2913813852 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3660300303">
-          <source>Federal Region Name</source>
-          <target>Bundesregion</target>
+        <trans-unit id="TableExtension 1244134017 - Field 154840064 - Method 2126772001 - NamedType 3440434102" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 1244134017">
+          <source>Do you want to overwrite Field %1 value %2 with value %3?</source>
+          <target>Möchten Sie Feld %1 mit Wert %2 mit Wert %3 überschreiben?</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPost Code - Field HISFederal Region Name - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPost Code - Field HISDistrict - Method OnValidate - NamedType ConfLabel</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1244134017 - Field 2680446797 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3660300303">
+          <source>District Name</source>
+          <target>Landkreis Name</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPost Code - Field HISDistrict Name - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2562699328 - Field 4052536709 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1085530854">
           <source>Order No.</source>
@@ -26985,6 +27057,24 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTime Sheet Detail - Field HISWork Package Code - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2371642504 - Field 1074984072 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 151805736">
+          <source>Ship-to Customer Address</source>
+          <target>Lief.-an Debitoradresse</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTransferHeader.TableExt.al - Field HISShip-to Customer Address - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2371642504 - Field 2882562711 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 151805736">
+          <source>Ship-to Customer No.</source>
+          <target>Lief.-an Debitornr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTransferHeader.TableExt.al - Field HISShip-to Customer No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2371642504 - Field 2934706665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 151805736">
+          <source>Work Status</source>
+          <target>Arbeitsstatus</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTransferHeader.TableExt.al - Field HISWorkStatus - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 4120301889 - Field 3696864655 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 558353423">
           <source>Ship-to Address Code</source>
           <target>Lieferadresscode</target>
@@ -27194,24 +27284,6 @@
           <target>Vorgabe Startzeit ZDE</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISWorkHourTemplate - Field HISDefault Start Time ZDE - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 1890266026 - Field 1074984072 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 151805736">
-          <source>Ship-to Customer Address</source>
-          <target>Lief.-an Debitoradresse</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension TransferHeader.TableExt.al - Field HISShip-to Customer Address - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 1890266026 - Field 2882562711 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 151805736">
-          <source>Ship-to Customer No.</source>
-          <target>Lief.-an Debitornr.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension TransferHeader.TableExt.al - Field HISShip-to Customer No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 1890266026 - Field 2934706665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 151805736">
-          <source>Work Status</source>
-          <target>Arbeitsstatus</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension TransferHeader.TableExt.al - Field HISWorkStatus - Property Caption</note>
         </trans-unit>
         <trans-unit id="Profile 2412472491 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Hörmann Projekttest</source>
@@ -28533,6 +28605,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension HISReportSelectionUsageSales - EnumValue HISProFormaCreditMemo - Property Caption</note>
         </trans-unit>
+        <trans-unit id="ReportExtension 2993743175 - Control 2279221452 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 112250009">
+          <source>Hide Bundle Components</source>
+          <target>Bundlekomponenten ausblenden</target>
+          <note from="Developer" annotates="general" priority="2">Bundlekomponenten ausblenden</note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBAOrderConfirmation - Control HideBundleComponents - Property Caption</note>
+        </trans-unit>
         <trans-unit id="ReportExtension 654972539 - Control 2955735466 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 3352206349">
           <source>Hide Prices</source>
           <target>Preis ausblenden</target>
@@ -28544,6 +28622,12 @@
           <target>Option Drucke nur berechnete Positionen kann nicht mit Option Drucke Nullmengenzeilen kombiniert werden.</target>
           <note from="Developer" annotates="general" priority="2">Die Option nur abgerechnete Positionen andrucken kann nicht mit der Option Preise mit Menge 0 drucken kombiniert werden.</note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesInvoice - NamedType PrintInvoicedPositionsOnlyErr</note>
+        </trans-unit>
+        <trans-unit id="ReportExtension 486871279 - Control 2279221452 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 1521724337">
+          <source>Hide Bundle Components</source>
+          <target>Bundlekomponenten ausblenden</target>
+          <note from="Developer" annotates="general" priority="2">Bundlekomponenten ausblenden</note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesInvoice - Control HideBundleComponents - Property Caption</note>
         </trans-unit>
         <trans-unit id="ReportExtension 486871279 - Control 3049283862 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 1521724337">
           <source>Print invoiced positions only</source>
@@ -28557,6 +28641,12 @@
           <note from="Developer" annotates="general" priority="2">Anzahlungsposten anzeigen</note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesInvoice - Control HISShowAdvanceField - Property Caption</note>
         </trans-unit>
+        <trans-unit id="ReportExtension 1544162705 - Control 2279221452 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 3790759695">
+          <source>Hide Bundle Components</source>
+          <target>Bundlekomponenten ausblenden</target>
+          <note from="Developer" annotates="general" priority="2">Bundlekomponenten ausblenden</note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesProformaInvoice - Control HideBundleComponents - Property Caption</note>
+        </trans-unit>
         <trans-unit id="ReportExtension 1544162705 - Control 3279145892 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 3790759695">
           <source>Print invoiced positions only</source>
           <target>Drucke nur berechnete Positionen</target>
@@ -28569,6 +28659,12 @@
           <note from="Developer" annotates="general" priority="2">Standard Caption andrucken</note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesProformaInvoice - Control PrintStandardCaption - Property Caption</note>
         </trans-unit>
+        <trans-unit id="ReportExtension 1133149146 - Control 2279221452 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 1515534392">
+          <source>Hide Bundle Components</source>
+          <target>Bundlekomponenten ausblenden</target>
+          <note from="Developer" annotates="general" priority="2">Bundlekomponenten ausblenden</note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesQuote - Control HideBundleComponents - Property Caption</note>
+        </trans-unit>
         <trans-unit id="ReportExtension 1133149146 - Control 2365380477 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 1515534392">
           <source>Print List Of Totals</source>
           <target>Titelzusammenstellung andrucken</target>
@@ -28580,36 +28676,6 @@
           <target>Budgetzeilen mit unterschiedlichen Lieferorten können nicht in einem Schritt erstellt werden. Bitte benutzen Sie die Funktion für jeden Lieferort</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISPSACreatePurchaseDocFromPSP - Change KVSPSA Job Budget Line - Method OnAfterPreDataItem - NamedType UseActionPerShippingLociationErr</note>
-        </trans-unit>
-        <trans-unit id="ReportExtension 2993743175 - Control 2279221452 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 112250009">
-          <source>Hide Bundle Components</source>
-          <target>Bundlekomponenten ausblenden</target>
-          <note from="Developer" annotates="general" priority="2">Bundlekomponenten ausblenden</note>
-          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBAOrderConfirmation - Control HideBundleComponents - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="ReportExtension 486871279 - Control 2279221452 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 1521724337">
-          <source>Hide Bundle Components</source>
-          <target>Bundlekomponenten ausblenden</target>
-          <note from="Developer" annotates="general" priority="2">Bundlekomponenten ausblenden</note>
-          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesInvoice - Control HideBundleComponents - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="ReportExtension 1544162705 - Control 2279221452 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 3790759695">
-          <source>Hide Bundle Components</source>
-          <target>Bundlekomponenten ausblenden</target>
-          <note from="Developer" annotates="general" priority="2">Bundlekomponenten ausblenden</note>
-          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesProformaInvoice - Control HideBundleComponents - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="ReportExtension 1133149146 - Control 2279221452 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 1515534392">
-          <source>Hide Bundle Components</source>
-          <target>Bundlekomponenten ausblenden</target>
-          <note from="Developer" annotates="general" priority="2">Bundlekomponenten ausblenden</note>
-          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesQuote - Control HideBundleComponents - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 127932455 - Method 2866290073 - NamedType 3061749613" size-unit="char" translate="yes" xml:space="preserve">
-          <source>You cannot create Job unless you specify a customer.\\Do you want to create customer(s) now?</source>
-          <target>Sie können Projekte nicht erstellen, solange Sie keinen Debitor angegeben haben.\\Möchten Sie jetzt einen Debitor erstellen?</target>
-          <note from="Developer" annotates="general" priority="2">Sie können Projekte nicht erstellen, solange Sie keinen Debitor angegeben haben.\\Möchten Sie jetzt einen Debitor erstellen?</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISKVSGAEBEventSub - Method CreateCustomerOnBeforeCreateJobAfterConfirmQuote - NamedType Text035</note>
         </trans-unit>
       </group>
     </body>

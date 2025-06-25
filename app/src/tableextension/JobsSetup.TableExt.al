@@ -100,6 +100,16 @@ tableextension 50055 "HISJobs Setup" extends "Jobs Setup"
             Caption = 'Budget Block in Order';
             DataClassification = CustomerContent;
         }
+        field(50550; "HIS Plan Value Version"; enum KVSPSAPSPVersionSelectionType)
+        {
+            Caption = 'Plan Value Version';
+            DataClassification = CustomerContent;
+        }
+        field(50551; "HIS Forecast Value Version"; enum KVSPSAPSPVersionSelectionType)
+        {
+            Caption = 'Forecast Value Version';
+            DataClassification = CustomerContent;
+        }
         field(50600; "HISDefJobValue Forecast Filter"; Decimal)
         {
             AutoFormatExpression = '';
@@ -116,4 +126,15 @@ tableextension 50055 "HISJobs Setup" extends "Jobs Setup"
         }
 
     }
+    internal procedure GetRecordOnce()
+    begin
+        if RecordHasBeenRead then
+            exit;
+
+        Get();
+        RecordHasBeenRead := true;
+    end;
+
+    var
+        RecordHasBeenRead: Boolean;
 }
