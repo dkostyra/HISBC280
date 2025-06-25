@@ -7,7 +7,8 @@ tableextension 50042 HISKVSPSAInvoiceSuggestionLine extends "KVSPSAInvoice Sugge
             Caption = 'Step Description';
             Editable = false;
             FieldClass = FlowField;
-            CalcFormula = lookup(KVSPSAStep.Description where(Code = field("Step Code")));
+            CalcFormula = lookup(KVSPSAStep.Description where(Code = field("Step Code"),
+                                                                "Job No." = field("Job No.")));
         }
     }
 }

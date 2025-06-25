@@ -505,7 +505,8 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             Caption = 'Step Description';
             Editable = false;
             FieldClass = FlowField;
-            CalcFormula = lookup(KVSPSAStep.Description where(Code = field("Step Code")));
+            CalcFormula = lookup(KVSPSAStep.Description where(Code = field("Step Code"),
+                                                                "Job No." = field("Job No.")));
         }
     }
 

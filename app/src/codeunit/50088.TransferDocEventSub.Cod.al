@@ -16,5 +16,6 @@ codeunit 50088 HISTransferDocEventSub
         TransferLine.Validate("Receipt Date", JobBudgetLine."HISExpected Rcpt. Date");
         TransferLine."HISShip-to Customer No." := JobBudgetLine."HISShip-to Customer No.";
         TransferLine."HISShip-to Address Code" := JobBudgetLine."HISShip-to Customer Address";
+        TransferLine."HISKVSPSATo-Do No." := JobBudgetLine."To-Do No.";
     end;
 }

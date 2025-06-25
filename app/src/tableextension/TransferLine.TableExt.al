@@ -14,5 +14,10 @@ tableextension 50065 HISTransferLine extends "Transfer Line"
             DataClassification = CustomerContent;
             TableRelation = "Ship-to Address" where("Customer No." = field("HISShip-to Customer No."));
         }
+        field(50002; "HISKVSPSATo-Do No."; Code[20])
+        {
+            Caption = 'To-Do No.';
+            DataClassification = CustomerContent;
+        }
     }
 }
