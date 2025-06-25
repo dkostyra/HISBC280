@@ -143,26 +143,26 @@ codeunit 50103 HISExtPurchaseLine
     begin
         PurchaseLine.SetInitOutstandingAmounts(true);
     end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnBeforeTestStatusOpen, '', false, false)]
-    local procedure TestFinishEntry(var PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header")
-    var
-        PurchasesPayablesSetup: Record "Purchases & Payables Setup";
-    begin
-        if PurchaseLine.IsTemporary then
-            exit;
-        if PurchaseLine."System-Created Entry" then
-            exit;
-        if PurchaseLine.Type = Enum::"Purchase Line Type"::" " then
-            exit;
-
-        PurchaseHeader.TestField(Status, Enum::"Purchase Document Status"::Open);
-        PurchasesPayablesSetup.SetLoadFields("HISUse Finish Entry");
-        PurchasesPayablesSetup.Get();
-        if PurchasesPayablesSetup."HISUse Finish Entry" then
-            PurchaseHeader.TestField(HISFinishEntry, false);
-    end;
-
+    /*
+        [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnBeforeTestStatusOpen, '', false, false)]
+        local procedure TestFinishEntry(var PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header")
+        var
+            PurchasesPayablesSetup: Record "Purchases & Payables Setup";
+        begin
+            if PurchaseLine.IsTemporary then
+                exit;
+            if PurchaseLine."System-Created Entry" then
+                exit;
+            if PurchaseLine.Type = Enum::"Purchase Line Type"::" " then
+                exit;
+            // ToDo Needs review - conflicts with other things on release document
+            PurchaseHeader.TestField(Status, Enum::"Purchase Document Status"::Open);
+            //PurchasesPayablesSetup.SetLoadFields("HISUse Finish Entry");
+            //PurchasesPayablesSetup.Get();
+            //if PurchasesPayablesSetup."HISUse Finish Entry" then
+            //    PurchaseHeader.TestField(HISFinishEntry, true);
+        end;
+    */
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateShortcutDimCode, '', false, false)]
     local procedure ValidateJobNoToPurchLineOnAfterValidateShortcutDimCode(var PurchaseLine: Record "Purchase Line"; FieldNumber: Integer; var ShortcutDimCode: Code[20])
     begin
