@@ -162,6 +162,8 @@ permissionset 50000 HISAllHISObjects
         tabledata "SAP Payroll Data Exp. Buffer" = RIMD,
         table HISDistrict = X,
         tabledata HISDistrict = RIMD,
+        table HISMigrationTags = X,
+        tabledata HISMigrationTags = RIMD,
         codeunit "Ext. JobEvaluationJnlPost Line" = X,
         codeunit "Ext. PSA Job PSP Line Template" = X,
         codeunit "Ext. Release Purchase Document" = X,
