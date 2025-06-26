@@ -2199,7 +2199,7 @@ report 50053 HISX2Excel
                                                     end else
                                                         EnterCell(pRowNo, pColumnNo, Format(FieldRef.Value), ExMap.Bold, ExMap.Itallic, ExMap.Underline, 0, NumFormatTxt);
                                                 end;
-                                                if FieldType in ['Code', 'Text', 'Option'] then
+                                                if FieldType in ['Code', 'Text', 'Option', 'Guid'] then
                                                     EnterCell(pRowNo, pColumnNo, Format(FieldRef.Value), ExMap.Bold, ExMap.Itallic, ExMap.Underline, 1, '');
                                                 if FieldType in ['Date', 'DateTime'] then
                                                     EnterCell(pRowNo, pColumnNo, Format(FieldRef.Value), ExMap.Bold, ExMap.Itallic, ExMap.Underline, 2, '');
@@ -2263,7 +2263,7 @@ report 50053 HISX2Excel
                                             end else
                                                 EnterCell(pRowNo, pColumnNo, Format(FieldRef.Value), ExMap.Bold, ExMap.Itallic, ExMap.Underline, 0, NumFormatTxt);
                                         end;
-                                        if FieldType in ['Code', 'Text', 'Option'] then
+                                        if FieldType in ['Code', 'Text', 'Option', 'Guid'] then
                                             EnterCell(pRowNo, pColumnNo, Format(FieldRef.Value), ExMap.Bold, ExMap.Itallic, ExMap.Underline, 1, '');
                                         if FieldType in ['Date', 'DateTime'] then
                                             EnterCell(pRowNo, pColumnNo, Format(FieldRef.Value), ExMap.Bold, ExMap.Itallic, ExMap.Underline, 2, '');

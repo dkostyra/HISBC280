@@ -5,6 +5,7 @@ page 50097 HISMigrationTagList
     PageType = List;
     SourceTable = HISMigrationTags;
     UsageCategory = Administration;
+    InsertAllowed = false;
 
     layout
     {
@@ -31,6 +32,12 @@ page 50097 HISMigrationTagList
                 {
                     ApplicationArea = all;
                     Editable = false;
+                }
+                field(Pending; Rec.Pending)
+                {
+                    ApplicationArea = all;
+                    Editable = false;
+
                 }
                 field(Processed; Rec.Processed)
                 {
@@ -66,6 +73,12 @@ page 50097 HISMigrationTagList
                 field("Tag Name"; Rec."Tag Name")
                 {
                     ApplicationArea = all;
+                    Editable = false;
+                }
+                field("Function Name"; Rec.FunctionCall)
+                {
+                    ApplicationArea = all;
+                    Editable = false;
                 }
                 field("Entry No."; Rec."Entry No.")
                 {
@@ -93,7 +106,7 @@ page 50097 HISMigrationTagList
             action(UpdateUpgradeTags)
             {
                 Caption = 'Update Upgrade Tags';
-                Image = Process;
+                Image = UpdateXML;
                 trigger OnAction()
                 var
                     UpgradeMgt: Codeunit HISUpgradeStep2;
@@ -101,6 +114,34 @@ page 50097 HISMigrationTagList
                     UpgradeMgt.PerformUpgradeStep2(true);
                 end;
             }
+            action(SelectAll)
+            {
+                Caption = 'Select all';
+                Image = SelectEntries;
+                trigger OnAction()
+                begin
+                    if not Rec.IsEmpty then
+                        Rec.ModifyAll(Execute, true);
+                end;
+            }
+            action(DeSelectAll)
+            {
+                Caption = 'Deselect all';
+                Image = Undo;
+                trigger OnAction()
+                begin
+                    if not Rec.IsEmpty then
+                        Rec.ModifyAll(Execute, false);
+                end;
+            }
+
         }
+        area(Promoted)
+        {
+            actionref(Process_UpgradeTags; ProcessUpgradeTags) { }
+            actionref(Update_UpgradeTags; UpdateUpgradeTags) { }
+        }
+
     }
+
 }

@@ -23,9 +23,12 @@ codeunit 50159 HISUpgradeStep2
             MigTag.InsertTag('OPPlus aktivieren', 'ActivateContinia', false);
             MigTag.InsertTag('OPPLus Lizenzinformationen Aktionen Module einrichten', 'CreateOPPSetup', false);
             MigTag.InsertTag('Handyman Setup initialisieren', 'InitHandymanSetup', false);
-            MigTag.InsertTag('Aufgabenwarteschlangenposten für TempVision', 'CreateJobQueueForTempvision', false);
-            MigTag.InsertTag('Aufgabenwarteschlangenposten für aWF', 'UpdateaWFJobQueue', false);
+            //MigTag.InsertTag('Aufgabenwarteschlangenposten für aWF', 'UpdateaWFJobQueue', false);
             MigTag.InsertTag('Zuschläge aus EP herausrechnen und aktualisieren', 'UpdateAdditions', false);
+            if not MigTag.IsEmpty then
+                repeat
+                    TestMigTag(MigTag);
+                until MigTag.Next() = 0;
         end else begin
             MigTag.SetRange(Execute, true);
             MigTag.SetRange(Processed, true);
@@ -45,105 +48,193 @@ codeunit 50159 HISUpgradeStep2
 
             if MigTag.FindSet(true) then
                 repeat
-                    case MigTag.FunctionCall of
-                        // - Firmendaten Benutzuererfahrung auf Premium setzen	
-                        /*
-                        'UpdateCompanyInformation':
-                            begin
-                                UpdateCompanyInformation();
-                                MigTag.UpdateTag(MigTag.FunctionCall, 'Done');
-                                Commit();
-                            end;
-                        */
-                        // Benutzerrechte Access Control Updaten
-                        'UpdateAccessControl':
-                            begin
-                                UpdateAccessControl();
-                                MigTag.UpdateTag(MigTag.FunctionCall, 'Done');
-                                Commit();
-
-                            end;
-                        // - Funktionsverwaltung neue Preisfindung aktivieren und Daten migrieren
-                        'SetFeatureToNewPriceLogic':
-                            begin
-                                SetFeatureToNewPriceLogic();
-                                MigTag.UpdateTag(MigTag.FunctionCall, 'Done');
-                                Commit();
-
-                            end;
-                        // - Neue Preislisten prüfen
-                        'CheckNewPriceLists':
-                            begin
-                                CheckNewPriceLists();
-                                MigTag.UpdateTag(MigTag.FunctionCall, 'Done');
-                                Commit();
-
-                            end;
-                        // Anzahlungszeilen Typ Verkauf in Zahlungsplan kopieren
-                        'MovePrepaymentLines':
-                            begin
-                                MovePrepaymentLines();
-                                MigTag.UpdateTag(MigTag.FunctionCall, 'Done');
-                                Commit();
-                            end;
-                        // - OPPlus aktivieren
-                        'ActivateContinia':
-                            begin
-                                ActivateContinia();
-                                MigTag.UpdateTag(MigTag.FunctionCall, 'Done');
-                                Commit();
-
-                            end;
-                        // - OPPLus Lizenzinformationen Aktionen Module einrichten
-                        'CreateOPPSetup':
-                            begin
-                                CreateOPPSetup();
-                                MigTag.UpdateTag(MigTag.FunctionCall, 'Done');
-                                Commit();
-
-                            end;
-                        // Handyman Setup initialisieren
-                        'InitHandymanSetup':
-                            begin
-                                InitHandymanSetup();
-                                MigTag.UpdateTag(MigTag.FunctionCall, 'Done');
-                                Commit();
-
-                            end;
-                        // - Aufgabenwarteschlangenposten für TempVision
-                        'CreateJobQueueForTempvision':
-                            begin
-                                CreateJobQueueForTempvision();
-                                MigTag.UpdateTag(MigTag.FunctionCall, 'Done');
-                                Commit();
-
-                            end;
-                        // - Aufgabenwarteschlangenposten für aWF
-                        'UpdateaWFJobQueue':
-                            begin
-                                UpdateaWFJobQueue();
-                                MigTag.UpdateTag(MigTag.FunctionCall, 'Done');
-                                Commit();
-
-                            end;
-                        // - Zuschläge aus EP herausrechnen und aktualisieren
-                        'UpdateAdditions':
-                            begin
-                                UpdateAdditions();
-                                MigTag.UpdateTag(MigTag.FunctionCall, 'Done');
-                                Commit();
-
-                            end;
-
-                    end; //case
-
+                    ExecuteMigTag(MigTag);
                 until MigTag.Next() = 0;
-
-
         end;
 
         if GuiAllowed then
             Message('Skript beendet');
+    end;
+
+
+    local procedure ExecuteMigTag(var MigTag: Record HISMigrationTags)
+    begin
+        case MigTag.FunctionCall of
+            // - Firmendaten Benutzuererfahrung auf Premium setzen	
+
+            'UpdateCompanyInformation':
+                begin
+                    UpdateCompanyInformation();
+                    MigTag.UpdateTag('Done');
+                    Commit();
+                end;
+
+            // Benutzerrechte Access Control Updaten
+            'UpdateAccessControl':
+                begin
+                    UpdateAccessControl();
+                    MigTag.UpdateTag('Done');
+                    Commit();
+
+                end;
+            // - Funktionsverwaltung neue Preisfindung aktivieren und Daten migrieren
+            'SetFeatureToNewPriceLogic':
+                begin
+                    SetFeatureToNewPriceLogic();
+                    MigTag.UpdateTag('Done');
+                    Commit();
+
+                end;
+            // - Neue Preislisten prüfen
+            'CheckNewPriceLists':
+                begin
+                    CheckNewPriceLists();
+                    MigTag.UpdateTag('Done');
+                    Commit();
+
+                end;
+            // Anzahlungszeilen Typ Verkauf in Zahlungsplan kopieren
+            'MovePrepaymentLines':
+                begin
+                    MovePrepaymentLines();
+                    MigTag.UpdateTag('Done');
+                    Commit();
+                end;
+            // - OPPlus aktivieren
+            'ActivateContinia':
+                begin
+                    ActivateContinia();
+                    MigTag.UpdateTag('Done');
+                    Commit();
+
+                end;
+            // - OPPLus Lizenzinformationen Aktionen Module einrichten
+            'CreateOPPSetup':
+                begin
+                    CreateOPPSetup();
+                    MigTag.UpdateTag('Done');
+                    Commit();
+
+                end;
+            // Handyman Setup initialisieren
+            'InitHandymanSetup':
+                begin
+                    InitHandymanSetup();
+                    MigTag.UpdateTag('Done');
+                    Commit();
+
+                end;
+            // - Aufgabenwarteschlangenposten für TempVision
+            'CreateJobQueueForTempvision':
+                begin
+                    CreateJobQueueForTempvision();
+                    MigTag.UpdateTag('Done');
+                    Commit();
+
+                end;
+            // - Aufgabenwarteschlangenposten für aWF
+            'UpdateaWFJobQueue':
+                begin
+                    UpdateaWFJobQueue();
+                    MigTag.UpdateTag('Done');
+                    Commit();
+
+                end;
+            // - Zuschläge aus EP herausrechnen und aktualisieren
+            'UpdateAdditions':
+                begin
+                    UpdateAdditions();
+                    MigTag.UpdateTag('Done');
+                    Commit();
+
+                end;
+
+        end; //case
+
+    end;
+
+    local procedure TestMigTag(var MigTag: Record HISMigrationTags)
+    begin
+        case MigTag.FunctionCall of
+            // - Firmendaten Benutzuererfahrung auf Premium setzen	
+
+            'UpdateCompanyInformation':
+                begin
+                    MigTag."Output Message" := CopyStr(TestUpdateCompanyInformation(), 1, MaxStrLen(MigTag."Output Message"));
+                    MigTag.Modify();
+
+                end;
+
+            // Benutzerrechte Access Control Updaten
+            'UpdateAccessControl':
+                begin
+                    MigTag.Pending := TestUpdateAccessControl();
+                    MigTag.Modify();
+
+                end;
+            // - Funktionsverwaltung neue Preisfindung aktivieren und Daten migrieren
+            'SetFeatureToNewPriceLogic':
+                begin
+                    MigTag.Pending := TestSetFeatureToNewPriceLogic();
+                    MigTag.Modify();
+                end;
+            // - Neue Preislisten prüfen
+            'CheckNewPriceLists':
+                begin
+                    MigTag.Pending := TestCheckNewPriceLists();
+                    MigTag.Modify();
+                end;
+            // Anzahlungszeilen Typ Verkauf in Zahlungsplan kopieren
+            'MovePrepaymentLines':
+                begin
+                    MigTag.Pending := TestMovePrepaymentLines();
+                    MigTag.Modify();
+                end;
+            // - OPPlus aktivieren
+            'ActivateContinia':
+                begin
+                    MigTag.Pending := TestActivateContinia();
+                    MigTag.Modify();
+
+                end;
+            // - OPPLus Lizenzinformationen Aktionen Module einrichten
+            'CreateOPPSetup':
+                begin
+                    MigTag.Pending := TestCreateOPPSetup();
+                    MigTag.Modify();
+
+                end;
+            // Handyman Setup initialisieren
+            'InitHandymanSetup':
+                begin
+                    MigTag.Pending := TestInitHandymanSetup();
+                    MigTag.Modify();
+
+                end;
+            // - Aufgabenwarteschlangenposten für TempVision
+            'CreateJobQueueForTempvision':
+                begin
+                    MigTag.Pending := TestCreateJobQueueForTempvision();
+                    MigTag.Modify();
+
+                end;
+            // - Aufgabenwarteschlangenposten für aWF
+            'UpdateaWFJobQueue':
+                begin
+                    MigTag.Pending := TestUpdateaWFJobQueue();
+                    MigTag.Modify();
+
+                end;
+            // - Zuschläge aus EP herausrechnen und aktualisieren
+            'UpdateAdditions':
+                begin
+                    MigTag.Pending := TestUpdateAdditions();
+                    MigTag.Modify();
+
+                end;
+
+        end; //case
+
     end;
 
     local procedure UpdateAccessControl()
@@ -176,6 +267,15 @@ codeunit 50159 HISUpgradeStep2
             AccessControl.Rename(AccessControl."User Security ID", AccessControl."Role ID", AccessControl."Company Name", PermissionSetLookupRecord.Scope, PermissionSetLookupRecord."App ID");
     end;
 
+    local procedure TestUpdateAccessControl(): Boolean
+    var
+        MyAccessControl: Record "Access Control";
+    begin
+        MyAccessControl.SetRange(Scope, MyAccessControl.Scope::System);
+        MyAccessControl.SetRange("Role Name", '');
+        exit(not MyAccessControl.IsEmpty());
+    end;
+
     local procedure ActivateContinia()
     var
         ConfirmMgt: Codeunit "Confirm Management";
@@ -184,6 +284,13 @@ codeunit 50159 HISUpgradeStep2
         if not ConfirmMgt.GetResponseOrDefault('Möchten Sie Continia Lösungen aktivieren?', false) then
             exit;
         ContiniaSetup.RunModal();
+    end;
+
+    local procedure TestActivateContinia(): Boolean
+    var
+        ContiniaSetup: Record "CDC Continia Company Setup";
+    begin
+        exit(ContiniaSetup.IsEmpty);
     end;
 
     local procedure CheckNewPriceLists();
@@ -223,6 +330,25 @@ codeunit 50159 HISUpgradeStep2
 
     end;
 
+    local procedure TestCheckNewPriceLists(): Boolean;
+    var
+        PriceListLine: Record "Price List Line";
+        IsPending: Boolean;
+    begin
+        PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::Vendor);
+        PriceListLine.SetRange("Source No.", '');
+        if not PriceListLine.IsEmpty then
+            IsPending := true;
+
+
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::Customer);
+        PriceListLine.SetRange("Source No.", '');
+        if not PriceListLine.IsEmpty then
+            IsPending := true;
+        exit(IsPending);
+    end;
+
     local procedure CreateJobQueueForTempvision()
     var
         JobQueueEntry: Record "Job Queue Entry";
@@ -244,6 +370,29 @@ codeunit 50159 HISUpgradeStep2
             end;
     end;
 
+    local procedure TestCreateJobQueueForTempvision(): Boolean;
+    var
+        JobQueueEntry: Record "Job Queue Entry";
+        ConfirmMgt: Codeunit "Confirm Management";
+    begin
+        if CompanyName in ['Hörmann Automationsservice',
+                           'Hörmann Energy Solutions',
+                           'Hörmann Kommunikation Netze',
+                           'Hörmann Logistik',
+                           'Hörmann Logistik Systeme AT',
+                           'Hörmann Warnsysteme'] then begin
+
+
+            if ConfirmMgt.GetResponseOrDefault('Möchten Sie die TempVision Job Queues einrichten?', true) then begin
+                JobQueueEntry.SetFilter("Object ID to Run", '70000|70001|70004|60000');
+                JobQueueEntry.SetRange("Job Queue Category Code", 'TEMPVISION');
+                exit(JobQueueEntry.IsEmpty);
+            end;
+        end else
+            exit(false);
+
+    end;
+
     local procedure CreateOPPSetup()
     var
         ConfirmMgt: Codeunit "Confirm Management";
@@ -262,6 +411,13 @@ codeunit 50159 HISUpgradeStep2
             OPPAnalysisTools.SetupAnalysis();
     end;
 
+    local procedure TestCreateOppSetup(): Boolean
+    var
+        PmtImpSetup: Record "OPP Pmt. Import Setup";
+    begin
+        exit(PmtImpSetup.IsEmpty);
+    end;
+
     local procedure InitHandymanSetup()
     var
         HandySetup: Record "GSG Handyman Add-in Settings";
@@ -273,6 +429,13 @@ codeunit 50159 HISUpgradeStep2
             HandySetup.Init();
             HandySetup.Insert(true);
         end;
+    end;
+
+    local procedure TestInitHandymanSetup(): Boolean
+    var
+        HandySetup: Record "GSG Handyman Add-in Settings";
+    begin
+        exit(HandySetup.IsEmpty);
     end;
 
 
@@ -292,6 +455,17 @@ codeunit 50159 HISUpgradeStep2
                 FeatureMgt.Update(FeatureDataUpdateStatus);
     end;
 
+    local procedure TestSetFeatureToNewPriceLogic(): Boolean;
+    var
+        FeatureDataUpdateStatus: Record "Feature Data Update Status";
+    begin
+        if FeatureDataUpdateStatus.Get('SalesPrices', CompanyName) then
+            if FeatureDataUpdateStatus."Feature Status" in
+              [FeatureDataUpdateStatus."Feature Status"::Incomplete,
+               FeatureDataUpdateStatus."Feature Status"::Pending] then
+                exit(true);
+    end;
+
     local procedure UpdateAdditions()
 
     var
@@ -307,6 +481,18 @@ codeunit 50159 HISUpgradeStep2
                 Message(GetLastErrorText);
     end;
 
+    local procedure TestUpdateAdditions(): Boolean
+
+    var
+        AdditionSetup: Record HISAdditionSetup;
+    begin
+        if AdditionSetup.get() then
+            if AdditionSetup.OverheadLevel1NotInUnitCost then
+                exit(false);
+        exit(true);
+
+    end;
+
     local procedure UpdateaWFJobQueue()
     var
         aWFSetup: Record "aWF - Workflow Setup";
@@ -317,27 +503,39 @@ codeunit 50159 HISUpgradeStep2
         aWFSetup.CreateCueSetup();
     end;
 
-    /*
+    local procedure TestUpdateaWFJobQueue(): Boolean
+    var
+        aWFSetup: Record "aWF - Workflow Setup";
+        ConfirmMgt: Codeunit "Confirm Management";
+    begin
+        if not ConfirmMgt.GetResponseOrDefault('Möchten Sie die aWF Workflow Aufgabenwarteschlangenposten erzeugen?', false) then
+            exit;
+        aWFSetup.CreateCueSetup();
+    end;
+
     local procedure UpdateCompanyInformation()
     var
-        TempAppAreaSetup: Record "Application Area Setup" temporary;
-        CompInf: Record "Company Information";
-        ApplicationAreaMgmtFacade: Codeunit "Application Area Mgmt. Facade";
         ConfirmMgt: Codeunit "Confirm Management";
+        ApplicationAreaMgmtFacade: Codeunit "Application Area Mgmt. Facade";
         Experience: Text;
     begin
         if not ConfirmMgt.GetResponseOrDefault('Möchten Sie in den Firmendaten die Benutzererfahrung ändern?', false) then
             exit;
-            //ApplicationAreaMgmtFacade.GetExperienceTierCurrentCompany(Experience);
-            //ApplicationAreaMgmtFacade.LookupExperienceTier(Experience);
-            if not ApplicationAreaMgmtFacade.IsPremiumExperienceEnabled() then begin
-                ApplicationAreaMgmtFacade.GetPremiumExperienceAppAreas(TempAppAreaSetup);
-                if TempAppAreaSetup.FindFirst() then
-                    if ConfirmMgt.GetResponseOrDefault(StrSubstNo('%1?',TempAppAreaSetup.))
-                ApplicationAreaMgmtFacade.SaveExperienceTierCurrentCompany('Premium');
-            end;
+
+        ApplicationAreaMgmtFacade.GetExperienceTierCurrentCompany(Experience);
+        ApplicationAreaMgmtFacade.LookupExperienceTier(Experience);
+
     end;
-*/
+
+    local procedure TestUpdateCompanyInformation(): Text
+    var
+        ApplicationAreaMgmtFacade: Codeunit "Application Area Mgmt. Facade";
+        Experience: Text;
+    begin
+        ApplicationAreaMgmtFacade.GetExperienceTierCurrentCompany(Experience);
+        exit(Experience);
+    end;
+
     local procedure MovePrepaymentLines()
     var
         AdvLine: Record "KVSADVAdvance Planning Entry";
@@ -425,5 +623,16 @@ codeunit 50159 HISUpgradeStep2
             if ConfirmMgt.GetResponseOrDefault(StrSubstNo(ConfirmDeleteLabel, AdvLine.Count()), false) then
                 AdvLine.DeleteAll();
         end;
+    end;
+
+    local procedure TestMovePrepaymentLines(): Boolean
+    var
+        AdvLine: Record "KVSADVAdvance Planning Entry";
+
+    begin
+        AdvLine.SetRange("Planing Type", 3);
+        AdvLine.SetRange("Source Account Type", AdvLine."Source Account Type"::Customer);
+        exit(not AdvLine.IsEmpty);
+
     end;
 }
