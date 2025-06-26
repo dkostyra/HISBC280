@@ -6723,6 +6723,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISMigrationTags - Field Output Message - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1283898465 - Field 3481143665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pending</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISMigrationTags - Field Pending - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1283898465 - Field 3208180638 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Processed</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -12593,10 +12598,20 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISMigrationTagList - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 4166110218 - Action 1942398316 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deselect all</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISMigrationTagList - Action DeSelectAll - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 4166110218 - Action 2548046014 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process selected Upgrade Tags</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISMigrationTagList - Action ProcessUpgradeTags - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4166110218 - Action 2223207931 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select all</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISMigrationTagList - Action SelectAll - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4166110218 - Action 2514717508 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Update Upgrade Tags</source>
@@ -22622,6 +22637,11 @@
           <source>Work Status</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTransferHeader.TableExt.al - Field HISWorkStatus - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 4120301889 - Field 214159736 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 558353423">
+          <source>To-Do No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTransferLine - Field HISKVSPSATo-Do No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 4120301889 - Field 3696864655 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 558353423">
           <source>Ship-to Address Code</source>
