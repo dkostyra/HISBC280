@@ -34,6 +34,10 @@ table 50055 HISMigrationTags
         {
             Caption = 'FunctionCall';
         }
+        field(8; Pending; Boolean)
+        {
+            Caption = 'Pending';
+        }
 
     }
     keys
@@ -66,16 +70,11 @@ table 50055 HISMigrationTags
         MigTag.Insert(true);
     end;
 
-    internal procedure UpdateTag(FuncCall: Text; OutputMsg: Text[250])
-    MigTag: Record HISMigrationTags;
+    internal procedure UpdateTag(OutputMsg: Text[250])
     begin
-        MigTag.SetRange(FunctionCall, FuncCall);
-        if MigTag.FindFirst() then begin
-            MigTag.Processed := true;
-            MigTag."Output Message" := OutputMsg;
-            MigTag.Execute := false;
-            MigTag.Modify();
-        end;
-        MigTag.SetRange(FunctionCall);
+        Rec.Processed := true;
+        Rec."Output Message" := OutputMsg;
+        Rec.Execute := false;
+        Rec.Modify();
     end;
 }
