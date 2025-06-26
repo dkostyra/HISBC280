@@ -16713,6 +16713,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISFirm Planned Prod. Orders - Control HISModifiedByName - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1778305171 - Action 678427263 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1245108215">
+          <source>Disposition List</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISFirmPlannedProdOrder - Action DispositionList - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1778305171 - Control 569181469 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1245108215">
           <source>Budget Line Texts</source>
           <note from="Developer" annotates="general" priority="2">Budgetzeilentexte</note>
@@ -18227,6 +18232,11 @@
           <source>Ship-to Address does not exist for Customer %1. Do you want to copy this address?</source>
           <note from="Developer" annotates="general" priority="2">%1 = Customer No.</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISShipToAddressList - Method OnClosePage - NamedType CopyAdressQst</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2196711192 - Control 214159736 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 225830225">
+          <source>To-Do No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransferLines - Control HISKVSPSATo-Do No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 2196711192 - Control 2239835931 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 225830225">
           <source>Ship-to Customer Address</source>
@@ -22562,6 +22572,11 @@
           <source>Work Status</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTransferHeader.TableExt.al - Field HISWorkStatus - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 4120301889 - Field 214159736 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 558353423">
+          <source>To-Do No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTransferLine - Field HISKVSPSATo-Do No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 4120301889 - Field 3696864655 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 558353423">
           <source>Ship-to Address Code</source>
