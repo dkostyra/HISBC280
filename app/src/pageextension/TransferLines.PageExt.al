@@ -14,6 +14,11 @@ pageextension 50222 HISTransferLines extends "Transfer Order Subform"
                 ApplicationArea = All;
                 Caption = 'Ship-to Customer Address';
             }
+            field("HISKVSPSATo-Do No."; Rec."HISKVSPSATo-Do No.")
+            {
+                ApplicationArea = All;
+                Caption = 'To-Do No.';
+            }
         }
     }
 }

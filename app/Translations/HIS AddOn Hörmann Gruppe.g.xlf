@@ -18303,6 +18303,11 @@
           <note from="Developer" annotates="general" priority="2">%1 = Customer No.</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISShipToAddressList - Method OnClosePage - NamedType CopyAdressQst</note>
         </trans-unit>
+        <trans-unit id="PageExtension 2196711192 - Control 214159736 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 225830225">
+          <source>To-Do No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransferLines - Control HISKVSPSATo-Do No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 2196711192 - Control 2239835931 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 225830225">
           <source>Ship-to Customer Address</source>
           <note from="Developer" annotates="general" priority="2"></note>
