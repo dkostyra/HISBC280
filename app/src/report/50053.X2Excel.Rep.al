@@ -2113,6 +2113,7 @@ report 50053 HISX2Excel
         lInt: Integer;
         FieldType: Text[30];
         i: Integer;
+        lGuid: Guid;
         tKey: array[7] of Text[250];
     begin
         ExMap.Reset();
@@ -2199,8 +2200,12 @@ report 50053 HISX2Excel
                                                     end else
                                                         EnterCell(pRowNo, pColumnNo, Format(FieldRef.Value), ExMap.Bold, ExMap.Itallic, ExMap.Underline, 0, NumFormatTxt);
                                                 end;
-                                                if FieldType in ['Code', 'Text', 'Option', 'Guid'] then
+                                                if FieldType in ['Code', 'Text', 'Option'] then
                                                     EnterCell(pRowNo, pColumnNo, Format(FieldRef.Value), ExMap.Bold, ExMap.Itallic, ExMap.Underline, 1, '');
+                                                if FieldType = 'Guid' then begin
+                                                    lGuid := FieldRef.Value;
+                                                    EnterCell(pRowNo, pColumnNo, Format(lGuid), ExMap.Bold, ExMap.Itallic, ExMap.Underline, 1, '');
+                                                end;
                                                 if FieldType in ['Date', 'DateTime'] then
                                                     EnterCell(pRowNo, pColumnNo, Format(FieldRef.Value), ExMap.Bold, ExMap.Itallic, ExMap.Underline, 2, '');
                                                 if FieldType = 'Boolean' then begin
@@ -2263,8 +2268,12 @@ report 50053 HISX2Excel
                                             end else
                                                 EnterCell(pRowNo, pColumnNo, Format(FieldRef.Value), ExMap.Bold, ExMap.Itallic, ExMap.Underline, 0, NumFormatTxt);
                                         end;
-                                        if FieldType in ['Code', 'Text', 'Option', 'Guid'] then
+                                        if FieldType in ['Code', 'Text', 'Option'] then
                                             EnterCell(pRowNo, pColumnNo, Format(FieldRef.Value), ExMap.Bold, ExMap.Itallic, ExMap.Underline, 1, '');
+                                        if FieldType = 'Guid' then begin
+                                            lGuid := FieldRef.Value;
+                                            EnterCell(pRowNo, pColumnNo, Format(lGuid), ExMap.Bold, ExMap.Itallic, ExMap.Underline, 1, '');
+                                        end;
                                         if FieldType in ['Date', 'DateTime'] then
                                             EnterCell(pRowNo, pColumnNo, Format(FieldRef.Value), ExMap.Bold, ExMap.Itallic, ExMap.Underline, 2, '');
                                         if FieldType = 'Boolean' then begin
