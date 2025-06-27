@@ -19,10 +19,6 @@ pageextension 50190 HISKVSPSAJobPaymPlanningChart extends KVSPSAJobPaymentPlanni
         }
         addafter(WorkPackageCode)
         {
-            field("HISG/L Account No."; Rec."HISG/L Account No.")
-            {
-                ApplicationArea = All;
-            }
             field("HISCustomer Reference No."; Rec."HISCustomer Reference No.")
             {
                 ApplicationArea = All;

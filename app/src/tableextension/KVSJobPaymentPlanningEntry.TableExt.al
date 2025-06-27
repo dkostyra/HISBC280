@@ -33,6 +33,9 @@ tableextension 50040 HISKVSJobPaymentPlanningEntry extends KVSPSAJobPaymentPlann
             Caption = 'G/L Account No.';
             DataClassification = CustomerContent;
             TableRelation = "G/L Account" where("Direct Posting" = const(true));
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Use "Invoice Type" and "No. of Invoice" instead.';
+            ObsoleteTag = '20250627';
         }
         field(50001; "HISPosting Date"; Date)
         {
