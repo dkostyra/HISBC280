@@ -107,15 +107,15 @@ pageextension 50088 "HISJobs Setup" extends "Jobs Setup"
                         ApplicationArea = All;
                     }
                 }
-                field("HISHandyman Job Template (Maintenance)"; Rec."HISHandyman Job Template (Maintenance)")
+                field(HISMaintenanceJobTemplate; Rec.HISMaintenanceJobTemplate)
                 {
                     ApplicationArea = All;
                 }
-                field("HISHandyman Job Template (Inspection)"; Rec."HISHandyman Job Template (Inspection)")
+                field(HISInspectionJobTemplate; Rec.HISInspectionJobTemplate)
                 {
                     ApplicationArea = All;
                 }
-                field("HISHandyman Job Template (Repair)"; Rec."HISHandyman Job Template (Repair)")
+                field(HISRepairJobTemplate; Rec.HISRepairJobTemplate)
                 {
                     ApplicationArea = All;
                 }

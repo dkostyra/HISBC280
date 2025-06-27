@@ -19918,30 +19918,25 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISFixed Budget on new PSP - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 2326893307 - Field 2247125126 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
-          <source>Handyman Job Template (Inspection)</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISHandyman Job Template (Inspection) - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2326893307 - Field 1262576099 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
-          <source>Handyman Job Template (Maintenance)</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISHandyman Job Template (Maintenance) - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2326893307 - Field 2353589867 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
-          <source>Handyman Job Template (Repair)</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISHandyman Job Template (Repair) - Property Caption</note>
-        </trans-unit>
         <trans-unit id="TableExtension 2326893307 - Field 2148485729 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
           <source>Ignore No. Series Job Template</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISIgnoreNoSeries Job Template - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2326893307 - Field 3429180813 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
+          <source>Handyman Job Template (Inspection)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISInspectionJobTemplate - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2326893307 - Field 1827911560 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
           <source>Item No. for Job Shipment</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISItem No. for Job Shipment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2326893307 - Field 184861076 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
+          <source>Handyman Job Template (Maintenance)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISMaintenanceJobTemplate - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2326893307 - Field 1322102285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
           <source>No Quote Check Job finish</source>
@@ -19957,6 +19952,11 @@
           <source>Overhead Surcharge %</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISOverhead Surcharge % - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2326893307 - Field 634581204 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
+          <source>Handyman Job Template (Repair)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISRepairJobTemplate - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2326893307 - Field 884959251 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
           <source>Sales Proforma Invoice Caption</source>
@@ -23617,6 +23617,21 @@
           <source>Sent via courier</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISGuaranteeStatementStatus - EnumValue Sent via courier - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1552858771 - EnumValue 1850127504 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Hours/Costs</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISHandymanWorkPackageType - EnumValue Hours/Costs - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1552858771 - EnumValue 3965678037 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Material</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISHandymanWorkPackageType - EnumValue Material - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1552858771 - EnumValue 582177403 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Revenues</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISHandymanWorkPackageType - EnumValue Revenues - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 233565241 - EnumValue 2414990744 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Deletion</source>
