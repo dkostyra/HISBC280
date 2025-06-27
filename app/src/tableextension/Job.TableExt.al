@@ -634,6 +634,7 @@ tableextension 50038 HISJob extends Job
     {
         key(HISKey1; HISLost) { }
         key(HISKey2; HISForecastFinished) { }
+        key(HISKey3; "Sell-to Customer No.") { }
     }
 
     trigger OnInsert()

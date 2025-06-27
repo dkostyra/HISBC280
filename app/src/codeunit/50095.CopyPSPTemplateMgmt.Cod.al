@@ -24,6 +24,8 @@ codeunit 50095 HISCopyPSPTemplateMgmt
         HISExtPSAJobPSPLine: Codeunit HISExtPSAJobPSPLine;
         NewEndingDate, NewStartingDate : Date;
     begin
+        TransferHandymanFields(ToJobPSPLine);
+
         ToJobPSPLine."HISPrint Order No. Addition" := FromJobPSPLineTemplate."HISPrint Order No. Addition";
         ToJobPSPLine."HISDiffer. Budget Calculation" := FromJobPSPLineTemplate."HISDiffer. Budget Calculation";
         ToJobPSPLine."Subproject Manager" := FromJobPSPLineTemplate."HISSub-Project Manager";
@@ -92,5 +94,18 @@ codeunit 50095 HISCopyPSPTemplateMgmt
             IsHandled := true;
             ShouldBeCreated := false;
         end;
+    end;
+
+    local procedure TransferHandymanFields(var ToJobPSPLine: Record KVSPSAJobPSPLine)
+    var
+        HandymanSingleInstanceMgt: Codeunit HISHandymanSingleInstanceMgt;
+    begin
+        if HandymanSingleInstanceMgt.GetHandymanLocation() = '' then
+            exit;
+        if HandymanSingleInstanceMgt.GetHSID() = 0 then
+            exit;
+
+        ToJobPSPLine."Step Code" := HandymanSingleInstanceMgt.GetHandymanLocation();
+        ToJobPSPLine.HISHandymanOrderNo := HandymanSingleInstanceMgt.GetHSID();
     end;
 }

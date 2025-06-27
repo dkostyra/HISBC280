@@ -24,6 +24,13 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
                 ApplicationArea = All;
             }
         }
+        addafter(WorkStatus)
+        {
+            field(HISHandymanOrderNo; Rec.HISHandymanOrderNo)
+            {
+                ApplicationArea = All;
+            }
+        }
         addafter(Budgetcalculation)
         {
             field(HISDifferBudgetCalculation; Rec."HISDiffer. Budget Calculation")
