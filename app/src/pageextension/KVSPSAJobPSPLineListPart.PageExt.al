@@ -18,6 +18,13 @@ pageextension 50187 HISKVSPSAJobPSPLineListPart extends KVSPSAJobPSPLineListPart
                 ApplicationArea = All;
             }
         }
+        addafter(WorkStatus)
+        {
+            field(HISHandymanOrderNo; Rec.HISHandymanOrderNo)
+            {
+                ApplicationArea = All;
+            }
+        }
         addafter(Description)
         {
             field("Description 2"; Rec."Description 2")

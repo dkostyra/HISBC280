@@ -124,7 +124,24 @@ tableextension 50055 "HISJobs Setup" extends "Jobs Setup"
             Caption = 'Sales Proforma Invoice Caption', Comment = 'Bezeichnung Proformarechnung';
             DataClassification = CustomerContent;
         }
-
+        field(50800; "HISHandyman Job Template (Maintenance)"; Code[20])
+        {
+            Caption = 'Handyman Job Template (Maintenance)';
+            DataClassification = CustomerContent;
+            TableRelation = "KVSPSAJob Template";
+        }
+        field(50801; "HISHandyman Job Template (Inspection)"; Code[20])
+        {
+            Caption = 'Handyman Job Template (Inspection)';
+            DataClassification = CustomerContent;
+            TableRelation = "KVSPSAJob Template";
+        }
+        field(50802; "HISHandyman Job Template (Repair)"; Code[20])
+        {
+            Caption = 'Handyman Job Template (Repair)';
+            DataClassification = CustomerContent;
+            TableRelation = "KVSPSAJob Template";
+        }
     }
     internal procedure GetRecordOnce()
     begin

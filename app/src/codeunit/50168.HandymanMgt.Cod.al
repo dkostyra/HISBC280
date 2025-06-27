@@ -1,0 +1,338 @@
+codeunit 50168 HISHandymanMgt
+{
+    TableNo = "GSG Inbound Order Header";
+
+    trigger OnRun()
+    var
+        Job: Record Job;
+        JobTemplate: Record "KVSPSAJob Template";
+        Customer: Record Customer;
+        PSPHeader: Record KVSPSAJobPSPHeader;
+        Resource: Record Resource;
+        CopyPSPTemplateMgt: Codeunit KVSPSACopyPSPTemplateMgmt;
+        UpdateOnly: Boolean;
+        JobCreatedLbl: Label 'Job %1 has been created';
+        JobUpdatedLbl: Label 'Job %1 has been updated';
+    begin
+        if not GetCustomer(Customer, Rec) then
+            exit;
+        if not GetJobTemplate(Rec, JobTemplate) then
+            exit;
+        if not GetResource(Resource, Rec) then
+            exit;
+
+        UpdateOnly := CheckForJobExists(Customer."No.", Job, Rec.ContractID);
+        if UpdateOnly then begin
+            GetPSPHeader(PSPHeader, Job);
+            AddPSPLinesFromTemplate(GetLastLineNo(PSPHeader), PSPHeader, Rec, Job, JobTemplate);
+            Message(JobUpdatedLbl, Job."No.");
+        end
+        else begin
+            Job.Init();
+            Job.KVSPSASetInsertFromTemplate(true);
+            Job.KVSPSACreateJob(JobTemplate.Code);
+            Job."Starting Date" := Today;
+            Job.Insert(true);
+            EditJobFields(Rec, Resource, Job);
+            CopyPSPTemplateMgt.InsertFirstPSPFromTemplate(Job);
+            Message(JobCreatedLbl, Job."No.");
+        end;
+    end;
+
+    #region Eventsubscriber
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"GSG Sales Order Update", OnAfterInsertSalesOrderItemLine, '', false, false)]
+    local procedure OnAfterInsertSalesOrderItemLine(var InboundOrderHeader: Record "GSG Inbound Order Header"; var InboundMaterialLine: Record "GSG Inb. Order Material Line"; var SalesLine: Record "Sales Line")
+    begin
+        UpdateJobInfosInSalesLine(SalesLine, InboundOrderHeader);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"GSG Sales Order Update", OnBeforeUpdateSalesOrderItemLine, '', false, false)]
+    local procedure OnBeforeUpdateSalesOrderItemLine(var InboundOrderHeader: Record "GSG Inbound Order Header"; var SalesLine: Record "Sales Line")
+    begin
+        UpdateJobInfosInSalesLine(SalesLine, InboundOrderHeader);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"GSG Sales Order Update", OnBeforeUpdateSalesHeader, '', false, false)]
+    local procedure OnBeforeUpdateSalesHeader(var InboundOrderHeader: Record "GSG Inbound Order Header"; var SalesHeader: Record "Sales Header")
+    begin
+        UpdateJobInfosInSalesHeader(SalesHeader, InboundOrderHeader);
+    end;
+    #endregion
+
+    #region procedures
+    procedure CreateJournalLines(var InboundOrderHeader: Record "GSG Inbound Order Header")
+    var
+        InbOrderMaterialLine: Record "GSG Inb. Order Material Line";
+        InbOrderSalarycode: Record "GSG Inbound Order Salarycode";
+        HandymanSettings: Record "GSG Handyman Add-in Settings";
+        Job: Record Job;
+    begin
+        HandymanSettings.Get();
+        if not CheckForJobExists(InboundOrderHeader.CustomerNo, Job, InboundOrderHeader.ContractID) then
+            exit;
+
+        HandymanSettings.TestField(MiscellaniousItemsNumber);
+        InbOrderMaterialLine.SetRange(HSID, InboundOrderHeader.HSID);
+        if InbOrderMaterialLine.FindSet() then
+            repeat
+                CreateJobJournalLine(InbOrderMaterialLine, InboundOrderHeader, Job, HandymanSettings.MiscellaniousItemsNumber);
+            until InbOrderMaterialLine.Next() = 0;
+
+        HandymanSettings.TestField(HISWorkTypeBrake);
+        InbOrderSalarycode.SetRange(HSID, InboundOrderHeader.HSID);
+        InbOrderSalarycode.SetFilter(SalaryCode, '<>%1', HandymanSettings.HISWorkTypeBrake);
+        InbOrderSalarycode.SetFilter(HISProcessed, '=%1', false);
+        if InbOrderSalarycode.FindSet() then
+            repeat
+                CreateJobTimeJournalLine(InbOrderSalarycode, InboundOrderHeader, Job);
+            until InbOrderSalarycode.Next() = 0;
+    end;
+    #endregion
+
+    #region local procedures
+    local procedure GetCustomer(var Customer: Record Customer; InboundOrderHeader: Record "GSG Inbound Order Header"): Boolean
+    var
+        CustomerNotFoundError: Label 'Customer %1 does not exist', Comment = 'Debitor %1 existiert nicht';
+    begin
+        if not Customer.Get(InboundOrderHeader.CustomerNo) then begin
+            InboundOrderHeader.UpdateError := true;
+            InboundOrderHeader.UpdateErrorText := StrSubstNo(CustomerNotFoundError, InboundOrderHeader.CustomerNo);
+            InboundOrderHeader.Modify();
+            exit(false);
+        end;
+        exit(true);
+    end;
+
+    local procedure CheckForJobExists(CustomerNo: Code[20]; var Job: Record Job; ContractID: Text[20]): Boolean
+    begin
+        Job.Reset();
+        Job.SetRange("Sell-to Customer No.", CustomerNo);
+        Job.SetRange("KVSPSAExt. Job No.", ContractID);
+        Job.SetFilter(Status, '<>%1', Job.Status::Completed);
+        if not Job.FindFirst() then
+            exit(false);
+        exit(true);
+    end;
+
+    local procedure GetJobTemplate(var InboundOrderHeader: Record "GSG Inbound Order Header"; var JobTemplate: Record "KVSPSAJob Template"): Boolean
+    var
+        OrderTypeMapping: Record HISHandymanOrderTypeMapping;
+        OrderTypeMappingMissingLbl: Label 'The Mapping for Order Type %1 is missing', Comment = 'Das Mapping für den Auftragstyp %1 fehlt';
+    begin
+        if not OrderTypeMapping.Get(InboundOrderHeader.OrderType) then begin
+            InboundOrderHeader.UpdateError := true;
+            InboundOrderHeader.UpdateErrorText := StrSubstNo(OrderTypeMappingMissingLbl, InboundOrderHeader.OrderType);
+            InboundOrderHeader.Modify();
+            exit(false);
+        end;
+        JobTemplate.Get(OrderTypeMapping."Job Template");
+        exit(true);
+    end;
+
+    local procedure GetPSPHeader(var PSPHeader: Record KVSPSAJobPSPHeader; Job: Record Job)
+    begin
+        Job.CalcFields("KVSPSAActive Job Budget Name", "KVSPSAActive Version No.");
+        PSPHeader.Get(Job."No.", Job."KVSPSAActive Job Budget Name", Job."KVSPSAActive Version No.");
+    end;
+
+    local procedure GetLastLineNo(PSPHeader: Record KVSPSAJobPSPHeader): Integer
+    var
+        JobPSPLine: Record KVSPSAJobPSPLine;
+    begin
+        JobPSPLine.SetRange("Job No.", PSPHeader."Job No.");
+        JobPSPLine.SetRange("Job Budget Name", PSPHeader."Job Budget Name");
+        JobPSPLine.SetRange("Version No.", PSPHeader."Version No.");
+        if not JobPSPLine.FindLast() then
+            exit(10000);
+
+        exit(JobPSPLine."Line No." + 10000);
+    end;
+
+    local procedure EditJobFields(InboundOrderHeader: Record "GSG Inbound Order Header"; Resource: Record Resource; var Job: Record Job)
+    begin
+        Job.Description := CopyStr(InboundOrderHeader.OrderName, 1, 100);
+        Job.Validate("Sell-to Customer No.", InboundOrderHeader.CustomerNo);
+        Job.Validate("Bill-to Customer No.", InboundOrderHeader.CustomerNo);
+        Job.Validate("Person Responsible", Resource."No.");
+        Job.Validate("KVSPSASalesperson Code", InboundOrderHeader.Manager);
+        Job."Ending Date" := 20991231D;
+        Job."KVSPSAResponsibility Center" := Resource."HISResponsibility Center";
+        Job."KVSPSAExt. Job No." := InboundOrderHeader.ContractID;
+        Job.Modify();
+        FinishJob(Job);
+    end;
+
+    local procedure GetResource(var Resource: Record Resource; var InboundOrderHeader: Record "GSG Inbound Order Header"): Boolean
+    var
+        ResourceNotFoundLbl: Label 'The Resource with Salesperson/Purchase Code %1 could not be found';
+    begin
+        Resource.SetRange("HISSalesperson/Purchaser Code", InboundOrderHeader.Manager);
+        if not Resource.FindFirst() then begin
+            InboundOrderHeader.UpdateError := true;
+            InboundOrderHeader.UpdateErrorText := StrSubstNo(ResourceNotFoundLbl, InboundOrderHeader.Manager);
+            InboundOrderHeader.Modify();
+            exit(false);
+        end;
+        exit(true);
+    end;
+
+    local procedure AddPSPLinesFromTemplate(NextLineNo: Integer; PSPHeader: Record KVSPSAJobPSPHeader; InboundOrderHeader: Record "GSG Inbound Order Header"; Job: Record Job; JobTemplate: Record "KVSPSAJob Template")
+    var
+        JobPSPLine: Record KVSPSAJobPSPLine;
+        CopyPSPTemplateMgt: Codeunit KVSPSACopyPSPTemplateMgmt;
+    begin
+        JobPSPLine.SetRange("Job No.", Job."No.");
+        JobPSPLine.SetRange(HISHandymanOrderNo, InboundOrderHeader.HSID);
+        JobPSPLine.SetRange(Active, true);
+        if not JobPSPLine.IsEmpty then
+            exit;
+
+        JobPSPLine.Init();
+        JobPSPLine.SetSkipWPText(true);
+        JobPSPLine."Job No." := PSPHeader."Job No.";
+        JobPSPLine."Job Budget Name" := PSPHeader."Job Budget Name";
+        JobPSPLine."Version No." := PSPHeader."Version No.";
+        JobPSPLine."Line No." := NextLineNo;
+        JobPSPLine.Insert(true);
+        JobPSPLine."Invoice Currency Factor" := PSPHeader."Invoice Currency Factor";
+        JobPSPLine."Invoice Currency Date" := PSPHeader."Invoice Currency Date";
+        JobPSPLine."Starting Date" := 0D;
+        JobPSPLine."Ending Date" := 0D;
+        JobPSPLine.PSPStatus := JobPSPLine.PSPStatus::Open;
+        JobPSPLine.Active := true;
+        JobPSPLine."Location Code" := Job."Location Code";
+        JobPSPLine."Bin Code" := Job."Bin Code";
+        JobPSPLine.Type := JobPSPLine.Type::Block;
+        JobPSPLine."No." := JobTemplate.Code;
+        JobPSPLine.Validate(Type, JobPSPLine.Type::Block);
+        JobPSPLine.Validate("No.", JobTemplate.Code);
+        JobPSPLine.Modify(true);
+
+        CopyPSPTemplateMgt.SetHideConfirm(true);
+        CopyPSPTemplateMgt.SetHideMessage(true);
+        CopyPSPTemplateMgt.SetCommitIsSupressed(true);
+        CopyPSPTemplateMgt.ExplodeCatalog(JobPSPLine);
+        CopyPSPTemplateMgt.SetHideConfirm(false);
+        CopyPSPTemplateMgt.SetHideMessage(false);
+        CopyPSPTemplateMgt.SetCommitIsSupressed(false);
+    end;
+
+    local procedure CreateJobJournalLine(InbOrderMaterialLine: Record "GSG Inb. Order Material Line"; InboundOrderHeader: Record "GSG Inbound Order Header"; Job: Record Job; MiscellaneousItem: Code[20])
+    var
+        JobJournalLine: Record "Job Journal Line";
+        JobPSPLine: Record KVSPSAJobPSPLine;
+        JobJnlPostLine: Codeunit "Job Jnl.-Post Line";
+    begin
+        if InbOrderMaterialLine.ItemNo = MiscellaneousItem then
+            GetJobPSPLine(JobPSPLine, Job."No.", CopyStr(InboundOrderHeader.Address1, 1, 20), Enum::HISHandymanWorkPackageType::Revenues)
+        else
+            GetJobPSPLine(JobPSPLine, Job."No.", CopyStr(InboundOrderHeader.Address1, 1, 20), Enum::HISHandymanWorkPackageType::Material);
+
+
+        JobJournalLine.Init();
+        JobJournalLine."Entry Type" := JobJournalLine."Entry Type"::Usage;
+        JobJournalLine.Validate("Job No.", Job."No.");
+        JobJournalLine.Validate("KVSPSAWork Package Code", JobPSPLine."No.");
+        JobJournalLine."KVSPSAPhase Code" := JobPSPLine."Phase Code";
+        JobJournalLine."KVSPSAStep Code" := JobPSPLine."Step Code";
+        JobJournalLine."KVSPSATask Code" := JobPSPLine."Task Code";
+        JobJournalLine."Document No." := Format(InboundOrderHeader.HSID);
+        JobJournalLine."Posting Date" := Today;
+        JobJournalLine."Document Date" := Today;
+        JobJournalLine."KVSPSAEfficiency Date" := InbOrderMaterialLine.Date3;
+        JobJournalLine.Type := JobJournalLine.Type::Item;
+        JobJournalLine.Validate("No.", InbOrderMaterialLine.ItemNo);
+        JobJournalLine.Validate(Quantity, InbOrderMaterialLine.Quantity);
+        JobJournalLine.Validate("Unit Price", InbOrderMaterialLine.CustomerPrice);
+        if InbOrderMaterialLine.ItemNo = MiscellaneousItem then
+            JobJournalLine.Validate("Unit Cost (LCY)", 0);
+        JobJournalLine."Unit of Measure Code" := InbOrderMaterialLine.Unit;
+        JobJournalLine.Validate("Location Code", CopyStr(InbOrderMaterialLine.StoreNo, 1, 10));
+        JobJournalLine.Description := CopyStr(InbOrderMaterialLine.Description3, 1, 100);
+
+        JobJnlPostLine.Run(JobJournalLine);
+    end;
+
+    local procedure CreateJobTimeJournalLine(InbOrderSalarycode: Record "GSG Inbound Order Salarycode"; InboundOrderHeader: Record "GSG Inbound Order Header"; Job: Record Job)
+    var
+        JobTimeJournalLine: Record KVSPSAJobTimeJournalLine;
+        JobPSPLine: Record KVSPSAJobPSPLine;
+        JobTimeJnlPostLine: Codeunit "KVSPSAJob-Time Jnl.-Post Line";
+    begin
+        GetJobPSPLine(JobPSPLine, Job."No.", CopyStr(InboundOrderHeader.Address1, 1, 20), Enum::HISHandymanWorkPackageType::"Hours/Costs");
+
+        JobTimeJournalLine.Init();
+        JobTimeJournalLine.Validate("Job No.", Job."No.");
+        JobTimeJournalLine.Validate("Work Package Code", JobPSPLine."No.");
+        JobTimeJournalLine.Validate("Resource No.", InbOrderSalarycode.EmployeeNo);
+        JobTimeJournalLine."Work Type Code" := CopyStr(InbOrderSalarycode.SalaryCode, 1, 10);
+        JobTimeJournalLine."Phase Code" := JobPSPLine."Phase Code";
+        JobTimeJournalLine."Step Code" := JobPSPLine."Step Code";
+        JobTimeJournalLine."Task Code" := JobPSPLine."Task Code";
+        JobTimeJournalLine."Posting Date" := Today;
+        JobTimeJournalLine.Validate(Quantity, InbOrderSalarycode.Amount);
+
+        JobTimeJnlPostLine.Run(JobTimeJournalLine);
+
+        InbOrderSalarycode.HISProcessed := true;
+        InbOrderSalarycode.Modify();
+    end;
+
+    local procedure GetJobPSPLine(var JobPSPLine: Record KVSPSAJobPSPLine; JobNo: Code[20]; Address: Code[20]; WorkPackageType: Enum HISHandymanWorkPackageType)
+    var
+        WorkPackageMapping: Record HISHandymanWorkPackageMapping;
+    begin
+        WorkPackageMapping.Get(WorkPackageType);
+        JobPSPLine.SetRange("Job No.", JobNo);
+        JobPSPLine.SetRange("Step Code", Address);
+        JobPSPLine.SetRange("No.", WorkPackageMapping."Work Package");
+        JobPSPLine.SetRange(Active, true);
+        JobPSPLine.FindFirst();
+    end;
+
+    local procedure UpdateJobInfosInSalesLine(var SalesLine: Record "Sales Line"; InboundOrderHeader: Record "GSG Inbound Order Header")
+    var
+        Job: Record Job;
+        JobPSPLine: Record KVSPSAJobPSPLine;
+    begin
+        Job.SetRange("Sell-to Customer No.", InboundOrderHeader.CustomerNo);
+        if not Job.FindFirst() then
+            exit;
+        GetJobPSPLine(JobPSPLine, Job."No.", CopyStr(InboundOrderHeader.Address1, 1, 20), Enum::HISHandymanWorkPackageType::Revenues);
+
+        SalesLine.Validate("Job No.", Job."No.");
+        SalesLine."KVSPSAWork Package Code" := JobPSPLine."No.";
+        SalesLine."KVSPSAPhase Code" := JobPSPLine."Phase Code";
+        SalesLine."KVSPSAStep Code" := JobPSPLine."Step Code";
+        SalesLine."KVSPSATask Code" := JobPSPLine."Task Code";
+        SalesLine.Modify();
+    end;
+
+    local procedure UpdateJobInfosInSalesHeader(var SalesHeader: Record "Sales Header"; var InboundOrderHeader: Record "GSG Inbound Order Header")
+    var
+        Job: Record Job;
+    begin
+        Job.SetRange("Sell-to Customer No.", InboundOrderHeader.CustomerNo);
+        if not Job.FindFirst() then
+            exit;
+
+        if SalesHeader."KVSPSAJob No." <> '' then
+            exit;
+
+        SalesHeader.Validate("KVSPSAJob No.", Job."No.");
+        SalesHeader.Modify();
+    end;
+
+    local procedure FinishJob(var Job: Record Job)
+    var
+        JobsSetup: Record "Jobs Setup";
+        MandatoryFieldsLib: Codeunit "KVSPSA Mandatory Fields Lib";
+    begin
+        JobsSetup.Get();
+        if JobsSetup.KVSPSACheckMandatoryFieldsJob then
+            MandatoryFieldsLib.CheckMandatoryFieldsJob(Job, false, true);
+
+        Job.Modify();
+    end;
+    #endregion
+}

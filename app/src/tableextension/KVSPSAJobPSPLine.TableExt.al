@@ -679,6 +679,11 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             Editable = false;
             TableRelation = "HISOutline Agreement";
         }
+        field(50900; HISHandymanOrderNo; Integer)
+        {
+            Caption = 'Handyman Order No.';
+            DataClassification = CustomerContent;
+        }
     }
     keys
     {
