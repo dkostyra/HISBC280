@@ -1,5 +1,6 @@
 codeunit 50004 "HISJob Auto Dimension Mgt."
 {
+    Permissions = tabledata "Default Dimension" = rimd;
     local procedure ValidateShortCutDimFromMapping(var JobVar: Record Job; FieldNoPar: Integer; FieldValuePar: Code[20])
     var
         JobDimensionMappingLoc: Record "HISJob auto. Dimension Mapping";
