@@ -14,6 +14,7 @@ codeunit 50168 HISHandymanMgt
         JobCreatedLbl: Label 'Job %1 has been created';
         JobUpdatedLbl: Label 'Job %1 has been updated';
     begin
+        GlobalHandymanSettings.Get();
         if not GetCustomer(Customer, Rec) then
             exit;
         if not GetJobTemplate(Rec, JobTemplate) then
@@ -59,28 +60,33 @@ codeunit 50168 HISHandymanMgt
     end;
     #endregion
 
+    #region Globals
+    var
+        GlobalHandymanSettings: Record "GSG Handyman Add-in Settings";
+    #endregion
+
     #region procedures
     procedure CreateJournalLines(var InboundOrderHeader: Record "GSG Inbound Order Header")
     var
         InbOrderMaterialLine: Record "GSG Inb. Order Material Line";
         InbOrderSalarycode: Record "GSG Inbound Order Salarycode";
-        HandymanSettings: Record "GSG Handyman Add-in Settings";
         Job: Record Job;
     begin
-        HandymanSettings.Get();
+        GlobalHandymanSettings.Get();
         if not CheckForJobExists(InboundOrderHeader.CustomerNo, Job, InboundOrderHeader.ContractID) then
             exit;
 
-        HandymanSettings.TestField(MiscellaniousItemsNumber);
+        GlobalHandymanSettings.TestField(MiscellaniousItemsNumber);
         InbOrderMaterialLine.SetRange(HSID, InboundOrderHeader.HSID);
         if InbOrderMaterialLine.FindSet() then
             repeat
-                CreateJobJournalLine(InbOrderMaterialLine, InboundOrderHeader, Job, HandymanSettings.MiscellaniousItemsNumber);
+                CreateJobJournalLine(InbOrderMaterialLine, InboundOrderHeader, Job, GlobalHandymanSettings.MiscellaniousItemsNumber);
             until InbOrderMaterialLine.Next() = 0;
 
-        HandymanSettings.TestField(HISWorkTypeBrake);
+        GlobalHandymanSettings.TestField(HISWorkTypeBrake);
+        GlobalHandymanSettings.TestField(HISJobTimeJnlTemplateName);
         InbOrderSalarycode.SetRange(HSID, InboundOrderHeader.HSID);
-        InbOrderSalarycode.SetFilter(SalaryCode, '<>%1', HandymanSettings.HISWorkTypeBrake);
+        InbOrderSalarycode.SetFilter(SalaryCode, '<>%1', GlobalHandymanSettings.HISWorkTypeBrake);
         InbOrderSalarycode.SetFilter(HISProcessed, '=%1', false);
         if InbOrderSalarycode.FindSet() then
             repeat
@@ -230,7 +236,10 @@ codeunit 50168 HISHandymanMgt
 
 
         JobJournalLine.Init();
-        JobJournalLine."Entry Type" := JobJournalLine."Entry Type"::Usage;
+        if InbOrderMaterialLine.ItemNo = MiscellaneousItem then
+            JobJournalLine."Entry Type" := JobJournalLine."Entry Type"::Sale
+        else
+            JobJournalLine."Entry Type" := JobJournalLine."Entry Type"::Usage;
         JobJournalLine.Validate("Job No.", Job."No.");
         JobJournalLine.Validate("KVSPSAWork Package Code", JobPSPLine."No.");
         JobJournalLine."KVSPSAPhase Code" := JobPSPLine."Phase Code";
@@ -257,20 +266,26 @@ codeunit 50168 HISHandymanMgt
     var
         JobTimeJournalLine: Record KVSPSAJobTimeJournalLine;
         JobPSPLine: Record KVSPSAJobPSPLine;
+        JobTimeJnlBatch: Record KVSPSAJobTimeJournalBatch;
         JobTimeJnlPostLine: Codeunit "KVSPSAJob-Time Jnl.-Post Line";
     begin
         GetJobPSPLine(JobPSPLine, Job."No.", CopyStr(InboundOrderHeader.Address1, 1, 20), Enum::HISHandymanWorkPackageType::"Hours/Costs");
+        if not GetJobTimeJnlBatch(JobTimeJnlBatch, InbOrderSalarycode.EmployeeNo, InboundOrderHeader) then
+            exit;
 
         JobTimeJournalLine.Init();
+        JobTimeJournalLine.Validate("Journal Template Name", GlobalHandymanSettings.HISJobTimeJnlTemplateName);
+        JobTimeJournalLine.Validate("Journal Batch Name", JobTimeJnlBatch.Name);
+        JobTimeJournalLine."Resource No." := InbOrderSalarycode.EmployeeNo;
         JobTimeJournalLine.Validate("Job No.", Job."No.");
-        JobTimeJournalLine.Validate("Work Package Code", JobPSPLine."No.");
-        JobTimeJournalLine.Validate("Resource No.", InbOrderSalarycode.EmployeeNo);
+        JobTimeJournalLine."Work Package Code" := JobPSPLine."No.";
         JobTimeJournalLine."Work Type Code" := CopyStr(InbOrderSalarycode.SalaryCode, 1, 10);
         JobTimeJournalLine."Phase Code" := JobPSPLine."Phase Code";
         JobTimeJournalLine."Step Code" := JobPSPLine."Step Code";
         JobTimeJournalLine."Task Code" := JobPSPLine."Task Code";
         JobTimeJournalLine."Posting Date" := Today;
         JobTimeJournalLine.Validate(Quantity, InbOrderSalarycode.Amount);
+        JobTimeJournalLine.Description := CopyStr(InbOrderSalarycode.Info, 1, 100);
 
         JobTimeJnlPostLine.Run(JobTimeJournalLine);
 
@@ -288,6 +303,21 @@ codeunit 50168 HISHandymanMgt
         JobPSPLine.SetRange("No.", WorkPackageMapping."Work Package");
         JobPSPLine.SetRange(Active, true);
         JobPSPLine.FindFirst();
+    end;
+
+    local procedure GetJobTimeJnlBatch(JobTimeJnlBatch: Record KVSPSAJobTimeJournalBatch; ResourceNo: Code[20]; var InboundOrderHeader: Record "GSG Inbound Order Header"): Boolean
+    var
+        NoJnlBatchFoundErrorLbl: Label 'No Journal Template found for Resource %1';
+    begin
+        JobTimeJnlBatch.SetRange("Journal Template Name", GlobalHandymanSettings.HISJobTimeJnlTemplateName);
+        JobTimeJnlBatch.SetRange("Res.-No.", ResourceNo);
+        if not JobTimeJnlBatch.FindFirst() then begin
+            InboundOrderHeader.UpdateErrorText := StrSubstNo(NoJnlBatchFoundErrorLbl, ResourceNo);
+            InboundOrderHeader.UpdateError := true;
+            InboundOrderHeader.Modify();
+            exit(false);
+        end;
+        exit(true);
     end;
 
     local procedure UpdateJobInfosInSalesLine(var SalesLine: Record "Sales Line"; InboundOrderHeader: Record "GSG Inbound Order Header")
