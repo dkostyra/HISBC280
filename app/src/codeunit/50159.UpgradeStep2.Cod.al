@@ -560,7 +560,6 @@ codeunit 50159 HISUpgradeStep2
                 PayLine."Entry No." := NextEntryNo;
                 PayLine.SetSkipMessage(true);
                 PayLine."Bill-to Customer No." := AdvLine."Source Account No.";
-                //PayLine."Currency Code" := AdvLine.
                 PayLine.Description := AdvLine.Description;
                 Payline."Dimension Set ID" := AdvLine."Dimension Set ID";
                 //PayLine."Doc. Line No. (Re-Calc.)" := AdvLine.
@@ -570,16 +569,13 @@ codeunit 50159 HISUpgradeStep2
                 PayLine."Invoice Line No." := AdvLine."Source Line No.";
                 PayLine."Invoice No." := AdvLine."Advance Invoice No.";
                 PayLine."Invoice Type" := PayLine."Invoice Type"::"G/L Account";
-#pragma warning disable AL0432 // TODO HIS - das eigene Feld ist pending? 
-                PayLine."HISG/L Account No." := AdvLine."HISG/L Account No.";
-#pragma warning restore
+                PayLine."No. of Invoice" := AdvLine."HISG/L Account No.";
                 PayLine."Is Milestone" := AdvLine."KVSPSAADVMilestone passed";
                 PayLine."Job No." := AdvLine."Job No.";
                 PayLine."Job Responsible" := AdvLine."Person Responsible";
                 PayLine."Milestone Passed" := AdvLine."KVSPSAADVMilestone passed";
                 PayLine."Net Amount" := AdvLine."Adv.Amount";
                 PayLine."Net Amount (LCY)" := AdvLine."Adv.Amount (LCY)";
-                //PayLine."No. of Invoice" := AdvLine.
                 PayLine."Payment Terms Code" := AdvLine."Payment Terms Code";
                 PayLine."Phase Code" := AdvLine."KVSPSAADVPhase Code";
                 PayLine."Planning Type" := PayLine."Planning Type"::Invoice;
@@ -598,21 +594,15 @@ codeunit 50159 HISUpgradeStep2
                 PayLine."Source Subtype" := PayLine."Source Subtype"::"PSP-Line";
                 PayLine."Source Task Code" := AdvLine."KVSPSAADVTask Code";
                 PayLine."Source Work Package Code" := AdvLine."KVSPSAADVWork Package Code";
-                if WorkPackage.Get(AdvLine."KVSPSAADVWork Package Code") then
+                if WorkPackage.Get(AdvLine."KVSPSAADVWork Package Code") then begin
+                    PayLine."WP Description" := WorkPackage.Description;
                     PayLine."Source WP Description" := WorkPackage.Description;
+                end;
                 PayLine."Step Code" := AdvLine."KVSPSAADVStep Code";
                 PayLine."Task Code" := AdvLine."KVSPSAADVTask Code";
-                //PayLine."Transfer in Invoice Suggestion" := 
                 PayLine."Work Package Code" := AdvLine."KVSPSAADVWork Package Code";
-                if WorkPackage.Get(AdvLine."KVSPSAADVWork Package Code") then
-                    PayLine."WP Description" := WorkPackage.Description;
                 PayLine."HISCustomer Reference No." := AdvLine."HISCustomer Reference No.";
                 PayLine."HISDescription 2" := AdvLine."Description 2";
-
-#pragma warning disable AL0432
-                PayLine."HISG/L Account No." := AdvLine."HISG/L Account No.";
-#pragma warning restore
-
                 PayLine."HISGuarantee Statement No." := AdvLine."HISGuarantee Statement No.";
                 PayLine."HISMilestone Date" := AdvLine."HISMilestone Date";
                 PayLine."HISMilestone UserID" := AdvLine."HISMilestone UserID";
