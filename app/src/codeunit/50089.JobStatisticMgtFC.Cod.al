@@ -12,6 +12,7 @@ codeunit 50089 "HISJob Statistic Mgt. FC"
         GetOutLineAgreementSetup();
         KVSPSAJobPSPLine.Reset();
         KVSPSAJobPSPLine.SetRange("Job No.", JobPar."No.");
+        KVSPSAJobPSPLine."Job No." := JobPar."No.";
         KVSPSAJobPSPLine.FindPlanVersion();
         case AmountTypePar of
             HISOrderValueAmountType::Base:
