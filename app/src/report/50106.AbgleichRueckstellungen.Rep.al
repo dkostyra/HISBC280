@@ -1,10 +1,11 @@
 report 50106 "HISAbgleich Rueckstellungen"
 {
     ApplicationArea = All;
-    UsageCategory = ReportsAndAnalysis;
-    Caption = 'Abgleich Rueckstellungen';
+    UsageCategory = None;
+    Caption = 'Abgleich Rueckstellungen Alt';
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/AbgleichRueckstellungen.rdlc';
+
     dataset
     {
         dataitem(Job; Job)

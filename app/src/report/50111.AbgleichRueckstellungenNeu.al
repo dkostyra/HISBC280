@@ -1,11 +1,10 @@
 report 50111 "Abgleich Rueckstellungen Neu"
 {
     ApplicationArea = All;
-    Caption = 'Abgleich Rueckstellungen Neu';
+    Caption = 'Abgleich Rueckstellungen';
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/AbgleichRueckstellungenNeu.rdlc';
-    UsageCategory = None;
-
+    UsageCategory = ReportsAndAnalysis;
     dataset
     {
         dataitem(Job; Job)
