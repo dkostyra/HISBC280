@@ -13584,7 +13584,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page K-NAV PSP Import Sheet - Action ChangeJobNumber - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2643106378 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Abgleich Rueckstellungen Neu</source>
+          <source>Abgleich Rueckstellungen</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Abgleich Rueckstellungen Neu - Property Caption</note>
         </trans-unit>
@@ -14159,7 +14159,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report HIS Unposted Job - Shipment - Control PrintOnNotePaperFld - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 1871711854 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Abgleich Rueckstellungen</source>
+          <source>Abgleich Rueckstellungen Alt</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISAbgleich Rueckstellungen - Property Caption</note>
         </trans-unit>
