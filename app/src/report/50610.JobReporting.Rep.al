@@ -1006,6 +1006,7 @@ report 50610 HISJobReporting
             exit(0);
         PSAJobPSPLineLoc.Reset();
         PSAJobPSPLineLoc.SetRange("Job No.", JobPar."No.");
+        PSAJobPSPLineLoc."Job No." := JobPar."No.";
         PSAJobPSPLineLoc.FindPlanVersion();
         PSAJobPSPLineLoc.SetRange("No.", OutlineAgreementSetup."Work Package Accruals");
         PSAJobPSPLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
@@ -1117,6 +1118,7 @@ report 50610 HISJobReporting
     begin
         PSAJobPSPLineLoc.Reset();
         PSAJobPSPLineLoc.SetRange("Job No.", JobPar."No.");
+        PSAJobPSPLineLoc."Job No." := JobPar."No.";
         PSAJobPSPLineLoc.FindPlanVersion();
         PSAJobPSPLineLoc.SetRange(Type, PSAJobPSPLineLoc.Type::"Work Package");
         PSAJobPSPLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
