@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
   <file datatype="xml" source-language="en-US" target-language="de-DE" original="HIS AddOn Hörmann Gruppe.g.xlf">
     <body>
@@ -5673,6 +5673,42 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISGuarantor - Field Request by - Property OptionCaption</note>
         </trans-unit>
+        <trans-unit id="Table 4187498996 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Handyman Order Type Mapping</source>
+          <target>Handyman Auftragstyp Mapping</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanOrderTypeMapping - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4187498996 - Field 220587690 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Handyman Order Type</source>
+          <target>Handyman Auftragstyp</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanOrderTypeMapping - Field Handyman Order Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4187498996 - Field 1018432881 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Template</source>
+          <target>Projektvorlage</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanOrderTypeMapping - Field Job Template - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3542285671 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Handyman Work Package Mapping</source>
+          <target>Handyman Arbeitspaket Mapping</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanWorkPackageMapping - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3542285671 - Field 2189298821 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Package</source>
+          <target>Arbeitspaket</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanWorkPackageMapping - Field Work Package - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3542285671 - Field 2296771805 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Package Type</source>
+          <target>Arbeitspaket Art</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanWorkPackageMapping - Field Work Package Type - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3073601307 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>HLG Sales Budget view</source>
           <target>HLG Budgetansicht VK</target>
@@ -10515,6 +10551,42 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISGuarantee Mgt. - NamedType NoGuarantee</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3317370880 - Method 1489119318 - NamedType 317688001" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer %1 does not exist</source>
+          <target>Debitor %1 existiert nicht</target>
+          <note from="Developer" annotates="general" priority="2">Debitor %1 existiert nicht</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISHandymanMgt - Method GetCustomer - NamedType CustomerNotFoundError</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3317370880 - Method 501074883 - NamedType 214441656" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Mapping for Order Type %1 is missing</source>
+          <target>Das Mapping für den Auftragstyp %1 fehlt</target>
+          <note from="Developer" annotates="general" priority="2">Das Mapping für den Auftragstyp %1 fehlt</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISHandymanMgt - Method GetJobTemplate - NamedType OrderTypeMappingMissingLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3317370880 - Method 1072808076 - NamedType 1232809859" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No Journal Template found for Resource %1</source>
+          <target>Es wurde keine Buch.-Blatt Vorlage für Ressource %1 gefunden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISHandymanMgt - Method GetJobTimeJnlBatch - NamedType NoJnlBatchFoundErrorLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3317370880 - Method 572365760 - NamedType 407072965" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Resource with Salesperson/Purchase Code %1 could not be found</source>
+          <target>Die Ressource mit Verkäufer/Einkäufer Code %1 konnte nicht gefunden werden</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISHandymanMgt - Method GetResource - NamedType ResourceNotFoundLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3317370880 - Method 1665861916 - NamedType 3584641383" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job %1 has been created</source>
+          <target>Projekt %1 wurde erstellt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISHandymanMgt - Method OnRun - NamedType JobCreatedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3317370880 - Method 1665861916 - NamedType 3546228300" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job %1 has been updated</source>
+          <target>Projekt %1 wurde aktualisiert</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISHandymanMgt - Method OnRun - NamedType JobUpdatedLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1547825525 - NamedType 748195383" size-unit="char" translate="yes" xml:space="preserve">
           <source>Import cancelled by user</source>
           <target>Der Import wurde vom Benutzer abgebrochen.</target>
@@ -11138,6 +11210,12 @@
           <target>Ersetzt KVSPSAErstellt am mit SystemErtellt am in aWF</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpgradeTagDefinition - Method ReplaceObsoleteCreatedOnInaWF - NamedType TagNameLok</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3282823319 - Method 2038490581 - NamedType 1180359359" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deletes obsolete Field in Job Mandatory fields</source>
+          <target>Löscht obsoltetes Feld in Pflichtfeldprüfung Projekt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpgradeTagDefinition - Method ReplaceObsoleteFieldInMandatoryCheckField - NamedType TagNameLok</note>
         </trans-unit>
         <trans-unit id="Codeunit 3282823319 - Method 3853370133 - NamedType 1180359359" size-unit="char" translate="yes" xml:space="preserve">
           <source>Replaces obsolete Editing page IDs in aWF Templates</source>
@@ -13532,6 +13610,18 @@
           <target>Bürgen</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISGuarantors - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4187498996 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Handyman Order Type Mapping</source>
+          <target>Handyman Auftragstyp Mapping</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISHandymanOrderTypeMapping - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3542285671 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Handyman Work Package Mapping</source>
+          <target>Handyman Arbeitspaket Mapping</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISHandymanWorkPackageMapping - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3198742491 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Role Center</source>
@@ -20277,6 +20367,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISGeneral Posting Setup Card - Control HISManufacturing - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1873780934 - Action 3045612985 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3736285260">
+          <source>Create/Update Job</source>
+          <target>Projekt erstellen/aktualisieren</target>
+          <note from="Developer" annotates="general" priority="2">Projekt erstellen/aktualisieren</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISGSGInboundOrder - Action HISCreate/Update Job - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1873780934 - Action 2944528437 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3736285260">
+          <source>Release</source>
+          <target>Freigeben</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISGSGInboundOrder - Action HISRelease - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1730000862 - Action 3975927973 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2912733748">
           <source>KWP Import</source>
           <target>KWP Import</target>
@@ -21963,6 +22065,12 @@
           <note from="Developer" annotates="general" priority="2">%1 = Customer No.</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISShipToAddressList - Method OnClosePage - NamedType CopyAdressQst</note>
         </trans-unit>
+        <trans-unit id="PageExtension 2196711192 - Control 214159736 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 225830225">
+          <source>To-Do No.</source>
+          <target>Aufgabennr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransferLines - Control HISKVSPSATo-Do No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 2196711192 - Control 2239835931 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 225830225">
           <source>Ship-to Customer Address</source>
           <target>Lief.-an Debitoradresse</target>
@@ -22826,6 +22934,24 @@
           <target>Verwende Indirekte Kosten %</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGenProductPostingGroup - Field HISUseIndirectCostPerc - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2330082382 - Field 2117264385 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1724765383">
+          <source>Job Time Journal Template Name</source>
+          <target>Projektzeit Buch.-Blatt Vorlagenname</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGSGHandymanAddInSettings - Field HISJobTimeJnlTemplateName - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2330082382 - Field 3214715360 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1724765383">
+          <source>Work Type Code Brake</source>
+          <target>Arbeitstyp Code Pause</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGSGHandymanAddInSettings - Field HISWorkTypeBrake - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 915579293 - Field 486970156 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1866956675">
+          <source>Processed</source>
+          <target>Verarbeitet</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGSGInbOrderSalaryCode - Field HISProcessed - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1215168669 - Method 2332306579 - NamedType 2909123865" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 1215168669">
           <source>The fields on the Update Employees tab of the %1 table cannot be set if the %2 in %3 field equals %4.</source>
@@ -23799,11 +23925,23 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISIgnoreNoSeries Job Template - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2326893307 - Field 3429180813 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
+          <source>Handyman Job Template (Inspection)</source>
+          <target>Handyman Projektvorlage (Inspektion)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISInspectionJobTemplate - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2326893307 - Field 1827911560 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
           <source>Item No. for Job Shipment</source>
           <target>Artikelnr. für Projektlieferung</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISItem No. for Job Shipment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2326893307 - Field 184861076 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
+          <source>Handyman Job Template (Maintenance)</source>
+          <target>Handyman Projektvorlage (Wartung)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISMaintenanceJobTemplate - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2326893307 - Field 1322102285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
           <source>No Quote Check Job finish</source>
@@ -23822,6 +23960,12 @@
           <target>Gemeinkostenzuschlag %</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISOverhead Surcharge % - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2326893307 - Field 634581204 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
+          <source>Handyman Job Template (Repair)</source>
+          <target>Handyman Projektvorlage (Reparatur)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISRepairJobTemplate - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2326893307 - Field 884959251 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
           <source>Sales Proforma Invoice Caption</source>
@@ -24974,6 +25118,12 @@
           <target>Forecast Gesamtkosten inkl. GK (MW)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobPSPLine - Field HISFCTotalCostWithOverheadLCY - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1430209632 - Field 3642068919 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3056941538">
+          <source>Handyman Order No.</source>
+          <target>Handyman Auftragsnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobPSPLine - Field HISHandymanOrderNo - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1430209632 - Field 868037004 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3056941538">
           <source>Job Description</source>
@@ -28209,6 +28359,24 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISGuaranteeStatementStatus - EnumValue Sent via courier - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Enum 1552858771 - EnumValue 1850127504 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Hours/Costs</source>
+          <target>Stunden/Kosten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISHandymanWorkPackageType - EnumValue Hours/Costs - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1552858771 - EnumValue 3965678037 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Material</source>
+          <target>Material</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISHandymanWorkPackageType - EnumValue Material - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1552858771 - EnumValue 582177403 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Revenues</source>
+          <target>Erlöse</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISHandymanWorkPackageType - EnumValue Revenues - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Enum 233565241 - EnumValue 2414990744 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Deletion</source>
           <target>Löschung</target>
@@ -28772,162 +28940,6 @@
           <target>Budgetzeilen mit unterschiedlichen Lieferorten können nicht in einem Schritt erstellt werden. Bitte benutzen Sie die Funktion für jeden Lieferort</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISPSACreatePurchaseDocFromPSP - Change KVSPSA Job Budget Line - Method OnAfterPreDataItem - NamedType UseActionPerShippingLociationErr</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 2196711192 - Control 214159736 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 225830225">
-          <source>To-Do No.</source>
-          <target>Aufgabennr.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransferLines - Control HISKVSPSATo-Do No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 4120301889 - Field 214159736 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 558353423">
-          <source>To-Do No.</source>
-          <target>Aufgabennr.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTransferLine - Field HISKVSPSATo-Do No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 4187498996 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Handyman Order Type Mapping</source>
-          <target>Handyman Auftragstyp Mapping</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanOrderTypeMapping - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 4187498996 - Field 220587690 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Handyman Order Type</source>
-          <target>Handyman Auftragstyp</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanOrderTypeMapping - Field Handyman Order Type - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 4187498996 - Field 1018432881 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Job Template</source>
-          <target>Projektvorlage</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanOrderTypeMapping - Field Job Template - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 3542285671 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Handyman Work Package Mapping</source>
-          <target>Handyman Arbeitspaket Mapping</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanWorkPackageMapping - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 3542285671 - Field 2189298821 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Work Package</source>
-          <target>Arbeitspaket</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanWorkPackageMapping - Field Work Package - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 3542285671 - Field 2296771805 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Work Package Type</source>
-          <target>Arbeitspaket Art</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanWorkPackageMapping - Field Work Package Type - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3317370880 - Method 1489119318 - NamedType 317688001" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Customer %1 does not exist</source>
-          <target>Debitor %1 existiert nicht</target>
-          <note from="Developer" annotates="general" priority="2">Debitor %1 existiert nicht</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISHandymanMgt - Method GetCustomer - NamedType CustomerNotFoundError</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3317370880 - Method 501074883 - NamedType 214441656" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The Mapping for Order Type %1 is missing</source>
-          <target>Das Mapping für den Auftragstyp %1 fehlt</target>
-          <note from="Developer" annotates="general" priority="2">Das Mapping für den Auftragstyp %1 fehlt</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISHandymanMgt - Method GetJobTemplate - NamedType OrderTypeMappingMissingLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3317370880 - Method 572365760 - NamedType 407072965" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The Resource with Salesperson/Purchase Code %1 could not be found</source>
-          <target>Die Ressource mit Verkäufer/Einkäufer Code %1 konnte nicht gefunden werden</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISHandymanMgt - Method GetResource - NamedType ResourceNotFoundLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3317370880 - Method 1665861916 - NamedType 3584641383" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Job %1 has been created</source>
-          <target>Projekt %1 wurde erstellt</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISHandymanMgt - Method OnRun - NamedType JobCreatedLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3317370880 - Method 1665861916 - NamedType 3546228300" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Job %1 has been updated</source>
-          <target>Projekt %1 wurde aktualisiert</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISHandymanMgt - Method OnRun - NamedType JobUpdatedLbl</note>
-        </trans-unit>
-        <trans-unit id="Page 4187498996 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Handyman Order Type Mapping</source>
-          <target>Handyman Auftragstyp Mapping</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISHandymanOrderTypeMapping - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3542285671 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Handyman Work Package Mapping</source>
-          <target>Handyman Arbeitspaket Mapping</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISHandymanWorkPackageMapping - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1873780934 - Action 3045612985 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3736285260">
-          <source>Create/Update Job</source>
-          <target>Projekt erstellen/aktualisieren</target>
-          <note from="Developer" annotates="general" priority="2">Projekt erstellen/aktualisieren</note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISGSGInboundOrder - Action HISCreate/Update Job - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1873780934 - Action 2944528437 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3736285260">
-          <source>Release</source>
-          <target>Freigeben</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISGSGInboundOrder - Action HISRelease - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2330082382 - Field 3214715360 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1724765383">
-          <source>Work Type Code Brake</source>
-          <target>Arbeitstyp Code Pause</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGSGHandymanAddInSettings - Field HISWorkTypeBrake - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 915579293 - Field 486970156 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1866956675">
-          <source>Processed</source>
-          <target>Verarbeitet</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGSGInbOrderSalaryCode - Field HISProcessed - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 1430209632 - Field 3642068919 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3056941538">
-          <source>Handyman Order No.</source>
-          <target>Handyman Auftragsnr.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobPSPLine - Field HISHandymanOrderNo - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2326893307 - Field 3429180813 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
-          <source>Handyman Job Template (Inspection)</source>
-          <target>Handyman Projektvorlage (Inspektion)</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISInspectionJobTemplate - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2326893307 - Field 184861076 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
-          <source>Handyman Job Template (Maintenance)</source>
-          <target>Handyman Projektvorlage (Wartung)</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISMaintenanceJobTemplate - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2326893307 - Field 634581204 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
-          <source>Handyman Job Template (Repair)</source>
-          <target>Handyman Projektvorlage (Reparatur)</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISRepairJobTemplate - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Enum 1552858771 - EnumValue 1850127504 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Hours/Costs</source>
-          <target>Stunden/Kosten</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Enum HISHandymanWorkPackageType - EnumValue Hours/Costs - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Enum 1552858771 - EnumValue 3965678037 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Material</source>
-          <target>Material</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Enum HISHandymanWorkPackageType - EnumValue Material - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Enum 1552858771 - EnumValue 582177403 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Revenues</source>
-          <target>Erlöse</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Enum HISHandymanWorkPackageType - EnumValue Revenues - Property Caption</note>
         </trans-unit>
       </group>
     </body>

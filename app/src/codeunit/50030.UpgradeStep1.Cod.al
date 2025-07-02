@@ -144,11 +144,32 @@ codeunit 50030 "HISUpgrade Step1"
         // Create Job Queue Entries for TempVision
         //CreateJobQueueForTempvision();
         ReplaceObsoleteFieldsinaWFTemplate();
+        // KVSKBAMandatoryCheckField remove Obsolete Field "KVSPSAShip-to Contact No."
+        ReplaceObsoleteFieldInMandatoryCheckField();
 
         // ENDE
 
         if GuiAllowed then
             Message('Skript beendet');
+    end;
+
+    local procedure ReplaceObsoleteFieldInMandatoryCheckField();
+    var
+        MandCheckField: Record KVSKBAMandatoryCheckField;
+        Job: Record Job;
+        UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
+        UpgradeTag: Codeunit "Upgrade Tag";
+
+    begin
+        if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.ReplaceObsoleteFieldInMandatoryCheckField()) then
+            exit;
+
+        MandCheckField.SetRange("Table No.", Database::Job);
+        MandCheckField.SetRange("Field No.", Job.FieldNo("KVSPSAShip-to Contact"));
+        if MandCheckField.IsEmpty then
+            exit;
+        MandCheckField.DeleteAll();
+        UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.ReplaceObsoleteFieldInMandatoryCheckField());
     end;
 
     local procedure ReplaceObsoleteFieldsinaWFTemplate()
