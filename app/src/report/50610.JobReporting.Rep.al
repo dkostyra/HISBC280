@@ -1144,6 +1144,7 @@ report 50610 HISJobReporting
         repeat
             PSAJobBudgetLineLoc.Reset();
             PSAJobBudgetLineLoc.SetRange("Job No.", JobPar."No.");
+            PSAJobBudgetLineLoc."Job No." := JobPar."No.";
             PSAJobBudgetLineLoc.FindPlanVersion();
             PSAJobBudgetLineLoc.SetRange("HISEffort Type Code", EffortTypeLoc.Code);
             PSAJobBudgetLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
