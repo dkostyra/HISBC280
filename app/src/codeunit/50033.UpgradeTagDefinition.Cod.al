@@ -59,10 +59,20 @@ codeunit 50033 HISUpgradeTagDefinition
             UpgradeTag.SetUpgradeTag(DeleteObsolteteCUFromDCTemplate());
         if not UpgradeTag.HasUpgradeTag(ReplaceObsoleteCreatedOnInaWF()) then
             UpgradeTag.SetUpgradeTag(ReplaceObsoleteCreatedOnInaWF());
+        if not UpgradeTag.HasUpgradeTag(ReplaceObsoleteFieldInMandatoryCheckField()) then
+            UpgradeTag.SetUpgradeTag(ReplaceObsoleteFieldInMandatoryCheckField());
         if not UpgradeTag.HasUpgradeTag(SetHISInternalFromKVSKBAInternalForContact()) then
             UpgradeTag.SetUpgradeTag(SetHISInternalFromKVSKBAInternalForContact());
         if not UpgradeTag.HasUpgradeTag(CreateJobQueueForTempvision()) then
             UpgradeTag.SetUpgradeTag(CreateJobQueueForTempvision());
+    end;
+
+    internal procedure ReplaceObsoleteFieldInMandatoryCheckField(): Code[250]
+    var
+        TagNameLok: Label 'Deletes obsolete Field in Job Mandatory fields';
+    begin
+        exit(TagNameLok);
+
     end;
 
     internal procedure ReplaceObsoleteFieldsinaWFTemplate(): Code[250]
@@ -298,5 +308,6 @@ codeunit 50033 HISUpgradeTagDefinition
         PerCompanyUpgradeTags.Add(SetHISInternalFromKVSKBAInternalForContact());
         PerCompanyUpgradeTags.Add(CreateJobQueueForTempvision());
         PerCompanyUpgradeTags.Add(ReplaceObsoleteFieldsinaWFTemplate());
+        PerCompanyUpgradeTags.Add(ReplaceObsoleteFieldInMandatoryCheckField());
     end;
 }

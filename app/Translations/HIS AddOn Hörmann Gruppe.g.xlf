@@ -8803,6 +8803,11 @@
           <note from="Developer" annotates="general" priority="2">Das Mapping für den Auftragstyp %1 fehlt</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISHandymanMgt - Method GetJobTemplate - NamedType OrderTypeMappingMissingLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3317370880 - Method 1072808076 - NamedType 1232809859" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No Journal Template found for Resource %1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISHandymanMgt - Method GetJobTimeJnlBatch - NamedType NoJnlBatchFoundErrorLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3317370880 - Method 572365760 - NamedType 407072965" size-unit="char" translate="yes" xml:space="preserve">
           <source>The Resource with Salesperson/Purchase Code %1 could not be found</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -9337,6 +9342,11 @@
           <source>Replace KVSPSACreatedAt with SystemCreatedAt in Agiles Workflow</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpgradeTagDefinition - Method ReplaceObsoleteCreatedOnInaWF - NamedType TagNameLok</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3282823319 - Method 2038490581 - NamedType 1180359359" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deletes obsolete Field in Job Mandatory fields</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpgradeTagDefinition - Method ReplaceObsoleteFieldInMandatoryCheckField - NamedType TagNameLok</note>
         </trans-unit>
         <trans-unit id="Codeunit 3282823319 - Method 3853370133 - NamedType 1180359359" size-unit="char" translate="yes" xml:space="preserve">
           <source>Replaces obsolete Editing page IDs in aWF Templates</source>
@@ -19102,6 +19112,11 @@
           <source>Use Indirect Cost %</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGenProductPostingGroup - Field HISUseIndirectCostPerc - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2330082382 - Field 2117264385 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1724765383">
+          <source>Job Time Journal Template Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGSGHandymanAddInSettings - Field HISJobTimeJnlTemplateName - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2330082382 - Field 3214715360 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1724765383">
           <source>Work Type Code Brake</source>
