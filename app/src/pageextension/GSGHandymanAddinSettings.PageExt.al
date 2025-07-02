@@ -15,6 +15,10 @@ pageextension 50020 "HISGSGHandymanAddinSettings" extends "GSG Handyman Add-in S
                 {
                     ApplicationArea = All;
                 }
+                field(HISJobTypeRepair; Rec.HISJobTypeRepair)
+                {
+                    ApplicationArea = All;
+                }
             }
         }
     }

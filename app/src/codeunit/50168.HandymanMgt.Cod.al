@@ -22,7 +22,7 @@ codeunit 50168 HISHandymanMgt
         if not GetResource(Resource, Rec) then
             exit;
 
-        UpdateOnly := CheckForJobExists(Customer."No.", Job, Rec.ContractID);
+        UpdateOnly := CheckForJobExists(Customer."No.", Job, Rec);
         if UpdateOnly then begin
             GetPSPHeader(PSPHeader, Job);
             AddPSPLinesFromTemplate(GetLastLineNo(PSPHeader), PSPHeader, Rec, Job, JobTemplate);
@@ -71,27 +71,33 @@ codeunit 50168 HISHandymanMgt
         InbOrderMaterialLine: Record "GSG Inb. Order Material Line";
         InbOrderSalarycode: Record "GSG Inbound Order Salarycode";
         Job: Record Job;
+        JobJournalLinesPostedLbl: Label 'Materials have been posted';
+        JobTimeJournalLinesPostedLbl: Label 'Hours/Costs have been posted';
     begin
         GlobalHandymanSettings.Get();
-        if not CheckForJobExists(InboundOrderHeader.CustomerNo, Job, InboundOrderHeader.ContractID) then
+        if not CheckForJobExists(InboundOrderHeader.CustomerNo, Job, InboundOrderHeader) then
             exit;
 
         GlobalHandymanSettings.TestField(MiscellaniousItemsNumber);
         InbOrderMaterialLine.SetRange(HSID, InboundOrderHeader.HSID);
-        if InbOrderMaterialLine.FindSet() then
+        if InbOrderMaterialLine.FindSet() then begin
             repeat
                 CreateJobJournalLine(InbOrderMaterialLine, InboundOrderHeader, Job, GlobalHandymanSettings.MiscellaniousItemsNumber);
             until InbOrderMaterialLine.Next() = 0;
+            Message(JobJournalLinesPostedLbl);
+        end;
 
         GlobalHandymanSettings.TestField(HISWorkTypeBrake);
         GlobalHandymanSettings.TestField(HISJobTimeJnlTemplateName);
         InbOrderSalarycode.SetRange(HSID, InboundOrderHeader.HSID);
         InbOrderSalarycode.SetFilter(SalaryCode, '<>%1', GlobalHandymanSettings.HISWorkTypeBrake);
         InbOrderSalarycode.SetFilter(HISProcessed, '=%1', false);
-        if InbOrderSalarycode.FindSet() then
+        if InbOrderSalarycode.FindSet() then begin
             repeat
                 CreateJobTimeJournalLine(InbOrderSalarycode, InboundOrderHeader, Job);
             until InbOrderSalarycode.Next() = 0;
+            Message(JobTimeJournalLinesPostedLbl);
+        end;
     end;
     #endregion
 
@@ -109,11 +115,14 @@ codeunit 50168 HISHandymanMgt
         exit(true);
     end;
 
-    local procedure CheckForJobExists(CustomerNo: Code[20]; var Job: Record Job; ContractID: Text[20]): Boolean
+    local procedure CheckForJobExists(CustomerNo: Code[20]; var Job: Record Job; InboundOrderHeader: Record "GSG Inbound Order Header"): Boolean
     begin
         Job.Reset();
         Job.SetRange("Sell-to Customer No.", CustomerNo);
-        Job.SetRange("KVSPSAExt. Job No.", ContractID);
+        if InboundOrderHeader.OrderType <> '11' then
+            Job.SetRange("KVSPSAExt. Job No.", InboundOrderHeader.ContractID)
+        else
+            Job.SetRange("KVSPSAJob Type", GlobalHandymanSettings.HISJobTypeRepair);
         Job.SetFilter(Status, '<>%1', Job.Status::Completed);
         if not Job.FindFirst() then
             exit(false);
@@ -161,9 +170,10 @@ codeunit 50168 HISHandymanMgt
         Job.Validate("Bill-to Customer No.", InboundOrderHeader.CustomerNo);
         Job.Validate("Person Responsible", Resource."No.");
         Job.Validate("KVSPSASalesperson Code", InboundOrderHeader.Manager);
+        Job.Validate("KVSPSAResponsibility Center", Resource."HISResponsibility Center");
         Job."Ending Date" := 20991231D;
-        Job."KVSPSAResponsibility Center" := Resource."HISResponsibility Center";
-        Job."KVSPSAExt. Job No." := InboundOrderHeader.ContractID;
+        if InboundOrderHeader.ContractID <> '11' then
+            Job."KVSPSAExt. Job No." := InboundOrderHeader.ContractID;
         Job.Modify();
         FinishJob(Job);
     end;
@@ -241,7 +251,7 @@ codeunit 50168 HISHandymanMgt
         else
             JobJournalLine."Entry Type" := JobJournalLine."Entry Type"::Usage;
         JobJournalLine.Validate("Job No.", Job."No.");
-        JobJournalLine.Validate("KVSPSAWork Package Code", JobPSPLine."No.");
+        JobJournalLine."KVSPSAWork Package Code" := JobPSPLine."No.";
         JobJournalLine."KVSPSAPhase Code" := JobPSPLine."Phase Code";
         JobJournalLine."KVSPSAStep Code" := JobPSPLine."Step Code";
         JobJournalLine."KVSPSATask Code" := JobPSPLine."Task Code";
@@ -265,9 +275,11 @@ codeunit 50168 HISHandymanMgt
     local procedure CreateJobTimeJournalLine(InbOrderSalarycode: Record "GSG Inbound Order Salarycode"; InboundOrderHeader: Record "GSG Inbound Order Header"; Job: Record Job)
     var
         JobTimeJournalLine: Record KVSPSAJobTimeJournalLine;
+        JobJournalLine: Record "Job Journal Line";
         JobPSPLine: Record KVSPSAJobPSPLine;
         JobTimeJnlBatch: Record KVSPSAJobTimeJournalBatch;
         JobTimeJnlPostLine: Codeunit "KVSPSAJob-Time Jnl.-Post Line";
+        JobJnlPostLine: Codeunit "Job Jnl.-Post Line";
     begin
         GetJobPSPLine(JobPSPLine, Job."No.", CopyStr(InboundOrderHeader.Address1, 1, 20), Enum::HISHandymanWorkPackageType::"Hours/Costs");
         if not GetJobTimeJnlBatch(JobTimeJnlBatch, InbOrderSalarycode.EmployeeNo, InboundOrderHeader) then
@@ -283,11 +295,13 @@ codeunit 50168 HISHandymanMgt
         JobTimeJournalLine."Phase Code" := JobPSPLine."Phase Code";
         JobTimeJournalLine."Step Code" := JobPSPLine."Step Code";
         JobTimeJournalLine."Task Code" := JobPSPLine."Task Code";
-        JobTimeJournalLine."Posting Date" := Today;
+        JobTimeJournalLine."Posting Date" := DT2Date(InbOrderSalarycode.Date);
         JobTimeJournalLine.Validate(Quantity, InbOrderSalarycode.Amount);
         JobTimeJournalLine.Description := CopyStr(InbOrderSalarycode.Info, 1, 100);
 
         JobTimeJnlPostLine.Run(JobTimeJournalLine);
+        InsertJobJnlBatchLine(JobJournalLine, JobPSPLine, InbOrderSalarycode.Date, InboundOrderHeader);
+        JobJnlPostLine.Run(JobJournalLine);
 
         InbOrderSalarycode.HISProcessed := true;
         InbOrderSalarycode.Modify();
@@ -338,7 +352,7 @@ codeunit 50168 HISHandymanMgt
         SalesLine.Modify();
     end;
 
-    local procedure UpdateJobInfosInSalesHeader(var SalesHeader: Record "Sales Header"; var InboundOrderHeader: Record "GSG Inbound Order Header")
+    local procedure UpdateJobInfosInSalesHeader(var SalesHeader: Record "Sales Header"; InboundOrderHeader: Record "GSG Inbound Order Header")
     var
         Job: Record Job;
     begin
@@ -363,6 +377,52 @@ codeunit 50168 HISHandymanMgt
             MandatoryFieldsLib.CheckMandatoryFieldsJob(Job, false, true);
 
         Job.Modify();
+    end;
+
+    local procedure InsertJobJnlBatchLine(var JobJournalLine: Record "Job Journal Line"; JobPSPLine: Record KVSPSAJobPSPLine; PostingDate: DateTime; InboundOrderHeader: Record "GSG Inbound Order Header")
+    var
+        WorkType: Record "Work Type";
+        Resource: Record Resource;
+        JobTimeLedgerEntry: Record KVSPSAJobTimeLedgerEntry;
+    begin
+        if not GetJobTimeLedgerEntry(JobTimeLedgerEntry, JobPSPLine, PostingDate) then
+            exit;
+        JobJournalLine.Reset();
+
+        if not Resource.Get(JobTimeLedgerEntry."Resource No.") then
+            exit;
+
+        Resource.TestField("Base Unit of Measure");
+
+        if JobTimeLedgerEntry."Work Type Code" <> '' then
+            WorkType.Get(JobTimeLedgerEntry."Work Type Code");
+
+        InsertJobJournalLine(JobJournalLine, JobPSPLine, InboundOrderHeader, JobTimeLedgerEntry);
+    end;
+
+    local procedure GetJobTimeLedgerEntry(var JobTimeLedgerEntry: Record KVSPSAJobTimeLedgerEntry; JobPSPLine: Record KVSPSAJobPSPLine; PostingDate: DateTime): Boolean
+    begin
+        JobTimeLedgerEntry.SetRange("Job No.", JobPSPLine."Job No.");
+        JobTimeLedgerEntry.SetRange("Work Package Code", JobPSPLine."No.");
+        JobTimeLedgerEntry.SetRange("Phase Code", JobPSPLine."Phase Code");
+        JobTimeLedgerEntry.SetRange("Task Code", JobPSPLine."Task Code");
+        JobTimeLedgerEntry.SetRange("Step Code", JobPSPLine."Step Code");
+        JobTimeLedgerEntry.SetRange("Posting Date", DT2Date(PostingDate));
+        JobTimeLedgerEntry.SetRange("Transfered into Job", false);
+        JobTimeLedgerEntry.SetRange("Correction of Entry No.", 0);
+        exit(JobTimeLedgerEntry.FindFirst());
+    end;
+
+    local procedure InsertJobJournalLine(var JobJournalLine: Record "Job Journal Line"; var JobPSPLine: Record KVSPSAJobPSPLine; InboundOrderHeader: Record "GSG Inbound Order Header"; JobTimeLedgerEntry: Record KVSPSAJobTimeLedgerEntry)
+    var
+        JobTransferLine: Codeunit KVSPSAJobTransferLine;
+    begin
+        JobJournalLine.Init();
+        JobJournalLine."Line No." := JobJournalLine."Line No." + 10000;
+        JobJournalLine."Document No." := Format(InboundOrderHeader.HSID);
+        JobJournalLine."Entry Type" := JobJournalLine."Entry Type"::Usage;
+
+        JobTransferLine.FromJobTimeLedgerEntryToJobJournalLine(JobJournalLine, JobTimeLedgerEntry, JobPSPLine);
     end;
     #endregion
 }

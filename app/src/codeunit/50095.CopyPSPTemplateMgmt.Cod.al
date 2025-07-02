@@ -98,6 +98,7 @@ codeunit 50095 HISCopyPSPTemplateMgmt
 
     local procedure TransferHandymanFields(var ToJobPSPLine: Record KVSPSAJobPSPLine)
     var
+        Step: Record KVSPSAStep;
         HandymanSingleInstanceMgt: Codeunit HISHandymanSingleInstanceMgt;
     begin
         if HandymanSingleInstanceMgt.GetHandymanLocation() = '' then
@@ -107,5 +108,14 @@ codeunit 50095 HISCopyPSPTemplateMgmt
 
         ToJobPSPLine."Step Code" := HandymanSingleInstanceMgt.GetHandymanLocation();
         ToJobPSPLine.HISHandymanOrderNo := HandymanSingleInstanceMgt.GetHSID();
+
+        Step.SetRange("Job No.", ToJobPSPLine."Job No.");
+        Step.SetRange(Code, ToJobPSPLine."Step Code");
+        if not Step.FindFirst() then begin
+            Step.Init();
+            Step."Job No." := ToJobPSPLine."Job No.";
+            Step.Code := ToJobPSPLine."Step Code";
+            Step.Insert(true);
+        end;
     end;
 }
