@@ -167,12 +167,12 @@ codeunit 50085 HISForecastCalcNewForecast
         JobsSetup.Get();
         JobForecastPSPHeader.SetRange("Job No.", Job."No.");
 
-        case JobsSetup."HIS Plan Value Version" of
-            JobsSetup."HIS Plan Value Version"::"Active Version":
+        case JobsSetup."HIS Forecast Value Version" of
+            JobsSetup."HIS Forecast Value Version"::"Active Version":
                 JobForecastPSPHeader.SetRange(Active, true);
-            JobsSetup."HIS Plan Value Version"::"Origin Budget":
+            JobsSetup."HIS Forecast Value Version"::"Origin Budget":
                 FindAndFilterOriginVersion(JobForecastPSPHeader);
-            JobsSetup."HIS Plan Value Version"::"Previous Version":
+            JobsSetup."HIS Forecast Value Version"::"Previous Version":
                 exit(FindAndFilterPrevVersion(JobForecastPSPHeader));
         end;
 
