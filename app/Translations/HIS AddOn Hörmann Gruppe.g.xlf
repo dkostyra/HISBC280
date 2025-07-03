@@ -2513,6 +2513,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment - Field Item No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 822750188 - Field 1908272084 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment - Field Job No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 822750188 - Field 984476005 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Last Modified</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -2643,6 +2648,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment - Field RecIDtxt - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 822750188 - Field 2211118760 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reduced Values</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment - Field Reduced Values - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 822750188 - Field 2241665020 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Region</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -2757,6 +2767,11 @@
           <source>Type</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment - Field Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 822750188 - Field 4089890050 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>User Group</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment - Field User Group - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 822750188 - Field 3119688693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Vendor Name</source>
@@ -10697,6 +10712,11 @@
           <source>Return to Owner</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISEquipment Card - Action ReturnToOwner - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2001824408 - Action 2794671028 - Method 1377591017 - NamedType 3440434102" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to close all open Equipent Check Entries?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISEquipment Card - Action ReturnToOwner - Method OnAction - NamedType ConfLabel</note>
         </trans-unit>
         <trans-unit id="Page 2001824408 - Action 1514883969 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Setup</source>
@@ -23662,6 +23682,36 @@
           <source>Revenues</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISHandymanWorkPackageType - EnumValue Revenues - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2382503848 - EnumValue 1371923692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source> </source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISHisEquipmentUserGroup - EnumValue   - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2382503848 - EnumValue 1885225371 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Category 1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISHisEquipmentUserGroup - EnumValue Category 1 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2382503848 - EnumValue 3798315222 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Category 2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISHisEquipmentUserGroup - EnumValue Category 2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2382503848 - EnumValue 3160618605 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Category 3</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISHisEquipmentUserGroup - EnumValue Category 3 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2382503848 - EnumValue 4267102816 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Category 4</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISHisEquipmentUserGroup - EnumValue Category 4 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2382503848 - EnumValue 3629406199 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Category 5</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISHisEquipmentUserGroup - EnumValue Category 5 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 233565241 - EnumValue 2414990744 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Deletion</source>

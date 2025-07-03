@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
   <file datatype="xml" source-language="en-US" target-language="de-DE" original="HIS AddOn Hörmann Gruppe.g.xlf">
     <body>
@@ -3015,6 +3015,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment - Field Item No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 822750188 - Field 1908272084 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job No.</source>
+          <target>Projektnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment - Field Job No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 822750188 - Field 984476005 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Last Modified</source>
           <target>Letzte Änderung</target>
@@ -3171,6 +3177,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment - Field RecIDtxt - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 822750188 - Field 2211118760 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reduced Values</source>
+          <target>Minderwert</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment - Field Reduced Values - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 822750188 - Field 2241665020 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Region</source>
           <target>Region</target>
@@ -3308,6 +3320,12 @@
           <target>Art</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment - Field Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 822750188 - Field 4089890050 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>User Group</source>
+          <target>Nutzergruppe</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipment - Field User Group - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 822750188 - Field 3119688693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Vendor Name</source>
@@ -10551,6 +10569,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISGuarantee Mgt. - NamedType NoGuarantee</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3317370880 - Method 2642672452 - NamedType 1173028164" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Materials have been posted</source>
+          <target>Materialien wurden gebucht</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISHandymanMgt - Method CreateJournalLines - NamedType JobJournalLinesPostedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3317370880 - Method 2642672452 - NamedType 780841799" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Hours/Costs have been posted</source>
+          <target>Stunden/Kosten wurden gebucht</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISHandymanMgt - Method CreateJournalLines - NamedType JobTimeJournalLinesPostedLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3317370880 - Method 1489119318 - NamedType 317688001" size-unit="char" translate="yes" xml:space="preserve">
           <source>Customer %1 does not exist</source>
           <target>Debitor %1 existiert nicht</target>
@@ -12824,6 +12854,12 @@
           <target>Rückgabe an Eigentümer</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISEquipment Card - Action ReturnToOwner - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2001824408 - Action 2794671028 - Method 1377591017 - NamedType 3440434102" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to close all open Equipent Check Entries?</source>
+          <target>Möchten Sie alle offenen Prüfeinträge schließen?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISEquipment Card - Action ReturnToOwner - Method OnAction - NamedType ConfLabel</note>
         </trans-unit>
         <trans-unit id="Page 2001824408 - Action 1514883969 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Setup</source>
@@ -16301,7 +16337,7 @@
         </trans-unit>
         <trans-unit id="Report 2643106378 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Abgleich Rueckstellungen</source>
-          <target state="needs-review-translation">Abgleich Rückstellungen</target>
+          <target>Abgleich Rückstellungen</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Abgleich Rueckstellungen Neu - Property Caption</note>
         </trans-unit>
@@ -16991,7 +17027,7 @@
         </trans-unit>
         <trans-unit id="Report 1871711854 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Abgleich Rueckstellungen Alt</source>
-          <target state="needs-review-translation">Abgleich Rueckstellungen</target>
+          <target>Abgleich Rueckstellungen</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISAbgleich Rueckstellungen - Property Caption</note>
         </trans-unit>
@@ -22941,6 +22977,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGSGHandymanAddInSettings - Field HISJobTimeJnlTemplateName - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2330082382 - Field 2178268716 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1724765383">
+          <source>Project Type Repair</source>
+          <target>Projekttyp Reparatur</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGSGHandymanAddInSettings - Field HISJobTypeRepair - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2330082382 - Field 3214715360 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1724765383">
           <source>Work Type Code Brake</source>
           <target>Arbeitstyp Code Pause</target>
@@ -28377,6 +28419,42 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISHandymanWorkPackageType - EnumValue Revenues - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Enum 2382503848 - EnumValue 1371923692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source> </source>
+          <target></target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISHisEquipmentUserGroup - EnumValue   - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2382503848 - EnumValue 1885225371 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Category 1</source>
+          <target>Kategorie 1</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISHisEquipmentUserGroup - EnumValue Category 1 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2382503848 - EnumValue 3798315222 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Category 2</source>
+          <target>Kategorie 2</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISHisEquipmentUserGroup - EnumValue Category 2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2382503848 - EnumValue 3160618605 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Category 3</source>
+          <target>Kategorie 3</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISHisEquipmentUserGroup - EnumValue Category 3 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2382503848 - EnumValue 4267102816 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Category 4</source>
+          <target>Kategorie 4</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISHisEquipmentUserGroup - EnumValue Category 4 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2382503848 - EnumValue 3629406199 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Category 5</source>
+          <target>Kategorie 5</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISHisEquipmentUserGroup - EnumValue Category 5 - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Enum 233565241 - EnumValue 2414990744 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Deletion</source>
           <target>Löschung</target>
@@ -28940,24 +29018,6 @@
           <target>Budgetzeilen mit unterschiedlichen Lieferorten können nicht in einem Schritt erstellt werden. Bitte benutzen Sie die Funktion für jeden Lieferort</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISPSACreatePurchaseDocFromPSP - Change KVSPSA Job Budget Line - Method OnAfterPreDataItem - NamedType UseActionPerShippingLociationErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3317370880 - Method 2642672452 - NamedType 1173028164" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Materials have been posted</source>
-          <target>Materialien wurden gebucht</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISHandymanMgt - Method CreateJournalLines - NamedType JobJournalLinesPostedLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3317370880 - Method 2642672452 - NamedType 780841799" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Hours/Costs have been posted</source>
-          <target>Stunden/Kosten wurden gebucht</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISHandymanMgt - Method CreateJournalLines - NamedType JobTimeJournalLinesPostedLbl</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2330082382 - Field 2178268716 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1724765383">
-          <source>Project Type Repair</source>
-          <target>Projekttyp Reparatur</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGSGHandymanAddInSettings - Field HISJobTypeRepair - Property Caption</note>
         </trans-unit>
       </group>
     </body>
