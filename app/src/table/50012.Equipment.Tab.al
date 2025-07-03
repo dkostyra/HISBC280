@@ -681,6 +681,11 @@ table 50012 HISEquipment
             Editable = false;
             FieldClass = FlowField;
         }
+        field(50040; "Job No."; Code[20])
+        {
+            Caption = 'Job No.';
+            TableRelation = Job."No.";
+        }
         field(50050; "Contract No."; Text[30])
         {
             Caption = 'Contract No.';
@@ -782,6 +787,14 @@ table 50012 HISEquipment
         field(50071; "Contract Exemption Limit"; Decimal)
         {
             Caption = 'Contract Exemption Limit';
+        }
+        field(50072; "Reduced Values"; Decimal)
+        {
+            Caption = 'Reduced Values';
+        }
+        field(50073; "User Group"; Enum HISHisEquipmentUserGroup)
+        {
+            Caption = 'User Group';
         }
         field(50080; "Private Use"; Boolean)
         {
