@@ -80,6 +80,7 @@ codeunit 50168 HISHandymanMgt
 
         GlobalHandymanSettings.TestField(MiscellaniousItemsNumber);
         InbOrderMaterialLine.SetRange(HSID, InboundOrderHeader.HSID);
+        InbOrderMaterialLine.SetFilter(HISProcessed, '=%1', false);
         if InbOrderMaterialLine.FindSet() then begin
             repeat
                 CreateJobJournalLine(InbOrderMaterialLine, InboundOrderHeader, Job, GlobalHandymanSettings.MiscellaniousItemsNumber);
@@ -172,7 +173,7 @@ codeunit 50168 HISHandymanMgt
         Job.Validate("KVSPSASalesperson Code", InboundOrderHeader.Manager);
         Job.Validate("KVSPSAResponsibility Center", Resource."HISResponsibility Center");
         Job."Ending Date" := 20991231D;
-        if InboundOrderHeader.ContractID <> '11' then
+        if InboundOrderHeader.OrderType <> '11' then
             Job."KVSPSAExt. Job No." := InboundOrderHeader.ContractID;
         Job.Modify();
         FinishJob(Job);
@@ -270,6 +271,9 @@ codeunit 50168 HISHandymanMgt
         JobJournalLine.Description := CopyStr(InbOrderMaterialLine.Description3, 1, 100);
 
         JobJnlPostLine.Run(JobJournalLine);
+
+        InbOrderMaterialLine.HISProcessed := true;
+        InbOrderMaterialLine.Modify();
     end;
 
     local procedure CreateJobTimeJournalLine(InbOrderSalarycode: Record "GSG Inbound Order Salarycode"; InboundOrderHeader: Record "GSG Inbound Order Header"; Job: Record Job)
