@@ -738,34 +738,23 @@ codeunit 50113 HISDMSStorageMgt
 
     local procedure UpdateTagsForAdvancePlanningEntry(Rec: Record "KVSADVAdvance Planning Entry")
     var
-        defaultSearchDefinition: Record KVSDMSDocSearchDefinition;
+        SearchDefinition: Record KVSDMSDocSearchDefinition;
         StorageDefintion: Record KVSDMSStorageDefinition;
         RecRef: RecordRef;
-        NoDefaultSearchDefinitionErr: Label 'No matching default Search Definition found.';
     begin
-        exit;
         RecRef.GetTable(Rec);
         if not GlobalDocumentStorageProcessor.FindStorageDefinitionForSourceRecord(RecRef, StorageDefintion, true) then
             exit;
 
         GetDocStorageSetup();
-        if not docStorageSetup."Always show files by Search D." then
-            GlobalDocumentStorageProcessor.UpdateTagsForAllFilesRelatedToRecord(RecRef, StorageDefintion, true)
-        else
-            if not GetDefaultSearchDefinitionForSourceRecord(defaultSearchDefinition, RecRef) then
-                Error(NoDefaultSearchDefinitionErr)
-            else
-                GlobalDocumentStorageProcessor.UpdateTagsForAllFilesRelatedToRecord(RecRef, StorageDefintion, defaultSearchDefinition, true);
+        FindSearchDefinitionForAdvancePlaningEntry(SearchDefinition);
+        GlobalDocumentStorageProcessor.UpdateTagsForAllFilesRelatedToRecord(RecRef, StorageDefintion, SearchDefinition, true);
     end;
 
-    local procedure GetDefaultSearchDefinitionForSourceRecord(var defaultSearchDefinition: Record KVSDMSDocSearchDefinition; sourceRecord: RecordRef) isFound: Boolean
-    var
-        docStorageProcessor: Codeunit KVSDMSDocumentStorageProcessor;
+    local procedure FindSearchDefinitionForAdvancePlaningEntry(var SearchDefinition: Record KVSDMSDocSearchDefinition)
     begin
-        defaultSearchDefinition.Reset();
-        isFound := docStorageProcessor.FindSearchDefinitionForSourceRecord(sourceRecord, defaultSearchDefinition);
-        if not isFound then
-            exit(defaultSearchDefinition.TryGetDefaultSearchDefinitionForSourceTable(sourceRecord.Number));
+        DocStorageSetup.TestField("HISSearch Def. Adv. Contr.");
+        SearchDefinition.Get(DocStorageSetup."HISSearch Def. Adv. Contr.");
     end;
     #endregion
 
