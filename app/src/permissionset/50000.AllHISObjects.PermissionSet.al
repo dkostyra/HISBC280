@@ -2,6 +2,7 @@ permissionset 50000 HISAllHISObjects
 {
     Assignable = true;
     Permissions =
+        tabledata "HISDMS Advance Status" = RIMD,
         table "Equipment Location" = X,
         tabledata "Equipment Location" = RIMD,
         table HISAddition = X,

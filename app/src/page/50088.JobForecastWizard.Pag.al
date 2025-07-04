@@ -18,7 +18,7 @@ page 50088 HISJobForecastWizard
 
                 trigger OnAction()
                 begin
-                    Rec.KVSPSAShowPSPLinesForecast();
+                    //Rec.KVSPSAShowPSPLinesForecast();
                 end;
             }
             action(Finish)

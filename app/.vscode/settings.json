@@ -13,7 +13,7 @@
     "CRS.FileNamePattern": "<ObjectId>.<ObjectNameShort>.<ObjectTypeShort>.al",
     "CRS.FileNamePatternExtensions": "<ObjectNameShort>.<ObjectTypeShortPascalCase>.al",
     "CRS.ObjectNamePrefix": "HIS",
-    "CRS.OnSaveAlFileAction": "DoNothing",
+    "CRS.OnSaveAlFileAction": "Reorganize",
     "CRS.RemovePrefixFromFilename": true,
     "alOutline.idReservationProvider": "ALObjectIdNinja",
     "alOutline.enableCodeCopFixes": true,
