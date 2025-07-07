@@ -1962,7 +1962,7 @@ report 50053 HISX2Excel
                                         repeat
                                             if (bKeysWritten = false) then begin
                                                 WriteKeys(pRowNo, RecRef.RecordId);
-                                                WriteFormula(ExMap, pRowNo, MainRowNo, MainRowNo + 1, MainRowNo + RecRef.Count);
+                                                WriteFormula(ExMap, pRowNo, MainRowNo, MainRowNo + 1, MainRowNo + RecRef.Count());
                                                 WriteFieldsRelatedToDetail(RecRef, ExMap, pRowNo);
                                             end;
                                             FieldRef := RecRef.Field(ExMap."Source Field No.");
@@ -2035,7 +2035,7 @@ report 50053 HISX2Excel
                                         repeat
                                             if (bKeysWritten = false) then begin
                                                 WriteKeys(pRowNo, RecRef.RecordId);
-                                                WriteFormula(ExMap, pRowNo, MainRowNo, MainRowNo + 1, MainRowNo + RecRef.Count);
+                                                WriteFormula(ExMap, pRowNo, MainRowNo, MainRowNo + 1, MainRowNo + RecRef.Count());
                                                 WriteFieldsRelatedToDetail(RecRef, ExMap, pRowNo);
                                             end;
                                             FieldRef := RecRef.Field(ExMap."Source Field No.");
@@ -2169,7 +2169,7 @@ report 50053 HISX2Excel
                                             else
                                                 RecRef.FindFirst();
                                             if ExMap.Count then
-                                                EnterCell(pRowNo, pColumnNo, Format(RecRef.Count), ExMap.Bold, ExMap.Itallic, ExMap.Underline, 0, IntFormatTxt)
+                                                EnterCell(pRowNo, pColumnNo, Format(RecRef.Count()), ExMap.Bold, ExMap.Itallic, ExMap.Underline, 0, IntFormatTxt)
                                             else begin
                                                 FieldRef := RecRef.Field(ExMap."Source Field No.");
                                                 FieldType := Format(FieldRef.Type);
