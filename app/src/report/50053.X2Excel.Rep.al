@@ -482,6 +482,7 @@ report 50053 HISX2Excel
         OptionString: Text[250];
         OptionValue: Text[250];
         ValueVariant: Variant;
+        lGuid: Guid;
     begin
         ExMap.SetCurrentKey("Import Order");
         ExMap.SetRange("Report No.", ExMapHeader."Nr.");
@@ -635,6 +636,15 @@ report 50053 HISX2Excel
                                             NoOfChangedFields += 1;
                                         end;
                                     end;
+                                end;
+                            'GUID':
+                                begin
+                                    Evaluate(lGuid, CurrValueText);
+                                    if ExMap.Validation then
+                                        FieldRef.Validate(lGuid)
+                                    else
+                                        FieldRef.Value := lGuid;
+                                    NoOfChangedFields += 1;
                                 end;
                             else begin
                                 if StrLen(CurrValueText) > FieldRef.Length then
@@ -1196,6 +1206,7 @@ report 50053 HISX2Excel
         //tKey1, tKey2, tKey3, tKey4, tKey5, tKey6, tKey7 : Text[250];
         tKeys: array[7] of Text[250];
         ValueVariant: Variant;
+        lGuid: Guid;
     begin
 
         if ExMapHeader."First Data Row" = 0 then begin
@@ -1460,6 +1471,19 @@ report 50053 HISX2Excel
                                                         end;
                                                     end;
                                                 end;
+                                            'GUID':
+                                                begin
+                                                    //Evaluate(lOldTxt, FieldRef.Value);
+                                                    //if lOldTxt <> TempExcelBuf."Cell Value as Text" then begin
+                                                    Evaluate(lGuid, TempExcelBuf."Cell Value as Text");
+                                                    //if FieldRef.Value <> lGuid then
+                                                    if ExMap.Validation then
+                                                        FieldRef.Validate(lGuid)
+                                                    else
+                                                        FieldRef.Value := lGuid;
+                                                    //end;
+                                                    NoOfChangedFields += 1;
+                                                end;
                                             else
                                                 if ExMap."Import Deletion" = ExMap."Import Deletion"::"Field Value" then begin
                                                     lOldTxt := '';
@@ -1533,6 +1557,7 @@ report 50053 HISX2Excel
         OldTimeValue: Time;
         TimeValue: Time;
         ValueVariant: Variant;
+        lGuid: Guid;
     begin
         // DAKO++ Define Import Range
         //ExcelBuf.SETRANGE("Column No.",1);
@@ -1837,6 +1862,19 @@ report 50053 HISX2Excel
                                                     end;
                                                 end;
                                             end;
+                                        'GUID':
+                                            begin
+                                                //Evaluate(lOldTxt, FieldRef.Value);
+                                                //if lOldTxt <> TempExcelBuf."Cell Value as Text" then begin
+                                                Evaluate(lGuid, TempExcelBuf."Cell Value as Text");
+                                                if ExMap.Validation then
+                                                    FieldRef.Validate(lGuid)
+                                                else
+                                                    FieldRef.Value := lGuid;
+                                                //end;
+                                                NoOfChangedFields += 1;
+                                            end;
+
                                         else begin
                                             if StrLen(CurrCellValueText) > FieldRef.Length then
                                                 CurrCellValueText := CopyStr(CurrCellValueText, 1, FieldRef.Length);
@@ -2202,7 +2240,7 @@ report 50053 HISX2Excel
                                                 end;
                                                 if FieldType in ['Code', 'Text', 'Option'] then
                                                     EnterCell(pRowNo, pColumnNo, Format(FieldRef.Value), ExMap.Bold, ExMap.Itallic, ExMap.Underline, 1, '');
-                                                if FieldType = 'Guid' then begin
+                                                if FieldType = 'GUID' then begin
                                                     lGuid := FieldRef.Value;
                                                     EnterCell(pRowNo, pColumnNo, Format(lGuid), ExMap.Bold, ExMap.Itallic, ExMap.Underline, 1, '');
                                                 end;
@@ -2270,7 +2308,7 @@ report 50053 HISX2Excel
                                         end;
                                         if FieldType in ['Code', 'Text', 'Option'] then
                                             EnterCell(pRowNo, pColumnNo, Format(FieldRef.Value), ExMap.Bold, ExMap.Itallic, ExMap.Underline, 1, '');
-                                        if FieldType = 'Guid' then begin
+                                        if FieldType = 'GUID' then begin
                                             lGuid := FieldRef.Value;
                                             EnterCell(pRowNo, pColumnNo, Format(lGuid), ExMap.Bold, ExMap.Itallic, ExMap.Underline, 1, '');
                                         end;
