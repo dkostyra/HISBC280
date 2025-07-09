@@ -15,7 +15,8 @@ codeunit 50159 HISUpgradeStep2
     begin
 
         if Initialize then begin
-            //MigTag.InsertTag('Firmendaten Benutzuererfahrung auf Premium setzen', 'UpdateCompanyInformation', false);
+            MigTag.InsertTag('Firmendaten Benutzuererfahrung auf Premium setzen', 'UpdateCompanyInformation', false);
+            MigTag.InsertTag('Rollen- und Profile Rollencenter zuweisen', 'UpdateRoleCenters', true);
             MigTag.InsertTag('Benutzerrechte Access Control Updaten', 'UpdateAccessControl', true);
             MigTag.InsertTag('Funktionsverwaltung neue Preisfindung aktivieren und Daten migrieren', 'SetFeatureToNewPriceLogic', false);
             MigTag.InsertTag('Neue Preislisten prüfen', 'CheckNewPriceLists', false);
@@ -65,6 +66,13 @@ codeunit 50159 HISUpgradeStep2
             'UpdateCompanyInformation':
                 begin
                     UpdateCompanyInformation();
+                    MigTag.UpdateTag('Done');
+                    Commit();
+                end;
+            // Rollencenter zuweisen in Profilen
+            'UpdateRoleCenters':
+                begin
+                    UpdateRoleCenters();
                     MigTag.UpdateTag('Done');
                     Commit();
                 end;
@@ -235,6 +243,60 @@ codeunit 50159 HISUpgradeStep2
 
         end; //case
 
+    end;
+
+    local procedure UpdateRoleCenters()
+    var
+        AllProfile: Record "All Profile";
+        ConfirmMgt: Codeunit "Confirm Management";
+    begin
+        if not ConfirmMgt.GetResponseOrDefault('Möchten Sie die Rollencenter in den Profilen zuweisen?', false) then
+            exit;
+        if AllProfile.FindSet(true) then
+            repeat
+
+                case AllProfile."Profile ID" of
+                    'WKFL - ADMINISTRATOR':
+                        WriteProfileRoleCenter(AllProfile, 5127901);
+                    'WKFL - ADMINISTRATOR WEB':
+                        WriteProfileRoleCenter(AllProfile, 5127901);
+                    'WKFL - BUCHHALTER/IN':
+                        WriteProfileRoleCenter(AllProfile, 5514564);
+                    'WKFL - BUCHHALTUNGS-MANAGER':
+                        WriteProfileRoleCenter(AllProfile, 5514564);
+                    'CONTROLLER/IN':
+                        WriteProfileRoleCenter(AllProfile, 5000300);
+                    'DC':
+                        WriteProfileRoleCenter(AllProfile, 6085574);
+                    'WKFL - EINKÄUFER':
+                        WriteProfileRoleCenter(AllProfile, 9007);
+                    'WKFL - BUCHHALTUNG':
+                        WriteProfileRoleCenter(AllProfile, 5514564);
+                    'PSA HIN PL':
+                        WriteProfileRoleCenter(AllProfile, 5025981);
+                    'PSA HKN PERSONAL':
+                        WriteProfileRoleCenter(AllProfile, 5056738);
+                    'PSA HKN PL':
+                        WriteProfileRoleCenter(AllProfile, 5025981);
+                    'HL PL':
+                        WriteProfileRoleCenter(AllProfile, 5025981);
+                    'PSA HRR PL':
+                        WriteProfileRoleCenter(AllProfile, 5025981);
+                    'PSA HRR ZEIT':
+                        WriteProfileRoleCenter(AllProfile, 5025890);
+                    'PSA PL':
+                        WriteProfileRoleCenter(AllProfile, 5025981);
+                    'PSA ZEITERF':
+                        WriteProfileRoleCenter(AllProfile, 5025890);
+
+                end;
+            until AllProfile.Next() = 0;
+    end;
+
+    local procedure WriteProfileRoleCenter(var AllProfile: Record "All Profile"; RoleCenterID: Integer)
+    begin
+        AllProfile."Role Center ID" := RoleCenterID;
+        AllProfile.Modify();
     end;
 
     local procedure UpdateAccessControl()
@@ -516,14 +578,14 @@ codeunit 50159 HISUpgradeStep2
     local procedure UpdateCompanyInformation()
     var
         ConfirmMgt: Codeunit "Confirm Management";
-        ApplicationAreaMgmtFacade: Codeunit "Application Area Mgmt. Facade";
-        Experience: Text;
+    //ApplicationAreaMgmtFacade: Codeunit "Application Area Mgmt. Facade";
+    //Experience: Text;
     begin
         if not ConfirmMgt.GetResponseOrDefault('Möchten Sie in den Firmendaten die Benutzererfahrung ändern?', false) then
             exit;
-
-        ApplicationAreaMgmtFacade.GetExperienceTierCurrentCompany(Experience);
-        ApplicationAreaMgmtFacade.LookupExperienceTier(Experience);
+        Page.RunModal(1);
+        //ApplicationAreaMgmtFacade.GetExperienceTierCurrentCompany(Experience);
+        //ApplicationAreaMgmtFacade.LookupExperienceTier(Experience);
 
     end;
 
