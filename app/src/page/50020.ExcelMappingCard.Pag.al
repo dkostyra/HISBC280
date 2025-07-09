@@ -218,6 +218,7 @@ page 50020 "HISExcel Mapping Card"
                 field(CSV; Rec.CSV) { }
                 field("CSV Delimiter"; Rec."CSV Delimiter") { }
                 field("File Encoding"; Rec."File Encoding") { }
+                field("Decimal separator"; Rec."Decimal separator") { }
             }
             group("Main Fields")
             {

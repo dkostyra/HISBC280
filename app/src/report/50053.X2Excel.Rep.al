@@ -1395,6 +1395,8 @@ report 50053 HISX2Excel
                                                         FieldRef.Value := lDec;
                                                     NoOfChangedFields += 1;
                                                 end else begin
+                                                    if (ExMapHeader."Decimal separator" <> '') and (ExMap."Decimal Conversion") then
+                                                        TempExcelBuf."Cell Value as Text" := ConvertDec(TempExcelBuf."Cell Value as Text", ExMapHeader."Decimal separator");
                                                     Evaluate(lDec, TempExcelBuf."Cell Value as Text");
                                                     ValueVariant := FieldRef.Value;
                                                     lOldDec := ValueVariant;
@@ -1824,6 +1826,9 @@ report 50053 HISX2Excel
                                             end;
                                         'Decimal':
                                             begin
+
+                                                if (ExMapHeader."Decimal separator" <> '') and (ExMap."Decimal Conversion") then
+                                                    CurrCellValueText := ConvertDec(CurrCellValueText, ExMapHeader."Decimal separator");
                                                 Evaluate(lDec, CurrCellValueText);
                                                 ValueVariant := FieldRef.Value;
                                                 lOldDec := ValueVariant;
@@ -2455,8 +2460,24 @@ report 50053 HISX2Excel
     local procedure WriteKeys(pRow: Integer; pRecID: RecordId)
     var
         lColumn: Integer;
+        ConvertedString: Text;
     begin
         lColumn := RecIDCol;
         EnterCell(pRow, lColumn, Format(pRecID), false, false, false, 0, '');
+    end;
+
+    local procedure ConvertDec(CurrValAsText: Text; Separator: Text[1]) ConvertedString: Text
+    var
+        SeparatorCount: Decimal;
+    begin
+        SeparatorCount := STRLEN(CurrValAsText) - STRLEN(CONVERTSTR(CurrValAsText, Separator, ''));
+
+        if SeparatorCount > 1 then
+            // Mehr als ein Punkt deutet auf Tausendertrennzeichen hin
+            ConvertedString := CONVERTSTR(CurrValAsText, '.', '')
+        else
+            // Ein Punkt deutet auf Dezimaltrennzeichen hin
+            ConvertedString := CONVERTSTR(CurrValAsText, '.', ',');
+
     end;
 }
