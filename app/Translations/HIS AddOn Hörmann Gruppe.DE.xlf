@@ -10115,12 +10115,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISDC Find Work Package - Method OnRun - NamedType VendNotIdentTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1027276617 - Method 412443260 - NamedType 2001322176" size-unit="char" translate="yes" xml:space="preserve">
-          <source>No matching default Search Definition found.</source>
-          <target>Keine passende Standard Suchdefinition gefunden.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISDMSStorageMgt - Method UpdateTagsForAdvancePlanningEntry - NamedType NoDefaultSearchDefinitionErr</note>
-        </trans-unit>
         <trans-unit id="Codeunit 319768935 - NamedType 99028757" size-unit="char" translate="yes" xml:space="preserve">
           <source>Unable to map enum value types. Tried to map value "%1" of type "%2" to type "%3"</source>
           <target>Enum kann nicht gemappt werden. Versuch, Wert %1 vom Typ %2 auf Typ %3 zu mappen.</target>
@@ -24232,6 +24226,18 @@
           <target>Liefer-/Leistungsdatum</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSADVAdvancePlanningEntry - Change Date of Invoice - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 163933095 - Field 419189982 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2689177199">
+          <source>Search Definition Advance Contract</source>
+          <target>Suchdefinition AZ Vertrag</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSDocumentStorageSetup - Field HISSearch Def. Adv. Contr. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 163933095 - Field 2422462111 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2689177199">
+          <source>Storage Definition Advance Contract</source>
+          <target>Ablagedefinition AZ Vertrag</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSDocumentStorageSetup - Field HISStorage Def. Adv. Contr. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3670224271 - Method 2185152033 - NamedType 2060351382" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 3670224271">
           <source>Do you want to select the customer template?</source>
