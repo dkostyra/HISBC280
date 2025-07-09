@@ -3628,6 +3628,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Count - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 3882461277 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Decimal Conversion</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Decimal Conversion - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2218592507 - Field 2473640595 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Destination Field Name</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -4012,6 +4017,16 @@
           <source>Main Filter Field No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Date Filter Field No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 4041647586 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Defines the Decimal Separator which will be converted to the local decimal format.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Decimal separator - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 4041647586 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Decimal separator</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Decimal separator - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Field 2936077973 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delayed Insert</source>
@@ -9592,6 +9607,11 @@
           <source>Import canceled</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit UpdateNonstockFromExcelImport - Method OnRun - NamedType CancelLabel</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4272042070 - Method 1665861916 - NamedType 457790625" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to delete the imported data?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit UpdateNonstockFromExcelImport - Method OnRun - NamedType DeleteLabel</note>
         </trans-unit>
         <trans-unit id="Codeunit 4272042070 - Method 1922407460 - NamedType 1767065522" size-unit="char" translate="yes" xml:space="preserve">
           <source>Importing #######1 of #######2 records</source>
