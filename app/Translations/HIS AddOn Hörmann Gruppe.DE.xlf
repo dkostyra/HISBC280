@@ -2091,6 +2091,26 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISDistrict - Field Name - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1732921490 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>DMS Advance Status</source>
+          <target>DMS Anzahlung Status</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISDMS Advance Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1732921490 - Field 3997336476 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company Name</source>
+          <target>Unternehmensname</target>
+          <target>[NAB: SUGGESTION]Mandantenname</target>
+          <target>[NAB: SUGGESTION]Mandant</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISDMS Advance Status - Field Company Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1732921490 - Field 6247114 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Converted</source>
+          <target>Konvertiert</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISDMS Advance Status - Field Converted - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1779544907 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Effort Range</source>
           <target>Leistungsbereich</target>
@@ -10737,12 +10757,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobStatusBudgetModifCheck - Method SetJobLost - NamedType C_KVS_NoAllowancetoChangeStatusErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 127932455 - Method 2866290073 - NamedType 3061749613" size-unit="char" translate="yes" xml:space="preserve">
-          <source>You cannot create Job unless you specify a customer.\\Do you want to create customer(s) now?</source>
-          <target>Sie können Projekte nicht erstellen, solange Sie keinen Debitor angegeben haben.\\Möchten Sie jetzt einen Debitor erstellen?</target>
-          <note from="Developer" annotates="general" priority="2">Sie können Projekte nicht erstellen, solange Sie keinen Debitor angegeben haben.\\Möchten Sie jetzt einen Debitor erstellen?</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISKVSGAEBEventSub - Method CreateCustomerOnBeforeCreateJobAfterConfirmQuote - NamedType Text035</note>
-        </trans-unit>
         <trans-unit id="Codeunit 4225617134 - Method 661585838 - NamedType 736363649" size-unit="char" translate="yes" xml:space="preserve">
           <source>The marked entries were canceled.</source>
           <target>Die markierten Posten owurden storniert.</target>
@@ -11228,6 +11242,18 @@
           <target>Startdatum muss in Codeunit 50047 angegeben werden.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISTVTimeCalculations - Method CheckDate - NamedType C_PSA_StartDateMissingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1841466144 - Method 1776299332 - NamedType 2001322176" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No matching default Search Definition found.</source>
+          <target>Keine passende Standard Suchdefinition gefunden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpdateTagsAdvancePlaningEnt - Method UpdateTagsForAllAdvPlaningEntries - NamedType NoDefaultSearchDefinitionErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1841466144 - Method 1776299332 - NamedType 789304364" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No matching default Search Definition found.</source>
+          <target>Keine passende Standard Suchdefinition gefunden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpdateTagsAdvancePlaningEnt - Method UpdateTagsForAllAdvPlaningEntries - NamedType NoStorageDefinitionErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 3282823319 - Method 378889219 - NamedType 1180359359" size-unit="char" translate="yes" xml:space="preserve">
           <source>Creates Job Queue Entries for TempVision Codeunits</source>
@@ -12380,6 +12406,12 @@
           <target>Landkreise</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISDistricts - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 287197622 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>DMS Advance Status Overview</source>
+          <target>DMS Anzahlung Status Überblick</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISDMS Adv. Status Overview - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2972486358 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Effort Ranges</source>
@@ -20222,6 +20254,24 @@
           <target>KST Verantworlicher</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISDimension Values - Control HISResponsible Cost Center Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1400402275 - Action 2396189202 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2689177199">
+          <source>Post Migration</source>
+          <target>Post Migration</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISDMSDocumentStorageSetup - Action HISPostMigration - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1400402275 - Action 590017500 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2689177199">
+          <source>Update Advance Tags Current Company</source>
+          <target>Anzahlungsposten Tags aktualisieren Aktueller Mandant</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISDMSDocumentStorageSetup - Action HISUpdateAdvanceTags - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1400402275 - Action 176397796 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2689177199">
+          <source>Update Advance Tags All Company</source>
+          <target>Anzahlungsposten Tags aktualisieren Alle Mandanten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISDMSDocumentStorageSetup - Action HISUpdateAdvanceTagsAllCompanies - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 4265706782 - Action 851069752 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 272934828">
           <source>Record Count</source>
@@ -28421,8 +28471,9 @@
         </trans-unit>
         <trans-unit id="Enum 2382503848 - EnumValue 1371923692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source> </source>
-          <target></target>
+          <target>[NAB: REVIEW]</target>
           <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Source contains only white-space, consider using 'Locked = true' to avoid translation of unnecessary texts. This note can be toggled with the setting 'NAB.PreferLockedTranslations'.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISHisEquipmentUserGroup - EnumValue   - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2382503848 - EnumValue 1885225371 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
