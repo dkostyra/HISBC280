@@ -1,4 +1,4 @@
-tableextension 50071 "KVSDocumentStorageSetup" extends "KVSDMSDocumentStorageSetup"
+tableextension 50071 "HISKVSDocumentStorageSetup" extends "KVSDMSDocumentStorageSetup"
 {
     fields
     {
@@ -7,6 +7,12 @@ tableextension 50071 "KVSDocumentStorageSetup" extends "KVSDMSDocumentStorageSet
             Caption = 'Search Definition Advance Contract';
             DataClassification = CustomerContent;
             TableRelation = KVSDMSDocSearchDefinition.Code;
+        }
+        field(50001; "HISStorage Def. Adv. Contr."; Code[20])
+        {
+            Caption = 'Storage Definition Advance Contract';
+            DataClassification = CustomerContent;
+            TableRelation = KVSDMSStorageDefinition.Code;
         }
     }
 }

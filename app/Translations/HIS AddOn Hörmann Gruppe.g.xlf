@@ -20143,6 +20143,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSADVAdvancePlanningEntry - Change Date of Invoice - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 163933095 - Field 419189982 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2689177199">
+          <source>Search Definition Advance Contract</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSDocumentStorageSetup - Field HISSearch Def. Adv. Contr. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 163933095 - Field 2422462111 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2689177199">
+          <source>Storage Definition Advance Contract</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSDocumentStorageSetup - Field HISStorage Def. Adv. Contr. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 3670224271 - Method 2185152033 - NamedType 2060351382" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 3670224271">
           <source>Do you want to select the customer template?</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -22967,11 +22977,6 @@
           <source>Default Start Time ZDE</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISWorkHourTemplate - Field HISDefault Start Time ZDE - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 3350699673 - Field 419189982 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2689177199">
-          <source>Search Definition Advance Contract</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension KVSDocumentStorageSetup - Field HISSearch Def. Adv. Contr. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Profile 2412472491 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Hörmann Projekttest</source>

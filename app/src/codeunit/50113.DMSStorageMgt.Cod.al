@@ -743,10 +743,8 @@ codeunit 50113 HISDMSStorageMgt
         RecRef: RecordRef;
     begin
         RecRef.GetTable(Rec);
-        if not GlobalDocumentStorageProcessor.FindStorageDefinitionForSourceRecord(RecRef, StorageDefintion, true) then
-            exit;
-
         GetDocStorageSetup();
+        FindStorageDefinitionForAdvancePlaningEntry(StorageDefintion);
         FindSearchDefinitionForAdvancePlaningEntry(SearchDefinition);
         GlobalDocumentStorageProcessor.UpdateTagsForAllFilesRelatedToRecord(RecRef, StorageDefintion, SearchDefinition, true);
     end;
@@ -755,6 +753,12 @@ codeunit 50113 HISDMSStorageMgt
     begin
         DocStorageSetup.TestField("HISSearch Def. Adv. Contr.");
         SearchDefinition.Get(DocStorageSetup."HISSearch Def. Adv. Contr.");
+    end;
+
+    local procedure FindStorageDefinitionForAdvancePlaningEntry(var StorageDefinition: Record KVSDMSStorageDefinition)
+    begin
+        DocStorageSetup.TestField("HISStorage Def. Adv. Contr.");
+        StorageDefinition.Get(DocStorageSetup."HISStorage Def. Adv. Contr.");
     end;
     #endregion
 
@@ -777,6 +781,7 @@ codeunit 50113 HISDMSStorageMgt
         if Rec."HISCustomer Reference No." = xRec."HISCustomer Reference No." then
             exit;
 
+        UpdateTagsForAdvancePlanningEntry(xRec);
         UpdateTagsForAdvancePlanningEntry(Rec);
     end;
     #endregion
