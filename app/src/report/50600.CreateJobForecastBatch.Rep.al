@@ -24,31 +24,31 @@ report 50600 HISCreateJobForecastBatch
                 KVSPSAJobPSPHeader, NewKVSPSAJobPSPHeader, OldKVSPSAJobPSPHeader : Record KVSPSAJobPSPHeader;
                 KVSPSACopyPSP: Report "KVSPSACopy PSP";
             begin
-                if GlobalJobstatisticMgt.CalcOrderValueLCY(Job, Enum::HISOrderValueAmountType::Both, '') < GlobalOrderValueLowerLimit then
-                    CurrReport.Skip();
+                // if GlobalJobstatisticMgt.CalcOrderValueLCY(Job, Enum::HISOrderValueAmountType::Both, '') < GlobalOrderValueLowerLimit then
+                //     CurrReport.Skip();
 
-                KVSPSAJobPSPHeader.Reset();
-                KVSPSAJobPSPHeader.SetRange("Job No.", "No.");
-                KVSPSAJobPSPHeader.SetRange(Active, true);
-                if KVSPSAJobPSPHeader.IsEmpty then
-                    exit;
+                // KVSPSAJobPSPHeader.Reset();
+                // KVSPSAJobPSPHeader.SetRange("Job No.", "No.");
+                // KVSPSAJobPSPHeader.SetRange(Active, true);
+                // if KVSPSAJobPSPHeader.IsEmpty then
+                //     exit;
 
-                KVSPSACopyPSP.CreateNewPSPVersionWithoutRequestPage(Job."No.");
-                KVSPSACopyPSP.RunModal();
+                // KVSPSACopyPSP.CreateNewPSPVersionWithoutRequestPage(Job."No.");
+                // KVSPSACopyPSP.RunModal();
 
-                if KVSPSACopyPSP.IsNewVersionCreated(OldKVSPSAJobPSPHeader, NewKVSPSAJobPSPHeader) then begin
-                    if GlobalFirstNo = '' then
-                        GlobalFirstNo := Job."No.";
-                    GlobalLastNo := Job."No.";
+                // if KVSPSACopyPSP.IsNewVersionCreated(OldKVSPSAJobPSPHeader, NewKVSPSAJobPSPHeader) then begin
+                //     if GlobalFirstNo = '' then
+                //         GlobalFirstNo := Job."No.";
+                //     GlobalLastNo := Job."No.";
 
-                    NewKVSPSAJobPSPHeader.Description := GlobalIndividualDescription;
-                    NewKVSPSAJobPSPHeader.Modify(false);
+                //     NewKVSPSAJobPSPHeader.Description := GlobalIndividualDescription;
+                //     NewKVSPSAJobPSPHeader.Modify(false);
 
-                    if Job.HISForecastFinished then begin
-                        Job.HISForecastFinished := false;
-                        Job.Modify(false);
-                    end;
-                end;
+                //     if Job.HISForecastFinished then begin
+                //         Job.HISForecastFinished := false;
+                //         Job.Modify(false);
+                //     end;
+                // end;
             end;
 
             trigger OnPostDataItem()

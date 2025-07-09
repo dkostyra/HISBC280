@@ -375,6 +375,9 @@ page 50027 "HISEquipment Card"
                 field("Order Successor to"; Rec."Order Successor to") { }
                 field("Succsessor ordered"; Rec."Succsessor ordered") { }
                 field("Successor Equipment No."; Rec."Successor Equipment No.") { }
+                field("Job No."; Rec."Job No.") { }
+                field("User Group"; Rec."User Group") { }
+                field("Reduced Values"; Rec."Reduced Values") { }
                 field("Contract Comment"; Rec."Contract Comment")
                 {
                     MultiLine = true;
@@ -808,6 +811,7 @@ page 50027 "HISEquipment Card"
                         trigger OnAction()
                         var
                             EquipmentCheckEntry: Record "HISEquipment Check Entry";
+                            ConfLabel: Label 'Do you want to close all open Equipent Check Entries?';
                         begin
                             if Rec.Type in [Enum::HISEquipmentType::Resource, Enum::HISEquipmentType::"Occupational Safety"] then
                                 Error(ErrTypeResource, Rec.Type, EquipmentCheckEntry."Entry Type"::Return);
@@ -829,6 +833,13 @@ page 50027 "HISEquipment Card"
                             Rec."Responsible from" := 0D;
                             Rec."Responsible to" := 0D;
                             Rec.Modify();
+                            EquipmentCheckEntry.Reset();
+                            EquipmentCheckEntry.SetRange(Type, EquipmentCheckEntry.Type::Equipment);
+                            EquipmentCheckEntry.SetRange("Entry Type", EquipmentCheckEntry."Entry Type"::Test);
+                            EquipmentCheckEntry.SetRange(Open, true);
+                            if not EquipmentCheckEntry.IsEmpty then
+                                if Confirm(ConfLabel, true) then
+                                    EquipmentCheckEntry.ModifyAll(Open, false);
                         end;
                     }
                 }
