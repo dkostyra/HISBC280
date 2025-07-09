@@ -192,7 +192,7 @@ report 50090 "HISItem Label"
         BarcodeString: Text;
     begin
         BarcodeFontProvider := Enum::"Barcode Font Provider"::IDAutomation1D; // TODO?
-        BarcodeSymbology := Enum::"Barcode Symbology"::Code128;
+        BarcodeSymbology := Enum::"Barcode Symbology"::Code128;  // CODE39 mit *...* ohne Prüfzeichen kostenfreie Schriftarten
         BarcodeString := BarCodeBase;
         BarcodeFontProvider.ValidateInput(BarcodeString, BarcodeSymbology);
         BarCodeText := BarcodeFontProvider.EncodeFont(BarcodeString, BarcodeSymbology);
