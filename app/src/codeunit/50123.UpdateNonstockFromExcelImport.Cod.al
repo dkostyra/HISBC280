@@ -8,6 +8,7 @@ codeunit 50123 UpdateNonstockFromExcelImport
         ImportSheet: page "HISNonstock Item Import Sheet";
         ConfirmLabel: Label 'Do you want to verify imported data?';
         CancelLabel: Label 'Import canceled';
+        DeleteLabel: Label 'Do you want to delete the imported data?';
     begin
         if Rec.IsEmpty then
             exit;
@@ -16,7 +17,8 @@ codeunit 50123 UpdateNonstockFromExcelImport
             //GetItemNoFromExistigItemForImport(Rec);
             Commit();
             if ImportSheet.RunModal() <> Action::LookupOK then begin
-                Rec.DeleteAll();
+                if Confirm(DeleteLabel, false) then
+                    Rec.DeleteAll();
                 Message(CancelLabel);
                 exit;
             end;
@@ -24,6 +26,7 @@ codeunit 50123 UpdateNonstockFromExcelImport
         NonstockItem.ModifyAll(HISTreated, true);
         Rec.LockTable();
         UpdateNonstockItemFromImport(Rec);
+        Rec.SetRange(HISTreated, true);
         Rec.DeleteAll();
     end;
 
@@ -33,6 +36,7 @@ codeunit 50123 UpdateNonstockFromExcelImport
         NonstockItemSetup: Record "Nonstock Item Setup";
         NoOfRecords: Integer;
         MyCounter: Integer;
+        CommitCounter: Integer;
         window: Dialog;
         WindowLbl: Label 'Importing #######1 of #######2 records';
     begin
@@ -42,10 +46,11 @@ codeunit 50123 UpdateNonstockFromExcelImport
             window.Open(WindowLbl);
             window.Update(2, NoOfRecords);
         end;
-
+        ImpNonstock.SetRange(HISTreated, false);
         if ImpNonstock.FindSet() then
             repeat
                 MyCounter += 1;
+                CommitCounter += 1;
                 if GuiAllowed then
                     window.update(1, MyCounter);
                 NonstockItem.Reset();
@@ -56,6 +61,12 @@ codeunit 50123 UpdateNonstockFromExcelImport
                     CreateNonstockItem(ImpNonstock, NonstockItem);
                 if NonstockItemSetup."HISConnect Item" then
                     GetItemNoFromExistigItem(NonstockItem);
+                ImpNonstock.HISTreated := true;
+                ImpNonstock.Modify();
+                if CommitCounter = 1000 then begin
+                    Commit();
+                    CommitCounter := 0;
+                end;
             until ImpNonstock.Next() = 0;
         if GuiAllowed then
             window.Close();

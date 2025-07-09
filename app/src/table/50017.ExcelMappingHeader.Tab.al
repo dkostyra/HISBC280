@@ -305,6 +305,12 @@ table 50017 "HISExcel Mapping Header"
             Caption = 'Import Sheet Name';
             ToolTip = 'Specify the Sheet name to be imported from an Excel file.';
         }
+        field(85; "Decimal separator"; text[1])
+        {
+            Caption = 'Decimal separator';
+            ToolTip = 'Defines the Decimal Separator which will be converted to the local decimal format.';
+
+        }
         field(100; "Page ID"; Integer)
         {
             Caption = 'Call from Page ID';

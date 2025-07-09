@@ -2100,8 +2100,7 @@
         <trans-unit id="Table 1732921490 - Field 3997336476 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Company Name</source>
           <target>Unternehmensname</target>
-          <target>[NAB: SUGGESTION]Mandantenname</target>
-          <target>[NAB: SUGGESTION]Mandant</target>
+          <target>Mandantenname</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISDMS Advance Status - Field Company Name - Property Caption</note>
         </trans-unit>
@@ -28477,9 +28476,8 @@
         </trans-unit>
         <trans-unit id="Enum 2382503848 - EnumValue 1371923692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source> </source>
-          <target>[NAB: REVIEW]</target>
+          <target> </target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Source contains only white-space, consider using 'Locked = true' to avoid translation of unnecessary texts. This note can be toggled with the setting 'NAB.PreferLockedTranslations'.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISHisEquipmentUserGroup - EnumValue   - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2382503848 - EnumValue 1885225371 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">

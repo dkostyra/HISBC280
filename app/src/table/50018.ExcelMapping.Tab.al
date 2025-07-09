@@ -60,6 +60,11 @@ table 50018 "HISExcel Mapping"
         {
             Caption = 'Hide Column';
         }
+        field(40; "Decimal Conversion"; Boolean)
+        {
+
+            Caption = 'Decimal Conversion';
+        }
         field(100; "Source Table No."; Integer)
         {
             Caption = 'Source Table No.';
