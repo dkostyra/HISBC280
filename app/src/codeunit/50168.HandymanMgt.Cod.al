@@ -199,7 +199,7 @@ codeunit 50168 HISHandymanMgt
         CopyPSPTemplateMgt: Codeunit KVSPSACopyPSPTemplateMgmt;
     begin
         JobPSPLine.SetRange("Job No.", Job."No.");
-        JobPSPLine.SetRange(HISHandymanOrderNo, InboundOrderHeader.HSID);
+        JobPSPLine.SetRange("Step Code", CopyStr(InboundOrderHeader.Address1, 1, 20));
         JobPSPLine.SetRange(Active, true);
         if not JobPSPLine.IsEmpty then
             exit;
@@ -343,9 +343,7 @@ codeunit 50168 HISHandymanMgt
         Job: Record Job;
         JobPSPLine: Record KVSPSAJobPSPLine;
     begin
-        Job.SetRange("Sell-to Customer No.", InboundOrderHeader.CustomerNo);
-        if not Job.FindFirst() then
-            exit;
+        CheckForJobExists(InboundOrderHeader.CustomerNo, Job, InboundOrderHeader);
         GetJobPSPLine(JobPSPLine, Job."No.", CopyStr(InboundOrderHeader.Address1, 1, 20), Enum::HISHandymanWorkPackageType::Revenues);
 
         SalesLine.Validate("Job No.", Job."No.");
