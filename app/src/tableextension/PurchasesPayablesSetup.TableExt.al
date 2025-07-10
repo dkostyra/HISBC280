@@ -83,6 +83,11 @@ tableextension 50053 HISPurchasesPayablesSetup extends "Purchases & Payables Set
             Caption = 'Skip VAT Reg.-No. Validation';
             DataClassification = CustomerContent;
         }
+        field(50062; HISSkipExpReceipDateValidation; Boolean)
+        {
+            Caption = 'Skip Expected Receipt Date Validation';
+            DataClassification = CustomerContent;
+        }
         field(50070; HISGetRcptLinesOrderCompare; Boolean)
         {
             Caption = 'Get Rcpt. Lines Order Compare';
