@@ -128,6 +128,10 @@ pageextension 50086 "HISPurchases & Payables Setup" extends "Purchases & Payable
                 {
                     ApplicationArea = All;
                 }
+                field(HISSkipExpReceipDateValidation; Rec.HISSkipExpReceipDateValidation)
+                {
+                    ApplicationArea = All;
+                }
                 field("HISAlways continue Workflow"; Rec."HISAlways continue Workflow")
                 {
                     ApplicationArea = All;
