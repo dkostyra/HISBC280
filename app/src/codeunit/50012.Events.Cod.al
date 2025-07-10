@@ -113,15 +113,14 @@ codeunit 50012 "HIS Events"
                 Rec.Validate("KVSPSAResponsibility Center", xRec."KVSPSAResponsibility Center");
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnValidateExpectedReceiptDateOnBeforeCheckDateConflict, '', false, false)]
-    local procedure "Purchase Line_OnValidateExpectedReceiptDateOnBeforeCheckDateConflict"(var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnBeforeValidatePlannedReceiptDate, '', false, false)]
+    local procedure "Purchase Line_OnBeforeValidatePlannedReceiptDate"(var PurchaseLine: Record "Purchase Line"; xPurchaseLine: Record "Purchase Line"; CurrentFieldNo: Integer; TrackingBlocked: Boolean; var InHandled: Boolean)
     var
         PurchPayablesSetup: Record "Purchases & Payables Setup";
     begin
         PurchPayablesSetup.Get();
         if PurchPayablesSetup.HISSkipExpReceipDateValidation then
-            if PurchaseLine."Expected Receipt Date" = 0D then
-                IsHandled := true;
+            if (PurchaseLine."Expected Receipt Date" = 0D) and (xPurchaseLine."Expected Receipt Date" <> 0D) then
+                InHandled := true;
     end;
-
 }
