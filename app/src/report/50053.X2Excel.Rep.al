@@ -1396,7 +1396,7 @@ report 50053 HISX2Excel
                                                     NoOfChangedFields += 1;
                                                 end else begin
                                                     if (ExMapHeader."Decimal separator" <> '') and (ExMap."Decimal Conversion") then
-                                                        TempExcelBuf."Cell Value as Text" := ConvertDec(TempExcelBuf."Cell Value as Text", ExMapHeader."Decimal separator");
+                                                        TempExcelBuf."Cell Value as Text" := CopyStr(ConvertDec(TempExcelBuf."Cell Value as Text", ExMapHeader."Decimal separator"), 1, MaxStrLen(TempExcelBuf."Cell Value as Text"));
                                                     Evaluate(lDec, TempExcelBuf."Cell Value as Text");
                                                     ValueVariant := FieldRef.Value;
                                                     lOldDec := ValueVariant;
@@ -2460,7 +2460,6 @@ report 50053 HISX2Excel
     local procedure WriteKeys(pRow: Integer; pRecID: RecordId)
     var
         lColumn: Integer;
-        ConvertedString: Text;
     begin
         lColumn := RecIDCol;
         EnterCell(pRow, lColumn, Format(pRecID), false, false, false, 0, '');
