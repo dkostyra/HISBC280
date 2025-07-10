@@ -1,4 +1,4 @@
-pageextension 50233 HISKVSDocumentStorageSetup extends KVSDMSDocumentStorageSetup
+pageextension 50234 HISKVSDocumentStorageSetup extends KVSDMSDocumentStorageSetup
 {
     layout
     {
