@@ -22433,6 +22433,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchasesPayablesSetup - Field HISShow Workflows Order - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 215911584 - Field 2968854683 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
+          <source>Skip Expected Receipt Date Validation</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchasesPayablesSetup - Field HISSkipExpReceipDateValidation - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 215911584 - Field 3741476590 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
           <source>Skip VAT Reg.-No. Validation</source>
           <note from="Developer" annotates="general" priority="2"></note>

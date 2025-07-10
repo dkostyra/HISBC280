@@ -4354,6 +4354,13 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Count - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 3882461277 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Decimal Conversion</source>
+          <target>Dezimalumwandlung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Decimal Conversion - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2218592507 - Field 2473640595 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Destination Field Name</source>
           <target>Zielfeldname</target>
@@ -4815,6 +4822,20 @@
           <target>Hauptfilter Feldnr.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Date Filter Field No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 4041647586 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Defines the Decimal Separator which will be converted to the local decimal format.</source>
+          <target>Definiert das Trennzeichen, das zum lokalen Dezimalformat konvertiert werden soll</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Decimal separator - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2422338026 - Field 4041647586 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Decimal separator</source>
+          <target>Dezimaltrennzeichen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Decimal separator - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Field 2936077973 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delayed Insert</source>
@@ -11505,6 +11526,13 @@
           <target>Import abgebrochen.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit UpdateNonstockFromExcelImport - Method OnRun - NamedType CancelLabel</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4272042070 - Method 1665861916 - NamedType 457790625" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to delete the imported data?</source>
+          <target>Möchten Sie die importierten Daten löschen ?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit UpdateNonstockFromExcelImport - Method OnRun - NamedType DeleteLabel</note>
         </trans-unit>
         <trans-unit id="Codeunit 4272042070 - Method 1922407460 - NamedType 1767065522" size-unit="char" translate="yes" xml:space="preserve">
           <source>Importing #######1 of #######2 records</source>
@@ -26896,6 +26924,13 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchasesPayablesSetup - Field HISShow Workflows Order - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 215911584 - Field 2968854683 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
+          <source>Skip Expected Receipt Date Validation</source>
+          <target>Erwartetes Lieferdatum nicht validieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchasesPayablesSetup - Field HISSkipExpReceipDateValidation - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 215911584 - Field 3741476590 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
           <source>Skip VAT Reg.-No. Validation</source>
           <target>Ust.-ID Prüfung deaktivieren</target>
@@ -28476,8 +28511,9 @@
         </trans-unit>
         <trans-unit id="Enum 2382503848 - EnumValue 1371923692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source> </source>
-          <target> </target>
+          <target>[NAB: REVIEW] </target>
           <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Source contains only white-space, consider using 'Locked = true' to avoid translation of unnecessary texts. This note can be toggled with the setting 'NAB.PreferLockedTranslations'.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISHisEquipmentUserGroup - EnumValue   - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2382503848 - EnumValue 1885225371 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
