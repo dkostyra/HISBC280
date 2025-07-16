@@ -7,10 +7,13 @@ codeunit 50157 HISUnpostedJobShipmentEventSub
         HISMasterDocReportMgt: Codeunit HISMasterDocReportMgt;
         HISMasterDocSingleInstMgt: Codeunit HISMasterDocSingleInstMgt;
 
+
     // Document Header 
 
     [EventSubscriber(ObjectType::Report, Report::"KVSPSAUnposted Job - Shipment", KVSPSAOnBeforeAddDocHeader, '', false, false)]
     local procedure OnBeforeAddDocHeader(var TempKVSKBADocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var JobDocumentHeader: Record "KVSPSAJob Document Header"; var KVSKBAMasterDoc: Codeunit "KVSKBAMasterDoc")
+    var
+        GeneralLedgerSetup: Record "General Ledger Setup";
     begin
         // Update/Init document info
         HISMasterDocSingleInstMgt.InitDocumentInfo();
@@ -23,6 +26,20 @@ codeunit 50157 HISUnpostedJobShipmentEventSub
             KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_Shipment_ShippedQuantityCaptionToken(), '');
             if JobDocumentHeader."HISShipping Contact" <> '' then
                 KVSKBAMasterDoc.AddCustomFieldValue('HISAdditionalAddressInfo', HISMasterDocReportMgt.FormatBoldRed(JobDocumentHeader."HISShipping Contact"));
+        end;
+
+        case HISMasterDocSingleInstMgt.GetJobShipmentPrintingType() of
+            HISJobShipmentPrintingType::PrintWithPrices:
+                begin
+                    GeneralLedgerSetup.Get();
+                    KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_Doc_CaptionToken(), HISMasterDocReportMgt.GetInternalShipmentCaption());
+                    KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_Shipment_ShippedQuantityCaptionToken(), StrSubstNo(HISMasterDocReportMgt.GetUnitCostInCurrencyCaption(), GeneralLedgerSetup.GetCurrencyCode('')));
+                    KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_Shipment_OutstandingQuantityCaptionToken(), StrSubstNo(HISMasterDocReportMgt.GetTotalCostInCurrencyCaption(), GeneralLedgerSetup.GetCurrencyCode('')));
+                    KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_VAT_TotalTextToken(), StrSubstNo(HISMasterDocReportMgt.GetTotalInCurrencyCaption(), GeneralLedgerSetup.GetCurrencyCode('')));
+                    TempKVSKBADocumentHeaderBuffer."Print VAT Totals" := true;
+                end;
+            HISJobShipmentPrintingType::PrintPackingNote:
+                KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_Doc_CaptionToken(), HISMasterDocReportMgt.GetPackingNoteCaption());
         end;
     end;
 
@@ -47,6 +64,15 @@ codeunit 50157 HISUnpostedJobShipmentEventSub
             KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_DocLine_QuantityOrigToken(), '');
             KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_DocLine_QuantityShippedToken(), '');
             KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_DocLine_QuantityOutstandingToken(), '');
+        end;
+
+        case HISMasterDocSingleInstMgt.GetJobShipmentPrintingType() of
+            HISJobShipmentPrintingType::PrintWithPrices:
+                begin
+                    KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_DocLine_QuantityShippedToken(), HISMasterDocReportMgt.FormatAmount(JobDocumentLine."Unit Cost (LCY)", ''));
+                    KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_DocLine_QuantityOutstandingToken(), HISMasterDocReportMgt.FormatAmount(JobDocumentLine."Total Cost (LCY)", ''));
+                    TempKVSKBADocumentHeaderBuffer."Total LCY" += JobDocumentLine."Total Cost (LCY)";
+                end;
         end;
     end;
 
@@ -90,9 +116,20 @@ codeunit 50157 HISUnpostedJobShipmentEventSub
                 Copystr(DocHeader.FieldCaption("Job No."), 1, 100), TempDocHdgBuffer.FormatDefault(),
                 DocHeader."Job No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
+        case HISMasterDocSingleInstMgt.GetJobShipmentPrintingType() of
+            HISJobShipmentPrintingType::PrintPackingNote:
+                begin
+                    DocHeader.CalcFields("Job Description");
+                    if DocHeader."Job Description" <> '' then
+                        MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+                          CopyStr(DocHeader.FieldCaption("Job Description"), 1, 100), TempDocHdgBuffer.FormatDefault(),
+                          DocHeader."Job Description", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+                end;
+        end;
+
         MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
-          TempDocHeaderBuffer.GetCustomerCaption(), TempDocHdgBuffer.FormatDefault(),
-          DocHeader."Sell-to Customer No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+            TempDocHeaderBuffer.GetCustomerCaption(), TempDocHdgBuffer.FormatDefault(),
+            DocHeader."Sell-to Customer No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then begin
             if DocHeader."Shipping Agent Code" <> '' then
@@ -114,8 +151,8 @@ codeunit 50157 HISUnpostedJobShipmentEventSub
 
         //if DocHeader."Your Reference" <> '' then
         MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
-          CopyStr(DocHeader.FieldCaption(DocHeader."Your Reference"), 1, 100), TempDocHdgBuffer.FormatDefault(),
-          DocHeader."Your Reference", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+      CopyStr(DocHeader.FieldCaption(DocHeader."Your Reference"), 1, 100), TempDocHdgBuffer.FormatDefault(),
+      DocHeader."Your Reference", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         // if DocHeader."VAT Registration No." <> '' then
         //     MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
@@ -124,7 +161,7 @@ codeunit 50157 HISUnpostedJobShipmentEventSub
 
         // Spacer
         MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
-            '', TempDocHdgBuffer.FormatDefault(), '', TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+        '', TempDocHdgBuffer.FormatDefault(), '', TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         // Add individual Job Info Fields
         if HISMasterDocReportMgt.ShowJobIndividualInformation(CompanyInformation) then
@@ -135,8 +172,8 @@ codeunit 50157 HISUnpostedJobShipmentEventSub
 
         // Retrieve Contact Person Info
         MasterDoc.GetSalesPurchasePersonInformation(KVSKBAPrintSalesperson::"Salesperson Code1", DocHeader."Salesperson Code", '',
-                                     '', SalesPurchPerson_NameLoc, SalesPurchPerson2_NameLoc,
-                                     SalesPurchPerson2_PhoneNoLoc, SalesPurchPerson2_FaxNoLoc, SalesPurchPerson2_EmailLoc, HISMasterDocReportMgt.GetReportIDAsText(TempDocHeaderBuffer));
+                                 '', SalesPurchPerson_NameLoc, SalesPurchPerson2_NameLoc,
+                                 SalesPurchPerson2_PhoneNoLoc, SalesPurchPerson2_FaxNoLoc, SalesPurchPerson2_EmailLoc, HISMasterDocReportMgt.GetReportIDAsText(TempDocHeaderBuffer));
 
         if SalesPurchPerson_NameLoc <> '' then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,

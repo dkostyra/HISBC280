@@ -15,6 +15,8 @@ codeunit 50143 "HISMasterDocSingleInstMgt"
         GlobalQuantityType: Option;
         GlobalPrintJobNoInLines: Boolean;
         GlobalHideBundleComponents: Boolean;
+        GlobalJobShipmentPrintingType: Enum HISJobShipmentPrintingType;
+
 
     internal procedure InitDocumentInfo()
     begin
@@ -106,5 +108,15 @@ codeunit 50143 "HISMasterDocSingleInstMgt"
     internal procedure GetHideBundleComponents(): Boolean
     begin
         exit(GlobalHideBundleComponents);
+    end;
+
+    internal procedure SetJobShipmentPrintingType(JobShipmentPrintingType: Enum HISJobShipmentPrintingType)
+    begin
+        GlobalJobShipmentPrintingType := JobShipmentPrintingType;
+    end;
+
+    internal procedure GetJobShipmentPrintingType(): Enum HISJobShipmentPrintingType
+    begin
+        exit(GlobalJobShipmentPrintingType);
     end;
 }

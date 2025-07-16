@@ -26,6 +26,11 @@ codeunit 50142 HISMasterDocReportMgt
         HISAdvPaymentGrossAmountCaptionLbl: Label 'Gross Amount', Comment = 'Betrag brutto';
         HISAdvPaymentDateCaptionLbl: Label 'Payment', Comment = 'Bezahlt am';
 
+        HISInternalShipmentCaptionLbl: Label 'Internal SHIPMENT', Comment = 'Interner LIEFERSCHEIN';
+        HISPackingNoteCaptionLbl: Label 'PACKING NOTE', Comment = 'PACKSCHEIN';
+        HISUnitCostInCurrencyCaptionLbl: Label 'Unit Cost in %1', Comment = 'Preis in %1';
+        HISTotalCostInCurrencyCaptionLbl: Label 'Amount in %1', Comment = 'Betrag in %1';
+        HISTotalInCurrencyCaptionLbl: Label 'Total %1 excl. VAT', Comment = 'Total %1 ohne MwSt.';
 
 
     ///////////////////////////////////////////////////////////////////////////////////////////////
@@ -489,5 +494,30 @@ codeunit 50142 HISMasterDocReportMgt
     procedure GetAdvPaymentDateCaption(): Text
     begin
         exit(HISAdvPaymentDateCaptionLbl);
+    end;
+
+    procedure GetInternalShipmentCaption(): Text[50]
+    begin
+        exit(HISInternalShipmentCaptionLbl);
+    end;
+
+    procedure GetPackingNoteCaption(): Text[50]
+    begin
+        exit(HISPackingNoteCaptionLbl);
+    end;
+
+    procedure GetUnitCostInCurrencyCaption(): Text[50]
+    begin
+        exit(HISUnitCostInCurrencyCaptionLbl);
+    end;
+
+    procedure GetTotalCostInCurrencyCaption(): Text[50]
+    begin
+        exit(HISTotalCostInCurrencyCaptionLbl);
+    end;
+
+    procedure GetTotalInCurrencyCaption(): Text[50]
+    begin
+        exit(HISTotalInCurrencyCaptionLbl);
     end;
 }
