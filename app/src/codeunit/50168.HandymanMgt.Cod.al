@@ -302,6 +302,7 @@ codeunit 50168 HISHandymanMgt
         JobTimeJournalLine."Posting Date" := DT2Date(InbOrderSalarycode.Date);
         JobTimeJournalLine.Validate(Quantity, InbOrderSalarycode.Amount);
         JobTimeJournalLine.Description := CopyStr(InbOrderSalarycode.Info, 1, 100);
+        JobTimeJournalLine.KVSPSATVTransfertoTempVision := true;
 
         JobTimeJnlPostLine.Run(JobTimeJournalLine);
         InsertJobJnlBatchLine(JobJournalLine, JobPSPLine, InbOrderSalarycode.Date, InboundOrderHeader);
