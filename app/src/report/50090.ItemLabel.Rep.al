@@ -59,7 +59,7 @@ report 50090 "HISItem Label"
                 column(Description_Item; TempItem.Description) { }
                 column(GroupNo; GroupNo) { }
                 column(No_Item; TempItem."No.") { }
-                column(NoBarcode; BarCodeAsText) { }
+                column(NoBarcode; TempItem."HIS Item Barcode") { }
                 column(OutputNo; Number) { }
                 column(RowNo; RowNo) { }
 
@@ -70,6 +70,9 @@ report 50090 "HISItem Label"
                 end;
 
                 trigger OnAfterGetRecord()
+                var
+                    BarcodeMgt: Codeunit "HISBar Code Mgt.";
+                    tmpItemBlob: Record Item temporary;
                 begin
                     if (CopyStr(TempItem."No.", 1, 6) = SuffixTok) and (Number > 1) then
                         CurrReport.Skip();
@@ -89,7 +92,13 @@ report 50090 "HISItem Label"
                     TempItem.CalcFields("Identifier Code");
                     NoBarcode := TempItem."Identifier Code";
 
-                    BarCodeAsText := CreateBarCodeAsText(NoBarcode); // TODO TEST BARCODE - Font is another barcode!
+                    //BarCodeAsText := CreateBarCodeAsText(NoBarcode);
+                    IF NoBarcode = '' THEN BEGIN
+                        CLEAR(BarcodeMgt);
+                        Clear(tmpItemBlob);
+                        NoBarcode := '';
+                    END ELSE
+                        BarcodeMgt.EncodeCode128(NoBarcode, 2, false, TempItem);
 
                     BinContent.SetRange("Item No.", TempItem."No.");
                     BinContent.SetRange("Bin Code", TempItem."Shelf No.");
