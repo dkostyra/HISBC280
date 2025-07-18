@@ -1569,6 +1569,48 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISBusiness Area - Field Description - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 255538914 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Code 128 39</source>
+          <target>Code 128 39</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISCode 128 39 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 255538914 - Field 109164251 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>CharA</source>
+          <target>CHARA</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISCode 128 39 - Field CharA - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 255538914 - Field 2022254102 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>CharB</source>
+          <target>CHARB</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISCode 128 39 - Field CharB - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 255538914 - Field 1384557485 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>CharC</source>
+          <target>CharC</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISCode 128 39 - Field CharC - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 255538914 - Field 4129991821 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Encoding</source>
+          <target>Encoding</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISCode 128 39 - Field Encoding - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 255538914 - Field 1131619133 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Value</source>
+          <target>Wert</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISCode 128 39 - Field Value - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 467825196 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Company Location</source>
           <target>Firmenstandort</target>
@@ -4358,7 +4400,6 @@
           <source>Decimal Conversion</source>
           <target>Dezimalumwandlung</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Decimal Conversion - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2218592507 - Field 2473640595 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -4827,14 +4868,12 @@
           <source>Defines the Decimal Separator which will be converted to the local decimal format.</source>
           <target>Definiert das Trennzeichen, das zum lokalen Dezimalformat konvertiert werden soll</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Decimal separator - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Field 4041647586 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Decimal separator</source>
           <target>Dezimaltrennzeichen</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Field Decimal separator - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Field 2936077973 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -10099,6 +10138,13 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISAgilesReplacementMgt - Method CheckMandatoryComment - NamedType CommentIsRequiredErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 363296194 - Method 3159616604 - NamedType 4184802958" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Gültige Werte für Barcodegrössen sind 1, 2, 3, 4 &amp; 5</source>
+          <target>Gültige Werte für Barcodegrössen sind 1, 2, 3, 4 &amp; 5]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISBar Code Mgt. - Method EncodeCode128 - NamedType txcErrorSize</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1192171570 - NamedType 3114637384" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item %1 is not a BOM.</source>
           <target>Artikel %1 ist keine Stückliste.</target>
@@ -11531,7 +11577,6 @@
           <source>Do you want to delete the imported data?</source>
           <target>Möchten Sie die importierten Daten löschen ?</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit UpdateNonstockFromExcelImport - Method OnRun - NamedType DeleteLabel</note>
         </trans-unit>
         <trans-unit id="Codeunit 4272042070 - Method 1922407460 - NamedType 1767065522" size-unit="char" translate="yes" xml:space="preserve">
@@ -23246,6 +23291,13 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISItem - Method UpdateNo2 - NamedType NumberOfUpdatedItemsMsg</note>
         </trans-unit>
+        <trans-unit id="TableExtension 3880373065 - Field 3804266893 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
+          <source>Item Barcode</source>
+          <target>Artikel Barcode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISItem - Field HIS Item Barcode - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 3880373065 - Field 2765952249 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
           <source>Bin</source>
           <target>Lagerplatz</target>
@@ -26928,7 +26980,6 @@
           <source>Skip Expected Receipt Date Validation</source>
           <target>Erwartetes Lieferdatum nicht validieren</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchasesPayablesSetup - Field HISSkipExpReceipDateValidation - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 215911584 - Field 3741476590 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
