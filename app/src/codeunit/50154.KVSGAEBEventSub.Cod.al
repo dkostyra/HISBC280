@@ -27,34 +27,34 @@ codeunit 50155 HISKVSGAEBEventSub
         SalesHeaderVar.Validate("Sell-to Contact No.", GAEBQuote."HISSell-to Contact No.");
     end;
 
-    // // TODO Check if Event Publisher exists after Update to BC26
-    // [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAGAEB Job Subscriber", KVSPSAGAEBOnBeforeCreateJobAfterConfirmQuote, '', false, false)]
-    // local procedure CreateCustomerOnBeforeCreateJobAfterConfirmQuote(var DocumentHeader: Record "KVSGAEB Document Header")
-    // var
-    //     Cont: Record Contact;
-    //     Customer: Record Customer;
-    //     ConfirmManagement: Codeunit "Confirm Management";
-    //     SingleInstanceMgt: Codeunit HISSingleInstanceManagement;
-    //     CustNo: Code[20];
-    //     Text035: Label 'You cannot create Job unless you specify a customer.\\Do you want to create customer(s) now?', Comment = 'Sie können Projekte nicht erstellen, solange Sie keinen Debitor angegeben haben.\\Möchten Sie jetzt einen Debitor erstellen?';
-    // begin
-    //     if DocumentHeader."Sell-to Customer No." <> '' then
-    //         exit;
+    // TODO Check if Event Publisher exists after Update to BC26
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAGAEB Job Subscriber", KVSPSAGAEBOnBeforeCreateJobAfterConfirmQuote, '', false, false)]
+    local procedure CreateCustomerOnBeforeCreateJobAfterConfirmQuote(var DocumentHeader: Record "KVSGAEB Document Header")
+    var
+        Cont: Record Contact;
+        Customer: Record Customer;
+        ConfirmManagement: Codeunit "Confirm Management";
+        SingleInstanceMgt: Codeunit HISSingleInstanceManagement;
+        CustNo: Code[20];
+        Text035: Label 'You cannot create Job unless you specify a customer.\\Do you want to create customer(s) now?', Comment = 'Sie können Projekte nicht erstellen, solange Sie keinen Debitor angegeben haben.\\Möchten Sie jetzt einen Debitor erstellen?';
+    begin
+        if DocumentHeader."Sell-to Customer No." <> '' then
+            exit;
 
-    //     if not ConfirmManagement.GetResponseOrDefault(Text035, true) then
-    //         exit;
+        if not ConfirmManagement.GetResponseOrDefault(Text035, true) then
+            exit;
 
-    //     SingleInstanceMgt.SetCustFromGAEBQuote(true);
+        SingleInstanceMgt.SetCustFromGAEBQuote(true);
 
-    //     DocumentHeader.TestField("HISSell-to Contact No.");
-    //     DocumentHeader.TestField("HISSell-to Customer Templ. Code");
-    //     GetContact(Cont, DocumentHeader."HISSell-to Contact No.");
-    //     CustNo := Cont.CreateCustomerFromTemplate(DocumentHeader."HISSell-to Customer Templ. Code");
-    //     Customer.Get(CustNo);
-    //     UpdateGAEBQuote(DocumentHeader, Customer);
+        DocumentHeader.TestField("HISSell-to Contact No.");
+        DocumentHeader.TestField("HISSell-to Customer Templ. Code");
+        GetContact(Cont, DocumentHeader."HISSell-to Contact No.");
+        CustNo := Cont.CreateCustomerFromTemplate(DocumentHeader."HISSell-to Customer Templ. Code");
+        Customer.Get(CustNo);
+        UpdateGAEBQuote(DocumentHeader, Customer);
 
-    //     SingleInstanceMgt.SetCustFromGAEBQuote(false);
-    // end;
+        SingleInstanceMgt.SetCustFromGAEBQuote(false);
+    end;
 
     local procedure GetContact(var Contact: Record Contact; ContactNo: Code[20])
     begin
