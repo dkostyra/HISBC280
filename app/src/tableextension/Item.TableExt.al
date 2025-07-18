@@ -37,6 +37,14 @@ tableextension 50009 HISItem extends Item
             Editable = false;
             FieldClass = FlowField;
         }
+        field(50001; "HISParent Category"; Code[20])
+        {
+            Caption = 'Parent Category';
+            Editable = false;
+            FieldClass = FlowField;
+            CalcFormula = lookup("Item Category"."Parent Category" where(Code = field("Item Category Code")));
+        }
+
         field(50004; "HISNo. of Attributes"; Integer)
         {
             CalcFormula = count("HISAssigned Attribute" where("Table No." = const(Database::Item),
@@ -104,19 +112,18 @@ tableextension 50009 HISItem extends Item
             Caption = 'Latest Unit Price';
             DataClassification = CustomerContent;
         }
+        field(50050; "HIS Item Barcode"; Blob)
+        {
+            Caption = 'Item Barcode';
+            DataClassification = CustomerContent;
+        }
         field(50610; "HISEffort Type Code"; Code[20])
         {
             Caption = 'Effort Type Code';
             DataClassification = CustomerContent;
             TableRelation = HISEffortType;
         }
-        field(50001; "HISParent Category"; Code[20])
-        {
-            Caption = 'Parent Category';
-            Editable = false;
-            FieldClass = FlowField;
-            CalcFormula = lookup("Item Category"."Parent Category" where(Code = field("Item Category Code")));
-        }
+
 
     }
 

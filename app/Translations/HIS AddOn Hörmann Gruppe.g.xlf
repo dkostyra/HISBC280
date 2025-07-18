@@ -1308,6 +1308,36 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISBusiness Area - Field Description - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 255538914 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Code 128 39</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISCode 128 39 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 255538914 - Field 109164251 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>CharA</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISCode 128 39 - Field CharA - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 255538914 - Field 2022254102 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>CharB</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISCode 128 39 - Field CharB - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 255538914 - Field 1384557485 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>CharC</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISCode 128 39 - Field CharC - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 255538914 - Field 4129991821 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Encoding</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISCode 128 39 - Field Encoding - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 255538914 - Field 1131619133 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Value</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISCode 128 39 - Field Value - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 467825196 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Company Location</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -8412,6 +8442,11 @@
           <source>A comment must be entered for the %1 %2.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISAgilesReplacementMgt - Method CheckMandatoryComment - NamedType CommentIsRequiredErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 363296194 - Method 3159616604 - NamedType 4184802958" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Gültige Werte für Barcodegrössen sind 1, 2, 3, 4 &amp; 5</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISBar Code Mgt. - Method EncodeCode128 - NamedType txcErrorSize</note>
         </trans-unit>
         <trans-unit id="Codeunit 1192171570 - NamedType 3114637384" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item %1 is not a BOM.</source>
@@ -19367,6 +19402,11 @@
           <source>%1 Items updated.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISItem - Method UpdateNo2 - NamedType NumberOfUpdatedItemsMsg</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3880373065 - Field 3804266893 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
+          <source>Item Barcode</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISItem - Field HIS Item Barcode - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3880373065 - Field 2765952249 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
           <source>Bin</source>

@@ -10,6 +10,13 @@ pageextension 50021 "HISSales Order" extends "Sales Order"
                 Visible = false;
             }
         }
+        addafter("External Document No.")
+        {
+            field("HISFinish Entry"; Rec."HISFinish Entry")
+            {
+                ApplicationArea = All;
+            }
+        }
     }
     actions
     {
@@ -30,4 +37,5 @@ pageextension 50021 "HISSales Order" extends "Sales Order"
             }
         }
     }
+
 }
