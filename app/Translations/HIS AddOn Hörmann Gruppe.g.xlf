@@ -9008,11 +9008,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobStatusBudgetModifCheck - Method SetJobLost - NamedType C_KVS_NoAllowancetoChangeStatusErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 127932455 - Method 2866290073 - NamedType 3061749613" size-unit="char" translate="yes" xml:space="preserve">
-          <source>You cannot create Job unless you specify a customer.\\Do you want to create customer(s) now?</source>
-          <note from="Developer" annotates="general" priority="2">Sie können Projekte nicht erstellen, solange Sie keinen Debitor angegeben haben.\\Möchten Sie jetzt einen Debitor erstellen?</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISKVSGAEBEventSub - Method CreateCustomerOnBeforeCreateJobAfterConfirmQuote - NamedType Text035</note>
-        </trans-unit>
         <trans-unit id="Codeunit 4225617134 - Method 661585838 - NamedType 736363649" size-unit="char" translate="yes" xml:space="preserve">
           <source>The marked entries were canceled.</source>
           <note from="Developer" annotates="general" priority="2">Die markierten Posten wurden storniert.</note>
@@ -20252,6 +20247,31 @@
           <source>Efficiency Date</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSADVAdvancePlanningEntry - Change Date of Invoice - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 163933095 - Field 238533930 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2689177199">
+          <source>Document Type Selection List</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSDocumentStorageSetup - Field HIS Doc. Type Selection List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 163933095 - Field 3551757545 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2689177199">
+          <source>Selection List Entry Contract</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSDocumentStorageSetup - Field HIS Sel. List Ent. Contr. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 163933095 - Field 1664060252 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2689177199">
+          <source>Selection List Entry Contract Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSDocumentStorageSetup - Field HIS Sel. List Ent. Contr. Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 163933095 - Field 3588679290 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2689177199">
+          <source>Tag for Advance No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSDocumentStorageSetup - Field HISKVSTag for Advance No - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 163933095 - Field 315319598 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2689177199">
+          <source>Tag for Document Type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSDocumentStorageSetup - Field HISKVSTag for Document Type - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 163933095 - Field 419189982 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2689177199">
           <source>Search Definition Advance Contract</source>

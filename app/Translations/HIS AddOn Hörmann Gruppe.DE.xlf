@@ -1573,42 +1573,36 @@
           <source>Code 128 39</source>
           <target>Code 128 39</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISCode 128 39 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 255538914 - Field 109164251 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>CharA</source>
           <target>CHARA</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISCode 128 39 - Field CharA - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 255538914 - Field 2022254102 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>CharB</source>
           <target>CHARB</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISCode 128 39 - Field CharB - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 255538914 - Field 1384557485 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>CharC</source>
           <target>CharC</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISCode 128 39 - Field CharC - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 255538914 - Field 4129991821 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Encoding</source>
           <target>Encoding</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISCode 128 39 - Field Encoding - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 255538914 - Field 1131619133 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Value</source>
           <target>Wert</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISCode 128 39 - Field Value - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 467825196 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -10142,7 +10136,6 @@
           <source>Gültige Werte für Barcodegrössen sind 1, 2, 3, 4 &amp; 5</source>
           <target>Gültige Werte für Barcodegrössen sind 1, 2, 3, 4 &amp; 5]</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISBar Code Mgt. - Method EncodeCode128 - NamedType txcErrorSize</note>
         </trans-unit>
         <trans-unit id="Codeunit 1192171570 - NamedType 3114637384" size-unit="char" translate="yes" xml:space="preserve">
@@ -23295,7 +23288,6 @@
           <source>Item Barcode</source>
           <target>Artikel Barcode</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISItem - Field HIS Item Barcode - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3880373065 - Field 2765952249 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
@@ -24305,6 +24297,37 @@
           <target>Liefer-/Leistungsdatum</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSADVAdvancePlanningEntry - Change Date of Invoice - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 163933095 - Field 238533930 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2689177199">
+          <source>Document Type Selection List</source>
+          <target>Belegart Auswahlliste</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSDocumentStorageSetup - Field HIS Doc. Type Selection List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 163933095 - Field 3551757545 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2689177199">
+          <source>Selection List Entry Contract</source>
+          <target>Auswahlliste Eintrag Vertrag</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSDocumentStorageSetup - Field HIS Sel. List Ent. Contr. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 163933095 - Field 1664060252 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2689177199">
+          <source>Selection List Entry Contract Name</source>
+          <target>Auswahlliste Eintrag Vertrag Name</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSDocumentStorageSetup - Field HIS Sel. List Ent. Contr. Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 163933095 - Field 3588679290 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2689177199">
+          <source>Tag for Advance No.</source>
+          <target>Schlagwort Anzahlungsplanpostennr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSDocumentStorageSetup - Field HISKVSTag for Advance No - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 163933095 - Field 315319598 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2689177199">
+          <source>Tag for Document Type</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSDocumentStorageSetup - Field HISKVSTag for Document Type - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 163933095 - Field 419189982 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2689177199">
           <source>Search Definition Advance Contract</source>
