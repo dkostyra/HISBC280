@@ -17,6 +17,7 @@ codeunit 50145 HISSalesQuoteEventSub
     begin
         // Update/Init document info
         HISMasterDocSingleInstMgt.InitDocumentInfo();
+        MasterDoc.AddCustomFieldValue('HISPrintSingleLine', Format(HISMasterDocReportMgt.GetPrintSingleLine(DocumentHeaderBuffer."Report ID"), 0, 2));
         MasterDoc.AddCustomFieldValue('HISPrintListOfTotals', Format(HISMasterDocSingleInstMgt.GetPrintListOfTotals(), 0, 2));
         MasterDoc.AddCustomFieldValue('HISListOfTotalsCaption', ListOfTotalsCaption);
     end;
@@ -119,10 +120,10 @@ codeunit 50145 HISSalesQuoteEventSub
               TempDocHeaderBuffer.GetPhoneNoCaption(), TempDocHdgBuffer.FormatDefault(),
               SalesPurchPerson2_PhoneNoLoc, TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
-        if SalesPurchPerson2_FaxNoLoc <> '' then
-            MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
-              TempDocHeaderBuffer.GetFaxNoCaption(), TempDocHdgBuffer.FormatDefault(),
-              SalesPurchPerson2_FaxNoLoc, TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+        // if SalesPurchPerson2_FaxNoLoc <> '' then
+        //     MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+        //       TempDocHeaderBuffer.GetFaxNoCaption(), TempDocHdgBuffer.FormatDefault(),
+        //       SalesPurchPerson2_FaxNoLoc, TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         if SalesPurchPerson2_EmailLoc <> '' then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,

@@ -7,6 +7,7 @@ codeunit 50148 HISSalesInvoiceEventSub
         HISMasterDocReportMgt: Codeunit HISMasterDocReportMgt;
         HISMasterDocSingleInstMgt: Codeunit HISMasterDocSingleInstMgt;
 
+
     // Document Header 
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesInvoice, OnBeforeAddDocHeader, '', false, false)]
@@ -14,6 +15,7 @@ codeunit 50148 HISSalesInvoiceEventSub
     begin
         // Update/Init document info
         HISMasterDocSingleInstMgt.InitDocumentInfo();
+        MasterDoc.AddCustomFieldValue('HISPrintSingleLine', Format(HISMasterDocReportMgt.GetPrintSingleLine(DocumentHeaderBuffer."Report ID"), 0, 2));
 
         // Add AZ-List captions
         if HISMasterDocSingleInstMgt.GetShowAdvance() then begin
@@ -66,6 +68,13 @@ codeunit 50148 HISSalesInvoiceEventSub
     end;
 
     // Document Footer
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAKFWSalesInvoiceCust, KVSPSAOnBeforeAddEfficiencyPeriodText, '', false, false)]
+    local procedure KVSPSAOnBeforeAddEfficiencyPeriodText(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentHeader: Record "Sales Invoice Header"; var MasterDoc: Codeunit KVSKBAMasterDoc; var IsHandled: Boolean)
+    begin
+        // Prevent Printing EfficiencyDate in Footer
+        IsHandled := true;
+    end;
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesInvoice, OnPostDataItemDocFooterText, '', false, false)]
     local procedure OnPostDataItemDocFooterText(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Sales Invoice Header"; var MasterDoc: Codeunit KVSKBAMasterDoc)
@@ -154,10 +163,10 @@ codeunit 50148 HISSalesInvoiceEventSub
               TempDocHeaderBuffer.GetPhoneNoCaption(), TempDocHdgBuffer.FormatDefault(),
               SalesPurchPerson2_PhoneNoLoc, TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
-        if SalesPurchPerson2_FaxNoLoc <> '' then
-            MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
-              TempDocHeaderBuffer.GetFaxNoCaption(), TempDocHdgBuffer.FormatDefault(),
-              SalesPurchPerson2_FaxNoLoc, TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+        // if SalesPurchPerson2_FaxNoLoc <> '' then
+        //     MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+        //       TempDocHeaderBuffer.GetFaxNoCaption(), TempDocHdgBuffer.FormatDefault(),
+        //       SalesPurchPerson2_FaxNoLoc, TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         if SalesPurchPerson2_EmailLoc <> '' then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
@@ -169,6 +178,8 @@ codeunit 50148 HISSalesInvoiceEventSub
                 TempDocHeaderBuffer.GetHomePageCaption(), TempDocHdgBuffer.FormatDefault(),
                 TempDocHeaderBuffer.HISGetHomePage(),
                 TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+
+        HISMasterDocReportMgt.AddEfficiencyDateText(MasterDoc, TempDocHeaderBuffer, DocHeader."Language Code", DocHeader."KVSPSAEfficiency Period");
     end;
 
     local procedure BundleSubtotalHasLineAmount(DocumentLine: Record "Sales Invoice Line"): Boolean

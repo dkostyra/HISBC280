@@ -446,6 +446,47 @@ codeunit 50142 HISMasterDocReportMgt
         exit;
     end;
 
+    procedure AddEfficiencyDateText(var MasterDoc: Codeunit KVSKBAMasterDoc; TempDocHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; LanguageCode: Code[10]; EfficiencyPeriod: Text) EfficiencyDateText: Text[100]
+    var
+        TempDocHdgBuffer: Record KVSKBADocumentHeadingBuffer temporary;
+    begin
+        // Spacer
+        MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+            ' ', TempDocHdgBuffer.FormatDefault(), '', TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+
+        // Use Col3 to trigger single line Output in Layout 
+        MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+            '', TempDocHdgBuffer.FormatDefault(), '', '',
+            GetEfficiencyDateText(LanguageCode, EfficiencyPeriod), '',
+            '', '', '', '')
+
+    end;
+
+    procedure GetEfficiencyDateText(LanguageCode: Code[10]; EfficiencyPeriod: Text) EfficiencyDateText: Text[100]
+    var
+        KVSKBADocumentTextTranslation: record KVSKBADocumentTextTranslation;
+    begin
+        EfficiencyDateText := '';
+        KVSKBADocumentTextTranslation.GetLanguage(LanguageCode);
+
+        if EfficiencyPeriod = '' then begin
+            KVSKBADocumentTextTranslation.TestField(KVSPSANeutralEfficiencDateText);
+            EfficiencyDateText := CopyStr(KVSKBADocumentTextTranslation.KVSPSANeutralEfficiencDateText, 1, MaxStrLen(EfficiencyDateText));
+        end else begin
+            KVSKBADocumentTextTranslation.TestField(KVSPSAEfficiencyDateText);
+            EfficiencyDateText := CopyStr(StrSubstNo(KVSKBADocumentTextTranslation.KVSPSAEfficiencyDateText, EfficiencyPeriod), 1, MaxStrLen(EfficiencyDateText));
+        end;
+    end;
+
+    procedure GetPrintSingleLine(ReportID: Integer): Boolean
+    begin
+        case ReportID of
+            report::"KVSPSAUnposted Job - Shipment":
+                exit(false);
+        end;
+        exit(true);
+    end;
+
 
     ///////////////////////////////////////////////////////////////////////////////////////////////
     // Global Captions	
