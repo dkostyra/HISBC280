@@ -25,6 +25,17 @@ codeunit 50151 HISBlanketSalesOrderEventSub
         CreateDocumentHeadingHIS(DocumentHeaderBuffer, DocumentHeader, MasterDoc);
     end;
 
+    // Document Lines
+
+    [EventSubscriber(ObjectType::Report, Report::KVSKBABlanketSalesOrder, OnAfterAddDocumentLine, '', false, false)]
+    local procedure OnAfterAddDocumentLine(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Sales Header"; var DocumentLine: Record "Sales Line"; var MasterDoc: Codeunit KVSKBAMasterDoc)
+    begin
+        if HISMasterDocReportMgt.GetPrintSingleLine(DocumentHeaderBuffer."Report ID") then begin
+            HISMasterDocReportMgt.AddItemNoLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."No.");
+            HISMasterDocReportMgt.AddDiscountLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."Line Discount %");
+        end;
+    end;
+
     // Document Footer
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBABlanketSalesOrder, OnDocFooterFinished, '', false, false)]
@@ -65,10 +76,10 @@ codeunit 50151 HISBlanketSalesOrderEventSub
               TempDocHeaderBuffer.GetYourOrderCaption(), TempDocHdgBuffer.FormatDefault(),
               DocHeader."External Document No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
-        //if DocHeader."Your Reference" <> '' then
-        MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
-          CopyStr(DocHeader.FieldCaption(DocHeader."Your Reference"), 1, 100), TempDocHdgBuffer.FormatDefault(),
-          DocHeader."Your Reference", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+        if DocHeader."Your Reference" <> '' then
+            MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+              CopyStr(DocHeader.FieldCaption(DocHeader."Your Reference"), 1, 100), TempDocHdgBuffer.FormatDefault(),
+              DocHeader."Your Reference", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         if DocHeader."VAT Registration No." <> '' then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,

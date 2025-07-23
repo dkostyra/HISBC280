@@ -38,14 +38,6 @@ codeunit 50148 HISSalesInvoiceEventSub
         CreateDocumentHeadingHIS(DocumentHeaderBuffer, DocumentHeader, MasterDoc);
     end;
 
-    // Document Line
-
-    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesInvoice, OnBeforeAddDocumentLine, '', false, false)]
-    local procedure OnBeforeAddDocumentLine(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Sales Invoice Header"; var DocumentLine: Record "Sales Invoice Line" temporary; var MasterDoc: Codeunit KVSKBAMasterDoc)
-    begin
-        MasterDoc.AddCustomFieldValue('HISHideBundleComponent', Format(HideBundleComponent(DocumentLine), 0, 2));
-    end;
-
     // Document Lines
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesInvoice, OnBeforeCheckForPageAndBlockBreak, '', false, false)]
@@ -67,14 +59,22 @@ codeunit 50148 HISSalesInvoiceEventSub
         end;
     end;
 
-    // Document Footer
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAKFWSalesInvoiceCust, KVSPSAOnBeforeAddEfficiencyPeriodText, '', false, false)]
-    local procedure KVSPSAOnBeforeAddEfficiencyPeriodText(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentHeader: Record "Sales Invoice Header"; var MasterDoc: Codeunit KVSKBAMasterDoc; var IsHandled: Boolean)
+    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesInvoice, OnBeforeAddDocumentLine, '', false, false)]
+    local procedure OnBeforeAddDocumentLine(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Sales Invoice Header"; var DocumentLine: Record "Sales Invoice Line" temporary; var MasterDoc: Codeunit KVSKBAMasterDoc)
     begin
-        // Prevent Printing EfficiencyDate in Footer
-        IsHandled := true;
+        MasterDoc.AddCustomFieldValue('HISHideBundleComponent', Format(HideBundleComponent(DocumentLine), 0, 2));
     end;
+
+    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesInvoice, OnAfterAddDocumentLine, '', false, false)]
+    local procedure OnAfterAddDocumentLine(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Sales Invoice Header"; var DocumentLine: Record "Sales Invoice Line"; var MasterDoc: Codeunit KVSKBAMasterDoc)
+    begin
+        if HISMasterDocReportMgt.GetPrintSingleLine(DocumentHeaderBuffer."Report ID") then begin
+            HISMasterDocReportMgt.AddItemNoLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."No.");
+            HISMasterDocReportMgt.AddDiscountLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."Line Discount %");
+        end;
+    end;
+
+    // Document Footer
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesInvoice, OnPostDataItemDocFooterText, '', false, false)]
     local procedure OnPostDataItemDocFooterText(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Sales Invoice Header"; var MasterDoc: Codeunit KVSKBAMasterDoc)
@@ -122,10 +122,10 @@ codeunit 50148 HISSalesInvoiceEventSub
               TempDocHeaderBuffer.GetYourOrderCaption(), TempDocHdgBuffer.FormatDefault(),
               DocHeader."External Document No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
-        //if DocHeader."Your Reference" <> '' then
-        MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
-          CopyStr(DocHeader.FieldCaption(DocHeader."Your Reference"), 1, 100), TempDocHdgBuffer.FormatDefault(),
-          DocHeader."Your Reference", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+        if DocHeader."Your Reference" <> '' then
+            MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+              CopyStr(DocHeader.FieldCaption(DocHeader."Your Reference"), 1, 100), TempDocHdgBuffer.FormatDefault(),
+              DocHeader."Your Reference", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         if DocHeader."VAT Registration No." <> '' then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,

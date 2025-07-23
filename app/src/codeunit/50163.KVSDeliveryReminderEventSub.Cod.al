@@ -1,4 +1,4 @@
-codeunit 50163 KVSDeliveryReminderEventSub
+codeunit 50163 HISKVSDeliveryReminderEventSub
 {
     // MasterDoc Delivery Reminder Event Subscriber
 
@@ -60,10 +60,10 @@ codeunit 50163 KVSDeliveryReminderEventSub
           TempDocHeaderBuffer.GetVendorCaption(), TempDocHdgBuffer.FormatDefault(),
           DocHeader."Vendor No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
-        //if DocHeader."Your Reference" <> '' then
-        MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
-          CopyStr(DocHeader.FieldCaption(DocHeader."Your Reference"), 1, 100), TempDocHdgBuffer.FormatDefault(),
-          DocHeader."Your Reference", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+        if DocHeader."Your Reference" <> '' then
+            MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+              CopyStr(DocHeader.FieldCaption(DocHeader."Your Reference"), 1, 100), TempDocHdgBuffer.FormatDefault(),
+              DocHeader."Your Reference", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         // Spacer
         MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,

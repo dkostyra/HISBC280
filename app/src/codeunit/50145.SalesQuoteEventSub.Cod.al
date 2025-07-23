@@ -30,6 +30,27 @@ codeunit 50145 HISSalesQuoteEventSub
         CreateDocumentHeadingHIS(DocumentHeaderBuffer, DocumentHeader, MasterDoc);
     end;
 
+    // Document Lines
+
+    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesQuote, OnBeforeAddDocumentLine, '', false, false)]
+    local procedure OnBeforeAddDocumentLine(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Sales Header"; var DocumentLine: Record "Sales Line"; var MasterDoc: Codeunit KVSKBAMasterDoc)
+    begin
+        MasterDoc.AddCustomFieldValue('HISPrintTotalLine', Format(DocumentLine."HISList of Totals", 0, 2));
+        MasterDoc.AddCustomFieldValue('HISHideBundleComponent', Format(HideBundleComponent(DocumentLine), 0, 2));
+        if HISMasterDocSingleInstMgt.GetPrintListOfTotals() and (DocumentLine.Type in [DocumentLine.Type::KVSKBAEndSubtotalBundle]) then
+            MasterDoc.AddCustomFieldValue('HISPositionNo', HISMasterDocReportMgt.GetSalesLinePositionNo(DocumentLine));
+    end;
+
+
+    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesQuote, OnAfterAddDocumentLine, '', false, false)]
+    local procedure OnAfterAddDocumentLine(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Sales Header"; var DocumentLine: Record "Sales Line"; var MasterDoc: Codeunit KVSKBAMasterDoc)
+    begin
+        if HISMasterDocReportMgt.GetPrintSingleLine(DocumentHeaderBuffer."Report ID") then begin
+            HISMasterDocReportMgt.AddItemNoLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."No.");
+            HISMasterDocReportMgt.AddDiscountLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."Line Discount %");
+        end;
+    end;
+
     // Document Footer
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesQuote, OnDocFooterFinished, '', false, false)]
@@ -39,14 +60,6 @@ codeunit 50145 HISSalesQuoteEventSub
         HISMasterDocReportMgt.AddCertificatePicture(DocumentHeaderBuffer, MasterDoc)
     end;
 
-    // Document Line
-
-    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesQuote, OnBeforeAddDocumentLine, '', false, false)]
-    local procedure OnBeforeAddDocumentLine(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Sales Header"; var DocumentLine: Record "Sales Line"; var MasterDoc: Codeunit KVSKBAMasterDoc)
-    begin
-        MasterDoc.AddCustomFieldValue('HISPrintTotalLine', Format(DocumentLine."HISList of Totals", 0, 2));
-        MasterDoc.AddCustomFieldValue('HISHideBundleComponent', Format(HideBundleComponent(DocumentLine), 0, 2));
-    end;
 
     // Local functions
 
@@ -67,7 +80,7 @@ codeunit 50145 HISSalesQuoteEventSub
 
         if DocHeader."KVSPSAJob No." <> '' then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
-                Copystr(DocHeader.FieldCaption("KVSPSAJob No."), 1, 100), TempDocHdgBuffer.FormatDefault(),
+                CopyStr(DocHeader.FieldCaption("KVSPSAJob No."), 1, 100), TempDocHdgBuffer.FormatDefault(),
                 DocHeader."KVSPSAJob No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
@@ -79,10 +92,10 @@ codeunit 50145 HISSalesQuoteEventSub
               TempDocHeaderBuffer.GetYourOrderCaption(), TempDocHdgBuffer.FormatDefault(),
               DocHeader."External Document No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
-        //if DocHeader."Your Reference" <> '' then
-        MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
-          CopyStr(DocHeader.FieldCaption(DocHeader."Your Reference"), 1, 100), TempDocHdgBuffer.FormatDefault(),
-          DocHeader."Your Reference", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+        if DocHeader."Your Reference" <> '' then
+            MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+              CopyStr(DocHeader.FieldCaption(DocHeader."Your Reference"), 1, 100), TempDocHdgBuffer.FormatDefault(),
+              DocHeader."Your Reference", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         if DocHeader."VAT Registration No." <> '' then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,

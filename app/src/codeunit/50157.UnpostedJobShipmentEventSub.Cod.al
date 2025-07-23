@@ -21,12 +21,15 @@ codeunit 50157 HISUnpostedJobShipmentEventSub
         KVSKBAMasterDoc.AddCustomFieldValue('HISPrintSingleLine', Format(HISMasterDocReportMgt.GetPrintSingleLine(TempKVSKBADocumentHeaderBuffer."Report ID"), 0, 2));
 
         // Replace/Hide Captions
-        if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then begin
-            KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_QuantityCaptionToken(), TempKVSKBADocumentHeaderBuffer.GetQuantityCaption());
-            KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_Shipment_OrderQuantityCaptionToken(), '');
-            KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_Shipment_ShippedQuantityCaptionToken(), '');
-            if JobDocumentHeader."HISShipping Contact" <> '' then
-                KVSKBAMasterDoc.AddCustomFieldValue('HISAdditionalAddressInfo', HISMasterDocReportMgt.FormatBoldRed(JobDocumentHeader."HISShipping Contact"));
+        case CompanyInformation.HISMasterDocLayoutVariant of
+            CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme:
+                begin
+                    KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_QuantityCaptionToken(), HISMasterDocReportMgt.GetQuantityDeliveredCaption());
+                    KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_Shipment_OrderQuantityCaptionToken(), '');
+                    KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_Shipment_ShippedQuantityCaptionToken(), '');
+                    if JobDocumentHeader."HISShipping Contact" <> '' then
+                        KVSKBAMasterDoc.AddCustomFieldValue('HISAdditionalAddressInfo', HISMasterDocReportMgt.FormatBoldRed(JobDocumentHeader."HISShipping Contact"));
+                end;
         end;
 
         case HISMasterDocSingleInstMgt.GetJobShipmentPrintingType() of
