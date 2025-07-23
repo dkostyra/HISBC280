@@ -16,6 +16,7 @@ codeunit 50147 HISSalesProformaInvEventSub
     begin
         // Update/Init document info
         HISMasterDocSingleInstMgt.InitDocumentInfo();
+        MasterDoc.AddCustomFieldValue('HISPrintSingleLine', Format(HISMasterDocReportMgt.GetPrintSingleLine(DocumentHeaderBuffer."Report ID"), 0, 2));
 
         if not JobSetup.Get() then
             exit;
@@ -29,13 +30,6 @@ codeunit 50147 HISSalesProformaInvEventSub
         // Replace standart heading
         Handled := true;
         CreateDocumentHeadingHIS(DocumentHeaderBuffer, DocumentHeader, MasterDoc);
-    end;
-
-    // Document Line
-    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesProformainvoice, OnBeforeAddDocumentLine, '', false, false)]
-    local procedure OnBeforeAddDocumentLine(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Sales Header"; var DocumentLine: Record "Sales Line"; var MasterDoc: Codeunit KVSKBAMasterDoc)
-    begin
-        MasterDoc.AddCustomFieldValue('HISHideBundleComponent', Format(HideBundleComponent(DocumentLine), 0, 2));
     end;
 
     // Document Lines
@@ -57,7 +51,29 @@ codeunit 50147 HISSalesProformaInvEventSub
         end;
     end;
 
+    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesProformainvoice, OnBeforeAddDocumentLine, '', false, false)]
+    local procedure OnBeforeAddDocumentLine(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Sales Header"; var DocumentLine: Record "Sales Line"; var MasterDoc: Codeunit KVSKBAMasterDoc)
+    begin
+        MasterDoc.AddCustomFieldValue('HISHideBundleComponent', Format(HideBundleComponent(DocumentLine), 0, 2));
+    end;
+
+    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesProformainvoice, OnAfterAddDocumentLine, '', false, false)]
+    local procedure OnAfterAddDocumentLine(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Sales Header"; var DocumentLine: Record "Sales Line"; var MasterDoc: Codeunit KVSKBAMasterDoc)
+    begin
+        if HISMasterDocReportMgt.GetPrintSingleLine(DocumentHeaderBuffer."Report ID") then begin
+            HISMasterDocReportMgt.AddItemNoLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."No.");
+            HISMasterDocReportMgt.AddDiscountLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."Line Discount %");
+        end;
+    end;
+
     // Document Footer
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAKFWSalesProfInvoiceCust, KVSPSAOnBeforeAddEfficiencyPeriodText, '', false, false)]
+    local procedure KVSPSAOnBeforeAddEfficiencyPeriodText(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentHeader: Record "Sales Header"; var MasterDoc: Codeunit KVSKBAMasterDoc; var IsHandled: Boolean)
+    begin
+        // Prevent Printing EfficiencyDate in Footer
+        IsHandled := true;
+    end;
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesProformainvoice, OnDocFooterFinished, '', false, false)]
     local procedure OnDocFooterFinished(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var MasterDoc: Codeunit "KVSKBAMasterDoc")
@@ -97,10 +113,10 @@ codeunit 50147 HISSalesProformaInvEventSub
               TempDocHeaderBuffer.GetYourOrderCaption(), TempDocHdgBuffer.FormatDefault(),
               DocHeader."External Document No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
-        //if DocHeader."Your Reference" <> '' then
-        MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
-          CopyStr(DocHeader.FieldCaption(DocHeader."Your Reference"), 1, 100), TempDocHdgBuffer.FormatDefault(),
-          DocHeader."Your Reference", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+        if DocHeader."Your Reference" <> '' then
+            MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+              CopyStr(DocHeader.FieldCaption(DocHeader."Your Reference"), 1, 100), TempDocHdgBuffer.FormatDefault(),
+              DocHeader."Your Reference", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         if DocHeader."VAT Registration No." <> '' then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
@@ -138,10 +154,10 @@ codeunit 50147 HISSalesProformaInvEventSub
               TempDocHeaderBuffer.GetPhoneNoCaption(), TempDocHdgBuffer.FormatDefault(),
               SalesPurchPerson2_PhoneNoLoc, TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
-        if SalesPurchPerson2_FaxNoLoc <> '' then
-            MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
-              TempDocHeaderBuffer.GetFaxNoCaption(), TempDocHdgBuffer.FormatDefault(),
-              SalesPurchPerson2_FaxNoLoc, TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+        // if SalesPurchPerson2_FaxNoLoc <> '' then
+        //     MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+        //       TempDocHeaderBuffer.GetFaxNoCaption(), TempDocHdgBuffer.FormatDefault(),
+        //       SalesPurchPerson2_FaxNoLoc, TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         if SalesPurchPerson2_EmailLoc <> '' then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
@@ -153,6 +169,8 @@ codeunit 50147 HISSalesProformaInvEventSub
                 TempDocHeaderBuffer.GetHomePageCaption(), TempDocHdgBuffer.FormatDefault(),
                 TempDocHeaderBuffer.HISGetHomePage(),
                 TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+
+        HISMasterDocReportMgt.AddEfficiencyDateText(MasterDoc, TempDocHeaderBuffer, DocHeader."Language Code", DocHeader."KVSPSAEfficiency Period");
     end;
 
     local procedure BundleSubtotalHasLineAmount(DocumentLine: Record "Sales Line"; QuantityType: Option): Boolean

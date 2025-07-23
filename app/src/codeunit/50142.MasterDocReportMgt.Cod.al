@@ -25,6 +25,16 @@ codeunit 50142 HISMasterDocReportMgt
         HISAdvPaymentVATAmountCaptionLbl: Label 'VAT Amount', Comment = 'MwSt. Betrag';
         HISAdvPaymentGrossAmountCaptionLbl: Label 'Gross Amount', Comment = 'Betrag brutto';
         HISAdvPaymentDateCaptionLbl: Label 'Payment', Comment = 'Bezahlt am';
+        HISInternalShipmentCaptionLbl: Label 'Internal SHIPMENT', Comment = 'Interner LIEFERSCHEIN';
+        HISItemNoCaptionLbl: Label 'Item No.', Comment = 'Artikelnr.';
+        HISLineDiscountCaptionLbl: Label 'Line Discount', Comment = 'Zeilenrabatt';
+        HISOrderAddressCaptionLbl: Label 'Order Address', Comment = 'Bestelladresse';
+        HISPackingNoteCaptionLbl: Label 'PACKING NOTE', Comment = 'PACKSCHEIN';
+        HISQuantityDeliveredCaptionLbl: Label 'Qty. delivered', Comment = 'Liefermenge';
+        HISTotalCostInCurrencyCaptionLbl: Label 'Amount in %1', Comment = 'Betrag in %1';
+        HISTotalInCurrencyCaptionLbl: Label 'Total %1 excl. VAT', Comment = 'Total %1 ohne MwSt.';
+        HISUnitCostInCurrencyCaptionLbl: Label 'Unit Cost in %1', Comment = 'Preis in %1';
+        HISVendorItemNoCaptionLbl: Label 'Vendor Item No.', Comment = 'Kred. Artikelnr.';
 
 
 
@@ -286,6 +296,15 @@ codeunit 50142 HISMasterDocReportMgt
         end;
     end;
 
+    procedure AddDocHeaderLine(var MasterDoc: Codeunit KVSKBAMasterDoc; TempKVSKBADocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer; HeaderText: Text)
+    var
+        TempKVSKBADocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary;
+    begin
+        // Add Header Line
+        MasterDoc.AddDocHeaderLine(TempKVSKBADocumentHeaderBuffer, HeaderText,
+        KVSKBADocumentLineFormat.GetLineFormatDefault(TempKVSKBADocumentHeaderBuffer."Report ID", KVSKBADocumentLineFormat."Line Type"::DocHeaderLine), TempKVSKBADocumentLineBuffer."Text Type"::"Long Text");
+    end;
+
     procedure AddHISFooterLine(var MasterDoc: Codeunit KVSKBAMasterDoc; TempKVSKBADocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer; FooterText: Text)
     var
         TempKVSKBADocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary;
@@ -441,6 +460,95 @@ codeunit 50142 HISMasterDocReportMgt
         exit;
     end;
 
+    procedure AddEfficiencyDateText(var MasterDoc: Codeunit KVSKBAMasterDoc; TempDocHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; LanguageCode: Code[10]; EfficiencyPeriod: Text) EfficiencyDateText: Text[100]
+    var
+        TempDocHdgBuffer: Record KVSKBADocumentHeadingBuffer temporary;
+    begin
+        // Spacer
+        MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+            ' ', TempDocHdgBuffer.FormatDefault(), '', TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+
+        // Use Col3 to trigger single line Output in Layout 
+        MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+            '', TempDocHdgBuffer.FormatDefault(), '', '',
+            GetEfficiencyDateText(LanguageCode, EfficiencyPeriod), '',
+            '', '', '', '')
+
+    end;
+
+    procedure GetEfficiencyDateText(LanguageCode: Code[10]; EfficiencyPeriod: Text) EfficiencyDateText: Text[100]
+    var
+        KVSKBADocumentTextTranslation: record KVSKBADocumentTextTranslation;
+    begin
+        EfficiencyDateText := '';
+        KVSKBADocumentTextTranslation.GetLanguage(LanguageCode);
+
+        if EfficiencyPeriod = '' then begin
+            KVSKBADocumentTextTranslation.TestField(KVSPSANeutralEfficiencDateText);
+            EfficiencyDateText := CopyStr(KVSKBADocumentTextTranslation.KVSPSANeutralEfficiencDateText, 1, MaxStrLen(EfficiencyDateText));
+        end else begin
+            KVSKBADocumentTextTranslation.TestField(KVSPSAEfficiencyDateText);
+            EfficiencyDateText := CopyStr(StrSubstNo(KVSKBADocumentTextTranslation.KVSPSAEfficiencyDateText, EfficiencyPeriod), 1, MaxStrLen(EfficiencyDateText));
+        end;
+    end;
+
+
+    procedure GetSalesLinePositionNo(SalesLine: Record "Sales Line") PositionNo: Text
+    var
+        SalesLineLoc: Record "Sales Line";
+    begin
+        PositionNo := '';
+        if SalesLine.Type in [SalesLine.Type::KVSKBAEndSubtotalBundle] then begin
+            SalesLineLoc.SetRange("Document Type", SalesLine."Document Type");
+            SalesLineLoc.SetRange("Document No.", SalesLine."Document No.");
+            SalesLineLoc.SetFilter("Line No.", '<%1', SalesLine."Line No.");
+            SalesLineLoc.SetRange(KVSKBAIndentation, SalesLine.KVSKBAIndentation);
+            SalesLineLoc.SetFilter(Type, '%1|%2', SalesLine.Type::KVSKBABundle, SalesLine.Type::KVSKBASubtotal);
+            if SalesLineLoc.FindLast() then
+                PositionNo := SalesLineLoc.KVSKBAPositionNo;
+        end;
+
+        exit;
+    end;
+
+    ///////////////////////////////////////////////////////////////////////////////////////////////
+    // Single DocLine Handling
+    ///////////////////////////////////////////////////////////////////////////////////////////////
+
+    procedure GetPrintSingleLine(ReportID: Integer): Boolean
+    begin
+        case ReportID of
+            Report::"KVSPSAUnposted Job - Shipment",
+            Report::"KVSPSAPosted Job - Shipment":
+                exit(false);
+        end;
+        exit(true);
+    end;
+
+    internal procedure AddItemNoLine(var MasterDoc: Codeunit KVSKBAMasterDoc; TempDocHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; ItemNo: Code[20])
+    begin
+        if (ItemNo <> '') and (DocumentLineBuffer.Type = DocumentLineBuffer.Type::Item) then
+            MasterDoc.AddDocLine_Text(TempDocHeaderBuffer, DocumentLineBuffer."Table Type", DocumentLineBuffer."Line No.", KVSKBADocumentLineType::CommentLine,
+                GetItemNoCaption() + ': ' + ItemNo,
+                KVSKBADocumentLineFormat.GetLineFormatDefaultIndent(TempDocHeaderBuffer."Report ID", KVSKBADocumentLineType::CommentLine, DocumentLineBuffer.Indentation));
+    end;
+
+    internal procedure AddVendorItemNoLine(var MasterDoc: Codeunit KVSKBAMasterDoc; TempDocHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; CrossRefNo: Code[50])
+    begin
+        if (CrossRefNo <> '') and (DocumentLineBuffer.Type = DocumentLineBuffer.Type::Item) then
+            MasterDoc.AddDocLine_Text(TempDocHeaderBuffer, DocumentLineBuffer."Table Type", DocumentLineBuffer."Line No.", KVSKBADocumentLineType::CommentLine,
+                GetVendorItemNoCaption() + ': ' + CrossRefNo,
+                KVSKBADocumentLineFormat.GetLineFormatDefaultIndent(TempDocHeaderBuffer."Report ID", KVSKBADocumentLineType::CommentLine, DocumentLineBuffer.Indentation));
+    end;
+
+    internal procedure AddDiscountLine(var MasterDoc: Codeunit KVSKBAMasterDoc; TempDocHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; LineDiscount: Decimal)
+    begin
+        if LineDiscount <> 0 then
+            MasterDoc.AddDocLine_Text(TempDocHeaderBuffer, DocumentLineBuffer."Table Type", DocumentLineBuffer."Line No.", KVSKBADocumentLineType::CommentLine,
+                GetLineDiscountCaption() + ': ' + Format(LineDiscount) + ' %',
+                KVSKBADocumentLineFormat.GetLineFormatDefaultIndent(TempDocHeaderBuffer."Report ID", KVSKBADocumentLineType::CommentLine, DocumentLineBuffer.Indentation));
+    end;
+
 
     ///////////////////////////////////////////////////////////////////////////////////////////////
     // Global Captions	
@@ -489,5 +597,55 @@ codeunit 50142 HISMasterDocReportMgt
     procedure GetAdvPaymentDateCaption(): Text
     begin
         exit(HISAdvPaymentDateCaptionLbl);
+    end;
+
+    procedure GetInternalShipmentCaption(): Text[50]
+    begin
+        exit(HISInternalShipmentCaptionLbl);
+    end;
+
+    procedure GetItemNoCaption(): Text[50]
+    begin
+        exit(HISItemNoCaptionLbl);
+    end;
+
+    procedure GetLineDiscountCaption(): Text[50]
+    begin
+        exit(HISLineDiscountCaptionLbl);
+    end;
+
+    procedure GetOrderAddressCaption(): Text[50]
+    begin
+        exit(HISOrderAddressCaptionLbl);
+    end;
+
+    procedure GetPackingNoteCaption(): Text[50]
+    begin
+        exit(HISPackingNoteCaptionLbl);
+    end;
+
+    procedure GetQuantityDeliveredCaption(): Text[50]
+    begin
+        exit(HISQuantityDeliveredCaptionLbl);
+    end;
+
+    procedure GetUnitCostInCurrencyCaption(): Text[50]
+    begin
+        exit(HISUnitCostInCurrencyCaptionLbl);
+    end;
+
+    procedure GetTotalCostInCurrencyCaption(): Text[50]
+    begin
+        exit(HISTotalCostInCurrencyCaptionLbl);
+    end;
+
+    procedure GetTotalInCurrencyCaption(): Text[50]
+    begin
+        exit(HISTotalInCurrencyCaptionLbl);
+    end;
+
+    procedure GetVendorItemNoCaption(): Text[50]
+    begin
+        exit(HISVendorItemNoCaptionLbl);
     end;
 }

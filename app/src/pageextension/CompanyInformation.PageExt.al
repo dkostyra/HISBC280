@@ -10,15 +10,15 @@ pageextension 50001 "HISCompany Information" extends "Company Information"
             {
                 ApplicationArea = All;
             }
-            field("House Number"; Rec."House Number")
+            field("HISHouse Number"; Rec."HISHouse Number")
             {
                 ApplicationArea = All;
             }
-            field("Floor Number"; Rec."Floor Number")
+            field("HISFloor Number"; Rec."HISFloor Number")
             {
                 ApplicationArea = All;
             }
-            field("Room Number"; Rec."Room Number")
+            field("HISRoom Number"; Rec."HISRoom Number")
             {
                 ApplicationArea = All;
             }
@@ -41,6 +41,10 @@ pageextension 50001 "HISCompany Information" extends "Company Information"
                 {
                     ApplicationArea = All;
                 }
+                field(HISPurchOrderHeaderExtTextCode; Rec.HISPurchOrderHeaderExtTextCode)
+                {
+                    ApplicationArea = All;
+                }
                 field(HISPurchOrderFooterExtTextCode; Rec.HISPurchOrderFooterExtTextCode)
                 {
                     ApplicationArea = All;
@@ -54,6 +58,10 @@ pageextension 50001 "HISCompany Information" extends "Company Information"
                     ApplicationArea = All;
                 }
                 field(HISEnableAdvEntriesOnInv; Rec.HISEnableAdvEntriesOnInv)
+                {
+                    ApplicationArea = All;
+                }
+                field(HISPrintAddAddrBeforeDocLine; Rec.HISPrintAddAddrBeforeDocLine)
                 {
                     ApplicationArea = All;
                 }
@@ -71,7 +79,7 @@ pageextension 50001 "HISCompany Information" extends "Company Information"
                 Image = Home;
                 RunObject = page "HISCompany Location List";
             }
-            action(SetMasterReportSelections)
+            action(HISSetMasterReportSelections)
             {
                 ApplicationArea = All;
                 Caption = 'Set Master Layout Report Selection';

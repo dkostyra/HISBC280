@@ -7,14 +7,18 @@ codeunit 50158 HISPostedJobShipmentEventSub
         HISMasterDocReportMgt: Codeunit HISMasterDocReportMgt;
         HISMasterDocSingleInstMgt: Codeunit HISMasterDocSingleInstMgt;
 
+
     // Document Header 
 
     [EventSubscriber(ObjectType::Report, Report::"KVSPSAPosted Job - Shipment", KVSPSAOnBeforeAddDocHeader, '', false, false)]
     local procedure OnBeforeAddDocHeader(var TempKVSKBADocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var PostedJobDocumentHeader: Record "KVSPSAPostedJobDocumentHeader"; var KVSKBAMasterDoc: Codeunit "KVSKBAMasterDoc")
+    var
+        GeneralLedgerSetup: Record "General Ledger Setup";
     begin
         // Update/Init document info
         HISMasterDocSingleInstMgt.InitDocumentInfo();
         HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
+        KVSKBAMasterDoc.AddCustomFieldValue('HISPrintSingleLine', Format(HISMasterDocReportMgt.GetPrintSingleLine(TempKVSKBADocumentHeaderBuffer."Report ID"), 0, 2));
 
         // Replace/Hide Captions
         if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then begin
@@ -23,6 +27,20 @@ codeunit 50158 HISPostedJobShipmentEventSub
             KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_Shipment_ShippedQuantityCaptionToken(), '');
             if PostedJobDocumentHeader."HISShipping Contact" <> '' then
                 KVSKBAMasterDoc.AddCustomFieldValue('HISAdditionalAddressInfo', HISMasterDocReportMgt.FormatBoldRed(PostedJobDocumentHeader."HISShipping Contact"));
+        end;
+
+        case HISMasterDocSingleInstMgt.GetJobShipmentPrintingType() of
+            HISJobShipmentPrintingType::PrintWithPrices:
+                begin
+                    GeneralLedgerSetup.Get();
+                    KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_Doc_CaptionToken(), HISMasterDocReportMgt.GetInternalShipmentCaption());
+                    KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_Shipment_ShippedQuantityCaptionToken(), StrSubstNo(HISMasterDocReportMgt.GetUnitCostInCurrencyCaption(), GeneralLedgerSetup.GetCurrencyCode('')));
+                    KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_Shipment_OutstandingQuantityCaptionToken(), StrSubstNo(HISMasterDocReportMgt.GetTotalCostInCurrencyCaption(), GeneralLedgerSetup.GetCurrencyCode('')));
+                    KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_VAT_TotalTextToken(), StrSubstNo(HISMasterDocReportMgt.GetTotalInCurrencyCaption(), GeneralLedgerSetup.GetCurrencyCode('')));
+                    TempKVSKBADocumentHeaderBuffer."Print VAT Totals" := true;
+                end;
+            HISJobShipmentPrintingType::PrintPackingNote:
+                KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_Doc_CaptionToken(), HISMasterDocReportMgt.GetPackingNoteCaption());
         end;
     end;
 
@@ -47,6 +65,15 @@ codeunit 50158 HISPostedJobShipmentEventSub
             KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_DocLine_QuantityOrigToken(), '');
             KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_DocLine_QuantityShippedToken(), '');
             KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_DocLine_QuantityOutstandingToken(), '');
+        end;
+
+        case HISMasterDocSingleInstMgt.GetJobShipmentPrintingType() of
+            HISJobShipmentPrintingType::PrintWithPrices:
+                begin
+                    KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_DocLine_QuantityShippedToken(), HISMasterDocReportMgt.FormatAmount(PostedJobDocumentLine."Unit Cost (LCY)", ''));
+                    KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_DocLine_QuantityOutstandingToken(), HISMasterDocReportMgt.FormatAmount(PostedJobDocumentLine."Total Cost (LCY)", ''));
+                    TempKVSKBADocumentHeaderBuffer."Total LCY" += PostedJobDocumentLine."Total Cost (LCY)";
+                end;
         end;
     end;
 
@@ -89,6 +116,17 @@ codeunit 50158 HISPostedJobShipmentEventSub
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
                 Copystr(DocHeader.FieldCaption("Job No."), 1, 100), TempDocHdgBuffer.FormatDefault(),
                 DocHeader."Job No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+
+        case HISMasterDocSingleInstMgt.GetJobShipmentPrintingType() of
+            HISJobShipmentPrintingType::PrintPackingNote:
+                begin
+                    DocHeader.CalcFields("Job Description");
+                    if DocHeader."Job Description" <> '' then
+                        MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+                          CopyStr(DocHeader.FieldCaption("Job Description"), 1, 100), TempDocHdgBuffer.FormatDefault(),
+                          DocHeader."Job Description", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+                end;
+        end;
 
         MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
           TempDocHeaderBuffer.GetCustomerCaption(), TempDocHdgBuffer.FormatDefault(),
@@ -153,10 +191,10 @@ codeunit 50158 HISPostedJobShipmentEventSub
               TempDocHeaderBuffer.GetPhoneNoCaption(), TempDocHdgBuffer.FormatDefault(),
               SalesPurchPerson2_PhoneNoLoc, TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
-        if SalesPurchPerson2_FaxNoLoc <> '' then
-            MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
-              TempDocHeaderBuffer.GetFaxNoCaption(), TempDocHdgBuffer.FormatDefault(),
-              SalesPurchPerson2_FaxNoLoc, TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+        // if SalesPurchPerson2_FaxNoLoc <> '' then
+        //     MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+        //       TempDocHeaderBuffer.GetFaxNoCaption(), TempDocHdgBuffer.FormatDefault(),
+        //       SalesPurchPerson2_FaxNoLoc, TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         if SalesPurchPerson2_EmailLoc <> '' then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
