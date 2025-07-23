@@ -123,4 +123,14 @@ codeunit 50012 "HIS Events"
             if (PurchaseLine."Expected Receipt Date" = 0D) and (xPurchaseLine."Expected Receipt Date" <> 0D) then
                 InHandled := true;
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnBeforeGenNextNo, '', false, false)]
+    local procedure "TransferOrder-Post Shipment_OnBeforeGenNextNo"(var TransferShipmentHeader: Record "Transfer Shipment Header"; TransferHeader: Record "Transfer Header")
+    var
+        InvSetup: Record "Inventory Setup";
+    begin
+        InvSetup.Get();
+        if InvSetup."Posted Transfer Shpt. Nos." = TransferHeader."No. Series" then
+            TransferShipmentHeader."No." := TransferHeader."No.";
+    end;
 }
