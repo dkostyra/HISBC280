@@ -203,6 +203,7 @@ codeunit 50142 HISMasterDocReportMgt
             AddHISFooterLine(MasterDoc, DocumentHeaderBuffer, CopyStr(HISShippingContact, 1, 100));
     end;
 
+    // AddAdditionalPalletAssignmentInfo Functions
     procedure AddAdditionalPalletAssignmentInfo(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var MasterDoc: Codeunit "KVSKBAMasterDoc"; Posted: Boolean; DocumentNo: Code[20])
     var
         JobShipmentPalletLine: Record "HISJob Shipment Pallet Line";
@@ -214,61 +215,93 @@ codeunit 50142 HISMasterDocReportMgt
             PostJobShipmentPalletLine.SetRange("Document Type", PostJobShipmentPalletLine."Document Type"::"Job Shipment");
             PostJobShipmentPalletLine.SetRange("Document No.", DocumentNo);
             if PostJobShipmentPalletLine.FindSet(false) then begin
-                AddHISFooterLine(MasterDoc, DocumentHeaderBuffer, FormatBold(PalletAssignmentCaptionLbl + ': '));
-                AddHISFooterTabLine(MasterDoc, DocumentHeaderBuffer, KVSKBADocumentLineType::StandardLine, true,
-                    PostJobShipmentPalletLine.FieldCaption(Position),
-                    PostJobShipmentPalletLine.FieldCaption(Quantity),
-                    PostJobShipmentPalletLine.FieldCaption("Unit of Measure Code"),
-                    PostJobShipmentPalletLine.FieldCaption("Unit of Measure"),
-                    PostJobShipmentPalletLine.FieldCaption(Measures),
-                    PostJobShipmentPalletLine.FieldCaption(Weight),
-                    PostJobShipmentPalletLine.FieldCaption(Description));
+                AddAdditionalPalletAssignmentHeaderLine(DocumentHeaderBuffer, MasterDoc);
                 repeat
                     // AddPalletLine
-                    AddHISFooterTabLine(MasterDoc, DocumentHeaderBuffer, KVSKBADocumentLineType::StandardLine, false,
+                    AddAdditionalPalletAssignmentLine(MasterDoc, DocumentHeaderBuffer, KVSKBADocumentLineType::StandardLine,
                         PostJobShipmentPalletLine.Position,
                         Format(PostJobShipmentPalletLine.Quantity),
-                        PostJobShipmentPalletLine."Unit of Measure Code",
                         PostJobShipmentPalletLine."Unit of Measure",
                         PostJobShipmentPalletLine.Measures,
                         Format(PostJobShipmentPalletLine.Weight),
                         PostJobShipmentPalletLine.Description);
 
                 until PostJobShipmentPalletLine.Next() = 0;
-                // Add Spacer
-                AddHISFooterLine(MasterDoc, DocumentHeaderBuffer, '');
+            end else begin
+                // Add EmptyLines
+                AddAdditionalPalletAssignmentHeaderLine(DocumentHeaderBuffer, MasterDoc);
+                AddAdditionalPalletAssignmentLine(MasterDoc, DocumentHeaderBuffer, KVSKBADocumentLineType::NullPosition, '', '', '', '', '', '');
+                AddAdditionalPalletAssignmentLine(MasterDoc, DocumentHeaderBuffer, KVSKBADocumentLineType::NullPosition, '', '', '', '', '', '');
+                AddAdditionalPalletAssignmentLine(MasterDoc, DocumentHeaderBuffer, KVSKBADocumentLineType::NullPosition, '', '', '', '', '', '');
             end;
         end else begin
             JobShipmentPalletLine.Reset();
             JobShipmentPalletLine.SetRange("Document Type", JobShipmentPalletLine."Document Type"::"Job Shipment");
             JobShipmentPalletLine.SetRange("Document No.", DocumentNo);
             if JobShipmentPalletLine.FindSet(false) then begin
-                AddHISFooterLine(MasterDoc, DocumentHeaderBuffer, FormatBold(PalletAssignmentCaptionLbl + ': '));
-                AddHISFooterTabLine(MasterDoc, DocumentHeaderBuffer, KVSKBADocumentLineType::StandardLine, true,
-                    JobShipmentPalletLine.FieldCaption(Position),
-                    JobShipmentPalletLine.FieldCaption(Quantity),
-                    JobShipmentPalletLine.FieldCaption("Unit of Measure Code"),
-                    JobShipmentPalletLine.FieldCaption("Unit of Measure"),
-                    JobShipmentPalletLine.FieldCaption(Measures),
-                    JobShipmentPalletLine.FieldCaption(Weight),
-                    JobShipmentPalletLine.FieldCaption(Description));
+                AddAdditionalPalletAssignmentHeaderLine(DocumentHeaderBuffer, MasterDoc);
                 repeat
                     // AddPalletLine
-                    AddHISFooterTabLine(MasterDoc, DocumentHeaderBuffer, KVSKBADocumentLineType::StandardLine, false,
+                    AddAdditionalPalletAssignmentLine(MasterDoc, DocumentHeaderBuffer, KVSKBADocumentLineType::StandardLine,
                         JobShipmentPalletLine.Position,
                         Format(JobShipmentPalletLine.Quantity),
-                        JobShipmentPalletLine."Unit of Measure Code",
                         JobShipmentPalletLine."Unit of Measure",
                         JobShipmentPalletLine.Measures,
                         Format(JobShipmentPalletLine.Weight),
                         JobShipmentPalletLine.Description);
 
                 until JobShipmentPalletLine.Next() = 0;
-                // Add Spacer
-                AddHISFooterLine(MasterDoc, DocumentHeaderBuffer, '');
+            end else begin
+                // Add EmptyLines
+                AddAdditionalPalletAssignmentHeaderLine(DocumentHeaderBuffer, MasterDoc);
+                AddAdditionalPalletAssignmentLine(MasterDoc, DocumentHeaderBuffer, KVSKBADocumentLineType::NullPosition, '', '', '', '', '', '');
+                AddAdditionalPalletAssignmentLine(MasterDoc, DocumentHeaderBuffer, KVSKBADocumentLineType::NullPosition, '', '', '', '', '', '');
+                AddAdditionalPalletAssignmentLine(MasterDoc, DocumentHeaderBuffer, KVSKBADocumentLineType::NullPosition, '', '', '', '', '', '');
             end;
         end;
     end;
+
+    procedure AddAdditionalPalletAssignmentHeaderLine(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var MasterDoc: Codeunit "KVSKBAMasterDoc")
+    var
+        JobShipmentPalletLine: Record "HISJob Shipment Pallet Line";
+    begin
+        // Add additional shipment details to DocFooter
+        AddAdditionalPalletAssignmentLine(MasterDoc, DocumentHeaderBuffer, KVSKBADocumentLineType::HeaderLine,
+            JobShipmentPalletLine.FieldCaption(Position),
+            JobShipmentPalletLine.FieldCaption(Quantity),
+            JobShipmentPalletLine.FieldCaption("Unit of Measure"),
+            JobShipmentPalletLine.FieldCaption(Measures),
+            JobShipmentPalletLine.FieldCaption(Weight),
+            JobShipmentPalletLine.FieldCaption(Description));
+    end;
+
+    procedure AddAdditionalPalletAssignmentLine(
+            var MasterDoc: Codeunit KVSKBAMasterDoc;
+            TempKVSKBADocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer;
+            LineType: Enum KVSKBADocumentLineType;
+            Col1: Text; Col2: Text; Col3: Text; Col4: Text; Col5: Text; Col6: Text)
+    var
+        TempKVSKBADocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary;
+        KVSKBADocumentTableType: Enum KVSKBADocumentTableType;
+    begin
+        // Add Footer Line
+        TempKVSKBADocumentLineBuffer."Table Type" := KVSKBADocumentTableType::HISPalletAssignmentTab;
+        TempKVSKBADocumentLineBuffer."Line Type" := LineType;
+        TempKVSKBADocumentLineBuffer."Line No." := 10000;
+        TempKVSKBADocumentLineBuffer."Detail Line No." := 0;
+        TempKVSKBADocumentLineBuffer."Line Format String" := KVSKBADocumentLineFormat.GetLineFormatDefault(TempKVSKBADocumentHeaderBuffer."Report ID", LineType);
+        MasterDoc.AddCustomFieldValue('HISPACol1', Col1);
+        MasterDoc.AddCustomFieldValue('HISPACol2', Col2);
+        MasterDoc.AddCustomFieldValue('HISPACol3', Col3);
+        MasterDoc.AddCustomFieldValue('HISPACol4', Col4);
+        MasterDoc.AddCustomFieldValue('HISPACol5', Col5);
+        MasterDoc.AddCustomFieldValue('HISPACol6', Col6);
+        MasterDoc.AddDocLine(TempKVSKBADocumentHeaderBuffer, TempKVSKBADocumentLineBuffer);
+    end;
+
+
+
+    //
 
     procedure AddCertificatePicture(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var MasterDoc: Codeunit "KVSKBAMasterDoc")
     begin

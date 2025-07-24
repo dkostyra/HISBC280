@@ -21,12 +21,15 @@ codeunit 50158 HISPostedJobShipmentEventSub
         KVSKBAMasterDoc.AddCustomFieldValue('HISPrintSingleLine', Format(HISMasterDocReportMgt.GetPrintSingleLine(TempKVSKBADocumentHeaderBuffer."Report ID"), 0, 2));
 
         // Replace/Hide Captions
-        if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then begin
-            KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_QuantityCaptionToken(), TempKVSKBADocumentHeaderBuffer.GetQuantityCaption());
-            KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_Shipment_OrderQuantityCaptionToken(), '');
-            KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_Shipment_ShippedQuantityCaptionToken(), '');
-            if PostedJobDocumentHeader."HISShipping Contact" <> '' then
-                KVSKBAMasterDoc.AddCustomFieldValue('HISAdditionalAddressInfo', HISMasterDocReportMgt.FormatBoldRed(PostedJobDocumentHeader."HISShipping Contact"));
+        case CompanyInformation.HISMasterDocLayoutVariant of
+            CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme:
+                begin
+                    KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_QuantityCaptionToken(), HISMasterDocReportMgt.GetQuantityDeliveredCaption());
+                    KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_Shipment_OrderQuantityCaptionToken(), '');
+                    KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_Shipment_ShippedQuantityCaptionToken(), '');
+                    if PostedJobDocumentHeader."HISShipping Contact" <> '' then
+                        KVSKBAMasterDoc.AddCustomFieldValue('HISAdditionalAddressInfo', HISMasterDocReportMgt.FormatBoldRed(PostedJobDocumentHeader."HISShipping Contact"));
+                end;
         end;
 
         case HISMasterDocSingleInstMgt.GetJobShipmentPrintingType() of
@@ -85,10 +88,12 @@ codeunit 50158 HISPostedJobShipmentEventSub
     begin
         HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
 
-        if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then
+        //if (CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme) or
+        if (HISMasterDocSingleInstMgt.GetJobShipmentPrintingType() = HISJobShipmentPrintingType::PrintPackingNote)
+        then
             // Add additional ShipmentInfos
             //HISMasterDocReportMgt.AddAdditionalBaseShipmentInfo(TempKVSKBADocumentHeaderBuffer, KVSKBAMasterDoc, PostedJobDocumentHeader."Shipping Agent Code", PostedJobDocumentHeader."HISShipping Contact");
-            HISMasterDocReportMgt.AddAdditionalPalletAssignmentInfo(TempKVSKBADocumentHeaderBuffer, KVSKBAMasterDoc, false, PostedJobDocumentHeader."No.");
+            HISMasterDocReportMgt.AddAdditionalPalletAssignmentInfo(TempKVSKBADocumentHeaderBuffer, KVSKBAMasterDoc, true, PostedJobDocumentHeader."No.");
 
         // Add Certificate Picture, if defined 
         HISMasterDocReportMgt.AddCertificatePicture(TempKVSKBADocumentHeaderBuffer, KVSKBAMasterDoc)
@@ -129,8 +134,8 @@ codeunit 50158 HISPostedJobShipmentEventSub
         end;
 
         MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
-          TempDocHeaderBuffer.GetCustomerCaption(), TempDocHdgBuffer.FormatDefault(),
-          DocHeader."Sell-to Customer No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+            TempDocHeaderBuffer.GetCustomerCaption(), TempDocHdgBuffer.FormatDefault(),
+            DocHeader."Sell-to Customer No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then begin
             if DocHeader."Shipping Agent Code" <> '' then
@@ -150,10 +155,10 @@ codeunit 50158 HISPostedJobShipmentEventSub
                   DocHeader."HISYour order", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
         end;
 
-        //if DocHeader."Your Reference" <> '' then
-        MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
-          CopyStr(DocHeader.FieldCaption(DocHeader."Your Reference"), 1, 100), TempDocHdgBuffer.FormatDefault(),
-          DocHeader."Your Reference", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+        if DocHeader."Your Reference" <> '' then
+            MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+                CopyStr(DocHeader.FieldCaption(DocHeader."Your Reference"), 1, 100), TempDocHdgBuffer.FormatDefault(),
+                DocHeader."Your Reference", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         // if DocHeader."VAT Registration No." <> '' then
         //     MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
