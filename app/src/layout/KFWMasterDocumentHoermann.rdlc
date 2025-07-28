@@ -123,7 +123,7 @@
               </TablixColumns>
               <TablixRows>
                 <TablixRow>
-                  <Height>139cm</Height>
+                  <Height>141cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -31721,7 +31721,6 @@
                                               <PaddingBottom>1pt</PaddingBottom>
                                             </Style>
                                           </Textbox>
-                                          <rd:Selected>true</rd:Selected>
                                         </CellContents>
                                       </TablixCell>
                                       <TablixCell>
@@ -39379,6 +39378,680 @@
                                 </Border>
                               </Style>
                             </Tablix>
+                            <Tablix Name="HISAdvPaymentPlanTab">
+                              <TablixBody>
+                                <TablixColumns>
+                                  <TablixColumn>
+                                    <Width>2.6cm</Width>
+                                  </TablixColumn>
+                                  <TablixColumn>
+                                    <Width>1.7cm</Width>
+                                  </TablixColumn>
+                                  <TablixColumn>
+                                    <Width>4.2cm</Width>
+                                  </TablixColumn>
+                                  <TablixColumn>
+                                    <Width>3.5cm</Width>
+                                  </TablixColumn>
+                                  <TablixColumn>
+                                    <Width>3cm</Width>
+                                  </TablixColumn>
+                                  <TablixColumn>
+                                    <Width>3cm</Width>
+                                  </TablixColumn>
+                                </TablixColumns>
+                                <TablixRows>
+                                  <TablixRow>
+                                    <Height>0.6cm</Height>
+                                    <TablixCells>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="HISAdvPPHeader">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Code.GetDocumentData("HISAdvPaymentPlanCaption")</Value>
+                                                    <Style>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetDefaultFontSize(1)</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style />
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                                <Width>0.3pt</Width>
+                                              </Border>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>6pt</PaddingTop>
+                                              <PaddingBottom>2pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                          <ColSpan>6</ColSpan>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell />
+                                      <TablixCell />
+                                      <TablixCell />
+                                      <TablixCell />
+                                      <TablixCell />
+                                    </TablixCells>
+                                  </TablixRow>
+                                  <TablixRow>
+                                    <Height>0.35cm</Height>
+                                    <TablixCells>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="HISAdvPPCol1a">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Code.GetLineDataDirect(Fields!LineFields.Value,"HISAdvPPCol1")</Value>
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,3)</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Left</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                                <Width>0.3pt</Width>
+                                              </Border>
+                                              <BottomBorder>
+                                                <Color>Black</Color>
+                                                <Style>Solid</Style>
+                                              </BottomBorder>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>1pt</PaddingTop>
+                                              <PaddingBottom>1pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="HISAdvPPCol2a">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Code.GetLineDataDirect(Fields!LineFields.Value,"HISAdvPPCol2")</Value>
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,3)</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Center</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                                <Width>0.3pt</Width>
+                                              </Border>
+                                              <BottomBorder>
+                                                <Color>Black</Color>
+                                                <Style>Solid</Style>
+                                              </BottomBorder>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>1pt</PaddingTop>
+                                              <PaddingBottom>1pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="HISAdvPPCol3a">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Code.GetLineDataDirect(Fields!LineFields.Value,"HISAdvPPCol3")</Value>
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,3)</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Left</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                                <Width>0.3pt</Width>
+                                              </Border>
+                                              <BottomBorder>
+                                                <Color>Black</Color>
+                                                <Style>Solid</Style>
+                                              </BottomBorder>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>1pt</PaddingTop>
+                                              <PaddingBottom>1pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="HISAdvPPCol4a">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Code.GetLineDataDirect(Fields!LineFields.Value,"HISAdvPPCol4")</Value>
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,3)</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Left</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                                <Width>0.3pt</Width>
+                                              </Border>
+                                              <BottomBorder>
+                                                <Color>Black</Color>
+                                                <Style>Solid</Style>
+                                              </BottomBorder>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>1pt</PaddingTop>
+                                              <PaddingBottom>1pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                          <rd:Selected>true</rd:Selected>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="HISAdvPPCol5a">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Code.GetLineDataDirect(Fields!LineFields.Value,"HISAdvPPCol5")</Value>
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,3)</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Center</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                                <Width>0.3pt</Width>
+                                              </Border>
+                                              <BottomBorder>
+                                                <Color>Black</Color>
+                                                <Style>Solid</Style>
+                                              </BottomBorder>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>1pt</PaddingTop>
+                                              <PaddingBottom>1pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="Textbox7">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Code.GetLineDataDirect(Fields!LineFields.Value,"HISAdvPPCol6")</Value>
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,3)</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Right</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <rd:DefaultName>Textbox7</rd:DefaultName>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                                <Width>0.3pt</Width>
+                                              </Border>
+                                              <BottomBorder>
+                                                <Color>Black</Color>
+                                                <Style>Solid</Style>
+                                              </BottomBorder>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>1pt</PaddingTop>
+                                              <PaddingBottom>1pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                    </TablixCells>
+                                  </TablixRow>
+                                  <TablixRow>
+                                    <Height>0.4cm</Height>
+                                    <TablixCells>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="HISAdvPPCol1b">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Code.GetLineDataDirect(Fields!LineFields.Value,"HISAdvPPCol1")</Value>
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,5)</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,3)</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Left</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                              </Border>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>1pt</PaddingTop>
+                                              <PaddingBottom>1pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="HISAdvPPCol2b">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Code.GetLineDataDirectBlankZero(Fields!LineFields.Value,"HISAdvPPCol2")</Value>
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,5)</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,3)</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Center</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                              </Border>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>1pt</PaddingTop>
+                                              <PaddingBottom>1pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="HISAdvPPCol3b">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Code.GetLineDataDirect(Fields!LineFields.Value,"HISAdvPPCol3")</Value>
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,5)</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,3)</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Left</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                              </Border>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>1pt</PaddingTop>
+                                              <PaddingBottom>1pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="HISAdvPPCol4b">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Code.GetLineDataDirect(Fields!LineFields.Value,"HISAdvPPCol4")</Value>
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,5)</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,3)</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Left</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                              </Border>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>1pt</PaddingTop>
+                                              <PaddingBottom>1pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                          <rd:Selected>true</rd:Selected>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="HISAdvPPCol5b">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Code.GetLineDataDirect(Fields!LineFields.Value,"HISAdvPPCol5")</Value>
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,5)</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,3)</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Center</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                              </Border>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>1pt</PaddingTop>
+                                              <PaddingBottom>1pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="HISAdvPPCol6b">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>=Code.GetLineDataDirectBlankZero(Fields!LineFields.Value,"HISAdvPPCol6")</Value>
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,5)</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,3)</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Right</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                              </Border>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>1pt</PaddingTop>
+                                              <PaddingBottom>1pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                      </TablixCell>
+                                    </TablixCells>
+                                  </TablixRow>
+                                  <TablixRow>
+                                    <Height>0.6cm</Height>
+                                    <TablixCells>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="HISAdvPPFiller">
+                                            <CanGrow>true</CanGrow>
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value>Filler</Value>
+                                                    <Style>
+                                                      <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
+                                                      <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
+                                                      <FontSize>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,2)</FontSize>
+                                                      <FontWeight>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,5)</FontWeight>
+                                                      <TextDecoration>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,6)</TextDecoration>
+                                                      <Color>Red</Color>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style />
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                              </Border>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>1pt</PaddingTop>
+                                              <PaddingBottom>1pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                          <ColSpan>6</ColSpan>
+                                        </CellContents>
+                                      </TablixCell>
+                                      <TablixCell />
+                                      <TablixCell />
+                                      <TablixCell />
+                                      <TablixCell />
+                                      <TablixCell />
+                                    </TablixCells>
+                                  </TablixRow>
+                                </TablixRows>
+                              </TablixBody>
+                              <TablixColumnHierarchy>
+                                <TablixMembers>
+                                  <TablixMember />
+                                  <TablixMember />
+                                  <TablixMember />
+                                  <TablixMember />
+                                  <TablixMember />
+                                  <TablixMember />
+                                </TablixMembers>
+                              </TablixColumnHierarchy>
+                              <TablixRowHierarchy>
+                                <TablixMembers>
+                                  <TablixMember>
+                                    <KeepWithGroup>After</KeepWithGroup>
+                                    <RepeatOnNewPage>true</RepeatOnNewPage>
+                                    <KeepTogether>true</KeepTogether>
+                                  </TablixMember>
+                                  <TablixMember>
+                                    <Group Name="HISPA_Details2" />
+                                    <TablixMembers>
+                                      <TablixMember>
+                                        <Visibility>
+                                          <Hidden>=IIF(CStr(Fields!DocLine_LineType.Value) = "HeaderLine", False, True)</Hidden>
+                                        </Visibility>
+                                      </TablixMember>
+                                      <TablixMember>
+                                        <Visibility>
+                                          <Hidden>=IIF(CStr(Fields!DocLine_LineType.Value) = "StandardLine", False, True)</Hidden>
+                                        </Visibility>
+                                      </TablixMember>
+                                    </TablixMembers>
+                                  </TablixMember>
+                                  <TablixMember>
+                                    <Visibility>
+                                      <Hidden>true</Hidden>
+                                    </Visibility>
+                                    <KeepWithGroup>Before</KeepWithGroup>
+                                  </TablixMember>
+                                </TablixMembers>
+                              </TablixRowHierarchy>
+                              <DataSetName>DataSet_Result</DataSetName>
+                              <Filters>
+                                <Filter>
+                                  <FilterExpression>=CStr(Fields!TableType.Value)</FilterExpression>
+                                  <Operator>Equal</Operator>
+                                  <FilterValues>
+                                    <FilterValue>="HISAdvPaymentPlanTab"</FilterValue>
+                                  </FilterValues>
+                                </Filter>
+                              </Filters>
+                              <SortExpressions>
+                                <SortExpression>
+                                  <Value>=Fields!DocLine_LineNo.Value</Value>
+                                </SortExpression>
+                                <SortExpression>
+                                  <Value>=Fields!EntryNo.Value</Value>
+                                </SortExpression>
+                              </SortExpressions>
+                              <Top>132cm</Top>
+                              <Left>1.588cm</Left>
+                              <Height>1.95cm</Height>
+                              <Width>18cm</Width>
+                              <ZIndex>41</ZIndex>
+                              <Visibility>
+                                <Hidden>=IIF(CStr(Fields!TableType.Value) &gt; "", False, True)</Hidden>
+                              </Visibility>
+                              <Style>
+                                <Border>
+                                  <Style>None</Style>
+                                </Border>
+                              </Style>
+                            </Tablix>
                             <Tablix Name="HISFooterTab">
                               <TablixBody>
                                 <TablixColumns>
@@ -39898,11 +40571,11 @@
                                   <Value>=Fields!EntryNo.Value</Value>
                                 </SortExpression>
                               </SortExpressions>
-                              <Top>132cm</Top>
+                              <Top>134cm</Top>
                               <Left>1.588cm</Left>
                               <Height>2.99cm</Height>
                               <Width>18cm</Width>
-                              <ZIndex>41</ZIndex>
+                              <ZIndex>42</ZIndex>
                               <Visibility>
                                 <Hidden>=IIF(CStr(Fields!TableType.Value) = "",TRUE,FALSE)</Hidden>
                               </Visibility>
@@ -41820,11 +42493,11 @@
                                   </FilterValues>
                                 </Filter>
                               </Filters>
-                              <Top>135cm</Top>
+                              <Top>137cm</Top>
                               <Left>1.588cm</Left>
                               <Height>4cm</Height>
                               <Width>18cm</Width>
-                              <ZIndex>42</ZIndex>
+                              <ZIndex>43</ZIndex>
                               <Visibility>
                                 <Hidden>=IIF(CStr(Fields!TableType.Value) &gt; "", False, True)</Hidden>
                               </Visibility>
@@ -41930,7 +42603,7 @@
                 </FilterValues>
               </Filter>
             </Filters>
-            <Height>139cm</Height>
+            <Height>141cm</Height>
             <Width>19.7cm</Width>
             <Style />
           </Tablix>
@@ -43428,7 +44101,7 @@
                 <Value>=CInt(Fields!EntryNo.Value)</Value>
               </SortExpression>
             </SortExpressions>
-            <Top>139cm</Top>
+            <Top>141cm</Top>
             <Left>1cm</Left>
             <Height>1.9cm</Height>
             <Width>18.4cm</Width>
@@ -43443,7 +44116,7 @@
             </Style>
           </Tablix>
         </ReportItems>
-        <Height>140.9cm</Height>
+        <Height>142.9cm</Height>
         <Style />
       </Body>
       <Width>19.8cm</Width>

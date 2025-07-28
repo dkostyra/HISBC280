@@ -8,6 +8,7 @@ codeunit 50162 HISPurchaseOrderEventSub
         HISMasterDocReportMgt: Codeunit HISMasterDocReportMgt;
         HISMasterDocSingleInstMgt: Codeunit HISMasterDocSingleInstMgt;
 
+        HISAdvPrepaymentPlanCaptionLbl: Label 'Advance Prepayment Plan', Comment = 'Anzahlungsplan';
         HISHeaderAddRefText1Lbl: Label 'Order No.: %1 / %2%3%4', Comment = 'Bestellnr.: %1 / %2%3%4';
         HISHeaderAddRefText2Lbl: Label 'Customer Order No.: %1', Comment = 'Bestellnr. Kunde: %1';
 
@@ -30,6 +31,9 @@ codeunit 50162 HISPurchaseOrderEventSub
             MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_AmountCaptionToken(), '');
             MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_VAT_PrintTotalsToken(), '0');
         end;
+
+        if HISMasterDocSingleInstMgt.GetPrintAdvancePaymentPlan() and (DocumentHeader."KVSADVAdvance Chain No." > 0) then
+            MasterDoc.AddCustomFieldValue('HISAdvPaymentPlanCaption', HISAdvPrepaymentPlanCaptionLbl);
 
         // Check for different JobNos in Lines
         LastJobNo := '';
@@ -108,13 +112,18 @@ codeunit 50162 HISPurchaseOrderEventSub
     // Document Footer
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseOrder, OnDocFooterFinished, '', false, false)]
-    local procedure OnDocFooterFinished(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var MasterDoc: Codeunit "KVSKBAMasterDoc")
+    local procedure OnDocFooterFinished(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var DocumentHeader: Record "Purchase Header"; var MasterDoc: Codeunit "KVSKBAMasterDoc")
     var
         NoOfBlocks: Integer;
         i: Integer;
     begin
         // Add Purchase Order Informations by extended Text block to HIS footer
         CompanyInformation.Get();
+
+        // Add AdvPaymentPlan
+        if HISMasterDocSingleInstMgt.GetPrintAdvancePaymentPlan() and (DocumentHeader."KVSADVAdvance Chain No." > 0) then
+            HISMasterDocReportMgt.AddAdvPaymentPlan(DocumentHeaderBuffer, MasterDoc, DocumentHeader."KVSADVAdvance Chain No.");
+
         if CompanyInformation.HISPurchOrderFooterExtTextCode <> '' then begin
             NoOfBlocks := HISMasterDocReportMgt.FindExtTextBlocks(DocumentHeaderBuffer, CompanyInformation.HISPurchOrderFooterExtTextCode);
             i := 1;
