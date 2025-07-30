@@ -80,6 +80,13 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
                 ApplicationArea = All;
             }
         }
+        addafter("Payment Reference")
+        {
+            field("HISYour Reference"; Rec."Your Reference")
+            {
+                ApplicationArea = All;
+            }
+        }
         addafter("Pmt. Discount Date")
         {
             field("HISRemainingPmt Disc. Possible"; Rec.HISRemainingPmtDiscPossible)

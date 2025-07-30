@@ -8443,6 +8443,31 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISAgilesReplacementMgt - Method CheckMandatoryComment - NamedType CommentIsRequiredErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1229969222 - NamedType 2466953349" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Advance Prepayment Plan</source>
+          <note from="Developer" annotates="general" priority="2">Anzahlungsplan</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISArchivedPurchaseOrderEvtSub - NamedType HISAdvPrepaymentPlanCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1229969222 - NamedType 344507077" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Order No.: %1 / %2%3%4</source>
+          <note from="Developer" annotates="general" priority="2">Bestellnr.: %1 / %2%3%4</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISArchivedPurchaseOrderEvtSub - NamedType HISHeaderAddRefText1Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1229969222 - NamedType 2075412132" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer Order No.: %1</source>
+          <note from="Developer" annotates="general" priority="2">Bestellnr. Kunde: %1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISArchivedPurchaseOrderEvtSub - NamedType HISHeaderAddRefText2Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 273402790 - NamedType 3045764616" size-unit="char" translate="yes" xml:space="preserve">
+          <source>List of Totals</source>
+          <note from="Developer" annotates="general" priority="2">Titelzusammenstellung</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISArchiveSalesQuoteEventSub - NamedType ListOfTotalsCaption</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 273402790 - NamedType 1826446368" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quote Expires After</source>
+          <note from="Developer" annotates="general" priority="2">Angebot gültig bis</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISArchiveSalesQuoteEventSub - NamedType QuoteValidUntilLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 363296194 - Method 3159616604 - NamedType 4184802958" size-unit="char" translate="yes" xml:space="preserve">
           <source>Gültige Werte für Barcodegrössen sind 1, 2, 3, 4 &amp; 5</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -9083,6 +9108,11 @@
           <note from="Developer" annotates="general" priority="2">MwSt. Betrag</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISAdvPaymentVATAmountCaptionLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 544576170 - NamedType 460972812" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Guarantee Statement No.</source>
+          <note from="Developer" annotates="general" priority="2">Bürgschafts- Referenz-Nr. (bitte auf Bürgschaft angeben)</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISGuaranteeStatementNoCaptionLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 544576170 - NamedType 230643915" size-unit="char" translate="yes" xml:space="preserve">
           <source>Internal SHIPMENT</source>
           <note from="Developer" annotates="general" priority="2">Interner LIEFERSCHEIN</note>
@@ -9108,10 +9138,20 @@
           <note from="Developer" annotates="general" priority="2">PACKSCHEIN</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISPackingNoteCaptionLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 544576170 - NamedType 351558882" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Percentage</source>
+          <note from="Developer" annotates="general" priority="2">Prozentsatz</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISPercentageCaptionLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 544576170 - NamedType 3645581947" size-unit="char" translate="yes" xml:space="preserve">
           <source>Qty. delivered</source>
           <note from="Developer" annotates="general" priority="2">Liefermenge</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISQuantityDeliveredCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 544576170 - NamedType 2967861959" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipment/ Efficiency Date</source>
+          <note from="Developer" annotates="general" priority="2">Liefer-/ Leistungsdatum</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISShipmentEfficiencyDateCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 544576170 - NamedType 3019624849" size-unit="char" translate="yes" xml:space="preserve">
           <source>Amount in %1</source>
@@ -9272,6 +9312,11 @@
           <source>You are only allowed to create a purchase %1 as a SUPER-User or as a member of group %2.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISPurch. Header Permission - NamedType C_KVS_PurchHeaderCrErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2009306617 - NamedType 2466953349" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Advance Prepayment Plan</source>
+          <note from="Developer" annotates="general" priority="2">Anzahlungsplan</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISPurchaseOrderEventSub - NamedType HISAdvPrepaymentPlanCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2009306617 - NamedType 344507077" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order No.: %1 / %2%3%4</source>
@@ -24353,10 +24398,15 @@
           <note from="Developer" annotates="general" priority="2">Bundlekomponenten ausblenden</note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBAOrderConfirmation - Control HideBundleComponents - Property Caption</note>
         </trans-unit>
-        <trans-unit id="ReportExtension 654972539 - Control 2955735466 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 3352206349">
+        <trans-unit id="ReportExtension 654972539 - Control 506521640 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 3352206349">
           <source>Hide Prices</source>
           <note from="Developer" annotates="general" priority="2">Preise nicht ausgeben</note>
-          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBAPurchaseOrder - Control HidePrices - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBAPurchaseOrder - Control HISHidePrices - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="ReportExtension 654972539 - Control 4121882059 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 3352206349">
+          <source>Print Advance Payment Plan</source>
+          <note from="Developer" annotates="general" priority="2">Anzahlungsplan drucken</note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBAPurchaseOrder - Control HISPrintAdvPaymentPlan - Property Caption</note>
         </trans-unit>
         <trans-unit id="ReportExtension 486871279 - NamedType 421143921" size-unit="char" translate="yes" xml:space="preserve" al-object-target="ReportExtension 486871279">
           <source>Option print invoiced positions only cannot be combined with option print zero quantity lines.</source>

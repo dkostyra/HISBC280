@@ -33,6 +33,10 @@ pageextension 50026 "HISPurchase Quote" extends "Purchase Quote"
             {
                 ApplicationArea = All;
             }
+            field("HISYour Reference"; Rec."Your Reference")
+            {
+                ApplicationArea = All;
+            }
         }
         addafter("Invoice Details")
         {
