@@ -91,6 +91,13 @@ codeunit 50148 HISSalesInvoiceEventSub
         HISMasterDocReportMgt.AddCertificatePicture(DocumentHeaderBuffer, MasterDoc)
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAKFWSalesInvoiceCust, KVSPSAOnBeforeAddEfficiencyPeriodText, '', false, false)]
+    local procedure KVSPSAOnBeforeAddEfficiencyPeriodText(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentHeader: Record "Sales Invoice Header"; var MasterDoc: Codeunit KVSKBAMasterDoc; var IsHandled: Boolean)
+    begin
+        // Prevent Printing EfficiencyDate in Footer
+        IsHandled := true;
+    end;
+
     // Local functions
 
     local procedure CreateDocumentHeadingHIS(var TempDocHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocHeader: Record "Sales Invoice Header"; var MasterDoc: Codeunit KVSKBAMasterDoc)

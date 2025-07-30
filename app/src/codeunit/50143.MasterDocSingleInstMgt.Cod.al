@@ -10,6 +10,7 @@ codeunit 50143 "HISMasterDocSingleInstMgt"
         GlobalPrintCustomCaption: Boolean;
         GlobalPrintListOfTotals: Boolean;
         GlobalHidePrices: Boolean;
+        GlobalPrintAdvancePaymentPlan: Boolean;
         GlobalPrintInvoicedPositionsOnly: Boolean;
         GlobalShowAdvance: Boolean;
         GlobalQuantityType: Option;
@@ -58,6 +59,16 @@ codeunit 50143 "HISMasterDocSingleInstMgt"
     internal procedure GetHidePrices(): Boolean
     begin
         exit(GlobalHidePrices);
+    end;
+
+    internal procedure SetPrintAdvancePaymentPlan(NewValue: Boolean)
+    begin
+        GlobalPrintAdvancePaymentPlan := NewValue;
+    end;
+
+    internal procedure GetPrintAdvancePaymentPlan(): Boolean
+    begin
+        exit(GlobalPrintAdvancePaymentPlan);
     end;
 
     internal procedure SetPrintInvoicedPositionsOnly(NewValue: Boolean)

@@ -8,4 +8,12 @@ enumextension 50008 HISKVSKBADocumentTableType extends KVSKBADocumentTableType
     {
         Caption = 'HISAdvPaymentsList', Locked = true;
     }
+    value(50002; HISPalletAssignmentTab)
+    {
+        Caption = 'HISPalletAssignmentTab', Locked = true;
+    }
+    value(50003; HISAdvPaymentPlanTab)
+    {
+        Caption = 'HISAdvPaymentPlanTab', Locked = true;
+    }
 }

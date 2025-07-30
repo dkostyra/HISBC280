@@ -8,6 +8,7 @@ codeunit 50162 HISPurchaseOrderEventSub
         HISMasterDocReportMgt: Codeunit HISMasterDocReportMgt;
         HISMasterDocSingleInstMgt: Codeunit HISMasterDocSingleInstMgt;
 
+        HISAdvPrepaymentPlanCaptionLbl: Label 'Advance Prepayment Plan', Comment = 'Anzahlungsplan';
         HISHeaderAddRefText1Lbl: Label 'Order No.: %1 / %2%3%4', Comment = 'Bestellnr.: %1 / %2%3%4';
         HISHeaderAddRefText2Lbl: Label 'Customer Order No.: %1', Comment = 'Bestellnr. Kunde: %1';
 
@@ -30,6 +31,9 @@ codeunit 50162 HISPurchaseOrderEventSub
             MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_AmountCaptionToken(), '');
             MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_VAT_PrintTotalsToken(), '0');
         end;
+
+        if HISMasterDocSingleInstMgt.GetPrintAdvancePaymentPlan() and (DocumentHeader."KVSADVAdvance Chain No." > 0) then
+            MasterDoc.AddCustomFieldValue('HISAdvPaymentPlanCaption', HISAdvPrepaymentPlanCaptionLbl);
 
         // Check for different JobNos in Lines
         LastJobNo := '';
@@ -64,17 +68,6 @@ codeunit 50162 HISPurchaseOrderEventSub
         NoOfBlocks: Integer;
         i: Integer;
     begin
-        // Add Purchase Order Informations by extended Text block to HIS footer
-        CompanyInformation.Get();
-        if CompanyInformation.HISPurchOrderHeaderExtTextCode <> '' then begin
-            NoOfBlocks := HISMasterDocReportMgt.FindExtTextBlocks(DocumentHeaderBuffer, CompanyInformation.HISPurchOrderHeaderExtTextCode);
-            i := 1;
-            while (i <= NoOfBlocks) do begin
-                HISMasterDocReportMgt.AddDocHeaderLine(MasterDoc, DocumentHeaderBuffer, HISMasterDocReportMgt.GetExtTextBlockLine(i));
-                i += 1;
-            end;
-        end;
-
         // Add Certificate Picture, if defined 
         HISMasterDocReportMgt.AddCertificatePicture(DocumentHeaderBuffer, MasterDoc)
     end;
@@ -95,7 +88,7 @@ codeunit 50162 HISPurchaseOrderEventSub
     begin
         if HISMasterDocReportMgt.GetPrintSingleLine(DocumentHeaderBuffer."Report ID") then begin
             HISMasterDocReportMgt.AddVendorItemNoLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."Vendor Item No.");
-            //HISMasterDocReportMgt.AddItemNoLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."No.");
+            HISMasterDocReportMgt.AddItemNoLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."No.");
             HISMasterDocReportMgt.AddDiscountLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."Line Discount %");
         end;
         if HISMasterDocSingleInstMgt.GetPrintJobNoInLines() then
@@ -108,13 +101,18 @@ codeunit 50162 HISPurchaseOrderEventSub
     // Document Footer
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseOrder, OnDocFooterFinished, '', false, false)]
-    local procedure OnDocFooterFinished(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var MasterDoc: Codeunit "KVSKBAMasterDoc")
+    local procedure OnDocFooterFinished(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var DocumentHeader: Record "Purchase Header"; var MasterDoc: Codeunit "KVSKBAMasterDoc")
     var
         NoOfBlocks: Integer;
         i: Integer;
     begin
         // Add Purchase Order Informations by extended Text block to HIS footer
         CompanyInformation.Get();
+
+        // Add AdvPaymentPlan
+        if HISMasterDocSingleInstMgt.GetPrintAdvancePaymentPlan() and (DocumentHeader."KVSADVAdvance Chain No." > 0) then
+            HISMasterDocReportMgt.AddAdvPaymentPlan(DocumentHeaderBuffer, MasterDoc, DocumentHeader."KVSADVAdvance Chain No.");
+
         if CompanyInformation.HISPurchOrderFooterExtTextCode <> '' then begin
             NoOfBlocks := HISMasterDocReportMgt.FindExtTextBlocks(DocumentHeaderBuffer, CompanyInformation.HISPurchOrderFooterExtTextCode);
             i := 1;
@@ -234,6 +232,7 @@ codeunit 50162 HISPurchaseOrderEventSub
                 TempDocHeaderBuffer.HISGetHomePage(),
                 TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
+        // Special 2 Col Heading for Intralogistics
         if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Intralogistics then begin
             Textbuffer1 := GetOrderNoAddition(DocHeader);
             if Textbuffer1 <> '' then
@@ -245,6 +244,9 @@ codeunit 50162 HISPurchaseOrderEventSub
               Textbuffer1, TempDocHdgBuffer.FormatBold(),
               Textbuffer2, TempDocHdgBuffer.FormatBold(), '', '', '', '', '', '');
         end;
+
+        // Add Heading line, if defined
+        HISMasterDocReportMgt.AddPurchDocHeadingText(TempDocHeaderBuffer, CompanyInformation, MasterDoc);
     end;
 
     local procedure GetOrderNoAddition(PurchaseHeader: Record "Purchase Header"): Text[20];
