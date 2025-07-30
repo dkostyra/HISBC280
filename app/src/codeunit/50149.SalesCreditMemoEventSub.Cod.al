@@ -39,18 +39,18 @@ codeunit 50149 HISSalesCreditMemoEventSub
 
     // Document Footer
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAKFWSalesCreditMemoCust, KVSPSAOnBeforeAddEfficiencyPeriodText, '', false, false)]
-    local procedure KVSPSAOnBeforeAddEfficiencyPeriodText(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentHeader: Record "Sales Cr.Memo Header"; var MasterDoc: Codeunit KVSKBAMasterDoc; var IsHandled: Boolean)
-    begin
-        // Prevent Printing EfficiencyDate in Footer
-        IsHandled := true;
-    end;
-
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesCreditMemo, OnDocFooterFinished, '', false, false)]
     local procedure OnDocFooterFinished(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var MasterDoc: Codeunit "KVSKBAMasterDoc")
     begin
         // Add Certificate Picture, if defined 
         HISMasterDocReportMgt.AddCertificatePicture(DocumentHeaderBuffer, MasterDoc)
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAKFWSalesCreditMemoCust, KVSPSAOnBeforeAddEfficiencyPeriodText, '', false, false)]
+    local procedure KVSPSAOnBeforeAddEfficiencyPeriodText(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentHeader: Record "Sales Cr.Memo Header"; var MasterDoc: Codeunit KVSKBAMasterDoc; var IsHandled: Boolean)
+    begin
+        // Prevent Printing EfficiencyDate in Footer
+        IsHandled := true;
     end;
 
     // Local functions

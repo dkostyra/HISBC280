@@ -976,7 +976,7 @@
 	Code.GetHeadingFormat(Code.GetLineDataDirect(Fields!LineFields.Value, "DocHeading_Col1Format"),4)))</Value>
                                                         <Style>
                                                           <FontFamily>=Code.GetDefaultFont()</FontFamily>
-                                                          <FontSize>=Code.GetDefaultFontSize(-1)</FontSize>
+                                                          <FontSize>=Code.GetDefaultFontSize(0)</FontSize>
                                                           <FontWeight>=Code.GetHeadingFormat2(Fields!LineFields.Value, "DocHeading_Col1Format", 1)</FontWeight>
                                                         </Style>
                                                       </TextRun>
@@ -1155,6 +1155,7 @@
                                       <Value>=Fields!EntryNo.Value</Value>
                                     </SortExpression>
                                   </SortExpressions>
+                                  <Top>1cm</Top>
                                   <Left>0.588cm</Left>
                                   <Height>0.95cm</Height>
                                   <Width>18cm</Width>
@@ -1458,7 +1459,6 @@
                                       <Value>=Fields!EntryNo.Value</Value>
                                     </SortExpression>
                                   </SortExpressions>
-                                  <Top>1cm</Top>
                                   <Left>0.588cm</Left>
                                   <Height>0.95cm</Height>
                                   <Width>18cm</Width>
@@ -4339,7 +4339,7 @@
                                                   </TextRun>
                                                 </TextRuns>
                                                 <Style>
-                                                  <TextAlign>Right</TextAlign>
+                                                  <TextAlign>Left</TextAlign>
                                                 </Style>
                                               </Paragraph>
                                             </Paragraphs>
@@ -6202,7 +6202,7 @@
                                                   </TextRun>
                                                 </TextRuns>
                                                 <Style>
-                                                  <TextAlign>Center</TextAlign>
+                                                  <TextAlign>Right</TextAlign>
                                                 </Style>
                                               </Paragraph>
                                             </Paragraphs>
@@ -6236,7 +6236,7 @@
                                                   </TextRun>
                                                 </TextRuns>
                                                 <Style>
-                                                  <TextAlign>Center</TextAlign>
+                                                  <TextAlign>Left</TextAlign>
                                                 </Style>
                                               </Paragraph>
                                             </Paragraphs>
@@ -39614,7 +39614,6 @@
                                               <PaddingBottom>1pt</PaddingBottom>
                                             </Style>
                                           </Textbox>
-                                          <rd:Selected>true</rd:Selected>
                                         </CellContents>
                                       </TablixCell>
                                       <TablixCell>
@@ -39853,7 +39852,6 @@
                                               <PaddingBottom>1pt</PaddingBottom>
                                             </Style>
                                           </Textbox>
-                                          <rd:Selected>true</rd:Selected>
                                         </CellContents>
                                       </TablixCell>
                                       <TablixCell>

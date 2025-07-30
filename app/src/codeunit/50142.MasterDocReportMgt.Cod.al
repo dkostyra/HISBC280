@@ -336,13 +336,33 @@ codeunit 50142 HISMasterDocReportMgt
         exit;
     end;
 
-    procedure AddDocHeaderLine(var MasterDoc: Codeunit KVSKBAMasterDoc; TempKVSKBADocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer; HeaderText: Text)
+    procedure AddPurchDocHeadingText(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var CompanyInformation: Record "Company Information"; var MasterDoc: Codeunit "KVSKBAMasterDoc")
+    var
+        NoOfBlocks: Integer;
+        i: Integer;
+    begin
+        // Add Purchase Heading Informations by extended Text block to HIS heading
+        CompanyInformation.Get();
+        if CompanyInformation.HISPurchOrderHeaderExtTextCode <> '' then begin
+            NoOfBlocks := FindExtTextBlocks(DocumentHeaderBuffer, CompanyInformation.HISPurchOrderHeaderExtTextCode);
+            i := 1;
+            while (i <= NoOfBlocks) do begin
+                AddDocHeadingLine(MasterDoc, DocumentHeaderBuffer, GetExtTextBlockLine(i));
+                i += 1;
+            end;
+        end;
+    end;
+
+    procedure AddDocHeadingLine(var MasterDoc: Codeunit KVSKBAMasterDoc; TempKVSKBADocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer; HeaderText: Text)
     var
         TempKVSKBADocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary;
+        TempDocHdgBuffer: Record KVSKBADocumentHeadingBuffer temporary;
     begin
-        // Add Header Line
-        MasterDoc.AddDocHeaderLine(TempKVSKBADocumentHeaderBuffer, HeaderText,
-        KVSKBADocumentLineFormat.GetLineFormatDefault(TempKVSKBADocumentHeaderBuffer."Report ID", KVSKBADocumentLineFormat."Line Type"::DocHeaderLine), TempKVSKBADocumentLineBuffer."Text Type"::"Long Text");
+        // Add Heading Line
+        // MasterDoc.AddDocHeaderLine(TempKVSKBADocumentHeaderBuffer, HeaderText,
+        //     KVSKBADocumentLineFormat.GetLineFormatDefault(TempKVSKBADocumentHeaderBuffer."Report ID", KVSKBADocumentLineFormat."Line Type"::DocHeaderLine), TempKVSKBADocumentLineBuffer."Text Type"::"Long Text");
+        MasterDoc.AddDocHeading(TempKVSKBADocumentHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingLine1,
+              HeaderText, TempDocHdgBuffer.FormatNormal(), '', '', '', '', '', '', '', '');
     end;
 
 

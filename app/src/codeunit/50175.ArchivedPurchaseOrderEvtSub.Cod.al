@@ -68,17 +68,6 @@ codeunit 50175 HISArchivedPurchaseOrderEvtSub
         NoOfBlocks: Integer;
         i: Integer;
     begin
-        // Add Purchase Order Informations by extended Text block to HIS footer
-        CompanyInformation.Get();
-        if CompanyInformation.HISPurchOrderHeaderExtTextCode <> '' then begin
-            NoOfBlocks := HISMasterDocReportMgt.FindExtTextBlocks(DocumentHeaderBuffer, CompanyInformation.HISPurchOrderHeaderExtTextCode);
-            i := 1;
-            while (i <= NoOfBlocks) do begin
-                HISMasterDocReportMgt.AddDocHeaderLine(MasterDoc, DocumentHeaderBuffer, HISMasterDocReportMgt.GetExtTextBlockLine(i));
-                i += 1;
-            end;
-        end;
-
         // Add Certificate Picture, if defined 
         HISMasterDocReportMgt.AddCertificatePicture(DocumentHeaderBuffer, MasterDoc)
     end;
@@ -243,6 +232,7 @@ codeunit 50175 HISArchivedPurchaseOrderEvtSub
                 TempDocHeaderBuffer.HISGetHomePage(),
                 TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
+        // Special 2 Col Heading for Intralogistics
         if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Intralogistics then begin
             Textbuffer1 := GetOrderNoAddition(DocHeader);
             if Textbuffer1 <> '' then
@@ -254,6 +244,9 @@ codeunit 50175 HISArchivedPurchaseOrderEvtSub
               Textbuffer1, TempDocHdgBuffer.FormatBold(),
               Textbuffer2, TempDocHdgBuffer.FormatBold(), '', '', '', '', '', '');
         end;
+
+        // Add Heading line, if defined
+        HISMasterDocReportMgt.AddPurchDocHeadingText(TempDocHeaderBuffer, CompanyInformation, MasterDoc);
     end;
 
     local procedure GetOrderNoAddition(PurchaseHeader: Record "Purchase Header Archive"): Text[20];

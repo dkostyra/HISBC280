@@ -64,17 +64,6 @@ codeunit 50170 HISBlanketPurchOrderEventSub
         NoOfBlocks: Integer;
         i: Integer;
     begin
-        // Add Purchase Order Informations by extended Text block to HIS footer
-        CompanyInformation.Get();
-        if CompanyInformation.HISPurchOrderHeaderExtTextCode <> '' then begin
-            NoOfBlocks := HISMasterDocReportMgt.FindExtTextBlocks(DocumentHeaderBuffer, CompanyInformation.HISPurchOrderHeaderExtTextCode);
-            i := 1;
-            while (i <= NoOfBlocks) do begin
-                HISMasterDocReportMgt.AddDocHeaderLine(MasterDoc, DocumentHeaderBuffer, HISMasterDocReportMgt.GetExtTextBlockLine(i));
-                i += 1;
-            end;
-        end;
-
         // Add Certificate Picture, if defined 
         HISMasterDocReportMgt.AddCertificatePicture(DocumentHeaderBuffer, MasterDoc)
     end;
@@ -95,7 +84,7 @@ codeunit 50170 HISBlanketPurchOrderEventSub
     begin
         if HISMasterDocReportMgt.GetPrintSingleLine(DocumentHeaderBuffer."Report ID") then begin
             HISMasterDocReportMgt.AddVendorItemNoLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."Vendor Item No.");
-            //HISMasterDocReportMgt.AddItemNoLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."No.");
+            HISMasterDocReportMgt.AddItemNoLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."No.");
             HISMasterDocReportMgt.AddDiscountLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."Line Discount %");
         end;
         if HISMasterDocSingleInstMgt.GetPrintJobNoInLines() then
@@ -234,6 +223,7 @@ codeunit 50170 HISBlanketPurchOrderEventSub
                 TempDocHeaderBuffer.HISGetHomePage(),
                 TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
+        // Special 2 Col Heading for Intralogistics
         if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Intralogistics then begin
             Textbuffer1 := GetOrderNoAddition(DocHeader);
             if Textbuffer1 <> '' then
@@ -245,6 +235,9 @@ codeunit 50170 HISBlanketPurchOrderEventSub
               Textbuffer1, TempDocHdgBuffer.FormatBold(),
               Textbuffer2, TempDocHdgBuffer.FormatBold(), '', '', '', '', '', '');
         end;
+
+        // Add Heading line, if defined
+        HISMasterDocReportMgt.AddPurchDocHeadingText(TempDocHeaderBuffer, CompanyInformation, MasterDoc);
     end;
 
     local procedure GetOrderNoAddition(PurchaseHeader: Record "Purchase Header"): Text[20];
