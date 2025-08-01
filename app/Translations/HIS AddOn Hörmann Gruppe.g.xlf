@@ -22993,6 +22993,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSales Header Archive - Field HISFinish Entry - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 3437063961 - Field 1028300804 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1948788855">
+          <source>Shipping Contact </source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSales Header Archive - Field HISShipping Contact - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 3437063961 - Field 3140320360 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1948788855">
           <source>Unp. Document to archive in ECM</source>
           <note from="Developer" annotates="general" priority="2"></note>

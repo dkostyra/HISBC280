@@ -18,6 +18,11 @@ tableextension 50083 "HISSales Header Archive" extends "Sales Header Archive"
             DataClassification = CustomerContent;
             TableRelation = "HISCompany Location".Code;
         }
+        field(50023; "HISShipping Contact"; text[100])
+        {
+            Caption = 'Shipping Contact ';
+            DataClassification = CustomerContent;
+        }
         field(95000; "HISUnpDocument to archive ECM"; Boolean)
         {
             Caption = 'Unp. Document to archive in ECM';
