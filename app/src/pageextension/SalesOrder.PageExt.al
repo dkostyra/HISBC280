@@ -27,17 +27,26 @@ pageextension 50021 "HISSales Order" extends "Sales Order"
             group(HISShippinginformation)
             {
                 Caption = 'Shippinginformation';
-
-                field("HISShipping Contact"; Rec."HISShipping Contact")
+                group(HISContactGroup)
                 {
-                    ApplicationArea = All;
+                    ShowCaption = false;
+                    field("HISShipping Contact"; Rec."HISShipping Contact")
+                    {
+                        ApplicationArea = All;
+                    }
                 }
-                part(HISPalletallocation; "HISJob Shipment Pallet Line")
+                group(HISPalletLocation)
                 {
-                    ApplicationArea = All;
                     Caption = 'Pallet allocation';
-                    SubPageLink = "Document Type" = const("Sales Order"),
+                    ShowCaption = false;
+                    part(HISPalletallocation; "HISJob Shipment Pallet Line")
+                    {
+                        ApplicationArea = All;
+
+                        SubPageLink = "Document Type" = const("Sales Order"),
                               "Document No." = field("No.");
+
+                    }
                 }
             }
         }
