@@ -2,6 +2,11 @@ pageextension 50021 "HISSales Order" extends "Sales Order"
 {
     layout
     {
+        modify(KVSKBADispatchPackageSubPage)
+        {
+            Visible = false;
+        }
+
         addafter("VAT Bus. Posting Group")
         {
             field("HISPost ClosingInvoice"; Rec."KVSADVPost ClosingInvoice")
@@ -15,6 +20,25 @@ pageextension 50021 "HISSales Order" extends "Sales Order"
             field("HISFinish Entry"; Rec."HISFinish Entry")
             {
                 ApplicationArea = All;
+            }
+        }
+        addafter("Shipping and Billing")
+        {
+            group(HISShippinginformation)
+            {
+                Caption = 'Shippinginformation';
+
+                field("HISShipping Contact"; Rec."HISShipping Contact")
+                {
+                    ApplicationArea = All;
+                }
+                part(HISPalletallocation; "HISJob Shipment Pallet Line")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Pallet allocation';
+                    SubPageLink = "Document Type" = const("Sales Order"),
+                              "Document No." = field("No.");
+                }
             }
         }
     }
