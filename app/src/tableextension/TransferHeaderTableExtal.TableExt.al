@@ -31,7 +31,9 @@ tableextension 50019 "HISTransferHeader.TableExt.al" extends "Transfer Header"
             var
                 ShipToAddress: Record "Ship-to Address";
             begin
-                if ShipToAddress.Get("HISShip-to Customer No.") then begin
+                ShipToAddress.SetRange("Customer No.", "HISShip-to Customer No.");
+                ShipToAddress.SetRange(Code, "HISShip-to Customer Address");
+                if ShipToAddress.FindFirst() then begin
                     Rec."Transfer-to Name" := ShipToAddress.Name;
                     Rec."Transfer-to Name 2" := ShipToAddress."Name 2";
                     Rec."Transfer-to Address" := ShipToAddress.Address;

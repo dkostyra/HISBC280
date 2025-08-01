@@ -18068,6 +18068,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPosted Sales Invoices - Action HISNewAudit - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 78594613 - Control 793253944 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3373253667">
+          <source>Shippinginformation</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPosted Sales shipment - Control HISShippinginformation - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 78594613 - Control 60103446 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3373253667">
+          <source>Pallet allocation</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPosted Sales shipment - Control HISPalletallocation - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1578689132 - Action 1364969685 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1840709038">
           <source>New Audit</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -18463,6 +18473,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Quote Archive - Control HISSystemModifiedBy - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3278491407 - Control 793253944 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1555938241">
+          <source>Shippinginformation</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Return Order - Control HISShippinginformation - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3278491407 - Control 60103446 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1555938241">
+          <source>Pallet allocation</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Return Order - Control HISPalletallocation - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 854823594 - Control 340646139 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4042331808">
           <source>Workflow</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -18607,6 +18627,16 @@
           <source>Create Job Shipment</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSales Order - Action HISCreateJobShipment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 4140100912 - Control 793253944 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
+          <source>Shippinginformation</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSales Order - Control HISShippinginformation - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 4140100912 - Control 60103446 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
+          <source>Pallet allocation</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSales Order - Control HISPalletallocation - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 4014226378 - Control 1961926995 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1636789000">
           <source>Do not print Shipping Address</source>
@@ -22933,6 +22963,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSales Header - Field HISFinish Entry - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2401270727 - Field 1028300804 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>Shipping Contact </source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSales Header - Field HISShipping Contact - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2401270727 - Field 3140320360 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
           <source>Unp. Document to archive in ECM</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -22997,6 +23032,11 @@
           <source>Document Archived</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSales Shipment Header - Field HISDocument Archived - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3175025927 - Field 1028300804 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3118382297">
+          <source>Shipping Contact </source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSales Shipment Header - Field HISShipping Contact - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3535036216 - Field 3265901135 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Customer Reference</source>
@@ -24217,6 +24257,31 @@
           <source>Word</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISSaveAsFileType - EnumValue Word - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4244325895 - EnumValue 244804602 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Internal Project Order</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISShipm. Pallet Line DocType - EnumValue Internal Job Order - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4244325895 - EnumValue 3028905041 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Project Shipment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISShipm. Pallet Line DocType - EnumValue Job Shipment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4244325895 - EnumValue 1555938241 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Return Order</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISShipm. Pallet Line DocType - EnumValue Purchase Return Order - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4244325895 - EnumValue 1673401186 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Order</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISShipm. Pallet Line DocType - EnumValue Sales Order - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4244325895 - EnumValue 2746818404 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales Shipment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISShipm. Pallet Line DocType - EnumValue Sales Shipment - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2720495484 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Status Signal</source>
