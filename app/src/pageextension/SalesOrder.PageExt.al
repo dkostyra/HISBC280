@@ -22,19 +22,19 @@ pageextension 50021 "HISSales Order" extends "Sales Order"
                 ApplicationArea = All;
             }
         }
+        addafter("Completely Shipped")
+        {
+            field("HISShipping Contact"; Rec."HISShipping Contact")
+            {
+                ApplicationArea = All;
+            }
+        }
         addafter("Shipping and Billing")
         {
             group(HISShippinginformation)
             {
                 Caption = 'Shippinginformation';
-                group(HISContactGroup)
-                {
-                    ShowCaption = false;
-                    field("HISShipping Contact"; Rec."HISShipping Contact")
-                    {
-                        ApplicationArea = All;
-                    }
-                }
+                ShowCaption = false;
                 group(HISPalletLocation)
                 {
                     Caption = 'Pallet allocation';

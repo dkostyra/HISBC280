@@ -1,4 +1,4 @@
-tableextension 50067 HISTransferRecptLine extends "Transfer Receipt Line"
+tableextension 50077 "HISTransfer Shipment Line" extends "Transfer Shipment Line"
 {
     fields
     {
@@ -13,6 +13,16 @@ tableextension 50067 HISTransferRecptLine extends "Transfer Receipt Line"
             Caption = 'Ship-to Address Code';
             DataClassification = CustomerContent;
             TableRelation = "Ship-to Address" where("Customer No." = field("HISShip-to Customer No."));
+        }
+        field(50002; "HISKVSPSATo-Do No."; Code[20])
+        {
+            Caption = 'To-Do No.';
+            DataClassification = CustomerContent;
+        }
+        field(50010; "HISPosition No."; code[20])
+        {
+            Caption = 'Position No.';
+            DataClassification = CustomerContent;
         }
     }
 }

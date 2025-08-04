@@ -19,5 +19,10 @@ tableextension 50065 HISTransferLine extends "Transfer Line"
             Caption = 'To-Do No.';
             DataClassification = CustomerContent;
         }
+        field(50010; "HISPosition No."; code[20])
+        {
+            Caption = 'Position No.';
+            DataClassification = CustomerContent;
+        }
     }
 }
