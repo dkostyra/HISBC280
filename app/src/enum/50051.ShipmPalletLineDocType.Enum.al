@@ -21,4 +21,8 @@ enum 50051 "HISShipm. Pallet Line DocType"
     {
         Caption = 'Purchase Return Order';
     }
+    value(8; "Purchase Return Shipment")
+    {
+        Caption = 'Purchase Return Shipment';
+    }
 }

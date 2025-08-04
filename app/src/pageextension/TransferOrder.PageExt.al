@@ -36,4 +36,21 @@ pageextension 50154 HISTransferOrder extends "Transfer Order"
             }
         }
     }
+    actions
+    {
+        Addafter("F&unctions")
+        {
+            action(HISHisSetPosNo)
+            {
+                ApplicationArea = All;
+                Caption = 'Do Position Numbering';
+                Image = Replan;
+
+                trigger OnAction()
+                begin
+                    Rec.NumberingPositionNoLines(Rec, true);
+                end;
+            }
+        }
+    }
 }
