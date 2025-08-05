@@ -28,6 +28,11 @@ tableextension 50011 "HISSales Header" extends "Sales Header"
             DataClassification = CustomerContent;
             TableRelation = "HISCompany Location".Code;
         }
+        field(50023; "HISShipping Contact"; text[100])
+        {
+            Caption = 'Shipping Contact ';
+            DataClassification = CustomerContent;
+        }
         field(95000; "HISUnpDocument to archive ECM"; Boolean)
         {
             Caption = 'Unp. Document to archive in ECM';

@@ -35,6 +35,8 @@ permissionset 50000 HISAllHISObjects
         tabledata "HISAudit Work Package Filter" = RIMD,
         table "HISBusiness Area" = X,
         tabledata "HISBusiness Area" = RIMD,
+        table "HISCode 128 39" = X,
+        tabledata "HISCode 128 39" = RMID,
         table "HISCompany Location" = X,
         tabledata "HISCompany Location" = RIMD,
         table "HISCost Center Responsibility" = X,

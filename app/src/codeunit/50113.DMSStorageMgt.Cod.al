@@ -63,7 +63,7 @@ codeunit 50113 HISDMSStorageMgt
             Database::"KVSADVAdvance Planning Entry":
                 case dataSourceFunction of
                     dataSourceFunction::KVSGetAdvPlanNoForJobAndExtNo:
-                        GetAdvPlanEntriesForJobAndCustRefNo(SourceRecord, result);
+                        AddAdvPlaceHolderToValue(result, SourceRecord);
                     else
                         exit;
                 end;
@@ -138,10 +138,11 @@ codeunit 50113 HISDMSStorageMgt
         Result := Resource.Name;
     end;
 
-    local procedure GetAdvPlanEntriesForJobAndCustRefNo(var SourceTable: RecordRef; var Result: Text)
+    local procedure GetAdvPlanEntriesForJobAndCustRefNo(var SourceTable: RecordRef; var Tags: Dictionary of [Text, Text]);
     var
         RelatedAdvancePlanningEntry: Record "KVSADVAdvance Planning Entry";
         AdvancePlanningEntry: Record "KVSADVAdvance Planning Entry";
+        Result: Text;
     begin
         SourceTable.SetTable(AdvancePlanningEntry);
         RelatedAdvancePlanningEntry.SetRange("Advance Chain Entry No.", AdvancePlanningEntry."Advance Chain Entry No.");
@@ -151,6 +152,8 @@ codeunit 50113 HISDMSStorageMgt
         repeat
             AddValueToResult(Result, Format(RelatedAdvancePlanningEntry."Entry No."));
         until RelatedAdvancePlanningEntry.Next() = 0;
+
+        Tags.Set(DocStorageSetup."HISKVSTag for Advance No", Result);
     end;
 
     local procedure GetCustomerNo(var SourceTable: RecordRef; var Result: Text)
@@ -261,6 +264,72 @@ codeunit 50113 HISDMSStorageMgt
             exit;
 
         exit(Vendor.Name);
+    end;
+
+    local procedure AddAdvPlaceHolderToValue(var Result: Text; var SourceTable: RecordRef)
+    var
+        AdvPlanningEntry: Record "KVSADVAdvance Planning Entry";
+    begin
+        SourceTable.SetTable(AdvPlanningEntry);
+        Result := Format(AdvPlanningEntry."Advance Chain Entry No.") + DocStorageSetup."Multivalue Separator" + Format(AdvPlanningEntry."Entry No.");
+    end;
+
+    local procedure UpdateTagsToReplace(var Tags: Dictionary of [Text, Text])
+    var
+        AdvPlaningEntry: Record "KVSADVAdvance Planning Entry";
+        DocumentTypeTag: Record KVSDMSArchivingTagCode;
+        SourceRecord: RecordRef;
+        TagValue: Text;
+    begin
+        GetDocStorageSetup();
+        DocStorageSetup.TestField("HIS Sel. List Ent. Contr.");
+        DocStorageSetup.TestField("HISKVSTag for Document Type");
+        DocStorageSetup.TestField("HIS Doc. Type Selection List");
+        DocStorageSetup.TestField("HISKVSTag for Advance No");
+        if not GetSourceRecord(Tags, SourceRecord) then
+            exit;
+
+        DocumentTypeTag.Get(DocStorageSetup."HISKVSTag for Document Type");
+        if Tags.ContainsKey(DocumentTypeTag.Description) then begin
+            TagValue := Tags.Get(DocumentTypeTag.Description);
+            DocStorageSetup.CalcFields("HIS Sel. List Ent. Contr. Name");
+            if (TagValue = DocStorageSetup."HIS Sel. List Ent. Contr. Name") then begin
+                GetAdvPlanEntriesForJobAndCustRefNo(SourceRecord, Tags);
+                exit;
+            end;
+        end;
+
+        SourceRecord.SetTable(AdvPlaningEntry);
+        Tags.Set(DocStorageSetup."HISKVSTag for Advance No", Format(AdvPlaningEntry."Entry No."));
+    end;
+
+    local procedure GetSourceRecord(Tags: Dictionary of [Text, Text]; var SourceRecord: RecordRef): Boolean
+    var
+        AdvPlanningEntry: Record "KVSADVAdvance Planning Entry";
+        AdvPlanTag: Record KVSDMSArchivingTagCode;
+        PlaceHolderValueList: List of [Text];
+        PlaceHolderValue: Text;
+        ChainNo: Text;
+        EntryNo: Text;
+    begin
+        AdvPlanTag.Get(DocStorageSetup."HISKVSTag for Advance No");
+        if not Tags.ContainsKey(AdvPlanTag.Description) then
+            exit(false);
+
+        PlaceHolderValue := Tags.Get(AdvPlanTag.Description);
+        PlaceHolderValueList := PlaceHolderValue.Split(DocStorageSetup."Multivalue Separator");
+
+        if not PlaceHolderValueList.Get(1, ChainNo) then
+            exit(false);
+
+        if not PlaceHolderValueList.Get(2, EntryNo) then
+            exit(false);
+
+        if not AdvPlanningEntry.Get(ChainNo, EntryNo) then
+            exit(false);
+
+        SourceRecord.GetTable(AdvPlanningEntry);
+        exit(true);
     end;
     #endregion
     #region GetTransaction
@@ -783,6 +852,12 @@ codeunit 50113 HISDMSStorageMgt
 
         UpdateTagsForAdvancePlanningEntry(xRec);
         UpdateTagsForAdvancePlanningEntry(Rec);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSDMSDocumentStorageProcessor, 'OnAfterShowEditManuallyTagsForFile', '', true, false)]
+    local procedure UpdateTagsToReplaceDocumentStorageProcessorOnAfterShowEditManuallyTagsForFile(var Tags: Dictionary of [Text, Text])
+    begin
+        UpdateTagsToReplace(Tags);
     end;
     #endregion
 }

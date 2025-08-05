@@ -9,7 +9,12 @@ codeunit 50070 "HISExt. Post Job Document"
     begin
         // Transfer Job Shipment Pallet Line
         JobShipmentPalletLine.Reset();
-        JobShipmentPalletLine.SetRange("Document Type", JobDocumentHeaderVar."Document Type");
+        case JobDocumentHeaderVar."Document Type" of
+            JobDocumentHeaderVar."Document Type"::"Internal Job Order":
+                JobShipmentPalletLine.SetRange("Document Type", JobShipmentPalletLine."Document Type"::"Internal Job Order");
+            JobDocumentHeaderVar."Document Type"::"Job Shipment":
+                JobShipmentPalletLine.SetRange("Document Type", JobShipmentPalletLine."Document Type"::"Job Shipment");
+        end;
         JobShipmentPalletLine.SetRange("Document No.", JobDocumentHeaderVar."No.");
         if not JobShipmentPalletLine.FindSet(false) then
             exit;

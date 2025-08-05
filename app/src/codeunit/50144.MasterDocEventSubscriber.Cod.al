@@ -87,6 +87,7 @@ codeunit 50144 HISMasterDocEventSubscriber
         Sender.AddCustomFieldValue('HISLayoutVariant', Format(GlobalCompanyInformation.HISMasterDocLayoutVariant, 0, 2));
         Sender.AddCustomFieldValue('HISFooterVariant', Format(GlobalCompanyInformation.HISMasterDocFooterVariant, 0, 2));
         Sender.AddCustomFieldValue('HISMasterDocLogoPaddingLeft', Format(GlobalCompanyInformation.HISMasterDocLogoPaddingLeft) + 'mm');
+        Sender.AddCustomFieldValue('HISPrintAddAddressesBeforeDocLine', Format(GlobalCompanyInformation.HISPrintAddAddrBeforeDocLine, 0, 2));
 
         case GlobalCompanyInformation.HISMasterDocLayoutVariant of
             GlobalCompanyInformation.HISMasterDocLayoutVariant::Warnsysteme:
@@ -139,4 +140,16 @@ codeunit 50144 HISMasterDocEventSubscriber
             KVSKBAMasterDocumentWizard.Insert();
         end;
     end;
+
+    // General Printing Events
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::ReportManagement, OnAfterSubstituteReport, '', false, false)]
+    local procedure OnAfterSubstituteReport(ReportId: Integer)
+    var
+        DocumentDispSingleInstance: Codeunit KVSKBADocDispSingleInstance;
+    begin
+        // Reset MasterDoc Settings
+        if ReportId in [Report::"KVSPSAUnposted Job - Shipment", Report::"KVSPSAPosted Job - Shipment"] then
+            DocumentDispSingleInstance.SetRequestPageAlreadyOpen(false);
+    end;
+
 }
