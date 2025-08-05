@@ -83,7 +83,10 @@ codeunit 50168 HISHandymanMgt
         InbOrderMaterialLine.SetFilter(HISProcessed, '=%1', false);
         if InbOrderMaterialLine.FindSet() then begin
             repeat
-                CreateJobJournalLine(InbOrderMaterialLine, InboundOrderHeader, Job, GlobalHandymanSettings.MiscellaniousItemsNumber);
+                if InboundOrderHeader.OrderType = '10' then
+                    CreateJobJournalLineForBudgetLine(InbOrderMaterialLine, InboundOrderHeader, Job)
+                else
+                    CreateJobJournalLine(InbOrderMaterialLine, InboundOrderHeader, Job, GlobalHandymanSettings.MiscellaniousItemsNumber);
             until InbOrderMaterialLine.Next() = 0;
             Message(JobJournalLinesPostedLbl);
         end;
@@ -245,7 +248,6 @@ codeunit 50168 HISHandymanMgt
         else
             GetJobPSPLine(JobPSPLine, Job."No.", CopyStr(InboundOrderHeader.Address1, 1, 20), Enum::HISHandymanWorkPackageType::Material);
 
-
         JobJournalLine.Init();
         if InbOrderMaterialLine.ItemNo = MiscellaneousItem then
             JobJournalLine."Entry Type" := JobJournalLine."Entry Type"::Sale
@@ -266,6 +268,41 @@ codeunit 50168 HISHandymanMgt
         JobJournalLine.Validate("Unit Price", InbOrderMaterialLine.CustomerPrice);
         if InbOrderMaterialLine.ItemNo = MiscellaneousItem then
             JobJournalLine.Validate("Unit Cost (LCY)", 0);
+        JobJournalLine."Unit of Measure Code" := InbOrderMaterialLine.Unit;
+        JobJournalLine.Validate("Location Code", CopyStr(InbOrderMaterialLine.StoreNo, 1, 10));
+        JobJournalLine.Description := CopyStr(InbOrderMaterialLine.Description3, 1, 100);
+
+        JobJnlPostLine.Run(JobJournalLine);
+
+        InbOrderMaterialLine.HISProcessed := true;
+        InbOrderMaterialLine.Modify();
+    end;
+
+    local procedure CreateJobJournalLineForBudgetLine(InbOrderMaterialLine: Record "GSG Inb. Order Material Line"; InboundOrderHeader: Record "GSG Inbound Order Header"; Job: Record Job)
+    var
+        JobBudgetLine: Record "KVSPSA Job Budget Line";
+        JobJournalLine: Record "Job Journal Line";
+        JobJnlPostLine: Codeunit "Job Jnl.-Post Line";
+    begin
+        JobBudgetLine.SetRange("To-Do No.", InbOrderMaterialLine.Phase);
+        JobBudgetLine.FindFirst();
+
+        JobJournalLine.Init();
+        JobJournalLine."Entry Type" := JobJournalLine."Entry Type"::Usage;
+        JobJournalLine.Validate("Job No.", Job."No.");
+        JobJournalLine."KVSPSAWork Package Code" := JobBudgetLine."Work Package Code";
+        JobJournalLine."KVSPSATo-Do No.19" := JobBudgetLine."To-Do No.";
+        JobJournalLine."KVSPSAPhase Code" := JobBudgetLine."Phase Code";
+        JobJournalLine."KVSPSAStep Code" := JobBudgetLine."Step Code";
+        JobJournalLine."KVSPSATask Code" := JobBudgetLine."Task Code";
+        JobJournalLine."Document No." := Format(InboundOrderHeader.HSID);
+        JobJournalLine."Posting Date" := Today;
+        JobJournalLine."Document Date" := Today;
+        JobJournalLine."KVSPSAEfficiency Date" := InbOrderMaterialLine.Date3;
+        JobJournalLine.Type := JobJournalLine.Type::Item;
+        JobJournalLine.Validate("No.", InbOrderMaterialLine.ItemNo);
+        JobJournalLine.Validate(Quantity, InbOrderMaterialLine.Quantity);
+        JobJournalLine.Validate("Unit Price", InbOrderMaterialLine.CustomerPrice);
         JobJournalLine."Unit of Measure Code" := InbOrderMaterialLine.Unit;
         JobJournalLine.Validate("Location Code", CopyStr(InbOrderMaterialLine.StoreNo, 1, 10));
         JobJournalLine.Description := CopyStr(InbOrderMaterialLine.Description3, 1, 100);

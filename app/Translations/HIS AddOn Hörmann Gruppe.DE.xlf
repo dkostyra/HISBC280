@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
   <file datatype="xml" source-language="en-US" target-language="de-DE" original="HIS AddOn Hörmann Gruppe.g.xlf">
     <body>
@@ -29109,6 +29109,66 @@
           <target>Budgetzeilen mit unterschiedlichen Lieferorten können nicht in einem Schritt erstellt werden. Bitte benutzen Sie die Funktion für jeden Lieferort</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISPSACreatePurchaseDocFromPSP - Change KVSPSA Job Budget Line - Method OnAfterPreDataItem - NamedType UseActionPerShippingLociationErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2326665822 - NamedType 619328942" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Project exported!</source>
+          <target>Projekt exportiert!</target>
+          <note from="Developer" annotates="general" priority="2">de-DE=Projekt exportiert!</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExport Job To Handyman - NamedType ProjectExportedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2326665822 - Method 2358769889 - NamedType 2791551992" size-unit="char" translate="yes" xml:space="preserve">
+          <source>An error occured during the login to Handyman API Connect:\HTTP status code:%1\Error text:%2</source>
+          <target>Beim Login in Handyman API Connect ist ein Fehler aufgetreten:\HTTP Status Code: %1\Fehlertext:%2</target>
+          <note from="Developer" annotates="general" priority="2">de-DE=Beim Login in Handyman API Connect ist ein Fehler aufgetreten:\HTTP Status Code: %1\Fehlertext:%2|fr-FR=Une erreur s’est produite lors de la connexion à l’API Une connexion à l’API Handyman défaut :\code de statut HTTP :%1\Texte d’erreur :%2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExport Job To Handyman - Method ExportToHandyman - NamedType erroroWhileCreatingAccessTokenLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2326665822 - Method 2358769889 - NamedType 1406464977" size-unit="char" translate="yes" xml:space="preserve">
+          <source>An error occured during release of current token:\HTTP status code:%1\Error text:%2</source>
+          <target>Beim Freigeben des aktuellen Tokens ist ein Fehler aufgetreten:\HTTP Status Code: %1\Fehlertext:%2</target>
+          <note from="Developer" annotates="general" priority="2">de-DE=Beim Freigeben des aktuellen Tokens ist ein Fehler aufgetreten:\HTTP Status Code: %1\Fehlertext:%2|fr-FR=Une erreur s’est produite pendant la lancement du jeton actuel :\code de statut HTTP :%1\Texte erreur :%2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExport Job To Handyman - Method ExportToHandyman - NamedType errorWhileTokenReleaseLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2326665822 - Method 2358769889 - NamedType 1463736708" size-unit="char" translate="yes" xml:space="preserve">
+          <source>An error occured during sending the XML file to Handyman API Connect:\HTTP status code:%1\Error text:%2</source>
+          <target>Beim Senden der XML Datei an Handyman API Connect ist ein Fehler aufgetreten:\HTTP Status Code: %1\Fehlertext:%2</target>
+          <note from="Developer" annotates="general" priority="2">de-DE=Beim Senden der XML Datei an Handyman API Connect ist ein Fehler aufgetreten:\HTTP Status Code: %1\Fehlertext:%2|fr-FR=Une erreur s’est produite lors de l’envoi du fichier XML à l’API de Handyman :\code statut HTTP :%1\Texte d’erreur :%2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExport Job To Handyman - Method ExportToHandyman - NamedType erroroWhileSendingFileLbl</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 252783617 - Action 3545464831 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 543289583">
+          <source>Export To Handyman</source>
+          <target>An Handyman exportieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPLineswithBudget - Action HISExportToHandyman - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1430209632 - Field 3552437559 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3056941538">
+          <source>Export to Handyman</source>
+          <target>An Handyman exportieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobPSPLine - Field HISExport to Handyman - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1430209632 - Field 3420736841 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3056941538">
+          <source>Exported</source>
+          <target>Exportiert</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobPSPLine - Field HISExported - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1430209632 - Field 4186399399 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3056941538">
+          <source>Installation Site</source>
+          <target>Installationsstandort</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobPSPLine - Field HISInstallation Site - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 152177844 - Field 4186399399 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1187003046">
+          <source>Installation Site</source>
+          <target>Installationsstandort</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISShip-to Address - Field HISInstallation Site - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 152177844 - Field 4186399399 - Method 2126772001 - NamedType 2768652115" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 152177844">
+          <source>Mandatory Fields are empty</source>
+          <target>Pflichtfelder sind nicht gefüllt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISShip-to Address - Field HISInstallation Site - Method OnValidate - NamedType MandatoryFieldsEmptyErrorLbl</note>
         </trans-unit>
       </group>
     </body>

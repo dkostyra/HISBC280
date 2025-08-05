@@ -684,6 +684,22 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             Caption = 'Handyman Order No.';
             DataClassification = CustomerContent;
         }
+        field(50901; "HISExport to Handyman"; Boolean)
+        {
+            Caption = 'Export to Handyman';
+            DataClassification = CustomerContent;
+        }
+        field(50902; HISExported; Boolean)
+        {
+            Caption = 'Exported';
+            DataClassification = CustomerContent;
+        }
+        field(50903; "HISInstallation Site"; Code[10])
+        {
+            Caption = 'Installation Site';
+            DataClassification = CustomerContent;
+            TableRelation = "Ship-to Address" where("HISInstallation Site" = const(true));
+        }
     }
     keys
     {
