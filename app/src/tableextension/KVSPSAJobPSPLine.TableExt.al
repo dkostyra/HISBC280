@@ -713,6 +713,22 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
         SingleInstanceMgt.ResetAllowUserJobStatusBudgetChange();
     end;
 
+    var
+        GlobalJobSetup: Record "Jobs Setup";
+
+    internal procedure FindPlanVersion()
+    begin
+        GlobalJobSetup.GetRecordOnce();
+        case GlobalJobSetup."HIS Plan Value Version" of
+            Enum::KVSPSAPSPVersionSelectionType::"Active Version":
+                Rec.SetRange(Active, true);
+            Enum::KVSPSAPSPVersionSelectionType::"Origin Budget":
+                FindAndFilterOriginVersion();
+            Enum::KVSPSAPSPVersionSelectionType::"Previous Version":
+                FindAndFilterPrevVersion();
+        end;
+    end;
+
     internal procedure GetGeneralProductPostingGroup(): Code[20]
     var
         WorkPackage: Record "KVSPSAWork Package";
@@ -746,19 +762,6 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
         end;
     end;
 
-    internal procedure FindPlanVersion()
-    begin
-        GlobalJobSetup.GetRecordOnce();
-        case GlobalJobSetup."HIS Plan Value Version" of
-            GlobalJobSetup."HIS Plan Value Version"::"Active Version":
-                Rec.SetRange(Active, true);
-            GlobalJobSetup."HIS Plan Value Version"::"Origin Budget":
-                FindAndFilterOriginVersion();
-            GlobalJobSetup."HIS Plan Value Version"::"Previous Version":
-                FindAndFilterPrevVersion();
-        end;
-    end;
-
     local procedure FindAndFilterOriginVersion()
     var
         JobPSPHeader: Record KVSPSAJobPSPHeader;
@@ -783,7 +786,4 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
         Rec.SetRange("Version No.", JobPSPHeader."Version No.");
         Rec.SetRange("Job Budget Name", JobPSPHeader."Job Budget Name");
     end;
-
-    var
-        GlobalJobSetup: Record "Jobs Setup";
 }
