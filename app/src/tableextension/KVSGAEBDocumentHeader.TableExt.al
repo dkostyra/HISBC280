@@ -29,7 +29,7 @@ tableextension 50024 "HISKVSGAEB Document Header" extends "KVSGAEB Document Head
                 UpdateSellToCustTemplateCode();
             end;
         }
-        field(50001; "HISSell-to Customer Templ. Code"; Code[20])
+        field(50001; HISSellToCustomerTemplCode; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Sell-to Customer Template Code';
@@ -64,9 +64,9 @@ tableextension 50024 "HISKVSGAEB Document Header" extends "KVSGAEB Document Head
 
     local procedure UpdateSellToCustTemplateCode()
     begin
-        if ("Document Type" = "Document Type"::Quote) and ("Sell-to Customer No." = '') and ("HISSell-to Customer Templ. Code" = '')
+        if ("Document Type" = "Document Type"::Quote) and ("Sell-to Customer No." = '') and (HISSellToCustomerTemplCode = '')
         then
-            Validate("HISSell-to Customer Templ. Code", SelectSalesHeaderNewCustomerTemplate());
+            Validate(HISSellToCustomerTemplCode, SelectSalesHeaderNewCustomerTemplate());
     end;
 
     local procedure SelectSalesHeaderNewCustomerTemplate(): Code[20]

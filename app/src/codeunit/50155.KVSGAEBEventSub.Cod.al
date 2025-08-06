@@ -21,9 +21,9 @@ codeunit 50155 HISKVSGAEBEventSub
         if not GAEBQuote.FindFirst() then
             exit;
         if GAEBQuote."HISSell-to Contact No." <> '' then
-            GAEBQuote.TestField("HISSell-to Customer Templ. Code");
+            GAEBQuote.TestField(HISSellToCustomerTemplCode);
 
-        SalesHeaderVar.Validate("Sell-to Customer Templ. Code", GAEBQuote."HISSell-to Customer Templ. Code");
+        SalesHeaderVar.Validate("Sell-to Customer Templ. Code", GAEBQuote.HISSellToCustomerTemplCode);
         SalesHeaderVar.Validate("Sell-to Contact No.", GAEBQuote."HISSell-to Contact No.");
     end;
 
@@ -47,9 +47,9 @@ codeunit 50155 HISKVSGAEBEventSub
         SingleInstanceMgt.SetCustFromGAEBQuote(true);
 
         DocumentHeader.TestField("HISSell-to Contact No.");
-        DocumentHeader.TestField("HISSell-to Customer Templ. Code");
+        DocumentHeader.TestField(HISSellToCustomerTemplCode);
         GetContact(Cont, DocumentHeader."HISSell-to Contact No.");
-        CustNo := Cont.CreateCustomerFromTemplate(DocumentHeader."HISSell-to Customer Templ. Code");
+        CustNo := Cont.CreateCustomerFromTemplate(DocumentHeader.HISSellToCustomerTemplCode);
         Customer.Get(CustNo);
         UpdateGAEBQuote(DocumentHeader, Customer);
 
@@ -68,7 +68,7 @@ codeunit 50155 HISKVSGAEBEventSub
         DocumentHeader.Get(DocumentHeader."No.", DocumentHeader."Document Type", DocumentHeader."Version No.");
         DocumentHeader."Sell-to Customer No." := Customer."No.";
         DocumentHeader."Sell-to Customer Name" := Customer.Name;
-        DocumentHeader."HISSell-to Customer Templ. Code" := '';
+        DocumentHeader.HISSellToCustomerTemplCode := '';
         DocumentHeader."Salesperson Code" := Customer."Salesperson Code";
         DocumentHeader.Modify(true);
     end;
