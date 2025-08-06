@@ -62,6 +62,11 @@ table 50502 HISAdditionRate
             NotBlank = false;
             TableRelation = "Responsibility Center";
         }
+        field(6; WorkPackageCode; Code[20])
+        {
+            Caption = 'Work Package Code';
+            TableRelation = "KVSPSAWork Package";
+        }
         field(10; EndingDate; Date)
         {
             Caption = 'Ending Date';
@@ -86,13 +91,11 @@ table 50502 HISAdditionRate
 
     keys
     {
-        key(Key1; ResponsibilityCenter, JobNo, AdditionCode, GeneralProductPostingGroup, StartingDate)
+        key(Key1; ResponsibilityCenter, JobNo, WorkPackageCode, AdditionCode, GeneralProductPostingGroup, StartingDate)
         {
             Clustered = true;
         }
-        key(Key2; JobNo, AdditionCode, GeneralProductPostingGroup, StartingDate, EndingDate)
-        {
-        }
+        key(Key2; JobNo, WorkPackageCode, AdditionCode, GeneralProductPostingGroup, StartingDate, EndingDate) { }
     }
 
     trigger OnInsert()
@@ -119,10 +122,10 @@ table 50502 HISAdditionRate
         AdditionRate: Record HISAdditionRate;
     begin
         if Rec.ResponsibilityCenter <> '' then begin
-            if not AdditionRate.Get(Rec.ResponsibilityCenter, '', Rec.AdditionCode, Rec.GeneralProductPostingGroup, Rec.StartingDate) then
-                if AdditionRate.Get('', '', Rec.AdditionCode, Rec.GeneralProductPostingGroup, Rec.StartingDate) then;
+            if not AdditionRate.Get(Rec.ResponsibilityCenter, '', Rec.WorkPackageCode, Rec.AdditionCode, Rec.GeneralProductPostingGroup, Rec.StartingDate) then
+                if AdditionRate.Get('', '', Rec.WorkPackageCode, Rec.AdditionCode, Rec.GeneralProductPostingGroup, Rec.StartingDate) then;
         end else
-            if AdditionRate.Get('', '', Rec.AdditionCode, Rec.GeneralProductPostingGroup, Rec.StartingDate) then;
+            if AdditionRate.Get('', '', Rec.WorkPackageCode, Rec.AdditionCode, Rec.GeneralProductPostingGroup, Rec.StartingDate) then;
         Rec.DefaultAdditionPercentage := AdditionRate.AdditionPercentage;
     end;
 
@@ -134,6 +137,7 @@ table 50502 HISAdditionRate
         OldAdditionRate.Reset();
         OldAdditionRate.SetRange(AdditionCode, Rec.AdditionCode);
         OldAdditionRate.SetRange(GeneralProductPostingGroup, Rec.GeneralProductPostingGroup);
+        OldAdditionRate.SetRange(WorkPackageCode, Rec.WorkPackageCode);
         OldAdditionRate.SetRange(ResponsibilityCenter, Rec.ResponsibilityCenter);
         OldAdditionRate.SetRange(JobNo, Rec.JobNo);
         OldAdditionRate.SetFilter(StartingDate, '<%1', Rec.StartingDate);
@@ -147,6 +151,7 @@ table 50502 HISAdditionRate
         FutureAdditionRate.Reset();
         FutureAdditionRate.SetRange(AdditionCode, Rec.AdditionCode);
         FutureAdditionRate.SetRange(GeneralProductPostingGroup, Rec.GeneralProductPostingGroup);
+        FutureAdditionRate.SetRange(WorkPackageCode, Rec.WorkPackageCode);
         FutureAdditionRate.SetRange(ResponsibilityCenter, Rec.ResponsibilityCenter);
         FutureAdditionRate.SetRange(JobNo, Rec.JobNo);
         FutureAdditionRate.SetFilter(StartingDate, '>%1', Rec.StartingDate);
