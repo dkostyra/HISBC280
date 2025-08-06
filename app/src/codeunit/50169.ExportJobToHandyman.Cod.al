@@ -256,12 +256,12 @@ codeunit 50169 "HISExport Job To Handyman"
         CustomerNode: XmlElement;
         AddressListNode: XmlElement;
         AddressNode: XmlElement;
-        ContactListNode: XmlElement;
-        ContactNode: XmlElement;
+        //ContactListNode: XmlElement;
+        //ContactNode: XmlElement;
         MaterialListNode: XmlElement;
         MaterialNode: XmlElement;
         SalaryCodeRegistrationListNode: XmlElement;
-        SalaryCodeRegistrationNode: XmlElement;
+        //SalaryCodeRegistrationNode: XmlElement;
         OrderDescriptionListNode: XmlElement;
         OrderDescriptionNode: XmlElement;
         LocationNode: XmlElement;
@@ -273,7 +273,7 @@ codeunit 50169 "HISExport Job To Handyman"
         Telephone1: Text[20];
         ParticipantList: XmlElement;
         ProjectExportedLbl: Label 'Project exported!', comment = 'de-DE=Projekt exportiert!';
-        SilentVAR: Boolean;
-        Metadata: JsonObject;
+    //SilentVAR: Boolean;
+    //Metadata: JsonObject;
 }
 
