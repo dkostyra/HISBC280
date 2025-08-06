@@ -98,7 +98,7 @@ tableextension 50019 "HISTransfer Header" extends "Transfer Header"
         SalesSetup: Record "Sales & Receivables Setup";
         TransferLine: Record "Transfer Line";
         WindowLoc: Dialog;
-        i: Integer;
+        //i: Integer;
         LineNoArrayLoc: Integer;
         PositionIntegerLoc: Integer;
         PositionStepLoc: Integer;
@@ -127,7 +127,7 @@ tableextension 50019 "HISTransfer Header" extends "Transfer Header"
         if GuiAllowed and PosNumberingPar then
             WindowLoc.Open(DLG_SetPosNo);
 
-        i := 1;
+        //i := 1;
 
         TransferLine.Reset();
         TransferLine.SetRange("Document No.", TransferHead."No.");

@@ -1,6 +1,6 @@
 tableextension 50046 "HISPost Code" extends "Post Code"
 {
-    LookupPageId = HISDistricts;
+
     fields
     {
         field(50000; HISDistrict; Code[20])

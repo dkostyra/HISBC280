@@ -65,6 +65,15 @@ codeunit 50033 HISUpgradeTagDefinition
             UpgradeTag.SetUpgradeTag(SetHISInternalFromKVSKBAInternalForContact());
         if not UpgradeTag.HasUpgradeTag(CreateJobQueueForTempvision()) then
             UpgradeTag.SetUpgradeTag(CreateJobQueueForTempvision());
+        if not UpgradeTag.HasUpgradeTag(AdjustStatusOfJobPSPLineTemplate()) then
+            UpgradeTag.SetUpgradeTag(AdjustStatusOfJobPSPLineTemplate());
+    end;
+
+    internal procedure AdjustStatusOfJobPSPLineTemplate(): Code[250]
+    var
+        TagNameLok: Label 'Sets Job PSP Line Teplate Status to Open when Header Status is Order';
+    begin
+        exit(TagNameLok);
     end;
 
     internal procedure ReplaceObsoleteFieldInMandatoryCheckField(): Code[250]
@@ -309,5 +318,6 @@ codeunit 50033 HISUpgradeTagDefinition
         PerCompanyUpgradeTags.Add(CreateJobQueueForTempvision());
         PerCompanyUpgradeTags.Add(ReplaceObsoleteFieldsinaWFTemplate());
         PerCompanyUpgradeTags.Add(ReplaceObsoleteFieldInMandatoryCheckField());
+        PerCompanyUpgradeTags.Add(AdjustStatusOfJobPSPLineTemplate())
     end;
 }
