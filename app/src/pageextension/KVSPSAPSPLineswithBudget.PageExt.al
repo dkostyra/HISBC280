@@ -217,6 +217,18 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
                 ApplicationArea = All;
                 StyleExpr = MySumStyle;
             }
+            field("HISExport to Handyman"; Rec."HISExport to Handyman")
+            {
+                ApplicationArea = All;
+            }
+            field(HISExported; Rec.HISExported)
+            {
+                ApplicationArea = All;
+            }
+            field("HISInstallation Site"; Rec."HISInstallation Site")
+            {
+                ApplicationArea = All;
+            }
         }
     }
     actions
@@ -232,6 +244,31 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
                     Caption = 'EPlan Stückliste Import';
                     Image = BOMRegisters;
                     RunObject = page "HISEPlan BOM Import";
+                }
+                action(HISExportToHandyman)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Export To Handyman';
+                    Image = Export;
+
+                    trigger OnAction()
+                    var
+                        Job: Record Job;
+                        JobPSPLine: Record KVSPSAJobPSPLine;
+                        HandymanMgt: Codeunit "HISExport Job To Handyman";
+                    begin
+                        if not Job.Get(Rec."Job No.") then
+                            exit;
+                        JobPSPLine.SetRange("Job No.", Job."No.");
+                        JobPSPLine.SetRange(Active, true);
+                        JobPSPLine.SetRange("HISExport to Handyman", true);
+                        JobPSPLine.SetRange(HISExported, false);
+                        JobPSPLine.SetFilter("HISInstallation Site", '<>%1', '');
+                        if JobPSPLine.FindSet() then
+                            repeat
+                                HandymanMgt.ExportToHandyman(JobPSPLine, Job);
+                            until JobPSPLine.Next() = 0;
+                    end;
                 }
             }
         }

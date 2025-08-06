@@ -8,7 +8,9 @@ page 50042 HISHtmlEditPrevInsuranceText
     {
         area(Content)
         {
+#pragma warning disable AL0432
             usercontrol(Preview; KVSKBAHtmlEditor)
+#pragma warning restore AL0432
             {
                 trigger AddInReady()
                 begin

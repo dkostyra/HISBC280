@@ -11,7 +11,7 @@ codeunit 50142 HISMasterDocReportMgt
         BlockNo: Integer;
 
 
-        PalletAssignmentCaptionLbl: Label 'Pallet Assignment', Comment = 'Palletenzuordnung', MaxLength = 50;
+        //PalletAssignmentCaptionLbl: Label 'Pallet Assignment', Comment = 'Palletenzuordnung', MaxLength = 50;
 
         ReportIDTxt: Label 'Report %1', MaxLength = 20, Locked = true;
         MaxOfSupportedTextBlocksErr: Label 'The maximum of %1 supported text blocks (%2) is reached.';
@@ -355,14 +355,14 @@ codeunit 50142 HISMasterDocReportMgt
 
     procedure AddDocHeadingLine(var MasterDoc: Codeunit KVSKBAMasterDoc; TempKVSKBADocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer; HeaderText: Text)
     var
-        TempKVSKBADocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary;
+        //TempKVSKBADocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary;
         TempDocHdgBuffer: Record KVSKBADocumentHeadingBuffer temporary;
     begin
         // Add Heading Line
         // MasterDoc.AddDocHeaderLine(TempKVSKBADocumentHeaderBuffer, HeaderText,
         //     KVSKBADocumentLineFormat.GetLineFormatDefault(TempKVSKBADocumentHeaderBuffer."Report ID", KVSKBADocumentLineFormat."Line Type"::DocHeaderLine), TempKVSKBADocumentLineBuffer."Text Type"::"Long Text");
         MasterDoc.AddDocHeading(TempKVSKBADocumentHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingLine1,
-              HeaderText, TempDocHdgBuffer.FormatNormal(), '', '', '', '', '', '', '', '');
+              CopyStr(HeaderText, 1, 100), TempDocHdgBuffer.FormatNormal(), '', '', '', '', '', '', '', '');
     end;
 
 

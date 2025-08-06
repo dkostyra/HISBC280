@@ -145,7 +145,7 @@ table 50100 HISRefUnitPostingSetup
         RespCenterDim1, RespCenterDim2 : Record "Cost Acc. Default Dim. COA";
         DimValue: Record "Dimension Value";
         GLSetup: Record "General Ledger Setup";
-        ProjAccSetup: Record KVSPSAJobAccountSetupNew;
+        ProjAccSetup: Record "Project Account Setup COA";
     begin
         GLSetup.Get();
         ProjAccSetup.Get();
