@@ -9178,11 +9178,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType MaxOfSupportedTextBlocksErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 544576170 - NamedType 1273546809" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Pallet Assignment</source>
-          <note from="Developer" annotates="general" priority="2">Palletenzuordnung</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType PalletAssignmentCaptionLbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 3599785740 - NamedType 213800150" size-unit="char" translate="yes" xml:space="preserve">
           <source>Reference Date for Audit Sequence too old.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -9532,6 +9527,11 @@
           <source>No matching default Search Definition found.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpdateTagsAdvancePlaningEnt - Method UpdateTagsForAllAdvPlaningEntries - NamedType NoStorageDefinitionErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3282823319 - Method 363200030 - NamedType 1180359359" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sets Job PSP Line Teplate Status to Open when Header Status is Order</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpgradeTagDefinition - Method AdjustStatusOfJobPSPLineTemplate - NamedType TagNameLok</note>
         </trans-unit>
         <trans-unit id="Codeunit 3282823319 - Method 378889219 - NamedType 1180359359" size-unit="char" translate="yes" xml:space="preserve">
           <source>Creates Job Queue Entries for TempVision Codeunits</source>
