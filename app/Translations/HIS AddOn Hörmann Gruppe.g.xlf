@@ -24078,11 +24078,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISHandymanWorkPackageType - EnumValue Revenues - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Enum 2382503848 - EnumValue 1371923692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source> </source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Enum HISHisEquipmentUserGroup - EnumValue   - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Enum 2382503848 - EnumValue 1885225371 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Category 1</source>
           <note from="Developer" annotates="general" priority="2"></note>

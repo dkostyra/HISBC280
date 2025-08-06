@@ -1,4 +1,4 @@
-codeunit 50169 "HISBar Code Mgt."
+codeunit 50179 "HISBar Code Mgt."
 {
     trigger OnRun()
     begin
