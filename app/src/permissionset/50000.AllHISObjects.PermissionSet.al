@@ -315,6 +315,7 @@ permissionset 50000 HISAllHISObjects
         codeunit "Sub Job Transfer Posting Mgt." = X,
         codeunit "Update Ending Purchase Prices" = X,
         page "Add Contacts to Mailing Group" = X,
+        codeunit "HISExport Job To Handyman" = X,
         page "aWF Puchase Comments FactBox" = X,
         page "CashPool G/L Account Mapping" = X,
         page HISAdditionRates = X,
