@@ -1,4 +1,6 @@
+#pragma warning disable AL0432 // TODO RollingPlanning
 tableextension 50165 HISKVSPSAJobForecastLine extends "KVSPSAJob Forecast Line"
+#pragma warning restore AL0432
 {
     fields
     {

@@ -1828,7 +1828,9 @@ report 50053 HISX2Excel
                                             begin
 
                                                 if (ExMapHeader."Decimal separator" <> '') and (ExMap."Decimal Conversion") then
+#pragma warning disable AA0139
                                                     CurrCellValueText := ConvertDec(CurrCellValueText, ExMapHeader."Decimal separator");
+#pragma warning restore AA0139
                                                 Evaluate(lDec, CurrCellValueText);
                                                 ValueVariant := FieldRef.Value;
                                                 lOldDec := ValueVariant;

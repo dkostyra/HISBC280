@@ -24567,11 +24567,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSGAEB Document Header - Field HISSell-to Contact No. - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 3670224271 - Field 1531589839 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2730165697">
+        <trans-unit id="TableExtension 3670224271 - Field 76051050 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2730165697">
           <source>Sell-to Customer Template Code</source>
           <target>Debitorenvorlagencode</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSGAEB Document Header - Field HISSell-to Customer Templ. Code - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSGAEB Document Header - Field HISSellToCustomerTemplCode - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1671838980 - Field 3851552158 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2006383124">
           <source>Customer Reference No.</source>

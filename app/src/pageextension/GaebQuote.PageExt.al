@@ -19,7 +19,7 @@ pageextension 50205 "HISGaeb Quote" extends "KVSGAEB Quote"
                     exit(true);
                 end;
             }
-            field("HISSell-to Customer Templ. Code"; Rec."HISSell-to Customer Templ. Code")
+            field("HISSell-to Customer Templ. Code"; Rec.HISSellToCustomerTemplCode)
             {
                 ApplicationArea = All;
                 Caption = 'Customer Template Code';
