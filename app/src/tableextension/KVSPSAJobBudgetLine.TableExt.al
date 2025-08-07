@@ -502,29 +502,13 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
         }
         field(50617; HISStepDescription; Text[100])
         {
-            CalcFormula = lookup(KVSPSAStep.Description where(Code = field("Step Code"),
-                                                                "Job No." = field("Job No.")));
             Caption = 'Step Description';
             Editable = false;
             FieldClass = FlowField;
+            CalcFormula = lookup(KVSPSAStep.Description where(Code = field("Step Code"),
+                                                                "Job No." = field("Job No.")));
         }
     }
-
-    var
-        GlobalJobSetup: Record "Jobs Setup";
-
-    internal procedure FindPlanVersion()
-    begin
-        GlobalJobSetup.GetRecordOnce();
-        case GlobalJobSetup."HIS Plan Value Version" of
-            Enum::KVSPSAPSPVersionSelectionType::"Active Version":
-                Rec.SetRange(Active, true);
-            Enum::KVSPSAPSPVersionSelectionType::"Origin Budget":
-                FindAndFilterOriginVersion();
-            Enum::KVSPSAPSPVersionSelectionType::"Previous Version":
-                FindAndFilterPrevVersion();
-        end;
-    end;
 
     internal procedure GetGeneralProductPostingGroup(): Code[20]
     var
@@ -565,11 +549,6 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
         end;
     end;
 
-    internal procedure HISSetCurrentFieldNo(CurrentFieldNo: Integer)
-    begin
-        CurrFieldNo := CurrentFieldNo;
-    end;
-
     local procedure FillEffortType()
     var
         GLAccount: Record "G/L Account";
@@ -606,6 +585,24 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
         end;
     end;
 
+    internal procedure HISSetCurrentFieldNo(CurrentFieldNo: Integer)
+    begin
+        CurrFieldNo := CurrentFieldNo;
+    end;
+
+    internal procedure FindPlanVersion()
+    begin
+        GlobalJobSetup.GetRecordOnce();
+        case GlobalJobSetup."HIS Plan Value Version" of
+            GlobalJobSetup."HIS Plan Value Version"::"Active Version":
+                Rec.SetRange(Active, true);
+            GlobalJobSetup."HIS Plan Value Version"::"Origin Budget":
+                FindAndFilterOriginVersion();
+            GlobalJobSetup."HIS Plan Value Version"::"Previous Version":
+                FindAndFilterPrevVersion();
+        end;
+    end;
+
     local procedure FindAndFilterOriginVersion()
     var
         JobPSPHeader: Record KVSPSAJobPSPHeader;
@@ -633,4 +630,7 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
         Rec.SetRange("Version No.", JobPSPHeader."Version No.");
         Rec.SetRange("Job Budget Name", JobPSPHeader."Job Budget Name");
     end;
+
+    var
+        GlobalJobSetup: Record "Jobs Setup";
 }

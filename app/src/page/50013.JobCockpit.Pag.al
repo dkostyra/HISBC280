@@ -1094,7 +1094,7 @@ page 50013 "HISJob Cockpit"
                     Image = LineDiscount;
                     RunObject = page HISJobAdditionRates;
                     RunPageLink = JobNo = field("No.");
-                    RunPageView = sorting(JobNo, WorkPackageCode, AdditionCode, GeneralProductPostingGroup, StartingDate, EndingDate);
+                    RunPageView = sorting(JobNo, AdditionCode, GeneralProductPostingGroup, StartingDate);
                     Visible = false;
                 }
             }
@@ -1607,7 +1607,7 @@ page 50013 "HISJob Cockpit"
         EffortTypeInternalBuffer."Actual Total Cost (LCY)" := ActualAmtPar;
         CalcPriceByQtyTotal(EffortTypeInternalBuffer."Actual Qty.", EffortTypeInternalBuffer."Actual Total Cost (LCY)", EffortTypeInternalBuffer."Actual Unit Cost (LCY)");
 
-        ForecastCalculations.CalcForeCastByEffortType(Rec, EffortTypePar, EffortTypeInternalBuffer."Forecast Qty.", EffortTypeInternalBuffer."Forecast Unit Cost (LCY)", EffortTypeInternalBuffer."Forecast Total Cost (LCY)", DateFilterWoStartingDate);
+        ForecastCalculations.CalcForeCastByEffortType(Rec, EffortTypePar, EffortTypeInternalBuffer."Forecast Qty.", EffortTypeInternalBuffer."Forecast Unit Cost (LCY)", EffortTypeInternalBuffer."Forecast Total Cost (LCY)", datefilterwostartingdate);
         EffortTypeInternalBuffer.Insert(true);
     end;
 
@@ -1648,7 +1648,7 @@ page 50013 "HISJob Cockpit"
         EffortTypeTravelCostBuffer."Actual Total Cost (LCY)" := ActualAmtPar;
         CalcPriceByQtyTotal(EffortTypeTravelCostBuffer."Actual Qty.", EffortTypeTravelCostBuffer."Actual Total Cost (LCY)", EffortTypeTravelCostBuffer."Actual Unit Cost (LCY)");
 
-        ForecastCalculations.CalcForeCastByEffortType(Rec, EffortTypePar, EffortTypeTravelCostBuffer."Forecast Qty.", EffortTypeTravelCostBuffer."Forecast Unit Cost (LCY)", EffortTypeTravelCostBuffer."Forecast Total Cost (LCY)", DateFilterWoStartingDate);
+        ForecastCalculations.CalcForeCastByEffortType(rec, EffortTypePar, EffortTypeTravelCostBuffer."Forecast Qty.", EffortTypeTravelCostBuffer."Forecast Unit Cost (LCY)", EffortTypeTravelCostBuffer."Forecast Total Cost (LCY)", DateFilterWOStartingDate);
         EffortTypeTravelCostBuffer.Insert(true);
     end;
 

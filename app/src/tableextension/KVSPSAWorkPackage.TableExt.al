@@ -65,30 +65,6 @@ tableextension 50207 HISKVSPSAWorkPackage extends "KVSPSAWork Package"
         key(HISKey1; "HISCheckUsageOnClosing Invoice") { }
     }
 
-    trigger OnAfterDelete()
-    var
-        AdditionRate: Record HISAdditionRate;
-    begin
-        AdditionRate.Reset();
-        AdditionRate.SetRange(WorkPackageCode, Rec.Code);
-        AdditionRate.DeleteAll(true);
-    end;
-
-    trigger OnBeforeRename()
-    var
-        ExistingAdditionRate, NewAdditionRate : Record HISAdditionRate;
-    begin
-        ExistingAdditionRate.SetRange(WorkPackageCode, xRec.Code);
-        if not ExistingAdditionRate.FindSet(true) then
-            exit;
-        repeat
-            NewAdditionRate := ExistingAdditionRate;
-            NewAdditionRate.WorkPackageCode := Rec.Code;
-            NewAdditionRate.Insert(false);
-        until ExistingAdditionRate.Next() = 0;
-        ExistingAdditionRate.DeleteAll(false);
-    end;
-
     internal procedure GetGeneralProductPostingGroup(): Code[20]
     var
         GLAccount: Record "G/L Account";

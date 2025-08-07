@@ -22,7 +22,9 @@ tableextension 50038 HISJob extends Job
                 ExistingAdditionRate.SetRange(JobNo, Rec."No.");
                 if ExistingAdditionRate.FindSet(true) then
                     repeat
-                        if not NewAdditionRate.Get(Rec."KVSPSAResponsibility Center", ExistingAdditionRate.JobNo, ExistingAdditionRate.WorkPackageCode, ExistingAdditionRate.AdditionCode, ExistingAdditionRate.GeneralProductPostingGroup, ExistingAdditionRate.StartingDate) then begin
+                        if not NewAdditionRate.Get(
+                          Rec."KVSPSAResponsibility Center", ExistingAdditionRate.JobNo, ExistingAdditionRate.AdditionCode, ExistingAdditionRate.GeneralProductPostingGroup, ExistingAdditionRate.StartingDate)
+                        then begin
                             NewAdditionRate := ExistingAdditionRate;
                             NewAdditionRate.ResponsibilityCenter := Rec."KVSPSAResponsibility Center";
                             NewAdditionRate.UpdateDefaultRate();
@@ -464,8 +466,8 @@ tableextension 50038 HISJob extends Job
         field(50095; HISReplicated; Boolean)
         {
             Caption = 'Replicated';
-            DataClassification = CustomerContent;
             Editable = false;
+            DataClassification = CustomerContent;
         }
         field(50099; "HISCommission Posted (SP2)"; Boolean)
         {

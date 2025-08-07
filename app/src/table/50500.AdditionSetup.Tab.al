@@ -13,27 +13,28 @@ table 50500 HISAdditionSetup
         field(20; SalesOverheadAddition; Code[10])
         {
             Caption = 'Sales Overhead Addition Code';
-            TableRelation = HISAddition where(Level = const(HISAdditionLevel::LevelTwo));
+            TableRelation = HISAddition;
         }
         field(21; AdministrOverheadAddition; Code[10])
         {
             Caption = 'Administration Overhead Addition Code';
-            TableRelation = HISAddition where(Level = const(HISAdditionLevel::LevelTwo));
+            TableRelation = HISAddition;
         }
         field(30; RiskOverheadAddition; Code[10])
         {
             Caption = 'Risk Overhead Addition Code';
-            TableRelation = HISAddition where(Level = const(HISAdditionLevel::LevelTwo));
+            TableRelation = HISAddition;
         }
         field(31; InterestOverheadAddition; Code[10])
         {
             Caption = 'Interest Overhead Addition Code';
-            TableRelation = HISAddition where(Level = const(HISAdditionLevel::LevelTwo));
+            TableRelation = HISAddition;
         }
         field(40; OverheadLevel1NotInUnitCost; Boolean)
         {
             Caption = 'Overhead Level 1 Not in Unit Cost';
             InitValue = true;
+
             trigger OnValidate()
             var
                 ConfirmOverheadQst: Label 'Do you really want to change the calculation method for additions?';
