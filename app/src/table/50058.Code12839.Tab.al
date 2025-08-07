@@ -32,8 +32,6 @@ table 50058 "HISCode 128 39"
         {
             Clustered = true;
         }
-        key(SK; Value)
-        {
-        }
+        key(SK; Value) { }
     }
 }
