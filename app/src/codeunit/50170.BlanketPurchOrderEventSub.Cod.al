@@ -61,8 +61,8 @@ codeunit 50170 HISBlanketPurchOrderEventSub
     [EventSubscriber(ObjectType::Report, Report::KVSKBABlanketPurchaseOrder, OnPreDataItemDocHeaderText, '', false, false)]
     local procedure OnPreDataItemDocHeaderText(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var isHandled: Boolean; var DocumentHeader: Record "Purchase Header"; var MasterDoc: Codeunit "KVSKBAMasterDoc")
     var
-        NoOfBlocks: Integer;
-        i: Integer;
+    //NoOfBlocks: Integer;
+    //i: Integer;
     begin
         // Add Certificate Picture, if defined 
         HISMasterDocReportMgt.AddCertificatePicture(DocumentHeaderBuffer, MasterDoc)

@@ -146,11 +146,33 @@ codeunit 50030 "HISUpgrade Step1"
         ReplaceObsoleteFieldsinaWFTemplate();
         // KVSKBAMandatoryCheckField remove Obsolete Field "KVSPSAShip-to Contact No."
         ReplaceObsoleteFieldInMandatoryCheckField();
-
+        // AdjustSTatusOfJobPSPLineTemplate: Set Status to open, when Header Status is Order
+        AdjustSTatusOfJobPSPLineTemplate();
         // ENDE
 
         if GuiAllowed then
             Message('Skript beendet');
+    end;
+
+    local procedure AdjustStatusOfJobPSPLineTemplate()
+    var
+        JobTemplateHeader: Record "KVSPSAJob Template";
+        JobTemplateLine: Record "KVSPSA Job PSP Line Template";
+        UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
+        UpgradeTag: Codeunit "Upgrade Tag";
+    begin
+        if UpgradeTag.HasUpgradeTag((UpgradeTagDefinitions.AdjustStatusOfJobPSPLineTemplate())) then
+            exit;
+        JobTemplateHeader.SetRange(Status, JobTemplateHeader.Status::Open);
+        if JobTemplateHeader.FindSet() then
+            repeat
+                JobTemplateLine.SetRange("Template No.", JobTemplateHeader.Code);
+                JobTemplateLine.SetFilter(PSPStatus, '<>%1', JobTemplateLine.PSPStatus::Open);
+                if not JobTemplateLine.IsEmpty then
+                    JobTemplateLine.ModifyAll(PSPStatus, JobTemplateLine.PSPStatus::Open);
+            until JobTemplateHeader.Next() = 0;
+
+        UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.AdjustStatusOfJobPSPLineTemplate());
     end;
 
     local procedure ReplaceObsoleteFieldInMandatoryCheckField();

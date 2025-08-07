@@ -71,8 +71,8 @@ report 50090 "HISItem Label"
 
                 trigger OnAfterGetRecord()
                 var
+                    TempItemBlob: Record Item temporary;
                     BarcodeMgt: Codeunit "HISBar Code Mgt.";
-                    tmpItemBlob: Record Item temporary;
                 begin
                     if (CopyStr(TempItem."No.", 1, 6) = SuffixTok) and (Number > 1) then
                         CurrReport.Skip();
@@ -95,7 +95,7 @@ report 50090 "HISItem Label"
                     //BarCodeAsText := CreateBarCodeAsText(NoBarcode);
                     IF NoBarcode = '' THEN BEGIN
                         CLEAR(BarcodeMgt);
-                        Clear(tmpItemBlob);
+                        Clear(TempItemBlob);
                         NoBarcode := '';
                     END ELSE
                         BarcodeMgt.EncodeCode128(NoBarcode, 2, false, TempItem);
@@ -191,19 +191,20 @@ report 50090 "HISItem Label"
         TempItem: Record Item temporary;
         ColumnNo, GroupNo, MaxColumnPerPage, MaxRowPerPage, NoOfLabels, NoOfLoops, RowNo, StartColumn, StartRow : Integer;
         SuffixTok: Label '___$EL', Locked = true;
-        BarCodeAsText: Text;
+        //BarCodeAsText: Text;
         NoBarcode: Text[30];
-
-    local procedure CreateBarCodeAsText(BarCodeBase: Text) BarCodeText: Text
-    var
-        BarcodeSymbology: Enum "Barcode Symbology";
-        BarcodeFontProvider: Interface "Barcode Font Provider";
-        BarcodeString: Text;
-    begin
-        BarcodeFontProvider := Enum::"Barcode Font Provider"::IDAutomation1D; // TODO?
-        BarcodeSymbology := Enum::"Barcode Symbology"::Code128;  // CODE39 mit *...* ohne Prüfzeichen kostenfreie Schriftarten
-        BarcodeString := BarCodeBase;
-        BarcodeFontProvider.ValidateInput(BarcodeString, BarcodeSymbology);
-        BarCodeText := BarcodeFontProvider.EncodeFont(BarcodeString, BarcodeSymbology);
-    end;
+    /*
+        local procedure CreateBarCodeAsText(BarCodeBase: Text) BarCodeText: Text
+        var
+            BarcodeSymbology: Enum "Barcode Symbology";
+            BarcodeFontProvider: Interface "Barcode Font Provider";
+            BarcodeString: Text;
+        begin
+            BarcodeFontProvider := Enum::"Barcode Font Provider"::IDAutomation1D; // TODO?
+            BarcodeSymbology := Enum::"Barcode Symbology"::Code128;  // CODE39 mit *...* ohne Prüfzeichen kostenfreie Schriftarten
+            BarcodeString := BarCodeBase;
+            BarcodeFontProvider.ValidateInput(BarcodeString, BarcodeSymbology);
+            BarCodeText := BarcodeFontProvider.EncodeFont(BarcodeString, BarcodeSymbology);
+        end;
+    */
 }

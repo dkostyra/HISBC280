@@ -11,7 +11,7 @@ codeunit 50142 HISMasterDocReportMgt
         BlockNo: Integer;
 
 
-        PalletAssignmentCaptionLbl: Label 'Pallet Assignment', Comment = 'Palletenzuordnung', MaxLength = 50;
+        //PalletAssignmentCaptionLbl: Label 'Pallet Assignment', Comment = 'Palletenzuordnung', MaxLength = 50;
 
         ReportIDTxt: Label 'Report %1', MaxLength = 20, Locked = true;
         MaxOfSupportedTextBlocksErr: Label 'The maximum of %1 supported text blocks (%2) is reached.';

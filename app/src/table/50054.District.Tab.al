@@ -2,7 +2,7 @@ table 50054 HISDistrict
 {
     Caption = 'District';
     DataClassification = CustomerContent;
-    LookupPageId = 50095;
+    LookupPageId = HISDistricts;
 
     fields
     {

@@ -1,4 +1,3 @@
-#pragma warning disable AL0432
 codeunit 50085 HISForecastCalcNewForecast
 {
     internal procedure CalcForeCastByEffortType(Job: Record Job; EffortType: Record HISEffortType; var Quantity: Decimal; var UnitCost: Decimal; var TotalCost: Decimal; DateFilterWoStartingDate: Text)

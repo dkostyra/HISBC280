@@ -1,4 +1,4 @@
-codeunit 50169 "HISBar Code Mgt."
+codeunit 50179 "HISBar Code Mgt."
 {
     trigger OnRun()
     begin
@@ -10,7 +10,7 @@ codeunit 50169 "HISBar Code Mgt."
     procedure EncodeCode128(pcodBarcode: Code[1024]; pintSize: Integer; pblnVertical: Boolean; var tempItemBlob: Record Item temporary)
     var
         lrecTmpCode128: Record "HISCode 128 39";
-        pcuTempBlob: Codeunit "Temp Blob";
+        //pcuTempBlob: Codeunit "Temp Blob";
         lblnnumber: Boolean;
         lcharCurrentCharSet: Char;
         lintBars: Integer;
@@ -24,7 +24,7 @@ codeunit 50169 "HISBar Code Mgt."
         lintWeightSum: Integer;
         txcErrorSize: Label 'Gültige Werte für Barcodegrössen sind 1, 2, 3, 4 & 5';
         loutBmpHeader: OutStream;
-        linBmpHeader: OutStream;
+        //linBmpHeader: OutStream;
         ltxtTerminationBar: Text;
     begin
         Clear(bxtBarcodeBinary);
@@ -142,17 +142,17 @@ codeunit 50169 "HISBar Code Mgt."
         //WRITING HEADER
         CreateBMPHeader(loutBmpHeader, lintBars, lintLines, pintSize, pblnVertical);
         //WRITE BARCODE DETAIL
-        CreateBarcodeDetail(lintLines, lintBars, pintSize, pblnVertical, loutBmpHeader);
+        CreateBarcodeDetail(lintLines, pintSize, pblnVertical, loutBmpHeader);
     end;
 
-    local procedure CreateBarcodeDetail(pintLines: Integer; pintBars: Integer; pintSize: Integer; pblnVertical: Boolean; var poutBmpHeader: OutStream)
+    local procedure CreateBarcodeDetail(pintLines: Integer; pintSize: Integer; pblnVertical: Boolean; var poutBmpHeader: OutStream)
     var
         lchar: Char;
         lintBarLoop: Integer;
         lintChainFiller: Integer;
         lintLineLoop: Integer;
         lintSize: Integer;
-        ltxtByte: Text[1];
+        ltxtByte: Text;
     begin
         if pblnVertical then
             for lintBarLoop := 1 to (bxtBarcodeBinary.Length) do begin

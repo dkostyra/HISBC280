@@ -500,7 +500,7 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50617; "HISStepDescription"; Text[100])
+        field(50617; HISStepDescription; Text[100])
         {
             Caption = 'Step Description';
             Editable = false;
@@ -608,7 +608,9 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
         JobPSPHeader: Record KVSPSAJobPSPHeader;
     begin
         JobPSPHeader.SetRange("Job No.", Rec."Job No.");
+#pragma warning disable AA0210 // there are not many records
         JobPSPHeader.SetRange("Origin Budget", true);
+#pragma warning restore AA0210
         JobPSPHeader.FindFirst();
 
         Rec.SetRange("Version No.", JobPSPHeader."Version No.");
@@ -622,6 +624,7 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
         JobPSPHeader.SetRange("Job No.", Rec."Job No.");
         JobPSPHeader.SetRange(Active, true);
         JobPSPHeader.FindFirst();
+        JobPSPHeader.SetRange(Active); // TODO - Mit Herrn Engel besprechn - siehe auch pspline.tableext.
         JobPSPHeader.Next(-1);
 
         Rec.SetRange("Version No.", JobPSPHeader."Version No.");
