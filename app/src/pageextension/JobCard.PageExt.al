@@ -258,12 +258,12 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                 {
                     ApplicationArea = All;
                 }
-                field(HISAdvanceBalance; CalcAdvanceBalance())
+                field(AdvanceBalance; CalcAdvanceBalance())
                 {
                     ApplicationArea = All;
-                    AssistEdit = true;
                     Caption = 'Advance Balance';
-                    Editable = false;
+                    editable = false;
+                    AssistEdit = true;
 
                     trigger OnAssistEdit()
                     var
@@ -510,7 +510,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     Image = LineDiscount;
                     RunObject = page HISJobAdditionRates;
                     RunPageLink = JobNo = field("No.");
-                    RunPageView = sorting(JobNo, WorkPackageCode, AdditionCode, GeneralProductPostingGroup, StartingDate, EndingDate);
+                    RunPageView = sorting(ResponsibilityCenter, JobNo, AdditionCode, GeneralProductPostingGroup, StartingDate);
                     Visible = false;
                 }
             }

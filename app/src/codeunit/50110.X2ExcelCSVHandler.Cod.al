@@ -1,56 +1,22 @@
-codeunit 50110 HISX2ExcelCSVHandler
+codeunit 50110 "HISX2Excel CSV Handler"
 {
     trigger OnRun()
     begin
         CollectAdditionData();
     end;
 
-    procedure ImportCSVWithBlob(ExMapHeader: Record "HISExcel Mapping Header"; var ExcelBuffer: Record "Excel Buffer" temporary)
-    var
-        TempCSVBuffer: Record "CSV Buffer" temporary;
-        Blob: Codeunit "Temp Blob";
-        InS: InStream;
-        lblDelimiterError: Label 'Please specify csv delimiter in Field Delimiter';
-        Filename: Text;
-        TextEncoding: TextEncoding;
-    begin
-        if (ExMapHeader."CSV Delimiter" <> ';') and (ExMapHeader."CSV Delimiter" <> ',') and (ExMapHeader."CSV Delimiter" <> '|') then
-            Error(lblDelimiterError);
-        case UpperCase(SelectStr(2, ExMapHeader."View Formula")) of
-            'WINDOWS':
-                Blob.CreateInStream(InS, TextEncoding::Windows);
-            'UTF8':
-                Blob.CreateInStream(InS, TextEncoding::UTF8);
-            'MSDOS':
-                Blob.CreateInStream(InS, TextEncoding::MSDos);
-            'UTF16':
-                Blob.CreateInStream(InS, TextEncoding::UTF16);
-            else
-                Blob.CreateInStream(InS);
-        end;
-
-        if UploadIntoStream('CSV File', '', '', Filename, InS) then begin
-
-            //CSVBuffer.InitializeReaderFromStream(InS, ExMapHeader."CSV Delimiter", '\"');
-            TempCSVBuffer.LoadDataFromStream(InS, ExMapHeader."CSV Delimiter", '\"');
-            if TempCSVBuffer.FindSet() then
-                repeat
-                    ExcelBuffer.Init();
-                    ExcelBuffer.Validate("Row No.", TempCSVBuffer."Line No.");
-                    ExcelBuffer.Validate("Column No.", TempCSVBuffer."Field No.");
-                    ExcelBuffer.Validate("Cell Value as Text", TempCSVBuffer.Value);
-                    ExcelBuffer.Insert(true);
-                until TempCSVBuffer.Next() = 0;
-        end;
-    end;
-
     internal procedure CollectAdditionData()
     var
         comp: Record Company;
         TempCsvBuffer: Record "CSV Buffer" temporary;
+        Addition: Record HISAddition;
+        AdditionRate: Record HISAdditionRate;
         AdditionSetup: Record HISAdditionSetup;
+        AdditionEntry: Record HISJobLedgerEntryAdd;
         bFalseTrue: Boolean;
-        FieldNo, LineNo : Integer;
+        FieldNo: Integer;
+
+        LineNo: Integer;
     begin
         LineNo := 10000;
         FieldNo := 1;
@@ -66,17 +32,31 @@ codeunit 50110 HISX2ExcelCSVHandler
         if comp.FindSet() then
             repeat
                 AdditionSetup.ChangeCompany(comp.Name);
+                AdditionRate.ChangeCompany(comp.Name);
+                Addition.ChangeCompany(comp.Name);
+                AdditionEntry.ChangeCompany(comp.Name);
                 TempCsvBuffer.InsertEntry(LineNo, FieldNo, comp.Name);
                 FieldNo += 1;
                 if AdditionSetup.Get() then
-                    TempCsvBuffer.InsertEntry(LineNo, FieldNo, Format(AdditionSetup.OverheadLevel1NotInUnitCost))
-                else
-                    TempCsvBuffer.InsertEntry(LineNo, FieldNo, Format(false));
+                    TempCsvBuffer.InsertEntry(LineNo, FieldNo, Format(AdditionSetup.OverheadLevel1NotInUnitCost));
                 FieldNo += 1;
-                bFalseTrue := AdditionSetupExists(comp.Name);
+                bFalseTrue := false;
+                Addition.SetRange(Level, Enum::HISAdditionLevel::LevelOne);
+                if Addition.FindSet() then
+                    repeat
+                        AdditionRate.SetRange(AdditionCode, Addition.Code);
+                        if AdditionRate.FindSet() then
+                            repeat
+                                if AdditionRate.AdditionPercentage <> 0 then
+                                    bFalseTrue := true;
+                            until AdditionRate.Next() = 0;
+                    until Addition.Next() = 0;
                 TempCsvBuffer.InsertEntry(LineNo, FieldNo, Format(bFalseTrue));
                 FieldNo += 1;
-                bFalseTrue := AdditionEntryExists(comp.Name);
+                if AdditionEntry.FindFirst() then
+                    bFalseTrue := true
+                else
+                    bFalseTrue := false;
                 TempCsvBuffer.InsertEntry(LineNo, FieldNo, Format(bFalseTrue));
                 LineNo += 10000;
                 FieldNo := 1;
@@ -122,10 +102,11 @@ codeunit 50110 HISX2ExcelCSVHandler
         TempCSVBuffer: Record "CSV Buffer" temporary;
         TempBlob: Codeunit "Temp Blob";
         InS: InStream;
-        lblDelimiterError: Label 'Please specify csv delimiter in Field Delimiter';
         //InStream: InStream;
         OutS: OutStream;
+        lblDelimiterError: Label 'Please specify csv delimiter in Field Delimiter';
         Filename: Text;
+
 
     begin
         GlobalLanguage(1031);
@@ -141,6 +122,7 @@ codeunit 50110 HISX2ExcelCSVHandler
                     TempBlob.CreateOutStream(OutS, TextEncoding::MSDos);
                 ExMapHeader."File Encoding"::"UTF-16":
                     TempBlob.CreateOutStream(OutS, TextEncoding::UTF16);
+
             end;
             CopyStream(OutS, InS);
 
@@ -153,9 +135,11 @@ codeunit 50110 HISX2ExcelCSVHandler
                     TempBlob.CreateInStream(InS, TextEncoding::MSDos);
                 ExMapHeader."File Encoding"::"UTF-16":
                     TempBlob.CreateInStream(InS, TextEncoding::UTF16);
+
             end;
 
             TempCSVBuffer.LoadDataFromStream(InS, CopyStr(ExMapHeader."CSV Delimiter", 1, 1), '"');
+
 
             if TempCSVBuffer.FindSet() then
                 repeat
@@ -168,33 +152,45 @@ codeunit 50110 HISX2ExcelCSVHandler
         end;
     end;
 
-    local procedure AdditionEntryExists(CompanyNameToCheck: Text[30]): Boolean
+    procedure ImportCSVWithBlob(ExMapHeader: Record "HISExcel Mapping Header"; var ExcelBuffer: Record "Excel Buffer" temporary)
     var
-        AdditionEntry: Record HISJobLedgerEntryAdd;
+        TempCSVBuffer: Record "CSV Buffer" temporary;
+        Blob: Codeunit "Temp Blob";
+        InS: InStream;
+        TextEncoding: TextEncoding;
+        lblDelimiterError: Label 'Please specify csv delimiter in Field Delimiter';
+        Filename: Text;
     begin
-        AdditionEntry.ChangeCompany(CompanyNameToCheck);
-        exit(not AdditionEntry.IsEmpty());
-    end;
+        if (ExMapHeader."CSV Delimiter" <> ';') and (ExMapHeader."CSV Delimiter" <> ',') and (ExMapHeader."CSV Delimiter" <> '|') then
+            Error(lblDelimiterError);
+        case UpperCase(SelectStr(2, ExMapHeader."View Formula")) of
+            'WINDOWS':
+                Blob.CreateInStream(InS, TextEncoding::Windows);
+            'UTF8':
+                Blob.CreateInStream(InS, TextEncoding::UTF8);
+            'MSDOS':
+                Blob.CreateInStream(InS, TextEncoding::MSDos);
+            'UTF16':
+                Blob.CreateInStream(InS, TextEncoding::UTF16);
+            else
+                Blob.CreateInStream(InS);
+        end;
 
-    local procedure AdditionSetupExists(CompanyNameToCheck: Text[30]): Boolean
-    var
-        Addition: Record HISAddition;
-        AdditionRate: Record HISAdditionRate;
-    begin
-        AdditionRate.ChangeCompany(CompanyNameToCheck);
-        Addition.ChangeCompany(CompanyNameToCheck);
-        Addition.SetRange(Level, Enum::HISAdditionLevel::LevelOne);
-        if Addition.FindSet() then
-            repeat
-                AdditionRate.SetRange(AdditionCode, Addition.Code);
-                if AdditionRate.FindSet() then
-                    repeat
-                        if AdditionRate.AdditionPercentage <> 0 then
-                            exit(true);
-                    until AdditionRate.Next() = 0;
-            until Addition.Next() = 0;
+        if UploadIntoStream('CSV File', '', '', Filename, InS) then begin
 
-        exit(false);
+
+            //CSVBuffer.InitializeReaderFromStream(InS, ExMapHeader."CSV Delimiter", '\"');
+            TempCSVBuffer.LoadDataFromStream(InS, ExMapHeader."CSV Delimiter", '\"');
+            if TempCSVBuffer.FindSet() then
+                repeat
+                    ExcelBuffer.Init();
+                    ExcelBuffer.Validate("Row No.", TempCSVBuffer."Line No.");
+                    ExcelBuffer.Validate("Column No.", TempCSVBuffer."Field No.");
+                    ExcelBuffer.Validate("Cell Value as Text", TempCSVBuffer.Value);
+                    ExcelBuffer.Insert(true);
+                until TempCSVBuffer.Next() = 0;
+
+        end;
     end;
 
     /*

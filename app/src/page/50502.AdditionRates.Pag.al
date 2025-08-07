@@ -16,7 +16,6 @@ page 50502 HISAdditionRates
                 ShowCaption = false;
                 field(ResponsibilityCenter; Rec.ResponsibilityCenter) { }
                 field(AdditionCode; Rec.AdditionCode) { }
-                field(WorkPackageCode; Rec.WorkPackageCode) { }
                 field(GeneralProductPostingGroup; Rec.GeneralProductPostingGroup) { }
                 field(StartingDate; Rec.StartingDate) { }
                 field(EndingDate; Rec.EndingDate) { }

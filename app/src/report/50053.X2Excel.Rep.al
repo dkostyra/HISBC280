@@ -14,13 +14,13 @@ report 50053 HISX2Excel
 
             trigger OnPreDataItem()
             var
-                csvHandler: Codeunit HISX2ExcelCSVHandler;
+                csvHandler: Codeunit "HISX2Excel CSV Handler";
                 ImportReportNo: Integer;
             begin
                 RecIDCol := GetRecIDCol();
                 if IsImport then begin
-                    if not (ExMapHeader.Company in ['', CompanyName]) then
-                        ExMapHeader.FieldError(Company);
+                    if not (ExMapHeader.company in ['', CompanyName]) then
+                        ExMapHeader.fielderror(company);
 
                     Clear(TempExcelBuf);
                     TempExcelBuf.DeleteAll();
@@ -64,13 +64,13 @@ report 50053 HISX2Excel
             var
                 RecRef: RecordRef;
                 FieldRef: array[7] of FieldRef;
-                BookExists: Boolean;
 
                 f: Dialog;
                 MainRow: Integer;
                 SubStrTxt: Label '''';
-                FieldRefText: array[7] of Text[50];
+                BookExists: Boolean;
                 KeyValue1CurrentRec, KeyValue1OldRec, KeyValueForNewSheet : Text[50];
+                FieldRefText: Array[7] of Text[50];
 
             begin
                 if not IsImport then begin
@@ -263,7 +263,7 @@ report 50053 HISX2Excel
                         AddTotals();
                         if not BookExists then
                             TempExcelBuf.CreateNewBook(ExMapHeader.Description);
-                        //if ExMapHeader."New Tab per Record" then
+                        //if ExMapHeader."New Tab per Record" then 
                         //    TempExcelBuf.SelectOrAddSheet(CurrFieldRefText1);
                         //else
                         //    TempExcelBuf.SelectOrAddSheet(ExMapHeader.Description);
@@ -363,7 +363,7 @@ report 50053 HISX2Excel
 
     trigger OnPostReport()
     var
-        csvHandler: Codeunit HISX2ExcelCSVHandler;
+        csvHandler: Codeunit "HISX2Excel CSV Handler";
     begin
         if not IsImport then begin
             if ExMapHeader.CSV then
@@ -393,12 +393,12 @@ report 50053 HISX2Excel
     var
         TempExcelBuf: Record "Excel Buffer" temporary;
         ExMapHeader: Record "HISExcel Mapping Header";
+        IsHeadline: Boolean;
+        IsImport: Boolean;
 
         bShowDateFilter: Boolean;
 
         bShowParameter: Boolean;
-        IsHeadline: Boolean;
-        IsImport: Boolean;
         iCounter: Integer;
         jCounter: Integer;
         NextColumn: Integer;
@@ -470,7 +470,6 @@ report 50053 HISX2Excel
         OldDateValue: Date;
         lDec: Decimal;
         lOldDec: Decimal;
-        lGuid: Guid;
         k: Integer;
         KeyNo: Integer;
         lInt: Integer;
@@ -483,6 +482,7 @@ report 50053 HISX2Excel
         OptionString: Text[250];
         OptionValue: Text[250];
         ValueVariant: Variant;
+        lGuid: Guid;
     begin
         ExMap.SetCurrentKey("Import Order");
         ExMap.SetRange("Report No.", ExMapHeader."Nr.");
@@ -711,6 +711,7 @@ report 50053 HISX2Excel
     begin
         TempExcelBufPar.SetFriendlyFilename(ExMapHeader.Description);
         TempExcelBufPar.OpenExcel();
+
     end;
 
     local procedure EnterCell(RowNo: Integer; var ColumnNo: Integer; CellValue: Text[250]; Bold: Boolean; Itallic: Boolean; UnderLine: Boolean; CellType: Option Number,Text,Date,Time; NumberFormat: Text[30])
@@ -949,7 +950,7 @@ report 50053 HISX2Excel
         exit(pKey[1] <> '');
     end;
 
-    local procedure GetFieldValueForKeyFieldFromBuffer(var TempExcelBuffer: Record "Excel Buffer" temporary; var pExcelBuf: Record "Excel Buffer"; pReportNo: Integer; SourceTableNo: Integer; SourceFieldNo: Integer): Text[250]
+    local procedure GetFieldValueForKeyFieldFromBuffer(var TempExcelBuffer: record "Excel Buffer" temporary; var pExcelBuf: Record "Excel Buffer"; pReportNo: Integer; SourceTableNo: integer; SourceFieldNo: Integer): Text[250]
     var
         ExMap: Record "HISExcel Mapping";
     begin
@@ -1194,10 +1195,9 @@ report 50053 HISX2Excel
         FieldRef: FieldRef;
         IdFromImport, IsRelatedToMainTable, lBool, lOldBool, SkipCurrentRecord : Boolean;
         DateValue, OldDateValue : Date;
-        DateTimeValue, OldDateTimeValue : DateTime;
+        DateTimeValue, OldDateTimeValue : Datetime;
         lDec, lOldDec : Decimal;
         f: Dialog;
-        lGuid: Guid;
         j, k, l, lInt, lOldInt, OptionPos : Integer;
         KeyRef: KeyRef;
         FieldType: Text[30];
@@ -1206,6 +1206,7 @@ report 50053 HISX2Excel
         //tKey1, tKey2, tKey3, tKey4, tKey5, tKey6, tKey7 : Text[250];
         tKeys: array[7] of Text[250];
         ValueVariant: Variant;
+        lGuid: Guid;
     begin
 
         if ExMapHeader."First Data Row" = 0 then begin
@@ -1510,6 +1511,7 @@ report 50053 HISX2Excel
                                 end;
                         //RecRef.CLOSE;
                         RecRef.Close();
+
                     end;
                 end;
             until TempExcelBuf.Next() = 0;
@@ -1536,7 +1538,6 @@ report 50053 HISX2Excel
         lDec: Decimal;
         lOldDec: Decimal;
         f: Dialog;
-        lGuid: Guid;
         BeginInt: Integer;
         DataColumn: Integer;
         Dif: Integer;
@@ -1558,6 +1559,7 @@ report 50053 HISX2Excel
         OldTimeValue: Time;
         TimeValue: Time;
         ValueVariant: Variant;
+        lGuid: Guid;
     begin
         // DAKO++ Define Import Range
         //ExcelBuf.SETRANGE("Column No.",1);
@@ -1945,10 +1947,10 @@ report 50053 HISX2Excel
         SwitchLanguage: Boolean;
         lDec: Decimal;
         BeginRowNo: Integer;
-        i: Integer;
         lInt: Integer;
         SumLbl: Label 'SUM(%1%2:%3%4)';
         FieldType: Text[30];
+        i: Integer;
 
         tKey: array[7] of Text[250];
     begin
@@ -2153,10 +2155,10 @@ report 50053 HISX2Excel
         RelatedToDetail: Boolean;
         SwitchLanguage: Boolean;
         lDec: Decimal;
-        lGuid: Guid;
-        i: Integer;
         lInt: Integer;
         FieldType: Text[30];
+        i: Integer;
+        lGuid: Guid;
         tKey: array[7] of Text[250];
     begin
         ExMap.Reset();
@@ -2469,13 +2471,14 @@ report 50053 HISX2Excel
     var
         SeparatorCount: Decimal;
     begin
-        SeparatorCount := StrLen(CurrValAsText) - StrLen(ConvertStr(CurrValAsText, Separator, ''));
+        SeparatorCount := STRLEN(CurrValAsText) - STRLEN(CONVERTSTR(CurrValAsText, Separator, ''));
 
         if SeparatorCount > 1 then
             // Mehr als ein Punkt deutet auf Tausendertrennzeichen hin
-            ConvertedString := ConvertStr(CurrValAsText, '.', '')
+            ConvertedString := CONVERTSTR(CurrValAsText, '.', '')
         else
             // Ein Punkt deutet auf Dezimaltrennzeichen hin
-            ConvertedString := ConvertStr(CurrValAsText, '.', ',');
+            ConvertedString := CONVERTSTR(CurrValAsText, '.', ',');
+
     end;
 }
