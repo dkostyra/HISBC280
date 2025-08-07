@@ -29,10 +29,8 @@ reportextension 50008 HISKVSPSAPostedJobShipment extends "KVSPSAPosted Job - Shi
         trigger OnOpenPage()
         begin
             if not KBADocDispSingleInstance.GetRequestPageAlreadyOpen() then begin
+                GlobalJobShipmentPrintingTypeVisible := true;
                 JobShipmentPrintingType := JobShipmentPrintingType::PrintWithoutPrices;
-                CompanyInformation.GetRecordOnce();
-                if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then
-                    GlobalJobShipmentPrintingTypeVisible := true;
                 KBADocDispSingleInstance.SetRequestPageAlreadyOpen(true);
             end;
         end;
@@ -45,7 +43,6 @@ reportextension 50008 HISKVSPSAPostedJobShipment extends "KVSPSAPosted Job - Shi
     end;
 
     var
-        CompanyInformation: Record "Company Information";
         KBADocDispSingleInstance: Codeunit KVSKBADocDispSingleInstance;
         SingleInstanceMgt: Codeunit HISMasterDocSingleInstMgt;
         JobShipmentPrintingType: Enum HISJobShipmentPrintingType;

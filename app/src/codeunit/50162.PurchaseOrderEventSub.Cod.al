@@ -235,11 +235,13 @@ codeunit 50162 HISPurchaseOrderEventSub
         // Special 2 Col Heading for Intralogistics
         if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Intralogistics then begin
             Textbuffer1 := GetOrderNoAddition(DocHeader);
+            Textbuffer2 := '';
             if Textbuffer1 <> '' then
                 Textbuffer1 := StrSubstNo(HISHeaderAddRefText1Lbl, DocHeader."No.", DocHeader."KVSPSAJob No.", '-', Textbuffer1)
             else
                 Textbuffer1 := StrSubstNo(HISHeaderAddRefText1Lbl, DocHeader."No.", DocHeader."KVSPSAJob No.", '', '');
-            Textbuffer2 := StrSubstNo(HISHeaderAddRefText2Lbl, DocHeader."HISCustomer Reference");
+            if DocHeader."HISCustomer Reference" <> '' then
+                Textbuffer2 := StrSubstNo(HISHeaderAddRefText2Lbl, DocHeader."HISCustomer Reference");
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingLine2,
               Textbuffer1, TempDocHdgBuffer.FormatBold(),
               Textbuffer2, TempDocHdgBuffer.FormatBold(), '', '', '', '', '', '');

@@ -88,11 +88,9 @@ codeunit 50157 HISUnpostedJobShipmentEventSub
     begin
         HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
 
-        //if (CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme) or
         if (HISMasterDocSingleInstMgt.GetJobShipmentPrintingType() = HISJobShipmentPrintingType::PrintPackingNote)
         then
             // Add additional ShipmentInfos
-            //HISMasterDocReportMgt.AddAdditionalBaseShipmentInfo(TempKVSKBADocumentHeaderBuffer, KVSKBAMasterDoc, JobDocumentHeader."Shipping Agent Code", JobDocumentHeader."HISShipping Contact");
             HISMasterDocReportMgt.AddAdditionalPalletAssignmentInfo(TempKVSKBADocumentHeaderBuffer, KVSKBAMasterDoc, false, JobDocumentHeader."No.");
 
         // Add Certificate Picture, if defined 
