@@ -17,6 +17,7 @@ codeunit 50142 HISMasterDocReportMgt
         MaxOfSupportedTextBlocksErr: Label 'The maximum of %1 supported text blocks (%2) is reached.';
 
         ContactPersonCaptionLbl: Label 'Contact Person', Comment = 'Ansprechpartner', MaxLength = 50;
+        HISAdvanceAmountCaptionLbl: Label 'Advance Amount', Comment = 'Anzahlungs-betrag';
         AdvPaymentServicesCaptionLbl: Label 'Provided Services', Comment = 'Angearbeitete Leistung:';
         HISAdvPaymentsCaptionLbl: Label 'Advance Payments', Comment = 'Anzahlungen';
         HISAdvPaymentPostingDateCaptionLbl: Label 'Date', Comment = 'Datum';
@@ -31,10 +32,10 @@ codeunit 50142 HISMasterDocReportMgt
         HISLineDiscountCaptionLbl: Label 'Line Discount', Comment = 'Zeilenrabatt';
         HISOrderAddressCaptionLbl: Label 'Order Address', Comment = 'Bestelladresse';
         HISPackingNoteCaptionLbl: Label 'PACKING NOTE', Comment = 'PACKSCHEIN';
-        HISPercentageCaptionLbl: Label 'Percentage', Comment = 'Prozentsatz';
+        HISPercentageCaptionLbl: Label 'Percent.', Comment = 'Prozent-satz';
         HISQuantityDeliveredCaptionLbl: Label 'Qty. delivered', Comment = 'Liefermenge';
         HISTotalCostInCurrencyCaptionLbl: Label 'Amount in %1', Comment = 'Betrag in %1';
-        HISShipmentEfficiencyDateCaptionLbl: Label 'Shipment/ Efficiency Date', Comment = 'Liefer-/ Leistungsdatum';
+        HISShipmentEfficiencyDateCaptionLbl: Label 'Shipment/ Efficiency Date', Comment = 'Liefer-/Leist.-datum';
         HISTotalInCurrencyCaptionLbl: Label 'Total %1 excl. VAT', Comment = 'Total %1 ohne MwSt.';
         HISUnitCostInCurrencyCaptionLbl: Label 'Unit Cost in %1', Comment = 'Preis in %1';
         HISVendorItemNoCaptionLbl: Label 'Vendor Item No.', Comment = 'Kred. Artikelnr.';
@@ -347,22 +348,23 @@ codeunit 50142 HISMasterDocReportMgt
             NoOfBlocks := FindExtTextBlocks(DocumentHeaderBuffer, CompanyInformation.HISPurchOrderHeaderExtTextCode);
             i := 1;
             while (i <= NoOfBlocks) do begin
-                AddDocHeadingLine(MasterDoc, DocumentHeaderBuffer, GetExtTextBlockLine(i));
+                AddDocHeadingLineExtended(MasterDoc, DocumentHeaderBuffer, GetExtTextBlockLine(i));
                 i += 1;
             end;
         end;
     end;
 
-    procedure AddDocHeadingLine(var MasterDoc: Codeunit KVSKBAMasterDoc; TempKVSKBADocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer; HeaderText: Text)
+    procedure AddDocHeadingLineExtended(var MasterDoc: Codeunit KVSKBAMasterDoc; TempKVSKBADocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer; HeaderText: Text)
     var
-        //TempKVSKBADocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary;
         TempDocHdgBuffer: Record KVSKBADocumentHeadingBuffer temporary;
     begin
         // Add Heading Line
-        // MasterDoc.AddDocHeaderLine(TempKVSKBADocumentHeaderBuffer, HeaderText,
-        //     KVSKBADocumentLineFormat.GetLineFormatDefault(TempKVSKBADocumentHeaderBuffer."Report ID", KVSKBADocumentLineFormat."Line Type"::DocHeaderLine), TempKVSKBADocumentLineBuffer."Text Type"::"Long Text");
         MasterDoc.AddDocHeading(TempKVSKBADocumentHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingLine1,
-              CopyStr(HeaderText, 1, 100), TempDocHdgBuffer.FormatNormal(), '', '', '', '', '', '', '', '');
+              CopyStr(HeaderText, 1, 100), TempDocHdgBuffer.FormatNormal(),
+              CopyStr(HeaderText, 101, 100), '',
+              CopyStr(HeaderText, 201, 100), '',
+              CopyStr(HeaderText, 301, 100), '',
+              CopyStr(HeaderText, 401, 100), 'HISHeadingText');
     end;
 
 
@@ -379,55 +381,51 @@ codeunit 50142 HISMasterDocReportMgt
         PostJobShipmentPalletLine: Record "Post. Job Shipment Pallet Line";
     begin
         // Add additional shipment details to DocFooter
-        if Posted then begin
-            PostJobShipmentPalletLine.Reset();
-            PostJobShipmentPalletLine.SetRange("Document Type", PostJobShipmentPalletLine."Document Type"::"Job Shipment");
-            PostJobShipmentPalletLine.SetRange("Document No.", DocumentNo);
-            if PostJobShipmentPalletLine.FindSet(false) then begin
-                AddAdditionalPalletAssignmentHeaderLine(DocumentHeaderBuffer, MasterDoc);
-                repeat
-                    // AddPalletLine
-                    AddAdditionalPalletAssignmentLine(MasterDoc, DocumentHeaderBuffer, KVSKBADocumentLineType::StandardLine,
-                        PostJobShipmentPalletLine.Position,
-                        Format(PostJobShipmentPalletLine.Quantity),
-                        PostJobShipmentPalletLine."Unit of Measure",
-                        PostJobShipmentPalletLine.Measures,
-                        Format(PostJobShipmentPalletLine.Weight),
-                        PostJobShipmentPalletLine.Description);
 
-                until PostJobShipmentPalletLine.Next() = 0;
-            end else begin
-                // Add EmptyLines
-                AddAdditionalPalletAssignmentHeaderLine(DocumentHeaderBuffer, MasterDoc);
-                AddAdditionalPalletAssignmentLine(MasterDoc, DocumentHeaderBuffer, KVSKBADocumentLineType::NullPosition, '', '', '', '', '', '');
-                AddAdditionalPalletAssignmentLine(MasterDoc, DocumentHeaderBuffer, KVSKBADocumentLineType::NullPosition, '', '', '', '', '', '');
-                AddAdditionalPalletAssignmentLine(MasterDoc, DocumentHeaderBuffer, KVSKBADocumentLineType::NullPosition, '', '', '', '', '', '');
-            end;
-        end else begin
-            JobShipmentPalletLine.Reset();
-            JobShipmentPalletLine.SetRange("Document Type", JobShipmentPalletLine."Document Type"::"Job Shipment");
-            JobShipmentPalletLine.SetRange("Document No.", DocumentNo);
-            if JobShipmentPalletLine.FindSet(false) then begin
-                AddAdditionalPalletAssignmentHeaderLine(DocumentHeaderBuffer, MasterDoc);
-                repeat
-                    // AddPalletLine
-                    AddAdditionalPalletAssignmentLine(MasterDoc, DocumentHeaderBuffer, KVSKBADocumentLineType::StandardLine,
-                        JobShipmentPalletLine.Position,
-                        Format(JobShipmentPalletLine.Quantity),
-                        JobShipmentPalletLine."Unit of Measure",
-                        JobShipmentPalletLine.Measures,
-                        Format(JobShipmentPalletLine.Weight),
-                        JobShipmentPalletLine.Description);
+        if (HISMasterDocSingleInstMgt.GetJobShipmentPrintingType() = HISJobShipmentPrintingType::PrintPackingNote) then begin
+            // Add EmptyLines
+            AddAdditionalPalletAssignmentHeaderLine(DocumentHeaderBuffer, MasterDoc);
+            AddAdditionalPalletAssignmentLine(MasterDoc, DocumentHeaderBuffer, KVSKBADocumentLineType::NullPosition, '', '', '', '', '', '');
+            AddAdditionalPalletAssignmentLine(MasterDoc, DocumentHeaderBuffer, KVSKBADocumentLineType::NullPosition, '', '', '', '', '', '');
+            AddAdditionalPalletAssignmentLine(MasterDoc, DocumentHeaderBuffer, KVSKBADocumentLineType::NullPosition, '', '', '', '', '', '');
+        end else
+            if Posted then begin
+                PostJobShipmentPalletLine.Reset();
+                PostJobShipmentPalletLine.SetRange("Document Type", PostJobShipmentPalletLine."Document Type"::"Job Shipment");
+                PostJobShipmentPalletLine.SetRange("Document No.", DocumentNo);
+                if PostJobShipmentPalletLine.FindSet(false) then begin
+                    AddAdditionalPalletAssignmentHeaderLine(DocumentHeaderBuffer, MasterDoc);
+                    repeat
+                        // AddPalletLine
+                        AddAdditionalPalletAssignmentLine(MasterDoc, DocumentHeaderBuffer, KVSKBADocumentLineType::StandardLine,
+                            PostJobShipmentPalletLine.Position,
+                            Format(PostJobShipmentPalletLine.Quantity),
+                            PostJobShipmentPalletLine."Unit of Measure",
+                            PostJobShipmentPalletLine.Measures,
+                            Format(PostJobShipmentPalletLine.Weight),
+                            PostJobShipmentPalletLine.Description);
 
-                until JobShipmentPalletLine.Next() = 0;
+                    until PostJobShipmentPalletLine.Next() = 0;
+                end;
             end else begin
-                // Add EmptyLines
-                AddAdditionalPalletAssignmentHeaderLine(DocumentHeaderBuffer, MasterDoc);
-                AddAdditionalPalletAssignmentLine(MasterDoc, DocumentHeaderBuffer, KVSKBADocumentLineType::NullPosition, '', '', '', '', '', '');
-                AddAdditionalPalletAssignmentLine(MasterDoc, DocumentHeaderBuffer, KVSKBADocumentLineType::NullPosition, '', '', '', '', '', '');
-                AddAdditionalPalletAssignmentLine(MasterDoc, DocumentHeaderBuffer, KVSKBADocumentLineType::NullPosition, '', '', '', '', '', '');
+                JobShipmentPalletLine.Reset();
+                JobShipmentPalletLine.SetRange("Document Type", JobShipmentPalletLine."Document Type"::"Job Shipment");
+                JobShipmentPalletLine.SetRange("Document No.", DocumentNo);
+                if JobShipmentPalletLine.FindSet(false) then begin
+                    AddAdditionalPalletAssignmentHeaderLine(DocumentHeaderBuffer, MasterDoc);
+                    repeat
+                        // AddPalletLine
+                        AddAdditionalPalletAssignmentLine(MasterDoc, DocumentHeaderBuffer, KVSKBADocumentLineType::StandardLine,
+                            JobShipmentPalletLine.Position,
+                            Format(JobShipmentPalletLine.Quantity),
+                            JobShipmentPalletLine."Unit of Measure",
+                            JobShipmentPalletLine.Measures,
+                            Format(JobShipmentPalletLine.Weight),
+                            JobShipmentPalletLine.Description);
+
+                    until JobShipmentPalletLine.Next() = 0;
+                end;
             end;
-        end;
     end;
 
     procedure AddAdditionalPalletAssignmentHeaderLine(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var MasterDoc: Codeunit "KVSKBAMasterDoc")
@@ -505,7 +503,7 @@ codeunit 50142 HISMasterDocReportMgt
             AdvancePlanningEntry.FieldCaption(Description),
             HISGuaranteeStatementNoCaptionLbl,  // AdvancePlanningEntry.FieldCaption("HISGuarantee Statement No."),
             HISShipmentEfficiencyDateCaptionLbl, //AdvancePlanningEntry.FieldCaption("Date of Invoice"),
-            AdvancePlanningEntry.FieldCaption("Adv.Amount"));
+            HISAdvanceAmountCaptionLbl);
     end;
 
     procedure AddAddAdvPaymentPlanLine(

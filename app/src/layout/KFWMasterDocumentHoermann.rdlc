@@ -1009,7 +1009,60 @@
                                         </TablixCells>
                                       </TablixRow>
                                       <TablixRow>
-                                        <Height>0.4cm</Height>
+                                        <Height>0.35cm</Height>
+                                        <TablixCells>
+                                          <TablixCell>
+                                            <CellContents>
+                                              <Textbox Name="Textbox2">
+                                                <CanGrow>true</CanGrow>
+                                                <KeepTogether>true</KeepTogether>
+                                                <Paragraphs>
+                                                  <Paragraph>
+                                                    <TextRuns>
+                                                      <TextRun>
+                                                        <Value>=Code.GetLineDataDirect(Fields!LineFields.Value, "DocHeading_Col1Value") &amp;
+ Code.GetLineDataDirect(Fields!LineFields.Value, "DocHeading_Col2Value") &amp;
+ Code.GetLineDataDirect(Fields!LineFields.Value, "DocHeading_Col3Value") &amp;
+ Code.GetLineDataDirect(Fields!LineFields.Value, "DocHeading_Col4Value") &amp;
+ Code.GetLineDataDirect(Fields!LineFields.Value, "DocHeading_Col5Value")</Value>
+                                                        <MarkupType>HTML</MarkupType>
+                                                        <Style>
+                                                          <FontFamily>=Code.GetDefaultFont()</FontFamily>
+                                                          <FontSize>=Code.GetDefaultFontSize(0)</FontSize>
+                                                          <FontWeight>=Code.GetHeadingFormat2(Fields!LineFields.Value, "DocHeading_Col1Format", 1)</FontWeight>
+                                                        </Style>
+                                                      </TextRun>
+                                                    </TextRuns>
+                                                    <Style>
+                                                      <TextAlign>=Code.GetHeadingFormat2(Fields!LineFields.Value, "DocHeading_Col1Format", 3)</TextAlign>
+                                                    </Style>
+                                                  </Paragraph>
+                                                </Paragraphs>
+                                                <rd:DefaultName>Textbox2</rd:DefaultName>
+                                                <Style>
+                                                  <Border>
+                                                    <Style>None</Style>
+                                                    <Width>0.3pt</Width>
+                                                  </Border>
+                                                  <LeftBorder>
+                                                    <Style>=Code.GetStaticData("Heading_Line_BorderStyle")</Style>
+                                                  </LeftBorder>
+                                                  <RightBorder>
+                                                    <Style>=Code.GetStaticData("Heading_Line_BorderStyle")</Style>
+                                                  </RightBorder>
+                                                  <BackgroundColor>=Code.GetHeadingFormat2(Fields!LineFields.Value, "DocHeading_Col1Format", 2)</BackgroundColor>
+                                                  <PaddingLeft>2pt</PaddingLeft>
+                                                  <PaddingRight>2pt</PaddingRight>
+                                                  <PaddingTop>1pt</PaddingTop>
+                                                  <PaddingBottom>1pt</PaddingBottom>
+                                                </Style>
+                                              </Textbox>
+                                            </CellContents>
+                                          </TablixCell>
+                                        </TablixCells>
+                                      </TablixRow>
+                                      <TablixRow>
+                                        <Height>1.05cm</Height>
                                         <TablixCells>
                                           <TablixCell>
                                             <CellContents>
@@ -1120,7 +1173,16 @@
                                           </SortExpression>
                                         </SortExpressions>
                                         <TablixMembers>
-                                          <TablixMember />
+                                          <TablixMember>
+                                            <Visibility>
+                                              <Hidden>=IIF(Code.GetLineDataDirect(Fields!LineFields.Value,"DocHeading_Col5Format") = "HISHeadingText", True, False)</Hidden>
+                                            </Visibility>
+                                          </TablixMember>
+                                          <TablixMember>
+                                            <Visibility>
+                                              <Hidden>=IIF(Code.GetLineDataDirect(Fields!LineFields.Value,"DocHeading_Col5Format") = "HISHeadingText", False, True)</Hidden>
+                                            </Visibility>
+                                          </TablixMember>
                                           <TablixMember>
                                             <Visibility>
                                               <Hidden>true</Hidden>
@@ -1157,7 +1219,7 @@
                                   </SortExpressions>
                                   <Top>1cm</Top>
                                   <Left>0.588cm</Left>
-                                  <Height>0.95cm</Height>
+                                  <Height>1.95cm</Height>
                                   <Width>18cm</Width>
                                   <Visibility>
                                     <Hidden>=IIF(CStr(Fields!TableType.Value) &gt; "",FALSE,TRUE)</Hidden>
@@ -1657,7 +1719,7 @@
                                         </TablixCells>
                                       </TablixRow>
                                       <TablixRow>
-                                        <Height>0.9cm</Height>
+                                        <Height>1.4cm</Height>
                                         <TablixCells>
                                           <TablixCell>
                                             <CellContents>
@@ -1811,9 +1873,9 @@
                                       <Value>=Fields!EntryNo.Value</Value>
                                     </SortExpression>
                                   </SortExpressions>
-                                  <Top>2cm</Top>
+                                  <Top>3cm</Top>
                                   <Left>0.588cm</Left>
-                                  <Height>1.45cm</Height>
+                                  <Height>1.95cm</Height>
                                   <Width>18cm</Width>
                                   <ZIndex>2</ZIndex>
                                   <Visibility>
@@ -2212,7 +2274,7 @@
                                       <Value>=Fields!EntryNo.Value</Value>
                                     </SortExpression>
                                   </SortExpressions>
-                                  <Top>3.5cm</Top>
+                                  <Top>5cm</Top>
                                   <Left>0.588cm</Left>
                                   <Height>0.95cm</Height>
                                   <Width>18cm</Width>
@@ -2501,7 +2563,7 @@
                                         </TablixCells>
                                       </TablixRow>
                                       <TablixRow>
-                                        <Height>0.9cm</Height>
+                                        <Height>0.4cm</Height>
                                         <TablixCells>
                                           <TablixCell>
                                             <CellContents>
@@ -2661,9 +2723,9 @@
                                       <Value>=Fields!EntryNo.Value</Value>
                                     </SortExpression>
                                   </SortExpressions>
-                                  <Top>4.5cm</Top>
+                                  <Top>6cm</Top>
                                   <Left>0.588cm</Left>
-                                  <Height>1.45cm</Height>
+                                  <Height>0.95cm</Height>
                                   <Width>18cm</Width>
                                   <ZIndex>4</ZIndex>
                                   <Visibility>
@@ -2680,7 +2742,7 @@
                                     </TablixColumns>
                                     <TablixRows>
                                       <TablixRow>
-                                        <Height>0.2cm</Height>
+                                        <Height>0.07938cm</Height>
                                         <TablixCells>
                                           <TablixCell>
                                             <CellContents>
@@ -2710,7 +2772,7 @@
                                         </TablixCells>
                                       </TablixRow>
                                       <TablixRow>
-                                        <Height>1cm</Height>
+                                        <Height>0.39125cm</Height>
                                         <TablixCells>
                                           <TablixCell>
                                             <CellContents>
@@ -2742,7 +2804,7 @@
                                         </TablixCells>
                                       </TablixRow>
                                       <TablixRow>
-                                        <Height>0.35cm</Height>
+                                        <Height>0.07938cm</Height>
                                         <TablixCells>
                                           <TablixCell>
                                             <CellContents>
@@ -2831,9 +2893,9 @@
                                       <Value>=Fields!EntryNo.Value</Value>
                                     </SortExpression>
                                   </SortExpressions>
-                                  <Top>7cm</Top>
+                                  <Top>8cm</Top>
                                   <Left>0.588cm</Left>
-                                  <Height>1.55cm</Height>
+                                  <Height>0.55cm</Height>
                                   <Width>18cm</Width>
                                   <ZIndex>5</ZIndex>
                                   <Visibility>
@@ -2934,7 +2996,7 @@
                                   </TablixRowHierarchy>
                                   <KeepTogether>true</KeepTogether>
                                   <DataSetName>DataSet_Result</DataSetName>
-                                  <Top>6cm</Top>
+                                  <Top>7cm</Top>
                                   <Left>0.588cm</Left>
                                   <Height>0.95cm</Height>
                                   <Width>9cm</Width>
@@ -3039,7 +3101,7 @@
                                   </TablixRowHierarchy>
                                   <KeepTogether>true</KeepTogether>
                                   <DataSetName>DataSet_Result</DataSetName>
-                                  <Top>6cm</Top>
+                                  <Top>7cm</Top>
                                   <Left>9.65cm</Left>
                                   <Height>0.949cm</Height>
                                   <Width>8.95cm</Width>
@@ -39385,19 +39447,19 @@
                                     <Width>2.6cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>1.7cm</Width>
+                                    <Width>1.5cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>4.2cm</Width>
+                                    <Width>5.4cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
                                     <Width>3.5cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>3cm</Width>
+                                    <Width>2.5cm</Width>
                                   </TablixColumn>
                                   <TablixColumn>
-                                    <Width>3cm</Width>
+                                    <Width>2.5cm</Width>
                                   </TablixColumn>
                                 </TablixColumns>
                                 <TablixRows>
@@ -39815,6 +39877,7 @@
                                               <PaddingBottom>1pt</PaddingBottom>
                                             </Style>
                                           </Textbox>
+                                          <rd:Selected>true</rd:Selected>
                                         </CellContents>
                                       </TablixCell>
                                       <TablixCell>
