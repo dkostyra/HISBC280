@@ -22389,11 +22389,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSales Order - Control HISShippinginformation - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 4140100912 - Control 513042793 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
+        <trans-unit id="PageExtension 4140100912 - Control 60103446 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
           <source>Pallet allocation</source>
           <target>Palettenzuordnung</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSales Order - Control HISPalletLocation - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSales Order - Control HISPalletallocation - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 4014226378 - Control 1961926995 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1636789000">
           <source>Do not print Shipping Address</source>
@@ -22691,7 +22691,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3153959643 - Field 308441541 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3469146285">
           <source>Hide Company Address on Doc. Header</source>
-          <target>Firmenadresse im Belegkopf nicht druckens</target>
+          <target>Firmenadresse im Belegkopf nicht drucken</target>
           <note from="Developer" annotates="general" priority="2">Firmenadresse im Belegkopf nicht anzeigen</note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field HISHideCompanyAddress - Property Caption</note>
         </trans-unit>
@@ -22727,7 +22727,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3153959643 - Field 3974631978 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3469146285">
           <source>Print additional adresses before document lines</source>
-          <target>Druck zusätzliche Adresse vor Belegzeilen</target>
+          <target>Druck zusätzliche Adressen vor Belegzeilen</target>
           <note from="Developer" annotates="general" priority="2">Zusatzadressen vor den Belegzeilen drucken</note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field HISPrintAddAddrBeforeDocLine - Property Caption</note>
         </trans-unit>
@@ -22739,7 +22739,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3153959643 - Field 3214834946 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3469146285">
           <source>Purchase Order Header Ext. Text Code</source>
-          <target>Bestellkopf Erweiterter Text</target>
+          <target>Kopf Textbaustein EK Bestellung</target>
           <note from="Developer" annotates="general" priority="2">Textbaustein Kopftext EK Bestellung</note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field HISPurchOrderHeaderExtTextCode - Property Caption</note>
         </trans-unit>

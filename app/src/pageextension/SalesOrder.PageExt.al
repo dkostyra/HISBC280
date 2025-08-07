@@ -37,15 +37,14 @@ pageextension 50021 "HISSales Order" extends "Sales Order"
                 ShowCaption = false;
                 group(HISPalletLocation)
                 {
-                    Caption = 'Pallet allocation';
                     ShowCaption = false;
                     part(HISPalletallocation; "HISJob Shipment Pallet Line")
                     {
+                        Caption = 'Pallet allocation';
                         ApplicationArea = All;
 
                         SubPageLink = "Document Type" = const("Sales Order"),
                               "Document No." = field("No.");
-
                     }
                 }
             }
