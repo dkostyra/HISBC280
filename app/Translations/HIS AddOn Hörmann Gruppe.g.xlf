@@ -58,6 +58,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISAddition - Field Description - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1738221362 - Field 1789400218 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Level 1 are combined into 1 amount, level 2 additions will be setup used in addition setup.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAddition - Field Level - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 1738221362 - Field 1789400218 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Level</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -122,6 +127,11 @@
           <source>Starting Date</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISAdditionRate - Field StartingDate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 271649728 - Field 3127668634 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Package Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAdditionRate - Field WorkPackageCode - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4148437283 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Addition Setup</source>
@@ -3988,10 +3998,10 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Method LocalImportExcelFileToExcelBuffer - NamedType ImportFileLbl</note>
         </trans-unit>
-        <trans-unit id="Table 2422338026 - Method 3962008401 - NamedType 3764383116" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Table 2422338026 - Method 3962008401 - NamedType 750120336" size-unit="char" translate="yes" xml:space="preserve">
           <source>All Mapping Lines will be replaced. Do you want to continue?</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Method ReadDefinitionFromFile - NamedType ConfirmLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping Header - Method ReadDefinitionFromFile - NamedType ConfirmQst</note>
         </trans-unit>
         <trans-unit id="Table 2422338026 - Method 617914005 - NamedType 1143439836" size-unit="char" translate="yes" xml:space="preserve">
           <source>No Excel Import/Export Definition found for page %1.</source>
@@ -9093,6 +9103,11 @@
           <note from="Developer" annotates="general" priority="2">Ansprechpartner</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType ContactPersonCaptionLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 544576170 - NamedType 3700787636" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Advance Amount</source>
+          <note from="Developer" annotates="general" priority="2">Anzahlungs-betrag</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISAdvanceAmountCaptionLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 544576170 - NamedType 2633668645" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payment</source>
           <note from="Developer" annotates="general" priority="2">Bezahlt am</note>
@@ -9159,8 +9174,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISPackingNoteCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 544576170 - NamedType 351558882" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Percentage</source>
-          <note from="Developer" annotates="general" priority="2">Prozentsatz</note>
+          <source>Percent.</source>
+          <note from="Developer" annotates="general" priority="2">Prozent-satz</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISPercentageCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 544576170 - NamedType 3645581947" size-unit="char" translate="yes" xml:space="preserve">
@@ -9170,7 +9185,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 544576170 - NamedType 2967861959" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shipment/ Efficiency Date</source>
-          <note from="Developer" annotates="general" priority="2">Liefer-/ Leistungsdatum</note>
+          <note from="Developer" annotates="general" priority="2">Liefer-/Leist.-datum</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISShipmentEfficiencyDateCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 544576170 - NamedType 3019624849" size-unit="char" translate="yes" xml:space="preserve">
@@ -9613,25 +9628,25 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISWorkflow Nofification Mgt. - Method CreateRecordNotesOnAfterCalcWorkflowStatus - NamedType ManualCompleteTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1919324211 - Method 2820259336 - NamedType 2902364427" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 3143799267 - Method 2820259336 - NamedType 2902364427" size-unit="char" translate="yes" xml:space="preserve">
           <source>Please specify csv delimiter in Field Delimiter</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISX2Excel CSV Handler - Method ExportCSVFile - NamedType lblDelimiterError</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISX2ExcelCSVHandler - Method ExportCSVFile - NamedType lblDelimiterError</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1919324211 - Method 3067363973 - NamedType 2902364427" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 3143799267 - Method 3067363973 - NamedType 2902364427" size-unit="char" translate="yes" xml:space="preserve">
           <source>Please specify csv delimiter in Field Delimiter</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISX2Excel CSV Handler - Method ExportCSVFromExcelBuffer - NamedType lblDelimiterError</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISX2ExcelCSVHandler - Method ExportCSVFromExcelBuffer - NamedType lblDelimiterError</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1919324211 - Method 1592837505 - NamedType 2902364427" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 3143799267 - Method 1592837505 - NamedType 2902364427" size-unit="char" translate="yes" xml:space="preserve">
           <source>Please specify csv delimiter in Field Delimiter</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISX2Excel CSV Handler - Method ImportCSVToExcelBuffer - NamedType lblDelimiterError</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISX2ExcelCSVHandler - Method ImportCSVToExcelBuffer - NamedType lblDelimiterError</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1919324211 - Method 2991249774 - NamedType 2902364427" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 3143799267 - Method 2991249774 - NamedType 2902364427" size-unit="char" translate="yes" xml:space="preserve">
           <source>Please specify csv delimiter in Field Delimiter</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISX2Excel CSV Handler - Method ImportCSVWithBlob - NamedType lblDelimiterError</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISX2ExcelCSVHandler - Method ImportCSVWithBlob - NamedType lblDelimiterError</note>
         </trans-unit>
         <trans-unit id="Codeunit 1040453429 - NamedType 71578458" size-unit="char" translate="yes" xml:space="preserve">
           <source>No approval account was found.  This is required for the activated vacation approval.</source>
@@ -12857,6 +12872,16 @@
           <source>Update Additions</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJobAdditionRates - Action UpdateAdditions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2558283540 - Action 278110413 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Category_New</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobAdditionRates - Action Category_New - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2558283540 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Category_Process</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobAdditionRates - Action Category_Process - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3891717007 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Budget Addition Entries</source>
@@ -17438,10 +17463,10 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJob Card - Action HISJobCosts - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 709570435 - Control 3902392032 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4010542053">
+        <trans-unit id="PageExtension 709570435 - Control 3901074274 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4010542053">
           <source>Advance Balance</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJob Card - Control AdvanceBalance - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJob Card - Control HISAdvanceBalance - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 709570435 - Control 2148358533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4010542053">
           <source>Job Reporting</source>
