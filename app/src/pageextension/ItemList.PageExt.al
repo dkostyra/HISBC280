@@ -125,6 +125,28 @@ pageextension 50015 "HISItem List" extends "Item List"
                 RunObject = page "HISEPlan Item Im-/Export";
             }
         }
+        modify(PrintLabel)
+        {
+            Visible = false;
+        }
+        addlast(reporting)
+        {
+            action(HISItemLabel)
+            {
+                ApplicationArea = All;
+                Caption = 'Item Label';
+                Image = PrintCheck;
+
+                trigger OnAction()
+                var
+                    Item: Record Item;
+                begin
+                    Item := Rec;
+                    Item.SetRecFilter();
+                    Report.RunModal(Report::"HISItem Label", true, false, Item);
+                end;
+            }
+        }
     }
 
     trigger OnAfterGetRecord()
