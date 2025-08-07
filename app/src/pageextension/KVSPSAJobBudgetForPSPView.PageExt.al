@@ -7,6 +7,10 @@ pageextension 50224 HISKVSPSAJobBudgetForPSPView extends KVSPSAJobBudgetForPSPVi
         {
             Visible = true;
         }
+        modify(PurchaseByVendor)
+        {
+            Visible = true;
+        }
 
         addafter(Priority)
         {
