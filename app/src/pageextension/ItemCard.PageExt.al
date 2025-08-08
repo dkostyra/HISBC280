@@ -8,7 +8,7 @@ pageextension 50014 "HISItem Card" extends "Item Card"
             {
                 ApplicationArea = All;
             }
-            field("Alternative Item No."; Rec."Alternative Item No.")
+            field("HISAlternative Item No."; Rec."Alternative Item No.")
             {
                 ApplicationArea = All;
                 Visible = false;
@@ -146,6 +146,10 @@ pageextension 50014 "HISItem Card" extends "Item Card"
                         Error(ReleaseCancelledErr);
                 end;
             end;
+        }
+        modify(PrintLabel)
+        {
+            Visible = false;
         }
         addlast(reporting)
         {
