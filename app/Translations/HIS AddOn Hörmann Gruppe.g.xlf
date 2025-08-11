@@ -17303,6 +17303,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISItem List - Action HISEPlanImportWorksheet - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 2785625151 - Action 1565707323 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
+          <source>Item Label</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISItem List - Action HISItemLabel - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 2785625151 - Control 4050509676 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
           <source>Qty. in Job Budget</source>
           <note from="Developer" annotates="general" priority="2"></note>

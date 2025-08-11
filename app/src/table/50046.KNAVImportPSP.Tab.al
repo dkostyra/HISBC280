@@ -123,6 +123,10 @@ table 50046 "HISK-NAV Import PSP"
         {
             Caption = 'IntSortH2';
         }
+        field(107; "Old Import"; boolean)
+        {
+            Caption = 'Old Import';
+        }
     }
 
     keys
