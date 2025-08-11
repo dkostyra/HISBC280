@@ -677,6 +677,14 @@ codeunit 50142 HISMasterDocReportMgt
                 KVSKBADocumentLineFormat.GetLineFormatDefaultIndent(TempDocHeaderBuffer."Report ID", KVSKBADocumentLineType::CommentLine, DocumentLineBuffer.Indentation));
     end;
 
+    internal procedure AddDateLine(var MasterDoc: Codeunit KVSKBAMasterDoc; TempDocHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; ShipRetDateCaption: Text; ShipRetDate: Date)
+    begin
+        if ShipRetDate <> 0D then
+            MasterDoc.AddDocLine_Text(TempDocHeaderBuffer, DocumentLineBuffer."Table Type", DocumentLineBuffer."Line No.", KVSKBADocumentLineType::CommentLine,
+                CopyStr(ShipRetDateCaption + ': ' + Format(ShipRetDate), 1, 250),
+                KVSKBADocumentLineFormat.GetLineFormatDefaultIndent(TempDocHeaderBuffer."Report ID", KVSKBADocumentLineType::CommentLine, DocumentLineBuffer.Indentation));
+    end;
+
 
     ///////////////////////////////////////////////////////////////////////////////////////////////
     // Global Captions	
