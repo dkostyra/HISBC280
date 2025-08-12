@@ -7593,11 +7593,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISJobReportingBuffer - Field Difference (LCY) - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 3798907805 - Field 1854681082 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Table 3798907805 - Field 2795708642 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Effort Range Code</source>
           <target>Leistungsbereichscode</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISJobReportingBuffer - Field Effort Range Code - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJobReportingBuffer - Field EffortRangeCode - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3798907805 - Field 2745252915 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Effort Type Code</source>
@@ -20089,7 +20089,6 @@
           <source>Export Payroll Data</source>
           <target>Export Lohndaten</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">XmlPort HISExport Payroll Data - Property Caption</note>
         </trans-unit>
         <trans-unit id="XmlPort 4191262269 - Method 1908907723 - NamedType 4138411870" size-unit="char" translate="yes" xml:space="preserve">
@@ -25462,6 +25461,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobForecastHeader - Field HISStatus Summary - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 867808192 - Field 795902800 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2683619226">
+          <source>Effort Range Code</source>
+          <target>Leistungsbereichscode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobForecastLine - Field HISEffortRangeCode - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 1430209632 - Method 2339937165 - NamedType 621701391" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 1430209632">
           <source>You are not allowed to use Work Status %1, because Work Package has Status %2.</source>
           <target>Arbeitsstatus %1 darf nicht verwendet werden, da das Arbeitspaket den Arbeitsstatus %2 hat.</target>
@@ -25552,11 +25557,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobPSPLine - Field HISDiffer. Budget Calculation - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 1430209632 - Field 3594698312 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3056941538">
+        <trans-unit id="TableExtension 1430209632 - Field 795902800 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3056941538">
           <source>Effort Range Code</source>
           <target>Leistungsbereichscode</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobPSPLine - Field HISEffort Range Code - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobPSPLine - Field HISEffortRangeCode - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1430209632 - Field 3552437559 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3056941538">
           <source>Export to Handyman</source>
@@ -26062,11 +26067,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAWorkPackage - Field HISDiffer. Budget Calculation - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 1297737279 - Field 3594698312 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2819733521">
+        <trans-unit id="TableExtension 1297737279 - Field 795902800 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2819733521">
           <source>Effort Range Code</source>
           <target>Leistungsbereichscode</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAWorkPackage - Field HISEffort Range Code - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAWorkPackage - Field HISEffortRangeCode - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1297737279 - Field 3202552524 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2819733521">
           <source>Gen. Prod. Posting Group</source>

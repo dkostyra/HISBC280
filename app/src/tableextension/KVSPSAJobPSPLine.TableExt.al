@@ -21,7 +21,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
                 then
                     exit;
                 KVSPSAWorkPackage.Get(Rec."No.");
-                Rec."HISEffort Range Code" := KVSPSAWorkPackage."HISEffort Range Code";
+                Rec.HISEffortRangeCode := KVSPSAWorkPackage.HISEffortRangeCode;
             end;
         }
         modify(PSPStatus)
@@ -716,7 +716,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             Caption = 'Addendum';
             DataClassification = CustomerContent;
         }
-        field(50611; "HISEffort Range Code"; Code[20])
+        field(50611; HISEffortRangeCode; Code[20])
         {
             Caption = 'Effort Range Code';
             DataClassification = CustomerContent;

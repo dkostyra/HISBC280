@@ -81,9 +81,9 @@ tableextension 50165 HISKVSPSAJobForecastLine extends "KVSPSAJob Forecast Line"
             ObsoleteReason = 'Unused';
             ObsoleteState = Pending;
         }
-        field(50610; "HISEffort Range Code"; Code[20])
+        field(50610; HISEffortRangeCode; Code[20])
         {
-            Caption = 'Effort Range Code', locked = True;
+            Caption = 'Effort Range Code';
             DataClassification = CustomerContent;
             ObsoleteReason = 'Unused';
             ObsoleteState = Pending;

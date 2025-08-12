@@ -11,7 +11,7 @@ pageextension 50258 "HISKVSPSAWork Package" extends "KVSPSAWork Package"
                 field("HISSales Budget Blocked"; Rec."HISSales Budget Blocked") { ApplicationArea = All; }
                 field("HISDiffer. Budget Calculation"; Rec."HISDiffer. Budget Calculation") { ApplicationArea = All; }
                 field("HISCheck Usage On Closing Invoice"; Rec."HISCheckUsageOnClosing Invoice") { ApplicationArea = All; }
-                field("HISEffort Range Code"; Rec."HISEffort Range Code") { ApplicationArea = All; }
+                field(HISEffortRangeCode; Rec.HISEffortRangeCode) { ApplicationArea = All; }
                 field(HISAddendum; Rec.HISAddendum) { ApplicationArea = All; }
                 field("HISWork Status"; Rec."HISWork Status") { ApplicationArea = All; }
                 field("HISHierarchy 1"; Rec."HISHierarchy 1") { ApplicationArea = All; }

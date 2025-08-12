@@ -108,7 +108,7 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISEffort Range Code"; Rec."HISEffort Range Code")
+            field(HISEffortRangeCode; Rec.HISEffortRangeCode)
             {
                 ApplicationArea = All;
                 Visible = false;

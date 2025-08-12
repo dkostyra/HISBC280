@@ -8,7 +8,7 @@ query 50611 HISPSPLinesPerEffortRange
         {
             DataItemTableFilter = Active = const(true), Type = const("Work Package");
             column(Job_No; "Job No.") { }
-            column(Effort_Range_Code; "HISEffort Range Code")
+            column(Effort_Range_Code; HISEffortRangeCode)
             {
                 ColumnFilter = Effort_Range_Code = filter(<> '');
             }

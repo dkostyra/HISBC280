@@ -41,7 +41,7 @@ codeunit 50085 HISForecastCalcNewForecast
         JobPSPLine.SetRange("Job No.", JobForecastPSPHeader."Job No.");
         JobPSPLine.SetRange("Job Budget Name", JobForecastPSPHeader."Job Budget Name");
         JobPSPLine.SetRange("Version No.", JobForecastPSPHeader."Version No.");
-        JobPSPLine.SetRange("HISEffort Range Code", EffortRangePar.Code);
+        JobPSPLine.SetRange(HISEffortRangeCode, EffortRangePar.Code);
         JobPSPLine.SetFilter("Starting Date", DateFilterWoStartingDate);
         JobPSPLine.CalcSums(Quantity, HISPSPTotalCostWithOhL2LCY);
 

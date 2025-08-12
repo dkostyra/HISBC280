@@ -43,7 +43,7 @@ tableextension 50207 HISKVSPSAWorkPackage extends "KVSPSAWork Package"
             Caption = 'Check Usage On Set Closing Invoice';
             DataClassification = CustomerContent;
         }
-        field(50610; "HISEffort Range Code"; Code[20])
+        field(50610; HISEffortRangeCode; Code[20])
         {
             Caption = 'Effort Range Code';
             DataClassification = CustomerContent;

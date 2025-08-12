@@ -55,7 +55,7 @@ pageextension 50185 HISKVSPSAPSPLines extends "KVSPSAPSP Lines"
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISEffort Range Code"; Rec."HISEffort Range Code")
+            field(HISEffortRangeCode; Rec.HISEffortRangeCode)
             {
                 ApplicationArea = All;
                 Visible = false;

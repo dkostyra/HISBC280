@@ -19,7 +19,7 @@ pageextension 50259 "HISKVSPSAWork Packages" extends "KVSPSAWork Packages"
                 Description = 'HIS';
             }
 
-            field("HISEffort Range Code"; Rec."HISEffort Range Code") { ApplicationArea = All; }
+            field(HISEffortRangeCode; Rec.HISEffortRangeCode) { ApplicationArea = All; }
             field(HISAddendum; Rec.HISAddendum) { ApplicationArea = All; }
             field("HISCheck Usage On Closing Invoice"; Rec."HISCheckUsageOnClosing Invoice") { ApplicationArea = All; }
             field("HISHierarchy 1"; Rec."HISHierarchy 1") { ApplicationArea = All; }

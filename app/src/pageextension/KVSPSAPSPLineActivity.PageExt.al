@@ -41,7 +41,7 @@ pageextension 50254 HISKVSPSAPSPLineActivity extends "KVSPSA PSP-Line (Activity)
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISEffort Range Code"; Rec."HISEffort Range Code")
+            field(HISEffortRangeCode; Rec.HISEffortRangeCode)
             {
                 ApplicationArea = All;
                 Visible = false;

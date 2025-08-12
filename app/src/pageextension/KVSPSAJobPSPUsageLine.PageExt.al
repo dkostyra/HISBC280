@@ -87,7 +87,7 @@ pageextension 50261 HISKVSPSAJobPSPUsageLine extends "KVSPSA Job PSP Usage Line"
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISEffort Range Code"; Rec."HISEffort Range Code")
+            field(HISEffortRangeCode; Rec.HISEffortRangeCode)
             {
                 ApplicationArea = All;
                 Visible = false;

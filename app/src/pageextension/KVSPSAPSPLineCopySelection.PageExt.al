@@ -27,7 +27,7 @@ pageextension 50231 HISKVSPSAPSPLineCopySelection extends "KVSPSAPSP-Line Copy S
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISEffort Range Code"; Rec."HISEffort Range Code")
+            field(HISEffortRangeCode; Rec.HISEffortRangeCode)
             {
                 ApplicationArea = All;
                 Visible = false;

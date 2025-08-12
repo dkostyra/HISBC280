@@ -405,7 +405,7 @@ report 50019 "HISJob Control 2 Excel"
     begin
         EffortRangeBuffer.Init();
         EffortRangeBuffer."Entry No." := EntryNo;
-        EffortRangeBuffer.Validate("Effort Range Code", EffortRange.Code);
+        EffortRangeBuffer.Validate(EffortRangeCode, EffortRange.Code);
 
         EffortRangeBuffer."Plan Qty." := PlanQuantity;
         EffortRangeBuffer."Plan Total Cost (LCY)" := PlanAmount;

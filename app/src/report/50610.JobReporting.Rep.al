@@ -938,7 +938,7 @@ report 50610 HISJobReporting
 
         EffortRangeBuffer.Init();
         EffortRangeBuffer."Entry No." := EntryNo;
-        EffortRangeBuffer.Validate("Effort Range Code", EffortRangePar.Code);
+        EffortRangeBuffer.Validate(EffortRangeCode, EffortRangePar.Code);
 
         EffortRangeBuffer."Plan Qty." := PlanQtyPar;
         EffortRangeBuffer."Plan Total Cost (LCY)" := PlanAmtPar;
