@@ -306,19 +306,4 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
         Job.CalcFields("HISJob Proceeds");
         exit(Job."HISJob Proceeds");
     end;
-
-    local procedure GetSourceAccountName(): Text;
-    var
-        Customer: Record Customer;
-        Vendor: Record Vendor;
-    begin
-        if Rec."Source Account Type" = Rec."Source Account Type"::Customer then
-            if Customer.Get(Rec."Source Account No.") then
-                exit(Customer.Name);
-        if Rec."Source Account Type" = Rec."Source Account Type"::Vendor then
-            if Vendor.Get(Rec."Source Account No.") then
-                exit(Vendor.Name);
-
-        exit('');
-    end;
 }
