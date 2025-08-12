@@ -1,4 +1,4 @@
-tableextension 50077 "HISTransfer Shipment Line" extends "Transfer Shipment Line"
+tableextension 50077 HISTransferShipmentLine extends "Transfer Shipment Line"
 {
     fields
     {
@@ -19,7 +19,7 @@ tableextension 50077 "HISTransfer Shipment Line" extends "Transfer Shipment Line
             Caption = 'To-Do No.';
             DataClassification = CustomerContent;
         }
-        field(50010; "HISPosition No."; code[20])
+        field(50010; "HISPosition No."; Code[20])
         {
             Caption = 'Position No.';
             DataClassification = CustomerContent;

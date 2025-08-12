@@ -14,7 +14,7 @@ codeunit 50054 HISForecastCalculations
 
         JobForecastDetailLine.Reset();
         JobForecastDetailLine.SetRange("Job Forecast No.", JobForecastHeader."No.");
-        JobForecastDetailLine.SetRange("Effort Type Code", EffortType.Code);
+        JobForecastDetailLine.SetRange(EffortTypeCode, EffortType.Code);
         JobForecastDetailLine.SetFilter("Starting Date", DateFilterWoStartingDate);
         JobForecastDetailLine.CalcSums("H EAC", FCTotalCostWithOhLCY);
         Quantity := JobForecastDetailLine."H EAC";

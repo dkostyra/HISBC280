@@ -92,12 +92,20 @@ table 50049 HISJobBudgetEntryAdd
             Caption = 'Interest Overhead (LCY)';
             Editable = false;
         }
-        field(50509; TotalCostWithOverheadLCY; Decimal)
+        field(50508; TotalCostWithOhL1LCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            Caption = 'Total Cost including Overhead (LCY)';
+            Caption = 'Total Cost including Overhead Level 1 (LCY)';
+            Editable = false;
+        }
+        field(50509; TotalCostWithOhL2LCY; Decimal)
+        {
+            AutoFormatExpression = '';
+            AutoFormatType = 1;
+            BlankZero = true;
+            Caption = 'Total Cost including Overhead Level 1+2 (LCY)';
             Editable = false;
         }
     }
@@ -111,7 +119,7 @@ table 50049 HISJobBudgetEntryAdd
         key(Key2; JobNo, JobBudgetName, VersionNo, PSPLineNo, LineNo, SalesBudget)
         {
             MaintainSqlIndex = false;
-            SumIndexFields = AdministrationOverheadLCY, InterestOverheadLCY, OverheadLevel1LCY, OverheadLevel2LCY, RiskOverheadLCY, SalesOverheadLCY, TotalCostWithOverheadLCY;
+            SumIndexFields = AdministrationOverheadLCY, InterestOverheadLCY, OverheadLevel1LCY, OverheadLevel2LCY, RiskOverheadLCY, SalesOverheadLCY, TotalCostWithOhL1LCY, TotalCostWithOhL2LCY;
         }
     }
 }

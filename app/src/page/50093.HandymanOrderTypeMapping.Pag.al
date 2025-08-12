@@ -1,10 +1,10 @@
-page 50093 "HISHandymanOrderTypeMapping"
+page 50093 HISHandymanOrderTypeMapping
 {
+    ApplicationArea = All;
     Caption = 'Handyman Order Type Mapping';
     PageType = List;
-    ApplicationArea = All;
-    UsageCategory = Administration;
     SourceTable = HISHandymanOrderTypeMapping;
+    UsageCategory = Administration;
 
     layout
     {
@@ -12,14 +12,8 @@ page 50093 "HISHandymanOrderTypeMapping"
         {
             repeater(General)
             {
-                field("Handyman Order Type"; Rec."Handyman Order Type")
-                {
-                    ApplicationArea = All;
-                }
-                field("Job Template"; Rec."Job Template")
-                {
-                    ApplicationArea = All;
-                }
+                field("Handyman Order Type"; Rec."Handyman Order Type") { }
+                field("Job Template"; Rec."Job Template") { }
             }
         }
     }

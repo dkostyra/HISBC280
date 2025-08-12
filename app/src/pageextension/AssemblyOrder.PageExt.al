@@ -1,24 +1,15 @@
-pageextension 50100 "HISAssembly Order" extends "Assembly Order"
+pageextension 50100 HISAssemblyOrder extends "Assembly Order"
 {
     layout
     {
         addafter(Description)
         {
-            field("HISDescription 2"; Rec."Description 2")
-            {
-                ApplicationArea = All;
-            }
+            field("HISDescription 2"; Rec."Description 2") { ApplicationArea = All; }
         }
         addafter(Status)
         {
-            field("HISTotal Weight"; Rec."HISTotal Weight")
-            {
-                ApplicationArea = All;
-            }
-            field("HISTotal Cost Amount"; Rec."HISTotal Cost Amount")
-            {
-                ApplicationArea = All;
-            }
+            field("HISTotal Weight"; Rec."HISTotal Weight") { ApplicationArea = All; }
+            field("HISTotal Cost Amount"; Rec."HISTotal Cost Amount") { ApplicationArea = All; }
         }
         addafter(Lines)
         {

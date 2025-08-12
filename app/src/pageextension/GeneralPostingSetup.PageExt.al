@@ -1,17 +1,11 @@
-pageextension 50078 "HISGeneral Posting Setup" extends "General Posting Setup"
+pageextension 50078 HISGeneralPostingSetup extends "General Posting Setup"
 {
     layout
     {
         addafter("Inventory Adjmt. Account")
         {
-            field(HISRevaluationInvAdjmtAcc; Rec.HISRevaluationInvAdjmtAcc)
-            {
-                ApplicationArea = All;
-            }
-            field(HISPhysInventoryAdjmtAccount; Rec.HISPhysInventoryAdjmtAccount)
-            {
-                ApplicationArea = All;
-            }
+            field(HISRevaluationInvAdjmtAcc; Rec.HISRevaluationInvAdjmtAcc) { ApplicationArea = All; }
+            field(HISPhysInventoryAdjmtAccount; Rec.HISPhysInventoryAdjmtAccount) { ApplicationArea = All; }
         }
         addafter("Overhead Applied Account")
         {

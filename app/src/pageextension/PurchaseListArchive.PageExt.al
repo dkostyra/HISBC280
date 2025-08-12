@@ -1,4 +1,4 @@
-pageextension 50117 "HISPurchase List Archive" extends "Purchase List Archive"
+pageextension 50117 HISPurchaseListArchive extends "Purchase List Archive"
 {
     layout
     {
@@ -13,10 +13,7 @@ pageextension 50117 "HISPurchase List Archive" extends "Purchase List Archive"
 
         addafter("Location Code")
         {
-            field("HISPurchase Order Type"; Rec.KVSKBAPurchaseOrderType)
-            {
-                ApplicationArea = All;
-            }
+            field("HISPurchase Order Type"; Rec.KVSKBAPurchaseOrderType) { ApplicationArea = All; }
         }
         addafter("Currency Code")
         {

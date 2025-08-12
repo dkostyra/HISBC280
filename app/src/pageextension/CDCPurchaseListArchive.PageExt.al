@@ -1,13 +1,5 @@
-pageextension 50653 "HISCDC Purchase List Archive" extends "CDC Purchase List Archive"
+pageextension 50653 HISCDCPurchaseListArchive extends "CDC Purchase List Archive"
 {
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS006  2019-09-26  DAKO                 New Fields added:
-    //                                              - 50010 aWF - Project No.
-    //                                              - 50011 aWF - Responsibility Center
     layout
     {
         addafter("Currency Code")

@@ -2,8 +2,8 @@ codeunit 50085 HISForecastCalcNewForecast
 {
     internal procedure CalcForeCastByEffortType(Job: Record Job; EffortType: Record HISEffortType; var Quantity: Decimal; var UnitCost: Decimal; var TotalCost: Decimal; DateFilterWoStartingDate: Text)
     var
-        JobPSPHeader: Record KVSPSAJobPSPHeader;
         JobBudgetLine: Record "KVSPSA Job Budget Line";
+        JobPSPHeader: Record KVSPSAJobPSPHeader;
     begin
         Quantity := 0;
         UnitCost := 0;
@@ -14,13 +14,13 @@ codeunit 50085 HISForecastCalcNewForecast
         JobBudgetLine.SetRange("Job No.", Job."No.");
         JobBudgetLine.SetRange("Job Budget Name", JobPSPHeader."Job Budget Name");
         JobBudgetLine.SetRange("Version No.", JobPSPHeader."Version No.");
-        JobBudgetLine.SetRange("HISEffort Type Code", EffortType.Code);
+        JobBudgetLine.SetRange(HISEffortTypeCode, EffortType.Code);
         JobBudgetLine.SetFilter("Starting Date", DateFilterWoStartingDate);
-        JobBudgetLine.SetAutoCalcFields(Quantity, HISBudgetTotalCostWithOhLCY);
+        JobBudgetLine.SetAutoCalcFields(Quantity, HISBudgetTotalCostWithOhL2LCY);
         if JobBudgetLine.FindSet() then
             repeat
                 Quantity += JobBudgetLine.Quantity;
-                TotalCost += JobBudgetLine.HISBudgetTotalCostWithOhLCY;
+                TotalCost += JobBudgetLine.HISBudgetTotalCostWithOhL2LCY;
             until JobBudgetLine.Next() = 0;
 
         CalcPriceByQtyTotal(Quantity, TotalCost, UnitCost);
@@ -43,10 +43,10 @@ codeunit 50085 HISForecastCalcNewForecast
         JobPSPLine.SetRange("Version No.", JobForecastPSPHeader."Version No.");
         JobPSPLine.SetRange("HISEffort Range Code", EffortRangePar.Code);
         JobPSPLine.SetFilter("Starting Date", DateFilterWoStartingDate);
-        JobPSPLine.CalcSums(Quantity, HISPSPTotalCostWithOhLCY);
+        JobPSPLine.CalcSums(Quantity, HISPSPTotalCostWithOhL2LCY);
 
         Quantity := JobPSPLine.Quantity;
-        TotalCost := JobPSPLine.HISPSPTotalCostWithOhLCY;
+        TotalCost := JobPSPLine.HISPSPTotalCostWithOhL2LCY;
         CalcPriceByQtyTotal(Quantity, TotalCost, UnitCost);
     end;
 
@@ -127,7 +127,7 @@ codeunit 50085 HISForecastCalcNewForecast
         JobPSPLine.SetRange("Version No.", JobForecastPSPHeader."Version No.");
         JobPSPLine.SetRange(Type, JobPSPLine.Type::"Work Package");
         JobPSPLine.SetFilter("Starting Date", DateFilterWoStartingDate);
-        JobPSPLine.CalcSums(HISPSPTotalCostWithOhLCY);
+        JobPSPLine.CalcSums(HISPSPTotalCostWithOhL2LCY);
         exit(JobPSPLine."Total Cost (LCY)");
     end;
 
@@ -146,15 +146,27 @@ codeunit 50085 HISForecastCalcNewForecast
 
     local procedure CalcInternalAccountingFromForecastEntry(JobNoPar: Code[20]; JobAccNoFilterPar: Text; DateFilterWoStartingDate: Text): Decimal
     var
-        JobAccountEntry: Record "KVSPSA Job Account Entry";
+        JobAccountEntryAdd: Record HISJobAccountEntryAdd;
     begin
-        JobAccountEntry.Reset();
-        JobAccountEntry.SetCurrentKey("Job No.", "Job Account No.");
-        JobAccountEntry.SetRange("Job No.", JobNoPar);
-        JobAccountEntry.SetFilter("Job Account No.", JobAccNoFilterPar);
-        JobAccountEntry.SetFilter(Date, DateFilterWoStartingDate);
-        JobAccountEntry.CalcSums(HISTotalCostLCYwithOH);
-        exit(-JobAccountEntry.HISTotalCostLCYwithOH);
+        JobAccountEntryAdd.Reset();
+        JobAccountEntryAdd.SetCurrentKey(JobNo, JobAccountNo);
+        JobAccountEntryAdd.SetRange(JobNo, JobNoPar);
+        JobAccountEntryAdd.SetFilter(JobAccountNo, JobAccNoFilterPar);
+        JobAccountEntryAdd.SetFilter(Date, DateFilterWoStartingDate);
+        JobAccountEntryAdd.CalcSums(TotalCostWithOhL2LCY);
+        exit(-JobAccountEntryAdd.TotalCostWithOhL2LCY);
+    end;
+
+    local procedure FindAndFilterOriginVersion(var JobForecastPSPHeader: Record KVSPSAJobPSPHeader)
+    begin
+        JobForecastPSPHeader.SetRange("Origin Budget", true);
+    end;
+
+    local procedure FindAndFilterPrevVersion(var JobForecastPSPHeader: Record KVSPSAJobPSPHeader): Boolean
+    begin
+        JobForecastPSPHeader.SetRange(Active, true);
+        JobForecastPSPHeader.FindFirst();
+        exit(JobForecastPSPHeader.Next(-1) <> 0);
     end;
 
     local procedure GetJobForecastPSPHeader(Job: Record Job; var JobForecastPSPHeader: Record KVSPSAJobPSPHeader): Boolean
@@ -176,43 +188,5 @@ codeunit 50085 HISForecastCalcNewForecast
         end;
 
         exit(JobForecastPSPHeader.FindFirst());
-    end;
-
-    local procedure FindAndFilterOriginVersion(var JobForecastPSPHeader: Record KVSPSAJobPSPHeader)
-    begin
-        JobForecastPSPHeader.SetRange("Origin Budget", true);
-    end;
-
-    local procedure FindAndFilterPrevVersion(var JobForecastPSPHeader: Record KVSPSAJobPSPHeader): Boolean
-    begin
-        JobForecastPSPHeader.SetRange(Active, true);
-        JobForecastPSPHeader.FindFirst();
-        exit(JobForecastPSPHeader.Next(-1) <> 0);
-    end;
-
-    local procedure GetOverHeadFactor(JobBudgetEntry: Record "KVSPSA Job Budget Entry"): Decimal
-    var
-        JobBudgetLine: Record "KVSPSA Job Budget Line";
-    begin
-        JobBudgetLine.Get(JobBudgetEntry."Job No.", JobBudgetEntry."Job Budget Name", JobBudgetEntry."Version No.", JobBudgetEntry."PSP Line No.", JobBudgetEntry."Line No.");
-        if JobBudgetLine."Total Cost (LCY)" <> 0 then
-            exit(JobBudgetLine.HISBudgetTotalCostWithOhLCY / JobBudgetLine."Total Cost (LCY)");
-
-        exit(1);
-    end;
-
-    [EventSubscriber(ObjectType::Report, Report::KVSPSAUpdateJobAccountEntries, OnBeforeInsertToBufferFromPSP, '', false, false)]
-    local procedure FillOverHeaderOnBeforeInsertToBufferFromPSP(JobPSPLine: Record KVSPSAJobPSPLine; var JobAccountEntry: Record "KVSPSA Job Account Entry")
-    begin
-        JobAccountEntry.HISTotalCostLCYwithOH := JobPSPLine.HISPSPTotalCostWithOhLCY;
-    end;
-
-    [EventSubscriber(ObjectType::Report, Report::KVSPSAUpdateJobAccountEntries, OnBeforeInsertToBufferFromBudgetEntry, '', false, false)]
-    local procedure FillOverHeaderOnBeforeInsertToBufferFromBudgetEntry(JobBudgetEntry: Record "KVSPSA Job Budget Entry"; var JobAccountEntry: Record "KVSPSA Job Account Entry"; IsCost: Boolean)
-    begin
-        if not IsCost then
-            exit;
-
-        JobAccountEntry.HISTotalCostLCYwithOH := JobAccountEntry."Total Cost (LCY)" * GetOverHeadFactor(JobBudgetEntry);
     end;
 }

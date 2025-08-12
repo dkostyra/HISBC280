@@ -4,10 +4,7 @@ pageextension 50194 "HISKVSPSAInvoice Suggestion" extends "KVSPSAInvoice Suggest
     {
         addafter(StepCode)
         {
-            field(HISStepDescription; Rec.HISStepDescription)
-            {
-                ApplicationArea = All;
-            }
+            field(HISStepDescription; Rec.HISStepDescription) { ApplicationArea = All; }
         }
     }
 }

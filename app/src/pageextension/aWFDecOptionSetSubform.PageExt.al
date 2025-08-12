@@ -4,10 +4,7 @@ pageextension 50092 HISaWFDecOptionSetSubform extends "aWF - Dec. Option Set Sub
     {
         addafter(Value)
         {
-            field("HISMandatory Comment"; Rec."HISMandatory Comment")
-            {
-                ApplicationArea = All;
-            }
+            field("HISMandatory Comment"; Rec."HISMandatory Comment") { ApplicationArea = All; }
         }
     }
 }

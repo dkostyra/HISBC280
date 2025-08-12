@@ -32,7 +32,7 @@ codeunit 50501 HISAdditionManagement
             AdditionRate.SetRange(ResponsibilityCenter, '');
         if AdditionRate.FindSet(false) then
             repeat
-                if not JobAdditionRate.Get(Job."KVSPSAResponsibility Center", JobNo, AdditionRate.AdditionCode, AdditionRate.GeneralProductPostingGroup, AdditionRate.StartingDate) then begin
+                if not JobAdditionRate.Get(Job."KVSPSAResponsibility Center", JobNo, AdditionRate.WorkPackageCode, AdditionRate.AdditionCode, AdditionRate.GeneralProductPostingGroup, AdditionRate.StartingDate) then begin
                     JobAdditionRate := AdditionRate;
                     JobAdditionRate.ResponsibilityCenter := Job."KVSPSAResponsibility Center";
                     JobAdditionRate.JobNo := JobNo;
@@ -45,7 +45,7 @@ codeunit 50501 HISAdditionManagement
             AdditionRate.SetRange(ResponsibilityCenter, '');
             if AdditionRate.FindSet(false) then
                 repeat
-                    if not JobAdditionRate.Get(Job."KVSPSAResponsibility Center", JobNo, AdditionRate.AdditionCode, AdditionRate.GeneralProductPostingGroup, AdditionRate.StartingDate) then begin
+                    if not JobAdditionRate.Get(Job."KVSPSAResponsibility Center", JobNo, AdditionRate.WorkPackageCode, AdditionRate.AdditionCode, AdditionRate.GeneralProductPostingGroup, AdditionRate.StartingDate) then begin
                         JobAdditionRate := AdditionRate;
                         JobAdditionRate.ResponsibilityCenter := Job."KVSPSAResponsibility Center";
                         JobAdditionRate.JobNo := JobNo;
@@ -59,99 +59,30 @@ codeunit 50501 HISAdditionManagement
     local procedure CalculateAdditionsInPSAJobPSPLine(var KVSPSAJobPSPLine: Record KVSPSAJobPSPLine)
     begin
         CalculateFields(
-          KVSPSAJobPSPLine."Job No.", KVSPSAJobPSPLine.GetGeneralProductPostingGroup(), KVSPSAJobPSPLine."Starting Date", KVSPSAJobPSPLine."Total Cost (LCY)", 0,
-          KVSPSAJobPSPLine.HISPSPOverheadLevel1LCY, KVSPSAJobPSPLine.HISPSPOverheadLevel2LCY, KVSPSAJobPSPLine.HISPSPTotalCostWithOhLCY,
+          KVSPSAJobPSPLine."Job No.", KVSPSAJobPSPLine."No.", KVSPSAJobPSPLine.GetGeneralProductPostingGroup(), KVSPSAJobPSPLine."Starting Date", KVSPSAJobPSPLine."Total Cost (LCY)", 0,
+          KVSPSAJobPSPLine.HISPSPOverheadLevel1LCY, KVSPSAJobPSPLine.HISPSPOverheadLevel2LCY, KVSPSAJobPSPLine.HISPSPTotalCostWithOhL1LCY, KVSPSAJobPSPLine.HISPSPTotalCostWithOhL2LCY,
           KVSPSAJobPSPLine.HISPSPSalesOverheadLCY, KVSPSAJobPSPLine.HISPSPAdministrationOhLCY, KVSPSAJobPSPLine.HISPSPRiskOverheadLCY, KVSPSAJobPSPLine.HISPSPInterestOverheadLCY);
     end;
 
-    local procedure CalculateFields(JobNo: Code[20]; GeneralProductPostingGroup: Code[20]; Date: Date; BaseAmount: Decimal; IndirectCostPercentage: Decimal; var OverheadLevel1: Decimal; var OverheadLevel2: Decimal; var TotalCostIncludingOverhead: Decimal; var SalesOverhead: Decimal; var AdministrationOverhead: Decimal; var RiskOverhead: Decimal; var InterestOverhead: Decimal)
+    local procedure CalculateFields(JobNo: Code[20]; WorkPackageCode: Code[20]; GeneralProductPostingGroup: Code[20]; Date: Date; BaseAmount: Decimal; IndirectCostPercentage: Decimal; var OverheadLevel1: Decimal; var OverheadLevel2: Decimal; var TotalCostIncludingOverhead1: Decimal; var TotalCostIncludingOverhead2: Decimal; var SalesOverhead: Decimal; var AdministrationOverhead: Decimal; var RiskOverhead: Decimal; var InterestOverhead: Decimal)
     begin
         if GeneralProductPostingGroup = '' then
             exit;
         GetGLSetup();
         GetAdditionSetup();
 
-        OverheadLevel1 := BaseAmount * ((IndirectCostPercentage + GetAdditionLevel1(JobNo, GeneralProductPostingGroup, Date)) / 100);
+        OverheadLevel1 := BaseAmount * ((IndirectCostPercentage + GetAdditionLevel1(JobNo, WorkPackageCode, GeneralProductPostingGroup, Date)) / 100);
         OverheadLevel1 := RoundAddition(OverheadLevel1);
 
-        HandleSalesOverhead(JobNo, GeneralProductPostingGroup, Date, BaseAmount + OverheadLevel1, SalesOverhead);
-        HandleAdministrationOverhead(JobNo, GeneralProductPostingGroup, Date, BaseAmount + OverheadLevel1, AdministrationOverhead);
-        HandleRiskOverhead(JobNo, GeneralProductPostingGroup, Date, BaseAmount + OverheadLevel1, RiskOverhead);
-        HandleInterestOverhead(JobNo, GeneralProductPostingGroup, Date, BaseAmount + OverheadLevel1, InterestOverhead);
+        HandleSalesOverhead(JobNo, WorkPackageCode, GeneralProductPostingGroup, Date, BaseAmount + OverheadLevel1, SalesOverhead);
+        HandleAdministrationOverhead(JobNo, WorkPackageCode, GeneralProductPostingGroup, Date, BaseAmount + OverheadLevel1, AdministrationOverhead);
+        HandleRiskOverhead(JobNo, WorkPackageCode, GeneralProductPostingGroup, Date, BaseAmount + OverheadLevel1, RiskOverhead);
+        HandleInterestOverhead(JobNo, WorkPackageCode, GeneralProductPostingGroup, Date, BaseAmount + OverheadLevel1, InterestOverhead);
+        TotalCostIncludingOverhead1 := BaseAmount + OverheadLevel1;
         OverheadLevel2 := SalesOverhead + AdministrationOverhead + RiskOverhead + InterestOverhead;
-        TotalCostIncludingOverhead := OverheadLevel2 + BaseAmount + OverheadLevel1;
-    end;
-    #region FindingAdditions
-
-    internal procedure GetAdditionLevel1(JobNo: Code[20]; GeneralProductPostingGroup: Code[20]; Date: Date) AdditionInPercentage: Decimal
-    begin
-        exit(GetAdditionLevel(JobNo, Enum::HISAdditionLevel::LevelOne, GeneralProductPostingGroup, Date));
+        TotalCostIncludingOverhead2 := OverheadLevel2 + BaseAmount + OverheadLevel1;
     end;
 
-    internal procedure GetAdditionLevel2(JobNo: Code[20]; GeneralProductPostingGroup: Code[20]; Date: Date) AddRetValue: Decimal
-    begin
-        exit(GetAdditionLevel(JobNo, Enum::HISAdditionLevel::LevelTwo, GeneralProductPostingGroup, Date));
-    end;
-
-    local procedure GetAdditionLevel(JobNo: Code[20]; Level: Enum HISAdditionLevel; GeneralProductPostingGroup: Code[20]; Date: Date) AddRetValue: Decimal
-    var
-        Addition: Record HISAddition;
-    begin
-        Addition.Reset();
-        Addition.SetRange(Level, Level);
-        if not Addition.FindSet(false) then
-            exit(0);
-
-        repeat
-            AddRetValue := AddRetValue + FindAdditionRate(JobNo, Addition.Code, GeneralProductPostingGroup, Date);
-        until Addition.Next() = 0;
-        exit(AddRetValue);
-    end;
-
-    local procedure FindAdditionRate(JobNo: Code[20]; AdditionCode: Code[10]; GeneralProductPostingGroup: Code[20]; PostingDate: Date): Decimal
-    var
-        AdditionRate: Record HISAdditionRate;
-        AdditionFound: Boolean;
-        Quantity: Integer;
-    begin
-        if AdditionCode = '' then
-            exit(0);
-
-        GetRespFromJob(JobNo);
-
-        AdditionRate.Reset();
-        AdditionRate.SetRange(AdditionCode, AdditionCode);
-        AdditionRate.SetRange(GeneralProductPostingGroup, GeneralProductPostingGroup);
-        AdditionRate.SetFilter(StartingDate, '..%1', PostingDate);
-        AdditionRate.SetFilter(EndingDate, '%1..|%2', PostingDate, 0D);
-        if JobNo <> '' then begin
-            AdditionRate.SetRange(JobNo, JobNo);
-            AdditionFound := not AdditionRate.IsEmpty;
-        end;
-        if not AdditionFound then begin
-            AdditionRate.SetRange(JobNo, '');
-            if GlobalResponsibilityCenterCode <> '' then begin
-                AdditionRate.SetRange(ResponsibilityCenter, GlobalResponsibilityCenterCode);
-                AdditionFound := not AdditionRate.IsEmpty;
-            end;
-            if not AdditionFound then
-                AdditionRate.SetRange(ResponsibilityCenter, '');
-        end;
-        Quantity := AdditionRate.Count;
-        if Quantity = 0 then
-            exit(0);
-        if Quantity > 1 then
-            Error(MultipleRatesFoundErr, AdditionRate.GetFilters);
-        AdditionRate.FindFirst();
-        exit(AdditionRate.AdditionPercentage);
-    end;
-
-    local procedure GetAdditionSetup()
-    begin
-        GlobalAdditionSetup.GetRecordOnce();
-        GlobalAdditionSetup.TestField(OverheadLevel1NotInUnitCost, true);
-    end;
-    #endregion FindingAdditions
     local procedure GetGLSetup()
     begin
         GlobalGeneralLedgerSetup.GetRecordOnce();
@@ -170,35 +101,35 @@ codeunit 50501 HISAdditionManagement
         GlobalResponsibilityCenterCode := Job."KVSPSAResponsibility Center";
     end;
 
-    local procedure HandleAdministrationOverhead(JobNo: Code[20]; GeneralProductPostingGroup: Code[20]; PostingDate: Date; BaseAmount: Decimal; var TargetAmount: Decimal)
+    local procedure HandleAdministrationOverhead(JobNo: Code[20]; WorkPackageCode: Code[20]; GeneralProductPostingGroup: Code[20]; PostingDate: Date; BaseAmount: Decimal; var TargetAmount: Decimal)
     var
         AdditionRate: Decimal;
     begin
-        AdditionRate := FindAdditionRate(JobNo, GlobalAdditionSetup.AdministrOverheadAddition, GeneralProductPostingGroup, PostingDate);
+        AdditionRate := FindAdditionRate(JobNo, GlobalAdditionSetup.AdministrOverheadAddition, WorkPackageCode, GeneralProductPostingGroup, PostingDate);
         TargetAmount := RoundAddition(BaseAmount * AdditionRate / 100);
     end;
 
-    local procedure HandleInterestOverhead(JobNo: Code[20]; GeneralProductPostingGroup: Code[20]; PostingDate: Date; BaseAmount: Decimal; var TargetAmount: Decimal)
+    local procedure HandleInterestOverhead(JobNo: Code[20]; WorkPackageCode: Code[20]; GeneralProductPostingGroup: Code[20]; PostingDate: Date; BaseAmount: Decimal; var TargetAmount: Decimal)
     var
         AdditionRate: Decimal;
     begin
-        AdditionRate := FindAdditionRate(JobNo, GlobalAdditionSetup.InterestOverheadAddition, GeneralProductPostingGroup, PostingDate);
+        AdditionRate := FindAdditionRate(JobNo, GlobalAdditionSetup.InterestOverheadAddition, WorkPackageCode, GeneralProductPostingGroup, PostingDate);
         TargetAmount := RoundAddition(BaseAmount * AdditionRate / 100);
     end;
 
-    local procedure HandleRiskOverhead(JobNo: Code[20]; GeneralProductPostingGroup: Code[20]; PostingDate: Date; BaseAmount: Decimal; var TargetAmount: Decimal)
+    local procedure HandleRiskOverhead(JobNo: Code[20]; WorkPackageCode: Code[20]; GeneralProductPostingGroup: Code[20]; PostingDate: Date; BaseAmount: Decimal; var TargetAmount: Decimal)
     var
         AdditionRate: Decimal;
     begin
-        AdditionRate := FindAdditionRate(JobNo, GlobalAdditionSetup.RiskOverheadAddition, GeneralProductPostingGroup, PostingDate);
+        AdditionRate := FindAdditionRate(JobNo, GlobalAdditionSetup.RiskOverheadAddition, WorkPackageCode, GeneralProductPostingGroup, PostingDate);
         TargetAmount := RoundAddition(BaseAmount * AdditionRate / 100);
     end;
 
-    local procedure HandleSalesOverhead(JobNo: Code[20]; GeneralProductPostingGroup: Code[20]; PostingDate: Date; BaseAmount: Decimal; var TargetAmount: Decimal)
+    local procedure HandleSalesOverhead(JobNo: Code[20]; WorkPackageCode: Code[20]; GeneralProductPostingGroup: Code[20]; PostingDate: Date; BaseAmount: Decimal; var TargetAmount: Decimal)
     var
         AdditionRate: Decimal;
     begin
-        AdditionRate := FindAdditionRate(JobNo, GlobalAdditionSetup.SalesOverheadAddition, GeneralProductPostingGroup, PostingDate);
+        AdditionRate := FindAdditionRate(JobNo, GlobalAdditionSetup.SalesOverheadAddition, WorkPackageCode, GeneralProductPostingGroup, PostingDate);
         TargetAmount := RoundAddition(BaseAmount * AdditionRate / 100);
     end;
 
@@ -275,6 +206,97 @@ codeunit 50501 HISAdditionManagement
         if Rec."Overhead Rate" <> 0 then
             Error(UnsupportedFieldNotSupportedErr, Rec.FieldCaption("Overhead Rate"), '');
     end;
+    #region FindingAdditions
+
+    internal procedure GetAdditionLevel1(JobNo: Code[20]; WorkPackageCode: Code[20]; GeneralProductPostingGroup: Code[20]; Date: Date) AdditionInPercentage: Decimal
+    begin
+        exit(GetAdditionLevel(JobNo, Enum::HISAdditionLevel::LevelOne, WorkPackageCode, GeneralProductPostingGroup, Date));
+    end;
+
+    internal procedure GetAdditionLevel2(JobNo: Code[20]; WorkPackageCode: Code[20]; GeneralProductPostingGroup: Code[20]; Date: Date) AddRetValue: Decimal
+    begin
+        exit(GetAdditionLevel(JobNo, Enum::HISAdditionLevel::LevelTwo, WorkPackageCode, GeneralProductPostingGroup, Date));
+    end;
+
+    local procedure FindAdditionRate(JobNo: Code[20]; AdditionCode: Code[10]; WorkPackageCode: Code[20]; GeneralProductPostingGroup: Code[20]; PostingDate: Date): Decimal
+    var
+        AdditionRate: Record HISAdditionRate;
+        AdditionFound: Boolean;
+        Quantity: Integer;
+    begin
+        if AdditionCode = '' then
+            exit(0);
+
+        GetRespFromJob(JobNo);
+
+        // TODO
+        AdditionRate.Reset();
+        AdditionRate.SetRange(AdditionCode, AdditionCode);
+        AdditionRate.SetRange(GeneralProductPostingGroup, GeneralProductPostingGroup);
+        AdditionRate.SetFilter(StartingDate, '..%1', PostingDate);
+        AdditionRate.SetFilter(EndingDate, '%1..|%2', PostingDate, 0D);
+        if WorkPackageCode <> '' then begin
+            AdditionRate.SetRange(WorkPackageCode, WorkPackageCode);
+            if JobNo <> '' then begin
+                AdditionRate.SetRange(JobNo, JobNo);
+                AdditionFound := not AdditionRate.IsEmpty;
+            end;
+            if not AdditionFound then begin
+                AdditionRate.SetRange(JobNo, '');
+                if GlobalResponsibilityCenterCode <> '' then begin
+                    AdditionRate.SetRange(ResponsibilityCenter, GlobalResponsibilityCenterCode);
+                    AdditionFound := not AdditionRate.IsEmpty;
+                end;
+                if not AdditionFound then
+                    AdditionRate.SetRange(ResponsibilityCenter, '');
+            end;
+        end;
+        if not AdditionFound then begin
+            AdditionRate.SetRange(WorkPackageCode, '');
+            if JobNo <> '' then begin
+                AdditionRate.SetRange(JobNo, JobNo);
+                AdditionFound := not AdditionRate.IsEmpty;
+            end;
+            if not AdditionFound then begin
+                AdditionRate.SetRange(JobNo, '');
+                if GlobalResponsibilityCenterCode <> '' then begin
+                    AdditionRate.SetRange(ResponsibilityCenter, GlobalResponsibilityCenterCode);
+                    AdditionFound := not AdditionRate.IsEmpty;
+                end;
+                if not AdditionFound then
+                    AdditionRate.SetRange(ResponsibilityCenter, '');
+            end;
+        end;
+        Quantity := AdditionRate.Count;
+        if Quantity = 0 then
+            exit(0);
+        if Quantity > 1 then
+            Error(MultipleRatesFoundErr, AdditionRate.GetFilters);
+        AdditionRate.FindFirst();
+        exit(AdditionRate.AdditionPercentage);
+    end;
+
+    local procedure GetAdditionLevel(JobNo: Code[20]; Level: Enum HISAdditionLevel; WorkPackageCode: Code[20]; GeneralProductPostingGroup: Code[20]; Date: Date) AddRetValue: Decimal
+    var
+        Addition: Record HISAddition;
+    begin
+        Addition.Reset();
+        Addition.SetRange(Level, Level);
+        if not Addition.FindSet(false) then
+            exit(0);
+
+        repeat
+            AddRetValue := AddRetValue + FindAdditionRate(JobNo, Addition.Code, WorkPackageCode, GeneralProductPostingGroup, Date);
+        until Addition.Next() = 0;
+        exit(AddRetValue);
+    end;
+
+    local procedure GetAdditionSetup()
+    begin
+        GlobalAdditionSetup.GetRecordOnce();
+        GlobalAdditionSetup.TestField(OverheadLevel1NotInUnitCost, true);
+    end;
+    #endregion FindingAdditions
 
     #region JobBudgetEntry
     [InherentPermissions(PermissionObjectType::TableData, Database::HISJobBudgetEntryAdd, 'M')]
@@ -293,20 +315,11 @@ codeunit 50501 HISAdditionManagement
         KVSPSAJobBudgetEntry.GetAdditionEntry(JobBudgetEntryAdd);
 
         CalculateFields(
-          KVSPSAJobBudgetEntry."Job No.", KVSPSAJobBudgetLine.GetGeneralProductPostingGroup(), KVSPSAJobBudgetEntry.Date, KVSPSAJobBudgetEntry."Total Cost (LCY)", Item."Indirect Cost %",
-          JobBudgetEntryAdd.OverheadLevel1LCY, JobBudgetEntryAdd.OverheadLevel2LCY, JobBudgetEntryAdd.TotalCostWithOverheadLCY,
+          KVSPSAJobBudgetEntry."Job No.", KVSPSAJobBudgetLine."Work Package Code", KVSPSAJobBudgetLine.GetGeneralProductPostingGroup(), KVSPSAJobBudgetEntry.Date, KVSPSAJobBudgetEntry."Total Cost (LCY)", Item."Indirect Cost %",
+          JobBudgetEntryAdd.OverheadLevel1LCY, JobBudgetEntryAdd.OverheadLevel2LCY, JobBudgetEntryAdd.TotalCostWithOhL1LCY, JobBudgetEntryAdd.TotalCostWithOhL2LCY,
           JobBudgetEntryAdd.SalesOverheadLCY, JobBudgetEntryAdd.AdministrationOverheadLCY, JobBudgetEntryAdd.RiskOverheadLCY, JobBudgetEntryAdd.InterestOverheadLCY);
 
         JobBudgetEntryAdd.Modify(false);
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Entry", OnAfterDeleteEvent, '', false, false)]
-    local procedure DeleteAdditionEntryAfterDeleteJobBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry")
-    begin
-        if Rec.IsTemporary then
-            exit;
-
-        Rec.DeleteAdditionEntry();
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Entry", OnAfterInsertEvent, '', false, false)]
@@ -351,6 +364,15 @@ codeunit 50501 HISAdditionManagement
                 PSAJobBudgetEntryLoc.Modify(false);
             until PSAJobBudgetEntryLoc.Next() = 0;
     end;
+
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Entry", OnAfterDeleteEvent, '', false, false)]
+    local procedure DeleteAdditionEntryAfterDeleteJobBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry")
+    begin
+        if Rec.IsTemporary then
+            exit;
+
+        Rec.DeleteAdditionEntry();
+    end;
     #endregion
 
     #region KVSPSAJobAccountEntry
@@ -368,8 +390,8 @@ codeunit 50501 HISAdditionManagement
         KVSPSAJobAccountEntry.GetAdditionEntry(JobAccountEntryAdd);
 
         CalculateFields(
-            KVSPSAJobAccountEntry."Job No.", KVSPSAJobAccountEntry.GetGeneralProductPostingGroup(), KVSPSAJobAccountEntry.Date, KVSPSAJobAccountEntry."Total Cost (LCY)", Item."Indirect Cost %",
-            JobAccountEntryAdd.OverheadLevel1LCY, JobAccountEntryAdd.OverheadLevel2LCY, JobAccountEntryAdd.TotalCostWithOverheadLCY,
+            KVSPSAJobAccountEntry."Job No.", KVSPSAJobAccountEntry."Work Package Code", KVSPSAJobAccountEntry.GetGeneralProductPostingGroup(), KVSPSAJobAccountEntry.Date, KVSPSAJobAccountEntry."Total Cost (LCY)", Item."Indirect Cost %",
+            JobAccountEntryAdd.OverheadLevel1LCY, JobAccountEntryAdd.OverheadLevel2LCY, JobAccountEntryAdd.TotalCostWithOhL1LCY, JobAccountEntryAdd.TotalCostWithOhL2LCY,
             JobAccountEntryAdd.SalesOverheadLCY, JobAccountEntryAdd.AdministrationOverheadLCY, JobAccountEntryAdd.RiskOverheadLCY, JobAccountEntryAdd.InterestOverheadLCY);
 
         JobAccountEntryAdd.Modify(false);
@@ -422,8 +444,8 @@ codeunit 50501 HISAdditionManagement
         JobLedgerEntry.GetAdditionEntry(JobLedgerEntryAdd);
 
         CalculateFields(
-          JobLedgerEntry."Job No.", JobLedgerEntry."Gen. Prod. Posting Group", JobLedgerEntry."Posting Date", JobLedgerEntry."Total Cost (LCY)", Item."Indirect Cost %",
-          JobLedgerEntryAdd.OverheadLevel1LCY, JobLedgerEntryAdd.OverheadLevel2LCY, JobLedgerEntryAdd.TotalCostWithOverheadLCY,
+          JobLedgerEntry."Job No.", JobLedgerEntry."KVSPSAWork Package Code", JobLedgerEntry."Gen. Prod. Posting Group", JobLedgerEntry."Posting Date", JobLedgerEntry."Total Cost (LCY)", Item."Indirect Cost %",
+          JobLedgerEntryAdd.OverheadLevel1LCY, JobLedgerEntryAdd.OverheadLevel2LCY, JobLedgerEntryAdd.TotalCostWithOhL1LCY, JobLedgerEntryAdd.TotalCostWithOhL2LCY,
           JobLedgerEntryAdd.SalesOverheadLCY, JobLedgerEntryAdd.AdministrationOverheadLCY, JobLedgerEntryAdd.RiskOverheadLCY, JobLedgerEntryAdd.InterestOverheadLCY);
 
         JobLedgerEntryAdd.Modify(false);
@@ -440,15 +462,6 @@ codeunit 50501 HISAdditionManagement
         CalculateAdditionsInJobLedgerEntry(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Job Ledger Entry", OnAfterDeleteEvent, '', false, false)]
-    local procedure DeleteAdditionEntryAfterDeleteJobLedgerEntry(var Rec: Record "Job Ledger Entry")
-    begin
-        if Rec.IsTemporary then
-            exit;
-
-        Rec.DeleteAdditionEntry();
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Job Ledger Entry", OnAfterModifyEvent, '', false, false)]
     local procedure CalculateAdditionsAfterModifyJobLedgerEntry(var Rec: Record "Job Ledger Entry"; var xRec: Record "Job Ledger Entry")
     begin
@@ -458,6 +471,15 @@ codeunit 50501 HISAdditionManagement
         if Rec.CurrentCompany <> CompanyName then
             Error(CompanyNotHandledErr);
         CalculateAdditionsInJobLedgerEntry(Rec);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Job Ledger Entry", OnAfterDeleteEvent, '', false, false)]
+    local procedure DeleteAdditionEntryAfterDeleteJobLedgerEntry(var Rec: Record "Job Ledger Entry")
+    begin
+        if Rec.IsTemporary then
+            exit;
+
+        Rec.DeleteAdditionEntry();
     end;
     #endregion
 }

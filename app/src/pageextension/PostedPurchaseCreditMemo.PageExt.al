@@ -1,4 +1,4 @@
-pageextension 50057 "HISPosted Purchase Credit Memo" extends "Posted Purchase Credit Memo"
+pageextension 50057 HISPostedPurchaseCreditMemo extends "Posted Purchase Credit Memo"
 {
     layout
     {
@@ -34,26 +34,11 @@ pageextension 50057 "HISPosted Purchase Credit Memo" extends "Posted Purchase Cr
                     ApplicationArea = All;
                     Editable = false;
                 }
-                field("HISaWF Amount"; Rec."HISaWF Amount")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISaWF Status Code"; Rec."HISaWF Status Code")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISaWF Status Name"; Rec."HISaWF Status Name")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader")
-                {
-                    ApplicationArea = All;
-                }
+                field("HISaWF Amount"; Rec."HISaWF Amount") { ApplicationArea = All; }
+                field("HISaWF Status Code"; Rec."HISaWF Status Code") { ApplicationArea = All; }
+                field("HISaWF Status Name"; Rec."HISaWF Status Name") { ApplicationArea = All; }
+                field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code") { ApplicationArea = All; }
+                field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader") { ApplicationArea = All; }
             }
         }
         addafter("Applies-to Doc. No.")

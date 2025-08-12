@@ -1,4 +1,4 @@
-tableextension 50105 "HISReturn Receipt Header" extends "Return Receipt Header"
+tableextension 50105 HISReturnReceiptHeader extends "Return Receipt Header"
 {
     fields
     {

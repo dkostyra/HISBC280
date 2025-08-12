@@ -4,10 +4,7 @@ pageextension 50273 HISReleasedProdOrderLines extends "Released Prod. Order Line
     {
         addlast(Control1)
         {
-            field("HISKVSPSATo-Do No."; Rec."HISKVSPSATo-Do No.")
-            {
-                ApplicationArea = All;
-            }
+            field("HISKVSPSATo-Do No."; Rec."HISKVSPSATo-Do No.") { ApplicationArea = All; }
         }
     }
 }

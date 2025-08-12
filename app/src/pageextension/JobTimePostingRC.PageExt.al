@@ -1,8 +1,8 @@
-pageextension 50285 "HISJobTime Posting RC" extends "KVSPSAJob Time Posting RC"
+pageextension 50285 HISJobTimePostingRC extends "KVSPSAJob Time Posting RC"
 {
     layout
     {
-        addlast(rolecenter)
+        addlast(RoleCenter)
         {
             part("aWF - To-do Activities"; "aWF - To-do Activities")
             {

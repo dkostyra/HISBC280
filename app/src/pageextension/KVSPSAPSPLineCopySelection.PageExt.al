@@ -77,112 +77,132 @@ pageextension 50231 HISKVSPSAPSPLineCopySelection extends "KVSPSAPSP-Line Copy S
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISFCTotalCostWithOh(LCY)"; Rec.HISFCTotalCostWithOverheadLCY)
+            field(HISFCTotalCostWithOhL1LCY; Rec.HISFCTotalCostWithOhL1LCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISPSP Overhead Level 1 (LCY)"; Rec.HISPSPOverheadLevel1LCY)
+            field(HISFCTotalCostWithOhL2LCY; Rec.HISFCTotalCostWithOhL2LCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISPSP Overhead Level 2 (LCY)"; Rec.HISPSPOverheadLevel2LCY)
+            field(HISPSPOverheadLevel1LCY; Rec.HISPSPOverheadLevel1LCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISPSP Administration Oh. (LCY)"; Rec.HISPSPAdministrationOhLCY)
+            field(HISPSPOverheadLevel2LCY; Rec.HISPSPOverheadLevel2LCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISPSP Sales Overhead (LCY)"; Rec.HISPSPSalesOverheadLCY)
+            field(HISPSPAdministrationOhLCY; Rec.HISPSPAdministrationOhLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISPSP Risk Overhead (LCY)"; Rec.HISPSPRiskOverheadLCY)
+            field(HISPSPSalesOverheadLCY; Rec.HISPSPSalesOverheadLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISPSP Interest Overhead (LCY)"; Rec.HISPSPInterestOverheadLCY)
+            field(HISPSPRiskOverheadLCY; Rec.HISPSPRiskOverheadLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISPSP Total Cost with Oh. (LCY)"; Rec.HISPSPTotalCostWithOhLCY)
+            field(HISPSPInterestOverheadLCY; Rec.HISPSPInterestOverheadLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISBudget Overhead Level 1 (LCY)"; Rec.HISBudgetOverheadLevel1LCY)
+            field(HISPSPTotalCostWithOhL1LCY; Rec.HISPSPTotalCostWithOhL1LCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISBudget Overhead Level 2 (LCY)"; Rec.HISBudgetOverheadLevel2LCY)
+            field(HISPSPTotalCostWithOhL2LCY; Rec.HISPSPTotalCostWithOhL2LCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISBudget Administr. Oh. (LCY)"; Rec.HISBudgetAdministrOhLCY)
+            field(HISBudgetOverheadLevel1LCY; Rec.HISBudgetOverheadLevel1LCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISBudget Sales Overhead (LCY)"; Rec.HISBudgetSalesOverheadLCY)
+            field(HISBudgetOverheadLevel2LCY; Rec.HISBudgetOverheadLevel2LCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISBudget Risk Overhead (LCY)"; Rec.HISBudgetRiskOverheadLCY)
+            field(HISBudgetAdministrOhLCY; Rec.HISBudgetAdministrOhLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISBudget Interest Overhead (LCY)"; Rec.HISBudgetInterestOverheadLCY)
+            field(HISBudgetSalesOverheadLCY; Rec.HISBudgetSalesOverheadLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISBudget Total Cost w. Oh. (LCY)"; Rec.HISBudgetTotalCostWithOhLCY)
+            field(HISBudgetRiskOverheadLCY; Rec.HISBudgetRiskOverheadLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISUsg. Overhead Level 1 (LCY)"; Rec.HISUsageOverheadLevel1LCY)
+            field(HISBudgetInterestOverheadLCY; Rec.HISBudgetInterestOverheadLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISUsg. Overhead Level 2 (LCY)"; Rec.HISUsageOverheadLevel2LCY)
+            field(HISBudgetTotalCostWithOhL1LCY; Rec.HISBudgetTotalCostWithOhL1LCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISUsgAdministrationOh(LCY)"; Rec.HISUsageAdministrationOhLCY)
+            field(HISBudgetTotalCostWithOhL2LCY; Rec.HISBudgetTotalCostWithOhL2LCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISUsg. Sales Overhead (LCY)"; Rec.HISUsageSalesOverheadLCY)
+            field(HISUsageOverheadLevel1LCY; Rec.HISUsageOverheadLevel1LCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISUsg. Risk Overhead (LCY)"; Rec.HISUsgRiskOverheadLCY)
+            field(HISUsageOverheadLevel2LCY; Rec.HISUsageOverheadLevel2LCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISUsgInterestOverhead(LCY)"; Rec.HISUsageInterestOverheadLCY)
+            field(HISUsgAdministrationOhLCY; Rec.HISUsageAdministrationOhLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISUsgTotalCostWithOh(LCY)"; Rec.HISUsageTotalCostWithOhLCY)
+            field(HISUsageSalesOverheadLCY; Rec.HISUsageSalesOverheadLCY)
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
+            field(HISUsgRiskOverheadLCY; Rec.HISUsgRiskOverheadLCY)
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
+            field(HISUsageInterestOverheadLCY; Rec.HISUsageInterestOverheadLCY)
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
+            field(HISUsageTotalCostWithOhL1LCY; Rec.HISUsageTotalCostWithOhL1LCY)
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
+            field(HISUsageTotalCostWithOhL2LCY; Rec.HISUsageTotalCostWithOhL2LCY)
             {
                 ApplicationArea = All;
                 Visible = false;

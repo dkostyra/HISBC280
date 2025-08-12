@@ -4,18 +4,9 @@ pageextension 50237 HISKVSPSAHRCockpitSetup extends "KVSPSAHR Cockpit Setup"
     {
         addlast(Group)
         {
-            field(HISUseNofromEmployeeVendor; Rec.HISUseNofromEmployeeVendor)
-            {
-                ApplicationArea = All;
-            }
-            field("HISUse No. from Employee/Res."; Rec."HISUse No. from Employee/Res.")
-            {
-                ApplicationArea = All;
-            }
-            field("HISDefault Effort Type Code"; Rec."HISDefault Effort Type Code")
-            {
-                ApplicationArea = All;
-            }
+            field(HISUseNofromEmployeeVendor; Rec.HISUseNofromEmployeeVendor) { ApplicationArea = All; }
+            field("HISUse No. from Employee/Res."; Rec."HISUse No. from Employee/Res.") { ApplicationArea = All; }
+            field(HISDefaultEffortTypeCode; Rec.HISDefaultEffortTypeCode) { ApplicationArea = All; }
         }
     }
 }

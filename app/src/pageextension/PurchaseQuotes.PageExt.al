@@ -4,28 +4,16 @@ pageextension 50161 "HISPurchase Quotes" extends "Purchase Quotes"
     {
         addafter("Location Code")
         {
-            field("HISResponsibility Center"; Rec."Responsibility Center")
-            {
-                ApplicationArea = All;
-            }
+            field("HISResponsibility Center"; Rec."Responsibility Center") { ApplicationArea = All; }
         }
         addafter("Currency Code")
         {
-            field("HISBid Deadline"; Rec."HISBid Deadline")
-            {
-                ApplicationArea = All;
-            }
-            field("HISVendor Quote No."; Rec."HISVendor Quote No.")
-            {
-                ApplicationArea = All;
-            }
+            field("HISBid Deadline"; Rec."HISBid Deadline") { ApplicationArea = All; }
+            field("HISVendor Quote No."; Rec."HISVendor Quote No.") { ApplicationArea = All; }
         }
         addafter(Status)
         {
-            field("HISFinish Entry"; Rec.HISFinishEntry)
-            {
-                ApplicationArea = All;
-            }
+            field("HISFinish Entry"; Rec.HISFinishEntry) { ApplicationArea = All; }
         }
         addlast(Control1)
         {

@@ -1,20 +1,19 @@
 codeunit 50133 HISExtAdvanceDocCreationSales
 {
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSADVAdvanceDocCreationSales, OnAfterTransferAdvPlanToDocumentHeaderAfterModify, '', false, false)]
+    local procedure CopyLinksOnAfterTransferAdvPlanToDocumentHeaderAfterModify(var DocumentHeader: Record "Sales Header"; AdvPlanLine: Record "KVSADVAdvance Planning Entry")
+    var
+        HISManagement: Codeunit HISManagement;
+    begin
+        HISManagement.CopyLinkfromAdvToSalesInvoice(AdvPlanLine, DocumentHeader);
+    end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSADVAdvanceDocCreationSales, OnAfterTransferAdvPlanToDocumentHeader, '', false, false)]
     local procedure SetEfficiencyPeriodOnAfterTransferAdvPlanToDocumentHeader(var DocumentHeader: Record "Sales Header"; AdvPlanLine: Record "KVSADVAdvance Planning Entry")
     begin
-        DocumentHeader."KVSPSAEfficiency Period" := FORMAT(AdvPlanLine."Date of Invoice");
-        IF AdvPlanLine."HISCustomer Reference No." <> '' THEN
+        DocumentHeader."KVSPSAEfficiency Period" := Format(AdvPlanLine."Date of Invoice");
+        if AdvPlanLine."HISCustomer Reference No." <> '' then
             DocumentHeader."Your Reference" := AdvPlanLine."HISCustomer Reference No.";
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSADVAdvanceDocCreationSales, OnAfterTransferAdvPlanToDocumentHeaderAfterModify, '', false, false)]
-    local procedure CopyLinksOnAfterTransferAdvPlanToDocumentHeaderAfterModify(var DocumentHeader: Record "Sales Header"; AdvPlanLine: Record "KVSADVAdvance Planning Entry")
-    var
-        HISManagement: Codeunit "HIS Management";
-    begin
-        HISManagement.CopyLinkfromAdvToSalesInvoice(AdvPlanLine, DocumentHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSADVAdvanceDocCreationSales, OnAfterTransferAdvancePlanToDocumentLine, '', false, false)]

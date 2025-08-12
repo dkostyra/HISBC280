@@ -1,4 +1,4 @@
-tableextension 50405 "HISCDC Purch. Doc. Match" extends "CDC Purch. Doc. Match"
+tableextension 50405 HISCDCPurchDocMatch extends "CDC Purch. Doc. Match"
 {
     fields
     {

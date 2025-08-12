@@ -20,7 +20,7 @@ codeunit 50129 "HISExt. Sales-Post"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post (Yes/No)", OnBeforeConfirmSalesPost, '', false, false)]
     local procedure HIS_OnBeforeConfSalesPost(var SalesHeader: Record "Sales Header"; var HideDialog: Boolean; var IsHandled: Boolean; var DefaultOption: Integer; var PostAndSend: Boolean)
     var
-        HisMgt: Codeunit "HIS Management";
+        HisMgt: Codeunit HISManagement;
     begin
         HisMgt.CheckSalesAmtwithPSP(SalesHeader);
     end;
@@ -38,14 +38,27 @@ codeunit 50129 "HISExt. Sales-Post"
             AuditHeader.TestField(Status, AuditHeader.Status::Released);
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnAfterDeleteAfterPosting, '', false, false)]
+    local procedure "Sales-Post_OnAfterDeleteAfterPosting"(SalesHeader: Record "Sales Header"; SalesInvoiceHeader: Record "Sales Invoice Header"; SalesCrMemoHeader: Record "Sales Cr.Memo Header"; CommitIsSuppressed: Boolean)
+    var
+        SalesOrderPalletLine: Record "HISJob Shipment Pallet Line";
+        SalesHeaderDeleted: Record "Sales Header";
+    begin
+        if not (SalesHeaderDeleted.Get(SalesHeader."Document Type", SalesHeader."No.")) then begin
+            SalesOrderPalletLine.SetRange("Document Type", SalesOrderPalletLine."Document Type"::"Sales Order");
+            SalesOrderPalletLine.SetRange("Document No.", SalesHeader."No.");
+            SalesOrderPalletLine.DeleteAll();
+        end;
+    end;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnAfterPostSalesDoc, '', false, false)]
     local procedure "Sales-Post_OnAfterPostSalesDoc"(var SalesHeader: Record "Sales Header"; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line"; SalesShptHdrNo: Code[20]; RetRcpHdrNo: Code[20]; SalesInvHdrNo: Code[20]; SalesCrMemoHdrNo: Code[20]; CommitIsSuppressed: Boolean; InvtPickPutaway: Boolean; var CustLedgerEntry: Record "Cust. Ledger Entry"; WhseShip: Boolean; WhseReceiv: Boolean; PreviewMode: Boolean)
     var
         SalesOrderPalletLine: Record "HISJob Shipment Pallet Line";
         ShipmentPalletLine: Record "HISJob Shipment Pallet Line";
     begin
-        SalesOrderPalletLine.Setrange("Document Type", ShipmentPalletLine."Document Type"::"Sales Order");
-        SalesOrderPalletLine.Setrange("Document No.", SalesHeader."No.");
+        SalesOrderPalletLine.SetRange("Document Type", ShipmentPalletLine."Document Type"::"Sales Order");
+        SalesOrderPalletLine.SetRange("Document No.", SalesHeader."No.");
         if SalesOrderPalletLine.FindSet() then
             repeat
                 ShipmentPalletLine.Init();
@@ -54,18 +67,5 @@ codeunit 50129 "HISExt. Sales-Post"
                 ShipmentPalletLine."Document No." := SalesShptHdrNo;
                 ShipmentPalletLine.Insert(true);
             until SalesOrderPalletLine.Next() = 0;
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnAfterDeleteAfterPosting, '', false, false)]
-    local procedure "Sales-Post_OnAfterDeleteAfterPosting"(SalesHeader: Record "Sales Header"; SalesInvoiceHeader: Record "Sales Invoice Header"; SalesCrMemoHeader: Record "Sales Cr.Memo Header"; CommitIsSuppressed: Boolean)
-    var
-        SalesHeaderDeleted: Record "Sales Header";
-        SalesOrderPalletLine: Record "HISJob Shipment Pallet Line";
-    begin
-        if not (SalesHeaderDeleted.get(SalesHeader."Document Type", SalesHeader."No.")) then begin
-            SalesOrderPalletLine.setrange("Document Type", SalesOrderPalletLine."Document Type"::"Sales Order");
-            SalesOrderPalletLine.setrange("Document No.", SalesHeader."No.");
-            SalesOrderPalletLine.DeleteAll();
-        end;
     end;
 }

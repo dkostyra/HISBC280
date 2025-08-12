@@ -1,4 +1,4 @@
-tableextension 50027 "HISSales Cr.Memo Header" extends "Sales Cr.Memo Header"
+tableextension 50027 HISSalesCrMemoHeader extends "Sales Cr.Memo Header"
 {
     fields
     {

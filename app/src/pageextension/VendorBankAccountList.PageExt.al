@@ -1,4 +1,4 @@
-pageextension 50083 "HISVendor Bank Account List" extends "Vendor Bank Account List"
+pageextension 50083 HISVendorBankAccountList extends "Vendor Bank Account List"
 {
     trigger OnOpenPage()
     begin

@@ -1,4 +1,4 @@
-pageextension 50142 "HISPosted Phys. Invt. Order" extends "Posted Phys. Invt. Order"
+pageextension 50142 HISPostedPhysInvtOrder extends "Posted Phys. Invt. Order"
 {
     layout
     {

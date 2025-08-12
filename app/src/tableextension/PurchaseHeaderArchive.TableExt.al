@@ -1,4 +1,4 @@
-tableextension 50085 "HISPurchase Header Archive" extends "Purchase Header Archive"
+tableextension 50085 HISPurchaseHeaderArchive extends "Purchase Header Archive"
 {
     fields
     {

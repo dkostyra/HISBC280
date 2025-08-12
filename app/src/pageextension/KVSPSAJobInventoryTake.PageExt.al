@@ -1,4 +1,4 @@
-pageextension 50260 "HISKVSPSAJob Inventory Take" extends "KVSPSAJob Inventory Take"
+pageextension 50260 HISKVSPSAJobInventoryTake extends "KVSPSAJob Inventory Take"
 {
     layout
     {
@@ -7,8 +7,8 @@ pageextension 50260 "HISKVSPSAJob Inventory Take" extends "KVSPSAJob Inventory T
             field(LoationFilter; LocationFilter)
             {
                 ApplicationArea = Basic, Suite;
-                TableRelation = Location.Code;
                 Caption = 'Location Filter';
+                TableRelation = Location.Code;
                 ToolTip = 'Specifies the location that will be used to filter the entries in the window.';
 
                 trigger OnValidate()

@@ -4,10 +4,7 @@ pageextension 50211 HISKVSPSAPostedJobEvalTemplate extends KVSPSAPostedJobEvalTe
     {
         addlast(General)
         {
-            field("HISResponsibility Center"; Rec."HISResponsibility Center")
-            {
-                ApplicationArea = All;
-            }
+            field("HISResponsibility Center"; Rec."HISResponsibility Center") { ApplicationArea = All; }
         }
     }
 }

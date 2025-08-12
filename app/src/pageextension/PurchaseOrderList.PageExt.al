@@ -1,4 +1,4 @@
-pageextension 50162 "HISPurchase Order List" extends "Purchase Order List"
+pageextension 50162 HISPurchaseOrderList extends "Purchase Order List"
 {
     layout
     {
@@ -13,50 +13,26 @@ pageextension 50162 "HISPurchase Order List" extends "Purchase Order List"
         }
         addafter("Vendor Authorization No.")
         {
-            field("HISCustomer Reference"; Rec."HISCustomer Reference")
-            {
-                ApplicationArea = All;
-            }
+            field("HISCustomer Reference"; Rec."HISCustomer Reference") { ApplicationArea = All; }
         }
         addafter("Posting Date")
         {
-            field("HISPromised Receipt Date"; Rec."Promised Receipt Date")
-            {
-                ApplicationArea = All;
-            }
+            field("HISPromised Receipt Date"; Rec."Promised Receipt Date") { ApplicationArea = All; }
         }
         addafter("Purchaser Code")
         {
-            field("HISPurchase Order Type"; Rec.KVSKBAPurchaseOrderType)
-            {
-                ApplicationArea = All;
-            }
+            field("HISPurchase Order Type"; Rec.KVSKBAPurchaseOrderType) { ApplicationArea = All; }
         }
         addafter(Status)
         {
-            field("HISaWF Status Name"; Rec."HISaWF Status Name")
-            {
-                ApplicationArea = All;
-            }
+            field("HISaWF Status Name"; Rec."HISaWF Status Name") { ApplicationArea = All; }
         }
         addlast(Control1)
         {
-            field("HISOutst. Amt. w. OH Lvl 1 (LCY)"; Rec."HISOutstAmt w. OH Lvl 1 (LCY)")
-            {
-                ApplicationArea = All;
-            }
-            field("HISOutst. Amt. w. OH Lvl 2 (LCY)"; Rec."HISOutstAmt w. OH Lvl 2 (LCY)")
-            {
-                ApplicationArea = All;
-            }
-            field("HISOutst. Amt. (LCY)"; Rec."HISOutst. Amt. (LCY)")
-            {
-                ApplicationArea = All;
-            }
-            field("HISFinish Entry"; Rec.HISFinishEntry)
-            {
-                ApplicationArea = All;
-            }
+            field(HISOutstAmtWithOHLvl1LCY; Rec.HISOutstAmtWithOHLvl1LCY) { ApplicationArea = All; }
+            field(HISOutstAmtWithOHLvl2LCY; Rec.HISOutstAmtWithOHLvl2LCY) { ApplicationArea = All; }
+            field(HISOutstandingAmountLCY; Rec.HISOutstandingAmountLCY) { ApplicationArea = All; }
+            field("HISFinish Entry"; Rec.HISFinishEntry) { ApplicationArea = All; }
             field(HISSystemCreatedBy; GlobalUserManagement.GetUserByID(Rec.SystemCreatedBy))
             {
                 ApplicationArea = All;

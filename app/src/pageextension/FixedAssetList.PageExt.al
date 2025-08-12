@@ -1,20 +1,14 @@
-pageextension 50124 "HISFixed Asset List" extends "Fixed Asset List"
+pageextension 50124 HISFixedAssetList extends "Fixed Asset List"
 {
     layout
     {
         addafter(Description)
         {
-            field("HISDescription 2"; Rec."Description 2")
-            {
-                ApplicationArea = All;
-            }
+            field("HISDescription 2"; Rec."Description 2") { ApplicationArea = All; }
         }
         addafter(Acquired)
         {
-            field("HISGlobal Dimension 1 Code"; Rec."Global Dimension 1 Code")
-            {
-                ApplicationArea = All;
-            }
+            field("HISGlobal Dimension 1 Code"; Rec."Global Dimension 1 Code") { ApplicationArea = All; }
             field("HISGlobal Dimension 2 Code"; Rec."Global Dimension 2 Code")
             {
                 ApplicationArea = All;
@@ -25,10 +19,7 @@ pageextension 50124 "HISFixed Asset List" extends "Fixed Asset List"
                 ApplicationArea = All;
                 Caption = 'HGB Booking Value';
             }
-            field("HISSerial No."; Rec."Serial No.")
-            {
-                ApplicationArea = All;
-            }
+            field("HISSerial No."; Rec."Serial No.") { ApplicationArea = All; }
         }
     }
     actions

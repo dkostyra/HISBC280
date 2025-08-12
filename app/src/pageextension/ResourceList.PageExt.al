@@ -1,90 +1,33 @@
-pageextension 50036 "HISResource List" extends "Resource List"
+pageextension 50036 HISResourceList extends "Resource List"
 {
     layout
     {
         addafter("Default Deferral Template Code")
         {
-            field("HISEffort Type Code"; Rec."HISEffort Type Code")
-            {
-                ApplicationArea = All;
-            }
-            field("HISGlobal Dimension 1 Code"; Rec."Global Dimension 1 Code")
-            {
-                ApplicationArea = All;
-            }
+            field(HISEffortTypeCode; Rec.HISEffortTypeCode) { ApplicationArea = All; }
+            field("HISGlobal Dimension 1 Code"; Rec."Global Dimension 1 Code") { ApplicationArea = All; }
             field("HISGlobal Dimension 2 Code"; Rec."Global Dimension 2 Code")
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field(HISBlocked; Rec.Blocked)
-            {
-                ApplicationArea = All;
-            }
-            field("HISBlocked Since"; Rec."HISBlocked Since")
-            {
-                ApplicationArea = All;
-            }
-            field("HISResponsibility Center"; Rec."HISResponsibility Center")
-            {
-                ApplicationArea = All;
-            }
-            field("HISResp. Center Name"; Rec."HISResp. Center Name")
-            {
-                ApplicationArea = All;
-            }
-            field("HISJob No."; Rec."HISJob No.")
-            {
-                ApplicationArea = All;
-            }
-            field("HISSalesperson/Purchaser Code"; Rec."HISSalesperson/Purchaser Code")
-            {
-                ApplicationArea = All;
-            }
-            field("HISE-Mail Salesperson/Purchaser"; Rec."HISE-MailSalesperson/Purchaser")
-            {
-                ApplicationArea = All;
-            }
-            field("HISUser ID"; Rec."HISUser ID")
-            {
-                ApplicationArea = All;
-            }
-            field("HISUser E-Mail"; Rec."HISUser E-Mail")
-            {
-                ApplicationArea = All;
-            }
-            field("HISEmployee No."; Rec."KVSPSAEmployee No.")
-            {
-                ApplicationArea = All;
-            }
-            field("HISEmployee Job Title"; Rec."HISEmployee Job Title")
-            {
-                ApplicationArea = All;
-            }
-            field("HISAgiles Substitute No."; Rec."HISAgiles Substitute No.")
-            {
-                ApplicationArea = All;
-            }
-            field("HISAgiles Substitute Name"; Rec."HISAgiles Substitute Name")
-            {
-                ApplicationArea = All;
-            }
-            field("HISSupervisor No."; Rec."HISSupervisor No.")
-            {
-                ApplicationArea = All;
-            }
-            field("HISSupervisor Name"; Rec."HISSupervisor Name")
-            {
-                ApplicationArea = All;
-            }
-            field("HISOrganizationally respons. Code"; Rec.HISOrganizationallyResponsCode)
-            {
-                ApplicationArea = All;
-            }
-            field("HISOrganizationally respons. Name"; Rec.HISOrganizationallyResponsName)
-            {
-                ApplicationArea = All;
-            }
+            field(HISBlocked; Rec.Blocked) { ApplicationArea = All; }
+            field("HISBlocked Since"; Rec."HISBlocked Since") { ApplicationArea = All; }
+            field("HISResponsibility Center"; Rec."HISResponsibility Center") { ApplicationArea = All; }
+            field("HISResp. Center Name"; Rec."HISResp. Center Name") { ApplicationArea = All; }
+            field("HISJob No."; Rec."HISJob No.") { ApplicationArea = All; }
+            field("HISSalesperson/Purchaser Code"; Rec."HISSalesperson/Purchaser Code") { ApplicationArea = All; }
+            field("HISE-Mail Salesperson/Purchaser"; Rec."HISE-MailSalesperson/Purchaser") { ApplicationArea = All; }
+            field("HISUser ID"; Rec."HISUser ID") { ApplicationArea = All; }
+            field("HISUser E-Mail"; Rec."HISUser E-Mail") { ApplicationArea = All; }
+            field("HISEmployee No."; Rec."KVSPSAEmployee No.") { ApplicationArea = All; }
+            field("HISEmployee Job Title"; Rec."HISEmployee Job Title") { ApplicationArea = All; }
+            field("HISAgiles Substitute No."; Rec."HISAgiles Substitute No.") { ApplicationArea = All; }
+            field("HISAgiles Substitute Name"; Rec."HISAgiles Substitute Name") { ApplicationArea = All; }
+            field("HISSupervisor No."; Rec."HISSupervisor No.") { ApplicationArea = All; }
+            field("HISSupervisor Name"; Rec."HISSupervisor Name") { ApplicationArea = All; }
+            field("HISOrganizationally respons. Code"; Rec.HISOrganizationallyResponsCode) { ApplicationArea = All; }
+            field("HISOrganizationally respons. Name"; Rec.HISOrganizationallyResponsName) { ApplicationArea = All; }
         }
     }
     actions

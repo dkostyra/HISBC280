@@ -9,10 +9,7 @@ pageextension 50250 HISKVSPSAJobEvaluationEntries extends "KVSPSAJob Evaluation 
         }
         addafter(JobNo)
         {
-            field("HISResponsibility Center"; Rec."HISResponsibility Center")
-            {
-                ApplicationArea = All;
-            }
+            field("HISResponsibility Center"; Rec."HISResponsibility Center") { ApplicationArea = All; }
         }
     }
 }

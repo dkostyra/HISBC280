@@ -12,23 +12,14 @@ pageextension 50030 HISPurchaseList extends "Purchase List"
         }
         addafter("Currency Code")
         {
-            field("HISCalc. Order No."; Rec."HISCalc. Order No.")
-            {
-                ApplicationArea = All;
-            }
+            field("HISCalc. Order No."; Rec."HISCalc. Order No.") { ApplicationArea = All; }
             field("HISaWF - Project No."; Rec."HISaWF - Project No.")
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISaWF Status Code"; Rec."HISaWF Status Code")
-            {
-                ApplicationArea = All;
-            }
-            field("HISaWF Status Name"; Rec."HISaWF Status Name")
-            {
-                ApplicationArea = All;
-            }
+            field("HISaWF Status Code"; Rec."HISaWF Status Code") { ApplicationArea = All; }
+            field("HISaWF Status Name"; Rec."HISaWF Status Name") { ApplicationArea = All; }
             field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code")
             {
                 ApplicationArea = All;

@@ -1,4 +1,4 @@
-tableextension 50087 "HISHuman Resources Setup" extends "Human Resources Setup"
+tableextension 50087 HISHumanResourcesSetup extends "Human Resources Setup"
 {
     fields
     {

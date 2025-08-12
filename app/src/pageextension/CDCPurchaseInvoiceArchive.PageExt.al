@@ -1,26 +1,11 @@
 pageextension 50648 HISCDCPurchaseInvoiceArchive extends "CDC Purchase Invoice Archive"
 {
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS006  2019-09-26  DAKO                 New Fields added:
-    //                                              - 50010 aWF - Project No.
-    //                                              - 50011 aWF - Responsibility Center
-    // 002 HIS272  2021-06-14  DAKO  200051824      DocumentFilesFactBox inserted (Using Link to find correct record now!)
     layout
     {
         addafter(Status)
         {
-            field("HISaWF - Project No."; Rec."HISaWF - Project No.")
-            {
-                ApplicationArea = All;
-            }
-            field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
-            {
-                ApplicationArea = All;
-            }
+            field("HISaWF - Project No."; Rec."HISaWF - Project No.") { ApplicationArea = All; }
+            field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center") { ApplicationArea = All; }
         }
         addafter("Interaction Exist")
         {

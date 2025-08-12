@@ -4,17 +4,11 @@ pageextension 50640 HISCDCDocumentListWithImage extends "CDC Document List With 
     {
         addafter("Delegated To User ID")
         {
-            field("HISE-Mail Date"; Rec."E-Mail Date")
-            {
-                ApplicationArea = All;
-            }
-            field("HISE-Mail Subject"; Rec."E-Mail Subject")
-            {
-                ApplicationArea = All;
-            }
+            field("HISE-Mail Date"; Rec."E-Mail Date") { ApplicationArea = All; }
+            field("HISE-Mail Subject"; Rec."E-Mail Subject") { ApplicationArea = All; }
             field(HISVendorName; VendorName)
             {
-                ApplicationArea = all;
+                ApplicationArea = All;
                 Caption = 'Vendor Name';
             }
         }
@@ -23,9 +17,8 @@ pageextension 50640 HISCDCDocumentListWithImage extends "CDC Document List With 
     var
         Vendor: Record Vendor;
     begin
-        if Vendor.Get(rec."Source Record No.") then
+        if Vendor.Get(Rec."Source Record No.") then
             VendorName := Vendor.Name;
-
     end;
 
     var

@@ -66,72 +66,82 @@ pageextension 50249 HISCreateJobShipmentFromPSP extends KVSPSACreateJobShipmentF
         }
         addafter(TotalCostLCY)
         {
-            field("HISBudget Overhead Level 1 (LCY)"; Rec.HISBudgetOverheadLevel1LCY)
+            field(HISBudgetOverheadLevel1LCY; Rec.HISBudgetOverheadLevel1LCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISBudget Overhead Level 2 (LCY)"; Rec.HISBudgetOverheadLevel2LCY)
+            field(HISBudgetOverheadLevel2LCY; Rec.HISBudgetOverheadLevel2LCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISBudget Administr. Oh. (LCY)"; Rec.HISBudgetAdministrationOhLCY)
+            field(HISBudgetAdministrationOhLCY; Rec.HISBudgetAdministrationOhLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISBudget Sales Overhead (LCY)"; Rec.HISBudgetSalesOverheadLCY)
+            field(HISBudgetSalesOverheadLCY; Rec.HISBudgetSalesOverheadLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISBudget Risk Overhead (LCY)"; Rec.HISBudgetRiskOverheadLCY)
+            field(HISBudgetRiskOverheadLCY; Rec.HISBudgetRiskOverheadLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISBudget Interest Overhead (LCY)"; Rec.HISBudgetInterestOverheadLCY)
+            field(HISBudgetInterestOverheadLCY; Rec.HISBudgetInterestOverheadLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISBudget Total Cost w. Oh. (LCY)"; Rec.HISBudgetTotalCostWithOhLCY)
+            field(HISBudgetTotalCostWithOhL1LCY; Rec.HISBudgetTotalCostWithOhL1LCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISUsg. Overhead Level 1 (LCY)"; Rec.HISUsageOverheadLevel1LCY)
+            field(HISBudgetTotalCostWithOhL2LCY; Rec.HISBudgetTotalCostWithOhL2LCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISUsg. Overhead Level 2 (LCY)"; Rec.HISUsageOverheadLevel2LCY)
+            field(HISUsageOverheadLevel1LCY; Rec.HISUsageOverheadLevel1LCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISUsgAdministrationOh(LCY)"; Rec.HISUsageAdministrationOhLCY)
+            field(HISUsageOverheadLevel2LCY; Rec.HISUsageOverheadLevel2LCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISUsg. Sales Overhead (LCY)"; Rec.HISUsageSalesOverheadLCY)
+            field(HISUsgAdministrationOhLCY; Rec.HISUsageAdministrationOhLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISUsg. Risk Overhead (LCY)"; Rec.HISUsageRiskOverheadLCY)
+            field(HISUsageSalesOverheadLCY; Rec.HISUsageSalesOverheadLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISUsgInterestOverhead(LCY)"; Rec.HISUsageInterestOverheadLCY)
+            field(HISUsageRiskOverheadLCY; Rec.HISUsageRiskOverheadLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISUsgTotalCostWithOh(LCY)"; Rec.HISUsageTotalCostWithOhLCY)
+            field(HISUsageInterestOverheadLCY; Rec.HISUsageInterestOverheadLCY)
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
+            field(HISUsageTotalCostWithOhL1LCY; Rec.HISUsageTotalCostWithOhL1LCY)
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
+            field(HISUsageTotalCostWithOhL2LCY; Rec.HISUsageTotalCostWithOhL2LCY)
             {
                 ApplicationArea = All;
                 Visible = false;
@@ -139,7 +149,7 @@ pageextension 50249 HISCreateJobShipmentFromPSP extends KVSPSACreateJobShipmentF
         }
         addafter(TotalPriceLCY)
         {
-            field("HISEffort Type Code"; Rec."HISEffort Type Code")
+            field(HISEffortTypeCode; Rec.HISEffortTypeCode)
             {
                 ApplicationArea = All;
                 Visible = false;
@@ -147,15 +157,12 @@ pageextension 50249 HISCreateJobShipmentFromPSP extends KVSPSACreateJobShipmentF
         }
         addafter(Description)
         {
-            field("Step Code"; Rec."Step Code")
+            field(HISStepCode; Rec."Step Code")
             {
                 ApplicationArea = All;
                 Editable = false;
             }
-            field(HISStepDescription; Rec.HISStepDescription)
-            {
-                ApplicationArea = All;
-            }
+            field(HISStepDescription; Rec.HISStepDescription) { ApplicationArea = All; }
         }
     }
 

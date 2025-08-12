@@ -8,10 +8,7 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
         }
         addafter("Assigned User ID")
         {
-            field("HISCustomer Reference"; Rec."HISCustomer Reference")
-            {
-                ApplicationArea = All;
-            }
+            field("HISCustomer Reference"; Rec."HISCustomer Reference") { ApplicationArea = All; }
         }
         addafter(Status)
         {
@@ -24,58 +21,28 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
         }
         addafter("Job Queue Status")
         {
-            field("HISCalc. Order No."; Rec."HISCalc. Order No.")
-            {
-                ApplicationArea = All;
-            }
+            field("HISCalc. Order No."; Rec."HISCalc. Order No.") { ApplicationArea = All; }
         }
         addafter("Payment Terms Code")
         {
-            field(HISOPPPaymentBankCode; Rec."OPP Payment Bank Code")
-            {
-                ApplicationArea = All;
-            }
+            field(HISOPPPaymentBankCode; Rec."OPP Payment Bank Code") { ApplicationArea = All; }
         }
         addafter("Pmt. Discount Date")
         {
-            field(HISRemainingPmtDiscPossible; Rec.HISRemainingPmtDiscPossible)
-            {
-                ApplicationArea = All;
-            }
+            field(HISRemainingPmtDiscPossible; Rec.HISRemainingPmtDiscPossible) { ApplicationArea = All; }
         }
         addafter(PurchLines)
         {
             group(HISWorkflow)
             {
                 Caption = 'Workflow';
-                field("HISaWF - Project No."; Rec."HISaWF - Project No.")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISaWF Amount"; Rec."HISaWF Amount")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISaWF Status Code"; Rec."HISaWF Status Code")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISaWF Status Name"; Rec."HISaWF Status Name")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader")
-                {
-                    ApplicationArea = All;
-                }
+                field("HISaWF - Project No."; Rec."HISaWF - Project No.") { ApplicationArea = All; }
+                field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center") { ApplicationArea = All; }
+                field("HISaWF Amount"; Rec."HISaWF Amount") { ApplicationArea = All; }
+                field("HISaWF Status Code"; Rec."HISaWF Status Code") { ApplicationArea = All; }
+                field("HISaWF Status Name"; Rec."HISaWF Status Name") { ApplicationArea = All; }
+                field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code") { ApplicationArea = All; }
+                field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader") { ApplicationArea = All; }
                 field("HISAudit mandatory"; Rec."HISAudit mandatory")
                 {
                     ApplicationArea = All;
@@ -85,17 +52,11 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
         }
         addbefore("VAT Bus. Posting Group")
         {
-            field("HISGen. Bus. Posting Group"; Rec."Gen. Bus. Posting Group")
-            {
-                ApplicationArea = All;
-            }
+            field("HISGen. Bus. Posting Group"; Rec."Gen. Bus. Posting Group") { ApplicationArea = All; }
         }
         addafter("Pmt. Discount Date")
         {
-            field("HISRemainingPmt Disc. Possible"; Rec.HISRemainingPmtDiscPossible)
-            {
-                ApplicationArea = All;
-            }
+            field("HISRemainingPmt Disc. Possible"; Rec.HISRemainingPmtDiscPossible) { ApplicationArea = All; }
         }
         addafter("Foreign Trade")
         {
@@ -119,15 +80,9 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
         }
         addafter("Buy-from Contact")
         {
-            field("HISOrigin E-Mail Date"; Rec."HISOrigin E-Mail Date")
-            {
-                ApplicationArea = All;
-            }
+            field("HISOrigin E-Mail Date"; Rec."HISOrigin E-Mail Date") { ApplicationArea = All; }
 
-            field(HISOppInvoiceENtranceDate; Rec."OPP Invoice Entrance Date")
-            {
-                ApplicationArea = All;
-            }
+            field(HISOppInvoiceENtranceDate; Rec."OPP Invoice Entrance Date") { ApplicationArea = All; }
         }
     }
     actions

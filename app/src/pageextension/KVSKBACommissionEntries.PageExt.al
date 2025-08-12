@@ -19,10 +19,7 @@ pageextension 50277 HISKVSKBACommissionEntries extends KVSKBACommissionEntries
                 ApplicationArea = All;
                 Editable = false;
             }
-            field("HISJob Postings Allowed Until"; Rec."HISJob Postings Allowed Until")
-            {
-                ApplicationArea = All;
-            }
+            field("HISJob Postings Allowed Until"; Rec."HISJob Postings Allowed Until") { ApplicationArea = All; }
         }
     }
 }

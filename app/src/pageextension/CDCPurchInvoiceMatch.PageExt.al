@@ -1,4 +1,4 @@
-pageextension 50642 "HISCDC Purch. Invoice Match" extends "CDC Purch. Invoice Match"
+pageextension 50642 HISCDCPurchInvoiceMatch extends "CDC Purch. Invoice Match"
 {
     layout
     {

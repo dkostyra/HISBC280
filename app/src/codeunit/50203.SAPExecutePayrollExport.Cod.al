@@ -1,7 +1,7 @@
 codeunit 50203 "HISSAP Execute Payroll Export"
 {
     var
-        HISMgt: Codeunit "HIS Management";
+        HISMgt: Codeunit HISManagement;
         C_NoRecordsFoundError: Label 'No records found for export';
         C_ParameterErr: Label 'The Paramter DatePar and AccUnitPar must have a value';
         C_XMLError: Label 'The imported XML structure could not be transfered.';

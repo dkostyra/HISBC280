@@ -1,4 +1,4 @@
-pageextension 50136 "HISInventory Posting Setup" extends "Inventory Posting Setup"
+pageextension 50136 HISInventoryPostingSetup extends "Inventory Posting Setup"
 {
     layout
     {

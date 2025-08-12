@@ -1,4 +1,4 @@
-pageextension 50013 "HISVendor Ledger Entries" extends "Vendor Ledger Entries"
+pageextension 50013 HISVendorLedgerEntries extends "Vendor Ledger Entries"
 {
     layout
     {
@@ -200,24 +200,24 @@ pageextension 50013 "HISVendor Ledger Entries" extends "Vendor Ledger Entries"
 
     procedure BalAccTextAdd(var TextTotal: Text[250]; TextNew: Text[250]; TextMaxLength: Integer; Print: Boolean)
     var
-        DotsLbl: Label '...';
         CommaLbl: Label ', ';
+        DotsLbl: Label '...';
     begin
         if (TextTotal <> '') and (TextMaxLength >= (StrLen(TextTotal) + 2)) then
             if Print then begin
                 if StrPos(TextTotal, DotsLbl) = 0 then
-                    TextTotal := CopyStr(TextTotal + DotsLbl, 1, Maxstrlen(TextTotal));
+                    TextTotal := CopyStr(TextTotal + DotsLbl, 1, MaxStrLen(TextTotal));
             end else
-                TextTotal := CopyStr(TextTotal + CommaLbl, 1, Maxstrlen(TextTotal));
+                TextTotal := CopyStr(TextTotal + CommaLbl, 1, MaxStrLen(TextTotal));
         if not Print then begin
             if (StrLen(TextTotal + Format(TextNew))) > TextMaxLength then
                 TextTotal := TextTotal + CopyStr(DotsLbl, 1, TextMaxLength - StrLen(TextTotal))
             else
-                TextTotal := CopyStr(TextTotal + Format(TextNew), 1, Maxstrlen(TextTotal));
+                TextTotal := CopyStr(TextTotal + Format(TextNew), 1, MaxStrLen(TextTotal));
         end else
             if TextTotal <> '' then begin
                 if StrPos(TextTotal, DotsLbl) = 0 then
-                    TextTotal := Copystr(TextTotal + DotsLbl, 1, Maxstrlen(TextTotal));
+                    TextTotal := CopyStr(TextTotal + DotsLbl, 1, MaxStrLen(TextTotal));
             end else
                 TextTotal := Format(TextNew);
     end;

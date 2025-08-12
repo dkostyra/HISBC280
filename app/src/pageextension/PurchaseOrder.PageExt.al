@@ -64,10 +64,7 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
         }
         addafter(Status)
         {
-            field(HISFinishEntry; Rec.HISFinishEntry)
-            {
-                ApplicationArea = All;
-            }
+            field(HISFinishEntry; Rec.HISFinishEntry) { ApplicationArea = All; }
         }
         modify("Language Code")
         {
@@ -75,38 +72,23 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
         }
         addbefore("VAT Bus. Posting Group")
         {
-            field("HISGen. Bus. Posting Group"; Rec."Gen. Bus. Posting Group")
-            {
-                ApplicationArea = All;
-            }
+            field("HISGen. Bus. Posting Group"; Rec."Gen. Bus. Posting Group") { ApplicationArea = All; }
         }
         addafter("Payment Reference")
         {
-            field("HISYour Reference"; Rec."Your Reference")
-            {
-                ApplicationArea = All;
-            }
+            field("HISYour Reference"; Rec."Your Reference") { ApplicationArea = All; }
         }
         addafter("Pmt. Discount Date")
         {
-            field("HISRemainingPmt Disc. Possible"; Rec.HISRemainingPmtDiscPossible)
-            {
-                ApplicationArea = All;
-            }
+            field("HISRemainingPmt Disc. Possible"; Rec.HISRemainingPmtDiscPossible) { ApplicationArea = All; }
         }
         addafter("Creditor No.")
         {
-            field("HISCustomer Reference"; Rec."HISCustomer Reference")
-            {
-                ApplicationArea = All;
-            }
+            field("HISCustomer Reference"; Rec."HISCustomer Reference") { ApplicationArea = All; }
         }
         addafter("Promised Receipt Date")
         {
-            field("HISReceipt not later than"; Rec."HISReceipt not later than")
-            {
-                ApplicationArea = All;
-            }
+            field("HISReceipt not later than"; Rec."HISReceipt not later than") { ApplicationArea = All; }
         }
         addafter(Prepayment)
         {
@@ -124,26 +106,11 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
                     ApplicationArea = All;
                     Editable = false;
                 }
-                field("HISaWF Amount"; Rec."HISaWF Amount")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISaWF Status Code"; Rec."HISaWF Status Code")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISaWF Status Name"; Rec."HISaWF Status Name")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader")
-                {
-                    ApplicationArea = All;
-                }
+                field("HISaWF Amount"; Rec."HISaWF Amount") { ApplicationArea = All; }
+                field("HISaWF Status Code"; Rec."HISaWF Status Code") { ApplicationArea = All; }
+                field("HISaWF Status Name"; Rec."HISaWF Status Name") { ApplicationArea = All; }
+                field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code") { ApplicationArea = All; }
+                field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader") { ApplicationArea = All; }
             }
         }
         addfirst(Control99)
@@ -152,14 +119,8 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
             {
                 ShowCaption = false;
                 Visible = ShipToOptions = ShipToOptions::"Custom Address";
-                field("HISShip-to Vendor No."; Rec."HISShip-to Vendor No.")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISShip-to Vendor Address Code"; Rec."HISShip-to Vendor Address Code")
-                {
-                    ApplicationArea = All;
-                }
+                field("HISShip-to Vendor No."; Rec."HISShip-to Vendor No.") { ApplicationArea = All; }
+                field("HISShip-to Vendor Address Code"; Rec."HISShip-to Vendor Address Code") { ApplicationArea = All; }
             }
         }
         addafter("Ship-to Contact")

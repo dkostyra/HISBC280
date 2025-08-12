@@ -1,4 +1,4 @@
-pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
+pageextension 50031 HISPurchaseOrderSubform extends "Purchase Order Subform"
 {
     // #1..125
     //
@@ -31,10 +31,7 @@ pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
         }
         addafter("No.")
         {
-            field("HISNo. 2"; Rec."HISNo. 2")
-            {
-                ApplicationArea = All;
-            }
+            field("HISNo. 2"; Rec."HISNo. 2") { ApplicationArea = All; }
         }
         addafter("No.")
         {
@@ -46,10 +43,7 @@ pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
         }
         addafter(Description)
         {
-            field("HISDescription 2"; Rec."Description 2")
-            {
-                ApplicationArea = All;
-            }
+            field("HISDescription 2"; Rec."Description 2") { ApplicationArea = All; }
         }
         addafter("Qty. Assigned")
         {
@@ -83,10 +77,7 @@ pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
         }
         addafter("Lead Time Calculation")
         {
-            field("HISReceipt not later than"; Rec."HISReceipt not later than")
-            {
-                ApplicationArea = All;
-            }
+            field("HISReceipt not later than"; Rec."HISReceipt not later than") { ApplicationArea = All; }
         }
         addafter(ShortcutDimCode8)
         {
@@ -101,18 +92,9 @@ pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISCauser of Demand Name"; Rec."HISCauser of Demand Name")
-            {
-                ApplicationArea = All;
-            }
-            field("HISGuarantee Statement No."; Rec."HISGuarantee Statement No.")
-            {
-                ApplicationArea = All;
-            }
-            field("HISGuarantee Statement Status"; Rec."HISGuarantee Statement Status")
-            {
-                ApplicationArea = All;
-            }
+            field("HISCauser of Demand Name"; Rec."HISCauser of Demand Name") { ApplicationArea = All; }
+            field("HISGuarantee Statement No."; Rec."HISGuarantee Statement No.") { ApplicationArea = All; }
+            field("HISGuarantee Statement Status"; Rec."HISGuarantee Statement Status") { ApplicationArea = All; }
         }
     }
     actions

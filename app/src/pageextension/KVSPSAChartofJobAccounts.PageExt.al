@@ -4,10 +4,7 @@ pageextension 50184 HISKVSPSAChartOfJobAccounts extends "KVSPSAChart of Job Acco
     {
         addafter(CommitmentLCY)
         {
-            field(HISAmtRcdNotInvLCY; Rec."HISAmt. Rcd. Not Inv. (LCY)")
-            {
-                ApplicationArea = All;
-            }
+            field(HISAmtRcdNotInvLCY; Rec."HISAmt. Rcd. Not Inv. (LCY)") { ApplicationArea = All; }
         }
     }
 }

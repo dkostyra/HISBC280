@@ -4,14 +4,8 @@ pageextension 50232 HISKVSPSAJobControlingListPart extends "KVSPSAJob Controling
     {
         addafter(No)
         {
-            field("HISSell-to Name"; Rec."Sell-to Customer Name")
-            {
-                ApplicationArea = All;
-            }
-            field("HISBill-to Name"; Rec."Bill-to Name")
-            {
-                ApplicationArea = All;
-            }
+            field("HISSell-to Name"; Rec."Sell-to Customer Name") { ApplicationArea = All; }
+            field("HISBill-to Name"; Rec."Bill-to Name") { ApplicationArea = All; }
         }
         addafter(PersonResponsible)
         {

@@ -1,4 +1,4 @@
-pageextension 50114 "HISContact Profile Answers" extends "Contact Profile Answers"
+pageextension 50114 HISContactProfileAnswers extends "Contact Profile Answers"
 {
     layout
     {

@@ -4,14 +4,8 @@ pageextension 50247 "HISKVSPSAZDE-Lines Subform" extends "KVSPSAZDE-Lines Subfor
     {
         addlast(RepeaterControl)
         {
-            field("HISShortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
-            {
-                ApplicationArea = All;
-            }
-            field("HISShortcut Dimension 2 Code"; Rec."Shortcut Dimension 2 Code")
-            {
-                ApplicationArea = All;
-            }
+            field("HISShortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code") { ApplicationArea = All; }
+            field("HISShortcut Dimension 2 Code"; Rec."Shortcut Dimension 2 Code") { ApplicationArea = All; }
         }
     }
     actions
@@ -33,5 +27,4 @@ pageextension 50247 "HISKVSPSAZDE-Lines Subform" extends "KVSPSAZDE-Lines Subfor
         Rec."Shortcut Dimension 2 Code" := xRec."Shortcut Dimension 2 Code";
         Rec."To-Do No." := xRec."To-Do No.";
     end;
-
 }

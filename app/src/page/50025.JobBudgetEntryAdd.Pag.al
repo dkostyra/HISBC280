@@ -26,7 +26,8 @@ page 50025 HISJobBudgetEntryAdd
                 field(SalesOverheadLCY; Rec.SalesOverheadLCY) { }
                 field(RiskOverheadLCY; Rec.RiskOverheadLCY) { }
                 field(InterestOverheadLCY; Rec.InterestOverheadLCY) { }
-                field(TotalCostWithOverheadLCY; Rec.TotalCostWithOverheadLCY) { }
+                field(TotalCostWithOhL1LCY; Rec.TotalCostWithOhL1LCY) { }
+                field(TotalCostWithOhL2LCY; Rec.TotalCostWithOhL2LCY) { }
             }
         }
         area(FactBoxes)

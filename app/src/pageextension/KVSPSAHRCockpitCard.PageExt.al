@@ -1,4 +1,4 @@
-pageextension 50238 "HISKVSPSAHR Cockpit Card" extends "KVSPSAHR Cockpit Card"
+pageextension 50238 HISKVSPSAHRCockpitCard extends "KVSPSAHR Cockpit Card"
 {
     layout
     {
@@ -60,17 +60,11 @@ pageextension 50238 "HISKVSPSAHR Cockpit Card" extends "KVSPSAHR Cockpit Card"
 
         addafter("E-Mail Business")
         {
-            field("HISE-Mail Purchaser/Salespers."; Rec."HISE-Mail Purchaser/Salespers.")
-            {
-                ApplicationArea = All;
-            }
+            field("HISE-Mail Purchaser/Salespers."; Rec."HISE-Mail Purchaser/Salespers.") { ApplicationArea = All; }
         }
         addafter("Grounds for Term. Code")
         {
-            field("HISCompany Location Code"; Rec."HISCompany Location Code")
-            {
-                ApplicationArea = All;
-            }
+            field("HISCompany Location Code"; Rec."HISCompany Location Code") { ApplicationArea = All; }
             field("HISAdministration Project No."; Rec."HISAdministration Project No.")
             {
                 ApplicationArea = All;
@@ -83,10 +77,7 @@ pageextension 50238 "HISKVSPSAHR Cockpit Card" extends "KVSPSAHR Cockpit Card"
         }
         addafter("Create Resource")
         {
-            field("HISVendor Background Release"; Rec."HISVendor Background Release")
-            {
-                ApplicationArea = All;
-            }
+            field("HISVendor Background Release"; Rec."HISVendor Background Release") { ApplicationArea = All; }
         }
         addafter("Resource No.")
         {
@@ -103,10 +94,7 @@ pageextension 50238 "HISKVSPSAHR Cockpit Card" extends "KVSPSAHR Cockpit Card"
         }
         addafter(Blocked)
         {
-            field("HISEffort Type Code"; Rec."HISEffort Type Code")
-            {
-                ApplicationArea = All;
-            }
+            field(HISEffortTypeCode; Rec.HISEffortTypeCode) { ApplicationArea = All; }
         }
     }
     actions

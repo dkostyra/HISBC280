@@ -1,4 +1,4 @@
-codeunit 50005 "HIS Management"
+codeunit 50005 HISManagement
 {
     Permissions = tabledata "User Setup" = rm;
 
@@ -862,7 +862,6 @@ codeunit 50005 "HIS Management"
     var
         FileMgt: Codeunit "File Management";
     begin
-        Filename := FileMgt.GetSafeFileName(Companyname + FileName);
+        FileName := FileMgt.GetSafeFileName(CompanyName + FileName);
     end;
-
 }

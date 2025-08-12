@@ -4,10 +4,7 @@ pageextension 50112 HISContactIndustryGroups extends "Contact Industry Groups"
     {
         addafter("Industry Group Description")
         {
-            field(HISDescription; Rec.HISDescription)
-            {
-                ApplicationArea = All;
-            }
+            field(HISDescription; Rec.HISDescription) { ApplicationArea = All; }
         }
     }
 }

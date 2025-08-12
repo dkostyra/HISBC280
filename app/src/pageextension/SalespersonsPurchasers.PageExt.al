@@ -4,14 +4,8 @@ pageextension 50003 "HISSalespersons/Purchasers" extends "Salespersons/Purchaser
     {
         addafter("Phone No.")
         {
-            field("HISE-Mail"; Rec."E-Mail")
-            {
-                ApplicationArea = All;
-            }
-            field(HISBlocked; Rec.Blocked)
-            {
-                ApplicationArea = All;
-            }
+            field("HISE-Mail"; Rec."E-Mail") { ApplicationArea = All; }
+            field(HISBlocked; Rec.Blocked) { ApplicationArea = All; }
         }
     }
 

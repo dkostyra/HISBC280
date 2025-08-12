@@ -1,4 +1,4 @@
-pageextension 50089 "HISVAT Posting Setup" extends "VAT Posting Setup"
+pageextension 50089 HISVATPostingSetup extends "VAT Posting Setup"
 {
     layout
     {

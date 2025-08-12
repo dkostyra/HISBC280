@@ -108,7 +108,7 @@ tableextension 50143 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
             DataClassification = CustomerContent;
             ExtendedDatatype = EMail;
         }
-        field(50610; "HISEffort Type Code"; Code[20])
+        field(50610; HISEffortTypeCode; Code[20])
         {
             Caption = 'Effort Type Code';
             DataClassification = CustomerContent;

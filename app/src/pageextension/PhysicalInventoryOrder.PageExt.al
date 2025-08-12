@@ -1,4 +1,4 @@
-pageextension 50138 "HISPhysical Inventory Order" extends "Physical Inventory Order"
+pageextension 50138 HISPhysicalInventoryOrder extends "Physical Inventory Order"
 {
     layout
     {

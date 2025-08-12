@@ -8,10 +8,7 @@ pageextension 50172 HISProjectAccountSetup extends "Project Account Setup COA"
             {
                 Caption = 'Hörmann', Locked = true;
 
-                field(HISDimCodeResponsibilityCent; Rec.HISDimCodeResponsibilityCent)
-                {
-                    ApplicationArea = All;
-                }
+                field(HISDimCodeResponsibilityCent; Rec.HISDimCodeResponsibilityCent) { ApplicationArea = All; }
             }
         }
     }

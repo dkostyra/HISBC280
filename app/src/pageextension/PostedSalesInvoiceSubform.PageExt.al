@@ -4,10 +4,7 @@ pageextension 50050 HISPostedSalesInvoiceSubform extends "Posted Sales Invoice S
     {
         addafter(Description)
         {
-            field("HISDescription 2"; Rec."Description 2")
-            {
-                ApplicationArea = All;
-            }
+            field("HISDescription 2"; Rec."Description 2") { ApplicationArea = All; }
 
             field("HISOrder No."; Rec."Order No.")
             {
@@ -25,14 +22,8 @@ pageextension 50050 HISPostedSalesInvoiceSubform extends "Posted Sales Invoice S
         }
         addafter("ShortcutDimCode[8]")
         {
-            field("HISVAT Bus. Posting Group"; Rec."VAT Bus. Posting Group")
-            {
-                ApplicationArea = All;
-            }
-            field("HISVAT Prod. Posting Group"; Rec."VAT Prod. Posting Group")
-            {
-                ApplicationArea = All;
-            }
+            field("HISVAT Bus. Posting Group"; Rec."VAT Bus. Posting Group") { ApplicationArea = All; }
+            field("HISVAT Prod. Posting Group"; Rec."VAT Prod. Posting Group") { ApplicationArea = All; }
         }
     }
     actions

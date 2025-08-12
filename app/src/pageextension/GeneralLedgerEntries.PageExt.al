@@ -1,4 +1,4 @@
-pageextension 50007 "HISGeneral Ledger Entries" extends "General Ledger Entries"
+pageextension 50007 HISGeneralLedgerEntries extends "General Ledger Entries"
 {
     layout
     {
@@ -28,14 +28,8 @@ pageextension 50007 "HISGeneral Ledger Entries" extends "General Ledger Entries"
         }
         addfirst(Control1)
         {
-            field(HISMark1; Rec.HISMark1)
-            {
-                ApplicationArea = All;
-            }
-            field(HISMark2; Rec.HISMark2)
-            {
-                ApplicationArea = All;
-            }
+            field(HISMark1; Rec.HISMark1) { ApplicationArea = All; }
+            field(HISMark2; Rec.HISMark2) { ApplicationArea = All; }
         }
     }
 }

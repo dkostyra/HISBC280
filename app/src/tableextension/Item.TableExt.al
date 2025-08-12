@@ -39,12 +39,11 @@ tableextension 50009 HISItem extends Item
         }
         field(50001; "HISParent Category"; Code[20])
         {
+            CalcFormula = lookup("Item Category"."Parent Category" where(Code = field("Item Category Code")));
             Caption = 'Parent Category';
             Editable = false;
             FieldClass = FlowField;
-            CalcFormula = lookup("Item Category"."Parent Category" where(Code = field("Item Category Code")));
         }
-
         field(50004; "HISNo. of Attributes"; Integer)
         {
             CalcFormula = count("HISAssigned Attribute" where("Table No." = const(Database::Item),
@@ -117,14 +116,12 @@ tableextension 50009 HISItem extends Item
             Caption = 'Item Barcode';
             DataClassification = CustomerContent;
         }
-        field(50610; "HISEffort Type Code"; Code[20])
+        field(50610; HISEffortTypeCode; Code[20])
         {
             Caption = 'Effort Type Code';
             DataClassification = CustomerContent;
             TableRelation = HISEffortType;
         }
-
-
     }
 
     trigger OnBeforeInsert()

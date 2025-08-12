@@ -4,14 +4,8 @@ pageextension 50115 "HISSalesperson/Purchaser Card" extends "Salesperson/Purchas
     {
         addafter("E-Mail")
         {
-            field("HISRelease Limit Code"; Rec."HISRelease Limit Code")
-            {
-                ApplicationArea = All;
-            }
-            field("HISRelease Limit Amount"; Rec."HISRelease Limit Amount")
-            {
-                ApplicationArea = All;
-            }
+            field("HISRelease Limit Code"; Rec."HISRelease Limit Code") { ApplicationArea = All; }
+            field("HISRelease Limit Amount"; Rec."HISRelease Limit Amount") { ApplicationArea = All; }
         }
     }
 }

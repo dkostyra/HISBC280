@@ -1,4 +1,4 @@
-pageextension 50094 "HISPurchase Price List" extends "Purchase Price List"
+pageextension 50094 HISPurchasePriceList extends "Purchase Price List"
 {
     actions
     {

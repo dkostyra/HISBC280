@@ -1,4 +1,4 @@
-pageextension 50159 "HISSales Credit Memos" extends "Sales Credit Memos"
+pageextension 50159 HISSalesCreditMemos extends "Sales Credit Memos"
 {
     actions
     {

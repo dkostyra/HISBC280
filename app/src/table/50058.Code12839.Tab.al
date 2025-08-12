@@ -1,7 +1,7 @@
 table 50058 "HISCode 128 39"
 {
     Caption = 'Code 128 39';
-    DataClassification = ToBeClassified;
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -32,8 +32,6 @@ table 50058 "HISCode 128 39"
         {
             Clustered = true;
         }
-        key(SK; Value)
-        {
-        }
+        key(SK; Value) { }
     }
 }

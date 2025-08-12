@@ -1,4 +1,4 @@
-tableextension 50086 "HISPurchase Line Archive" extends "Purchase Line Archive"
+tableextension 50086 HISPurchaseLineArchive extends "Purchase Line Archive"
 {
     fields
     {

@@ -1,13 +1,10 @@
-pageextension 50629 "HISOPP Cash Book Journal" extends "OPP Cash Book Journal"
+pageextension 50629 HISOPPCashBookJournal extends "OPP Cash Book Journal"
 {
     layout
     {
         addafter("Bill-to/Pay-to No.")
         {
-            field("HISBudget Line No."; Rec."KVSPSABudget Line No.")
-            {
-                ApplicationArea = All;
-            }
+            field("HISBudget Line No."; Rec."KVSPSABudget Line No.") { ApplicationArea = All; }
         }
     }
     actions

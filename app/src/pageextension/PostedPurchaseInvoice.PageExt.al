@@ -1,4 +1,4 @@
-pageextension 50055 "HISPosted Purchase Invoice" extends "Posted Purchase Invoice"
+pageextension 50055 HISPostedPurchaseInvoice extends "Posted Purchase Invoice"
 {
     layout
     {
@@ -20,10 +20,7 @@ pageextension 50055 "HISPosted Purchase Invoice" extends "Posted Purchase Invoic
         }
         addafter("Order No.")
         {
-            field("HISOrder No. Calculated"; Rec."HISOrder No. Calculated")
-            {
-                ApplicationArea = All;
-            }
+            field("HISOrder No. Calculated"; Rec."HISOrder No. Calculated") { ApplicationArea = All; }
         }
         addafter("Vendor Order No.")
         {
@@ -56,26 +53,11 @@ pageextension 50055 "HISPosted Purchase Invoice" extends "Posted Purchase Invoic
                     ApplicationArea = All;
                     Editable = false;
                 }
-                field("HISaWF Amount"; Rec."HISaWF Amount")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISaWF Status Code"; Rec."HISaWF Status Code")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISaWF Status Name"; Rec."HISaWF Status Name")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader")
-                {
-                    ApplicationArea = All;
-                }
+                field("HISaWF Amount"; Rec."HISaWF Amount") { ApplicationArea = All; }
+                field("HISaWF Status Code"; Rec."HISaWF Status Code") { ApplicationArea = All; }
+                field("HISaWF Status Name"; Rec."HISaWF Status Name") { ApplicationArea = All; }
+                field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code") { ApplicationArea = All; }
+                field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader") { ApplicationArea = All; }
             }
         }
         addafter("Payment Terms Code")

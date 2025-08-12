@@ -1,11 +1,23 @@
 codeunit 50084 HISSalesPostYesNo
 {
+    local procedure AreSalesLinesWithoutAdvancePlanningEntryExisting(SalesHeader: Record "Sales Header"): Boolean;
+    var
+        SalesLine: Record "Sales Line";
+    begin
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("KVSADVEntry No. Planning Entry", 0);
+        SalesLine.SetFilter(Type, '<>%1', Enum::"Sales Line Type"::" ");
+        SalesLine.SetFilter("No.", '<>%1', '');
+        exit(SalesLine.IsEmpty());
+    end;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post (Yes/No)", OnAfterConfirmPost, '', false, false)]
     local procedure CheckPrintingAndAdvance(var SalesHeader: Record "Sales Header")
     var
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
         SalesLine: Record "Sales Line";
-        HISManagement: Codeunit "HIS Management";
+        HISManagement: Codeunit HISManagement;
         NoPlanEntryNoErr: Label 'Please assign Field %1.';
     begin
         if not (SalesHeader."Document Type" in [Enum::"Sales Document Type"::Order, Enum::"Sales Document Type"::"Return Order"]) then
@@ -20,17 +32,5 @@ codeunit 50084 HISSalesPostYesNo
 
         if not AreSalesLinesWithoutAdvancePlanningEntryExisting(SalesHeader) then
             Error(NoPlanEntryNoErr, SalesLine.FieldCaption("KVSADVEntry No. Planning Entry"));
-    end;
-
-    local procedure AreSalesLinesWithoutAdvancePlanningEntryExisting(SalesHeader: Record "Sales Header"): Boolean;
-    var
-        SalesLine: Record "Sales Line";
-    begin
-        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
-        SalesLine.SetRange("Document No.", SalesHeader."No.");
-        SalesLine.SetRange("KVSADVEntry No. Planning Entry", 0);
-        SalesLine.SetFilter(Type, '<>%1', Enum::"Sales Line Type"::" ");
-        SalesLine.SetFilter("No.", '<>%1', '');
-        exit(SalesLine.IsEmpty());
     end;
 }

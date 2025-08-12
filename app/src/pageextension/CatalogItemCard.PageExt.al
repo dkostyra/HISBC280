@@ -1,39 +1,21 @@
-pageextension 50131 "HISCatalog Item Card" extends "Catalog Item Card"
+pageextension 50131 HISCatalogItemCard extends "Catalog Item Card"
 {
     layout
     {
         addafter("Vendor No.")
         {
-            field("HISVendor Name"; Rec."HISVendor Name")
-            {
-                ApplicationArea = All;
-            }
+            field("HISVendor Name"; Rec."HISVendor Name") { ApplicationArea = All; }
         }
         addafter(Description)
         {
-            field("HISDescription 2"; Rec."HISDescription 2")
-            {
-                ApplicationArea = All;
-            }
+            field("HISDescription 2"; Rec."HISDescription 2") { ApplicationArea = All; }
         }
         addafter("Last Date Modified")
         {
-            field("HISCreation DateTime"; Rec."HISCreation DateTime")
-            {
-                ApplicationArea = All;
-            }
-            field(HISObsolete; Rec.HISObsolete)
-            {
-                ApplicationArea = All;
-            }
-            field(HISTreated; Rec.HISTreated)
-            {
-                ApplicationArea = All;
-            }
-            field(HISGTIN; Rec.HISGTIN)
-            {
-                ApplicationArea = All;
-            }
+            field("HISCreation DateTime"; Rec."HISCreation DateTime") { ApplicationArea = All; }
+            field(HISObsolete; Rec.HISObsolete) { ApplicationArea = All; }
+            field(HISTreated; Rec.HISTreated) { ApplicationArea = All; }
+            field(HISGTIN; Rec.HISGTIN) { ApplicationArea = All; }
         }
         addafter("Unit Price")
         {

@@ -19,6 +19,7 @@ table 50501 HISAddition
         field(11; Level; Enum HISAdditionLevel)
         {
             Caption = 'Level';
+            ToolTip = 'Level 1 additions are combined into 1 amount, level 2 additions will be used in addition setup.';
         }
     }
 
@@ -38,22 +39,20 @@ table 50501 HISAddition
     trigger OnDelete()
     var
         AdditionRate: Record HISAdditionRate;
+        AdditionSetup: Record HISAdditionSetup;
         RecordInUseErr: Label '%1 %2 is been used in Setup and must not be deleted.';
     begin
         AdditionSetup.Get();
-        if Code in
-           [AdditionSetup.SalesOverheadAddition,
-            AdditionSetup.AdministrOverheadAddition,
-            AdditionSetup.RiskOverheadAddition,
-            AdditionSetup.InterestOverheadAddition]
+        if Rec.Code in
+            [AdditionSetup.SalesOverheadAddition,
+             AdditionSetup.AdministrOverheadAddition,
+             AdditionSetup.RiskOverheadAddition,
+             AdditionSetup.InterestOverheadAddition]
         then
-            Error(RecordInUseErr, TableCaption, Code);
+            Error(RecordInUseErr, Rec.TableCaption, Rec.Code);
 
         AdditionRate.Reset();
-        AdditionRate.SetRange(AdditionCode, Code);
+        AdditionRate.SetRange(AdditionCode, Rec.Code);
         AdditionRate.DeleteAll(true);
     end;
-
-    var
-        AdditionSetup: Record HISAdditionSetup;
 }

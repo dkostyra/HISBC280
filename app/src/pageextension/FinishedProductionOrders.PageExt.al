@@ -1,4 +1,4 @@
-pageextension 50168 "HISFinished Production Orders" extends "Finished Production Orders"
+pageextension 50168 HISFinishedProductionOrders extends "Finished Production Orders"
 {
     layout
     {

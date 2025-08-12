@@ -13,22 +13,26 @@ table 50500 HISAdditionSetup
         field(20; SalesOverheadAddition; Code[10])
         {
             Caption = 'Sales Overhead Addition Code';
-            TableRelation = HISAddition;
+            TableRelation = HISAddition where(
+                Level = const(HISAdditionLevel::LevelTwo));
         }
         field(21; AdministrOverheadAddition; Code[10])
         {
             Caption = 'Administration Overhead Addition Code';
-            TableRelation = HISAddition;
+            TableRelation = HISAddition where(
+                Level = const(HISAdditionLevel::LevelTwo));
         }
         field(30; RiskOverheadAddition; Code[10])
         {
             Caption = 'Risk Overhead Addition Code';
-            TableRelation = HISAddition;
+            TableRelation = HISAddition where(
+                Level = const(HISAdditionLevel::LevelTwo));
         }
         field(31; InterestOverheadAddition; Code[10])
         {
             Caption = 'Interest Overhead Addition Code';
-            TableRelation = HISAddition;
+            TableRelation = HISAddition where(
+                Level = const(HISAdditionLevel::LevelTwo));
         }
         field(40; OverheadLevel1NotInUnitCost; Boolean)
         {
@@ -50,11 +54,11 @@ table 50500 HISAdditionSetup
                     Error(UnsupportedErr, Rec.FieldCaption(OverheadLevel1NotInUnitCost));
             end;
         }
-        field(50; "Commit after every"; integer)
+        field(50; "Commit after every"; Integer)
         {
             Caption = 'Commit after No. of Entries';
         }
-        field(51; "Last committed EntryNo"; integer)
+        field(51; "Last committed EntryNo"; Integer)
         {
             Caption = 'Last Committed Entry No.';
         }

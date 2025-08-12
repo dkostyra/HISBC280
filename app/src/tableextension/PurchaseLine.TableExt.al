@@ -256,9 +256,9 @@ tableextension 50014 HISPurchaseLine extends "Purchase Line"
             Rec.HISOutstAmtWithOHLvl2LCY := 0;
         end else begin
             Rec.HISOutstAmtWithOHLvl1LCY :=
-                Rec."Outstanding Amount" * (1 + AdditionManagement.GetAdditionLevel1(Rec."Job No.", Rec."Gen. Prod. Posting Group", Rec.GetDate()) / 100);
+                Rec."Outstanding Amount" * (1 + AdditionManagement.GetAdditionLevel1(Rec."Job No.", Rec."KVSPSAWork Package Code", Rec."Gen. Prod. Posting Group", Rec.GetDate()) / 100);
             Rec.HISOutstAmtWithOHLvl2LCY :=
-              Rec.HISOutstAmtWithOHLvl1LCY * (1 + AdditionManagement.GetAdditionLevel2(Rec."Job No.", Rec."Gen. Prod. Posting Group", Rec.GetDate()) / 100);
+              Rec.HISOutstAmtWithOHLvl1LCY * (1 + AdditionManagement.GetAdditionLevel2(Rec."Job No.", Rec."KVSPSAWork Package Code", Rec."Gen. Prod. Posting Group", Rec.GetDate()) / 100);
             Rec.HISOutstAmtWithOHLvl1LCY := Round(Rec.HISOutstAmtWithOHLvl1LCY);
             Rec.HISOutstAmtWithOHLvl2LCY := Round(Rec.HISOutstAmtWithOHLvl2LCY);
         end;

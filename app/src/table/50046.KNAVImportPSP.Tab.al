@@ -91,7 +91,7 @@ table 50046 "HISK-NAV Import PSP"
         {
             Caption = 'Verkaufsbetrag adjust';
         }
-        field(22; Budgetart; enum KVSPSAJobBudgetLineType)
+        field(22; Budgetart; Enum KVSPSAJobBudgetLineType)
         {
             Caption = 'Budgetart';
         }
@@ -123,7 +123,7 @@ table 50046 "HISK-NAV Import PSP"
         {
             Caption = 'IntSortH2';
         }
-        field(107; "Old Import"; boolean)
+        field(107; "Old Import"; Boolean)
         {
             Caption = 'Old Import';
         }

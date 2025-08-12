@@ -160,7 +160,8 @@ codeunit 50502 HISJobStatusBudgetModifCheck
         AddField(Rec.FieldNo(Rec.HISPSPSalesOverheadLCY));
         AddField(Rec.FieldNo(Rec.HISPSPRiskOverheadLCY));
         AddField(Rec.FieldNo(Rec.HISPSPInterestOverheadLCY));
-        AddField(Rec.FieldNo(Rec.HISPSPTotalCostWithOhLCY));
+        AddField(Rec.FieldNo(Rec.HISPSPTotalCostWithOhL1LCY));
+        AddField(Rec.FieldNo(Rec.HISPSPTotalCostWithOhL2LCY));
 
         TempInteger.FindSet(false);
         repeat
@@ -791,6 +792,20 @@ codeunit 50502 HISJobStatusBudgetModifCheck
             Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec.HISPSPAdministrationOhLCY), Rec.GetLineNoAndUniquePos());
     end;
 
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeValidateEvent, HISPSPTotalCostWithOhL1LCY, false, false)]
+    local procedure CheckUserPermissionBeforeValidatePSPHISPSPTotalCostWithOhL1LCY(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
+    begin
+        if CurrFieldNo <> Rec.FieldNo(Rec.HISPSPTotalCostWithOhL1LCY) then
+            exit;
+        if Rec.HISPSPTotalCostWithOhL1LCY = xRec.HISPSPTotalCostWithOhL1LCY then
+            exit;
+        if not RecordMustBeChecked() then
+            exit;
+
+        if ModificationIsNotAllowedPSPLine(Rec) then
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec.HISPSPTotalCostWithOhL1LCY), Rec.GetLineNoAndUniquePos());
+    end;
+
     [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeValidateEvent, HISPSPInterestOverheadLCY, false, false)]
     local procedure CheckUserPermissionBeforeValidatePSPInterestOverheadLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
@@ -861,18 +876,18 @@ codeunit 50502 HISJobStatusBudgetModifCheck
             Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec.HISPSPSalesOverheadLCY), Rec.GetLineNoAndUniquePos());
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeValidateEvent, HISPSPTotalCostWithOhLCY, false, false)]
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeValidateEvent, HISPSPTotalCostWithOhL2LCY, false, false)]
     local procedure CheckUserPermissionBeforeValidatePSPTotalCostWithOhLCYInPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
     begin
-        if CurrFieldNo <> Rec.FieldNo(Rec.HISPSPTotalCostWithOhLCY) then
+        if CurrFieldNo <> Rec.FieldNo(Rec.HISPSPTotalCostWithOhL2LCY) then
             exit;
-        if Rec.HISPSPTotalCostWithOhLCY = xRec.HISPSPTotalCostWithOhLCY then
+        if Rec.HISPSPTotalCostWithOhL2LCY = xRec.HISPSPTotalCostWithOhL2LCY then
             exit;
         if not RecordMustBeChecked() then
             exit;
 
         if ModificationIsNotAllowedPSPLine(Rec) then
-            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec.HISPSPTotalCostWithOhLCY), Rec.GetLineNoAndUniquePos());
+            Error(C_KVS_PSPLineFieldError, Rec.FieldCaption(Rec.HISPSPTotalCostWithOhL2LCY), Rec.GetLineNoAndUniquePos());
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Line", OnBeforeValidateEvent, "Purch. Unit Price", false, false)]

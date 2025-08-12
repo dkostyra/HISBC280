@@ -4,14 +4,8 @@ pageextension 50093 "HISDimension Values" extends "Dimension Values"
     {
         addafter("Consolidation Code")
         {
-            field(HISDescription; Rec.HISDescription)
-            {
-                ApplicationArea = All;
-            }
-            field("HISIdentification Code"; Rec."HISIdentification Code")
-            {
-                ApplicationArea = All;
-            }
+            field(HISDescription; Rec.HISDescription) { ApplicationArea = All; }
+            field("HISIdentification Code"; Rec."HISIdentification Code") { ApplicationArea = All; }
             field("HISJob No."; Rec."HISJob No.")
             {
                 ApplicationArea = All;
@@ -44,14 +38,8 @@ pageextension 50093 "HISDimension Values" extends "Dimension Values"
                 Editable = false;
                 Visible = false;
             }
-            field("HISNo. of Sets Used"; Rec."HISNo. of Sets Used")
-            {
-                ApplicationArea = All;
-            }
-            field("HISAdmin. Project Code"; Rec."HISAdmin. Project Code")
-            {
-                ApplicationArea = All;
-            }
+            field("HISNo. of Sets Used"; Rec."HISNo. of Sets Used") { ApplicationArea = All; }
+            field("HISAdmin. Project Code"; Rec."HISAdmin. Project Code") { ApplicationArea = All; }
         }
     }
     actions

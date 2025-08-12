@@ -1,4 +1,4 @@
-tableextension 50013 "HISPurchase Header" extends "Purchase Header"
+tableextension 50013 HISPurchaseHeader extends "Purchase Header"
 {
     fields
     {
@@ -317,30 +317,34 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
             DataClassification = CustomerContent;
             Description = 'HIS087';
         }
-        field(50600; "HISOutstAmt w. OH Lvl 1 (LCY)"; Decimal)
+        field(50600; HISOutstAmtWithOHLvl1LCY; Decimal)
         {
             AutoFormatType = 1;
-            CalcFormula = sum("Purchase Line".HISOutstAmtWithOHLvl1LCY where("Document Type" = field("Document Type"), "Document No." = field("No.")));
+            CalcFormula = sum("Purchase Line".HISOutstAmtWithOHLvl1LCY where(
+                "Document Type" = field("Document Type"),
+                "Document No." = field("No.")));
             Caption = 'Outstanding Amount (LCY) excl. VAT With Overhead Level 1';
             Description = 'KVS: With GK';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50601; "HISOutstAmt w. OH Lvl 2 (LCY)"; Decimal)
+        field(50601; HISOutstAmtWithOHLvl2LCY; Decimal)
         {
             AutoFormatType = 1;
-            CalcFormula = sum("Purchase Line".HISOutstAmtWithOHLvl2LCY where("Document Type" = field("Document Type"),
-                                                                                     "Document No." = field("No.")));
+            CalcFormula = sum("Purchase Line".HISOutstAmtWithOHLvl2LCY where(
+                "Document Type" = field("Document Type"),
+                "Document No." = field("No.")));
             Caption = 'Outstanding Amount (LCY) excl. VAT With Overhead Level 2';
             Description = 'KVS with GK 1 + 2';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50602; "HISOutst. Amt. (LCY)"; Decimal)
+        field(50602; HISOutstandingAmountLCY; Decimal)
         {
             AutoFormatType = 1;
-            CalcFormula = sum("Purchase Line"."Outstanding Amt. Ex. VAT (LCY)" where("Document Type" = field("Document Type"),
-                                                                                      "Document No." = field("No.")));
+            CalcFormula = sum("Purchase Line"."Outstanding Amt. Ex. VAT (LCY)" where(
+                "Document Type" = field("Document Type"),
+                "Document No." = field("No.")));
             Caption = 'Outstanding Amount (LCY) excl. VAT';
             Description = 'KVS without GK';
             Editable = false;
@@ -494,7 +498,7 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
     */
 
     var
-        HISMgt: Codeunit "HIS Management";
+        HISMgt: Codeunit HISManagement;
         KeepDescription: Boolean;
 
     internal procedure GetKeepDescription(): Boolean

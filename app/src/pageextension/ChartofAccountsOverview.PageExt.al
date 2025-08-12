@@ -1,10 +1,10 @@
-pageextension 50098 "HISChart of Accounts Overview" extends "Chart of Accounts Overview"
+pageextension 50098 HISChartOfAccountsOverview extends "Chart of Accounts Overview"
 {
     layout
     {
         addafter("Budgeted Amount")
         {
-            field("HISEffort Type Code"; Rec."HISEffort Type Code")
+            field(HISEffortTypeCode; Rec.HISEffortTypeCode)
             {
                 ApplicationArea = All;
                 Visible = false;

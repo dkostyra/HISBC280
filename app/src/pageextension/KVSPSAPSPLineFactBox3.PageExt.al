@@ -4,34 +4,14 @@ pageextension 50204 HISKVSPSAPSPLineFactBox3 extends "KVSPSAPSP-Line FactBox 3"
     {
         addafter(UsageTotalCostLCY)
         {
-            field("HISUsg. Overhead Level 1 (LCY)"; Rec.HISUsageOverheadLevel1LCY)
-            {
-                ApplicationArea = All;
-            }
-            field("HISUsg. Overhead Level 2 (LCY)"; Rec.HISUsageOverheadLevel2LCY)
-            {
-                ApplicationArea = All;
-            }
-            field("HISUsgAdministrationOh(LCY)"; Rec.HISUsageAdministrationOhLCY)
-            {
-                ApplicationArea = All;
-            }
-            field("HISUsg. Sales Overhead (LCY)"; Rec.HISUsageSalesOverheadLCY)
-            {
-                ApplicationArea = All;
-            }
-            field("HISUsg. Risk Overhead (LCY)"; Rec.HISUsgRiskOverheadLCY)
-            {
-                ApplicationArea = All;
-            }
-            field("HISUsgInterestOverhead(LCY)"; Rec.HISUsageInterestOverheadLCY)
-            {
-                ApplicationArea = All;
-            }
-            field("HISUsgTotalCostWithOh(LCY)"; Rec.HISUsageTotalCostWithOhLCY)
-            {
-                ApplicationArea = All;
-            }
+            field(HISUsageOverheadLevel1LCY; Rec.HISUsageOverheadLevel1LCY) { ApplicationArea = All; }
+            field(HISUsageOverheadLevel2LCY; Rec.HISUsageOverheadLevel2LCY) { ApplicationArea = All; }
+            field(HISUsgAdministrationOhLCY; Rec.HISUsageAdministrationOhLCY) { ApplicationArea = All; }
+            field(HISUsageSalesOverheadLCY; Rec.HISUsageSalesOverheadLCY) { ApplicationArea = All; }
+            field(HISUsgRiskOverheadLCY; Rec.HISUsgRiskOverheadLCY) { ApplicationArea = All; }
+            field(HISUsageInterestOverheadLCY; Rec.HISUsageInterestOverheadLCY) { ApplicationArea = All; }
+            field(HISUsageTotalCostWithOhL1LCY; Rec.HISUsageTotalCostWithOhL1LCY) { ApplicationArea = All; }
+            field(HISUsageTotalCostWithOhL2LCY; Rec.HISUsageTotalCostWithOhL2LCY) { ApplicationArea = All; }
         }
     }
 }

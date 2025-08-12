@@ -4,22 +4,10 @@ pageextension 50278 HISKVSKBACommissionJournal extends KVSKBACommissionJournal
     {
         addafter("Commission Amount (LCY)")
         {
-            field("HISJob Commission"; Rec."HISJob Commission")
-            {
-                ApplicationArea = All;
-            }
-            field("HISJob No."; Rec."HISJob No.")
-            {
-                ApplicationArea = All;
-            }
-            field("HISJob Ledger Entry No."; Rec."HISJob Ledger Entry No.")
-            {
-                ApplicationArea = All;
-            }
-            field("HISJob Postings Allowed Until"; Rec."HISJob Postings Allowed Until")
-            {
-                ApplicationArea = All;
-            }
+            field("HISJob Commission"; Rec."HISJob Commission") { ApplicationArea = All; }
+            field("HISJob No."; Rec."HISJob No.") { ApplicationArea = All; }
+            field("HISJob Ledger Entry No."; Rec."HISJob Ledger Entry No.") { ApplicationArea = All; }
+            field("HISJob Postings Allowed Until"; Rec."HISJob Postings Allowed Until") { ApplicationArea = All; }
         }
     }
     actions

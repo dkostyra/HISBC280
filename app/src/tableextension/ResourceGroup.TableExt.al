@@ -1,9 +1,8 @@
-tableextension 50036 "HISResource Group" extends "Resource Group"
+tableextension 50036 HISResourceGroup extends "Resource Group"
 {
     fields
     {
-
-        field(50610; "HISEffort Type Code"; Code[20])
+        field(50610; HISEffortTypeCode; Code[20])
         {
             Caption = 'Effort Type Code';
             DataClassification = CustomerContent;
@@ -13,17 +12,16 @@ tableextension 50036 "HISResource Group" extends "Resource Group"
                 ResourceLoc: Record Resource;
                 UpdateEffTypesInResQst: Label 'Do you want to change in all ressources in this group field %1 to %2?';
             begin
-                if xRec."HISEffort Type Code" = Rec."HISEffort Type Code" then
+                if xRec.HISEffortTypeCode = Rec.HISEffortTypeCode then
                     exit;
 
                 ResourceLoc.Reset();
                 ResourceLoc.SetRange("Resource Group No.", Rec."No.");
-                ResourceLoc.SetRange("HISEffort Type Code", xRec."HISEffort Type Code");
+                ResourceLoc.SetRange(HISEffortTypeCode, xRec.HISEffortTypeCode);
                 if not ResourceLoc.IsEmpty then
-                    if Confirm(UpdateEffTypesInResQst, false, Rec.FieldCaption("HISEffort Type Code"), Rec."HISEffort Type Code") then
-                        ResourceLoc.ModifyAll("HISEffort Type Code", Rec."HISEffort Type Code", false);
+                    if Confirm(UpdateEffTypesInResQst, false, Rec.FieldCaption(HISEffortTypeCode), Rec.HISEffortTypeCode) then
+                        ResourceLoc.ModifyAll(HISEffortTypeCode, Rec.HISEffortTypeCode, false);
             end;
         }
     }
-
 }

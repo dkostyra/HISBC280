@@ -1,4 +1,4 @@
-pageextension 50140 "HISPhys. Inventory Recording" extends "Phys. Inventory Recording"
+pageextension 50140 HISPhysInventoryRecording extends "Phys. Inventory Recording"
 {
     layout
     {

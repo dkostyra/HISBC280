@@ -1,19 +1,10 @@
 pageextension 50257 HISKVSPSAJobHeader extends KVSPSAJobPSPHeader
 {
-    // #1..28
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-25  stw     51           Add Print Job Reporting
-    //                         54           Forecast Entries - new Action
     actions
     {
         addafter(Print)
         {
-            group("Hörmann")
+            group(HISHoermann)
             {
                 Caption = 'Hörmann', Locked = true;
                 action(HISJobReporting)

@@ -1,4 +1,4 @@
-tableextension 50080 "HISContact Mailing Group" extends "Contact Mailing Group"
+tableextension 50080 HISContactMailingGroup extends "Contact Mailing Group"
 {
     fields
     {

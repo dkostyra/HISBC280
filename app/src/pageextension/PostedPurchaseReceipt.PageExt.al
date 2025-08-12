@@ -1,4 +1,4 @@
-pageextension 50053 "HISPosted Purchase Receipt" extends "Posted Purchase Receipt"
+pageextension 50053 HISPostedPurchaseReceipt extends "Posted Purchase Receipt"
 {
     actions
     {

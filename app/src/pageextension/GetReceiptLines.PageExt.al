@@ -1,4 +1,4 @@
-pageextension 50128 "HISGet Receipt Lines" extends "Get Receipt Lines"
+pageextension 50128 HISGetReceiptLines extends "Get Receipt Lines"
 {
     layout
     {

@@ -47,14 +47,8 @@ pageextension 50125 "HISInsurance Card" extends "Insurance Card"
         }
         addafter("Expiration Date")
         {
-            field("HISPeriod of Notice"; Rec."HISPeriod of Notice")
-            {
-                ApplicationArea = All;
-            }
-            field(HISStatus; Rec.HISStatus)
-            {
-                ApplicationArea = All;
-            }
+            field("HISPeriod of Notice"; Rec."HISPeriod of Notice") { ApplicationArea = All; }
+            field(HISStatus; Rec.HISStatus) { ApplicationArea = All; }
         }
         addbefore(Posting)
         {
@@ -66,28 +60,16 @@ pageextension 50125 "HISInsurance Card" extends "Insurance Card"
         movefirst(HISDetails; "Insurance Type", "Policy No.", "Search Description", "Annual Premium", "Policy Coverage", Blocked, "Last Date Modified")
         addafter("Policy No.")
         {
-            field("HISTransaction No. Broker"; Rec."HISTransaction No. Broker")
-            {
-                ApplicationArea = All;
-            }
-            field("HISNecessary Messages"; Rec."HISNecessary Messages")
-            {
-                ApplicationArea = All;
-            }
+            field("HISTransaction No. Broker"; Rec."HISTransaction No. Broker") { ApplicationArea = All; }
+            field("HISNecessary Messages"; Rec."HISNecessary Messages") { ApplicationArea = All; }
         }
         addafter("Policy Coverage")
         {
-            field("HISScope of Coverage Code"; Rec."HISScope of Coverage Code")
-            {
-                ApplicationArea = All;
-            }
+            field("HISScope of Coverage Code"; Rec."HISScope of Coverage Code") { ApplicationArea = All; }
         }
         addafter("Last Date Modified")
         {
-            field("HISResponsible Resource No."; Rec."HISResponsible Resource No.")
-            {
-                ApplicationArea = All;
-            }
+            field("HISResponsible Resource No."; Rec."HISResponsible Resource No.") { ApplicationArea = All; }
             field("HISResponsible Resource Name"; Rec."HISResponsible Resource Name")
             {
                 ApplicationArea = All;
@@ -98,10 +80,7 @@ pageextension 50125 "HISInsurance Card" extends "Insurance Card"
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISTime of Message Text"; Rec."HISTime of Message Text")
-            {
-                ApplicationArea = All;
-            }
+            field("HISTime of Message Text"; Rec."HISTime of Message Text") { ApplicationArea = All; }
             field(HISScopeofCoverageDescription; Rec.HISScopeofCoverageDescription)
             {
                 ApplicationArea = All;

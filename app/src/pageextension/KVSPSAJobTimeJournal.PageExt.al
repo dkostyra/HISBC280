@@ -1,17 +1,11 @@
-pageextension 50179 "HISKVSPSAJob-Time Journal" extends "KVSPSAJob-Time Journal"
+pageextension 50179 HISKVSPSAJobTimeJournal extends "KVSPSAJob-Time Journal"
 {
     layout
     {
         addlast(RepeaterControl)
         {
-            field("HISShortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
-            {
-                ApplicationArea = All;
-            }
-            field("HISShortcut Dimension 2 Code"; Rec."Shortcut Dimension 2 Code")
-            {
-                ApplicationArea = All;
-            }
+            field("HISShortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code") { ApplicationArea = All; }
+            field("HISShortcut Dimension 2 Code"; Rec."Shortcut Dimension 2 Code") { ApplicationArea = All; }
         }
     }
     actions

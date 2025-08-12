@@ -1,4 +1,4 @@
-tableextension 50148 "HISKVSPSAJob Document Header" extends "KVSPSAJob Document Header"
+tableextension 50148 HISKVSPSAJobDocumentHeader extends "KVSPSAJob Document Header"
 {
     fields
     {

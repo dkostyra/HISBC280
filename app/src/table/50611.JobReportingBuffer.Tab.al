@@ -11,7 +11,7 @@ table 50611 HISJobReportingBuffer
             Caption = 'Entry No.';
             Editable = false;
         }
-        field(10; "Effort Type Code"; Code[20])
+        field(10; EffortTypeCode; Code[20])
         {
             Caption = 'Effort Type Code';
             TableRelation = HISEffortType;
@@ -20,9 +20,9 @@ table 50611 HISJobReportingBuffer
             var
                 EffortType: Record HISEffortType;
             begin
-                if Rec."Effort Type Code" <> '' then begin
-                    EffortType.Get(Rec."Effort Type Code");
-                    case EffortType."Effort Source" of
+                if Rec.EffortTypeCode <> '' then begin
+                    EffortType.Get(Rec.EffortTypeCode);
+                    case EffortType.EffortSource of
                         Enum::HISEffortSourceType::Internal:
                             Rec.Type := Enum::HISPerformanceType::InHouseEffort;
                         Enum::HISEffortSourceType::External:
@@ -30,13 +30,11 @@ table 50611 HISJobReportingBuffer
                         Enum::HISEffortSourceType::TravelCost:
                             Rec.Type := Enum::HISPerformanceType::TravelCost;
                         else
-                            EffortType.TestField("Effort Source");
+                            EffortType.TestField(EffortSource);
                     end;
                     Rec.Description := EffortType.Description;
                     Rec.Sequence := EffortType.Sequence;
                 end;
-
-
             end;
         }
         field(11; "Effort Range Code"; Code[20])

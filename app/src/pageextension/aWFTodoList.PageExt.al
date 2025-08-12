@@ -1,4 +1,4 @@
-pageextension 50620 "HISaWF - To-do List" extends "aWF - To-do List"
+pageextension 50620 HISaWFTodoList extends "aWF - To-do List"
 {
     trigger OnDeleteRecord(): Boolean
     var

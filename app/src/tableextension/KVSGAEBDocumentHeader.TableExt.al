@@ -1,4 +1,4 @@
-tableextension 50024 "HISKVSGAEB Document Header" extends "KVSGAEB Document Header"
+tableextension 50024 HISKVSGAEBDocumentHeader extends "KVSGAEB Document Header"
 {
     fields
     {
@@ -7,11 +7,6 @@ tableextension 50024 "HISKVSGAEB Document Header" extends "KVSGAEB Document Head
             Caption = 'Sell-to Contact No.';
             DataClassification = CustomerContent;
             TableRelation = Contact;
-
-            trigger OnLookup()
-            begin
-                SelltoContactLookup();
-            end;
 
             trigger OnValidate()
             var
@@ -28,11 +23,16 @@ tableextension 50024 "HISKVSGAEB Document Header" extends "KVSGAEB Document Head
 
                 UpdateSellToCustTemplateCode();
             end;
+
+            trigger OnLookup()
+            begin
+                SelltoContactLookup();
+            end;
         }
         field(50001; HISSellToCustomerTemplCode; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Sell-to Customer Template Code';
+            DataClassification = CustomerContent;
             TableRelation = "Customer Templ.";
         }
     }
@@ -62,13 +62,6 @@ tableextension 50024 "HISKVSGAEB Document Header" extends "KVSGAEB Document Head
         exit(false);
     end;
 
-    local procedure UpdateSellToCustTemplateCode()
-    begin
-        if ("Document Type" = "Document Type"::Quote) and ("Sell-to Customer No." = '') and (HISSellToCustomerTemplCode = '')
-        then
-            Validate(HISSellToCustomerTemplCode, SelectSalesHeaderNewCustomerTemplate());
-    end;
-
     local procedure SelectSalesHeaderNewCustomerTemplate(): Code[20]
     var
         Contact: Record Contact;
@@ -83,5 +76,12 @@ tableextension 50024 "HISKVSGAEB Document Header" extends "KVSGAEB Document Head
                 Commit();
                 exit(Contact.LookupNewCustomerTemplate());
             end;
+    end;
+
+    local procedure UpdateSellToCustTemplateCode()
+    begin
+        if ("Document Type" = "Document Type"::Quote) and ("Sell-to Customer No." = '') and (HISSellToCustomerTemplCode = '')
+        then
+            Validate(HISSellToCustomerTemplCode, SelectSalesHeaderNewCustomerTemplate());
     end;
 }

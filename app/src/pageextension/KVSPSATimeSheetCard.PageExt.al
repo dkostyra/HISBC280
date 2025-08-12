@@ -13,10 +13,7 @@ pageextension 50195 HISKVSPSATimeSheetCard extends KVSPSATimeSheetCard
         }
         addlast(FactBoxes)
         {
-            part(KVSDMSDocuments; KVSDMSDocumentsFactbox)
-            {
-                ApplicationArea = All;
-            }
+            part(KVSDMSDocuments; KVSDMSDocumentsFactbox) { ApplicationArea = All; }
             part(KVSDMSDocumentsLines; KVSDMSDocumentsFactbox)
             {
                 ApplicationArea = All;
@@ -29,7 +26,7 @@ pageextension 50195 HISKVSPSATimeSheetCard extends KVSPSATimeSheetCard
     {
         addlast("F&unctions")
         {
-            group("Hörmann")
+            group(HISHoermann)
             {
                 Caption = 'Hörmann', Locked = true;
 
@@ -60,7 +57,7 @@ pageextension 50195 HISKVSPSATimeSheetCard extends KVSPSATimeSheetCard
         }
         addlast(Promoted)
         {
-            group(HISHoermann)
+            group(HISHoermannPromoted)
             {
                 Caption = 'Hörmann', Locked = true;
                 actionref(HISCreateTEAccountPromoted; HISCreateTEAccount) { }

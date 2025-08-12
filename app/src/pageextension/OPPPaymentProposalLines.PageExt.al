@@ -1,4 +1,4 @@
-pageextension 50635 "HISOPP Payment Proposal Lines" extends "OPP Payment Proposal Lines"
+pageextension 50635 HISOPPPaymentProposalLines extends "OPP Payment Proposal Lines"
 {
     layout
     {
@@ -23,8 +23,8 @@ pageextension 50635 "HISOPP Payment Proposal Lines" extends "OPP Payment Proposa
             {
                 ApplicationArea = All;
                 Caption = 'Document';
-                SubPageLink = "No." = FIELD("Applies-to Doc. No.");
-                SubPageView = SORTING("No.");
+                SubPageLink = "No." = field("Applies-to Doc. No.");
+                SubPageView = sorting("No.");
                 Visible = false;
             }
         }

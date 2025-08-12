@@ -1,4 +1,4 @@
-pageextension 50221 "HISKVSPSA Job Account Entries" extends "KVSPSA Job Account Entries"
+pageextension 50221 HISKVSPSAJobAccountEntries extends "KVSPSA Job Account Entries"
 {
     actions
     {

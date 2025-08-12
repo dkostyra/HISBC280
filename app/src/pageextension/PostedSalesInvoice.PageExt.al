@@ -1,4 +1,4 @@
-pageextension 50049 "HISPosted Sales Invoice" extends "Posted Sales Invoice"
+pageextension 50049 HISPostedSalesInvoice extends "Posted Sales Invoice"
 {
     layout
     {

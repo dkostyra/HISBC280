@@ -1,27 +1,18 @@
-pageextension 50015 "HISItem List" extends "Item List"
+pageextension 50015 HISItemList extends "Item List"
 {
     layout
     {
         addafter("No.")
         {
-            field("HISNo. 2"; Rec."No. 2")
-            {
-                ApplicationArea = All;
-            }
+            field("HISNo. 2"; Rec."No. 2") { ApplicationArea = All; }
         }
         addafter(Description)
         {
-            field("HISDescription 2"; Rec."Description 2")
-            {
-                ApplicationArea = All;
-            }
+            field("HISDescription 2"; Rec."Description 2") { ApplicationArea = All; }
         }
         addafter("Vendor Item No.")
         {
-            field("HISVendor Name"; Rec."HISVendor Name")
-            {
-                ApplicationArea = All;
-            }
+            field("HISVendor Name"; Rec."HISVendor Name") { ApplicationArea = All; }
             field(HISCalcJobBudgetOutstQty; Rec.KVSPSACalcJobBudgetOutstandingQuantity())
             {
                 ApplicationArea = All;
@@ -37,10 +28,7 @@ pageextension 50015 "HISItem List" extends "Item List"
                     Page.RunModal(0, PSAJobBudgetLineLoc);
                 end;
             }
-            field("HISQty. to Complete PSA Budget"; Rec."HISQty. to Complete PSA Budget")
-            {
-                ApplicationArea = All;
-            }
+            field("HISQty. to Complete PSA Budget"; Rec."HISQty. to Complete PSA Budget") { ApplicationArea = All; }
         }
         addafter("Item Tracking Code")
         {
@@ -82,26 +70,17 @@ pageextension 50015 "HISItem List" extends "Item List"
         }
         addafter("Default Deferral Template Code")
         {
-            field("HISEffort Type Code"; Rec."HISEffort Type Code")
+            field(HISEffortTypeCode; Rec.HISEffortTypeCode)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISLatest Direct Unit Cost"; Rec."HISLatest Direct Unit Cost")
-            {
-                ApplicationArea = All;
-            }
-            field("HISLatest Unit Price"; Rec."HISLatest Unit Price")
-            {
-                ApplicationArea = All;
-            }
+            field("HISLatest Direct Unit Cost"; Rec."HISLatest Direct Unit Cost") { ApplicationArea = All; }
+            field("HISLatest Unit Price"; Rec."HISLatest Unit Price") { ApplicationArea = All; }
         }
         addafter("Item Category Code")
         {
-            field("HISParent Category"; Rec."HISParent Category")
-            {
-                ApplicationArea = All;
-            }
+            field("HISParent Category"; Rec."HISParent Category") { ApplicationArea = All; }
         }
         addfirst(factboxes)
         {

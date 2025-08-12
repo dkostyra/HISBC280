@@ -1,4 +1,4 @@
-codeunit 50073 "Ext. Release Purchase Document"
+codeunit 50073 HISExtReleasePurchaseDocument
 {
     var
         C_KVS_NoPermissionsForReleaseErr: Label 'You have no permission to release this document.';
@@ -35,7 +35,7 @@ codeunit 50073 "Ext. Release Purchase Document"
     var
         PurchasesPayablesSetupLoc: Record "Purchases & Payables Setup";
         ExtPurchaseHeaderLoc: Codeunit "HISExt. Purchase Header";
-        HISManagementLoc: Codeunit "HIS Management";
+        HISManagementLoc: Codeunit HISManagement;
     begin
         // HIS087.dako++
         CheckRemainPmtDiscount(PurchaseHeader);
@@ -81,8 +81,7 @@ codeunit 50073 "Ext. Release Purchase Document"
         // HIS060.dako--
     end;
 
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSKBAMandatoryFieldsLib", OnBeforeCheckMandatoryFields, '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSKBAMandatoryFieldsLib, OnBeforeCheckMandatoryFields, '', false, false)]
     local procedure SkipCheckOnBeforeCheckMandatoryFields(RecRef: RecordRef; DocType: Enum KVSKBAIntegerAsEnum; DocNo: Code[20]; var Handled: Boolean; var ReturnValue: Boolean)
     var
         PurchaseHeader: Record "Purchase Header";
@@ -97,5 +96,4 @@ codeunit 50073 "Ext. Release Purchase Document"
                 end;
         end;
     end;
-
 }

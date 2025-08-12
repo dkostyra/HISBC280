@@ -1,14 +1,14 @@
 xmlport 50201 "HISExport Payroll Data"
 {
+    Caption = 'Export Payroll Data';
+    Direction = Export;
+    Encoding = UTF8;
     Format = Xml;
     FormatEvaluate = Xml;
-    Encoding = UTF8;
-    XmlVersionNo = V10;
-    Direction = Export;
-
     UseDefaultNamespace = true;
     //UseDefaultNamespace = true;
     UseRequestPage = false;
+    XmlVersionNo = V10;
 
     schema
     {
@@ -60,9 +60,7 @@ xmlport 50201 "HISExport Payroll Data"
         }
     }
 
-    requestpage
-    {
-    }
+    requestpage { }
 
     trigger OnInitXmlPort()
     begin
@@ -72,15 +70,15 @@ xmlport 50201 "HISExport Payroll Data"
 
     trigger OnPostXmlPort()
     var
-        MsgText: Text;
         MsgTextLabel: Label '%1 Records sent';
+        MsgText: Text;
     begin
         MsgText := StrSubstNo(MsgTextLabel, iCounter);
         HISMgt.InsertSAPProtocol('PAYDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, MsgText, iTransNo);
     end;
 
     var
-        HISMgt: Codeunit "HIS Management";
+        HISMgt: Codeunit HISManagement;
         iCounter: Integer;
         iTransNo: Integer;
 }

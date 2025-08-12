@@ -24,10 +24,7 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
         }
         addfirst(Shipment)
         {
-            field("HISShip-to Contact No."; Rec."HISShip-to Contact No.")
-            {
-                ApplicationArea = All;
-            }
+            field("HISShip-to Contact No."; Rec."HISShip-to Contact No.") { ApplicationArea = All; }
         }
         addafter(Shipment)
         {
@@ -35,30 +32,12 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
             {
                 Caption = 'Shippinginformation';
 
-                field("HISPurchaser Code"; Rec."HISPurchaser Code")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISShipping Agent Code"; Rec."Shipping Agent Code")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISShipping Contact"; Rec."HISShipping Contact")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISYour order"; Rec."HISYour order")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISOrder No."; Rec."HISOrder No.")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISTotal Gross Weight"; Rec."HISTotal Gross Weight")
-                {
-                    ApplicationArea = All;
-                }
+                field("HISPurchaser Code"; Rec."HISPurchaser Code") { ApplicationArea = All; }
+                field("HISShipping Agent Code"; Rec."Shipping Agent Code") { ApplicationArea = All; }
+                field("HISShipping Contact"; Rec."HISShipping Contact") { ApplicationArea = All; }
+                field("HISYour order"; Rec."HISYour order") { ApplicationArea = All; }
+                field("HISOrder No."; Rec."HISOrder No.") { ApplicationArea = All; }
+                field("HISTotal Gross Weight"; Rec."HISTotal Gross Weight") { ApplicationArea = All; }
             }
             part(HISPalletallocation; "HISJob Shipment Pallet Line")
             {
@@ -166,5 +145,5 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
     }
 
     var
-        HISManagement: Codeunit "HIS Management";
+        HISManagement: Codeunit HISManagement;
 }

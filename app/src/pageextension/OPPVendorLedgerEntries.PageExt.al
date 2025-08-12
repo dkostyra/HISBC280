@@ -1,4 +1,4 @@
-pageextension 50632 "HISOPP Vendor Ledger Entries" extends "OPP Vendor Ledger Entries"
+pageextension 50632 HISOPPVendorLedgerEntries extends "OPP Vendor Ledger Entries"
 {
     layout
     {

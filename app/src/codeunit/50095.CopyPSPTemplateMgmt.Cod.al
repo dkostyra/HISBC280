@@ -17,6 +17,29 @@ codeunit 50095 HISCopyPSPTemplateMgmt
         exit(WorkPackage."HISSales Budget Blocked");
     end;
 
+    local procedure TransferHandymanFields(var ToJobPSPLine: Record KVSPSAJobPSPLine)
+    var
+        Step: Record KVSPSAStep;
+        HandymanSingleInstanceMgt: Codeunit HISHandymanSingleInstanceMgt;
+    begin
+        if HandymanSingleInstanceMgt.GetHandymanLocation() = '' then
+            exit;
+        if HandymanSingleInstanceMgt.GetHSID() = 0 then
+            exit;
+
+        ToJobPSPLine."Step Code" := HandymanSingleInstanceMgt.GetHandymanLocation();
+        ToJobPSPLine.HISHandymanOrderNo := HandymanSingleInstanceMgt.GetHSID();
+
+        Step.SetRange("Job No.", ToJobPSPLine."Job No.");
+        Step.SetRange(Code, ToJobPSPLine."Step Code");
+        if not Step.FindFirst() then begin
+            Step.Init();
+            Step."Job No." := ToJobPSPLine."Job No.";
+            Step.Code := ToJobPSPLine."Step Code";
+            Step.Insert(true);
+        end;
+    end;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSACopyPSPTemplateMgmt, KVSPSAOnAfterCopyPSPLineFieldsFromTemplate, '', false, false)]
     local procedure ChangeDatesOnAfterCopyPSPLineFieldsFromTemplate(var ToJobPSPLine: Record KVSPSAJobPSPLine; var FromJobPSPLineTemplate: Record "KVSPSA Job PSP Line Template")
     var
@@ -54,8 +77,8 @@ codeunit 50095 HISCopyPSPTemplateMgmt
     local procedure SetAdditionalFieldsOnAfterCopyBudgetLineFieldsFromTemplate(var FromJobBudgetLineTemplate: Record "KVSPSA Job BudgetLine Template"; var ToJobBudgetLine: Record "KVSPSA Job Budget Line")
     begin
         ToJobBudgetLine."HISBudget Calculation" := FromJobBudgetLineTemplate."HISBudget Calculation";
-        if FromJobBudgetLineTemplate."HISEffort Type Code" <> '' then
-            ToJobBudgetLine.Validate("HISEffort Type Code", FromJobBudgetLineTemplate."HISEffort Type Code");
+        if FromJobBudgetLineTemplate.HISEffortTypeCode <> '' then
+            ToJobBudgetLine.Validate(HISEffortTypeCode, FromJobBudgetLineTemplate.HISEffortTypeCode);
         if FromJobBudgetLineTemplate."HISPurchase By Vendor" <> '' then
             ToJobBudgetLine.Validate("Purchase By Vendor", FromJobBudgetLineTemplate."HISPurchase By Vendor");
         if FromJobBudgetLineTemplate."HISDirect Unit Cost (LCY)" <> 0 then
@@ -93,29 +116,6 @@ codeunit 50095 HISCopyPSPTemplateMgmt
         if not KVSPSAJobPSPLine.IsEmpty then begin
             IsHandled := true;
             ShouldBeCreated := false;
-        end;
-    end;
-
-    local procedure TransferHandymanFields(var ToJobPSPLine: Record KVSPSAJobPSPLine)
-    var
-        Step: Record KVSPSAStep;
-        HandymanSingleInstanceMgt: Codeunit HISHandymanSingleInstanceMgt;
-    begin
-        if HandymanSingleInstanceMgt.GetHandymanLocation() = '' then
-            exit;
-        if HandymanSingleInstanceMgt.GetHSID() = 0 then
-            exit;
-
-        ToJobPSPLine."Step Code" := HandymanSingleInstanceMgt.GetHandymanLocation();
-        ToJobPSPLine.HISHandymanOrderNo := HandymanSingleInstanceMgt.GetHSID();
-
-        Step.SetRange("Job No.", ToJobPSPLine."Job No.");
-        Step.SetRange(Code, ToJobPSPLine."Step Code");
-        if not Step.FindFirst() then begin
-            Step.Init();
-            Step."Job No." := ToJobPSPLine."Job No.";
-            Step.Code := ToJobPSPLine."Step Code";
-            Step.Insert(true);
         end;
     end;
 }

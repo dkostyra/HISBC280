@@ -1,4 +1,4 @@
-tableextension 50052 "HISSales & Receivables Setup" extends "Sales & Receivables Setup"
+tableextension 50052 HISSalesReceivablesSetup extends "Sales & Receivables Setup"
 {
     fields
     {

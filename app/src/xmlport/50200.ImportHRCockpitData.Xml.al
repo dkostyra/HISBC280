@@ -1,13 +1,12 @@
 xmlport 50200 "HISImport HR Cockpit Data"
 {
     Caption = 'Import HR Cockpit Data';
+    Direction = Import;
+    Encoding = UTF8;
     Format = Xml;
     FormatEvaluate = Xml;
-    Encoding = UTF8;
-    XmlVersionNo = V10;
-    Direction = Import;
-
     UseDefaultNamespace = true;
+    XmlVersionNo = V10;
 
     schema
     {
@@ -134,7 +133,7 @@ xmlport 50200 "HISImport HR Cockpit Data"
                     trigger OnAfterAssignVariable()
                     begin
                         if costcenterinput <> '' then
-                            inchrdataline."Cost Center Code" := CopyStr(DelChr(costcenterinput, '<', '0'), 1, maxstrlen(inchrdataline."Cost Center Code"));
+                            inchrdataline."Cost Center Code" := CopyStr(DelChr(costcenterinput, '<', '0'), 1, MaxStrLen(inchrdataline."Cost Center Code"));
                     end;
                 }
                 textelement(inactivedateinput)
@@ -180,9 +179,7 @@ xmlport 50200 "HISImport HR Cockpit Data"
         }
     }
 
-    requestpage
-    {
-    }
+    requestpage { }
 
     trigger OnInitXmlPort()
     var
@@ -203,7 +200,7 @@ xmlport 50200 "HISImport HR Cockpit Data"
     var
         IncHRDataHeader: Record HISSAPIncomingHRCockpitDataHdr;
         SAPInterfaceSetup: Record "HISSAP Interface Setup";
-        HISMgt: Codeunit "HIS Management";
+        HISMgt: Codeunit HISManagement;
         iCounter: Integer;
         IncHRHeaderNo: Integer;
         LastLineNo: Integer;

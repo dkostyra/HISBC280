@@ -1,4 +1,4 @@
-pageextension 50023 "HISSales Credit Memo" extends "Sales Credit Memo"
+pageextension 50023 HISSalesCreditMemo extends "Sales Credit Memo"
 {
     layout
     {
@@ -8,17 +8,11 @@ pageextension 50023 "HISSales Credit Memo" extends "Sales Credit Memo"
         }
         addafter("VAT Bus. Posting Group")
         {
-            field(HISCorrection; Rec.Correction)
-            {
-                ApplicationArea = All;
-            }
+            field(HISCorrection; Rec.Correction) { ApplicationArea = All; }
         }
         addafter("EU 3-Party Trade")
         {
-            field("HISCompany Location Code"; Rec."HISCompany Location Code")
-            {
-                ApplicationArea = All;
-            }
+            field("HISCompany Location Code"; Rec."HISCompany Location Code") { ApplicationArea = All; }
         }
     }
     actions
@@ -47,9 +41,7 @@ pageextension 50023 "HISSales Credit Memo" extends "Sales Credit Memo"
         }
         addlast(Category_Report)
         {
-            actionref(HISKVSPrintProfCrMemo_Promoted; HISKVSPrintProfCrMemo)
-            {
-            }
+            actionref(HISKVSPrintProfCrMemo_Promoted; HISKVSPrintProfCrMemo) { }
         }
     }
 }

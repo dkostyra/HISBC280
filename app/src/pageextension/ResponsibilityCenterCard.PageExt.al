@@ -1,10 +1,10 @@
-pageextension 50129 "HISResponsibility Center Card" extends "Responsibility Center Card"
+pageextension 50129 HISResponsibilityCenterCard extends "Responsibility Center Card"
 {
     actions
     {
         addafter("&Resp. Ctr.")
         {
-            group("Hörmann")
+            group(HISHoermann)
             {
                 Caption = 'Hörmann', Locked = true;
                 action(HISJobAdditionRates)
@@ -20,9 +20,7 @@ pageextension 50129 "HISResponsibility Center Card" extends "Responsibility Cent
         }
         addlast(Category_Process)
         {
-            actionref(HISJobAdditionRates_Promoted; HISJobAdditionRates)
-            {
-            }
+            actionref(HISJobAdditionRates_Promoted; HISJobAdditionRates) { }
         }
     }
 }

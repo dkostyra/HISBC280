@@ -6,21 +6,10 @@ pageextension 50147 HISNonstockItemSetup extends "Catalog Item Setup"
         {
             group(HISImport)
             {
-
-                field("HISImport Price List update"; Rec."HISImport Price List update")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISUpdate Price only"; Rec."HISUpdate Price only")
-                {
-                    ApplicationArea = all;
-                }
-                field("HISConnect Item"; Rec."HISConnect Item")
-                {
-                    ApplicationArea = All;
-                }
+                field("HISImport Price List update"; Rec."HISImport Price List update") { ApplicationArea = All; }
+                field("HISUpdate Price only"; Rec."HISUpdate Price only") { ApplicationArea = All; }
+                field("HISConnect Item"; Rec."HISConnect Item") { ApplicationArea = All; }
             }
-
         }
     }
 }

@@ -55,13 +55,13 @@ codeunit 50036 HISJobAccSchedManagement
     begin
         CopyFiltersFromJobAccountEntryToJobAccountEntryAdd(PSAJobAccountEntryVar, JobAccountEntryAdd);
 
-        case JobAccScheduleLineVar."HISAddition Type" of
+        case JobAccScheduleLineVar.HISAdditionType of
             Enum::HISAdditionType::Normal:
                 begin
                     PSAJobAccountEntryVar.CalcSums("Total Cost (LCY)");
                     exit(PSAJobAccountEntryVar."Total Cost (LCY)");
                 end;
-            Enum::HISAdditionType::"Level 1":
+            Enum::HISAdditionType::OnlyLevel1:
                 begin
                     JobAccountEntryAdd.CalcSums(OverheadLevel1LCY);
                     exit(JobAccountEntryAdd.OverheadLevel1LCY);
@@ -86,18 +86,23 @@ codeunit 50036 HISJobAccSchedManagement
                     JobAccountEntryAdd.CalcSums(InterestOverheadLCY);
                     exit(JobAccountEntryAdd.InterestOverheadLCY);
                 end;
-            Enum::HISAdditionType::"Level 2":
+            Enum::HISAdditionType::OnlyLevel2:
                 begin
                     JobAccountEntryAdd.CalcSums(OverheadLevel2LCY);
                     exit(JobAccountEntryAdd.OverheadLevel2LCY);
                 end;
-            Enum::HISAdditionType::"Total With Level 2":
+            Enum::HISAdditionType::TotalWithLevel1:
                 begin
-                    JobAccountEntryAdd.CalcSums(TotalCostWithOverheadLCY);
-                    exit(JobAccountEntryAdd.TotalCostWithOverheadLCY);
+                    JobAccountEntryAdd.CalcSums(TotalCostWithOhL1LCY);
+                    exit(JobAccountEntryAdd.TotalCostWithOhL1LCY);
+                end;
+            Enum::HISAdditionType::TotalWithLevel2:
+                begin
+                    JobAccountEntryAdd.CalcSums(TotalCostWithOhL2LCY);
+                    exit(JobAccountEntryAdd.TotalCostWithOhL2LCY);
                 end;
             else
-                JobAccScheduleLineVar.FieldError("HISAddition Type");
+                JobAccScheduleLineVar.FieldError(HISAdditionType);
         end;
     end;
 
@@ -107,14 +112,14 @@ codeunit 50036 HISJobAccSchedManagement
     begin
         CopyFiltersFromJobLedgerEntryToJobLEdgerEntryAdd(JobLedgerEntry, JobLedgerEntryAdd);
 
-        JobLedgerEntry.SetRange("Entry Type", JobLedgerEntry."Entry Type"::Usage);
-        case KVSPSAJobAccScheduleLine."HISAddition Type" of
+        JobLedgerEntry.SetRange("Entry Type", Enum::"Job Journal Line Entry Type"::Usage);
+        case KVSPSAJobAccScheduleLine.HISAdditionType of
             Enum::HISAdditionType::Normal:
                 begin
                     JobLedgerEntry.CalcSums("Total Cost (LCY)");
                     exit(JobLedgerEntry."Total Cost (LCY)");
                 end;
-            Enum::HISAdditionType::"Level 1":
+            Enum::HISAdditionType::OnlyLevel1:
                 begin
                     JobLedgerEntryAdd.CalcSums(OverheadLevel1LCY);
                     exit(JobLedgerEntryAdd.OverheadLevel1LCY);
@@ -139,18 +144,23 @@ codeunit 50036 HISJobAccSchedManagement
                     JobLedgerEntryAdd.CalcSums(InterestOverheadLCY);
                     exit(JobLedgerEntryAdd.InterestOverheadLCY);
                 end;
-            Enum::HISAdditionType::"Level 2":
+            Enum::HISAdditionType::OnlyLevel2:
                 begin
                     JobLedgerEntryAdd.CalcSums(OverheadLevel2LCY);
                     exit(JobLedgerEntryAdd.OverheadLevel2LCY);
                 end;
-            Enum::HISAdditionType::"Total With Level 2":
+            Enum::HISAdditionType::TotalWithLevel1:
                 begin
-                    JobLedgerEntryAdd.CalcSums(TotalCostWithOverheadLCY);
-                    exit(JobLedgerEntryAdd.TotalCostWithOverheadLCY);
+                    JobLedgerEntryAdd.CalcSums(TotalCostWithOhL1LCY);
+                    exit(JobLedgerEntryAdd.TotalCostWithOhL1LCY);
+                end;
+            Enum::HISAdditionType::TotalWithLevel2:
+                begin
+                    JobLedgerEntryAdd.CalcSums(TotalCostWithOhL2LCY);
+                    exit(JobLedgerEntryAdd.TotalCostWithOhL2LCY);
                 end;
             else
-                KVSPSAJobAccScheduleLine.FieldError("HISAddition Type");
+                KVSPSAJobAccScheduleLine.FieldError(HISAdditionType);
         end;
     end;
 
@@ -159,13 +169,13 @@ codeunit 50036 HISJobAccSchedManagement
         JobAccountEntryAdd: Record HISJobAccountEntryAdd;
     begin
         CopyFiltersFromJobAccountEntryToJobAccountEntryAdd(PSAJobAccountEntryVar, JobAccountEntryAdd);
-        case JobAccScheduleLineVar."HISAddition Type" of
+        case JobAccScheduleLineVar.HISAdditionType of
             Enum::HISAdditionType::Normal:
                 begin
                     PSAJobAccountEntryVar.CalcSums("Total Price (LCY)");
                     exit(PSAJobAccountEntryVar."Total Price (LCY)");
                 end;
-            Enum::HISAdditionType::"Level 1":
+            Enum::HISAdditionType::OnlyLevel1:
                 begin
                     JobAccountEntryAdd.CalcSums(OverheadLevel1LCY);
                     exit(JobAccountEntryAdd.OverheadLevel1LCY);
@@ -190,18 +200,23 @@ codeunit 50036 HISJobAccSchedManagement
                     JobAccountEntryAdd.CalcSums(InterestOverheadLCY);
                     exit(JobAccountEntryAdd.InterestOverheadLCY);
                 end;
-            Enum::HISAdditionType::"Level 2":
+            Enum::HISAdditionType::OnlyLevel2:
                 begin
                     JobAccountEntryAdd.CalcSums(OverheadLevel2LCY);
                     exit(JobAccountEntryAdd.OverheadLevel2LCY);
                 end;
-            Enum::HISAdditionType::"Total With Level 2":
+            Enum::HISAdditionType::TotalWithLevel1:
                 begin
-                    JobAccountEntryAdd.CalcSums(TotalCostWithOverheadLCY);
-                    exit(JobAccountEntryAdd.TotalCostWithOverheadLCY);
+                    JobAccountEntryAdd.CalcSums(TotalCostWithOhL1LCY);
+                    exit(JobAccountEntryAdd.TotalCostWithOhL1LCY);
+                end;
+            Enum::HISAdditionType::TotalWithLevel2:
+                begin
+                    JobAccountEntryAdd.CalcSums(TotalCostWithOhL2LCY);
+                    exit(JobAccountEntryAdd.TotalCostWithOhL2LCY);
                 end;
             else
-                JobAccScheduleLineVar.FieldError("HISAddition Type");
+                JobAccScheduleLineVar.FieldError(HISAdditionType);
         end;
     end;
 
@@ -212,13 +227,13 @@ codeunit 50036 HISJobAccSchedManagement
         CopyFiltersFromJobLedgerEntryToJobLEdgerEntryAdd(JobLedgerEntry, JobLedgerEntryAdd);
 
         JobLedgerEntry.SetRange("Entry Type", JobLedgerEntry."Entry Type"::Sale);
-        case KVSPSAJobAccScheduleLine."HISAddition Type" of
+        case KVSPSAJobAccScheduleLine.HISAdditionType of
             Enum::HISAdditionType::Normal:
                 begin
                     JobLedgerEntry.CalcSums("Line Amount (LCY)");
                     exit(JobLedgerEntry."Line Amount (LCY)");
                 end;
-            Enum::HISAdditionType::"Level 1":
+            Enum::HISAdditionType::OnlyLevel1:
                 begin
                     JobLedgerEntryAdd.CalcSums(OverheadLevel1LCY);
                     exit(JobLedgerEntryAdd.OverheadLevel1LCY);
@@ -243,18 +258,23 @@ codeunit 50036 HISJobAccSchedManagement
                     JobLedgerEntryAdd.CalcSums(InterestOverheadLCY);
                     exit(JobLedgerEntryAdd.InterestOverheadLCY);
                 end;
-            Enum::HISAdditionType::"Level 2":
+            Enum::HISAdditionType::OnlyLevel2:
                 begin
                     JobLedgerEntryAdd.CalcSums(OverheadLevel2LCY);
                     exit(JobLedgerEntryAdd.OverheadLevel2LCY);
                 end;
-            Enum::HISAdditionType::"Total With Level 2":
+            Enum::HISAdditionType::TotalWithLevel1:
                 begin
-                    JobLedgerEntryAdd.CalcSums(TotalCostWithOverheadLCY);
-                    exit(JobLedgerEntryAdd.TotalCostWithOverheadLCY);
+                    JobLedgerEntryAdd.CalcSums(TotalCostWithOhL1LCY);
+                    exit(JobLedgerEntryAdd.TotalCostWithOhL1LCY);
+                end;
+            Enum::HISAdditionType::TotalWithLevel2:
+                begin
+                    JobLedgerEntryAdd.CalcSums(TotalCostWithOhL2LCY);
+                    exit(JobLedgerEntryAdd.TotalCostWithOhL2LCY);
                 end;
             else
-                KVSPSAJobAccScheduleLine.FieldError("HISAddition Type");
+                KVSPSAJobAccScheduleLine.FieldError(HISAdditionType);
         end;
     end;
 
@@ -265,7 +285,7 @@ codeunit 50036 HISJobAccSchedManagement
             exit;
         if JobAccScheduleLine."Schedule Type" <> JobAccScheduleLine."Schedule Type"::"Total Cost" then
             exit;
-        if JobAccScheduleLine."HISAddition Type" <> Enum::HISAdditionType::Normal then
+        if JobAccScheduleLine.HISAdditionType <> Enum::HISAdditionType::Normal then
             ColValue := 0;
     end;
 
@@ -309,7 +329,7 @@ codeunit 50036 HISJobAccSchedManagement
             exit;
         if JobAccScheduleLine."Schedule Type" <> JobAccScheduleLine."Schedule Type"::"Total Cost" then
             exit;
-        if JobAccScheduleLine."HISAddition Type" <> Enum::HISAdditionType::Normal then
+        if JobAccScheduleLine.HISAdditionType <> Enum::HISAdditionType::Normal then
             ColValue := 0;
     end;
 }

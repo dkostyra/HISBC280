@@ -1,4 +1,4 @@
-pageextension 50295 "HISPosted Sales shipment" extends "Posted Sales Shipment"
+pageextension 50295 HISPostedSalesshipment extends "Posted Sales Shipment"
 {
     layout
     {
@@ -19,7 +19,6 @@ pageextension 50295 "HISPosted Sales shipment" extends "Posted Sales Shipment"
                     {
                         ApplicationArea = All;
                     }
-
                     part(HISPalletallocation; "HISJob Shipment Pallet Line")
                     {
                         ApplicationArea = All;

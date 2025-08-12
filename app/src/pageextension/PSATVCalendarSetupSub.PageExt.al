@@ -4,10 +4,7 @@ pageextension 50135 HISPSATVCalendarSetupSub extends KVSPSATVCalendarSetupSub
     {
         addafter("Navision Calendar Code")
         {
-            field("HISSAP Region Code"; Rec."HISSAP Region Code")
-            {
-                ApplicationArea = All;
-            }
+            field("HISSAP Region Code"; Rec."HISSAP Region Code") { ApplicationArea = All; }
         }
     }
 }

@@ -1,4 +1,4 @@
-tableextension 50082 "HISProfile Questionnaire Line" extends "Profile Questionnaire Line"
+tableextension 50082 HISProfileQuestionnaireLine extends "Profile Questionnaire Line"
 {
     fields
     {

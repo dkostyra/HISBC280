@@ -1,4 +1,4 @@
-codeunit 50100 "Addition Correction"
+codeunit 50100 HISAdditionCorrection
 {
     Permissions =
         tabledata "Job Ledger Entry" = M,
@@ -72,38 +72,28 @@ codeunit 50100 "Addition Correction"
         StartUpdateReport();
     end;
 
-    local procedure StartUpdateReport()
-    var
-        HISUpdateAddition: Report HISUpdateAddition;
-    begin
-        HISUpdateAddition.SetHideMEssage();
-        HISUpdateAddition.UseRequestPage := false;
-        HISUpdateAddition.RunModal()
-    end;
-
     local procedure HandleJobLedgerEntries(WithCheck: Boolean; WithWindow: Boolean)
     var
         AdditionSetup: Record HISAdditionSetup;
         OrgJobLedgerEntryRecordRef: RecordRef;
         EntryNoFieldRef: FieldRef;
+        Window: Dialog;
+        CurrEntryNo, LastEntryNo : Integer;
         FilterString: Label 'WHERE(Entry No.=FILTER(%1..%2))';
         MyFilter: Text;
-        LastEntryNo: integer;
-        CurrEntryNo: Integer;
-        Window: Dialog;
     begin
         AdditionSetup.Get();
         AdditionSetup.TestField("Commit after every");
         OrgJobLedgerEntryRecordRef.Open(56326); // table 56326 "TEMP 169"
         OrgJobLedgerEntryRecordRef.SetLoadFields(1, 2, 50500, 50501, 50509);
-        // Remember last orig Entry No.        
+        // Remember last orig Entry No.
         if not OrgJobLedgerEntryRecordRef.FindLast() then
             Error('No Job Ledger Entries available');
         CurrEntryNo := AdditionSetup."Last committed EntryNo";
         EntryNoFieldRef := OrgJobLedgerEntryRecordRef.Field(1); // field(1; "Entry No."; Integer)
         LastEntryNo := EntryNoFieldRef.Value;
 
-        // Do portions until current Entry No equals last Entry No.              
+        // Do portions until current Entry No equals last Entry No.
         AdditionSetup.LockTable();
         if WithWindow then begin
             Window.Open('Last Entry %1, Current Entry %2');
@@ -126,23 +116,6 @@ codeunit 50100 "Addition Correction"
         until CurrEntryNo = LastEntryNo;
         if WithWindow then
             Window.Close();
-    end;
-
-    local procedure UpdateResLedgerEntryFromJobLedgerEntry(JobLedgerEntry: Record "Job Ledger Entry")
-    var
-        ResourceLedgerEntry: Record "Res. Ledger Entry";
-    begin
-        if JobLedgerEntry."Ledger Entry Type" <> Enum::"Job Ledger Entry Type"::Resource then
-            exit;
-
-        if not ResourceLedgerEntry.Get(JobLedgerEntry."Ledger Entry No.") then
-            exit;
-
-        // TODO  HIS ggfs. abgleich mit Orig-Record aus Temp-Tabelle Migration?
-
-        ResourceLedgerEntry."Unit Cost" := JobLedgerEntry."Unit Cost (LCY)";
-        ResourceLedgerEntry."Total Cost" := JobLedgerEntry."Total Cost (LCY)";
-        ResourceLedgerEntry.Modify();
     end;
 
     local procedure HandleJobLedgerEntry(var OrgJobLedgerEntryRecordRef: RecordRef; WithCheck: Boolean)
@@ -208,7 +181,33 @@ codeunit 50100 "Addition Correction"
         TotalCostWithOverheadLCYFieldRef := OrgJobLedgerEntryRecordRef.Field(50509); // field(50501; "Overhead Level 2 (LCY)"; Decimal)
         TotalCostWithOverhead := TotalCostWithOverheadLCYFieldRef.Value;
 
-        if Abs((JobLedgerEntryAdd.TotalCostWithOverheadLCY) - TotalCostWithOverhead) > 0.1 then
-            Error(DifferenceToLargeErr, JobLedgerEntryAdd.FieldCaption(TotalCostWithOverheadLCY), JobLedgerEntry."Entry No.", 0.1);
+        if Abs((JobLedgerEntryAdd.TotalCostWithOhL2LCY) - TotalCostWithOverhead) > 0.1 then
+            Error(DifferenceToLargeErr, JobLedgerEntryAdd.FieldCaption(TotalCostWithOhL2LCY), JobLedgerEntry."Entry No.", 0.1);
+    end;
+
+    local procedure StartUpdateReport()
+    var
+        HISUpdateAddition: Report HISUpdateAddition;
+    begin
+        HISUpdateAddition.SetHideMEssage();
+        HISUpdateAddition.UseRequestPage := false;
+        HISUpdateAddition.RunModal()
+    end;
+
+    local procedure UpdateResLedgerEntryFromJobLedgerEntry(JobLedgerEntry: Record "Job Ledger Entry")
+    var
+        ResourceLedgerEntry: Record "Res. Ledger Entry";
+    begin
+        if JobLedgerEntry."Ledger Entry Type" <> Enum::"Job Ledger Entry Type"::Resource then
+            exit;
+
+        if not ResourceLedgerEntry.Get(JobLedgerEntry."Ledger Entry No.") then
+            exit;
+
+        // TODO  HIS ggfs. abgleich mit Orig-Record aus Temp-Tabelle Migration?
+
+        ResourceLedgerEntry."Unit Cost" := JobLedgerEntry."Unit Cost (LCY)";
+        ResourceLedgerEntry."Total Cost" := JobLedgerEntry."Total Cost (LCY)";
+        ResourceLedgerEntry.Modify();
     end;
 }

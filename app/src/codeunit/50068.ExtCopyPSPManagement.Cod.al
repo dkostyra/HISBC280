@@ -1,4 +1,4 @@
-codeunit 50068 "HISExt. Copy PSP Management"
+codeunit 50068 HISExtCopyPSPManagement
 {
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSACopy PSP Management", KVSPSAOnAfterCopyPSPLineFieldsOnPSPCopy, '', false, false)]
     local procedure CopyMyFieldsAfterCopyPSPLineFieldsOnPSPCopy(var FromJobPSPLine: Record KVSPSAJobPSPLine; var ToJobPSPLine: Record KVSPSAJobPSPLine)
@@ -17,7 +17,8 @@ codeunit 50068 "HISExt. Copy PSP Management"
             ToJobPSPLine.HISFCSalesOverheadLCY := 0;
             ToJobPSPLine.HISFCRiskOverheadLCY := 0;
             ToJobPSPLine.HISFCInterestOverheadLCY := 0;
-            ToJobPSPLine.HISFCTotalCostWithOverheadLCY := 0;
+            ToJobPSPLine.HISFCTotalCostWithOhL1LCY := 0;
+            ToJobPSPLine.HISFCTotalCostWithOhL2LCY := 0;
             ToJobPSPLine.HISQuantityFC := 0;
             ToJobPSPLine.HISTotalCostLCYFC := 0;
             ToJobPSPLine.HISTotalPriceLCYFC := 0;
@@ -45,7 +46,7 @@ codeunit 50068 "HISExt. Copy PSP Management"
     var
         PurchHeader: Record "Purchase Header";
     begin
-        if not PurchHeader.GET(PurchaseLine."Document Type", PurchaseLine."Document No.") then
+        if not PurchHeader.Get(PurchaseLine."Document Type", PurchaseLine."Document No.") then
             exit;
         PurchaseLine."HISCustomer Reference" := JobBudgetLine."HISCustomer Reference";
         if PurchHeader."HISCustomer Reference" = '' then begin

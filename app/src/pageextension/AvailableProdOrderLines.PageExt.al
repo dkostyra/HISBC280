@@ -4,10 +4,7 @@ pageextension 50279 HISAvailableProdOrderLines extends "Available - Prod. Order 
     {
         addlast(Control1)
         {
-            field("HISKVSPSATo-Do No."; Rec."HISKVSPSATo-Do No.")
-            {
-                ApplicationArea = All;
-            }
+            field("HISKVSPSATo-Do No."; Rec."HISKVSPSATo-Do No.") { ApplicationArea = All; }
         }
     }
 }

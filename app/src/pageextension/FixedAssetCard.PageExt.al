@@ -1,20 +1,14 @@
-pageextension 50123 "HISFixed Asset Card" extends "Fixed Asset Card"
+pageextension 50123 HISFixedAssetCard extends "Fixed Asset Card"
 {
     layout
     {
         addafter(Description)
         {
-            field("HISDescription 2"; Rec."Description 2")
-            {
-                ApplicationArea = All;
-            }
+            field("HISDescription 2"; Rec."Description 2") { ApplicationArea = All; }
         }
         addafter("Last Date Modified")
         {
-            field("HISGlobal Dimension 1 Code"; Rec."Global Dimension 1 Code")
-            {
-                ApplicationArea = All;
-            }
+            field("HISGlobal Dimension 1 Code"; Rec."Global Dimension 1 Code") { ApplicationArea = All; }
             field("HISGlobal Dimension 2 Code"; Rec."Global Dimension 2 Code")
             {
                 ApplicationArea = All;

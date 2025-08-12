@@ -1,4 +1,4 @@
-pageextension 50639 "HISCDC Template Field Card" extends "CDC Template Field Card"
+pageextension 50639 HISCDCTemplateFieldCard extends "CDC Template Field Card"
 {
     layout
     {
@@ -59,7 +59,6 @@ pageextension 50639 "HISCDC Template Field Card" extends "CDC Template Field Car
                     CaptionClass = HISGetDestFieldCaption(1);
 #pragma warning restore AL0432
 
-
                     trigger OnValidate()
                     var
                         CDCDocumentCategory: Record "CDC Document Category";
@@ -69,7 +68,6 @@ pageextension 50639 "HISCDC Template Field Card" extends "CDC Template Field Car
                         CDCDocumentCategory.Get(CDCTemplate."Category Code");
                         Rec.Validate("HISCompare with Line Field No.", RecIDMgt.GetFieldID(CDCDocumentCategory."Destination Line Table No.", CompareLineField));
                         CurrPage.Update(true);
-
                     end;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -91,25 +89,21 @@ pageextension 50639 "HISCDC Template Field Card" extends "CDC Template Field Car
                 field(HISToleranceallowedAbsolute; Rec.HISToleranceallowedAbsolute)
                 {
                     ApplicationArea = All;
-
                 }
                 //Editable = Rec."Data Type" = Rec."Data Type"::Number;
                 field(HISToleranceallowedPercentage; Rec.HISToleranceallowedPercentage)
                 {
                     ApplicationArea = All;
-
                 }
                 // Editable = Rec."Data Type" = Rec."Data Type"::Date;
                 field("HISToleranceAllowedDateForw."; Rec.HISToleranceAllowedDateForward)
                 {
                     ApplicationArea = All;
-
                 }
                 // Editable = Rec."Data Type" = Rec."Data Type"::Date;
                 field(HISToleranceallowedDateback; Rec.HISToleranceallowedDateback)
                 {
                     ApplicationArea = All;
-
                 }
             }
         }

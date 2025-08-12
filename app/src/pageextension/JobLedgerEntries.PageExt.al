@@ -1,4 +1,4 @@
-pageextension 50039 "HISJob Ledger Entries" extends "Job Ledger Entries"
+pageextension 50039 HISJobLedgerEntries extends "Job Ledger Entries"
 {
     layout
     {
@@ -40,10 +40,7 @@ pageextension 50039 "HISJob Ledger Entries" extends "Job Ledger Entries"
         }
         addafter("Ledger Entry No.")
         {
-            field("HISPrice Source Document No."; Rec."HISPrice Source Document No.")
-            {
-                ApplicationArea = All;
-            }
+            field("HISPrice Source Document No."; Rec."HISPrice Source Document No.") { ApplicationArea = All; }
         }
     }
     actions

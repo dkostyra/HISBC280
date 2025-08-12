@@ -1,11 +1,11 @@
-report 50008 "HISOrder Opening"
+report 50008 HISOrderOpening
 {
     ApplicationArea = All;
-    UsageCategory = None;
     Caption = 'Order Opening';
     DefaultLayout = RDLC;
     PreviewMode = PrintLayout;
     RDLCLayout = './src/layout/OrderOpening.rdlc';
+    UsageCategory = None;
 
     dataset
     {
@@ -42,7 +42,7 @@ report 50008 "HISOrder Opening"
             {
                 DataItemLink = "Job No." = field("No.");
                 DataItemTableView = sorting(Active, "Job No.", Type, "No.", "Phase Code", "Task Code", "Step Code", PSPStatus) where(Active = const(true), Type = const("Work Package"));
-                column(BudgetTotalCostWOh_PSPLine; HISBudgetTotalCostWithOhLCY) { }
+                column(BudgetTotalCostWOh_PSPLine; HISBudgetTotalCostWithOhL2LCY) { }
                 column(JobNo_PSPSLine; "Job No.") { }
                 column(No_PSPLine; "No.") { }
                 column(TotalCostLCY_PSPLine; "Total Cost (LCY)") { }
@@ -77,11 +77,11 @@ report 50008 "HISOrder Opening"
 
                 PlaceOfPerformance := "Ship-to Name";
                 if "Ship-to Address" <> '' then
-                    PlaceOfPerformance := Copystr(StrSubstNo('%1, %2', PlaceOfPerformance, "Ship-to Address"), 1, Maxstrlen(PlaceOfPerformance));
+                    PlaceOfPerformance := CopyStr(StrSubstNo('%1, %2', PlaceOfPerformance, "Ship-to Address"), 1, MaxStrLen(PlaceOfPerformance));
                 if "Ship-to Address 2" <> '' then
-                    PlaceOfPerformance := CopyStr(StrSubstNo('%1, %2', PlaceOfPerformance, "Ship-to Address 2"), 1, Maxstrlen(PlaceOfPerformance));
+                    PlaceOfPerformance := CopyStr(StrSubstNo('%1, %2', PlaceOfPerformance, "Ship-to Address 2"), 1, MaxStrLen(PlaceOfPerformance));
                 if "Ship-to City" <> '' then
-                    PlaceOfPerformance := CopyStr(StrSubstNo('%1, %2 %3', PlaceOfPerformance, "Ship-to Post Code", "Ship-to City"), 1, Maxstrlen(PlaceOfPerformance));
+                    PlaceOfPerformance := CopyStr(StrSubstNo('%1, %2 %3', PlaceOfPerformance, "Ship-to Post Code", "Ship-to City"), 1, MaxStrLen(PlaceOfPerformance));
             end;
         }
         dataitem(StaticData; "Integer")
