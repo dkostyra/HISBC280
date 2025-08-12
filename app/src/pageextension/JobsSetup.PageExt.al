@@ -50,7 +50,7 @@ pageextension 50088 "HISJobs Setup" extends "Jobs Setup"
                 ApplicationArea = All;
                 Caption = 'Job automatic Dimension Mapping';
                 Image = LinkAccount;
-                RunObject = page "Job Automatic Dimension Mappin";
+                RunObject = page HISJobAutomaticDimensionMappin;
             }
         }
         addlast(Category_Process)

@@ -1,10 +1,9 @@
-report 50800 "Create Job Accrual Suggestion"
+report 50800 HISCreateJobAccrualSuggestion
 {
     ApplicationArea = All;
-    UsageCategory = None;
-
     Caption = 'Create Job Accrual Suggestion';
     ProcessingOnly = true;
+    UsageCategory = None;
 
     dataset
     {
@@ -39,7 +38,7 @@ report 50800 "Create Job Accrual Suggestion"
     labels { }
 
     var
-        OutlineAgreementAccrualMgt: Codeunit "Outline Agreement Accrual Mgt.";
+        OutlineAgreementAccrualMgt: Codeunit HISOutlineAgreementAccrualMgt;
         NumberOfProcessedJobs: Integer;
         C_KVS_AlreadyFinishedMsg: Label 'No Accruals had been found. All work is already done.';
         C_KVS_OpenJnlQst: Label 'Do you want to open the journal?';

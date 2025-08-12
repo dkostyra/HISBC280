@@ -429,7 +429,7 @@ page 50020 "HISExcel Mapping Card"
                     trigger OnAction()
                     var
                         ExcelMappingHeader: Record "HISExcel Mapping Header";
-                        MappingXMLPort: XmlPort "Excel Mapping Definition ImEx";
+                        MappingXMLPort: XmlPort HISExcelMappingDefinitionImEx;
                     begin
                         ExcelMappingHeader.SetRange("Nr.", Rec."Nr.");
                         MappingXMLPort.SetTableView(ExcelMappingHeader);
@@ -443,7 +443,7 @@ page 50020 "HISExcel Mapping Card"
 
                     trigger OnAction()
                     var
-                        MappingXMLPort: XmlPort "Excel Mapping Definition ImEx";
+                        MappingXMLPort: XmlPort HISExcelMappingDefinitionImEx;
                     begin
                         MappingXMLPort.Run();
                     end;

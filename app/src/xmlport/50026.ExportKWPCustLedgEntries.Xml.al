@@ -1,4 +1,4 @@
-xmlport 50026 "Export KWP Cust. Ledg. Entries"
+xmlport 50026 HISExportKWPCustLedgEntries
 {
     Caption = 'Export KWP Cust. Ledg. Entries';
     // DAKO: Lenght of "" considered
@@ -175,13 +175,10 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
         }
     }
 
-    requestpage
-    {
-    }
+    requestpage { }
     trigger OnInitXmlPort()
     begin
         "Export KWP".SetRange("Export No.", GlobalExportID);
-
     end;
 
     var
@@ -204,7 +201,6 @@ xmlport 50026 "Export KWP Cust. Ledg. Entries"
         txtdummy7 := '';
         txtdummy8 := '';
     end;
-
 
     local procedure DateFormat(pDate: Date): Text[10]
     begin

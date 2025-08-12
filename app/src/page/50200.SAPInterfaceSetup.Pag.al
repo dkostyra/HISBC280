@@ -96,7 +96,7 @@ page 50200 "HISSAP Interface Setup"
             {
                 Caption = 'Incoming SAP HR Data';
                 Image = PersonInCharge;
-                RunObject = page IncomingHRCockpitDataList;
+                RunObject = page HISIncomingHRCockpitDataLiList;
                 RunPageView = sorting("Inc. G/L Data Header Entry No.") order(descending);
             }
         }

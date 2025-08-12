@@ -1,10 +1,9 @@
-report 50511 "Update Blocked on finish. Jobs"
+report 50511 HISUpdateBlockedOnFinishJobs
 {
     ApplicationArea = All;
-    UsageCategory = None;
-
     Caption = 'Update Blocked on finish. Jobs';
     ProcessingOnly = true;
+    UsageCategory = None;
 
     dataset
     {

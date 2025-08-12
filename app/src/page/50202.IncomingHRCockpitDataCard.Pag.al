@@ -1,4 +1,4 @@
-page 50202 "Incoming HR Cockpit Data Card"
+page 50202 HISIncomingHRCockpitDataCard
 {
     ApplicationArea = All;
     Caption = 'Incoming HR Cockpit Data Card';
@@ -23,7 +23,7 @@ page 50202 "Incoming HR Cockpit Data Card"
                 field("Qty. Errors"; Rec."Qty. Errors") { }
                 field("Created on/at"; Rec."Created on/at") { }
             }
-            part(Control50006; "Incoming HR Cockpit Data Subf.")
+            part(Control50006; HISIncomingHRCockpitDataSubf)
             {
                 SubPageLink = "Inc. G/L Data Header Entry No." = field("Entry No.");
                 SubPageView = sorting("Inc. G/L Data Header Entry No.", "Line No.");
@@ -52,7 +52,7 @@ page 50202 "Incoming HR Cockpit Data Card"
 
                 trigger OnAction()
                 var
-                    SAPIncomingHRCockpitData: Codeunit "SAP Incoming HR Cockpit Data";
+                    SAPIncomingHRCockpitData: Codeunit HISSAPIncomingHRCockpitData;
                 begin
                     if Confirm(C_TrasferDataQst, false) then
                         SAPIncomingHRCockpitData.TransferData(Rec."Entry No.");
@@ -66,7 +66,7 @@ page 50202 "Incoming HR Cockpit Data Card"
 
                 trigger OnAction()
                 var
-                    SAPIncomingHRCockpitData: Codeunit "SAP Incoming HR Cockpit Data";
+                    SAPIncomingHRCockpitData: Codeunit HISSAPIncomingHRCockpitData;
                 begin
                     SAPIncomingHRCockpitData.CheckHRData(Rec."Entry No.");
                     CurrPage.Update(false);
@@ -79,7 +79,7 @@ page 50202 "Incoming HR Cockpit Data Card"
 
                 trigger OnAction()
                 var
-                    SAPIncomingHRCockpitData: Codeunit "SAP Incoming HR Cockpit Data";
+                    SAPIncomingHRCockpitData: Codeunit HISSAPIncomingHRCockpitData;
                 begin
                     SAPIncomingHRCockpitData.IgnoreErrorLog(Rec);
                 end;

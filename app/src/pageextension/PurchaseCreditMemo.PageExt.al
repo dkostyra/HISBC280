@@ -37,7 +37,7 @@ pageextension 50029 HISPurchaseCreditMemo extends "Purchase Credit Memo"
         }
         addafter(WorkflowStatus)
         {
-            part(HISWorkflowNotes; "aWF Puchase Comments FactBox")
+            part(HISWorkflowNotes; HISaWFPuchaseCommentsFactBox)
             {
                 ApplicationArea = All;
                 Caption = 'Workflow Notes';

@@ -1,4 +1,4 @@
-page 50044 "K-NAV PSP Import Sheet"
+page 50044 HISKNAVPSPImportSheet
 {
     ApplicationArea = All;
     Caption = 'K-NAV PSP Import Sheet';

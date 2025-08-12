@@ -87,7 +87,7 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
 
                 trigger OnAction()
                 var
-                    UnpostedJobShipment: Report "HWS - Job Shipment Pack List";
+                    UnpostedJobShipment: Report HISHWSJobShipmentPackList;
                 begin
                     Rec.UpdateUnitCostAndWeight(true);
                     Rec.SetRange("No.", Rec."No.");

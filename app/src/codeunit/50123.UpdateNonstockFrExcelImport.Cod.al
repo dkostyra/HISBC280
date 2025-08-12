@@ -1,13 +1,13 @@
-codeunit 50123 UpdateNonstockFromExcelImport
+codeunit 50123 HISUpdateNonstockFrExcelImport
 {
     TableNo = HISNonstockItemImport;
 
     trigger OnRun()
     var
         NonstockItem: Record "Nonstock Item";
-        ImportSheet: page "HISNonstock Item Import Sheet";
-        ConfirmLabel: Label 'Do you want to verify imported data?';
+        ImportSheet: Page "HISNonstock Item Import Sheet";
         CancelLabel: Label 'Import canceled';
+        ConfirmLabel: Label 'Do you want to verify imported data?';
         DeleteLabel: Label 'Do you want to delete the imported data?';
     begin
         if Rec.IsEmpty then
@@ -28,68 +28,6 @@ codeunit 50123 UpdateNonstockFromExcelImport
         UpdateNonstockItemFromImport(Rec);
         Rec.SetRange(HISTreated, true);
         Rec.DeleteAll();
-    end;
-
-    local procedure UpdateNonstockItemFromImport(var ImpNonstock: Record HISNonstockItemImport)
-    var
-        NonstockItem: Record "Nonstock Item";
-        NonstockItemSetup: Record "Nonstock Item Setup";
-        NoOfRecords: Integer;
-        MyCounter: Integer;
-        CommitCounter: Integer;
-        window: Dialog;
-        WindowLbl: Label 'Importing #######1 of #######2 records';
-    begin
-        NonstockItemSetup.Get();
-        NoOfRecords := ImpNonstock.Count;
-        if GuiAllowed then begin
-            window.Open(WindowLbl);
-            window.Update(2, NoOfRecords);
-        end;
-        ImpNonstock.SetRange(HISTreated, false);
-        if ImpNonstock.FindSet() then
-            repeat
-                MyCounter += 1;
-                CommitCounter += 1;
-                if GuiAllowed then
-                    window.update(1, MyCounter);
-                NonstockItem.Reset();
-                Clear(NonstockItem);
-                if GetNonstockItem(NonstockItem, ImpNonstock."Vendor No.", ImpNonstock."Vendor Item No.") then
-                    UpdateNonstockItem(ImpNonstock, NonstockItem, NonstockItemSetup."HISUpdate Price only")
-                else
-                    CreateNonstockItem(ImpNonstock, NonstockItem);
-                if NonstockItemSetup."HISConnect Item" then
-                    GetItemNoFromExistigItem(NonstockItem);
-                ImpNonstock.HISTreated := true;
-                ImpNonstock.Modify();
-                if CommitCounter = 1000 then begin
-                    Commit();
-                    CommitCounter := 0;
-                end;
-            until ImpNonstock.Next() = 0;
-        if GuiAllowed then
-            window.Close();
-        if NonstockItemSetup."HISImport Price List update" then
-            if MyCounter <> 0 then
-                Codeunit.Run(Codeunit::HISNonstockItemMgt);
-    end;
-
-    local procedure GetItemNoFromExistigItem(var NonstockItem: Record "Nonstock Item")
-    var
-        Item: Record Item;
-    begin
-        if NonstockItem."Item No." <> '' then
-            exit;
-        if (NonstockItem."Vendor Item No." = '') or (NonstockItem."Vendor No." = '') then
-            exit;
-        Item.SetCurrentKey("Vendor Item No.", "Vendor No.");
-        Item.SetRange("Vendor Item No.", NonstockItem."Vendor Item No.");
-        Item.SetRange("Vendor No.", NonstockItem."Vendor No.");
-        if Item.FindFirst() then begin
-            NonstockItem."Item No." := Item."No.";
-            NonstockItem.Modify();
-        end;
     end;
     /*
         local procedure GetItemNoFromExistigItemForImport(var NonstockItemImport: Record HISNonstockItemImport)
@@ -117,6 +55,44 @@ codeunit 50123 UpdateNonstockFromExcelImport
         NonstockItem.Insert(true);
     end;
 
+    local procedure GetItemNoFromExistigItem(var NonstockItem: Record "Nonstock Item")
+    var
+        Item: Record Item;
+    begin
+        if NonstockItem."Item No." <> '' then
+            exit;
+        if (NonstockItem."Vendor Item No." = '') or (NonstockItem."Vendor No." = '') then
+            exit;
+        Item.SetCurrentKey("Vendor Item No.", "Vendor No.");
+        Item.SetRange("Vendor Item No.", NonstockItem."Vendor Item No.");
+        Item.SetRange("Vendor No.", NonstockItem."Vendor No.");
+        if Item.FindFirst() then begin
+            NonstockItem."Item No." := Item."No.";
+            NonstockItem.Modify();
+        end;
+    end;
+
+    local procedure GetNonstockItem(var NonstockItem: Record "Nonstock Item"; VendorNo: Code[20]; VendorItemNo: Text): Boolean
+    begin
+        NonstockItem.SetCurrentKey("Vendor No.", "Vendor Item No.");
+        NonstockItem.SetRange("Vendor Item No.", VendorItemNo);
+        NonstockItem.SetRange("Vendor No.", VendorNo);
+        exit(NonstockItem.FindFirst());
+    end;
+
+    local procedure MapUnitOfMeasure(ImpCode: Code[10]): Code[10]
+    var
+        NewCode: Code[10];
+    begin
+        case ImpCode of
+            'STK', 'ST', 'STÜCK', 'PCE', 'PIECE':
+                NewCode := 'STÜCK';
+            else
+                NewCode := ImpCode;
+        end;
+        exit(NewCode);
+    end;
+
     local procedure UpdateNonstockItem(ImpNonstock: Record HISNonstockItemImport; var NonstockItem: Record "Nonstock Item"; PriceOnly: Boolean)
     begin
         if ImpNonstock."Negotiated Cost" <> 0 then
@@ -130,7 +106,6 @@ codeunit 50123 UpdateNonstockFromExcelImport
             NonstockItem.Modify();
             exit;
         end;
-
 
         if ImpNonstock."Bar Code" <> '' then
             NonstockItem."Bar Code" := ImpNonstock."Bar Code";
@@ -158,25 +133,48 @@ codeunit 50123 UpdateNonstockFromExcelImport
         NonstockItem.Modify();
     end;
 
-    local procedure MapUnitOfMeasure(ImpCode: Code[10]): Code[10]
+    local procedure UpdateNonstockItemFromImport(var ImpNonstock: Record HISNonstockItemImport)
     var
-        NewCode: Code[10];
+        NonstockItem: Record "Nonstock Item";
+        NonstockItemSetup: Record "Nonstock Item Setup";
+        window: Dialog;
+        CommitCounter: Integer;
+        MyCounter: Integer;
+        NoOfRecords: Integer;
+        WindowLbl: Label 'Importing #######1 of #######2 records';
     begin
-        case ImpCode of
-            'STK', 'ST', 'STÜCK', 'PCE', 'PIECE':
-                NewCode := 'STÜCK';
-            else
-                NewCode := ImpCode;
+        NonstockItemSetup.Get();
+        NoOfRecords := ImpNonstock.Count;
+        if GuiAllowed then begin
+            window.Open(WindowLbl);
+            window.Update(2, NoOfRecords);
         end;
-        exit(NewCode);
+        ImpNonstock.SetRange(HISTreated, false);
+        if ImpNonstock.FindSet() then
+            repeat
+                MyCounter += 1;
+                CommitCounter += 1;
+                if GuiAllowed then
+                    window.Update(1, MyCounter);
+                NonstockItem.Reset();
+                Clear(NonstockItem);
+                if GetNonstockItem(NonstockItem, ImpNonstock."Vendor No.", ImpNonstock."Vendor Item No.") then
+                    UpdateNonstockItem(ImpNonstock, NonstockItem, NonstockItemSetup."HISUpdate Price only")
+                else
+                    CreateNonstockItem(ImpNonstock, NonstockItem);
+                if NonstockItemSetup."HISConnect Item" then
+                    GetItemNoFromExistigItem(NonstockItem);
+                ImpNonstock.HISTreated := true;
+                ImpNonstock.Modify();
+                if CommitCounter = 1000 then begin
+                    Commit();
+                    CommitCounter := 0;
+                end;
+            until ImpNonstock.Next() = 0;
+        if GuiAllowed then
+            window.Close();
+        if NonstockItemSetup."HISImport Price List update" then
+            if MyCounter <> 0 then
+                Codeunit.Run(Codeunit::HISNonstockItemMgt);
     end;
-
-    local procedure GetNonstockItem(var NonstockItem: Record "Nonstock Item"; VendorNo: Code[20]; VendorItemNo: Text): Boolean
-    begin
-        NonstockItem.SetCurrentKey("Vendor No.", "Vendor Item No.");
-        NonstockItem.SetRange("Vendor Item No.", VendorItemNo);
-        NonstockItem.SetRange("Vendor No.", VendorNo);
-        exit(NonstockItem.FindFirst());
-    end;
-
 }

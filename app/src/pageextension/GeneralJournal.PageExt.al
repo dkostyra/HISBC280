@@ -73,7 +73,7 @@ pageextension 50019 "HISGeneral Journal" extends "General Journal"
                     ApplicationArea = All;
                     Caption = 'Cash Pool Account Mapping';
                     Image = MapAccounts;
-                    RunObject = page "CashPool G/L Account Mapping";
+                    RunObject = page HISCashPoolGLAccountMapping;
                 }
                 action(HISCalculateCashPool)
                 {

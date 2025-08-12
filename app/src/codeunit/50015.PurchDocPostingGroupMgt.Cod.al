@@ -1,9 +1,9 @@
-codeunit 50015 "Purch. Doc. Posting Group Mgt."
+codeunit 50015 HISPurchDocPostingGroupMgt
 {
     var
-        NoChangesInRelatedDocTxt: Label '%1 won''t changed in %2 %3.';
         ChangeQst: Label 'Do you want to change %1?';
         ConfQst: Label 'If you change %1 in related %2 %3, the existing purchase lines will be deleted and new purchase lines based on the new information in the header will be created.\\';
+        NoChangesInRelatedDocTxt: Label '%1 won''t changed in %2 %3.';
 
     local procedure CheckDestinatinDocIfUnposted(pPurchHeader: Record "Purchase Header")
     var

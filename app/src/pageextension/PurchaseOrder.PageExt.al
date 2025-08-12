@@ -149,7 +149,7 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
         }
         addafter(ApprovalFactBox)
         {
-            part(HISWorkflowNotes; "aWF Puchase Comments FactBox")
+            part(HISWorkflowNotes; HISaWFPuchaseCommentsFactBox)
             {
                 ApplicationArea = All;
                 Caption = 'Workflow Notes';

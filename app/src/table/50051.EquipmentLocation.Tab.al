@@ -1,4 +1,4 @@
-table 50051 "Equipment Location"
+table 50051 HISEquipmentLocation
 {
     Caption = 'Equipment Location';
     DataClassification = CustomerContent;
@@ -19,9 +19,10 @@ table 50051 "Equipment Location"
         }
         field(50001; "Responsible Name"; Text[100])
         {
+            CalcFormula = lookup(Resource.Name where("No." = field("Responsible No.")));
             Caption = 'Responsible Name';
+            Editable = false;
             FieldClass = FlowField;
-            CalcFormula = lookup(Resource.Name WHERE("No." = field("Responsible No.")));
         }
         field(50002; "Whse. Clerk No."; Code[20])
         {
@@ -29,9 +30,10 @@ table 50051 "Equipment Location"
         }
         field(50003; "Whse. Clerk Name"; Text[100])
         {
+            CalcFormula = lookup(Resource.Name where("No." = field("Whse. Clerk No.")));
             Caption = 'Whse. Clerk Name';
+            Editable = false;
             FieldClass = FlowField;
-            CalcFormula = lookup(Resource.Name WHERE("No." = field("Whse. Clerk No.")));
         }
     }
     keys

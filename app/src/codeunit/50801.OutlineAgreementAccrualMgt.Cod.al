@@ -1,4 +1,4 @@
-codeunit 50801 "Outline Agreement Accrual Mgt."
+codeunit 50801 HISOutlineAgreementAccrualMgt
 {
     var
         OutlineAgreement: Record "HISOutline Agreement";

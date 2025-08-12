@@ -1,4 +1,4 @@
-table 50401 "Post. Job Shipment Pallet Line"
+table 50401 HISPostJobShipmentPalletLine
 {
     Caption = 'Post. Job Shipment Pallet Line';
     DataClassification = CustomerContent;

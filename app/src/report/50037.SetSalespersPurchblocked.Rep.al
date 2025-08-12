@@ -1,4 +1,4 @@
-report 50037 "Set Salespers./Purch. blocked"
+report 50037 HISSetSalespersPurchBlocked
 {
     ApplicationArea = All;
     // ---------------------------------------------------------------
@@ -10,8 +10,8 @@ report 50037 "Set Salespers./Purch. blocked"
 
     Caption = 'Set Salespers./Purch. blocked';
     ProcessingOnly = true;
-    UseRequestPage = false;
     UsageCategory = None;
+    UseRequestPage = false;
 
     dataset
     {

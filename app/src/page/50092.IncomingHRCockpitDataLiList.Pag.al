@@ -1,4 +1,4 @@
-page 50092 IncomingHRCockpitDataList
+page 50092 HISIncomingHRCockpitDataLiList
 {
     ApplicationArea = All;
     Caption = 'IncomingHRCockpitDataList';
@@ -35,7 +35,6 @@ page 50092 IncomingHRCockpitDataList
                 field(Sex; Rec.Sex) { }
             }
         }
-
     }
     actions
     {
@@ -45,17 +44,14 @@ page 50092 IncomingHRCockpitDataList
             {
                 Caption = 'Card';
                 Image = Card;
-                RunObject = Page "Incoming HR Cockpit Data Card";
+                RunObject = page HISIncomingHRCockpitDataCard;
                 RunPageLink = "Entry No." = field("Inc. G/L Data Header Entry No.");
                 RunPageView = sorting("Entry No.") order(descending);
             }
         }
         area(Promoted)
         {
-            actionref(CardPromoted; Card)
-            {
-
-            }
+            actionref(CardPromoted; Card) { }
         }
     }
 }

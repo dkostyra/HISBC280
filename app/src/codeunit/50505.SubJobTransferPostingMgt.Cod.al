@@ -1,4 +1,4 @@
-codeunit 50505 "Sub Job Transfer Posting Mgt."
+codeunit 50505 HISSubJobTransferPostingMgt
 {
     var
         C_KVS_UsageDiffQst: Label 'The value in line %1 for the transfer posting has a planned value of %2, and an actual value of %3, which makes a difference of %4. Do you want to continue?';

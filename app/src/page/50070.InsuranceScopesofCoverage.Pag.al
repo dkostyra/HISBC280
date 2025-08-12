@@ -1,10 +1,10 @@
-page 50070 "Insurance Scopes of Coverage"
+page 50070 HISInsuranceScopesOfCoverage
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Insurance Scopes of Coverage';
     PageType = List;
     SourceTable = "HISInsurance Scope of Coverage";
+    UsageCategory = Administration;
     layout
     {
         area(Content)

@@ -1,9 +1,9 @@
-report 50003 UpdateTagsOldAdvPlanEntries
+report 50003 HISUpdateTagsOldAdvPlanEntries
 {
     ApplicationArea = All;
     Caption = 'Update Tags for Old Advance Planning Entries';
-    UsageCategory = Tasks;
     ProcessingOnly = true;
+    UsageCategory = Tasks;
     dataset
     {
         dataitem(KVSADVAdvancePlanningEntry; "KVSADVAdvance Planning Entry")
@@ -18,9 +18,8 @@ report 50003 UpdateTagsOldAdvPlanEntries
                 if ErrorMsg <> '' then
                     Error(ErrorMsg);
 
-                if not TempFileBuffer.Findset() then
+                if not TempFileBuffer.FindSet() then
                     CurrReport.Skip();
-
 
                 repeat
                     Tags := GlobalDocumentStorageProcessor.GetNonManuallyTagsForSourceRecord(KVSADVAdvancePlanningEntry, GlobalStorageDefinition.Code, KVSDMSDocumentTagType::"Storage Definition", TempFileBuffer."File Name");
@@ -42,7 +41,7 @@ report 50003 UpdateTagsOldAdvPlanEntries
     end;
 
     var
-        GlobalStorageDefinition: Record KVSDMSStorageDefinition;
         GlobalSearchDefinition: Record KVSDMSDocSearchDefinition;
+        GlobalStorageDefinition: Record KVSDMSStorageDefinition;
         GlobalDocumentStorageProcessor: Codeunit KVSDMSDocumentStorageProcessor;
 }

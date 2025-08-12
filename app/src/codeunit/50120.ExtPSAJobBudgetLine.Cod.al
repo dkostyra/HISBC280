@@ -29,7 +29,7 @@ codeunit 50120 "HISExt. PSA Job Budget Line"
 
     internal procedure SplitLineByAmount(var PSAJobBudgetLineVar: Record "KVSPSA Job Budget Line")
     var
-        SplitBudgetLineQuantityLoc: Report "Split Budget Line Dir. U. Cost";
+        SplitBudgetLineQuantityLoc: Report HISSplitBudgetLineDirUCost;
     begin
         SplitBudgetLineQuantityLoc.SetJobBudgetLine(PSAJobBudgetLineVar);
         SplitBudgetLineQuantityLoc.RunModal();
@@ -55,7 +55,7 @@ codeunit 50120 "HISExt. PSA Job Budget Line"
             Rec.Validate("HISShip-to Vendor No.", JobsSetupLoc."HISDefault Vendor Job Budget");
         // HIS336.DAKO--
 
-#pragma warning disable AA0139        
+#pragma warning disable AA0139
         Rec."HISCauser of Demand" := UserId;
 #pragma warning restore AA0139
     end;
@@ -74,5 +74,4 @@ codeunit 50120 "HISExt. PSA Job Budget Line"
                 Handled := true;
         end;
     end;
-
 }

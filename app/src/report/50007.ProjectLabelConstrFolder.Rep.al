@@ -1,11 +1,11 @@
-report 50007 "Project Label Constr. Folder"
+report 50007 HISProjectLabelConstrFolder
 {
     ApplicationArea = All;
     Caption = 'Project label construction folder';
-    UsageCategory = None;
     DefaultLayout = RDLC;
     PreviewMode = PrintLayout;
     RDLCLayout = './src/layout/ProjectLabelConstrFolder.rdlc';
+    UsageCategory = None;
 
     dataset
     {

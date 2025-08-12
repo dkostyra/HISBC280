@@ -1,11 +1,11 @@
-page 50118 "Add Contacts to Mailing Group"
+page 50118 HISAddContactsToMailingGroup
 {
     ApplicationArea = All;
-    UsageCategory = None;
     Caption = 'Add Contacts to Mailing Group';
     PageType = List;
     SourceTable = "Contact Mailing Group";
     SourceTableTemporary = true;
+    UsageCategory = None;
     layout
     {
         area(Content)

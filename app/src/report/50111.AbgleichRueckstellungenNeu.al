@@ -1,4 +1,4 @@
-report 50111 "Abgleich Rueckstellungen Neu"
+report 50111 HISReconciliationAccrualsNew
 {
     ApplicationArea = All;
     Caption = 'Abgleich Rueckstellungen';
@@ -294,5 +294,4 @@ report 50111 "Abgleich Rueckstellungen Neu"
                     TotalResAmt += JobLEntry."Total Cost (LCY)" - rJobLedgerEntryAdd.OverheadLevel1LCY;
             until JobLEntry.Next() = 0;
     end;
-
 }

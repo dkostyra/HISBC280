@@ -1,11 +1,11 @@
 codeunit 50070 "HISExt. Post Job Document"
 {
-    Permissions = tabledata "Post. Job Shipment Pallet Line" = ri;
+    Permissions = tabledata HISPostJobShipmentPalletLine = ri;
 
     local procedure TransferJobShipmentPalletLines(var JobDocumentHeaderVar: Record "KVSPSAJob Document Header"; var PostedJobDocumentHeaderVar: Record KVSPSAPostedJobDocumentHeader; PerformAllPar: Boolean)
     var
         JobShipmentPalletLine: Record "HISJob Shipment Pallet Line";
-        PostJobShipmentPalletLine: Record "Post. Job Shipment Pallet Line";
+        PostJobShipmentPalletLine: Record HISPostJobShipmentPalletLine;
     begin
         // Transfer Job Shipment Pallet Line
         JobShipmentPalletLine.Reset();

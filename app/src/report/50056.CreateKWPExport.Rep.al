@@ -3,10 +3,9 @@ report 50056 "HISCreate KWP Export"
 {
     ApplicationArea = All;
     Caption = 'Create KWP Export';
-    UsageCategory = None;
-
     Permissions = tabledata "HISExport KWP" = rimd;
     ProcessingOnly = true;
+    UsageCategory = None;
     dataset
     {
         dataitem(Customer; Customer)
@@ -62,9 +61,9 @@ report 50056 "HISCreate KWP Export"
                         KWPExportLine.Description := GetEntryDescr("Cust. Ledger Entry");
 
                     KWPExportLine."VAT Percent" := GetVatPrdGrp("Cust. Ledger Entry");
-#pragma warning disable AA0139        
+#pragma warning disable AA0139
                     KWPExportLine."User ID" := UserId;
-#pragma warning restore AA0139                    
+#pragma warning restore AA0139
                     KWPExportLine."Export Date Time" := CurrentDateTime;
                     KWPExportLine.Insert(true);
                 end;
@@ -90,7 +89,7 @@ report 50056 "HISCreate KWP Export"
 
     trigger OnPostReport()
     var
-        xmlPortKWP: XmlPort "Export KWP Cust. Ledg. Entries";
+        xmlPortKWP: XmlPort HISExportKWPCustLedgEntries;
     begin
         if GuiAllowed then
             f.Close();
@@ -116,7 +115,7 @@ report 50056 "HISCreate KWP Export"
         rExpKWP.SetRange("Ledger Entry No.", pEntryNo);
         rExpKWP.SetRange(Exported, true);
         bFound := false;
-        if NOT rExpKWP.IsEmpty then begin
+        if not rExpKWP.IsEmpty then begin
             bFound := true;
             if DoNotAskAgain = false then begin
                 if Confirm(Text001, true, pEntryNo) then

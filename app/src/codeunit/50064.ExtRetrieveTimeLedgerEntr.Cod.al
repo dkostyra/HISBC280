@@ -1,4 +1,4 @@
-codeunit 50064 "Ext. Retrieve Time Ledger Entr"
+codeunit 50064 HISExtRetrieveTimeLedgerEntry
 {
     [EventSubscriber(ObjectType::Report, Report::KVSPSARetrieveTimeLedgEntries, KVSPSAOnBeforeInsertJobJnlLineForJobTimeEntry, '', false, false)]
     local procedure TransferOriginalDimensionsBeforeInsertJobJnlLineForJobTimeEntry(var JobJournalLine: Record "Job Journal Line"; JobTimeLedgerEntry: Record KVSPSAJobTimeLedgerEntry)

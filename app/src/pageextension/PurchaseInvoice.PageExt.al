@@ -71,7 +71,7 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
         }
         addafter(WorkflowStatus)
         {
-            part(HISWorkflowNotes; "aWF Puchase Comments FactBox")
+            part(HISWorkflowNotes; HISaWFPuchaseCommentsFactBox)
             {
                 ApplicationArea = All;
                 Caption = 'Workflow Notes';
@@ -105,7 +105,7 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
 
                 trigger OnAction()
                 var
-                    AWFPuchaseCommentsFactBox: Page "aWF Puchase Comments FactBox";
+                    AWFPuchaseCommentsFactBox: Page HISaWFPuchaseCommentsFactBox;
                 begin
                     AWFPuchaseCommentsFactBox.SetPurchHeader(Rec);
                     AWFPuchaseCommentsFactBox.RunModal();

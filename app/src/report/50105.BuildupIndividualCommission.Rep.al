@@ -1,9 +1,9 @@
-report 50105 "Build up Individual Commission"
+report 50105 HISBuildUpIndividualCommission
 {
     ApplicationArea = All;
-    UsageCategory = None;
     Caption = 'Build up Individual Commission';
     ProcessingOnly = true;
+    UsageCategory = None;
 
     dataset
     {
@@ -164,8 +164,8 @@ report 50105 "Build up Individual Commission"
         Text011: Label 'Invoices #1########';
         Text012: Label 'Cr. Memos #2########';
         inpComRateVar: Option " ","Amount excl. VAT",Profit;
-        PostDescriptVar: Text[30];
         DocDateFilterVar: Text;
+        PostDescriptVar: Text[30];
 
     internal procedure SetCurrentJnlBatch(comJnlBatchPar: Record KVSKBACommissionJournalBatch)
     begin

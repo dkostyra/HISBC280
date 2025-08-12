@@ -1,4 +1,4 @@
-table 50202 "SAP Payroll Data Exp. Buffer"
+table 50202 HISSAPPayrollDataExpBuffer
 {
     Caption = 'SAP Pmt. Relevant Exp. Buffer';
     DataClassification = CustomerContent;

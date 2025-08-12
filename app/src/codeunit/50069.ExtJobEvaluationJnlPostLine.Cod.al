@@ -1,4 +1,4 @@
-codeunit 50069 "Ext. JobEvaluationJnlPost Line"
+codeunit 50069 HISExtJobEvaluationJnlPostLine
 {
     [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAJobEvaluationJnlPostLine, KVSPSAOnAfterJobEvaluationJnlLinePost, '', false, false)]
     local procedure UpdateJobDeactiviatedAfterJobEvaluationJnlLinePost(JobEvaluationJnlLine: Record "KVSPSAJob Evaluation Jnl Line"; JobEvaluationEntry: Record "KVSPSAJob Evaluation Entry")

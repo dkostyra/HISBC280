@@ -1,4 +1,4 @@
-xmlport 50007 "Excel Mapping Definition ImEx"
+xmlport 50007 HISExcelMappingDefinitionImEx
 {
     // ---------------------------------------------------------------
     // HÖRMANN INFORMATIONSSYSTEME GmbH
@@ -97,7 +97,5 @@ xmlport 50007 "Excel Mapping Definition ImEx"
         }
     }
 
-    requestpage
-    {
-    }
+    requestpage { }
 }

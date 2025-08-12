@@ -1,4 +1,4 @@
-codeunit 50153 ImportPSPShortCalculation
+codeunit 50153 HISImportPSPShortCalculation
 {
     var
         Imp: Record "HISK-NAV Import PSP";
@@ -7,7 +7,7 @@ codeunit 50153 ImportPSPShortCalculation
         PSPLine: Record KVSPSAJobPSPLine;
         WorkPackage: Record "KVSPSAWork Package";
         KVSPSATotallingPosNumberingMgt: Codeunit KVSPSATotallingPosNumberingMgt;
-        ImpSheet: Page "K-NAV PSP Import Sheet";
+        ImpSheet: Page HISKNAVPSPImportSheet;
         DoImport: Boolean;
         InsertNewPSPLine: Boolean;
         NewPosNo: Code[20];
@@ -93,8 +93,6 @@ codeunit 50153 ImportPSPShortCalculation
         Imp.DeleteAll();
     end;
 
-
-
     local procedure InsertPSPLine(Projektnummer: Code[20]; Arbeitspaketcode: Code[20])
     begin
         PSPLine.SetRange("Job No.", Projektnummer);
@@ -137,8 +135,8 @@ codeunit 50153 ImportPSPShortCalculation
         BudgetEntry: Record "KVSPSA Job Budget Entry";
         BudgetLine: Record "KVSPSA Job Budget Line";
         ResGrp: Record "Resource Group";
-        NextBudgetEntryNo: Integer;
         NewPrice: Decimal;
+        NextBudgetEntryNo: Integer;
     begin
         if StrPos(PSPLine."No.", 'ERLÖSE') <> 0 then begin
             BudgetLine.Reset();
@@ -188,7 +186,7 @@ codeunit 50153 ImportPSPShortCalculation
             BudgetLine."Version No." := PSPHeader."Version No.";
             BudgetLine."PSP Line No." := PSPLine."Line No.";
             BudgetLine.Validate(Type, Imp.Budgetart);
-            BudgetLine.HISSetCurrentFieldNo(BudgetLine.FIELDNO("No."));
+            BudgetLine.HISSetCurrentFieldNo(BudgetLine.FieldNo("No."));
             BudgetLine.Validate("No.", Imp.Budgetzeile);
             BudgetLine."Line No." := GetNextBudgetLineNo();
             BudgetLine."HISSupplement Number" := Imp.Nachtragsnummer;
@@ -213,7 +211,6 @@ codeunit 50153 ImportPSPShortCalculation
             NextBudgetEntryNo := BudgetEntry."Entry No." + 1;
             BudgetEntry.Init();
             BudgetEntry."Entry No." := NextBudgetEntryNo;
-
 
             BudgetEntry."Job No." := BudgetLine."Job No.";
             BudgetEntry.Validate("Work Package Code", BudgetLine."Work Package Code");
@@ -240,20 +237,20 @@ codeunit 50153 ImportPSPShortCalculation
             if not ResGrp.Get(BudgetLine."No.") then
                 exit;
 
-            if GetLastDirectUnitCost(ResGrp."No.", newPrice) then begin
-                BudgetEntry.Validate("Total Cost (LCY)", newPrice);
+            if GetLastDirectUnitCost(ResGrp."No.", NewPrice) then begin
+                BudgetEntry.Validate("Total Cost (LCY)", NewPrice);
                 BudgetEntry.Modify();
-                BudgetLine.Validate("Direct Unit Cost (LCY)", newPrice);
+                BudgetLine.Validate("Direct Unit Cost (LCY)", NewPrice);
                 BudgetLine.Modify(true);
             end;
         end;
     end;
 
-    local procedure GetLastDirectUnitCost(ResGrNo: code[20]; var newPrice: Decimal): Boolean
+    local procedure GetLastDirectUnitCost(ResGrNo: Code[20]; var newPrice: Decimal): Boolean
     var
         PriceList: Record "Price List Line";
     begin
-        PriceList.SETRANGE("Source Type", Enum::"Price Source Type"::"All Vendors");
+        PriceList.SetRange("Source Type", Enum::"Price Source Type"::"All Vendors");
         PriceList.SetRange("Asset Type", Enum::"Price Asset Type"::"Resource Group");
         PriceList.SetRange("Asset No.", ResGrNo);
         PriceList.SetRange(Status, Enum::"Price Status"::Active);

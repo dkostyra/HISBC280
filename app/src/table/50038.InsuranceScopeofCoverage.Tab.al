@@ -2,8 +2,8 @@ table 50038 "HISInsurance Scope of Coverage"
 {
     Caption = 'Scope of Coverage';
     DataClassification = CustomerContent;
-    DrillDownPageId = "Insurance Scopes of Coverage";
-    LookupPageId = "Insurance Scopes of Coverage";
+    DrillDownPageId = HISInsuranceScopesOfCoverage;
+    LookupPageId = HISInsuranceScopesOfCoverage;
 
     fields
     {

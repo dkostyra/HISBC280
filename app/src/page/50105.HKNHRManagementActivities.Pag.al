@@ -200,7 +200,7 @@ page 50105 HISHKNHRManagementActivities
             {
                 Caption = 'Eingehende HR-Daten Übersicht';
                 Image = ImportDatabase;
-                RunObject = page "Incoming HR Cockpit Data List";
+                RunObject = page HISIncomingHRCockpitDataList;
             }
             action(IncomingSAPGLData)
             {

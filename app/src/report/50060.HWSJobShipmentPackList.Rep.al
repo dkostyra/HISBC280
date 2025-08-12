@@ -1,4 +1,4 @@
-report 50060 "HWS - Job Shipment Pack List"
+report 50060 HISHWSJobShipmentPackList
 {
     ApplicationArea = All;
     Caption = 'HWS - Job Shipment Pack List';

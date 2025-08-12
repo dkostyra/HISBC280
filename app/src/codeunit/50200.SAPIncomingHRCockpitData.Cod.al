@@ -1,4 +1,4 @@
-codeunit 50200 "SAP Incoming HR Cockpit Data"
+codeunit 50200 HISSAPIncomingHRCockpitData
 {
     trigger OnRun()
     var

@@ -1,4 +1,4 @@
-page 50203 "Incoming HR Cockpit Data Subf."
+page 50203 HISIncomingHRCockpitDataSubf
 {
     ApplicationArea = All;
     AutoSplitKey = true;

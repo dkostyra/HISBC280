@@ -76,8 +76,8 @@ codeunit 50202 "HISSAP Payroll Data Management"
     var
         TEPstdPartAccountLineLoc: Record "CRK Posted Part Account Line";
         SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
-        PayrollExpBufferLoc: Record "SAP Payroll Data Exp. Buffer";
-        PayrollExpBufferLoc2: Record "SAP Payroll Data Exp. Buffer";
+        PayrollExpBufferLoc: Record HISSAPPayrollDataExpBuffer;
+        PayrollExpBufferLoc2: Record HISSAPPayrollDataExpBuffer;
         TVSetupVol1TLoc: Record TempVisionSetupVol1TVX;
         LineNoLoc: Integer;
     begin
