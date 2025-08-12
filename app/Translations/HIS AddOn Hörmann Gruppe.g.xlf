@@ -8933,15 +8933,15 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISImport PSP with Budget - NamedType WorkPackageNotFoundLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1547825525 - Method 1665861916 - NamedType 3751008792" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Do you want to keep the data?</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISImport PSP with Budget - Method OnRun - NamedType ConfirmLabel</note>
-        </trans-unit>
         <trans-unit id="Codeunit 1547825525 - Method 1665861916 - NamedType 3779497356" size-unit="char" translate="yes" xml:space="preserve">
           <source>Canceled by User</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISImport PSP with Budget - Method OnRun - NamedType CancelLabel</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1547825525 - Method 1665861916 - NamedType 3751008792" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to keep the data?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISImport PSP with Budget - Method OnRun - NamedType ConfirmLabel</note>
         </trans-unit>
         <trans-unit id="Codeunit 327213233 - Method 47526166 - NamedType 1344113443" size-unit="char" translate="yes" xml:space="preserve">
           <source>Supplement Number %1 is already present. Do you want to overwrite existing PSP Lines? Otherwise, new PSP Lines or Budget Lines will be added.</source>
@@ -9673,15 +9673,15 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISTVTimeCalculations - Method CheckDate - NamedType C_PSA_StartDateMissingErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 3187416990 - Method 1665861916 - NamedType 3751008792" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Do you want to verify imported data?</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpdateNonstockFrExcelImport - Method OnRun - NamedType ConfirmLabel</note>
-        </trans-unit>
         <trans-unit id="Codeunit 3187416990 - Method 1665861916 - NamedType 3779497356" size-unit="char" translate="yes" xml:space="preserve">
           <source>Import canceled</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpdateNonstockFrExcelImport - Method OnRun - NamedType CancelLabel</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3187416990 - Method 1665861916 - NamedType 3751008792" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to verify imported data?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpdateNonstockFrExcelImport - Method OnRun - NamedType ConfirmLabel</note>
         </trans-unit>
         <trans-unit id="Codeunit 3187416990 - Method 1665861916 - NamedType 457790625" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to delete the imported data?</source>
