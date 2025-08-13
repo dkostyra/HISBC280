@@ -6568,6 +6568,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Nachtragsnummer - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 4163297045 - Field 2747449902 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Old Import</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Old Import - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4163297045 - Field 507429605 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Organisationseinheit</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -8963,11 +8968,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISHandymanMgt - Method OnRun - NamedType JobUpdatedLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1547825525 - NamedType 748195383" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Import cancelled by user</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISImport PSP with Budget - NamedType CancelLabelErr</note>
-        </trans-unit>
         <trans-unit id="Codeunit 1547825525 - NamedType 2287853230" size-unit="char" translate="yes" xml:space="preserve">
           <source>Creating PSP #####1</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -8977,6 +8977,16 @@
           <source>Workpackage %1 not found</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISImport PSP with Budget - NamedType WorkPackageNotFoundLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1547825525 - Method 1665861916 - NamedType 3751008792" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to keep the data?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISImport PSP with Budget - Method OnRun - NamedType ConfirmLabel</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1547825525 - Method 1665861916 - NamedType 3779497356" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Canceled by User</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISImport PSP with Budget - Method OnRun - NamedType CancelLabel</note>
         </trans-unit>
         <trans-unit id="Codeunit 3661102871 - Method 3047411103 - NamedType 426805000" size-unit="char" translate="yes" xml:space="preserve">
           <source>No TempVision Employee has been found, which is connected to the resource %1 by field %2.</source>
@@ -19932,6 +19942,16 @@
           <source>No. of archived Purch. Orders</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISNoOfArchivedPurchOrders - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2726803303 - Field 2417437451 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
+          <source>No. of archived Sales Orders</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISNoOfArchivedSalesOrders - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2726803303 - Field 231312343 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
+          <source>No. of archived Sales Quotes</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISNoOfArchivedSalesQuotes - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2726803303 - Field 180175362 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
           <source>Offer Date</source>

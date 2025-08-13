@@ -50,29 +50,11 @@ codeunit 50012 "HIS Events"
             until JobPaymentPlanningEntry.Next() = 0;
     end;
 
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSATime Sheet Management", KVSPSAOnAfterOnCopyPrevTimeSheetLinesOnBeforeCopyLineTimeSheetManagement, '', false, false)]
-    local procedure "KVSPSATime Sheet Management_KVSPSAOnAfterOnCopyPrevTimeSheetLinesOnBeforeCopyLineTimeSheetManagement"(var TimeSheetLine: Record "Time Sheet Line"; Job: Record Job; var IsHandled: Boolean)
-    var
-        TempNewTimesheetLine: Record "Time Sheet Line" temporary;
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Time Sheet Management", OnBeforeTimeSheetDetailInsert, '', false, false)]
+    local procedure "Time Sheet Management_OnBeforeTimeSheetDetailInsert"(var ToTimeSheetDetail: Record "Time Sheet Detail"; FromTimeSheetDetail: Record "Time Sheet Detail"; var IsHandled: Boolean)
     begin
-        // Nur erste Spalten des vorherigen Nachweises kopieren
-        TempNewTimesheetLine.Init();
-        TempNewTimesheetLine."Time Sheet No." := TimeSheetLine."Time Sheet No.";
-        TempNewTimesheetLine."Line No." := TimeSheetLine."Line No.";
-        TempNewTimesheetLine.Insert();
-        TempNewTimesheetLine.Validate("Time Sheet Starting Date", TimeSheetLine."Time Sheet Starting Date");
-        TempNewTimesheetLine.Validate(Type, TimeSheetLine.Type);
-        TempNewTimesheetLine.Validate("Job No.", TimeSheetLine."Job No.");
-        TempNewTimesheetLine.Validate("Job Task No.", TimeSheetLine."Job Task No.");
-        TempNewTimesheetLine.Validate("Work Type Code", TimeSheetLine."Work Type Code");
-        TempNewTimesheetLine.Description := TimeSheetLine.Description;
-        TempNewTimesheetLine.Validate("KVSPSAPhase Code", TimeSheetLine."KVSPSAPhase Code");
-        TempNewTimesheetLine.Validate("KVSPSAWork Package Code", TimeSheetLine."KVSPSAWork Package Code");
-        TempNewTimesheetLine."KVSPSAJob Description" := TimeSheetLine."KVSPSAJob Description";
-
-        TimeSheetLine := TempNewTimesheetLine;
-        TimeSheetLine.Modify();
+        // Keine Details (=Stunden) von verhigem Arbeitszeitnachweis kopieren
+        IsHandled := true;
     end;
 
     [Obsolete('Delete after correct setup of continia settings', '25.5')]

@@ -1,10 +1,10 @@
 report 50090 "HISItem Label"
 {
     ApplicationArea = All;
-    UsageCategory = ReportsAndAnalysis;
     Caption = 'Item Label';
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/ItemLabel.rdlc';
+    UsageCategory = ReportsAndAnalysis;
 
     dataset
     {
@@ -71,7 +71,6 @@ report 50090 "HISItem Label"
 
                 trigger OnAfterGetRecord()
                 var
-                    TempItemBlob: Record Item temporary;
                     BarcodeMgt: Codeunit "HISBar Code Mgt.";
                 begin
                     if (CopyStr(TempItem."No.", 1, 6) = SuffixTok) and (Number > 1) then
@@ -92,12 +91,10 @@ report 50090 "HISItem Label"
                     TempItem.CalcFields("Identifier Code");
                     NoBarcode := TempItem."Identifier Code";
 
-                    //BarCodeAsText := CreateBarCodeAsText(NoBarcode);
-                    IF NoBarcode = '' THEN BEGIN
-                        CLEAR(BarcodeMgt);
-                        Clear(TempItemBlob);
+                    if NoBarcode = '' then begin
+                        Clear(BarcodeMgt);
                         NoBarcode := '';
-                    END ELSE
+                    end else
                         BarcodeMgt.EncodeCode128(NoBarcode, 2, false, TempItem);
 
                     BinContent.SetRange("Item No.", TempItem."No.");
@@ -193,6 +190,7 @@ report 50090 "HISItem Label"
         SuffixTok: Label '___$EL', Locked = true;
         //BarCodeAsText: Text;
         NoBarcode: Text[30];
+        BarcodeBase64: Text;
     /*
         local procedure CreateBarCodeAsText(BarCodeBase: Text) BarCodeText: Text
         var

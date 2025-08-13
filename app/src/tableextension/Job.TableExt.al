@@ -578,6 +578,22 @@ tableextension 50038 HISJob extends Job
                     CheckOpenPurchaseOrders();
             end;
         }
+        field(50530; HISNoOfArchivedSalesQuotes; Integer)
+        {
+            CalcFormula = count("Sales Header Archive" where("Document Type" = const(Order),
+                                                                 "KVSPSAJob No." = field("No.")));
+            Caption = 'No. of archived Sales Quotes';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(50531; HISNoOfArchivedSalesOrders; Integer)
+        {
+            CalcFormula = count("Sales Header Archive" where("Document Type" = const(Order),
+                                                                 "KVSPSAJob No." = field("No.")));
+            Caption = 'No. of archived Sales Orders';
+            Editable = false;
+            FieldClass = FlowField;
+        }
         field(50600; "HISJob Posting in Quote"; Boolean)
         {
             Caption = 'Job Posting in Status Quote';
