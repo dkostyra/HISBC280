@@ -4,29 +4,14 @@ pageextension 50011 "HISVendor Card" extends "Vendor Card"
     {
         addafter(Blocked)
         {
-            field("HISSanction Check Status"; Rec."HISSanction Check Status")
-            {
-                ApplicationArea = All;
-            }
-            field(HISSanctionBlocked; Rec.HISSanctionBlocked)
-            {
-                ApplicationArea = All;
-            }
+            field("HISSanction Check Status"; Rec."HISSanction Check Status") { ApplicationArea = All; }
+            field(HISSanctionBlocked; Rec.HISSanctionBlocked) { ApplicationArea = All; }
         }
         addafter(Blocked)
         {
-            field("HISNo. of Attributes"; Rec."HISNo. of Attributes")
-            {
-                ApplicationArea = All;
-            }
-            field("HISAudit Result"; Rec."HISAudit Result")
-            {
-                ApplicationArea = All;
-            }
-            field("HISOptional Audit Result"; Rec."HISOptional Audit Result")
-            {
-                ApplicationArea = All;
-            }
+            field("HISNo. of Attributes"; Rec."HISNo. of Attributes") { ApplicationArea = All; }
+            field("HISAudit Result"; Rec."HISAudit Result") { ApplicationArea = All; }
+            field("HISOptional Audit Result"; Rec."HISOptional Audit Result") { ApplicationArea = All; }
             field(HISCalcNoOfAgreements; CalcNoOfAgreements())
             {
                 ApplicationArea = All;
@@ -49,24 +34,15 @@ pageextension 50011 "HISVendor Card" extends "Vendor Card"
         }
         addafter(General)
         {
-            field("HISMin. Order Value"; Rec."HISMin. Order Value")
-            {
-                ApplicationArea = All;
-            }
+            field("HISMin. Order Value"; Rec."HISMin. Order Value") { ApplicationArea = All; }
         }
         addafter("Creditor No.")
         {
-            field("HISOPP Advice Shipping Type"; Rec."OPP Advice Shipping Type")
-            {
-                ApplicationArea = All;
-            }
+            field("HISOPP Advice Shipping Type"; Rec."OPP Advice Shipping Type") { ApplicationArea = All; }
         }
         addlast(Receiving)
         {
-            field("HISNACE Code"; Rec."HISNACE Code")
-            {
-                ApplicationArea = All;
-            }
+            field("HISNACE Code"; Rec."HISNACE Code") { ApplicationArea = All; }
         }
     }
     actions

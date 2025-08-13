@@ -63,7 +63,7 @@ tableextension 50138 HISKVSPSAJobBudgetLineTemplate extends "KVSPSA Job BudgetLi
             DataClassification = CustomerContent;
             Description = 'HIS301.DAKO';
         }
-        field(50610; "HISEffort Type Code"; Code[20])
+        field(50610; HISEffortTypeCode; Code[20])
         {
             Caption = 'Effort Type Code';
             DataClassification = CustomerContent;
@@ -79,13 +79,13 @@ tableextension 50138 HISKVSPSAJobBudgetLineTemplate extends "KVSPSA Job BudgetLi
         TempJobBudgetLineLoc: Record "KVSPSA Job Budget Line" temporary;
         ResourceLoc: Record Resource;
     begin
-        if not (Rec.Type in [Rec.Type::Item, Rec.Type::Resource]) then
+        if not (Rec.Type in [Enum::KVSPSAJobBudgetLineType::Item, Enum::KVSPSAJobBudgetLineType::Resource]) then
             exit;
 
         // Find open job to insert dummy values to temp budget line
         JobLoc.SetRange(Complete, false);
         JobLoc.SetRange("KVSPSAClosing Invoice created", false);
-        JobLoc.SetRange(Status, JobLoc.Status::Planning, JobLoc.Status::Open);
+        JobLoc.SetRange(Status, Enum::"Job Status"::Planning, Enum::"Job Status"::Open);
         JobLoc.SetFilter("KVSPSAActive Job Budget Name", '<>%1', '');
         if JobLoc.FindFirst() then begin
             JobLoc.CalcFields("KVSPSAActive Job Budget Name", "KVSPSAActive Version No.");
@@ -100,7 +100,7 @@ tableextension 50138 HISKVSPSAJobBudgetLineTemplate extends "KVSPSA Job BudgetLi
             TempJobBudgetLineLoc.Type := Rec.Type;
             TempJobBudgetLineLoc."Purchase By Vendor" := Rec."HISPurchase By Vendor";
             TempJobBudgetLineLoc.Validate("No.", Rec."No.");
-            if (Rec."Unit of Measure Code" = '') and (Rec.Type = Rec.Type::Resource) then begin
+            if (Rec."Unit of Measure Code" = '') and (Rec.Type = Enum::KVSPSAJobBudgetLineType::Resource) then begin
                 ResourceLoc.Get(Rec."No.");
                 TempJobBudgetLineLoc.Validate("Unit of Measure Code", ResourceLoc."Base Unit of Measure");
             end else
@@ -124,25 +124,25 @@ tableextension 50138 HISKVSPSAJobBudgetLineTemplate extends "KVSPSA Job BudgetLi
             exit;
 
         case Rec.Type of
-            Rec.Type::"G/L Account":
+            Enum::KVSPSAJobBudgetLineType::"G/L Account":
                 begin
                     GLAccountLoc.Get(Rec."No.");
-                    Rec."HISEffort Type Code" := GLAccountLoc."HISEffort Type Code";
+                    Rec.HISEffortTypeCode := GLAccountLoc.HISEffortTypeCode;
                 end;
-            Rec.Type::"Group (Resource)":
+            Enum::KVSPSAJobBudgetLineType::"Group (Resource)":
                 begin
                     ResourceGroupLoc.Get(Rec."No.");
-                    Rec."HISEffort Type Code" := ResourceGroupLoc."HISEffort Type Code";
+                    Rec.HISEffortTypeCode := ResourceGroupLoc.HISEffortTypeCode;
                 end;
-            Rec.Type::Item:
+            Enum::KVSPSAJobBudgetLineType::Item:
                 begin
                     ItemLoc.Get(Rec."No.");
-                    Rec."HISEffort Type Code" := ItemLoc."HISEffort Type Code";
+                    Rec.HISEffortTypeCode := ItemLoc.HISEffortTypeCode;
                 end;
-            Rec.Type::Resource:
+            Enum::KVSPSAJobBudgetLineType::Resource:
                 begin
                     ResourceLoc.Get(Rec."No.");
-                    Rec."HISEffort Type Code" := ResourceLoc."HISEffort Type Code";
+                    Rec.HISEffortTypeCode := ResourceLoc.HISEffortTypeCode;
                 end;
             else
                 Rec.FieldError(Rec.Type);

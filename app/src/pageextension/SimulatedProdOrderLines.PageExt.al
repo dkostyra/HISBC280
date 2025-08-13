@@ -4,10 +4,7 @@ pageextension 50275 HISSimulatedProdOrderLines extends "Simulated Prod. Order Li
     {
         addlast(Control1)
         {
-            field("HISKVSPSATo-Do No."; Rec."HISKVSPSATo-Do No.")
-            {
-                ApplicationArea = All;
-            }
+            field("HISKVSPSATo-Do No."; Rec."HISKVSPSATo-Do No.") { ApplicationArea = All; }
         }
     }
 }

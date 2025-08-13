@@ -173,7 +173,7 @@ tableextension 50037 HISResource extends Resource
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50610; "HISEffort Type Code"; Code[20])
+        field(50610; HISEffortTypeCode; Code[20])
         {
             Caption = 'Effort Type Code';
             DataClassification = CustomerContent;
@@ -194,16 +194,16 @@ tableextension 50037 HISResource extends Resource
         if Rec."Resource Group No." = '' then
             exit;
         ResourceGroup.Get(Rec."Resource Group No.");
-        if ResourceGroup."HISEffort Type Code" = '' then
+        if ResourceGroup.HISEffortTypeCode = '' then
             exit;
-        if Rec."HISEffort Type Code" = '' then
-            Rec."HISEffort Type Code" := ResourceGroup."HISEffort Type Code"
+        if Rec.HISEffortTypeCode = '' then
+            Rec.HISEffortTypeCode := ResourceGroup.HISEffortTypeCode
         else
-            if Rec."HISEffort Type Code" <> ResourceGroup."HISEffort Type Code" then
-                if CurrFieldNoPar in [Rec.FieldNo("Resource Group No."), Rec.FieldNo("HISEffort Type Code")] then
+            if Rec.HISEffortTypeCode <> ResourceGroup.HISEffortTypeCode then
+                if CurrFieldNoPar in [Rec.FieldNo("Resource Group No."), Rec.FieldNo(HISEffortTypeCode)] then
                     Message(EffortTypesDifferingMsg,
                       ResourceGroup.TableCaption, ResourceGroup."No.",
-                      ResourceGroup.FieldCaption("HISEffort Type Code"), ResourceGroup."HISEffort Type Code",
-                      Rec."HISEffort Type Code", Rec.TableCaption, Rec."No.");
+                      ResourceGroup.FieldCaption(HISEffortTypeCode), ResourceGroup.HISEffortTypeCode,
+                      Rec.HISEffortTypeCode, Rec.TableCaption, Rec."No.");
     end;
 }

@@ -8,34 +8,13 @@ pageextension 50217 HISKVSPSAPostedJobShipment extends "KVSPSAPosted Job Shipmen
             {
                 Caption = 'Shippinginformation';
 
-                field("HISPurchaser Code"; Rec."HISPurchaser Code")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISShipping Agent Code"; Rec."Shipping Agent Code")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISShipping Contact"; Rec."HISShipping Contact")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISShipment Date"; Rec."Shipment Date")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISYour order"; Rec."HISYour order")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISOrder No."; Rec."HISOrder No.")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISTotal Gross Weight"; Rec."HISTotal Gross Weight")
-                {
-                    ApplicationArea = All;
-                }
+                field("HISPurchaser Code"; Rec."HISPurchaser Code") { ApplicationArea = All; }
+                field("HISShipping Agent Code"; Rec."Shipping Agent Code") { ApplicationArea = All; }
+                field("HISShipping Contact"; Rec."HISShipping Contact") { ApplicationArea = All; }
+                field("HISShipment Date"; Rec."Shipment Date") { ApplicationArea = All; }
+                field("HISYour order"; Rec."HISYour order") { ApplicationArea = All; }
+                field("HISOrder No."; Rec."HISOrder No.") { ApplicationArea = All; }
+                field("HISTotal Gross Weight"; Rec."HISTotal Gross Weight") { ApplicationArea = All; }
             }
             part(HISPostJobShipmentPalletLine; HISPostJobShipmentPalletLine)
             {
@@ -80,12 +59,8 @@ pageextension 50217 HISKVSPSAPostedJobShipment extends "KVSPSAPosted Job Shipmen
         }
         addlast(Category_Report)
         {
-            actionref(HISPrintShipment_Promoted; HISPrintShipment)
-            {
-            }
-            actionref(HISPrintFinishingMessage_Promoted; HISPrintFinishingMessage)
-            {
-            }
+            actionref(HISPrintShipment_Promoted; HISPrintShipment) { }
+            actionref(HISPrintFinishingMessage_Promoted; HISPrintFinishingMessage) { }
         }
     }
 }

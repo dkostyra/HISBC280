@@ -4,10 +4,7 @@ pageextension 50293 "HISShip-to Address" extends "Ship-to Address"
     {
         addlast(General)
         {
-            field("HISInstallation Site"; Rec."HISInstallation Site")
-            {
-                ApplicationArea = All;
-            }
+            field("HISInstallation Site"; Rec."HISInstallation Site") { ApplicationArea = All; }
         }
     }
 }

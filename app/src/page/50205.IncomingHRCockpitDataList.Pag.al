@@ -1,8 +1,8 @@
-page 50205 "Incoming HR Cockpit Data List"
+page 50205 HISIncomingHRCockpitDataList
 {
     ApplicationArea = All;
     Caption = 'Incoming HR Cockpit Data List';
-    CardPageId = "Incoming HR Cockpit Data Card";
+    CardPageId = HISIncomingHRCockpitDataCard;
     DeleteAllowed = false;
     Editable = false;
     InsertAllowed = false;
@@ -47,7 +47,7 @@ page 50205 "Incoming HR Cockpit Data List"
 
                 trigger OnAction()
                 var
-                    SAPIncomingHRCockpitData: Codeunit "SAP Incoming HR Cockpit Data";
+                    SAPIncomingHRCockpitData: Codeunit HISSAPIncomingHRCockpitData;
                 begin
                     SAPIncomingHRCockpitData.TransferData(Rec."Entry No.");
                     CurrPage.Update(false);
@@ -60,7 +60,7 @@ page 50205 "Incoming HR Cockpit Data List"
 
                 trigger OnAction()
                 var
-                    SAPIncomingHRCockpitData: Codeunit "SAP Incoming HR Cockpit Data";
+                    SAPIncomingHRCockpitData: Codeunit HISSAPIncomingHRCockpitData;
                 begin
                     SAPIncomingHRCockpitData.IgnoreErrorLog(Rec);
                 end;

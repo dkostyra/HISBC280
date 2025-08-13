@@ -1,9 +1,9 @@
 profile HISZDE
 {
     Caption = 'Hörmann Projekttest';
+    Customizations = HISJobListCust;
     Description = 'Hörmann Projekttest';
     RoleCenter = KVSPSAProjectManagerRoleCenter;
-    Customizations = HISJobListCust;
 }
 
 pagecustomization HISJobListCust customizes "Job List"
@@ -12,10 +12,7 @@ pagecustomization HISJobListCust customizes "Job List"
     {
         addfirst(Control1)
         {
-            field(HISBilltoName2; Rec."Bill-to Name 2")
-            {
-                ApplicationArea = All;
-            }
+            field(HISBilltoName2; Rec."Bill-to Name 2") { ApplicationArea = All; }
         }
     }
 
@@ -31,7 +28,7 @@ pagecustomization HISJobListCust customizes "Job List"
 
                 layout
                 {
-                    Modify("No.")
+                    modify("No.")
                     {
                         Visible = false;
                     }
@@ -39,9 +36,7 @@ pagecustomization HISJobListCust customizes "Job List"
                 }
             }
         }
-
     }
-
 
     //Variables, procedures and triggers are not allowed on Page Customizations
 }

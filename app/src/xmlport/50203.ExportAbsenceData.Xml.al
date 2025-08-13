@@ -40,9 +40,7 @@ xmlport 50203 "HISExport Absence Data"
         }
     }
 
-    requestpage
-    {
-    }
+    requestpage { }
 
     trigger OnInitXmlPort()
     begin
@@ -52,15 +50,15 @@ xmlport 50203 "HISExport Absence Data"
 
     trigger OnPostXmlPort()
     var
-        MsgText: Text;
         MsgTextLabel: Label '%1 Records sent';
+        MsgText: Text;
     begin
         MsgText := StrSubstNo(MsgTextLabel, iCounter);
         HISMgt.InsertSAPProtocol('ABSDATA', Enum::HISSAPDirection::Outgoing, Enum::HISSAPActionType::Transfer, MsgText, iTransNo);
     end;
 
     var
-        HISMgt: Codeunit "HIS Management";
+        HISMgt: Codeunit HISManagement;
         iCounter: Integer;
         iTransNo: Integer;
 

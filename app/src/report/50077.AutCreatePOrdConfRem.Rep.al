@@ -1,8 +1,8 @@
-report 50077 "Aut. Create P.Ord. Conf. Rem."
+report 50077 HISAutCreatePOrdConfRem
 {
     ApplicationArea = All;
-    UsageCategory = None;
     Caption = 'Aut. Create P.Ord. Conf. Rem.';
+    UsageCategory = None;
     // ToDo : Check if Object still needed
     /*
     // HIS: Created (Probably Copy of 5048830)

@@ -4,52 +4,24 @@ pageextension 50029 HISPurchaseCreditMemo extends "Purchase Credit Memo"
     {
         addafter(Status)
         {
-            field("HISFinish Entry"; Rec.HISFinishEntry)
-            {
-                ApplicationArea = All;
-            }
+            field("HISFinish Entry"; Rec.HISFinishEntry) { ApplicationArea = All; }
         }
         addafter("Posting Date")
         {
-            field("OPP Invoice Entrance Date"; Rec."OPP Invoice Entrance Date")
-            {
-                ApplicationArea = All;
-
-            }
+            field("OPP Invoice Entrance Date"; Rec."OPP Invoice Entrance Date") { ApplicationArea = All; }
         }
         addafter(PurchLines)
         {
             group(HISWorkflow)
             {
                 Caption = 'Workflow';
-                field("HISaWF - Project No."; Rec."HISaWF - Project No.")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISaWF Amount"; Rec."HISaWF Amount")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISaWF Status Code"; Rec."HISaWF Status Code")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISaWF Status Name"; Rec."HISaWF Status Name")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader")
-                {
-                    ApplicationArea = All;
-                }
+                field("HISaWF - Project No."; Rec."HISaWF - Project No.") { ApplicationArea = All; }
+                field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center") { ApplicationArea = All; }
+                field("HISaWF Amount"; Rec."HISaWF Amount") { ApplicationArea = All; }
+                field("HISaWF Status Code"; Rec."HISaWF Status Code") { ApplicationArea = All; }
+                field("HISaWF Status Name"; Rec."HISaWF Status Name") { ApplicationArea = All; }
+                field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code") { ApplicationArea = All; }
+                field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader") { ApplicationArea = All; }
             }
         }
         addafter(Application)
@@ -65,7 +37,7 @@ pageextension 50029 HISPurchaseCreditMemo extends "Purchase Credit Memo"
         }
         addafter(WorkflowStatus)
         {
-            part(HISWorkflowNotes; "aWF Puchase Comments FactBox")
+            part(HISWorkflowNotes; HISaWFPuchaseCommentsFactBox)
             {
                 ApplicationArea = All;
                 Caption = 'Workflow Notes';

@@ -1,4 +1,4 @@
-pageextension 50196 "HISKVSPSATime Sheet List PSA" extends "KVSPSATime Sheet List PSA"
+pageextension 50196 HISKVSPSATimeSheetListPSA extends "KVSPSATime Sheet List PSA"
 {
     layout
     {
@@ -15,7 +15,7 @@ pageextension 50196 "HISKVSPSATime Sheet List PSA" extends "KVSPSATime Sheet Lis
     {
         addafter(CreatenewTimeSheets)
         {
-            group("Hörmann")
+            group(HISHoermann)
             {
                 Caption = 'Hörmann', Locked = true;
 
@@ -47,12 +47,8 @@ pageextension 50196 "HISKVSPSATime Sheet List PSA" extends "KVSPSATime Sheet Lis
         }
         addfirst(Category_Process)
         {
-            actionref(HISCreateTEAccount_Promoted; HISCreateTEAccount)
-            {
-            }
-            actionref(HISStartEmpPlanning_Promoted; HISStartEmpPlanning)
-            {
-            }
+            actionref(HISCreateTEAccount_Promoted; HISCreateTEAccount) { }
+            actionref(HISStartEmpPlanning_Promoted; HISStartEmpPlanning) { }
         }
     }
 }

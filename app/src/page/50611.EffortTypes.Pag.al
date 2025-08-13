@@ -6,7 +6,6 @@ page 50611 HISEffortTypes
     SourceTable = HISEffortType;
     UsageCategory = Administration;
 
-
     layout
     {
         area(Content)
@@ -16,7 +15,7 @@ page 50611 HISEffortTypes
                 ShowCaption = false;
                 field("Code"; Rec.Code) { }
                 field(Description; Rec.Description) { }
-                field("Effort Source"; Rec."Effort Source") { }
+                field(EffortSource; Rec.EffortSource) { }
                 field(Sequence; Rec.Sequence) { }
                 field("Print Amount Only"; Rec."Print Amount Only")
                 {

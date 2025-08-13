@@ -1,4 +1,4 @@
-pageextension 50059 "HISPosted Sales Shipments" extends "Posted Sales Shipments"
+pageextension 50059 HISPostedSalesShipments extends "Posted Sales Shipments"
 {
     actions
     {

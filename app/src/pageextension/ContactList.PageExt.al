@@ -1,4 +1,4 @@
-pageextension 50110 "HISContact List" extends "Contact List"
+pageextension 50110 HISContactList extends "Contact List"
 {
     layout
     {
@@ -14,14 +14,8 @@ pageextension 50110 "HISContact List" extends "Contact List"
                 ApplicationArea = All;
                 Caption = 'Created On';
             }
-            field(HISBlocked; Rec.HISBlocked)
-            {
-                ApplicationArea = All;
-            }
-            field(HISKVSKBAEMailAllowed; Rec.KVSKBAEMailAllowed)
-            {
-                ApplicationArea = All;
-            }
+            field(HISBlocked; Rec.HISBlocked) { ApplicationArea = All; }
+            field(HISKVSKBAEMailAllowed; Rec.KVSKBAEMailAllowed) { ApplicationArea = All; }
             field("HISNo. of Job Responsibilities"; Rec."No. of Job Responsibilities")
             {
                 ApplicationArea = All;
@@ -47,27 +41,15 @@ pageextension 50110 "HISContact List" extends "Contact List"
                 ApplicationArea = All;
                 Visible = false;
             }
-            field(HISKVSKBANoofPurchaseQuotes; Rec.KVSKBANoofPurchaseQuotes)
-            {
-                ApplicationArea = All;
-            }
-            field("HISNo. of Arch. Purch. Quotes"; Rec."HISNo. of Arch. Purch. Quotes")
-            {
-                ApplicationArea = All;
-            }
+            field(HISKVSKBANoofPurchaseQuotes; Rec.KVSKBANoofPurchaseQuotes) { ApplicationArea = All; }
+            field("HISNo. of Arch. Purch. Quotes"; Rec."HISNo. of Arch. Purch. Quotes") { ApplicationArea = All; }
             field("HISNo. of Awards"; Rec."HISNo. of Awards")
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISLast Job Date Purchase"; Rec."HISLast Job Date Purchase")
-            {
-                ApplicationArea = All;
-            }
-            field("HISLast Purchase Invoice No."; Rec."HISLast Purchase Invoice No.")
-            {
-                ApplicationArea = All;
-            }
+            field("HISLast Job Date Purchase"; Rec."HISLast Job Date Purchase") { ApplicationArea = All; }
+            field("HISLast Purchase Invoice No."; Rec."HISLast Purchase Invoice No.") { ApplicationArea = All; }
             field("HISLast Job No. Purchase"; GlobalLastJobNo)
             {
                 ApplicationArea = All;

@@ -21,7 +21,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
                 then
                     exit;
                 KVSPSAWorkPackage.Get(Rec."No.");
-                Rec."HISEffort Range Code" := KVSPSAWorkPackage."HISEffort Range Code";
+                Rec.HISEffortRangeCode := KVSPSAWorkPackage.HISEffortRangeCode;
             end;
         }
         modify(PSPStatus)
@@ -235,12 +235,21 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             DataClassification = CustomerContent;
             Editable = false;
         }
-        field(50509; HISPSPTotalCostWithOhLCY; Decimal)
+        field(50508; HISPSPTotalCostWithOhL1LCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            Caption = 'PSP Total Cost including Overhead (LCY)';
+            Caption = 'PSP Total Cost including Overhead Level 1 (LCY)';
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
+        field(50509; HISPSPTotalCostWithOhL2LCY; Decimal)
+        {
+            AutoFormatExpression = '';
+            AutoFormatType = 1;
+            BlankZero = true;
+            Caption = 'PSP Total Cost including Overheads Level 1+2 (LCY)';
             DataClassification = CustomerContent;
             Editable = false;
         }
@@ -334,18 +343,33 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50519; HISBudgetTotalCostWithOhLCY; Decimal)
+        field(50518; HISBudgetTotalCostWithOhL1LCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum(HISJobBudgetEntryAdd.TotalCostWithOverheadLCY where(
+            CalcFormula = sum(HISJobBudgetEntryAdd.TotalCostWithOhL1LCY where(
                 JobNo = field("Job No."),
                               JobBudgetName = field("Job Budget Name"),
                               VersionNo = field("Version No."),
                               PSPLineNo = field("Line No."),
                               SalesBudget = const(false)));
-            Caption = 'Budget Total Cost including Overhead (LCY)';
+            Caption = 'Budget Total Cost including Overhead Level 1 (LCY)';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(50519; HISBudgetTotalCostWithOhL2LCY; Decimal)
+        {
+            AutoFormatExpression = '';
+            AutoFormatType = 1;
+            BlankZero = true;
+            CalcFormula = sum(HISJobBudgetEntryAdd.TotalCostWithOhL2LCY where(
+                JobNo = field("Job No."),
+                              JobBudgetName = field("Job Budget Name"),
+                              VersionNo = field("Version No."),
+                              PSPLineNo = field("Line No."),
+                              SalesBudget = const(false)));
+            Caption = 'Budget Total Cost including Overhead Level 1+2 (LCY)';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -457,12 +481,12 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50529; HISUsageTotalCostWithOhLCY; Decimal)
+        field(50529; HISUsageTotalCostWithOhL2LCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum(HISJobLedgerEntryAdd.TotalCostWithOverheadLCY where(
+            CalcFormula = sum(HISJobLedgerEntryAdd.TotalCostWithOhL2LCY where(
                 JobNo = field("Job No."),
                 EntryType = const(Usage),
                 PostingDate = field("Date Filter"),
@@ -471,7 +495,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
                 TaskCode = field("Task Code"),
                 StepCode = field("Step Code"),
                 ADVDepositCode = const('')));
-            Caption = 'Usage Total Cost including Overhead (LCY)';
+            Caption = 'Usage Total Cost including Overhead Level 1+2 (LCY)';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -529,49 +553,120 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             DataClassification = CustomerContent;
             Editable = false;
         }
-        field(50539; HISFCTotalCostWithOverheadLCY; Decimal)
+        field(50536; HISUsageTotalCostWithOhL1LCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            Caption = 'Forecast Total Cost including Overhead (LCY)';
+            CalcFormula = sum(HISJobLedgerEntryAdd.TotalCostWithOhL1LCY where(
+                JobNo = field("Job No."),
+                EntryType = const(Usage),
+                PostingDate = field("Date Filter"),
+                WorkPackageCode = field("No."),
+                PhaseCode = field("Phase Code"),
+                TaskCode = field("Task Code"),
+                StepCode = field("Step Code"),
+                ADVDepositCode = const('')));
+            Caption = 'Usage Total Cost including Overhead Level 1 (LCY)';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(50539; HISFCTotalCostWithOhL2LCY; Decimal)
+        {
+            AutoFormatExpression = '';
+            AutoFormatType = 1;
+            BlankZero = true;
+            Caption = 'Forecast Total Cost including Overhead Level 1+2 (LCY)';
             DataClassification = CustomerContent;
             Editable = false;
         }
-        field(50590; HISSubtPSPTotalCostwOhLCY; Decimal)
+        field(50590; HISSubtPSPTotalCostwOhL2LCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            Caption = 'Subtotal PSP Total Cost including Overhead (LCY)';
+            Caption = 'Subtotal PSP Total Cost including Overhead Level 1+2 (LCY)';
+            DataClassification = CustomerContent;
+            Description = 'Used internally for sum-calculation';
+            Editable = false;
+        }
+        field(50591; HISSubtBudgTotalCostwOhL2LCY; Decimal)
+        {
+            AutoFormatExpression = '';
+            AutoFormatType = 1;
+            BlankZero = true;
+            Caption = 'Subtotal Budget Total Cost including Overhead Level 1+2 (LCY)';
+            DataClassification = CustomerContent;
+            Description = 'Used internally for sum-calculation';
+            Editable = false;
+        }
+        field(50592; HISSubtUsgTotalCostwOhL2LCY; Decimal)
+        {
+            AutoFormatExpression = '';
+            AutoFormatType = 1;
+            BlankZero = true;
+            Caption = 'Subtotal Usage Total Cost including Overhead Level 1+2 (LCY)';
+            DataClassification = CustomerContent;
+            Description = 'Used internally for sum-calculation';
+            Editable = false;
+        }
+        field(50593; HISSubtFCTotalCostwOhL2LCY; Decimal)
+        {
+            AutoFormatExpression = '';
+            AutoFormatType = 1;
+            BlankZero = true;
+            Caption = 'Subtotal Forecast Total Cost including Overhead Level 1+2 (LCY)';
+            DataClassification = CustomerContent;
+            Description = 'Used internally for sum-calculation';
+            Editable = false;
+        }
+        field(50594; HISSubtBudgTotalCostwOhL1LCY; Decimal)
+        {
+            AutoFormatExpression = '';
+            AutoFormatType = 1;
+            BlankZero = true;
+            Caption = 'Subtotal Budget Total Cost including Overhead Level 1 (LCY)';
+            DataClassification = CustomerContent;
+            Description = 'Used internally for sum-calculation';
+            Editable = false;
+        }
+        field(50595; HISSubtPSPTotalCostwOhL1LCY; Decimal)
+        {
+            AutoFormatExpression = '';
+            AutoFormatType = 1;
+            BlankZero = true;
+            Caption = 'Subtotal PSP Total Cost including Overhead Level 1 (LCY)';
+            DataClassification = CustomerContent;
+            Description = 'Used internally for sum-calculation';
+            Editable = false;
+        }
+        field(50596; HISSubtUsgTotalCostwOhL1LCY; Decimal)
+        {
+            AutoFormatExpression = '';
+            AutoFormatType = 1;
+            BlankZero = true;
+            Caption = 'Subtotal Usage Total Cost including Overhead Level 1 (LCY)';
+            DataClassification = CustomerContent;
+            Description = 'Used internally for sum-calculation';
+            Editable = false;
+        }
+        field(50597; HISFCTotalCostWithOhL1LCY; Decimal)
+        {
+            AutoFormatExpression = '';
+            AutoFormatType = 1;
+            BlankZero = true;
+            Caption = 'Forecast Total Cost including Overhead Level 1 (LCY)';
             DataClassification = CustomerContent;
             Editable = false;
         }
-        field(50591; HISSubtBudgTotalCostwOhLCY; Decimal)
+        field(50598; HISSubtFCTotalCostwOhL1LCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            Caption = 'Subtotal Budget Total Cost including Overhead (LCY)';
+            Caption = 'Subtotal Forecast Total Cost including Overhead Level 1 (LCY)';
             DataClassification = CustomerContent;
-            Editable = false;
-        }
-        field(50592; HISSubtUsgTotalCostwOhLCY; Decimal)
-        {
-            AutoFormatExpression = '';
-            AutoFormatType = 1;
-            BlankZero = true;
-            Caption = 'Subtotal Usage Total Cost including Overhead (LCY)';
-            DataClassification = CustomerContent;
-            Editable = false;
-        }
-        field(50593; HISSubtFCTotalCostwOhLCY; Decimal)
-        {
-            AutoFormatExpression = '';
-            AutoFormatType = 1;
-            BlankZero = true;
-            Caption = 'Subtotal Forecast Total Cost including Overhead (LCY)';
-            DataClassification = CustomerContent;
+            Description = 'Used internally for sum-calculation';
             Editable = false;
         }
         field(50600; HISQuantityFC; Decimal)
@@ -621,7 +716,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             Caption = 'Addendum';
             DataClassification = CustomerContent;
         }
-        field(50611; "HISEffort Range Code"; Code[20])
+        field(50611; HISEffortRangeCode; Code[20])
         {
             Caption = 'Effort Range Code';
             DataClassification = CustomerContent;
@@ -640,7 +735,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50616; "HISSubtotalCommit w OH L1(LCY)"; Decimal)
+        field(50616; HISSubtotalCommitWithOHL1LCY; Decimal)
         {
             BlankZero = true;
             Caption = 'Subtotal Commitment with Overhead Level 1 (LCY)';
@@ -660,7 +755,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50618; "HISSubtotalCommit w OH L2(LCY)"; Decimal)
+        field(50618; HISSubtotalCommitwithOHL2LCY; Decimal)
         {
             BlankZero = true;
             Caption = 'Subtotal Commitment with Overhead Level 2 (LCY)';
@@ -713,6 +808,22 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
         SingleInstanceMgt.ResetAllowUserJobStatusBudgetChange();
     end;
 
+    var
+        GlobalJobSetup: Record "Jobs Setup";
+
+    internal procedure FindPlanVersion()
+    begin
+        GlobalJobSetup.GetRecordOnce();
+        case GlobalJobSetup."HIS Plan Value Version" of
+            Enum::KVSPSAPSPVersionSelectionType::"Active Version":
+                Rec.SetRange(Active, true);
+            Enum::KVSPSAPSPVersionSelectionType::"Origin Budget":
+                FindAndFilterOriginVersion();
+            Enum::KVSPSAPSPVersionSelectionType::"Previous Version":
+                FindAndFilterPrevVersion();
+        end;
+    end;
+
     internal procedure GetGeneralProductPostingGroup(): Code[20]
     var
         WorkPackage: Record "KVSPSAWork Package";
@@ -746,19 +857,6 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
         end;
     end;
 
-    internal procedure FindPlanVersion()
-    begin
-        GlobalJobSetup.GetRecordOnce();
-        case GlobalJobSetup."HIS Plan Value Version" of
-            GlobalJobSetup."HIS Plan Value Version"::"Active Version":
-                Rec.SetRange(Active, true);
-            GlobalJobSetup."HIS Plan Value Version"::"Origin Budget":
-                FindAndFilterOriginVersion();
-            GlobalJobSetup."HIS Plan Value Version"::"Previous Version":
-                FindAndFilterPrevVersion();
-        end;
-    end;
-
     local procedure FindAndFilterOriginVersion()
     var
         JobPSPHeader: Record KVSPSAJobPSPHeader;
@@ -786,7 +884,4 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
         Rec.SetRange("Version No.", JobPSPHeader."Version No.");
         Rec.SetRange("Job Budget Name", JobPSPHeader."Job Budget Name");
     end;
-
-    var
-        GlobalJobSetup: Record "Jobs Setup";
 }

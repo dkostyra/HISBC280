@@ -103,27 +103,19 @@ codeunit 50121 HISExtPSAJobPSPLine
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, KVSPSAOnAfterInitNewRecord, '', false, false)]
-    local procedure FillHISStartingDate(var JobPSPLine: Record KVSPSAJobPSPLine)
-    var
-        EndingDate: Date;
-    begin
-        EndingDate := JobPSPLine."Ending Date";
-        JobPSPLine."Ending Date" := 0D;
-        JobPSPLine."Starting Date" := GetStartingDate(JobPSPLine);
-        JobPSPLine.Validate("Ending Date", EndingDate);
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, KVSPSAOnAfterFillSumLinesForPage, '', false, false)]
     local procedure AddHISFieldsOnAfterFillSumLinesForPage(var JobPSPLine: Record KVSPSAJobPSPLine)
     begin
-        JobPSPLine.HISCommitmentWithOHLvl1LCY := JobPSPLine."HISSubtotalCommit w OH L1(LCY)";
-        JobPSPLine.HISCommitmentWithOHLvl2LCY := JobPSPLine."HISSubtotalCommit w OH L2(LCY)";
-
-        JobPSPLine.HISPSPTotalCostWithOhLCY := JobPSPLine.HISSubtPSPTotalCostwOhLCY;
-        JobPSPLine.HISBudgetTotalCostWithOhLCY := JobPSPLine.HISSubtBudgTotalCostwOhLCY;
-        JobPSPLine.HISUsageTotalCostWithOhLCY := JobPSPLine.HISSubtUsgTotalCostwOhLCY;
-        JobPSPLine.HISFCTotalCostWithOverheadLCY := JobPSPLine.HISSubtFCTotalCostwOhLCY;
+        JobPSPLine.HISCommitmentWithOHLvl1LCY := JobPSPLine.HISSubtotalCommitWithOHL1LCY;
+        JobPSPLine.HISCommitmentWithOHLvl2LCY := JobPSPLine.HISSubtotalCommitwithOHL2LCY;
+        JobPSPLine.HISPSPTotalCostWithOhL1LCY := JobPSPLine.HISSubtPSPTotalCostwOhL1LCY;
+        JobPSPLine.HISPSPTotalCostWithOhL2LCY := JobPSPLine.HISSubtPSPTotalCostwOhL2LCY;
+        JobPSPLine.HISBudgetTotalCostWithOhL1LCY := JobPSPLine.HISSubtBudgTotalCostwOhL1LCY;
+        JobPSPLine.HISBudgetTotalCostWithOhL2LCY := JobPSPLine.HISSubtBudgTotalCostwOhL2LCY;
+        JobPSPLine.HISUsageTotalCostWithOhL1LCY := JobPSPLine.HISSubtUsgTotalCostwOhL1LCY;
+        JobPSPLine.HISUsageTotalCostWithOhL2LCY := JobPSPLine.HISSubtUsgTotalCostwOhL2LCY;
+        JobPSPLine.HISFCTotalCostWithOhL1LCY := JobPSPLine.HISSubtFCTotalCostwOhL1LCY;
+        JobPSPLine.HISFCTotalCostWithOhL2LCY := JobPSPLine.HISSubtFCTotalCostwOhL2LCY;
         JobPSPLine.HISQuantityFC := JobPSPLine.HISSubtotalQuantityFC;
         JobPSPLine.HISTotalCostLCYFC := JobPSPLine.HISSubtotalTotalCostLCYFC;
     end;
@@ -139,6 +131,28 @@ codeunit 50121 HISExtPSAJobPSPLine
             IsHandled := true;
         end;
         SingleInstanceMgt.SetAllowUserJobStatusBudgetChange();
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, KVSPSAOnAfterInitNewRecord, '', false, false)]
+    local procedure FillHISStartingDate(var JobPSPLine: Record KVSPSAJobPSPLine)
+    var
+        EndingDate: Date;
+    begin
+        EndingDate := JobPSPLine."Ending Date";
+        JobPSPLine."Ending Date" := 0D;
+        JobPSPLine."Starting Date" := GetStartingDate(JobPSPLine);
+        JobPSPLine.Validate("Ending Date", EndingDate);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSACopyPSPTemplateMgmt, KVSPSAOnAfterCopyPSPLineFromTemplate, '', false, false)]
+    local procedure KVSPSAOnAfterCopyPSPLineFromTemplate(var JobPSPLineTemplate: Record "KVSPSA Job PSP Line Template"; var NewJobPSPLine: Record KVSPSAJobPSPLine)
+    var
+        WorkPackage: Record "KVSPSAWork Package";
+    begin
+        if JobPSPLineTemplate.Type <> JobPSPLineTemplate.Type::"Work Package" then
+            exit;
+        if WorkPackage.Get(JobPSPLineTemplate."No.") then
+            NewJobPSPLine."Sales Budget Blocked" := WorkPackage."HISSales Budget Blocked";
     end;
 
     [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, KVSPSAOnBeforeBudgetIntoPSPLine, '', false, false)]
@@ -159,16 +173,5 @@ codeunit 50121 HISExtPSAJobPSPLine
         JobPSPLine.HISAddendum := WorkPackage.HISAddendum;
         // TODO HIS: an andere Stelle verlagern, wird bei Anlage PSP im Nachhinein nochmals geprüft und erzeugt Fehler
         //JobPSPLine."Sales Budget Blocked" := WorkPackage."HISSales Budget Blocked";
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSACopyPSPTemplateMgmt, KVSPSAOnAfterCopyPSPLineFromTemplate, '', false, false)]
-    local procedure KVSPSAOnAfterCopyPSPLineFromTemplate(var JobPSPLineTemplate: Record "KVSPSA Job PSP Line Template"; var NewJobPSPLine: Record KVSPSAJobPSPLine)
-    var
-        WorkPackage: Record "KVSPSAWork Package";
-    begin
-        if JobPSPLineTemplate.Type <> JobPSPLineTemplate.Type::"Work Package" then
-            exit;
-        if WorkPackage.Get(JobPSPLineTemplate."No.") then
-            NewJobPSPLine."Sales Budget Blocked" := WorkPackage."HISSales Budget Blocked";
     end;
 }

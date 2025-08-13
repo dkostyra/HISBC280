@@ -14,10 +14,7 @@ pageextension 50141 HISPhysInventoryRecordingList extends "Phys. Inventory Recor
         }
         addafter(Description)
         {
-            field("HISLocation Code"; Rec."Location Code")
-            {
-                ApplicationArea = All;
-            }
+            field("HISLocation Code"; Rec."Location Code") { ApplicationArea = All; }
         }
         addafter("Person Recorded")
         {

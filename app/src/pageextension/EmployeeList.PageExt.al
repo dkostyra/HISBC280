@@ -1,28 +1,16 @@
-pageextension 50120 "HISEmployee List" extends "Employee List"
+pageextension 50120 HISEmployeeList extends "Employee List"
 {
     layout
     {
         addafter("Country/Region Code")
         {
-            field(HISAddress; Rec.Address)
-            {
-                ApplicationArea = All;
-            }
-            field(HISCity; Rec.City)
-            {
-                ApplicationArea = All;
-            }
-            field(HISGender; Rec.Gender)
-            {
-                ApplicationArea = All;
-            }
+            field(HISAddress; Rec.Address) { ApplicationArea = All; }
+            field(HISCity; Rec.City) { ApplicationArea = All; }
+            field(HISGender; Rec.Gender) { ApplicationArea = All; }
         }
         addafter("E-Mail")
         {
-            field("HISCompany E-Mail"; Rec."Company E-Mail")
-            {
-                ApplicationArea = All;
-            }
+            field("HISCompany E-Mail"; Rec."Company E-Mail") { ApplicationArea = All; }
         }
     }
     actions

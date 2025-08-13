@@ -1,4 +1,4 @@
-codeunit 50080 "Update Ending Purchase Prices"
+codeunit 50080 HISUpdateEndingPurchasePrices
 {
     trigger OnRun()
     var

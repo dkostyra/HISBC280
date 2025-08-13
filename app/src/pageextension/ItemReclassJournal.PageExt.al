@@ -1,4 +1,4 @@
-pageextension 50079 "HISItem Reclass. Journal" extends "Item Reclass. Journal"
+pageextension 50079 HISItemReclassJournal extends "Item Reclass. Journal"
 {
     actions
     {
@@ -31,9 +31,7 @@ pageextension 50079 "HISItem Reclass. Journal" extends "Item Reclass. Journal"
         }
         addlast(Category_Process)
         {
-            actionref(HIS_SetStandardBin_Promoted; HIS_SetStandardBin)
-            {
-            }
+            actionref(HIS_SetStandardBin_Promoted; HIS_SetStandardBin) { }
         }
     }
 

@@ -1,11 +1,39 @@
-codeunit 50104 InvProfileOffsettingEventSub
+codeunit 50104 HISExtInvProfileOffsetting
 {
+    local procedure GetJobBudgetLineFromProdOrderLine(var JobBudgetLine: Record "KVSPSA Job Budget Line"; ProdOrderLine: Record "Prod. Order Line"): Boolean
+    begin
+        JobBudgetLine.SetRange("Job No.", ProdOrderLine."KVSPSAJob No.");
+        JobBudgetLine.SetRange("Work Package Code", ProdOrderLine."KVSPSAWork Package Code");
+        JobBudgetLine.SetRange("Phase Code", ProdOrderLine.KVSPSAPhaseCode);
+        JobBudgetLine.SetRange("Task Code", ProdOrderLine.KVSPSATaskCode);
+        JobBudgetLine.SetRange("Step Code", ProdOrderLine.KVSPSAStepCode);
+        JobBudgetLine.SetRange("Line No.", ProdOrderLine."KVSPSAJob Budget Line No.");
+        if JobBudgetLine.FindFirst() then
+            exit(true)
+        else
+            exit(false);
+    end;
+
+    local procedure GetJobBudgetLineFromTransferLine(var JobBudgetLine: Record "KVSPSA Job Budget Line"; TransferLine: Record "Transfer Line"): Boolean
+    begin
+        JobBudgetLine.SetRange("Job No.", TransferLine."KVSPSAJob No.");
+        JobBudgetLine.SetRange("Work Package Code", TransferLine."KVSPSAWork Package Code");
+        JobBudgetLine.SetRange("Phase Code", TransferLine."KVSPSAPhase Code");
+        JobBudgetLine.SetRange("Task Code", TransferLine."KVSPSATask Code");
+        JobBudgetLine.SetRange("Step Code", TransferLine."KVSPSAStep Code");
+        JobBudgetLine.SetRange("Line No.", TransferLine."KVSPSABudget Line No.");
+        if JobBudgetLine.FindFirst() then
+            exit(true)
+        else
+            exit(false);
+    end;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Inventory Profile Offsetting", OnMaintainPlanningLineOnBeforeReqLineInsert, '', false, false)]
     local procedure OnMaintainPlanningLineOnBeforeReqLineInsert(var RequisitionLine: Record "Requisition Line"; var SupplyInvtProfile: Record "Inventory Profile"; PlanToDate: Date; CurrentForecast: Code[10]; NewPhase: Option " ","Line Created","Routing Created",Exploded,Obsolete; Direction: Option Forward,Backward; DemandInvtProfile: Record "Inventory Profile"; ExcludeForecastBefore: Date)
     var
-        TransferLine: Record "Transfer Line";
         JobBudgetLine: Record "KVSPSA Job Budget Line";
         StockkeepingUnit: Record "Stockkeeping Unit";
+        TransferLine: Record "Transfer Line";
     begin
         if DemandInvtProfile."Source Type" <> Database::"Transfer Line" then
             exit;
@@ -35,26 +63,6 @@ codeunit 50104 InvProfileOffsettingEventSub
         RequisitionLine."KVSPSAStep Code" := TransferLine."KVSPSAStep Code";
         RequisitionLine."KVSPSABudget Line No." := TransferLine."KVSPSABudget Line No.";
         RequisitionLine."KVSPSATo-Do No." := JobBudgetLine."To-Do No.";
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Inventory Profile Offsetting", OnTransShptTransLineToProfileOnAfterInventoryProfileInsert, '', false, false)]
-    local procedure SetJobFieldsOnTransShptTransLineToProfileOnAfterInventoryProfileInsert(var InventoryProfile: Record "Inventory Profile"; var TransferLine: Record "Transfer Line")
-    var
-        JobBudgetLine: Record "KVSPSA Job Budget Line";
-    begin
-        if TransferLine."KVSPSAJob No." = '' then
-            exit;
-        if not GetJobBudgetLineFromTransferLine(JobBudgetLine, TransferLine) then
-            exit;
-
-        InventoryProfile."KVSPSAJob No." := TransferLine."KVSPSAJob No.";
-        InventoryProfile."KVSPSAWork Package Code" := TransferLine."KVSPSAWork Package Code";
-        InventoryProfile."KVSPSAPhase Code" := TransferLine."KVSPSAPhase Code";
-        InventoryProfile."KVSPSATask Code" := TransferLine."KVSPSATask Code";
-        InventoryProfile."KVSPSAStep Code" := TransferLine."KVSPSAStep Code";
-        InventoryProfile."KVSPSABudget Line No." := TransferLine."KVSPSABudget Line No.";
-        InventoryProfile."KVSPSATo-Do No." := JobBudgetLine."To-Do No.";
-        InventoryProfile.Modify();
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAInventProfileOffsetting, KVSPSAOnAfterTransferJobInfoOnAfterTransferAttributes, '', false, false)]
@@ -94,31 +102,23 @@ codeunit 50104 InvProfileOffsettingEventSub
         InventoryProfile."KVSPSATo-Do No." := JobBudgetLine."To-Do No.";
     end;
 
-    local procedure GetJobBudgetLineFromTransferLine(var JobBudgetLine: Record "KVSPSA Job Budget Line"; TransferLine: Record "Transfer Line"): Boolean
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Inventory Profile Offsetting", OnTransShptTransLineToProfileOnAfterInventoryProfileInsert, '', false, false)]
+    local procedure SetJobFieldsOnTransShptTransLineToProfileOnAfterInventoryProfileInsert(var InventoryProfile: Record "Inventory Profile"; var TransferLine: Record "Transfer Line")
+    var
+        JobBudgetLine: Record "KVSPSA Job Budget Line";
     begin
-        JobBudgetLine.SetRange("Job No.", TransferLine."KVSPSAJob No.");
-        JobBudgetLine.SetRange("Work Package Code", TransferLine."KVSPSAWork Package Code");
-        JobBudgetLine.SetRange("Phase Code", TransferLine."KVSPSAPhase Code");
-        JobBudgetLine.SetRange("Task Code", TransferLine."KVSPSATask Code");
-        JobBudgetLine.SetRange("Step Code", TransferLine."KVSPSAStep Code");
-        JobBudgetLine.SetRange("Line No.", TransferLine."KVSPSABudget Line No.");
-        if JobBudgetLine.FindFirst() then
-            exit(true)
-        else
-            exit(false);
-    end;
+        if TransferLine."KVSPSAJob No." = '' then
+            exit;
+        if not GetJobBudgetLineFromTransferLine(JobBudgetLine, TransferLine) then
+            exit;
 
-    local procedure GetJobBudgetLineFromProdOrderLine(var JobBudgetLine: Record "KVSPSA Job Budget Line"; ProdOrderLine: Record "Prod. Order Line"): Boolean
-    begin
-        JobBudgetLine.SetRange("Job No.", ProdOrderLine."KVSPSAJob No.");
-        JobBudgetLine.SetRange("Work Package Code", ProdOrderLine."KVSPSAWork Package Code");
-        JobBudgetLine.SetRange("Phase Code", ProdOrderLine.KVSPSAPhaseCode);
-        JobBudgetLine.SetRange("Task Code", ProdOrderLine.KVSPSATaskCode);
-        JobBudgetLine.SetRange("Step Code", ProdOrderLine.KVSPSAStepCode);
-        JobBudgetLine.SetRange("Line No.", ProdOrderLine."KVSPSAJob Budget Line No.");
-        if JobBudgetLine.FindFirst() then
-            exit(true)
-        else
-            exit(false);
+        InventoryProfile."KVSPSAJob No." := TransferLine."KVSPSAJob No.";
+        InventoryProfile."KVSPSAWork Package Code" := TransferLine."KVSPSAWork Package Code";
+        InventoryProfile."KVSPSAPhase Code" := TransferLine."KVSPSAPhase Code";
+        InventoryProfile."KVSPSATask Code" := TransferLine."KVSPSATask Code";
+        InventoryProfile."KVSPSAStep Code" := TransferLine."KVSPSAStep Code";
+        InventoryProfile."KVSPSABudget Line No." := TransferLine."KVSPSABudget Line No.";
+        InventoryProfile."KVSPSATo-Do No." := JobBudgetLine."To-Do No.";
+        InventoryProfile.Modify();
     end;
 }

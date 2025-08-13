@@ -1,4 +1,4 @@
-pageextension 50307 "HISCRK Entry Part Account List" extends "CRK Entry Part Account List"
+pageextension 50307 HISCRKEntryPartAccountList extends "CRK Entry Part Account List"
 {
     actions
     {

@@ -1,4 +1,4 @@
-pageextension 50166 "HISFirm Planned Prod. Orders" extends "Firm Planned Prod. Orders"
+pageextension 50166 HISFirmPlannedProdOrders extends "Firm Planned Prod. Orders"
 {
     layout
     {
@@ -28,7 +28,7 @@ pageextension 50166 "HISFirm Planned Prod. Orders" extends "Firm Planned Prod. O
     var
         User: Record User;
     begin
-        if User.Get(rec.SystemCreatedBy) then
+        if User.Get(Rec.SystemCreatedBy) then
             exit(User."Full Name")
         else
             exit('n/a');
@@ -38,7 +38,7 @@ pageextension 50166 "HISFirm Planned Prod. Orders" extends "Firm Planned Prod. O
     var
         User: Record User;
     begin
-        if User.Get(rec.SystemModifiedBy) then
+        if User.Get(Rec.SystemModifiedBy) then
             exit(User."Full Name")
         else
             exit('n/a');

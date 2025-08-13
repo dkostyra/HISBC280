@@ -1,4 +1,4 @@
-pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
+pageextension 50032 HISPurchInvoiceSubform extends "Purch. Invoice Subform"
 {
     layout
     {
@@ -12,10 +12,7 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
         }
         addafter(Description)
         {
-            field("HISDescription 2"; Rec."Description 2")
-            {
-                ApplicationArea = All;
-            }
+            field("HISDescription 2"; Rec."Description 2") { ApplicationArea = All; }
         }
         addafter("Net Weight")
         {
@@ -112,7 +109,7 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
         }
         addafter("OPP FixedAssets")
         {
-            group("HISDescription..")
+            group(HISDescriptionGrp)
             {
                 Caption = 'Description..';
                 action(HISKeepDescription)
@@ -163,5 +160,5 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
     }
 
     var
-        HISManagement: Codeunit "HIS Management";
+        HISManagement: Codeunit HISManagement;
 }

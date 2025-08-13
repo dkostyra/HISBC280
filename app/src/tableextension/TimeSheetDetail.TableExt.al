@@ -1,4 +1,4 @@
-tableextension 50064 "HISTime Sheet Detail" extends "Time Sheet Detail"
+tableextension 50064 HISTimeSheetDetail extends "Time Sheet Detail"
 {
     fields
     {

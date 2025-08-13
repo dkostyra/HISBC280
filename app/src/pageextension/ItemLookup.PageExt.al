@@ -4,10 +4,7 @@ pageextension 50016 "HISItem Lookup" extends "Item Lookup"
     {
         addafter(Description)
         {
-            field("HISDescription 2"; Rec."Description 2")
-            {
-                ApplicationArea = All;
-            }
+            field("HISDescription 2"; Rec."Description 2") { ApplicationArea = All; }
         }
     }
 }

@@ -1,4 +1,4 @@
-codeunit 50200 "SAP Incoming HR Cockpit Data"
+codeunit 50200 HISSAPIncomingHRCockpitData
 {
     trigger OnRun()
     var
@@ -14,7 +14,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
     end;
 
     var
-        HISMgt: Codeunit "HIS Management";
+        HISMgt: Codeunit HISManagement;
         iCountError: Integer;
         iCountNew: Integer;
         iCountUpdate: Integer;
@@ -552,6 +552,5 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
             StartUpdate := true;
             IsHandled := true;
         end;
-
     end;
 }

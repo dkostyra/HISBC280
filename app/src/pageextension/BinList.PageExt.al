@@ -1,4 +1,4 @@
-pageextension 50150 "HISBin List" extends "Bin List"
+pageextension 50150 HISBinList extends "Bin List"
 {
     actions
     {

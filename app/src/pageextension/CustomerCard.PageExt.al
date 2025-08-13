@@ -1,27 +1,18 @@
-pageextension 50008 "HISCustomer Card" extends "Customer Card"
+pageextension 50008 HISCustomerCard extends "Customer Card"
 {
     layout
     {
         addafter(Blocked)
         {
-            field("HISSanction Check Status"; Rec."HISSanction Check Status")
-            {
-                ApplicationArea = All;
-            }
-            field(HISSanctionBlocked; Rec.HISSanctionBlocked)
-            {
-                ApplicationArea = All;
-            }
+            field("HISSanction Check Status"; Rec."HISSanction Check Status") { ApplicationArea = All; }
+            field(HISSanctionBlocked; Rec.HISSanctionBlocked) { ApplicationArea = All; }
         }
         addafter("Disable Search by Name")
         {
             group(HISAudit)
             {
                 Caption = 'Audit';
-                field("HISAudit Result"; Rec."HISAudit Result")
-                {
-                    ApplicationArea = All;
-                }
+                field("HISAudit Result"; Rec."HISAudit Result") { ApplicationArea = All; }
                 field("HISOptional Audit Result"; Rec."HISOptional Audit Result")
                 {
                     ApplicationArea = All;
@@ -31,10 +22,7 @@ pageextension 50008 "HISCustomer Card" extends "Customer Card"
         }
         addafter(HISAudit)
         {
-            field("HISCredit Booking"; Rec."HISCredit Booking")
-            {
-                ApplicationArea = All;
-            }
+            field("HISCredit Booking"; Rec."HISCredit Booking") { ApplicationArea = All; }
         }
         moveafter("Address 2"; "Post Code")
         moveafter("Post Code"; City)

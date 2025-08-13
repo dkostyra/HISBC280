@@ -4,10 +4,7 @@ pageextension 50133 "HISItem Categories" extends "Item Categories"
     {
         addafter(Description)
         {
-            field("HISParent Category"; Rec."Parent Category")
-            {
-                ApplicationArea = All;
-            }
+            field("HISParent Category"; Rec."Parent Category") { ApplicationArea = All; }
         }
     }
 }

@@ -1,4 +1,4 @@
-pageextension 50638 "HISCDC Template Card" extends "CDC Template Card"
+pageextension 50638 HISCDCTemplateCard extends "CDC Template Card"
 {
     layout
     {
@@ -18,26 +18,11 @@ pageextension 50638 "HISCDC Template Card" extends "CDC Template Card"
             {
                 Caption = 'Order Confirmations';
 
-                field("HISArch. Order on Register"; Rec."HISArch. Order on Register")
-                {
-                    ApplicationArea = All;
-                }
-                field(HISHintForUnmatchedOrderLines; Rec.HISHintForUnmatchedOrderLines)
-                {
-                    ApplicationArea = All;
-                }
-                field("HISUpdate Order Lines on Reg."; Rec."HISUpdate Order Lines on Reg.")
-                {
-                    ApplicationArea = All;
-                }
-                field(HISTransferPricestoOrderLines; Rec.HISTransferPricestoOrderLines)
-                {
-                    ApplicationArea = All;
-                }
-                field(HISTransferQtyfromOrderConf; Rec.HISTransferQtyfromOrderConf)
-                {
-                    ApplicationArea = All;
-                }
+                field("HISArch. Order on Register"; Rec."HISArch. Order on Register") { ApplicationArea = All; }
+                field(HISHintForUnmatchedOrderLines; Rec.HISHintForUnmatchedOrderLines) { ApplicationArea = All; }
+                field("HISUpdate Order Lines on Reg."; Rec."HISUpdate Order Lines on Reg.") { ApplicationArea = All; }
+                field(HISTransferPricestoOrderLines; Rec.HISTransferPricestoOrderLines) { ApplicationArea = All; }
+                field(HISTransferQtyfromOrderConf; Rec.HISTransferQtyfromOrderConf) { ApplicationArea = All; }
             }
         }
     }

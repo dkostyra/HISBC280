@@ -305,11 +305,10 @@ table 50017 "HISExcel Mapping Header"
             Caption = 'Import Sheet Name';
             ToolTip = 'Specify the Sheet name to be imported from an Excel file.';
         }
-        field(85; "Decimal separator"; text[1])
+        field(85; "Decimal separator"; Text[1])
         {
             Caption = 'Decimal separator';
             ToolTip = 'Defines the Decimal Separator which will be converted to the local decimal format.';
-
         }
         field(100; "Page ID"; Integer)
         {
@@ -338,19 +337,19 @@ table 50017 "HISExcel Mapping Header"
     var
         TempExcelBuf: Record "Excel Buffer" temporary;
         ExMapLine: Record "HISExcel Mapping";
-        csvHandler: Codeunit "HISX2Excel CSV Handler";
-        ConfirmLbl: Label 'All Mapping Lines will be replaced. Do you want to continue?';
+        X2ExcelCSVHandler: Codeunit HISX2ExcelCSVHandler;
+        ConfirmQst: Label 'All Mapping Lines will be replaced. Do you want to continue?';
     begin
         Rec.TestField("Header Row No.");
         ExMapLine.SetRange("Report No.", Rec."Nr.");
         if not ExMapLine.IsEmpty then
-            if not Confirm(ConfirmLbl, true) then
+            if not Confirm(ConfirmQst, true) then
                 exit;
         ExMapLine.DeleteAll();
         Clear(TempExcelBuf);
         TempExcelBuf.DeleteAll();
         if Rec.CSV then
-            csvHandler.ImportCSVToExcelBuffer(Rec, TempExcelBuf)
+            X2ExcelCSVHandler.ImportCSVToExcelBuffer(Rec, TempExcelBuf)
         else
             LocalImportExcelFileToExcelBuffer(TempExcelBuf);
         ExMapLine.Reset();

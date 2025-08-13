@@ -4,14 +4,8 @@ pageextension 50622 HISaWFTimeOfAbsence extends "aWF - Time of Absence"
     {
         addafter(Description)
         {
-            field("HISReplacement by"; Rec."HISReplacement by")
-            {
-                ApplicationArea = All;
-            }
-            field("HISManually Changed"; Rec."HISManually Changed")
-            {
-                ApplicationArea = All;
-            }
+            field("HISReplacement by"; Rec."HISReplacement by") { ApplicationArea = All; }
+            field("HISManually Changed"; Rec."HISManually Changed") { ApplicationArea = All; }
         }
     }
 }

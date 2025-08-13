@@ -1,4 +1,4 @@
-pageextension 50018 "HISAssembly BOM" extends "Assembly BOM"
+pageextension 50018 HISAssemblyBOM extends "Assembly BOM"
 {
     layout
     {
@@ -13,7 +13,12 @@ pageextension 50018 "HISAssembly BOM" extends "Assembly BOM"
         }
     }
 
+    trigger OnAfterGetCurrRecord()
+    begin
+        if not Item.Get(Rec."No.") then
+            Clear(Item);
+    end;
+
     var
         Item: Record Item;
-
 }

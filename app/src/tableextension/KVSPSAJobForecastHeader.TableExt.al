@@ -1,5 +1,5 @@
 #pragma warning disable AL0432 // TODO RollingPlanning
-tableextension 50164 "HISKVSPSAJob Forecast Header" extends "KVSPSAJob Forecast Header"
+tableextension 50164 HISKVSPSAJobForecastHeader extends "KVSPSAJob Forecast Header"
 #pragma warning restore AL0432
 {
     fields
@@ -63,8 +63,8 @@ tableextension 50164 "HISKVSPSAJob Forecast Header" extends "KVSPSAJob Forecast 
         field(50010; HISAcceptanceDate; Date)
         {
             Caption = 'Acceptance Date';
-            Editable = false;
             DataClassification = CustomerContent;
+            Editable = false;
             ObsoleteReason = 'Unused';
             ObsoleteState = Pending;
         }
@@ -84,7 +84,6 @@ tableextension 50164 "HISKVSPSAJob Forecast Header" extends "KVSPSAJob Forecast 
             ObsoleteReason = 'Unused';
             ObsoleteState = Pending;
         }
-
         field(50603; HISJobPersonResponsibleSubst; Code[20])
         {
             Caption = 'Job Person Responsible Substitute';

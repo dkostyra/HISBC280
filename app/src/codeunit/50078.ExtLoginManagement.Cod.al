@@ -1,16 +1,13 @@
-codeunit 50078 "HISExt. LoginManagement"
+codeunit 50078 HISExtLoginManagement
 {
     Permissions = tabledata "User Setup" = rm;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::LogInManagement, OnLogInEndOnAfterGetUserSetupRegisterTime, '', false, false)]
     local procedure LoginSelectRespCenter()
     var
-
-        HISMgt: Codeunit "HIS Management";
+        HISManagement: Codeunit HISManagement;
     begin
-        // HIS446.DAKO++
         if (GuiAllowed) and (CurrentClientType <> ClientType::Background) then
-            HISMgt.SetResponsibilityCenter();
-        // HIS446.DAKO--
+            HISManagement.SetResponsibilityCenter();
     end;
 }

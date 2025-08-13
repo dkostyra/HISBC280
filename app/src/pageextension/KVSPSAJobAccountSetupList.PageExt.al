@@ -4,10 +4,7 @@ pageextension 50176 HISKVSPSAJobAccountSetupList extends KVSPSAJobAccountSetupLi
     {
         addafter(WorkPackageDescription)
         {
-            field(HISDimCodeResponsibilityCent; Rec.HISDimCodeResponsibilityCent)
-            {
-                ApplicationArea = All;
-            }
+            field(HISDimCodeResponsibilityCent; Rec.HISDimCodeResponsibilityCent) { ApplicationArea = All; }
         }
     }
 }

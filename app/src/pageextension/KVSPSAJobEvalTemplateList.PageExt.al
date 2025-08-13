@@ -12,50 +12,17 @@ pageextension 50212 HISKVSPSAJobEvalTemplateList extends "KVSPSAJob Eval. Templa
         }
         addlast(RepeaterControl)
         {
-            field("HISResponsibility Center"; Rec."HISResponsibility Center")
-            {
-                ApplicationArea = All;
-            }
-            field("HISValue 1"; Rec."HISValue 1")
-            {
-                ApplicationArea = All;
-            }
-            field("HISValue 2"; Rec."HISValue 2")
-            {
-                ApplicationArea = All;
-            }
-            field("HISValue 3"; Rec."HISValue 3")
-            {
-                ApplicationArea = All;
-            }
-            field("HISValue 4"; Rec."HISValue 4")
-            {
-                ApplicationArea = All;
-            }
-            field("HISValue 5"; Rec."HISValue 5")
-            {
-                ApplicationArea = All;
-            }
-            field("HISValue 6"; Rec."HISValue 6")
-            {
-                ApplicationArea = All;
-            }
-            field("HISValue 7"; Rec."HISValue 7")
-            {
-                ApplicationArea = All;
-            }
-            field("HISValue 8"; Rec."HISValue 8")
-            {
-                ApplicationArea = All;
-            }
-            field("HISValue 9"; Rec."HISValue 9")
-            {
-                ApplicationArea = All;
-            }
-            field("HISValue 10"; Rec."HISValue 10")
-            {
-                ApplicationArea = All;
-            }
+            field("HISResponsibility Center"; Rec."HISResponsibility Center") { ApplicationArea = All; }
+            field("HISValue 1"; Rec."HISValue 1") { ApplicationArea = All; }
+            field("HISValue 2"; Rec."HISValue 2") { ApplicationArea = All; }
+            field("HISValue 3"; Rec."HISValue 3") { ApplicationArea = All; }
+            field("HISValue 4"; Rec."HISValue 4") { ApplicationArea = All; }
+            field("HISValue 5"; Rec."HISValue 5") { ApplicationArea = All; }
+            field("HISValue 6"; Rec."HISValue 6") { ApplicationArea = All; }
+            field("HISValue 7"; Rec."HISValue 7") { ApplicationArea = All; }
+            field("HISValue 8"; Rec."HISValue 8") { ApplicationArea = All; }
+            field("HISValue 9"; Rec."HISValue 9") { ApplicationArea = All; }
+            field("HISValue 10"; Rec."HISValue 10") { ApplicationArea = All; }
             field(ColumnValuesDisplayed11; ColumnValuesDisplayed[1, 1])
             {
                 ApplicationArea = All;

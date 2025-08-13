@@ -1,13 +1,10 @@
-pageextension 50106 "HISJob G/L Journal" extends "Job G/L Journal"
+pageextension 50106 HISJobGLJournal extends "Job G/L Journal"
 {
     layout
     {
         addafter("VAT Difference")
         {
-            field("HISSales Posting"; Rec."KVSPSASales Posting")
-            {
-                ApplicationArea = All;
-            }
+            field("HISSales Posting"; Rec."KVSPSASales Posting") { ApplicationArea = All; }
         }
     }
     actions
@@ -31,9 +28,7 @@ pageextension 50106 "HISJob G/L Journal" extends "Job G/L Journal"
         }
         addlast(Category_Process)
         {
-            actionref(HISCSVImport_Promoted; HISCSVImport)
-            {
-            }
+            actionref(HISCSVImport_Promoted; HISCSVImport) { }
         }
     }
 }

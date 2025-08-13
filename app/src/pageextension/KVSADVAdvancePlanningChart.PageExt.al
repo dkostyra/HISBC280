@@ -15,8 +15,8 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
             begin
                 if KVSPSAWorkPackage.Get(Rec."KVSPSAADVWork Package Code") then
                     if Rec.Description = '' then begin
-                        Rec.Description := COPYSTR(KVSPSAWorkPackage.Description, 1, MAXSTRLEN(Rec.Description));
-                        Rec."Description 2" := COPYSTR(KVSPSAWorkPackage."Description 2", 1, MAXSTRLEN(Rec."Description 2"));
+                        Rec.Description := CopyStr(KVSPSAWorkPackage.Description, 1, MaxStrLen(Rec.Description));
+                        Rec."Description 2" := CopyStr(KVSPSAWorkPackage."Description 2", 1, MaxStrLen(Rec."Description 2"));
                         Rec.Modify();
                     end;
             end;
@@ -27,37 +27,28 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
         }
         addafter(PlaningType)
         {
-            field(HISSourceAccountNo; Rec."Source Account No.")
+            field(HISSourceAccountNo; Rec."Source Account No.") { ApplicationArea = All; }
+            field(HISSourceAccountName; Rec.GetSourceAccountName())
             {
                 ApplicationArea = All;
-            }
-            field(HISSourceAccountName; GetSourceAccountName())
-            {
                 Caption = 'Source Account Name', Comment = 'Herkunftsname';
-                ApplicationArea = All;
                 Editable = false;
             }
-            field("HISCustomer Reference No."; Rec."HISCustomer Reference No.")
-            {
-                ApplicationArea = All;
-            }
+            field("HISCustomer Reference No."; Rec."HISCustomer Reference No.") { ApplicationArea = All; }
         }
         addafter(AdvanceInvoiceNo)
         {
             field(HISExpectedReceiptOfPayment; CalcExpRcptDate())
             {
-                Caption = 'Expected Receipt of Payment', Comment = 'Erwarteter Zahlungseingang';
                 ApplicationArea = All;
+                Caption = 'Expected Receipt of Payment', Comment = 'Erwarteter Zahlungseingang';
                 Editable = false;
             }
-            field("HISPosting Date"; Rec."HISPosting Date")
-            {
-                ApplicationArea = All;
-            }
+            field("HISPosting Date"; Rec."HISPosting Date") { ApplicationArea = All; }
             field(HISRemainingAmountLCY; CalcRemainingAmtLCY())
             {
-                Caption = 'Remaining Amount Sales (LCY)', Comment = 'Restbetrag Verkauf (MW)';
                 ApplicationArea = All;
+                Caption = 'Remaining Amount Sales (LCY)', Comment = 'Restbetrag Verkauf (MW)';
 
                 trigger OnLookup(var Text: Text): Boolean
                 var
@@ -68,14 +59,11 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
                     Page.RunModal(Page::"Customer Ledger Entries", CustLedgerEntry);
                 end;
             }
-            field("HISPurch. Inv. Posting Date"; Rec."HISPurch. Inv. Posting Date")
-            {
-                ApplicationArea = All;
-            }
+            field("HISPurch. Inv. Posting Date"; Rec."HISPurch. Inv. Posting Date") { ApplicationArea = All; }
             field(HISRemainingAmountLCYPurch; CalcRemainingAmtLCYPurch())
             {
-                Caption = 'Remaining Amount Purchase (LCY)', Comment = 'Restbetrag Einkauf (MW)';
                 ApplicationArea = All;
+                Caption = 'Remaining Amount Purchase (LCY)', Comment = 'Restbetrag Einkauf (MW)';
 
                 trigger OnLookup(var Text: Text): Boolean
                 var
@@ -88,8 +76,8 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
             }
             field(HISRemainingAmount; CalcRemainingAmount())
             {
-                Caption = 'Remaining Amount';
                 ApplicationArea = All;
+                Caption = 'Remaining Amount';
             }
         }
         addafter(ShortcutDimension2Code)
@@ -113,26 +101,16 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
                     */
                 end;
             }
-            field("HISGuarantee Statement Status"; Rec."HISGuarantee Statement Status")
-            {
-                ApplicationArea = All;
-            }
-            field("HISMilestone Date"; Rec."HISMilestone Date")
-            {
-                ApplicationArea = All;
-            }
-            field("HISMilestone UserID"; Rec."HISMilestone UserID")
-            {
-                ApplicationArea = All;
-            }
+            field("HISGuarantee Statement Status"; Rec."HISGuarantee Statement Status") { ApplicationArea = All; }
+            field("HISMilestone Date"; Rec."HISMilestone Date") { ApplicationArea = All; }
+            field("HISMilestone UserID"; Rec."HISMilestone UserID") { ApplicationArea = All; }
         }
-
     }
 
     actions
     {
         addlast(Processing)
-        {  // ToDo KVS Advance 
+        {  // ToDo KVS Advance
             // action(HISCreateSalesInvoice)
             // {
             //     Caption = 'Create Sales Invoice';
@@ -176,9 +154,9 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
             // }
             action(HISCopySelectedLines)
             {
+                ApplicationArea = All;
                 Caption = 'Copy selected Lines', Comment = 'Ausgewählte Zeilen kopieren';
                 Image = Copy;
-                ApplicationArea = All;
 
                 trigger OnAction()
                 var
@@ -186,8 +164,8 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
                     NewKVSADVAdvancePlanningEntry: Record "KVSADVAdvance Planning Entry";
                     QuantityEnter: Page HISQuantityEnter;
                     CopyQty: Decimal;
-                    i: Integer;
                     CopyQtyInt: Integer;
+                    i: Integer;
                     NextEntryNo: Integer;
                 begin
                     CurrPage.SetSelectionFilter(KVSADVAdvancePlanningEntry);
@@ -196,7 +174,7 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
                         CopyQty := QuantityEnter.GetQuantity();
                         if CopyQty = 0 then
                             exit;
-                        CopyQtyInt := ROUND(CopyQty, 1);
+                        CopyQtyInt := Round(CopyQty, 1);
 
                         NewKVSADVAdvancePlanningEntry.SetRange("Advance Chain Entry No.", KVSADVAdvancePlanningEntry."Advance Chain Entry No.");
                         if NewKVSADVAdvancePlanningEntry.FindLast() then
@@ -232,7 +210,6 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
         TotalSalesAmount := CalcSalesAmountPSP();
     end;
 
-
     trigger OnModifyRecord(): Boolean
     var
         HISNoModificationAllowedErr: Label 'It is not allowed to modify this record.', Comment = 'Dieser Datensatz kann nicht mehr verändert werden.';
@@ -261,41 +238,6 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
         TotalSalesAmount: Decimal;
         HISEnterNoOfCopiesTxt: Label 'Enter quantity of copies', Comment = 'Bitte Anzahl Kopien eingeben';
 
-    local procedure CalcRemainingAmount(): Decimal
-    begin
-        if SumClosingPlanningEntries <> 0 then
-            exit(TotalSalesAmount - SumClosingPlanningEntries)
-        else
-            exit(TotalSalesAmount - SumAdvancePlanningEntries);
-    end;
-
-    local procedure CalcSalesAmountPSP(): Decimal;
-    var
-        Job: Record Job;
-    begin
-        if ParentAdvanceChain."Source Table ID" = Database::Job then
-            exit(0);
-        if not Job.GetBySystemId(ParentAdvanceChain."Source Record SystemID") then
-            exit(0);
-        Job.CalcFields("HISJob Proceeds");
-        exit(Job."HISJob Proceeds");
-    end;
-
-    local procedure GetSourceAccountName(): Text;
-    var
-        Customer: Record Customer;
-        Vendor: Record Vendor;
-    begin
-        if Rec."Source Account Type" = Rec."Source Account Type"::Customer then
-            if Customer.Get(Rec."Source Account No.") then
-                exit(Customer.Name);
-        if Rec."Source Account Type" = Rec."Source Account Type"::Vendor then
-            if Vendor.Get(Rec."Source Account No.") then
-                exit(Vendor.Name);
-
-        exit('');
-    end;
-
     local procedure CalcExpRcptDate(): Date;
     var
         PaymentTerms: Record "Payment Terms";
@@ -311,6 +253,14 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
         if Rec."Date of Invoice" <> 0D then
             exit(CalcDate(PaymentTerms."Due Date Calculation", Rec."Date of Invoice"));
         exit(0D);
+    end;
+
+    local procedure CalcRemainingAmount(): Decimal
+    begin
+        if SumClosingPlanningEntries <> 0 then
+            exit(TotalSalesAmount - SumClosingPlanningEntries)
+        else
+            exit(TotalSalesAmount - SumAdvancePlanningEntries);
     end;
 
     local procedure CalcRemainingAmtLCY(): Decimal;
@@ -343,5 +293,17 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
             exit(0);
         VendorLedgerEntry.CalcFields("Remaining Amt. (LCY)");
         exit(VendorLedgerEntry."Remaining Amt. (LCY)");
+    end;
+
+    local procedure CalcSalesAmountPSP(): Decimal;
+    var
+        Job: Record Job;
+    begin
+        if ParentAdvanceChain."Source Table ID" = Database::Job then
+            exit(0);
+        if not Job.GetBySystemId(ParentAdvanceChain."Source Record SystemID") then
+            exit(0);
+        Job.CalcFields("HISJob Proceeds");
+        exit(Job."HISJob Proceeds");
     end;
 }

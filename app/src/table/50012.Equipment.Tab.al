@@ -449,11 +449,11 @@ table 50012 HISEquipment
         {
             Caption = 'Location Code';
             Editable = false;
-            TableRelation = "Equipment Location".Code;
+            TableRelation = HISEquipmentLocation.Code;
 
             trigger OnValidate()
             var
-                EqLocation: Record "Equipment Location";
+                EqLocation: Record HISEquipmentLocation;
             begin
                 if EqLocation.Get("Location Code") then begin
                     Responsible := EqLocation."Whse. Clerk No.";

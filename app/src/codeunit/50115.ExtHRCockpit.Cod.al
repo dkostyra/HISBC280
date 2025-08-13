@@ -40,16 +40,16 @@ codeunit 50115 HISExtHRCockpit
         if HRCockpitVar."Resource Group No." = '' then
             exit;
         ResourceGroupLoc.Get(HRCockpitVar."Resource Group No.");
-        if ResourceGroupLoc."HISEffort Type Code" = '' then
+        if ResourceGroupLoc.HISEffortTypeCode = '' then
             exit;
-        if HRCockpitVar."HISEffort Type Code" = '' then
-            HRCockpitVar."HISEffort Type Code" := ResourceGroupLoc."HISEffort Type Code"
+        if HRCockpitVar.HISEffortTypeCode = '' then
+            HRCockpitVar.HISEffortTypeCode := ResourceGroupLoc.HISEffortTypeCode
         else
-            if HRCockpitVar."HISEffort Type Code" <> ResourceGroupLoc."HISEffort Type Code" then
+            if HRCockpitVar.HISEffortTypeCode <> ResourceGroupLoc.HISEffortTypeCode then
                 Message(C_KVS_EffortTypesDifferingMsg,
                   ResourceGroupLoc.TableCaption, ResourceGroupLoc."No.",
-                  ResourceGroupLoc.FieldCaption("HISEffort Type Code"), ResourceGroupLoc."HISEffort Type Code",
-                  HRCockpitVar."HISEffort Type Code", HRCockpitVar.TableCaption, HRCockpitVar."Employee No.");
+                  ResourceGroupLoc.FieldCaption(HISEffortTypeCode), ResourceGroupLoc.HISEffortTypeCode,
+                  HRCockpitVar.HISEffortTypeCode, HRCockpitVar.TableCaption, HRCockpitVar."Employee No.");
     end;
 
     local procedure GetAWfEmployee(var HRCockpitVar: Record "KVSPSAHR Cockpit")
@@ -141,7 +141,7 @@ codeunit 50115 HISExtHRCockpit
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", OnAfterValidateEvent, "HISEffort Type Code", false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", OnAfterValidateEvent, HISEffortTypeCode, false, false)]
     local procedure CheckEffortTypeCombinationAfterValidateEffortType(var Rec: Record "KVSPSAHR Cockpit"; var xRec: Record "KVSPSAHR Cockpit"; CurrFieldNo: Integer)
     begin
         CheckEffortTypeCombination(Rec);
@@ -162,7 +162,7 @@ codeunit 50115 HISExtHRCockpit
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnInitNewEmployee, '', false, false)]
     local procedure FillEffortTypeOnInitNewEmployee(var HRCockpit: Record "KVSPSAHR Cockpit"; var HRCockpitSetup: Record "KVSPSAHR Cockpit Setup")
     begin
-        HRCockpit."HISEffort Type Code" := HRCockpitSetup."HISDefault Effort Type Code";
+        HRCockpit.HISEffortTypeCode := HRCockpitSetup.HISDefaultEffortTypeCode;
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSATVHRCockpitMgt, KVSPSATVOnUpsertEmployeeT, '', false, false)]
@@ -181,7 +181,7 @@ codeunit 50115 HISExtHRCockpit
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnFillFieldsFromResource, '', false, false)]
     local procedure TransferOwnFieldsOnFillFieldsFromResource(var HRCockpit: Record "KVSPSAHR Cockpit"; Resource: Record Resource)
     begin
-        HRCockpit."HISEffort Type Code" := Resource."HISEffort Type Code";
+        HRCockpit.HISEffortTypeCode := Resource.HISEffortTypeCode;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnUpsertEmployeeAfterModifyEmployee, '', false, false)]
@@ -200,7 +200,7 @@ codeunit 50115 HISExtHRCockpit
     var
         ShortCutDimArrLoc: array[8] of Code[20];
     begin
-        Resource.Validate("HISEffort Type Code", HRCockpit."HISEffort Type Code");
+        Resource.Validate(HISEffortTypeCode, HRCockpit.HISEffortTypeCode);
         Clear(ShortCutDimArrLoc);
         HRCockpit.ShowShortcutDimCode(ShortCutDimArrLoc);
         Resource.Validate("Global Dimension 1 Code", ShortCutDimArrLoc[1]);
@@ -259,14 +259,14 @@ codeunit 50115 HISExtHRCockpit
     begin
         if EmployeeTVX."Search Item" <> KVSPSAHRCockpit.GetFullName(MaxStrLen(EmployeeTVX."Search Item")) then
             EmployeeTVX.ValidateHistory(KVSPSAHRCockpit."KVSPSATVEmployee No. TVX",
-            Copystr(EmployeeTVX.FieldName("Search Item"), 1, 30),
+            CopyStr(EmployeeTVX.FieldName("Search Item"), 1, 30),
 #pragma warning disable AA0139
             KVSPSAHRCockpit.GetFullName(MaxStrLen(EmployeeTVX."Search Item")), '', 0D, 0);
 #pragma warning restore
         EmployeeTVX.Validate("Search Item", KVSPSAHRCockpit.GetFullName(MaxStrLen(EmployeeTVX."Search Item")));
 
         if EmployeeTVX."Date of Birth" <> KVSPSAHRCockpit."Birth Date" then
-            EmployeeTVX.ValidateHistory(KVSPSAHRCockpit."KVSPSATVEmployee No. TVX", Copystr(EmployeeTVX.FieldName("Date of Birth"), 1, 30), '', '', KVSPSAHRCockpit."Birth Date", 0);
+            EmployeeTVX.ValidateHistory(KVSPSAHRCockpit."KVSPSATVEmployee No. TVX", CopyStr(EmployeeTVX.FieldName("Date of Birth"), 1, 30), '', '', KVSPSAHRCockpit."Birth Date", 0);
         EmployeeTVX.Validate("Date of Birth", KVSPSAHRCockpit."Birth Date");
     end;
 

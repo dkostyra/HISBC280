@@ -1,4 +1,4 @@
-pageextension 50081 "HISPurchase Invoice Statistics" extends "Purchase Invoice Statistics"
+pageextension 50081 HISPurchaseInvoiceStatistics extends "Purchase Invoice Statistics"
 {
     trigger OnOpenPage()
     var

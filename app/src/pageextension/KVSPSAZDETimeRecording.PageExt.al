@@ -1,4 +1,4 @@
-pageextension 50241 "HISKVSPSAZDE Time Recording" extends "KVSPSAZDE Time Recording"
+pageextension 50241 HISKVSPSAZDETimeRecording extends "KVSPSAZDE Time Recording"
 {
     layout
     {
@@ -29,7 +29,7 @@ pageextension 50241 "HISKVSPSAZDE Time Recording" extends "KVSPSAZDE Time Record
         }
         addafter(BatchPosting)
         {
-            group("Hörmann")
+            group(HISHoermann)
             {
                 Caption = 'Hörmann', Locked = true;
 

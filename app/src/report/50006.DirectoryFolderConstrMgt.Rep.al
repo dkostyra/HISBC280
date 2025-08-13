@@ -1,11 +1,11 @@
-report 50006 "Directory Folder Constr. Mgt."
+report 50006 HISDirectoryFolderConstrMgt
 {
     ApplicationArea = All;
     Caption = 'Directory Folder Construction management';
-    UsageCategory = None;
     DefaultLayout = RDLC;
     PreviewMode = PrintLayout;
     RDLCLayout = './src/layout/DirectoryFolderConstrMgt.rdlc';
+    UsageCategory = None;
 
     dataset
     {

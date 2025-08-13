@@ -4,10 +4,7 @@ pageextension 50153 HISPurchasingAgentRoleCenter extends "Purchasing Agent Role 
     {
         addfirst(Control1900724708)
         {
-            part(Control50000; "aWF - To-do Activities")
-            {
-                ApplicationArea = All;
-            }
+            part(Control50000; "aWF - To-do Activities") { ApplicationArea = All; }
         }
     }
 }

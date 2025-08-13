@@ -1,8 +1,8 @@
-report 50110 "Job Eval. Input - Period Comp."
+report 50110 HISJobEvalInputPeriodComp
 {
     ApplicationArea = All;
-    UsageCategory = None;
     Caption = 'Job Eval. Input - Period Comp.';
+    UsageCategory = None;
     // ToDo : Check if Object still needed
     /*
 

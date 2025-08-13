@@ -1,4 +1,4 @@
-pageextension 50025 "HISSales Invoice Subform" extends "Sales Invoice Subform"
+pageextension 50025 HISSalesInvoiceSubform extends "Sales Invoice Subform"
 {
     layout
     {
@@ -17,7 +17,7 @@ pageextension 50025 "HISSales Invoice Subform" extends "Sales Invoice Subform"
 
                 KVSADVAdvancePlanningLines.LookupMode(true);
                 KVSADVAdvancePlanningLines.SetTableView(KVSADVAdvancePlanningEntry);
-                if KVSADVAdvancePlanningLines.RunModal() = ACTION::LookupOK then begin
+                if KVSADVAdvancePlanningLines.RunModal() = Action::LookupOK then begin
                     KVSADVAdvancePlanningLines.GetRecord(KVSADVAdvancePlanningEntry);
                     Rec.Validate("KVSADVEntry No. Planning Entry", KVSADVAdvancePlanningEntry."Entry No.");
                 end;
@@ -25,10 +25,7 @@ pageextension 50025 "HISSales Invoice Subform" extends "Sales Invoice Subform"
         }
         addafter(Description)
         {
-            field("HISDescription 2"; Rec."Description 2")
-            {
-                ApplicationArea = All;
-            }
+            field("HISDescription 2"; Rec."Description 2") { ApplicationArea = All; }
         }
         addafter("Blanket Order Line No.")
         {

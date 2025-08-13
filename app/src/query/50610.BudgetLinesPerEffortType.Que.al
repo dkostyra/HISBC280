@@ -8,29 +8,19 @@ query 50610 HISBudgetLinesPerEffortType
         {
             DataItemTableFilter = Active = const(true);
             column(Job_No; "Job No.") { }
-            column(Effort_Type_Code; "HISEffort Type Code")
+            column(Effort_Type_Code; HISEffortTypeCode)
             {
                 ColumnFilter = Effort_Type_Code = filter(<> '');
             }
             filter(JobNoFilter; "Job No.") { }
             filter(DateFilter; "Date Filter") { }
             filter(StartingDateFilter; "Starting Date") { }
-            column(Sum_Quantity_Base; "Quantity (Base)")
-            {
-                Method = Sum;
-            }
-            column(Sum_Budget_Total_Cost_w_Oh_LCY; HISBudgetTotalCostWithOhLCY)
-            {
-                Method = Sum;
-            }
-            column(Sum_Usage_Qty_Base; "Usage Qty. (Base)")
-            {
-                Method = Sum;
-            }
-            column(Sum_Usg_Total_Cost_with_Oh_LCY; HISUsageTotalCostWithOhLCY)
-            {
-                Method = Sum;
-            }
+            column(Sum_Quantity_Base; "Quantity (Base)") { Method = Sum; }
+            column(Sum_BudgetTotalCostWithOhL1LCY; HISBudgetTotalCostWithOhL1LCY) { Method = Sum; }
+            column(Sum_BudgetTotalCostWithOhL2LCY; HISBudgetTotalCostWithOhL2LCY) { Method = Sum; }
+            column(Sum_Usage_Qty_Base; "Usage Qty. (Base)") { Method = Sum; }
+            column(Sum_UsageTotalCostWithOhL1LCY; HISUsageTotalCostWithOhL1LCY) { Method = Sum; }
+            column(Sum_UsageTotalCostWithOhL2LCY; HISUsageTotalCostWithOhL2LCY) { Method = Sum; }
         }
     }
 }

@@ -1,4 +1,4 @@
-pageextension 50156 "HISItem Planning FactBox" extends "Item Planning FactBox"
+pageextension 50156 HISItemPlanningFactBox extends "Item Planning FactBox"
 {
     layout
     {

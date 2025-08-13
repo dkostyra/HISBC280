@@ -4,61 +4,24 @@ pageextension 50190 HISKVSPSAJobPaymPlanningChart extends KVSPSAJobPaymentPlanni
     {
         addlast(FactBoxes)
         {
-            part(KVSDMSDocuments; KVSDMSDocumentsFactbox)
-            {
-                ApplicationArea = All;
-            }
-
+            part(KVSDMSDocuments; KVSDMSDocumentsFactbox) { ApplicationArea = All; }
         }
         addafter(Description)
         {
-            field("HISDescription 2"; Rec."HISDescription 2")
-            {
-                ApplicationArea = All;
-            }
+            field("HISDescription 2"; Rec."HISDescription 2") { ApplicationArea = All; }
         }
         addafter(WorkPackageCode)
         {
-            field("HISCustomer Reference No."; Rec."HISCustomer Reference No.")
-            {
-                ApplicationArea = All;
-            }
-            field("HISGuarantee Statement No."; Rec."HISGuarantee Statement No.")
-            {
-                ApplicationArea = All;
-            }
-            field("HISGuarantee Statement Status"; Rec."HISGuarantee Statement Status")
-            {
-                ApplicationArea = All;
-            }
-            field("HISDate of Invoice"; Rec."HISDate of Invoice")
-            {
-                ApplicationArea = All;
-            }
-            field("HISMilestone Date"; Rec."HISMilestone Date")
-            {
-                ApplicationArea = All;
-            }
-            field("HISMilestone UserID"; Rec."HISMilestone UserID")
-            {
-                ApplicationArea = All;
-            }
-            field("HISPosting Date"; Rec."HISPosting Date")
-            {
-                ApplicationArea = All;
-            }
-            field("HISPurch. Inv. Posting Date"; Rec."HISPurch. Inv. Posting Date")
-            {
-                ApplicationArea = All;
-            }
-            field("HISPurchase Remaining Amount"; Rec."HISPurchase Remaining Amount")
-            {
-                ApplicationArea = All;
-            }
-            field("HISRemaining Amount"; Rec."HISRemaining Amount")
-            {
-                ApplicationArea = All;
-            }
+            field("HISCustomer Reference No."; Rec."HISCustomer Reference No.") { ApplicationArea = All; }
+            field("HISGuarantee Statement No."; Rec."HISGuarantee Statement No.") { ApplicationArea = All; }
+            field("HISGuarantee Statement Status"; Rec."HISGuarantee Statement Status") { ApplicationArea = All; }
+            field("HISDate of Invoice"; Rec."HISDate of Invoice") { ApplicationArea = All; }
+            field("HISMilestone Date"; Rec."HISMilestone Date") { ApplicationArea = All; }
+            field("HISMilestone UserID"; Rec."HISMilestone UserID") { ApplicationArea = All; }
+            field("HISPosting Date"; Rec."HISPosting Date") { ApplicationArea = All; }
+            field("HISPurch. Inv. Posting Date"; Rec."HISPurch. Inv. Posting Date") { ApplicationArea = All; }
+            field("HISPurchase Remaining Amount"; Rec."HISPurchase Remaining Amount") { ApplicationArea = All; }
+            field("HISRemaining Amount"; Rec."HISRemaining Amount") { ApplicationArea = All; }
         }
     }
     actions
@@ -67,9 +30,9 @@ pageextension 50190 HISKVSPSAJobPaymPlanningChart extends KVSPSAJobPaymentPlanni
         {
             action(HISCopySelectedLines)
             {
+                ApplicationArea = All;
                 Caption = 'Copy selected Lines', Comment = 'Ausgewählte Zeilen kopieren';
                 Image = Copy;
-                ApplicationArea = All;
 
                 trigger OnAction()
                 var
@@ -77,8 +40,8 @@ pageextension 50190 HISKVSPSAJobPaymPlanningChart extends KVSPSAJobPaymentPlanni
                     NewKVSPSAJobPaymentPlanningEntry: Record KVSPSAJobPaymentPlanningEntry;
                     QuantityEnter: Page HISQuantityEnter;
                     CopyQty: Decimal;
-                    i: Integer;
                     CopyQtyInt: Integer;
+                    i: Integer;
                     NextEntryNo: Integer;
                 begin
                     CurrPage.SetSelectionFilter(KVSPSAJobPaymentPlanningEntry);
@@ -87,7 +50,7 @@ pageextension 50190 HISKVSPSAJobPaymPlanningChart extends KVSPSAJobPaymentPlanni
                         CopyQty := QuantityEnter.GetQuantity();
                         if CopyQty = 0 then
                             exit;
-                        CopyQtyInt := ROUND(CopyQty, 1);
+                        CopyQtyInt := Round(CopyQty, 1);
 
                         NewKVSPSAJobPaymentPlanningEntry.Reset();
                         if NewKVSPSAJobPaymentPlanningEntry.FindLast() then
@@ -117,12 +80,13 @@ pageextension 50190 HISKVSPSAJobPaymPlanningChart extends KVSPSAJobPaymentPlanni
             }
         }
     }
-    var
-        HISEnterNoOfCopiesTxt: Label 'Enter quantity of copies', Comment = 'Bitte Anzahl Kopien eingeben';
 
     trigger OnAfterGetCurrRecord()
     var
     begin
         CurrPage.KVSDMSDocuments.Page.SetSourceRecord(Rec);
     end;
+
+    var
+        HISEnterNoOfCopiesTxt: Label 'Enter quantity of copies', Comment = 'Bitte Anzahl Kopien eingeben';
 }

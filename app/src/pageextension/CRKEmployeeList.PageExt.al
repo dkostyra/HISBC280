@@ -1,4 +1,4 @@
-pageextension 50283 "HISCRK Employee List" extends "CRK Employee List"
+pageextension 50283 HISCRKEmployeeList extends "CRK Employee List"
 {
     layout
     {

@@ -1,4 +1,4 @@
-pageextension 50121 "HISAbsence Registration" extends "Absence Registration"
+pageextension 50121 HISAbsenceRegistration extends "Absence Registration"
 {
     actions
     {

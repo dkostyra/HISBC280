@@ -1,4 +1,4 @@
-pageextension 50060 "HISPosted Sales Invoices" extends "Posted Sales Invoices"
+pageextension 50060 HISPostedSalesInvoices extends "Posted Sales Invoices"
 {
     layout
     {
@@ -9,10 +9,7 @@ pageextension 50060 "HISPosted Sales Invoices" extends "Posted Sales Invoices"
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISYour Reference"; Rec."Your Reference")
-            {
-                ApplicationArea = All;
-            }
+            field("HISYour Reference"; Rec."Your Reference") { ApplicationArea = All; }
         }
     }
     actions

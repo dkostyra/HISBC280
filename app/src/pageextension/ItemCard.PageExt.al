@@ -1,13 +1,10 @@
-pageextension 50014 "HISItem Card" extends "Item Card"
+pageextension 50014 HISItemCard extends "Item Card"
 {
     layout
     {
         addafter("No.")
         {
-            field("HISNo. 2"; Rec."No. 2")
-            {
-                ApplicationArea = All;
-            }
+            field("HISNo. 2"; Rec."No. 2") { ApplicationArea = All; }
             field("HISAlternative Item No."; Rec."Alternative Item No.")
             {
                 ApplicationArea = All;
@@ -20,17 +17,11 @@ pageextension 50014 "HISItem Card" extends "Item Card"
         }
         addafter("Common Item No.")
         {
-            field("HISNo. of Attributes"; Rec."HISNo. of Attributes")
-            {
-                ApplicationArea = All;
-            }
+            field("HISNo. of Attributes"; Rec."HISNo. of Attributes") { ApplicationArea = All; }
         }
         addafter("Shelf No.")
         {
-            field(HISBin; Rec.HISBin)
-            {
-                ApplicationArea = All;
-            }
+            field(HISBin; Rec.HISBin) { ApplicationArea = All; }
         }
         addafter("Qty. on Asm. Component")
         {
@@ -49,32 +40,17 @@ pageextension 50014 "HISItem Card" extends "Item Card"
                     Page.RunModal(0, PSAJobBudgetLine);
                 end;
             }
-            field("HISQty. to Complete PSA Budget"; Rec."HISQty. to Complete PSA Budget")
-            {
-                ApplicationArea = All;
-            }
+            field("HISQty. to Complete PSA Budget"; Rec."HISQty. to Complete PSA Budget") { ApplicationArea = All; }
         }
         addafter("Unit Price")
         {
-            field("HISSales Price Export"; Rec."HISSales Price Export")
-            {
-                ApplicationArea = All;
-            }
+            field("HISSales Price Export"; Rec."HISSales Price Export") { ApplicationArea = All; }
         }
         addlast("Prices & Sales")
         {
-            field("HISDisable Job Bud. Price Finding"; Rec."HISDisableJobBudPrice Finding")
-            {
-                ApplicationArea = All;
-            }
-            field("HISLatest Direct Unit Cost"; Rec."HISLatest Direct Unit Cost")
-            {
-                ApplicationArea = All;
-            }
-            field("HISLatest Unit Price"; Rec."HISLatest Unit Price")
-            {
-                ApplicationArea = All;
-            }
+            field("HISDisable Job Bud. Price Finding"; Rec."HISDisableJobBudPrice Finding") { ApplicationArea = All; }
+            field("HISLatest Direct Unit Cost"; Rec."HISLatest Direct Unit Cost") { ApplicationArea = All; }
+            field("HISLatest Unit Price"; Rec."HISLatest Unit Price") { ApplicationArea = All; }
         }
         addafter("Vendor Item No.")
         {
@@ -91,15 +67,8 @@ pageextension 50014 "HISItem Card" extends "Item Card"
 
         addlast(ItemTracking)
         {
-
-            field("HISEPlan No."; Rec."HISEPlan No.")
-            {
-                ApplicationArea = All;
-            }
-            field("HISEPlan Manufacturer Item No."; Rec."HISEPlan Manufacturer Item No.")
-            {
-                ApplicationArea = All;
-            }
+            field("HISEPlan No."; Rec."HISEPlan No.") { ApplicationArea = All; }
+            field("HISEPlan Manufacturer Item No."; Rec."HISEPlan Manufacturer Item No.") { ApplicationArea = All; }
             field(HISNoOfDuplicates; Rec.CalcDuplicates())
             {
                 ApplicationArea = All;
@@ -113,21 +82,15 @@ pageextension 50014 "HISItem Card" extends "Item Card"
         }
         addafter(KVSPSAQtyJobBudget)
         {
-            group("HISJob Reporting")
+            group(HISJobReporting)
             {
                 Caption = 'Job Reporting';
-                field("HISEffort Type Code"; Rec."HISEffort Type Code")
-                {
-                    ApplicationArea = All;
-                }
+                field(HISEffortTypeCode; Rec.HISEffortTypeCode) { ApplicationArea = All; }
             }
         }
         addafter("Item Category Code")
         {
-            field("HISParent Category"; Rec."HISParent Category")
-            {
-                ApplicationArea = All;
-            }
+            field("HISParent Category"; Rec."HISParent Category") { ApplicationArea = All; }
         }
     }
     actions

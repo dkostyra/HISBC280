@@ -42,7 +42,7 @@ table 50613 HISEffortRange
         RecordUsedErr: Label '%1 %2 is used and must not be deleted.';
     begin
         KVSPSAJobPSPLine.Reset();
-        KVSPSAJobPSPLine.SetRange("HISEffort Range Code", Code);
+        KVSPSAJobPSPLine.SetRange(HISEffortRangeCode, Code);
         if not KVSPSAJobPSPLine.IsEmpty then
             Error(RecordUsedErr, TableCaption, Code);
     end;

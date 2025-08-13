@@ -1,4 +1,4 @@
-tableextension 50204 "HISKVSPSA Job Budget Entry" extends "KVSPSA Job Budget Entry"
+tableextension 50204 HISKVSPSAJobBudgetEntry extends "KVSPSA Job Budget Entry"
 {
     [InherentPermissions(PermissionObjectType::TableData, Database::HISJobBudgetEntryAdd, 'IM')]
     procedure GetAdditionEntry(var JobBudgetEntryAdd: Record HISJobBudgetEntryAdd);

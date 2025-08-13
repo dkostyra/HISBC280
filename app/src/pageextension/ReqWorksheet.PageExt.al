@@ -14,41 +14,17 @@ pageextension 50071 "HISReq. Worksheet" extends "Req. Worksheet"
         }
         addafter("Ship-to Code")
         {
-            field("HISShip-to Vendor No."; Rec."HISShip-to Vendor No.")
-            {
-                ApplicationArea = All;
-            }
-            field("HISShip-to Vendor Address"; Rec."HISShip-to Vendor Address")
-            {
-                ApplicationArea = All;
-            }
-            field("HISShip-to Customer No."; Rec."HISShip-to Customer No.")
-            {
-                ApplicationArea = All;
-            }
-            field("HISShip-to Customer Address"; Rec."HISShip-to Customer Address")
-            {
-                ApplicationArea = All;
-            }
-            field("HISShip-to Job Address"; Rec."HISShip-to Job Address")
-            {
-                ApplicationArea = All;
-            }
-            field(HISShipmentMethodCode; rec."HISShipment Method Code")
-            {
-                ApplicationArea = all;
-            }
-            field("HISCustomer Reference"; Rec."HISCustomer Reference")
-            {
-                ApplicationArea = All;
-            }
+            field("HISShip-to Vendor No."; Rec."HISShip-to Vendor No.") { ApplicationArea = All; }
+            field("HISShip-to Vendor Address"; Rec."HISShip-to Vendor Address") { ApplicationArea = All; }
+            field("HISShip-to Customer No."; Rec."HISShip-to Customer No.") { ApplicationArea = All; }
+            field("HISShip-to Customer Address"; Rec."HISShip-to Customer Address") { ApplicationArea = All; }
+            field("HISShip-to Job Address"; Rec."HISShip-to Job Address") { ApplicationArea = All; }
+            field(HISShipmentMethodCode; Rec."HISShipment Method Code") { ApplicationArea = All; }
+            field("HISCustomer Reference"; Rec."HISCustomer Reference") { ApplicationArea = All; }
         }
         addafter("ShortcutDimCode[8]")
         {
-            field("HISTo-Do No."; Rec."KVSPSATo-Do No.")
-            {
-                ApplicationArea = All;
-            }
+            field("HISTo-Do No."; Rec."KVSPSATo-Do No.") { ApplicationArea = All; }
 
             field("HISCauser of Demand Name"; Rec."HISCauser of Demand Name")
             {

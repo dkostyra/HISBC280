@@ -4,10 +4,7 @@ pageextension 50268 HISProductionPlannerRoleCenter extends "Production Planner R
     {
         addlast(rolecenter)
         {
-            part(HISAWFToDoActivities; "aWF - To-do Activities")
-            {
-                ApplicationArea = All;
-            }
+            part(HISAWFToDoActivities; "aWF - To-do Activities") { ApplicationArea = All; }
         }
     }
 }

@@ -1,7 +1,7 @@
 codeunit 50206 "HISExecute Absence Data Export"
 {
     var
-        HISMgt: Codeunit "HIS Management";
+        HISMgt: Codeunit HISManagement;
         C_NoRecordsFoundError: Label 'No records found for export';
         C_ParameterError: Label 'The Paramter StartDatePar must have a value.';
         C_XMLError: Label 'The imported XML structure could not be transfered.';
@@ -18,13 +18,13 @@ codeunit 50206 "HISExecute Absence Data Export"
         DayLoc: Integer;
         MonthLoc: Integer;
         YearLoc: Integer;
-        StartDayMonth: Text;
-        StartDayYear: Text;
         IncomingRequestLbl: Label 'Incoming Request %1 %2';
-        ServingRequestLbl: Label 'Serving Request in Range %1..%2';
-        RecsExportedLbl: Label '%1 Records exported';
         NoDataLbl: Label 'No Data in Filter %1';
         ParsingErrorLbl: Label 'Error when parsing Data to xml Port';
+        RecsExportedLbl: Label '%1 Records exported';
+        ServingRequestLbl: Label 'Serving Request in Range %1..%2';
+        StartDayMonth: Text;
+        StartDayYear: Text;
     begin
         SAPInterfaceSetupLoc.Get();
         SAPInterfaceSetupLoc.TestField("Accounting Unit");

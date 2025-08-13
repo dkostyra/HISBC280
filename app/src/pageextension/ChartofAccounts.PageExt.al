@@ -1,10 +1,10 @@
-pageextension 50004 "HISChart of Accounts" extends "Chart of Accounts"
+pageextension 50004 HISChartOfAccounts extends "Chart of Accounts"
 {
     layout
     {
         addafter("Default IC Partner G/L Acc. No")
         {
-            field("HISEffort Type Code"; Rec."HISEffort Type Code")
+            field(HISEffortTypeCode; Rec.HISEffortTypeCode)
             {
                 ApplicationArea = All;
                 Caption = 'Effort Type Code';

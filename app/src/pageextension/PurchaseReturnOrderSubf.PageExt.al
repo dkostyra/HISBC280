@@ -1,4 +1,4 @@
-pageextension 50292 "HISPurchase Return Order Subf." extends "Purchase Return Order Subform"
+pageextension 50292 HISPurchaseReturnOrderSubf extends "Purchase Return Order Subform"
 {
     layout
     {

@@ -4,10 +4,7 @@ pageextension 50170 HISCostAccDimensionValuesCOA extends "Cost Acc. Dimension Va
     {
         addafter("Reference Unit Code")
         {
-            field("HISAdmin. Project Code"; Rec."HISAdmin. Project Code")
-            {
-                ApplicationArea = All;
-            }
+            field("HISAdmin. Project Code"; Rec."HISAdmin. Project Code") { ApplicationArea = All; }
         }
     }
 }

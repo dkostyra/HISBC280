@@ -1,4 +1,4 @@
-pageextension 50139 "HISPhysical Inventory Orders" extends "Physical Inventory Orders"
+pageextension 50139 HISPhysicalInventoryOrders extends "Physical Inventory Orders"
 {
     layout
     {
@@ -8,10 +8,7 @@ pageextension 50139 "HISPhysical Inventory Orders" extends "Physical Inventory O
         }
         addafter("Posting Date")
         {
-            field("HISLocation Code"; Rec."Location Code")
-            {
-                ApplicationArea = All;
-            }
+            field("HISLocation Code"; Rec."Location Code") { ApplicationArea = All; }
         }
         addafter("Person Responsible")
         {

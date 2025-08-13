@@ -355,14 +355,13 @@ report 50019 "HISJob Control 2 Excel"
         ValuePercTxt: Label '%1%';
         ActualResultPerc, DateFilter, DateFilterWoStartingDate, ForecastResultPerc, PlanResultPerc : Text;
 
-
     local procedure AddExtEffort(EffortType: Record HISEffortType; PlanAmount: Decimal; ActualAmount: Decimal)
     var
         ForecastCalculations: Codeunit HISForecastCalculations;
     begin
         EffortTypeExternalBuffer.Init();
         EffortTypeExternalBuffer."Entry No." := EntryNo;
-        EffortTypeExternalBuffer.Validate("Effort Type Code", EffortType.Code);
+        EffortTypeExternalBuffer.Validate(EffortTypeCode, EffortType.Code);
 
         EffortTypeExternalBuffer."Plan Total Cost (LCY)" := PlanAmount;
         ForecastCalculations.CalcPriceByQtyTotal(EffortTypeExternalBuffer."Plan Qty.", EffortTypeExternalBuffer."Plan Total Cost (LCY)", EffortTypeExternalBuffer."Plan Unit Cost (LCY)");
@@ -386,7 +385,7 @@ report 50019 "HISJob Control 2 Excel"
     begin
         EffortTypeInternalBuffer.Init();
         EffortTypeInternalBuffer."Entry No." := EntryNo;
-        EffortTypeInternalBuffer.Validate("Effort Type Code", EffortType.Code);
+        EffortTypeInternalBuffer.Validate(EffortTypeCode, EffortType.Code);
 
         EffortTypeInternalBuffer."Plan Qty." := PlanQuantity;
         EffortTypeInternalBuffer."Plan Total Cost (LCY)" := PlanAmount;
@@ -406,7 +405,7 @@ report 50019 "HISJob Control 2 Excel"
     begin
         EffortRangeBuffer.Init();
         EffortRangeBuffer."Entry No." := EntryNo;
-        EffortRangeBuffer.Validate("Effort Range Code", EffortRange.Code);
+        EffortRangeBuffer.Validate(EffortRangeCode, EffortRange.Code);
 
         EffortRangeBuffer."Plan Qty." := PlanQuantity;
         EffortRangeBuffer."Plan Total Cost (LCY)" := PlanAmount;
@@ -426,7 +425,7 @@ report 50019 "HISJob Control 2 Excel"
     begin
         EffortTypeTravelCostBuffer.Init();
         EffortTypeTravelCostBuffer."Entry No." := EntryNo;
-        EffortTypeTravelCostBuffer.Validate("Effort Type Code", EffortType.Code);
+        EffortTypeTravelCostBuffer.Validate(EffortTypeCode, EffortType.Code);
         if not EffortType."Print Amount Only" then
             EffortTypeTravelCostBuffer."Plan Qty." := PlanQuantity;
         EffortTypeTravelCostBuffer."Plan Total Cost (LCY)" := PlanAmount;
@@ -475,7 +474,7 @@ report 50019 "HISJob Control 2 Excel"
     begin
         JobAccScheduleLine.SetRange("Schedule Name", AccScheduleName.Name);
         JobAccScheduleLine.SetFilter("Date Filter", Job.GetFilter("Posting Date Filter"));
-        JobAccScheduleLine.SetRange("HISInclude in Project Control", true);
+        JobAccScheduleLine.SetRange(HISIncludeInProjectControl, true);
         JobAccScheduleLine.SetFilter("Job Filter", Job."No.");
 
         if JobAccScheduleLine.FindSet(false) then
@@ -519,7 +518,7 @@ report 50019 "HISJob Control 2 Excel"
             repeat
                 JobAccScheduleLine.SetRange("Schedule Name", AccScheduleName.Name);
                 JobAccScheduleLine.SetFilter("Date Filter", Job.GetFilter("Posting Date Filter"));
-                JobAccScheduleLine.SetRange("HISInclude in Project Control", true);
+                JobAccScheduleLine.SetRange(HISIncludeInProjectControl, true);
                 JobAccScheduleLine.SetFilter("Job Filter", Job."No.");
                 if JobAccScheduleLine.FindSet(false) then
                     repeat
@@ -547,8 +546,8 @@ report 50019 "HISJob Control 2 Excel"
         HISJobLedgerEntryAdd.SetRange(JobNo, Job."No.");
         HISJobLedgerEntryAdd.SetRange(EntryType, Enum::"Job Journal Line Entry Type"::Usage);
         HISJobLedgerEntryAdd.SetFilter(PostingDate, DateFilter);
-        HISJobLedgerEntryAdd.CalcSums(TotalCostWithOverheadLCY);
-        exit(HISJobLedgerEntryAdd.TotalCostWithOverheadLCY);
+        HISJobLedgerEntryAdd.CalcSums(TotalCostWithOhL2LCY);
+        exit(HISJobLedgerEntryAdd.TotalCostWithOhL2LCY);
     end;
 
     local procedure CalcBonusValueActualLCY(Job: Record Job): Decimal
@@ -562,8 +561,8 @@ report 50019 "HISJob Control 2 Excel"
         HISJobLedgerEntryAdd.SetRange(JobNo, Job."No.");
         HISJobLedgerEntryAdd.SetRange(WorkPackageCode, OutlineAgreementSetup."Work Package Accruals");
         HISJobLedgerEntryAdd.SetFilter(PostingDate, DateFilter);
-        HISJobLedgerEntryAdd.CalcSums(TotalCostWithOverheadLCY);
-        exit(HISJobLedgerEntryAdd.TotalCostWithOverheadLCY);
+        HISJobLedgerEntryAdd.CalcSums(TotalCostWithOhL2LCY);
+        exit(HISJobLedgerEntryAdd.TotalCostWithOhL2LCY);
     end;
 
     local procedure CalcBonusValuePlanLCY(Job: Record Job): Decimal
@@ -619,10 +618,10 @@ report 50019 "HISJob Control 2 Excel"
         KVSPSAJobPSPLine.SetRange(Type, KVSPSAJobPSPLine.Type::"Work Package");
         KVSPSAJobPSPLine.SetFilter("Starting Date", DateFilterWoStartingDate);
         KVSPSAJobPSPLine.SetFilter("Date Filter", DateFilter);
-        KVSPSAJobPSPLine.SetAutoCalcFields(HISBudgetTotalCostWithOhLCY);
+        KVSPSAJobPSPLine.SetAutoCalcFields(HISBudgetTotalCostWithOhL2LCY);
         if KVSPSAJobPSPLine.FindSet(false) then
             repeat
-                TotalValue := TotalValue + KVSPSAJobPSPLine.HISBudgetTotalCostWithOhLCY;
+                TotalValue := TotalValue + KVSPSAJobPSPLine.HISBudgetTotalCostWithOhL2LCY;
             until KVSPSAJobPSPLine.Next() = 0;
     end;
 
@@ -633,7 +632,7 @@ report 50019 "HISJob Control 2 Excel"
         PlannedAmount: Decimal;
     begin
         EffortType.Reset();
-        EffortType.SetRange("Effort Source", EffortType."Effort Source"::External);
+        EffortType.SetRange(EffortSource, Enum::HISEffortSourceType::External);
         if not EffortType.FindSet(false) then
             exit(0);
 
@@ -641,13 +640,13 @@ report 50019 "HISJob Control 2 Excel"
             KVSPSAJobBudgetLine.Reset();
             KVSPSAJobBudgetLine.SetRange("Job No.", Job."No.");
             KVSPSAJobBudgetLine.SetRange(Active, true);
-            KVSPSAJobBudgetLine.SetRange("HISEffort Type Code", EffortType.Code);
+            KVSPSAJobBudgetLine.SetRange(HISEffortTypeCode, EffortType.Code);
             KVSPSAJobBudgetLine.SetFilter("Starting Date", DateFilterWoStartingDate);
-            KVSPSAJobBudgetLine.SetAutoCalcFields(HISBudgetTotalCostWithOhLCY, HISUsageTotalCostWithOhLCY, HISCommitmentWOHLvl2LCY);
+            KVSPSAJobBudgetLine.SetAutoCalcFields(HISBudgetTotalCostWithOhL2LCY, HISUsageTotalCostWithOhL2LCY, HISCommitmentWOHLvl2LCY);
             if KVSPSAJobBudgetLine.FindSet(false) then
                 repeat
                     PlannedAmount :=
-                       KVSPSAJobBudgetLine.HISBudgetTotalCostWithOhLCY - KVSPSAJobBudgetLine.HISUsageTotalCostWithOhLCY - KVSPSAJobBudgetLine.HISCommitmentWOHLvl2LCY;
+                       KVSPSAJobBudgetLine.HISBudgetTotalCostWithOhL2LCY - KVSPSAJobBudgetLine.HISUsageTotalCostWithOhL2LCY - KVSPSAJobBudgetLine.HISCommitmentWOHLvl2LCY;
                     if PlannedAmount > 0 then
                         PlannedCommitRetVal := PlannedCommitRetVal + PlannedAmount;
                 until KVSPSAJobBudgetLine.Next() = 0;
@@ -693,22 +692,24 @@ report 50019 "HISJob Control 2 Excel"
         BudgetLinesPerEffortType.Open();
         while BudgetLinesPerEffortType.Read() do begin
             EffortType.Get(BudgetLinesPerEffortType.Effort_Type_Code);
-            case EffortType."Effort Source" of
+            case EffortType.EffortSource of
                 Enum::HISEffortSourceType::Internal:
                     AddInHouseEffort(
-                      EffortType,
-                      BudgetLinesPerEffortType.Sum_Quantity_Base, BudgetLinesPerEffortType.Sum_Budget_Total_Cost_w_Oh_LCY,  // PlanMenge und PlanEK Betrag
-                      BudgetLinesPerEffortType.Sum_Usage_Qty_Base, BudgetLinesPerEffortType.Sum_Usg_Total_Cost_with_Oh_LCY); // Verbrauch zu Verkaufsbetrag
+                        EffortType,
+                        BudgetLinesPerEffortType.Sum_Quantity_Base, BudgetLinesPerEffortType.Sum_BudgetTotalCostWithOhL2LCY,  // PlanMenge und PlanEK Betrag
+                        BudgetLinesPerEffortType.Sum_Usage_Qty_Base, BudgetLinesPerEffortType.Sum_UsageTotalCostWithOhL2LCY); // Verbrauch zu Verkaufsbetrag
                 Enum::HISEffortSourceType::External:
-                    AddExtEffort(EffortType,
-                      BudgetLinesPerEffortType.Sum_Budget_Total_Cost_w_Oh_LCY,  // PlanEK Betrag
-                      BudgetLinesPerEffortType.Sum_Usg_Total_Cost_with_Oh_LCY); // Verbrauch zu EK Betrag
+                    AddExtEffort(
+                        EffortType,
+                        BudgetLinesPerEffortType.Sum_BudgetTotalCostWithOhL2LCY,  // PlanEK Betrag
+                        BudgetLinesPerEffortType.Sum_UsageTotalCostWithOhL2LCY); // Verbrauch zu EK Betrag
                 Enum::HISEffortSourceType::TravelCost:
-                    AddTravelCosts(EffortType,
-                      BudgetLinesPerEffortType.Sum_Quantity_Base, BudgetLinesPerEffortType.Sum_Budget_Total_Cost_w_Oh_LCY,  // PlanMenge und PlanEK Betrag
-                      BudgetLinesPerEffortType.Sum_Usage_Qty_Base, BudgetLinesPerEffortType.Sum_Usg_Total_Cost_with_Oh_LCY); // Verbrauch zu Verkaufsbetrag
+                    AddTravelCosts(
+                        EffortType,
+                        BudgetLinesPerEffortType.Sum_Quantity_Base, BudgetLinesPerEffortType.Sum_BudgetTotalCostWithOhL2LCY,  // PlanMenge und PlanEK Betrag
+                        BudgetLinesPerEffortType.Sum_Usage_Qty_Base, BudgetLinesPerEffortType.Sum_UsageTotalCostWithOhL2LCY);
                 else
-                    EffortType.TestField("Effort Source");
+                    EffortType.TestField(EffortSource);
             end;
             EntryNo := EntryNo + 1;
         end;
@@ -737,9 +738,9 @@ report 50019 "HISJob Control 2 Excel"
         while PSPLinesPerEffortRange.Read() do begin
             EffortRange.Get(PSPLinesPerEffortRange.Effort_Range_Code);
             AddSoP(
-              EffortRange,
-              PSPLinesPerEffortRange.Sum_Quantity, PSPLinesPerEffortRange.Sum_PSP_Total_Cost_with_Oh_LCY,
-              PSPLinesPerEffortRange.Sum_Usage_Quantity_Base, PSPLinesPerEffortRange.Sum_Usg_Total_Cost_with_Oh_LCY, DateFilterWoStartingDate);
+                EffortRange,
+                PSPLinesPerEffortRange.Sum_Quantity, PSPLinesPerEffortRange.Sum_PSPTotalCostWithOhL2LCY,
+                PSPLinesPerEffortRange.Sum_Usage_Quantity_Base, PSPLinesPerEffortRange.Sum_UsageTotalCostWithOhL2LCY, DateFilterWoStartingDate);
             EntryNo := EntryNo + 1;
         end;
     end;
@@ -972,7 +973,7 @@ report 50019 "HISJob Control 2 Excel"
     begin
         JobAccScheduleLine.SetRange("Schedule Name", AccScheduleName.Name);
         JobAccScheduleLine.SetFilter("Date Filter", Job.GetFilter("Posting Date Filter"));
-        JobAccScheduleLine.SetRange("HISInclude in Project Control", true);
+        JobAccScheduleLine.SetRange(HISIncludeInProjectControl, true);
         JobAccScheduleLine.SetFilter("Job Filter", Job."No.");
         if JobAccScheduleLine.FindSet(false) then
             repeat
@@ -1005,7 +1006,7 @@ report 50019 "HISJob Control 2 Excel"
             repeat
                 JobAccScheduleLine.SetRange("Schedule Name", AccScheduleName.Name);
                 JobAccScheduleLine.SetFilter("Date Filter", Job.GetFilter("Posting Date Filter"));
-                JobAccScheduleLine.SetRange("HISInclude in Project Control", true);
+                JobAccScheduleLine.SetRange(HISIncludeInProjectControl, true);
                 JobAccScheduleLine.SetFilter("Job Filter", Job."No.");
                 if JobAccScheduleLine.FindSet(false) then
                     repeat

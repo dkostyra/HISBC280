@@ -1,4 +1,4 @@
-tableextension 50142 "HISKVSPSAHR Cockpit Setup" extends "KVSPSAHR Cockpit Setup"
+tableextension 50142 HISKVSPSAHRCockpitSetup extends "KVSPSAHR Cockpit Setup"
 {
     fields
     {
@@ -12,7 +12,7 @@ tableextension 50142 "HISKVSPSAHR Cockpit Setup" extends "KVSPSAHR Cockpit Setup
             Caption = 'Use No. from Employee for Resource';
             DataClassification = CustomerContent;
         }
-        field(50610; "HISDefault Effort Type Code"; Code[20])
+        field(50610; HISDefaultEffortTypeCode; Code[20])
         {
             Caption = 'Default Effort Type Code';
             DataClassification = CustomerContent;

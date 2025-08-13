@@ -1,4 +1,4 @@
-tableextension 50208 "HISKVSPSA Job Account Entry" extends "KVSPSA Job Account Entry"
+tableextension 50208 HISKVSPSAJobAccountEntry extends "KVSPSA Job Account Entry"
 {
     [InherentPermissions(PermissionObjectType::TableData, Database::HISJobAccountEntryAdd, 'IM')]
     procedure GetAdditionEntry(var JobAccountEntryAdd: Record HISJobAccountEntryAdd);

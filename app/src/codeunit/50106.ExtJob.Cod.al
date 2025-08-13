@@ -1,7 +1,7 @@
 codeunit 50106 "HISExt. Job"
 {
     var
-        HISMgt: Codeunit "HIS Management";
+        HISMgt: Codeunit HISManagement;
 
     local procedure BlockPSP(JobNoPar: Code[20])
     var
@@ -14,6 +14,32 @@ codeunit 50106 "HISExt. Job"
                 PSAJobPSPHeaderLoc.Validate(Blocked, true);
                 PSAJobPSPHeaderLoc.Modify();
             until PSAJobPSPHeaderLoc.Next() = 0;
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::Job, OnAfterValidateEvent, "KVSPSAClosing Invoice created", false, false)]
+    local procedure BlockPSPAfterClosingInvoiceCreated(var Rec: Record Job; var xRec: Record Job; CurrFieldNo: Integer)
+    begin
+        if Rec."KVSPSAClosing Invoice created" then
+            BlockPSP(Rec."No.");
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSACreate Job With Template", KVSPSAOnCopyFieldsFromTemplate, '', false, false)]
+    local procedure CopyFieldsFromTemplateOnJobCreation(var Job: Record Job; var JobTemplate: Record "KVSPSAJob Template")
+    begin
+        Job."HISIndividual Field Caption 1" := JobTemplate."HISIndividual Field Caption 1";
+        Job."HISIndividual Field Value 1" := JobTemplate."HISIndividual Field Value 1";
+        Job."HISIndividual Field Caption 2" := JobTemplate."HISIndividual Field Caption 2";
+        Job."HISIndividual Field Value 2" := JobTemplate."HISIndividual Field Value 2";
+        Job."HISIndividual Field Caption 3" := JobTemplate."HISIndividual Field Caption 3";
+        Job."HISIndividual Field Value 3" := JobTemplate."HISIndividual Field Value 3";
+        Job."HISIndividual Field Caption 4" := JobTemplate."HISIndividual Field Caption 4";
+        Job."HISIndividual Field Value 4" := JobTemplate."HISIndividual Field Value 4";
+        Job."HISIndividual Field Caption 5" := JobTemplate."HISIndividual Field Caption 5";
+        Job."HISIndividual Field Value 5" := JobTemplate."HISIndividual Field Value 5";
+        Job."HISIndividual Field Caption 6" := JobTemplate."HISIndividual Field Caption 6";
+        Job."HISIndividual Field Value 6" := JobTemplate."HISIndividual Field Value 6";
+        Job.Validate("HISOutline Agreement No.", JobTemplate."HISOutline Agreement No.");
+        Job."KVSPSAResponsibility Center" := JobTemplate."HISResponsibility Center";
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Jobs Setup", KVSPSAOnGetEnableStateChangeAfterClosingInvoice, '', false, false)]
@@ -45,35 +71,9 @@ codeunit 50106 "HISExt. Job"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAEntryChangingManagement, KVSPSAOnAfterUpdatePSPLineFromJob, '', false, false)]
     local procedure UpdateDocsAfterUpdatePSPLineFromJob(Job: Record Job; FromDelete: Boolean; DefaultDimension: Record "Default Dimension"; UserQuestion: Boolean; ExistingData: Boolean; ChangePSPDim: Boolean)
     var
-        HISManagement: Codeunit "HIS Management";
+        HISManagement: Codeunit HISManagement;
     begin
         HISManagement.UpdateDocsFromJob(Job, FromDelete, DefaultDimension, UserQuestion);
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::Job, OnAfterValidateEvent, "KVSPSAClosing Invoice created", false, false)]
-    local procedure BlockPSPAfterClosingInvoiceCreated(var Rec: Record Job; var xRec: Record Job; CurrFieldNo: Integer)
-    begin
-        if Rec."KVSPSAClosing Invoice created" then
-            BlockPSP(Rec."No.");
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSACreate Job With Template", KVSPSAOnCopyFieldsFromTemplate, '', false, false)]
-    local procedure CopyFieldsFromTemplateOnJobCreation(var Job: Record Job; var JobTemplate: Record "KVSPSAJob Template")
-    begin
-        Job."HISIndividual Field Caption 1" := JobTemplate."HISIndividual Field Caption 1";
-        Job."HISIndividual Field Value 1" := JobTemplate."HISIndividual Field Value 1";
-        Job."HISIndividual Field Caption 2" := JobTemplate."HISIndividual Field Caption 2";
-        Job."HISIndividual Field Value 2" := JobTemplate."HISIndividual Field Value 2";
-        Job."HISIndividual Field Caption 3" := JobTemplate."HISIndividual Field Caption 3";
-        Job."HISIndividual Field Value 3" := JobTemplate."HISIndividual Field Value 3";
-        Job."HISIndividual Field Caption 4" := JobTemplate."HISIndividual Field Caption 4";
-        Job."HISIndividual Field Value 4" := JobTemplate."HISIndividual Field Value 4";
-        Job."HISIndividual Field Caption 5" := JobTemplate."HISIndividual Field Caption 5";
-        Job."HISIndividual Field Value 5" := JobTemplate."HISIndividual Field Value 5";
-        Job."HISIndividual Field Caption 6" := JobTemplate."HISIndividual Field Caption 6";
-        Job."HISIndividual Field Value 6" := JobTemplate."HISIndividual Field Value 6";
-        Job.Validate("HISOutline Agreement No.", JobTemplate."HISOutline Agreement No.");
-        Job."KVSPSAResponsibility Center" := JobTemplate."HISResponsibility Center";
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Job, OnAfterValidateEvent, "KVSPSAResponsibility Center", false, false)]

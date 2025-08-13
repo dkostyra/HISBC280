@@ -1,4 +1,4 @@
-tableextension 50161 "HISKVSPSAG/L Integration Code" extends "KVSPSAG/L Integration Code"
+tableextension 50161 HISKVSPSAGLIntegrationCode extends "KVSPSAG/L Integration Code"
 {
     fields
     {

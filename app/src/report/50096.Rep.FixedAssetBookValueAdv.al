@@ -1,4 +1,4 @@
-report 50096 "Fixed Asset - Book Value Adv."
+report 50096 HISFixedAssetBookValueAdv
 {
     ApplicationArea = All;
     Caption = 'Fixed Asset - Book Value Adv.';

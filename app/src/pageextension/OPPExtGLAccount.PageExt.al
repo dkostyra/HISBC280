@@ -1,10 +1,10 @@
-pageextension 50633 "HISOPP Ext. G/L Account" extends "OPP Ext. G/L Account"
+pageextension 50633 HISOPPExtGLAccount extends "OPP Ext. G/L Account"
 {
     layout
     {
         addafter("OPP Acc. Schedule Line 3")
         {
-            field("HISEffort Type Code"; Rec."HISEffort Type Code")
+            field(HISEffortTypeCode; Rec.HISEffortTypeCode)
             {
                 ApplicationArea = All;
                 Visible = false;

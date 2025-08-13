@@ -1,17 +1,11 @@
-pageextension 50080 "HISGeneral Posting Setup Card" extends "General Posting Setup Card"
+pageextension 50080 HISGeneralPostingSetupCard extends "General Posting Setup Card"
 {
     layout
     {
         addafter("Inventory Adjmt. Account")
         {
-            field(HISRevaluationInvAdjmtAcc; Rec.HISRevaluationInvAdjmtAcc)
-            {
-                ApplicationArea = All;
-            }
-            field(HISPhysInventoryAdjmtAccount; Rec.HISPhysInventoryAdjmtAccount)
-            {
-                ApplicationArea = All;
-            }
+            field(HISRevaluationInvAdjmtAcc; Rec.HISRevaluationInvAdjmtAcc) { ApplicationArea = All; }
+            field(HISPhysInventoryAdjmtAccount; Rec.HISPhysInventoryAdjmtAccount) { ApplicationArea = All; }
         }
         addafter(Inventory)
         {
@@ -19,14 +13,8 @@ pageextension 50080 "HISGeneral Posting Setup Card" extends "General Posting Set
             {
                 Caption = 'Manufacturing';
                 Visible = PostInvAdjmtAccountsVisible;
-                field(HISDirectCostCapacityAccount; Rec.HISDirectCostCapacityAccount)
-                {
-                    ApplicationArea = All;
-                }
-                field("HISOverhead Capacity Account"; Rec."HISOverhead Capacity Account")
-                {
-                    ApplicationArea = All;
-                }
+                field(HISDirectCostCapacityAccount; Rec.HISDirectCostCapacityAccount) { ApplicationArea = All; }
+                field("HISOverhead Capacity Account"; Rec."HISOverhead Capacity Account") { ApplicationArea = All; }
             }
         }
     }

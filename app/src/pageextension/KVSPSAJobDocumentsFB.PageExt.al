@@ -4,10 +4,7 @@ pageextension 50207 HISKVSPSAJobDocumentsFB extends "KVSPSAJob Documents FB"
     {
         addafter(PurchOrderNumber)
         {
-            field(HISNoOfArchivedPurchOrders; Rec.HISNoOfArchivedPurchOrders)
-            {
-                ApplicationArea = All;
-            }
+            field(HISNoOfArchivedPurchOrders; Rec.HISNoOfArchivedPurchOrders) { ApplicationArea = All; }
         }
     }
 }

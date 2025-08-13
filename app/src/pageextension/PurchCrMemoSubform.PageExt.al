@@ -1,4 +1,4 @@
-pageextension 50044 "HISPurch. Cr. Memo Subform" extends "Purch. Cr. Memo Subform"
+pageextension 50044 HISPurchCrMemoSubform extends "Purch. Cr. Memo Subform"
 {
     layout
     {
@@ -12,10 +12,7 @@ pageextension 50044 "HISPurch. Cr. Memo Subform" extends "Purch. Cr. Memo Subfor
         }
         addafter(ShortcutDimCode8)
         {
-            field("HISPurch. Account"; Rec."HISPurch. Account")
-            {
-                ApplicationArea = All;
-            }
+            field("HISPurch. Account"; Rec."HISPurch. Account") { ApplicationArea = All; }
 
             field(HISAdvance; Rec.KVSADVAdvance)
             {
@@ -56,8 +53,8 @@ pageextension 50044 "HISPurch. Cr. Memo Subform" extends "Purch. Cr. Memo Subfor
                 {
                     ApplicationArea = All;
                     Caption = 'Keep Description';
-                    ToolTip = 'Saves the value, so that the user is not asked if the purchase lines have to be recreated.';
                     Image = Description;
+                    ToolTip = 'Saves the value, so that the user is not asked if the purchase lines have to be recreated.';
                     trigger OnAction()
                     var
                         SingleInstanceManagement: Codeunit HISSingleInstanceManagement;
@@ -69,8 +66,8 @@ pageextension 50044 "HISPurch. Cr. Memo Subform" extends "Purch. Cr. Memo Subfor
                 {
                     ApplicationArea = All;
                     Caption = 'Overwrite Description';
-                    ToolTip = 'Saves the value, so that the user is not asked if the purchase lines have to be recreated.';
                     Image = UpdateDescription;
+                    ToolTip = 'Saves the value, so that the user is not asked if the purchase lines have to be recreated.';
 
                     trigger OnAction()
                     var

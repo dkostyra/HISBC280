@@ -4,7 +4,7 @@ pageextension 50239 HISKVSPSAHRCockpit extends "KVSPSAHR Cockpit"
     {
         addlast(Group)
         {
-            field("HISEffort Type Code"; Rec."HISEffort Type Code")
+            field(HISEffortTypeCode; Rec.HISEffortTypeCode)
             {
                 ApplicationArea = All;
                 Visible = false;

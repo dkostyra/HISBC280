@@ -11,7 +11,7 @@ table 50611 HISJobReportingBuffer
             Caption = 'Entry No.';
             Editable = false;
         }
-        field(10; "Effort Type Code"; Code[20])
+        field(10; EffortTypeCode; Code[20])
         {
             Caption = 'Effort Type Code';
             TableRelation = HISEffortType;
@@ -20,9 +20,9 @@ table 50611 HISJobReportingBuffer
             var
                 EffortType: Record HISEffortType;
             begin
-                if Rec."Effort Type Code" <> '' then begin
-                    EffortType.Get(Rec."Effort Type Code");
-                    case EffortType."Effort Source" of
+                if Rec.EffortTypeCode <> '' then begin
+                    EffortType.Get(Rec.EffortTypeCode);
+                    case EffortType.EffortSource of
                         Enum::HISEffortSourceType::Internal:
                             Rec.Type := Enum::HISPerformanceType::InHouseEffort;
                         Enum::HISEffortSourceType::External:
@@ -30,16 +30,14 @@ table 50611 HISJobReportingBuffer
                         Enum::HISEffortSourceType::TravelCost:
                             Rec.Type := Enum::HISPerformanceType::TravelCost;
                         else
-                            EffortType.TestField("Effort Source");
+                            EffortType.TestField(EffortSource);
                     end;
                     Rec.Description := EffortType.Description;
                     Rec.Sequence := EffortType.Sequence;
                 end;
-
-
             end;
         }
-        field(11; "Effort Range Code"; Code[20])
+        field(11; EffortRangeCode; Code[20])
         {
             Caption = 'Effort Range Code';
             TableRelation = HISEffortRange;
@@ -48,8 +46,8 @@ table 50611 HISJobReportingBuffer
             var
                 EffortRange: Record HISEffortRange;
             begin
-                if Rec."Effort Range Code" <> '' then begin
-                    EffortRange.Get(Rec."Effort Range Code");
+                if Rec.EffortRangeCode <> '' then begin
+                    EffortRange.Get(Rec.EffortRangeCode);
                     Rec.Type := Enum::HISPerformanceType::SectionOfPerformance;
                     Rec.Description := EffortRange.Description;
                     Rec.Sequence := EffortRange.Sequence;

@@ -18,18 +18,12 @@ pageextension 50619 HISaWFToDoTemplateCard extends "aWF - To-do Template Card"
         }
         addafter("Condition Description")
         {
-            field(HISShowInNotes1; Rec."HISShow in Notes")
-            {
-                ApplicationArea = All;
-            }
-            group("HISManual Completion")
+            field(HISShowInNotes1; Rec."HISShow in Notes") { ApplicationArea = All; }
+            group(HISManualCompletion)
             {
                 Caption = 'Manual Completion';
                 Visible = Rec.Type = Rec.Type::"Manual Completion";
-                field(HISShowInNotes2; Rec."HISShow in Notes")
-                {
-                    ApplicationArea = All;
-                }
+                field(HISShowInNotes2; Rec."HISShow in Notes") { ApplicationArea = All; }
             }
         }
     }

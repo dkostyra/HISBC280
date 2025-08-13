@@ -1,4 +1,4 @@
-pageextension 50104 "HISPosted Assembly Orders" extends "Posted Assembly Orders"
+pageextension 50104 HISPostedAssemblyOrders extends "Posted Assembly Orders"
 {
     actions
     {

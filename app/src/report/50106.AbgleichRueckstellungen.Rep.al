@@ -1,10 +1,10 @@
-report 50106 "HISAbgleich Rueckstellungen"
+report 50106 HISReconciliationAccrual
 {
     ApplicationArea = All;
-    UsageCategory = None;
     Caption = 'Abgleich Rueckstellungen Alt';
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/AbgleichRueckstellungen.rdlc';
+    UsageCategory = None;
 
     dataset
     {

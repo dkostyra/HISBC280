@@ -40,10 +40,7 @@ pageextension 50069 "HISJob Journal" extends "Job Journal"
         }
         addafter(Description)
         {
-            field("HISDescription 2"; Rec."Description 2")
-            {
-                ApplicationArea = All;
-            }
+            field("HISDescription 2"; Rec."Description 2") { ApplicationArea = All; }
         }
     }
     actions

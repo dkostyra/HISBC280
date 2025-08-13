@@ -1,4 +1,4 @@
-tableextension 50103 "HISReturn Shipment Header" extends "Return Shipment Header"
+tableextension 50103 HISReturnShipmentHeader extends "Return Shipment Header"
 {
     fields
     {

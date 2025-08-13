@@ -25,7 +25,8 @@ page 50005 HISJobLedgerEntryAdd
                 field(SalesOverheadLCY; Rec.SalesOverheadLCY) { }
                 field(RiskOverheadLCY; Rec.RiskOverheadLCY) { }
                 field(InterestOverheadLCY; Rec.InterestOverheadLCY) { }
-                field(TotalCostWithOverheadLCY; Rec.TotalCostWithOverheadLCY) { }
+                field(TotalCostWithOhL1LCY; Rec.TotalCostWithOhL1LCY) { }
+                field(TotalCostWithOhL2LCY; Rec.TotalCostWithOhL2LCY) { }
                 field(BudgetLineNo; Rec.BudgetLineNo) { }
                 field(JobAccountNo; Rec.JobAccountNo) { }
                 field(WorkPackageCode; Rec.WorkPackageCode) { }

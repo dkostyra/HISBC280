@@ -2,11 +2,10 @@ page 50095 HISDistricts
 {
     ApplicationArea = All;
     Caption = 'Districts';
+    Editable = true;
     PageType = List;
     SourceTable = HISDistrict;
     UsageCategory = Administration;
-    Editable = true;
-
 
     layout
     {
@@ -14,18 +13,9 @@ page 50095 HISDistricts
         {
             repeater(General)
             {
-                field("Code"; Rec."Code")
-                {
-                    ApplicationArea = All;
-                }
-                field(Name; Rec.Name)
-                {
-                    ApplicationArea = All;
-                }
-                field(County; Rec.County)
-                {
-                    ApplicationArea = All;
-                }
+                field("Code"; Rec."Code") { }
+                field(Name; Rec.Name) { }
+                field(County; Rec.County) { }
             }
         }
     }

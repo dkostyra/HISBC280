@@ -1,4 +1,4 @@
-pageextension 50043 "HISPurchase Quote Subform" extends "Purchase Quote Subform"
+pageextension 50043 HISPurchaseQuoteSubform extends "Purchase Quote Subform"
 {
     layout
     {
@@ -24,10 +24,7 @@ pageextension 50043 "HISPurchase Quote Subform" extends "Purchase Quote Subform"
         }
         addafter(Description)
         {
-            field("HISDescription 2"; Rec."Description 2")
-            {
-                ApplicationArea = All;
-            }
+            field("HISDescription 2"; Rec."Description 2") { ApplicationArea = All; }
         }
         addafter("Location Code")
         {
@@ -49,14 +46,8 @@ pageextension 50043 "HISPurchase Quote Subform" extends "Purchase Quote Subform"
         }
         addafter(ShortcutDimCode8)
         {
-            field("HISGen. Prod. Posting Group"; Rec."Gen. Prod. Posting Group")
-            {
-                ApplicationArea = All;
-            }
-            field("HISPurch. Account"; Rec."HISPurch. Account")
-            {
-                ApplicationArea = All;
-            }
+            field("HISGen. Prod. Posting Group"; Rec."Gen. Prod. Posting Group") { ApplicationArea = All; }
+            field("HISPurch. Account"; Rec."HISPurch. Account") { ApplicationArea = All; }
         }
     }
 }

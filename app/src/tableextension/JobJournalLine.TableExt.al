@@ -1,4 +1,4 @@
-tableextension 50044 "HISJob Journal Line" extends "Job Journal Line"
+tableextension 50044 HISJobJournalLine extends "Job Journal Line"
 {
     fields
     {

@@ -1,10 +1,10 @@
-report 50087 "HWS_Unp. Phys. Invt. Recording"
+report 50087 HISHWSUnpPhysInvtRecording
 {
     ApplicationArea = All;
-    UsageCategory = ReportsAndAnalysis;
     Caption = 'Phys. Invt. Recording';
     DefaultLayout = RDLC;
     RDLCLayout = './HWSUnpPhysInvtRecording.rdlc';
+    UsageCategory = ReportsAndAnalysis;
 
     dataset
     {
@@ -132,8 +132,6 @@ report 50087 "HWS_Unp. Phys. Invt. Recording"
     requestpage
     {
         SaveValues = true;
-
-        actions { }
     }
 
     labels

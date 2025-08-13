@@ -1,10 +1,10 @@
-pageextension 50097 "HISChart of Accounts (G/L)" extends "Chart of Accounts (G/L)"
+pageextension 50097 HISChartOfAccountsGL extends "Chart of Accounts (G/L)"
 {
     layout
     {
         addafter("Consol. Credit Acc.")
         {
-            field("HISEffort Type Code"; Rec."HISEffort Type Code")
+            field(HISEffortTypeCode; Rec.HISEffortTypeCode)
             {
                 ApplicationArea = All;
                 Visible = false;

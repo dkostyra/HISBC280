@@ -1,4 +1,4 @@
-codeunit 50112 "Ext. PSA Job PSP Line Template"
+codeunit 50112 HISExtPSAJobPSPLineTemplate
 {
     [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job PSP Line Template", OnAfterValidateEvent, "No.", false, false)]
     local procedure TransferInfoFromWorkPackageAfterValidateNo(var Rec: Record "KVSPSA Job PSP Line Template"; var xRec: Record "KVSPSA Job PSP Line Template"; CurrFieldNo: Integer)

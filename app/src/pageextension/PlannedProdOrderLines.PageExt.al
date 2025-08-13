@@ -4,10 +4,7 @@ pageextension 50040 HISPlannedProdOrderLines extends "Planned Prod. Order Lines"
     {
         addlast(Control1)
         {
-            field("HISKVSPSATo-Do No."; Rec."HISKVSPSATo-Do No.")
-            {
-                ApplicationArea = All;
-            }
+            field("HISKVSPSATo-Do No."; Rec."HISKVSPSATo-Do No.") { ApplicationArea = All; }
         }
     }
 }

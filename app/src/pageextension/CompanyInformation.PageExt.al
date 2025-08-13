@@ -1,4 +1,4 @@
-pageextension 50001 "HISCompany Information" extends "Company Information"
+pageextension 50001 HISCompanyInformation extends "Company Information"
 {
     layout
     {
@@ -10,18 +10,9 @@ pageextension 50001 "HISCompany Information" extends "Company Information"
             {
                 ApplicationArea = All;
             }
-            field("HISHouse Number"; Rec."HISHouse Number")
-            {
-                ApplicationArea = All;
-            }
-            field("HISFloor Number"; Rec."HISFloor Number")
-            {
-                ApplicationArea = All;
-            }
-            field("HISRoom Number"; Rec."HISRoom Number")
-            {
-                ApplicationArea = All;
-            }
+            field("HISHouse Number"; Rec."HISHouse Number") { ApplicationArea = All; }
+            field("HISFloor Number"; Rec."HISFloor Number") { ApplicationArea = All; }
+            field("HISRoom Number"; Rec."HISRoom Number") { ApplicationArea = All; }
         }
         addlast(KVSKBADocumentsGroup)
         {
@@ -29,42 +20,15 @@ pageextension 50001 "HISCompany Information" extends "Company Information"
             {
                 Caption = 'HIS Document Settings', Comment = 'HIS Belegeinstellungen';
 
-                field(HISMasterDocLayoutVariant; Rec.HISMasterDocLayoutVariant)
-                {
-                    ApplicationArea = All;
-                }
-                field(HISMasterDocFooterVariant; Rec.HISMasterDocFooterVariant)
-                {
-                    ApplicationArea = All;
-                }
-                field(HISMasterDocLogoPaddingLeft; Rec.HISMasterDocLogoPaddingLeft)
-                {
-                    ApplicationArea = All;
-                }
-                field(HISPurchOrderHeaderExtTextCode; Rec.HISPurchOrderHeaderExtTextCode)
-                {
-                    ApplicationArea = All;
-                }
-                field(HISPurchOrderFooterExtTextCode; Rec.HISPurchOrderFooterExtTextCode)
-                {
-                    ApplicationArea = All;
-                }
-                field(HISHideCompanyAddress; Rec.HISHideCompanyAddress)
-                {
-                    ApplicationArea = All;
-                }
-                field(HISHideVATInfoInDocLines; Rec.HISHideVATInfoInDocLines)
-                {
-                    ApplicationArea = All;
-                }
-                field(HISEnableAdvEntriesOnInv; Rec.HISEnableAdvEntriesOnInv)
-                {
-                    ApplicationArea = All;
-                }
-                field(HISPrintAddAddrBeforeDocLine; Rec.HISPrintAddAddrBeforeDocLine)
-                {
-                    ApplicationArea = All;
-                }
+                field(HISMasterDocLayoutVariant; Rec.HISMasterDocLayoutVariant) { ApplicationArea = All; }
+                field(HISMasterDocFooterVariant; Rec.HISMasterDocFooterVariant) { ApplicationArea = All; }
+                field(HISMasterDocLogoPaddingLeft; Rec.HISMasterDocLogoPaddingLeft) { ApplicationArea = All; }
+                field(HISPurchOrderHeaderExtTextCode; Rec.HISPurchOrderHeaderExtTextCode) { ApplicationArea = All; }
+                field(HISPurchOrderFooterExtTextCode; Rec.HISPurchOrderFooterExtTextCode) { ApplicationArea = All; }
+                field(HISHideCompanyAddress; Rec.HISHideCompanyAddress) { ApplicationArea = All; }
+                field(HISHideVATInfoInDocLines; Rec.HISHideVATInfoInDocLines) { ApplicationArea = All; }
+                field(HISEnableAdvEntriesOnInv; Rec.HISEnableAdvEntriesOnInv) { ApplicationArea = All; }
+                field(HISPrintAddAddrBeforeDocLine; Rec.HISPrintAddAddrBeforeDocLine) { ApplicationArea = All; }
             }
         }
     }
@@ -92,18 +56,26 @@ pageextension 50001 "HISCompany Information" extends "Company Information"
         }
         addlast(Category_Process)
         {
-            actionref(HISCompanyLocations_Promoted; HISCompanyLocations)
-            {
-            }
+            actionref(HISCompanyLocations_Promoted; HISCompanyLocations) { }
         }
     }
+
+    local procedure UpdateReportSelection(ReportUsage: Enum Microsoft.Foundation.Reporting."Report Selection Usage"; ReportID: Integer)
+    var
+        ReportSelection: Record "Report Selections";
+    begin
+        ReportSelection.SetRange(Usage, ReportUsage);
+        if ReportSelection.FindFirst() then begin
+            ReportSelection.Validate("Report ID", ReportID);
+            ReportSelection.Modify();
+        end;
+    end;
+
     local procedure UpdateReportSelections(): Code[250]
     var
-
-
         ReportUsage: Enum Microsoft.Foundation.Reporting."Report Selection Usage";
     begin
-        if not confirm('Do you really want to set Master Layouts to all Report Usages?') then
+        if not Confirm('Do you really want to set Master Layouts to all Report Usages?') then
             exit;
         UpdateReportSelection(ReportUsage::KVSPSAPostedJobShipment, 5026248);
         UpdateReportSelection(ReportUsage::KVSPSAJobShipment, 5026249);
@@ -140,19 +112,5 @@ pageextension 50001 "HISCompany Information" extends "Company Information"
         UpdateReportSelection(ReportUsage::"Pro Forma S. Invoice", 5048923);
         UpdateReportSelection(ReportUsage::"KVSADVS.Adv.Cr.Memo", 5048925);
         UpdateReportSelection(ReportUsage::HISSalesProFormaCreditMemo, 5048925);
-
-
-    end;
-
-    local procedure UpdateReportSelection(ReportUsage: Enum Microsoft.Foundation.Reporting."Report Selection Usage"; ReportID: integer)
-    var
-        ReportSelection: Record "Report Selections";
-    begin
-        ReportSelection.setrange(Usage, ReportUsage);
-        if ReportSelection.FindFirst() then begin
-            ReportSelection.Validate("Report ID", ReportID);
-            ReportSelection.Modify();
-        end;
-
     end;
 }

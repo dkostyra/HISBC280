@@ -4,12 +4,6 @@ enum 50028 HISPartnerType
     Extensible = true;
     // Used in Outline Agreement and Guarantee Statements
 
-    value(0; Customer)
-    {
-        Caption = 'Customer';
-    }
-    value(1; Vendor)
-    {
-        Caption = 'Vendor';
-    }
+    value(0; Customer) { Caption = 'Customer'; }
+    value(1; Vendor) { Caption = 'Vendor'; }
 }

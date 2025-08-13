@@ -4,10 +4,7 @@ pageextension 50276 HISKVSKBAValidCommisionRates extends KVSKBAValidCommisionRat
     {
         addafter("Salesperson Code")
         {
-            field("HISJob Commission"; Rec."HISJob Commission")
-            {
-                ApplicationArea = All;
-            }
+            field("HISJob Commission"; Rec."HISJob Commission") { ApplicationArea = All; }
         }
     }
 }

@@ -1,4 +1,4 @@
-pageextension 50651 "HISCDC Get Order Lines" extends "CDC Get Order Lines"
+pageextension 50651 HISCDCGetOrderLines extends "CDC Get Order Lines"
 {
     Editable = true;
 
@@ -50,10 +50,7 @@ pageextension 50651 "HISCDC Get Order Lines" extends "CDC Get Order Lines"
         }
         addafter(Quantity)
         {
-            field("HISActual Quantity"; Rec."HISActual Quantity")
-            {
-                ApplicationArea = All;
-            }
+            field("HISActual Quantity"; Rec."HISActual Quantity") { ApplicationArea = All; }
         }
     }
 }

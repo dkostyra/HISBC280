@@ -1,4 +1,4 @@
-pageextension 50037 "HISJob Card" extends "Job Card"
+pageextension 50037 HISJobCard extends "Job Card"
 {
     layout
     {
@@ -43,10 +43,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                         CurrPage.Update(true);
                 end;
             }
-            field("HISIndividual Field Value 1"; Rec."HISIndividual Field Value 1")
-            {
-                ApplicationArea = All;
-            }
+            field("HISIndividual Field Value 1"; Rec."HISIndividual Field Value 1") { ApplicationArea = All; }
             field("HISIndividual Field Caption 2"; Rec."HISIndividual Field Caption 2")
             {
                 ApplicationArea = All;
@@ -57,10 +54,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                         CurrPage.Update(true);
                 end;
             }
-            field("HISIndividual Field Value 2"; Rec."HISIndividual Field Value 2")
-            {
-                ApplicationArea = All;
-            }
+            field("HISIndividual Field Value 2"; Rec."HISIndividual Field Value 2") { ApplicationArea = All; }
             field("HISIndividual Field Caption 3"; Rec."HISIndividual Field Caption 3")
             {
                 ApplicationArea = All;
@@ -71,10 +65,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                         CurrPage.Update(true);
                 end;
             }
-            field("HISIndividual Field Value 3"; Rec."HISIndividual Field Value 3")
-            {
-                ApplicationArea = All;
-            }
+            field("HISIndividual Field Value 3"; Rec."HISIndividual Field Value 3") { ApplicationArea = All; }
             field("HISIndividual Field Caption 4"; Rec."HISIndividual Field Caption 4")
             {
                 ApplicationArea = All;
@@ -85,10 +76,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                         CurrPage.Update(true);
                 end;
             }
-            field("HISIndividual Field Value 4"; Rec."HISIndividual Field Value 4")
-            {
-                ApplicationArea = All;
-            }
+            field("HISIndividual Field Value 4"; Rec."HISIndividual Field Value 4") { ApplicationArea = All; }
             field("HISIndividual Field Caption 5"; Rec."HISIndividual Field Caption 5")
             {
                 ApplicationArea = All;
@@ -99,10 +87,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                         CurrPage.Update(true);
                 end;
             }
-            field("HISIndividual Field Value 5"; Rec."HISIndividual Field Value 5")
-            {
-                ApplicationArea = All;
-            }
+            field("HISIndividual Field Value 5"; Rec."HISIndividual Field Value 5") { ApplicationArea = All; }
             field("HISIndividual Field Caption 6"; Rec."HISIndividual Field Caption 6")
             {
                 ApplicationArea = All;
@@ -113,49 +98,31 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                         CurrPage.Update(true);
                 end;
             }
-            field("HISIndividual Field Value 6"; Rec."HISIndividual Field Value 6")
-            {
-                ApplicationArea = All;
-            }
+            field("HISIndividual Field Value 6"; Rec."HISIndividual Field Value 6") { ApplicationArea = All; }
         }
         addlast("Invoice and Shipping")
         {
-            field(HISPartialFinalInvAgreement; Rec.HISPartialFinalInvAgreement)
-            {
-                ApplicationArea = All;
-            }
+            field(HISPartialFinalInvAgreement; Rec.HISPartialFinalInvAgreement) { ApplicationArea = All; }
         }
         addafter(Status)
         {
-            field("HISJob Loss Reason Code"; Rec."HISJob Loss Reason Code")
-            {
-                ApplicationArea = All;
-            }
+            field("HISJob Loss Reason Code"; Rec."HISJob Loss Reason Code") { ApplicationArea = All; }
             field("HISJob Loss Reason Description"; Rec."HISJob Loss Reason Description")
             {
                 ApplicationArea = All;
                 DrillDown = false;
             }
-            field("HISFinal Invoice Created"; Rec."HISFinal Invoice Created")
-            {
-                ApplicationArea = All;
-            }
-            field("HISDeactivated with Cl. Invoice"; Rec."HISDeactivated with Cl Invoice")
-            {
-                ApplicationArea = All;
-            }
+            field("HISFinal Invoice Created"; Rec."HISFinal Invoice Created") { ApplicationArea = All; }
+            field("HISDeactivated with Cl. Invoice"; Rec."HISDeactivated with Cl Invoice") { ApplicationArea = All; }
         }
         addlast(content)
         {
-            group(HISHoermann)
+            group(HISHoermannFieldGrp)
             {
                 Caption = 'Hörmann', Locked = true;
                 Editable = KVSPSAGlobalAllFieldsEditable;
 
-                field("HISBusiness Area"; Rec."HISBusiness Area")
-                {
-                    ApplicationArea = All;
-                }
+                field("HISBusiness Area"; Rec."HISBusiness Area") { ApplicationArea = All; }
                 field("HISOutline Agreement No."; Rec."HISOutline Agreement No.")
                 {
                     ApplicationArea = All;
@@ -165,105 +132,39 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                         CurrPage.SaveRecord();
                     end;
                 }
-                field("HISJob Posting in Quote"; Rec."HISJob Posting in Quote")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISCredit Booking"; Rec."HISCredit Booking")
-                {
-                    ApplicationArea = All;
-                }
+                field("HISJob Posting in Quote"; Rec."HISJob Posting in Quote") { ApplicationArea = All; }
+                field("HISCredit Booking"; Rec."HISCredit Booking") { ApplicationArea = All; }
                 field("HISPostings Allowed Until"; Rec."HISPostings Allowed Until")
                 {
                     ApplicationArea = All;
                     Editable = not Rec."KVSPSAClosing Invoice created";
                 }
-                field("HISRequest Date"; Rec."HISRequest Date")
+                field("HISRequest Date"; Rec."HISRequest Date") { ApplicationArea = All; }
+                field("HISOffer Date"; Rec."HISOffer Date") { ApplicationArea = All; }
+                field("HISOrder Date"; Rec."HISOrder Date") { ApplicationArea = All; }
+                field("HISShipping Date"; Rec."HISShipping Date") { ApplicationArea = All; }
+                field("HISPlanned Ending Date"; Rec."HISPlanned Ending Date") { ApplicationArea = All; }
+                field("HISPlanned Warranty Begin Date"; Rec."HISPlanned Warranty Begin Date") { ApplicationArea = All; }
+                field("HISWarranty Begin Date"; Rec."HISWarranty Begin Date") { ApplicationArea = All; }
+                field("HISWarranty Duration"; Rec."HISWarranty Duration") { ApplicationArea = All; }
+                field("HISWarranty End Date"; Rec."HISWarranty End Date") { ApplicationArea = All; }
+                field("HISOrder Estimation"; Rec."HISOrder Estimation") { ApplicationArea = All; }
+                field(HISPriority; Rec.HISPriority) { ApplicationArea = All; }
+                field("HISPost. Sales Inv. Amount Adv."; Rec.HISPostSalesInvAmountAdv) { ApplicationArea = All; }
+                field("HISPost. Sales CrM. Amount Adv."; Rec.HISPostSalesCrMAmountAdv) { ApplicationArea = All; }
+                field("HISNo. of archived Purch. Orders"; Rec.HISNoOfArchivedPurchOrders) { ApplicationArea = All; }
+                field("HISJob Proceeds"; Rec."HISJob Proceeds") { ApplicationArea = All; }
+                field("HISProduct Comm. Grp. Code"; Rec."HISProduct Comm. Grp. Code") { ApplicationArea = All; }
+                field("HISCommission Posted (SP)"; Rec."HISCommission Posted (SP)") { ApplicationArea = All; }
+                field("HISCommission Posted (SP2)"; Rec."HISCommission Posted (SP2)") { ApplicationArea = All; }
+                field("HISAudit Result"; Rec."HISAudit Result") { ApplicationArea = All; }
+                field("HISOptional Audit Result"; Rec."HISOptional Audit Result") { ApplicationArea = All; }
+                field(HISAdvanceBalance; CalcAdvanceBalance())
                 {
                     ApplicationArea = All;
-                }
-                field("HISOffer Date"; Rec."HISOffer Date")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISOrder Date"; Rec."HISOrder Date")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISShipping Date"; Rec."HISShipping Date")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISPlanned Ending Date"; Rec."HISPlanned Ending Date")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISPlanned Warranty Begin Date"; Rec."HISPlanned Warranty Begin Date")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISWarranty Begin Date"; Rec."HISWarranty Begin Date")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISWarranty Duration"; Rec."HISWarranty Duration")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISWarranty End Date"; Rec."HISWarranty End Date")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISOrder Estimation"; Rec."HISOrder Estimation")
-                {
-                    ApplicationArea = All;
-                }
-                field(HISPriority; Rec.HISPriority)
-                {
-                    ApplicationArea = All;
-                }
-                field("HISPost. Sales Inv. Amount Adv."; Rec.HISPostSalesInvAmountAdv)
-                {
-                    ApplicationArea = All;
-                }
-                field("HISPost. Sales CrM. Amount Adv."; Rec.HISPostSalesCrMAmountAdv)
-                {
-                    ApplicationArea = All;
-                }
-                field("HISNo. of archived Purch. Orders"; Rec.HISNoOfArchivedPurchOrders)
-                {
-                    ApplicationArea = All;
-                }
-                field("HISJob Proceeds"; Rec."HISJob Proceeds")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISProduct Comm. Grp. Code"; Rec."HISProduct Comm. Grp. Code")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISCommission Posted (SP)"; Rec."HISCommission Posted (SP)")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISCommission Posted (SP2)"; Rec."HISCommission Posted (SP2)")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISAudit Result"; Rec."HISAudit Result")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISOptional Audit Result"; Rec."HISOptional Audit Result")
-                {
-                    ApplicationArea = All;
-                }
-                field(AdvanceBalance; CalcAdvanceBalance())
-                {
-                    ApplicationArea = All;
-                    Caption = 'Advance Balance';
-                    editable = false;
                     AssistEdit = true;
+                    Caption = 'Advance Balance';
+                    Editable = false;
 
                     trigger OnAssistEdit()
                     var
@@ -428,44 +329,20 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     ApplicationArea = All;
                     Visible = HLGFieldVisible;
                 }
-                field("HISNo. of Ports"; Rec."HISNo. of Ports")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISBin Size"; Rec."HISBin Size")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISERP System Customer"; Rec."HISERP System Customer")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISGoods in /h"; Rec."HISGoods in /h")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISPicks /h"; Rec."HISPicks /h")
-                {
-                    ApplicationArea = All;
-                }
-                field("HISJob Classification"; Rec."HISJob Classification")
-                {
-                    ApplicationArea = All;
-                }
-                field(HISReplicated; Rec.HISReplicated)
-                {
-                    ApplicationArea = All;
-                }
+                field("HISNo. of Ports"; Rec."HISNo. of Ports") { ApplicationArea = All; }
+                field("HISBin Size"; Rec."HISBin Size") { ApplicationArea = All; }
+                field("HISERP System Customer"; Rec."HISERP System Customer") { ApplicationArea = All; }
+                field("HISGoods in /h"; Rec."HISGoods in /h") { ApplicationArea = All; }
+                field("HISPicks /h"; Rec."HISPicks /h") { ApplicationArea = All; }
+                field("HISJob Classification"; Rec."HISJob Classification") { ApplicationArea = All; }
+                field(HISReplicated; Rec.HISReplicated) { ApplicationArea = All; }
             }
-            group("HISJob Reporting")
+            group(HISJobReportingFieldGrp)
             {
                 Caption = 'Job Reporting';
                 Editable = KVSPSAGlobalAllFieldsEditable;
 
-                field("HISQuote Value (LCY)"; Rec."HISQuote Value (LCY)")
-                {
-                    ApplicationArea = All;
-                }
+                field("HISQuote Value (LCY)"; Rec."HISQuote Value (LCY)") { ApplicationArea = All; }
             }
         }
     }
@@ -473,7 +350,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
     {
         addafter(History)
         {
-            group("Hörmann")
+            group(HISHoermann)
             {
                 Caption = 'Hörmann', Locked = true;
                 action(HISGuaranteeStatements)
@@ -502,7 +379,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                         Page.RunModal(Page::"Job List", rJob);
                     end;
                 }
-                action(HISKVS_JobAdditionRates)
+                action(HISJobAdditionRates)
                 {
                     ApplicationArea = All;
                     Caption = 'Job Addition Rates';
@@ -510,7 +387,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     Image = LineDiscount;
                     RunObject = page HISJobAdditionRates;
                     RunPageLink = JobNo = field("No.");
-                    RunPageView = sorting(ResponsibilityCenter, JobNo, AdditionCode, GeneralProductPostingGroup, StartingDate);
+                    RunPageView = sorting(JobNo, WorkPackageCode, AdditionCode, GeneralProductPostingGroup, StartingDate, EndingDate);
                     Visible = false;
                 }
             }
@@ -689,7 +566,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                         Rec.TestField("No.");
                         JobLoc := Rec;
                         JobLoc.SetRecFilter();
-                        Report.RunModal(Report::"HISOrder Opening", true, false, JobLoc);
+                        Report.RunModal(Report::HISOrderOpening, true, false, JobLoc);
                     end;
                 }
                 action(HISCreateJobShipment)
@@ -708,7 +585,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
         addlast(Category_Process)
         {
             actionref(HISLinkedJobs_Promoted; HISLinkedJobs) { }
-            actionref(HISKVS_JobAdditionRates_Promoted; HISKVS_JobAdditionRates) { }
+            actionref(HISJobAdditionRates_Promoted; HISJobAdditionRates) { }
             actionref(HISCopyJob_Promoted; HISCopyJob) { }
         }
         addfirst(Category_Report)

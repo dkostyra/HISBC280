@@ -1,4 +1,4 @@
-tableextension 50084 "HISSales Line Archive" extends "Sales Line Archive"
+tableextension 50084 HISSalesLineArchive extends "Sales Line Archive"
 {
     fields
     {

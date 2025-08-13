@@ -1,8 +1,8 @@
-report 50088 "Upd. Adv. Planning Entry Inv."
+report 50088 HISUpdAdvPlanningEntryInv
 {
     ApplicationArea = All;
-    UsageCategory = None;
     Caption = 'Upd. Adv. Planning Entry Inv.';
+    UsageCategory = None;
     // TODO AZ: Wird nicht migriert, da vermutlich aktuell verwendet, um Felder zu korrigieren.
     /*
     ProcessingOnly = true;

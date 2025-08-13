@@ -8,22 +8,13 @@ pageextension 50022 "HISSales Invoice" extends "Sales Invoice"
         }
         addafter("External Document No.")
         {
-            field(HISEffDateHIS387; Rec."KVSPSAEfficiency Period")
-            {
-                ApplicationArea = All;
-            }
+            field(HISEffDateHIS387; Rec."KVSPSAEfficiency Period") { ApplicationArea = All; }
 
-            field("HISFinish Entry"; Rec."HISFinish Entry")
-            {
-                ApplicationArea = All;
-            }
+            field("HISFinish Entry"; Rec."HISFinish Entry") { ApplicationArea = All; }
         }
         addafter("EU 3-Party Trade")
         {
-            field("HISCompany Location Code"; Rec."HISCompany Location Code")
-            {
-                ApplicationArea = All;
-            }
+            field("HISCompany Location Code"; Rec."HISCompany Location Code") { ApplicationArea = All; }
         }
     }
     actions
@@ -44,7 +35,6 @@ pageextension 50022 "HISSales Invoice" extends "Sales Invoice"
                 end;
             }
         }
-
         modify(ProformaInvoice)
         {
             Visible = true;

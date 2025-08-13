@@ -24,6 +24,7 @@ page 50503 HISJobAdditionRates
                     Visible = false;
                 }
                 field(AdditionCode; Rec.AdditionCode) { }
+                field(WorkPackageCode; Rec.WorkPackageCode) { }
                 field(GeneralProductPostingGroup; Rec.GeneralProductPostingGroup) { }
                 field(StartingDate; Rec.StartingDate) { }
                 field(EndingDate; Rec.EndingDate) { }
@@ -63,18 +64,8 @@ page 50503 HISJobAdditionRates
         }
         area(Promoted)
         {
-            group(Category_New)
-            {
-                actionref(CreateJobSpecLines_Promoted; CreateJobSpecLines)
-                {
-                }
-            }
-            group(Category_Process)
-            {
-                actionref(UpdateAdditions_Promoted; UpdateAdditions)
-                {
-                }
-            }
+            actionref(CreateJobSpecLines_Promoted; CreateJobSpecLines) { }
+            actionref(UpdateAdditions_Promoted; UpdateAdditions) { }
         }
     }
 

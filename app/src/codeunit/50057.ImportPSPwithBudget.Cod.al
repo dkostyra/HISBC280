@@ -2,8 +2,8 @@ codeunit 50057 "HISImport PSP with Budget"
 {
     trigger OnRun()
     var
-        ConfirmLabel: Label 'Do you want to keep the data?';
         CancelLabel: Label 'Canceled by User';
+        ConfirmLabel: Label 'Do you want to keep the data?';
     begin
         if Imp.IsEmpty then
             exit;
@@ -120,7 +120,7 @@ codeunit 50057 "HISImport PSP with Budget"
         PSPLine: Record KVSPSAJobPSPLine;
         WorkPackage: Record "KVSPSAWork Package";
         Numbering: Codeunit KVSPSATotallingPosNumberingMgt;
-        ImpSheet: Page "K-NAV PSP Import Sheet";
+        ImpSheet: Page HISKNAVPSPImportSheet;
         DoImport: Boolean;
         NextVersionNo: Code[20];
         f: Dialog;

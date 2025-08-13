@@ -1,5 +1,44 @@
 codeunit 50092 HISGeneralFunctionsPSA
 {
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAGeneral Functions PSA", KVSPSAOnBeforeCalcUsageFieldSubtotalJobPSPLineModify, '', false, false)]
+    local procedure CalcForecastSubTotals(var JobPSPLine: Record KVSPSAJobPSPLine)
+    var
+        HISPSPBudgetFieldsTotal: Query HISPSPFieldsTotals;
+        DateFilterText: Text;
+    begin
+        if not (JobPSPLine.Type in [JobPSPLine.Type::"End-Total", JobPSPLine.Type::"Heading-Sum"]) then
+            exit;
+        if JobPSPLine.Totaling = '' then
+            exit;
+
+        Clear(HISPSPBudgetFieldsTotal);
+        HISPSPBudgetFieldsTotal.SetFilter(Job_No, JobPSPLine."Job No.");
+        HISPSPBudgetFieldsTotal.SetFilter(Job_Budget_Name, JobPSPLine."Job Budget Name");
+        HISPSPBudgetFieldsTotal.SetFilter(Version_No, JobPSPLine."Version No.");
+        HISPSPBudgetFieldsTotal.SetFilter(Line_No, JobPSPLine.Totaling);
+        DateFilterText := JobPSPLine.GetFilter("Date Filter");
+        if DateFilterText <> '' then
+            HISPSPBudgetFieldsTotal.SetFilter(Date_Filter, DateFilterText);
+        HISPSPBudgetFieldsTotal.Open();
+        HISPSPBudgetFieldsTotal.Read();
+        JobPSPLine.HISSubtPSPTotalCostwOhL1LCY := HISPSPBudgetFieldsTotal.HIS_Sum_PSPTotalCostWithOhL1LCY;
+        JobPSPLine.HISSubtPSPTotalCostwOhL2LCY := HISPSPBudgetFieldsTotal.HIS_Sum_PSPTotalCostWithOhL2LCY;
+        JobPSPLine.HISSubtBudgTotalCostwOhL1LCY := HISPSPBudgetFieldsTotal.HIS_Sum_BudgetTotalCostWithOhL1LCY;
+        JobPSPLine.HISSubtBudgTotalCostwOhL2LCY := HISPSPBudgetFieldsTotal.HIS_Sum_BudgetTotalCostWithOhL2LCY;
+        JobPSPLine.HISSubtUsgTotalCostwOhL1LCY := HISPSPBudgetFieldsTotal.HIS_Sum_UsageTotalCostWithOhL1LCY;
+        JobPSPLine.HISSubtUsgTotalCostwOhL2LCY := HISPSPBudgetFieldsTotal.HIS_Sum_UsageTotalCostWithOhL2LCY;
+        JobPSPLine.HISSubtFCTotalCostwOhL1LCY := HISPSPBudgetFieldsTotal.HIS_Sum_FCTotalCostWithOverheadLevel1LCY;
+        JobPSPLine.HISSubtFCTotalCostwOhL2LCY := HISPSPBudgetFieldsTotal.HIS_Sum_FCTotalCostWithOverheadLevel2LCY;
+        JobPSPLine.HISSubtotalQuantityFC := HISPSPBudgetFieldsTotal.HIS_Sum_QuantityFC;
+        JobPSPLine.HISSubtotalTotalCostLCYFC := HISPSPBudgetFieldsTotal.HIS_Sum_TotalCostLCYFC;
+        JobPSPLine.HISSubtotalCommitWithOHL1LCY := HISPSPBudgetFieldsTotal.HIS_Sum_CommitmentWithOHLvl1LCY;
+        JobPSPLine.HISSubtotalCommitwithOHL2LCY := HISPSPBudgetFieldsTotal.HIS_Sum_CommitmentWithOHLvl2LCY;
+        HISPSPBudgetFieldsTotal.Close();
+
+        if JobPSPLine.HISSubtotalTotalCostLCYFC <> 0 then
+            JobPSPLine."Job Progress %" := Round(JobPSPLine."Subtotal Total Cost (Usage)" / JobPSPLine.HISSubtotalTotalCostLCYFC * 100, 0.01);
+    end;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAGeneral Functions PSA", KVSPSAOnBeforeTestBlocked, '', false, false)]
     local procedure CheckPrintingAndAdvance(TestJobBudgetName: Code[10]; TestJobNo: Code[20]; TestLineNo: Integer; TestVersion: Code[20]; var IsHandled: Boolean)
     var
@@ -33,58 +72,25 @@ codeunit 50092 HISGeneralFunctionsPSA
         IsHandled := true;
     end;
 
-    [IntegrationEvent(true, false)]
-    local procedure HISOnCheckPrintingAndAdvanceJobBlocked(Job: record Job; var IsHandled: Boolean)
-    begin
-
-    end;
-
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAGeneral Functions PSA", KVSPSAOnBeforeCalcUsageFieldSubtotalJobPSPLineModify, '', false, false)]
-    local procedure CalcForecastSubTotals(var JobPSPLine: Record KVSPSAJobPSPLine)
-    var
-        HISPSPBudgetFieldsTotal: Query HISPSPFieldsTotals;
-        DateFilterText: Text;
-    begin
-        if not (JobPSPLine.Type in [JobPSPLine.Type::"End-Total", JobPSPLine.Type::"Heading-Sum"]) then
-            exit;
-        if JobPSPLine.Totaling = '' then
-            exit;
-
-        Clear(HISPSPBudgetFieldsTotal);
-        HISPSPBudgetFieldsTotal.SetFilter(Job_No, JobPSPLine."Job No.");
-        HISPSPBudgetFieldsTotal.SetFilter(Job_Budget_Name, JobPSPLine."Job Budget Name");
-        HISPSPBudgetFieldsTotal.SetFilter(Version_No, JobPSPLine."Version No.");
-        HISPSPBudgetFieldsTotal.SetFilter(Line_No, JobPSPLine.Totaling);
-        DateFilterText := JobPSPLine.GetFilter("Date Filter");
-        if DateFilterText <> '' then
-            HISPSPBudgetFieldsTotal.SetFilter(Date_Filter, DateFilterText);
-        HISPSPBudgetFieldsTotal.Open();
-        HISPSPBudgetFieldsTotal.Read();
-        JobPSPLine.HISSubtPSPTotalCostwOhLCY := HISPSPBudgetFieldsTotal.HIS_Sum_PSPTotalCostWithOhLCY;
-        JobPSPLine.HISSubtBudgTotalCostwOhLCY := HISPSPBudgetFieldsTotal.HIS_Sum_BudgetTotalCostWithOhLCY;
-        JobPSPLine.HISSubtUsgTotalCostwOhLCY := HISPSPBudgetFieldsTotal.HIS_Sum_UsageTotalCostWithOhLCY;
-        JobPSPLine.HISSubtFCTotalCostwOhLCY := HISPSPBudgetFieldsTotal.HIS_Sum_FCTotalCostWithOverheadLCY;
-        JobPSPLine.HISSubtotalQuantityFC := HISPSPBudgetFieldsTotal.HIS_Sum_QuantityFC;
-        JobPSPLine.HISSubtotalTotalCostLCYFC := HISPSPBudgetFieldsTotal.HIS_Sum_TotalCostLCYFC;
-        JobPSPLine."HISSubtotalCommit w OH L1(LCY)" := HISPSPBudgetFieldsTotal.HIS_Sum_CommitmentWithOHLvl1LCY;
-        JobPSPLine."HISSubtotalCommit w OH L2(LCY)" := HISPSPBudgetFieldsTotal.HIS_Sum_CommitmentWithOHLvl2LCY;
-        HISPSPBudgetFieldsTotal.Close();
-
-        IF JobPSPLine.HISSubtotalTotalCostLCYFC <> 0 THEN
-            JobPSPLine."Job Progress %" := ROUND(JobPSPLine."Subtotal Total Cost (Usage)" / JobPSPLine.HISSubtotalTotalCostLCYFC * 100, 0.01);
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAGeneral Functions PSA", KVSPSAOnAfterInitPSPLineUsageFields, '', false, false)]
     local procedure InitSubTotalFields(var JobPSPLine: Record KVSPSAJobPSPLine)
     begin
-        JobPSPLine.HISSubtPSPTotalCostwOhLCY := 0;
-        JobPSPLine.HISSubtBudgTotalCostwOhLCY := 0;
-        JobPSPLine.HISSubtUsgTotalCostwOhLCY := 0;
-        JobPSPLine.HISSubtFCTotalCostwOhLCY := 0;
+        JobPSPLine.HISSubtPSPTotalCostwOhL1LCY := 0;
+        JobPSPLine.HISSubtPSPTotalCostwOhL2LCY := 0;
+        JobPSPLine.HISSubtBudgTotalCostwOhL1LCY := 0;
+        JobPSPLine.HISSubtBudgTotalCostwOhL2LCY := 0;
+        JobPSPLine.HISSubtUsgTotalCostwOhL1LCY := 0;
+        JobPSPLine.HISSubtUsgTotalCostwOhL2LCY := 0;
+        JobPSPLine.HISSubtFCTotalCostwOhL1LCY := 0;
+        JobPSPLine.HISSubtFCTotalCostwOhL2LCY := 0;
         JobPSPLine.HISSubtotalQuantityFC := 0;
         JobPSPLine.HISSubtotalTotalCostLCYFC := 0;
-        JobPSPLine."HISSubtotalCommit w OH L1(LCY)" := 0;
-        JobPSPLine."HISSubtotalCommit w OH L2(LCY)" := 0;
+        JobPSPLine.HISSubtotalCommitWithOHL1LCY := 0;
+        JobPSPLine.HISSubtotalCommitwithOHL2LCY := 0;
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure HISOnCheckPrintingAndAdvanceJobBlocked(Job: Record Job; var IsHandled: Boolean)
+    begin
     end;
 }

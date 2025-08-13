@@ -8,7 +8,7 @@ page 50401 HISPostJobShipmentPalletLine
     LinksAllowed = false;
     MultipleNewLines = true;
     PageType = ListPart;
-    SourceTable = "Post. Job Shipment Pallet Line";
+    SourceTable = HISPostJobShipmentPalletLine;
 
     layout
     {

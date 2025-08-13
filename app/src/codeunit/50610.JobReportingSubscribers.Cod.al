@@ -5,7 +5,7 @@ codeunit 50610 HISJobReportingMgt
         Job: Record Job;
     begin
         Job.SetRange("No.", ForJob."No.");
-        Report.Run(Report::"Project Label Constr. Folder", true, true, Job);
+        Report.Run(Report::HISProjectLabelConstrFolder, true, true, Job);
     end;
 
     internal procedure PrintDirectoryConstrMgt(var ForJob: Record Job)
@@ -13,7 +13,7 @@ codeunit 50610 HISJobReportingMgt
         Job: Record Job;
     begin
         Job.SetRange("No.", ForJob."No.");
-        Report.Run(Report::"Directory Folder Constr. Mgt.", true, true, Job);
+        Report.Run(Report::HISDirectoryFolderConstrMgt, true, true, Job);
     end;
 
     internal procedure PrintJobReporting(var ForJob: Record Job)

@@ -1,10 +1,10 @@
-pageextension 50155 "HISPurchase Agent Activities" extends "Purchase Agent Activities"
+pageextension 50155 HISPurchaseAgentActivities extends "Purchase Agent Activities"
 {
     layout
     {
         addfirst(content)
         {
-            cuegroup("HISPurchase Quotes")
+            cuegroup(HISPurchaseQuotesGrp)
             {
                 Caption = 'Purchase Quotes';
 

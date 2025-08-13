@@ -1,4 +1,4 @@
-page 50012 "Job Automatic Dimension Mappin"
+page 50012 HISJobAutomaticDimensionMappin
 {
     ApplicationArea = All;
     Caption = 'Job Automatic Dimension Mapping';

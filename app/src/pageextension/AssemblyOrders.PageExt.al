@@ -1,4 +1,4 @@
-pageextension 50102 "HISAssembly Orders" extends "Assembly Orders"
+pageextension 50102 HISAssemblyOrders extends "Assembly Orders"
 {
     layout
     {

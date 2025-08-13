@@ -1,4 +1,4 @@
-pageextension 50010 "HISCustomer Ledger Entries" extends "Customer Ledger Entries"
+pageextension 50010 HISCustomerLedgerEntries extends "Customer Ledger Entries"
 {
     layout
     {

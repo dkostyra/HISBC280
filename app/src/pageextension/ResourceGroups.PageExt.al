@@ -1,10 +1,10 @@
-pageextension 50034 "HISResource Groups" extends "Resource Groups"
+pageextension 50034 HISResourceGroups extends "Resource Groups"
 {
     layout
     {
         addafter(Name)
         {
-            field("HISEffort Type Code"; Rec."HISEffort Type Code")
+            field(HISEffortTypeCode; Rec.HISEffortTypeCode)
             {
                 ApplicationArea = All;
                 Visible = false;

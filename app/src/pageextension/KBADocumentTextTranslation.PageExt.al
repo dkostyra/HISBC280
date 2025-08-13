@@ -36,18 +36,9 @@ pageextension 50270 HISKBADocumentTextTranslation extends KVSKBADocumentTextTran
         // }
         addafter("Footer Text Left 4")
         {
-            field(HISFooterTextLeft5; Rec."HISFooter Text Left 5")
-            {
-                ApplicationArea = All;
-            }
-            field(HISFooterTextLeft6; Rec."HISFooter Text Left 6")
-            {
-                ApplicationArea = All;
-            }
-            field(HISFooterTextLeft7; Rec."HISFooter Text Left 7")
-            {
-                ApplicationArea = All;
-            }
+            field(HISFooterTextLeft5; Rec."HISFooter Text Left 5") { ApplicationArea = All; }
+            field(HISFooterTextLeft6; Rec."HISFooter Text Left 6") { ApplicationArea = All; }
+            field(HISFooterTextLeft7; Rec."HISFooter Text Left 7") { ApplicationArea = All; }
             // field(HISFooterTextCenter1; Rec."HISFooter Text Center 1")
             // {
             //     ApplicationArea = All;
@@ -79,18 +70,9 @@ pageextension 50270 HISKBADocumentTextTranslation extends KVSKBADocumentTextTran
         }
         addafter("Footer Text Right 4")
         {
-            field(HISFooterTextRight5; Rec."HISFooter Text Right 5")
-            {
-                ApplicationArea = All;
-            }
-            field(HISFooterTextRight6; Rec."HISFooter Text Right 6")
-            {
-                ApplicationArea = All;
-            }
-            field(HISFooterTextRight7; Rec."HISFooter Text Right 7")
-            {
-                ApplicationArea = All;
-            }
+            field(HISFooterTextRight5; Rec."HISFooter Text Right 5") { ApplicationArea = All; }
+            field(HISFooterTextRight6; Rec."HISFooter Text Right 6") { ApplicationArea = All; }
+            field(HISFooterTextRight7; Rec."HISFooter Text Right 7") { ApplicationArea = All; }
         }
     }
 }

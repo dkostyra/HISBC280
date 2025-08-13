@@ -1,4 +1,4 @@
-codeunit 50164 KVSIssPurchOrderConfRemEvntSub
+codeunit 50164 HISIssPurchOrderConfRemEvntSub
 {
     // MasterDoc Issued Purchase Order Confirmation Reminder Event Subscriber
 
@@ -6,34 +6,6 @@ codeunit 50164 KVSIssPurchOrderConfRemEvntSub
         CompanyInformation: Record "Company Information";
         HISMasterDocReportMgt: Codeunit HISMasterDocReportMgt;
         HISMasterDocSingleInstMgt: Codeunit HISMasterDocSingleInstMgt;
-
-
-    // Document Header 
-
-    [EventSubscriber(ObjectType::Report, Report::KVSKBAIssPurchOrderConfRem, OnBeforeAddDocHeader, '', false, false)]
-    local procedure OnBeforeAddDocHeader(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentHeader: Record KVSKBAIssuedPOrdConfRemHdr; var MasterDoc: Codeunit KVSKBAMasterDoc)
-    begin
-        // Update/Init document info
-        HISMasterDocSingleInstMgt.InitDocumentInfo();
-        MasterDoc.AddCustomFieldValue('HISPrintSingleLine', Format(HISMasterDocReportMgt.GetPrintSingleLine(DocumentHeaderBuffer."Report ID"), 0, 2));
-    end;
-
-    [EventSubscriber(ObjectType::Report, Report::KVSKBAIssPurchOrderConfRem, OnBeforeCreateDocumentHeading, '', false, false)]
-    local procedure OnBeforeCreateDocumentHeading(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var IsHandled: Boolean; var DocumentHeader: Record KVSKBAIssuedPOrdConfRemHdr; var MasterDoc: Codeunit KVSKBAMasterDoc)
-    begin
-        // Replace standart heading
-        IsHandled := true;
-        CreateDocumentHeadingHIS(DocumentHeaderBuffer, DocumentHeader, MasterDoc);
-    end;
-
-    // Document Footer
-
-    [EventSubscriber(ObjectType::Report, Report::KVSKBAIssPurchOrderConfRem, OnDocFooterFinished, '', false, false)]
-    local procedure OnDocFooterFinished(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var MasterDoc: Codeunit "KVSKBAMasterDoc")
-    begin
-        // Add Certificate Picture, if defined 
-        HISMasterDocReportMgt.AddCertificatePicture(DocumentHeaderBuffer, MasterDoc)
-    end;
 
     // Local functions
 
@@ -117,5 +89,32 @@ codeunit 50164 KVSIssPurchOrderConfRemEvntSub
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
               CopyStr(DocHeader.FieldCaption("Posting Date"), 1, 100), TempDocHdgBuffer.FormatDefault(),
               Format(DocHeader."Posting Date", 0, 0), TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+    end;
+
+    // Document Header
+
+    [EventSubscriber(ObjectType::Report, Report::KVSKBAIssPurchOrderConfRem, OnBeforeAddDocHeader, '', false, false)]
+    local procedure OnBeforeAddDocHeader(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentHeader: Record KVSKBAIssuedPOrdConfRemHdr; var MasterDoc: Codeunit KVSKBAMasterDoc)
+    begin
+        // Update/Init document info
+        HISMasterDocSingleInstMgt.InitDocumentInfo();
+        MasterDoc.AddCustomFieldValue('HISPrintSingleLine', Format(HISMasterDocReportMgt.GetPrintSingleLine(DocumentHeaderBuffer."Report ID"), 0, 2));
+    end;
+
+    [EventSubscriber(ObjectType::Report, Report::KVSKBAIssPurchOrderConfRem, OnBeforeCreateDocumentHeading, '', false, false)]
+    local procedure OnBeforeCreateDocumentHeading(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var IsHandled: Boolean; var DocumentHeader: Record KVSKBAIssuedPOrdConfRemHdr; var MasterDoc: Codeunit KVSKBAMasterDoc)
+    begin
+        // Replace standart heading
+        IsHandled := true;
+        CreateDocumentHeadingHIS(DocumentHeaderBuffer, DocumentHeader, MasterDoc);
+    end;
+
+    // Document Footer
+
+    [EventSubscriber(ObjectType::Report, Report::KVSKBAIssPurchOrderConfRem, OnDocFooterFinished, '', false, false)]
+    local procedure OnDocFooterFinished(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var MasterDoc: Codeunit KVSKBAMasterDoc)
+    begin
+        // Add Certificate Picture, if defined
+        HISMasterDocReportMgt.AddCertificatePicture(DocumentHeaderBuffer, MasterDoc)
     end;
 }

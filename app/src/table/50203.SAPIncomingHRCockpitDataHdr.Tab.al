@@ -2,7 +2,7 @@ table 50203 HISSAPIncomingHRCockpitDataHdr
 {
     Caption = 'Incoming HR Cockpit Data Header';
     DataClassification = CustomerContent;
-    LookupPageId = "Incoming HR Cockpit Data Card";
+    LookupPageId = HISIncomingHRCockpitDataCard;
 
     fields
     {

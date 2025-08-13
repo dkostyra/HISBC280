@@ -1,7 +1,7 @@
 codeunit 50102 "HISExt. Purchase Header"
 {
     var
-        HISManagement: Codeunit "HIS Management";
+        HISManagement: Codeunit HISManagement;
         C_HISNoDeleteAllowedOnRespCenterErr: Label 'Yore not allowed to delete this record because  %1 is out of your Responsibility';
         C_HISNoDeletionReleasedPurchOrderErr: Label 'It is not allowed to delete released Purchase Orders.';
 
@@ -104,9 +104,9 @@ codeunit 50102 "HISExt. Purchase Header"
             exit;
 
         Rec."Purchaser Code" := HISManagement.GetPurchaserFromUserID();
-#pragma warning disable AA0139        
+#pragma warning disable AA0139
         Rec."Assigned User ID" := UserId;
-#pragma warning restore AA0139        
+#pragma warning restore AA0139
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterRecreatePurchLine, '', false, false)]

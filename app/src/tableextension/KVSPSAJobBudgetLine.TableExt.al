@@ -1,4 +1,4 @@
-tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line"
+tableextension 50203 HISKVSPSAJobBudgetLine extends "KVSPSA Job Budget Line"
 {
     fields
     {
@@ -322,19 +322,35 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50509; HISBudgetTotalCostWithOhLCY; Decimal)
+        field(50508; HISBudgetTotalCostWithOhL1LCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum(HISJobBudgetEntryAdd.TotalCostWithOverheadLCY where(
+            CalcFormula = sum(HISJobBudgetEntryAdd.TotalCostWithOhL1LCY where(
                 JobNo = field("Job No."),
                 JobBudgetName = field("Job Budget Name"),
                 VersionNo = field("Version No."),
                 PSPLineNo = field("PSP Line No."),
                 LineNo = field("Line No."),
                 SalesBudget = const(false)));
-            Caption = 'Budget Total Cost including Overhead (LCY)';
+            Caption = 'Budget Total Cost including Overhead Level 1 (LCY)';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(50509; HISBudgetTotalCostWithOhL2LCY; Decimal)
+        {
+            AutoFormatExpression = '';
+            AutoFormatType = 1;
+            BlankZero = true;
+            CalcFormula = sum(HISJobBudgetEntryAdd.TotalCostWithOhL2LCY where(
+                JobNo = field("Job No."),
+                JobBudgetName = field("Job Budget Name"),
+                VersionNo = field("Version No."),
+                PSPLineNo = field("PSP Line No."),
+                LineNo = field("Line No."),
+                SalesBudget = const(false)));
+            Caption = 'Budget Total Cost including Overhead Level 1+2 (LCY)';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -446,12 +462,12 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50519; HISUsageTotalCostWithOhLCY; Decimal)
+        field(50518; HISUsageTotalCostWithOhL1LCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum(HISJobLedgerEntryAdd.TotalCostWithOverheadLCY where(
+            CalcFormula = sum(HISJobLedgerEntryAdd.TotalCostWithOhL1LCY where(
                 JobNo = field("Job No."),
                 EntryType = const(Usage),
                 PostingDate = field("Date Filter"),
@@ -460,11 +476,29 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
                 TaskCode = field("Task Code"),
                 StepCode = field("Step Code"),
                 BudgetLineNo = field("Line No.")));
-            Caption = 'Usage Total Cost including Overhead (LCY)';
+            Caption = 'Usage Total Cost including Overhead Level 1 (LCY)';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50610; "HISEffort Type Code"; Code[20])
+        field(50519; HISUsageTotalCostWithOhL2LCY; Decimal)
+        {
+            AutoFormatExpression = '';
+            AutoFormatType = 1;
+            BlankZero = true;
+            CalcFormula = sum(HISJobLedgerEntryAdd.TotalCostWithOhL2LCY where(
+                JobNo = field("Job No."),
+                EntryType = const(Usage),
+                PostingDate = field("Date Filter"),
+                WorkPackageCode = field("Work Package Code"),
+                PhaseCode = field("Phase Code"),
+                TaskCode = field("Task Code"),
+                StepCode = field("Step Code"),
+                BudgetLineNo = field("Line No.")));
+            Caption = 'Usage Total Cost including Overhead Level 1+2 (LCY)';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(50610; HISEffortTypeCode; Code[20])
         {
             Caption = 'Effort Type Code';
             DataClassification = CustomerContent;
@@ -502,13 +536,29 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
         }
         field(50617; HISStepDescription; Text[100])
         {
+            CalcFormula = lookup(KVSPSAStep.Description where(Code = field("Step Code"),
+                                                                "Job No." = field("Job No.")));
             Caption = 'Step Description';
             Editable = false;
             FieldClass = FlowField;
-            CalcFormula = lookup(KVSPSAStep.Description where(Code = field("Step Code"),
-                                                                "Job No." = field("Job No.")));
         }
     }
+
+    var
+        GlobalJobSetup: Record "Jobs Setup";
+
+    internal procedure FindPlanVersion()
+    begin
+        GlobalJobSetup.GetRecordOnce();
+        case GlobalJobSetup."HIS Plan Value Version" of
+            Enum::KVSPSAPSPVersionSelectionType::"Active Version":
+                Rec.SetRange(Active, true);
+            Enum::KVSPSAPSPVersionSelectionType::"Origin Budget":
+                FindAndFilterOriginVersion();
+            Enum::KVSPSAPSPVersionSelectionType::"Previous Version":
+                FindAndFilterPrevVersion();
+        end;
+    end;
 
     internal procedure GetGeneralProductPostingGroup(): Code[20]
     var
@@ -549,6 +599,11 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
         end;
     end;
 
+    internal procedure HISSetCurrentFieldNo(CurrentFieldNo: Integer)
+    begin
+        CurrFieldNo := CurrentFieldNo;
+    end;
+
     local procedure FillEffortType()
     var
         GLAccount: Record "G/L Account";
@@ -560,46 +615,28 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             exit;
 
         case Rec.Type of
-            Rec.Type::"G/L Account":
+            Enum::KVSPSAJobBudgetLineType::"G/L Account":
                 begin
                     GLAccount.Get(Rec."No.");
-                    Rec."HISEffort Type Code" := GLAccount."HISEffort Type Code";
+                    Rec.HISEffortTypeCode := GLAccount.HISEffortTypeCode;
                 end;
-            Rec.Type::"Group (Resource)":
+            Enum::KVSPSAJobBudgetLineType::"Group (Resource)":
                 begin
                     ResourceGroup.Get(Rec."No.");
-                    Rec."HISEffort Type Code" := ResourceGroup."HISEffort Type Code";
+                    Rec.HISEffortTypeCode := ResourceGroup.HISEffortTypeCode;
                 end;
-            Rec.Type::Item:
+            Enum::KVSPSAJobBudgetLineType::Item:
                 begin
                     Item.Get(Rec."No.");
-                    Rec."HISEffort Type Code" := Item."HISEffort Type Code";
+                    Rec.HISEffortTypeCode := Item.HISEffortTypeCode;
                 end;
-            Rec.Type::Resource:
+            Enum::KVSPSAJobBudgetLineType::Resource:
                 begin
                     Resource.Get(Rec."No.");
-                    Rec."HISEffort Type Code" := Resource."HISEffort Type Code";
+                    Rec.HISEffortTypeCode := Resource.HISEffortTypeCode;
                 end;
             else
                 Rec.FieldError(Rec.Type);
-        end;
-    end;
-
-    internal procedure HISSetCurrentFieldNo(CurrentFieldNo: Integer)
-    begin
-        CurrFieldNo := CurrentFieldNo;
-    end;
-
-    internal procedure FindPlanVersion()
-    begin
-        GlobalJobSetup.GetRecordOnce();
-        case GlobalJobSetup."HIS Plan Value Version" of
-            GlobalJobSetup."HIS Plan Value Version"::"Active Version":
-                Rec.SetRange(Active, true);
-            GlobalJobSetup."HIS Plan Value Version"::"Origin Budget":
-                FindAndFilterOriginVersion();
-            GlobalJobSetup."HIS Plan Value Version"::"Previous Version":
-                FindAndFilterPrevVersion();
         end;
     end;
 
@@ -630,7 +667,4 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
         Rec.SetRange("Version No.", JobPSPHeader."Version No.");
         Rec.SetRange("Job Budget Name", JobPSPHeader."Job Budget Name");
     end;
-
-    var
-        GlobalJobSetup: Record "Jobs Setup";
 }

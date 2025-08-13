@@ -1,4 +1,4 @@
-pageextension 50045 "HISItem Vendor Catalog" extends "Item Vendor Catalog"
+pageextension 50045 HISItemVendorCatalog extends "Item Vendor Catalog"
 {
     layout
     {

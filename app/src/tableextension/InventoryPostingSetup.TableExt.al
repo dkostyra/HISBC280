@@ -1,4 +1,4 @@
-tableextension 50098 "HISInventory Posting Setup" extends "Inventory Posting Setup"
+tableextension 50098 HISInventoryPostingSetup extends "Inventory Posting Setup"
 {
     fields
     {

@@ -1,9 +1,9 @@
-page 50045 EquipmentLocationList
+page 50045 HISEquipmentLocationList
 {
     ApplicationArea = All;
     Caption = 'Equipment Location';
     PageType = List;
-    SourceTable = "Equipment Location";
+    SourceTable = HISEquipmentLocation;
     UsageCategory = Lists;
 
     layout
@@ -31,8 +31,8 @@ page 50045 EquipmentLocationList
                 Image = Refresh;
                 trigger OnAction()
                 var
-                    EquipmentLocation: Record "Equipment Location";
                     Equipment: Record HISEquipment;
+                    EquipmentLocation: Record HISEquipmentLocation;
                     Location: Record Location;
                     d: Dialog;
                     i: Integer;

@@ -1,7 +1,7 @@
 codeunit 50203 "HISSAP Execute Payroll Export"
 {
     var
-        HISMgt: Codeunit "HIS Management";
+        HISMgt: Codeunit HISManagement;
         C_NoRecordsFoundError: Label 'No records found for export';
         C_ParameterErr: Label 'The Paramter DatePar and AccUnitPar must have a value';
         C_XMLError: Label 'The imported XML structure could not be transfered.';
@@ -9,7 +9,7 @@ codeunit 50203 "HISSAP Execute Payroll Export"
     procedure ExportPayrollData(AccUnitPar: Code[10]; DatePar: Text; var ExportPayrollDataVar: XmlPort "HISExport Payroll Data"): Boolean
     var
         SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
-        SAPPayrollDataExpBufferLoc: Record "SAP Payroll Data Exp. Buffer";
+        SAPPayrollDataExpBufferLoc: Record HISSAPPayrollDataExpBuffer;
         DateLoc: Date;
         DayLoc: Integer;
         MonthLoc: Integer;

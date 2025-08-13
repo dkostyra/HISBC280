@@ -1,28 +1,16 @@
-pageextension 50005 "HISG/L Account Card" extends "G/L Account Card"
+pageextension 50005 HISGLAccountCard extends "G/L Account Card"
 {
     layout
     {
         addafter("Omit Default Descr. in Jnl.")
         {
-            field("HISDebit Amount"; Rec."Debit Amount")
-            {
-                ApplicationArea = All;
-            }
-            field("HISCredit Amount"; Rec."Credit Amount")
-            {
-                ApplicationArea = All;
-            }
+            field("HISDebit Amount"; Rec."Debit Amount") { ApplicationArea = All; }
+            field("HISCredit Amount"; Rec."Credit Amount") { ApplicationArea = All; }
         }
         addafter("Default Deferral Template Code")
         {
-            field("HISOPP Account Group 1"; Rec."OPP Account Group 1")
-            {
-                ApplicationArea = All;
-            }
-            field("HISOPP Account Group 2"; Rec."OPP Account Group 2")
-            {
-                ApplicationArea = All;
-            }
+            field("HISOPP Account Group 1"; Rec."OPP Account Group 1") { ApplicationArea = All; }
+            field("HISOPP Account Group 2"; Rec."OPP Account Group 2") { ApplicationArea = All; }
         }
         addafter("Gen. Prod. Posting Group")
         {
@@ -44,14 +32,11 @@ pageextension 50005 "HISG/L Account Card" extends "G/L Account Card"
         }
         addafter("Cost Accounting")
         {
-            group("HISJob Reporting")
+            group(HISJobReporting)
             {
                 Caption = 'Job Reporting';
 
-                field("HISEffort Type Code"; Rec."HISEffort Type Code")
-                {
-                    ApplicationArea = All;
-                }
+                field(HISEffortTypeCode; Rec.HISEffortTypeCode) { ApplicationArea = All; }
             }
         }
     }

@@ -1,35 +1,20 @@
-pageextension 50132 "HISCatalog Item List" extends "Catalog Item List"
+pageextension 50132 HISCatalogItemList extends "Catalog Item List"
 {
     layout
     {
         addafter("Vendor No.")
         {
-            field("HISVendor Name"; Rec."HISVendor Name")
-            {
-                ApplicationArea = All;
-            }
+            field("HISVendor Name"; Rec."HISVendor Name") { ApplicationArea = All; }
         }
         addafter(Description)
         {
-            field("HISDescription 2"; Rec."HISDescription 2")
-            {
-                ApplicationArea = All;
-            }
+            field("HISDescription 2"; Rec."HISDescription 2") { ApplicationArea = All; }
         }
         addafter("Bar Code")
         {
-            field(HISGTIN; Rec.HISGTIN)
-            {
-                ApplicationArea = All;
-            }
-            field(HISObsolete; Rec.HISObsolete)
-            {
-                ApplicationArea = All;
-            }
-            field(HISTreated; Rec.HISTreated)
-            {
-                ApplicationArea = All;
-            }
+            field(HISGTIN; Rec.HISGTIN) { ApplicationArea = All; }
+            field(HISObsolete; Rec.HISObsolete) { ApplicationArea = All; }
+            field(HISTreated; Rec.HISTreated) { ApplicationArea = All; }
         }
     }
     actions

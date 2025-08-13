@@ -156,9 +156,9 @@ page 50061 HISPurchaseOrderListEdit
                 }
                 field(Amount; Rec.Amount) { }
                 field("Amount Including VAT"; Rec."Amount Including VAT") { }
-                field("Outst. Amt. w. OH Lvl 1 (LCY)"; Rec."HISOutstAmt w. OH Lvl 1 (LCY)") { }
-                field("Outst. Amt. w. OH Lvl 2 (LCY)"; Rec."HISOutstAmt w. OH Lvl 2 (LCY)") { }
-                field("Outst. Amt. (LCY)"; Rec."HISOutst. Amt. (LCY)") { }
+                field(HISOutstAmtWithOHLvl1LCY; Rec.HISOutstAmtWithOHLvl1LCY) { }
+                field(HISOutstAmtWithOHLvl2LCY; Rec.HISOutstAmtWithOHLvl2LCY) { }
+                field(HISOutstandingAmountLCY; Rec.HISOutstandingAmountLCY) { }
                 field(HISFinishEntry; Rec.HISFinishEntry) { }
                 field("Created By"; Rec.SystemCreatedBy) { }
             }

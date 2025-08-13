@@ -1,9 +1,9 @@
 report 50112 HISAddContactsToMailingGroup
 {
     ApplicationArea = All;
-    UsageCategory = None;
     Caption = 'Add Contacts to Mailing Group';
     ProcessingOnly = true;
+    UsageCategory = None;
     dataset
     {
         dataitem(Job; Job)
@@ -75,7 +75,7 @@ report 50112 HISAddContactsToMailingGroup
             trigger OnPostDataItem()
             begin
                 TempMailingList.SetRange("Contact No.");
-                Page.RunModal(Page::"Add Contacts to Mailing Group", TempMailingList);
+                Page.RunModal(Page::HISAddContactsToMailingGroup, TempMailingList);
             end;
         }
     }

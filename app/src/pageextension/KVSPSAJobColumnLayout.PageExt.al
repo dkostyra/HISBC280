@@ -4,10 +4,7 @@ pageextension 50181 HISKVSPSAJobColumnLayout extends "KVSPSAJob Column Layout"
     {
         addafter(ShowIndentedLines)
         {
-            field(HISIncludeinProjectControl; Rec."HISInclude in Project Control")
-            {
-                ApplicationArea = All;
-            }
+            field(HISIncludeinProjectControl; Rec."HISInclude in Project Control") { ApplicationArea = All; }
         }
     }
 }

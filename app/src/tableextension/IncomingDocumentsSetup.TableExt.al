@@ -1,4 +1,4 @@
-tableextension 50035 "HISIncoming Documents Setup" extends "Incoming Documents Setup"
+tableextension 50035 HISIncomingDocumentsSetup extends "Incoming Documents Setup"
 {
     fields
     {

@@ -4,10 +4,7 @@ pageextension 50151 HISAccountingManagerRoleCenter extends "Accounting Manager R
     {
         addafter(Control99)
         {
-            part(HISAWFToDoActivities; "aWF - To-do Activities")
-            {
-                ApplicationArea = All;
-            }
+            part(HISAWFToDoActivities; "aWF - To-do Activities") { ApplicationArea = All; }
         }
     }
 }

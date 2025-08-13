@@ -91,12 +91,20 @@ table 50003 HISJobLedgerEntryAdd
             Caption = 'Interest Overhead (LCY)';
             Editable = false;
         }
-        field(50509; TotalCostWithOverheadLCY; Decimal)
+        field(50508; TotalCostWithOhL1LCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            Caption = 'Total Cost including Overhead (LCY)';
+            Caption = 'Total Cost including Overhead Level 1 (LCY)';
+            Editable = false;
+        }
+        field(50509; TotalCostWithOhL2LCY; Decimal)
+        {
+            AutoFormatExpression = '';
+            AutoFormatType = 1;
+            BlankZero = true;
+            Caption = 'Total Cost including Overhead Level 1+2 (LCY)';
             Editable = false;
         }
         field(5025850; BudgetLineNo; Integer)
@@ -151,19 +159,19 @@ table 50003 HISJobLedgerEntryAdd
         key(key2; JobNo, EntryType, PostingDate)
         {
             Description = 'used in JobEvaluationTemplate Mgt';
-            SumIndexFields = OverheadLevel1LCY, OverheadLevel2LCY, AdministrationOverheadLCY, SalesOverheadLCY, RiskOverheadLCY, InterestOverheadLCY, TotalCostWithOverheadLCY;
+            SumIndexFields = OverheadLevel1LCY, OverheadLevel2LCY, AdministrationOverheadLCY, SalesOverheadLCY, RiskOverheadLCY, InterestOverheadLCY, TotalCostWithOhL1LCY, TotalCostWithOhL2LCY;
         }
         key(Key3; JobNo, EntryType, PostingDate, WorkPackageCode, PhaseCode, TaskCode, StepCode, BudgetLineNo, ADVDepositCode)
         {
             Description = 'Used for flowfield in JobBudgetline';
             MaintainSqlIndex = false;
-            SumIndexFields = OverheadLevel1LCY, OverheadLevel2LCY, AdministrationOverheadLCY, SalesOverheadLCY, RiskOverheadLCY, InterestOverheadLCY, TotalCostWithOverheadLCY;
+            SumIndexFields = OverheadLevel1LCY, OverheadLevel2LCY, AdministrationOverheadLCY, SalesOverheadLCY, RiskOverheadLCY, InterestOverheadLCY, TotalCostWithOhL1LCY, TotalCostWithOhL2LCY;
         }
         key(key4; JobNo, JobAccountNo, PostingDate, EntryType, GlobalDimension1Code, GlobalDimension2Code, ADVDepositCode)
         {
             Description = 'used in JobAccScheduleManagement Mgt';
             MaintainSqlIndex = false;
-            SumIndexFields = OverheadLevel1LCY, OverheadLevel2LCY, AdministrationOverheadLCY, SalesOverheadLCY, RiskOverheadLCY, InterestOverheadLCY, TotalCostWithOverheadLCY;
+            SumIndexFields = OverheadLevel1LCY, OverheadLevel2LCY, AdministrationOverheadLCY, SalesOverheadLCY, RiskOverheadLCY, InterestOverheadLCY, TotalCostWithOhL1LCY, TotalCostWithOhL2LCY;
         }
     }
 }

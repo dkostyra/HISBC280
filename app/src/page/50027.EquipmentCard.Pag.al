@@ -608,7 +608,7 @@ page 50027 "HISEquipment Card"
                 {
                     Caption = 'Locations';
                     Image = Bin;
-                    RunObject = page EquipmentLocationList;
+                    RunObject = page HISEquipmentLocationList;
                 }
             }
             group(Process)
@@ -763,10 +763,10 @@ page 50027 "HISEquipment Card"
 
                         trigger OnAction()
                         var
-                            Location: Record "Equipment Location";
                             EquipmentCheckEntry: Record "HISEquipment Check Entry";
+                            Location: Record HISEquipmentLocation;
                             Resource: Record Resource;
-                            LocationList: Page EquipmentLocationList;
+                            LocationList: Page HISEquipmentLocationList;
                         begin
                             if Rec.Type in [Enum::HISEquipmentType::Resource, Enum::HISEquipmentType::"Occupational Safety"] then
                                 Error(ErrTypeResource, Rec.Type, EquipmentCheckEntry."Entry Type"::Return);

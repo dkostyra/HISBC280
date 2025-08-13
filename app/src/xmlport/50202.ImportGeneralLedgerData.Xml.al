@@ -155,9 +155,7 @@ xmlport 50202 "HISImport General Ledger Data"
         }
     }
 
-    requestpage
-    {
-    }
+    requestpage { }
 
     trigger OnInitXmlPort()
     begin
@@ -175,7 +173,7 @@ xmlport 50202 "HISImport General Ledger Data"
     end;
 
     var
-        HISMgt: Codeunit "HIS Management";
+        HISMgt: Codeunit HISManagement;
         iCounter: Integer;
         LastLineNo: Integer;
 

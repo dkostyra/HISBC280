@@ -14,7 +14,7 @@ codeunit 50054 HISForecastCalculations
 
         JobForecastDetailLine.Reset();
         JobForecastDetailLine.SetRange("Job Forecast No.", JobForecastHeader."No.");
-        JobForecastDetailLine.SetRange("Effort Type Code", EffortType.Code);
+        JobForecastDetailLine.SetRange(EffortTypeCode, EffortType.Code);
         JobForecastDetailLine.SetFilter("Starting Date", DateFilterWoStartingDate);
         JobForecastDetailLine.CalcSums("H EAC", FCTotalCostWithOhLCY);
         Quantity := JobForecastDetailLine."H EAC";
@@ -35,7 +35,7 @@ codeunit 50054 HISForecastCalculations
 
         KVSPSAJobForecastLine.Reset();
         KVSPSAJobForecastLine.SetRange("Job Forecast No.", JobForecastHeader."No.");
-        KVSPSAJobForecastLine.SetRange("HISEffort Range Code", EffortRangePar.Code);
+        KVSPSAJobForecastLine.SetRange(HISEffortRangeCode, EffortRangePar.Code);
         KVSPSAJobForecastLine.SetFilter("Starting Date", DateFilterWoStartingDate);
         KVSPSAJobForecastLine.CalcSums("H EAC", HISFCTotalCostWithOhLCY);
 

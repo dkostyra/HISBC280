@@ -1,4 +1,4 @@
-pageextension 50130 "HISResponsibility Center List" extends "Responsibility Center List"
+pageextension 50130 HISResponsibilityCenterList extends "Responsibility Center List"
 {
     layout
     {
@@ -25,7 +25,7 @@ pageextension 50130 "HISResponsibility Center List" extends "Responsibility Cent
     {
         addafter("&Resp. Ctr.")
         {
-            group("Hörmann")
+            group(HISHoermann)
             {
                 Caption = 'Hörmann', Locked = true;
                 action(HISJobAdditionRates)
@@ -41,9 +41,7 @@ pageextension 50130 "HISResponsibility Center List" extends "Responsibility Cent
         }
         addlast(Category_Process)
         {
-            actionref(HISJobAdditionRates_Promoted; HISJobAdditionRates)
-            {
-            }
+            actionref(HISJobAdditionRates_Promoted; HISJobAdditionRates) { }
         }
     }
 }

@@ -1,4 +1,4 @@
-pageextension 50116 "HISPurchase Quote Archive" extends "Purchase Quote Archive"
+pageextension 50116 HISPurchaseQuoteArchive extends "Purchase Quote Archive"
 {
     layout
     {

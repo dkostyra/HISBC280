@@ -1,4 +1,4 @@
-tableextension 50026 "HISSales Invoice Line" extends "Sales Invoice Line"
+tableextension 50026 HISSalesInvoiceLine extends "Sales Invoice Line"
 {
     fields
     {

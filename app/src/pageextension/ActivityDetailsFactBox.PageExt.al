@@ -1,4 +1,4 @@
-pageextension 50105 "HISActivity Details FactBox" extends "Activity Details FactBox"
+pageextension 50105 HISActivityDetailsFactBox extends "Activity Details FactBox"
 {
     layout
     {
@@ -15,10 +15,10 @@ pageextension 50105 "HISActivity Details FactBox" extends "Activity Details Fact
     trigger OnAfterGetRecord()
     var
         Job: Record Job;
-        ActivityCaption: Text[30];
-        ActivitySubCaption: Text[30];
         ActivityID: Code[20];
         ActivitySubID: Code[20];
+        ActivityCaption: Text[30];
+        ActivitySubCaption: Text[30];
     begin
 
         TimeSheetMgt.GetActivityInfo(Rec, ActivityCaption, ActivityID, ActivitySubCaption, ActivitySubID);

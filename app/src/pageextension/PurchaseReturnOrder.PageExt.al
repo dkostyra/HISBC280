@@ -1,4 +1,4 @@
-pageextension 50294 "HISPurchase Return Order" extends "Purchase Return Order"
+pageextension 50294 HISPurchaseReturnOrder extends "Purchase Return Order"
 {
     layout
     {

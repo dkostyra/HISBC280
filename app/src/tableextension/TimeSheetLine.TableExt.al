@@ -1,4 +1,4 @@
-tableextension 50063 "HISTime Sheet Line" extends "Time Sheet Line"
+tableextension 50063 HISTimeSheetLine extends "Time Sheet Line"
 {
     internal procedure StartPersPlanningT()
     var

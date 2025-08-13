@@ -1,12 +1,5 @@
-table 50401 "Post. Job Shipment Pallet Line"
+table 50401 HISPostJobShipmentPalletLine
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-11  stw     932          Created
-
     Caption = 'Post. Job Shipment Pallet Line';
     DataClassification = CustomerContent;
 

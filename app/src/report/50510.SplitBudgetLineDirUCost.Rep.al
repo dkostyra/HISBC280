@@ -1,4 +1,4 @@
-report 50510 "Split Budget Line Dir. U. Cost"
+report 50510 HISSplitBudgetLineDirUCost
 {
     ApplicationArea = All;
     Caption = 'Split Budget Line Direct Unit Cost';

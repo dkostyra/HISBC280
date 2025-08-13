@@ -3,8 +3,8 @@ table 50600 HISJobForecastDetailLine
 {
     Caption = 'Job Forecast Detail Line';
     DataClassification = CustomerContent;
-    ObsoleteState = Pending;
     ObsoleteReason = 'No more use of job forecast.';
+    ObsoleteState = Pending;
 
     fields
     {
@@ -98,7 +98,7 @@ table 50600 HISJobForecastDetailLine
             Caption = 'To-Do No.';
             Editable = false;
         }
-        field(36; "Effort Type Code"; Code[20])
+        field(36; EffortTypeCode; Code[20])
         {
             Caption = 'Effort Type Code';
             Editable = false;
@@ -157,13 +157,11 @@ table 50600 HISJobForecastDetailLine
         {
             Caption = 'H Forecast\ETC';
             Editable = false;
-
         }
         field(51; "PC Forecast"; Decimal)
         {
             Caption = 'PC Forecast\ETC';
             Editable = false;
-
         }
         field(56; "Total Cost Expected"; Decimal)
         {
@@ -362,43 +360,36 @@ table 50600 HISJobForecastDetailLine
         }
         field(50500; FCOverheadLevel1LCY; Decimal)
         {
-
             Caption = 'Forecast Overhead Level 1 (LCY)';
             Editable = false;
         }
         field(50501; HISFCOverheadLevel2LCY; Decimal)
         {
-
             Caption = 'Forecast Overhead Level 2 (LCY)';
             Editable = false;
         }
         field(50502; FCAdministrationOhLCY; Decimal)
         {
-
             Caption = 'Forecast Administration Overhead (LCY)';
             Editable = false;
         }
         field(50503; FCSalesOverheadLCY; Decimal)
         {
-
             Caption = 'Forecast Sales Overhead (LCY)';
             Editable = false;
         }
         field(50504; FCRiskOverheadLCY; Decimal)
         {
-
             Caption = 'Forecast Risk Overhead (LCY)';
             Editable = false;
         }
         field(50505; FCInterestOverheadLCY; Decimal)
         {
-
             Caption = 'Forecast Interest Overhead (LCY)';
             Editable = false;
         }
         field(50509; FCTotalCostWithOhLCY; Decimal)
         {
-
             Caption = 'Forecast Total Cost including Overhead (LCY)';
             Editable = false;
         }
@@ -412,7 +403,6 @@ table 50600 HISJobForecastDetailLine
             Caption = 'Sales Job Account No.';
             Editable = false;
         }
-
     }
 
     keys

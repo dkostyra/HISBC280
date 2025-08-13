@@ -1,4 +1,4 @@
-pageextension 50021 "HISSales Order" extends "Sales Order"
+pageextension 50021 HISSalesOrder extends "Sales Order"
 {
     layout
     {
@@ -17,17 +17,11 @@ pageextension 50021 "HISSales Order" extends "Sales Order"
         }
         addafter("External Document No.")
         {
-            field("HISFinish Entry"; Rec."HISFinish Entry")
-            {
-                ApplicationArea = All;
-            }
+            field("HISFinish Entry"; Rec."HISFinish Entry") { ApplicationArea = All; }
         }
         addafter("Completely Shipped")
         {
-            field("HISShipping Contact"; Rec."HISShipping Contact")
-            {
-                ApplicationArea = All;
-            }
+            field("HISShipping Contact"; Rec."HISShipping Contact") { ApplicationArea = All; }
         }
         addafter("Shipping and Billing")
         {
@@ -40,9 +34,8 @@ pageextension 50021 "HISSales Order" extends "Sales Order"
                     ShowCaption = false;
                     part(HISPalletallocation; "HISJob Shipment Pallet Line")
                     {
-                        Caption = 'Pallet allocation';
                         ApplicationArea = All;
-
+                        Caption = 'Pallet allocation';
                         SubPageLink = "Document Type" = const("Sales Order"),
                               "Document No." = field("No.");
                     }
@@ -62,12 +55,11 @@ pageextension 50021 "HISSales Order" extends "Sales Order"
 
                 trigger OnAction()
                 var
-                    HISMgt: Codeunit "HIS Management";
+                    HISManagement: Codeunit HISManagement;
                 begin
-                    HISMgt.CreateJobShipmentFromSalesOrder(Rec);
+                    HISManagement.CreateJobShipmentFromSalesOrder(Rec);
                 end;
             }
         }
     }
-
 }

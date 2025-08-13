@@ -1,20 +1,11 @@
 table 50400 "HISJob Shipment Pallet Line"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-11  stw     932          Created
-    // 001 2025-07-31  anm                  Document Type extended for Sales and Purchase Return Orders (HWS) 
-
     Caption = 'Job Shipment Pallet Line';
     DataClassification = CustomerContent;
 
     fields
     {
-        //field(1; "Document Type"; Enum "KVSPSAJob Document Type")
-        field(1; "Document Type"; Enum "HISShipm. Pallet Line DocType")
+        field(1; "Document Type"; Enum HISShipmPalletLineDocType)
         {
             Caption = 'Document Type';
         }

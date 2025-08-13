@@ -1,13 +1,12 @@
-page 50007 "aWF Puchase Comments FactBox"
+page 50007 HISaWFPuchaseCommentsFactBox
 {
     ApplicationArea = All;
-    UsageCategory = None;
     Caption = 'aWF Puchase Comments FactBox';
-
     Editable = false;
     PageType = ListPart;
     SourceTable = "aWF - Workflow Comment Line";
     SourceTableTemporary = true;
+    UsageCategory = None;
     layout
     {
         area(Content)
@@ -95,7 +94,6 @@ page 50007 "aWF Puchase Comments FactBox"
                     until Workflow.Next() = 0;
             end;
         end;
-
     end;
 
     internal procedure SetPurchHeader(pPurchHeader: Record "Purchase Header")
