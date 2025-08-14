@@ -4,6 +4,7 @@ codeunit 50158 HISPostedJobShipmentEventSub
 
     var
         CompanyInformation: Record "Company Information";
+        JobsSetup: Record "Jobs Setup";
         HISMasterDocReportMgt: Codeunit HISMasterDocReportMgt;
         HISMasterDocSingleInstMgt: Codeunit HISMasterDocSingleInstMgt;
 
@@ -59,6 +60,8 @@ codeunit 50158 HISPostedJobShipmentEventSub
 
     [EventSubscriber(ObjectType::Report, Report::"KVSPSAPosted Job - Shipment", KVSPSAOnBeforeAddDocumentLine, '', false, false)]
     local procedure KVSPSAOnBeforeAddDocumentLine(var TempKVSKBADocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var TempKVSKBADocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var PostedJobDocumentHeader: Record KVSPSAPostedJobDocumentHeader; var PostedJobDocumentLine: Record "KVSPSAPosted Job Document Line"; var KVSKBAMasterDoc: Codeunit KVSKBAMasterDoc)
+    var
+        OverheadFactor: Decimal;
     begin
         HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
 
@@ -73,9 +76,13 @@ codeunit 50158 HISPostedJobShipmentEventSub
         case HISMasterDocSingleInstMgt.GetJobShipmentPrintingType() of
             HISJobShipmentPrintingType::PrintWithPrices:
                 begin
-                    KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_DocLine_QuantityShippedToken(), HISMasterDocReportMgt.FormatAmount(PostedJobDocumentLine."Unit Cost (LCY)", ''));
-                    KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_DocLine_QuantityOutstandingToken(), HISMasterDocReportMgt.FormatAmount(PostedJobDocumentLine."Total Cost (LCY)", ''));
-                    TempKVSKBADocumentHeaderBuffer."Total LCY" += PostedJobDocumentLine."Total Cost (LCY)";
+                    HISMasterDocSingleInstMgt.GetJobsSetup(JobsSetup);
+                    OverheadFactor := 1;
+                    if JobsSetup."HISOverhead Surcharge %" <> 0 then
+                        OverheadFactor := 1 + (JobsSetup."HISOverhead Surcharge %" / 100);
+                    KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_DocLine_QuantityShippedToken(), HISMasterDocReportMgt.FormatAmount(PostedJobDocumentLine."Unit Cost (LCY)" * OverheadFactor, ''));
+                    KVSKBAMasterDoc.AddCustomFieldValue(TempKVSKBADocumentHeaderBuffer.GetLayout_DocLine_QuantityOutstandingToken(), HISMasterDocReportMgt.FormatAmount(PostedJobDocumentLine."Total Cost (LCY)" * OverheadFactor, ''));
+                    TempKVSKBADocumentHeaderBuffer."Total LCY" += PostedJobDocumentLine."Total Cost (LCY)" * OverheadFactor;
                 end;
         end;
     end;
@@ -88,12 +95,9 @@ codeunit 50158 HISPostedJobShipmentEventSub
     begin
         HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
 
-        //if (CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme) or
-        if (HISMasterDocSingleInstMgt.GetJobShipmentPrintingType() = HISJobShipmentPrintingType::PrintPackingNote)
-        then
-            // Add additional ShipmentInfos
-            //HISMasterDocReportMgt.AddAdditionalBaseShipmentInfo(TempKVSKBADocumentHeaderBuffer, KVSKBAMasterDoc, PostedJobDocumentHeader."Shipping Agent Code", PostedJobDocumentHeader."HISShipping Contact");
-            HISMasterDocReportMgt.AddAdditionalPalletAssignmentInfo(TempKVSKBADocumentHeaderBuffer, KVSKBAMasterDoc, true, PostedJobDocumentHeader."No.");
+        // Add additional ShipmentInfos
+        //HISMasterDocReportMgt.AddAdditionalBaseShipmentInfo(TempKVSKBADocumentHeaderBuffer, KVSKBAMasterDoc, PostedJobDocumentHeader."Shipping Agent Code", PostedJobDocumentHeader."HISShipping Contact");
+        HISMasterDocReportMgt.AddAdditionalPalletAssignmentInfo(TempKVSKBADocumentHeaderBuffer, KVSKBAMasterDoc, true, PostedJobDocumentHeader."No.");
 
         // Add Certificate Picture, if defined 
         HISMasterDocReportMgt.AddCertificatePicture(TempKVSKBADocumentHeaderBuffer, KVSKBAMasterDoc)

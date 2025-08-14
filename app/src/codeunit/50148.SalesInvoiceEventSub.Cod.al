@@ -327,8 +327,8 @@ codeunit 50148 HISSalesInvoiceEventSub
                                         TempVATAmountLine."VAT Base" := -SalesInvoiceLine.Amount;
                                         TempVATAmountLine."Amount Including VAT" := -SalesInvoiceLine."Amount Including VAT";
                                         TempVATAmountLine."Line Amount" := -SalesInvoiceLine."Line Amount";
-                                        if SalesInvoiceLine."Allow Invoice Disc." then
-                                            TempVATAmountLine."Inv. Disc. Base Amount" := -SalesInvoiceLine."Line Amount";
+                                        // if SalesInvoiceLine."Allow Invoice Disc." then
+                                        TempVATAmountLine."Inv. Disc. Base Amount" := -SalesInvoiceLine."Line Amount";
                                         TempVATAmountLine."Invoice Discount Amount" := -SalesInvoiceLine."Inv. Discount Amount";
                                         TempVATAmountLine."VAT Clause Code" := SalesInvoiceLine."VAT Clause Code";
                                         TempVATAmountLine.InsertLine();

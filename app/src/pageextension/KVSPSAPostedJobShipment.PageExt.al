@@ -2,6 +2,17 @@ pageextension 50217 HISKVSPSAPostedJobShipment extends "KVSPSAPosted Job Shipmen
 {
     layout
     {
+        addafter("Shortcut Dimension 1 Code")
+        {
+            field(HISLanguageCode; Rec."Language Code")
+            {
+                ApplicationArea = All;
+            }
+            field(HISSalespersonCode; Rec."Salesperson Code")
+            {
+                ApplicationArea = All;
+            }
+        }
         addafter(Shipment)
         {
             group(HISShippinginformation)
