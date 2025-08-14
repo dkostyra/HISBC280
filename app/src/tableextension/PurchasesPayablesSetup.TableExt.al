@@ -114,6 +114,18 @@ tableextension 50053 HISPurchasesPayablesSetup extends "Purchases & Payables Set
             Caption = 'Req. create Order per Job';
             DataClassification = CustomerContent;
         }
+        field(50100; "HISAdvance Invoice Nos."; Code[20])
+        {
+            Caption = 'Advance Invoice Nos.';
+            TableRelation = "No. Series";
+            DataClassification = CustomerContent;
+        }
+        Field(50101; "HISAdvance Credit Memo Nos."; Code[20])
+        {
+            Caption = 'Advance Credit Memo Nos.';
+            TableRelation = "No. Series";
+            DataClassification = CustomerContent;
+        }
         field(50300; HISCrPurchQuoPermRoleID; Code[20])
         {
             Caption = 'Create Purchase Quote Permission Set Role ID';

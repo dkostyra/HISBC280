@@ -7917,12 +7917,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Old Import - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 4163297045 - Field 2747449902 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Old Import</source>
-          <target>Alter Import</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Old Import - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Table 4163297045 - Field 507429605 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Organisationseinheit</source>
           <target>Organisationseinheit</target>
@@ -10725,17 +10719,24 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISImport PSP with Budget - NamedType WorkPackageNotFoundLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1547825525 - Method 1665861916 - NamedType 3779497356" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Canceled by User</source>
+          <target>Abbruch durch User</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISImport PSP with Budget - Method OnRun - NamedType CancelLabel</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1547825525 - Method 1665861916 - NamedType 3751008792" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to keep the data?</source>
           <target>Möchten Sie die Daten behalten</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISImport PSP with Budget - Method OnRun - NamedType ConfirmLabel</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1547825525 - Method 1665861916 - NamedType 3779497356" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Canceled by User</source>
-          <target>Abbruch durch User</target>
+        <trans-unit id="Codeunit 327213233 - Method 47526166 - NamedType 1344113443" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Supplement Number %1 is already present. Do you want to overwrite existing PSP Lines? Otherwise, new PSP Lines or Budget Lines will be added.</source>
+          <target>[NAB: NOT TRANSLATED]</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISImport PSP with Budget - Method OnRun - NamedType CancelLabel</note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISImportPSPShortCalculation - Method CheckNachtrag - NamedType ConfOverwriteQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 3661102871 - Method 3047411103 - NamedType 426805000" size-unit="char" translate="yes" xml:space="preserve">
           <source>No TempVision Employee has been found, which is connected to the resource %1 by field %2.</source>
@@ -27200,6 +27201,20 @@
           <target>Bürgschaftsstatus</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchaseLineArchive - Field HISGuarantee Statement Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 215911584 - Field 278364413 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
+          <source>Advance Credit Memo Nos.</source>
+          <target>Anzahlung Gutschrift Nummernserie</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchasesPayablesSetup - Field HISAdvance Credit Memo Nos. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 215911584 - Field 1481994263 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
+          <source>Advance Invoice Nos.</source>
+          <target>Anzahlung Rechnung Nummernserie</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchasesPayablesSetup - Field HISAdvance Invoice Nos. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 215911584 - Field 4147100819 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
           <source>Always continue Workflow</source>
