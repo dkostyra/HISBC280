@@ -19943,6 +19943,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISNoOfArchivedPurchOrders - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2726803303 - Field 2417437451 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
+          <source>No. of archived Sales Orders</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISNoOfArchivedSalesOrders - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2726803303 - Field 231312343 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
+          <source>No. of archived Sales Quotes</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISNoOfArchivedSalesQuotes - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2726803303 - Field 180175362 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
           <source>Offer Date</source>
           <note from="Developer" annotates="general" priority="2"></note>
