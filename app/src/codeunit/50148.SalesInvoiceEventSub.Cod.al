@@ -92,7 +92,9 @@ codeunit 50148 HISSalesInvoiceEventSub
     end;
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesInvoice, OnPreDataItemVATSpec, '', false, false)]
+#pragma warning disable AL0432
     local procedure OnPreDataItemVATSpec(var KVSKBADocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentHeader: Record "Sales Invoice Header"; var TempVATAmountLine: Record "VAT Amount Line" temporary; var SkipVATSpecVerification: Boolean; var IsHandled: Boolean; var KVSKBAMasterDoc: Codeunit KVSKBAMasterDoc);
+#pragma warning restore AL0432
     begin
         //SkipVATSpecVerification := true;
         // Add Prepayments VAT Lines to VAT Spec
@@ -286,7 +288,9 @@ codeunit 50148 HISSalesInvoiceEventSub
         until SalesLine.Next(-1) = 0;
     end;
 
+#pragma warning disable AL0432
     local procedure UpdateVATSpec(var DocumentHeader: Record "Sales Invoice Header"; var TempVATAmountLine: Record "VAT Amount Line" temporary)
+#pragma warning restore AL0432
     var
         TempSalesInvoiceHeader: Record "Sales Invoice Header" temporary;
         SalesInvoiceLine: Record "Sales Invoice Line";
