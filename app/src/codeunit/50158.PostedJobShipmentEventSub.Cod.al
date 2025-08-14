@@ -181,7 +181,7 @@ codeunit 50158 HISPostedJobShipmentEventSub
                     '', TempDocHdgBuffer.FormatDefault(), '', TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         // Retrieve Contact Person Info
-        MasterDoc.GetSalesPurchasePersonInformation(KVSKBAPrintSalesperson::"Salesperson Code1", DocHeader."Salesperson Code", '',
+        MasterDoc.GetSalesPurchasePersonInformation(KVSKBAPrintSalesperson::"Salesperson Code1", DocHeader."HISPurchaser Code", '',
                                      '', SalesPurchPerson_NameLoc, SalesPurchPerson2_NameLoc,
                                      SalesPurchPerson2_PhoneNoLoc, SalesPurchPerson2_FaxNoLoc, SalesPurchPerson2_EmailLoc, HISMasterDocReportMgt.GetReportIDAsText(TempDocHeaderBuffer));
 
