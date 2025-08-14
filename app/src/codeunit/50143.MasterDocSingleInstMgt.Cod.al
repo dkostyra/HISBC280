@@ -7,6 +7,7 @@ codeunit 50143 "HISMasterDocSingleInstMgt"
 
     var
         GlobalCompanyInformation: Record "Company Information";
+        GlobalJobsSetup: Record "Jobs Setup";
         GlobalPrintCustomCaption: Boolean;
         GlobalPrintListOfTotals: Boolean;
         GlobalHidePrices: Boolean;
@@ -23,12 +24,19 @@ codeunit 50143 "HISMasterDocSingleInstMgt"
     begin
         // Reset/Retrieve all globals
         GlobalCompanyInformation.Get();
+        GlobalJobsSetup.Get();
     end;
 
     internal procedure GetCompanyInfo(var CompanyInformationVar: Record "Company Information")
     begin
         // Retrieve GlobalCompanyInfo
         CompanyInformationVar := GlobalCompanyInformation;
+    end;
+
+    internal procedure GetJobsSetup(var JobsSetupVar: Record "Jobs Setup")
+    begin
+        // Retrieve GlobalJobsSetup
+        JobsSetupVar := GlobalJobsSetup;
     end;
 
     internal procedure SetPrintCustomCaption(PrintCustomCaption: Boolean)

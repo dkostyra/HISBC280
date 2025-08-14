@@ -21,6 +21,10 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
                     CurrPage.Update(true);
                 end;
             }
+            field(HISSalespersonCode; Rec."Salesperson Code")
+            {
+                ApplicationArea = All;
+            }
         }
         addfirst(Shipment)
         {
