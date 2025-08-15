@@ -10733,9 +10733,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 327213233 - Method 47526166 - NamedType 1344113443" size-unit="char" translate="yes" xml:space="preserve">
           <source>Supplement Number %1 is already present. Do you want to overwrite existing PSP Lines? Otherwise, new PSP Lines or Budget Lines will be added.</source>
-          <target>[NAB: NOT TRANSLATED]</target>
+          <target>Die Nachtragsnummer %1 ist bereits vorhanden. Möchten Sie vorhandene PSP-Zeilen überschreiben? Andernfalls werden neue PSP-Zeilen oder Budgetzeilen hinzugefügt.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISImportPSPShortCalculation - Method CheckNachtrag - NamedType ConfOverwriteQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 3661102871 - Method 3047411103 - NamedType 426805000" size-unit="char" translate="yes" xml:space="preserve">

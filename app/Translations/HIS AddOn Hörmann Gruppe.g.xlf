@@ -28,6 +28,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISAddition - Field Level - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Table 1738221362 - Field 1789400218 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Level 1 additions are combined into 1 amount, level 2 additions will be used in addition setup.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAddition - Field Level - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 1738221362 - Field 1789400218 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Level</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -22677,6 +22682,16 @@
           <source>Advance Invoice Nos.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchasesPayablesSetup - Field HISAdvance Invoice Nos. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 470388623 - Field 3554471278 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2809873457">
+          <source>Guarantee Statement No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchaseLineArchive - Field HISGuarantee Statement No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 470388623 - Field 3252861243 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2809873457">
+          <source>Guarantee Statement Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchaseLineArchive - Field HISGuarantee Statement Status - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 215911584 - Field 4147100819 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
           <source>Always continue Workflow</source>
