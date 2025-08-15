@@ -51,5 +51,19 @@ pageextension 50086 HISPurchasesPayablesSetup extends "Purchases & Payables Setu
                 field("HISaWF Status Restart"; Rec."HISaWF Status Restart") { ApplicationArea = All; }
             }
         }
+        addbefore("KVSADVPost. Adv. Invoice Nos.")
+        {
+            field("HISAdvance Invoice Nos."; Rec."HISAdvance Invoice Nos.")
+            {
+                ApplicationArea = All;
+            }
+        }
+        addbefore("KVSADVPost. Adv. Cred. M. Nos.")
+        {
+            field("HISAdvance Credit Memo Nos."; Rec."HISAdvance Credit Memo Nos.")
+            {
+                ApplicationArea = All;
+            }
+        }
     }
 }
