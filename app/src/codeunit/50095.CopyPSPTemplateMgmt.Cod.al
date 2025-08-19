@@ -59,6 +59,8 @@ codeunit 50095 HISCopyPSPTemplateMgmt
 
         ToJobPSPLine.Validate(HISOutlineAgreementPerformance, FromJobPSPLineTemplate.HISOutlineAgreementPerform);
 
+        ToJobPSPLine."Work Status" := FromJobPSPLineTemplate."Work Status";
+
         if ToJobPSPLine.Type <> ToJobPSPLine.Type::"Work Package" then
             exit;
         NewStartingDate := HISExtPSAJobPSPLine.GetStartingDate(ToJobPSPLine);

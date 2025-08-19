@@ -190,7 +190,6 @@ report 50090 "HISItem Label"
         SuffixTok: Label '___$EL', Locked = true;
         //BarCodeAsText: Text;
         NoBarcode: Text[30];
-        BarcodeBase64: Text;
     /*
         local procedure CreateBarCodeAsText(BarCodeBase: Text) BarCodeText: Text
         var
