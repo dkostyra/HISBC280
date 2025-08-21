@@ -7,9 +7,30 @@ pageextension 50020 HISGSGHandymanAddinSettings extends "GSG Handyman Add-in Set
             group(Hörmann)
             {
                 Caption = 'Hörmann', Locked = true;
-                field(HISWorkTypeBrake; Rec.HISWorkTypeBrake) { ApplicationArea = All; }
-                field(HISJobTimeJnlTemplateName; Rec.HISJobTimeJnlTemplateName) { ApplicationArea = All; }
-                field(HISJobTypeRepair; Rec.HISJobTypeRepair) { ApplicationArea = All; }
+                field(HISWorkTypeBrake; Rec.HISWorkTypeBrake)
+                {
+                    ApplicationArea = All;
+                }
+                field(HISWorkTypeWorkingTime; Rec.HISWorkTypeWorkingTime)
+                {
+                    ApplicationArea = All;
+                }
+                field(HISWorkTypeTravelTime; Rec.HISWorkTypeTravelTime)
+                {
+                    ApplicationArea = All;
+                }
+                field(HISWorkTypeTravelKilometer; Rec.HISWorkTypeTravelKilometer)
+                {
+                    ApplicationArea = All;
+                }
+                field(HISJobTimeJnlTemplateName; Rec.HISJobTimeJnlTemplateName)
+                {
+                    ApplicationArea = All;
+                }
+                field(HISJobTypeRepair; Rec.HISJobTypeRepair)
+                {
+                    ApplicationArea = All;
+                }
             }
         }
     }

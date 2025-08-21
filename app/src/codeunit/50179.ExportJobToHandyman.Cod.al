@@ -1,4 +1,4 @@
-codeunit 50169 "HISExport Job To Handyman"
+codeunit 50179 "HISExport Job To Handyman"
 {
     procedure ExportToHandyman(JobPSPLine: Record KVSPSAJobPSPLine; Job: Record Job)
     var
@@ -22,11 +22,12 @@ codeunit 50169 "HISExport Job To Handyman"
             Job.SetRange("No.", Job."No.");
             if Job.FindFirst() then begin
                 XmlMgmt.AddElement(RootNode, 'Order', '', '', OrderNode);
-                XmlMgmt.AddElement(OrderNode, 'OrderNo', StrSubstNo('%1 - %2', Job."No.", JobPSPLine."Line No."), '', TempNode);
+                XmlMgmt.AddElement(OrderNode, 'OrderNo', '', '', TempNode);
                 XmlMgmt.AddElement(OrderNode, 'OrderHead', '', '', OrderHeadNode);
                 Evaluate(TempDateTime, Format(Job."Creation Date"));
                 XmlMgmt.AddElement(OrderHeadNode, 'OrderDate', ExportCodeUnit.TimeDateHM(TempDateTime), '', TempNode);
                 XmlMgmt.AddElement(OrderHeadNode, 'OrderType', Format(10), '', TempNode);
+                XmlMgmt.AddElement(OrderHeadNode, 'Requisition', StrSubstNo('%1 - %2', Job."No.", JobPSPLine."Line No."), '', TempNode);
 
                 if not Job."GSG_Exported to Handyman" then
                     case HandymanSetup.FreeOrder of
@@ -185,12 +186,12 @@ codeunit 50169 "HISExport Job To Handyman"
                     repeat
                         XmlMgmt.AddElement(MaterialListNode, 'Material', '', '', MaterialNode);
                         XmlMgmt.AddElement(MaterialNode, 'HSMaterialID', Format(0), '', TempNode);
-                        XmlMgmt.AddElement(MaterialNode, 'MaterialID', Format(JobBudgetLine."Line No."), '', TempNode); // TODO Zeilennr.
+                        XmlMgmt.AddElement(MaterialNode, 'MaterialID', Format(JobBudgetLine."Line No."), '', TempNode);
                         XmlMgmt.AddElement(MaterialNode, 'StoreNo', JobBudgetLine."Location Code", '', TempNode);
                         if Item.Get(JobBudgetLine."No.") then
                             XmlMgmt.AddElement(MaterialNode, 'WholesalerNo', Item."Vendor No.", '', TempNode);
                         XmlMgmt.AddElement(MaterialNode, 'ItemNo', JobBudgetLine."No.", '', TempNode);
-                        Evaluate(TempDateTime, Format(JobBudgetLine."Starting Date")); // TODO falls vorhanden Datum aus Budgetzeile
+                        Evaluate(TempDateTime, Format(JobBudgetLine."Starting Date"));
                         XmlMgmt.AddElement(MaterialNode, 'Date', ExportCodeUnit.TimeDateHM(TempDateTime), '', TempNode);
                         XmlMgmt.AddElement(MaterialNode, 'Description', JobBudgetLine.Description, '', TempNode);
                         XmlMgmt.AddElement(MaterialNode, 'Unit', CopyStr(JobBudgetLine."Unit of Measure Code", 1, 4), '', TempNode);
@@ -201,7 +202,8 @@ codeunit 50169 "HISExport Job To Handyman"
                         XmlMgmt.AddElement(MaterialNode, 'VATRate', '0', '', TempNode);
                         XmlMgmt.AddElement(MaterialNode, 'AgreedPrice', Format(0), '', TempNode);
                         JobBudgetLine.CalcFields(Quantity);
-                        XmlMgmt.AddElement(MaterialNode, 'Quantity', Format(JobBudgetLine.Quantity), '', TempNode);
+                        XmlMgmt.AddElement(MaterialNode, 'Quantity', '', '', TempNode);
+                        XmlMgmt.AddElement(MaterialNode, 'PlannedQuantity', Format(JobBudgetLine.Quantity), '', TempNode);
                         XmlMgmt.AddElement(MaterialNode, 'Reference', '', '', TempNode);
                         XmlMgmt.AddElement(MaterialNode, 'KB1', Format(JobBudgetLine."PSP Line No."), '', TempNode);
                         XmlMgmt.AddElement(MaterialNode, 'KB2', '', '', TempNode);

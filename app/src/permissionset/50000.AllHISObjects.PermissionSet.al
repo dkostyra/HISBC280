@@ -172,6 +172,8 @@ permissionset 50000 HISAllHISObjects
         tabledata "HISTimeSheet Import Mapping" = RIMD,
         table "HISUser Responsibility" = X,
         tabledata "HISUser Responsibility" = RIMD,
+        table HISHandymanWorkTypeMapping = X,
+        tabledata HISHandymanWorkTypeMapping = RIMD,
         codeunit HISAdditionCorrection = X,
         codeunit HISAdditionManagement = X,
         codeunit HISAdditionManualSubscribers = X,

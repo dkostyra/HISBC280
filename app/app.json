@@ -234,6 +234,12 @@
       "version": "2.0.0.20"
     },
     {
+      "id": "a169339b-25dc-40c1-a6ec-6ba5475c9a9c",
+      "name": "GSG Hoermann Customization",
+      "publisher": "GSGroup AS",
+      "version": "1.0.0.10"
+    },
+    {
       "id": "bde295aa-f0f1-4be9-9f14-9063e133abec",
       "name": "GAEB Interface and Calculation",
       "publisher": "Kumavision AG",
