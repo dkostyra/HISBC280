@@ -10,6 +10,7 @@ pageextension 50087 HISInventorySetup extends "Inventory Setup"
         {
             field("HISUpdate Shelf No."; Rec."HISUpdate Shelf No.") { ApplicationArea = All; }
             field(HISLocationFilterShelfUpdate; Rec.HISLocationFilterShelfUpdate) { ApplicationArea = All; }
+            field("HISQuestion Update Shelf No."; Rec."HISQuestion Update Shelf No.") { ApplicationArea = All; }
             field("HISAuto-create Item Barcode"; Rec."HISAuto-create Item Barcode") { ApplicationArea = All; }
         }
         addafter("Posted Phys. Invt. Order Nos.")

@@ -27,5 +27,10 @@ tableextension 50054 "HISInventory Setup" extends "Inventory Setup"
             Caption = 'Post Inv. Adjmt. with Changes';
             DataClassification = CustomerContent;
         }
+        field(50005; "HISQuestion Update Shelf No."; Boolean)
+        {
+            Caption = 'Question Do Shelf Update';
+            DataClassification = CustomerContent;
+        }
     }
 }

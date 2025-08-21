@@ -9,10 +9,6 @@ tableextension 50203 HISKVSPSAJobBudgetLine extends "KVSPSA Job Budget Line"
                 FillEffortType();
             end;
         }
-        Modify("KVSPSAGAEB Doc. Version No.")
-        {
-            Caption = 'GAEB Version No.';
-        }
         field(50000; "HISCustomer Reference"; Code[30])
         {
             Caption = 'Customer Reference';
