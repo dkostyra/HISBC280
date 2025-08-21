@@ -9733,6 +9733,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpgradeTagDefinition - Method SetHISInternalFromKVSKBAInternalForContact - NamedType TagNameLok</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3282823319 - Method 777106146 - NamedType 1180359359" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sets the Job Status to finished ans activates bool "Lost" when Status is "Lost"</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpgradeTagDefinition - Method UpdateJobStatusLost - NamedType TagNameLok</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3801623964 - Method 2964737010 - NamedType 3751297251" size-unit="char" translate="yes" xml:space="preserve">
           <source>customer</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -21077,6 +21082,11 @@
           <source>Vendor Item No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobBudgetLine - Field HISVendor Item No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1328885046 - Change 117000650 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1506548980">
+          <source>GAEB Version No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobBudgetLine - Change KVSPSAGAEB Doc. Version No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3969506414 - Field 2569277018 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1326388716">
           <source>Budget Calculation</source>

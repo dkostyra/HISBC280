@@ -67,6 +67,15 @@ codeunit 50033 HISUpgradeTagDefinition
             UpgradeTag.SetUpgradeTag(CreateJobQueueForTempvision());
         if not UpgradeTag.HasUpgradeTag(AdjustStatusOfJobPSPLineTemplate()) then
             UpgradeTag.SetUpgradeTag(AdjustStatusOfJobPSPLineTemplate());
+        if not UpgradeTag.HasUpgradeTag(UpdateJobStatusLost()) then
+            UpgradeTag.SetUpgradeTag(UpdateJobStatusLost());
+    end;
+
+    internal procedure UpdateJobStatusLost(): Code[250]
+    var
+        TagNameLok: Label 'Sets the Job Status to finished ans activates bool "Lost" when Status is "Lost"';
+    begin
+        exit(TagNameLok);
     end;
 
     internal procedure AdjustStatusOfJobPSPLineTemplate(): Code[250]
@@ -318,6 +327,7 @@ codeunit 50033 HISUpgradeTagDefinition
         PerCompanyUpgradeTags.Add(CreateJobQueueForTempvision());
         PerCompanyUpgradeTags.Add(ReplaceObsoleteFieldsinaWFTemplate());
         PerCompanyUpgradeTags.Add(ReplaceObsoleteFieldInMandatoryCheckField());
-        PerCompanyUpgradeTags.Add(AdjustStatusOfJobPSPLineTemplate())
+        PerCompanyUpgradeTags.Add(AdjustStatusOfJobPSPLineTemplate());
+        PerCompanyUpgradeTags.Add(UpdateJobStatusLost());
     end;
 }

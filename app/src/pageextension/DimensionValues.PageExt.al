@@ -40,6 +40,11 @@ pageextension 50093 "HISDimension Values" extends "Dimension Values"
             }
             field("HISNo. of Sets Used"; Rec."HISNo. of Sets Used") { ApplicationArea = All; }
             field("HISAdmin. Project Code"; Rec."HISAdmin. Project Code") { ApplicationArea = All; }
+            field("HISShortcut Dimension 3 Code"; Rec."HISShortcut Dimension 3 Code")
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
         }
     }
     actions

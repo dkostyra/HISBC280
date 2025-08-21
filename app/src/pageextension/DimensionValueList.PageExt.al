@@ -24,6 +24,11 @@ pageextension 50096 HISDimensionValueList extends "Dimension Value List"
                 DrillDown = false;
             }
             field("HISJob Cost center"; Rec."HISJob Cost center") { ApplicationArea = All; }
+            field("HISShortcut Dimension 3 Code"; Rec."HISShortcut Dimension 3 Code")
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
         }
     }
 }

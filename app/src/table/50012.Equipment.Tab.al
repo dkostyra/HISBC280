@@ -527,7 +527,7 @@ table 50012 HISEquipment
             begin
 
                 if Rec."Item Category Code" <> xRec."Item Category Code" then
-                    if not ItemCategory.Get(Rec."Item Category Code", Rec."Product Group Code") then
+                    if not ItemCategory.Get(Rec."Item Category Code") then
                         Rec.Validate("Product Group Code", '')
                     else
                         Rec.Validate("Product Group Code");
