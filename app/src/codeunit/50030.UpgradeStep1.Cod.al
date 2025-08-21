@@ -115,6 +115,9 @@ codeunit 50030 "HISUpgrade Step1"
 
         // Projektkarte AZ Plannebene PROJEKT (nicht PSP)
         UpdateJobs();
+        // Status "Verloren" auf Abgeschlossen setzen und Verloren-Haken setzen.
+        UpdateJobStatusLost();
+
 
         // Aufgabenwarteschlange SAPAbsence mit Codeunit 60000
         UpdateJobQueue();
@@ -445,15 +448,26 @@ codeunit 50030 "HISUpgrade Step1"
         PlanningJob.AddConstantValue(Job."KVSPSAADVAdv.Planning Level"::Job, Job.FieldNo("KVSPSAADVAdv.Planning Level"));
         //PlanningJob.AddConstantValue(job.fieldno("KVSPSAADVAdv.Planning Level"), Job."KVSPSAADVAdv.Planning Level"::Job);
         PlanningJob.CopyFields();
+        UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.UpdateJobs());
+    end;
 
-        Clear(PlanningJob);
+    local procedure UpdateJobStatusLost(): Code[250];
+    var
+        Job: Record Job;
+        UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
+        UpgradeTag: Codeunit "Upgrade Tag";
+        PlanningJob: DataTransfer;
+    begin
+        if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.UpdateJobStatusLost()) then
+            exit;
+
         PlanningJob.SetTables(Database::Job, Database::Job);
         PlanningJob.AddSourceFilter(Job.FieldNo(Status), '%1', 8);
         PlanningJob.AddConstantValue(Job.Status::Completed, Job.FieldNo(Status));
         PlanningJob.AddConstantValue(true, Job.FieldNo(HISLost));
         PlanningJob.CopyFields();
 
-        UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.UpdateJobs());
+        UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.UpdateJobStatusLost());
     end;
 
     local procedure UpdateReportSelections(): Code[250]
