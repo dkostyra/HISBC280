@@ -36,12 +36,13 @@ table 50100 HISRefUnitPostingSetup
         field(6; "Proj. Acc. Direct Cost"; Code[20])
         {
             Caption = 'Proj. Acc. Direct Cost';
-            TableRelation = "KVSPSAJob Account";
+            TableRelation = "Project Acc. Ledger Entry COA";
+            //"KVSPSAJob Account";
         }
         field(7; "Proj. Acc. Overhead Cost"; Code[20])
         {
             Caption = 'Proj. Acc. Overhead Cost';
-            TableRelation = "KVSPSAJob Account";
+            TableRelation = "Project Acc. Ledger Entry COA";
         }
         field(8; "Car Share"; Decimal)
         {
@@ -53,7 +54,7 @@ table 50100 HISRefUnitPostingSetup
         field(9; "Proj. Acc. Car Share"; Code[20])
         {
             Caption = 'Proj. Acc. Car Share';
-            TableRelation = "KVSPSAJob Account";
+            TableRelation = "Project Acc. Ledger Entry COA";
         }
         field(10; "Cost Type Direct Cost"; enum HISCostDistributionMethod)
         {
