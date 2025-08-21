@@ -4843,6 +4843,21 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanWorkPackageMapping - Field Work Package Type - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 513825585 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Type Mapping</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanWorkTypeMapping - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 513825585 - Field 2189298821 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Package</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanWorkTypeMapping - Field Work Package - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 513825585 - Field 2038713563 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanWorkTypeMapping - Field Work Type - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3073601307 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>HLG Sales Budget view</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -19473,6 +19488,21 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGSGHandymanAddInSettings - Field HISWorkTypeBrake - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2330082382 - Field 2836948027 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1724765383">
+          <source>Work Type Travel Kilometer</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGSGHandymanAddInSettings - Field HISWorkTypeTravelKilometer - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2330082382 - Field 2435054402 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1724765383">
+          <source>Work Type Travel Time</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGSGHandymanAddInSettings - Field HISWorkTypeTravelTime - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2330082382 - Field 2754134609 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1724765383">
+          <source>Work Type Working Time</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGSGHandymanAddInSettings - Field HISWorkTypeWorkingTime - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 915579293 - Field 486970156 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1866956675">
           <source>Processed</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -20637,6 +20667,11 @@
           <source>%1 %2 was not printed. Do you want to delete anyway?</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSKBAIssuedPOrdConfRemHdr - Method OnBeforeDelete - NamedType DeleteUnprintedDocumentQst</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3331327862 - Field 1776392552 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3736771284">
+          <source>Handyman Order Type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSKBASalesOrderType - Field HISHandymanOrderType - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 151159988 - Field 2515941202 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2578871878">
           <source>Addition Type</source>
