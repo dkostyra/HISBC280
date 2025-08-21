@@ -19308,6 +19308,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISDimension Value - Field HISResponsible Name - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 3632263371 - Field 3568179192 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1468132285">
+          <source>Shortcut Dimension 3 Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISDimension Value - Field HISShortcut Dimension 3 Code - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 1542371618 - Field 1268330878 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 528656736">
           <source>Agiles Substitute No.</source>
           <note from="Developer" annotates="general" priority="2"></note>

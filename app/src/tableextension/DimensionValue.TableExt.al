@@ -68,8 +68,8 @@ tableextension 50056 "HISDimension Value" extends "Dimension Value"
         }
         field(50040; "HISShortcut Dimension 3 Code"; Code[20])
         {
-            CaptionClass = '1,2,1';
-            Caption = 'Shortcut Dimension 1 Code';
+            CaptionClass = '1,2,3';
+            Caption = 'Shortcut Dimension 3 Code';
             TableRelation = "Dimension Value".Code where("Global Dimension No." = const(3),
                                                           Blocked = const(false));
 
