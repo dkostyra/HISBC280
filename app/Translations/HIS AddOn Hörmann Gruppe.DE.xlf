@@ -29751,6 +29751,24 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSKBASalesOrderType - Field HISHandymanOrderType - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2758573435 - Field 1076094735 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2420789181">
+          <source>Employee (Salary)</source>
+          <target>Mitarbeiter (Lohn)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCDCContiniaUserSetup - Field HISEmployee (Salary) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1635047530 - Field 1891914542 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3445767256">
+          <source>Pay Type</source>
+          <target>Lohnart</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCEMPostingSetup - Field HISPay Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 513825585 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Handyman Work Type Mapping</source>
+          <target>Handyman Arbeitstyp Mapping</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISHandymanWorkTypeMapping - Property Caption</note>
+        </trans-unit>
       </group>
     </body>
   </file>
