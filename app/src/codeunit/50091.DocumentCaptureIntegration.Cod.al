@@ -183,7 +183,7 @@ codeunit 50091 HISDocumentCaptureIntegration
         HISOrderConfirmMgt.SetIsAutoMatchForOrderConfirmation(true);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Purch. Doc. - Management", OnAfterSetFiltersAutoMatchOpenPurchDocument, '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Purch. Doc. - Management", OnAfterSetFiltersAutoMatchReceipt, '', false, false)]
     local procedure AllowRequireReceiveMatchesPurchDocMgtOnAutoMatchOpenPurchDocAllowReceiveRequired(Document: Record "CDC Document"; var Stop: Boolean)
     begin
         if IsDocumentOrderConfirmationByDoc(Document) then

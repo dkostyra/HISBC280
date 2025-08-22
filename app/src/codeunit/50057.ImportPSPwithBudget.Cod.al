@@ -386,6 +386,7 @@ codeunit 50057 "HISImport PSP with Budget"
                         if StrPos(WorkPackageLoc."HISHierarchy 1", ' ') <> 0 then begin
                             Imp."Hierarchy1 Description" := CopyStr(WorkPackageLoc."HISHierarchy 1", StrPos(WorkPackageLoc."HISHierarchy 1", ' ') + 1);
                             Imp."Parent Sorting" := CopyStr(WorkPackageLoc."HISHierarchy 1", 1, StrPos(WorkPackageLoc."HISHierarchy 1", ' ') - 1);
+                            Evaluate(Imp.IntSortH1, Imp."Parent Sorting");
                             if CurrParentSort <> Imp."Parent Sorting" then
                                 CurrSort := '';
                             CurrParentSort := Imp."Parent Sorting";

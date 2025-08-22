@@ -14,11 +14,29 @@ tableextension 50068 "HISGSGHandymanAddInSettings" extends "GSG Handyman Add-in 
             Caption = 'Job Time Journal Template Name';
             TableRelation = KVSPSAJobTimeJournalTemplate;
         }
-        field(50002; "HISJobTypeRepair"; Code[20])
+        field(50002; HISJobTypeRepair; Code[20])
         {
             Caption = 'Project Type Repair';
             DataClassification = CustomerContent;
             TableRelation = "KVSPSAJob Type";
+        }
+        field(50003; HISWorkTypeTravelTime; Code[10])
+        {
+            Caption = 'Work Type Travel Time';
+            DataClassification = CustomerContent;
+            TableRelation = "Work Type".Code;
+        }
+        field(50004; HISWorkTypeTravelKilometer; Code[10])
+        {
+            Caption = 'Work Type Travel Kilometer';
+            DataClassification = CustomerContent;
+            TableRelation = "Work Type".Code;
+        }
+        field(50005; HISWorkTypeWorkingTime; Code[10])
+        {
+            Caption = 'Work Type Working Time';
+            DataClassification = CustomerContent;
+            TableRelation = "Work Type".Code;
         }
     }
 }

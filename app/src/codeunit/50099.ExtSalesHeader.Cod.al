@@ -30,4 +30,13 @@ codeunit 50099 HISExtSalesHeader
         else
             SalesHeader."HISCompany Contact No." := Contact."Company No.";
     end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterValidateEvent, KVSKBASalesOrderType, false, false)]
+    local procedure ValidateGSGOrderTypeOnAfterValidateSalesOrderTypeInSalesHeader(var Rec: Record "Sales Header")
+    var
+        SalesOrderType: Record KVSKBASalesOrderType;
+    begin
+        SalesOrderType.Get(Rec.KVSKBASalesOrderType);
+        Rec.Validate(GSG_OrderType, SalesOrderType.HISHandymanOrderType);
+    end;
 }
