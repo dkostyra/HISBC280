@@ -10407,6 +10407,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExt. Item Jnl.-Check Line - NamedType ChangeItemNetWeightQst</note>
         </trans-unit>
+        <trans-unit id="Codeunit 169463169 - Method 2031526098 - NamedType 2335017409" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to update Shelf No. (Default Bin) of Item %1 from %2 to %3?</source>
+          <target>Möchten Sie die Regalnr. (Vorgabe Lagerplatz) für Artikel %1 von %2 auf %3 ändern?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExt. Item Jnl.-Post Batch - Method UpdateShelfAfterPostWhseJnlLine - NamedType Cnf_UpdateShelfQst</note>
+        </trans-unit>
         <trans-unit id="Codeunit 575705644 - NamedType 1276858914" size-unit="char" translate="yes" xml:space="preserve">
           <source>The Order Field %1 %2 is different to existing Value %3. Do you want to update Invoice Header?</source>
           <target>Das Feld %1 %2 der Bestellung ist unterschiedlich zum existierenden Wert %3. Möchten Sie den Rechnungskopf aktualisieren?</target>
@@ -23524,6 +23530,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISInventory Setup - Field HISPostInvAdjmtwithChanges - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 4177840641 - Field 385186018 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1180040559">
+          <source>Question Do Shelf Update</source>
+          <target>Abfrage Regalnr. speichern</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISInventory Setup - Field HISQuestion Update Shelf No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 4177840641 - Field 3673713436 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1180040559">
           <source>Update Shelf No.</source>
           <target>Regalnr. aktualisieren</target>
@@ -25305,12 +25317,6 @@
           <target>Kred.-Artikelnr.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobBudgetLine - Field HISVendor Item No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 1328885046 - Change 117000650 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1506548980">
-          <source>GAEB Version No.</source>
-          <target>GAEB Versionsnr.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobBudgetLine - Change KVSPSAGAEB Doc. Version No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3969506414 - Field 2569277018 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1326388716">
           <source>Budget Calculation</source>

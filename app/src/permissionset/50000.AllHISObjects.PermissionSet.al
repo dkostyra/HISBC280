@@ -251,7 +251,6 @@ permissionset 50000 HISAllHISObjects
         codeunit HISExtGenJnlPostLine = X,
         codeunit HISExtHRCockpit = X,
         codeunit HISExtInvProfileOffsetting = X,
-        codeunit HISExtItemJnlPostLine = X,
         codeunit HISExtItemReferenceManagement = X,
         codeunit HISExtJobAdvanceChains = X,
         codeunit HISExtJobEvaluationJnlPostLine = X,
