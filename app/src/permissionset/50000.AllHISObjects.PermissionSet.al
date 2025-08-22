@@ -515,6 +515,7 @@ permissionset 50000 HISAllHISObjects
         page "HISUser Responsibilities" = X,
         page "HISVendor Notes Card" = X,
         page "HISVendor Notes Sub" = X,
+        page HISHandymanWorkTypeMapping = X,
         query HISBudgetLinesPerEffortType = X,
         query HISPSPFieldsTotals = X,
         query HISPSPLinesPerEffortRange = X,

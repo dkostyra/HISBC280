@@ -32,7 +32,7 @@ codeunit 50099 HISExtSalesHeader
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterValidateEvent, KVSKBASalesOrderType, false, false)]
-    local procedure MyProcedure(var Rec: Record "Sales Header")
+    local procedure ValidateGSGOrderTypeOnAfterValidateSalesOrderTypeInSalesHeader(var Rec: Record "Sales Header")
     var
         SalesOrderType: Record KVSKBASalesOrderType;
     begin
