@@ -155,6 +155,93 @@ codeunit 50202 "HISSAP Payroll Data Management"
         end;
     end;
 
+    internal procedure FillPayrollDataBufferForCEM(ContiniaUserID: Code[50]; DocumentType: Option Mileage,Expense,"Per Diem"; DocumentDate: Date; No: Code[20]; Amount: Decimal)
+    var
+        SAPInterfaceSetup: Record "HISSAP Interface Setup";
+        TVSetupVol1T: Record TempVisionSetupVol1TVX;
+        ContiniaUserSetup: Record "CDC Continia User Setup";
+        CEMPostingSetup: Record "CEM Posting Setup";
+    begin
+        ContiniaUserSetup.Get(ContiniaUserID);
+        SAPInterfaceSetup.Get();
+        if not SAPInterfaceSetup."SAP Interface active" then
+            exit;
+        TVSetupVol1T.Get('1');
+        case DocumentType of
+            DocumentType::Expense:
+                CEMPostingSetup.Get(CEMPostingSetup.Type::Expense, No);
+            DocumentType::Mileage:
+                CEMPostingSetup.Get(CEMPostingSetup.Type::Mileage, No);
+        end;
+
+        InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, DocumentDate, Amount);
+    end;
+
+    internal procedure FillPayrollDataBufferForCEMPerDiem(ContiniaUserID: Code[50]; PerDiem: Record "CEM Per Diem")
+    var
+        SAPInterfaceSetup: Record "HISSAP Interface Setup";
+        TVSetupVol1T: Record TempVisionSetupVol1TVX;
+        ContiniaUserSetup: Record "CDC Continia User Setup";
+        CEMPostingSetup: Record "CEM Posting Setup";
+        PerDiemDetail: Record "CEM Per Diem Detail";
+        PerDiemPostingGroup: Record "CEM Per Diem Posting Group v.2";
+    begin
+        ContiniaUserSetup.Get(ContiniaUserID);
+        SAPInterfaceSetup.Get();
+        if not SAPInterfaceSetup."SAP Interface active" then
+            exit;
+        TVSetupVol1T.Get('1');
+
+        PerDiemDetail.SetRange("Per Diem Entry No.", PerDiem."Entry No.");
+        if PerDiemDetail.FindSet() then
+            repeat
+                if PerDiemDetail."Accommodation Allowance" then begin
+                    PerDiemPostingGroup.SetRange("Per Diem Group Code", PerDiem."Per Diem Group Code");
+                    PerDiemPostingGroup.SetRange("Destination Country/Region", PerDiem."Destination Country/Region");
+                    PerDiemPostingGroup.FindFirst();
+                    CEMPostingSetup.Get(CEMPostingSetup.Type::"Per Diem", PerDiemPostingGroup."Accommodation Allowance Code");
+                    InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, PerDiemDetail.Date, PerDiemDetail."Accommodation Allowance Amount");
+                end;
+                if PerDiemDetail.Breakfast or PerDiemDetail.Lunch or PerDiemDetail.Dinner then begin
+                    PerDiemPostingGroup.SetRange("Per Diem Group Code", PerDiem."Per Diem Group Code");
+                    PerDiemPostingGroup.SetRange("Destination Country/Region", PerDiem."Destination Country/Region");
+                    PerDiemPostingGroup.FindFirst();
+                    CEMPostingSetup.Get(CEMPostingSetup.Type::"Per Diem", PerDiemPostingGroup."Meal Allowance Code");
+                    InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, PerDiemDetail.Date, PerDiemDetail."Meal Allowance Amount");
+                end;
+            until PerDiemDetail.Next() = 0;
+    end;
+
+    local procedure InsertPayrollBuffer(TVSetupVol1T: Record TempVisionSetupVol1TVX; ContiniaUserSetup: Record "CDC Continia User Setup"; CEMPostingSetup: Record "CEM Posting Setup"; DocumentDate: Date; Amount: Decimal)
+    var
+        PayrollExpBuffer: Record HISSAPPayrollDataExpBuffer;
+        LineNo: Integer;
+    begin
+        PayrollExpBuffer.SetRange("Pay Type", CEMPostingSetup."HISPay Type");
+        PayrollExpBuffer.SetRange("Employee No.", ContiniaUserSetup."HISEmployee (Salary)");
+        PayrollExpBuffer.SetRange(Date, DocumentDate);
+        if not PayrollExpBuffer.FindLast() then begin
+            PayrollExpBuffer.Reset();
+            if PayrollExpBuffer.FindLast() then
+                LineNo := PayrollExpBuffer."Line No." + 1
+            else
+                LineNo := 1;
+            PayrollExpBuffer.Init();
+            PayrollExpBuffer."Line No." := LineNo;
+            PayrollExpBuffer."Pay Type" := CEMPostingSetup."HISPay Type";
+            PayrollExpBuffer.Date := DocumentDate;
+            PayrollExpBuffer."Employee No." := ContiniaUserSetup."HISEmployee (Salary)";
+            PayrollExpBuffer.Value := Amount;
+            PayrollExpBuffer."In Period" := TVSetupVol1T."GE/Begin of Current Period";
+            PayrollExpBuffer."Record Origin" := PayrollExpBuffer."Record Origin"::"Travel Expenses";
+            PayrollExpBuffer.Insert(false);
+        end else begin
+            PayrollExpBuffer.Value += Amount;
+            PayrollExpBuffer."Record Origin" := PayrollExpBuffer."Record Origin"::"Travel Expenses";
+            PayrollExpBuffer.Modify(false);
+        end;
+    end;
+
     internal procedure PostGenJnlLine(DocumentNoPar: Code[20])
     var
         GenJournalLineLoc: Record "Gen. Journal Line";
