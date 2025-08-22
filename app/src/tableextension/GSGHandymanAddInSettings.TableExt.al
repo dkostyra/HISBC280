@@ -24,16 +24,19 @@ tableextension 50068 "HISGSGHandymanAddInSettings" extends "GSG Handyman Add-in 
         {
             Caption = 'Work Type Travel Time';
             DataClassification = CustomerContent;
+            TableRelation = "Work Type".Code;
         }
         field(50004; HISWorkTypeTravelKilometer; Code[10])
         {
             Caption = 'Work Type Travel Kilometer';
             DataClassification = CustomerContent;
+            TableRelation = "Work Type".Code;
         }
         field(50005; HISWorkTypeWorkingTime; Code[10])
         {
             Caption = 'Work Type Working Time';
             DataClassification = CustomerContent;
+            TableRelation = "Work Type".Code;
         }
     }
 }
