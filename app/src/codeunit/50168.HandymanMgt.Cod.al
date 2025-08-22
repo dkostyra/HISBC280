@@ -22,6 +22,9 @@ codeunit 50168 HISHandymanMgt
         if not GetResource(Resource, Rec) then
             exit;
 
+        if Rec.OrderType = '10' then
+            exit;
+
         UpdateOnly := CheckForJobExists(Customer."No.", Job, Rec);
         if UpdateOnly then begin
             GetPSPHeader(PSPHeader, Job);
@@ -85,7 +88,7 @@ codeunit 50168 HISHandymanMgt
         InbOrderMaterialLine.SetFilter(HISProcessed, '=%1', false);
         if InbOrderMaterialLine.FindSet() then begin
             repeat
-                if InboundOrderHeader.OrderType = '10' then
+                if (InboundOrderHeader.OrderType = '10') and (InbOrderMaterialLine.Phase <> '') then
                     CreateJobJournalLineForBudgetLine(InbOrderMaterialLine, InboundOrderHeader, Job)
                 else
                     CreateJobJournalLine(InbOrderMaterialLine, InboundOrderHeader, Job, GlobalHandymanSettings.MiscellaniousItemsNumber);
@@ -102,7 +105,7 @@ codeunit 50168 HISHandymanMgt
         InbOrderSalarycode.SetFilter(HISProcessed, '=%1', false);
         if InbOrderSalarycode.FindSet() then begin
             repeat
-                if InbOrderSalarycode.SalaryCode = GlobalHandymanSettings.HISWorkTypeWorkingTime then
+                if InbOrderSalarycode.SalaryCode = GlobalHandymanSettings.HISWorkTypeTravelKilometer then
                     CreateJobJournalLineForKilometer(InbOrderSalarycode, InboundOrderHeader, Job)
                 else
                     CreateJobTimeJournalLine(InbOrderSalarycode, InboundOrderHeader, Job);
@@ -180,13 +183,13 @@ codeunit 50168 HISHandymanMgt
 
     local procedure EditJobFields(InboundOrderHeader: Record "GSG Inbound Order Header"; Resource: Record Resource; var Job: Record Job)
     begin
-        Job.Description := CopyStr(InboundOrderHeader.OrderName, 1, 100);
+        Job.Description := CopyStr(InboundOrderHeader.OrderName, 1, MaxStrLen(Job.Description));
         Job.Validate("Sell-to Customer No.", InboundOrderHeader.CustomerNo);
         Job.Validate("Bill-to Customer No.", InboundOrderHeader.CustomerNo);
         Job.Validate("Person Responsible", Resource."No.");
         Job.Validate("KVSPSASalesperson Code", InboundOrderHeader.Manager);
         Job.Validate("KVSPSAResponsibility Center", Resource."HISResponsibility Center");
-        Job."KVSPSAResponsibility Center" := CopyStr(InboundOrderHeader.ResponsibilityCenter, 1, 10);
+        Job."KVSPSAResponsibility Center" := CopyStr(InboundOrderHeader.ResponsibilityCenter, 1, MaxStrLen(Job."KVSPSAResponsibility Center"));
         Job."Ending Date" := 20991231D;
         if InboundOrderHeader.OrderType <> '11' then
             Job."KVSPSAExt. Job No." := InboundOrderHeader.ContractID;
@@ -214,7 +217,7 @@ codeunit 50168 HISHandymanMgt
         CopyPSPTemplateMgt: Codeunit KVSPSACopyPSPTemplateMgmt;
     begin
         JobPSPLine.SetRange("Job No.", Job."No.");
-        JobPSPLine.SetRange("Step Code", CopyStr(InboundOrderHeader.Address1, 1, 20));
+        JobPSPLine.SetRange("Step Code", CopyStr(InboundOrderHeader.Address1, 1, MaxStrLen(JobPSPLine."Step Code")));
         JobPSPLine.SetRange(Active, true);
         if not JobPSPLine.IsEmpty then
             exit;
@@ -268,7 +271,7 @@ codeunit 50168 HISHandymanMgt
         else
             JobJournalLine."Entry Type" := JobJournalLine."Entry Type"::Usage;
         JobJournalLine.Validate("Job No.", Job."No.");
-        JobJournalLine."KVSPSAWork Package Code" := JobPSPLine."No.";
+        JobJournalLine.Validate("KVSPSAWork Package Code", JobPSPLine."No.");
         JobJournalLine."KVSPSAPhase Code" := JobPSPLine."Phase Code";
         JobJournalLine."KVSPSAStep Code" := JobPSPLine."Step Code";
         JobJournalLine."KVSPSATask Code" := JobPSPLine."Task Code";
@@ -283,8 +286,9 @@ codeunit 50168 HISHandymanMgt
         if InbOrderMaterialLine.ItemNo = MiscellaneousItem then
             JobJournalLine.Validate("Unit Cost (LCY)", 0);
         JobJournalLine."Unit of Measure Code" := Item."Base Unit of Measure";
-        JobJournalLine.Validate("Location Code", CopyStr(InbOrderMaterialLine.StoreNo, 1, 10));
-        JobJournalLine.Description := CopyStr(InbOrderMaterialLine.Description3, 1, 100);
+        JobJournalLine.Validate("Location Code", CopyStr(InbOrderMaterialLine.StoreNo, 1, MaxStrLen(JobJournalLine."Location Code")));
+        JobJournalLine."Bin Code" := InbOrderMaterialLine.Bin;
+        JobJournalLine.Description := CopyStr(InbOrderMaterialLine.Description3, 1, MaxStrLen(JobJournalLine.Description));
 
         JobJnlPostLine.Run(JobJournalLine);
 
@@ -306,7 +310,7 @@ codeunit 50168 HISHandymanMgt
         JobJournalLine.Init();
         JobJournalLine."Entry Type" := JobJournalLine."Entry Type"::Usage;
         JobJournalLine.Validate("Job No.", Job."No.");
-        JobJournalLine."KVSPSAWork Package Code" := JobBudgetLine."Work Package Code";
+        JobJournalLine.Validate("KVSPSAWork Package Code", JobBudgetLine."No.");
         JobJournalLine."KVSPSATo-Do No.19" := JobBudgetLine."To-Do No.";
         JobJournalLine."KVSPSAPhase Code" := JobBudgetLine."Phase Code";
         JobJournalLine."KVSPSAStep Code" := JobBudgetLine."Step Code";
@@ -320,8 +324,9 @@ codeunit 50168 HISHandymanMgt
         JobJournalLine.Validate(Quantity, InbOrderMaterialLine.Quantity);
         JobJournalLine.Validate("Unit Price", InbOrderMaterialLine.CustomerPrice);
         JobJournalLine."Unit of Measure Code" := Item."Base Unit of Measure";
-        JobJournalLine.Validate("Location Code", CopyStr(InbOrderMaterialLine.StoreNo, 1, 10));
-        JobJournalLine.Description := CopyStr(InbOrderMaterialLine.Description3, 1, 100);
+        JobJournalLine.Validate("Location Code", CopyStr(InbOrderMaterialLine.StoreNo, 1, MaxStrLen(JobJournalLine."Location Code")));
+        JobJournalLine."Bin Code" := InbOrderMaterialLine.Bin;
+        JobJournalLine.Description := CopyStr(InbOrderMaterialLine.Description3, 1, MaxStrLen(JobJournalLine.Description));
 
         JobJnlPostLine.Run(JobJournalLine);
 
@@ -351,7 +356,7 @@ codeunit 50168 HISHandymanMgt
         JobJournalLine."Document Date" := Today;
         JobJournalLine."KVSPSAEfficiency Date" := DT2Date(InbOrderSalarycode.Date);
         JobJournalLine.Validate(Quantity, InbOrderSalarycode.Amount);
-        JobJournalLine.Description := CopyStr(InbOrderSalarycode.Info, 1, 100);
+        JobJournalLine.Description := CopyStr(InbOrderSalarycode.Info, 1, MaxStrLen(JobJournalLine.Description));
 
         JobJnlPostLine.Run(JobJournalLine);
 
@@ -378,13 +383,13 @@ codeunit 50168 HISHandymanMgt
         JobTimeJournalLine."Resource No." := InbOrderSalarycode.EmployeeNo;
         JobTimeJournalLine.Validate("Job No.", Job."No.");
         JobTimeJournalLine."Work Package Code" := JobPSPLine."No.";
-        JobTimeJournalLine."Work Type Code" := CopyStr(InbOrderSalarycode.SalaryCode, 1, 10);
+        JobTimeJournalLine."Work Type Code" := CopyStr(InbOrderSalarycode.SalaryCode, 1, MaxStrLen(JobTimeJournalLine."Work Type Code"));
         JobTimeJournalLine."Phase Code" := JobPSPLine."Phase Code";
         JobTimeJournalLine."Step Code" := JobPSPLine."Step Code";
         JobTimeJournalLine."Task Code" := JobPSPLine."Task Code";
         JobTimeJournalLine."Posting Date" := DT2Date(InbOrderSalarycode.Date);
         JobTimeJournalLine.Validate(Quantity, InbOrderSalarycode.Amount);
-        JobTimeJournalLine.Description := CopyStr(InbOrderSalarycode.Info, 1, 100);
+        JobTimeJournalLine.Description := CopyStr(InbOrderSalarycode.Info, 1, MaxStrLen(JobTimeJournalLine.Description));
         JobTimeJournalLine.KVSPSATVTransfertoTempVision := true;
 
         JobTimeJnlPostLine.Run(JobTimeJournalLine);
