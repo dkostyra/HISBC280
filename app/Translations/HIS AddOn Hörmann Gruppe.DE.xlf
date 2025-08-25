@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
   <file datatype="xml" source-language="en-US" target-language="de-DE" original="HIS AddOn Hörmann Gruppe.g.xlf">
     <body>
@@ -5810,6 +5810,24 @@
           <target>Arbeitspaket Art</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanWorkPackageMapping - Field Work Package Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 513825585 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Type Mapping</source>
+          <target>Handyman Arbeitstyp Mapping</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanWorkTypeMapping - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 513825585 - Field 2189298821 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Package</source>
+          <target>Arbeitspaket</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanWorkTypeMapping - Field Work Package - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 513825585 - Field 2038713563 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Type</source>
+          <target>Arbeitstyp</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanWorkTypeMapping - Field Work Type - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3073601307 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>HLG Sales Budget view</source>
@@ -13964,6 +13982,12 @@
           <target>Handyman Arbeitspaket Mapping</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISHandymanWorkPackageMapping - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 513825585 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Handyman Work Type Mapping</source>
+          <target>Handyman Arbeitstyp Mapping</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISHandymanWorkTypeMapping - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3198742491 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Role Center</source>
@@ -22629,6 +22653,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISAssembly Line - Field HISTotal Weight - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2758573435 - Field 1076094735 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2420789181">
+          <source>Employee (Salary)</source>
+          <target>Mitarbeiter (Lohn)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCDCContiniaUserSetup - Field HISEmployee (Salary) - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 264967963 - Field 2874979319 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3225021973">
           <source>Document Type</source>
           <target>Belegart</target>
@@ -22736,6 +22766,12 @@
           <target>Erlaubte Toleranz - Prozentuale Abweichung</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCDCTemplateField - Field HISToleranceallowedPercentage - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1635047530 - Field 1891914542 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3445767256">
+          <source>Pay Type</source>
+          <target>Lohnart</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCEMPostingSetup - Field HISPay Type - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3153959643 - Field 961421029 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3469146285">
           <source>Certificate Picture</source>
@@ -23179,7 +23215,6 @@
           <source>Shortcut Dimension 3 Code</source>
           <target>Shortcutdimensionscode 3</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">Suggested translation inserted.</note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISDimension Value - Field HISShortcut Dimension 3 Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1542371618 - Field 1268330878 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 528656736">
@@ -23385,6 +23420,24 @@
           <target>Arbeitstyp Code Pause</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGSGHandymanAddInSettings - Field HISWorkTypeBrake - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2330082382 - Field 2836948027 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1724765383">
+          <source>Work Type Travel Kilometer</source>
+          <target>Arbeitstyp Reisekilometer</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGSGHandymanAddInSettings - Field HISWorkTypeTravelKilometer - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2330082382 - Field 2435054402 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1724765383">
+          <source>Work Type Travel Time</source>
+          <target>Arbeitstyp Reisezeit</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGSGHandymanAddInSettings - Field HISWorkTypeTravelTime - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2330082382 - Field 2754134609 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1724765383">
+          <source>Work Type Working Time</source>
+          <target>Arbeitstyp Arbeitszeit</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGSGHandymanAddInSettings - Field HISWorkTypeWorkingTime - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 915579293 - Field 486970156 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1866956675">
           <source>Processed</source>
@@ -24789,6 +24842,12 @@
           <target>%1 %2 wurde nicht gedruckt. Möchten Sie dennoch löschen?</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSKBAIssuedPOrdConfRemHdr - Method OnBeforeDelete - NamedType DeleteUnprintedDocumentQst</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3331327862 - Field 1776392552 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3736771284">
+          <source>Handyman Order Type</source>
+          <target>Handyman Auftragstyp</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSKBASalesOrderType - Field HISHandymanOrderType - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 151159988 - Field 2515941202 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2578871878">
           <source>Addition Type</source>
@@ -29733,66 +29792,6 @@
           <target>Budgetzeilen mit unterschiedlichen Lieferorten können nicht in einem Schritt erstellt werden. Bitte benutzen Sie die Funktion für jeden Lieferort</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISPSACreatePurchaseDocFromPSP - Change KVSPSA Job Budget Line - Method OnAfterPreDataItem - NamedType UseActionPerShippingLociationErr</note>
-        </trans-unit>
-        <trans-unit id="Table 513825585 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Work Type Mapping</source>
-          <target>Handyman Arbeitstyp Mapping</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanWorkTypeMapping - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 513825585 - Field 2189298821 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Work Package</source>
-          <target>Arbeitspaket</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanWorkTypeMapping - Field Work Package - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 513825585 - Field 2038713563 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Work Type</source>
-          <target>Arbeitstyp</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanWorkTypeMapping - Field Work Type - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2330082382 - Field 2836948027 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1724765383">
-          <source>Work Type Travel Kilometer</source>
-          <target>Arbeitstyp Reisekilometer</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGSGHandymanAddInSettings - Field HISWorkTypeTravelKilometer - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2330082382 - Field 2435054402 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1724765383">
-          <source>Work Type Travel Time</source>
-          <target>Arbeitstyp Reisezeit</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGSGHandymanAddInSettings - Field HISWorkTypeTravelTime - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2330082382 - Field 2754134609 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1724765383">
-          <source>Work Type Working Time</source>
-          <target>Arbeitstyp Arbeitszeit</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGSGHandymanAddInSettings - Field HISWorkTypeWorkingTime - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 3331327862 - Field 1776392552 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3736771284">
-          <source>Handyman Order Type</source>
-          <target>Handyman Auftragstyp</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSKBASalesOrderType - Field HISHandymanOrderType - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2758573435 - Field 1076094735 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2420789181">
-          <source>Employee (Salary)</source>
-          <target>Mitarbeiter (Lohn)</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCDCContiniaUserSetup - Field HISEmployee (Salary) - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 1635047530 - Field 1891914542 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3445767256">
-          <source>Pay Type</source>
-          <target>Lohnart</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCEMPostingSetup - Field HISPay Type - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 513825585 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Handyman Work Type Mapping</source>
-          <target>Handyman Arbeitstyp Mapping</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISHandymanWorkTypeMapping - Property Caption</note>
         </trans-unit>
       </group>
     </body>

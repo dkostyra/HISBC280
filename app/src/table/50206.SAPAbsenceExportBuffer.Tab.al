@@ -2,6 +2,9 @@ table 50206 "HISSAP Absence Export Buffer"
 {
     Caption = 'SAP Absence Export Buffer';
     DataClassification = CustomerContent;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Replaced by TempVision Hörmann App';
+
 
     fields
     {
