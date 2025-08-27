@@ -102,8 +102,10 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
                 end;
             }
             field("HISGuarantee Statement Status"; Rec."HISGuarantee Statement Status") { ApplicationArea = All; }
+            field("HISKVSPSAADVMilestone passed"; Rec."KVSPSAADVMilestone passed") { ApplicationArea = All; }
             field("HISMilestone Date"; Rec."HISMilestone Date") { ApplicationArea = All; }
             field("HISMilestone UserID"; Rec."HISMilestone UserID") { ApplicationArea = All; }
+
         }
     }
 
