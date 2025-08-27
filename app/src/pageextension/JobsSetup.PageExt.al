@@ -29,6 +29,7 @@ pageextension 50088 "HISJobs Setup" extends "Jobs Setup"
                 field(HISCalculateBreakTimeZDEHeader; Rec.HISCalculateBreakTimeZDEHeader) { ApplicationArea = All; }
                 field("HISSales Proforma Invoice Caption"; Rec."HISSales Proforma Inv. Caption") { ApplicationArea = All; }
                 field(HISAdvProdPostingGroupFilter; Rec.HISAdvProdPostingGroupFilter) { ApplicationArea = All; }
+                field(HISZDEPreAssignment; Rec.HISZDEPreAssignment) { ApplicationArea = All; }
                 group(HISForecast)
                 {
                     Caption = 'Forecast';

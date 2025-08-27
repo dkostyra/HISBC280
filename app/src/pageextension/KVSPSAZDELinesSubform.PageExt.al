@@ -15,6 +15,10 @@ pageextension 50247 "HISKVSPSAZDE-Lines Subform" extends "KVSPSAZDE-Lines Subfor
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
+        if not HasGotSetup then
+            GetJobsSetup();
+        if not JobsSetup.HISZDEPreAssignment then
+            exit;
         Rec."Line No." += xRec."Line No." + 10000;
         Rec."Job No." := xRec."Job No.";
         Rec.Description := xRec.Description;
@@ -27,4 +31,17 @@ pageextension 50247 "HISKVSPSAZDE-Lines Subform" extends "KVSPSAZDE-Lines Subfor
         Rec."Shortcut Dimension 2 Code" := xRec."Shortcut Dimension 2 Code";
         Rec."To-Do No." := xRec."To-Do No.";
     end;
+
+    local procedure GetJobsSetup()
+    begin
+        JobsSetup.Get();
+        HasGotSetup := true;
+
+    end;
+
+    var
+        JobsSetup: Record "Jobs Setup";
+        HasGotSetup: Boolean;
+
 }
+
