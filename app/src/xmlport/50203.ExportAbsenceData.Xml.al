@@ -7,7 +7,7 @@ xmlport 50203 "HISExport Absence Data"
     {
         textelement(Root)
         {
-            tableelement(absenceexportbuffer; "SAPAbsenceExportBufferHISTVX")
+            tableelement(absenceexportbuffer; "HISSAP Absence Export Buffer")
             {
                 XmlName = 'AbsenceExportBuffer';
                 fieldelement(EmployeeNo; absenceexportbuffer."Employee No.") { }

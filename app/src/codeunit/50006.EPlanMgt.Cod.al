@@ -136,13 +136,14 @@ codeunit 50006 "HISEPlan Mgt"
         else begin
 #pragma warning disable AA0139        
             EPlanBOMImport."Work Package Mapped" := MapBOMImportValue(EPlanBOMImport."Work Package Code", EPlanBOMImport.FieldNo("Work Package Code"));
+            EPlanBOMImport.Modify();
 #pragma warning restore AA0139                
             KVSPSAJobPSPline.SetRange("Job No.", EPlanBOMImport.ExternalMainName);
             KVSPSAJobPSPline.SetRange(Type, KVSPSAJobPSPline.Type::"Work Package");
-            KVSPSAJobPSPline.SetRange("No.", MapBOMImportValue(EPlanBOMImport."Work Package Code", EPlanBOMImport.FieldNo("Work Package Code")));
+            KVSPSAJobPSPline.SetRange("No.", EPlanBOMImport."Work Package Mapped");
             if not KVSPSAJobPSPline.FindLast() then
                 InsertLog(Enum::HISEPlanLogType::error, EPlanBOMImport.ExternalMainName, CurrFileName, 0, EPlanBOMImport.ExternalMainName,
-                  StrSubstNo(WorkPackageNotFoundTxt, MapBOMImportValue(EPlanBOMImport."Work Package Code", EPlanBOMImport.FieldNo("Work Package Code")), EPlanBOMImport.ExternalMainName), true)
+                  StrSubstNo(WorkPackageNotFoundTxt, EPlanBOMImport."Work Package Mapped", EPlanBOMImport.ExternalMainName), true)
             else begin
                 EPlanBOMImport."PSP RecordID" := KVSPSAJobPSPline.RecordId;
                 if EPlanBOMImport.ErpNumber = '' then
@@ -173,6 +174,7 @@ codeunit 50006 "HISEPlan Mgt"
                 EPlanBOMImport."Take Over Qty." := EPlanBOMImport."Total Group Quantity" - QtyAvail;
                 if EPlanBOMImport."Take Over Qty." < 0 then
                     EPlanBOMImport."Take Over Qty." := 0;
+                EPlanBOMImport.Modify();
                 CheckBOMShipTo(EPlanBOMImport);
             end;
         end;
@@ -739,7 +741,7 @@ codeunit 50006 "HISEPlan Mgt"
         if rEplanImEx.FindSet() then begin
             CurrFileName := pFilename;
             XMLDoc := XmlDocument.Create();
-            XMLDec := XmlDeclaration.Create('1.0', 'UTF-16', '');
+            XMLDec := XmlDeclaration.Create('1.0', 'UTF-16', 'yes');
             XMLDoc.SetDeclaration(XMLDec);
             RootNode := XmlElement.Create('Parts');
             XMLDoc.Add(RootNode);
@@ -1127,7 +1129,10 @@ codeunit 50006 "HISEPlan Mgt"
                         begin
                             if rEPlanBOM.EplanPropDescr = '22026' then begin
                                 rEPlanBOM."Function Group" := XMLValue; //CurrXMLNode1.AsXmlElement().InnerText;
-                                rEPlanBOM."Work Package Code" := StrSubstNo('%1-%2', rEPlanBOM.ExternalGroupName, rEPlanBOM."Function Group");
+                                if rEPlanBOM.ExternalGroupName <> rEPlanBOM."Function Group" then
+                                    rEPlanBOM."Work Package Code" := StrSubstNo('%1-%2', rEPlanBOM.ExternalGroupName, rEPlanBOM."Function Group")
+                                else
+                                    rEPlanBOM."Work Package Code" := rEPlanBOM."Function Group";
                             end else
                                 Evaluate(rEPlanBOM.Discontinued, XMLValue); //CurrXMLNode1.AsXmlElement().InnerText);
                             rEPlanBOM.Modify();

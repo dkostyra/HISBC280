@@ -76,8 +76,8 @@ codeunit 50202 "HISSAP Payroll Data Management"
     var
         TEPstdPartAccountLineLoc: Record "CRK Posted Part Account Line";
         SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
-        PayrollExpBufferLoc: Record HISSAPPayrollDataExpBuffer;
-        PayrollExpBufferLoc2: Record HISSAPPayrollDataExpBuffer;
+        PayrollExpBufferLoc: Record "SAP Payroll Data Exp. Buffer";
+        PayrollExpBufferLoc2: Record "SAP Payroll Data Exp. Buffer";
         TVSetupVol1TLoc: Record TempVisionSetupVol1TVX;
         LineNoLoc: Integer;
     begin
@@ -214,7 +214,7 @@ codeunit 50202 "HISSAP Payroll Data Management"
 
     local procedure InsertPayrollBuffer(TVSetupVol1T: Record TempVisionSetupVol1TVX; ContiniaUserSetup: Record "CDC Continia User Setup"; CEMPostingSetup: Record "CEM Posting Setup"; DocumentDate: Date; Amount: Decimal)
     var
-        PayrollExpBuffer: Record HISSAPPayrollDataExpBuffer;
+        PayrollExpBuffer: Record "SAP Payroll Data Exp. Buffer";
         LineNo: Integer;
     begin
         PayrollExpBuffer.SetRange("Pay Type", CEMPostingSetup."HISPay Type");

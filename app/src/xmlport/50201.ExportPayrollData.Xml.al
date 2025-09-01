@@ -14,7 +14,7 @@ xmlport 50201 "HISExport Payroll Data"
     {
         textelement(Root)
         {
-            tableelement(payrolldatabuff; HISSAPPayrollDataExpBuffer)
+            tableelement(payrolldatabuff; "SAP Payroll Data Exp. Buffer")
             {
                 SourceTableView = sorting("Line No.") where(Value = filter(<> 0));
                 XmlName = 'PayrollDataBuff';

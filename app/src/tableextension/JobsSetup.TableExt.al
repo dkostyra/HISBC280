@@ -52,6 +52,13 @@ tableextension 50055 "HISJobs Setup" extends "Jobs Setup"
             Caption = 'Adv. Prod.Posting Group Filter';
             DataClassification = CustomerContent;
         }
+        field(50090; HISZDEPreAssignment; Boolean)
+        {
+            Caption = 'ZDE Line Pre-Assignment';
+            DataClassification = CustomerContent;
+            Description = 'HIS';
+            ToolTip = 'Transfers data from the previous row on New Record';
+        }
 
         field(50100; "HISDefault Vendor Job Budget"; Code[20])
         {
@@ -85,7 +92,7 @@ tableextension 50055 "HISJobs Setup" extends "Jobs Setup"
             DataClassification = CustomerContent;
             Description = 'HIS391';
         }
-        field(50120; "HISCalculateBreakTimeZDEHeader"; Boolean)
+        field(50120; HISCalculateBreakTimeZDEHeader; Boolean)
         {
             Caption = 'Calculate Break Time in ZDE Header';
             DataClassification = CustomerContent;
