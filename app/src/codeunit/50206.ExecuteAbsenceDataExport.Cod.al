@@ -10,7 +10,7 @@ codeunit 50206 "HISExecute Absence Data Export"
 
     procedure ExportAbsenceData(AccUnitPar: Code[10]; EmployeeNoPar: Code[10]; StartDatePar: Text; DateRangePar: Text; var ExportAbsenceDataVar: XmlPort "HISExport Absence Data"): Boolean
     var
-        SAPAbsenceExportBufferLoc: Record SAPAbsenceExportBufferHISTVX;
+        SAPAbsenceExportBufferLoc: Record "HISSAP Absence Export Buffer";
         //"HISSAP Absence Export Buffer";
         SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
         DateFrom: Date;
