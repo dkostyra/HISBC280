@@ -287,7 +287,7 @@ codeunit 50168 HISHandymanMgt
             JobJournalLine.Validate("Unit Cost (LCY)", 0);
         JobJournalLine."Unit of Measure Code" := Item."Base Unit of Measure";
         JobJournalLine.Validate("Location Code", CopyStr(InbOrderMaterialLine.StoreNo, 1, MaxStrLen(JobJournalLine."Location Code")));
-        JobJournalLine."Bin Code" := InbOrderMaterialLine.Bin;
+        JobJournalLine."Bin Code" := CopyStr(InbOrderMaterialLine.Bin, 1, MaxStrLen(JobJournalLine."Bin Code"));
         JobJournalLine.Description := CopyStr(InbOrderMaterialLine.Description3, 1, MaxStrLen(JobJournalLine.Description));
 
         JobJnlPostLine.Run(JobJournalLine);
@@ -325,7 +325,7 @@ codeunit 50168 HISHandymanMgt
         JobJournalLine.Validate("Unit Price", InbOrderMaterialLine.CustomerPrice);
         JobJournalLine."Unit of Measure Code" := Item."Base Unit of Measure";
         JobJournalLine.Validate("Location Code", CopyStr(InbOrderMaterialLine.StoreNo, 1, MaxStrLen(JobJournalLine."Location Code")));
-        JobJournalLine."Bin Code" := InbOrderMaterialLine.Bin;
+        JobJournalLine."Bin Code" := CopyStr(InbOrderMaterialLine.Bin, 1, MaxStrLen(JobJournalLine."Bin Code"));
         JobJournalLine.Description := CopyStr(InbOrderMaterialLine.Description3, 1, MaxStrLen(JobJournalLine.Description));
 
         JobJnlPostLine.Run(JobJournalLine);

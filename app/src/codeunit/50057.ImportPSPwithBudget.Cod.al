@@ -324,10 +324,9 @@ codeunit 50057 "HISImport PSP with Budget"
             DescrEndSum2 := PSPLine.Description;
         end;
         PSPLine.Indentation := pType;
-        if Job.Status = Job.Status::Quote then
-            PSPLine.Validate("Job Status", PSPLine."Job Status"::Quote);
-        if Job.Status = Job.Status::Open then
-            PSPLine.Validate("Job Status", PSPLine."Job Status"::Open);
+        if job.Status in [Job.Status::Open, Job.Status::Quote] then
+            PSPLine.Validate("Job Status", Job.Status);
+
         PSPLine.Insert(true);
         NextPSPPosNo := 1;
     end;
