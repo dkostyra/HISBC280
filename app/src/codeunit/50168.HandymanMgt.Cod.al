@@ -289,7 +289,7 @@ codeunit 50168 HISHandymanMgt
         JobJournalLine.Validate("Location Code", CopyStr(InbOrderMaterialLine.StoreNo, 1, MaxStrLen(JobJournalLine."Location Code")));
         JobJournalLine."Bin Code" := CopyStr(InbOrderMaterialLine.Bin, 1, MaxStrLen(JobJournalLine."Bin Code"));
         JobJournalLine.Description := CopyStr(InbOrderMaterialLine.Description3, 1, MaxStrLen(JobJournalLine.Description));
-
+        CalculateDimensionsForJobJournalLine(JobJournalLine);
         JobJnlPostLine.Run(JobJournalLine);
 
         InbOrderMaterialLine.HISProcessed := true;
@@ -327,7 +327,7 @@ codeunit 50168 HISHandymanMgt
         JobJournalLine.Validate("Location Code", CopyStr(InbOrderMaterialLine.StoreNo, 1, MaxStrLen(JobJournalLine."Location Code")));
         JobJournalLine."Bin Code" := CopyStr(InbOrderMaterialLine.Bin, 1, MaxStrLen(JobJournalLine."Bin Code"));
         JobJournalLine.Description := CopyStr(InbOrderMaterialLine.Description3, 1, MaxStrLen(JobJournalLine.Description));
-
+        CalculateDimensionsForJobJournalLine(JobJournalLine);
         JobJnlPostLine.Run(JobJournalLine);
 
         InbOrderMaterialLine.HISProcessed := true;
@@ -347,17 +347,17 @@ codeunit 50168 HISHandymanMgt
         JobJournalLine.Validate("Job No.", Job."No.");
         JobJournalLine.Type := JobJournalLine.Type::Resource;
         JobJournalLine.Validate("No.", InbOrderSalarycode.EmployeeNo);
-        JobJournalLine.Validate("KVSPSAWork Package Code", JobPSPLine."No.");
         JobJournalLine."KVSPSAPhase Code" := JobPSPLine."Phase Code";
         JobJournalLine."KVSPSAStep Code" := JobPSPLine."Step Code";
         JobJournalLine."KVSPSATask Code" := JobPSPLine."Task Code";
+        JobJournalLine.Validate("KVSPSAWork Package Code", JobPSPLine."No.");
         JobJournalLine."Document No." := Format(InboundOrderHeader.HSID);
         JobJournalLine."Posting Date" := Today;
         JobJournalLine."Document Date" := Today;
         JobJournalLine."KVSPSAEfficiency Date" := DT2Date(InbOrderSalarycode.Date);
         JobJournalLine.Validate(Quantity, InbOrderSalarycode.Amount);
         JobJournalLine.Description := CopyStr(InbOrderSalarycode.Info, 1, MaxStrLen(JobJournalLine.Description));
-
+        CalculateDimensionsForJobJournalLine(JobJournalLine);
         JobJnlPostLine.Run(JobJournalLine);
 
         InbOrderSalarycode.HISProcessed := true;
@@ -526,6 +526,21 @@ codeunit 50168 HISHandymanMgt
         JobJournalLine."Entry Type" := JobJournalLine."Entry Type"::Usage;
 
         JobTransferLine.FromJobTimeLedgerEntryToJobJournalLine(JobJournalLine, JobTimeLedgerEntry, JobPSPLine);
+    end;
+
+    local procedure CalculateDimensionsForJobJournalLine(var JobJournalLine: Record "Job Journal Line")
+    var
+        DimensionManagement: Codeunit DimensionManagement;
+        PSADimensionManagement: Codeunit KVSPSADimensionManagement;
+        DefaultDimSource: List of [Dictionary of [Integer, Code[20]]];
+    begin
+        DimensionManagement.AddDimSource(DefaultDimSource, Database::Job, JobJournalLine."Job No.");
+        DimensionManagement.AddDimSource(DefaultDimSource, DimensionManagement.TypeToTableID2(JobJournalLine.Type.AsInteger()), JobJournalLine."No.");
+        DimensionManagement.AddDimSource(DefaultDimSource, Database::"Resource Group", JobJournalLine."Resource Group No.");
+        DimensionManagement.AddDimSource(DefaultDimSource, Database::"KVSPSAWork Package", JobJournalLine."KVSPSAWork Package Code");
+        PSADimensionManagement.HandleJobPlanDimensions(JobJournalLine.RecordId(), DefaultDimSource, JobJournalLine."Job No.",
+            JobJournalLine."KVSPSAWork Package Code", JobJournalLine."KVSPSAPhase Code", JobJournalLine."KVSPSATask Code", JobJournalLine."KVSPSAStep Code", JobJournalLine."KVSPSABudget Line No.");
+        JobJournalLine.CreateDim(DefaultDimSource);
     end;
     #endregion
 }
