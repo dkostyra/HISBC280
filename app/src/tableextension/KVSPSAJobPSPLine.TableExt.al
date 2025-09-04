@@ -795,22 +795,6 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             DataClassification = CustomerContent;
             TableRelation = "Ship-to Address".Code where("HISInstallation Site" = const(true));
             Editable = false;
-            trigger OnLookup()
-            var
-                ShipToAddress: Record "Ship-to Address";
-                Job: Record Job;
-            begin
-                Job.Get("Job No.");
-                Job.TestField("Sell-to Customer No.");
-                ShipToAddress.FilterGroup(2);
-                ShipToAddress.SetRange("HISInstallation Site", true);
-                ShipToAddress.SetRange("Customer No.", Job."Sell-to Customer No.");
-                ShipToAddress.FilterGroup(0);
-                if Page.RunModal(0, ShipToAddress) in [Action::LookupOK, Action::OK] then
-                    Rec.Validate("HISInstallation Site", ShipToAddress.Code)
-                else
-                    Rec.Validate("HISInstallation Site", '');
-            end;
 
             trigger OnValidate()
             var
@@ -920,5 +904,22 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
 
         Rec.SetRange("Version No.", JobPSPHeader."Version No.");
         Rec.SetRange("Job Budget Name", JobPSPHeader."Job Budget Name");
+    end;
+
+    internal procedure DrillDownShipToAddress()
+    var
+        ShipToAddress: Record "Ship-to Address";
+        Job: Record Job;
+    begin
+        Job.Get("Job No.");
+        Job.TestField("Sell-to Customer No.");
+        ShipToAddress.FilterGroup(2);
+        ShipToAddress.SetRange("HISInstallation Site", true);
+        ShipToAddress.SetRange("Customer No.", Job."Sell-to Customer No.");
+        ShipToAddress.FilterGroup(0);
+        if (Page.RunModal(0, ShipToAddress) in [Action::LookupOK, Action::OK]) and (ShipToAddress.Code <> '') then
+            Rec.Validate("HISInstallation Site", ShipToAddress.Code)
+        else
+            Rec.Validate("HISInstallation Site", '');
     end;
 }

@@ -149,7 +149,14 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
             }
             field("HISExport to Handyman"; Rec."HISExport to Handyman") { ApplicationArea = All; }
             field(HISExported; Rec.HISExported) { ApplicationArea = All; }
-            field("HISInstallation Site"; Rec."HISInstallation Site") { ApplicationArea = All; }
+            field("HISInstallation Site"; Rec."HISInstallation Site")
+            {
+                ApplicationArea = All;
+                trigger OnDrillDown()
+                begin
+                    Rec.DrillDownShipToAddress();
+                end;
+            }
         }
     }
     actions
