@@ -351,7 +351,7 @@ codeunit 50006 "HISEPlan Mgt"
                         rPSPLine.SetPosition(RecRef.GetPosition());
                         bCreateItem := false;
                         bUpdateItem := false;
-
+                        rBudgetLine.Reset();
                         rBudgetLine.SetRange("Job No.", rPSPLine."Job No.");
                         rBudgetLine.SetRange("Job Budget Name", rPSPLine."Job Budget Name");
                         rBudgetLine.SetRange("Version No.", rPSPLine."Version No.");
@@ -422,7 +422,8 @@ codeunit 50006 "HISEPlan Mgt"
                                 JobBudgetEntryLoc.Date := WorkDate();
                                 JobBudgetEntryLoc.Validate(Quantity, rEPlanBOM."Take Over Qty.");
                                 JobBudgetEntryLoc.Insert(true);
-
+                                rBudgetLine.SetRecFilter();
+                                rBudgetLine.FindLast();
                                 rBudgetLine.Validate("Progress %");
                                 rBudgetLine.Modify();
                             end;
@@ -483,7 +484,8 @@ codeunit 50006 "HISEPlan Mgt"
                             JobBudgetEntryLoc."Variant Code" := rEPlanBOM."Variant Code";
                             JobBudgetEntryLoc.Validate(Quantity, rEPlanBOM."Take Over Qty.");
                             JobBudgetEntryLoc.Insert(true);
-
+                            rBudgetLine.SetRecFilter();
+                            rBudgetLine.FindLast();
                             rBudgetLine.Validate("Progress %");
                             rBudgetLine.Modify();
                         end;

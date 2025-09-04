@@ -151,6 +151,8 @@ codeunit 50030 "HISUpgrade Step1"
         ReplaceObsoleteFieldInMandatoryCheckField();
         // AdjustSTatusOfJobPSPLineTemplate: Set Status to open, when Header Status is Order
         AdjustSTatusOfJobPSPLineTemplate();
+        // Replaces obsolete Field in Mandatory Fields for Job "KVSKBAPayment Terms Code"
+        ReplaceObsoleteFieldInMandCheckFieldPayTerm();
         // ENDE
 
         if GuiAllowed then
@@ -195,6 +197,28 @@ codeunit 50030 "HISUpgrade Step1"
             exit;
         MandCheckField.DeleteAll();
         UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.ReplaceObsoleteFieldInMandatoryCheckField());
+    end;
+
+    local procedure ReplaceObsoleteFieldInMandCheckFieldPayTerm();
+    var
+        MandCheckField: Record KVSKBAMandatoryCheckField;
+        Job: Record Job;
+        UpgradeTagDefinitions: Codeunit HISUpgradeTagDefinition;
+        UpgradeTag: Codeunit "Upgrade Tag";
+
+    begin
+        if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.ReplaceObsoleteFieldInMandCheckFieldPayTerm()) then
+            exit;
+
+        MandCheckField.SetRange("Table No.", Database::Job);
+        MandCheckField.SetRange("Field No.", 5026075);
+        if MandCheckField.FindSet(true) then
+            repeat
+                MandCheckField.Rename(MandCheckField."Table No.", Job.FieldNo("Payment Terms Code"), MandCheckField."Condition Field No.", MandCheckField.Condition);
+            until MandCheckField.Next() = 0;
+
+
+        UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.ReplaceObsoleteFieldInMandCheckFieldPayTerm());
     end;
 
     local procedure ReplaceObsoleteFieldsinaWFTemplate()
