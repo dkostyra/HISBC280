@@ -11691,6 +11691,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpgradeTagDefinition - Method ReplaceObsoleteFieldInMandatoryCheckField - NamedType TagNameLok</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3282823319 - Method 2432359200 - NamedType 1180359359" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Replaces obsolete Field KVSKBAPayment Terms Code in Mandatory Fields for Job</source>
+          <target>Ersetzt das obsolete Feld KVSKBA Zahlungsbedingungscode in der Projekt Pflichtfeldprüfung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpgradeTagDefinition - Method ReplaceObsoleteFieldInMandCheckFieldPayTerm - NamedType TagNameLok</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3282823319 - Method 3853370133 - NamedType 1180359359" size-unit="char" translate="yes" xml:space="preserve">
           <source>Replaces obsolete Editing page IDs in aWF Templates</source>
           <target>Ersetzt obsolete Bearbeitungsseiten in den aWF Vorlagen</target>
