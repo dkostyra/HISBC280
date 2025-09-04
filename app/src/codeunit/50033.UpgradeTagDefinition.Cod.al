@@ -69,6 +69,15 @@ codeunit 50033 HISUpgradeTagDefinition
             UpgradeTag.SetUpgradeTag(AdjustStatusOfJobPSPLineTemplate());
         if not UpgradeTag.HasUpgradeTag(UpdateJobStatusLost()) then
             UpgradeTag.SetUpgradeTag(UpdateJobStatusLost());
+        if not UpgradeTag.HasUpgradeTag(ReplaceObsoleteFieldInMandCheckFieldPayTerm()) then
+            UpgradeTag.SetUpgradeTag(ReplaceObsoleteFieldInMandCheckFieldPayTerm());
+    end;
+
+    internal procedure ReplaceObsoleteFieldInMandCheckFieldPayTerm(): Code[250]
+    var
+        TagNameLok: Label 'Replaces obsolete Field KVSKBAPayment Terms Code in Mandatory Fields for Job';
+    begin
+        exit(TagNameLok);
     end;
 
     internal procedure UpdateJobStatusLost(): Code[250]
@@ -329,5 +338,6 @@ codeunit 50033 HISUpgradeTagDefinition
         PerCompanyUpgradeTags.Add(ReplaceObsoleteFieldInMandatoryCheckField());
         PerCompanyUpgradeTags.Add(AdjustStatusOfJobPSPLineTemplate());
         PerCompanyUpgradeTags.Add(UpdateJobStatusLost());
+        PerCompanyUpgradeTags.Add(ReplaceObsoleteFieldInMandCheckFieldPayTerm());
     end;
 }
