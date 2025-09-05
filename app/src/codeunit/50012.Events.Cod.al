@@ -131,4 +131,10 @@ codeunit 50012 "HIS Events"
         if InvSetup."Posted Transfer Shpt. Nos." = TransferHeader."No. Series" then
             TransferShipmentHeader."No." := TransferHeader."No.";
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Quote to Order", OnAfterOnRun, '', false, false)]
+    local procedure OnAfterOnRun(var SalesHeader: Record "Sales Header"; var SalesOrderHeader: Record "Sales Header")
+    begin
+        SalesOrderHeader."HISFinish Entry" := false;
+    end;
 }
