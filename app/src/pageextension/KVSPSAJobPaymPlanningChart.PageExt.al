@@ -2,6 +2,10 @@ pageextension 50190 HISKVSPSAJobPaymPlanningChart extends KVSPSAJobPaymentPlanni
 {
     layout
     {
+        modify(InvoiceDatePlanned)
+        {
+            Caption = 'Efficiency Period';
+        }
         addlast(FactBoxes)
         {
             part(KVSDMSDocuments; KVSDMSDocumentsFactbox) { ApplicationArea = All; }

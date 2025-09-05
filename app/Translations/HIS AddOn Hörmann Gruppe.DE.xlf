@@ -21423,6 +21423,12 @@
           <note from="Developer" annotates="general" priority="2">Ausgewählte Zeilen kopieren</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobPaymPlanningChart - Action HISCopySelectedLines - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3795491591 - Change 1956936755 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2240584668">
+          <source>Efficiency Period</source>
+          <target>Leistungszeitraum</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobPaymPlanningChart - Change InvoiceDatePlanned - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 784850669 - Action 340545597 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2044450619">
           <source>Print Finishing Message</source>
           <target>Drucken Fertigmeldung</target>
