@@ -495,13 +495,21 @@ report 50610 HISJobReporting
             trigger OnAfterGetRecord()
             var
                 KVSPSAJobPSPHeader: Record KVSPSAJobPSPHeader;
+                TempBlob: Codeunit "Temp Blob";
+                RecRef: RecordRef;
+                OutStr: OutStream;
             begin
                 EntryNo := 1;
 
                 if UpdateJobAccEntries then begin
                     KVSPSAJobPSPHeader.SetRange("Job No.", Job."No.");
-                    KVSPSAJobPSPHeader.SetRange(Active, true);
-                    Report.RunModal(Report::KVSPSAUpdateJobAccountEntries, false, false, KVSPSAJobPSPHeader);
+                    //Wegen neuer Prognose keine Filterung mehr auf Aktiv
+                    //KVSPSAJobPSPHeader.SetRange(Active, true); 
+                    //Speichern des Reports, um Ausgabe zu verhindern.
+                    TempBlob.CreateOutStream(OutStr);
+                    RecRef.GetTable(KVSPSAJobPSPHeader);
+                    //Report.RunModal(Report::KVSPSAUpdateJobAccountEntries, false, false, KVSPSAJobPSPHeader,);  
+                    Report.SaveAs(Report::KVSPSAUpdateJobAccountEntries, '', ReportFormat::Pdf, OutStr, RecRef);
                 end;
 
                 EffortRangeBuffer.DeleteAll(false);
