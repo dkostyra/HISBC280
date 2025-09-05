@@ -22033,6 +22033,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPostedJobDocumentHeader - Field HISYour order - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 284085717 - Field 1501792397 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2964960979">
+          <source>Price imported</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPriceListLine - Field HISPrice imported - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2927608856 - Field 934214545 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3495052746">
           <source>Total Net Weight</source>
           <note from="Developer" annotates="general" priority="2"></note>
