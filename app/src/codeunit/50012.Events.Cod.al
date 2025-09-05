@@ -137,4 +137,11 @@ codeunit 50012 "HIS Events"
     begin
         SalesOrderHeader."HISFinish Entry" := false;
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAAdvancePaymentPlanMgt, KVSPSAOnBeforeModifySalesHeader, '', false, false)]
+    local procedure KVSPSAOnBeforeModifySalesHeader(JobPaymentPlanningEntry: Record KVSPSAJobPaymentPlanningEntry; var SalesHeader: Record "Sales Header")
+    begin
+        SalesHeader.Validate("Posting Date", WorkDate());
+        SalesHeader."KVSPSAEfficiency Period" := Format(SalesHeader."Posting Date");
+    end;
 }
