@@ -293,7 +293,9 @@ codeunit 50148 HISSalesInvoiceEventSub
 #pragma warning restore AL0432
     var
         TempSalesInvoiceHeader: Record "Sales Invoice Header" temporary;
+        TempSalesCrMemoHeader: Record "Sales Cr.Memo Header" temporary;
         SalesInvoiceLine: Record "Sales Invoice Line";
+        SalesCrMemoLine: Record "Sales Cr.Memo Line";
         TempCustLedgerEntry: Record "Cust. Ledger Entry" temporary;
         AdvNetTotal: Decimal;
         AdvGrossTotal: Decimal;
@@ -304,7 +306,7 @@ codeunit 50148 HISSalesInvoiceEventSub
             if CollectAdvCustLedgerEntries(TempCustLedgerEntry, DocumentHeader, AdvNetTotal, AdvGrossTotal) then
                 if TempCustLedgerEntry.FindSet(false) then begin
 
-                    // Collect Invoices (+CRs?)
+                    // Collect Invoices (+CrMemos)
                     repeat
                         case TempCustLedgerEntry."Document Type" of
                             TempCustLedgerEntry."Document Type"::Invoice:
@@ -312,10 +314,15 @@ codeunit 50148 HISSalesInvoiceEventSub
                                     TempSalesInvoiceHeader."No." := TempCustLedgerEntry."Document No.";
                                     TempSalesInvoiceHeader.Insert(false);
                                 end;
+                            TempCustLedgerEntry."Document Type"::"Credit Memo":
+                                if not TempSalesCrMemoHeader.Get(TempCustLedgerEntry."Document No.") then begin
+                                    TempSalesCrMemoHeader."No." := TempCustLedgerEntry."Document No.";
+                                    TempSalesCrMemoHeader.Insert(false);
+                                end;
                         end;
                     until TempCustLedgerEntry.Next() = 0;
 
-                    // Search for corresponding lines and add to VAT Spec
+                    // Search for corresponding invoice lines and add to VAT Spec
                     TempSalesInvoiceHeader.Reset();
                     if TempSalesInvoiceHeader.FindSet(false) then
                         repeat
@@ -339,6 +346,31 @@ codeunit 50148 HISSalesInvoiceEventSub
                                     end;
                                 until SalesInvoiceLine.Next() = 0;
                         until TempSalesInvoiceHeader.Next() = 0;
+
+                    // Search for corresponding cr. memo lines and add to VAT Spec
+                    TempSalesCrMemoHeader.Reset();
+                    if TempSalesCrMemoHeader.FindSet(false) then
+                        repeat
+                            SalesCrMemoLine.Reset();
+                            SalesCrMemoLine.SetRange("Document No.", TempSalesCrMemoHeader."No.");
+                            if SalesCrMemoLine.Findset(false) then
+                                repeat
+                                    if SalesCrMemoLine."VAT Identifier" <> '' then begin
+                                        TempVATAmountLine."VAT Identifier" := SalesCrMemoLine."VAT Identifier";
+                                        TempVATAmountLine."VAT Calculation Type" := SalesCrMemoLine."VAT Calculation Type";
+                                        TempVATAmountLine."Tax Group Code" := SalesCrMemoLine."Tax Group Code";
+                                        TempVATAmountLine."VAT %" := SalesCrMemoLine."VAT %";
+                                        TempVATAmountLine."VAT Base" := SalesCrMemoLine.Amount;
+                                        TempVATAmountLine."Amount Including VAT" := SalesCrMemoLine."Amount Including VAT";
+                                        TempVATAmountLine."Line Amount" := SalesCrMemoLine."Line Amount";
+                                        // if SalesInvoiceLine."Allow Invoice Disc." then
+                                        TempVATAmountLine."Inv. Disc. Base Amount" := SalesCrMemoLine."Line Amount";
+                                        TempVATAmountLine."Invoice Discount Amount" := SalesCrMemoLine."Inv. Discount Amount";
+                                        TempVATAmountLine."VAT Clause Code" := SalesCrMemoLine."VAT Clause Code";
+                                        TempVATAmountLine.InsertLine();
+                                    end;
+                                until SalesCrMemoLine.Next() = 0;
+                        until TempSalesCrMemoHeader.Next() = 0;
                 end;
     end;
 
