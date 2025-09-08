@@ -62,16 +62,6 @@ codeunit 50162 HISPurchaseOrderEventSub
         CreateDocumentHeadingHIS(DocumentHeaderBuffer, DocumentHeader, MasterDoc);
     end;
 
-    [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseOrder, OnPreDataItemDocHeaderText, '', false, false)]
-    local procedure OnPreDataItemDocHeaderText(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var isHandled: Boolean; var DocumentHeader: Record "Purchase Header"; var MasterDoc: Codeunit "KVSKBAMasterDoc")
-    var
-    //NoOfBlocks: Integer;
-    //i: Integer;
-    begin
-        // Add Certificate Picture, if defined 
-        HISMasterDocReportMgt.AddCertificatePicture(DocumentHeaderBuffer, MasterDoc)
-    end;
-
     // Document Lines
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseOrder, OnBeforeAddDocumentLine, '', false, false)]
