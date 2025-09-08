@@ -530,18 +530,17 @@ codeunit 50200 HISSAPIncomingHRCockpitData
     var
         DefaultDimension: Record "Default Dimension";
         GeneralLedgerSetup: Record "General Ledger Setup";
-        KVSPSAHRCockpit: Record "KVSPSAHR Cockpit";
         DimensionManagement: Codeunit DimensionManagement;
     begin
         GeneralLedgerSetup.Get();
         if DefaultDimension.Get(Database::"KVSPSAHR Cockpit", HRCockpitDataLineVar."Employee No.", GeneralLedgerSetup."Global Dimension 1 Code") then begin
             if DefaultDimension."Dimension Value Code" <> HRCockpitDataLineVar."Cost Center Code" then begin
                 DimensionManagement.ValidateDimValueCode(1, HRCockpitDataLineVar."Cost Center Code");
-                DimensionManagement.SaveDefaultDim(Database::"KVSPSAHR Cockpit", KVSPSAHRCockpit."Employee No.", 1, HRCockpitDataLineVar."Cost Center Code");
+                DimensionManagement.SaveDefaultDim(Database::"KVSPSAHR Cockpit", HRCockpitDataLineVar."Employee No.", 1, HRCockpitDataLineVar."Cost Center Code");
             end;
         end else begin
             DimensionManagement.ValidateDimValueCode(1, HRCockpitDataLineVar."Cost Center Code");
-            DimensionManagement.SaveDefaultDim(Database::"KVSPSAHR Cockpit", KVSPSAHRCockpit."Employee No.", 1, HRCockpitDataLineVar."Cost Center Code");
+            DimensionManagement.SaveDefaultDim(Database::"KVSPSAHR Cockpit", HRCockpitDataLineVar."Employee No.", 1, HRCockpitDataLineVar."Cost Center Code");
         end;
     end;
 
