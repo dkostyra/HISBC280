@@ -857,7 +857,7 @@ report 50053 HISX2Excel
 
             for i := 1 to 7 do
                 if (i = 1) or (FieldNoByIndex(pExMap, i) <> 0) then begin
-                    RefFieldRef := RefRecRef.Field(FieldNoByIndex(pRefExMap, i));
+                    RefFieldRef := RefRecRef.Field(FieldNoByIndex(pExMap, i));
                     pKeys[i] := Format(RefFieldRef.Value);
                 end else
                     pKeys[i] := '';
