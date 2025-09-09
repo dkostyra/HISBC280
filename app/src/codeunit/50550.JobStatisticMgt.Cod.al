@@ -19,7 +19,25 @@ codeunit 50550 "HISJob Statistic Mgt."
             if OutlineAgreementSetup."Work Package Accruals" <> '' then
                 JobLedgerEntryLoc.SetFilter("KVSPSAWork Package Code", '<>%1', OutlineAgreementSetup."Work Package Accruals");
         JobLedgerEntryLoc.CalcSums("Total Price (LCY)");
-        exit(JobLedgerEntryLoc."Total Price (LCY)");
+        exit(JobLedgerEntryLoc."Total Price (LCY)" + CalcActualOrderValueAdvance(JobPar, DateFilterPar, WithOutlineMgtAccrualsPar));
+    end;
+
+    internal procedure CalcActualOrderValueAdvance(JobPar: Record Job; DateFilterPar: Text; WithOutlineMgtAccrualsPar: Boolean): Decimal
+    var
+        AdvanceJobLedgerEntry: Record KVSADVAdvanceJobLedgerEntry;
+    begin
+        // Used in Rep. 50610
+        if not WithOutlineMgtAccrualsPar then
+            GetOutLineAgreementSetup();
+        AdvanceJobLedgerEntry.Reset();
+        AdvanceJobLedgerEntry.SetRange("Job No.", JobPar."No.");
+        AdvanceJobLedgerEntry.SetRange("Entry Type", AdvanceJobLedgerEntry."Account Type"::Customer);
+        AdvanceJobLedgerEntry.SetFilter("Posting Date", DateFilterPar);
+        if not WithOutlineMgtAccrualsPar then
+            if OutlineAgreementSetup."Work Package Accruals" <> '' then
+                AdvanceJobLedgerEntry.SetFilter("KVSPSAADVWork Package Code", '<>%1', OutlineAgreementSetup."Work Package Accruals");
+        AdvanceJobLedgerEntry.CalcSums("Total Price (LCY)");
+        exit(AdvanceJobLedgerEntry."Total Price (LCY)");
     end;
 
     internal procedure CalcOrderValueLCY(JobPar: Record Job; AmountTypePar: Enum HISOrderValueAmountType; DateFilterPar: Text): Decimal
