@@ -19,10 +19,9 @@ codeunit 50169 "HISExport Job To Handyman"
             HandymanSetup.TestField("File Extension");
             XmlDocument.ReadFrom(XMLVersionLbl + '<OrderList/>', DocProj);
             DocProj.GetRoot(RootNode);
-            Job.SetRange("No.", Job."No.");
-            if Job.FindFirst() then begin
+            if Job.Get(JobPSPLine."Job No.") then begin
                 XmlMgmt.AddElement(RootNode, 'Order', '', '', OrderNode);
-                XmlMgmt.AddElement(OrderNode, 'OrderNo', '', '', TempNode);
+                XmlMgmt.AddElement(OrderNode, 'OrderNo', JobPSPLine."Job No." + ' - ' + JobPSPLine."HISInstallation Site", '', TempNode);
                 XmlMgmt.AddElement(OrderNode, 'OrderHead', '', '', OrderHeadNode);
                 Evaluate(TempDateTime, Format(Job."Creation Date"));
                 XmlMgmt.AddElement(OrderHeadNode, 'OrderDate', ExportCodeUnit.TimeDateHM(TempDateTime), '', TempNode);
@@ -186,7 +185,7 @@ codeunit 50169 "HISExport Job To Handyman"
                     repeat
                         XmlMgmt.AddElement(MaterialListNode, 'Material', '', '', MaterialNode);
                         XmlMgmt.AddElement(MaterialNode, 'HSMaterialID', Format(0), '', TempNode);
-                        XmlMgmt.AddElement(MaterialNode, 'MaterialID', Format(JobBudgetLine."Line No."), '', TempNode);
+                        XmlMgmt.AddElement(MaterialNode, 'MaterialID', Format(Copystr(JobBudgetLine.SystemId, 1, 20)), '', TempNode); // TODO 
                         XmlMgmt.AddElement(MaterialNode, 'StoreNo', JobBudgetLine."Location Code", '', TempNode);
                         if Item.Get(JobBudgetLine."No.") then
                             XmlMgmt.AddElement(MaterialNode, 'WholesalerNo', Item."Vendor No.", '', TempNode);
