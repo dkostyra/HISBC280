@@ -310,7 +310,7 @@ codeunit 50168 HISHandymanMgt
         JobJournalLine.Init();
         JobJournalLine."Entry Type" := JobJournalLine."Entry Type"::Usage;
         JobJournalLine.Validate("Job No.", Job."No.");
-        JobJournalLine.Validate("KVSPSAWork Package Code", JobBudgetLine."No.");
+        JobJournalLine.Validate("KVSPSAWork Package Code", JobBudgetLine."Work Package Code");
         JobJournalLine."KVSPSATo-Do No.19" := JobBudgetLine."To-Do No.";
         JobJournalLine."KVSPSAPhase Code" := JobBudgetLine."Phase Code";
         JobJournalLine."KVSPSAStep Code" := JobBudgetLine."Step Code";
