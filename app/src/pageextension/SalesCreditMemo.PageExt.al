@@ -16,7 +16,7 @@ pageextension 50023 HISSalesCreditMemo extends "Sales Credit Memo"
         }
         addafter("Reason Code")
         {
-            field("HISFinish Entry"; Rec."HISFinish Entry") { ApplicationArea = All; }
+            field("HISFinish Entry"; Rec."HISFinish Entry") { ApplicationArea = All; Editable = true; }
         }
     }
     actions

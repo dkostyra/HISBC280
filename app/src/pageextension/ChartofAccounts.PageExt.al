@@ -15,6 +15,11 @@ pageextension 50004 HISChartOfAccounts extends "Chart of Accounts"
                 ApplicationArea = All;
                 Caption = 'Search Name';
             }
+            field(HISBlocked; Rec.Blocked)
+            {
+                ApplicationArea = All;
+                Caption = 'Blocked';
+            }
         }
     }
 }
