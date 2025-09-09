@@ -50,6 +50,7 @@ xmlport 50007 HISExcelMappingDefinitionImEx
                 fieldelement(ImpRefColumnNo; "Excel Mapping Header"."Import Reference Column No.") { }
                 fieldelement(CSV; "Excel Mapping Header".CSV) { }
                 fieldelement(CSVDelimiter; "Excel Mapping Header"."CSV Delimiter") { }
+                fieldelement(FileEncoding; "Excel Mapping Header"."File Encoding") { }
                 tableelement("Excel Mapping"; "HISExcel Mapping")
                 {
                     LinkFields = "Report No." = field("Nr.");

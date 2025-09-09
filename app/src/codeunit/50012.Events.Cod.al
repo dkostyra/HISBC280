@@ -136,6 +136,7 @@ codeunit 50012 "HIS Events"
     local procedure OnAfterOnRun(var SalesHeader: Record "Sales Header"; var SalesOrderHeader: Record "Sales Header")
     begin
         SalesOrderHeader."HISFinish Entry" := false;
+        SalesOrderHeader.Modify();
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAAdvancePaymentPlanMgt, KVSPSAOnBeforeModifySalesHeader, '', false, false)]
