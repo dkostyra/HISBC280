@@ -7,7 +7,7 @@ codeunit 50142 HISMasterDocReportMgt
         AutoFormat: Codeunit "Auto Format";
         HISMasterDocSingleInstMgt: Codeunit HISMasterDocSingleInstMgt;
         BlockNo: Integer;
-        AdvPaymentServicesCaptionLbl: Label 'Provided Services', Comment = 'Angearbeitete Leistung:';
+        HISAdvPaymentServicesCaptionLbl: Label 'Provided Services', Comment = 'Abgearbeitete Leistung:';
 
         ContactPersonCaptionLbl: Label 'Contact Person', Comment = 'Ansprechpartner', MaxLength = 50;
         HISAdvanceAmountCaptionLbl: Label 'Advance Amount', Comment = 'Anzahlungs-betrag';
@@ -31,7 +31,7 @@ codeunit 50142 HISMasterDocReportMgt
         HISTotalInCurrencyCaptionLbl: Label 'Total %1 excl. VAT', Comment = 'Total %1 ohne MwSt.';
         HISUnitCostInCurrencyCaptionLbl: Label 'Unit Cost in %1', Comment = 'Preis in %1';
         HISVendorItemNoCaptionLbl: Label 'Vendor Item No.', Comment = 'Kred. Artikelnr.';
-        MaxOfSupportedTextBlocksErr: Label 'The maximum of %1 supported text blocks (%2) is reached.';
+        HISMaxOfSupportedTextBlocksErr: Label 'The maximum of %1 supported text blocks (%2) is reached.';
 
         //PalletAssignmentCaptionLbl: Label 'Pallet Assignment', Comment = 'Palletenzuordnung', MaxLength = 50;
 
@@ -263,6 +263,52 @@ codeunit 50142 HISMasterDocReportMgt
             '', '', '', '')
     end;
 
+    procedure AddPaymentTerms(TempDocHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var PaymentTerms: Record "Payment Terms"; var IsHandled: Boolean; PaymentTermsCode: Code[10]; LanguageCode: Code[10]; MasterDoc: Codeunit KVSKBAMasterDoc)
+    var
+        TempDocTotalBuffer: Record KVSKBADocumentTotalBuffer temporary;
+    begin
+        // OnBeforeAddPaymentTerms(TempDocHeaderBuffer, GlobalPaymentTerms, GlobalIsHandled, DocHeader, GlobalMasterDoc);
+        if not IsHandled then
+            if PaymentTermsCode <> '' then begin
+                PaymentTerms.Get(PaymentTermsCode);
+                PaymentTerms.TranslateDescription(PaymentTerms, LanguageCode);
+                MasterDoc.AddDocTotalText(TempDocHeaderBuffer, TempDocTotalBuffer."Line Type"::TotalText, TempDocHeaderBuffer.GetPaymentTermsCaption() + ' ' + PaymentTerms.Description);
+                IsHandled := true;
+            end;
+    end;
+
+    procedure AddPaymentTermsExtended(TempDocHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var PaymentTerms: Record "Payment Terms"; var IsHandled: Boolean; PaymentTermsCode: Code[10]; LanguageCode: Code[10]; DueDate: Date; PaymentDiscountDate: Date; MasterDoc: Codeunit KVSKBAMasterDoc)
+    var
+        TempDocTotalBuffer: Record KVSKBADocumentTotalBuffer temporary;
+        TextBuffer: Text;
+        PaymentDiscount: Decimal;
+        PrintDefaultPaymentLineLoc: Boolean;
+    begin
+        if not IsHandled then begin
+            TextBuffer := StrSubstNo(TempDocHeaderBuffer.GetPaymentDiscount(), DueDate);
+            PrintDefaultPaymentLineLoc := true;
+
+            if PaymentTermsCode <> '' then begin
+                PaymentTerms.Get(PaymentTermsCode);
+                PaymentTerms.TranslateDescription(PaymentTerms, LanguageCode);
+                if PaymentTerms."Discount %" <> 0 then begin
+                    if (PaymentDiscountDate < DueDate) then
+                        //MasterDoc.AddDocTotalAmount(TempDocHeaderBuffer, TempDocTotalBuffer."Line Type"::TotalAmount, CopyStr(TextBuffer, 1, 250), TempDocHeaderBuffer."Total incl.VAT", TempDocHeaderBuffer."Currency Code", 0D);
+                        MasterDoc.AddDocTotalText(TempDocHeaderBuffer, TempDocTotalBuffer."Line Type"::TotalText, CopyStr(TextBuffer + Format(TempDocHeaderBuffer."Total incl.VAT") + ' ' + TempDocHeaderBuffer."Currency Code", 1, 250));
+                    PrintDefaultPaymentLineLoc := false;
+                    TextBuffer := StrSubstNo(TempDocHeaderBuffer.GetPaymentDiscountUntil(), Format(PaymentDiscountDate), Format(PaymentTerms."Discount %"));
+                    PaymentDiscount := TempDocHeaderBuffer."Total incl.VAT" - (Round(TempDocHeaderBuffer."Total incl.VAT" * PaymentTerms."Discount %" / 100));
+                    //MasterDoc.AddDocTotalAmount(TempDocHeaderBuffer, TempDocTotalBuffer."Line Type"::TotalAmount, CopyStr(TextBuffer, 1, 250), PaymentDiscount, TempDocHeaderBuffer."Currency Code", 0D);
+                    MasterDoc.AddDocTotalText(TempDocHeaderBuffer, TempDocTotalBuffer."Line Type"::TotalText, CopyStr(TextBuffer + Format(PaymentDiscount) + ' ' + TempDocHeaderBuffer."Currency Code", 1, 250));
+                end;
+            end;
+            if PrintDefaultPaymentLineLoc then
+                //MasterDoc.AddDocTotalAmount(TempDocHeaderBuffer, TempDocTotalBuffer."Line Type"::TotalAmount, CopyStr(TextBuffer, 1, 250), TempDocHeaderBuffer."Total incl.VAT", TempDocHeaderBuffer."Currency Code", 0D);
+                MasterDoc.AddDocTotalText(TempDocHeaderBuffer, TempDocTotalBuffer."Line Type"::TotalText, CopyStr(TextBuffer + Format(TempDocHeaderBuffer."Total incl.VAT") + ' ' + TempDocHeaderBuffer."Currency Code", 1, 250));
+            IsHandled := true;
+        end;
+    end;
+
     // HIS AdvPaymentList Functions
 
     procedure AddHISAdvPaymentLine(var MasterDoc: Codeunit KVSKBAMasterDoc; TempKVSKBADocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer; TotalNetAmount: Text; TotalGrossAmount: Text; PostingDate: Text; DocumentNo: Text; NetAmount: Text; VATAmount: Text; GrossAmount: Text; PaymentDate: Text)
@@ -481,7 +527,7 @@ codeunit 50142 HISMasterDocReportMgt
         if (BlockNo <= ArrayLen(TextBlockArray)) and (ExtTextLineLoc.KVSKBASeparator = ExtTextLineLoc.KVSKBASeparator::Space) then
             BlockNo := BlockNo + 1;
         if BlockNo > ArrayLen(TextBlockArray) then
-            Message(MaxOfSupportedTextBlocksErr, ArrayLen(TextBlockArray), ExtTextNoPar);
+            Message(HISMaxOfSupportedTextBlocksErr, ArrayLen(TextBlockArray), ExtTextNoPar);
         NoOfBlocks := BlockNo - 1;
     end;
 
@@ -532,7 +578,7 @@ codeunit 50142 HISMasterDocReportMgt
 
     procedure GetAdvPaymentServicesCaption(): Text
     begin
-        exit(AdvPaymentServicesCaptionLbl);
+        exit(HISAdvPaymentServicesCaptionLbl);
     end;
 
     procedure GetAdvPaymentVATAmountCaption(): Text

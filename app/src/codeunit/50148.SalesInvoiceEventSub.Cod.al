@@ -84,6 +84,12 @@ codeunit 50148 HISSalesInvoiceEventSub
             AddAdvPaymentsList(DocumentHeaderBuffer, DocumentHeader, MasterDoc);
     end;
 
+    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesInvoice, OnBeforeAddPaymentTerms, '', false, false)]
+    local procedure OnBeforeAddPaymentTerms(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var PaymentTerms: Record "Payment Terms"; var isHandled: Boolean; var DocumentHeader: Record "Sales Invoice Header"; var MasterDoc: Codeunit "KVSKBAMasterDoc")
+    begin
+        isHandled := true;
+    end;
+
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesInvoice, OnDocFooterFinished, '', false, false)]
     local procedure OnDocFooterFinished(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var MasterDoc: Codeunit "KVSKBAMasterDoc")
     begin
@@ -95,7 +101,19 @@ codeunit 50148 HISSalesInvoiceEventSub
 #pragma warning disable AL0432
     local procedure OnPreDataItemVATSpec(var KVSKBADocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentHeader: Record "Sales Invoice Header"; var TempVATAmountLine: Record "VAT Amount Line" temporary; var SkipVATSpecVerification: Boolean; var IsHandled: Boolean; var KVSKBAMasterDoc: Codeunit KVSKBAMasterDoc);
 #pragma warning restore AL0432
+    var
+        PaymentTerms: Record "Payment Terms";
+        TempCustLedgerEntry: Record "Cust. Ledger Entry" temporary;
+        AdvNetTotal: Decimal;
+        AdvGrossTotal: Decimal;
+        IsHandled2: Boolean;
     begin
+        // Calc Total for Payment Terms
+        //if DocumentHeader."KVSADVAdvance Document Type" =DocumentHeader."KVSADVAdvance Document Type"::AdvInvoice then
+        if CollectAdvCustLedgerEntries(TempCustLedgerEntry, DocumentHeader, AdvNetTotal, AdvGrossTotal) then
+            KVSKBADocumentHeaderBuffer."Total incl.VAT" -= AdvGrossTotal;
+        HISMasterDocReportMgt.AddPaymentTermsExtended(KVSKBADocumentHeaderBuffer, PaymentTerms, IsHandled2, DocumentHeader."Payment Terms Code", DocumentHeader."Language Code", DocumentHeader."Due Date", DocumentHeader."Pmt. Discount Date", KVSKBAMasterDoc);
+
         //SkipVATSpecVerification := true;
         // Add Prepayments VAT Lines to VAT Spec
         if HISMasterDocSingleInstMgt.GetShowAdvance() then
