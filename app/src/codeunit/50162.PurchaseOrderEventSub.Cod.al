@@ -13,6 +13,15 @@ codeunit 50162 HISPurchaseOrderEventSub
         HISHeaderAddRefText2Lbl: Label 'Customer Order No.: %1', Comment = 'Bestellnr. Kunde: %1';
 
 
+
+    [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseOrder, OnUpdateRequestPageSettings, '', false, false)]
+    local procedure OnUpdateRequestPageSettings(InitEventType: Enum KVSKBADocumentInitEventType; RequestPageAlreadyOpen: Boolean; var NoOfCopies: Integer; var ShowInternalInfo: Boolean; var ArchiveDocument: Boolean; var LogInteraction: Boolean; var PrintOnNotePaper: Boolean; var PrintOrderCancelation: Boolean)
+    begin
+        // if InitEventType = InitEventType::OnOpenPage then
+        //     if not RequestPageAlreadyOpen then
+        //         HISMasterDocSingleInstMgt.SetHidePrices(true);
+    end;
+
     // Document Header 
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseOrder, OnBeforeAddDocHeader, '', false, false)]
@@ -76,12 +85,16 @@ codeunit 50162 HISPurchaseOrderEventSub
     [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseOrder, OnAfterAddDocumentLine, '', false, false)]
     local procedure OnAfterAddDocumentLine(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Purchase Header"; var DocumentLine: Record "Purchase Line"; var MasterDoc: Codeunit KVSKBAMasterDoc)
     begin
+        HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
         if HISMasterDocReportMgt.GetPrintSingleLine(DocumentHeaderBuffer."Report ID") then begin
             HISMasterDocReportMgt.AddVendorItemNoLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."Vendor Item No.");
             HISMasterDocReportMgt.AddItemNoLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."No.");
             HISMasterDocReportMgt.AddDiscountLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."Line Discount %");
             //HISMasterDocReportMgt.AddDateLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine.FieldCaption("Planned Receipt Date"), DocumentLine."Planned Receipt Date");
-            HISMasterDocReportMgt.AddDateLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine.FieldCaption("Expected Receipt Date"), DocumentLine."Expected Receipt Date");
+            if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then
+                HISMasterDocReportMgt.AddDateLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentHeaderBuffer.GetShipmentDateCaption(), DocumentLine."Requested Receipt Date")
+            else
+                HISMasterDocReportMgt.AddDateLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine.FieldCaption("Expected Receipt Date"), DocumentLine."Expected Receipt Date");
         end;
         if HISMasterDocSingleInstMgt.GetPrintJobNoInLines() then
             if DocumentLine."Job No." <> '' then

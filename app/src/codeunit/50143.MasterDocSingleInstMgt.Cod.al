@@ -18,6 +18,7 @@ codeunit 50143 "HISMasterDocSingleInstMgt"
         GlobalPrintJobNoInLines: Boolean;
         GlobalHideBundleComponents: Boolean;
         GlobalPrintReminderLevel: Boolean;
+        GlobalRequestPageInitialized: Boolean;
         GlobalJobShipmentPrintingType: Enum HISJobShipmentPrintingType;
 
 
@@ -138,6 +139,16 @@ codeunit 50143 "HISMasterDocSingleInstMgt"
     internal procedure GetHideBundleComponents(): Boolean
     begin
         exit(GlobalHideBundleComponents);
+    end;
+
+    internal procedure SetRequestPageInitialized(NewValue: Boolean)
+    begin
+        GlobalRequestPageInitialized := NewValue;
+    end;
+
+    internal procedure GetRequestPageInitialized(): Boolean
+    begin
+        exit(GlobalRequestPageInitialized);
     end;
 
     internal procedure SetJobShipmentPrintingType(JobShipmentPrintingType: Enum HISJobShipmentPrintingType)
