@@ -92,6 +92,16 @@ codeunit 50162 HISPurchaseOrderEventSub
 
     // Document Footer
 
+    [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseOrder, OnPreDataItemDocFooterText, '', false, false)]
+    local procedure OnPreDataItemDocFooterText(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var isHandled: Boolean; var DocumentHeader: Record "Purchase Header"; var MasterDoc: Codeunit KVSKBAMasterDoc)
+    var
+    begin
+        // prevent printing HWS Footer text at std. location
+        HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
+        if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then
+            isHandled := true;
+    end;
+
     [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseOrder, OnDocFooterFinished, '', false, false)]
     local procedure OnDocFooterFinished(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var DocumentHeader: Record "Purchase Header"; var MasterDoc: Codeunit "KVSKBAMasterDoc")
     var
@@ -99,11 +109,15 @@ codeunit 50162 HISPurchaseOrderEventSub
         i: Integer;
     begin
         // Add Purchase Order Informations by extended Text block to HIS footer
-        CompanyInformation.Get();
+        HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
 
         // Add AdvPaymentPlan
         if HISMasterDocSingleInstMgt.GetPrintAdvancePaymentPlan() and (DocumentHeader."KVSADVAdvance Chain No." > 0) then
             HISMasterDocReportMgt.AddAdvPaymentPlan(DocumentHeaderBuffer, MasterDoc, DocumentHeader."KVSADVAdvance Chain No.");
+
+        if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then
+            // print HWS Footer text at custom footer
+            HISMasterDocReportMgt.AddHISFooterTextPurchaseHeader(MasterDoc, DocumentHeaderBuffer, DocumentHeader);
 
         if CompanyInformation.HISPurchOrderFooterExtTextCode <> '' then begin
             NoOfBlocks := HISMasterDocReportMgt.FindExtTextBlocks(DocumentHeaderBuffer, CompanyInformation.HISPurchOrderFooterExtTextCode);

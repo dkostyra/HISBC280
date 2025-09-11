@@ -571,6 +571,47 @@ codeunit 50142 HISMasterDocReportMgt
         MasterDoc.AddDocLine(TempKVSKBADocumentHeaderBuffer, TempKVSKBADocumentLineBuffer);
     end;
 
+    procedure AddHISFooterTextPurchaseHeader(var MasterDoc: Codeunit "KVSKBAMasterDoc"; var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var DocumentHeader: Record "Purchase Header")
+    var
+        DocFooterText: Record KVSKBAPurchaseDocumentText;
+        TextBuffer: Text;
+        LineCounter: Integer;
+    begin
+        TextBuffer := '';
+        LineCounter := 0;
+
+        DocFooterText.SetRange("Document Type", DocumentHeader."Document Type");
+        DocFooterText.SetRange("Document No.", DocumentHeader."No.");
+        DocFooterText.SetRange(Position, DocFooterText.Position::"After Text");
+        DocFooterText.SetRange("Document Line No.", 0);
+        DocFooterText.SetRange("Order Print", true);
+        DocFooterText.SetFilter("Order Type", '%1|%2', '', DocumentHeader.KVSKBAPurchaseOrderType);
+
+        if DocFooterText.FindSet(false) then
+            repeat
+                LineCounter += 1;
+                if DocFooterText.Text <> '' then
+                    if TextBuffer <> '' then
+                        TextBuffer := TextBuffer + ' ' + DocFooterText.Text
+                    else
+                        TextBuffer := DocFooterText.Text;
+                if ((LineCounter = DocFooterText.Count()) or (DocFooterText.Separator <> DocFooterText.Separator::Space) or (DocFooterText."Formatted Text".HasValue())) and
+                   ((TextBuffer <> '') or ((TextBuffer = '') and not DocFooterText."Formatted Text".HasValue())) // ensure to print empty lines
+                then begin
+                    AddHISFooterLine(MasterDoc, DocumentHeaderBuffer, TextBuffer);
+                    TextBuffer := '';
+                end;
+                if DocFooterText."Formatted Text".HasValue() then
+                    AddHISFooterLine(MasterDoc, DocumentHeaderBuffer, DocFooterText.GetBlobText());
+
+            // GlobalMasterDoc.CheckAndAddDocTextBuffer
+            // (
+            //     TempDocHeaderBuffer, TempDocLineBuffer."Line Type"::DocFooterLine,
+            //     DocLineFormatRec.GetLineFormatDefault(TempDocHeaderBuffer."Report ID", DocLineFormatRec."Line Type"::DocFooterLine),
+            //     TextBuffer, Text, GetBlobText(), (LineCounter = Count()), (Separator <> Separator::Space), ("Formatted Text".HasValue()));
+            until DocFooterText.Next() = 0;
+    end;
+
     procedure AddAdditionalBaseShipmentInfo(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var MasterDoc: Codeunit KVSKBAMasterDoc; ShippingAgentCode: Code[10]; HISShippingContact: Text)
     var
         ShippingAgent: Record "Shipping Agent";
