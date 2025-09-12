@@ -184,15 +184,18 @@ report 50010 "HISUpd. Advance Job Led. Post."
         VATEntry.ChangeCompany(CompanyName);
 
         // First try to find matching G/L Entry
-        GLEntry.SetRange("Posting Date", CompanyAdvanceJobLedgerEntry."Posting Date");
-        GLEntry.SetRange("Document No.", CompanyAdvanceJobLedgerEntry."Document No.");
-        GLEntry.SetRange(Amount, CompanyAdvanceJobLedgerEntry."Total Price (LCY)");
-        if CompanyAdvanceJobLedgerEntry."G/L Account No." <> '' then
-            GLEntry.SetRange("G/L Account No.", CompanyAdvanceJobLedgerEntry."G/L Account No.");
+        // Only search for G/L entries if general posting groups need updating
+        if NeedsGeneralPostingGroups(CompanyAdvanceJobLedgerEntry) then begin
+            GLEntry.SetRange("Posting Date", CompanyAdvanceJobLedgerEntry."Posting Date");
+            GLEntry.SetRange("Document No.", CompanyAdvanceJobLedgerEntry."Document No.");
+            GLEntry.SetRange(Amount, CompanyAdvanceJobLedgerEntry."Total Price (LCY)");
+            if CompanyAdvanceJobLedgerEntry."G/L Account No." <> '' then
+                GLEntry.SetRange("G/L Account No.", CompanyAdvanceJobLedgerEntry."G/L Account No.");
 
-        if GLEntry.FindFirst() then begin
-            GLEntryFound := true;
-            IsUpdated := UpdateFromGLEntry(GLEntry, CompanyAdvanceJobLedgerEntry);
+            if GLEntry.FindFirst() then begin
+                GLEntryFound := true;
+                IsUpdated := UpdateFromGLEntry(GLEntry, CompanyAdvanceJobLedgerEntry);
+            end;
         end;
 
         // check VAT Entry
@@ -211,10 +214,11 @@ report 50010 "HISUpd. Advance Job Led. Post."
         // Return status: 1 = Updated, 0 = No entries found, -1 = No update needed
         if IsUpdated then
             exit(1)
-        else if not GLEntryFound and not VATEntryFound then
-            exit(0)
+        else if (NeedsGeneralPostingGroups(CompanyAdvanceJobLedgerEntry) and not GLEntryFound) or
+                (NeedsVATPostingGroups(CompanyAdvanceJobLedgerEntry) and not VATEntryFound) then
+            exit(0) // Entries were needed but not found
         else
-            exit(-1);
+            exit(-1); // No update needed
     end;
 
     local procedure UpdateFromGLEntry(GLEntry: Record "G/L Entry"; var AdvanceJobLedgerEntryLocal: Record KVSADVAdvanceJobLedgerEntry): Boolean
@@ -277,6 +281,13 @@ report 50010 "HISUpd. Advance Job Led. Post."
     begin
         exit((AdvanceJobLedgerEntryLocal."VAT Bus. Posting Group" = '') or
              (AdvanceJobLedgerEntryLocal."VAT Prod. Posting Group" = '') or
+             OverwriteExistingValues);
+    end;
+
+    local procedure NeedsGeneralPostingGroups(AdvanceJobLedgerEntryLocal: Record KVSADVAdvanceJobLedgerEntry): Boolean
+    begin
+        exit((AdvanceJobLedgerEntryLocal."Gen. Bus. Posting Group" = '') or
+             (AdvanceJobLedgerEntryLocal."Gen. Prod. Posting Group" = '') or
              OverwriteExistingValues);
     end;
 }
