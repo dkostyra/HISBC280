@@ -140,8 +140,10 @@ report 50010 "HISUpd. Advance Job Led. Post."
         if CompanyAdvanceJobLedgerEntry.FindSet() then
             repeat
                 CompanyRecordCounter += 1;
-                DetailWindow.Update(1, Round(CompanyRecordCounter / CompanyTotalRecords * 10000, 1));
-                DetailWindow.Update(2, CompanyAdvanceJobLedgerEntry."Document No.");
+                if CompanyRecordCounter Mod 100 = 0 then begin
+                    DetailWindow.Update(1, Round(CompanyRecordCounter / CompanyTotalRecords * 10000, 1));
+                    DetailWindow.Update(2, CompanyAdvanceJobLedgerEntry."Document No.");
+                end;
 
                 case UpdatePostingGroupsForRecord(CompanyAdvanceJobLedgerEntry, CompanyName) of
                     1:
@@ -192,6 +194,10 @@ report 50010 "HISUpd. Advance Job Led. Post."
             if CompanyAdvanceJobLedgerEntry."G/L Account No." <> '' then
                 GLEntry.SetRange("G/L Account No.", CompanyAdvanceJobLedgerEntry."G/L Account No.");
 
+            if GLEntry.IsEmpty() then begin
+                GLEntry.SetRange(Amount);
+                GLEntry.SetFilter("Gen. Bus. Posting Group", '<>%1', '');
+            end;
             if GLEntry.FindFirst() then begin
                 GLEntryFound := true;
                 IsUpdated := UpdateFromGLEntry(GLEntry, CompanyAdvanceJobLedgerEntry);
@@ -202,8 +208,6 @@ report 50010 "HISUpd. Advance Job Led. Post."
         if NeedsVATPostingGroups(CompanyAdvanceJobLedgerEntry) then begin
             VATEntry.SetRange("Posting Date", CompanyAdvanceJobLedgerEntry."Posting Date");
             VATEntry.SetRange("Document No.", CompanyAdvanceJobLedgerEntry."Document No.");
-            VATEntry.SetFilter("VAT Bus. Posting Group", '<>%1', ''); // Exclude empty VAT Bus. Posting Group
-
             if VATEntry.FindFirst() then begin
                 VATEntryFound := true;
                 if UpdateFromVATEntry(VATEntry, CompanyAdvanceJobLedgerEntry) then
