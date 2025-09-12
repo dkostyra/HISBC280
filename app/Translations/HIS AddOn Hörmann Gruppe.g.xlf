@@ -9053,11 +9053,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobStatusBudgetModifCheck - Method SetJobLost - NamedType C_KVS_NoAllowancetoChangeStatusErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 127932455 - Method 2866290073 - NamedType 3061749613" size-unit="char" translate="yes" xml:space="preserve">
-          <source>You cannot create Job unless you specify a customer.\\Do you want to create customer(s) now?</source>
-          <note from="Developer" annotates="general" priority="2">Sie können Projekte nicht erstellen, solange Sie keinen Debitor angegeben haben.\\Möchten Sie jetzt einen Debitor erstellen?</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISKVSGAEBEventSub - Method CreateCustomerOnBeforeCreateJobAfterConfirmQuote - NamedType Text035</note>
-        </trans-unit>
         <trans-unit id="Codeunit 4225617134 - Method 661585838 - NamedType 736363649" size-unit="char" translate="yes" xml:space="preserve">
           <source>The marked entries were canceled.</source>
           <note from="Developer" annotates="general" priority="2">Die markierten Posten wurden storniert.</note>
@@ -16478,6 +16473,61 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISTransResPerffJobEntry - NamedType Text1105000006</note>
         </trans-unit>
+        <trans-unit id="Report 2056846903 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Advance Job Ledger Posting Groups</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd. Advance Job Led. Post. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2056846903 - NamedType 1374041366" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Processing Companies...\Current Company: #1##################\Progress: #2########## %</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd. Advance Job Led. Post. - NamedType CompanyProgressDialogTxt</note>
+        </trans-unit>
+        <trans-unit id="Report 2056846903 - NamedType 1775243870" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company %1: %2 of %3 records updated | %4 no entries found | %5 no update needed</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Company Name, %2 = updated records, %3 = total records, %4 = not found records, %5 = no update needed records</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd. Advance Job Led. Post. - NamedType CompanySummaryMsg</note>
+        </trans-unit>
+        <trans-unit id="Report 2056846903 - NamedType 2365543717" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Processing completed for %1 companies.\Total: %2 of %3 records updated successfully.\%4 records had no matching G/L or VAT entries.\%5 records needed no update.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = companies, %2 = updated records, %3 = total records, %4 = not found records, %5 = no update needed records</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd. Advance Job Led. Post. - NamedType FinalCompletionMessageTxt</note>
+        </trans-unit>
+        <trans-unit id="Report 2056846903 - NamedType 2366059237" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No companies found to process.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd. Advance Job Led. Post. - NamedType NoCompaniesFoundErr</note>
+        </trans-unit>
+        <trans-unit id="Report 2056846903 - NamedType 2075819615" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Processing Advance Job Ledger Entries...\Progress: #1########## %\Current Document: #2##################</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd. Advance Job Led. Post. - NamedType ProgressDialogTxt</note>
+        </trans-unit>
+        <trans-unit id="Report 2056846903 - Control 2346885236 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Options</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd. Advance Job Led. Post. - Control Options - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2056846903 - Control 3592462780 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether to overwrite existing posting group values or only update empty fields.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd. Advance Job Led. Post. - Control OverwriteExisting - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 2056846903 - Control 3592462780 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Overwrite Existing Values</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd. Advance Job Led. Post. - Control OverwriteExisting - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2056846903 - Control 3461750827 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether to show detailed information about each processed record.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd. Advance Job Led. Post. - Control ShowDetails - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 2056846903 - Control 3461750827 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show Detailed Log</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd. Advance Job Led. Post. - Control ShowDetails - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 3439278924 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Upd. Adv. Planning Entry Inv.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -17322,11 +17372,6 @@
           <source>Numbering</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISGeneralLedgerSetup - Control HISNumberingGrp - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 2390937905 - Control 184558614 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1925407999">
-          <source>Manufacturing</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISGeneralPostingSetupCard - Control HISManufacturing - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 649497368 - Control 4289121253 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4219821699">
           <source>Job Reporting</source>
