@@ -26,6 +26,9 @@ tableextension 50054 "HISInventory Setup" extends "Inventory Setup"
         {
             Caption = 'Post Inv. Adjmt. with Changes';
             DataClassification = CustomerContent;
+            ObsoleteReason = 'Unsupported - replaced by CKL Lagerwert +';
+            ObsoleteState = Pending;
+            ObsoleteTag = '12.09.2025';
         }
         field(50005; "HISQuestion Update Shelf No."; Boolean)
         {
