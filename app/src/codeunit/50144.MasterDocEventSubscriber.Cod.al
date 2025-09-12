@@ -150,6 +150,7 @@ codeunit 50144 HISMasterDocEventSubscriber
         // Reset MasterDoc Settings
         if ReportId in [Report::"KVSPSAUnposted Job - Shipment", Report::"KVSPSAPosted Job - Shipment"] then
             DocumentDispSingleInstance.SetRequestPageAlreadyOpen(false);
+        GlobalHISMasterDocSingleInstMgt.SetRequestPageInitialized(false);
     end;
 
 }

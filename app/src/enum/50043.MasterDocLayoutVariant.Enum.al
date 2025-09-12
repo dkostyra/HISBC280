@@ -12,4 +12,6 @@ enum 50043 HISMasterDocLayoutVariant
     value(8; Rawema) { Caption = 'Hörmann Rawema', Locked = true; }
     value(9; VehicleEngineering) { Caption = 'Hörmann Vehicle Engineering', Locked = true; }
     value(10; Warnsysteme) { Caption = 'Hörmann Warnsysteme', Locked = true; }
+    value(11; Logistik) { Caption = 'Hörmann Logistik', Locked = true; }
+    value(12; EnergySolutions) { Caption = 'Hörmann Energy Solutions', Locked = true; }
 }

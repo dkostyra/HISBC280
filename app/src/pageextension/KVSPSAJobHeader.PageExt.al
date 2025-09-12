@@ -23,6 +23,21 @@ pageextension 50257 HISKVSPSAJobHeader extends KVSPSAJobPSPHeader
                         JobReportingMgt.PrintJobReporting(Job);
                     end;
                 }
+                action(HISCreatePSPLinesFromSteps)
+                {
+                    ApplicationArea = all;
+                    Caption = 'Insert PSP Template for Steps', Comment = 'PSP Vorlage für Teilaktivitäten einfügen';
+                    Image = Import;
+                    trigger OnAction()
+                    var
+                        Job: Record Job;
+                    begin
+                        if Job.Get(Rec."Job No.") then begin
+                            Job.SetRecFilter();
+                            Report.RunModal(Report::HISCopyPSPTemplatePerStep, true, false, Job);
+                        end;
+                    end;
+                }
             }
         }
         addfirst(Category_Report)

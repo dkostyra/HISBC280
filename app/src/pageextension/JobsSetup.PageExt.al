@@ -39,6 +39,7 @@ pageextension 50088 "HISJobs Setup" extends "Jobs Setup"
                 field(HISMaintenanceJobTemplate; Rec.HISMaintenanceJobTemplate) { ApplicationArea = All; }
                 field(HISInspectionJobTemplate; Rec.HISInspectionJobTemplate) { ApplicationArea = All; }
                 field(HISRepairJobTemplate; Rec.HISRepairJobTemplate) { ApplicationArea = All; }
+                field(HISStepPSPTemplate; Rec.HISStepPSPTemplate) { ApplicationArea = All; }
             }
         }
     }

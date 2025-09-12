@@ -7,6 +7,8 @@ codeunit 50150 HISSalesShipmentEventSub
         HISMasterDocReportMgt: Codeunit HISMasterDocReportMgt;
         HISMasterDocSingleInstMgt: Codeunit HISMasterDocSingleInstMgt;
 
+        SalesShipmentCaptionLbl: Label 'Shipment', Comment = 'Lieferschein';
+
     // Document Header 
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesShipment, OnBeforeAddDocHeader, '', false, false)]
@@ -16,6 +18,7 @@ codeunit 50150 HISSalesShipmentEventSub
         HISMasterDocSingleInstMgt.InitDocumentInfo();
         HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
         MasterDoc.AddCustomFieldValue('HISPrintSingleLine', Format(HISMasterDocReportMgt.GetPrintSingleLine(DocumentHeaderBuffer."Report ID"), 0, 2));
+        DocumentHeaderBuffer."Doc Caption" := SalesShipmentCaptionLbl;
 
         // Replace/Hide Captions
         if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then begin

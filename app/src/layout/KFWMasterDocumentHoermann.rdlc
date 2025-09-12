@@ -1057,7 +1057,6 @@
                                                   <PaddingBottom>1pt</PaddingBottom>
                                                 </Style>
                                               </Textbox>
-                                              <rd:Selected>true</rd:Selected>
                                             </CellContents>
                                           </TablixCell>
                                         </TablixCells>
@@ -17289,7 +17288,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=Code.GetLineDataDirect(Fields!LineFields.Value,"DocLine_ShortText4")</Value>
+                                                    <Value>=Code.GetLineDataDirect(Fields!LineFields.Value,"HISJobNo")</Value>
                                                     <Style>
                                                       <FontStyle>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,4)</FontStyle>
                                                       <FontFamily>=Code.GetLineFontFormat(Fields!DocLine_Format.Value,1)</FontFamily>
@@ -17313,6 +17312,7 @@
                                               <PaddingBottom>1pt</PaddingBottom>
                                             </Style>
                                           </Textbox>
+                                          <rd:Selected>true</rd:Selected>
                                         </CellContents>
                                       </TablixCell>
                                       <TablixCell>

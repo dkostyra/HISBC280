@@ -6,6 +6,11 @@ reportextension 50005 HISKVSKBAPurchaseOrder extends KVSKBAPurchaseOrder
         {
             trigger OnBeforePreDataItem()
             begin
+                if not SingleInstanceMgt.GetRequestPageInitialized() then begin
+                    CompanyInformation.GetRecordOnce();
+                    if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then
+                        GlobalHidePrices := true;
+                end;
                 SingleInstanceMgt.SetHidePrices(GlobalHidePrices);
                 SingleInstanceMgt.SetPrintAdvancePaymentPlan(GlobalPrintAdvPaymentPlan);
             end;
@@ -34,14 +39,19 @@ reportextension 50005 HISKVSKBAPurchaseOrder extends KVSKBAPurchaseOrder
                 }
             }
         }
+        trigger OnOpenPage()
+        begin
+            if not SingleInstanceMgt.GetRequestPageInitialized() then begin
+                CompanyInformation.GetRecordOnce();
+                if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then
+                    GlobalHidePrices := true;
+            end;
+            SingleInstanceMgt.SetRequestPageInitialized(true);
+        end;
     }
 
-    trigger OnPostReport()
-    begin
-        SingleInstanceMgt.SetHidePrices(false);
-    end;
-
     var
+        CompanyInformation: Record "Company Information";
         SingleInstanceMgt: Codeunit HISMasterDocSingleInstMgt;
         GlobalHidePrices: Boolean;
         GlobalPrintAdvPaymentPlan: Boolean;
