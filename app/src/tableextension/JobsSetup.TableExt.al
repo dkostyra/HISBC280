@@ -97,6 +97,12 @@ tableextension 50055 "HISJobs Setup" extends "Jobs Setup"
             Caption = 'Calculate Break Time in ZDE Header';
             DataClassification = CustomerContent;
         }
+        field(50130; HISStepPSPTemplate; Code[20])
+        {
+            Caption = 'Step PSP Template';
+            DataClassification = CustomerContent;
+            TableRelation = "KVSPSAJob Template".Code;
+        }
         field(50500; "HISIgnoreNoSeries Job Template"; Boolean)
         {
             Caption = 'Ignore No. Series Job Template';

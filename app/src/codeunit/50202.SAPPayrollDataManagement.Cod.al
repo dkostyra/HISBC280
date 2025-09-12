@@ -32,7 +32,7 @@ codeunit 50202 "HISSAP Payroll Data Management"
         GenJournalLineLoc.Reset();
         VendorLedgerEntryLoc.SetRange("Document No.", DocumentNoPar);
         VendorLedgerEntryLoc.SetRange(Open, true);
-        VendorLedgerEntryLoc.SetAutoCalcFields(Amount, "Amount (LCY)");
+        VendorLedgerEntryLoc.SetAutoCalcFields("Remaining Amount");
         if VendorLedgerEntryLoc.FindFirst() then begin
             GenJournalLineLoc.Init();
             GenJournalLineLoc.SetSuppressCommit := true;
@@ -53,6 +53,7 @@ codeunit 50202 "HISSAP Payroll Data Management"
                 GenJournalLineLoc.Validate("Applies-to Doc. Type", GenJournalLineLoc."Applies-to Doc. Type"::Invoice);
                 GenJournalLineLoc.Description := C_PmtFrom + Format(VendorLedgerEntryLoc."Posting Date");
             end;
+            GenJournalLineLoc.Validate(Amount, -VendorLedgerEntryLoc."Remaining Amount");
             GenJournalLineLoc.Validate("Applies-to Doc. No.", VendorLedgerEntryLoc."Document No.");
             GenJournalLineLoc."Due Date" := CalcDate(OPplusPmtSetupLoc."Pmt. Interval Due Date", WorkDate());
             GenJournalLineLoc."External Document No." := VendorLedgerEntryLoc."Document No.";
@@ -64,8 +65,10 @@ codeunit 50202 "HISSAP Payroll Data Management"
             GenJournalLineLoc."Source Code" := SAPInterfaceSetupLoc."SAP Source Code";
             GenJournalLineLoc."Bal. Account Type" := GenJournalLineLoc."Bal. Account Type"::"G/L Account";
             GenJournalLineLoc.Validate("Bal. Account No.", GenJournalBatchLoc."Bal. Account No.");
-            GenJournalLineLoc.Validate("Shortcut Dimension 1 Code", VendorLedgerEntryLoc."Global Dimension 1 Code");
-            GenJournalLineLoc.Validate("Shortcut Dimension 2 Code", VendorLedgerEntryLoc."Global Dimension 2 Code");
+            GenJournalLineLoc.Validate("Dimension Set ID", VendorLedgerEntryLoc."Dimension Set ID");
+            //GenJournalLineLoc.Validate("Shortcut Dimension 1 Code", VendorLedgerEntryLoc."Global Dimension 1 Code");
+            //GenJournalLineLoc.Validate("Shortcut Dimension 2 Code", VendorLedgerEntryLoc."Global Dimension 2 Code");
+
             GenJournalLineLoc.Insert(true);
             GenJournalLineLoc.SetSuppressCommit := false;
             PostGenJnlLine(GenJournalLineLoc."Document No.");
