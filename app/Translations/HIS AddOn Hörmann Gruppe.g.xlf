@@ -9143,16 +9143,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISManagement - Method SetResponsibilityCenter - NamedType RespCenterInfoMessageMsg</note>
         </trans-unit>
-        <trans-unit id="Codeunit 544576170 - NamedType 3028499189" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Provided Services</source>
-          <note from="Developer" annotates="general" priority="2">Angearbeitete Leistung:</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType AdvPaymentServicesCaptionLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 544576170 - NamedType 4059573347" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Contact Person</source>
-          <note from="Developer" annotates="general" priority="2">Ansprechpartner</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType ContactPersonCaptionLbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 544576170 - NamedType 3700787636" size-unit="char" translate="yes" xml:space="preserve">
           <source>Advance Amount</source>
           <note from="Developer" annotates="general" priority="2">Anzahlungs-betrag</note>
@@ -9188,10 +9178,30 @@
           <note from="Developer" annotates="general" priority="2">Anzahlungen</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISAdvPaymentsCaptionLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 544576170 - NamedType 2136522995" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Provided Services</source>
+          <note from="Developer" annotates="general" priority="2">Abgearbeitete Leistung:</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISAdvPaymentServicesCaptionLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 544576170 - NamedType 964585100" size-unit="char" translate="yes" xml:space="preserve">
           <source>VAT Amount</source>
           <note from="Developer" annotates="general" priority="2">MwSt. Betrag</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISAdvPaymentVATAmountCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 544576170 - NamedType 3806881013" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contact Person</source>
+          <note from="Developer" annotates="general" priority="2">Ansprechpartner</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISContactPersonCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 544576170 - NamedType 3401379140" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer No.</source>
+          <note from="Developer" annotates="general" priority="2">Debitorennr.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISCustomer2CaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 544576170 - NamedType 3651916118" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document Date</source>
+          <note from="Developer" annotates="general" priority="2">Belegdatum</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISDocDateCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 544576170 - NamedType 460972812" size-unit="char" translate="yes" xml:space="preserve">
           <source>Guarantee Statement No.</source>
@@ -9208,10 +9218,20 @@
           <note from="Developer" annotates="general" priority="2">Artikelnr.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISItemNoCaptionLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 544576170 - NamedType 1856523676" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job No.</source>
+          <note from="Developer" annotates="general" priority="2">Projektnr.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISJobNoCaptionLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 544576170 - NamedType 1027088815" size-unit="char" translate="yes" xml:space="preserve">
           <source>Line Discount</source>
           <note from="Developer" annotates="general" priority="2">Zeilenrabatt</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISLineDiscountCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 544576170 - NamedType 2598320685" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The maximum of %1 supported text blocks (%2) is reached.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISMaxOfSupportedTextBlocksErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 544576170 - NamedType 1955545378" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order Address</source>
@@ -9257,11 +9277,6 @@
           <source>Vendor Item No.</source>
           <note from="Developer" annotates="general" priority="2">Kred. Artikelnr.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISVendorItemNoCaptionLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 544576170 - NamedType 3834063547" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The maximum of %1 supported text blocks (%2) is reached.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType MaxOfSupportedTextBlocksErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 3599785740 - NamedType 213800150" size-unit="char" translate="yes" xml:space="preserve">
           <source>Reference Date for Audit Sequence too old.</source>
@@ -9467,6 +9482,11 @@
           <source>Quote Expires After</source>
           <note from="Developer" annotates="general" priority="2">Angebot gültig bis</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSalesQuoteEventSub - NamedType QuoteValidUntilLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1997140702 - NamedType 2558857024" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipment</source>
+          <note from="Developer" annotates="general" priority="2">Lieferschein</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSalesShipmentEventSub - NamedType SalesShipmentCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2269775090 - NamedType 831058895" size-unit="char" translate="yes" xml:space="preserve">
           <source>The imported XML structure could not be transfered.</source>
@@ -24822,6 +24842,11 @@
           <source>Print Advance Payment Plan</source>
           <note from="Developer" annotates="general" priority="2">Anzahlungsplan drucken</note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBAPurchaseOrder - Control HISPrintAdvPaymentPlan - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="ReportExtension 3230677486 - Control 3439703525 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 2409585772">
+          <source>Print reminder level on reminder lines</source>
+          <note from="Developer" annotates="general" priority="2">Mahnstufe in Zeilen andrucken</note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBAReminder - Control PrintReminderLevelField - Property Caption</note>
         </trans-unit>
         <trans-unit id="ReportExtension 486871279 - NamedType 421143921" size-unit="char" translate="yes" xml:space="preserve" al-object-target="ReportExtension 486871279">
           <source>Option print invoiced positions only cannot be combined with option print zero quantity lines.</source>

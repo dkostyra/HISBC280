@@ -2,10 +2,6 @@ pageextension 50087 HISInventorySetup extends "Inventory Setup"
 {
     layout
     {
-        addafter("Expected Cost Posting to G/L")
-        {
-            field(HISPostInvAdjmtwithChanges; Rec.HISPostInvAdjmtwithChanges) { ApplicationArea = All; }
-        }
         addafter("Location Mandatory")
         {
             field("HISUpdate Shelf No."; Rec."HISUpdate Shelf No.") { ApplicationArea = All; }
