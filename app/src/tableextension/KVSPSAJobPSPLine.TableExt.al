@@ -810,6 +810,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
                         Step.Init();
                         Step."Job No." := Rec."Job No.";
                         Step.Code := CopyStr(ShipToAddress.Address, 1, MaxStrLen(Rec."Step Code"));
+                        Step.Description := ShipToAddress.Address;
                         Step.Insert(true);
                     end;
                     Rec.Validate("Step Code", CopyStr(ShipToAddress.Address, 1, MaxStrLen(Rec."Step Code")))
