@@ -14463,6 +14463,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISCopy Jobs - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 2917034115 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>CopyPSPTemplatePerStep</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISCopyPSPTemplatePerStep - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2917034115 - Control 1756551432 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>PSP Template Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISCopyPSPTemplatePerStep - Control HISPSPTemplateCode - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 2555862541 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create BudgetViewLines</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -16988,6 +16998,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISCDCTemplateFieldCard - Control HISKVSCompareValues - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1553394559 - Control 1313764502 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3105459369">
+          <source>Blocked</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISChartOfAccounts - Control HISBlocked - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1553394559 - Control 1465452597 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3105459369">
           <source>Effort Type Code</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -17828,6 +17843,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobEvalTemplateList - Action HISExcelExport - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1378467306 - Action 1646362545 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 536433001">
+          <source>Insert PSP Template for Steps</source>
+          <note from="Developer" annotates="general" priority="2">PSP Vorlage für Teilaktivitäten einfügen</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobHeader - Action HISCreatePSPLinesFromSteps - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1378467306 - Action 4289121253 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 536433001">
           <source>Job Reporting</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -17912,6 +17932,11 @@
           <source>Print Shipment</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPostedJobShipmentList - Action HISPrintShipment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 252783617 - Action 1646362545 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 543289583">
+          <source>Insert PSP Template for Steps</source>
+          <note from="Developer" annotates="general" priority="2">PSP Vorlage für Teilaktivitäten einfügen</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPLineswithBudget - Action HISCreatePSPLinesFromSteps - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 252783617 - Action 45439179 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 543289583">
           <source>EPlan Stückliste Import</source>
@@ -20412,6 +20437,11 @@
           <source>Sales Proforma Invoice Caption</source>
           <note from="Developer" annotates="general" priority="2">Bezeichnung Proformarechnung</note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISSales Proforma Inv. Caption - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2326893307 - Field 3426916517 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
+          <source>Step PSP Template</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISStepPSPTemplate - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2326893307 - Field 3534071361 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
           <source>Upd. Unit Cost for Job Shipmt.</source>

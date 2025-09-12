@@ -20385,6 +20385,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISCDCTemplateFieldCard - Control HISKVSCompareValues - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1553394559 - Control 1313764502 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3105459369">
+          <source>Blocked</source>
+          <target>Gesperrt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISChartOfAccounts - Control HISBlocked - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1553394559 - Control 1465452597 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3105459369">
           <source>Effort Type Code</source>
           <target>Leistungsartencode</target>
