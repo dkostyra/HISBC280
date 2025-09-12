@@ -6,45 +6,33 @@ tableextension 50048 HISGeneralPostingSetup extends "General Posting Setup"
         {
             Caption = 'Direct Cost Capacity Account';
             DataClassification = CustomerContent;
-            TableRelation = "G/L Account";
-
-            trigger OnValidate()
-            begin
-                CheckGLAcc(HISDirectCostCapacityAccount);
-            end;
+            ObsoleteReason = 'Unsupported - replaced by CKL Lagerwert +';
+            ObsoleteState = Pending;
+            ObsoleteTag = '12.09.2025';
         }
         field(50001; "HISOverhead Capacity Account"; Code[20])
         {
             Caption = 'Overhead Capacity Account';
             DataClassification = CustomerContent;
-            TableRelation = "G/L Account";
-
-            trigger OnValidate()
-            begin
-                CheckGLAcc("HISOverhead Capacity Account");
-            end;
+            ObsoleteReason = 'Unsupported - replaced by CKL Lagerwert +';
+            ObsoleteState = Pending;
+            ObsoleteTag = '12.09.2025';
         }
         field(50002; HISRevaluationInvAdjmtAcc; Code[20])
         {
             Caption = 'Revaluation Inv. Adjmt. Acc.';
             DataClassification = CustomerContent;
-            TableRelation = "G/L Account";
-
-            trigger OnValidate()
-            begin
-                CheckGLAcc(HISRevaluationInvAdjmtAcc);
-            end;
+            ObsoleteReason = 'Unsupported - replaced by CKL Lagerwert +';
+            ObsoleteState = Pending;
+            ObsoleteTag = '12.09.2025';
         }
         field(50003; HISPhysInventoryAdjmtAccount; Code[20])
         {
             Caption = 'Phys. Inventory Adjmt. Account';
             DataClassification = CustomerContent;
-            TableRelation = "G/L Account";
-
-            trigger OnValidate()
-            begin
-                CheckGLAcc(HISPhysInventoryAdjmtAccount);
-            end;
+            ObsoleteReason = 'Unsupported - replaced by CKL Lagerwert +';
+            ObsoleteState = Pending;
+            ObsoleteTag = '12.09.2025';
         }
     }
 }
