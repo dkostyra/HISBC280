@@ -803,19 +803,19 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
                 ShipToAddress: Record "Ship-to Address";
             begin
                 Job.Get(Rec."Job No.");
-                if ShipToAddress.Get(Job."Sell-to Customer No.", Rec."HISInstallation Site") then
-                    Rec."Step Code" := CopyStr(ShipToAddress.Address, 1, MaxStrLen(Rec."Step Code"))
-                else
-                    Rec."Step Code" := '';
+                if ShipToAddress.Get(Job."Sell-to Customer No.", Rec."HISInstallation Site") then begin
+                    Step.SetRange("Job No.", Rec."Job No.");
+                    Step.SetRange(Code, CopyStr(ShipToAddress.Address, 1, MaxStrLen(Rec."Step Code")));
+                    if not Step.FindFirst() then begin
+                        Step.Init();
+                        Step."Job No." := Rec."Job No.";
+                        Step.Code := CopyStr(ShipToAddress.Address, 1, MaxStrLen(Rec."Step Code"));
+                        Step.Insert(true);
+                    end;
+                    Rec.Validate("Step Code", CopyStr(ShipToAddress.Address, 1, MaxStrLen(Rec."Step Code")))
+                end else
+                    Rec.Validate("Step Code", '');
                 Rec.Modify();
-                Step.SetRange("Job No.", Rec."Job No.");
-                Step.SetRange(Code, Rec."Step Code");
-                if not Step.FindFirst() then begin
-                    Step.Init();
-                    Step."Job No." := Rec."Job No.";
-                    Step.Code := Rec."Step Code";
-                    Step.Insert(true);
-                end;
             end;
         }
     }
