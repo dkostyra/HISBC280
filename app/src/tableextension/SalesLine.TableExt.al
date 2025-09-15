@@ -6,6 +6,40 @@ tableextension 50012 HISSalesLine extends "Sales Line"
         {
             TableRelation = Job."No." where(Blocked = filter(" "),
                                              Status = filter(<> Completed));
+
+            trigger OnAfterValidate()
+            var
+                Job: Record Job;
+                SalesSetup: Record "Sales & Receivables Setup";
+            begin
+                if Rec.IsTemporary then
+                    exit;
+
+                SalesSetup.Get();
+                if SalesSetup."HISUse Job Commission Grp." then
+                    if Rec."Job No." <> xRec."Job No." then begin
+                        Job.Get(Rec."Job No.");
+                        Rec.Validate(KVSKBAProductCommGrpCode, Job."HISProduct Comm. Grp. Code");
+                    end;
+            end;
+        }
+        modify("KVSPSATo-Do No.")
+        {
+            trigger OnAfterValidate()
+            var
+                JobBudgetLine: Record "KVSPSA Job Budget Line";
+            begin
+                if Rec.IsTemporary then
+                    exit;
+
+                JobBudgetLine.SetCurrentKey("To-Do No.", Active);
+                JobBudgetLine.SetRange("Job No.", Rec."Job No.");
+                JobBudgetLine.SetRange("To-Do No.", Rec."KVSPSATo-Do No.");
+                JobBudgetLine.SetRange(Active, true);
+                JobBudgetLine.SetLoadFields("HISCustomer Reference");
+                if JobBudgetLine.FindLast() then
+                    Rec."HISCustomer Reference" := JobBudgetLine."HISCustomer Reference";
+            end;
         }
         modify("No.")
         {
@@ -56,10 +90,10 @@ tableextension 50012 HISSalesLine extends "Sales Line"
         OrigSalesLine: Record "Sales Line";
         OrigSalesLineSet: Boolean;
 
-    procedure HISSetOrigSalesLine(SalesLine: Record "Sales Line")
+    procedure HISGetOrigSalesLine(var SalesLine: Record "Sales Line"): Boolean
     begin
-        OrigSalesLine := SalesLine;
-        OrigSalesLineSet := true;
+        SalesLine := OrigSalesLine;
+        exit(OrigSalesLineSet);
     end;
 
     procedure HISResetOrigSalesLine()
@@ -68,10 +102,10 @@ tableextension 50012 HISSalesLine extends "Sales Line"
         OrigSalesLineSet := false;
     end;
 
-    procedure HISGetOrigSalesLine(var SalesLine: Record "Sales Line"): Boolean
+    procedure HISSetOrigSalesLine(SalesLine: Record "Sales Line")
     begin
-        SalesLine := OrigSalesLine;
-        exit(OrigSalesLineSet);
+        OrigSalesLine := SalesLine;
+        OrigSalesLineSet := true;
     end;
 
     local procedure GetFAPostingTypeDim()

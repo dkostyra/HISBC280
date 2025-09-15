@@ -1,28 +1,5 @@
 codeunit 50106 "HISExt. Job"
 {
-    var
-        HISMgt: Codeunit HISManagement;
-
-    local procedure BlockPSP(JobNoPar: Code[20])
-    var
-        PSAJobPSPHeaderLoc: Record KVSPSAJobPSPHeader;
-    begin
-        PSAJobPSPHeaderLoc.Reset();
-        PSAJobPSPHeaderLoc.SetRange("Job No.", JobNoPar);
-        if PSAJobPSPHeaderLoc.FindFirst() then
-            repeat
-                PSAJobPSPHeaderLoc.Validate(Blocked, true);
-                PSAJobPSPHeaderLoc.Modify();
-            until PSAJobPSPHeaderLoc.Next() = 0;
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::Job, OnAfterValidateEvent, "KVSPSAClosing Invoice created", false, false)]
-    local procedure BlockPSPAfterClosingInvoiceCreated(var Rec: Record Job; var xRec: Record Job; CurrFieldNo: Integer)
-    begin
-        if Rec."KVSPSAClosing Invoice created" then
-            BlockPSP(Rec."No.");
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSACreate Job With Template", KVSPSAOnCopyFieldsFromTemplate, '', false, false)]
     local procedure CopyFieldsFromTemplateOnJobCreation(var Job: Record Job; var JobTemplate: Record "KVSPSAJob Template")
     begin
@@ -74,25 +51,5 @@ codeunit 50106 "HISExt. Job"
         HISManagement: Codeunit HISManagement;
     begin
         HISManagement.UpdateDocsFromJob(Job, FromDelete, DefaultDimension, UserQuestion);
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::Job, OnAfterValidateEvent, "KVSPSAResponsibility Center", false, false)]
-    local procedure UpdateDocsFromJobAfterValidateResponsibilityCenterInJob(var Rec: Record Job; var xRec: Record Job; CurrFieldNo: Integer)
-    var
-        DefDim: Record "Default Dimension";
-        DimValue: Record "Dimension Value";
-        GLSetup: Record "General Ledger Setup";
-    begin
-        // HIS253.DAKO++
-        GLSetup.Get();
-        DefDim."Dimension Code" := GLSetup."Global Dimension 1 Code";
-        DefDim."Dimension Value Code" := Rec."Global Dimension 1 Code";
-        if Rec."Global Dimension 1 Code" = '' then
-            HISMgt.UpdateDocsFromJob(Rec, true, DefDim, true)
-        else begin
-            DimValue.Get(DefDim."Dimension Code", DefDim."Dimension Value Code");
-            HISMgt.UpdateDocsFromJob(Rec, false, DefDim, true);
-        end;
-        // HIS253.DAKO--
     end;
 }

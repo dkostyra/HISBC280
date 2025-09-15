@@ -16,18 +16,54 @@ tableextension 50013 HISPurchaseHeader extends "Purchase Header"
                         Rec."HISCompany Contact No." := Contact."Company No.";
             end;
         }
+        modify("Gen. Bus. Posting Group")
+        {
+            trigger OnAfterValidate()
+            begin
+                if Rec.IsTemporary or not (Rec."Document Type" in [Rec."Document Type"::Order, Rec."Document Type"::Invoice]) then
+                    exit;
+
+                if Rec."Gen. Bus. Posting Group" <> xRec."Gen. Bus. Posting Group" then
+                    CopyGenBusPostGroup();
+            end;
+        }
         modify("KVSPSAJob No.")
         {
             trigger OnAfterValidate()
             var
                 JobLoc: Record Job;
                 Vend: Record Vendor;
+                HISJobStatusBudgetModifCheck: Codeunit HISJobStatusBudgetModifCheck;
                 UserMgt: Codeunit HISUserManagement;
             begin
                 Vend.Get("Buy-from Vendor No.");
                 if JobLoc.Get(Rec."KVSPSAJob No.") then;
                 if "Responsibility Center" <> UserMgt.GetJobRespCenter(Enum::DocumentTypesResponsible::Purchase, JobLoc."KVSPSAResponsibility Center", Vend."Responsibility Center") then
                     Rec.Validate("Responsibility Center", UserMgt.GetJobRespCenter(Enum::DocumentTypesResponsible::Purchase, JobLoc."KVSPSAResponsibility Center", Vend."Responsibility Center"));
+                if Rec."Document Type" = Rec."Document Type"::Order then
+                    HISJobStatusBudgetModifCheck.CheckFinalInvoiceInJob(Rec."KVSPSAJob No.", xRec."KVSPSAJob No.");
+            end;
+        }
+        modify("Pay-to Vendor No.")
+        {
+            trigger OnAfterValidate()
+            var
+                PurchasesPayablesSetupLoc: Record "Purchases & Payables Setup";
+                HISManagement: Codeunit HISManagement;
+            begin
+                if Rec."Purchaser Code" = '' then
+                    exit;
+
+                if not (Rec."Document Type" in [Rec."Document Type"::Order, Rec."Document Type"::Quote]) then
+                    exit;
+                PurchasesPayablesSetupLoc.Get();
+                if not PurchasesPayablesSetupLoc.HISSetPurchaserinPurchDoc then
+                    exit;
+
+                Rec."Purchaser Code" := HISManagement.GetPurchaserFromUserID();
+#pragma warning disable AA0139
+                Rec."Assigned User ID" := UserId;
+#pragma warning restore AA0139
             end;
         }
         modify("Posting Date")
@@ -35,6 +71,7 @@ tableextension 50013 HISPurchaseHeader extends "Purchase Header"
             trigger OnAfterValidate()
             var
                 GeneralLedgerSetup: Record "General Ledger Setup";
+                JobPostingApprovalMgt: Codeunit HISJobPostingApprovalMgt;
             begin
                 GeneralLedgerSetup.Get();
                 if (GeneralLedgerSetup."Don't Update Doc. Date Auto." and
@@ -46,6 +83,32 @@ tableextension 50013 HISPurchaseHeader extends "Purchase Header"
                      ("Incoming Document Entry No." = 0))
                 then
                     Validate("Document Date", "Posting Date");
+
+                if not Rec.IsTemporary and
+                   (Rec."Posting Date" <> 0D) and
+                   (Rec."KVSPSAJob No." <> '')
+                then
+                    JobPostingApprovalMgt.IsJobDeactivated(Rec."KVSPSAJob No.");
+
+                CheckJobPostingAllowed();
+            end;
+        }
+        modify("Requested Receipt Date")
+        {
+            trigger OnAfterValidate()
+            begin
+                Rec.Validate("HISReceipt not later than", Rec."Requested Receipt Date");
+            end;
+        }
+        modify("VAT Bus. Posting Group")
+        {
+            trigger OnAfterValidate()
+            begin
+                if Rec.IsTemporary or not (Rec."Document Type" in [Rec."Document Type"::Order, Rec."Document Type"::Invoice]) then
+                    exit;
+
+                if Rec."VAT Bus. Posting Group" <> xRec."VAT Bus. Posting Group" then
+                    CopyVATBusPostGroup();
             end;
         }
         field(50000; HISFinishEntry; Boolean)
@@ -62,19 +125,19 @@ tableextension 50013 HISPurchaseHeader extends "Purchase Header"
                     HISFinishEntry := false;
                     if Status = Status::Released then begin
                         ReleasePurchaseDocumentLoc.Reopen(Rec);
-                        EvaluateJobNoPurch(Rec);
+                        EvaluateJobNoPurch();
                         ReleasePurchaseDocumentLoc.PerformManualCheckAndRelease(Rec);
                     end else begin
                         if not KVSKBAMandatoryFieldsLib.CheckMandatoryFieldsPurchDoc(Rec, true) then begin
                             HISFinishEntry := xRec.HISFinishEntry;
                             exit;
                         end;
-                        EvaluateJobNoPurch(Rec);
+                        EvaluateJobNoPurch();
                         PurchSetup.Get();
                         if PurchSetup."HISCheck Min. Order Value" = PurchSetup."HISCheck Min. Order Value"::Finish then
-                            HISMgt.CheckMinOrderValue(Rec);
+                            GlobalHISManagement.CheckMinOrderValue(Rec);
                     end;
-                    HISMgt.CheckMandatoryAuditPurchase(Rec);
+                    GlobalHISManagement.CheckMandatoryAuditPurchase(Rec);
                     HISFinishEntry := true;
                 end;
             end;
@@ -497,23 +560,178 @@ tableextension 50013 HISPurchaseHeader extends "Purchase Header"
           UNTIL TempPurchLine.NEXT = 0;
     */
 
+    trigger OnBeforeDelete()
     var
-        HISMgt: Codeunit HISManagement;
-        KeepDescription: Boolean;
+        HISManagement: Codeunit HISManagement;
+        UserSetupMgt: Codeunit "User Setup Management";
+        C_HISNoDeleteAllowedOnRespCenterErr: Label 'Yore not allowed to delete this record because  %1 is out of your Responsibility';
+        C_HISNoDeletionReleasedPurchOrderErr: Label 'It is not allowed to delete released Purchase Orders.';
+    begin
+        if Rec."Document Type" = Rec."Document Type"::Order then
+            if not HISManagement.CheckPurchOrderStatusOnDelete(Rec) then
+                Error(C_HISNoDeletionReleasedPurchOrderErr);
+        if not UserSetupMgt.CheckRespCenter(1, Rec."Responsibility Center") then
+            Error(
+                C_HISNoDeleteAllowedOnRespCenterErr,
+                Rec."Responsibility Center");
+    end;
+
+    var
+        GlobalHISManagement: Codeunit HISManagement;
+        GlobalKeepDescription: Boolean;
+        GlobalChangeQst: Label 'Do you want to change %1?';
+        GlobalConfQst: Label 'If you change %1 in related %2 %3, the existing purchase lines will be deleted and new purchase lines based on the new information in the header will be created.\\';
+        GlobalNoChangesInRelatedDocTxt: Label '%1 won''t changed in %2 %3.';
 
     internal procedure GetKeepDescription(): Boolean
     begin
-        exit(KeepDescription);
+        exit(GlobalKeepDescription);
     end;
 
     internal procedure SetKeepDescription(NewValue: Boolean)
     begin
-        KeepDescription := NewValue;
+        GlobalKeepDescription := NewValue;
     end;
 
-    local procedure EvaluateJobNoPurch(var prPurchHeader: Record "Purchase Header")
+    local procedure CheckDestinatinDocIfUnposted(pPurchHeader: Record "Purchase Header")
+    var
+        PurchLine: Record "Purchase Line";
     begin
-        HISMgt.SetJobNoPurch(prPurchHeader);
+        PurchLine.SetRange("Document Type", pPurchHeader."Document Type");
+        PurchLine.SetRange("Document No.", pPurchHeader."No.");
+        PurchLine.SetFilter(Type, '<>%1', 0);
+        if PurchLine.FindSet(false) then
+            repeat
+                PurchLine.TestField("Qty. Received (Base)", 0);
+            until PurchLine.Next() = 0;
+    end;
+
+    local procedure CheckJobPostingAllowed()
+    var
+        PurchaseLineLoc: Record "Purchase Line";
+        JobPostingApprovalMgt: Codeunit HISJobPostingApprovalMgt;
+    begin
+        if Rec.IsTemporary then
+            exit;
+        if Rec."KVSPSAJob No." <> '' then
+            JobPostingApprovalMgt.IsJobPostingAllowed(Rec."KVSPSAJob No.", Rec."Posting Date")
+        else begin
+            PurchaseLineLoc.SetRange("Document Type", Rec."Document Type");
+            PurchaseLineLoc.SetRange("Document No.", Rec."No.");
+            PurchaseLineLoc.SetFilter("Job No.", '<>%1', '');
+            if PurchaseLineLoc.FindSet(false) then
+                repeat
+                    JobPostingApprovalMgt.IsJobPostingAllowed(PurchaseLineLoc."Job No.", Rec."Posting Date");
+                until PurchaseLineLoc.Next() = 0;
+        end;
+    end;
+
+    local procedure CopyGenBusPostGroup()
+    var
+        PurchLineRelLoc: Record "CDC Purchase Line Relationship";
+        GenBusinessPostingGroup: Record "Gen. Business Posting Group";
+        DestPurchHeaderLoc: Record "Purchase Header";
+        RelPurchDocLoc: Codeunit "Release Purchase Document";
+        OldPurchaseDocumentstatus: Enum "Purchase Document Status";
+    begin
+        if FindRelatedDoc(DestPurchHeaderLoc, PurchLineRelLoc) then begin
+            // HIS.DAKO++
+            CheckDestinatinDocIfUnposted(DestPurchHeaderLoc);
+            // HIS.DAKO--
+            // check and save current document status
+            OldPurchaseDocumentstatus := DestPurchHeaderLoc.Status;
+            if DestPurchHeaderLoc.Status <> DestPurchHeaderLoc.Status::Open then begin
+                RelPurchDocLoc.Reopen(DestPurchHeaderLoc);
+                DestPurchHeaderLoc.Get(DestPurchHeaderLoc."Document Type", DestPurchHeaderLoc."No.");
+            end;
+
+            // Run validation code
+            DestPurchHeaderLoc."Gen. Bus. Posting Group" := Rec."Gen. Bus. Posting Group";
+            if GenBusinessPostingGroup.ValidateVatBusPostingGroup(GenBusinessPostingGroup, DestPurchHeaderLoc."Gen. Bus. Posting Group") then
+                DestPurchHeaderLoc."VAT Bus. Posting Group" := GenBusinessPostingGroup."Def. VAT Bus. Posting Group";
+            if Confirm(GlobalConfQst + GlobalChangeQst, false,
+                        DestPurchHeaderLoc.FieldCaption("Gen. Bus. Posting Group"),
+                        DestPurchHeaderLoc."Document Type",
+                        DestPurchHeaderLoc."No.")
+            then begin
+                DestPurchHeaderLoc.SetHideValidationDialog(true);
+                DestPurchHeaderLoc.RecreatePurchLines(CopyStr(DestPurchHeaderLoc.FieldCaption("Gen. Bus. Posting Group"), 1, 100));
+            end else
+                Message(GlobalNoChangesInRelatedDocTxt,
+                        DestPurchHeaderLoc.FieldCaption("Gen. Bus. Posting Group"),
+                        DestPurchHeaderLoc."Document Type",
+                        DestPurchHeaderLoc."No.");
+            DestPurchHeaderLoc.Modify(false);
+
+            // restore old document status
+            if OldPurchaseDocumentstatus <> DestPurchHeaderLoc.Status then
+                RelPurchDocLoc.Run(DestPurchHeaderLoc);
+        end;
+    end;
+
+    local procedure CopyVATBusPostGroup()
+    var
+        PurchLineRelLoc: Record "CDC Purchase Line Relationship";
+        DestPurchHeaderLoc: Record "Purchase Header";
+        RelPurchDocLoc: Codeunit "Release Purchase Document";
+        OldPurchaseDocumentStatus: Enum "Purchase Document Status";
+    begin
+        if FindRelatedDoc(DestPurchHeaderLoc, PurchLineRelLoc) then begin
+            CheckDestinatinDocIfUnposted(DestPurchHeaderLoc);
+            // check and save current document status
+            OldPurchaseDocumentStatus := DestPurchHeaderLoc.Status;
+            if DestPurchHeaderLoc.Status <> DestPurchHeaderLoc.Status::Open then begin
+                RelPurchDocLoc.Reopen(DestPurchHeaderLoc);
+                DestPurchHeaderLoc.Get(DestPurchHeaderLoc."Document Type", DestPurchHeaderLoc."No.");
+            end;
+
+            // Run validation code
+            DestPurchHeaderLoc."VAT Bus. Posting Group" := Rec."VAT Bus. Posting Group";
+            if Confirm(GlobalConfQst + GlobalChangeQst, false,
+                        DestPurchHeaderLoc.FieldCaption("VAT Bus. Posting Group"),
+                        DestPurchHeaderLoc."Document Type",
+                        DestPurchHeaderLoc."No.")
+            then begin
+                DestPurchHeaderLoc.SetHideValidationDialog(true);
+                DestPurchHeaderLoc.RecreatePurchLines(CopyStr(DestPurchHeaderLoc.FieldCaption("VAT Bus. Posting Group"), 1, 100));
+            end else
+                Message(GlobalNoChangesInRelatedDocTxt,
+                        DestPurchHeaderLoc.FieldCaption("VAT Bus. Posting Group"),
+                        DestPurchHeaderLoc."Document Type",
+                        DestPurchHeaderLoc."No.");
+            DestPurchHeaderLoc.Modify(false);
+
+            // restore old document status
+            if OldPurchaseDocumentStatus <> DestPurchHeaderLoc.Status then
+                RelPurchDocLoc.Run(DestPurchHeaderLoc);
+        end;
+    end;
+
+    local procedure EvaluateJobNoPurch()
+    begin
+        GlobalHISManagement.SetJobNoPurch(Rec);
+    end;
+
+    local procedure FindRelatedDoc(var DestDocVar: Record "Purchase Header"; var PurchLineRelVar: Record "CDC Purchase Line Relationship"): Boolean
+    begin
+        if Rec."Document Type" = Rec."Document Type"::Invoice then begin
+            PurchLineRelVar.SetRange("Document Type", Rec."Document Type");
+            PurchLineRelVar.SetRange("Document No.", Rec."No.");
+            PurchLineRelVar.SetRange("Related Document Type", PurchLineRelVar."Related Document Type"::Order);
+        end else begin
+            PurchLineRelVar.SetRange("Related Document Type", PurchLineRelVar."Related Document Type"::Order);
+            PurchLineRelVar.SetRange("Related Document No.", Rec."No.");
+            PurchLineRelVar.SetRange("Document Type", PurchLineRelVar."Document Type"::Invoice);
+        end;
+
+        if PurchLineRelVar.FindFirst() then begin
+            if Rec."Document Type" = Rec."Document Type"::Invoice then
+                DestDocVar.Get(PurchLineRelVar."Related Document Type", PurchLineRelVar."Related Document No.")
+            else
+                DestDocVar.Get(PurchLineRelVar."Document Type", PurchLineRelVar."Document No.");
+            exit(true);
+        end;
+        exit(false);
     end;
 
     local procedure SetShipToAddressOnValidate(pFieldNo: Integer)

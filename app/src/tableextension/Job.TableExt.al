@@ -12,12 +12,47 @@ tableextension 50038 HISJob extends Job
                     Rec."HISCredit Booking" := Customer."HISCredit Booking";
             end;
         }
+        modify("KVSPSAClosing Invoice created")
+        {
+            trigger OnAfterValidate()
+            begin
+                if Rec."KVSPSAClosing Invoice created" then
+                    BlockPSP();
+            end;
+        }
+        modify("KVSPSAJob Type")
+        {
+            trigger OnAfterValidate()
+            var
+
+                JobAutoDimensionMgt: Codeunit HISJobAutoDimensionMgt;
+            begin
+                if (CurrFieldNo <> 0) and
+                   (Rec."KVSPSAJob Type" <> xRec."KVSPSAJob Type")
+                then
+                    JobAutoDimensionMgt.ValidateShortCutDimFromMapping(Rec, Rec.FieldNo("KVSPSAJob Type"), Rec."KVSPSAJob Type");
+            end;
+        }
         modify("KVSPSAResponsibility Center")
         {
             trigger OnAfterValidate()
             var
+                DefDim: Record "Default Dimension";
+                DimValue: Record "Dimension Value";
+                GLSetup: Record "General Ledger Setup";
                 ExistingAdditionRate, NewAdditionRate : Record HISAdditionRate;
+                Management: Codeunit HISManagement;
             begin
+                GLSetup.Get();
+                DefDim."Dimension Code" := GLSetup."Global Dimension 1 Code";
+                DefDim."Dimension Value Code" := Rec."Global Dimension 1 Code";
+                if Rec."Global Dimension 1 Code" = '' then
+                    Management.UpdateDocsFromJob(Rec, true, DefDim, true)
+                else begin
+                    DimValue.Get(DefDim."Dimension Code", DefDim."Dimension Value Code");
+                    Management.UpdateDocsFromJob(Rec, false, DefDim, true);
+                end;
+
                 ExistingAdditionRate.Reset();
                 ExistingAdditionRate.SetRange(JobNo, Rec."No.");
                 if ExistingAdditionRate.FindSet(true) then
@@ -32,13 +67,27 @@ tableextension 50038 HISJob extends Job
                     until ExistingAdditionRate.Next() = 0;
             end;
         }
+        modify("Sell-to Contact No.")
+        {
+            trigger OnAfterValidate()
+            var
+
+                JobAutoDimensionMgt: Codeunit HISJobAutoDimensionMgt;
+            begin
+                if Rec."Sell-to Country/Region Code" <> xRec."Sell-to Country/Region Code" then
+                    JobAutoDimensionMgt.ValidateShortCutDimFromMapping(Rec, Rec.FieldNo("Sell-to Country/Region Code"), Rec."Sell-to Country/Region Code");
+            end;
+        }
         modify("Sell-to Customer No.")
         {
             trigger OnAfterValidate()
             var
                 Customer: Record Customer;
                 KVSPSAJobTemplate: Record "KVSPSAJob Template";
+
+                JobAutoDimensionMgt: Codeunit HISJobAutoDimensionMgt;
                 UserSetupMgt: Codeunit "User Setup Management";
+
             begin
                 // Prio 1: Projektvorlage
                 if Rec."KVSPSAResponsibility Center" = '' then
@@ -51,6 +100,9 @@ tableextension 50038 HISJob extends Job
                     if Customer.Get(Rec."Sell-to Customer No.") then
                         if Customer."Responsibility Center" <> '' then
                             Rec."KVSPSAResponsibility Center" := UserSetupMgt.GetRespCenter(6, Customer."Responsibility Center");
+
+                if Rec."Sell-to Country/Region Code" <> xRec."Sell-to Country/Region Code" then
+                    JobAutoDimensionMgt.ValidateShortCutDimFromMapping(Rec, Rec.FieldNo("Sell-to Country/Region Code"), Rec."Sell-to Country/Region Code");
             end;
         }
         modify(Status)
@@ -641,6 +693,23 @@ tableextension 50038 HISJob extends Job
             Caption = 'Outline Agreement No.';
             DataClassification = CustomerContent;
             TableRelation = "HISOutline Agreement";
+            trigger OnValidate()
+            var
+                KVSPSAJobPSPLine: Record KVSPSAJobPSPLine;
+            begin
+                if Rec."HISOutline Agreement No." = xRec."HISOutline Agreement No." then
+                    exit;
+
+                // Update PSP Lines (Even not active one)
+                KVSPSAJobPSPLine.Reset();
+                KVSPSAJobPSPLine.SetRange("Job No.", Rec."No.");
+                KVSPSAJobPSPLine.SetRange(HISOutlineAgreementPerformance, true);
+                if KVSPSAJobPSPLine.FindSet(true) then
+                    repeat
+                        KVSPSAJobPSPLine.Validate("HISOutline Agreement No.", Rec."HISOutline Agreement No.");
+                        KVSPSAJobPSPLine.Modify(false);
+                    until KVSPSAJobPSPLine.Next() = 0;
+            end;
         }
     }
 
@@ -654,9 +723,13 @@ tableextension 50038 HISJob extends Job
     trigger OnInsert()
     var
         JobsSetup: Record "Jobs Setup";
+        JobAutoDimensionMgt: Codeunit HISJobAutoDimensionMgt;
+
     begin
         JobsSetup.Get();
         Rec."HISJob Posting in Quote" := JobsSetup."KVSPSAJob Posting in Quote";
+        if Rec."KVSPSAJob Type" <> '' then
+            JobAutoDimensionMgt.ValidateShortCutDimFromMapping(Rec, Rec.FieldNo("KVSPSAJob Type"), Rec."KVSPSAJob Type");
     end;
 
     trigger OnBeforeRename()
@@ -788,6 +861,19 @@ tableextension 50038 HISJob extends Job
         Job.FilterGroup := 0;
 
         Page.RunModal(Page::HISJobForecastWizard, Job);
+    end;
+
+    local procedure BlockPSP()
+    var
+        KVSPSAJobPSPHeader: Record KVSPSAJobPSPHeader;
+    begin
+        KVSPSAJobPSPHeader.Reset();
+        KVSPSAJobPSPHeader.SetRange("Job No.", Rec."No.");
+        if KVSPSAJobPSPHeader.FindSet() then
+            repeat
+                KVSPSAJobPSPHeader.Validate(Blocked, true);
+                KVSPSAJobPSPHeader.Modify();
+            until KVSPSAJobPSPHeader.Next() = 0;
     end;
 
     local procedure CheckOpenPurchaseOrders()
