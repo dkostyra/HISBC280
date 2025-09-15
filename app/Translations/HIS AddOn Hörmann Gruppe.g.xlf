@@ -17323,11 +17323,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISGeneralLedgerSetup - Control HISNumberingGrp - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 2390937905 - Control 184558614 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1925407999">
-          <source>Manufacturing</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISGeneralPostingSetupCard - Control HISManufacturing - Property Caption</note>
-        </trans-unit>
         <trans-unit id="PageExtension 649497368 - Control 4289121253 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4219821699">
           <source>Job Reporting</source>
           <note from="Developer" annotates="general" priority="2"></note>
