@@ -369,6 +369,7 @@ tableextension 50013 HISPurchaseHeader extends "Purchase Header"
             Description = 'Only in unposted Document';
             Editable = false;
         }
+
     }
 
     // TODO DC: HIS Wird zunächst nicht migriert da so nicht mehr umsetzbar. Prüfung in Testphase ob Anpassungen notwendig und wie dies umgesetzt werden kann HIS.DAKO++

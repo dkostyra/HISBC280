@@ -1,6 +1,6 @@
 codeunit 50091 HISDocumentCaptureIntegration
 {
-    local procedure GetPostingGroupsFromPurchOrder(PurchaseHeaderVar: Record "Purchase Header"; DCDocNoPar: Code[20]);
+    local procedure GetPostingGroupsFromPurchOrder(var PurchaseHeaderVar: Record "Purchase Header"; DCDocNoPar: Code[20]);
     var
         PurchDocMatchLoc: Record "CDC Purch. Doc. Match";
         PurchOrderHeaderLoc: Record "Purchase Header";
