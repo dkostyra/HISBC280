@@ -28,6 +28,10 @@ codeunit 50148 HISSalesInvoiceEventSub
             MasterDoc.AddCustomFieldValue('HISAdvPaymentGrossAmountCaption', HISMasterDocReportMgt.GetAdvPaymentGrossAmountCaption());
             MasterDoc.AddCustomFieldValue('HISAdvPaymentDateCaption', HISMasterDocReportMgt.GetAdvPaymentDateCaption());
         end;
+
+        // Use alternative doc caption, if provided
+        if HISMasterDocSingleInstMgt.GetAlternativeDocCaption() <> '' then
+            MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_Doc_CaptionToken(), HISMasterDocSingleInstMgt.GetAlternativeDocCaption());
     end;
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesInvoice, OnBeforeCreateDocumentHeading, '', false, false)]
