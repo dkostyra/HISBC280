@@ -20,6 +20,7 @@ codeunit 50143 "HISMasterDocSingleInstMgt"
         GlobalPrintReminderLevel: Boolean;
         GlobalRequestPageInitialized: Boolean;
         GlobalJobShipmentPrintingType: Enum HISJobShipmentPrintingType;
+        GlobalAlternativeDocCaption: Text[100];
 
 
     internal procedure InitDocumentInfo()
@@ -159,5 +160,15 @@ codeunit 50143 "HISMasterDocSingleInstMgt"
     internal procedure GetJobShipmentPrintingType(): Enum HISJobShipmentPrintingType
     begin
         exit(GlobalJobShipmentPrintingType);
+    end;
+
+    internal procedure SetAlternativeDocCaption(NewCaption: Text[100])
+    begin
+        GlobalAlternativeDocCaption := NewCaption;
+    end;
+
+    internal procedure GetAlternativeDocCaption(): Text[100]
+    begin
+        exit(GlobalAlternativeDocCaption);
     end;
 }

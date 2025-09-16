@@ -6,9 +6,10 @@ reportextension 50006 HISKVSKBASalesInvoice extends KVSKBASalesInvoice
         {
             trigger OnBeforePreDataItem()
             begin
-                SingleInstanceMgt.SetPrintInvoicedPositionsOnly(HISPrintInvoicedPositionsOnly);
-                SingleInstanceMgt.SetShowAdvance(HISShowAdvance);
-                SingleInstanceMgt.SetHideBundleComponents(HideBundleComponents);
+                HISMasterDocSingleInsteMgt.SetPrintInvoicedPositionsOnly(HISPrintInvoicedPositionsOnly);
+                HISMasterDocSingleInsteMgt.SetShowAdvance(HISShowAdvance);
+                HISMasterDocSingleInsteMgt.SetHideBundleComponents(HISHideBundleComponents);
+                HISMasterDocSingleInsteMgt.SetAlternativeDocCaption(HISAlternativeDocCaption);
             end;
         }
     }
@@ -39,12 +40,18 @@ reportextension 50006 HISKVSKBASalesInvoice extends KVSKBASalesInvoice
                     ToolTip = ' ', Locked = true;
                     Visible = HISShowAdvanceVisible;
                 }
-                field(HideBundleComponents; HideBundleComponents)
+                field(HISHideBundleComponents; HISHideBundleComponents)
                 {
                     ApplicationArea = All;
                     Caption = 'Hide Bundle Components', Comment = 'Bundlekomponenten ausblenden';
                     ToolTip = ' ', Locked = true;
                     Visible = ShowHideBundleComponents;
+                }
+                field(HISAlternativeDocCaption; HISAlternativeDocCaption)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Alternative Document Caption', Comment = 'Alternative Belegbezeichnung';
+                    ToolTip = ' ', Locked = true;
                 }
             }
         }
@@ -71,17 +78,18 @@ reportextension 50006 HISKVSKBASalesInvoice extends KVSKBASalesInvoice
 
     trigger OnPostReport()
     begin
-        SingleInstanceMgt.SetPrintInvoicedPositionsOnly(false);
-        SingleInstanceMgt.SetHideBundleComponents(false);
+        HISMasterDocSingleInsteMgt.SetPrintInvoicedPositionsOnly(false);
+        HISMasterDocSingleInsteMgt.SetHideBundleComponents(false);
     end;
 
     var
         CompanyInformation: Record "Company Information";
-        SingleInstanceMgt: Codeunit HISMasterDocSingleInstMgt;
+        HISMasterDocSingleInsteMgt: Codeunit HISMasterDocSingleInstMgt;
         HISPrintInvoicedPositionsOnly: Boolean;
         HISShowAdvance: Boolean;
         HISShowAdvanceVisible: Boolean;
-        HideBundleComponents: Boolean;
+        HISHideBundleComponents: Boolean;
         ShowHideBundleComponents: Boolean;
+        HISAlternativeDocCaption: Text[100];
         PrintInvoicedPositionsOnlyErr: Label 'Option print invoiced positions only cannot be combined with option print zero quantity lines.', Comment = 'Die Option nur abgerechnete Positionen andrucken kann nicht mit der Option Preise mit Menge 0 drucken kombiniert werden.';
 }

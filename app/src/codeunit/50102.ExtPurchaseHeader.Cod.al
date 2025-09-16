@@ -81,27 +81,43 @@ codeunit 50102 "HISExt. Purchase Header"
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterRecreatePurchLine, '', false, false)]
     local procedure ResetDescriptionOnAfterRecreatePurchLine(var PurchLine: Record "Purchase Line"; var TempPurchLine: Record "Purchase Line" temporary; var PurchaseHeader: Record "Purchase Header")
+    var
+        SingleInstanceManagement: Codeunit HISSingleInstanceManagement;
+
     begin
         // Need to be done on after insert of PurchLine as no event with PurchHeader is available before
         if PurchaseHeader.GetKeepDescription() then begin
             PurchLine.Description := TempPurchLine.Description;
             PurchLine."Description 2" := TempPurchLine."Description 2";
-            PurchLine.Validate("Direct Unit Cost", TempPurchLine."Direct Unit Cost");
-            PurchLine."Vendor Item No." := TempPurchLine."Vendor Item No.";
-            PurchLine.Modify();
         end;
+        PurchLine.Validate("Direct Unit Cost", TempPurchLine."Direct Unit Cost");
+        PurchLine."Vendor Item No." := TempPurchLine."Vendor Item No.";
+        PurchLine.Modify();
+
+        SingleInstanceManagement.RestoreCDCRelation(TempPurchLine, PurchLine);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterRecreatePurchLines, '', false, false)]
     local procedure ResetKeepDescriptionOnAfterRecreatePurchLines(var PurchaseHeader: Record "Purchase Header")
+    var
+        SingleInstanceManagement: Codeunit HISSingleInstanceManagement;
     begin
         PurchaseHeader.SetKeepDescription(false);
+        SingleInstanceManagement.ClearCDCRelations();
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnRecreatePurchLinesOnAfterValidateType, '', false, false)]
     local procedure ResetPriceOriginOnRecreatePurchLinesOnAfterValidateType(var PurchaseLine: Record "Purchase Line"; TempPurchaseLine: Record "Purchase Line" temporary)
     begin
         PurchaseLine.KVSKBAPriceOrigin := TempPurchaseLine.KVSKBAPriceOrigin;
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnRecreateTempPurchLinesOnAfterTempPurchLineInsert, '', false, false)]
+    local procedure SaveCDCRelationToSingleInstance(var PurchaseLine: Record "Purchase Line")
+    var
+        SingleInstanceManagement: Codeunit HISSingleInstanceManagement;
+    begin
+        SingleInstanceManagement.SaveCDCRelation(PurchaseLine);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnRecreatePurchLinesOnBeforeConfirm, '', false, false)]
