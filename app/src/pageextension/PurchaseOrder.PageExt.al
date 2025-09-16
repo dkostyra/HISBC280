@@ -25,6 +25,10 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
         {
             Editable = not Rec.HISFinishEntry or not GlobalUseFinishEntry;
         }
+        modify("Buy-from Vendor No.")
+        {
+            Importance = Promoted;
+        }
         modify(Control122)
         {
             Editable = not Rec.HISFinishEntry or not GlobalUseFinishEntry;
