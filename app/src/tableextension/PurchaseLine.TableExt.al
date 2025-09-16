@@ -17,12 +17,12 @@ tableextension 50014 HISPurchaseLine extends "Purchase Line"
                 JobStatusBudgetModifCheck: Codeunit HISJobStatusBudgetModifCheck;
 
             begin
-                if Rec.IsTemporary or
-                   (Rec."Job No." = '')
-                then
-                    exit;
-                PurchaseHeaderLoc.Get(Rec."Document Type", Rec."Document No.");
-                JobPostingApprovalMgt.IsJobPostingAllowed(Rec."Job No.", PurchaseHeaderLoc."Posting Date");
+                if not Rec.IsTemporary and
+                   (Rec."Job No." <> '')
+                then begin
+                    PurchaseHeaderLoc.Get(Rec."Document Type", Rec."Document No.");
+                    JobPostingApprovalMgt.IsJobPostingAllowed(Rec."Job No.", PurchaseHeaderLoc."Posting Date");
+                end;
 
                 if Rec."Document Type" = Rec."Document Type"::Order then begin
                     // skip CheckFinalInvoiceInJob if message is already displayed on purchase header
