@@ -257,12 +257,17 @@ codeunit 50168 HISHandymanMgt
         JobJournalLine: Record "Job Journal Line";
         JobPSPLine: Record KVSPSAJobPSPLine;
         Item: Record Item;
+        WorkPackageMapping: Record HISHandymanWorkPackageMapping;
         JobJnlPostLine: Codeunit "Job Jnl.-Post Line";
     begin
-        if InbOrderMaterialLine.ItemNo = MiscellaneousItem then
-            GetJobPSPLine(JobPSPLine, Job."No.", CopyStr(InboundOrderHeader.Address1, 1, 20), Enum::HISHandymanWorkPackageType::Revenues)
-        else
-            GetJobPSPLine(JobPSPLine, Job."No.", CopyStr(InboundOrderHeader.Address1, 1, 20), Enum::HISHandymanWorkPackageType::Material);
+        if InbOrderMaterialLine.ItemNo = MiscellaneousItem then begin
+            WorkPackageMapping.Get(Enum::HISHandymanWorkPackageType::Revenues);
+            GetJobPSPLine(JobPSPLine, Job."No.", WorkPackageMapping."Work Package", InboundOrderHeader);
+        end
+        else begin
+            WorkPackageMapping.Get(Enum::HISHandymanWorkPackageType::Material);
+            GetJobPSPLine(JobPSPLine, Job."No.", WorkPackageMapping."Work Package", InboundOrderHeader);
+        end;
         Item.Get(InbOrderMaterialLine.ItemNo);
 
         JobJournalLine.Init();
@@ -338,9 +343,11 @@ codeunit 50168 HISHandymanMgt
     var
         JobJournalLine: Record "Job Journal Line";
         JobPSPLine: Record KVSPSAJobPSPLine;
+        WorkTypeMapping: Record HISHandymanWorkTypeMapping;
         JobJnlPostLine: Codeunit "Job Jnl.-Post Line";
     begin
-        GetJobPSPLineForSalaryCode(JobPSPLine, Job."No.", CopyStr(InboundOrderHeader.Address1, 1, 20), CopyStr(InbOrderSalarycode.SalaryCode, 1, 10));
+        WorkTypeMapping.Get(CopyStr(InbOrderSalarycode.SalaryCode, 1, MaxStrLen(WorkTypeMapping."Work Type")));
+        GetJobPSPLine(JobPSPLine, Job."No.", WorkTypeMapping."Work Package", InboundOrderHeader);
 
         JobJournalLine.Init();
         JobJournalLine."Entry Type" := JobJournalLine."Entry Type"::Usage;
@@ -370,10 +377,12 @@ codeunit 50168 HISHandymanMgt
         JobJournalLine: Record "Job Journal Line";
         JobPSPLine: Record KVSPSAJobPSPLine;
         JobTimeJnlBatch: Record KVSPSAJobTimeJournalBatch;
+        WorkTypeMapping: Record HISHandymanWorkTypeMapping;
         JobTimeJnlPostLine: Codeunit "KVSPSAJob-Time Jnl.-Post Line";
         JobJnlPostLine: Codeunit "Job Jnl.-Post Line";
     begin
-        GetJobPSPLineForSalaryCode(JobPSPLine, Job."No.", CopyStr(InboundOrderHeader.Address1, 1, 20), CopyStr(InbOrderSalarycode.SalaryCode, 1, 10));
+        WorkTypeMapping.Get(CopyStr(InbOrderSalarycode.SalaryCode, 1, MaxStrLen(WorkTypeMapping."Work Type")));
+        GetJobPSPLine(JobPSPLine, Job."No.", WorkTypeMapping."Work Package", InboundOrderHeader);
         if not GetJobTimeJnlBatch(JobTimeJnlBatch, InbOrderSalarycode.EmployeeNo, InboundOrderHeader) then
             exit;
 
@@ -400,26 +409,12 @@ codeunit 50168 HISHandymanMgt
         InbOrderSalarycode.Modify();
     end;
 
-    local procedure GetJobPSPLine(var JobPSPLine: Record KVSPSAJobPSPLine; JobNo: Code[20]; Address: Code[20]; WorkPackageType: Enum HISHandymanWorkPackageType)
-    var
-        WorkPackageMapping: Record HISHandymanWorkPackageMapping;
+    local procedure GetJobPSPLine(var JobPSPLine: Record KVSPSAJobPSPLine; JobNo: Code[20]; WorkPackage: Code[20]; InboundOrderHeader: Record "GSG Inbound Order Header")
     begin
-        WorkPackageMapping.Get(WorkPackageType);
         JobPSPLine.SetRange("Job No.", JobNo);
-        JobPSPLine.SetRange("Step Code", Address);
-        JobPSPLine.SetRange("No.", WorkPackageMapping."Work Package");
-        JobPSPLine.SetRange(Active, true);
-        JobPSPLine.FindFirst();
-    end;
-
-    local procedure GetJobPSPLineForSalaryCode(var JobPSPLine: Record KVSPSAJobPSPLine; JobNo: Code[20]; Address: Code[20]; WorkType: Code[10])
-    var
-        WorkTypeMapping: Record HISHandymanWorkTypeMapping;
-    begin
-        WorkTypeMapping.Get(WorkType);
-        JobPSPLine.SetRange("Job No.", JobNo);
-        JobPSPLine.SetRange("Step Code", Address);
-        JobPSPLine.SetRange("No.", WorkTypeMapping."Work Package");
+        if InboundOrderHeader.OrderType <> '10' then
+            JobPSPLine.SetRange("Step Code", CopyStr(InboundOrderHeader.Address1, 1, MaxStrLen(JobPSPLine."Step Code")));
+        JobPSPLine.SetRange("No.", WorkPackage);
         JobPSPLine.SetRange(Active, true);
         JobPSPLine.FindFirst();
     end;
@@ -443,9 +438,11 @@ codeunit 50168 HISHandymanMgt
     var
         Job: Record Job;
         JobPSPLine: Record KVSPSAJobPSPLine;
+        WorkpackageMapping: Record HISHandymanWorkPackageMapping;
     begin
         CheckForJobExists(InboundOrderHeader.CustomerNo, Job, InboundOrderHeader);
-        GetJobPSPLine(JobPSPLine, Job."No.", CopyStr(InboundOrderHeader.Address1, 1, 20), Enum::HISHandymanWorkPackageType::Revenues);
+        WorkpackageMapping.Get(Enum::HISHandymanWorkPackageType::Revenues);
+        GetJobPSPLine(JobPSPLine, Job."No.", WorkpackageMapping."Work Package", InboundOrderHeader);
 
         SalesLine.Validate("Job No.", Job."No.");
         SalesLine."KVSPSAWork Package Code" := JobPSPLine."No.";
