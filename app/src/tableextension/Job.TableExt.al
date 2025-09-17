@@ -24,7 +24,6 @@ tableextension 50038 HISJob extends Job
         {
             trigger OnAfterValidate()
             var
-
                 JobAutoDimensionMgt: Codeunit HISJobAutoDimensionMgt;
             begin
                 if (CurrFieldNo <> 0) and
@@ -71,7 +70,6 @@ tableextension 50038 HISJob extends Job
         {
             trigger OnAfterValidate()
             var
-
                 JobAutoDimensionMgt: Codeunit HISJobAutoDimensionMgt;
             begin
                 if Rec."Sell-to Country/Region Code" <> xRec."Sell-to Country/Region Code" then
@@ -84,10 +82,8 @@ tableextension 50038 HISJob extends Job
             var
                 Customer: Record Customer;
                 KVSPSAJobTemplate: Record "KVSPSAJob Template";
-
                 JobAutoDimensionMgt: Codeunit HISJobAutoDimensionMgt;
                 UserSetupMgt: Codeunit "User Setup Management";
-
             begin
                 // Prio 1: Projektvorlage
                 if Rec."KVSPSAResponsibility Center" = '' then
@@ -723,11 +719,15 @@ tableextension 50038 HISJob extends Job
     trigger OnInsert()
     var
         JobsSetup: Record "Jobs Setup";
-        JobAutoDimensionMgt: Codeunit HISJobAutoDimensionMgt;
-
     begin
         JobsSetup.Get();
         Rec."HISJob Posting in Quote" := JobsSetup."KVSPSAJob Posting in Quote";
+    end;
+
+    trigger OnAfterInsert()
+    var
+        JobAutoDimensionMgt: Codeunit HISJobAutoDimensionMgt;
+    begin
         if Rec."KVSPSAJob Type" <> '' then
             JobAutoDimensionMgt.ValidateShortCutDimFromMapping(Rec, Rec.FieldNo("KVSPSAJob Type"), Rec."KVSPSAJob Type");
     end;
