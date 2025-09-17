@@ -2,6 +2,21 @@ tableextension 50134 HISKVSPSAJobPSPLineTemplate extends "KVSPSA Job PSP Line Te
 {
     fields
     {
+        modify("No.")
+        {
+            trigger OnAfterValidate()
+            var
+                KVSPSAWorkPackage: Record "KVSPSAWork Package";
+            begin
+                if (Rec.Type <> Rec.Type::"Work Package") or
+                   (Rec."No." = '')
+                then
+                    exit;
+
+                KVSPSAWorkPackage.Get(Rec."No.");
+                Rec."HISDiffer. Budget Calculation" := KVSPSAWorkPackage."HISDiffer. Budget Calculation";
+            end;
+        }
         field(50005; "HISPrint Order No. Addition"; Boolean)
         {
             Caption = 'Print Order No. Addition';

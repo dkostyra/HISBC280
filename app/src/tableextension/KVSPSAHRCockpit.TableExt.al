@@ -50,6 +50,13 @@ tableextension 50143 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
                     Rec.KVSPSATVVacationExpiredDays := -Rec.KVSPSATVVacationExpiredDays;
             end;
         }
+        modify("Resource Group No.")
+        {
+            trigger OnAfterValidate()
+            begin
+                CheckEffortTypeCombination(Rec);
+            end;
+        }
         field(50000; "HISCreate aWF Employee"; Boolean)
         {
             Caption = 'Create aWF Employee';
@@ -113,6 +120,11 @@ tableextension 50143 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
             Caption = 'Effort Type Code';
             DataClassification = CustomerContent;
             TableRelation = HISEffortType;
+
+            trigger OnValidate()
+            begin
+                CheckEffortTypeCombination(Rec);
+            end;
         }
     }
 
@@ -150,6 +162,26 @@ tableextension 50143 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
     internal procedure SetInsertFromSAP(NewInsertFromSAP: Boolean)
     begin
         InsertFromSAP := NewInsertFromSAP;
+    end;
+
+    local procedure CheckEffortTypeCombination(var HRCockpitVar: Record "KVSPSAHR Cockpit")
+    var
+        ResourceGroupLoc: Record "Resource Group";
+        EffortTypesDifferingMsg: Label 'In %1 %2 %3 %4 is entered, this differs from %3 %5 from %6 %7.';
+    begin
+        if HRCockpitVar."Resource Group No." = '' then
+            exit;
+        ResourceGroupLoc.Get(HRCockpitVar."Resource Group No.");
+        if ResourceGroupLoc.HISEffortTypeCode = '' then
+            exit;
+        if HRCockpitVar.HISEffortTypeCode = '' then
+            HRCockpitVar.HISEffortTypeCode := ResourceGroupLoc.HISEffortTypeCode
+        else
+            if HRCockpitVar.HISEffortTypeCode <> ResourceGroupLoc.HISEffortTypeCode then
+                Message(EffortTypesDifferingMsg,
+                  ResourceGroupLoc.TableCaption, ResourceGroupLoc."No.",
+                  ResourceGroupLoc.FieldCaption(HISEffortTypeCode), ResourceGroupLoc.HISEffortTypeCode,
+                  HRCockpitVar.HISEffortTypeCode, HRCockpitVar.TableCaption, HRCockpitVar."Employee No.");
     end;
 
     local procedure CheckSAPInterfaceActive()

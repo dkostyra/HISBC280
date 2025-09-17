@@ -2,6 +2,18 @@ tableextension 50011 "HISSales Header" extends "Sales Header"
 {
     fields
     {
+        modify(KVSKBASalesOrderType)
+        {
+            trigger OnAfterValidate()
+            var
+                SalesOrderType: Record KVSKBASalesOrderType;
+            begin
+                if Rec.KVSKBASalesOrderType <> '' then begin
+                    SalesOrderType.Get(Rec.KVSKBASalesOrderType);
+                    Rec.Validate(GSG_OrderType, SalesOrderType.HISHandymanOrderType);
+                end;
+            end;
+        }
         modify("KVSPSAEfficiency Period")
         {
             // TODO: Translation: DEU=Liefer- / Leistungsdatum
@@ -11,6 +23,19 @@ tableextension 50011 "HISSales Header" extends "Sales Header"
         {
             TableRelation = Job."No." where(Blocked = filter(" "),
             Status = filter(<> Completed));
+        }
+        modify("Posting Date")
+        {
+            trigger OnAfterValidate()
+            var
+                JobPostingApprovalMgt: Codeunit HISJobPostingApprovalMgt;
+            begin
+                if not Rec.IsTemporary and
+                   (Rec."Posting Date" <> 0D) and
+                   (Rec."KVSPSAJob No." <> '')
+                then
+                    JobPostingApprovalMgt.IsJobDeactivated(Rec."KVSPSAJob No.");
+            end;
         }
         field(50000; "HISFinish Entry"; Boolean)
         {
@@ -28,7 +53,7 @@ tableextension 50011 "HISSales Header" extends "Sales Header"
             DataClassification = CustomerContent;
             TableRelation = "HISCompany Location".Code;
         }
-        field(50023; "HISShipping Contact"; text[100])
+        field(50023; "HISShipping Contact"; Text[100])
         {
             Caption = 'Shipping Contact ';
             DataClassification = CustomerContent;

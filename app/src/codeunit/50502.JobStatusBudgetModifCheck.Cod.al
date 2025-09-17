@@ -17,6 +17,21 @@ codeunit 50502 HISJobStatusBudgetModifCheck
         C_KVS_ResetStatusQst: Label 'Do you want to reset the status to quote? %1 will be cleared.';
         CompanyNotHandledErr: Label 'Writing into other companies is not implemented. Please check, if necessary.';
 
+    internal procedure CheckFinalInvoiceInJob(JobNoPar: Code[20]; xRecJobNoPar: Code[20])
+    var
+        JobLoc: Record Job;
+    begin
+        if (JobNoPar = '') or
+           (xRecJobNoPar = JobNoPar)
+        then
+            exit;
+
+        JobLoc.Get(JobNoPar);
+        if JobLoc."KVSPSAClosing Invoice created" then
+            if not Confirm(C_KVS_JobFinalInvoiceErr, false, JobNoPar) then
+                Error(C_KVS_CancelByUserErr);
+    end;
+
     internal procedure CheckUserPermissionBeforeModificationBudgetEntry(var Rec: Record "KVSPSA Job Budget Entry"; var xRec: Record "KVSPSA Job Budget Entry")
     var
         RealxRec: Record "KVSPSA Job Budget Entry";
@@ -244,21 +259,6 @@ codeunit 50502 HISJobStatusBudgetModifCheck
         exit(JobsSetup."HISBudget Block in Order");
     end;
 
-    local procedure CheckFinalInvoiceInJob(JobNoPar: Code[20]; xRecJobNoPar: Code[20])
-    var
-        JobLoc: Record Job;
-    begin
-        if (JobNoPar = '') or
-           (xRecJobNoPar = JobNoPar)
-        then
-            exit;
-
-        JobLoc.Get(JobNoPar);
-        if JobLoc."KVSPSAClosing Invoice created" then
-            if not Confirm(C_KVS_JobFinalInvoiceErr, false, JobNoPar) then
-                Error(C_KVS_CancelByUserErr);
-    end;
-
     local procedure CheckJobPurchaseSetup(PurchaseHeaderPar: Record "Purchase Header")
     var
         PurchaseLineLoc: Record "Purchase Line";
@@ -402,26 +402,6 @@ codeunit 50502 HISJobStatusBudgetModifCheck
         if Rec.CurrentCompany <> CompanyName then
             Error(CompanyNotHandledErr);
         CheckUserPermissionBeforeModificationBudgetLine(Rec, xRec);
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterValidateEvent, "KVSPSAJob No.", false, false)]
-    local procedure CheckFinalInvoiceInJobAfterValidateJobNoInPurchaseHeader(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
-    begin
-        if Rec."Document Type" = Rec."Document Type"::Order then
-            CheckFinalInvoiceInJob(Rec."KVSPSAJob No.", xRec."KVSPSAJob No.");
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateEvent, "Job No.", false, false)]
-    local procedure CheckFinalInvoiceInJobAfterValidateJobNoInPurchaseLine(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
-    var
-        PurchaseHeaderLoc: Record "Purchase Header";
-    begin
-        if Rec."Document Type" = Rec."Document Type"::Order then begin
-            // skip CheckFinalInvoiceInJob if message is already displayed on purchase header
-            PurchaseHeaderLoc.Get(Rec."Document Type", Rec."Document No.");
-            if PurchaseHeaderLoc."KVSPSAJob No." <> Rec."Job No." then
-                CheckFinalInvoiceInJob(Rec."Job No.", xRec."Job No.");
-        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnCheckPurchasePostRestrictions, '', false, false)]

@@ -766,6 +766,20 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
         {
             Caption = 'Outline Agreement Performance';
             DataClassification = CustomerContent;
+
+            trigger OnValidate()
+            var
+                Job: Record Job;
+            begin
+                if Rec.HISOutlineAgreementPerformance = xRec.HISOutlineAgreementPerformance then
+                    exit;
+                Rec.TestField("Job No.");
+                if Rec.HISOutlineAgreementPerformance then begin
+                    Job.Get(Rec."Job No.");
+                    Rec.Validate("HISOutline Agreement No.", Job."HISOutline Agreement No.");
+                end else
+                    Rec.Validate("HISOutline Agreement No.", '');
+            end;
         }
         field(50801; "HISOutline Agreement No."; Code[20])
         {
@@ -793,8 +807,8 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
         {
             Caption = 'Installation Site';
             DataClassification = CustomerContent;
-            TableRelation = "Ship-to Address".Code where("HISInstallation Site" = const(true));
             Editable = false;
+            TableRelation = "Ship-to Address".Code where("HISInstallation Site" = const(true));
 
             trigger OnValidate()
             var
@@ -834,6 +848,23 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
 
     var
         GlobalJobSetup: Record "Jobs Setup";
+
+    internal procedure DrillDownShipToAddress()
+    var
+        Job: Record Job;
+        ShipToAddress: Record "Ship-to Address";
+    begin
+        Job.Get("Job No.");
+        Job.TestField("Sell-to Customer No.");
+        ShipToAddress.FilterGroup(2);
+        ShipToAddress.SetRange("HISInstallation Site", true);
+        ShipToAddress.SetRange("Customer No.", Job."Sell-to Customer No.");
+        ShipToAddress.FilterGroup(0);
+        if (Page.RunModal(0, ShipToAddress) in [Action::LookupOK, Action::OK]) and (ShipToAddress.Code <> '') then
+            Rec.Validate("HISInstallation Site", ShipToAddress.Code)
+        else
+            Rec.Validate("HISInstallation Site", '');
+    end;
 
     internal procedure FindPlanVersion()
     begin
@@ -907,22 +938,5 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
 
         Rec.SetRange("Version No.", JobPSPHeader."Version No.");
         Rec.SetRange("Job Budget Name", JobPSPHeader."Job Budget Name");
-    end;
-
-    internal procedure DrillDownShipToAddress()
-    var
-        ShipToAddress: Record "Ship-to Address";
-        Job: Record Job;
-    begin
-        Job.Get("Job No.");
-        Job.TestField("Sell-to Customer No.");
-        ShipToAddress.FilterGroup(2);
-        ShipToAddress.SetRange("HISInstallation Site", true);
-        ShipToAddress.SetRange("Customer No.", Job."Sell-to Customer No.");
-        ShipToAddress.FilterGroup(0);
-        if (Page.RunModal(0, ShipToAddress) in [Action::LookupOK, Action::OK]) and (ShipToAddress.Code <> '') then
-            Rec.Validate("HISInstallation Site", ShipToAddress.Code)
-        else
-            Rec.Validate("HISInstallation Site", '');
     end;
 }

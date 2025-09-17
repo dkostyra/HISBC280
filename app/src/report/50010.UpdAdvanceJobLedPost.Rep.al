@@ -217,12 +217,14 @@ report 50010 "HISUpd. Advance Job Led. Post."
 
         // Return status: 1 = Updated, 0 = No entries found, -1 = No update needed
         if IsUpdated then
-            exit(1)
-        else if (NeedsGeneralPostingGroups(CompanyAdvanceJobLedgerEntry) and not GLEntryFound) or
-                (NeedsVATPostingGroups(CompanyAdvanceJobLedgerEntry) and not VATEntryFound) then
-            exit(0) // Entries were needed but not found
-        else
-            exit(-1); // No update needed
+            exit(1);
+
+        if (NeedsGeneralPostingGroups(CompanyAdvanceJobLedgerEntry) and not GLEntryFound) or
+            (NeedsVATPostingGroups(CompanyAdvanceJobLedgerEntry) and not VATEntryFound)
+        then
+            exit(0); // Entries were needed but not found
+
+        exit(-1); // No update needed
     end;
 
     local procedure UpdateFromGLEntry(GLEntry: Record "G/L Entry"; var AdvanceJobLedgerEntryLocal: Record KVSADVAdvanceJobLedgerEntry): Boolean
