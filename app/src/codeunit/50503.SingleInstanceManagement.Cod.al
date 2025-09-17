@@ -82,6 +82,22 @@ codeunit 50503 HISSingleInstanceManagement
             CDCPurchaseLineRelationship."Document Line No." := PurchLine."Line No.";
             CDCPurchaseLineRelationship.Insert();
         end;
+        TempCDCPurchaseLineRelationship.Reset();
+        TempCDCPurchaseLineRelationship.SetCurrentKey("Related Document Type", "Related Document No.", "Related Line No.");
+        TempCDCPurchaseLineRelationship.SetRange("Related Document No.", TempPurchLine."Document No.");
+        TempCDCPurchaseLineRelationship.SetRange("Related Document Type", TempPurchLine."Document Type");
+        TempCDCPurchaseLineRelationship.SetRange("Related Line No.", TempPurchLine."Line No.");
+        if TempCDCPurchaseLineRelationship.FindSet(true) then
+            repeat
+                CDCPurchaseLineRelationship := TempCDCPurchaseLineRelationship;
+#pragma warning disable AL0603
+                CDCPurchaseLineRelationship."Related Document Type" := PurchLine."Document Type";
+#pragma warning restore AL0603
+                CDCPurchaseLineRelationship."Related Document No." := PurchLine."Document No.";
+                CDCPurchaseLineRelationship."Related Line No." := PurchLine."Line No.";
+                CDCPurchaseLineRelationship.Insert();
+            until CDCPurchaseLineRelationship.Next() = 0;
+
     end;
 
     internal procedure SaveCDCRelation(var PurchaseLine: Record "Purchase Line")
@@ -91,7 +107,19 @@ codeunit 50503 HISSingleInstanceManagement
         if CDCPurchaseLineRelationship.Get(PurchaseLine."Document Type", PurchaseLine."Document No.", PurchaseLine."Line No.") then begin
             TempCDCPurchaseLineRelationship := CDCPurchaseLineRelationship;
             TempCDCPurchaseLineRelationship.Insert();
+            CDCPurchaseLineRelationship.Delete(false);
         end;
+        CDCPurchaseLineRelationship.Reset();
+        CDCPurchaseLineRelationship.SetCurrentKey("Related Document Type", "Related Document No.", "Related Line No.");
+        CDCPurchaseLineRelationship.SetRange("Related Document No.", PurchaseLine."Document No.");
+        CDCPurchaseLineRelationship.SetRange("Related Document Type", PurchaseLine."Document Type");
+        CDCPurchaseLineRelationship.SetRange("Related Line No.", PurchaseLine."Line No.");
+        if CDCPurchaseLineRelationship.FindSet(true) then
+            repeat
+                TempCDCPurchaseLineRelationship := CDCPurchaseLineRelationship;
+                TempCDCPurchaseLineRelationship.Insert();
+                CDCPurchaseLineRelationship.Delete(false);
+            until CDCPurchaseLineRelationship.Next() = 0;
     end;
 
     internal procedure SetAllowUserJobStatusBudgetChange()
