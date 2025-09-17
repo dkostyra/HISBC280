@@ -78,43 +78,9 @@ codeunit 50800 "HISOutline Agreement Mgt."
             Error(C_KVS_NoChangeWithPostedEntriesPSP, Rec.TableCaption, Rec.GetLineNoAndUniquePos(), Rec.FieldCaption("HISOutline Agreement No."));
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnAfterValidateEvent, HISOutlineAgreementPerformance, false, false)]
-    local procedure FillOutlineAgreementNoAfterValidateOutlineAgreementPerformanceInPSAJobPSPLine(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
-    var
-        JobLoc: Record Job;
-    begin
-        if Rec.HISOutlineAgreementPerformance = xRec.HISOutlineAgreementPerformance then
-            exit;
-        Rec.TestField("Job No.");
-        if Rec.HISOutlineAgreementPerformance then begin
-            JobLoc.Get(Rec."Job No.");
-            Rec.Validate("HISOutline Agreement No.", JobLoc."HISOutline Agreement No.");
-        end else
-            Rec.Validate("HISOutline Agreement No.", '');
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Company-Initialize", OnCompanyInitialize, '', false, false)]
     local procedure InitOutlineAgreementOnCompanyInitialize()
     begin
         InitSetupTable();
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::Job, OnAfterValidateEvent, "HISOutline Agreement No.", false, false)]
-    local procedure UpdatePSPLinesOnAfterValidateOutlineAgreementNoInJob(var Rec: Record Job; var xRec: Record Job; CurrFieldNo: Integer)
-    var
-        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
-    begin
-        if Rec."HISOutline Agreement No." = xRec."HISOutline Agreement No." then
-            exit;
-
-        // Update PSP Lines (Even not active one)
-        PSAJobPSPLineLoc.Reset();
-        PSAJobPSPLineLoc.SetRange("Job No.", Rec."No.");
-        PSAJobPSPLineLoc.SetRange(HISOutlineAgreementPerformance, true);
-        if PSAJobPSPLineLoc.FindSet(true) then
-            repeat
-                PSAJobPSPLineLoc.Validate("HISOutline Agreement No.", Rec."HISOutline Agreement No.");
-                PSAJobPSPLineLoc.Modify(false);
-            until PSAJobPSPLineLoc.Next() = 0;
     end;
 }

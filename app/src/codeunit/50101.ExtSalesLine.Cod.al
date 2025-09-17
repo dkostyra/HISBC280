@@ -24,38 +24,4 @@ codeunit 50101 HISExtSalesLine
         if SalesSetup.HISAllownottoprintSalesLines then
             IsHandled := true;
     end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnAfterValidateEvent, "KVSPSATo-Do No.", false, false)]
-    local procedure TransferCustomerReferenceNoOnAfterValidateToDoNoInSalesLine(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
-    var
-        JobBudgetLine: Record "KVSPSA Job Budget Line";
-    begin
-        if Rec.IsTemporary then
-            exit;
-
-        JobBudgetLine.SetCurrentKey("To-Do No.", Active);
-        JobBudgetLine.SetRange("Job No.", Rec."Job No.");
-        JobBudgetLine.SetRange("To-Do No.", Rec."KVSPSATo-Do No.");
-        JobBudgetLine.SetRange(Active, true);
-        JobBudgetLine.SetLoadFields("HISCustomer Reference");
-        if JobBudgetLine.FindLast() then
-            Rec."HISCustomer Reference" := JobBudgetLine."HISCustomer Reference";
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnAfterValidateEvent, "Job No.", false, false)]
-    local procedure ValidateProdCommGrpCodeOnAfterValidateJobNoInSalesLine(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
-    var
-        Job: Record Job;
-        SalesSetup: Record "Sales & Receivables Setup";
-    begin
-        if Rec.IsTemporary then
-            exit;
-
-        SalesSetup.Get();
-        if SalesSetup."HISUse Job Commission Grp." then
-            if Rec."Job No." <> xRec."Job No." then begin
-                Job.Get(Rec."Job No.");
-                Rec.Validate(KVSKBAProductCommGrpCode, Job."HISProduct Comm. Grp. Code");
-            end;
-    end;
 }

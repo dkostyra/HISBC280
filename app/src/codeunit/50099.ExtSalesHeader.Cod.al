@@ -1,6 +1,5 @@
 codeunit 50099 HISExtSalesHeader
 {
-
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnBeforeSalesLineInsert, '', false, false)]
     local procedure SetAdditionalFieldsOnBeforeSalesLineInsert(var SalesLine: Record "Sales Line"; var TempSalesLine: Record "Sales Line" temporary)
     begin
@@ -29,14 +28,5 @@ codeunit 50099 HISExtSalesHeader
             SalesHeader."HISCompany Contact No." := Contact."No."
         else
             SalesHeader."HISCompany Contact No." := Contact."Company No.";
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterValidateEvent, KVSKBASalesOrderType, false, false)]
-    local procedure ValidateGSGOrderTypeOnAfterValidateSalesOrderTypeInSalesHeader(var Rec: Record "Sales Header")
-    var
-        SalesOrderType: Record KVSKBASalesOrderType;
-    begin
-        SalesOrderType.Get(Rec.KVSKBASalesOrderType);
-        Rec.Validate(GSG_OrderType, SalesOrderType.HISHandymanOrderType);
     end;
 }

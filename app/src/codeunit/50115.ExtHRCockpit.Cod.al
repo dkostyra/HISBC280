@@ -5,7 +5,6 @@ codeunit 50115 HISExtHRCockpit
         GlobalHRCockpitSetup: Record "KVSPSAHR Cockpit Setup";
         C_KVS_AwfEmployeeNameQst: Label 'AWF employee name';
         C_KVS_ConnectionLossQst: Label 'If you delete this field the corresponding data will not be updated any more. The connection will be deleted with the data update function. Are you sure to do so?';
-        C_KVS_EffortTypesDifferingMsg: Label 'In %1 %2 %3 %4 is entered, this differs from %3 %5 from %6 %7.';
         C_KVS_ModuleAwF: Label 'Agiles Workflow';
         C_KVS_ModuleDeactivatedErr: Label 'The usage of the module %2 is not defined in %1.';
         C_KVS_NameChangeQst: Label '%1 is different to the employee name. The employee name will be used as %1. Do you want to go on with your selection?';
@@ -31,25 +30,6 @@ codeunit 50115 HISExtHRCockpit
         if not HumanResourcesSetupLoc."HISUse Agiles Workflow" then
             Error(C_KVS_ModuleDeactivatedErr, HumanResourcesSetupLoc.TableCaption, C_KVS_ModuleAwF);
         HumanResourcesSetupLoc.CheckAWFSetup();
-    end;
-
-    local procedure CheckEffortTypeCombination(var HRCockpitVar: Record "KVSPSAHR Cockpit")
-    var
-        ResourceGroupLoc: Record "Resource Group";
-    begin
-        if HRCockpitVar."Resource Group No." = '' then
-            exit;
-        ResourceGroupLoc.Get(HRCockpitVar."Resource Group No.");
-        if ResourceGroupLoc.HISEffortTypeCode = '' then
-            exit;
-        if HRCockpitVar.HISEffortTypeCode = '' then
-            HRCockpitVar.HISEffortTypeCode := ResourceGroupLoc.HISEffortTypeCode
-        else
-            if HRCockpitVar.HISEffortTypeCode <> ResourceGroupLoc.HISEffortTypeCode then
-                Message(C_KVS_EffortTypesDifferingMsg,
-                  ResourceGroupLoc.TableCaption, ResourceGroupLoc."No.",
-                  ResourceGroupLoc.FieldCaption(HISEffortTypeCode), ResourceGroupLoc.HISEffortTypeCode,
-                  HRCockpitVar.HISEffortTypeCode, HRCockpitVar.TableCaption, HRCockpitVar."Employee No.");
     end;
 
     local procedure GetAWfEmployee(var HRCockpitVar: Record "KVSPSAHR Cockpit")
@@ -139,18 +119,6 @@ codeunit 50115 HISExtHRCockpit
             CheckAWFActivated();
             Rec."HISaWF Employee No." := Rec."Employee No.";
         end;
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", OnAfterValidateEvent, HISEffortTypeCode, false, false)]
-    local procedure CheckEffortTypeCombinationAfterValidateEffortType(var Rec: Record "KVSPSAHR Cockpit"; var xRec: Record "KVSPSAHR Cockpit"; CurrFieldNo: Integer)
-    begin
-        CheckEffortTypeCombination(Rec);
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", OnAfterValidateEvent, "Resource Group No.", false, false)]
-    local procedure CheckEffortTypeCombinationAfterValidateResGroupNo(var Rec: Record "KVSPSAHR Cockpit"; var xRec: Record "KVSPSAHR Cockpit"; CurrFieldNo: Integer)
-    begin
-        CheckEffortTypeCombination(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnUpsertUserSetupAfterModifySetup, '', false, false)]

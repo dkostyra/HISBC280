@@ -8703,16 +8703,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExt. Purch.-Quote to Order - Method CheckDummyVendor - NamedType CreateQuoteWithDummyVendorQst</note>
         </trans-unit>
-        <trans-unit id="Codeunit 4150478403 - NamedType 1023412511" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Yore not allowed to delete this record because  %1 is out of your Responsibility</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExt. Purchase Header - NamedType C_HISNoDeleteAllowedOnRespCenterErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 4150478403 - NamedType 2033951643" size-unit="char" translate="yes" xml:space="preserve">
-          <source>It is not allowed to delete released Purchase Orders.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExt. Purchase Header - NamedType C_HISNoDeletionReleasedPurchOrderErr</note>
-        </trans-unit>
         <trans-unit id="Codeunit 4150478403 - Method 324079042 - NamedType 696789303" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to reset the descriptions to the default values?</source>
           <note from="Developer" annotates="general" priority="2">Wollen Sie die Beschreibung auf die Standardwerte zurücksetzen?</note>
@@ -8737,11 +8727,6 @@
           <source>If you delete this field the corresponding data will not be updated any more. The connection will be deleted with the data update function. Are you sure to do so?</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExtHRCockpit - NamedType C_KVS_ConnectionLossQst</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1801924524 - NamedType 269818163" size-unit="char" translate="yes" xml:space="preserve">
-          <source>In %1 %2 %3 %4 is entered, this differs from %3 %5 from %6 %7.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExtHRCockpit - NamedType C_KVS_EffortTypesDifferingMsg</note>
         </trans-unit>
         <trans-unit id="Codeunit 1801924524 - NamedType 3591941649" size-unit="char" translate="yes" xml:space="preserve">
           <source>Agiles Workflow</source>
@@ -8973,20 +8958,20 @@
           <note from="Developer" annotates="general" priority="2">%1 = ResourceNo,%2 = EmployeeTVX.FieldCaption("Employee No. - Resource")</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISInterfacePSATempVision - Method GetEmployeeNo - NamedType NoTVEmployeeFoundByResNoErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 3047016798 - Method 3153185419 - NamedType 4008318432" size-unit="char" translate="yes" xml:space="preserve">
-          <source>For Job %1 a deactivation was already posted.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJob Posting Approval Mgt. - Method IsJobDeactivated - NamedType C_JobIsDeactivatedMsg</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3047016798 - Method 3171737375 - NamedType 217691340" size-unit="char" translate="yes" xml:space="preserve">
-          <source>For the job %1 no further postings after %2 are allowed.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJob Posting Approval Mgt. - Method IsJobPostingAllowed - NamedType C_NoPostingAllowedErr</note>
-        </trans-unit>
         <trans-unit id="Codeunit 1450242751 - NamedType 3289074182" size-unit="char" translate="yes" xml:space="preserve">
           <source>There is a filter on %1 with filter group %3, which has not been transferred to the addition entry: %2. (See Codeunit 50035)</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobEvaluationTemplateMgt - NamedType FilterMustBeTransferredToAdditionEntryMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 838528064 - Method 3153185419 - NamedType 3511664788" size-unit="char" translate="yes" xml:space="preserve">
+          <source>For Job %1 a deactivation was already posted.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobPostingApprovalMgt - Method IsJobDeactivated - NamedType JobIsDeactivatedMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 838528064 - Method 3171737375 - NamedType 2596410648" size-unit="char" translate="yes" xml:space="preserve">
+          <source>For the job %1 no further postings after %2 are allowed.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobPostingApprovalMgt - Method IsJobPostingAllowed - NamedType NoPostingAllowedErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 48466133 - NamedType 3849481163" size-unit="char" translate="yes" xml:space="preserve">
           <source>Writing into other companies is not implemented. Please check, if necessary.</source>
@@ -9453,21 +9438,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISPurchaseQuotePage - Method ClearFieldsOnValidateShippingOption - NamedType KeepShippingAddressQst</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2952290705 - NamedType 2332186252" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Do you want to change %1?</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISPurchDocPostingGroupMgt - NamedType ChangeQst</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2952290705 - NamedType 351531246" size-unit="char" translate="yes" xml:space="preserve">
-          <source>If you change %1 in related %2 %3, the existing purchase lines will be deleted and new purchase lines based on the new information in the header will be created.\\</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISPurchDocPostingGroupMgt - NamedType ConfQst</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2952290705 - NamedType 3707763768" size-unit="char" translate="yes" xml:space="preserve">
-          <source>%1 won't changed in %2 %3.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISPurchDocPostingGroupMgt - NamedType NoChangesInRelatedDocTxt</note>
-        </trans-unit>
         <trans-unit id="Codeunit 527437368 - Method 3846489074 - NamedType 843997846" size-unit="char" translate="yes" xml:space="preserve">
           <source>Please assign Field %1.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -9562,11 +9532,6 @@
           <source>The value%1 of field %2 does not exist in table%3!</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSAP Incoming G/L Data Mgt. - NamedType C_ValuenotExistsErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3615586034 - NamedType 1254088165" size-unit="char" translate="yes" xml:space="preserve">
-          <source>A Travel already exists within the period in TE-Account %1.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSAP Payroll Data Management - NamedType C_CRKPeriodError</note>
         </trans-unit>
         <trans-unit id="Codeunit 3615586034 - Method 3551303794 - NamedType 3221881549" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payment from:</source>
@@ -19318,6 +19283,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCRKDayTable - Field HISLodging fix rate taxed - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2380809826 - NamedType 1254088165" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 2380809826">
+          <source>A Travel already exists within the period in TE-Account %1.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCRKPartAccount - NamedType C_CRKPeriodError</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2485393777 - Field 1406012211 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 627784775">
           <source>Daily Total (Arrival / departure days)</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -20882,6 +20852,11 @@
           <source>You cannot insert records because the SAP interface is active.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAHR Cockpit - NamedType C_KVS_NotAllowedToInsertRec</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1275235215 - Method 2096159397 - NamedType 1762519056" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 1275235215">
+          <source>In %1 %2 %3 %4 is entered, this differs from %3 %5 from %6 %7.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAHR Cockpit - Method CheckEffortTypeCombination - NamedType EffortTypesDifferingMsg</note>
         </trans-unit>
         <trans-unit id="TableExtension 1275235215 - Method 533194223 - NamedType 950344170" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 1275235215">
           <source>No %1 for USER-ID %2 has been found. No general setting exists, too.</source>
@@ -22517,6 +22492,31 @@
           <source>Purchase Quotes</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchase Cue - Field HISPurchase Quotes - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 707232330 - NamedType 3396901789" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 707232330">
+          <source>Do you want to change %1?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchaseHeader - NamedType GlobalChangeQst</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 707232330 - NamedType 1987075387" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 707232330">
+          <source>If you change %1 in related %2 %3, the existing purchase lines will be deleted and new purchase lines based on the new information in the header will be created.\\</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchaseHeader - NamedType GlobalConfQst</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 707232330 - NamedType 1246526321" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 707232330">
+          <source>%1 won't changed in %2 %3.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchaseHeader - NamedType GlobalNoChangesInRelatedDocTxt</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 707232330 - Method 371220819 - NamedType 1023412511" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 707232330">
+          <source>Yore not allowed to delete this record because  %1 is out of your Responsibility</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchaseHeader - Method OnBeforeDelete - NamedType C_HISNoDeleteAllowedOnRespCenterErr</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 707232330 - Method 371220819 - NamedType 2033951643" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 707232330">
+          <source>It is not allowed to delete released Purchase Orders.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchaseHeader - Method OnBeforeDelete - NamedType C_HISNoDeletionReleasedPurchOrderErr</note>
         </trans-unit>
         <trans-unit id="TableExtension 707232330 - Field 3400782697 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2072992664">
           <source>Archived in ECM</source>
@@ -24903,10 +24903,15 @@
           <note from="Developer" annotates="general" priority="2">Die Option nur abgerechnete Positionen andrucken kann nicht mit der Option Preise mit Menge 0 drucken kombiniert werden.</note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesInvoice - NamedType PrintInvoicedPositionsOnlyErr</note>
         </trans-unit>
-        <trans-unit id="ReportExtension 486871279 - Control 2279221452 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 1521724337">
+        <trans-unit id="ReportExtension 486871279 - Control 4207751053 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 1521724337">
+          <source>Alternative Document Caption</source>
+          <note from="Developer" annotates="general" priority="2">Alternative Belegbezeichnung</note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesInvoice - Control HISAlternativeDocCaption - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="ReportExtension 486871279 - Control 3166995630 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 1521724337">
           <source>Hide Bundle Components</source>
           <note from="Developer" annotates="general" priority="2">Bundlekomponenten ausblenden</note>
-          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesInvoice - Control HideBundleComponents - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesInvoice - Control HISHideBundleComponents - Property Caption</note>
         </trans-unit>
         <trans-unit id="ReportExtension 486871279 - Control 3049283862 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 1521724337">
           <source>Print invoiced positions only</source>

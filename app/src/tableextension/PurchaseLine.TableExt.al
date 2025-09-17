@@ -9,6 +9,28 @@ tableextension 50014 HISPurchaseLine extends "Purchase Line"
                 if Rec."Job No." <> xRec."Job No." then
                     Rec.TestStatusOpen();
             end;
+
+            trigger OnAfterValidate()
+            var
+                PurchaseHeaderLoc: Record "Purchase Header";
+                JobPostingApprovalMgt: Codeunit HISJobPostingApprovalMgt;
+                JobStatusBudgetModifCheck: Codeunit HISJobStatusBudgetModifCheck;
+
+            begin
+                if not Rec.IsTemporary and
+                   (Rec."Job No." <> '')
+                then begin
+                    PurchaseHeaderLoc.Get(Rec."Document Type", Rec."Document No.");
+                    JobPostingApprovalMgt.IsJobPostingAllowed(Rec."Job No.", PurchaseHeaderLoc."Posting Date");
+                end;
+
+                if Rec."Document Type" = Rec."Document Type"::Order then begin
+                    // skip CheckFinalInvoiceInJob if message is already displayed on purchase header
+                    PurchaseHeaderLoc.Get(Rec."Document Type", Rec."Document No.");
+                    if PurchaseHeaderLoc."KVSPSAJob No." <> Rec."Job No." then
+                        JobStatusBudgetModifCheck.CheckFinalInvoiceInJob(Rec."Job No.", xRec."Job No.");
+                end;
+            end;
         }
         modify("KVSPSABudget Line No.")
         {
@@ -25,6 +47,24 @@ tableextension 50014 HISPurchaseLine extends "Purchase Line"
                                 KVSPSAJobBudgetLine, ErrorText)
                     then
                         Rec.Validate("Expected Receipt Date", KVSPSAJobBudgetLine."Starting Date");
+            end;
+        }
+        modify("KVSPSATo-Do No.")
+        {
+            trigger OnAfterValidate()
+            var
+                JobBudgetLine: Record "KVSPSA Job Budget Line";
+            begin
+                if Rec.IsTemporary then
+                    exit;
+
+                JobBudgetLine.SetCurrentKey("To-Do No.", Active);
+                JobBudgetLine.SetRange("Job No.", Rec."Job No.");
+                JobBudgetLine.SetRange("To-Do No.", Rec."KVSPSATo-Do No.");
+                JobBudgetLine.SetRange(Active, true);
+                JobBudgetLine.SetLoadFields("HISCustomer Reference");
+                if JobBudgetLine.FindLast() then
+                    Rec."HISCustomer Reference" := JobBudgetLine."HISCustomer Reference";
             end;
         }
         modify("Line Discount %")

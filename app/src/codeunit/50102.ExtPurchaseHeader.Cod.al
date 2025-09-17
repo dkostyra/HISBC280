@@ -1,9 +1,6 @@
 codeunit 50102 "HISExt. Purchase Header"
 {
     var
-        HISManagement: Codeunit HISManagement;
-        C_HISNoDeleteAllowedOnRespCenterErr: Label 'Yore not allowed to delete this record because  %1 is out of your Responsibility';
-        C_HISNoDeletionReleasedPurchOrderErr: Label 'It is not allowed to delete released Purchase Orders.';
 
     procedure CheckPostingGroupsForInvoice(pPurchHeader: Record "Purchase Header")
     var
@@ -46,29 +43,6 @@ codeunit 50102 "HISExt. Purchase Header"
             ArchiveManagement.StorePurchDocument(PurchaseHeader, LogInteraction);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnBeforeDeleteEvent, '', false, false)]
-    local procedure CheckPurchOrderStatusBeforeDeletePurchaseHeader(var Rec: Record "Purchase Header"; RunTrigger: Boolean)
-    var
-        UserSetupMgt: Codeunit "User Setup Management";
-
-    begin
-        if not RunTrigger then
-            exit;
-        if Rec."Document Type" = Rec."Document Type"::Order then
-            if not HISManagement.CheckPurchOrderStatusOnDelete(Rec) then
-                Error(C_HISNoDeletionReleasedPurchOrderErr);
-        if not UserSetupMgt.CheckRespCenter(1, Rec."Responsibility Center") then
-            Error(
-                C_HISNoDeleteAllowedOnRespCenterErr,
-                Rec."Responsibility Center");
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterValidateEvent, "Requested Receipt Date", false, false)]
-    local procedure FillReceiptNotLaterThanAfterValidateRequestedReceiptDate(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
-    begin
-        Rec.Validate("HISReceipt not later than", Rec."Requested Receipt Date");
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnUpdatePurchLinesByChangedFieldName, '', false, false)]
     local procedure FillReceiptNotLaterThanOnUpdatePurchLinesByChangedFieldName(ChangedFieldNo: Integer; var PurchLine: Record "Purchase Line"; PurchHeader: Record "Purchase Header")
     begin
@@ -89,24 +63,20 @@ codeunit 50102 "HISExt. Purchase Header"
             PurchHeader.KVSKBAPurchaseOrderType := PurchasesPayablesSetupLoc."HISInitial Purchase Order Type";
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterValidateEvent, "Pay-to Vendor No.", false, false)]
-    local procedure GetPurchaserAfterValidatePayToVendorNoInPurchaseHeader(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterInitNoSeries, '', false, false)]
+    local procedure "Purchase Header_OnAfterInitNoSeries"(var PurchHeader: Record "Purchase Header"; xPurchHeader: Record "Purchase Header")
     var
-        PurchasesPayablesSetupLoc: Record "Purchases & Payables Setup";
+        PurchSetup: Record "Purchases & Payables Setup";
     begin
-        if Rec."Purchaser Code" = '' then
-            exit;
-
-        if not (Rec."Document Type" in [Rec."Document Type"::Order, Rec."Document Type"::Quote]) then
-            exit;
-        PurchasesPayablesSetupLoc.Get();
-        if not PurchasesPayablesSetupLoc.HISSetPurchaserinPurchDoc then
-            exit;
-
-        Rec."Purchaser Code" := HISManagement.GetPurchaserFromUserID();
-#pragma warning disable AA0139
-        Rec."Assigned User ID" := UserId;
-#pragma warning restore AA0139
+        if PurchHeader."KVSADVAdvance Document Type" <> PurchHeader."KVSADVAdvance Document Type"::" " then begin
+            PurchSetup.Get();
+            case PurchHeader."Document Type" of
+                PurchHeader."Document Type"::Invoice:
+                    PurchHeader."No. Series" := PurchSetup."HISAdvance Invoice Nos.";
+                PurchHeader."Document Type"::"Credit Memo":
+                    PurchHeader."No. Series" := PurchSetup."HISAdvance Credit Memo Nos.";
+            end;
+        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterRecreatePurchLine, '', false, false)]
