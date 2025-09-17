@@ -8278,6 +8278,41 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISTimeSheet Import Mapping - Field Type - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1091365990 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer Comment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransfer Comment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1091365990 - Field 2790486453 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Comment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransfer Comment - Field Comment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1091365990 - Field 2480638018 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document Line No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransfer Comment - Field Document Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1091365990 - Field 486908828 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransfer Comment - Field Document No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1091365990 - Field 3320823955 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransfer Comment - Field Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1091365990 - Field 56735747 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Position</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransfer Comment - Field Position - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1091365990 - Field 56735747 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vortext,Nachtext</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISTransfer Comment - Field Position - Property OptionCaption</note>
+        </trans-unit>
         <trans-unit id="Table 2693783241 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>User Responsibility</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -13797,6 +13832,16 @@
           <source>Lines</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISTime Check Stages Subform - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4186421719 - Control 2790486453 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Comment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISTransfer Comment Sheet - Control Comment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4186421719 - Control 56735747 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Position</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISTransfer Comment Sheet - Control Position - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4063632883 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Transfer Order Line Comment Factbox</source>
@@ -23387,6 +23432,11 @@
           <source>Print Payment Infotext on Sales Invoice</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSalesReceivablesSetup - Field HISPrintPaymInfoonSalesInv - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 755483014 - Field 898343911 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4145206282">
+          <source>Set Assigned User ID Reminder Header</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSalesReceivablesSetup - Field HISSetAssUserID Reminder Head. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 755483014 - Field 2522532229 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4145206282">
           <source>Show HWS Report Checkboxes</source>
