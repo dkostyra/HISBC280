@@ -96,7 +96,7 @@ codeunit 50503 HISSingleInstanceManagement
                 CDCPurchaseLineRelationship."Related Document No." := PurchLine."Document No.";
                 CDCPurchaseLineRelationship."Related Line No." := PurchLine."Line No.";
                 CDCPurchaseLineRelationship.Insert();
-            until CDCPurchaseLineRelationship.Next() = 0;
+            until TempCDCPurchaseLineRelationship.Next() = 0;
 
     end;
 
