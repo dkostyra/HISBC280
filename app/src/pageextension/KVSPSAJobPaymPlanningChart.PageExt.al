@@ -19,7 +19,6 @@ pageextension 50190 HISKVSPSAJobPaymPlanningChart extends KVSPSAJobPaymentPlanni
             field("HISCustomer Reference No."; Rec."HISCustomer Reference No.") { ApplicationArea = All; }
             field("HISGuarantee Statement No."; Rec."HISGuarantee Statement No.") { ApplicationArea = All; }
             field("HISGuarantee Statement Status"; Rec."HISGuarantee Statement Status") { ApplicationArea = All; }
-            field("HISDate of Invoice"; Rec."HISDate of Invoice") { ApplicationArea = All; }
             field("HISMilestone Date"; Rec."HISMilestone Date") { ApplicationArea = All; }
             field("HISMilestone UserID"; Rec."HISMilestone UserID") { ApplicationArea = All; }
             field("HISPosting Date"; Rec."HISPosting Date") { ApplicationArea = All; }

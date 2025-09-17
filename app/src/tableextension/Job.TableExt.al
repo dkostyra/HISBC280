@@ -630,7 +630,7 @@ tableextension 50038 HISJob extends Job
         }
         field(50530; HISNoOfArchivedSalesQuotes; Integer)
         {
-            CalcFormula = count("Sales Header Archive" where("Document Type" = const(Order),
+            CalcFormula = count("Sales Header Archive" where("Document Type" = const(Quote),
                                                                  "KVSPSAJob No." = field("No.")));
             Caption = 'No. of archived Sales Quotes';
             Editable = false;
