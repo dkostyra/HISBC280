@@ -522,26 +522,25 @@ codeunit 50030 "HISUpgrade Step1"
         UpdateReportSelection(ReportUsage::"S.Quote", Report::KVSKBASalesQuote);
         UpdateReportSelection(ReportUsage::"S.Order", Report::KVSKBAOrderConfirmation);
         UpdateReportSelection(ReportUsage::"S.Invoice", Report::KVSKBASalesInvoice);
+        UpdateReportSelection(ReportUsage::"S.Cr.Memo", Report::KVSKBASalesCreditMemo);
         UpdateReportSelection(ReportUsage::"KVSADVS.Adv.Invoice", Report::KVSKBASalesInvoice);
         UpdateReportSelection(ReportUsage::"KVSADVS.Adv.Cl.Cr.Memo", Report::KVSKBASalesInvoice);
-        UpdateReportSelection(ReportUsage::"S.Quote", Report::KVSKBASalesQuote);
-        UpdateReportSelection(ReportUsage::"S.Order", Report::KVSKBAOrderConfirmation);
-        UpdateReportSelection(ReportUsage::"S.Invoice", Report::KVSKBASalesInvoice);
         UpdateReportSelection(ReportUsage::"S.Invoice Draft", Report::KVSKBASalesDraftInvoice);
-        UpdateReportSelection(ReportUsage::"S.Cr.Memo", Report::KVSKBASalesCreditMemo);
         UpdateReportSelection(ReportUsage::"S.Shipment", Report::KVSKBASalesShipment);
         UpdateReportSelection(ReportUsage::"S.Blanket", Report::KVSKBABlanketSalesOrder);
         UpdateReportSelection(ReportUsage::"S.Arch.Quote", Report::KVSKBAArchivedSalesQuote);
         UpdateReportSelection(ReportUsage::"S.Arch.Order", Report::KVSKBAArchivedSalesOrder);
         UpdateReportSelection(ReportUsage::"S.Return", Report::KVSKBASalesReturnOrderConf);
+        UpdateReportSelection(ReportUsage::"S.Ret.Rcpt.", Report::KVSKBASalesReturnReceipt);
         UpdateReportSelection(ReportUsage::"Pro Forma S. Invoice", Report::KVSKBASalesProformainvoice);
+        UpdateReportSelection(ReportUsage::"S.Invoice Draft", Report::KVSKBASalesDraftInvoice);
         UpdateReportSelection(ReportUsage::"KVSADVS.Adv.Cr.Memo", Report::KVSKBASalesCreditMemo);
-        //UpdateReportSelection(ReportUsage::HISSalesProFormaCreditMemo, Report::); // TODO HIS - füllen mit pro forma GS
+
+        UpdateReportSelection(ReportUsage::Reminder, Report::KVSKBAReminder);
 
         UpdateReportSelection(ReportUsage::"P.Quote", Report::KVSKBAPurchaseQuote);
         UpdateReportSelection(ReportUsage::"P.Order", Report::KVSKBAPurchaseOrder);
         UpdateReportSelection(ReportUsage::"P.Invoice", Report::KVSKBAPurchaseInvoice);
-
         UpdateReportSelection(ReportUsage::"P.Cr.Memo", Report::KVSKBAPurchaseCreditMemo);
         UpdateReportSelection(ReportUsage::"P.Receipt", Report::KVSKBAPurchaseReceipt);
         UpdateReportSelection(ReportUsage::"P.Blanket", Report::KVSKBABlanketPurchaseOrder);
@@ -558,17 +557,20 @@ codeunit 50030 "HISUpgrade Step1"
         UpdateReportSelection(ReportUsage::"SM.Contract Quote", Report::KVSKBAServiceContractQuote);
         UpdateReportSelection(ReportUsage::"SM.Contract", Report::KVSKBAServiceContract);
 
-        UpdateReportSelection(ReportUsage::"Phys.Invt.Order", Report::KVSKBATransferShipment);
-
         UpdateReportSelection(ReportUsage::"Prod.Order", Report::"Prod. Order - Job Card");
         UpdateReportSelection(ReportUsage::M1, Report::"Prod. Order - Job Card");
         UpdateReportSelection(ReportUsage::M2, Report::"Prod. Order - Mat. Requisition");
         UpdateReportSelection(ReportUsage::M3, Report::"Prod. Order - Shortage List");
 
+        UpdateReportSelection(ReportUsage::Inv1, Report::KVSKBATransferOrder);
+        UpdateReportSelection(ReportUsage::Inv2, Report::KVSKBATransferShipment);
+        UpdateReportSelection(ReportUsage::"Phys.Invt.Order", Report::KVSKBATransferOrder);
+        UpdateReportSelection(ReportUsage::"Phys.Invt.Rec.", Report::HISHWSUnpPhysInvtRecording);
+
         // DACH
-        UpdateReportSelectionDACH(ReportUsage::"VAT Statement", Report::"VAT Statement Germany");
-        UpdateReportSelectionDACH(ReportUsage::"VAT Statement Schedule", Report::"VAT Statement Schedule");
-        UpdateReportSelectionDACH(ReportUsage::"Sales VAT Acc. Proof", Report::"G/L - VAT Reconciliation");
+        UpdateReportSelectionDACH(9, Report::"VAT Statement Germany");
+        UpdateReportSelectionDACH(10, Report::"G/L - VAT Reconciliation");
+        UpdateReportSelectionDACH(11, Report::"VAT Statement Schedule");
 
         UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.UpdateReportSelections());
     end;
@@ -585,7 +587,7 @@ codeunit 50030 "HISUpgrade Step1"
         end;
     end;
 
-    local procedure UpdateReportSelectionDACH(ReportUsage: Enum Microsoft.Foundation.Reporting."Report Selection Usage"; ReportID: Integer)
+    local procedure UpdateReportSelectionDACH(ReportUsage: Option; ReportID: Integer)
     var
         ReportSelectionDACH: Record "DACH Report Selections";
     begin

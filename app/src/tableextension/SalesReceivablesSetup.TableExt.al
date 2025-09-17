@@ -68,5 +68,10 @@ tableextension 50052 HISSalesReceivablesSetup extends "Sales & Receivables Setup
             Caption = 'Show HWS Report Checkboxes', Comment = 'HWS Report Checkboxen einblenden';
             DataClassification = CustomerContent;
         }
+        field(50030; "HISSetAssUserID Reminder Head."; Boolean)
+        {
+            Caption = 'Set Assigned User ID Reminder Header';
+            DataClassification = CustomerContent;
+        }
     }
 }
