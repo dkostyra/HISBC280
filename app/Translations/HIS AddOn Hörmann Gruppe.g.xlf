@@ -9218,6 +9218,11 @@
           <note from="Developer" annotates="general" priority="2">Debitorennr.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISCustomer2CaptionLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 544576170 - NamedType 3265559165" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Discount</source>
+          <note from="Developer" annotates="general" priority="2">Rabatt</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISDiscountCaptionLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 544576170 - NamedType 3651916118" size-unit="char" translate="yes" xml:space="preserve">
           <source>Document Date</source>
           <note from="Developer" annotates="general" priority="2">Belegdatum</note>
@@ -9242,11 +9247,6 @@
           <source>Job No.</source>
           <note from="Developer" annotates="general" priority="2">Projektnr.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISJobNoCaptionLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 544576170 - NamedType 1027088815" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Line Discount</source>
-          <note from="Developer" annotates="general" priority="2">Zeilenrabatt</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISLineDiscountCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 544576170 - NamedType 2598320685" size-unit="char" translate="yes" xml:space="preserve">
           <source>The maximum of %1 supported text blocks (%2) is reached.</source>

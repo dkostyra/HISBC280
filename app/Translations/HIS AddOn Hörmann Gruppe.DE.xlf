@@ -11061,6 +11061,12 @@
           <note from="Developer" annotates="general" priority="2">Debitorennr.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISCustomer2CaptionLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 544576170 - NamedType 3265559165" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Discount</source>
+          <target>Rabatt</target>
+          <note from="Developer" annotates="general" priority="2">Rabatt</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISDiscountCaptionLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 544576170 - NamedType 3651916118" size-unit="char" translate="yes" xml:space="preserve">
           <source>Document Date</source>
           <target>Belegdatum</target>
@@ -11090,12 +11096,6 @@
           <target>Projektnr.</target>
           <note from="Developer" annotates="general" priority="2">Projektnr.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISJobNoCaptionLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 544576170 - NamedType 1027088815" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Line Discount</source>
-          <target>Zeilenrabatt</target>
-          <note from="Developer" annotates="general" priority="2">Zeilenrabatt</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISLineDiscountCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 544576170 - NamedType 2598320685" size-unit="char" translate="yes" xml:space="preserve">
           <source>The maximum of %1 supported text blocks (%2) is reached.</source>
@@ -21380,12 +21380,6 @@
           <target>Projektprovision aufbauen</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSKBACommissionJournal - Action HISBuildUpJobCommission - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3128084643 - Control 1776392552 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 562596373">
-          <source>Handyman Order Type</source>
-          <target>Handyman Auftragstyp</target>
-          <note from="Developer" annotates="general" priority="2">Handyman Auftragstyp</note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSKBASalesOrderTypes - Control HISHandymanOrderType - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1428525274 - Action 154275783 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1761595200">
           <source>Job Ledger Addition Entry</source>
