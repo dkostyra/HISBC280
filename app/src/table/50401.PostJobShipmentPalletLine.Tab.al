@@ -5,7 +5,7 @@ table 50401 HISPostJobShipmentPalletLine
 
     fields
     {
-        field(1; "Document Type"; Enum "KVSPSAJob Document Type")
+        field(1; "Document Type"; Enum HISShipmPalletLineDocType)
         {
             Caption = 'Document Type';
         }
