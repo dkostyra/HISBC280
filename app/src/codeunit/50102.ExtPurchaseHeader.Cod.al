@@ -86,7 +86,8 @@ codeunit 50102 "HISExt. Purchase Header"
 
     begin
         // Need to be done on after insert of PurchLine as no event with PurchHeader is available before
-        if PurchaseHeader.GetKeepDescription() then begin
+        //if PurchaseHeader.GetKeepDescription() then begin
+        if (PurchaseHeader."Document Type" = PurchaseHeader."Document Type"::Order) or (PurchaseHeader.GetKeepDescription()) then begin
             PurchLine.Description := TempPurchLine.Description;
             PurchLine."Description 2" := TempPurchLine."Description 2";
         end;
