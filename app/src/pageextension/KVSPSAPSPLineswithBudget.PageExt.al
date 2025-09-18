@@ -148,7 +148,11 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
                 StyleExpr = MySumStyle;
             }
             field("HISExport to Handyman"; Rec."HISExport to Handyman") { ApplicationArea = All; }
-            field(HISExported; Rec.HISExported) { ApplicationArea = All; }
+            field(HISExported; Rec.HISExported)
+            {
+                ApplicationArea = All;
+                Editable = false;
+            }
             field("HISInstallation Site"; Rec."HISInstallation Site")
             {
                 ApplicationArea = All;

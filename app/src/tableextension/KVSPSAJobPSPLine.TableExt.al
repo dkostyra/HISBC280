@@ -809,29 +809,6 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             DataClassification = CustomerContent;
             Editable = false;
             TableRelation = "Ship-to Address".Code where("HISInstallation Site" = const(true));
-
-            trigger OnValidate()
-            var
-                Job: Record Job;
-                Step: Record KVSPSAStep;
-                ShipToAddress: Record "Ship-to Address";
-            begin
-                Job.Get(Rec."Job No.");
-                if ShipToAddress.Get(Job."Sell-to Customer No.", Rec."HISInstallation Site") then begin
-                    Step.SetRange("Job No.", Rec."Job No.");
-                    Step.SetRange(Code, CopyStr(ShipToAddress.Address, 1, MaxStrLen(Rec."Step Code")));
-                    if not Step.FindFirst() then begin
-                        Step.Init();
-                        Step."Job No." := Rec."Job No.";
-                        Step.Code := CopyStr(ShipToAddress.Address, 1, MaxStrLen(Rec."Step Code"));
-                        Step.Description := ShipToAddress.Address;
-                        Step.Insert(true);
-                    end;
-                    Rec.Validate("Step Code", CopyStr(ShipToAddress.Address, 1, MaxStrLen(Rec."Step Code")))
-                end else
-                    Rec.Validate("Step Code", '');
-                Rec.Modify();
-            end;
         }
     }
     keys
