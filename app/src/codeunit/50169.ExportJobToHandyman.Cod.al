@@ -95,6 +95,7 @@ codeunit 50169 "HISExport Job To Handyman"
                 XmlMgmt.AddElement(LocationNode, 'PostalCode', CopyStr(Format(ShipToAddress."Post Code"), 1, 10), '', TempNode);
                 XmlMgmt.AddElement(LocationNode, 'PostalArea', CopyStr(Format(ShipToAddress.City), 1, 30), '', TempNode);
                 XmlMgmt.AddElement(LocationNode, 'AddressName', CopyStr(Format(ShipToAddress.Name), 1, 60), '', TempNode);
+                XmlMgmt.AddElement(LocationNode, 'Address4', Format(ShipToAddress.Code), '', TempNode);
                 XmlMgmt.AddElement(LocationNode, 'Country', ExportStdCustCU.GetISOCountryCodeByCountryCode(ShipToAddress."Country/Region Code"), '', TempNode);
 
                 XmlMgmt.AddElement(OrderNode, 'Customer', '', '', CustomerNode);
