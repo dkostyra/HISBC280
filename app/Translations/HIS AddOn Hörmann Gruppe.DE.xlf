@@ -21381,6 +21381,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSKBACommissionJournal - Action HISBuildUpJobCommission - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3128084643 - Control 1776392552 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 562596373">
+          <source>Handyman Order Type</source>
+          <target>Handyman Auftragstyp</target>
+          <note from="Developer" annotates="general" priority="2">Handyman Auftragstyp</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSKBASalesOrderTypes - Control HISHandymanOrderType - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1428525274 - Action 154275783 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1761595200">
           <source>Job Ledger Addition Entry</source>
           <target>Projektpostenzuschläge</target>
