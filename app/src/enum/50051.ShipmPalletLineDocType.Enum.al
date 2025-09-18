@@ -7,4 +7,6 @@ enum 50051 HISShipmPalletLineDocType
     value(6; "Sales Shipment") { Caption = 'Sales Shipment'; }
     value(7; "Purchase Return Order") { Caption = 'Purchase Return Order'; }
     value(8; "Purchase Return Shipment") { Caption = 'Purchase Return Shipment'; }
+    value(9; "Transfer Order") { Caption = 'Transfer Order'; }
+    value(10; "Transfer Shipment") { Caption = 'Transfer Shipment'; }
 }

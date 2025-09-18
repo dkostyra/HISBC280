@@ -174,8 +174,6 @@ permissionset 50000 HISAllHISObjects
         tabledata "HISUser Responsibility" = RIMD,
         table "SAP Payroll Data Exp. Buffer" = X,
         tabledata "SAP Payroll Data Exp. Buffer" = RIMD,
-        table "HISTransfer Comment" = X,
-        tabledata "HISTransfer Comment" = RIMD,
         codeunit HISAdditionCorrection = X,
         codeunit HISAdditionManagement = X,
         codeunit HISAdditionManualSubscribers = X,

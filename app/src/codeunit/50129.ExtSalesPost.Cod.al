@@ -55,7 +55,7 @@ codeunit 50129 "HISExt. Sales-Post"
     local procedure "Sales-Post_OnAfterPostSalesDoc"(var SalesHeader: Record "Sales Header"; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line"; SalesShptHdrNo: Code[20]; RetRcpHdrNo: Code[20]; SalesInvHdrNo: Code[20]; SalesCrMemoHdrNo: Code[20]; CommitIsSuppressed: Boolean; InvtPickPutaway: Boolean; var CustLedgerEntry: Record "Cust. Ledger Entry"; WhseShip: Boolean; WhseReceiv: Boolean; PreviewMode: Boolean)
     var
         SalesOrderPalletLine: Record "HISJob Shipment Pallet Line";
-        ShipmentPalletLine: Record "HISJob Shipment Pallet Line";
+        ShipmentPalletLine: Record HISPostJobShipmentPalletLine;
     begin
         SalesOrderPalletLine.SetRange("Document Type", ShipmentPalletLine."Document Type"::"Sales Order");
         SalesOrderPalletLine.SetRange("Document No.", SalesHeader."No.");
