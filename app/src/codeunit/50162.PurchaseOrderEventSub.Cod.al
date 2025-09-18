@@ -91,10 +91,7 @@ codeunit 50162 HISPurchaseOrderEventSub
             HISMasterDocReportMgt.AddItemNoLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."No.");
             HISMasterDocReportMgt.AddDiscountLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."Line Discount %");
             //HISMasterDocReportMgt.AddDateLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine.FieldCaption("Planned Receipt Date"), DocumentLine."Planned Receipt Date");
-            if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then
-                HISMasterDocReportMgt.AddDateLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentHeaderBuffer.GetShipmentDateCaption(), DocumentLine."Requested Receipt Date")
-            else
-                HISMasterDocReportMgt.AddDateLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine.FieldCaption("Expected Receipt Date"), DocumentLine."Expected Receipt Date");
+            HISMasterDocReportMgt.AddDateLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentHeaderBuffer.GetShipmentDateCaption(), DocumentLine."Requested Receipt Date")
         end;
         if HISMasterDocSingleInstMgt.GetPrintJobNoInLines() then
             if DocumentLine."Job No." <> '' then

@@ -24,7 +24,7 @@ codeunit 50142 HISMasterDocReportMgt
         HISInternalShipmentCaptionLbl: Label 'Internal SHIPMENT', Comment = 'Interner LIEFERSCHEIN';
         HISItemNoCaptionLbl: Label 'Item No.', Comment = 'Artikelnr.';
         HISJobNoCaptionLbl: Label 'Job No.', Comment = 'Projektnr.';
-        HISLineDiscountCaptionLbl: Label 'Line Discount', Comment = 'Zeilenrabatt';
+        HISDiscountCaptionLbl: Label 'Discount', Comment = 'Rabatt';
         HISOrderAddressCaptionLbl: Label 'Order Address', Comment = 'Bestelladresse';
         HISPackingNoteCaptionLbl: Label 'PACKING NOTE', Comment = 'PACKSCHEIN';
         HISPercentageCaptionLbl: Label 'Percent.', Comment = 'Prozent-satz';
@@ -484,7 +484,7 @@ codeunit 50142 HISMasterDocReportMgt
                 AddAddAdvPaymentPlanLine(MasterDoc, DocumentHeaderBuffer, KVSKBADocumentLineType::StandardLine,
                     Format(AdvancePlanningEntry."Planing Type"),
                     Format(AdvancePlanningEntry."Percent of Amount"),
-                    AdvancePlanningEntry.Description,
+                    AdvancePlanningEntry.Description + ' ' + AdvancePlanningEntry."Description 2",
                     AdvancePlanningEntry."HISGuarantee Statement No.", // "HISCustomer Reference No.",
                     Format(AdvancePlanningEntry."Date of Invoice"),
                     Format(AdvancePlanningEntry."Adv.Amount"));
@@ -851,7 +851,7 @@ codeunit 50142 HISMasterDocReportMgt
 
     procedure GetLineDiscountCaption(): Text[50]
     begin
-        exit(HISLineDiscountCaptionLbl);
+        exit(HISDiscountCaptionLbl);
     end;
 
     procedure GetOrderAddressCaption(): Text[50]
