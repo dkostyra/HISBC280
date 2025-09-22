@@ -5,7 +5,7 @@ page 50207 "HISPayroll Data Buffer List"
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = List;
-    SourceTable = "SAP Payroll Data Exp. Buffer";
+    SourceTable = HISSAPPayrollDataExpBuffer;
     UsageCategory = Lists;
 
     layout
