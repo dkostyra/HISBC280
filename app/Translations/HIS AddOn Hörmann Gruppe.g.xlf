@@ -17983,6 +17983,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPLineswithBudget - Action HISExportToHandyman - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 252783617 - Action 3545464831 - Method 1377591017 - NamedType 2297568568" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 252783617">
+          <source>PSP Lines exported to Handyman</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPLineswithBudget - Action HISExportToHandyman - Method OnAction - NamedType PSPExportedLbl</note>
+        </trans-unit>
         <trans-unit id="PageExtension 252783617 - Action 3893114503 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 543289583">
           <source>Job Costs</source>
           <note from="Developer" annotates="general" priority="2"></note>
