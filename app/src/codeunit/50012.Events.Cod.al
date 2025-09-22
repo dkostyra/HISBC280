@@ -1,5 +1,11 @@
 codeunit 50012 "HIS Events"
 {
+    Permissions =
+        tabledata "Issued Reminder Line" = M,
+        tabledata "Transfer Shipment Line" = M,
+        tabledata KVSKBAPostedSalesDocumentText = RIM,
+        tabledata HISPostJobShipmentPalletLine = RIM;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnCopySalesDocWithHeader, '', false, false)]
     local procedure "Copy Document Mgt._OnCopySalesDocWithHeader"(FromDocType: Option; FromDocNo: Code[20]; var ToSalesHeader: Record "Sales Header"; FromDocOccurenceNo: Integer; FromDocVersionNo: Integer; var FromSalesHeader: Record "Sales Header")
     begin
@@ -21,7 +27,6 @@ codeunit 50012 "HIS Events"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAAdvancePaymentPlanMgt, KVSPSAOnBeforeModifySalesLine, '', false, false)]
     local procedure HISAdvPaymentPlanFieldsToSalesLine(JobPaymentPlanningEntry: Record KVSPSAJobPaymentPlanningEntry; var SalesLine: Record "Sales Line")
     begin
-        //ToDo
         SalesLine."HISCustomer Reference" := JobPaymentPlanningEntry."HISCustomer Reference No.";
         SalesLine.Description := JobPaymentPlanningEntry.Description;
         SalesLine."Description 2" := CopyStr(JobPaymentPlanningEntry."HISDescription 2", 1, MaxStrLen(SalesLine."Description 2"));
@@ -32,7 +37,6 @@ codeunit 50012 "HIS Events"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAAdvancePaymentPlanMgt, KVSPSAOnAfterDialogCloseInCreateInvoiceFromJobPaymentPlanningEntry, '', false, false)]
     local procedure KVSPSAAdvancePaymentPlanMgt_KVSPSAOnAfterDialogCloseInCreateInvoiceFromJobPaymentPlanningEntry(var JobPaymentPlanningEntry: Record KVSPSAJobPaymentPlanningEntry; var SalesHeader: Record "Sales Header")
     var
-        SalesHead: Record "Sales Header";
         SalesLine: Record "Sales Line";
     begin
         if JobPaymentPlanningEntry.FindSet() then
@@ -40,19 +44,6 @@ codeunit 50012 "HIS Events"
                 SalesLine.SetRange(KVSPSAEntryNoJobPaymPlanEntry, JobPaymentPlanningEntry."Entry No.");
                 if SalesLine.FindSet() then
                     repeat
-                        // SalesHeader Daten setzen
-                        //  SalesHead := SalesLine.GetSalesHeader();
-                        //  SalesHead.SetHideValidationDialog(true);
-                        //  if JobPaymentPlanningEntry."HISCustomer Reference No." <> '' then
-                        //      if (SalesHead."Your Reference" = '') then
-                        //          SalesHead."Your Reference" := JobPaymentPlanningEntry."HISCustomer Reference No.";
-                        //  if (JobPaymentPlanningEntry."HISDate of Invoice" <> 0D) then begin
-                        //      SalesHead."KVSPSAEfficiency Period" := Format(JobPaymentPlanningEntry."HISDate of Invoice");
-                        //      SalesHead.Validate("Posting Date", JobPaymentPlanningEntry."HISDate of Invoice");
-                        //      SalesHead.Validate("Document Date", Today());
-                        //  end;
-                        //  SalesHead.Modify(false);
-
                         if JobPaymentPlanningEntry."HISCustomer Reference No." <> '' then
                             if (SalesHeader."Your Reference" = '') then
                                 SalesHeader."Your Reference" := JobPaymentPlanningEntry."HISCustomer Reference No.";
@@ -60,8 +51,8 @@ codeunit 50012 "HIS Events"
                         if (JobPaymentPlanningEntry."Invoice Date (Planned)" <> 0D) then begin
                             SalesHeader."KVSPSAEfficiency Period" := Format(JobPaymentPlanningEntry."Invoice Date (Planned)");
                             SalesHeader.Validate("Posting Date", JobPaymentPlanningEntry."Invoice Date (Planned)");
-                            SalesHeader.Validate("Document Date", Today());
                         end;
+                        SalesHeader.Validate("Document Date", Today());
                         SalesHeader.Modify(false);
 
                         SalesLine.SetHideValidationDialog(true);
@@ -76,17 +67,10 @@ codeunit 50012 "HIS Events"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAAdvancePaymentPlanMgt, KVSPSAOnBeforeModifySalesHeader, '', false, false)]
     local procedure KVSPSAOnBeforeModifySalesHeader(JobPaymentPlanningEntry: Record KVSPSAJobPaymentPlanningEntry; var SalesHeader: Record "Sales Header")
     begin
-
-        //ToDo        
-        SalesLine."HISCustomer Reference" := JobPaymentPlanningEntry."HISCustomer Reference No.";
-        SalesLine.Description := JobPaymentPlanningEntry.Description;
-        SalesLine."Description 2" := CopyStr(JobPaymentPlanningEntry."HISDescription 2", 1, MaxStrLen(SalesLine."Description 2"));
-        if JobPaymentPlanningEntry."Invoice Date (Planned)" <> 0D then
-            SalesLine."Posting Date" := JobPaymentPlanningEntry."Invoice Date (Planned)";
-
-        SalesHeader.Validate("Posting Date", WorkDate());
-        SalesHeader."KVSPSAEfficiency Period" := Format(SalesHeader."Posting Date");
-
+        if SalesHeader."KVSPSAEfficiency Period" = '' then begin
+            SalesHeader.Validate("Posting Date", WorkDate());
+            SalesHeader."KVSPSAEfficiency Period" := Format(SalesHeader."Posting Date");
+        end;
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSATime Sheet Line-Post", KVSPSAOnAfterCheckTimeSheetLine, '', false, false)]
@@ -126,6 +110,28 @@ codeunit 50012 "HIS Events"
                 InHandled := true;
     end;
 
+    [EventSubscriber(ObjectType::Table, Database::"Reminder Header", OnBeforeModifyEvent, '', false, false)]
+    local procedure ReminderHeader_OnBeforeModifyEvent(var Rec: Record "Reminder Header"; var xRec: Record "Reminder Header")
+    var
+        SalesSetuP: Record "Sales & Receivables Setup";
+    begin
+        if Rec."Assigned User ID" = '' then begin
+            SalesSetuP.Get();
+            if SalesSetuP."HISSetAssUserID Reminder Head." then
+                Rec."Assigned User ID" := CopyStr(UserId(), 1, MaxStrLen(Rec."Assigned User ID"));
+        end;
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterDeleteEvent, '', false, false)]
+    local procedure SalesHeader_OnAfterDeleteEvent(Rec: Record "Sales Header");
+    var
+        SalesOrderPalletLine: Record "HISJob Shipment Pallet Line";
+    begin
+        SalesOrderPalletLine.SetRange("Document Type", SalesOrderPalletLine."Document Type"::"Sales Order");
+        SalesOrderPalletLine.SetRange("Document No.", Rec."No.");
+        SalesOrderPalletLine.DeleteAll();
+    end;
+
     [Obsolete('Delete after correct setup of continia settings', '25.5')]
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"CSC Localization Management", OnAfterGetLocalization, '', false, false)]
     local procedure SetLocalizationIfEmptyAfterGetLocalization(var Localization: Code[50])
@@ -141,13 +147,98 @@ codeunit 50012 "HIS Events"
         IsHandled := true;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnBeforeGenNextNo, '', false, false)]
-    local procedure "TransferOrder-Post Shipment_OnBeforeGenNextNo"(var TransferShipmentHeader: Record "Transfer Shipment Header"; TransferHeader: Record "Transfer Header")
+    [EventSubscriber(ObjectType::Table, Database::"Transfer Header", OnAfterDeleteEvent, '', false, false)]
+    local procedure TransferHeader_OnAfterDeleteEvent(Rec: Record "Transfer Header");
     var
-        InvSetup: Record "Inventory Setup";
+        TransOrderPalletLine: Record "HISJob Shipment Pallet Line";
     begin
-        InvSetup.Get();
-        if InvSetup."Posted Transfer Shpt. Nos." = TransferHeader."No. Series" then
-            TransferShipmentHeader."No." := TransferHeader."No.";
+        TransOrderPalletLine.SetRange("Document Type", TransOrderPalletLine."Document Type"::"Transfer Order");
+        TransOrderPalletLine.SetRange("Document No.", Rec."No.");
+        TransOrderPalletLine.DeleteAll();
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnAfterInsertTransShptLine, '', false, false)]
+    local procedure "TransferOrder-Post Shipment_OnAfterInsertTransShptLine"(var TransShptLine: Record "Transfer Shipment Line"; TransLine: Record "Transfer Line"; CommitIsSuppressed: Boolean; TransShptHeader: Record "Transfer Shipment Header")
+    begin
+        TransShptLine."HISPosition No." := TransLine."HISPosition No.";
+        TransShptLine.Modify(false);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnAfterTransferOrderPostShipment, '', false, false)]
+    local procedure "TransferOrder-Post Shipment_OnAfterTransferOrderPostShipment"(var TransferHeader: Record "Transfer Header"; CommitIsSuppressed: Boolean; var TransferShipmentHeader: Record "Transfer Shipment Header"; InvtPickPutaway: Boolean)
+    var
+        TransHederDel: Record "Transfer Header";
+        TransOrderPalletLine: Record "HISJob Shipment Pallet Line";
+        TransShipmPalletLine: Record HISPostJobShipmentPalletLine;
+        SalesDocText: Record KVSKBASalesDocumentText;
+        PostSalesDocText: Record KVSKBAPostedSalesDocumentText;
+        InStreamLoc: InStream;
+        OutStreamLoc: OutStream;
+    begin
+        TransOrderPalletLine.SetRange("Document Type", TransOrderPalletLine."Document Type"::"Transfer Order");
+        TransOrderPalletLine.SetRange("Document No.", TransferHeader."No.");
+        if TransOrderPalletLine.FindSet() then
+            repeat
+                TransShipmPalletLine.Init();
+                TransShipmPalletLine.TransferFields(TransOrderPalletLine);
+                TransShipmPalletLine."Document Type" := TransShipmPalletLine."Document Type"::"Transfer Shipment";
+                TransShipmPalletLine."Document No." := TransferShipmentHeader."No.";
+                TransShipmPalletLine.Insert(true);
+            until TransOrderPalletLine.Next() = 0;
+
+        SalesDocText.SetRange("Document Type", SalesDocText."Document Type"::"HISTransfer Order");
+        SalesDocText.SetRange("Document No.", TransferHeader."No.");
+        if SalesDocText.FindSet() then
+            repeat
+                PostSalesDocText.Init();
+                PostSalesDocText.TransferFields(SalesDocText);
+                PostSalesDocText."Document Type" := PostSalesDocText."Document Type"::Shipment;
+                PostSalesDocText."Document No." := TransferShipmentHeader."No.";
+                SalesDocText.CalcFields("Formatted Text");
+                if SalesDocText."Formatted Text".HasValue() then begin
+                    SalesDocText."Formatted Text".CreateInStream(InStreamLoc, TextEncoding::UTF8);
+                    PostSalesDocText."Formatted Text".CreateOutStream(OutStreamLoc, TextEncoding::UTF8);
+                    CopyStream(OutStreamLoc, InStreamLoc);
+                end;
+                PostSalesDocText.Insert(true);
+            until SalesDocText.Next() = 0;
+
+        if not (TransHederDel.Get(TransferHeader."No.")) then begin
+            TransOrderPalletLine.SetRange("Document Type", TransOrderPalletLine."Document Type"::"Transfer Order");
+            TransOrderPalletLine.SetRange("Document No.", TransferHeader."No.");
+            TransOrderPalletLine.DeleteAll();
+        end;
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Reminder-Issue", OnRunOnBeforeReminderLineDeleteAll, '', false, false)]
+    local procedure "Reminder-Issue_OnRunOnBeforeReminderLineDeleteAll"(var ReminderHeader: Record "Reminder Header"; var IssuedReminderHeader: Record "Issued Reminder Header"; NextEntryNo: Integer)
+    var
+        IssuedReminderLine: Record "Issued Reminder Line";
+        CustLedgEntry: Record "Cust. Ledger Entry";
+    begin
+        IssuedReminderLine.SetRange("Reminder No.", IssuedReminderHeader."No.");
+        IssuedReminderLine.SetRange(Type, IssuedReminderLine.Type::"Customer Ledger Entry");
+        IssuedReminderLine.SetFilter("Entry No.", '<>%1', 0);
+        if IssuedReminderLine.FindSet() then
+            repeat
+                if CustLedgEntry.get(IssuedReminderLine."Entry No.") then begin
+                    IssuedReminderLine."KVSPSAJob No." := CustLedgEntry."KVSPSAJob No.";
+                    IssuedReminderLine.Modify(false);
+                end;
+            Until IssuedReminderLine.Next() = 0;
+
+        IssuedReminderLine.SetRange("Entry No.");
+        IssuedReminderLine.SetFilter("Document No.", '<>%1', '');
+        IssuedReminderLine.SetFilter("Document Type", '<>%1', 0);
+        if IssuedReminderLine.FindSet() then
+            repeat
+                CustLedgEntry.Reset();
+                CustLedgEntry.SetRange("Document Type", IssuedReminderLine."Document Type");
+                CustLedgEntry.SetRange("Document No.", IssuedReminderLine."Document No.");
+                if CustLedgEntry.get(IssuedReminderLine."Entry No.") then begin
+                    IssuedReminderLine."KVSPSAJob No." := CustLedgEntry."KVSPSAJob No.";
+                    IssuedReminderLine.Modify(false);
+                end;
+            Until IssuedReminderLine.Next() = 0;
     end;
 }
