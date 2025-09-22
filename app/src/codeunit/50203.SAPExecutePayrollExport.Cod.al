@@ -9,7 +9,7 @@ codeunit 50203 "HISSAP Execute Payroll Export"
     procedure ExportPayrollData(AccUnitPar: Code[10]; DatePar: Text; var ExportPayrollDataVar: XmlPort "HISExport Payroll Data"): Boolean
     var
         SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
-        SAPPayrollDataExpBufferLoc: Record "SAP Payroll Data Exp. Buffer";
+        SAPPayrollDataExpBufferLoc: Record HISSAPPayrollDataExpBuffer;
         DateLoc: Date;
         DayLoc: Integer;
         MonthLoc: Integer;
