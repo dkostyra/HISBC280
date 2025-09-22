@@ -188,6 +188,7 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
                         Job: Record Job;
                         JobPSPLine: Record KVSPSAJobPSPLine;
                         HandymanMgt: Codeunit "HISExport Job To Handyman";
+                        PSPExportedLbl: Label 'PSP Lines exported to Handyman';
                     begin
                         if not Job.Get(Rec."Job No.") then
                             exit;
@@ -200,6 +201,8 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
                             repeat
                                 HandymanMgt.ExportToHandyman(JobPSPLine, Job);
                             until JobPSPLine.Next() = 0;
+                        if GuiAllowed then
+                            Message(PSPExportedLbl);
                     end;
 
                 }

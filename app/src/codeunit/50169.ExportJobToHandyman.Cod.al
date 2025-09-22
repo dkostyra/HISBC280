@@ -231,9 +231,6 @@ codeunit 50169 "HISExport Job To Handyman"
             HMAPIMgmtCu.ReleaseAccessToken(apiAccessTokenLOC, httpResponseStatusCodeLOC, errTxtLOC);
             if httpResponseStatusCodeLOC <> 200 then
                 Error(errorWhileTokenReleaseLbl, httpResponseStatusCodeLOC, errTxtLOC);
-
-            if GuiAllowed then
-                Message(ProjectExportedLbl);
         end;
 
     end;

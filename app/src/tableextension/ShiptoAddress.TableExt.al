@@ -13,7 +13,7 @@ tableextension 50073 "HISShip-to Address" extends "Ship-to Address"
             begin
                 if xRec."HISInstallation Site" = true then
                     exit;
-                if (Rec.Address = '') or (Rec."Address 2" = '') or (Rec.City = '') or (Rec."Post Code" = '') or (Rec."Country/Region Code" = '') then
+                if (Rec.Address = '') or (Rec.City = '') or (Rec."Post Code" = '') or (Rec."Country/Region Code" = '') then
                     Error(MandatoryFieldsEmptyErrorLbl);
             end;
         }

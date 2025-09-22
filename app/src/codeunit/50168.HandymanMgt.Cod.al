@@ -258,6 +258,7 @@ codeunit 50168 HISHandymanMgt
         JobPSPLine: Record KVSPSAJobPSPLine;
         Item: Record Item;
         WorkPackageMapping: Record HISHandymanWorkPackageMapping;
+        Location: Record Location;
         JobJnlPostLine: Codeunit "Job Jnl.-Post Line";
     begin
         if InbOrderMaterialLine.ItemNo = MiscellaneousItem then begin
@@ -269,6 +270,7 @@ codeunit 50168 HISHandymanMgt
             GetJobPSPLine(JobPSPLine, Job."No.", WorkPackageMapping."Work Package", InboundOrderHeader, true);
         end;
         Item.Get(InbOrderMaterialLine.ItemNo);
+        Location.Get(CopyStr(InbOrderMaterialLine.StoreNo, 1, MaxStrLen(Location.Code)));
 
         JobJournalLine.Init();
         if InbOrderMaterialLine.ItemNo = MiscellaneousItem then
@@ -286,13 +288,14 @@ codeunit 50168 HISHandymanMgt
         JobJournalLine."KVSPSAEfficiency Date" := InbOrderMaterialLine.Date3;
         JobJournalLine.Type := JobJournalLine.Type::Item;
         JobJournalLine.Validate("No.", InbOrderMaterialLine.ItemNo);
+        JobJournalLine.Validate("Location Code", CopyStr(InbOrderMaterialLine.StoreNo, 1, MaxStrLen(JobJournalLine."Location Code")));
+        if Location."Bin Mandatory" then
+            JobJournalLine.Validate("Bin Code", CopyStr(InbOrderMaterialLine.Bin, 1, MaxStrLen(JobJournalLine."Bin Code")));
         JobJournalLine.Validate(Quantity, InbOrderMaterialLine.Quantity);
-        JobJournalLine.Validate("Unit Price", InbOrderMaterialLine.CustomerPrice);
+        JobJournalLine.Validate("Unit of Measure Code", Item."Base Unit of Measure");
         if InbOrderMaterialLine.ItemNo = MiscellaneousItem then
             JobJournalLine.Validate("Unit Cost (LCY)", 0);
-        JobJournalLine."Unit of Measure Code" := Item."Base Unit of Measure";
-        JobJournalLine.Validate("Location Code", CopyStr(InbOrderMaterialLine.StoreNo, 1, MaxStrLen(JobJournalLine."Location Code")));
-        JobJournalLine."Bin Code" := CopyStr(InbOrderMaterialLine.Bin, 1, MaxStrLen(JobJournalLine."Bin Code"));
+        JobJournalLine.Validate("Unit Price", InbOrderMaterialLine.CustomerPrice);
         JobJournalLine.Description := CopyStr(InbOrderMaterialLine.Description3, 1, MaxStrLen(JobJournalLine.Description));
         CalculateDimensionsForJobJournalLine(JobJournalLine);
         JobJnlPostLine.Run(JobJournalLine);
@@ -306,11 +309,13 @@ codeunit 50168 HISHandymanMgt
         JobBudgetLine: Record "KVSPSA Job Budget Line";
         JobJournalLine: Record "Job Journal Line";
         Item: Record Item;
+        Location: Record Location;
         JobJnlPostLine: Codeunit "Job Jnl.-Post Line";
     begin
         JobBudgetLine.SetRange("To-Do No.", InbOrderMaterialLine.Phase);
         JobBudgetLine.FindFirst();
         Item.Get(InbOrderMaterialLine.ItemNo);
+        Location.Get(CopyStr(InbOrderMaterialLine.StoreNo, 1, MaxStrLen(Location.Code)));
 
         JobJournalLine.Init();
         JobJournalLine."Entry Type" := JobJournalLine."Entry Type"::Usage;
@@ -326,11 +331,12 @@ codeunit 50168 HISHandymanMgt
         JobJournalLine."KVSPSAEfficiency Date" := InbOrderMaterialLine.Date3;
         JobJournalLine.Type := JobJournalLine.Type::Item;
         JobJournalLine.Validate("No.", InbOrderMaterialLine.ItemNo);
-        JobJournalLine.Validate(Quantity, InbOrderMaterialLine.Quantity);
-        JobJournalLine.Validate("Unit Price", InbOrderMaterialLine.CustomerPrice);
-        JobJournalLine."Unit of Measure Code" := Item."Base Unit of Measure";
         JobJournalLine.Validate("Location Code", CopyStr(InbOrderMaterialLine.StoreNo, 1, MaxStrLen(JobJournalLine."Location Code")));
-        JobJournalLine."Bin Code" := CopyStr(InbOrderMaterialLine.Bin, 1, MaxStrLen(JobJournalLine."Bin Code"));
+        if Location."Bin Mandatory" then
+            JobJournalLine.Validate("Bin Code", CopyStr(InbOrderMaterialLine.Bin, 1, MaxStrLen(JobJournalLine."Bin Code")));
+        JobJournalLine.Validate(Quantity, InbOrderMaterialLine.Quantity);
+        JobJournalLine.Validate("Unit of Measure Code", Item."Base Unit of Measure");
+        JobJournalLine.Validate("Unit Price", InbOrderMaterialLine.CustomerPrice);
         JobJournalLine.Description := CopyStr(InbOrderMaterialLine.Description3, 1, MaxStrLen(JobJournalLine.Description));
         CalculateDimensionsForJobJournalLine(JobJournalLine);
         JobJnlPostLine.Run(JobJournalLine);
