@@ -111,21 +111,22 @@ codeunit 50148 HISSalesInvoiceEventSub
     var
         PaymentTerms: Record "Payment Terms";
         TempCustLedgerEntry: Record "Cust. Ledger Entry" temporary;
-        AdvNetTotal: Decimal;
-        AdvGrossTotal: Decimal;
+        AdvTotal: Decimal;
+        AdvTotalInclVAT: Decimal;
         IsHandled2: Boolean;
     begin
         // Calc Total for Payment Terms
         DocumentHeader.CalcFields("KVSADVPrint Closing Invoice");
         if DocumentHeader."KVSADVPrint Closing Invoice" then
-            if CollectAdvCustLedgerEntries(TempCustLedgerEntry, DocumentHeader, AdvNetTotal, AdvGrossTotal) then
-                KVSKBADocumentHeaderBuffer."Total incl.VAT" -= AdvGrossTotal;
+            if CollectAdvCustLedgerEntriesClosingInv(TempCustLedgerEntry, DocumentHeader, AdvTotal, AdvTotalInclVAT) then
+                KVSKBADocumentHeaderBuffer."Total incl.VAT" -= AdvTotalInclVAT;
+
+        // print modified Payment Terms
         HISMasterDocReportMgt.AddPaymentTermsExtended(KVSKBADocumentHeaderBuffer, PaymentTerms, IsHandled2, DocumentHeader."Payment Terms Code", DocumentHeader."Language Code", DocumentHeader."Due Date", DocumentHeader."Pmt. Discount Date", KVSKBAMasterDoc);
 
         //SkipVATSpecVerification := true; // uncomment to force VAT Spec
-        //if HISMasterDocSingleInstMgt.GetShowAdvance() and
         if DocumentHeader."KVSADVPrint Closing Invoice" then
-            UpdateVATSpec(DocumentHeader, TempVATAmountLine);
+            UpdateVATSpec(TempCustLedgerEntry, DocumentHeader, TempVATAmountLine);
     end;
 
 
@@ -248,17 +249,17 @@ codeunit 50148 HISSalesInvoiceEventSub
     local procedure AddAdvPaymentsList(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentHeader: Record "Sales Invoice Header"; var MasterDoc: Codeunit KVSKBAMasterDoc)
     var
         TempCustLedgerEntry: Record "Cust. Ledger Entry" temporary;
-        AdvNetTotal: Decimal;
-        AdvGrossTotal: Decimal;
+        AdvTotal: Decimal;
+        AdvTotalInclVAT: Decimal;
     begin
         // Add Prepayments List
-        if CollectAdvCustLedgerEntries(TempCustLedgerEntry, DocumentHeader, AdvNetTotal, AdvGrossTotal) then
+        if CollectAdvCustLedgerEntries(TempCustLedgerEntry, DocumentHeader, AdvTotal, AdvTotalInclVAT) then
             if TempCustLedgerEntry.FindSet(false) then
                 repeat
                     TempCustLedgerEntry.CalcFields(Amount, "KVSADVNet Amount");
                     HISMasterDocReportMgt.AddHISAdvPaymentLine(MasterDoc, DocumentHeaderBuffer,
-                        HISMasterDocReportMgt.FormatAmount(AdvNetTotal, DocumentHeader."Currency Code"),
-                        HISMasterDocReportMgt.FormatAmount(AdvGrossTotal, DocumentHeader."Currency Code"),
+                        HISMasterDocReportMgt.FormatAmount(AdvTotal, DocumentHeader."Currency Code"),
+                        HISMasterDocReportMgt.FormatAmount(AdvTotalInclVAT, DocumentHeader."Currency Code"),
                         Format(TempCustLedgerEntry."Posting Date"),
                         TempCustLedgerEntry."Document No.",
                         HISMasterDocReportMgt.FormatAmount(TempCustLedgerEntry."KVSADVNet Amount", DocumentHeader."Currency Code"),
@@ -268,7 +269,7 @@ codeunit 50148 HISSalesInvoiceEventSub
                 until TempCustLedgerEntry.Next() = 0;
     end;
 
-    local procedure CollectAdvCustLedgerEntries(var TempCustLedgerEntry: Record "Cust. Ledger Entry" temporary; DocumentHeader: Record "Sales Invoice Header"; var AdvNetTotal: Decimal; var AdvGrossTotal: Decimal): Boolean
+    local procedure CollectAdvCustLedgerEntries(var TempCustLedgerEntry: Record "Cust. Ledger Entry" temporary; DocumentHeader: Record "Sales Invoice Header"; var AdvTotal: Decimal; var AdvTotalInclVAT: Decimal): Boolean
     var
         Job: Record Job;
         CustLedgerEntry: Record "Cust. Ledger Entry";
@@ -290,8 +291,36 @@ codeunit 50148 HISSalesInvoiceEventSub
                     CustLedgerEntry.CalcFields(Amount, "KVSADVNet Amount");
                     TempCustLedgerEntry := CustLedgerEntry;
                     TempCustLedgerEntry.Insert();
-                    AdvGrossTotal += CustLedgerEntry.Amount;
-                    AdvNetTotal += CustLedgerEntry."KVSADVNet Amount";
+                    AdvTotalInclVAT += CustLedgerEntry.Amount;
+                    AdvTotal += CustLedgerEntry."KVSADVNet Amount";
+                until CustLedgerEntry.Next() = 0;
+        end;
+        exit(not TempCustLedgerEntry.IsEmpty());
+    end;
+
+    local procedure CollectAdvCustLedgerEntriesClosingInv(var TempCustLedgerEntry: Record "Cust. Ledger Entry" temporary; DocumentHeader: Record "Sales Invoice Header"; var AdvTotal: Decimal; var AdvTotalInclVAT: Decimal): Boolean
+    var
+        Job: Record Job;
+        CustLedgerEntry: Record "Cust. Ledger Entry";
+    begin
+        // Collect prepayment entries
+        TempCustLedgerEntry.DeleteAll(false);
+        Clear(TempCustLedgerEntry);
+        if Job.Get(DocumentHeader."KVSPSAJob No.") then begin
+            CustLedgerEntry.Reset();
+            CustLedgerEntry.SetCurrentKey("Customer No.", "KVSADVAdvance Document Type", KVSADVAdvance, "KVSPSAJob No.", "Posting Date");
+            CustLedgerEntry.SetRange("Customer No.", DocumentHeader."Bill-to Customer No.");
+            CustLedgerEntry.SetRange("KVSADVAdvance Document Type", CustLedgerEntry."KVSADVAdvance Document Type"::"AdvClos. Credit Memo");
+            CustLedgerEntry.SetRange("KVSPSAJob No.", Job."No.");
+            CustLedgerEntry.SetFilter("Posting Date", '..%1', DocumentHeader."Posting Date");
+
+            if CustLedgerEntry.Find('-') then
+                repeat
+                    CustLedgerEntry.CalcFields(Amount, "KVSADVNet Amount");
+                    TempCustLedgerEntry := CustLedgerEntry;
+                    TempCustLedgerEntry.Insert();
+                    AdvTotalInclVAT -= CustLedgerEntry.Amount;
+                    AdvTotal -= CustLedgerEntry."KVSADVNet Amount";
                 until CustLedgerEntry.Next() = 0;
         end;
         exit(not TempCustLedgerEntry.IsEmpty());
@@ -315,16 +344,11 @@ codeunit 50148 HISSalesInvoiceEventSub
     end;
 
 #pragma warning disable AL0432
-    local procedure UpdateVATSpec(var DocumentHeader: Record "Sales Invoice Header"; var TempVATAmountLine: Record "VAT Amount Line" temporary)
+    local procedure UpdateVATSpec(var TempCustLedgerEntry: Record "Cust. Ledger Entry" temporary; var DocumentHeader: Record "Sales Invoice Header"; var TempVATAmountLine: Record "VAT Amount Line" temporary)
 #pragma warning restore AL0432
     var
-        TempSalesInvoiceHeader: Record "Sales Invoice Header" temporary;
         TempSalesCrMemoHeader: Record "Sales Cr.Memo Header" temporary;
-        SalesInvoiceLine: Record "Sales Invoice Line";
         SalesCrMemoLine: Record "Sales Cr.Memo Line";
-        TempCustLedgerEntry: Record "Cust. Ledger Entry" temporary;
-        AdvNetTotal: Decimal;
-        AdvGrossTotal: Decimal;
     begin
         // Add Prepayments VAT Lines to VAT Spec
 
@@ -332,74 +356,42 @@ codeunit 50148 HISSalesInvoiceEventSub
         if not DocumentHeader."KVSADVPrint Closing Invoice" then
             exit;
 
-        if CollectAdvCustLedgerEntries(TempCustLedgerEntry, DocumentHeader, AdvNetTotal, AdvGrossTotal) then
-            if TempCustLedgerEntry.FindSet(false) then begin
+        if TempCustLedgerEntry.FindSet(false) then begin
+            // Collect CrMemos
+            repeat
+                case TempCustLedgerEntry."Document Type" of
+                    TempCustLedgerEntry."Document Type"::"Credit Memo":
+                        if not TempSalesCrMemoHeader.Get(TempCustLedgerEntry."Document No.") then begin
+                            TempSalesCrMemoHeader."No." := TempCustLedgerEntry."Document No.";
+                            TempSalesCrMemoHeader.Insert(false);
+                        end;
+                end;
+            until TempCustLedgerEntry.Next() = 0;
 
-                // Collect Invoices (+CrMemos)
+            // Search for corresponding cr. memo lines and add to VAT Spec
+            TempSalesCrMemoHeader.Reset();
+            if TempSalesCrMemoHeader.FindSet(false) then
                 repeat
-                    case TempCustLedgerEntry."Document Type" of
-                        TempCustLedgerEntry."Document Type"::Invoice:
-                            if not TempSalesInvoiceHeader.Get(TempCustLedgerEntry."Document No.") then begin
-                                TempSalesInvoiceHeader."No." := TempCustLedgerEntry."Document No.";
-                                TempSalesInvoiceHeader.Insert(false);
+                    SalesCrMemoLine.Reset();
+                    SalesCrMemoLine.SetRange("Document No.", TempSalesCrMemoHeader."No.");
+                    if SalesCrMemoLine.Findset(false) then
+                        repeat
+                            if SalesCrMemoLine."VAT Identifier" <> '' then begin
+                                TempVATAmountLine."VAT Identifier" := SalesCrMemoLine."VAT Identifier";
+                                TempVATAmountLine."VAT Calculation Type" := SalesCrMemoLine."VAT Calculation Type";
+                                TempVATAmountLine."Tax Group Code" := SalesCrMemoLine."Tax Group Code";
+                                TempVATAmountLine."VAT %" := SalesCrMemoLine."VAT %";
+                                TempVATAmountLine."VAT Base" := -SalesCrMemoLine.Amount;
+                                TempVATAmountLine."Amount Including VAT" := -SalesCrMemoLine."Amount Including VAT";
+                                TempVATAmountLine."Line Amount" := -SalesCrMemoLine.Amount;   // "Line Amount" LineAmount ist in der Gutschrift mit VAT !!!
+                                                                                              // if SalesInvoiceLine."Allow Invoice Disc." then
+                                TempVATAmountLine."Inv. Disc. Base Amount" := -SalesCrMemoLine.Amount;   // "Line Amount" LineAmount ist in der Gutschrift mit VAT !!!
+                                TempVATAmountLine."Invoice Discount Amount" := -SalesCrMemoLine."Inv. Discount Amount";
+                                TempVATAmountLine."VAT Clause Code" := SalesCrMemoLine."VAT Clause Code";
+                                TempVATAmountLine.InsertLine();
                             end;
-                        TempCustLedgerEntry."Document Type"::"Credit Memo":
-                            if not TempSalesCrMemoHeader.Get(TempCustLedgerEntry."Document No.") then begin
-                                TempSalesCrMemoHeader."No." := TempCustLedgerEntry."Document No.";
-                                TempSalesCrMemoHeader.Insert(false);
-                            end;
-                    end;
-                until TempCustLedgerEntry.Next() = 0;
-
-                // Search for corresponding invoice lines and add to VAT Spec
-                TempSalesInvoiceHeader.Reset();
-                if TempSalesInvoiceHeader.FindSet(false) then
-                    repeat
-                        SalesInvoiceLine.Reset();
-                        SalesInvoiceLine.SetRange("Document No.", TempSalesInvoiceHeader."No.");
-                        if SalesInvoiceLine.Findset(false) then
-                            repeat
-                                if SalesInvoiceLine."VAT Identifier" <> '' then begin
-                                    TempVATAmountLine."VAT Identifier" := SalesInvoiceLine."VAT Identifier";
-                                    TempVATAmountLine."VAT Calculation Type" := SalesInvoiceLine."VAT Calculation Type";
-                                    TempVATAmountLine."Tax Group Code" := SalesInvoiceLine."Tax Group Code";
-                                    TempVATAmountLine."VAT %" := SalesInvoiceLine."VAT %";
-                                    TempVATAmountLine."VAT Base" := -SalesInvoiceLine.Amount;
-                                    TempVATAmountLine."Amount Including VAT" := -SalesInvoiceLine."Amount Including VAT";
-                                    TempVATAmountLine."Line Amount" := -SalesInvoiceLine."Line Amount";
-                                    // if SalesInvoiceLine."Allow Invoice Disc." then
-                                    TempVATAmountLine."Inv. Disc. Base Amount" := -SalesInvoiceLine."Line Amount";
-                                    TempVATAmountLine."Invoice Discount Amount" := -SalesInvoiceLine."Inv. Discount Amount";
-                                    TempVATAmountLine."VAT Clause Code" := SalesInvoiceLine."VAT Clause Code";
-                                    TempVATAmountLine.InsertLine();
-                                end;
-                            until SalesInvoiceLine.Next() = 0;
-                    until TempSalesInvoiceHeader.Next() = 0;
-
-                // Search for corresponding cr. memo lines and add to VAT Spec
-                TempSalesCrMemoHeader.Reset();
-                if TempSalesCrMemoHeader.FindSet(false) then
-                    repeat
-                        SalesCrMemoLine.Reset();
-                        SalesCrMemoLine.SetRange("Document No.", TempSalesCrMemoHeader."No.");
-                        if SalesCrMemoLine.Findset(false) then
-                            repeat
-                                if SalesCrMemoLine."VAT Identifier" <> '' then begin
-                                    TempVATAmountLine."VAT Identifier" := SalesCrMemoLine."VAT Identifier";
-                                    TempVATAmountLine."VAT Calculation Type" := SalesCrMemoLine."VAT Calculation Type";
-                                    TempVATAmountLine."Tax Group Code" := SalesCrMemoLine."Tax Group Code";
-                                    TempVATAmountLine."VAT %" := SalesCrMemoLine."VAT %";
-                                    TempVATAmountLine."VAT Base" := SalesCrMemoLine.Amount;
-                                    TempVATAmountLine."Amount Including VAT" := SalesCrMemoLine."Amount Including VAT";
-                                    TempVATAmountLine."Line Amount" := SalesCrMemoLine.Amount;   // "Line Amount" LineAmount ist in der Gutschrift mit VAT !!!
-                                    // if SalesInvoiceLine."Allow Invoice Disc." then
-                                    TempVATAmountLine."Inv. Disc. Base Amount" := SalesCrMemoLine.Amount;   // "Line Amount" LineAmount ist in der Gutschrift mit VAT !!!
-                                    TempVATAmountLine."Invoice Discount Amount" := SalesCrMemoLine."Inv. Discount Amount";
-                                    TempVATAmountLine."VAT Clause Code" := SalesCrMemoLine."VAT Clause Code";
-                                    TempVATAmountLine.InsertLine();
-                                end;
-                            until SalesCrMemoLine.Next() = 0;
-                    until TempSalesCrMemoHeader.Next() = 0;
-            end;
+                        until SalesCrMemoLine.Next() = 0;
+                until TempSalesCrMemoHeader.Next() = 0;
+        end;
     end;
 }
