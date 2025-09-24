@@ -24,8 +24,10 @@ codeunit 50123 HISUpdateNonstockFrExcelImport
             end;
         end;
         NonstockItem.ModifyAll(HISTreated, true);
+        Commit();
         Rec.LockTable();
         UpdateNonstockItemFromImport(Rec);
+        Commit;
         Rec.SetRange(HISTreated, true);
         Rec.DeleteAll();
     end;
@@ -74,7 +76,7 @@ codeunit 50123 HISUpdateNonstockFrExcelImport
 
     local procedure GetNonstockItem(var NonstockItem: Record "Nonstock Item"; VendorNo: Code[20]; VendorItemNo: Text): Boolean
     begin
-        NonstockItem.SetCurrentKey("Vendor No.", "Vendor Item No.");
+        NonstockItem.SetCurrentKey("Vendor Item No.", "Vendor No.");
         NonstockItem.SetRange("Vendor Item No.", VendorItemNo);
         NonstockItem.SetRange("Vendor No.", VendorNo);
         exit(NonstockItem.FindFirst());
@@ -130,7 +132,7 @@ codeunit 50123 HISUpdateNonstockFrExcelImport
         if ImpNonstock.HISGTIN <> '' then
             NonstockItem.HISGTIN := ImpNonstock.HISGTIN;
 
-        NonstockItem.Modify();
+        NonstockItem.Modify(false);
     end;
 
     local procedure UpdateNonstockItemFromImport(var ImpNonstock: Record HISNonstockItemImport)
@@ -149,6 +151,7 @@ codeunit 50123 HISUpdateNonstockFrExcelImport
             window.Open(WindowLbl);
             window.Update(2, NoOfRecords);
         end;
+        ImpNonstock.SetCurrentKey(HISTreated);
         ImpNonstock.SetRange(HISTreated, false);
         if ImpNonstock.FindSet() then
             repeat

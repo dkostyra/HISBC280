@@ -18313,10 +18313,10 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPostedSalesshipment - Control HISShippinginformation - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 1842652821 - Control 60103446 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3373253667">
+        <trans-unit id="PageExtension 1842652821 - Control 1306408678 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3373253667">
           <source>Pallet allocation</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPostedSalesshipment - Control HISPalletallocation - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPostedSalesshipment - Control HISPostPalletallocation - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 2238956492 - Action 1364969685 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1840709038">
           <source>New Audit</source>

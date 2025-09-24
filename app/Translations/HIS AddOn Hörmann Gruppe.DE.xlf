@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
   <file datatype="xml" source-language="en-US" target-language="de-DE" original="HIS AddOn Hörmann Gruppe.g.xlf">
     <body>
@@ -21579,6 +21579,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPLineswithBudget - Action HISExportToHandyman - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 252783617 - Action 3545464831 - Method 1377591017 - NamedType 2297568568" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 252783617">
+          <source>PSP Lines exported to Handyman</source>
+          <target>PSP-Zeilen wurden an Handyman exportiert</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPLineswithBudget - Action HISExportToHandyman - Method OnAction - NamedType PSPExportedLbl</note>
+        </trans-unit>
         <trans-unit id="PageExtension 252783617 - Action 3893114503 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 543289583">
           <source>Job Costs</source>
           <target>Projektkosten</target>
@@ -21969,11 +21975,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPostedSalesshipment - Control HISShippinginformation - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 1842652821 - Control 60103446 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3373253667">
+        <trans-unit id="PageExtension 1842652821 - Control 1306408678 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3373253667">
           <source>Pallet allocation</source>
           <target>Palettenzuordnung</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPostedSalesshipment - Control HISPalletallocation - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPostedSalesshipment - Control HISPostPalletallocation - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 2238956492 - Action 1364969685 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1840709038">
           <source>New Audit</source>
@@ -30128,12 +30134,6 @@
           <target>Budgetzeilen mit unterschiedlichen Lieferorten können nicht in einem Schritt erstellt werden. Bitte benutzen Sie die Funktion für jeden Lieferort</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISPSACreatePurchaseDocFromPSP - Change KVSPSA Job Budget Line - Method OnAfterPreDataItem - NamedType UseActionPerShippingLociationErr</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 252783617 - Action 3545464831 - Method 1377591017 - NamedType 2297568568" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 252783617">
-          <source>PSP Lines exported to Handyman</source>
-          <target>PSP-Zeilen wurden an Handyman exportiert</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPLineswithBudget - Action HISExportToHandyman - Method OnAction - NamedType PSPExportedLbl</note>
         </trans-unit>
       </group>
     </body>
