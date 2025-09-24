@@ -27,7 +27,7 @@ codeunit 50123 HISUpdateNonstockFrExcelImport
         Commit();
         Rec.LockTable();
         UpdateNonstockItemFromImport(Rec);
-        Commit;
+        Commit();
         Rec.SetRange(HISTreated, true);
         Rec.DeleteAll();
     end;
@@ -51,6 +51,7 @@ codeunit 50123 HISUpdateNonstockFrExcelImport
     */
     local procedure CreateNonstockItem(var ImpNonstock: Record HISNonstockItemImport; NonstockItem: Record "Nonstock Item")
     begin
+        NonstockItem.Reset();
         NonstockItem.Init();
         NonstockItem.TransferFields(ImpNonstock, true);
         NonstockItem.HISTreated := false;
@@ -76,6 +77,7 @@ codeunit 50123 HISUpdateNonstockFrExcelImport
 
     local procedure GetNonstockItem(var NonstockItem: Record "Nonstock Item"; VendorNo: Code[20]; VendorItemNo: Text): Boolean
     begin
+        NonstockItem.Reset();
         NonstockItem.SetCurrentKey("Vendor Item No.", "Vendor No.");
         NonstockItem.SetRange("Vendor Item No.", VendorItemNo);
         NonstockItem.SetRange("Vendor No.", VendorNo);
@@ -105,7 +107,7 @@ codeunit 50123 HISUpdateNonstockFrExcelImport
             NonstockItem."Unit Price" := ImpNonstock."Unit Price";
         NonstockItem.HISTreated := false;
         if PriceOnly then begin
-            NonstockItem.Modify();
+            NonstockItem.Modify(false);
             exit;
         end;
 
@@ -153,27 +155,29 @@ codeunit 50123 HISUpdateNonstockFrExcelImport
         end;
         ImpNonstock.SetCurrentKey(HISTreated);
         ImpNonstock.SetRange(HISTreated, false);
-        if ImpNonstock.FindSet() then
+        if ImpNonstock.FindSet() then begin
             repeat
                 MyCounter += 1;
                 CommitCounter += 1;
                 if GuiAllowed then
                     window.Update(1, MyCounter);
-                NonstockItem.Reset();
-                Clear(NonstockItem);
+
                 if GetNonstockItem(NonstockItem, ImpNonstock."Vendor No.", ImpNonstock."Vendor Item No.") then
                     UpdateNonstockItem(ImpNonstock, NonstockItem, NonstockItemSetup."HISUpdate Price only")
                 else
                     CreateNonstockItem(ImpNonstock, NonstockItem);
                 if NonstockItemSetup."HISConnect Item" then
                     GetItemNoFromExistigItem(NonstockItem);
-                ImpNonstock.HISTreated := true;
-                ImpNonstock.Modify();
+                //ImpNonstock.HISTreated := true;
+                //ImpNonstock.Modify();
                 if CommitCounter = 1000 then begin
                     Commit();
                     CommitCounter := 0;
                 end;
             until ImpNonstock.Next() = 0;
+            ImpNonstock.SetRange(HISTreated);
+            ImpNonstock.ModifyAll(HISTreated, true);
+        end;
         if GuiAllowed then
             window.Close();
         if NonstockItemSetup."HISImport Price List update" then
