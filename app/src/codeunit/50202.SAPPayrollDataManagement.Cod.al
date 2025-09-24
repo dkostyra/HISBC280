@@ -5,70 +5,70 @@ codeunit 50202 "HISSAP Payroll Data Management"
 
     internal procedure FillAndPostGenJnlLine(DocumentNoPar: Code[20]; ReversePar: Boolean)
     var
-        GenJournalBatchLoc: Record "Gen. Journal Batch";
-        GenJournalLineLoc: Record "Gen. Journal Line";
-        SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
-        OPplusPmtSetupLoc: Record "OPP Payment Export Setup";
-        VendorLedgerEntryLoc: Record "Vendor Ledger Entry";
-        LineNoLoc: Integer;
+        GenJournalBatch: Record "Gen. Journal Batch";
+        GenJournalLine: Record "Gen. Journal Line";
+        SAPInterfaceSetup: Record "HISSAP Interface Setup";
+        OPplusPmtSetup: Record "OPP Payment Export Setup";
+        VendorLedgerEntry: Record "Vendor Ledger Entry";
+        LineNo: Integer;
         C_PmtFrom: Label 'Payment from:';
         C_RefundFrom: Label 'Refund from: ';
     begin
-        OPplusPmtSetupLoc.Get();
-        SAPInterfaceSetupLoc.Get();
-        SAPInterfaceSetupLoc.TestField("Jnl. Tmp. Name f. bal. Vend.");
-        SAPInterfaceSetupLoc.TestField("Jnl. Batch f. bal. Vend");
-        GenJournalBatchLoc.Get(SAPInterfaceSetupLoc."Jnl. Tmp. Name f. bal. Vend.", SAPInterfaceSetupLoc."Jnl. Batch f. bal. Vend");
-        GenJournalLineLoc.SetRange("Journal Batch Name", SAPInterfaceSetupLoc."Jnl. Batch f. bal. Vend");
-        GenJournalLineLoc.SetRange("Journal Template Name", SAPInterfaceSetupLoc."Jnl. Tmp. Name f. bal. Vend.");
-        if GenJournalLineLoc.FindLast() then
-            LineNoLoc := GenJournalLineLoc."Line No." + 10000
+        OPplusPmtSetup.Get();
+        SAPInterfaceSetup.Get();
+        SAPInterfaceSetup.TestField("Jnl. Tmp. Name f. bal. Vend.");
+        SAPInterfaceSetup.TestField("Jnl. Batch f. bal. Vend");
+        GenJournalBatch.Get(SAPInterfaceSetup."Jnl. Tmp. Name f. bal. Vend.", SAPInterfaceSetup."Jnl. Batch f. bal. Vend");
+        GenJournalLine.SetRange("Journal Batch Name", SAPInterfaceSetup."Jnl. Batch f. bal. Vend");
+        GenJournalLine.SetRange("Journal Template Name", SAPInterfaceSetup."Jnl. Tmp. Name f. bal. Vend.");
+        if GenJournalLine.FindLast() then
+            LineNo := GenJournalLine."Line No." + 10000
         else
-            LineNoLoc := 10000;
+            LineNo := 10000;
 
-        GenJournalLineLoc.Reset();
-        VendorLedgerEntryLoc.SetRange("Document No.", DocumentNoPar);
-        VendorLedgerEntryLoc.SetRange(Open, true);
-        VendorLedgerEntryLoc.SetAutoCalcFields("Remaining Amount");
-        if VendorLedgerEntryLoc.FindFirst() then begin
-            GenJournalLineLoc.Init();
-            GenJournalLineLoc.SetSuppressCommit := true;
-            GenJournalLineLoc."Journal Template Name" := SAPInterfaceSetupLoc."Jnl. Tmp. Name f. bal. Vend.";
-            GenJournalLineLoc."Journal Batch Name" := SAPInterfaceSetupLoc."Jnl. Batch f. bal. Vend";
-            GenJournalLineLoc."Line No." := LineNoLoc;
-            GenJournalLineLoc."Posting Date" := VendorLedgerEntryLoc."Posting Date";
-            GenJournalLineLoc."Document Date" := VendorLedgerEntryLoc."Document Date";
-            GenJournalLineLoc."Account Type" := GenJournalLineLoc."Account Type"::Vendor;
-            GenJournalLineLoc.Validate("Account No.", VendorLedgerEntryLoc."Vendor No.");
-            GenJournalLineLoc."Document No." := VendorLedgerEntryLoc."Document No.";
+        GenJournalLine.Reset();
+        VendorLedgerEntry.SetRange("Document No.", DocumentNoPar);
+        VendorLedgerEntry.SetRange(Open, true);
+        VendorLedgerEntry.SetAutoCalcFields("Remaining Amount");
+        if VendorLedgerEntry.FindFirst() then begin
+            GenJournalLine.Init();
+            GenJournalLine.SetSuppressCommit := true;
+            GenJournalLine."Journal Template Name" := SAPInterfaceSetup."Jnl. Tmp. Name f. bal. Vend.";
+            GenJournalLine."Journal Batch Name" := SAPInterfaceSetup."Jnl. Batch f. bal. Vend";
+            GenJournalLine."Line No." := LineNo;
+            GenJournalLine."Posting Date" := VendorLedgerEntry."Posting Date";
+            GenJournalLine."Document Date" := VendorLedgerEntry."Document Date";
+            GenJournalLine."Account Type" := GenJournalLine."Account Type"::Vendor;
+            GenJournalLine.Validate("Account No.", VendorLedgerEntry."Vendor No.");
+            GenJournalLine."Document No." := VendorLedgerEntry."Document No.";
             if ReversePar then begin
-                GenJournalLineLoc.Validate("Document Type", GenJournalLineLoc."Document Type"::Refund);
-                GenJournalLineLoc.Validate("Applies-to Doc. Type", GenJournalLineLoc."Applies-to Doc. Type"::"Credit Memo");
-                GenJournalLineLoc.Description := C_RefundFrom + Format(VendorLedgerEntryLoc."Posting Date");
+                GenJournalLine.Validate("Document Type", GenJournalLine."Document Type"::Refund);
+                GenJournalLine.Validate("Applies-to Doc. Type", GenJournalLine."Applies-to Doc. Type"::"Credit Memo");
+                GenJournalLine.Description := C_RefundFrom + Format(VendorLedgerEntry."Posting Date");
             end else begin
-                GenJournalLineLoc.Validate("Document Type", GenJournalLineLoc."Document Type"::Payment);
-                GenJournalLineLoc.Validate("Applies-to Doc. Type", GenJournalLineLoc."Applies-to Doc. Type"::Invoice);
-                GenJournalLineLoc.Description := C_PmtFrom + Format(VendorLedgerEntryLoc."Posting Date");
+                GenJournalLine.Validate("Document Type", GenJournalLine."Document Type"::Payment);
+                GenJournalLine.Validate("Applies-to Doc. Type", GenJournalLine."Applies-to Doc. Type"::Invoice);
+                GenJournalLine.Description := C_PmtFrom + Format(VendorLedgerEntry."Posting Date");
             end;
-            GenJournalLineLoc.Validate(Amount, -VendorLedgerEntryLoc."Remaining Amount");
-            GenJournalLineLoc.Validate("Applies-to Doc. No.", VendorLedgerEntryLoc."Document No.");
-            GenJournalLineLoc."Due Date" := CalcDate(OPplusPmtSetupLoc."Pmt. Interval Due Date", WorkDate());
-            GenJournalLineLoc."External Document No." := VendorLedgerEntryLoc."Document No.";
-            GenJournalLineLoc.Validate("Currency Code", VendorLedgerEntryLoc."Currency Code");
-            GenJournalLineLoc."Reason Code" := VendorLedgerEntryLoc."Reason Code";
-            GenJournalLineLoc."System-Created Entry" := true;
-            GenJournalLineLoc."Source Code" := VendorLedgerEntryLoc."Source Code";
-            GenJournalLineLoc."Payment Method Code" := SAPInterfaceSetupLoc."SAP Payment Method Code";
-            GenJournalLineLoc."Source Code" := SAPInterfaceSetupLoc."SAP Source Code";
-            GenJournalLineLoc."Bal. Account Type" := GenJournalLineLoc."Bal. Account Type"::"G/L Account";
-            GenJournalLineLoc.Validate("Bal. Account No.", GenJournalBatchLoc."Bal. Account No.");
-            GenJournalLineLoc.Validate("Dimension Set ID", VendorLedgerEntryLoc."Dimension Set ID");
-            //GenJournalLineLoc.Validate("Shortcut Dimension 1 Code", VendorLedgerEntryLoc."Global Dimension 1 Code");
-            //GenJournalLineLoc.Validate("Shortcut Dimension 2 Code", VendorLedgerEntryLoc."Global Dimension 2 Code");
+            GenJournalLine.Validate(Amount, -VendorLedgerEntry."Remaining Amount");
+            GenJournalLine.Validate("Applies-to Doc. No.", VendorLedgerEntry."Document No.");
+            GenJournalLine."Due Date" := CalcDate(OPplusPmtSetup."Pmt. Interval Due Date", WorkDate());
+            GenJournalLine."External Document No." := VendorLedgerEntry."Document No.";
+            GenJournalLine.Validate("Currency Code", VendorLedgerEntry."Currency Code");
+            GenJournalLine."Reason Code" := VendorLedgerEntry."Reason Code";
+            GenJournalLine."System-Created Entry" := true;
+            GenJournalLine."Source Code" := VendorLedgerEntry."Source Code";
+            GenJournalLine."Payment Method Code" := SAPInterfaceSetup."SAP Payment Method Code";
+            GenJournalLine."Source Code" := SAPInterfaceSetup."SAP Source Code";
+            GenJournalLine."Bal. Account Type" := GenJournalLine."Bal. Account Type"::"G/L Account";
+            GenJournalLine.Validate("Bal. Account No.", GenJournalBatch."Bal. Account No.");
+            GenJournalLine.Validate("Dimension Set ID", VendorLedgerEntry."Dimension Set ID");
+            //GenJournalLine.Validate("Shortcut Dimension 1 Code", VendorLedgerEntryLoc."Global Dimension 1 Code");
+            //GenJournalLine.Validate("Shortcut Dimension 2 Code", VendorLedgerEntryLoc."Global Dimension 2 Code");
 
-            GenJournalLineLoc.Insert(true);
-            GenJournalLineLoc.SetSuppressCommit := false;
-            PostGenJnlLine(GenJournalLineLoc."Document No.");
+            GenJournalLine.Insert(true);
+            GenJournalLine.SetSuppressCommit := false;
+            PostGenJnlLine(GenJournalLine."Document No.");
         end;
     end;
 
@@ -155,7 +155,7 @@ codeunit 50202 "HISSAP Payroll Data Management"
         end;
     end;
 
-    internal procedure FillPayrollDataBufferForCEM(ContiniaUserID: Code[50]; DocumentType: Option Mileage,Expense,"Per Diem"; DocumentDate: Date; No: Code[20]; Amount: Decimal)
+    internal procedure FillPayrollDataBufferForCEM(ContiniaUserID: Code[50]; DocumentType: Option Mileage,Expense,"Per Diem"; DocumentDate: Date; No: Code[20]; Amount: Decimal; DocumentNo: Code[20])
     var
         ContiniaUserSetup: Record "CDC Continia User Setup";
         CEMPostingSetup: Record "CEM Posting Setup";
@@ -175,6 +175,7 @@ codeunit 50202 "HISSAP Payroll Data Management"
         end;
 
         InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, DocumentDate, Amount);
+        FillAndPostGenJnlLine(DocumentNo, false);
     end;
 
     internal procedure FillPayrollDataBufferForCEMPerDiem(ContiniaUserID: Code[50]; PerDiem: Record "CEM Per Diem")
@@ -210,32 +211,33 @@ codeunit 50202 "HISSAP Payroll Data Management"
                     InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, PerDiemDetail.Date, PerDiemDetail."Meal Allowance Amount");
                 end;
             until PerDiemDetail.Next() = 0;
+        FillAndPostGenJnlLine(PerDiem."Created Doc. ID", false);
     end;
 
     internal procedure PostGenJnlLine(DocumentNoPar: Code[20])
     var
-        GenJournalLineLoc: Record "Gen. Journal Line";
-        GenJournalLineLoc2: Record "Gen. Journal Line";
-        SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
-        GenJnlPostLineLoc: Codeunit "Gen. Jnl.-Post Line";
+        GenJournalLine: Record "Gen. Journal Line";
+        GenJournalLine2: Record "Gen. Journal Line";
+        SAPInterfaceSetup: Record "HISSAP Interface Setup";
+        GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line";
     begin
-        SAPInterfaceSetupLoc.Get();
-        if not SAPInterfaceSetupLoc."SAP Interface active" then
+        SAPInterfaceSetup.Get();
+        if not SAPInterfaceSetup."SAP Interface active" then
             exit;
-        SAPInterfaceSetupLoc.TestField("Jnl. Tmp. Name f. bal. Vend.");
-        SAPInterfaceSetupLoc.TestField("Jnl. Batch f. bal. Vend");
-        GenJournalLineLoc.Reset();
-        GenJournalLineLoc.SetRange("Journal Batch Name", SAPInterfaceSetupLoc."Jnl. Batch f. bal. Vend");
-        GenJournalLineLoc.SetRange("Journal Template Name", SAPInterfaceSetupLoc."Jnl. Tmp. Name f. bal. Vend.");
-        GenJournalLineLoc.SetRange("Document No.", DocumentNoPar);
-        if GenJournalLineLoc.FindSet(false) then
-            if SAPInterfaceSetupLoc."Auto close Vend. Ledg. Entry" then
+        SAPInterfaceSetup.TestField("Jnl. Tmp. Name f. bal. Vend.");
+        SAPInterfaceSetup.TestField("Jnl. Batch f. bal. Vend");
+        GenJournalLine.Reset();
+        GenJournalLine.SetRange("Journal Batch Name", SAPInterfaceSetup."Jnl. Batch f. bal. Vend");
+        GenJournalLine.SetRange("Journal Template Name", SAPInterfaceSetup."Jnl. Tmp. Name f. bal. Vend.");
+        GenJournalLine.SetRange("Document No.", DocumentNoPar);
+        if GenJournalLine.FindSet(false) then
+            if SAPInterfaceSetup."Auto close Vend. Ledg. Entry" then
                 repeat
-                    Clear(GenJnlPostLineLoc);
-                    GenJnlPostLineLoc.RunWithCheck(GenJournalLineLoc);
-                    if GenJournalLineLoc2.Get(GenJournalLineLoc."Journal Template Name", GenJournalLineLoc."Journal Batch Name", GenJournalLineLoc."Line No.") then
-                        GenJournalLineLoc2.Delete(false);
-                until GenJournalLineLoc.Next() = 0;
+                    Clear(GenJnlPostLine);
+                    GenJnlPostLine.RunWithCheck(GenJournalLine);
+                    if GenJournalLine2.Get(GenJournalLine."Journal Template Name", GenJournalLine."Journal Batch Name", GenJournalLine."Line No.") then
+                        GenJournalLine2.Delete(false);
+                until GenJournalLine.Next() = 0;
     end;
 
     local procedure InsertPayrollBuffer(TVSetupVol1T: Record TempVisionSetupVol1TVX; ContiniaUserSetup: Record "CDC Continia User Setup"; CEMPostingSetup: Record "CEM Posting Setup"; DocumentDate: Date; Amount: Decimal)
