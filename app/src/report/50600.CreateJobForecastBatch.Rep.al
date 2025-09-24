@@ -107,7 +107,7 @@ report 50600 HISCreateJobForecastBatch
 
     var
         GlobalJobsSetup: Record "Jobs Setup";
-        GlobalJobstatisticMgt: Codeunit "HISJob Statistic Mgt.";
+        GlobalJobstatisticMgt: Codeunit "HISJob Statistic Mgt. FC";
         GlobalFirstNo, GlobalLastNo : Code[20];
         GlobalOrderValueLowerLimit: Decimal;
         GlobalIndividualDescription: Text[100];

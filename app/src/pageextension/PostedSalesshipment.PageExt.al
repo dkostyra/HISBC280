@@ -19,7 +19,7 @@ pageextension 50295 HISPostedSalesshipment extends "Posted Sales Shipment"
                     {
                         ApplicationArea = All;
                     }
-                    part(HISPalletallocation; "HISJob Shipment Pallet Line")
+                    part(HISPostPalletallocation; HISPostJobShipmentPalletLine)
                     {
                         ApplicationArea = All;
                         Caption = 'Pallet allocation';
