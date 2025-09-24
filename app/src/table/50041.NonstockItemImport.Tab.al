@@ -143,5 +143,9 @@ table 50041 HISNonstockItemImport
         {
             Clustered = true;
         }
+        key(key2; HISTreated)
+        {
+
+        }
     }
 }
