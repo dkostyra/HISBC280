@@ -132,6 +132,7 @@ report 50610 HISJobReporting
             column(ShiptoContact_Job; "Ship-to Contact") { }
             column(ShowIntAcc; ShowIntAcc) { }
             column(StartDate_Job; "Starting Date") { }
+            column(ProjectForecastActive; ProjectForecastActive) { }
             dataitem(EffortRangeBuffer; HISJobReportingBuffer)
             {
                 DataItemTableView = sorting(Type, Sequence);
@@ -771,6 +772,7 @@ report 50610 HISJobReporting
     trigger OnPreReport()
     var
         GLSetupLoc: Record "General Ledger Setup";
+        JobSetup: Record "Jobs Setup";
     begin
         if JobReportingSetup."Reporting Type" <> Enum::HISReportLayoutType::Slim then
             if not UseAlternativeLayout then begin
@@ -785,6 +787,9 @@ report 50610 HISJobReporting
         OutlineAgreementSetup.Get();
 
         InvStatusCap := StrSubstNo(InvoicingStatusTxt, GLSetupLoc."LCY Code");
+
+        JobSetup.Get();
+        ProjectForecastActive := JobSetup."HISProject Forecast active";
 
         MakeDateFilter();
 
@@ -810,6 +815,7 @@ report 50610 HISJobReporting
         Underline_control: Boolean;
         UpdateJobAccEntries: Boolean;
         UseAlternativeLayout: Boolean;
+        ProjectForecastActive: Boolean;
         JobAccScheduleName: Code[10];
         JobColumnLayoutName: Code[10];
         LastClosingDate: Date;

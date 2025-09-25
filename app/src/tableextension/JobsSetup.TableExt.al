@@ -155,6 +155,12 @@ tableextension 50055 "HISJobs Setup" extends "Jobs Setup"
             DataClassification = CustomerContent;
             TableRelation = "KVSPSAJob Template";
         }
+        field(50900; "HISProject Forecast active"; Boolean)
+        {
+            Caption = 'Project Forecast active';
+            DataClassification = CustomerContent;
+        }
+
     }
     internal procedure GetRecordOnce()
     begin
