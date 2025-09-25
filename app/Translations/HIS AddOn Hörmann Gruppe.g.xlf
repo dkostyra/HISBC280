@@ -23563,6 +23563,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISShipmentMethod - Field HISDoNotPrintShippingAddress - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2780549019 - Field 827115882 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3140613917">
+          <source>GE/Export Agiles</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTempVisionSetupVol3TVX - Field HISGE/Export Agiles - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 1634520667 - Field 130108939 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1142367205">
           <source>Expenses</source>
           <note from="Developer" annotates="general" priority="2"></note>

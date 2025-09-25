@@ -244,7 +244,7 @@ codeunit 50012 "HIS Events"
 
         if GrSetup3."HISGE/Export Agiles" then begin
             Commit();
-            LdFrDate := PdDate; //PdFrDat;
+            LdFrDate := PdDate; //PdFrDat;//
             LdToDate := PdDate; //PdToDat;
 
             LcEmplCode := '';

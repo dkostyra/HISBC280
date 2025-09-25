@@ -8,6 +8,11 @@ pageextension 50312 HISTempVisionSetupVol3 extends TempVisionSetupVol3TVX
             {
                 ApplicationArea = all;
             }
+            field(HIS; rec."HISGE/Agiles Superior")
+            {
+                ApplicationArea = all;
+            }
+
         }
     }
 }
