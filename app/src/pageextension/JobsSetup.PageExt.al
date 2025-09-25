@@ -30,16 +30,17 @@ pageextension 50088 "HISJobs Setup" extends "Jobs Setup"
                 field("HISSales Proforma Invoice Caption"; Rec."HISSales Proforma Inv. Caption") { ApplicationArea = All; }
                 field(HISAdvProdPostingGroupFilter; Rec.HISAdvProdPostingGroupFilter) { ApplicationArea = All; }
                 field(HISZDEPreAssignment; Rec.HISZDEPreAssignment) { ApplicationArea = All; }
-                group(HISForecast)
-                {
-                    Caption = 'Forecast';
-                    field("HIS Plan Value Version"; Rec."HIS Plan Value Version") { ApplicationArea = All; }
-                    field("HIS Forecast Value Version"; Rec."HIS Forecast Value Version") { ApplicationArea = All; }
-                }
                 field(HISMaintenanceJobTemplate; Rec.HISMaintenanceJobTemplate) { ApplicationArea = All; }
                 field(HISInspectionJobTemplate; Rec.HISInspectionJobTemplate) { ApplicationArea = All; }
                 field(HISRepairJobTemplate; Rec.HISRepairJobTemplate) { ApplicationArea = All; }
                 field(HISStepPSPTemplate; Rec.HISStepPSPTemplate) { ApplicationArea = All; }
+            }
+            group(HISForecast)
+            {
+                Caption = 'Forecast';
+                field("HIS Plan Value Version"; Rec."HIS Plan Value Version") { ApplicationArea = All; }
+                field("HIS Forecast Value Version"; Rec."HIS Forecast Value Version") { ApplicationArea = All; }
+                field("HISProject Forecast active"; Rec."HISProject Forecast active") { ApplicationArea = All; }
             }
         }
     }
