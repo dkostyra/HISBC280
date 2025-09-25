@@ -11,7 +11,7 @@ page 50037 "HISAdvance Planning Lines"
     SourceTable = "KVSADVAdvance Planning Entry";
     SourceTableView = SORTING("Entry No.")
                     ORDER(Ascending)
-                    WHERE("KVSPSAADVMilestone Passed" = CONST(true),
+                    WHERE(                                        // "KVSPSAADVMilestone Passed" = CONST(true),
                         "Advance Invoice No." = CONST(''));
 
     layout
@@ -296,6 +296,10 @@ page 50037 "HISAdvance Planning Lines"
             }
         }
     }
+    trigger OnInit()
+    begin
+        rec.setrange("KVSPSAADVMilestone Passed", true);
+    end;
 
     trigger OnOpenPage()
     var
