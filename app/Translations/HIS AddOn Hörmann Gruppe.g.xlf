@@ -23148,6 +23148,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchasesPayablesSetup - Field HISUseItemDescrforCrossRef - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 215911584 - Field 2701502845 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
+          <source>Validate Sales Price List</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchasesPayablesSetup - Field HISValidateSalesPriceList - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 215911584 - Field 413306026 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
           <source>Vendor Filter</source>
           <note from="Developer" annotates="general" priority="2"></note>

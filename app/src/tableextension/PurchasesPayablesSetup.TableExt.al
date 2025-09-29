@@ -168,6 +168,12 @@ tableextension 50053 HISPurchasesPayablesSetup extends "Purchases & Payables Set
             DataClassification = CustomerContent;
             TableRelation = Vendor;
         }
+        field(50450; HISValidateSalesPriceList; Code[20])
+        {
+            Caption = 'Validate Sales Price List';
+            DataClassification = CustomerContent;
+            TableRelation = "Price List Header";
+        }
         field(50900; "HISShow Workflows Order"; Boolean)
         {
             Caption = 'Show Workflows Order';

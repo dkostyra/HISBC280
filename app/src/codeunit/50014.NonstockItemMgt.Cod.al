@@ -27,7 +27,7 @@ codeunit 50014 "HISNonstockItemMgt"
         if GuiAllowed then
             f.Open(ItemUpdateTxt);
         NonstockItem.SetRange(HISTreated, false);
-        if NonstockItem.FindLast() then
+        if NonstockItem.Findset() then
             repeat
                 if GuiAllowed then begin
                     f.Update(1, NonstockItem."Vendor No.");
@@ -57,7 +57,7 @@ codeunit 50014 "HISNonstockItemMgt"
                 end;
                 */
                 UpdateItemFromNonstock(NonstockItem);
-            until NonstockItem.Next(-1) = 0;
+            until NonstockItem.Next(1) = 0;
         Commit();
         NonstockItem.SetRange("Item No.", '<>%1', '');
         NonstockItem.ModifyAll(HISTreated, true);
@@ -79,17 +79,16 @@ codeunit 50014 "HISNonstockItemMgt"
             NewItem.SetCurrentKey("Vendor Item No.", "Vendor No.");
             NewItem.SetRange("Vendor No.", Nonstock2."Vendor No.");
             NewItem.SetRange("Vendor Item No.", Nonstock2."Vendor Item No.");
-            if not NewItem.FindFirst() then
-                exit
-            else begin
+            if NewItem.FindSet() then begin
                 Nonstock2."Item No." := NewItem."No.";
-                Nonstock2.Modify();
-            end;
+                Nonstock2.Modify(false);
+            end else
+                exit;
         end;
 
         if not UnitOfMeasure.Get(Nonstock2."Unit of Measure") then begin
             UnitOfMeasure.Code := Nonstock2."Unit of Measure";
-            UnitOfMeasure.Insert();
+            UnitOfMeasure.Insert(false);
         end;
         if not ItemUnitOfMeasure.Get(Nonstock2."Item No.", Nonstock2."Unit of Measure") then begin
             ItemUnitOfMeasure."Item No." := Nonstock2."Item No.";
@@ -98,7 +97,7 @@ codeunit 50014 "HISNonstockItemMgt"
                 ItemUnitOfMeasure."Qty. per Unit of Measure" := 1
             else
                 ItemUnitOfMeasure."Qty. per Unit of Measure" := Nonstock2."HISQty. per Unit of Measure";
-            ItemUnitOfMeasure.Insert();
+            ItemUnitOfMeasure.Insert(false);
         end;
         // START KVS001.stw
         if ItemTemplate.Get(Nonstock2."Item Templ. Code") then begin
@@ -143,7 +142,7 @@ codeunit 50014 "HISNonstockItemMgt"
 
         NewItem.Modify(true);
         Nonstock2.HISTreated := true;
-        Nonstock2.Modify();
+        Nonstock2.Modify(false);
 
         if CheckLicensePermission(Database::"Item Vendor") then
             NonstockItemVend(Nonstock2);
