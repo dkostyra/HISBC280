@@ -12,22 +12,25 @@ codeunit 50123 HISUpdateNonstockFrExcelImport
     begin
         if Rec.IsEmpty then
             exit;
+
         ImportSheet.LookupMode := true;
-        if Confirm(ConfirmLabel, true) then begin
+        if Confirm(ConfirmLabel, true) then
             //GetItemNoFromExistigItemForImport(Rec);
             Commit();
-            if ImportSheet.RunModal() <> Action::LookupOK then begin
-                if Confirm(DeleteLabel, false) then
-                    Rec.DeleteAll();
-                Message(CancelLabel);
-                exit;
-            end;
+        if ImportSheet.RunModal() <> Action::LookupOK then begin
+            if Confirm(DeleteLabel, false) then
+                Rec.DeleteAll();
+            Message(CancelLabel);
+            exit;
         end;
+
         NonstockItem.ModifyAll(HISTreated, true);
         Commit();
+
         Rec.LockTable();
         UpdateNonstockItemFromImport(Rec);
         Commit();
+
         Rec.SetRange(HISTreated, true);
         Rec.DeleteAll();
     end;
@@ -55,6 +58,7 @@ codeunit 50123 HISUpdateNonstockFrExcelImport
         NonstockItem.Init();
         NonstockItem.TransferFields(ImpNonstock, true);
         NonstockItem.HISTreated := false;
+        NonstockItem."Entry No." := '';
         NonstockItem.Insert(true);
     end;
 
@@ -77,11 +81,10 @@ codeunit 50123 HISUpdateNonstockFrExcelImport
 
     local procedure GetNonstockItem(var NonstockItem: Record "Nonstock Item"; VendorNo: Code[20]; VendorItemNo: Text): Boolean
     begin
-        NonstockItem.Reset();
         NonstockItem.SetCurrentKey("Vendor Item No.", "Vendor No.");
         NonstockItem.SetRange("Vendor Item No.", VendorItemNo);
         NonstockItem.SetRange("Vendor No.", VendorNo);
-        exit(NonstockItem.FindFirst());
+        exit(NonstockItem.Findset());
     end;
 
     local procedure MapUnitOfMeasure(ImpCode: Code[10]): Code[10]
@@ -178,6 +181,7 @@ codeunit 50123 HISUpdateNonstockFrExcelImport
             ImpNonstock.SetRange(HISTreated);
             ImpNonstock.ModifyAll(HISTreated, true);
         end;
+
         if GuiAllowed then
             window.Close();
         if NonstockItemSetup."HISImport Price List update" then

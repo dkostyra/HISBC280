@@ -422,20 +422,19 @@ report 50053 HISX2Excel
 
     local procedure AddTotals()
     var
-        ExMap: Record "HISExcel Mapping";
+        ExMaplocal: Record "HISExcel Mapping";
         SumColID: Integer;
         SumLbl: Label 'SUM(%1%2:%3%4)';
     begin
-
         Row += 1;
-        ExMap.SetRange("Report No.", ExMapHeader."Nr.");
-        ExMap.SetRange("Add Totals", true);
-        ExMap.SetFilter("Source Table No.", '<>%1', ExMapHeader."Detail Table No.");
-        if ExMap.FindSet() then
+        ExMaplocal.SetRange("Report No.", ExMapHeader."Nr.");
+        ExMaplocal.SetRange("Add Totals", true);
+        ExMaplocal.SetFilter("Source Table No.", '<>%1', ExMapHeader."Detail Table No.");
+        if ExMaplocal.FindSet() then
             repeat
-                SumColID := ExMap.Position;
+                SumColID := ExMaplocal.Position;
                 EnterFormula(Row, SumColID, CopyStr(StrSubstNo(SumLbl, GetxColID(SumColID), 2, GetxColID(SumColID), Row - 1), 1, 250), false, true, NumFormatTxt);
-            until ExMap.Next() = 0;
+            until ExMaplocal.Next() = 0;
     end;
 
     local procedure AssignKeyValuesToRecRef(var pRecRef: RecordRef; pCurrRow: Integer): Boolean
@@ -1519,12 +1518,15 @@ report 50053 HISX2Excel
         BeginInt: Integer;
         DataColumn: Integer;
         Dif: Integer;
+        EnumIndex: Integer;
+        EnumValueID: Integer;
         j: Integer;
         k: Integer;
         lInt: Integer;
         lOldInt: Integer;
         NoOfRec: Integer;
         OptionPos: Integer;
+        EnumValue: Text;
         FixColID: Text[10];
         FixRowID: Text[10];
         FieldType: Text[30];
@@ -1725,10 +1727,11 @@ report 50053 HISX2Excel
                                     case FieldType of
                                         'Date':
                                             begin
-                                                if ExMap.Formula <> '' then begin
-                                                    OldDateValue := ConvertDate(ExMap, CurrCellValueText);
-                                                    CurrCellValueText := Format(OldDateValue);
-                                                end;
+                                                if ExMap.Formula <> '' then
+                                                    if StrPos(ExMap.Formula, '%') = 0 then begin
+                                                        OldDateValue := ConvertDate(ExMap, CurrCellValueText);
+                                                        CurrCellValueText := Format(OldDateValue);
+                                                    end;
                                                 ValueVariant := CurrCellValueText;
                                                 Evaluate(DateValue, CurrCellValueText);
                                                 ValueVariant := FieldRef.Value;
@@ -1822,7 +1825,21 @@ report 50053 HISX2Excel
                                                 end;
                                             end;
                                         'Option':
-                                            begin
+                                            // Enum
+                                            if (FieldRef.IsEnum) then
+                                                for EnumIndex := 0 to (FieldRef.EnumValueCount() - 1) do begin
+                                                    ValueVariant := FieldRef.GetEnumValueCaption(EnumIndex);
+                                                    if (FieldRef.GetEnumValueCaption(EnumIndex) = CurrCellValueText)
+                                                       or (FieldRef.GetEnumValueName(EnumIndex) = CurrCellValueText) then begin
+                                                        EnumValueID := FieldRef.GetEnumValueOrdinal(EnumIndex);
+                                                        // Setze den Wert
+                                                        if ExMap.Validation then
+                                                            FieldRef.Validate(EnumValueID)
+                                                        else
+                                                            FieldRef.Value := EnumValueID;
+                                                    end;
+                                                end
+                                            else begin
                                                 ValueVariant := FieldRef.Value;
                                                 lOldTxt := Format(ValueVariant);
                                                 OptionString := CopyStr(FieldRef.OptionCaption, 1, 250);
@@ -1844,7 +1861,9 @@ report 50053 HISX2Excel
                                                             FieldRef.Value := OptionPos - 1;
                                                         NoOfChangedFields += 1;
                                                     end;
-                                                end;
+                                                end else
+                                                    // Option No.
+                                                    FieldRef.Value := CurrCellValueText;
                                             end;
                                         'GUID':
                                             begin
