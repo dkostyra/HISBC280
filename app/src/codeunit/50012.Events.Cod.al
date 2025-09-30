@@ -1,10 +1,53 @@
 codeunit 50012 "HIS Events"
 {
     Permissions =
+        tabledata HISPostJobShipmentPalletLine = RIM,
         tabledata "Issued Reminder Line" = M,
-        tabledata "Transfer Shipment Line" = M,
         tabledata KVSKBAPostedSalesDocumentText = RIM,
-        tabledata HISPostJobShipmentPalletLine = RIM;
+        tabledata "Transfer Shipment Line" = M;
+
+    local procedure GetLastAbsenceReplacement(var NewTimeOfAbsenceVar: Record "aWF - Time of Absence")
+    var
+        TimeOfAbsenceLoc: Record "aWF - Time of Absence";
+        JobSetupLoc: Record "Jobs Setup";
+    begin
+        // Start KVS004.LUDU
+        JobSetupLoc.Get();
+        if not JobSetupLoc."HISAbsenceReplfrom last abs." then
+            exit;
+
+        TimeOfAbsenceLoc.SetCurrentKey("Employee Code");
+        TimeOfAbsenceLoc.SetRange("Employee Code", NewTimeOfAbsenceVar."Employee Code");
+        if TimeOfAbsenceLoc.FindLast() then
+            if TimeOfAbsenceLoc."HISReplacement by" <> '' then
+                NewTimeOfAbsenceVar."HISReplacement by" := TimeOfAbsenceLoc."HISReplacement by";
+    end;
+
+    local procedure GetTimeAccNoFilter(ApprovedTimeAccPar: Code[10]) FilterText: Text[50]
+    var
+        GrTimeAcc: Record TimeAccountTVX;
+    begin
+        // START KVS004.stw
+        if ApprovedTimeAccPar = '' then // is already the approved time account!
+            exit('');
+
+        FilterText := ApprovedTimeAccPar;
+        GrTimeAcc.Reset();
+        GrTimeAcc.SetFilter("TA No. Dest/Absent Time Appl.", ApprovedTimeAccPar);
+        if GrTimeAcc.FindFirst() then  // may there be more than one account? then loop
+            FilterText := CopyStr(FilterText + '|' + GrTimeAcc."No.", 1, MaxStrLen(FilterText));
+
+        GrTimeAcc.Reset();
+        GrTimeAcc.SetFilter("TA No. Dest/AT Appl. Cancel", ApprovedTimeAccPar);
+        if GrTimeAcc.FindFirst() then // may there be more than one account? then loop
+            FilterText := CopyStr(FilterText + '|' + GrTimeAcc."No.", 1, MaxStrLen(FilterText));
+    end;
+
+    local procedure GetTimeAccountFilters(var Filter1Var: Text[50]; var Filter2Var: Text[50]; GrTimePlan: Record TimePlanningTVX)
+    begin
+        Filter1Var := GetTimeAccNoFilter(GrTimePlan."TA No. Absent Day 1");
+        Filter2Var := GetTimeAccNoFilter(GrTimePlan."TA No. Absent Day 2");
+    end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnCopySalesDocWithHeader, '', false, false)]
     local procedure "Copy Document Mgt._OnCopySalesDocWithHeader"(FromDocType: Option; FromDocNo: Code[20]; var ToSalesHeader: Record "Sales Header"; FromDocOccurenceNo: Integer; FromDocVersionNo: Integer; var FromSalesHeader: Record "Sales Header")
@@ -110,6 +153,38 @@ codeunit 50012 "HIS Events"
                 InHandled := true;
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Reminder-Issue", OnRunOnBeforeReminderLineDeleteAll, '', false, false)]
+    local procedure "Reminder-Issue_OnRunOnBeforeReminderLineDeleteAll"(var ReminderHeader: Record "Reminder Header"; var IssuedReminderHeader: Record "Issued Reminder Header"; NextEntryNo: Integer)
+    var
+        CustLedgEntry: Record "Cust. Ledger Entry";
+        IssuedReminderLine: Record "Issued Reminder Line";
+    begin
+        IssuedReminderLine.SetRange("Reminder No.", IssuedReminderHeader."No.");
+        IssuedReminderLine.SetRange(Type, IssuedReminderLine.Type::"Customer Ledger Entry");
+        IssuedReminderLine.SetFilter("Entry No.", '<>%1', 0);
+        if IssuedReminderLine.FindSet() then
+            repeat
+                if CustLedgEntry.Get(IssuedReminderLine."Entry No.") then begin
+                    IssuedReminderLine."KVSPSAJob No." := CustLedgEntry."KVSPSAJob No.";
+                    IssuedReminderLine.Modify(false);
+                end;
+            until IssuedReminderLine.Next() = 0;
+
+        IssuedReminderLine.SetRange("Entry No.");
+        IssuedReminderLine.SetFilter("Document No.", '<>%1', '');
+        IssuedReminderLine.SetFilter("Document Type", '<>%1', 0);
+        if IssuedReminderLine.FindSet() then
+            repeat
+                CustLedgEntry.Reset();
+                CustLedgEntry.SetRange("Document Type", IssuedReminderLine."Document Type");
+                CustLedgEntry.SetRange("Document No.", IssuedReminderLine."Document No.");
+                if CustLedgEntry.Get(IssuedReminderLine."Entry No.") then begin
+                    IssuedReminderLine."KVSPSAJob No." := CustLedgEntry."KVSPSAJob No.";
+                    IssuedReminderLine.Modify(false);
+                end;
+            until IssuedReminderLine.Next() = 0;
+    end;
+
     [EventSubscriber(ObjectType::Table, Database::"Reminder Header", OnBeforeModifyEvent, '', false, false)]
     local procedure ReminderHeader_OnBeforeModifyEvent(var Rec: Record "Reminder Header"; var xRec: Record "Reminder Header")
     var
@@ -140,6 +215,119 @@ codeunit 50012 "HIS Events"
             Localization := 'DE';
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::StandardServicesTVX, OnChangeAbsentDay, '', true, true)]
+    local procedure SubscribeToOnChangeAbsentDay(
+        PcEmplNo: Code[20];
+        PdDate: Date;
+        PcAbsDay1: Code[10];
+        PcAbsDay2: Code[10];
+        PcAbsDay1Old: Code[10];
+        PcAbsDay2Old: Code[10];
+        PoFunction1: Option " ",Insert,"Modify",Delete;
+        PoFunction2: Option " ",Insert,"Modify",Delete);
+    var
+        GrATAppl: Record AbsentTimeApplicationTVX;
+        GrAgilesEmpl: Record "aWF - Employee";
+        GrAgiles: Record "aWF - Time of Absence";
+        GrAgiles1: Record "aWF - Time of Absence";
+        GrEmployee: Record EmployeeTVX;
+        GrSetup3: Record TempVisionSetupVol3TVX;
+        GrTimePlan: Record TimePlanningTVX;
+        LcEmplCode: Code[20];
+        LdDate: Date;
+        LdFrDate: Date;
+        LdToDate: Date;
+        LiLineNo: Integer;
+        LtFilterTA1: Text[50];
+        LtFilterTA2: Text[50];
+    begin
+
+        if GrSetup3."HISGE/Export Agiles" then begin
+            Commit();
+            LdFrDate := PdDate; //PdFrDat;//
+            LdToDate := PdDate; //PdToDat;
+
+            LcEmplCode := '';
+            GrAgilesEmpl.Reset();
+            GrAgilesEmpl.SetRange(GrAgilesEmpl."User ID", GrEmployee."Employee User ID");
+            if GrAgilesEmpl.FindFirst() then
+                LcEmplCode := CopyStr(GrAgilesEmpl.Code, 1, MaxStrLen(LcEmplCode));
+
+            if LcEmplCode <> '' then
+                if (PoFunction1 = PoFunction1::Insert) or (PoFunction2 = PoFunction2::Insert) then begin
+                    LdDate := LdFrDate;
+                    repeat
+                        if GrTimePlan.Get(GrEmployee."No.", LdDate) then
+                            if (GrTimePlan."TA No. Absent Day 1" <> '') or (GrTimePlan."TA No. Absent Day 2" <> '') then begin
+                                GrAgiles.Reset();
+                                GrAgiles.SetRange(GrAgiles."Employee Code", LcEmplCode);
+                                GrAgiles.SetRange(GrAgiles."Absent From", LdDate);
+                                if GrAgiles.Find('-') then begin
+                                    GrAgiles.Validate(GrAgiles.Description, GrTimePlan."Absent Day");
+
+                                    GetTimeAccountFilters(LtFilterTA1, LtFilterTA2, GrTimePlan);
+
+                                    GrATAppl.Reset();
+                                    GrATAppl.SetRange(GrATAppl."Employee No.", GrTimePlan."Employee No.");
+                                    GrATAppl.SetRange(GrATAppl."From Date", LdFrDate);
+                                    GrATAppl.SetRange(GrATAppl."To Date", LdToDate);
+                                    GrATAppl.SetFilter(GrATAppl."TA No. Absent Day 1", LtFilterTA1);
+                                    GrATAppl.SetFilter(GrATAppl."TA No. Absent Day 2", LtFilterTA1);
+                                    GrATAppl.SetFilter(GrATAppl."Status Appl. Management", '>=%1', 1);
+                                    if GrATAppl.FindFirst() then
+                                        if (GrATAppl."HISAgiles Substitute No." <> '') and
+                                            (not GrAgiles."HISManually Changed")
+                                        then
+                                            GrAgiles.Validate(GrAgiles."HISReplacement by", GrATAppl."HISAgiles Substitute No.");
+                                    GrAgiles.Modify(true);
+                                end else begin
+                                    LiLineNo := 1;
+                                    GrAgiles1.Reset();
+                                    if GrAgiles1.FindLast() then
+                                        LiLineNo := GrAgiles1."Entry No." + 1;
+                                    GrAgiles.Reset();
+                                    GrAgiles.Init();
+                                    GrAgiles.Validate(GrAgiles."Entry No.", LiLineNo);
+                                    GrAgiles.Validate(GrAgiles."Employee Code", LcEmplCode);
+                                    GrAgiles.Validate(GrAgiles."Absent From", LdDate);
+                                    GrAgiles.Validate(GrAgiles."Absent To", LdDate);
+                                    GrAgiles.Validate(GrAgiles.Description, GrTimePlan."Absent Day");
+                                    GetTimeAccountFilters(LtFilterTA1, LtFilterTA2, GrTimePlan);
+                                    GrATAppl.Reset();
+                                    GrATAppl.SetRange(GrATAppl."Employee No.", GrTimePlan."Employee No.");
+                                    GrATAppl.SetRange(GrATAppl."From Date", LdFrDate);
+                                    GrATAppl.SetRange(GrATAppl."To Date", LdToDate);
+                                    GrATAppl.SetRange(GrATAppl."TA No. Absent Day 1", GrTimePlan."TA No. Absent Day 1");
+                                    GrATAppl.SetRange(GrATAppl."TA No. Absent Day 2", GrTimePlan."TA No. Absent Day 2");
+                                    GrATAppl.SetFilter(GrATAppl."Status Appl. Management", '>=%1', 1);
+                                    if GrATAppl.Findfirst() then
+                                        if (GrATAppl."HISAgiles Substitute No." <> '') and
+                                            (not GrAgiles."HISManually Changed")
+                                        then
+                                            GrAgiles.Validate(GrAgiles."HISReplacement by", GrATAppl."HISAgiles Substitute No.");
+                                    if GrAgiles."HISReplacement by" = '' then
+                                        GetLastAbsenceReplacement(GrAgiles);
+                                    GrAgiles.Insert(true);
+                                end;
+                            end;
+
+                        LdDate := LdDate + 1;
+                    until LdDate > LdToDate;
+                end else begin
+                    LdDate := LdFrDate;
+                    repeat
+                        GrAgiles.Reset();
+                        GrAgiles.SetRange(GrAgiles."Employee Code", LcEmplCode);
+                        GrAgiles.SetRange(GrAgiles."Absent From", LdDate);
+                        if GrAgiles.Find('-') then
+                            GrAgiles.Delete();
+
+                        LdDate := LdDate + 1;
+                    until LdDate > LdToDate;
+                end;
+        end;
+    end;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Time Sheet Management", OnBeforeTimeSheetDetailInsert, '', false, false)]
     local procedure "Time Sheet Management_OnBeforeTimeSheetDetailInsert"(var ToTimeSheetDetail: Record "Time Sheet Detail"; FromTimeSheetDetail: Record "Time Sheet Detail"; var IsHandled: Boolean)
     begin
@@ -167,11 +355,11 @@ codeunit 50012 "HIS Events"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnAfterTransferOrderPostShipment, '', false, false)]
     local procedure "TransferOrder-Post Shipment_OnAfterTransferOrderPostShipment"(var TransferHeader: Record "Transfer Header"; CommitIsSuppressed: Boolean; var TransferShipmentHeader: Record "Transfer Shipment Header"; InvtPickPutaway: Boolean)
     var
-        TransHederDel: Record "Transfer Header";
         TransOrderPalletLine: Record "HISJob Shipment Pallet Line";
         TransShipmPalletLine: Record HISPostJobShipmentPalletLine;
-        SalesDocText: Record KVSKBASalesDocumentText;
         PostSalesDocText: Record KVSKBAPostedSalesDocumentText;
+        SalesDocText: Record KVSKBASalesDocumentText;
+        TransHederDel: Record "Transfer Header";
         InStreamLoc: InStream;
         OutStreamLoc: OutStream;
     begin
@@ -208,37 +396,5 @@ codeunit 50012 "HIS Events"
             TransOrderPalletLine.SetRange("Document No.", TransferHeader."No.");
             TransOrderPalletLine.DeleteAll();
         end;
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Reminder-Issue", OnRunOnBeforeReminderLineDeleteAll, '', false, false)]
-    local procedure "Reminder-Issue_OnRunOnBeforeReminderLineDeleteAll"(var ReminderHeader: Record "Reminder Header"; var IssuedReminderHeader: Record "Issued Reminder Header"; NextEntryNo: Integer)
-    var
-        IssuedReminderLine: Record "Issued Reminder Line";
-        CustLedgEntry: Record "Cust. Ledger Entry";
-    begin
-        IssuedReminderLine.SetRange("Reminder No.", IssuedReminderHeader."No.");
-        IssuedReminderLine.SetRange(Type, IssuedReminderLine.Type::"Customer Ledger Entry");
-        IssuedReminderLine.SetFilter("Entry No.", '<>%1', 0);
-        if IssuedReminderLine.FindSet() then
-            repeat
-                if CustLedgEntry.get(IssuedReminderLine."Entry No.") then begin
-                    IssuedReminderLine."KVSPSAJob No." := CustLedgEntry."KVSPSAJob No.";
-                    IssuedReminderLine.Modify(false);
-                end;
-            Until IssuedReminderLine.Next() = 0;
-
-        IssuedReminderLine.SetRange("Entry No.");
-        IssuedReminderLine.SetFilter("Document No.", '<>%1', '');
-        IssuedReminderLine.SetFilter("Document Type", '<>%1', 0);
-        if IssuedReminderLine.FindSet() then
-            repeat
-                CustLedgEntry.Reset();
-                CustLedgEntry.SetRange("Document Type", IssuedReminderLine."Document Type");
-                CustLedgEntry.SetRange("Document No.", IssuedReminderLine."Document No.");
-                if CustLedgEntry.get(IssuedReminderLine."Entry No.") then begin
-                    IssuedReminderLine."KVSPSAJob No." := CustLedgEntry."KVSPSAJob No.";
-                    IssuedReminderLine.Modify(false);
-                end;
-            Until IssuedReminderLine.Next() = 0;
     end;
 }
