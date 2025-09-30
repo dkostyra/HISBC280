@@ -6,6 +6,7 @@ codeunit 50503 HISSingleInstanceManagement
         AllowUserJobStatusBudgetChange, GlobalSanctionStatusIsPending, GlobalTransferHeaderExists : Boolean;
         GLobalAscending: Boolean;
         GlobalCustFromGAEBQuote: Boolean;
+        GlobalExpensePost: Boolean;
         GlobalGeneralProductPostingGroup: Code[20];
         JobNoSeries: Code[20];
         AllowUserJobStatusBudgetChangeOn: DateTime;
@@ -161,5 +162,15 @@ codeunit 50503 HISSingleInstanceManagement
     internal procedure SetTransferHeaderExists(TransferHeaderExists: Boolean)
     begin
         GlobalTransferHeaderExists := TransferHeaderExists;
+    end;
+
+    internal procedure SetExpensePost(ExpensePost: Boolean)
+    begin
+        GlobalExpensePost := ExpensePost;
+    end;
+
+    internal procedure GetExpensePost(): Boolean
+    begin
+        exit(GlobalExpensePost);
     end;
 }
