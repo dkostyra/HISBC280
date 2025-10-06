@@ -10845,12 +10845,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobStatusBudgetModifCheck - Method SetJobLost - NamedType C_KVS_NoAllowancetoChangeStatusErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 127932455 - Method 2866290073 - NamedType 3061749613" size-unit="char" translate="yes" xml:space="preserve">
-          <source>You cannot create Job unless you specify a customer.\\Do you want to create customer(s) now?</source>
-          <target>Sie können Projekte nicht erstellen, solange Sie keinen Debitor angegeben haben.\\Möchten Sie jetzt einen Debitor erstellen?</target>
-          <note from="Developer" annotates="general" priority="2">Sie können Projekte nicht erstellen, solange Sie keinen Debitor angegeben haben.\\Möchten Sie jetzt einen Debitor erstellen?</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISKVSGAEBEventSub - Method CreateCustomerOnBeforeCreateJobAfterConfirmQuote - NamedType Text035</note>
-        </trans-unit>
         <trans-unit id="Codeunit 4225617134 - Method 661585838 - NamedType 736363649" size-unit="char" translate="yes" xml:space="preserve">
           <source>The marked entries were canceled.</source>
           <target>Die markierten Posten owurden storniert.</target>
@@ -11877,6 +11871,300 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISAdditionSetup - Action UpdateAdditions - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1992398053 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Advance Job Ledger Worksheet</source>
+          <target>Anzahlungsprojektposten Arbeitsblatt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Method 2794090152 - NamedType 1802222120" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Loading data from companies...\Company: #1##################\Progress: #2########## %</source>
+          <target>Daten aus Firmen werden geladen...\Firma: #1##################\Fortschritt: #2########## %</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Method LoadAdvanceJobLedgerEntries - NamedType WindowTxt</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Method 3153052100 - NamedType 2294662597" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to set VAT Bus. Posting Group "%1" for selected entries?</source>
+          <target>Möchten Sie die MwSt.-Geschäftsbuchungsgruppe "%1" für die ausgewählten Einträge setzen?</target>
+          <note from="Developer" annotates="general" priority="2">%1 = VAT Bus. Posting Group Code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Method SetVATBusPostingGroupForSelected - NamedType ConfirmMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Method 3153052100 - NamedType 1556380518" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 entries have been updated successfully.</source>
+          <target>%1 Einträge wurden erfolgreich aktualisiert.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Number of updated entries</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Method SetVATBusPostingGroupForSelected - NamedType SuccessMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Method 3153052100 - NamedType 2116463548" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No entries selected.</source>
+          <target>Keine Einträge ausgewählt.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Method SetVATBusPostingGroupForSelected - NamedType NoSelectionMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Method 3153052100 - NamedType 1582889948" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please specify a VAT Bus. Posting Group first.</source>
+          <target>Bitte geben Sie zuerst eine MwSt.-Geschäftsbuchungsgruppe an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Method SetVATBusPostingGroupForSelected - NamedType NoVATBusPostingGroupMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Method 3727745145 - NamedType 2294662597" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to set VAT Product Posting Group "%1" for selected entries?</source>
+          <target>Möchten Sie die MwSt.-Produktbuchungsgruppe "%1" für die ausgewählten Einträge setzen?</target>
+          <note from="Developer" annotates="general" priority="2">%1 = VAT Product Posting Group Code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Method SetVATProductPostingGroupForSelected - NamedType ConfirmMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Method 3727745145 - NamedType 1556380518" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 entries have been updated successfully.</source>
+          <target>%1 Einträge wurden erfolgreich aktualisiert.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Number of updated entries</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Method SetVATProductPostingGroupForSelected - NamedType SuccessMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Method 3727745145 - NamedType 2116463548" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No entries selected.</source>
+          <target>Keine Einträge ausgewählt.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Method SetVATProductPostingGroupForSelected - NamedType NoSelectionMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Method 3727745145 - NamedType 1497169681" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please specify a VAT Product Posting Group first.</source>
+          <target>Bitte geben Sie zuerst eine MwSt.-Produktbuchungsgruppe an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Method SetVATProductPostingGroupForSelected - NamedType NoVATProductPostingGroupMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Method 2337147732 - NamedType 2294662597" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to set VAT Bus. Posting Group "%1" for all %2 displayed entries?</source>
+          <target>Möchten Sie die MwSt.-Geschäftsbuchungsgruppe "%1" für alle %2 angezeigten Einträge setzen?</target>
+          <note from="Developer" annotates="general" priority="2">%1 = VAT Bus. Posting Group Code, %2 = Number of entries</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Method UpdateAllVATBusPostingGroup - NamedType ConfirmMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Method 2337147732 - NamedType 1556380518" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 of %2 entries have been updated successfully.</source>
+          <target>%1 von %2 Einträgen wurden erfolgreich aktualisiert.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Updated entries, %2 = Total entries</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Method UpdateAllVATBusPostingGroup - NamedType SuccessMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Method 2337147732 - NamedType 1582889948" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please specify a VAT Bus. Posting Group first.</source>
+          <target>Bitte geben Sie zuerst eine MwSt.-Geschäftsbuchungsgruppe an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Method UpdateAllVATBusPostingGroup - NamedType NoVATBusPostingGroupMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Method 2337147732 - NamedType 3970746100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No entries to update.</source>
+          <target>Keine Einträge zu aktualisieren.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Method UpdateAllVATBusPostingGroup - NamedType NoDataMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Method 2337147732 - NamedType 2379887463" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Updating entries...\Progress: #1########## %\Company: #2##################\Entry: #3##########</source>
+          <target>Aktualisiere Einträge...\Fortschritt: #1########## %\Firma: #2##################\Eintrag: #3##########</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Method UpdateAllVATBusPostingGroup - NamedType ProgressTxt</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Method 3370736321 - NamedType 2294662597" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to set VAT Product Posting Group "%1" for all %2 displayed entries?</source>
+          <target>Möchten Sie die MwSt.-Produktbuchungsgruppe "%1" für alle %2 angezeigten Einträge setzen?</target>
+          <note from="Developer" annotates="general" priority="2">%1 = VAT Product Posting Group Code, %2 = Number of entries</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Method UpdateAllVATProductPostingGroup - NamedType ConfirmMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Method 3370736321 - NamedType 1556380518" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 of %2 entries have been updated successfully.</source>
+          <target>%1 von %2 Einträgen wurden erfolgreich aktualisiert.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Updated entries, %2 = Total entries</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Method UpdateAllVATProductPostingGroup - NamedType SuccessMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Method 3370736321 - NamedType 3970746100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No entries to update.</source>
+          <target>Keine Einträge zu aktualisieren.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Method UpdateAllVATProductPostingGroup - NamedType NoDataMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Method 3370736321 - NamedType 1497169681" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please specify a VAT Product Posting Group first.</source>
+          <target>Bitte geben Sie zuerst eine MwSt.-Produktbuchungsgruppe an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Method UpdateAllVATProductPostingGroup - NamedType NoVATProductPostingGroupMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Method 3370736321 - NamedType 2379887463" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Updating entries...\\Progress: #1########## %\\Company: #2##################\\Entry: #3##########</source>
+          <target>Einträge werden aktualisiert...\\Fortschritt: #1########## %\\Firma: #2##################\\Eintrag: #3##########</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Method UpdateAllVATProductPostingGroup - NamedType ProgressTxt</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Control 284195533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Filters</source>
+          <target>Filter</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Control Filters - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Control 1982178049 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the company filter. Leave blank to show all companies.</source>
+          <target>Gibt den Firmenfilter an. Lassen Sie das Feld leer, um alle Firmen anzuzeigen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Control CompanyFilter - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Control 1982178049 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company Filter</source>
+          <target>Firmenfilter</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Control CompanyFilter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Control 3408759191 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the entry number filter. Use standard filter syntax (e.g., 1000..2000 or 1000|2000).</source>
+          <target>Gibt den Filter für die Eintragsnummer an. Verwenden Sie die Standard-Filtersyntax (z.B. 1000..2000 oder 1000|2000).</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Control EntryNoFilter - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Control 3408759191 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry No. Filter</source>
+          <target>Lfd Nr. Filter</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Control EntryNoFilter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Control 167857736 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the entry type filter.</source>
+          <target>Gibt den Eintragsartfilter an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Control EntryTypeFilter - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Control 167857736 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry Type Filter</source>
+          <target>Eintragsart Filter</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Control EntryTypeFilter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Control 2588561902 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the G/L Account filter.</source>
+          <target>Gibt den Sachkontofilter an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Control GLAccountFilter - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Control 2588561902 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>G/L Account Filter</source>
+          <target>Sachkontofilter</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Control GLAccountFilter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Control 4260701264 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the VAT Business Posting Group to be assigned to selected entries.</source>
+          <target>Gibt die MwSt.-Geschäftsbuchungsgruppe an, die den ausgewählten Einträgen zugewiesen werden soll.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Control NewVATBusPostingGroup - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Control 4260701264 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New VAT Bus. Posting Group</source>
+          <target>Neue MwSt.-Geschäftsbuchungsgruppe</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Control NewVATBusPostingGroup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Control 4172635141 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the VAT Product Posting Group to be assigned to selected entries.</source>
+          <target>Gibt die MwSt.-Produktbuchungsgruppe an, die den ausgewählten Einträgen zugewiesen werden soll.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Control NewVATProductPostingGroup - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Control 4172635141 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New VAT Product Posting Group</source>
+          <target>Neue MwSt.-Produktbuchungsgruppe</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Control NewVATProductPostingGroup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Control 2175365620 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the VAT Business Posting Group filter.</source>
+          <target>Gibt den Filter für die MwSt.-Geschäftsbuchungsgruppe an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Control VATBusPostingGroupFilter - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Control 2175365620 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT Bus. Posting Group Filter</source>
+          <target>MwSt.-Geschäftsbuchungsgruppe Filter</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Control VATBusPostingGroupFilter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Control 2105651969 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the VAT Product Posting Group filter.</source>
+          <target>Gibt den Filter für MwSt.-Produktbuchungsgruppen an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Control VATProductPostingGroupFilter - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Control 2105651969 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT Product Posting Group Filter</source>
+          <target>MwSt.-Produktbuchungsgruppen-Filter</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Control VATProductPostingGroupFilter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Action 334713382 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Clear all filters and reload data.</source>
+          <target>Alle Filter löschen und Daten neu laden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Action ClearFilters - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Action 334713382 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Clear Filters</source>
+          <target>Filter löschen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Action ClearFilters - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Action 317009882 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Load advance job ledger entries from all companies based on the current filters.</source>
+          <target>Anzahlungsprojektposten aus allen Firmen basierend auf den aktuellen Filtern laden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Action LoadData - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Action 317009882 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Load Data</source>
+          <target>Daten laden</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Action LoadData - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Action 540777326 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set the VAT Business Posting Group for selected entries.</source>
+          <target>MwSt.-Geschäftsbuchungsgruppe für ausgewählte Einträge setzen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Action SetVATBusPostingGroup - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Action 540777326 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set VAT Bus. Posting Group</source>
+          <target>MwSt.-Geschäftsbuchungsgruppe setzen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Action SetVATBusPostingGroup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Action 3342576647 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set the VAT Product Posting Group for selected entries.</source>
+          <target>MwSt.-Produktbuchungsgruppe für ausgewählte Einträge setzen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Action SetVATProductPostingGroup - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Action 3342576647 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set VAT Product Posting Group</source>
+          <target>MwSt.-Produktbuchungsgruppe setzen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Action SetVATProductPostingGroup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Action 2322625914 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set the VAT Business Posting Group for all currently displayed entries.</source>
+          <target>Setzt die MwSt.-Geschäftsbuchungsgruppe für alle aktuell angezeigten Einträge.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Action UpdateAllVATBusPostingGroupAction - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Action 2322625914 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set VAT Bus. Posting Group for All</source>
+          <target>MwSt.-Geschäftsbuchungsgruppe für alle setzen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Action UpdateAllVATBusPostingGroupAction - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Action 2412414043 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set the VAT Product Posting Group for all currently displayed entries.</source>
+          <target>Setzt die MwSt.-Produktbuchungsgruppe für alle aktuell angezeigten Einträge.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Action UpdateAllVATProductPostingGroupAction - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Action 2412414043 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set VAT Product Posting Group for All</source>
+          <target>MwSt.-Produktbuchungsgruppe für alle setzen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Action UpdateAllVATProductPostingGroupAction - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1805710436 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Advance Planning Lines</source>
           <target>Anzahlungsplanzeilen</target>
@@ -12542,6 +12830,72 @@
           <target>Firmenstandortübersicht</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISCompany Location List - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1378133967 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company Selection</source>
+          <target>Firmenauswahl</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISCompany Selection - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1378133967 - Control 2578412327 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the display name of the company.</source>
+          <target>Gibt den Anzeigenamen der Firma an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISCompany Selection - Control Display Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1378133967 - Control 2578412327 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Display Name</source>
+          <target>Anzeigename</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISCompany Selection - Control Display Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1378133967 - Control 2135837299 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether this is an evaluation company.</source>
+          <target>Gibt an, ob dies eine Bewertungsfirma ist.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISCompany Selection - Control Evaluation Company - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1378133967 - Control 2135837299 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Evaluation Company</source>
+          <target>Bewertungsfirma</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISCompany Selection - Control Evaluation Company - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1378133967 - Control 2961552353 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the name of the company.</source>
+          <target>Gibt den Namen der Firma an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISCompany Selection - Control Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1378133967 - Control 2961552353 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company Name</source>
+          <target>Firmenname</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISCompany Selection - Control Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1378133967 - Action 698062523 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Clear all selections.</source>
+          <target>Alle Auswahlen löschen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISCompany Selection - Action ClearSelection - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1378133967 - Action 698062523 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Clear Selection</source>
+          <target>Auswahl löschen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISCompany Selection - Action ClearSelection - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1378133967 - Action 2223207931 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select all companies.</source>
+          <target>Alle Firmen auswählen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISCompany Selection - Action SelectAll - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1378133967 - Action 2223207931 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select All</source>
+          <target>Alle auswählen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISCompany Selection - Action SelectAll - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2557686205 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Contact Industry Group Sub</source>
@@ -19763,7 +20117,7 @@
         </trans-unit>
         <trans-unit id="Report 2056846903 - NamedType 2075819615" size-unit="char" translate="yes" xml:space="preserve">
           <source>Processing Advance Job Ledger Entries...\Progress: #1########## %\Current Document: #2##################</source>
-          <target>Advance Job Ledger Einträge werden verarbeitet...\Fortschritt: #1########## %\Aktuelles Dokument: #2##################</target>
+          <target>Anzahlungsprojektposten werden verarbeitet...\Fortschritt: #1########## %\Aktuelles Dokument: #2##################</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd. Advance Job Led. Post. - NamedType ProgressDialogTxt</note>
         </trans-unit>
@@ -24813,6 +25167,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKBADocumentTextTranslation - Field HISFooter Text Right 7 - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 1047118549 - Field 3164312510 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2083567555">
+          <source>Company Name</source>
+          <target>Firmenname</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSADVAdvanceJobLedgerEntry - Field HISCompany Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1047118549 - Field 3442997912 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2083567555">
+          <source>Entry No.</source>
+          <target>Lfd. Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSADVAdvanceJobLedgerEntry - Field HISEntry No. Adv. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2535578152 - Field 2343907588 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3989418642">
           <source>Advance Credit Memo No.</source>
           <target>Anzahlungsgutschriftsnr.</target>
@@ -27781,7 +28147,6 @@
           <source>Validate Sales Price List</source>
           <target>VK-Preisliste bei Import aktualisieren </target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchasesPayablesSetup - Field HISValidateSalesPriceList - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 215911584 - Field 413306026 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
