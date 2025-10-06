@@ -208,6 +208,7 @@ report 50010 "HISUpd. Advance Job Led. Post."
         if NeedsVATPostingGroups(CompanyAdvanceJobLedgerEntry) then begin
             VATEntry.SetRange("Posting Date", CompanyAdvanceJobLedgerEntry."Posting Date");
             VATEntry.SetRange("Document No.", CompanyAdvanceJobLedgerEntry."Document No.");
+            VATEntry.SetRange(Base, ABS(CompanyAdvanceJobLedgerEntry."Total Price (LCY)"));
             if VATEntry.FindFirst() then begin
                 VATEntryFound := true;
                 if UpdateFromVATEntry(VATEntry, CompanyAdvanceJobLedgerEntry) then
