@@ -31,7 +31,7 @@ codeunit 50550 "HISJob Statistic Mgt."
             GetOutLineAgreementSetup();
         AdvanceJobLedgerEntry.Reset();
         AdvanceJobLedgerEntry.SetRange("Job No.", JobPar."No.");
-        AdvanceJobLedgerEntry.SetRange("Entry Type", AdvanceJobLedgerEntry."Account Type"::Customer);
+        AdvanceJobLedgerEntry.SetRange("Account Type", AdvanceJobLedgerEntry."Account Type"::Customer);
         AdvanceJobLedgerEntry.SetFilter("Posting Date", DateFilterPar);
         if not WithOutlineMgtAccrualsPar then
             if OutlineAgreementSetup."Work Package Accruals" <> '' then
