@@ -377,6 +377,7 @@ codeunit 50148 HISSalesInvoiceEventSub
                     if SalesCrMemoLine.Findset(false) then
                         repeat
                             if SalesCrMemoLine."VAT Identifier" <> '' then begin
+                                TempVATAmountLine.Init();
                                 TempVATAmountLine."VAT Identifier" := SalesCrMemoLine."VAT Identifier";
                                 TempVATAmountLine."VAT Calculation Type" := SalesCrMemoLine."VAT Calculation Type";
                                 TempVATAmountLine."Tax Group Code" := SalesCrMemoLine."Tax Group Code";
@@ -384,8 +385,7 @@ codeunit 50148 HISSalesInvoiceEventSub
                                 TempVATAmountLine."VAT Base" := -SalesCrMemoLine.Amount;
                                 TempVATAmountLine."Amount Including VAT" := -SalesCrMemoLine."Amount Including VAT";
                                 TempVATAmountLine."Line Amount" := -SalesCrMemoLine.Amount;   // "Line Amount" LineAmount ist in der Gutschrift mit VAT !!!
-                                if SalesCrMemoLine."Allow Invoice Disc." then
-                                    TempVATAmountLine."Inv. Disc. Base Amount" := -SalesCrMemoLine.Amount;   // "Line Amount" LineAmount ist in der Gutschrift mit VAT !!!
+                                TempVATAmountLine."Inv. Disc. Base Amount" := 0;   // Rechnungsrabattgrundlage nicht berücksichtigen
                                 TempVATAmountLine."Invoice Discount Amount" := -SalesCrMemoLine."Inv. Discount Amount";
                                 TempVATAmountLine."VAT Clause Code" := SalesCrMemoLine."VAT Clause Code";
                                 TempVATAmountLine.InsertLine();
