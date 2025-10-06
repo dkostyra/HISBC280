@@ -422,20 +422,19 @@ report 50053 HISX2Excel
 
     local procedure AddTotals()
     var
-        ExMap: Record "HISExcel Mapping";
+        ExMaplocal: Record "HISExcel Mapping";
         SumColID: Integer;
         SumLbl: Label 'SUM(%1%2:%3%4)';
     begin
-
         Row += 1;
-        ExMap.SetRange("Report No.", ExMapHeader."Nr.");
-        ExMap.SetRange("Add Totals", true);
-        ExMap.SetFilter("Source Table No.", '<>%1', ExMapHeader."Detail Table No.");
-        if ExMap.FindSet() then
+        ExMaplocal.SetRange("Report No.", ExMapHeader."Nr.");
+        ExMaplocal.SetRange("Add Totals", true);
+        ExMaplocal.SetFilter("Source Table No.", '<>%1', ExMapHeader."Detail Table No.");
+        if ExMaplocal.FindSet() then
             repeat
-                SumColID := ExMap.Position;
+                SumColID := ExMaplocal.Position;
                 EnterFormula(Row, SumColID, CopyStr(StrSubstNo(SumLbl, GetxColID(SumColID), 2, GetxColID(SumColID), Row - 1), 1, 250), false, true, NumFormatTxt);
-            until ExMap.Next() = 0;
+            until ExMaplocal.Next() = 0;
     end;
 
     local procedure AssignKeyValuesToRecRef(var pRecRef: RecordRef; pCurrRow: Integer): Boolean
@@ -757,75 +756,85 @@ report 50053 HISX2Excel
                           StrLen(pFormula) - StrPos(pFormula, '$'));
 #pragma warning restore
     end;
-    /*
-        local procedure GetKeysForRefRec(var pKeys: array[7] of Text[250]; var pExMap: Record "HISExcel Mapping") RefRecFound: Boolean
-        var
-            pRefExMap: Record "HISExcel Mapping";
-            RefRecRef: RecordRef;
-            RefFieldRef1: FieldRef;
-            RefFieldRef2: FieldRef;
-            RefFieldRef3: FieldRef;
-            RefFieldRef4: FieldRef;
-            RefFieldRef5: FieldRef;
-            RefFieldRef6: FieldRef;
-            RefFieldRef7: FieldRef;
-            i: Integer;
-        begin
-            GlobalLanguage(1033);
-            if pExMap."Related to Position" <> 0 then begin
 
-                pRefExMap.Get(ExMapHeader."Nr.", pExMap."Related to Position");
-                if pRefExMap."Related to Position" <> 0 then
-                    RefRecFound := GetKeysForRefRecAI(pKeys, pRefExMap);
-                if RefRecFound then
-                    exit(RefRecFound);
-                RefRecRef.Open(pRefExMap."Source Table No.");
-                if CompName <> '' then
-                    RefRecRef.ChangeCompany(CompName);
-                RefRecRef.SetView(StrSubstNo(pRefExMap."View Formula", pKeys[1], pKeys[2], pKeys[3], pKeys[4], pKeys[5], pKeys[6], pKeys[7], DateFilterText, PeriodFilterText));
-                if not RefRecRef.IsEmpty then begin
-                    if pRefExMap."Find last Record" then
-                        RefRecRef.FindLast()
-                    else
-                        RefRecRef.FindFirst();
-                    for i := 1 to ArrayLen(pKeys) do
+    local procedure GetKeysForRefRec(var pKeys: array[7] of Text[250]; var pExMap: Record "HISExcel Mapping") RefRecFound: Boolean
+    var
+        pRefExMap: Record "HISExcel Mapping";
+        RefRecRef: RecordRef;
+        RefFieldRef: FieldRef;
+        /*
+        RefFieldRef1: FieldRef;
+        RefFieldRef2: FieldRef;
+        RefFieldRef3: FieldRef;
+        RefFieldRef4: FieldRef;
+        RefFieldRef5: FieldRef;
+        RefFieldRef6: FieldRef;
+        RefFieldRef7: FieldRef;
+        */
+        i: Integer;
+    begin
+        GlobalLanguage(1033);
+        if pExMap."Related to Position" <> 0 then begin
+
+            pRefExMap.Get(ExMapHeader."Nr.", pExMap."Related to Position");
+            if pRefExMap."Related to Position" <> 0 then
+                RefRecFound := GetKeysForRefRec(pKeys, pRefExMap);
+            if RefRecFound then
+                exit(RefRecFound);
+            RefRecRef.Open(pRefExMap."Source Table No.");
+            if CompName <> '' then
+                RefRecRef.ChangeCompany(CompName);
+            RefRecRef.SetView(StrSubstNo(pRefExMap."View Formula", pKeys[1], pKeys[2], pKeys[3], pKeys[4], pKeys[5], pKeys[6], pKeys[7], DateFilterText, PeriodFilterText));
+            if not RefRecRef.IsEmpty then begin
+                if pRefExMap."Find last Record" then
+                    RefRecRef.FindLast()
+                else
+                    RefRecRef.FindFirst();
+                for i := 1 to ArrayLen(pKeys) do
+                    pKeys[i] := '';
+                /*
+                                    RefFieldRef1 := RefRecRef.Field(pExMap."Related to Field No.");
+                                    pKeys[1] := Format(RefFieldRef1.Value);
+                                    if pExMap."Related to Field No. 2" <> 0 then begin
+                                        RefFieldRef2 := RefRecRef.Field(pExMap."Related to Field No. 2");
+                                        pKeys[2] := Format(RefFieldRef2.Value);
+                                    end;
+                                    if pExMap."Related to Field No. 3" <> 0 then begin
+                                        RefFieldRef3 := RefRecRef.Field(pExMap."Related to Field No. 3");
+                                        pKeys[3] := Format(RefFieldRef3.Value);
+                                    end;
+                                    if pExMap."Related to Field No. 4" <> 0 then begin
+                                        RefFieldRef4 := RefRecRef.Field(pExMap."Related to Field No. 4");
+                                        pKeys[4] := Format(RefFieldRef4.Value);
+                                    end;
+                                    if pExMap."Related to Field No. 5" <> 0 then begin
+                                        RefFieldRef5 := RefRecRef.Field(pExMap."Related to Field No. 5");
+                                        pKeys[5] := Format(RefFieldRef5.Value);
+                                    end;
+                                    if pExMap."Related to Field No. 6" <> 0 then begin
+                                        RefFieldRef6 := RefRecRef.Field(pExMap."Related to Field No. 6");
+                                        pKeys[6] := Format(RefFieldRef6.Value);
+                                    end;
+                                    if pExMap."Related to Field No. 7" <> 0 then begin
+                                        RefFieldRef7 := RefRecRef.Field(pExMap."Related to Field No. 7");
+                                        pKeys[7] := Format(RefFieldRef7.Value);
+                                    end;
+                */
+                for i := 1 to 7 do
+                    if (i = 1) or (FieldNoByIndex(pExMap, i) <> 0) then begin
+                        RefFieldRef := RefRecRef.Field(FieldNoByIndex(pExMap, i));
+                        pKeys[i] := Format(RefFieldRef.Value);
+                    end else
                         pKeys[i] := '';
-
-                    RefFieldRef1 := RefRecRef.Field(pExMap."Related to Field No.");
-                    pKeys[1] := Format(RefFieldRef1.Value);
-                    if pExMap."Related to Field No. 2" <> 0 then begin
-                        RefFieldRef2 := RefRecRef.Field(pExMap."Related to Field No. 2");
-                        pKeys[2] := Format(RefFieldRef2.Value);
-                    end;
-                    if pExMap."Related to Field No. 3" <> 0 then begin
-                        RefFieldRef3 := RefRecRef.Field(pExMap."Related to Field No. 3");
-                        pKeys[3] := Format(RefFieldRef3.Value);
-                    end;
-                    if pExMap."Related to Field No. 4" <> 0 then begin
-                        RefFieldRef4 := RefRecRef.Field(pExMap."Related to Field No. 4");
-                        pKeys[4] := Format(RefFieldRef4.Value);
-                    end;
-                    if pExMap."Related to Field No. 5" <> 0 then begin
-                        RefFieldRef5 := RefRecRef.Field(pExMap."Related to Field No. 5");
-                        pKeys[5] := Format(RefFieldRef5.Value);
-                    end;
-                    if pExMap."Related to Field No. 6" <> 0 then begin
-                        RefFieldRef6 := RefRecRef.Field(pExMap."Related to Field No. 6");
-                        pKeys[6] := Format(RefFieldRef6.Value);
-                    end;
-                    if pExMap."Related to Field No. 7" <> 0 then begin
-                        RefFieldRef7 := RefRecRef.Field(pExMap."Related to Field No. 7");
-                        pKeys[7] := Format(RefFieldRef7.Value);
-                    end;
-                end;
-                RefRecRef.Close();
             end;
-            GlobalLanguage(1031);
-            if pRefExMap."Related to Position" = 0 then
-                RefRecFound := true;
-            exit(RefRecFound);
+            RefRecRef.Close();
         end;
-    */
+        GlobalLanguage(1031);
+        if pRefExMap."Related to Position" = 0 then
+            RefRecFound := true;
+        exit(RefRecFound);
+    end;
+
     local procedure GetKeysForRefRecAI(var pKeys: array[7] of Text[250]; var pExMap: Record "HISExcel Mapping") RefRecFound: Boolean
     var
         pRefExMap: Record "HISExcel Mapping";
@@ -836,7 +845,7 @@ report 50053 HISX2Excel
         GlobalLanguage(1033);
         if pExMap."Related to Position" = 0 then begin
             RefRecFound := true;
-            exit;
+            exit(RefRecFound);
         end;
 
         pRefExMap.Get(ExMapHeader."Nr.", pExMap."Related to Position");
@@ -1216,7 +1225,7 @@ report 50053 HISX2Excel
                                 GetKeyValuesForRecRef(lRecID, tKeys);
                                 if ExMap."Related to Position" <> 0 then begin
                                     ExMapTmp := ExMap;
-                                    GetKeysForRefRecAI(tKeys, ExMapTmp);
+                                    GetKeysForRefRec(tKeys, ExMapTmp);
                                 end;
 
                                 RecRef.Open(ExMap."Source Table No.");
@@ -1519,12 +1528,15 @@ report 50053 HISX2Excel
         BeginInt: Integer;
         DataColumn: Integer;
         Dif: Integer;
+        EnumIndex: Integer;
+        EnumValueID: Integer;
         j: Integer;
         k: Integer;
         lInt: Integer;
         lOldInt: Integer;
         NoOfRec: Integer;
         OptionPos: Integer;
+        EnumValue: Text;
         FixColID: Text[10];
         FixRowID: Text[10];
         FieldType: Text[30];
@@ -1725,10 +1737,11 @@ report 50053 HISX2Excel
                                     case FieldType of
                                         'Date':
                                             begin
-                                                if ExMap.Formula <> '' then begin
-                                                    OldDateValue := ConvertDate(ExMap, CurrCellValueText);
-                                                    CurrCellValueText := Format(OldDateValue);
-                                                end;
+                                                if ExMap.Formula <> '' then
+                                                    if StrPos(ExMap.Formula, '%') = 0 then begin
+                                                        OldDateValue := ConvertDate(ExMap, CurrCellValueText);
+                                                        CurrCellValueText := Format(OldDateValue);
+                                                    end;
                                                 ValueVariant := CurrCellValueText;
                                                 Evaluate(DateValue, CurrCellValueText);
                                                 ValueVariant := FieldRef.Value;
@@ -1822,7 +1835,21 @@ report 50053 HISX2Excel
                                                 end;
                                             end;
                                         'Option':
-                                            begin
+                                            // Enum
+                                            if (FieldRef.IsEnum) then
+                                                for EnumIndex := 0 to (FieldRef.EnumValueCount() - 1) do begin
+                                                    ValueVariant := FieldRef.GetEnumValueCaption(EnumIndex);
+                                                    if (FieldRef.GetEnumValueCaption(EnumIndex) = CurrCellValueText)
+                                                       or (FieldRef.GetEnumValueName(EnumIndex) = CurrCellValueText) then begin
+                                                        EnumValueID := FieldRef.GetEnumValueOrdinal(EnumIndex);
+                                                        // Setze den Wert
+                                                        if ExMap.Validation then
+                                                            FieldRef.Validate(EnumValueID)
+                                                        else
+                                                            FieldRef.Value := EnumValueID;
+                                                    end;
+                                                end
+                                            else begin
                                                 ValueVariant := FieldRef.Value;
                                                 lOldTxt := Format(ValueVariant);
                                                 OptionString := CopyStr(FieldRef.OptionCaption, 1, 250);
@@ -1844,7 +1871,9 @@ report 50053 HISX2Excel
                                                             FieldRef.Value := OptionPos - 1;
                                                         NoOfChangedFields += 1;
                                                     end;
-                                                end;
+                                                end else
+                                                    // Option No.
+                                                    FieldRef.Value := CurrCellValueText;
                                             end;
                                         'GUID':
                                             begin
@@ -1968,7 +1997,7 @@ report 50053 HISX2Excel
                                         for i := 1 to ArrayLen(pKey) do
                                             tKey[i] := pKey[i];
 
-                                        GetKeysForRefRecAI(tKey, ExMapLoc);
+                                        GetKeysForRefRec(tKey, ExMapLoc);
                                         RecRef.Open(ExMap."Source Table No.");
                                         if CompName <> '' then
                                             RecRef.ChangeCompany(CompName);
@@ -2040,7 +2069,7 @@ report 50053 HISX2Excel
                                         for i := 1 to ArrayLen(pKey) do
                                             tKey[i] := pKey[i];
 
-                                        GetKeysForRefRecAI(tKey, ExMapLoc);
+                                        GetKeysForRefRec(tKey, ExMapLoc);
                                         RecRef.Open(ExMap."Source Table No.");
                                         if CompName <> '' then
                                             RecRef.ChangeCompany(CompName);
@@ -2173,7 +2202,7 @@ report 50053 HISX2Excel
                                             for i := 1 to ArrayLen(pKey) do
                                                 tKey[i] := pKey[i];
 
-                                            GetKeysForRefRecAI(tKey, TempExMap);
+                                            GetKeysForRefRec(tKey, TempExMap);
                                             RecRef.Open(ExMap."Source Table No.");
                                             if CompName <> '' then
                                                 RecRef.ChangeCompany(CompName);
@@ -2249,7 +2278,7 @@ report 50053 HISX2Excel
                                         for i := 1 to ArrayLen(pKey) do
                                             tKey[i] := pKey[i];
 
-                                        GetKeysForRefRecAI(tKey, TempExMap);
+                                        GetKeysForRefRec(tKey, TempExMap);
                                         RecRef.Open(ExMap."Source Table No.");
                                         if CompName <> '' then
                                             RecRef.ChangeCompany(CompName);

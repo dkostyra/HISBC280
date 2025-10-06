@@ -43,13 +43,12 @@ codeunit 50202 "HISSAP Payroll Data Management"
             GenJournalLine."Document No." := VendorLedgerEntry."Document No.";
             if ReversePar then begin
                 GenJournalLine.Validate("Document Type", GenJournalLine."Document Type"::Refund);
-                GenJournalLine.Validate("Applies-to Doc. Type", GenJournalLine."Applies-to Doc. Type"::"Credit Memo");
                 GenJournalLine.Description := C_RefundFrom + Format(VendorLedgerEntry."Posting Date");
             end else begin
                 GenJournalLine.Validate("Document Type", GenJournalLine."Document Type"::Payment);
-                GenJournalLine.Validate("Applies-to Doc. Type", GenJournalLine."Applies-to Doc. Type"::Invoice);
                 GenJournalLine.Description := C_PmtFrom + Format(VendorLedgerEntry."Posting Date");
             end;
+            GenJournalLine.Validate("Applies-to Doc. Type", VendorLedgerEntry."Document Type");
             GenJournalLine.Validate(Amount, -VendorLedgerEntry."Remaining Amount");
             GenJournalLine.Validate("Applies-to Doc. No.", VendorLedgerEntry."Document No.");
             GenJournalLine."Due Date" := CalcDate(OPplusPmtSetup."Pmt. Interval Due Date", WorkDate());
