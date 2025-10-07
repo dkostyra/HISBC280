@@ -72,5 +72,11 @@ tableextension 50017 "HISCompany Information" extends "Company Information"
             Caption = 'Room Number';
             DataClassification = CustomerContent;
         }
+        field(50013; "HISIC-Partnercode"; Code[20])
+        {
+            Caption = 'IC-Partnercode';
+            DataClassification = CustomerContent;
+        }
+
     }
 }
