@@ -33,5 +33,7 @@ pageextension 50635 HISOPPPaymentProposalLines extends "OPP Payment Proposal Lin
     trigger OnAfterGetCurrRecord()
     begin
         CurrPage.CaptureUI.Page.ClearImage();
+        CurrPage.CaptureUI.Page.SetRecord(Rec);
+        CurrPage.CaptureUI.Page.UpdateImage();
     end;
 }
