@@ -84,6 +84,20 @@ report 50010 "HISUpd. Advance Job Led. Post."
                         Caption = 'Show Detailed Log';
                         ToolTip = 'Specifies whether to show detailed information about each processed record.';
                     }
+
+                    field(UpdateGeneralPostingGroups; UpdateGeneralPostingGroupsVar)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Update General Posting Groups';
+                        ToolTip = 'Specifies whether to update Gen. Bus. Posting Group and Gen. Prod. Posting Group fields.';
+                    }
+
+                    field(UpdateVATPostingGroups; UpdateVATPostingGroupsVar)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Update VAT Posting Groups';
+                        ToolTip = 'Specifies whether to update VAT Bus. Posting Group and VAT Prod. Posting Group fields.';
+                    }
                 }
             }
         }
@@ -99,12 +113,21 @@ report 50010 "HISUpd. Advance Job Led. Post."
         TotalNoUpdateNeededCounter: Integer;
         OverwriteExistingValues: Boolean;
         ShowDetailedLog: Boolean;
+        UpdateGeneralPostingGroupsVar: Boolean;
+        UpdateVATPostingGroupsVar: Boolean;
 
         CompanyProgressDialogTxt: Label 'Processing Companies...\Current Company: #1##################\Progress: #2########## %';
         ProgressDialogTxt: Label 'Processing Advance Job Ledger Entries...\Progress: #1########## %\Current Document: #2##################';
         FinalCompletionMessageTxt: Label 'Processing completed for %1 companies.\Total: %2 of %3 records updated successfully.\%4 records had no matching G/L or VAT entries.\%5 records needed no update.', Comment = '%1 = companies, %2 = updated records, %3 = total records, %4 = not found records, %5 = no update needed records';
         NoCompaniesFoundErr: Label 'No companies found to process.';
         CompanySummaryMsg: Label 'Company %1: %2 of %3 records updated | %4 no entries found | %5 no update needed', Comment = '%1 = Company Name, %2 = updated records, %3 = total records, %4 = not found records, %5 = no update needed records';
+
+    trigger OnInitReport()
+    begin
+        // Initialize default values for posting group updates
+        UpdateGeneralPostingGroupsVar := true;
+        UpdateVATPostingGroupsVar := true;
+    end;
 
     local procedure ProcessCompany(CompanyName: Text[30])
     var
@@ -323,15 +346,17 @@ report 50010 "HISUpd. Advance Job Led. Post."
 
     local procedure NeedsVATPostingGroups(AdvanceJobLedgerEntryLocal: Record KVSADVAdvanceJobLedgerEntry): Boolean
     begin
-        exit((AdvanceJobLedgerEntryLocal."VAT Bus. Posting Group" = '') or
-             (AdvanceJobLedgerEntryLocal."VAT Prod. Posting Group" = '') or
-             OverwriteExistingValues);
+        exit(UpdateVATPostingGroupsVar and
+             ((AdvanceJobLedgerEntryLocal."VAT Bus. Posting Group" = '') or
+              (AdvanceJobLedgerEntryLocal."VAT Prod. Posting Group" = '') or
+              OverwriteExistingValues));
     end;
 
     local procedure NeedsGeneralPostingGroups(AdvanceJobLedgerEntryLocal: Record KVSADVAdvanceJobLedgerEntry): Boolean
     begin
-        exit((AdvanceJobLedgerEntryLocal."Gen. Bus. Posting Group" = '') or
-             (AdvanceJobLedgerEntryLocal."Gen. Prod. Posting Group" = '') or
-             OverwriteExistingValues);
+        exit(UpdateGeneralPostingGroupsVar and
+             ((AdvanceJobLedgerEntryLocal."Gen. Bus. Posting Group" = '') or
+              (AdvanceJobLedgerEntryLocal."Gen. Prod. Posting Group" = '') or
+              OverwriteExistingValues));
     end;
 }
