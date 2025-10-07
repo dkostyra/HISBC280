@@ -329,12 +329,6 @@ report 50010 "HISUpd. Advance Job Led. Post."
             IsModified := true;
         end;
 
-        // Update Description
-        if OverwriteExistingValues or ((Description <> AdvanceJobLedgerEntryLocal.Description) and (Description <> '')) then begin
-            AdvanceJobLedgerEntryLocal.Description := CopyStr(Description, 1, MaxStrLen(AdvanceJobLedgerEntryLocal.Description));
-            IsModified := true;
-        end;
-
         TempRecordRef.Close();
 
         if IsModified then
