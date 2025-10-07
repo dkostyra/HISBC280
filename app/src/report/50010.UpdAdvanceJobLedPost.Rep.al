@@ -251,6 +251,7 @@ report 50010 "HISUpd. Advance Job Led. Post."
         TotalPriceLCYFieldRef: FieldRef;
         GenBusPostingGroupFieldRef: FieldRef;
         GenProdPostingGroupFieldRef: FieldRef;
+        Description: Text;
         GenBusPostingGroup: Code[20];
         GenProdPostingGroup: Code[20];
         IsModified: Boolean;
@@ -276,8 +277,6 @@ report 50010 "HISUpd. Advance Job Led. Post."
             GLAccountFieldRef.SetRange(AdvanceJobLedgerEntryLocal."G/L Account No.");
         if AdvanceJobLedgerEntryLocal."Job No." <> '' then
             JobNoFieldRef.SetRange(AdvanceJobLedgerEntryLocal."Job No.");
-        if AdvanceJobLedgerEntryLocal.Description <> '' then
-            DescriptionFieldRef.SetRange(AdvanceJobLedgerEntryLocal.Description);
         if AdvanceJobLedgerEntryLocal."External Document No." <> '' then
             ExternalDocNoFieldRef.SetRange(AdvanceJobLedgerEntryLocal."External Document No.");
         TotalPriceLCYFieldRef.SetRange(AdvanceJobLedgerEntryLocal."Total Price (LCY)");
@@ -290,6 +289,7 @@ report 50010 "HISUpd. Advance Job Led. Post."
 
             GenBusPostingGroup := Format(GenBusPostingGroupFieldRef.Value);
             GenProdPostingGroup := Format(GenProdPostingGroupFieldRef.Value);
+            Description := Format(DescriptionFieldRef.Value);
 
             // Update Gen. Bus. Posting Group from TEMP 169
             if (OverwriteExistingValues or (AdvanceJobLedgerEntryLocal."Gen. Bus. Posting Group" = '')) and
@@ -304,6 +304,11 @@ report 50010 "HISUpd. Advance Job Led. Post."
                (GenProdPostingGroup <> '') and
                (AdvanceJobLedgerEntryLocal."Gen. Prod. Posting Group" <> GenProdPostingGroup) then begin
                 AdvanceJobLedgerEntryLocal."Gen. Prod. Posting Group" := GenProdPostingGroup;
+                IsModified := true;
+            end;
+
+            if OverwriteExistingValues or ((Description <> AdvanceJobLedgerEntryLocal.Description) and (Description <> '')) then begin
+                AdvanceJobLedgerEntryLocal.Description := CopyStr(Description, 1, MaxStrLen(AdvanceJobLedgerEntryLocal.Description));
                 IsModified := true;
             end;
 
