@@ -84,6 +84,20 @@ report 50010 "HISUpd. Advance Job Led. Post."
                         Caption = 'Show Detailed Log';
                         ToolTip = 'Specifies whether to show detailed information about each processed record.';
                     }
+
+                    field(UpdateGeneralPostingGroups; UpdateGeneralPostingGroupsVar)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Update General Posting Groups';
+                        ToolTip = 'Specifies whether to update Gen. Bus. Posting Group and Gen. Prod. Posting Group fields.';
+                    }
+
+                    field(UpdateVATPostingGroups; UpdateVATPostingGroupsVar)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Update VAT Posting Groups';
+                        ToolTip = 'Specifies whether to update VAT Bus. Posting Group and VAT Prod. Posting Group fields.';
+                    }
                 }
             }
         }
@@ -99,12 +113,21 @@ report 50010 "HISUpd. Advance Job Led. Post."
         TotalNoUpdateNeededCounter: Integer;
         OverwriteExistingValues: Boolean;
         ShowDetailedLog: Boolean;
+        UpdateGeneralPostingGroupsVar: Boolean;
+        UpdateVATPostingGroupsVar: Boolean;
 
         CompanyProgressDialogTxt: Label 'Processing Companies...\Current Company: #1##################\Progress: #2########## %';
         ProgressDialogTxt: Label 'Processing Advance Job Ledger Entries...\Progress: #1########## %\Current Document: #2##################';
         FinalCompletionMessageTxt: Label 'Processing completed for %1 companies.\Total: %2 of %3 records updated successfully.\%4 records had no matching G/L or VAT entries.\%5 records needed no update.', Comment = '%1 = companies, %2 = updated records, %3 = total records, %4 = not found records, %5 = no update needed records';
         NoCompaniesFoundErr: Label 'No companies found to process.';
         CompanySummaryMsg: Label 'Company %1: %2 of %3 records updated | %4 no entries found | %5 no update needed', Comment = '%1 = Company Name, %2 = updated records, %3 = total records, %4 = not found records, %5 = no update needed records';
+
+    trigger OnInitReport()
+    begin
+        // Initialize default values for posting group updates
+        UpdateGeneralPostingGroupsVar := true;
+        UpdateVATPostingGroupsVar := true;
+    end;
 
     local procedure ProcessCompany(CompanyName: Text[30])
     var
@@ -187,22 +210,8 @@ report 50010 "HISUpd. Advance Job Led. Post."
 
         // First try to find matching G/L Entry
         // Only search for G/L entries if general posting groups need updating
-        if NeedsGeneralPostingGroups(CompanyAdvanceJobLedgerEntry) then begin
-            GLEntry.SetRange("Posting Date", CompanyAdvanceJobLedgerEntry."Posting Date");
-            GLEntry.SetRange("Document No.", CompanyAdvanceJobLedgerEntry."Document No.");
-            GLEntry.SetRange(Amount, CompanyAdvanceJobLedgerEntry."Total Price (LCY)");
-            if CompanyAdvanceJobLedgerEntry."G/L Account No." <> '' then
-                GLEntry.SetRange("G/L Account No.", CompanyAdvanceJobLedgerEntry."G/L Account No.");
-
-            if GLEntry.IsEmpty() then begin
-                GLEntry.SetRange(Amount);
-                GLEntry.SetFilter("Gen. Bus. Posting Group", '<>%1', '');
-            end;
-            if GLEntry.FindFirst() then begin
-                GLEntryFound := true;
-                IsUpdated := UpdateFromGLEntry(GLEntry, CompanyAdvanceJobLedgerEntry);
-            end;
-        end;
+        if NeedsGeneralPostingGroups(CompanyAdvanceJobLedgerEntry) then
+            IsUpdated := UpdateFromMigEntry(CompanyAdvanceJobLedgerEntry);
 
         // check VAT Entry
         if NeedsVATPostingGroups(CompanyAdvanceJobLedgerEntry) then begin
@@ -231,32 +240,85 @@ report 50010 "HISUpd. Advance Job Led. Post."
         exit(-1); // No update needed
     end;
 
-    local procedure UpdateFromGLEntry(GLEntry: Record "G/L Entry"; var AdvanceJobLedgerEntryLocal: Record KVSADVAdvanceJobLedgerEntry): Boolean
+    local procedure UpdateFromMigEntry(var AdvanceJobLedgerEntryLocal: Record KVSADVAdvanceJobLedgerEntry): Boolean
     var
+        TempRecordRef: RecordRef;
+        AdvanceFieldRef: FieldRef;
+        GLAccountFieldRef: FieldRef;
+        JobNoFieldRef: FieldRef;
+        DescriptionFieldRef: FieldRef;
+        ExternalDocNoFieldRef: FieldRef;
+        TotalPriceLCYFieldRef: FieldRef;
+        GenBusPostingGroupFieldRef: FieldRef;
+        GenProdPostingGroupFieldRef: FieldRef;
+        Description: Text;
+        GenBusPostingGroup: Code[20];
+        GenProdPostingGroup: Code[20];
         IsModified: Boolean;
     begin
         IsModified := false;
 
-        // Update Gen. Bus. Posting Group
-        if (OverwriteExistingValues or (AdvanceJobLedgerEntryLocal."Gen. Bus. Posting Group" = '')) and
-           (GLEntry."Gen. Bus. Posting Group" <> '') and
-           (AdvanceJobLedgerEntryLocal."Gen. Bus. Posting Group" <> GLEntry."Gen. Bus. Posting Group") then begin
-            AdvanceJobLedgerEntryLocal."Gen. Bus. Posting Group" := GLEntry."Gen. Bus. Posting Group";
-            IsModified := true;
+        // Open table 56326 "TEMP 169" via RecordRef
+        TempRecordRef.Open(56326);
+
+        // Get field references for filtering
+        AdvanceFieldRef := TempRecordRef.Field(67420); // Advance field
+        GLAccountFieldRef := TempRecordRef.Field(7); // "No." field (G/L Account No.)
+        JobNoFieldRef := TempRecordRef.Field(2); // "Job No." field
+        DescriptionFieldRef := TempRecordRef.Field(8); // Description field
+        ExternalDocNoFieldRef := TempRecordRef.Field(84); // "External Document No." field
+        TotalPriceLCYFieldRef := TempRecordRef.Field(15); // "Total Price (LCY)" field
+
+        // Set filters to find exactly one matching record
+        AdvanceFieldRef.SetRange(true); // Filter on Advance = true
+
+        // Apply additional filters based on current Advance Job Ledger Entry
+        if AdvanceJobLedgerEntryLocal."G/L Account No." <> '' then
+            GLAccountFieldRef.SetRange(AdvanceJobLedgerEntryLocal."G/L Account No.");
+        if AdvanceJobLedgerEntryLocal."Job No." <> '' then
+            JobNoFieldRef.SetRange(AdvanceJobLedgerEntryLocal."Job No.");
+        if AdvanceJobLedgerEntryLocal."External Document No." <> '' then
+            ExternalDocNoFieldRef.SetRange(AdvanceJobLedgerEntryLocal."External Document No.");
+        TotalPriceLCYFieldRef.SetRange(AdvanceJobLedgerEntryLocal."Total Price (LCY)");
+
+        // Check if exactly one record is found
+        if TempRecordRef.FindFirst() then begin
+            // Get posting groups from the found record
+            GenBusPostingGroupFieldRef := TempRecordRef.Field(80); // "Gen. Bus. Posting Group"
+            GenProdPostingGroupFieldRef := TempRecordRef.Field(81); // "Gen. Prod. Posting Group"
+
+            GenBusPostingGroup := Format(GenBusPostingGroupFieldRef.Value);
+            GenProdPostingGroup := Format(GenProdPostingGroupFieldRef.Value);
+            Description := Format(DescriptionFieldRef.Value);
+
+            // Update Gen. Bus. Posting Group from TEMP 169
+            if (OverwriteExistingValues or (AdvanceJobLedgerEntryLocal."Gen. Bus. Posting Group" = '')) and
+               (GenBusPostingGroup <> '') and
+               (AdvanceJobLedgerEntryLocal."Gen. Bus. Posting Group" <> GenBusPostingGroup) then begin
+                AdvanceJobLedgerEntryLocal."Gen. Bus. Posting Group" := GenBusPostingGroup;
+                IsModified := true;
+            end;
+
+            // Update Gen. Prod. Posting Group from TEMP 169
+            if (OverwriteExistingValues or (AdvanceJobLedgerEntryLocal."Gen. Prod. Posting Group" = '')) and
+               (GenProdPostingGroup <> '') and
+               (AdvanceJobLedgerEntryLocal."Gen. Prod. Posting Group" <> GenProdPostingGroup) then begin
+                AdvanceJobLedgerEntryLocal."Gen. Prod. Posting Group" := GenProdPostingGroup;
+                IsModified := true;
+            end;
+
+            if OverwriteExistingValues or ((Description <> AdvanceJobLedgerEntryLocal.Description) and (Description <> '')) then begin
+                AdvanceJobLedgerEntryLocal.Description := CopyStr(Description, 1, MaxStrLen(AdvanceJobLedgerEntryLocal.Description));
+                IsModified := true;
+            end;
+
+            TempRecordRef.Close();
+
+            if IsModified then
+                AdvanceJobLedgerEntryLocal.Modify(false);
+
+            exit(IsModified);
         end;
-
-        // Update Gen. Prod. Posting Group
-        if (OverwriteExistingValues or (AdvanceJobLedgerEntryLocal."Gen. Prod. Posting Group" = '')) and
-           (GLEntry."Gen. Prod. Posting Group" <> '') and
-           (AdvanceJobLedgerEntryLocal."Gen. Prod. Posting Group" <> GLEntry."Gen. Prod. Posting Group") then begin
-            AdvanceJobLedgerEntryLocal."Gen. Prod. Posting Group" := GLEntry."Gen. Prod. Posting Group";
-            IsModified := true;
-        end;
-
-        if IsModified then
-            AdvanceJobLedgerEntryLocal.Modify(false);
-
-        exit(IsModified);
     end;
 
     local procedure UpdateFromVATEntry(VATEntry: Record "VAT Entry"; var AdvanceJobLedgerEntryLocal: Record KVSADVAdvanceJobLedgerEntry): Boolean
@@ -289,15 +351,17 @@ report 50010 "HISUpd. Advance Job Led. Post."
 
     local procedure NeedsVATPostingGroups(AdvanceJobLedgerEntryLocal: Record KVSADVAdvanceJobLedgerEntry): Boolean
     begin
-        exit((AdvanceJobLedgerEntryLocal."VAT Bus. Posting Group" = '') or
-             (AdvanceJobLedgerEntryLocal."VAT Prod. Posting Group" = '') or
-             OverwriteExistingValues);
+        exit(UpdateVATPostingGroupsVar and
+             ((AdvanceJobLedgerEntryLocal."VAT Bus. Posting Group" = '') or
+              (AdvanceJobLedgerEntryLocal."VAT Prod. Posting Group" = '') or
+              OverwriteExistingValues));
     end;
 
     local procedure NeedsGeneralPostingGroups(AdvanceJobLedgerEntryLocal: Record KVSADVAdvanceJobLedgerEntry): Boolean
     begin
-        exit((AdvanceJobLedgerEntryLocal."Gen. Bus. Posting Group" = '') or
-             (AdvanceJobLedgerEntryLocal."Gen. Prod. Posting Group" = '') or
-             OverwriteExistingValues);
+        exit(UpdateGeneralPostingGroupsVar and
+             ((AdvanceJobLedgerEntryLocal."Gen. Bus. Posting Group" = '') or
+              (AdvanceJobLedgerEntryLocal."Gen. Prod. Posting Group" = '') or
+              OverwriteExistingValues));
     end;
 }
