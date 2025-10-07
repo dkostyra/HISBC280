@@ -10845,6 +10845,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobStatusBudgetModifCheck - Method SetJobLost - NamedType C_KVS_NoAllowancetoChangeStatusErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 127932455 - Method 2866290073 - NamedType 3061749613" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You cannot create Job unless you specify a customer.\\Do you want to create customer(s) now?</source>
+          <target>Sie können Projekte nicht erstellen, solange Sie keinen Debitor angegeben haben.\\Möchten Sie jetzt einen Debitor erstellen?</target>
+          <note from="Developer" annotates="general" priority="2">Sie können Projekte nicht erstellen, solange Sie keinen Debitor angegeben haben.\\Möchten Sie jetzt einen Debitor erstellen?</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISKVSGAEBEventSub - Method CreateCustomerOnBeforeCreateJobAfterConfirmQuote - NamedType Text035</note>
+        </trans-unit>
         <trans-unit id="Codeunit 4225617134 - Method 661585838 - NamedType 736363649" size-unit="char" translate="yes" xml:space="preserve">
           <source>The marked entries were canceled.</source>
           <target>Die markierten Posten owurden storniert.</target>
@@ -12033,6 +12039,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Control EntryTypeFilter - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1992398053 - Control 167857736 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source> ,Requested Advance,Clearing req. Adv.,Paid Advance,Clos. Credit Memo</source>
+          <target> ,Angeforderter Vorschuss,Ausgleichsanforderungsvorschuss,Bezahlter Vorschuss,Abschlussgutschrift</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Control EntryTypeFilter - Property OptionCaption</note>
+        </trans-unit>
         <trans-unit id="Page 1992398053 - Control 2588561902 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the G/L Account filter.</source>
           <target>Gibt den Sachkontofilter an.</target>
@@ -12164,6 +12176,12 @@
           <target>MwSt.-Produktbuchungsgruppe für alle setzen</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Action UpdateAllVATProductPostingGroupAction - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1992398053 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process</source>
+          <target>Vorgang</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Action Category_Process - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1805710436 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Advance Planning Lines</source>
@@ -16173,6 +16191,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPageMetadata - Property AdditionalSearchTerms</note>
         </trans-unit>
+        <trans-unit id="Page 2237884386 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>PaymentPlanLines</source>
+          <target>Zahlungsplanzeilen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPaymentPlanLines - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2792306327 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payroll Data Buffer List</source>
           <target>Lohndatenpuffer Liste</target>
@@ -20151,6 +20175,30 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd. Advance Job Led. Post. - Control ShowDetails - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 2056846903 - Control 1664995541 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether to update Gen. Bus. Posting Group and Gen. Prod. Posting Group fields.</source>
+          <target>Legt fest, ob Geschäftsbuchungsgruppe und Produktbuchungsgruppe aktualisiert werden sollen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd. Advance Job Led. Post. - Control UpdateGeneralPostingGroups - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 2056846903 - Control 1664995541 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update General Posting Groups</source>
+          <target>Geschäftsbuchungsgruppen aktualisieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd. Advance Job Led. Post. - Control UpdateGeneralPostingGroups - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2056846903 - Control 4090800290 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether to update VAT Bus. Posting Group and VAT Prod. Posting Group fields.</source>
+          <target>Legt fest, ob MwSt-Geschäftsbuchungsgruppe und MwSt-Produktbuchungsgruppe aktualisiert werden sollen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd. Advance Job Led. Post. - Control UpdateVATPostingGroups - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 2056846903 - Control 4090800290 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update VAT Posting Groups</source>
+          <target>MwSt-Geschäftsbuchungsgruppen aktualisieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd. Advance Job Led. Post. - Control UpdateVATPostingGroups - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 3439278924 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Upd. Adv. Planning Entry Inv.</source>
           <target>Anzahlungsplanposten aktualisieren</target>
@@ -23372,6 +23420,12 @@
           <target>Hausnummer</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field HISHouse Number - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3153959643 - Field 1961083418 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3469146285">
+          <source>IC-Partnercode</source>
+          <target>IC Partnercode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field HISIC-Partnercode - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3153959643 - Field 123988408 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3469146285">
           <source>MasterDoc Footer Variant</source>

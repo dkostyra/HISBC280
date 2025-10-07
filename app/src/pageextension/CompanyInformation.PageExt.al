@@ -10,6 +10,7 @@ pageextension 50001 HISCompanyInformation extends "Company Information"
             {
                 ApplicationArea = All;
             }
+            field("HISIC-Partnercode"; Rec."HISIC-Partnercode") { ApplicationArea = All; }
             field("HISHouse Number"; Rec."HISHouse Number") { ApplicationArea = All; }
             field("HISFloor Number"; Rec."HISFloor Number") { ApplicationArea = All; }
             field("HISRoom Number"; Rec."HISRoom Number") { ApplicationArea = All; }
