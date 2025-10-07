@@ -244,7 +244,6 @@ report 50010 "HISUpd. Advance Job Led. Post."
     var
         TempRecordRef: RecordRef;
         AdvanceFieldRef: FieldRef;
-        GLAccountFieldRef: FieldRef;
         JobNoFieldRef: FieldRef;
         DescriptionFieldRef: FieldRef;
         ExternalDocNoFieldRef: FieldRef;
@@ -263,7 +262,6 @@ report 50010 "HISUpd. Advance Job Led. Post."
 
         // Get field references for filtering
         AdvanceFieldRef := TempRecordRef.Field(67420); // Advance field
-        GLAccountFieldRef := TempRecordRef.Field(7); // "No." field (G/L Account No.)
         JobNoFieldRef := TempRecordRef.Field(2); // "Job No." field
         DescriptionFieldRef := TempRecordRef.Field(8); // Description field
         ExternalDocNoFieldRef := TempRecordRef.Field(84); // "External Document No." field
@@ -273,52 +271,70 @@ report 50010 "HISUpd. Advance Job Led. Post."
         AdvanceFieldRef.SetRange(true); // Filter on Advance = true
 
         // Apply additional filters based on current Advance Job Ledger Entry
+        // Filter by Ledger Entry Type = G/L Account and use G/L Account No. as Ledger Entry No.
+        TempRecordRef.Field(1017).SetRange(3); // Ledger Entry Type = G/L Account (3)
         if AdvanceJobLedgerEntryLocal."G/L Account No." <> '' then
-            GLAccountFieldRef.SetRange(AdvanceJobLedgerEntryLocal."G/L Account No.");
+            TempRecordRef.Field(1018).SetRange(AdvanceJobLedgerEntryLocal."G/L Account No."); // G/L Account No. als Ledger Entry No.
         if AdvanceJobLedgerEntryLocal."Job No." <> '' then
             JobNoFieldRef.SetRange(AdvanceJobLedgerEntryLocal."Job No.");
         if AdvanceJobLedgerEntryLocal."External Document No." <> '' then
             ExternalDocNoFieldRef.SetRange(AdvanceJobLedgerEntryLocal."External Document No.");
+        if AdvanceJobLedgerEntryLocal."Document No." <> '' then
+            TempRecordRef.Field(4).SetRange(AdvanceJobLedgerEntryLocal."Document No."); // Document No.
+        if AdvanceJobLedgerEntryLocal."KVSPSAADVWork Package Code" <> '' then
+            TempRecordRef.Field(5025880).SetRange(AdvanceJobLedgerEntryLocal."KVSPSAADVWork Package Code"); // Work Package Code
+        if AdvanceJobLedgerEntryLocal."KVSPSAADVTask Code" <> '' then
+            TempRecordRef.Field(5026045).SetRange(AdvanceJobLedgerEntryLocal."KVSPSAADVTask Code"); // Task Code
+        if AdvanceJobLedgerEntryLocal."KVSPSAADVStep Code" <> '' then
+            TempRecordRef.Field(5026046).SetRange(AdvanceJobLedgerEntryLocal."KVSPSAADVStep Code"); // Step Code
+        if AdvanceJobLedgerEntryLocal."KVSPSAADVPhase Code" <> '' then
+            TempRecordRef.Field(5026044).SetRange(AdvanceJobLedgerEntryLocal."KVSPSAADVPhase Code"); // Phase Code
+        if AdvanceJobLedgerEntryLocal."KVSPSAADVBudget Line To-Do No." <> '' then
+            TempRecordRef.Field(5026361).SetRange(AdvanceJobLedgerEntryLocal."KVSPSAADVBudget Line To-Do No."); // To-Do No.
         TotalPriceLCYFieldRef.SetRange(AdvanceJobLedgerEntryLocal."Total Price (LCY)");
 
         // Check if exactly one record is found
-        if TempRecordRef.FindFirst() then begin
-            // Get posting groups from the found record
-            GenBusPostingGroupFieldRef := TempRecordRef.Field(80); // "Gen. Bus. Posting Group"
-            GenProdPostingGroupFieldRef := TempRecordRef.Field(81); // "Gen. Prod. Posting Group"
+        if not TempRecordRef.FindFirst() then begin
+            // No record found with specific filters, try broader search without Ledger Entry Type and No. filters
+            TempRecordRef.Field(1017).SetRange(); // Remove Ledger Entry Type filter
+            TempRecordRef.Field(1018).SetRange(); // Remove Ledger Entry No. filter
 
-            GenBusPostingGroup := Format(GenBusPostingGroupFieldRef.Value);
-            GenProdPostingGroup := Format(GenProdPostingGroupFieldRef.Value);
-            Description := Format(DescriptionFieldRef.Value);
-
-            // Update Gen. Bus. Posting Group from TEMP 169
-            if (OverwriteExistingValues or (AdvanceJobLedgerEntryLocal."Gen. Bus. Posting Group" = '')) and
-               (GenBusPostingGroup <> '') and
-               (AdvanceJobLedgerEntryLocal."Gen. Bus. Posting Group" <> GenBusPostingGroup) then begin
-                AdvanceJobLedgerEntryLocal."Gen. Bus. Posting Group" := GenBusPostingGroup;
-                IsModified := true;
+            if not TempRecordRef.FindFirst() then begin
+                TempRecordRef.Close();
+                exit(false);
             end;
-
-            // Update Gen. Prod. Posting Group from TEMP 169
-            if (OverwriteExistingValues or (AdvanceJobLedgerEntryLocal."Gen. Prod. Posting Group" = '')) and
-               (GenProdPostingGroup <> '') and
-               (AdvanceJobLedgerEntryLocal."Gen. Prod. Posting Group" <> GenProdPostingGroup) then begin
-                AdvanceJobLedgerEntryLocal."Gen. Prod. Posting Group" := GenProdPostingGroup;
-                IsModified := true;
-            end;
-
-            if OverwriteExistingValues or ((Description <> AdvanceJobLedgerEntryLocal.Description) and (Description <> '')) then begin
-                AdvanceJobLedgerEntryLocal.Description := CopyStr(Description, 1, MaxStrLen(AdvanceJobLedgerEntryLocal.Description));
-                IsModified := true;
-            end;
-
-            TempRecordRef.Close();
-
-            if IsModified then
-                AdvanceJobLedgerEntryLocal.Modify(false);
-
-            exit(IsModified);
         end;
+
+        // Process found record (either from specific or broader search)
+        GenBusPostingGroupFieldRef := TempRecordRef.Field(80); // "Gen. Bus. Posting Group"
+        GenProdPostingGroupFieldRef := TempRecordRef.Field(81); // "Gen. Prod. Posting Group"
+
+        GenBusPostingGroup := Format(GenBusPostingGroupFieldRef.Value);
+        GenProdPostingGroup := Format(GenProdPostingGroupFieldRef.Value);
+        Description := Format(DescriptionFieldRef.Value);
+
+        // Update Gen. Bus. Posting Group from TEMP 169
+        if (OverwriteExistingValues or (AdvanceJobLedgerEntryLocal."Gen. Bus. Posting Group" = '')) and
+           (GenBusPostingGroup <> '') and
+           (AdvanceJobLedgerEntryLocal."Gen. Bus. Posting Group" <> GenBusPostingGroup) then begin
+            AdvanceJobLedgerEntryLocal."Gen. Bus. Posting Group" := GenBusPostingGroup;
+            IsModified := true;
+        end;
+
+        // Update Gen. Prod. Posting Group from TEMP 169
+        if (OverwriteExistingValues or (AdvanceJobLedgerEntryLocal."Gen. Prod. Posting Group" = '')) and
+           (GenProdPostingGroup <> '') and
+           (AdvanceJobLedgerEntryLocal."Gen. Prod. Posting Group" <> GenProdPostingGroup) then begin
+            AdvanceJobLedgerEntryLocal."Gen. Prod. Posting Group" := GenProdPostingGroup;
+            IsModified := true;
+        end;
+
+        TempRecordRef.Close();
+
+        if IsModified then
+            AdvanceJobLedgerEntryLocal.Modify(false);
+
+        exit(IsModified);
     end;
 
     local procedure UpdateFromVATEntry(VATEntry: Record "VAT Entry"; var AdvanceJobLedgerEntryLocal: Record KVSADVAdvanceJobLedgerEntry): Boolean
