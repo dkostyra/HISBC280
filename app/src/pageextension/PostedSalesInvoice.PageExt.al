@@ -9,9 +9,10 @@ pageextension 50049 HISPostedSalesInvoice extends "Posted Sales Invoice"
                 ApplicationArea = All;
                 Editable = false;
             }
+            field("HISYour Reference"; Rec."Your Reference") { ApplicationArea = All; }
         }
-        addfirst(factboxes)
 
+        addfirst(factboxes)
         {
             part(DocumentFilesFactbox; "CDC Document Files Factbox") { ApplicationArea = All; }
         }
