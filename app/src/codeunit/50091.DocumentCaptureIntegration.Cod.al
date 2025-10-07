@@ -298,6 +298,24 @@ codeunit 50091 HISDocumentCaptureIntegration
         SelectLineNoForManualOrderMatch(Document, PurchaseLine);
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Purch. Doc. - Management", OnBeforeInsertPurchDocMatch, '', false, false)]
+    local procedure CheckHandledOnBeforeInsertPurchDocMatch(var Handled: Boolean; DocNo: Code[20])
+    var
+        Document: Record "CDC Document";
+        SingleInstDocCaptOrderConf: Codeunit HISSingleInstDocCaptOrderConf;
+    begin
+        if not Handled then
+            exit;
+
+        if not Document.Get(DocNo) then
+            exit;
+
+        if not IsDocumentOrderConfirmationByDoc(Document) then
+            exit;
+
+        Handled := SingleInstDocCaptOrderConf.GetManualPurchDocMatchLineNo() = 0;
+    end;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Purch. - Validation", OnBeforeValidateAmtAccounts, '', false, false)]
     local procedure SupressAmtAccountValidationPurchDocValidationOnBeforeValidateAmtAccounts(var Document: Record "CDC Document"; Template: Record "CDC Template"; var IsInvalid: Boolean; var IsHandled: Boolean)
     begin
