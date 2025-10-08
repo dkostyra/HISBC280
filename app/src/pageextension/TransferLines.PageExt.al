@@ -2,6 +2,16 @@ pageextension 50222 HISTransferLines extends "Transfer Order Subform"
 {
     layout
     {
+        addfirst(Control1)
+        {
+            field("HISError/Notice"; Rec."HISError/Notice")
+            {
+                ApplicationArea = All;
+                Caption = 'Error/Notice';
+                MultiLine = true;
+                StyleExpr = ErrorNoticeStyleText;
+            }
+        }
         addbefore("Shipping Agent Code")
         {
             field(HISShipToCustomerNo; Rec."HISShip-to Customer No.")
@@ -71,4 +81,27 @@ pageextension 50222 HISTransferLines extends "Transfer Order Subform"
             }
         }
     }
+
+    trigger OnAfterGetRecord()
+    begin
+        SetErrorNoticeStyle();
+    end;
+
+    var
+        ErrorNoticeStyleText: Text;
+
+    local procedure SetErrorNoticeStyle()
+    var
+        MultipleEntriesMsg: Label 'Multiple Item Ledger Entries found. Manual processing required';
+        NoProjectInventoryMsg: Label 'No project inventory available';
+    begin
+        case Rec."HISError/Notice" of
+            MultipleEntriesMsg:
+                ErrorNoticeStyleText := 'Attention'; // Red and bold
+            NoProjectInventoryMsg:
+                ErrorNoticeStyleText := 'Strong'; // Black and bold
+            else
+                ErrorNoticeStyleText := 'Standard'; // Default formatting
+        end;
+    end;
 }

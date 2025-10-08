@@ -74,6 +74,23 @@ pageextension 50154 HISTransferOrder extends "Transfer Order"
                 end;
             }
 
+            action(HISTransferRequestProposal)
+            {
+                ApplicationArea = All;
+                Caption = 'Transfer proposal';
+                Image = TransferFunds;
+                ToolTip = 'Creates transfer lines based on job budget lines with exported to handyman PSP lines.';
+
+                trigger OnAction()
+                var
+                    TransferRequestReport: Report "HISTransfer Request Proposal";
+                begin
+                    TransferRequestReport.SetTransferOrderNo(Rec."No.");
+                    TransferRequestReport.Run();
+                    CurrPage.Update(false);
+                end;
+            }
+
             group(HISDocumentTextGrp)
             {
                 Caption = 'Beginning Text';
@@ -135,6 +152,11 @@ pageextension 50154 HISTransferOrder extends "Transfer Order"
             {
             }
         }
-
+        addlast(Category_Process)
+        {
+            actionref(HISTransferRequestProposalRef; HISTransferRequestProposal)
+            {
+            }
+        }
     }
 }
