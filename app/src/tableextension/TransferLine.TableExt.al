@@ -24,5 +24,10 @@ tableextension 50065 HISTransferLine extends "Transfer Line"
             Caption = 'Position No.';
             DataClassification = CustomerContent;
         }
+        field(50011; "HISError/Notice"; Text[250])
+        {
+            Caption = 'Error/Notice';
+            DataClassification = CustomerContent;
+        }
     }
 }

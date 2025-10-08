@@ -8363,6 +8363,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISUser Responsibility - Field User ID - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1308405559 - Method 1083559350 - NamedType 2118798855" size-unit="char" translate="yes" xml:space="preserve">
+          <source>There are %1 transfer lines with notices/errors in the order %2.\\Do you want to continue posting?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HIS Events - Method CheckTransferLinesForErrorNotices - NamedType ConfirmPostWithErrorsQst</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1308405559 - Method 511874843 - NamedType 1662667104" size-unit="char" translate="yes" xml:space="preserve">
           <source>Work Package %1 not allowed for Posting in %2</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -16733,6 +16738,71 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISSplitBudgetLineDirUCost - Control SaveExtTxtCtrl - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 142218016 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer Request Proposal</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISTransfer Request Proposal - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 142218016 - NamedType 4104156595" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job No. Filter must be specified.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISTransfer Request Proposal - NamedType JobNoMustBeSpecifiedErr</note>
+        </trans-unit>
+        <trans-unit id="Report 142218016 - NamedType 408133016" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 transfer lines added to Transfer Order %2.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISTransfer Request Proposal - NamedType LinesAddedMsg</note>
+        </trans-unit>
+        <trans-unit id="Report 142218016 - NamedType 2676995345" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No project inventory available</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISTransfer Request Proposal - NamedType NoProjectInventoryMsg</note>
+        </trans-unit>
+        <trans-unit id="Report 142218016 - NamedType 797523388" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Step Code Filter must be specified.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISTransfer Request Proposal - NamedType StepCodeMustBeSpecifiedErr</note>
+        </trans-unit>
+        <trans-unit id="Report 142218016 - NamedType 3673538992" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer Order No. must be specified.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISTransfer Request Proposal - NamedType TransferOrderMissingErr</note>
+        </trans-unit>
+        <trans-unit id="Report 142218016 - NamedType 3373837517" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer Order %1 does not exist.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISTransfer Request Proposal - NamedType TransferOrderNotFoundErr</note>
+        </trans-unit>
+        <trans-unit id="Report 142218016 - Method 2426106898 - NamedType 3438663701" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Multiple Item Ledger Entries found. Manual processing required</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISTransfer Request Proposal - Method LinkWithItemLedgerEntry - NamedType MultipleEntriesMsg</note>
+        </trans-unit>
+        <trans-unit id="Report 142218016 - Control 2346885236 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Options</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISTransfer Request Proposal - Control Options - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 142218016 - Control 477581152 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specify the job number to filter.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISTransfer Request Proposal - Control JobNoField - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 142218016 - Control 477581152 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISTransfer Request Proposal - Control JobNoField - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 142218016 - Control 498683775 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specify the step code to filter.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISTransfer Request Proposal - Control StepCodeField - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 142218016 - Control 498683775 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Step Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISTransfer Request Proposal - Control StepCodeField - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 536433636 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Trans. Res. Perf. f. Job Entry</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -19213,6 +19283,16 @@
           <note from="Developer" annotates="general" priority="2">%1 = Customer No.</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISShipToAddressList - Method OnClosePage - NamedType CopyAdressQst</note>
         </trans-unit>
+        <trans-unit id="PageExtension 2196711192 - Method 3240053513 - NamedType 3438663701" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 2196711192">
+          <source>Multiple Item Ledger Entries found. Manual processing required</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransferLines - Method SetErrorNoticeStyle - NamedType MultipleEntriesMsg</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2196711192 - Method 3240053513 - NamedType 2676995345" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 2196711192">
+          <source>No project inventory available</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransferLines - Method SetErrorNoticeStyle - NamedType NoProjectInventoryMsg</note>
+        </trans-unit>
         <trans-unit id="PageExtension 2196711192 - Action 1065619071 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 225830225">
           <source>Document Texts</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -19227,6 +19307,11 @@
           <source>After Text</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransferLines - Action HISDocumentTextEnd - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2196711192 - Control 3892673905 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 225830225">
+          <source>Error/Notice</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransferLines - Control HISError/Notice - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 2196711192 - Control 214159736 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 225830225">
           <source>To-Do No.</source>
@@ -19262,6 +19347,16 @@
           <source>Do Position Numbering</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransferOrder - Action HISHisSetPosNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1902814169 - Action 1984645864 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 66664215">
+          <source>Creates transfer lines based on job budget lines with exported to handyman PSP lines.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransferOrder - Action HISTransferRequestProposal - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1902814169 - Action 1984645864 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 66664215">
+          <source>Transfer proposal</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransferOrder - Action HISTransferRequestProposal - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1902814169 - Action 3965573186 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 66664215">
           <source>Document Texts</source>
@@ -23987,6 +24082,11 @@
           <source>Work Status</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTransfer Shipment Header - Field HISWorkStatus - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 4120301889 - Field 3892673905 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 558353423">
+          <source>Error/Notice</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTransferLine - Field HISError/Notice - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 4120301889 - Field 214159736 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 558353423">
           <source>To-Do No.</source>
