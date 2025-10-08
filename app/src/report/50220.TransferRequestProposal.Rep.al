@@ -148,6 +148,7 @@ report 50220 "HISTransfer Request Proposal"
         if not Item.Get(JobBudgetLine."No.") then
             exit;
 
+        JobBudgetLine.CalcFields(Quantity);
         BudgetQuantity := JobBudgetLine.Quantity;
         if BudgetQuantity <= 0 then
             BudgetQuantity := 1;
