@@ -398,6 +398,20 @@ codeunit 50012 "HIS Events"
         end;
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Company Triggers", OnCompanyOpen, '', false, false)]
+    local procedure OnCompanyOpen()
+    var
+        CompInf: Record "Company Information";
+    begin
+        if not CompInf.Get() then
+            exit;
+        if not CompInf.HISWarningMessageActive then
+            exit;
+        if CompInf."HISWarning Message Text" = '' then
+            exit;
+        Message(CompInf."HISWarning Message Text");
+    end;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnBeforeTransferOrderPostShipment, '', false, false)]
     local procedure CheckErrorNoticesBeforePostShipment(var TransferHeader: Record "Transfer Header")
     begin
@@ -418,7 +432,7 @@ codeunit 50012 "HIS Events"
     begin
         TransferLine.SetRange("Document No.", TransferHeader."No.");
         TransferLine.SetFilter("HISError/Notice", '<>%1', '');
-        
+
         if not TransferLine.IsEmpty() then begin
             LineCount := TransferLine.Count();
             if not Confirm(ConfirmPostWithErrorsQst, false, LineCount, TransferHeader."No.") then

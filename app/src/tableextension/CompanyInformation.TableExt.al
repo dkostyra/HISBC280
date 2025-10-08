@@ -77,6 +77,16 @@ tableextension 50017 "HISCompany Information" extends "Company Information"
             Caption = 'IC-Partnercode';
             DataClassification = CustomerContent;
         }
+        field(50015; "HISWarning Message Text"; Text[150])
+        {
+            Caption = 'Warning Message Text';
+            DataClassification = CustomerContent;
+        }
+        field(50016; HISWarningMessageActive; Boolean)
+        {
+            Caption = 'Warning Message active';
+            DataClassification = CustomerContent;
+        }
 
     }
 }
