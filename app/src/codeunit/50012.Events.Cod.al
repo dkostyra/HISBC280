@@ -411,4 +411,32 @@ codeunit 50012 "HIS Events"
             exit;
         Message(CompInf."HISWarning Message Text");
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnBeforeTransferOrderPostShipment, '', false, false)]
+    local procedure CheckErrorNoticesBeforePostShipment(var TransferHeader: Record "Transfer Header")
+    begin
+        CheckTransferLinesForErrorNotices(TransferHeader);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Receipt", OnBeforeTransferOrderPostReceipt, '', false, false)]
+    local procedure CheckErrorNoticesBeforePostReceipt(var TransferHeader: Record "Transfer Header")
+    begin
+        CheckTransferLinesForErrorNotices(TransferHeader);
+    end;
+
+    local procedure CheckTransferLinesForErrorNotices(TransferHeader: Record "Transfer Header")
+    var
+        TransferLine: Record "Transfer Line";
+        LineCount: Integer;
+        ConfirmPostWithErrorsQst: Label 'There are %1 transfer lines with notices/errors in the order %2.\\Do you want to continue posting?';
+    begin
+        TransferLine.SetRange("Document No.", TransferHeader."No.");
+        TransferLine.SetFilter("HISError/Notice", '<>%1', '');
+
+        if not TransferLine.IsEmpty() then begin
+            LineCount := TransferLine.Count();
+            if not Confirm(ConfirmPostWithErrorsQst, false, LineCount, TransferHeader."No.") then
+                Error('');
+        end;
+    end;
 }
