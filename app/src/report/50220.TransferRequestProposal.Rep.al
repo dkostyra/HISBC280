@@ -9,7 +9,6 @@ report 50220 "HISTransfer Request Proposal"
     {
         dataitem(Job; Job)
         {
-            RequestFilterFields = "No.";
             dataitem("PSP Line"; KVSPSAJobPSPLine)
             {
                 DataItemLink = "Job No." = field("No.");
@@ -136,47 +135,54 @@ report 50220 "HISTransfer Request Proposal"
             LineNo := 0;
     end;
 
-    local procedure CreateTransferLine(BudgetLine: Record "KVSPSA Job Budget Line")
+    local procedure CreateTransferLine(JobBudgetLine: Record "KVSPSA Job Budget Line")
     var
         Item: Record Item;
-        ProjectInventory: Decimal;
+        JobInventory: Decimal;
         BudgetQuantity: Decimal;
         DifferenceQuantity: Decimal;
     begin
         if TransferHeader."No." = '' then
             exit;
 
-        if not Item.Get(BudgetLine."No.") then
+        if not Item.Get(JobBudgetLine."No.") then
             exit;
 
-        BudgetQuantity := BudgetLine.Quantity;
+        BudgetQuantity := JobBudgetLine.Quantity;
         if BudgetQuantity <= 0 then
             BudgetQuantity := 1;
 
         // Use Job Inventory (Base) from budget line as project inventory
-        BudgetLine.CalcFields("Job Inventory (Base)");
-        ProjectInventory := BudgetLine."Job Inventory (Base)";
+        JobBudgetLine.CalcFields("Job Inventory (Base)");
+        JobInventory := JobBudgetLine."Job Inventory (Base)";
 
-        if ProjectInventory = 0 then
+        if JobInventory = 0 then
             // Case 1: No project inventory - create line without item ledger entry link and set notice
-            CreateSingleTransferLine(BudgetLine, BudgetQuantity, false, NoProjectInventoryMsg)
-        else if ProjectInventory >= BudgetQuantity then
+            CreateSingleTransferLine(JobBudgetLine, BudgetQuantity, false, NoProjectInventoryMsg)
+        else if JobInventory >= BudgetQuantity then
             // Case 2: Sufficient project inventory - create line with item ledger entry link
-            CreateSingleTransferLine(BudgetLine, BudgetQuantity, true, '')
+            CreateSingleTransferLine(JobBudgetLine, BudgetQuantity, true, '')
         else begin
             // Case 3: Partial project inventory - create two lines
             // First line: Project inventory quantity with item ledger entry link
-            CreateSingleTransferLine(BudgetLine, ProjectInventory, true, '');
+            CreateSingleTransferLine(JobBudgetLine, JobInventory, true, '');
 
             // Second line: Difference quantity without item ledger entry link
-            DifferenceQuantity := BudgetQuantity - ProjectInventory;
-            CreateSingleTransferLine(BudgetLine, DifferenceQuantity, false, '');
+            DifferenceQuantity := BudgetQuantity - JobInventory;
+            CreateSingleTransferLine(JobBudgetLine, DifferenceQuantity, false, '');
         end;
     end;
 
     local procedure CreateSingleTransferLine(BudgetLine: Record "KVSPSA Job Budget Line"; Quantity: Decimal; LinkWithItemEntry: Boolean; NoticeMessage: Text[250])
+    var
+        Location: Record Location;
     begin
         LineNo += 10000;
+
+        if not Location.Get(TransferHeader."Transfer-to Code") then
+            exit;
+
+        // Initialize and insert the transfer line
 
         Clear(TransferLine);
         TransferLine.Init();
@@ -187,6 +193,8 @@ report 50220 "HISTransfer Request Proposal"
 
         if BudgetLine."Unit of Measure Code" <> '' then
             TransferLine.Validate("Unit of Measure Code", BudgetLine."Unit of Measure Code");
+        if Location."Bin Mandatory" then
+            TransferLine.Validate("Transfer-To Bin Code", Location."Default Bin Code");
 
         TransferLine.Description := BudgetLine.Description;
         TransferLine."KVSPSAJob No." := BudgetLine."Job No.";

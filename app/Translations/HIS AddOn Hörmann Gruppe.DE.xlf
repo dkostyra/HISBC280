@@ -20116,8 +20116,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report HISTransfer Request Proposal - NamedType StepCodeMustBeSpecifiedErr</note>
         </trans-unit>
         <trans-unit id="Report 142218016 - NamedType 3673538992" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Die Umlagerungsauftragsnr. muss angegeben werden.</source>
-          <target>Umlagerungsauftrag Nr. </target>
+          <source>Transfer Order No. must be specified.</source>
+          <target>Umlagerungsauftrag Nr. muss angegeben werden.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISTransfer Request Proposal - NamedType TransferOrderMissingErr</note>
         </trans-unit>
@@ -23171,9 +23171,8 @@
         </trans-unit>
         <trans-unit id="PageExtension 2196711192 - Control 3892673905 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 225830225">
           <source>Error/Notice</source>
-          <target>[NAB: NOT TRANSLATED]</target>
+          <target>Fehler/Hinweis</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransferLines - Control HISError/Notice - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 2196711192 - Control 214159736 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 225830225">
@@ -23226,9 +23225,8 @@
         </trans-unit>
         <trans-unit id="PageExtension 1902814169 - Action 1984645864 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 66664215">
           <source>Transfer proposal</source>
-          <target state="needs-review-translation">[NAB: NOT TRANSLATED]</target>
+          <target>Umlagerungsvorschlag</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransferOrder - Action HISTransferRequestProposal - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1902814169 - Action 3965573186 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 66664215">
