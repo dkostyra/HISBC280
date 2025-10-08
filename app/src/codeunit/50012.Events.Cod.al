@@ -397,4 +397,18 @@ codeunit 50012 "HIS Events"
             TransOrderPalletLine.DeleteAll();
         end;
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Company Triggers", OnCompanyOpen, '', false, false)]
+    local procedure OnCompanyOpen()
+    var
+        CompInf: Record "Company Information";
+    begin
+        if not CompInf.Get() then
+            exit;
+        if not CompInf.HISWarningMessageActive then
+            exit;
+        if CompInf."HISWarning Message Text" = '' then
+            exit;
+        Message(CompInf."HISWarning Message Text");
+    end;
 }

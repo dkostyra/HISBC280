@@ -32,6 +32,11 @@ pageextension 50001 HISCompanyInformation extends "Company Information"
                 field(HISPrintAddAddrBeforeDocLine; Rec.HISPrintAddAddrBeforeDocLine) { ApplicationArea = All; }
             }
         }
+        addlast("User Experience")
+        {
+            field("HISWarning Message Text"; Rec."HISWarning Message Text") { ApplicationArea = all; }
+            field(HISWarningMessageActive; Rec.HISWarningMessageActive) { ApplicationArea = all; }
+        }
     }
     actions
     {
