@@ -288,9 +288,11 @@ codeunit 50168 HISHandymanMgt
         JobJournalLine."KVSPSAEfficiency Date" := InbOrderMaterialLine.Date3;
         JobJournalLine.Type := JobJournalLine.Type::Item;
         JobJournalLine.Validate("No.", InbOrderMaterialLine.ItemNo);
-        JobJournalLine.Validate("Location Code", CopyStr(InbOrderMaterialLine.StoreNo, 1, MaxStrLen(JobJournalLine."Location Code")));
-        if Location."Bin Mandatory" then
-            JobJournalLine.Validate("Bin Code", CopyStr(InbOrderMaterialLine.Bin, 1, MaxStrLen(JobJournalLine."Bin Code")));
+        if Item.Type = Item.Type::Inventory then begin
+            JobJournalLine.Validate("Location Code", CopyStr(InbOrderMaterialLine.StoreNo, 1, MaxStrLen(JobJournalLine."Location Code")));
+            if Location."Bin Mandatory" then
+                JobJournalLine.Validate("Bin Code", CopyStr(InbOrderMaterialLine.Bin, 1, MaxStrLen(JobJournalLine."Bin Code")));
+        end;
         JobJournalLine.Validate(Quantity, InbOrderMaterialLine.Quantity);
         JobJournalLine.Validate("Unit of Measure Code", Item."Base Unit of Measure");
         if InbOrderMaterialLine.ItemNo = MiscellaneousItem then
@@ -331,9 +333,11 @@ codeunit 50168 HISHandymanMgt
         JobJournalLine."KVSPSAEfficiency Date" := InbOrderMaterialLine.Date3;
         JobJournalLine.Type := JobJournalLine.Type::Item;
         JobJournalLine.Validate("No.", InbOrderMaterialLine.ItemNo);
-        JobJournalLine.Validate("Location Code", CopyStr(InbOrderMaterialLine.StoreNo, 1, MaxStrLen(JobJournalLine."Location Code")));
-        if Location."Bin Mandatory" then
-            JobJournalLine.Validate("Bin Code", CopyStr(InbOrderMaterialLine.Bin, 1, MaxStrLen(JobJournalLine."Bin Code")));
+        if Item.Type = Item.Type::Inventory then begin
+            JobJournalLine.Validate("Location Code", CopyStr(InbOrderMaterialLine.StoreNo, 1, MaxStrLen(JobJournalLine."Location Code")));
+            if Location."Bin Mandatory" then
+                JobJournalLine.Validate("Bin Code", CopyStr(InbOrderMaterialLine.Bin, 1, MaxStrLen(JobJournalLine."Bin Code")));
+        end;
         JobJournalLine.Validate(Quantity, InbOrderMaterialLine.Quantity);
         JobJournalLine.Validate("Unit of Measure Code", Item."Base Unit of Measure");
         JobJournalLine.Validate("Unit Price", InbOrderMaterialLine.CustomerPrice);
