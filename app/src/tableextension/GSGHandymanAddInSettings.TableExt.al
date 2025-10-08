@@ -38,5 +38,11 @@ tableextension 50068 "HISGSGHandymanAddInSettings" extends "GSG Handyman Add-in 
             DataClassification = CustomerContent;
             TableRelation = "Work Type".Code;
         }
+        field(50006; HISWorkPackageUnprodHours; Code[20])
+        {
+            Caption = 'Work Package Unproductive Hours';
+            DataClassification = CustomerContent;
+            TableRelation = "KVSPSAWork Package".Code;
+        }
     }
 }

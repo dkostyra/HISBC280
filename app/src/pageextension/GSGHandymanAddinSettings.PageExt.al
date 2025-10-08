@@ -31,6 +31,10 @@ pageextension 50020 HISGSGHandymanAddinSettings extends "GSG Handyman Add-in Set
                 {
                     ApplicationArea = All;
                 }
+                field(HISWorkPackageUnprodHours; Rec.HISWorkPackageUnprodHours)
+                {
+                    ApplicationArea = All;
+                }
             }
         }
     }
