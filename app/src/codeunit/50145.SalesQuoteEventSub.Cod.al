@@ -45,11 +45,12 @@ codeunit 50145 HISSalesQuoteEventSub
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesQuote, OnAfterAddDocumentLine, '', false, false)]
     local procedure OnAfterAddDocumentLine(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Sales Header"; var DocumentLine: Record "Sales Line"; var MasterDoc: Codeunit KVSKBAMasterDoc)
     begin
-        if HISMasterDocReportMgt.GetPrintSingleLine(DocumentHeaderBuffer."Report ID") then begin
-            HISMasterDocReportMgt.AddItemNoLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."No.");
-            HISMasterDocReportMgt.AddAlternativeLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine.KVSKBAAlternative);
-            HISMasterDocReportMgt.AddDiscountLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."Line Discount %");
-        end;
+        if HISMasterDocReportMgt.GetPrintSingleLine(DocumentHeaderBuffer."Report ID") then
+            if not HideBundleComponent(DocumentLine) then begin
+                HISMasterDocReportMgt.AddItemNoLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."No.");
+                HISMasterDocReportMgt.AddAlternativeLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine.KVSKBAAlternative);
+                HISMasterDocReportMgt.AddDiscountLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."Line Discount %");
+            end;
     end;
 
     // Document Footer
