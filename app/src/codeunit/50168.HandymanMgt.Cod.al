@@ -316,6 +316,11 @@ codeunit 50168 HISHandymanMgt
     begin
         JobBudgetLine.SetRange("To-Do No.", InbOrderMaterialLine.Phase);
         JobBudgetLine.FindFirst();
+        if InbOrderMaterialLine.PlannedQuantity > InbOrderMaterialLine.Quantity then begin
+            JobBudgetLine.Validate(Quantity, InbOrderMaterialLine.Quantity);
+            JobBudgetLine.Modify();
+        end;
+
         Item.Get(InbOrderMaterialLine.ItemNo);
         Location.Get(CopyStr(InbOrderMaterialLine.StoreNo, 1, MaxStrLen(Location.Code)));
 
