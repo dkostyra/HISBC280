@@ -148,6 +148,14 @@ report 50220 "HISTransfer Request Proposal"
         if not Item.Get(JobBudgetLine."No.") then
             exit;
 
+        // Only process items with Type = Inventory
+        if Item.Type <> Item.Type::Inventory then
+            exit;
+
+        // Only process budget lines where Location Code matches Transfer-from Code
+        if JobBudgetLine."Location Code" <> TransferHeader."Transfer-from Code" then
+            exit;
+
         JobBudgetLine.CalcFields(Quantity);
         BudgetQuantity := JobBudgetLine.Quantity;
         if BudgetQuantity <= 0 then
