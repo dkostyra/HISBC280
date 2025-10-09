@@ -764,6 +764,14 @@ codeunit 50142 HISMasterDocReportMgt
                 KVSKBADocumentLineFormat.GetLineFormatDefaultIndent(TempDocHeaderBuffer."Report ID", KVSKBADocumentLineType::CommentLine, DocumentLineBuffer.Indentation));
     end;
 
+    internal procedure AddAlternativeLine(var MasterDoc: Codeunit KVSKBAMasterDoc; TempDocHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; Alternative: Enum KVSKBAAlternative)
+    begin
+        if (Alternative <> Alternative::" ") and (DocumentLineBuffer.Type = DocumentLineBuffer.Type::Item) then
+            MasterDoc.AddDocLine_Text(TempDocHeaderBuffer, DocumentLineBuffer."Table Type", DocumentLineBuffer."Line No.", KVSKBADocumentLineType::CommentLine,
+                Format(Alternative),
+                KVSKBADocumentLineFormat.GetLineFormatDefaultIndent(TempDocHeaderBuffer."Report ID", KVSKBADocumentLineType::CommentLine, DocumentLineBuffer.Indentation));
+    end;
+
     internal procedure AddVendorItemNoLine(var MasterDoc: Codeunit KVSKBAMasterDoc; TempDocHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; CrossRefNo: Code[50])
     begin
         if (CrossRefNo <> '') and (DocumentLineBuffer.Type = DocumentLineBuffer.Type::Item) then

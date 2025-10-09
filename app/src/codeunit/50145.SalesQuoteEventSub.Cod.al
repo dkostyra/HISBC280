@@ -47,6 +47,7 @@ codeunit 50145 HISSalesQuoteEventSub
     begin
         if HISMasterDocReportMgt.GetPrintSingleLine(DocumentHeaderBuffer."Report ID") then begin
             HISMasterDocReportMgt.AddItemNoLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."No.");
+            HISMasterDocReportMgt.AddAlternativeLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine.KVSKBAAlternative);
             HISMasterDocReportMgt.AddDiscountLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."Line Discount %");
         end;
     end;
