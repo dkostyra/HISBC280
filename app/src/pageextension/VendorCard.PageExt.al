@@ -19,7 +19,7 @@ pageextension 50011 "HISVendor Card" extends "Vendor Card"
                 Editable = false;
                 Importance = Additional;
 
-                trigger OnLookup(var Text: Text): Boolean
+                trigger OnAssistEdit()
                 var
                     rOutlAgree: Record "HISOutline Agreement";
                     pOutlAgree: Page "HISOutline Agreements";
