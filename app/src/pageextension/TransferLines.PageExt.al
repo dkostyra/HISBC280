@@ -8,7 +8,6 @@ pageextension 50222 HISTransferLines extends "Transfer Order Subform"
             {
                 ApplicationArea = All;
                 Caption = 'Error/Notice';
-                MultiLine = true;
                 StyleExpr = ErrorNoticeStyleText;
             }
         }

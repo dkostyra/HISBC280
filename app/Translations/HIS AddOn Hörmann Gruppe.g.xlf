@@ -20138,6 +20138,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGSGHandymanAddInSettings - Field HISJobTypeRepair - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2330082382 - Field 3687949204 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1724765383">
+          <source>Work Package Unproductive Hours</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGSGHandymanAddInSettings - Field HISWorkPackageUnprodHours - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2330082382 - Field 3214715360 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1724765383">
           <source>Work Type Code Brake</source>
           <note from="Developer" annotates="general" priority="2"></note>
