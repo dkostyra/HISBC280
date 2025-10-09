@@ -211,7 +211,7 @@ report 50010 "HISUpd. Advance Job Led. Post."
         // First try to find matching G/L Entry
         // Only search for G/L entries if general posting groups need updating
         if NeedsGeneralPostingGroups(CompanyAdvanceJobLedgerEntry) then
-            IsUpdated := UpdateFromMigEntry(CompanyAdvanceJobLedgerEntry);
+            IsUpdated := UpdateFromMigEntry(CompanyAdvanceJobLedgerEntry, CompanyName);
 
         // check VAT Entry
         if NeedsVATPostingGroups(CompanyAdvanceJobLedgerEntry) then begin
@@ -240,7 +240,7 @@ report 50010 "HISUpd. Advance Job Led. Post."
         exit(-1); // No update needed
     end;
 
-    local procedure UpdateFromMigEntry(var AdvanceJobLedgerEntryLocal: Record KVSADVAdvanceJobLedgerEntry): Boolean
+    local procedure UpdateFromMigEntry(var AdvanceJobLedgerEntryLocal: Record KVSADVAdvanceJobLedgerEntry; CompanyName: Text[30]): Boolean
     var
         TempRecordRef: RecordRef;
         AdvanceFieldRef: FieldRef;
@@ -250,6 +250,16 @@ report 50010 "HISUpd. Advance Job Led. Post."
         TotalPriceLCYFieldRef: FieldRef;
         GenBusPostingGroupFieldRef: FieldRef;
         GenProdPostingGroupFieldRef: FieldRef;
+        TypeFieldRef: FieldRef;
+        NoFieldRef: FieldRef;
+        LedgerEntryTypeFieldRef: FieldRef;
+        LedgerEntryNoFieldRef: FieldRef;
+        DocumentNoFieldRef: FieldRef;
+        WorkPackageCodeFieldRef: FieldRef;
+        TaskCodeFieldRef: FieldRef;
+        StepCodeFieldRef: FieldRef;
+        PhaseCodeFieldRef: FieldRef;
+        ToDoNoFieldRef: FieldRef;
         Description: Text;
         GenBusPostingGroup: Code[20];
         GenProdPostingGroup: Code[20];
@@ -257,47 +267,57 @@ report 50010 "HISUpd. Advance Job Led. Post."
     begin
         IsModified := false;
 
-        // Open table 56326 "TEMP 169" via RecordRef
-        TempRecordRef.Open(56326);
+        // Open table 56326 "TEMP 169" via RecordRef in the correct company
+        TempRecordRef.Open(56326, false, CompanyName);
 
-        // Get field references for filtering
+        // Get field references for filtering and data extraction
+        TypeFieldRef := TempRecordRef.Field(5); // Type field
+        NoFieldRef := TempRecordRef.Field(7); // No. field
         AdvanceFieldRef := TempRecordRef.Field(67420); // Advance field
         JobNoFieldRef := TempRecordRef.Field(2); // "Job No." field
         DescriptionFieldRef := TempRecordRef.Field(8); // Description field
         ExternalDocNoFieldRef := TempRecordRef.Field(84); // "External Document No." field
         TotalPriceLCYFieldRef := TempRecordRef.Field(15); // "Total Price (LCY)" field
+        LedgerEntryTypeFieldRef := TempRecordRef.Field(1017); // Ledger Entry Type field
+        LedgerEntryNoFieldRef := TempRecordRef.Field(1018); // Ledger Entry No. field
+        DocumentNoFieldRef := TempRecordRef.Field(4); // Document No. field
+        WorkPackageCodeFieldRef := TempRecordRef.Field(5025880); // Work Package Code field
+        TaskCodeFieldRef := TempRecordRef.Field(5026045); // Task Code field
+        StepCodeFieldRef := TempRecordRef.Field(5026046); // Step Code field
+        PhaseCodeFieldRef := TempRecordRef.Field(5026044); // Phase Code field
+        ToDoNoFieldRef := TempRecordRef.Field(5026361); // To-Do No. field
 
         // Set filters to find exactly one matching record
         AdvanceFieldRef.SetRange(true); // Filter on Advance = true
 
         // Apply additional filters based on current Advance Job Ledger Entry
-        // Filter by Ledger Entry Type = G/L Account and use G/L Account No. as Ledger Entry No.
-        TempRecordRef.Field(1017).SetRange(3); // Ledger Entry Type = G/L Account (3)
+        // Filter by Type = G/L Account and No. = G/L Account No.
+        TypeFieldRef.SetRange(2); // Type = G/L Account (2) - OptionMembers = Resource(0),Item(1),"G/L Account"(2)
         if AdvanceJobLedgerEntryLocal."G/L Account No." <> '' then
-            TempRecordRef.Field(1018).SetRange(AdvanceJobLedgerEntryLocal."G/L Account No."); // G/L Account No. als Ledger Entry No.
+            NoFieldRef.SetRange(AdvanceJobLedgerEntryLocal."G/L Account No."); // G/L Account No. in No. field
         if AdvanceJobLedgerEntryLocal."Job No." <> '' then
             JobNoFieldRef.SetRange(AdvanceJobLedgerEntryLocal."Job No.");
         if AdvanceJobLedgerEntryLocal."External Document No." <> '' then
             ExternalDocNoFieldRef.SetRange(AdvanceJobLedgerEntryLocal."External Document No.");
         if AdvanceJobLedgerEntryLocal."Document No." <> '' then
-            TempRecordRef.Field(4).SetRange(AdvanceJobLedgerEntryLocal."Document No."); // Document No.
+            DocumentNoFieldRef.SetRange(AdvanceJobLedgerEntryLocal."Document No."); // Document No.
         if AdvanceJobLedgerEntryLocal."KVSPSAADVWork Package Code" <> '' then
-            TempRecordRef.Field(5025880).SetRange(AdvanceJobLedgerEntryLocal."KVSPSAADVWork Package Code"); // Work Package Code
+            WorkPackageCodeFieldRef.SetRange(AdvanceJobLedgerEntryLocal."KVSPSAADVWork Package Code"); // Work Package Code
         if AdvanceJobLedgerEntryLocal."KVSPSAADVTask Code" <> '' then
-            TempRecordRef.Field(5026045).SetRange(AdvanceJobLedgerEntryLocal."KVSPSAADVTask Code"); // Task Code
+            TaskCodeFieldRef.SetRange(AdvanceJobLedgerEntryLocal."KVSPSAADVTask Code"); // Task Code
         if AdvanceJobLedgerEntryLocal."KVSPSAADVStep Code" <> '' then
-            TempRecordRef.Field(5026046).SetRange(AdvanceJobLedgerEntryLocal."KVSPSAADVStep Code"); // Step Code
+            StepCodeFieldRef.SetRange(AdvanceJobLedgerEntryLocal."KVSPSAADVStep Code"); // Step Code
         if AdvanceJobLedgerEntryLocal."KVSPSAADVPhase Code" <> '' then
-            TempRecordRef.Field(5026044).SetRange(AdvanceJobLedgerEntryLocal."KVSPSAADVPhase Code"); // Phase Code
+            PhaseCodeFieldRef.SetRange(AdvanceJobLedgerEntryLocal."KVSPSAADVPhase Code"); // Phase Code
         if AdvanceJobLedgerEntryLocal."KVSPSAADVBudget Line To-Do No." <> '' then
-            TempRecordRef.Field(5026361).SetRange(AdvanceJobLedgerEntryLocal."KVSPSAADVBudget Line To-Do No."); // To-Do No.
+            ToDoNoFieldRef.SetRange(AdvanceJobLedgerEntryLocal."KVSPSAADVBudget Line To-Do No."); // To-Do No.
         TotalPriceLCYFieldRef.SetRange(AdvanceJobLedgerEntryLocal."Total Price (LCY)");
 
         // Check if exactly one record is found
         if not TempRecordRef.FindFirst() then begin
-            // No record found with specific filters, try broader search without Ledger Entry Type and No. filters
-            TempRecordRef.Field(1017).SetRange(); // Remove Ledger Entry Type filter
-            TempRecordRef.Field(1018).SetRange(); // Remove Ledger Entry No. filter
+            // No record found with specific filters, try broader search without Type and No. filters
+            TypeFieldRef.SetRange(); // Remove Type filter
+            NoFieldRef.SetRange(); // Remove No. filter
 
             if not TempRecordRef.FindFirst() then begin
                 TempRecordRef.Close();
