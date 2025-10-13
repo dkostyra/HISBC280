@@ -86,6 +86,47 @@ tableextension 50017 "HISCompany Information" extends "Company Information"
         {
             Caption = 'Warning Message active';
             DataClassification = CustomerContent;
+            trigger OnValidate()
+            var
+                CompanyRec: Record Company;
+                CompInf: Record "Company Information";
+                DoUpdate: Boolean;
+                UpdateAllCompaniesLabel: Label 'Update Warning Message for all companies?';
+                DeactivateWithDifferentWarningLabel: Label 'Company %1 has a different Warning active. Do you want to deactivate it anyway?';
+                ActivateWithDifferentWarningLabel: Label 'Company %1 has a different Warning active. Do you want to overwrite Settings?';
+
+
+            begin
+                if rec.HISWarningMessageActive then
+                    if Rec."HISWarning Message Text" = '' then
+                        Rec.TestField("HISWarning Message Text");
+
+                if confirm(UpdateAllCompaniesLabel) then
+                    CompanyRec.SetFilter(Name, '<>%1', CurrentCompany);
+                if CompanyRec.FindSet(true) then
+                    repeat
+                        CompInf.ChangeCompany(CompanyRec.Name);
+                        if CompInf.Get() then begin
+
+                            DoUpdate := true;
+
+                            if CompInf."HISWarning Message Text" <> rec."HISWarning Message Text" then begin
+                                if (CompInf.HISWarningMessageActive) and (rec.HISWarningMessageActive) then
+                                    if not confirm(ActivateWithDifferentWarningLabel, false, CompInf.Name) then
+                                        DoUpdate := false;
+                                if (CompInf.HISWarningMessageActive) and (not rec.HISWarningMessageActive) then
+                                    if not confirm(DeactivateWithDifferentWarningLabel, false, CompInf.Name) then
+                                        DoUpdate := false;
+                            end;
+
+                            if DoUpdate then begin
+                                CompInf."HISWarning Message Text" := Rec."HISWarning Message Text";
+                                CompInf.HISWarningMessageActive := Rec.HISWarningMessageActive;
+                                CompInf.Modify();
+                            end;
+                        end;
+                    until CompanyRec.Next() = 0;
+            end;
         }
 
     }
