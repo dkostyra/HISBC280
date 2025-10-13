@@ -23595,6 +23595,24 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field HISWarningMessageActive - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 3153959643 - Field 4181628761 - Method 2126772001 - NamedType 689483785" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 3153959643">
+          <source>Update Warning Message for all companies?</source>
+          <target>Warnmeldung in allen Mandanten aktualisieren?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field HISWarningMessageActive - Method OnValidate - NamedType UpdateAllCompaniesLabel</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3153959643 - Field 4181628761 - Method 2126772001 - NamedType 1542546181" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 3153959643">
+          <source>Company %1 has a different Warning active. Do you want to deactivate it anyway?</source>
+          <target>Mandant %1 hat eine andere Warnmeldung aktiv. Möchten Sie die Meldung trotzdem deaktivieren?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field HISWarningMessageActive - Method OnValidate - NamedType DeactivateWithDifferentWarningLabel</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3153959643 - Field 4181628761 - Method 2126772001 - NamedType 2743932342" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 3153959643">
+          <source>Company %1 has a different Warning active. Do you want to overwrite Settings?</source>
+          <target>Mandant %1 hat eine andere Warnmeldung aktiv. Möchten Sie die Einstellungen überschreiben?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field HISWarningMessageActive - Method OnValidate - NamedType ActivateWithDifferentWarningLabel</note>
+        </trans-unit>
         <trans-unit id="TableExtension 1648717998 - Field 414119474 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3993128796">
           <source>Audit Result</source>
           <target>Audit Ergebnis</target>
@@ -23990,6 +24008,12 @@
           <target>Gemeinsame Artikelnr.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISExtItemLedgerEntry - Field HISCommon Item No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2165007174 - Field 2833180364 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 265035428">
+          <source>G/L Account Name</source>
+          <target>Sachkontoname</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISFA Posting Group - Field HISG/L Account Name - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3057190802 - Field 4263715682 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2257636781">
           <source>FA Posting Type Dim. Value</source>
