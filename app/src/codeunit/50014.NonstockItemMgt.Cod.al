@@ -1,4 +1,4 @@
-codeunit 50014 "HISNonstockItemMgt"
+Codeunit 50014 "HISNonstockItemMgt"
 {
     trigger OnRun()
     begin
@@ -69,8 +69,6 @@ codeunit 50014 "HISNonstockItemMgt"
     var
         NewItem: Record Item;
         ItemTemplate: Record "Item Templ.";
-        ItemUnitOfMeasure: Record "Item Unit of Measure";
-        UnitOfMeasure: Record "Unit of Measure";
         DirectCost: Decimal;
     begin
         if (Nonstock2."Vendor No." = '') or (Nonstock2."Vendor Item No." = '') then
@@ -86,6 +84,8 @@ codeunit 50014 "HISNonstockItemMgt"
                 exit;
         end;
 
+        /*
+        // Einheit nicht automtisch anlegen, muss in Einheiten gemappt werden !
         if not UnitOfMeasure.Get(Nonstock2."Unit of Measure") then begin
             UnitOfMeasure.Code := Nonstock2."Unit of Measure";
             UnitOfMeasure.Insert(false);
@@ -99,6 +99,8 @@ codeunit 50014 "HISNonstockItemMgt"
                 ItemUnitOfMeasure."Qty. per Unit of Measure" := Nonstock2."HISQty. per Unit of Measure";
             ItemUnitOfMeasure.Insert(false);
         end;
+        */
+
         // START KVS001.stw
         if ItemTemplate.Get(Nonstock2."Item Templ. Code") then begin
             if NewItem."Inventory Posting Group" = '' then

@@ -11619,6 +11619,13 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISTVTimeCalculations - Method CheckDate - NamedType C_PSA_StartDateMissingErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3187416990 - Method 3439169885 - NamedType 2834118522" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No Mapping for Unit of Measure Code %1 found</source>
+          <target>Kein Mapping für Einheit %1 gefunden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpdateNonstockFrExcelImport - Method MapUnitOfMeasure - NamedType Lbl_NoUoMCode</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3187416990 - Method 1665861916 - NamedType 3779497356" size-unit="char" translate="yes" xml:space="preserve">
           <source>Import canceled</source>
           <target>Import abgebrochen.</target>
@@ -23595,6 +23602,27 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field HISWarningMessageActive - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 3153959643 - Field 4181628761 - Method 2126772001 - NamedType 689483785" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 3153959643">
+          <source>Update Warning Message for all companies?</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field HISWarningMessageActive - Method OnValidate - NamedType UpdateAllCompaniesLabel</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3153959643 - Field 4181628761 - Method 2126772001 - NamedType 1542546181" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 3153959643">
+          <source>Company %1 has a different Warning active. Do you want to deactivate it anyway?</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field HISWarningMessageActive - Method OnValidate - NamedType DeactivateWithDifferentWarningLabel</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3153959643 - Field 4181628761 - Method 2126772001 - NamedType 2743932342" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 3153959643">
+          <source>Company %1 has a different Warning active. Do you want to overwrite Settings?</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCompany Information - Field HISWarningMessageActive - Method OnValidate - NamedType ActivateWithDifferentWarningLabel</note>
+        </trans-unit>
         <trans-unit id="TableExtension 1648717998 - Field 414119474 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3993128796">
           <source>Audit Result</source>
           <target>Audit Ergebnis</target>
@@ -28976,6 +29004,13 @@
           <target>Lief.-an Debitornr.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTransferShipmentLine - Field HISShip-to Customer No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3664951655 - Field 598778660 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1920046521">
+          <source>Interface UoM</source>
+          <target>Schnittstelle Einheitencode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISUnit of Measure - Field HISInterface UoM - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2485117024 - Field 265339678 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 337631938">
           <source>All Vendors visible</source>
