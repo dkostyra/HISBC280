@@ -48,7 +48,7 @@ codeunit 50167 HISContiniaExpenseEventSub
         Mileage.SetRange("Settlement No.", ExpenseReport."No.");
         if Mileage.FindSet() then
             repeat
-                SAPPayrollDataManagement.FillPayrollDataBufferForCEM(Mileage."Continia User ID", CEMPostingSetup.Type::Mileage, Mileage."Posting Date", Mileage."Vehicle Code", Mileage."Amount (LCY)", Mileage."Created Doc. ID");
+                SAPPayrollDataManagement.FillPayrollDataBufferForCEM(Mileage."Continia User ID", CEMPostingSetup.Type::Mileage, Mileage."Registration Date", Mileage."Vehicle Code", Mileage."Amount (LCY)", Mileage."Created Doc. ID");
             until Mileage.Next() = 0;
 
         PerDiem.SetCurrentKey("Settlement No.", "Settlement Line No.");
