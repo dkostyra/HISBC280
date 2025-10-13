@@ -43,6 +43,8 @@ codeunit 50168 HISHandymanMgt
             CopyPSPTemplateMgt.InsertFirstPSPFromTemplate(Job);
             Message(JobCreatedLbl, Job."No.");
         end;
+        Rec.KVSProjectNo := Job."No.";
+        Rec.Modify();
     end;
 
     #region Eventsubscriber
@@ -316,7 +318,7 @@ codeunit 50168 HISHandymanMgt
     begin
         JobBudgetLine.SetRange("To-Do No.", InbOrderMaterialLine.Phase);
         JobBudgetLine.FindFirst();
-        if InbOrderMaterialLine.PlannedQuantity > InbOrderMaterialLine.Quantity then begin
+        if InbOrderMaterialLine.PlannedQuantity < InbOrderMaterialLine.Quantity then begin
             JobBudgetLine.Validate(Quantity, InbOrderMaterialLine.Quantity);
             JobBudgetLine.Modify();
         end;
