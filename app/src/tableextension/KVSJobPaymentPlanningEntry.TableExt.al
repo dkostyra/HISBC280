@@ -68,6 +68,8 @@ tableextension 50040 HISKVSJobPaymentPlanningEntry extends KVSPSAJobPaymentPlann
                 if CustomerReferences.RunModal() = Action::LookupOK then begin
                     CustomerReferences.GetRecord(CustomerReference);
                     "HISCustomer Reference No." := CustomerReference."Customer Reference No.";
+                    Validate("Sell-to Customer No.", CustomerReference."Customer No.");
+                    Validate("Bill-to Customer No.", CustomerReference."Customer No.");
                 end;
             end;
         }

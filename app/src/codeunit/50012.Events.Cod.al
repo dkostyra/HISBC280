@@ -109,7 +109,15 @@ codeunit 50012 "HIS Events"
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAAdvancePaymentPlanMgt, KVSPSAOnBeforeModifySalesHeader, '', false, false)]
     local procedure KVSPSAOnBeforeModifySalesHeader(JobPaymentPlanningEntry: Record KVSPSAJobPaymentPlanningEntry; var SalesHeader: Record "Sales Header")
+    var
+        CustRef: Record "HISCustomer Reference";
     begin
+        if JobPaymentPlanningEntry."HISCustomer Reference No." <> '' then begin
+            CustRef.SetRange("Customer Reference No.", JobPaymentPlanningEntry."HISCustomer Reference No.");
+            CustRef.SetRange("Job No.", JobPaymentPlanningEntry."Job No.");
+            if CustRef.FindFirst() then
+                SalesHeader.Validate("Sell-to Customer No.", CustRef."Customer No.");
+        end;
         if SalesHeader."KVSPSAEfficiency Period" = '' then begin
             SalesHeader.Validate("Posting Date", WorkDate());
             SalesHeader."KVSPSAEfficiency Period" := Format(SalesHeader."Posting Date");
