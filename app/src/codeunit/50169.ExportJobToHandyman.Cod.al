@@ -14,6 +14,7 @@ codeunit 50169 "HISExport Job To Handyman"
         tmpTxt: Text;
         customerBlockedLbl: Label '%1_%2', locked = true;
         languageCodeLbl: Label '[%1]', locked = true;
+        OrderType: Enum GSG_HandymanOrderType;
     begin
         if HandymanSetup.Get() then begin
             HandymanSetup.TestField("File Extension");
@@ -26,7 +27,7 @@ codeunit 50169 "HISExport Job To Handyman"
                 Evaluate(TempDateTime, Format(Job."Creation Date"));
                 XmlMgmt.AddElement(OrderHeadNode, 'OrderDate', ExportCodeUnit.TimeDateHM(TempDateTime), '', TempNode);
                 XmlMgmt.AddElement(OrderHeadNode, 'OrderType', Format(10), '', TempNode);
-                XmlMgmt.AddElement(OrderHeadNode, 'Requisition', StrSubstNo('%1 - %2', Job."No.", JobPSPLine."Line No."), '', TempNode);
+                XmlMgmt.AddElement(OrderHeadNode, 'Requisition', JobPSPLine."Step Code", '', TempNode);
 
                 if not Job."GSG_Exported to Handyman" then
                     case HandymanSetup.FreeOrder of
@@ -41,7 +42,7 @@ codeunit 50169 "HISExport Job To Handyman"
 
                 XmlMgmt.AddElement(OrderHeadNode, 'MainOrder', Job."No.", '', TempNode);
                 XmlMgmt.AddElement(OrderHeadNode, 'CustomerReference', Job."Your Reference", '', TempNode);
-                XmlMgmt.AddElement(OrderHeadNode, 'OrderName', Job.Description, '', TempNode);
+                // XmlMgmt.AddElement(OrderHeadNode, 'OrderName', Job.Description, '', TempNode);
 
                 if HandymanSetup."Planner Active" then
                     XmlMgmt.AddElement(OrderHeadNode, 'ShowInCalendar', '1', '', TempNode);
@@ -156,23 +157,18 @@ codeunit 50169 "HISExport Job To Handyman"
 
                 if customerCatatoryNameLbl <> '' then begin
                     XmlMgmt.AddElement(CategoryListNode, 'Category', '', '', CategoryNode);
-                    XmlMgmt.AddElement(CategoryNode, 'CategoryName', CopyStr(customerCatatoryNameLbl, 1, 30), '', TempNode);
+                    XmlMgmt.AddElement(CategoryNode, 'CategoryName', 'Installation', '', TempNode);
                 end;
 
                 XmlMgmt.AddElement(OrderNode, 'ParticipantList', '', '', ParticipantList);
 
                 XmlMgmt.AddElement(OrderNode, 'OrderDescriptionList', '', '', OrderDescriptionListNode);
-                Commen.Reset();
-                Commen.SetRange("No.", Job."No.");
-                if Commen.FindFirst() then
-                    repeat
-                        XmlMgmt.AddElement(OrderDescriptionListNode, 'OrderDescription', '', '', OrderDescriptionNode);
-                        XmlMgmt.AddElement(OrderDescriptionNode, 'HSDescriptionID', Format(0), '', TempNode);
-                        XmlMgmt.AddElement(OrderDescriptionNode, 'DescriptionID', CopyStr(Commen."No." + Format(Commen."Line No."), 1, 20), '', TempNode);
-                        XmlMgmt.AddElement(OrderDescriptionNode, 'Text', Commen.Comment, '', TempNode);
-                        Evaluate(TempDateTime, Format(Commen.Date));
-                        XmlMgmt.AddElement(OrderDescriptionNode, 'DateTime', ExportCodeUnit.TimeDateHM(TempDateTime), '', TempNode);
-                    until Commen.Next() = 0;
+                XmlMgmt.AddElement(OrderDescriptionListNode, 'OrderDescription', '', '', OrderDescriptionNode);
+                XmlMgmt.AddElement(OrderDescriptionNode, 'HSDescriptionID', Format(0), '', TempNode);
+                XmlMgmt.AddElement(OrderDescriptionNode, 'DescriptionID', Job."No.", '', TempNode);
+                XmlMgmt.AddElement(OrderDescriptionNode, 'Text', Job.Description, '', TempNode);
+                Evaluate(TempDateTime, Format(Today));
+                XmlMgmt.AddElement(OrderDescriptionNode, 'DateTime', ExportCodeUnit.TimeDateHM(TempDateTime), '', TempNode);
 
                 XmlMgmt.AddElement(OrderNode, 'MaterialList', '', '', MaterialListNode);
 

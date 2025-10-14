@@ -41,6 +41,7 @@ pageextension 50095 HISGSGInboundOrder extends "GSG Inbound Order"
                     else begin
                         //Post unproductive Hours
                         Job.Get(Rec.MainOrder);
+                        GlobalHandymanSettings.Get();
                         GlobalHandymanSettings.TestField(HISWorkTypeBrake);
                         GlobalHandymanSettings.TestField(HISJobTimeJnlTemplateName);
                         GlobalHandymanSettings.TestField(HISWorkPackageUnprodHours);
