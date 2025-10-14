@@ -13,7 +13,6 @@ codeunit 50162 HISPurchaseOrderEventSub
         HISHeaderAddRefText2Lbl: Label 'Customer Order No.: %1', Comment = 'Bestellnr. Kunde: %1';
 
 
-
     [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseOrder, OnUpdateRequestPageSettings, '', false, false)]
     local procedure OnUpdateRequestPageSettings(InitEventType: Enum KVSKBADocumentInitEventType; RequestPageAlreadyOpen: Boolean; var NoOfCopies: Integer; var ShowInternalInfo: Boolean; var ArchiveDocument: Boolean; var LogInteraction: Boolean; var PrintOnNotePaper: Boolean; var PrintOrderCancelation: Boolean)
     begin
@@ -206,9 +205,10 @@ codeunit 50162 HISPurchaseOrderEventSub
 
         // Add individual Job Info Fields
         if HISMasterDocReportMgt.ShowJobIndividualInformation(CompanyInformation) then
-            if HISMasterDocReportMgt.AddIndividualInformation(MasterDoc, TempDocHeaderBuffer, DocHeader."KVSPSAJob No.") then
-                // Add Spacer, if individual fields are found
-                MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+            if CompanyInformation.HISMasterDocLayoutVariant <> CompanyInformation.HISMasterDocLayoutVariant::KommunikationNetze then
+                if HISMasterDocReportMgt.AddIndividualInformation(MasterDoc, TempDocHeaderBuffer, DocHeader."KVSPSAJob No.") then
+                    // Add Spacer, if individual fields are found
+                    MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
                     '', TempDocHdgBuffer.FormatDefault(), '', TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         // Retrieve Contact Person Info
