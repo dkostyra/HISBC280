@@ -9683,6 +9683,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISTVTimeCalculations - Method CheckDate - NamedType C_PSA_StartDateMissingErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3187416990 - Method 3439169885 - NamedType 2834118522" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No Mapping for Unit of Measure Code %1 found</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpdateNonstockFrExcelImport - Method MapUnitOfMeasure - NamedType Lbl_NoUoMCode</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3187416990 - Method 1665861916 - NamedType 3779497356" size-unit="char" translate="yes" xml:space="preserve">
           <source>Import canceled</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -24167,6 +24172,11 @@
           <source>Ship-to Customer No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTransferShipmentLine - Field HISShip-to Customer No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3664951655 - Field 598778660 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1920046521">
+          <source>Interface UoM</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISUnit of Measure - Field HISInterface UoM - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2485117024 - Field 265339678 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 337631938">
           <source>All Vendors visible</source>

@@ -89,15 +89,23 @@ codeunit 50123 HISUpdateNonstockFrExcelImport
 
     local procedure MapUnitOfMeasure(ImpCode: Code[10]): Code[10]
     var
-        NewCode: Code[10];
+        UnitOfMeasure: Record "Unit of Measure";
+        Lbl_NoUoMCode: Label 'No Mapping for Unit of Measure Code %1 found';
     begin
+        /*
         case ImpCode of
             'STK', 'ST', 'STÜCK', 'PCE', 'PIECE':
                 NewCode := 'STÜCK';
             else
                 NewCode := ImpCode;
         end;
-        exit(NewCode);
+        */
+
+        UnitOfMeasure.Setfilter("HISInterface UoM", '%1', '@*' + Uppercase(ImpCode) + '*');
+        if UnitOfMeasure.FindFirst() then
+            exit(UnitOfMeasure.Code)
+        else
+            error(Lbl_NoUoMCode, ImpCode);
     end;
 
     local procedure UpdateNonstockItem(ImpNonstock: Record HISNonstockItemImport; var NonstockItem: Record "Nonstock Item"; PriceOnly: Boolean)
