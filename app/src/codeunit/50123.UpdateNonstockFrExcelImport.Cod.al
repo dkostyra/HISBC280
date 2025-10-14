@@ -14,14 +14,15 @@ codeunit 50123 HISUpdateNonstockFrExcelImport
             exit;
 
         ImportSheet.LookupMode := true;
-        if Confirm(ConfirmLabel, true) then
+        if Confirm(ConfirmLabel, true) then begin
             //GetItemNoFromExistigItemForImport(Rec);
             Commit();
-        if ImportSheet.RunModal() <> Action::LookupOK then begin
-            if Confirm(DeleteLabel, false) then
-                Rec.DeleteAll();
-            Message(CancelLabel);
-            exit;
+            if ImportSheet.RunModal() <> Action::LookupOK then begin
+                if Confirm(DeleteLabel, false) then
+                    Rec.DeleteAll();
+                Message(CancelLabel);
+                exit;
+            end;
         end;
 
         NonstockItem.ModifyAll(HISTreated, true);
@@ -101,11 +102,15 @@ codeunit 50123 HISUpdateNonstockFrExcelImport
         end;
         */
 
-        UnitOfMeasure.Setfilter("HISInterface UoM", '%1', '@*' + Uppercase(ImpCode) + '*');
-        if UnitOfMeasure.FindFirst() then
-            exit(UnitOfMeasure.Code)
-        else
-            error(Lbl_NoUoMCode, ImpCode);
+        if UnitOfMeasure.get(ImpCode) then
+            exit(UnitOfMeasure.code)
+        else begin
+            UnitOfMeasure.Setfilter("HISInterface UoM", '%1', '@*' + Uppercase(ImpCode) + '*');
+            if UnitOfMeasure.FindFirst() then
+                exit(UnitOfMeasure.Code)
+            else
+                error(Lbl_NoUoMCode, ImpCode);
+        end;
     end;
 
     local procedure UpdateNonstockItem(ImpNonstock: Record HISNonstockItemImport; var NonstockItem: Record "Nonstock Item"; PriceOnly: Boolean)
