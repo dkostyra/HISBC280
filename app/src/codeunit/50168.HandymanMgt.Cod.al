@@ -141,7 +141,7 @@ codeunit 50168 HISHandymanMgt
             '11':
                 Job.SetRange("KVSPSAJob Type", GlobalHandymanSettings.HISJobTypeRepair);
             '12':
-                job.SetRange("KVSPSAExt. Job No.", InboundOrderHeader.ContractID);
+                Job.SetRange("KVSPSAExt. Job No.", InboundOrderHeader.ContractID);
         end;
         Job.SetFilter(Status, '<>%1', Job.Status::Completed);
         if not Job.FindFirst() then
@@ -486,8 +486,7 @@ codeunit 50168 HISHandymanMgt
     var
         Job: Record Job;
     begin
-        Job.SetRange("Sell-to Customer No.", InboundOrderHeader.CustomerNo);
-        if not Job.FindFirst() then
+        if not CheckForJobExists(InboundOrderHeader.CustomerNo, Job, InboundOrderHeader) then
             exit;
 
         if SalesHeader."KVSPSAJob No." <> '' then
