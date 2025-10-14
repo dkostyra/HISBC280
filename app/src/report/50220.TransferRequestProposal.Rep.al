@@ -205,13 +205,15 @@ report 50220 "HISTransfer Request Proposal"
         if Location."Bin Mandatory" then
             TransferLine.Validate("Transfer-To Bin Code", Location."Default Bin Code");
 
-        TransferLine.Description := BudgetLine.Description;
-        TransferLine."KVSPSAJob No." := BudgetLine."Job No.";
-        TransferLine."KVSPSAWork Package Code" := BudgetLine."Work Package Code";
-        TransferLine."KVSPSAPhase Code" := BudgetLine."Phase Code";
-        TransferLine."KVSPSATask Code" := BudgetLine."Task Code";
-        TransferLine."KVSPSAStep Code" := BudgetLine."Step Code";
-        TransferLine."KVSPSABudget Line No." := BudgetLine."Line No.";
+        // if NoticeMessage <> NoProjectInventoryMsg then begin
+        //     TransferLine.Description := BudgetLine.Description;
+        //     TransferLine."KVSPSAJob No." := BudgetLine."Job No.";
+        //     TransferLine."KVSPSAWork Package Code" := BudgetLine."Work Package Code";
+        //     TransferLine."KVSPSAPhase Code" := BudgetLine."Phase Code";
+        //     TransferLine."KVSPSATask Code" := BudgetLine."Task Code";
+        //     TransferLine."KVSPSAStep Code" := BudgetLine."Step Code";
+        //     TransferLine."KVSPSABudget Line No." := BudgetLine."Line No.";
+        // end;
 
         // Set notice message if provided
         if NoticeMessage <> '' then
