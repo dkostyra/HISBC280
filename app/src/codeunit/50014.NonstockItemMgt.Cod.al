@@ -68,6 +68,7 @@ Codeunit 50014 "HISNonstockItemMgt"
     internal procedure UpdateItemFromNonstock(Nonstock2: Record "Nonstock Item")
     var
         NewItem: Record Item;
+        ItemUnitOfMeasure: Record "Item Unit of Measure";
         ItemTemplate: Record "Item Templ.";
         DirectCost: Decimal;
     begin
@@ -90,6 +91,7 @@ Codeunit 50014 "HISNonstockItemMgt"
             UnitOfMeasure.Code := Nonstock2."Unit of Measure";
             UnitOfMeasure.Insert(false);
         end;
+        */
         if not ItemUnitOfMeasure.Get(Nonstock2."Item No.", Nonstock2."Unit of Measure") then begin
             ItemUnitOfMeasure."Item No." := Nonstock2."Item No.";
             ItemUnitOfMeasure.Code := Nonstock2."Unit of Measure";
@@ -99,7 +101,6 @@ Codeunit 50014 "HISNonstockItemMgt"
                 ItemUnitOfMeasure."Qty. per Unit of Measure" := Nonstock2."HISQty. per Unit of Measure";
             ItemUnitOfMeasure.Insert(false);
         end;
-        */
 
         // START KVS001.stw
         if ItemTemplate.Get(Nonstock2."Item Templ. Code") then begin
