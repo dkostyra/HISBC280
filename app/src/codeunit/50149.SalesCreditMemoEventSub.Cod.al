@@ -15,7 +15,11 @@ codeunit 50149 HISSalesCreditMemoEventSub
     begin
         // Update/Init document info
         HISMasterDocSingleInstMgt.InitDocumentInfo();
+        HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
         MasterDoc.AddCustomFieldValue('HISPrintSingleLine', Format(HISMasterDocReportMgt.GetPrintSingleLine(DocumentHeaderBuffer."Report ID"), 0, 2));
+
+        if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Intralogistics then
+            DocumentHeaderBuffer."Doc Caption" := HISMasterDocReportMgt.GetCreditMemoCaption();
     end;
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesCreditMemo, OnBeforeCreateDocumentHeading, '', false, false)]
@@ -141,7 +145,7 @@ codeunit 50149 HISSalesCreditMemoEventSub
                 TempDocHeaderBuffer.HISGetHomePage(),
                 TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
-        HISMasterDocReportMgt.AddEfficiencyDateText(MasterDoc, TempDocHeaderBuffer, DocHeader."Language Code", DocHeader."KVSPSAEfficiency Period");
+        //HISMasterDocReportMgt.AddEfficiencyDateText(MasterDoc, TempDocHeaderBuffer, DocHeader."Language Code", DocHeader."KVSPSAEfficiency Period");
     end;
 
 }
