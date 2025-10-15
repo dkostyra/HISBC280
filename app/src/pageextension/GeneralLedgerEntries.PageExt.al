@@ -26,6 +26,11 @@ pageextension 50007 HISGeneralLedgerEntries extends "General Ledger Entries"
                 Editable = false;
             }
         }
+        addafter(Amount)
+        {
+            field("HISOPP Remaining Amount"; Rec."OPP Remaining Amount")
+            { ApplicationArea = all; Editable = false; }
+        }
         addfirst(Control1)
         {
             field(HISMark1; Rec.HISMark1) { ApplicationArea = All; }
