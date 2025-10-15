@@ -1147,12 +1147,12 @@ report 50053 HISX2Excel
     local procedure ImportExcelFileToExcelBuffer()
     var
         TempExcelBuffer: Record "Excel Buffer" temporary;
-
         FileManagement: Codeunit "File Management";
         TempBlob: Codeunit "Temp Blob";
         FileInStream: InStream;
         ImportFileLbl: Label 'Import file';
-        ErrorMessage, SheetName : Text;
+        ErrorMessage: Text;
+        SheetName: Text;
     begin
         // Select file and import the file to tempBlob
         FileManagement.BLOBImportWithFilter(TempBlob, ImportFileLbl, '', FileManagement.GetToFilterText('', '.xlsx'), 'xlsx');
