@@ -11623,7 +11623,6 @@
           <source>No Mapping for Unit of Measure Code %1 found</source>
           <target>Kein Mapping für Einheit %1 gefunden.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISUpdateNonstockFrExcelImport - Method MapUnitOfMeasure - NamedType Lbl_NoUoMCode</note>
         </trans-unit>
         <trans-unit id="Codeunit 3187416990 - Method 1665861916 - NamedType 3779497356" size-unit="char" translate="yes" xml:space="preserve">
@@ -17307,6 +17306,12 @@
           <target>Mit Briefpapier drucken</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HIS Unposted Job - Shipment - Control PrintOnNotePaperFld - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 753507588 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Activate Job Evauation Entries</source>
+          <target>Projektbewertungsposten aktualisieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISActivateJobEvalEntries - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 1981973813 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Add Resources To Inventory</source>
@@ -29012,7 +29017,6 @@
           <source>Interface UoM</source>
           <target>Schnittstelle Einheitencode</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISUnit of Measure - Field HISInterface UoM - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2485117024 - Field 265339678 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 337631938">

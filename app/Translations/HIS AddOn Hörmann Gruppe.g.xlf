@@ -14423,6 +14423,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HIS Unposted Job - Shipment - Control PrintOnNotePaperFld - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 753507588 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Activate Job Evauation Entries</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISActivateJobEvalEntries - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 1981973813 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Add Resources To Inventory</source>
           <note from="Developer" annotates="general" priority="2"></note>
