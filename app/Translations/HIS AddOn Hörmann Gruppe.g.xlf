@@ -13533,6 +13533,36 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISProdOrderCommentFactbox - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3918842529 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>PSPCheck</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPCheck - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3918842529 - Method 415165904 - NamedType 2327655551" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No of Begin Totals: %1, No. of End Totals: %2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPCheck - Method CheckCurrentPSP - NamedType MessageLabel</note>
+        </trans-unit>
+        <trans-unit id="Page 3918842529 - Method 415165904 - NamedType 1176741355" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No Problems detected.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPCheck - Method CheckCurrentPSP - NamedType OKMessageLabel</note>
+        </trans-unit>
+        <trans-unit id="Page 3918842529 - Method 716454850 - NamedType 3751008792" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to check totals for all PSP Records?</source>
+          <note from="Developer" annotates="general" priority="2">Möchten Sie die Von-Bis-Summenprüfung für alle PSP Datensätze durchführen?</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPCheck - Method OnOpenPage - NamedType ConfirmLabel</note>
+        </trans-unit>
+        <trans-unit id="Page 3918842529 - Action 477989409 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Check PSP Sums</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPCheck - Action HISCheckPSPSums - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3918842529 - Action 4205363550 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show PSP</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPCheck - Action HISShowPSP - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1297733691 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Invoice Archives</source>
           <note from="Developer" annotates="general" priority="2"></note>
