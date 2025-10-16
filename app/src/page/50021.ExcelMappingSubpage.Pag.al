@@ -183,6 +183,8 @@ page 50021 "HISExcel Mapping Subpage"
                     Visible = false;
                 }
                 field("Decimal Convertion"; Rec."Decimal Conversion") { }
+                field("Correction Factor"; Rec."Correction Factor") { }
+                field("Delete Character"; Rec."Delete Character") { }
                 field("Detail Total"; Rec."Detail Total") { }
                 field("Find first Record"; Rec."Find first Record") { }
                 field("Find last Record"; Rec."Find last Record") { }

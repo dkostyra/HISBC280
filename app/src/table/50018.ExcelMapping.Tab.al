@@ -62,8 +62,17 @@ table 50018 "HISExcel Mapping"
         }
         field(40; "Decimal Conversion"; Boolean)
         {
-
             Caption = 'Decimal Conversion';
+        }
+        field(50; "Correction Factor"; Decimal)
+        {
+            Caption = 'Correction Factor';
+            BlankZero = true;
+            DecimalPlaces = 0 : 5;
+        }
+        field(51; "Delete Character"; Text[5])
+        {
+            Caption = 'Delete Character';
         }
         field(100; "Source Table No."; Integer)
         {
