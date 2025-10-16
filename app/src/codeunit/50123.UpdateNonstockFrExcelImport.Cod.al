@@ -105,7 +105,7 @@ codeunit 50123 HISUpdateNonstockFrExcelImport
         if UnitOfMeasure.get(ImpCode) then
             exit(UnitOfMeasure.code)
         else begin
-            UnitOfMeasure.Setfilter("HISInterface UoM", '%1', '@*' + Uppercase(ImpCode) + '*');
+            UnitOfMeasure.Setfilter("HISInterface UoM", '%1', '@*(' + Uppercase(ImpCode) + ')*');
             if UnitOfMeasure.FindFirst() then
                 exit(UnitOfMeasure.Code)
             else
