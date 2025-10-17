@@ -2476,14 +2476,22 @@ report 50053 HISX2Excel
     local procedure ConvertDec(CurrValAsText: Text; Separator: Text[1]) ConvertedString: Text
     var
         SeparatorCount: Decimal;
+        i: Integer;
     begin
-        SeparatorCount := StrLen(CurrValAsText) - StrLen(ConvertStr(CurrValAsText, Separator, ''));
+        ConvertedString := CurrValAsText;
+        //SeparatorCount := StrLen(CurrValAsText) - StrLen(ConvertStr(CurrValAsText, Separator, ''));
+        SeparatorCount := 0;
+        for i := 1 to StrLen(CurrValAsText) do
+            if CurrValAsText[i] = '.' then
+                SeparatorCount += 1;
 
-        if SeparatorCount > 1 then
-            // Mehr als ein Punkt deutet auf Tausendertrennzeichen hin
-            ConvertedString := ConvertStr(CurrValAsText, '.', '')
-        else
-            // Ein Punkt deutet auf Dezimaltrennzeichen hin
-            ConvertedString := ConvertStr(CurrValAsText, '.', ',');
+        if SeparatorCount > 0 then begin
+            if SeparatorCount > 1 then
+                // Mehr als ein Punkt deutet auf Tausendertrennzeichen hin
+                ConvertedString := ConvertStr(CurrValAsText, '.', '')
+            else
+                // Ein Punkt deutet auf Dezimaltrennzeichen hin
+                ConvertedString := ConvertStr(CurrValAsText, '.', ',');
+        end;
     end;
 }
