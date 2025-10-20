@@ -45,7 +45,21 @@ codeunit 50149 HISSalesCreditMemoEventSub
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesCreditMemo, OnDocFooterFinished, '', false, false)]
     local procedure OnDocFooterFinished(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var MasterDoc: Codeunit "KVSKBAMasterDoc")
+    var
+        SalesReceivablesSetup: Record "Sales & Receivables Setup";
+        i: Integer;
+        NoOfBlocks: Integer;
     begin
+        // Add Text from HIS Textcode to invoice
+        SalesReceivablesSetup.GetRecordOnce();
+        if SalesReceivablesSetup.HISTextCodeforSalesCrMemo <> '' then begin
+            NoOfBlocks := HISMasterDocReportMgt.FindExtTextBlocks(DocumentHeaderBuffer, SalesReceivablesSetup.HISTextCodeforSalesCrMemo);
+            i := 1;
+            while (i <= NoOfBlocks) do begin
+                HISMasterDocReportMgt.AddHISFooterLine(MasterDoc, DocumentHeaderBuffer, HISMasterDocReportMgt.GetExtTextBlockLine(i));
+                i += 1;
+            end;
+        end;
         // Add Certificate Picture, if defined 
         HISMasterDocReportMgt.AddCertificatePicture(DocumentHeaderBuffer, MasterDoc)
     end;
