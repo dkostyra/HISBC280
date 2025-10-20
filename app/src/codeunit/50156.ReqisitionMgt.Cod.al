@@ -18,6 +18,8 @@ codeunit 50156 HISReqisitionMgt
         end;
         if KVSPSAJobBudgetLine."HISVendor Item No." <> '' then
             RequisitionLine."Vendor Item No." := KVSPSAJobBudgetLine."HISVendor Item No.";
+        if KVSPSAJobBudgetLine."Unit Cost (LCY)" <> 0 then
+            RequisitionLine.Validate("Direct Unit Cost", KVSPSAJobBudgetLine."Direct Unit Cost (LCY)");
         RequisitionLine.Modify();
     end;
 }

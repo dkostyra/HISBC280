@@ -13558,15 +13558,20 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPCheck - Method CheckCurrentPSP - NamedType OKMessageLabel</note>
         </trans-unit>
-        <trans-unit id="Page 3918842529 - Method 716454850 - NamedType 3751008792" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Do you want to check totals for all PSP Records?</source>
-          <note from="Developer" annotates="general" priority="2">Möchten Sie die Von-Bis-Summenprüfung für alle PSP Datensätze durchführen?</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPCheck - Method OnOpenPage - NamedType ConfirmLabel</note>
+        <trans-unit id="Page 3918842529 - Method 716454850 - NamedType 2737885890" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Checking PSP...</source>
+          <note from="Developer" annotates="general" priority="2">PSP werden geprüft...</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPCheck - Method OnOpenPage - NamedType DialogLabel</note>
         </trans-unit>
         <trans-unit id="Page 3918842529 - Action 477989409 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Check PSP Sums</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPCheck - Action HISCheckPSPSums - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3918842529 - Action 477989409 - Method 1377591017 - NamedType 3751008792" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to check totals for all PSP Records?</source>
+          <note from="Developer" annotates="general" priority="2">Möchten Sie die Von-Bis-Summenprüfung für alle PSP Datensätze durchführen?</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPSPCheck - Action HISCheckPSPSums - Method OnAction - NamedType ConfirmLabel</note>
         </trans-unit>
         <trans-unit id="Page 3918842529 - Action 4205363550 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Show PSP</source>
