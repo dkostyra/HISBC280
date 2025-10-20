@@ -2,7 +2,7 @@
   "id": "954ddd8a-6323-427b-ac03-ff6169d83c6f",
   "name": "HIS AddOn Hörmann Gruppe",
   "publisher": "Hörmann Informationssysteme",
-  "version": "25.5.1.20251016",
+  "version": "25.5.1.20251018",
   "brief": "Hörmann Functionality",
   "description": "All functionality needed by Hörmann Group.",
   "privacyStatement": "https://www.hoermann-gruppe.com/de/datenschutz",
@@ -99,7 +99,7 @@
       "id": "0672b665-308b-4613-bc5e-c7e865740d11",
       "name": "SIEVERS DATEV",
       "publisher": "SIEVERS-GROUP",
-      "version": "24.0.1.0"
+      "version": "24.0.1.92"
     },
     {
       "id": "afea8649-f294-4f48-8c27-6b8a0dcd1337",
