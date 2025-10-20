@@ -562,6 +562,10 @@ report 50053 HISX2Excel
                                     lOldInt := ValueVariant;
                                     if ExMap."Change Sign" then
                                         lInt := lInt * (-1);
+
+                                    if ExMap."Correction Factor" <> 0 then
+                                        lInt := lInt * ExMap."Correction Factor";
+
                                     if lInt <> lOldInt then begin
                                         if ExMap.Validation then
                                             FieldRef.Validate(lInt)
@@ -577,6 +581,10 @@ report 50053 HISX2Excel
                                     lOldDec := ValueVariant;
                                     if ExMap."Change Sign" then
                                         lDec := lDec * (-1);
+
+                                    if ExMap."Correction Factor" <> 0 then
+                                        lDec := lDec * ExMap."Correction Factor";
+
                                     if lDec <> lOldDec then begin
                                         if ExMap.Validation then
                                             FieldRef.Validate(lDec)
@@ -1364,6 +1372,10 @@ report 50053 HISX2Excel
                                                     lOldInt := ValueVariant;
                                                     if ExMap."Change Sign" then
                                                         lInt := lInt * (-1);
+
+                                                    if ExMap."Correction Factor" <> 0 then
+                                                        lInt := lInt * ExMap."Correction Factor";
+
                                                     if lInt <> lOldInt then begin
                                                         if ExMap.Validation then
                                                             FieldRef.Validate(lInt)
@@ -1389,6 +1401,10 @@ report 50053 HISX2Excel
                                                     lOldDec := ValueVariant;
                                                     if ExMap."Change Sign" then
                                                         lDec := lDec * (-1);
+
+                                                    if ExMap."Correction Factor" <> 0 then
+                                                        lDec := lDec * ExMap."Correction Factor";
+
                                                     if lDec <> lOldDec then begin
                                                         if ExMap.Validation then
                                                             FieldRef.Validate(lDec)
@@ -1789,6 +1805,10 @@ report 50053 HISX2Excel
                                                 lOldInt := ValueVariant;
                                                 if ExMap."Change Sign" then
                                                     lInt := lInt * (-1);
+
+                                                if ExMap."Correction Factor" <> 0 then
+                                                    lInt := lInt * ExMap."Correction Factor";
+
                                                 if lInt <> lOldInt then begin
                                                     if ExMap.Validation then
                                                         FieldRef.Validate(lInt)
@@ -1826,6 +1846,10 @@ report 50053 HISX2Excel
                                                 lOldDec := ValueVariant;
                                                 if ExMap."Change Sign" then
                                                     lDec := lDec * (-1);
+
+                                                if ExMap."Correction Factor" <> 0 then
+                                                    lDec := lDec * ExMap."Correction Factor";
+
                                                 if lDec <> lOldDec then begin
                                                     if ExMap.Validation then
                                                         FieldRef.Validate(lDec)
