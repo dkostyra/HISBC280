@@ -44,9 +44,13 @@ page 50122 HISPSPCheck
                 ApplicationArea = All;
                 Caption = 'Check PSP Sums';
                 trigger OnAction()
-
+                var
+                    ConfirmLabel: label 'Do you want to check totals for all PSP Records?', comment = 'Möchten Sie die Von-Bis-Summenprüfung für alle PSP Datensätze durchführen?';
                 begin
-                    CheckAllPSP();
+                    if confirm(ConfirmLabel, true) then
+                        CheckAllPSP()
+                    else
+                        CheckCurrentPSP();
                 end;
 
             }
@@ -65,20 +69,19 @@ page 50122 HISPSPCheck
     }
     trigger OnOpenPage()
     var
-        ConfirmLabel: label 'Do you want to check totals for all PSP Records?', comment = 'Möchten Sie die Von-Bis-Summenprüfung für alle PSP Datensätze durchführen?';
+        f: Dialog;
+        DialogLabel: Label 'Checking PSP...', comment = 'PSP werden geprüft...';
     begin
-        if confirm(ConfirmLabel, true) then
-            CheckAllPSP()
-        else
-            CheckCurrentPSP();
-
+        f.Open(DialogLabel);
+        CheckAllPSP();
+        f.Close();
     end;
 
     local procedure CheckCurrentPSP()
     var
+        PSPLine: Record KVSPSAJobPSPLine;
         NoOfBegins: Integer;
         NoOfEnds: Integer;
-        PSPLine: Record KVSPSAJobPSPLine;
         MessageLabel: label 'No of Begin Totals: %1, No. of End Totals: %2';
         OKMessageLabel: label 'No Problems detected.';
 
