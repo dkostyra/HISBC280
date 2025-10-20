@@ -16443,6 +16443,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISProjectLabelConstrFolder - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 2311413859 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>PSP Sum Validation</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISPSPSum Validation - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 2374672058 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Abgleich Rueckstellungen Alt</source>
           <note from="Developer" annotates="general" priority="2"></note>
