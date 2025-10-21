@@ -11,17 +11,16 @@ report 50013 "HISPSPSum Validation"
         dataitem(Job; Job)
         {
             DataItemTableView = sorting("No.");
-            RequestFilterFields = "No.", Status;
-
-            column(Job_No; "No.")
-            {
-                IncludeCaption = true;
-            }
 
             dataitem("PSP Header"; KVSPSAJobPSPHeader)
             {
                 DataItemLink = "Job No." = field("No.");
                 DataItemTableView = sorting("Job No.", "Job Budget Name", "Version No.") where(Active = const(true));
+
+                column(Job_No; "Job No.")
+                {
+                    IncludeCaption = true;
+                }
 
                 trigger OnAfterGetRecord()
                 begin
