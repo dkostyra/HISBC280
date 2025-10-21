@@ -1,5 +1,7 @@
 codeunit 50034 HISAgilesReplacementMgt
+
 {
+    Permissions = tabledata "aWF - Time of Absence" = R;
     local procedure GetReplacementFromTimeOfAbsence(var ReplacementVar: Code[50]; aWFEmployeePar: Record "aWF - Employee");
     var
         AWFTimeofAbsence: Record "aWF - Time of Absence";
