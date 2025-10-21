@@ -18,6 +18,11 @@ pageextension 50310 "HISPosted Transfer Shipment" extends "Posted Transfer Shipm
                 ApplicationArea = All;
                 Caption = 'Ship-to Code';
             }
+            field("HISShipping Contact"; Rec."HISShipping Contact")
+            {
+                ApplicationArea = All;
+                Caption = 'Shipping Contact';
+            }
         }
 
         addafter(Shipment)

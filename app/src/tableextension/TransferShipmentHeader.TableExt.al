@@ -19,5 +19,10 @@ tableextension 50113 "HISTransfer Shipment Header" extends "Transfer Shipment He
             Caption = 'Work Status';
             DataClassification = CustomerContent;
         }
+        field(50010; "HISShipping Contact"; Text[100])
+        {
+            Caption = 'Shipping Contact ';
+            DataClassification = CustomerContent;
+        }
     }
 }

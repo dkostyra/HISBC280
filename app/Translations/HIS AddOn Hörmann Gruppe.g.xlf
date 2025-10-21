@@ -18698,6 +18698,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPosted Transfer Shipment - Control HISShip-to Customer No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 4030692876 - Control 1028300804 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4201932270">
+          <source>Shipping Contact</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPosted Transfer Shipment - Control HISShipping Contact - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 4030692876 - Control 793253944 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4201932270">
           <source>Shippinginformation</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -19342,6 +19347,16 @@
           <source>Ship-to Address does not exist for Customer %1. Do you want to copy this address?</source>
           <note from="Developer" annotates="general" priority="2">%1 = Customer No.</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISShipToAddressList - Method OnClosePage - NamedType CopyAdressQst</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 725064272 - Control 1028300804 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3061233890">
+          <source>Shipping Contact</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransfer Orders - Control HISShipping Contact - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 725064272 - Control 2934706665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3061233890">
+          <source>Work Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransfer Orders - Control HISWorkStatus - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 2196711192 - Method 3240053513 - NamedType 3438663701" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 2196711192">
           <source>Multiple Item Ledger Entries found. Manual processing required</source>
@@ -24148,6 +24163,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTransfer Header - Field HISShip-to Customer No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 3294953946 - Field 1028300804 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 151805736">
+          <source>Shipping Contact </source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTransfer Header - Field HISShipping Contact - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 3294953946 - Field 2934706665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 151805736">
           <source>Work Status</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -24162,6 +24182,11 @@
           <source>Ship-to Customer No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTransfer Shipment Header - Field HISShip-to Customer No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3503936562 - Field 1028300804 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1340367376">
+          <source>Shipping Contact </source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTransfer Shipment Header - Field HISShipping Contact - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3503936562 - Field 2934706665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1340367376">
           <source>Work Status</source>
