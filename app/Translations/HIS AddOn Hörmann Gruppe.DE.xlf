@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
   <file datatype="xml" source-language="en-US" target-language="de-DE" original="HIS AddOn Hörmann Gruppe.g.xlf">
     <body>
@@ -19737,6 +19737,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISProjectLabelConstrFolder - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 2311413859 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>PSP Sum Validation</source>
+          <target>PSP Summen Validierung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISPSPSum Validation - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 2374672058 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Abgleich Rueckstellungen Alt</source>
           <target>Abgleich Rueckstellungen</target>
@@ -22431,6 +22437,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPosted Transfer Shipment - Control HISShip-to Customer No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 4030692876 - Control 1028300804 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4201932270">
+          <source>Shipping Contact</source>
+          <target>Lieferkontakt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPosted Transfer Shipment - Control HISShipping Contact - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 4030692876 - Control 793253944 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4201932270">
           <source>Shippinginformation</source>
           <target>Lieferinformationen</target>
@@ -23204,6 +23216,18 @@
           <target>Lieferadresse existiert nicht für Debitor %1. Möchten Sie die Adresse kopieren?</target>
           <note from="Developer" annotates="general" priority="2">%1 = Customer No.</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISShipToAddressList - Method OnClosePage - NamedType CopyAdressQst</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 725064272 - Control 1028300804 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3061233890">
+          <source>Shipping Contact</source>
+          <target>Lieferkontakt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransfer Orders - Control HISShipping Contact - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 725064272 - Control 2934706665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3061233890">
+          <source>Work Status</source>
+          <target>Arbeitsstatus</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISTransfer Orders - Control HISWorkStatus - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 2196711192 - Method 3240053513 - NamedType 3438663701" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 2196711192">
           <source>Multiple Item Ledger Entries found. Manual processing required</source>
@@ -28971,6 +28995,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTransfer Header - Field HISShip-to Customer No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 3294953946 - Field 1028300804 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 151805736">
+          <source>Shipping Contact </source>
+          <target>Lieferkontakt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTransfer Header - Field HISShipping Contact - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 3294953946 - Field 2934706665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 151805736">
           <source>Work Status</source>
           <target>Arbeitsstatus</target>
@@ -28988,6 +29018,12 @@
           <target>Lief.-an Debitornr.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTransfer Shipment Header - Field HISShip-to Customer No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3503936562 - Field 1028300804 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1340367376">
+          <source>Shipping Contact </source>
+          <target>Lieferkontakt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISTransfer Shipment Header - Field HISShipping Contact - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3503936562 - Field 2934706665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1340367376">
           <source>Work Status</source>
@@ -30812,12 +30848,6 @@
           <target>Budgetzeilen mit unterschiedlichen Lieferorten können nicht in einem Schritt erstellt werden. Bitte benutzen Sie die Funktion für jeden Lieferort</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISPSACreatePurchaseDocFromPSP - Change KVSPSA Job Budget Line - Method OnAfterPreDataItem - NamedType UseActionPerShippingLociationErr</note>
-        </trans-unit>
-        <trans-unit id="Report 2311413859 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>PSP Sum Validation</source>
-          <target>PSP Summen Validierung</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISPSPSum Validation - Property Caption</note>
         </trans-unit>
       </group>
     </body>

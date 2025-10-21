@@ -91,6 +91,11 @@ tableextension 50019 "HISTransfer Header" extends "Transfer Header"
             Caption = 'Work Status';
             DataClassification = CustomerContent;
         }
+        field(50010; "HISShipping Contact"; Text[100])
+        {
+            Caption = 'Shipping Contact ';
+            DataClassification = CustomerContent;
+        }
     }
 
     procedure NumberingPositionNoLines(TransferHead: Record "Transfer Header"; PosNumberingPar: Boolean)
