@@ -198,8 +198,8 @@ codeunit 50148 HISSalesInvoiceEventSub
             '', TempDocHdgBuffer.FormatDefault(), '', TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         // Add individual Job Info Fields
-        if HISMasterDocReportMgt.ShowJobIndividualInformation(CompanyInformation)
-        //or (CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Intralogistics)
+        if HISMasterDocReportMgt.ShowJobIndividualInformation(CompanyInformation) or
+            (CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Intralogistics)
         then
             if HISMasterDocReportMgt.AddIndividualInformation(MasterDoc, TempDocHeaderBuffer, DocHeader."KVSPSAJob No.") then
                 // Add Spacer, if individual fields are found
