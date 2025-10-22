@@ -97,7 +97,7 @@ codeunit 50158 HISPostedJobShipmentEventSub
 
         // Add additional ShipmentInfos
         //HISMasterDocReportMgt.AddAdditionalBaseShipmentInfo(TempKVSKBADocumentHeaderBuffer, KVSKBAMasterDoc, PostedJobDocumentHeader."Shipping Agent Code", PostedJobDocumentHeader."HISShipping Contact");
-        HISMasterDocReportMgt.AddAdditionalPalletAssignmentInfo(TempKVSKBADocumentHeaderBuffer, KVSKBAMasterDoc, true, PostedJobDocumentHeader."No.");
+        HISMasterDocReportMgt.AddAdditionalPalletAssignmentInfo(TempKVSKBADocumentHeaderBuffer, KVSKBAMasterDoc, HISShipmPalletLineDocType::"Job Shipment", true, PostedJobDocumentHeader."No.");
 
         // Add Certificate Picture, if defined 
         HISMasterDocReportMgt.AddCertificatePicture(TempKVSKBADocumentHeaderBuffer, KVSKBAMasterDoc)

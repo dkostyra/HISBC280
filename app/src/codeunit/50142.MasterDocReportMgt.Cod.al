@@ -379,7 +379,7 @@ codeunit 50142 HISMasterDocReportMgt
 
     // AddAdditionalPalletAssignmentInfo Functions
 
-    procedure AddAdditionalPalletAssignmentInfo(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var MasterDoc: Codeunit KVSKBAMasterDoc; Posted: Boolean; DocumentNo: Code[20])
+    procedure AddAdditionalPalletAssignmentInfo(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var MasterDoc: Codeunit KVSKBAMasterDoc; ShipmentPalletLineDocType: Enum HISShipmPalletLineDocType; Posted: Boolean; DocumentNo: Code[20])
     var
         JobShipmentPalletLine: Record "HISJob Shipment Pallet Line";
         PostJobShipmentPalletLine: Record HISPostJobShipmentPalletLine;
@@ -395,7 +395,7 @@ codeunit 50142 HISMasterDocReportMgt
         end else
             if Posted then begin
                 PostJobShipmentPalletLine.Reset();
-                PostJobShipmentPalletLine.SetRange("Document Type", PostJobShipmentPalletLine."Document Type"::"Job Shipment");
+                PostJobShipmentPalletLine.SetRange("Document Type", ShipmentPalletLineDocType);
                 PostJobShipmentPalletLine.SetRange("Document No.", DocumentNo);
                 if PostJobShipmentPalletLine.FindSet(false) then begin
                     AddAdditionalPalletAssignmentHeaderLine(DocumentHeaderBuffer, MasterDoc);
@@ -412,7 +412,7 @@ codeunit 50142 HISMasterDocReportMgt
                 end;
             end else begin
                 JobShipmentPalletLine.Reset();
-                JobShipmentPalletLine.SetRange("Document Type", JobShipmentPalletLine."Document Type"::"Job Shipment");
+                JobShipmentPalletLine.SetRange("Document Type", ShipmentPalletLineDocType);
                 JobShipmentPalletLine.SetRange("Document No.", DocumentNo);
                 if JobShipmentPalletLine.FindSet(false) then begin
                     AddAdditionalPalletAssignmentHeaderLine(DocumentHeaderBuffer, MasterDoc);
@@ -779,6 +779,15 @@ codeunit 50142 HISMasterDocReportMgt
                 GetVendorItemNoCaption() + ': ' + CrossRefNo,
                 KVSKBADocumentLineFormat.GetLineFormatDefaultIndent(TempDocHeaderBuffer."Report ID", KVSKBADocumentLineType::CommentLine, DocumentLineBuffer.Indentation));
     end;
+
+    internal procedure AddJobNoLine(var MasterDoc: Codeunit KVSKBAMasterDoc; TempDocHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; JobNo: Code[20])
+    begin
+        if JobNo <> '' then
+            MasterDoc.AddDocLine_Text(TempDocHeaderBuffer, DocumentLineBuffer."Table Type", DocumentLineBuffer."Line No.", KVSKBADocumentLineType::CommentLine,
+                GetJobNoCaption() + ': ' + JobNo,
+                KVSKBADocumentLineFormat.GetLineFormatDefaultIndent(TempDocHeaderBuffer."Report ID", KVSKBADocumentLineType::CommentLine, DocumentLineBuffer.Indentation));
+    end;
+
     #endregion Single DocLine Handling
 
 

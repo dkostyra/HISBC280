@@ -21,10 +21,16 @@ codeunit 50150 HISSalesShipmentEventSub
         DocumentHeaderBuffer."Doc Caption" := SalesShipmentCaptionLbl;
 
         // Replace/Hide Captions
-        if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then begin
-            MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_Shipment_OrderQuantityCaptionToken(), '');
-            MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_Shipment_ShippedQuantityCaptionToken(), '');
-            MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_Shipment_OutstandingQuantityCaptionToken(), '');
+        case CompanyInformation.HISMasterDocLayoutVariant of
+            CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme:
+                begin
+                    MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_Shipment_OrderQuantityCaptionToken(), '');
+                    MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_Shipment_ShippedQuantityCaptionToken(), '');
+                    MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_Shipment_OutstandingQuantityCaptionToken(), '');
+                    // Print Contact
+                    if DocumentHeader."HISShipping Contact" <> '' then
+                        MasterDoc.AddCustomFieldValue('HISAdditionalAddressInfo', HISMasterDocReportMgt.FormatBoldRed(DocumentHeader."HISShipping Contact"));
+                end;
         end;
     end;
 
@@ -67,8 +73,12 @@ codeunit 50150 HISSalesShipmentEventSub
         HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
 
         // Add additional ShipmentInfos
-        if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then
-            HISMasterDocReportMgt.AddAdditionalBaseShipmentInfo(DocumentHeaderBuffer, MasterDoc, DocumentHeader."Shipping Agent Code", '');
+        if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then begin
+            //HISMasterDocReportMgt.AddAdditionalBaseShipmentInfo(DocumentHeaderBuffer, MasterDoc, DocumentHeader."Shipping Agent Code", DocumentHeader."HISShipping Contact");
+            //HISMasterDocReportMgt.AddAdditionalBaseShipmentInfo(DocumentHeaderBuffer, MasterDoc, '', DocumentHeader."HISShipping Contact");
+            ;
+            HISMasterDocReportMgt.AddAdditionalPalletAssignmentInfo(DocumentHeaderBuffer, MasterDoc, HISShipmPalletLineDocType::"Sales Shipment", true, DocumentHeader."No.");
+        end;
 
         // Add Certificate Picture, if defined 
         HISMasterDocReportMgt.AddCertificatePicture(DocumentHeaderBuffer, MasterDoc)
@@ -79,6 +89,7 @@ codeunit 50150 HISSalesShipmentEventSub
     local procedure CreateDocumentHeadingHIS(var TempDocHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocHeader: Record "Sales Shipment Header"; var MasterDoc: Codeunit KVSKBAMasterDoc)
     var
         TempDocHdgBuffer: Record KVSKBADocumentHeadingBuffer temporary;
+        ShippingAgent: Record "Shipping Agent";
         SalesPurchPerson2_FaxNoLoc: Text[30];
         SalesPurchPerson2_PhoneNoLoc: Text[30];
         SalesPurchPerson2_NameLoc: Text[50];
@@ -99,6 +110,13 @@ codeunit 50150 HISSalesShipmentEventSub
         MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
           TempDocHeaderBuffer.GetCustomerCaption(), TempDocHdgBuffer.FormatDefault(),
           DocHeader."Bill-to Customer No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+
+        if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then
+            if DocHeader."Shipping Agent Code" <> '' then
+                if ShippingAgent.Get(DocHeader."Shipping Agent Code") then
+                    MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+                      CopyStr(ShippingAgent.TableCaption(), 1, 100), TempDocHdgBuffer.FormatDefault(),
+                      ShippingAgent.Name, TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         if DocHeader."External Document No." <> '' then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
