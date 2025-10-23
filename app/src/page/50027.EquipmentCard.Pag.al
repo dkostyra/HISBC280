@@ -261,6 +261,11 @@ page 50027 "HISEquipment Card"
                         fEquipmentList.RunModal();
                     end;
                 }
+                field(PrivateUse; rec."Private Use")
+                {
+                    ApplicationArea = All;
+                    Importance = Additional;
+                }
                 field("Location Code"; Rec."Location Code") { }
                 field(Responsible; Rec.Responsible)
                 {
