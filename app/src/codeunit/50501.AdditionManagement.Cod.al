@@ -1,6 +1,7 @@
 codeunit 50501 HISAdditionManagement
 {
-    Permissions = tabledata "KVSPSA Job Budget Entry" = rm;
+    Permissions = tabledata "KVSPSA Job Budget Entry" = rm,
+    tabledata "HISJobLedgerEntryAdd" = rim;
 
     var
         GlobalGeneralLedgerSetup: Record "General Ledger Setup";
