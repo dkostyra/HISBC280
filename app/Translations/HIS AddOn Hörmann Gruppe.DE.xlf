@@ -27177,6 +27177,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISNonstock Item - Field HISObsolete - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 3650583972 - Field 2003906228 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2160132758">
+          <source>Price Unit of Measure</source>
+          <target>Preiseinheit</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISNonstock Item - Field HISPrice Unit of Measure - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 3650583972 - Field 1022718244 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2160132758">
           <source>Qty. per Unit of Measure</source>
           <target>Menge pro Einheit</target>

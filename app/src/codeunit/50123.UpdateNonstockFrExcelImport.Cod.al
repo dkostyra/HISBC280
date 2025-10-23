@@ -60,6 +60,7 @@ codeunit 50123 HISUpdateNonstockFrExcelImport
         NonstockItem.TransferFields(ImpNonstock, true);
         NonstockItem.HISTreated := false;
         NonstockItem."Entry No." := '';
+        NonstockItem."Unit of Measure" := MapUnitOfMeasure(ImpNonstock."Unit of Measure");
         NonstockItem.Insert(true);
     end;
 
