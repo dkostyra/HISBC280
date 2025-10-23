@@ -96,7 +96,7 @@ codeunit 50157 HISUnpostedJobShipmentEventSub
         HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
 
         // Add additional ShipmentInfos
-        HISMasterDocReportMgt.AddAdditionalPalletAssignmentInfo(TempKVSKBADocumentHeaderBuffer, KVSKBAMasterDoc, false, JobDocumentHeader."No.");
+        HISMasterDocReportMgt.AddAdditionalPalletAssignmentInfo(TempKVSKBADocumentHeaderBuffer, KVSKBAMasterDoc, HISShipmPalletLineDocType::"Job Shipment", false, JobDocumentHeader."No.");
 
         // Add Certificate Picture, if defined 
         HISMasterDocReportMgt.AddCertificatePicture(TempKVSKBADocumentHeaderBuffer, KVSKBAMasterDoc)
