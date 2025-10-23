@@ -7,8 +7,8 @@ codeunit 50142 HISMasterDocReportMgt
         AutoFormat: Codeunit "Auto Format";
         HISMasterDocSingleInstMgt: Codeunit HISMasterDocSingleInstMgt;
         BlockNo: Integer;
-        HISAdvPaymentServicesCaptionLbl: Label 'Provided Services', Comment = 'Abgearbeitete Leistung:';
 
+        HISAdvPaymentServicesCaptionLbl: Label 'Provided Services', Comment = 'Abgearbeitete Leistung:';
         HISAdvanceAmountCaptionLbl: Label 'Advance Amount', Comment = 'Anzahlungs-betrag';
         HISAdvPaymentDateCaptionLbl: Label 'Payment', Comment = 'Bezahlt am';
         HISAdvPaymentDocumentNoCaptionLbl: Label 'Doc. No.', Comment = 'Belegnr.';
@@ -18,6 +18,7 @@ codeunit 50142 HISMasterDocReportMgt
         HISAdvPaymentsCaptionLbl: Label 'Advance Payments', Comment = 'Anzahlungen';
         HISAdvPaymentVATAmountCaptionLbl: Label 'VAT Amount', Comment = 'MwSt. Betrag';
         HISContactPersonCaptionLbl: Label 'Contact Person', Comment = 'Ansprechpartner', MaxLength = 50;
+        HISCreditMemoCaptionLbl: Label 'Credit Memo', Comment = 'Gutschrift', MaxLength = 50;
         HISCustomer2CaptionLbl: Label 'Customer No.', Comment = 'Debitorennr.', MaxLength = 50;
         HISDocDateCaptionLbl: Label 'Document Date', Comment = 'Belegdatum';
         HISGuaranteeStatementNoCaptionLbl: Label 'Guarantee Statement No.', Comment = 'Bürgschafts- Referenz-Nr. (bitte auf Bürgschaft angeben)';
@@ -830,6 +831,11 @@ codeunit 50142 HISMasterDocReportMgt
     procedure GetContactPersonCaption(): Text[50]
     begin
         exit(HISContactPersonCaptionLbl);
+    end;
+
+    procedure GetCreditMemoCaption(): Text[50]
+    begin
+        exit(HISCreditMemoCaptionLbl);
     end;
 
     procedure GetCustomer2Caption(): Text[50]
