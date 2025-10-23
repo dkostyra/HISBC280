@@ -2509,13 +2509,13 @@ report 50053 HISX2Excel
             if CurrValAsText[i] = '.' then
                 SeparatorCount += 1;
 
-        if SeparatorCount > 0 then begin
+        if SeparatorCount > 0 then
             if SeparatorCount > 1 then
                 // Mehr als ein Punkt deutet auf Tausendertrennzeichen hin
                 ConvertedString := ConvertStr(CurrValAsText, '.', '')
             else
                 // Ein Punkt deutet auf Dezimaltrennzeichen hin
                 ConvertedString := ConvertStr(CurrValAsText, '.', ',');
-        end;
     end;
+    //end;
 }
