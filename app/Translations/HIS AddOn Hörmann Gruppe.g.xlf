@@ -9193,6 +9193,11 @@
           <note from="Developer" annotates="general" priority="2">Ansprechpartner</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISContactPersonCaptionLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 544576170 - NamedType 3394171275" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Credit Memo</source>
+          <note from="Developer" annotates="general" priority="2">Gutschrift</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISCreditMemoCaptionLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 544576170 - NamedType 3401379140" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
           <source>Customer No.</source>
           <note from="Developer" annotates="general" priority="2">Debitorennr.</note>
