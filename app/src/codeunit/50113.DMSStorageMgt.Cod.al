@@ -271,6 +271,7 @@ codeunit 50113 HISDMSStorageMgt
         AdvPlanningEntry: Record "KVSADVAdvance Planning Entry";
     begin
         SourceTable.SetTable(AdvPlanningEntry);
+        GetDocStorageSetup();
         Result := Format(AdvPlanningEntry."Advance Chain Entry No.") + DocStorageSetup."Multivalue Separator" + Format(AdvPlanningEntry."Entry No.");
     end;
 
@@ -286,8 +287,10 @@ codeunit 50113 HISDMSStorageMgt
         DocStorageSetup.TestField("HISKVSTag for Document Type");
         DocStorageSetup.TestField("HIS Doc. Type Selection List");
         DocStorageSetup.TestField("HISKVSTag for Advance No");
-        if not GetSourceRecord(Tags, SourceRecord) then
+        if not GetSourceRecord(Tags, SourceRecord) then begin
+            Tags.Remove(DocStorageSetup."HISKVSTag for Advance No");
             exit;
+        end;
 
         DocumentTypeTag.Get(DocStorageSetup."HISKVSTag for Document Type");
         if Tags.ContainsKey(DocumentTypeTag.Description) then begin
