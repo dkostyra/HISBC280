@@ -14,6 +14,8 @@ page 50093 HISHandymanOrderTypeMapping
             {
                 field("Handyman Order Type"; Rec."Handyman Order Type") { }
                 field("Job Template"; Rec."Job Template") { }
+                field("Project Type"; Rec."Project Type") { }
+                field("Handyman Category ID"; Rec."Handyman Category ID") { }
             }
         }
     }

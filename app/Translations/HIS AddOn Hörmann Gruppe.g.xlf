@@ -4828,6 +4828,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanOrderTypeMapping - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 4187498996 - Field 480252063 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Handyman Category ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanOrderTypeMapping - Field Handyman Category ID - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4187498996 - Field 220587690 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Handyman Order Type</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -4837,6 +4842,11 @@
           <source>Job Template</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanOrderTypeMapping - Field Job Template - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4187498996 - Field 3502303823 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Project Type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanOrderTypeMapping - Field Project Type - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3542285671 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Handyman Work Package Mapping</source>

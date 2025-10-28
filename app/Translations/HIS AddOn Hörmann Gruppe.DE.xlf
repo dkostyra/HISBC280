@@ -30861,6 +30861,24 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISPSACreatePurchaseDocFromPSP - Change KVSPSA Job Budget Line - Method OnAfterPreDataItem - NamedType UseActionPerShippingLociationErr</note>
         </trans-unit>
+        <trans-unit id="Report 2311413859 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>PSP Sum Validation</source>
+          <target>PSP Summen Validierung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISPSPSum Validation - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4187498996 - Field 480252063 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Handyman Category ID</source>
+          <target>Handyman Kategorie ID</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanOrderTypeMapping - Field Handyman Category ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4187498996 - Field 3502303823 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Project Type</source>
+          <target>Projekttyp</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanOrderTypeMapping - Field Project Type - Property Caption</note>
+        </trans-unit>
       </group>
     </body>
   </file>
