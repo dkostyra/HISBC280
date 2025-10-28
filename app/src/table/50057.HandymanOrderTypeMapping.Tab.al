@@ -14,6 +14,15 @@ table 50057 HISHandymanOrderTypeMapping
             Caption = 'Job Template';
             TableRelation = "KVSPSAJob Template".Code;
         }
+        field(3; "Project Type"; Code[10])
+        {
+            Caption = 'Project Type';
+            TableRelation = "KVSPSAJob Type".Code;
+        }
+        field(4; "Handyman Category ID"; Text[20])
+        {
+            Caption = 'Handyman Category ID';
+        }
     }
 
     keys
