@@ -2,7 +2,7 @@
   "id": "954ddd8a-6323-427b-ac03-ff6169d83c6f",
   "name": "HIS AddOn Hörmann Gruppe",
   "publisher": "Hörmann Informationssysteme",
-  "version": "25.5.1.20251022",
+  "version": "25.5.1.20251028",
   "brief": "Hörmann Functionality",
   "description": "All functionality needed by Hörmann Group.",
   "privacyStatement": "https://www.hoermann-gruppe.com/de/datenschutz",
@@ -237,13 +237,13 @@
       "id": "924993a9-dcd2-4910-bb7b-c6e8245a4ae7",
       "name": "Handyman Field-Service Management for Dynamics 365 Business Central",
       "publisher": "GSGroup AS",
-      "version": "2.0.0.20"
+      "version": "2.0.0.51"
     },
     {
       "id": "a169339b-25dc-40c1-a6ec-6ba5475c9a9c",
       "name": "GSG Hoermann Customization",
       "publisher": "GSGroup AS",
-      "version": "1.0.0.10"
+      "version": "1.0.0.19"
     },
     {
       "id": "bde295aa-f0f1-4be9-9f14-9063e133abec",
