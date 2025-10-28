@@ -27101,7 +27101,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1297737279 - Field 3202552524 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2819733521">
           <source>Gen. Prod. Posting Group</source>
-          <target>Produktbuchungsgruppe</target>
+          <target>Auslöse Produktbuchungsgruppe</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAWorkPackage - Field HISGen. Prod. Posting Group - Property Caption</note>
         </trans-unit>

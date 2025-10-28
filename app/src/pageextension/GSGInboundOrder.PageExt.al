@@ -78,6 +78,7 @@ pageextension 50095 HISGSGInboundOrder extends "GSG Inbound Order"
         {
             Visible = Rec.InternalOrder <> 1;
         }
+        /*
         modify("Create Sales Document")
         {
             Visible = Rec.InternalOrder <> 1;
@@ -86,6 +87,7 @@ pageextension 50095 HISGSGInboundOrder extends "GSG Inbound Order"
         {
             Visible = Rec.InternalOrder <> 1;
         }
+        */
         modify("Create Service Order")
         {
             Visible = Rec.InternalOrder <> 1;
