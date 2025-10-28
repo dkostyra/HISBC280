@@ -99,7 +99,22 @@ codeunit 50148 HISSalesInvoiceEventSub
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesInvoice, OnDocFooterFinished, '', false, false)]
     local procedure OnDocFooterFinished(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var MasterDoc: Codeunit "KVSKBAMasterDoc")
+    var
+        SalesReceivablesSetup: Record "Sales & Receivables Setup";
+        i: Integer;
+        NoOfBlocks: Integer;
     begin
+        // Add Text from HIS Textcode to invoice
+        SalesReceivablesSetup.GetRecordOnce();
+        if SalesReceivablesSetup."HISText Code for Sales Invoice" <> '' then begin
+            NoOfBlocks := HISMasterDocReportMgt.FindExtTextBlocks(DocumentHeaderBuffer, SalesReceivablesSetup."HISText Code for Sales Invoice");
+            i := 1;
+            while (i <= NoOfBlocks) do begin
+                HISMasterDocReportMgt.AddHISFooterLine(MasterDoc, DocumentHeaderBuffer, HISMasterDocReportMgt.GetExtTextBlockLine(i));
+                i += 1;
+            end;
+        end;
+
         // Add Certificate Picture, if defined 
         HISMasterDocReportMgt.AddCertificatePicture(DocumentHeaderBuffer, MasterDoc)
     end;
@@ -183,7 +198,9 @@ codeunit 50148 HISSalesInvoiceEventSub
             '', TempDocHdgBuffer.FormatDefault(), '', TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         // Add individual Job Info Fields
-        if HISMasterDocReportMgt.ShowJobIndividualInformation(CompanyInformation) then
+        if HISMasterDocReportMgt.ShowJobIndividualInformation(CompanyInformation) or
+            (CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Intralogistics)
+        then
             if HISMasterDocReportMgt.AddIndividualInformation(MasterDoc, TempDocHeaderBuffer, DocHeader."KVSPSAJob No.") then
                 // Add Spacer, if individual fields are found
                 MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,

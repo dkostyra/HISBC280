@@ -24,6 +24,11 @@ pageextension 50131 HISCatalogItemCard extends "Catalog Item Card"
                 ApplicationArea = All;
                 ShowMandatory = true;
             }
+            Field("HISPrice Unit of Measure"; Rec."HISPrice Unit of Measure")
+            {
+                ApplicationArea = All;
+                ShowMandatory = true;
+            }
         }
     }
     actions

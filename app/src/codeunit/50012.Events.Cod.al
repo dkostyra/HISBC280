@@ -4,7 +4,8 @@ codeunit 50012 "HIS Events"
         tabledata HISPostJobShipmentPalletLine = RIM,
         tabledata "Issued Reminder Line" = M,
         tabledata KVSKBAPostedSalesDocumentText = RIM,
-        tabledata "Transfer Shipment Line" = M;
+        tabledata "Transfer Shipment Line" = M,
+        tabledata "aWF - Time of Absence" = R;
 
     local procedure GetLastAbsenceReplacement(var NewTimeOfAbsenceVar: Record "aWF - Time of Absence")
     var

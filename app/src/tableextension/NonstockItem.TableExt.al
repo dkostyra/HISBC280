@@ -47,6 +47,12 @@ tableextension 50094 "HISNonstock Item" extends "Nonstock Item"
             DataClassification = CustomerContent;
             BlankZero = true;
         }
+        field(50021; "HISPrice Unit of Measure"; Decimal)
+        {
+            Caption = 'Price Unit of Measure';
+            DataClassification = CustomerContent;
+            BlankZero = true;
+        }
     }
 
     trigger OnBeforeInsert()
