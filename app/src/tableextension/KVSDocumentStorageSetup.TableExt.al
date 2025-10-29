@@ -54,7 +54,7 @@ tableextension 50071 "HISKVSDocumentStorageSetup" extends "KVSDMSDocumentStorage
         field(50006; "HISKVSTag for Advance No"; Code[20])
         {
             Caption = 'Tag for Advance No.';
-            TableRelation = KVSDMSArchivingTagCode.Code;
+            TableRelation = KVSDMSArchivingTagCode."DMS Field Code";
             DataClassification = CustomerContent;
         }
     }
