@@ -135,6 +135,12 @@ table 50041 HISNonstockItemImport
             DataClassification = CustomerContent;
             BlankZero = true;
         }
+        field(50021; "HISPrice Unit of Measure"; Decimal)
+        {
+            Caption = 'Price Unit of Measure';
+            DataClassification = CustomerContent;
+            BlankZero = true;
+        }
     }
 
     keys
