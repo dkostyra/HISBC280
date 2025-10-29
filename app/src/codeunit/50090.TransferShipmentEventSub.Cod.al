@@ -1,4 +1,4 @@
-codeunit 50182 HISTransferShipmentEventSub
+codeunit 50090 HISTransferShipmentEventSub
 {
     // MasterDoc Transfer Shipment Event Subscriber
 

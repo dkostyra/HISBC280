@@ -41,6 +41,15 @@ tableextension 50011 "HISSales Header" extends "Sales Header"
         {
             Caption = 'Finish Entry';
             DataClassification = CustomerContent;
+            trigger OnValidate()
+            var
+                KVSKBAMandatoryFieldsLib: Codeunit KVSKBAMandatoryFieldsLib;
+            begin
+                if "HISFinish Entry" then
+                    if not KVSKBAMandatoryFieldsLib.CheckMandatoryFieldsSalesDoc(Rec, true) then
+                        Rec."HISFinish Entry" := xRec."HISFinish Entry";
+
+            end;
         }
         field(50010; "HISCompany Contact No."; Code[20])
         {

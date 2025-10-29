@@ -14,7 +14,6 @@ codeunit 50169 "HISExport Job To Handyman"
         tmpTxt: Text;
         customerBlockedLbl: Label '%1_%2', locked = true;
         languageCodeLbl: Label '[%1]', locked = true;
-        OrderType: Enum GSG_HandymanOrderType;
     begin
         if HandymanSetup.Get() then begin
             HandymanSetup.TestField("File Extension");
@@ -47,12 +46,21 @@ codeunit 50169 "HISExport Job To Handyman"
                 if HandymanSetup."Planner Active" then
                     XmlMgmt.AddElement(OrderHeadNode, 'ShowInCalendar', '1', '', TempNode);
 
-                if HandymanSetup.ProjectOrderCategoryNumber <> '' then begin
+                HandymanOrderTypeMapping.SetRange("Project Type", Job."KVSPSAJob Type");
+                HandymanOrderTypeMapping.SetFilter("Handyman Category ID", '<>%1', '');
+                if HandymanOrderTypeMapping.FindFirst() then begin
                     XmlMgmt.AddElement(OrderHeadNode, 'CategoryList', '', '', CategoryListNode);
                     XmlMgmt.AddElement(CategoryListNode, 'Category', '', '', CategoryNode);
                     XmlMgmt.AddElement(CategoryNode, 'CategoryType', '1', '', TempNode);
-                    XmlMgmt.AddElement(CategoryNode, 'CategoryID', HandymanSetup.ProjectOrderCategoryNumber, '', TempNode);
-                    XmlMgmt.AddElement(CategoryNode, 'Name', HandymanSetup.ProjectOrderCategoryName, '', TempNode);
+                    XmlMgmt.AddElement(CategoryNode, 'CategoryID', HandymanOrderTypeMapping."Handyman Category ID", '', TempNode);
+                    case HandymanOrderTypeMapping."Handyman Order Type" of
+                        '10':
+                            XmlMgmt.AddElement(CategoryNode, 'Name', 'INSTALLATION', '', TempNode);
+                        '11':
+                            XmlMgmt.AddElement(CategoryNode, 'Name', 'REPARATUR', '', TempNode);
+                        '12':
+                            XmlMgmt.AddElement(CategoryNode, 'Name', 'WARTUNG', '', TempNode);
+                    end;
                 end;
 
                 XmlMgmt.AddElement(OrderHeadNode, 'Message', '', '', TempNode);
@@ -157,7 +165,7 @@ codeunit 50169 "HISExport Job To Handyman"
 
                 if customerCatatoryNameLbl <> '' then begin
                     XmlMgmt.AddElement(CategoryListNode, 'Category', '', '', CategoryNode);
-                    XmlMgmt.AddElement(CategoryNode, 'CategoryName', 'Installation', '', TempNode);
+                    XmlMgmt.AddElement(CategoryNode, 'CategoryName', CopyStr(customerCatatoryNameLbl, 1, 30), '', TempNode);
                 end;
 
                 XmlMgmt.AddElement(OrderNode, 'ParticipantList', '', '', ParticipantList);
@@ -238,6 +246,7 @@ codeunit 50169 "HISExport Job To Handyman"
         HandymanSetup: Record "GSG Handyman Add-in Settings";
         ShipToAddress: Record "Ship-to Address";
         JobBudgetLine: Record "KVSPSA Job Budget Line";
+        HandymanOrderTypeMapping: Record HISHandymanOrderTypeMapping;
         ExportCodeUnit: Codeunit "GSG Export Code Units";
         XmlMgmt: Codeunit "GSG HM XML Management";
         HMAPIMgmtCu: Codeunit "GSG HM API Management";
