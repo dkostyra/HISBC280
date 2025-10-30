@@ -52,14 +52,22 @@ codeunit 50169 "HISExport Job To Handyman"
                     XmlMgmt.AddElement(OrderHeadNode, 'CategoryList', '', '', CategoryListNode);
                     XmlMgmt.AddElement(CategoryListNode, 'Category', '', '', CategoryNode);
                     XmlMgmt.AddElement(CategoryNode, 'CategoryType', '1', '', TempNode);
-                    XmlMgmt.AddElement(CategoryNode, 'CategoryID', HandymanOrderTypeMapping."Handyman Category ID", '', TempNode);
                     case HandymanOrderTypeMapping."Handyman Order Type" of
                         '10':
-                            XmlMgmt.AddElement(CategoryNode, 'Name', 'INSTALLATION', '', TempNode);
+                            begin
+                                XmlMgmt.AddElement(CategoryNode, 'CategoryID', 'INSTALLATION', '', TempNode);
+                                XmlMgmt.AddElement(CategoryNode, 'Name', 'INSTALLATION', '', TempNode);
+                            end;
                         '11':
-                            XmlMgmt.AddElement(CategoryNode, 'Name', 'REPARATUR', '', TempNode);
+                            begin
+                                XmlMgmt.AddElement(CategoryNode, 'CategoryID', 'REPARATUR', '', TempNode);
+                                XmlMgmt.AddElement(CategoryNode, 'Name', 'REPARATUR', '', TempNode);
+                            end;
                         '12':
-                            XmlMgmt.AddElement(CategoryNode, 'Name', 'WARTUNG', '', TempNode);
+                            begin
+                                XmlMgmt.AddElement(CategoryNode, 'CategoryID', 'WARTUNG', '', TempNode);
+                                XmlMgmt.AddElement(CategoryNode, 'Name', 'WARTUNG', '', TempNode);
+                            end;
                     end;
                 end;
 
