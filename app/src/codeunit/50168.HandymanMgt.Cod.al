@@ -188,10 +188,9 @@ codeunit 50168 HISHandymanMgt
         Job.Description := CopyStr(InboundOrderHeader.OrderName, 1, MaxStrLen(Job.Description));
         Job.Validate("Sell-to Customer No.", InboundOrderHeader.CustomerNo);
         Job.Validate("Bill-to Customer No.", InboundOrderHeader.CustomerNo);
+        Job.Validate("KVSPSAResponsibility Center", InboundOrderHeader.ResponsibilityCenter);
         Job.Validate("Person Responsible", Resource."No.");
-        Job.Validate("KVSPSASalesperson Code", InboundOrderHeader.Manager);
-        Job.Validate("KVSPSAResponsibility Center", Resource."HISResponsibility Center");
-        Job."KVSPSAResponsibility Center" := CopyStr(InboundOrderHeader.ResponsibilityCenter, 1, MaxStrLen(Job."KVSPSAResponsibility Center"));
+        Job.Validate("KVSPSASalesperson Code", Resource."No.");
         Job."Ending Date" := 20991231D;
         if InboundOrderHeader.OrderType <> '11' then
             Job."KVSPSAExt. Job No." := InboundOrderHeader.ContractID;
