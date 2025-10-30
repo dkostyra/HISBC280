@@ -54,20 +54,11 @@ codeunit 50169 "HISExport Job To Handyman"
                     XmlMgmt.AddElement(CategoryNode, 'CategoryType', '1', '', TempNode);
                     case HandymanOrderTypeMapping."Handyman Order Type" of
                         '10':
-                            begin
-                                XmlMgmt.AddElement(CategoryNode, 'CategoryID', 'INSTALLATION', '', TempNode);
-                                XmlMgmt.AddElement(CategoryNode, 'Name', 'INSTALLATION', '', TempNode);
-                            end;
+                            XmlMgmt.AddElement(CategoryNode, 'CategoryID', 'INSTALLATION', '', TempNode);
                         '11':
-                            begin
-                                XmlMgmt.AddElement(CategoryNode, 'CategoryID', 'REPARATUR', '', TempNode);
-                                XmlMgmt.AddElement(CategoryNode, 'Name', 'REPARATUR', '', TempNode);
-                            end;
+                            XmlMgmt.AddElement(CategoryNode, 'CategoryID', 'REPARATUR', '', TempNode);
                         '12':
-                            begin
-                                XmlMgmt.AddElement(CategoryNode, 'CategoryID', 'WARTUNG', '', TempNode);
-                                XmlMgmt.AddElement(CategoryNode, 'Name', 'WARTUNG', '', TempNode);
-                            end;
+                            XmlMgmt.AddElement(CategoryNode, 'CategoryID', 'WARTUNG', '', TempNode);
                     end;
                 end;
 
