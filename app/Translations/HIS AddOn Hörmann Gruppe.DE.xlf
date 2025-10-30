@@ -5793,6 +5793,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanOrderTypeMapping - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 4187498996 - Field 480252063 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Handyman Category ID</source>
+          <target>Handyman Kategorie ID</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanOrderTypeMapping - Field Handyman Category ID - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4187498996 - Field 220587690 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Handyman Order Type</source>
           <target>Handyman Auftragstyp</target>
@@ -5804,6 +5810,12 @@
           <target>Projektvorlage</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanOrderTypeMapping - Field Job Template - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4187498996 - Field 3502303823 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Project Type</source>
+          <target>Projekttyp</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanOrderTypeMapping - Field Project Type - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3542285671 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Handyman Work Package Mapping</source>
@@ -8330,6 +8342,12 @@
           <target>Veraltet</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field HISObsolete - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 681645239 - Field 2003906228 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Price Unit of Measure</source>
+          <target>Preiseinheit</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISNonstockItemImport - Field HISPrice Unit of Measure - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 681645239 - Field 1022718244 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Qty. per Unit of Measure</source>
@@ -27101,7 +27119,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1297737279 - Field 3202552524 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2819733521">
           <source>Gen. Prod. Posting Group</source>
-          <target>Produktbuchungsgruppe</target>
+          <target>Auslöse Produktbuchungsgruppe</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAWorkPackage - Field HISGen. Prod. Posting Group - Property Caption</note>
         </trans-unit>
@@ -30759,6 +30777,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension HISSalesDocumentType - EnumValue HISTransfer Order - Property Caption</note>
         </trans-unit>
+        <trans-unit id="ReportExtension 2385428692 - Method 716126879 - NamedType 3668878291" size-unit="char" translate="yes" xml:space="preserve" al-object-target="ReportExtension 2385428692">
+          <source>Job No.: %1</source>
+          <target>Projektnr.: %1</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISCustomer Detailed Aging - Method GetJobNoText - NamedType JobLable</note>
+        </trans-unit>
         <trans-unit id="ReportExtension 2993743175 - Control 2279221452 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 112250009">
           <source>Hide Bundle Components</source>
           <target>Bundlekomponenten ausblenden</target>
@@ -30860,24 +30884,6 @@
           <target>Budgetzeilen mit unterschiedlichen Lieferorten können nicht in einem Schritt erstellt werden. Bitte benutzen Sie die Funktion für jeden Lieferort</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISPSACreatePurchaseDocFromPSP - Change KVSPSA Job Budget Line - Method OnAfterPreDataItem - NamedType UseActionPerShippingLociationErr</note>
-        </trans-unit>
-        <trans-unit id="Report 2311413859 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>PSP Sum Validation</source>
-          <target>PSP Summen Validierung</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISPSPSum Validation - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 4187498996 - Field 480252063 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Handyman Category ID</source>
-          <target>Handyman Kategorie ID</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanOrderTypeMapping - Field Handyman Category ID - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 4187498996 - Field 3502303823 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Project Type</source>
-          <target>Projekttyp</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISHandymanOrderTypeMapping - Field Project Type - Property Caption</note>
         </trans-unit>
       </group>
     </body>
