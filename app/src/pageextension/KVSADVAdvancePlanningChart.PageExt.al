@@ -225,7 +225,7 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
 
     trigger OnDeleteRecord(): Boolean
     begin
-        Rec.TestField("Advance Invoice No.");
+        Rec.TestField("Advance Invoice No.", '');
     end;
 
     trigger OnAfterGetCurrRecord()
