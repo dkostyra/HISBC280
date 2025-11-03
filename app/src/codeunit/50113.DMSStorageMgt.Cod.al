@@ -278,6 +278,7 @@ codeunit 50113 HISDMSStorageMgt
     local procedure UpdateTagsToReplace(var Tags: Dictionary of [Text, Text])
     var
         AdvPlaningEntry: Record "KVSADVAdvance Planning Entry";
+        AdvEntryNoTag: Record KVSDMSArchivingTagCode;
         DocumentTypeTag: Record KVSDMSArchivingTagCode;
         SourceRecord: RecordRef;
         TagValue: Text;
@@ -293,8 +294,8 @@ codeunit 50113 HISDMSStorageMgt
         end;
 
         DocumentTypeTag.Get(DocStorageSetup."HISKVSTag for Document Type");
-        if Tags.ContainsKey(DocumentTypeTag.Description) then begin
-            TagValue := Tags.Get(DocumentTypeTag.Description);
+        if Tags.ContainsKey(DocumentTypeTag."DMS Field Code") then begin
+            TagValue := Tags.Get(DocumentTypeTag."DMS Field Code");
             DocStorageSetup.CalcFields("HIS Sel. List Ent. Contr. Name");
             if (TagValue = DocStorageSetup."HIS Sel. List Ent. Contr. Name") then begin
                 GetAdvPlanEntriesForJobAndCustRefNo(SourceRecord, Tags);
@@ -303,7 +304,8 @@ codeunit 50113 HISDMSStorageMgt
         end;
 
         SourceRecord.SetTable(AdvPlaningEntry);
-        Tags.Set(DocStorageSetup."HISKVSTag for Advance No", Format(AdvPlaningEntry."Entry No."));
+        AdvEntryNoTag.Get(DocStorageSetup."HISKVSTag for Advance No");
+        Tags.Set(AdvEntryNoTag."DMS Field Code", Format(AdvPlaningEntry."Entry No."));
     end;
 
     local procedure GetSourceRecord(Tags: Dictionary of [Text, Text]; var SourceRecord: RecordRef): Boolean
@@ -316,10 +318,10 @@ codeunit 50113 HISDMSStorageMgt
         EntryNo: Text;
     begin
         AdvPlanTag.Get(DocStorageSetup."HISKVSTag for Advance No");
-        if not Tags.ContainsKey(AdvPlanTag.Description) then
+        if not Tags.ContainsKey(AdvPlanTag."DMS Field Code") then
             exit(false);
 
-        PlaceHolderValue := Tags.Get(AdvPlanTag.Description);
+        PlaceHolderValue := Tags.Get(AdvPlanTag."DMS Field Code");
         PlaceHolderValueList := PlaceHolderValue.Split(DocStorageSetup."Multivalue Separator");
 
         if not PlaceHolderValueList.Get(1, ChainNo) then
