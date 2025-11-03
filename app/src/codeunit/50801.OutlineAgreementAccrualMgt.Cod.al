@@ -15,7 +15,9 @@ codeunit 50801 HISOutlineAgreementAccrualMgt
 
     internal procedure CheckJobJnlLineAccrualWPPosting(var JobJournalLineVar: Record "Job Journal Line")
     begin
-        OutlineAgreementSetup.Get();
+        if not OutlineAgreementSetup.Get()
+          then
+            exit;
         if (OutlineAgreementSetup."Bonus Accrual G/L Account No." = '') or
            (OutlineAgreementSetup."Work Package Accruals" = '')
         then
