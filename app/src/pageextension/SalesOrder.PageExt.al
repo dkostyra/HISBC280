@@ -17,7 +17,15 @@ pageextension 50021 HISSalesOrder extends "Sales Order"
         }
         addafter("External Document No.")
         {
-            field("HISFinish Entry"; Rec."HISFinish Entry") { ApplicationArea = All; }
+            field("HISFinish Entry"; Rec."HISFinish Entry")
+            {
+                ApplicationArea = All;
+                trigger OnValidate()
+                begin
+                    CurrPage.SaveRecord();
+                    CurrPage.Update();
+                end;
+            }
         }
         addafter("Completely Shipped")
         {
