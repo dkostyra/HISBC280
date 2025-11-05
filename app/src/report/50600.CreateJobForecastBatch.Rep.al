@@ -23,6 +23,7 @@ report 50600 HISCreateJobForecastBatch
             var
                 KVSPSAJobPSPHeader, NewKVSPSAJobPSPHeader, OldKVSPSAJobPSPHeader : Record KVSPSAJobPSPHeader;
                 KVSPSACopyPSP: Report "KVSPSACopy PSP";
+                IsBlocked: Boolean;
             begin
                 if GlobalJobstatisticMgt.CalcOrderValueLCY(Job, Enum::HISOrderValueAmountType::Both, '') < GlobalOrderValueLowerLimit then
                     CurrReport.Skip();
@@ -30,8 +31,14 @@ report 50600 HISCreateJobForecastBatch
                 KVSPSAJobPSPHeader.Reset();
                 KVSPSAJobPSPHeader.SetRange("Job No.", "No.");
                 KVSPSAJobPSPHeader.SetRange(Active, true);
-                if KVSPSAJobPSPHeader.IsEmpty then
+                if not KVSPSAJobPSPHeader.FindFirst() then
                     exit;
+
+                if KVSPSAJobPSPHeader.Blocked then begin
+                    KVSPSAJobPSPHeader.Blocked := false;
+                    KVSPSAJobPSPHeader.Modify(false);
+                    IsBlocked := true;
+                end;
 
                 KVSPSACopyPSP.CreateNewPSPVersionWithoutRequestPage(Job."No.");
                 KVSPSACopyPSP.RunModal();
@@ -42,6 +49,7 @@ report 50600 HISCreateJobForecastBatch
                     GlobalLastNo := Job."No.";
 
                     NewKVSPSAJobPSPHeader.Description := GlobalIndividualDescription;
+                    NewKVSPSAJobPSPHeader.Blocked := IsBlocked;
                     NewKVSPSAJobPSPHeader.Modify(false);
 
                     if Job.HISForecastFinished then begin
