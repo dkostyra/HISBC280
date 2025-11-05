@@ -35,10 +35,17 @@ codeunit 50145 HISSalesQuoteEventSub
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesQuote, OnBeforeAddDocumentLine, '', false, false)]
     local procedure OnBeforeAddDocumentLine(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Sales Header"; var DocumentLine: Record "Sales Line"; var MasterDoc: Codeunit KVSKBAMasterDoc)
     begin
+        HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
+
         MasterDoc.AddCustomFieldValue('HISPrintTotalLine', Format(DocumentLine."HISList of Totals", 0, 2));
         MasterDoc.AddCustomFieldValue('HISHideBundleComponent', Format(HideBundleComponent(DocumentLine), 0, 2));
         if HISMasterDocSingleInstMgt.GetPrintListOfTotals() and (DocumentLine.Type in [DocumentLine.Type::KVSKBAEndSubtotalBundle]) then
             MasterDoc.AddCustomFieldValue('HISPositionNo', HISMasterDocReportMgt.GetSalesLinePositionNo(DocumentLine));
+
+        case CompanyInformation.HISMasterDocLayoutVariant of
+            CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme:
+                DocumentLineBuffer."Description 2" := '';
+        end; //case
     end;
 
 

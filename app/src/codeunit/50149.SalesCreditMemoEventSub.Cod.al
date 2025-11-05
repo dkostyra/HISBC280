@@ -32,6 +32,17 @@ codeunit 50149 HISSalesCreditMemoEventSub
 
     // Document Lines
 
+    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesCreditMemo, OnBeforeAddDocumentLine, '', false, false)]
+    local procedure OnBeforeAddDocumentLine(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Sales Cr.Memo Header"; var DocumentLine: Record "Sales Cr.Memo Line" temporary; var MasterDoc: Codeunit KVSKBAMasterDoc)
+    begin
+        HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
+
+        case CompanyInformation.HISMasterDocLayoutVariant of
+            CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme:
+                DocumentLineBuffer."Description 2" := '';
+        end; //case
+    end;
+
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesCreditMemo, OnAfterAddDocumentLine, '', false, false)]
     local procedure OnAfterAddDocumentLine(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Sales Cr.Memo Header"; var DocumentLine: Record "Sales Cr.Memo Line"; var MasterDoc: Codeunit KVSKBAMasterDoc)
     begin

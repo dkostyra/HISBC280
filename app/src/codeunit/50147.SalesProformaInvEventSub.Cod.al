@@ -54,7 +54,14 @@ codeunit 50147 HISSalesProformaInvEventSub
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesProformainvoice, OnBeforeAddDocumentLine, '', false, false)]
     local procedure OnBeforeAddDocumentLine(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Sales Header"; var DocumentLine: Record "Sales Line"; var MasterDoc: Codeunit KVSKBAMasterDoc)
     begin
+        HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
+
         MasterDoc.AddCustomFieldValue('HISHideBundleComponent', Format(HideBundleComponent(DocumentLine), 0, 2));
+
+        case CompanyInformation.HISMasterDocLayoutVariant of
+            CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme:
+                DocumentLineBuffer."Description 2" := '';
+        end; //case
     end;
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesProformainvoice, OnAfterAddDocumentLine, '', false, false)]
