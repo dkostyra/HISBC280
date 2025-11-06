@@ -422,7 +422,7 @@ page 50030 "HISEquipment List"
                                     EquipmentCheckEntry.Insert();
                                     Equipment.Status_old := 0;
                                     Equipment.Status := Equipment.Status::Ready;
-                                    Equipment."Block Reason" := Equipment."Block Reason"::Empty;
+                                    Equipment."Block Reason" := Equipment."Block Reason"::" ";
                                     Equipment."Location Code" := Location.Code;
                                     Equipment.Responsible := Location."HISWhse. Clerk No.";
                                     if Resource.Get(Rec.Responsible) then
