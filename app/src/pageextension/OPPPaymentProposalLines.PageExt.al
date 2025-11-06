@@ -26,14 +26,20 @@ pageextension 50635 HISOPPPaymentProposalLines extends "OPP Payment Proposal Lin
                 SubPageLink = "No." = field("Applies-to Doc. No.");
                 SubPageView = sorting("No.");
                 Visible = false;
+                UpdatePropagation = Both;
             }
         }
     }
 
     trigger OnAfterGetCurrRecord()
+    var
+        PurchInvHeader: Record "Purch. Inv. Header";
     begin
-        CurrPage.CaptureUI.Page.ClearImage();
-        CurrPage.CaptureUI.Page.SetRecord(Rec);
-        CurrPage.CaptureUI.Page.UpdateImage();
+        if Rec."Applies-to Doc. Type" = Rec."Applies-to Doc. Type"::Invoice then
+            if PurchInvHeader.Get(rec."Applies-to Doc. No.") then begin
+                CurrPage.CaptureUI.Page.ClearImage();
+                CurrPage.CaptureUI.Page.SetRecord(PurchInvHeader);
+                CurrPage.CaptureUI.Page.UpdateImage();
+            end;
     end;
 }
