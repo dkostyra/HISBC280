@@ -56,6 +56,8 @@ codeunit 50129 "HISExt. Sales-Post"
     var
         SalesOrderPalletLine: Record "HISJob Shipment Pallet Line";
         ShipmentPalletLine: Record HISPostJobShipmentPalletLine;
+        AdvancePlanEntry: Record "KVSADVAdvance Planning Entry";
+        SalesCrMemoLine: Record "Sales Cr.Memo Line";
     begin
         SalesOrderPalletLine.SetRange("Document Type", ShipmentPalletLine."Document Type"::"Sales Order");
         SalesOrderPalletLine.SetRange("Document No.", SalesHeader."No.");
@@ -67,5 +69,18 @@ codeunit 50129 "HISExt. Sales-Post"
                 ShipmentPalletLine."Document No." := SalesShptHdrNo;
                 ShipmentPalletLine.Insert(true);
             until SalesOrderPalletLine.Next() = 0;
+
+        if SalesCrMemoHdrNo <> '' then begin
+            SalesCrMemoLine.SetRange("Document No.", SalesCrMemoHdrNo);
+            SalesCrMemoLine.SetFilter(SalesCrMemoLine."KVSADVEntry No. Advance Entry", '<>%1', 0);
+            SalesCrMemoLine.SetFilter(Quantity, '<>%1', 0);
+            if SalesCrMemoLine.FindSet() then
+                repeat
+                    if AdvancePlanEntry.Get(SalesCrMemoLine."KVSADVEntry No. Advance Entry") then begin
+                        AdvancePlanEntry."HISAdvance Credit Memo No." := SalesCrMemoHdrNo;
+                        AdvancePlanEntry.Modify();
+                    end;
+                until SalesCrMemoLine.Next() = 0;
+        end;
     end;
 }
