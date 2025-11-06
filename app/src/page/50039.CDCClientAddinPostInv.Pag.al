@@ -66,10 +66,10 @@ page 50039 HISCDCClientAddinPostInv
     begin
         if (Rec."No." <> xRec."No.") then begin
             Document.SetCurrentKey("Created Doc. Table No.", "Created Doc. Subtype", "Created Doc. No.", "Created Doc. Ref. No.");
-            Document.SetRange("Created Doc. Table No.", Database::"Purch. Inv. Header");
-            Document.SetRange("Created Doc. No.", Rec."No.");
-            Document.SetFilter("File Type", '%1|%2', Document."File Type"::OCR, Document."File Type"::XML);
-            Document.SetFilter("Related Document No.", '=%1', '');
+            Document.SetRange("Created Doc. Table No.", Database::"Purchase Header");
+            Document.SetRange("Created Doc. No.", Rec."Pre-Assigned No.");
+            //Document.SetFilter("File Type", '%1|%2', Document."File Type"::OCR, Document."File Type"::XML);
+            //Document.SetFilter("Related Document No.", '=%1', '');
             if not Document.FindFirst() then
                 Clear(Document)
             else begin
@@ -103,133 +103,37 @@ page 50039 HISCDCClientAddinPostInv
         CaptureUISource: Text;
         CurrentZoomText: Text[30];
 
-    internal procedure UpdateImage()
-    var
-        //DocumentAttachment: Record "CDC Document";
-        "Page": Record "CDC Document Page";
-        TempFile: Record "CDC Temp File" temporary;
-        HasImage: Boolean;
-        FileName: Text[1024];
+    internal procedure ClearImage()
     begin
-        if Document."No." = '' then
-            if not WebClientMgt.IsWebClient() then
-                CaptureAddinLib.BuildSetImageCommand(FileName, true, CaptureXmlDoc);
-        if Document."File Type" <> Document."File Type"::XML then // see below, this is a new line
-
-            //TODO HIS Document Capture Event beantragen
-            //if Document."File Type" = Document."File Type"::XML then
-
-            // if DocAttachMgt.HasEmbeddedPdf(DocumentAttachment, Document) then begin
-            //    HasImage := DocumentAttachment.GetVisualFile(TempFile);
-            //    CaptureAddinLib.BuildSetSelectedValueInDropdownCommand(CaptureXmlDoc, DocumentAttachment."No.");
-            // end else
-            // HasImage := Document.GetVisualFile(TempFile)
-
-            //else
-            if WebClientMgt.IsWebClient() then begin
-                HasImage := Document.GetPngFile(TempFile, 1);
-                if not HasImage then
-                    HasImage := Document.GetTiffFile(TempFile);
-            end else
-                HasImage := Document.GetTiffFile(TempFile);
-
-        if (FileName = '') and not HasImage then begin
-            CaptureAddinLib.BuildClearImageCommand(CaptureXmlDoc);
-            UpdateCurrPageNo(0);
-            exit;
-        end else
-            if (FileName = '') and not WebClientMgt.IsWebClient() then begin
-#pragma warning disable AA0139
-                FileName := TempFile.GetClientFilePath();
-#pragma warning restore AA0139
-                CaptureAddinLib.BuildSetImageCommand(FileName, true, CaptureXmlDoc);
-            end else
-                if Document."File Type" = Document."File Type"::XML then
-                    CaptureAddinLib.BuildSetImageDataCommand(TempFile.GetContentAsDataUrl(), true, CaptureXmlDoc);
-
-        UpdateCurrPageNo(1);
-
-        CaptureAddinLib.BuildScrollTopCommand(CaptureXmlDoc);
-
-        if (GetCaptureUIZoom(ParentPage) = 0) and (Page.Get(Document."No.", 1)) and (Page.Width > 0) then begin
-            if not NAVAppMgt.IsInstalledAsAnApp() then
-                CurrZoom := Round(((AddInPixelWidth - 50) / Page.Width) * 100, 1, '<')
-            else
-                CurrZoom := 25;
-        end else
-            CurrZoom := GetCaptureUIZoom(ParentPage);
-
-        Zoom(CurrZoom, false);
-
-        CaptureAddinLib.BuildTotalNoOfPagesText2Command(StrSubstNo(PageText, Document."No. of Pages"), Document."No. of Pages", CaptureXmlDoc);
+        CaptureAddinLib.BuildClearImageCommand(CaptureXmlDoc);
+        UpdateCurrPageNo(0);
+        SendCommand(CaptureXmlDoc);
+        CurrPage.Update(false);
     end;
 
-    internal procedure UpdateCurrPageNo(PageNo: Integer)
+    internal procedure GetCaptureUIPercentageWidth(PageId: Integer): Decimal
     var
-        TempFile: Record "CDC Temp File" temporary;
-        ImageManagement: Codeunit "CDC Image Management";
-        ImageDataUrl: Text;
+        AddinUserPersonalisation: Record "CDC Addin User Personalisation";
     begin
-        Document.CalcFields("No. of Pages");
+        if AddinUserPersonalisation.Get(UserSecurityId(), PageId) then
+            exit(AddinUserPersonalisation."Add-In Width %");
 
-        CurrentPageNo := PageNo;
-
-        if (WebClientMgt.IsWebClient() and (PageNo > 0)) then begin
-            if Document.GetPngFile(TempFile, PageNo) then
-                ImageDataUrl := ImageManagement.GetImageDataAsJpegDataUrl(TempFile, 100)
-            else
-                if Document.GetTiffFile(TempFile) then
-                    ImageDataUrl := TIFFMgt.GetPageAsDataUrl(TempFile, PageNo, false);
-
-            if ImageDataUrl <> '' then
-                CaptureAddinLib.BuildSetImageDataCommand(ImageDataUrl, true, CaptureXmlDoc);
-        end;
-
-        CaptureAddinLib.BuildSetActivePageCommand(PageNo, Format(PageNo), CaptureXmlDoc);
+        exit(0);
     end;
 
-    internal procedure ParsePageText(PageTextPar: Text[30])
+    internal procedure GetCaptureUIZoom(PageId: Integer): Decimal
     var
-        NewPageNo: Integer;
+        AddinUserPersonalisation: Record "CDC Addin User Personalisation";
     begin
-        if Evaluate(NewPageNo, PageTextPar) then;
+        if AddinUserPersonalisation.Get(UserSecurityId(), PageId) then
+            exit(AddinUserPersonalisation."Add-In Zoom %");
 
-        Document.CalcFields("No. of Pages");
-        if (NewPageNo <= 0) or (NewPageNo > Document."No. of Pages") then
-            UpdateCurrPageNo(CurrentPageNo)
-        else
-            UpdateCurrPageNo(NewPageNo);
+        exit(0);
     end;
 
-    internal procedure Zoom(ZoomPct: Decimal; UpdateUserProp: Boolean)
+    internal procedure GetDecSep(): Text[1]
     begin
-        if ZoomPct < 1 then
-            ZoomPct := 1;
-        CurrZoom := ZoomPct;
-        CurrentZoomText := Format(CurrZoom) + '%';
-
-        if UpdateUserProp then
-            if GetCaptureUIZoom(ParentPage) <> CurrZoom then
-                SetCaptureUIZoom(CurrZoom, ParentPage);
-
-        CaptureAddinLib.BuildZoomCommand(CurrZoom, CaptureXmlDoc);
-        CaptureAddinLib.BuildZoomTextCommand(CurrentZoomText, CaptureXmlDoc);
-    end;
-
-    internal procedure SendCommand(var XmlDoc: Codeunit "CSC XML Document")
-    var
-        NewXmlDoc: Codeunit "CSC XML Document";
-    begin
-        if not AddInReady and WebClientMgt.IsWebClient() then
-            exit;
-
-        CaptureAddinLib.XmlToText(XmlDoc, CaptureUISource);
-        CaptureAddinLib.TextToXml(NewXmlDoc, CaptureUISource);
-
-        if WebClientMgt.IsWebClient() then
-            CurrPage.CaptureUIWeb.SourceValueChanged(CaptureUISource);
-
-        Clear(CaptureXmlDoc);
+        exit(CopyStr(Format(1.1), 2, 1));
     end;
 
     internal procedure HandleSimpleCommand(Command: Text[1024])
@@ -326,6 +230,243 @@ page 50039 HISCDCClientAddinPostInv
             SendCommand(CaptureXmlDoc);
     end;
 
+    internal procedure HasEmbeddedPdf(var DocumentAttachment: Record "CDC Document"; Doc: Record "CDC Document"): Boolean
+    var
+        DocumentLoc: Record "CDC Document";
+    begin
+        if ShowEmbeddedPdfAsDefault(Doc) then begin
+            DocumentLoc.SetRange("Document Category Code", XmlAttachmentDocCatCode());
+            if Doc.Status = Doc.Status::Registered then begin
+                DocumentLoc.SetRange("Created Doc. Table No.", Doc."Created Doc. Table No.");
+                DocumentLoc.SetRange("Created Doc. Subtype", Doc."Created Doc. Subtype");
+                DocumentLoc.SetRange("Created Doc. No.", Doc."Created Doc. No.");
+            end else begin
+                DocumentLoc.SetRange("Created Doc. No.", Doc."No.");
+                DocumentLoc.SetRange("Created Doc. Table No.", Database::"CDC Document");
+            end;
+
+            if DocumentLoc.FindSet() then
+                repeat
+                    DocumentAttachment.Get(DocumentLoc."No.");
+                    if LowerCase(DocumentAttachment."File Extension") = 'pdf' then
+                        exit(true);
+                until DocumentLoc.Next() = 0;
+        end;
+
+        exit(false);
+    end;
+
+    internal procedure HasXmlAttachments(DocPar: Record "CDC Document"): Boolean
+    var
+        DocumentLoc: Record "CDC Document";
+    begin
+        DocumentLoc.SetRange("File Type", DocumentLoc."File Type"::Miscellaneous);
+        DocumentLoc.SetRange("Document Category Code", 'XMLATTACH');
+        if DocPar.Status = DocPar.Status::Registered then begin
+            DocumentLoc.SetRange("Created Doc. Table No.", DocPar."Created Doc. Table No.");
+            DocumentLoc.SetRange("Created Doc. Subtype", DocPar."Created Doc. Subtype");
+            DocumentLoc.SetRange("Created Doc. No.", DocPar."Created Doc. No.");
+        end else begin
+            DocumentLoc.SetRange("Created Doc. Table No.", Database::"CDC Document");
+            DocumentLoc.SetRange("Created Doc. No.", DocPar."No.");
+        end;
+
+        if not DocumentLoc.IsEmpty then
+            exit(true);
+    end;
+
+    internal procedure ParsePageText(PageTextPar: Text[30])
+    var
+        NewPageNo: Integer;
+    begin
+        if Evaluate(NewPageNo, PageTextPar) then;
+
+        Document.CalcFields("No. of Pages");
+        if (NewPageNo <= 0) or (NewPageNo > Document."No. of Pages") then
+            UpdateCurrPageNo(CurrentPageNo)
+        else
+            UpdateCurrPageNo(NewPageNo);
+    end;
+
+    internal procedure SendCommand(var XmlDoc: Codeunit "CSC XML Document")
+    var
+        NewXmlDoc: Codeunit "CSC XML Document";
+    begin
+        if not AddInReady and WebClientMgt.IsWebClient() then
+            exit;
+
+        CaptureAddinLib.XmlToText(XmlDoc, CaptureUISource);
+        CaptureAddinLib.TextToXml(NewXmlDoc, CaptureUISource);
+
+        if WebClientMgt.IsWebClient() then
+            CurrPage.CaptureUIWeb.SourceValueChanged(CaptureUISource);
+
+        Clear(CaptureXmlDoc);
+    end;
+
+    internal procedure SetCaptureUIPercentageWidth(NewWidth: Decimal; PageId: Integer)
+    var
+        AddinUserPersonalisation: Record "CDC Addin User Personalisation";
+    begin
+        if AddinUserPersonalisation.Get(UserSecurityId(), PageId) then begin
+            AddinUserPersonalisation."Add-In Width %" := NewWidth;
+            AddinUserPersonalisation.Modify();
+        end else begin
+            AddinUserPersonalisation."User SID" := UserSecurityId();
+            AddinUserPersonalisation."Page ID" := PageId;
+            AddinUserPersonalisation."Add-In Width %" := NewWidth;
+            AddinUserPersonalisation.Insert();
+        end;
+    end;
+
+    internal procedure SetCaptureUIZoom(NewZoom: Decimal; PageId: Integer)
+    var
+        AddinUserPersonalisation: Record "CDC Addin User Personalisation";
+    begin
+        if AddinUserPersonalisation.Get(UserSecurityId(), PageId) then begin
+            AddinUserPersonalisation."Add-In Zoom %" := NewZoom;
+            AddinUserPersonalisation.Modify();
+        end else begin
+            AddinUserPersonalisation."User SID" := UserSecurityId();
+            AddinUserPersonalisation."Page ID" := PageId;
+            AddinUserPersonalisation."Add-In Zoom %" := NewZoom;
+            AddinUserPersonalisation.Insert();
+        end;
+    end;
+
+    internal procedure ShowEmbeddedPdfAsDefault(DocumentPar: Record "CDC Document"): Boolean
+    var
+        Template: Record "CDC Template";
+    begin
+        if Template.Get(DocumentPar."Template No.") then
+            if Template."Show Embedded PDF as Default" then
+                if HasXmlAttachments(DocumentPar) then
+                    exit(true);
+
+        exit(false);
+    end;
+
+    internal procedure Text2Dec(Text: Text) Dec: Decimal
+    begin
+        if Text = '' then
+            exit(0);
+
+        Text := ConvertStr(Text, '.', GetDecSep());
+        Evaluate(Dec, Text);
+    end;
+
+    internal procedure UpdateCurrPageNo(PageNo: Integer)
+    var
+        TempFile: Record "CDC Temp File" temporary;
+        ImageManagement: Codeunit "CDC Image Management";
+        ImageDataUrl: Text;
+    begin
+        Document.CalcFields("No. of Pages");
+
+        CurrentPageNo := PageNo;
+
+        if (WebClientMgt.IsWebClient() and (PageNo > 0)) then begin
+            if Document.GetPngFile(TempFile, PageNo) then
+                ImageDataUrl := ImageManagement.GetImageDataAsJpegDataUrl(TempFile, 100)
+            else
+                if Document.GetTiffFile(TempFile) then
+                    ImageDataUrl := TIFFMgt.GetPageAsDataUrl(TempFile, PageNo, false);
+
+            if ImageDataUrl <> '' then
+                CaptureAddinLib.BuildSetImageDataCommand(ImageDataUrl, true, CaptureXmlDoc);
+        end;
+
+        CaptureAddinLib.BuildSetActivePageCommand(PageNo, Format(PageNo), CaptureXmlDoc);
+    end;
+
+    internal procedure UpdateImage()
+    var
+        DocumentAttachment: Record "CDC Document";
+        "Page": Record "CDC Document Page";
+        TempFile: Record "CDC Temp File" temporary;
+        HasImage: Boolean;
+        FileName: Text[1024];
+    begin
+        if Document."No." = '' then
+            if not WebClientMgt.IsWebClient() then
+                CaptureAddinLib.BuildSetImageCommand(FileName, true, CaptureXmlDoc);
+        //if Document."File Type" <> Document."File Type"::XML then // see below, this is a new line
+
+        //TODO HIS Document Capture Event beantragen
+        if Document."File Type" = Document."File Type"::XML then
+            if HasEmbeddedPdf(DocumentAttachment, Document) then begin
+                HasImage := DocumentAttachment.GetVisualFile(TempFile);
+                CaptureAddinLib.BuildSetSelectedValueInDropdownCommand(CaptureXmlDoc, DocumentAttachment."No.");
+            end else
+                HasImage := Document.GetVisualFile(TempFile)
+
+        else
+            if WebClientMgt.IsWebClient() then begin
+                HasImage := Document.GetPngFile(TempFile, 1);
+                if not HasImage then
+                    HasImage := Document.GetTiffFile(TempFile);
+            end else
+                HasImage := Document.GetTiffFile(TempFile);
+
+        if (FileName = '') and not HasImage then begin
+            CaptureAddinLib.BuildClearImageCommand(CaptureXmlDoc);
+            UpdateCurrPageNo(0);
+            exit;
+        end else
+            if (FileName = '') and not WebClientMgt.IsWebClient() then begin
+#pragma warning disable AA0139
+                FileName := TempFile.GetClientFilePath();
+#pragma warning restore AA0139
+                CaptureAddinLib.BuildSetImageCommand(FileName, true, CaptureXmlDoc);
+            end else
+                if Document."File Type" = Document."File Type"::XML then
+                    CaptureAddinLib.BuildSetImageDataCommand(TempFile.GetContentAsDataUrl(), true, CaptureXmlDoc);
+
+        UpdateCurrPageNo(1);
+
+        CaptureAddinLib.BuildScrollTopCommand(CaptureXmlDoc);
+
+        if (GetCaptureUIZoom(ParentPage) = 0) and (Page.Get(Document."No.", 1)) and (Page.Width > 0) then begin
+            if not NAVAppMgt.IsInstalledAsAnApp() then
+                CurrZoom := Round(((AddInPixelWidth - 50) / Page.Width) * 100, 1, '<')
+            else
+                CurrZoom := 25;
+        end else
+            CurrZoom := GetCaptureUIZoom(ParentPage);
+
+        Zoom(CurrZoom, false);
+
+        CaptureAddinLib.BuildTotalNoOfPagesText2Command(StrSubstNo(PageText, Document."No. of Pages"), Document."No. of Pages", CaptureXmlDoc);
+    end;
+
+    internal procedure UpdatePage()
+    begin
+        UpdateImage();
+        CaptureAddinLib.BuildCaptureEnabledCommand(false, CaptureXmlDoc);
+        SendCommand(CaptureXmlDoc);
+        CurrPage.Update(false);
+    end;
+
+    internal procedure XmlAttachmentDocCatCode(): Code[10]
+    begin
+        exit('XMLATTACH');
+    end;
+
+    internal procedure Zoom(ZoomPct: Decimal; UpdateUserProp: Boolean)
+    begin
+        if ZoomPct < 1 then
+            ZoomPct := 1;
+        CurrZoom := ZoomPct;
+        CurrentZoomText := Format(CurrZoom) + '%';
+
+        if UpdateUserProp then
+            if GetCaptureUIZoom(ParentPage) <> CurrZoom then
+                SetCaptureUIZoom(CurrZoom, ParentPage);
+
+        CaptureAddinLib.BuildZoomCommand(CurrZoom, CaptureXmlDoc);
+        CaptureAddinLib.BuildZoomTextCommand(CurrentZoomText, CaptureXmlDoc);
+    end;
+
     local procedure DisplayDocument(DocumentToDisplay: Record "CDC Document")
     var
         TempFile: Record "CDC Temp File" temporary;
@@ -368,30 +509,6 @@ page 50039 HISCDCClientAddinPostInv
             CaptureAddinLib.BuildSetImageDataCommand(ImageDataUrl, true, CaptureXmlDoc);
     end;
 
-    internal procedure ClearImage()
-    begin
-        CaptureAddinLib.BuildClearImageCommand(CaptureXmlDoc);
-        UpdateCurrPageNo(0);
-        SendCommand(CaptureXmlDoc);
-        CurrPage.Update(false);
-    end;
-
-    internal procedure UpdatePage()
-    begin
-        UpdateImage();
-        CaptureAddinLib.BuildCaptureEnabledCommand(false, CaptureXmlDoc);
-        SendCommand(CaptureXmlDoc);
-        CurrPage.Update(false);
-    end;
-
-    local procedure SetDropdownMenu()
-    begin
-        // TODO KVS DC
-        //DocAttachMgt.GetAttachments(Document, TempDoc);
-        CaptureAddinLib.BuildSetDropdownOptionValuesCommand(TempDoc, CaptureXmlDoc);
-    end;
-
-
     local procedure OnControlAddInEvent(Index: Integer; Data: Variant)
     var
         XmlLib: Codeunit "CDC Xml Library";
@@ -410,67 +527,10 @@ page 50039 HISCDCClientAddinPostInv
         end;
     end;
 
-    internal procedure GetCaptureUIPercentageWidth(PageId: Integer): Decimal
-    var
-        AddinUserPersonalisation: Record "CDC Addin User Personalisation";
+    local procedure SetDropdownMenu()
     begin
-        IF AddinUserPersonalisation.GET(USERSECURITYID(), PageId) THEN
-            EXIT(AddinUserPersonalisation."Add-In Width %");
-
-        EXIT(0);
-    end;
-
-    internal procedure GetCaptureUIZoom(PageId: Integer): Decimal
-    var
-        AddinUserPersonalisation: Record "CDC Addin User Personalisation";
-    begin
-        IF AddinUserPersonalisation.GET(USERSECURITYID(), PageId) THEN
-            EXIT(AddinUserPersonalisation."Add-In Zoom %");
-
-        EXIT(0);
-    end;
-
-    internal procedure SetCaptureUIZoom(NewZoom: Decimal; PageId: Integer)
-    var
-        AddinUserPersonalisation: Record "CDC Addin User Personalisation";
-    begin
-        IF AddinUserPersonalisation.GET(USERSECURITYID(), PageId) THEN BEGIN
-            AddinUserPersonalisation."Add-In Zoom %" := NewZoom;
-            AddinUserPersonalisation.MODIFY();
-        END ELSE BEGIN
-            AddinUserPersonalisation."User SID" := USERSECURITYID();
-            AddinUserPersonalisation."Page ID" := PageId;
-            AddinUserPersonalisation."Add-In Zoom %" := NewZoom;
-            AddinUserPersonalisation.INSERT();
-        END;
-    end;
-
-    internal procedure SetCaptureUIPercentageWidth(NewWidth: Decimal; PageId: Integer)
-    var
-        AddinUserPersonalisation: Record "CDC Addin User Personalisation";
-    begin
-        IF AddinUserPersonalisation.GET(USERSECURITYID(), PageId) THEN BEGIN
-            AddinUserPersonalisation."Add-In Width %" := NewWidth;
-            AddinUserPersonalisation.MODIFY();
-        END ELSE BEGIN
-            AddinUserPersonalisation."User SID" := USERSECURITYID();
-            AddinUserPersonalisation."Page ID" := PageId;
-            AddinUserPersonalisation."Add-In Width %" := NewWidth;
-            AddinUserPersonalisation.INSERT();
-        END;
-    end;
-
-    internal procedure Text2Dec(Text: Text) Dec: Decimal
-    begin
-        IF Text = '' THEN
-            EXIT(0);
-
-        Text := CONVERTSTR(Text, '.', GetDecSep());
-        EVALUATE(Dec, Text);
-    end;
-
-    internal procedure GetDecSep(): Text[1]
-    begin
-        EXIT(COPYSTR(FORMAT(1.1), 2, 1));
+        // TODO KVS DC
+        //DocAttachMgt.GetAttachments(Document, TempDoc);
+        CaptureAddinLib.BuildSetDropdownOptionValuesCommand(TempDoc, CaptureXmlDoc);
     end;
 }

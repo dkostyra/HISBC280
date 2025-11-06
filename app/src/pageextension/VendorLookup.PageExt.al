@@ -4,6 +4,6 @@ pageextension 50017 "HISVendor Lookup" extends "Vendor Lookup"
     var
         HISVendorFilter: Codeunit HISVendorFilter;
     begin
-        HISVendorFilter.SetVendorFilter(Rec)
+        HISVendorFilter.SetVendorFilter(Rec);
     end;
 }

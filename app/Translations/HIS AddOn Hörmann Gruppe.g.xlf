@@ -19578,6 +19578,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISAssembly Line - Field HISTotal Weight - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 4247821890 - Field 2648911163 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1692605088">
+          <source>Item Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISBinContent - Field HISItem Description - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2758573435 - Field 1076094735 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2420789181">
           <source>Employee (Salary)</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -24922,6 +24927,11 @@
           <source>Loss</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISEquipmentBlockReason - EnumValue Loss - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3863997975 - EnumValue 2753073448 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Missing test certificates</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISEquipmentBlockReason - EnumValue Missing test certificates - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 3863997975 - EnumValue 4218503912 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>sold</source>

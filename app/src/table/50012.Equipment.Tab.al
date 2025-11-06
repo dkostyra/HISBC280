@@ -174,7 +174,7 @@ table 50012 HISEquipment
                     "Responsible to" := 0D;
                     Status_old := Status_old::"loaned out";
                     Status := Status::LoandedOut;
-                    "Block Reason" := Enum::HISEquipmentBlockReason::Empty;
+                    "Block Reason" := Enum::HISEquipmentBlockReason::" ";
                     "Location Code" := '';
                     Modify();
                     CreateNewHandOverEntry();
@@ -888,7 +888,7 @@ table 50012 HISEquipment
         DestinationEquipment.TransferFields(SourceEquipment, false);
         DestinationEquipment.Status_old := DestinationEquipment.Status_old::new;
         DestinationEquipment.Status := DestinationEquipment.Status::Ready;
-        DestinationEquipment."Block Reason" := DestinationEquipment."Block Reason"::Empty;
+        DestinationEquipment."Block Reason" := DestinationEquipment."Block Reason"::" ";
         DestinationEquipment."Serial No. Manufacturer" := '';
         DestinationEquipment.Responsible := '';
         DestinationEquipment."Responsible Name" := '';
@@ -966,7 +966,7 @@ table 50012 HISEquipment
                 Equipment.Insert(true);
                 Equipment.Status_old := Equipment.Status_old::new;
                 Equipment.Status := Equipment.Status::Ready;
-                Equipment."Block Reason" := Equipment."Block Reason"::Empty;
+                Equipment."Block Reason" := Equipment."Block Reason"::" ";
                 Commit();
             end;
         end;
@@ -994,7 +994,7 @@ table 50012 HISEquipment
         Equipment.Description := DimensionValue.HISDescription;
         Equipment.Status_old := Equipment.Status_old::new;
         Equipment.Status := Equipment.Status::Ready;
-        Equipment."Block Reason" := Equipment."Block Reason"::Empty;
+        Equipment."Block Reason" := Equipment."Block Reason"::" ";
         Equipment.Insert(true);
         DimensionMapping.SetRange("Dimension Code", DimensionValue."Dimension Code");
         DimensionMapping.SetRange("Dimension Value Code", DimensionValue.Code);
@@ -1004,7 +1004,7 @@ table 50012 HISEquipment
                 Equipment.Validate(Responsible, DimensionMapping."Responsible Code");
                 Equipment.Status_old := Equipment.Status_old::"loaned out";
                 Equipment.Status := Equipment.Status::LoandedOut;
-                Equipment."Block Reason" := Equipment."Block Reason"::Empty;
+                Equipment."Block Reason" := Equipment."Block Reason"::" ";
             end;
             Equipment."Serial No." := DimensionMapping.Number;
         end;
@@ -1033,7 +1033,7 @@ table 50012 HISEquipment
         Equipment."Vendor No." := pFixAsset."Vendor No.";
         Equipment.Status_old := Equipment.Status_old::new;
         Equipment.Status := Equipment.Status::Ready;
-        Equipment."Block Reason" := Equipment."Block Reason"::Empty;
+        Equipment."Block Reason" := Equipment."Block Reason"::" ";
         Equipment.Insert(true);
         Commit();
         FALedgerEntry.SetRange("FA No.", pFixAsset."No.");
@@ -1104,7 +1104,7 @@ table 50012 HISEquipment
                 Equipment.Validate("Order Line No.", PurchInvLine."Order Line No.");
                 Equipment.Status_old := Equipment.Status_old::new;
                 Equipment.Status := Equipment.Status::Ready;
-                Equipment."Block Reason" := Equipment."Block Reason"::Empty;
+                Equipment."Block Reason" := Equipment."Block Reason"::" ";
                 Equipment.Insert(true);
                 Commit();
             end;
@@ -1186,7 +1186,7 @@ table 50012 HISEquipment
                 end;
                 Equipment.Status_old := Equipment.Status_old::new;
                 Equipment.Status := Equipment.Status::Ready;
-                Equipment."Block Reason" := Equipment."Block Reason"::Empty;
+                Equipment."Block Reason" := Equipment."Block Reason"::" ";
                 Equipment.Insert(true);
                 Commit();
             end;
@@ -1217,7 +1217,7 @@ table 50012 HISEquipment
         Equipment.Description := Resource.Name;
         Equipment.Status_old := Equipment.Status_old::new;
         Equipment.Status := Equipment.Status::Ready;
-        Equipment."Block Reason" := Equipment."Block Reason"::Empty;
+        Equipment."Block Reason" := Equipment."Block Reason"::" ";
         Equipment.Insert(true);
         Commit();
         EquipmentCard.SetRecord(Equipment);

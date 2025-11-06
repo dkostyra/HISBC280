@@ -794,7 +794,7 @@ page 50027 "HISEquipment Card"
                                 EquipmentCheckEntry.Insert();
                                 Rec.Status_old := 0;
                                 Rec.Status := Rec.Status::Ready;
-                                Rec."Block Reason" := Rec."Block Reason"::Empty;
+                                Rec."Block Reason" := Rec."Block Reason"::" ";
                                 Rec."Location Code" := Location.Code;
                                 Rec.Responsible := Location."Whse. Clerk No.";
                                 if Resource.Get(Rec.Responsible) then
@@ -1048,7 +1048,7 @@ page 50027 "HISEquipment Card"
     begin
         Rec.Status_old := Rec.Status_old::new;
         Rec.Status := Rec.Status::Ready;
-        Rec."Block Reason" := Rec."Block Reason"::Empty;
+        Rec."Block Reason" := Rec."Block Reason"::" ";
     end;
 
     trigger OnAfterGetCurrRecord()
