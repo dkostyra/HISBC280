@@ -76,7 +76,10 @@ codeunit 50129 "HISExt. Sales-Post"
             SalesCrMemoLine.SetFilter(Quantity, '<>%1', 0);
             if SalesCrMemoLine.FindSet() then
                 repeat
-                    if AdvancePlanEntry.Get(SalesCrMemoLine."KVSADVEntry No. Advance Entry") then begin
+                    //SalesCrMemoLine.CalcFields("KVSADVEntry No. Advance Entry");
+                    //if AdvancePlanEntry.Get(SalesCrMemoLine."KVSADVEntry No. Advance Entry") then begin
+                    AdvancePlanEntry.SetRange("Advance Chain Entry No.", SalesCrMemoLine."KVSADVAdvance Chain No.");
+                    if AdvancePlanEntry.Findlast() then begin
                         AdvancePlanEntry."HISAdvance Credit Memo No." := SalesCrMemoHdrNo;
                         AdvancePlanEntry.Modify();
                     end;
