@@ -142,8 +142,10 @@ codeunit 50113 HISDMSStorageMgt
     var
         RelatedAdvancePlanningEntry: Record "KVSADVAdvance Planning Entry";
         AdvancePlanningEntry: Record "KVSADVAdvance Planning Entry";
+        AdvPlanTag: Record KVSDMSArchivingTagCode;
         Result: Text;
     begin
+        GetDocStorageSetup();
         SourceTable.SetTable(AdvancePlanningEntry);
         RelatedAdvancePlanningEntry.SetRange("Advance Chain Entry No.", AdvancePlanningEntry."Advance Chain Entry No.");
         RelatedAdvancePlanningEntry.SetRange("HISCustomer Reference No.", AdvancePlanningEntry."HISCustomer Reference No.");
@@ -153,7 +155,8 @@ codeunit 50113 HISDMSStorageMgt
             AddValueToResult(Result, Format(RelatedAdvancePlanningEntry."Entry No."));
         until RelatedAdvancePlanningEntry.Next() = 0;
 
-        Tags.Set(DocStorageSetup."HISKVSTag for Advance No", Result);
+        AdvPlanTag.Get(DocStorageSetup."HISKVSTag for Advance No");
+        Tags.Set(AdvPlanTag."DMS Field Code", Result);
     end;
 
     local procedure GetCustomerNo(var SourceTable: RecordRef; var Result: Text)
