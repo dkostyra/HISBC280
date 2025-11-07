@@ -155,16 +155,21 @@ report 50125 "HISFd Asset - Book Value Adv."
             {
                 AutoFormatType = 1;
             }
-            column(NetChangeAmounts_2_; NetChangeAmounts[2])
+            column(NetChangeAmounts_2____ReclassAmount; NetChangeAmounts[2] - ReclassAmount2)
             {
                 AutoFormatType = 1;
             }
-            column(ReclassAmount_NetChangeAmounts_2_; ReclassAmount2 + NetChangeAmounts[2])
+
+            column(NetChangeAmounts_2_; NetChangeAmounts[2])
             {
                 AutoFormatType = 1;
             }
             column(PrintDetails; PrintDetails) { }
             column(ReclassAmount_NetChangeAmounts_4_; ReclassAmount + NetChangeAmounts[4])
+            {
+                AutoFormatType = 1;
+            }
+            column(ReclassAmount_NetChangeAmounts_2_; ReclassAmount2 + NetChangeAmounts[2])
             {
                 AutoFormatType = 1;
             }

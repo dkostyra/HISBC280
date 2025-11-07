@@ -61,6 +61,11 @@ report 50096 HISFixedAssetBookValueAdv
             {
                 AutoFormatType = 1;
             }
+            column(NetChangeAmounts_2____ReclassAmount; NetChangeAmounts[2] - ReclassAmount2)
+            {
+                AutoFormatType = 1;
+            }
+
             column(NetChangeAmounts_2_; NetChangeAmounts[2])
             {
                 AutoFormatType = 1;

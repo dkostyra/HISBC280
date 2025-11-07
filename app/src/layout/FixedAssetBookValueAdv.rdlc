@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -10,175 +10,6 @@
       <rd:DataSourceID>1705963d-9c29-4dbc-b7cc-3eccc417f635</rd:DataSourceID>
     </DataSource>
   </DataSources>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-      <Fields>
-        <Field Name="BookValueAtEndingDate">
-          <DataField>BookValueAtEndingDate</DataField>
-        </Field>
-        <Field Name="BookValueAtEndingDateFormat">
-          <DataField>BookValueAtEndingDateFormat</DataField>
-        </Field>
-        <Field Name="BookValueAtStartingDate">
-          <DataField>BookValueAtStartingDate</DataField>
-        </Field>
-        <Field Name="BookValueAtStartingDateFormat">
-          <DataField>BookValueAtStartingDateFormat</DataField>
-        </Field>
-        <Field Name="BudgetReport">
-          <DataField>BudgetReport</DataField>
-        </Field>
-        <Field Name="COMPANYNAME">
-          <DataField>COMPANYNAME</DataField>
-        </Field>
-        <Field Name="DeprBookText">
-          <DataField>DeprBookText</DataField>
-        </Field>
-        <Field Name="DisposalAmounts_1_">
-          <DataField>DisposalAmounts_1_</DataField>
-        </Field>
-        <Field Name="DisposalAmounts_1_Format">
-          <DataField>DisposalAmounts_1_Format</DataField>
-        </Field>
-        <Field Name="DisposalAmounts_2_">
-          <DataField>DisposalAmounts_2_</DataField>
-        </Field>
-        <Field Name="DisposalAmounts_2_Format">
-          <DataField>DisposalAmounts_2_Format</DataField>
-        </Field>
-        <Field Name="EmptyString">
-          <DataField>EmptyString</DataField>
-        </Field>
-        <Field Name="FADescription">
-          <DataField>FADescription</DataField>
-        </Field>
-        <Field Name="FANo">
-          <DataField>FANo</DataField>
-        </Field>
-        <Field Name="Fixed_Asset__No__">
-          <DataField>Fixed_Asset__No__</DataField>
-        </Field>
-        <Field Name="Fixed_Asset__TABLECAPTION__________FAFilter">
-          <DataField>Fixed_Asset__TABLECAPTION__________FAFilter</DataField>
-        </Field>
-        <Field Name="Fixed_Asset_Component_of_Main_Asset">
-          <DataField>Fixed_Asset_Component_of_Main_Asset</DataField>
-        </Field>
-        <Field Name="Fixed_Asset_Description">
-          <DataField>Fixed_Asset_Description</DataField>
-        </Field>
-        <Field Name="Fixed_Asset_FA_Class_Code">
-          <DataField>Fixed_Asset_FA_Class_Code</DataField>
-        </Field>
-        <Field Name="Fixed_Asset_FA_Location_Code">
-          <DataField>Fixed_Asset_FA_Location_Code</DataField>
-        </Field>
-        <Field Name="Fixed_Asset_FA_Posting_Group">
-          <DataField>Fixed_Asset_FA_Posting_Group</DataField>
-        </Field>
-        <Field Name="Fixed_Asset_FA_Subclass_Code">
-          <DataField>Fixed_Asset_FA_Subclass_Code</DataField>
-        </Field>
-        <Field Name="Fixed_Asset_Global_Dimension_1_Code">
-          <DataField>Fixed_Asset_Global_Dimension_1_Code</DataField>
-        </Field>
-        <Field Name="Fixed_Asset_Global_Dimension_2_Code">
-          <DataField>Fixed_Asset_Global_Dimension_2_Code</DataField>
-        </Field>
-        <Field Name="FORMAT_Text002__________GroupHeadLine_">
-          <DataField>FORMAT_Text002__________GroupHeadLine_</DataField>
-        </Field>
-        <Field Name="GroupCodeName">
-          <DataField>GroupCodeName</DataField>
-        </Field>
-        <Field Name="GroupFieldIndex">
-          <DataField>GroupFieldIndex</DataField>
-        </Field>
-        <Field Name="GroupHeadLine">
-          <DataField>GroupHeadLine</DataField>
-        </Field>
-        <Field Name="GroupTotals">
-          <DataField>GroupTotals</DataField>
-        </Field>
-        <Field Name="HeadLineText_1_">
-          <DataField>HeadLineText_1_</DataField>
-        </Field>
-        <Field Name="HeadLineText_2_">
-          <DataField>HeadLineText_2_</DataField>
-        </Field>
-        <Field Name="HeadLineText_3_">
-          <DataField>HeadLineText_3_</DataField>
-        </Field>
-        <Field Name="MainGroupHeadLine">
-          <DataField>MainGroupHeadLine</DataField>
-        </Field>
-        <Field Name="MainHeadLineText">
-          <DataField>MainHeadLineText</DataField>
-        </Field>
-        <Field Name="NetChangeAmounts_1____ReclassAmount">
-          <DataField>NetChangeAmounts_1____ReclassAmount</DataField>
-        </Field>
-        <Field Name="NetChangeAmounts_1____ReclassAmountFormat">
-          <DataField>NetChangeAmounts_1____ReclassAmountFormat</DataField>
-        </Field>
-        <Field Name="NetChangeAmounts_2_">
-          <DataField>NetChangeAmounts_2_</DataField>
-        </Field>
-        <Field Name="NetChangeAmounts_2_Format">
-          <DataField>NetChangeAmounts_2_Format</DataField>
-        </Field>
-        <Field Name="ReclassAmount_NetChangeAmounts_2_">
-          <DataField>ReclassAmount_NetChangeAmounts_2_</DataField>
-        </Field>
-        <Field Name="ReclassAmount_NetChangeAmounts_2_Format">
-          <DataField>ReclassAmount_NetChangeAmounts_2_Format</DataField>
-        </Field>
-        <Field Name="PrintDetails">
-          <DataField>PrintDetails</DataField>
-        </Field>
-        <Field Name="ReclassAmount_NetChangeAmounts_4_">
-          <DataField>ReclassAmount_NetChangeAmounts_4_</DataField>
-        </Field>
-        <Field Name="ReclassAmount_NetChangeAmounts_4_Format">
-          <DataField>ReclassAmount_NetChangeAmounts_4_Format</DataField>
-        </Field>
-        <Field Name="StartAmounts_1_">
-          <DataField>StartAmounts_1_</DataField>
-        </Field>
-        <Field Name="StartAmounts_1_Format">
-          <DataField>StartAmounts_1_Format</DataField>
-        </Field>
-        <Field Name="StartAmounts_2_">
-          <DataField>StartAmounts_2_</DataField>
-        </Field>
-        <Field Name="StartAmounts_2_Format">
-          <DataField>StartAmounts_2_Format</DataField>
-        </Field>
-        <Field Name="StartGroup">
-          <DataField>StartGroup</DataField>
-        </Field>
-        <Field Name="Text002__________MainGroupHeadLine">
-          <DataField>Text002__________MainGroupHeadLine</DataField>
-        </Field>
-        <Field Name="TotalEndingAmounts_1__NetChangeAmounts_4_">
-          <DataField>TotalEndingAmounts_1__NetChangeAmounts_4_</DataField>
-        </Field>
-        <Field Name="TotalEndingAmounts_1__NetChangeAmounts_4_Format">
-          <DataField>TotalEndingAmounts_1__NetChangeAmounts_4_Format</DataField>
-        </Field>
-        <Field Name="TotalEndingAmounts_2_">
-          <DataField>TotalEndingAmounts_2_</DataField>
-        </Field>
-        <Field Name="TotalEndingAmounts_2_Format">
-          <DataField>TotalEndingAmounts_2_Format</DataField>
-        </Field>
-      </Fields>
-    </DataSet>
-  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -3451,7 +3282,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!NetChangeAmounts_2_.Value</Value>
+                                  <Value>=Fields!NetChangeAmounts_2____ReclassAmount.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!NetChangeAmounts_2_Format.Value</Format>
@@ -3463,6 +3294,9 @@
                           </Paragraphs>
                           <ZIndex>8</ZIndex>
                           <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>0.075cm</PaddingLeft>
                             <PaddingRight>0.075cm</PaddingRight>
@@ -3874,7 +3708,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=sum(Fields!NetChangeAmounts_2_.Value)</Value>
+                                  <Value>=Sum(Fields!NetChangeAmounts_2____ReclassAmount.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -3887,6 +3721,9 @@
                           </Paragraphs>
                           <ZIndex>8</ZIndex>
                           <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>0.075cm</PaddingLeft>
                             <PaddingRight>0.075cm</PaddingRight>
@@ -4303,7 +4140,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=sum(Fields!NetChangeAmounts_2_.Value)</Value>
+                                  <Value>=Sum(Fields!NetChangeAmounts_2____ReclassAmount.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -4316,6 +4153,9 @@
                           </Paragraphs>
                           <ZIndex>8</ZIndex>
                           <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>0.075cm</PaddingLeft>
                             <PaddingRight>0.075cm</PaddingRight>
@@ -4696,7 +4536,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=sum(Fields!NetChangeAmounts_2_.Value)</Value>
+                                  <Value>=Sum(Fields!NetChangeAmounts_2____ReclassAmount.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!NetChangeAmounts_2_Format.Value</Format>
@@ -4708,6 +4548,9 @@
                           </Paragraphs>
                           <ZIndex>8</ZIndex>
                           <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>0.075cm</PaddingLeft>
                             <PaddingRight>0.075cm</PaddingRight>
@@ -5194,15 +5037,6 @@
     </ReportSection>
   </ReportSections>
   <ReportParameters>
-    <ReportParameter Name="Fixed_Asset_DescriptionCaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>Fixed_Asset_DescriptionCaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>Fixed_Asset_DescriptionCaption</Prompt>
-    </ReportParameter>
     <ReportParameter Name="PageLbl">
       <DataType>String</DataType>
       <DefaultValue>
@@ -5284,6 +5118,15 @@
       </DefaultValue>
       <Prompt>TotalLbl</Prompt>
     </ReportParameter>
+    <ReportParameter Name="Fixed_Asset_DescriptionCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Fixed_Asset_DescriptionCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Fixed_Asset_DescriptionCaption</Prompt>
+    </ReportParameter>
   </ReportParameters>
   <ReportParametersLayout>
     <GridLayoutDefinition>
@@ -5293,52 +5136,52 @@
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>0</RowIndex>
-          <ParameterName>Fixed_Asset_DescriptionCaption</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>0</ColumnIndex>
-          <RowIndex>1</RowIndex>
           <ParameterName>PageLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
-          <RowIndex>2</RowIndex>
+          <RowIndex>1</RowIndex>
           <ParameterName>AdditionLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
-          <RowIndex>3</RowIndex>
+          <RowIndex>2</RowIndex>
           <ParameterName>DisposalLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
-          <RowIndex>4</RowIndex>
+          <RowIndex>3</RowIndex>
           <ParameterName>ReclassificationsLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
-          <RowIndex>5</RowIndex>
+          <RowIndex>4</RowIndex>
           <ParameterName>ReclassificationLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
-          <RowIndex>6</RowIndex>
+          <RowIndex>5</RowIndex>
           <ParameterName>DepreciationsLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
-          <RowIndex>7</RowIndex>
+          <RowIndex>6</RowIndex>
           <ParameterName>AcquisitionCostsLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
-          <RowIndex>8</RowIndex>
+          <RowIndex>7</RowIndex>
           <ParameterName>BookValueLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
-          <RowIndex>9</RowIndex>
+          <RowIndex>8</RowIndex>
           <ParameterName>TotalLbl</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>9</RowIndex>
+          <ParameterName>Fixed_Asset_DescriptionCaption</ParameterName>
         </CellDefinition>
       </CellDefinitions>
     </GridLayoutDefinition>
@@ -5382,4 +5225,179 @@ End Function
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
   <rd:ReportID>bc15e964-ce42-423e-a9ba-72ec72c9fe00</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="BookValueAtEndingDate">
+          <DataField>BookValueAtEndingDate</DataField>
+        </Field>
+        <Field Name="BookValueAtEndingDateFormat">
+          <DataField>BookValueAtEndingDateFormat</DataField>
+        </Field>
+        <Field Name="BookValueAtStartingDate">
+          <DataField>BookValueAtStartingDate</DataField>
+        </Field>
+        <Field Name="BookValueAtStartingDateFormat">
+          <DataField>BookValueAtStartingDateFormat</DataField>
+        </Field>
+        <Field Name="BudgetReport">
+          <DataField>BudgetReport</DataField>
+        </Field>
+        <Field Name="COMPANYNAME">
+          <DataField>COMPANYNAME</DataField>
+        </Field>
+        <Field Name="DeprBookText">
+          <DataField>DeprBookText</DataField>
+        </Field>
+        <Field Name="DisposalAmounts_1_">
+          <DataField>DisposalAmounts_1_</DataField>
+        </Field>
+        <Field Name="DisposalAmounts_1_Format">
+          <DataField>DisposalAmounts_1_Format</DataField>
+        </Field>
+        <Field Name="DisposalAmounts_2_">
+          <DataField>DisposalAmounts_2_</DataField>
+        </Field>
+        <Field Name="DisposalAmounts_2_Format">
+          <DataField>DisposalAmounts_2_Format</DataField>
+        </Field>
+        <Field Name="EmptyString">
+          <DataField>EmptyString</DataField>
+        </Field>
+        <Field Name="FADescription">
+          <DataField>FADescription</DataField>
+        </Field>
+        <Field Name="FANo">
+          <DataField>FANo</DataField>
+        </Field>
+        <Field Name="Fixed_Asset__No__">
+          <DataField>Fixed_Asset__No__</DataField>
+        </Field>
+        <Field Name="Fixed_Asset__TABLECAPTION__________FAFilter">
+          <DataField>Fixed_Asset__TABLECAPTION__________FAFilter</DataField>
+        </Field>
+        <Field Name="Fixed_Asset_Component_of_Main_Asset">
+          <DataField>Fixed_Asset_Component_of_Main_Asset</DataField>
+        </Field>
+        <Field Name="Fixed_Asset_Description">
+          <DataField>Fixed_Asset_Description</DataField>
+        </Field>
+        <Field Name="Fixed_Asset_FA_Class_Code">
+          <DataField>Fixed_Asset_FA_Class_Code</DataField>
+        </Field>
+        <Field Name="Fixed_Asset_FA_Location_Code">
+          <DataField>Fixed_Asset_FA_Location_Code</DataField>
+        </Field>
+        <Field Name="Fixed_Asset_FA_Posting_Group">
+          <DataField>Fixed_Asset_FA_Posting_Group</DataField>
+        </Field>
+        <Field Name="Fixed_Asset_FA_Subclass_Code">
+          <DataField>Fixed_Asset_FA_Subclass_Code</DataField>
+        </Field>
+        <Field Name="Fixed_Asset_Global_Dimension_1_Code">
+          <DataField>Fixed_Asset_Global_Dimension_1_Code</DataField>
+        </Field>
+        <Field Name="Fixed_Asset_Global_Dimension_2_Code">
+          <DataField>Fixed_Asset_Global_Dimension_2_Code</DataField>
+        </Field>
+        <Field Name="FORMAT_Text002__________GroupHeadLine_">
+          <DataField>FORMAT_Text002__________GroupHeadLine_</DataField>
+        </Field>
+        <Field Name="GroupCodeName">
+          <DataField>GroupCodeName</DataField>
+        </Field>
+        <Field Name="GroupFieldIndex">
+          <DataField>GroupFieldIndex</DataField>
+        </Field>
+        <Field Name="GroupHeadLine">
+          <DataField>GroupHeadLine</DataField>
+        </Field>
+        <Field Name="GroupTotals">
+          <DataField>GroupTotals</DataField>
+        </Field>
+        <Field Name="HeadLineText_1_">
+          <DataField>HeadLineText_1_</DataField>
+        </Field>
+        <Field Name="HeadLineText_2_">
+          <DataField>HeadLineText_2_</DataField>
+        </Field>
+        <Field Name="HeadLineText_3_">
+          <DataField>HeadLineText_3_</DataField>
+        </Field>
+        <Field Name="MainGroupHeadLine">
+          <DataField>MainGroupHeadLine</DataField>
+        </Field>
+        <Field Name="MainHeadLineText">
+          <DataField>MainHeadLineText</DataField>
+        </Field>
+        <Field Name="NetChangeAmounts_1____ReclassAmount">
+          <DataField>NetChangeAmounts_1____ReclassAmount</DataField>
+        </Field>
+        <Field Name="NetChangeAmounts_1____ReclassAmountFormat">
+          <DataField>NetChangeAmounts_1____ReclassAmountFormat</DataField>
+        </Field>
+        <Field Name="NetChangeAmounts_2____ReclassAmount">
+          <DataField>NetChangeAmounts_2____ReclassAmount</DataField>
+        </Field>
+        <Field Name="NetChangeAmounts_2____ReclassAmountFormat">
+          <DataField>NetChangeAmounts_2____ReclassAmountFormat</DataField>
+        </Field>
+        <Field Name="NetChangeAmounts_2_">
+          <DataField>NetChangeAmounts_2_</DataField>
+        </Field>
+        <Field Name="NetChangeAmounts_2_Format">
+          <DataField>NetChangeAmounts_2_Format</DataField>
+        </Field>
+        <Field Name="ReclassAmount_NetChangeAmounts_2_">
+          <DataField>ReclassAmount_NetChangeAmounts_2_</DataField>
+        </Field>
+        <Field Name="ReclassAmount_NetChangeAmounts_2_Format">
+          <DataField>ReclassAmount_NetChangeAmounts_2_Format</DataField>
+        </Field>
+        <Field Name="PrintDetails">
+          <DataField>PrintDetails</DataField>
+        </Field>
+        <Field Name="ReclassAmount_NetChangeAmounts_4_">
+          <DataField>ReclassAmount_NetChangeAmounts_4_</DataField>
+        </Field>
+        <Field Name="ReclassAmount_NetChangeAmounts_4_Format">
+          <DataField>ReclassAmount_NetChangeAmounts_4_Format</DataField>
+        </Field>
+        <Field Name="StartAmounts_1_">
+          <DataField>StartAmounts_1_</DataField>
+        </Field>
+        <Field Name="StartAmounts_1_Format">
+          <DataField>StartAmounts_1_Format</DataField>
+        </Field>
+        <Field Name="StartAmounts_2_">
+          <DataField>StartAmounts_2_</DataField>
+        </Field>
+        <Field Name="StartAmounts_2_Format">
+          <DataField>StartAmounts_2_Format</DataField>
+        </Field>
+        <Field Name="StartGroup">
+          <DataField>StartGroup</DataField>
+        </Field>
+        <Field Name="Text002__________MainGroupHeadLine">
+          <DataField>Text002__________MainGroupHeadLine</DataField>
+        </Field>
+        <Field Name="TotalEndingAmounts_1__NetChangeAmounts_4_">
+          <DataField>TotalEndingAmounts_1__NetChangeAmounts_4_</DataField>
+        </Field>
+        <Field Name="TotalEndingAmounts_1__NetChangeAmounts_4_Format">
+          <DataField>TotalEndingAmounts_1__NetChangeAmounts_4_Format</DataField>
+        </Field>
+        <Field Name="TotalEndingAmounts_2_">
+          <DataField>TotalEndingAmounts_2_</DataField>
+        </Field>
+        <Field Name="TotalEndingAmounts_2_Format">
+          <DataField>TotalEndingAmounts_2_Format</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
 </Report>
