@@ -30,10 +30,19 @@ codeunit 50121 HISExtPSAJobPSPLine
     internal procedure GetEndingDate(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine) EndingDateRetValue: Date
     var
         JobLoc: Record Job;
+        ConfMgt: Codeunit "Confirm Management";
+        ConfLabel: Label 'Ending Date of Project %1 is older than today. Do you want to continue?';
+        ErrLabel: Label 'Ending Date of Project %1 must be greater or equal today';
     begin
         PSAJobPSPLineVar.TestField("Job No.");
         JobLoc.Get(PSAJobPSPLineVar."Job No.");
         EndingDateRetValue := JobLoc."Ending Date";
+        if EndingDateRetValue < Today then
+            //if ConfMgt.GetResponseOrDefault(StrSubstNo(ConfLabel, JobLoc."No."), true) then
+            if Confirm(ConfLabel, true) then
+                EndingDateRetValue := Today
+            else
+                Error(ErrLabel, JobLoc."No.");
     end;
 
     internal procedure GetStartingDate(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine) StartingDateRetVAl: Date

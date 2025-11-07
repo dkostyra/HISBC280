@@ -8783,6 +8783,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExtKVSPSAJobTransferLine - Method SetShipToAddressFromBudgetLineInTransferHeader - NamedType ErrDifferentAddress</note>
         </trans-unit>
+        <trans-unit id="Codeunit 352702853 - Method 4232334615 - NamedType 3440434102" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ending Date of Project %1 is older than today. Do you want to continue?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExtPSAJobPSPLine - Method GetEndingDate - NamedType ConfLabel</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 352702853 - Method 4232334615 - NamedType 2120011765" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ending Date of Project %1 must be greater or equal today</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISExtPSAJobPSPLine - Method GetEndingDate - NamedType ErrLabel</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1937776378 - NamedType 1755837566" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to keep your decision for further Document Lines? You will not be asked again until you restart BC.</source>
           <note from="Developer" annotates="general" priority="2"></note>
