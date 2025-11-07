@@ -93,8 +93,8 @@ tableextension 50000 HISKVSADVAdvancePlanningEntry extends "KVSADVAdvance Planni
             DataClassification = CustomerContent;
             Editable = false;
             TableRelation = "Sales Cr.Memo Header";
-            ObsoleteState = Pending;
-            ObsoleteReason = 'No Sales Invoices in Advance anymore!';
+            //ObsoleteState = Pending;
+            //ObsoleteReason = 'No Sales Invoices in Advance anymore!';
         }
 
         field(50006; "HISPurch. Inv. Posting Date"; Date)

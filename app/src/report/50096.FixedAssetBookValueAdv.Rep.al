@@ -61,7 +61,16 @@ report 50096 HISFixedAssetBookValueAdv
             {
                 AutoFormatType = 1;
             }
+            column(NetChangeAmounts_2____ReclassAmount; NetChangeAmounts[2] - ReclassAmount2)
+            {
+                AutoFormatType = 1;
+            }
+
             column(NetChangeAmounts_2_; NetChangeAmounts[2])
+            {
+                AutoFormatType = 1;
+            }
+            column(ReclassAmount_NetChangeAmounts_2_; ReclassAmount2 + NetChangeAmounts[2])
             {
                 AutoFormatType = 1;
             }
@@ -164,7 +173,6 @@ report 50096 HISFixedAssetBookValueAdv
             trigger OnAfterGetRecord()
             var
                 ModifiedinFAErr: Label '%1 has been modified in fixed asset %2';
-
             begin
                 if not FADeprBook.Get("No.", DeprBookCode) then
                     CurrReport.Skip();
@@ -211,6 +219,11 @@ report 50096 HISFixedAssetBookValueAdv
                         ReclassAmount := FAGenReport.CalcFAPostedAmount(
                           "No.", PostingType, Period::"Net Change", StartingDate, EndingDate,
                           DeprBookCode, 0, 0, true, true);
+
+                    if i = 2 then
+                        ReclassAmount2 := FAGenReport.CalcFAPostedAmount(
+                             "No.", PostingType, Period::"Net Change", StartingDate, EndingDate,
+                             DeprBookCode, 0, 0, true, true);
 
                     if GetPeriodDisposal() then
                         DisposalAmounts[i] := -(StartAmounts[i] + NetChangeAmounts[i])
@@ -303,6 +316,7 @@ report 50096 HISFixedAssetBookValueAdv
         AdditionLbl = 'Additions';
         DisposalLbl = 'Dispatchs';
         ReclassificationsLbl = 'Reclassifications/ Appreciations';
+        ReclassificationLbl = 'Reclassifications';
         DepreciationsLbl = 'Depreciations';
         AcquisitionCostsLbl = 'Acquisition Costs';
         BookValueLbl = 'Book Values';
@@ -351,7 +365,7 @@ report 50096 HISFixedAssetBookValueAdv
         BudgetReport, PrintDetails : Boolean;
         DeprBookCode: Code[10];
         AcquisitionDate, DisposalDate, EndingDate, StartingDate : Date;
-        BeforeAmount, BookValueAtEndingDate, BookValueAtStartingDate, EndingAmount, GroupReclassAmount, MainGroupReclassAmount, ReclassAmount : Decimal;
+        BeforeAmount, BookValueAtEndingDate, BookValueAtStartingDate, EndingAmount, GroupReclassAmount, MainGroupReclassAmount, ReclassAmount, ReclassAmount2 : Decimal;
         DisposalAmounts, GroupDisposalAmounts, GroupNetChangeAmounts, GroupStartAmounts, MainGroupDisposalAmounts, MainGroupNetChangeAmounts : array[6] of Decimal;
         NetChangeAmounts, StartAmounts, TotalDisposalAmounts, TotalEndingAmounts, TotalStartAmounts : array[6] of Decimal;
         GroupFieldIndex, i, j, NumberOfTypes, PostingType : Integer;

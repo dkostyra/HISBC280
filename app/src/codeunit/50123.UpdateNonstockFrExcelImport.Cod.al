@@ -148,6 +148,7 @@ codeunit 50123 HISUpdateNonstockFrExcelImport
             if NonstockItem."HISQty. per Unit of Measure" = 0 then
                 NonstockItem."HISQty. per Unit of Measure" := 1;
 
+        NonstockItem."HISPrice Unit of Measure" := ImpNonstock."HISPrice Unit of Measure";
         if ImpNonstock.HISGTIN <> '' then
             NonstockItem.HISGTIN := ImpNonstock.HISGTIN;
 

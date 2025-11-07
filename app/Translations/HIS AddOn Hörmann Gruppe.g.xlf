@@ -15173,6 +15173,136 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISEquip_Change_IDtoNo - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 776288678 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fd Asset - Book Value Adv.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 776288678 - NamedType 2111140052" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dispatchs</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - NamedType AbgängeCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 776288678 - NamedType 977009155" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dispatchs</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - NamedType AbgängeCaption_Control1000000011Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 776288678 - NamedType 2797095256" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Depreciations</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - NamedType AbschreibungenCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 776288678 - NamedType 1995680791" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Acquisition Costs</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - NamedType AnschaffungskostenCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 776288678 - NamedType 210989251" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Book Values</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - NamedType BuchwerteCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 776288678 - NamedType 1987762555" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Page</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - NamedType CurrReport_PAGENOCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 776288678 - NamedType 4170619551" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - NamedType GesamtCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 776288678 - NamedType 2476940767" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fixed Asset - Book Value Advanced</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - NamedType Text000</note>
+        </trans-unit>
+        <trans-unit id="Report 776288678 - NamedType 3114637384" size-unit="char" translate="yes" xml:space="preserve">
+          <source>(Budget Report)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - NamedType Text001</note>
+        </trans-unit>
+        <trans-unit id="Report 776288678 - NamedType 3752334001" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - NamedType Text002</note>
+        </trans-unit>
+        <trans-unit id="Report 776288678 - NamedType 95063322" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Group Totals</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - NamedType Text003</note>
+        </trans-unit>
+        <trans-unit id="Report 776288678 - NamedType 732759939" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - NamedType Text004</note>
+        </trans-unit>
+        <trans-unit id="Report 776288678 - NamedType 2645849790" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 has been modified in fixed asset %2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - NamedType Text007</note>
+        </trans-unit>
+        <trans-unit id="Report 776288678 - NamedType 3364044948" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reclassifications</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - NamedType Umbuchungen_CaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 776288678 - NamedType 1446848925" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reclassifications/ Appreciations</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - NamedType Umbuchungen__ZuschreibungenCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 776288678 - NamedType 973356624" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Additions</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - NamedType ZugängeCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 776288678 - NamedType 3847200672" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Additions</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - NamedType ZugängeCaption_Control1000000010Lbl</note>
+        </trans-unit>
+        <trans-unit id="Report 776288678 - Control 2653493796 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Options</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - Control Optionen - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 776288678 - Control 3487858203 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Budget Report</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - Control BudgetReport_Ctr - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 776288678 - Control 1038978643 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Depreciation Book</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - Control DeprBookCodeReq - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 776288678 - Control 3790710287 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ending Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - Control EndingDateReq - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 776288678 - Control 1258009340 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Group Totals</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - Control GroupTotalsReq - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 776288678 - Control 1258009340 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source> ,FA Class,FA Subclass,FA Location,Main Asset,Global Dimension 1,Global Dimension 2,FA Posting Group,FA Class/Subclass</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - Control GroupTotalsReq - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Report 776288678 - Control 3379513251 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Print per Fixed Asset</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - Control PrintDetails_Ctr - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 776288678 - Control 1629215398 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Starting Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - Control StartingDateReq - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 2496024567 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fixed Asset - Book Value Adv.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -15232,6 +15362,11 @@
           <source>Page</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISFixedAssetBookValueAdv - ReportLabel PageLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 2496024567 - ReportLabel 2904903093" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reclassifications</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFixedAssetBookValueAdv - ReportLabel ReclassificationLbl</note>
         </trans-unit>
         <trans-unit id="Report 2496024567 - ReportLabel 3863019396" size-unit="char" translate="yes" xml:space="preserve">
           <source>Reclassifications/ Appreciations</source>
@@ -25752,6 +25887,36 @@
           <source>Printing Type</source>
           <note from="Developer" annotates="general" priority="2">Druck Variante</note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSPSAUnpostedJobShipment - Control HISJobShipmentPrintingType - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="ReportExtension 3377811248 - NamedType 3556547100" size-unit="char" translate="yes" xml:space="preserve" al-object-target="ReportExtension 3377811248">
+          <source>IBAN</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISPayment Advice - NamedType IBANCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="ReportExtension 3377811248 - NamedType 1467896578" size-unit="char" translate="yes" xml:space="preserve" al-object-target="ReportExtension 3377811248">
+          <source>This letter was generated automatically and is valid without a signature.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISPayment Advice - NamedType SEPAFooterText1</note>
+        </trans-unit>
+        <trans-unit id="ReportExtension 3377811248 - NamedType 3849774023" size-unit="char" translate="yes" xml:space="preserve" al-object-target="ReportExtension 3377811248">
+          <source>Best Regards,</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISPayment Advice - NamedType SEPAFooterText2</note>
+        </trans-unit>
+        <trans-unit id="ReportExtension 3377811248 - NamedType 1173334936" size-unit="char" translate="yes" xml:space="preserve" al-object-target="ReportExtension 3377811248">
+          <source>Dear Ladies and Gentlemen,</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISPayment Advice - NamedType SEPAHeaderText1</note>
+        </trans-unit>
+        <trans-unit id="ReportExtension 3377811248 - NamedType 1811031553" size-unit="char" translate="yes" xml:space="preserve" al-object-target="ReportExtension 3377811248">
+          <source>with SEPA transfer we have following items subject to the correctness of your delivery or service and the invoice paid.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISPayment Advice - NamedType SEPAHeaderText2</note>
+        </trans-unit>
+        <trans-unit id="ReportExtension 3377811248 - NamedType 2217476861" size-unit="char" translate="yes" xml:space="preserve" al-object-target="ReportExtension 3377811248">
+          <source>SWIFT</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISPayment Advice - NamedType SwiftCaptionLbl</note>
         </trans-unit>
         <trans-unit id="ReportExtension 895784950 - Change 1506548980 - Method 1724123433 - NamedType 2260722915" size-unit="char" translate="yes" xml:space="preserve" al-object-target="ReportExtension 895784950">
           <source>Budget lines with different Shipping locations cannot be created in one step. Please use the action multiple times.</source>

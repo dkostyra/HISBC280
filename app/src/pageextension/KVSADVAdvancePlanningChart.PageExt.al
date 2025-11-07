@@ -35,6 +35,11 @@ pageextension 50183 HISKVSADVAdvancePlanningChart extends "KVSADVAdvance Plannin
                 Editable = false;
             }
             field("HISCustomer Reference No."; Rec."HISCustomer Reference No.") { ApplicationArea = All; }
+            field("HISAdvance Credit Memo No."; Rec."HISAdvance Credit Memo No.")
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
         }
         addafter(AdvanceInvoiceNo)
         {
