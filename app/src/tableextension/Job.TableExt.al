@@ -421,6 +421,31 @@ tableextension 50038 HISJob extends Job
             DataClassification = CustomerContent;
             TableRelation = KVSKBAProductCommissionGroup;
         }
+        field(50076; "HISProtection class"; enum HISProtectionClass)
+        {
+            Caption = 'Protection Class';
+            DataClassification = CustomerContent;
+            trigger OnValidate()
+            begin
+                SetSecurity("HISProtection class", "HISProject risk assessment");
+            end;
+
+        }
+        field(50077; "HISProject risk assessment"; enum HISProjectRiskAssessment)
+        {
+            Caption = 'Project risk assessment';
+            DataClassification = CustomerContent;
+            trigger OnValidate()
+            begin
+                SetSecurity("HISProtection class", "HISProject risk assessment");
+            end;
+        }
+        field(50078; "HISInfoSecurity requirement"; enum "HISInfoSecurity requirement")
+        {
+            Caption = 'Information Security requirement';
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
         field(50079; "HISNo. of AGV"; Integer)
         {
             Caption = 'No. of AGV';
@@ -906,6 +931,40 @@ tableextension 50038 HISJob extends Job
                 exit("HISIndividual Field Caption 5");
             6:
                 exit("HISIndividual Field Caption 6");
+        end;
+    end;
+
+    local procedure SetSecurity(ProtectionClass: enum HISProtectionClass; RiskAssessment: enum HISProjectRiskAssessment): enum "HISInfoSecurity requirement"
+    begin
+        case
+            ProtectionClass of
+            ProtectionClass::normal:
+                Case RiskAssessment of
+                    RiskAssessment::"non-critical":
+                        exit(enum::"HISInfoSecurity requirement"::low);
+                    RiskAssessment::critical:
+                        exit(enum::"HISInfoSecurity requirement"::medium);
+                    RiskAssessment::"very critical":
+                        exit(enum::"HISInfoSecurity requirement"::"check rating");
+                End;
+            ProtectionClass::high:
+                Case RiskAssessment of
+                    RiskAssessment::"non-critical":
+                        exit(enum::"HISInfoSecurity requirement"::"check rating");
+                    RiskAssessment::critical:
+                        exit(enum::"HISInfoSecurity requirement"::high);
+                    RiskAssessment::"very critical":
+                        exit(enum::"HISInfoSecurity requirement"::high);
+                End;
+            ProtectionClass::"very high":
+                Case RiskAssessment of
+                    RiskAssessment::"non-critical":
+                        exit(enum::"HISInfoSecurity requirement"::"check rating");
+                    RiskAssessment::critical:
+                        exit(enum::"HISInfoSecurity requirement"::"very high");
+                    RiskAssessment::"very critical":
+                        exit(enum::"HISInfoSecurity requirement"::"very high");
+                End;
         end;
     end;
 }
