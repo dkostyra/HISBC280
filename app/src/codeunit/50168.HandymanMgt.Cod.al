@@ -262,6 +262,10 @@ codeunit 50168 HISHandymanMgt
         Location: Record Location;
         JobJnlPostLine: Codeunit "Job Jnl.-Post Line";
     begin
+        Item.Get(InbOrderMaterialLine.ItemNo);
+        if Item."HISNo Usage From Handyman" then
+            exit;
+
         if InbOrderMaterialLine.ItemNo = MiscellaneousItem then begin
             WorkPackageMapping.Get(Enum::HISHandymanWorkPackageType::Revenues);
             GetJobPSPLine(JobPSPLine, Job."No.", WorkPackageMapping."Work Package", InboundOrderHeader, true, false);
@@ -270,7 +274,7 @@ codeunit 50168 HISHandymanMgt
             WorkPackageMapping.Get(Enum::HISHandymanWorkPackageType::Material);
             GetJobPSPLine(JobPSPLine, Job."No.", WorkPackageMapping."Work Package", InboundOrderHeader, true, false);
         end;
-        Item.Get(InbOrderMaterialLine.ItemNo);
+
         Location.Get(CopyStr(InbOrderMaterialLine.StoreNo, 1, MaxStrLen(Location.Code)));
 
         JobJournalLine.Init();
@@ -315,14 +319,13 @@ codeunit 50168 HISHandymanMgt
         Location: Record Location;
         JobJnlPostLine: Codeunit "Job Jnl.-Post Line";
     begin
+        Item.Get(InbOrderMaterialLine.ItemNo);
+        if Item."HISNo Usage From Handyman" then
+            exit;
+
         JobBudgetLine.SetRange("To-Do No.", InbOrderMaterialLine.Phase);
         JobBudgetLine.FindFirst();
-        // if InbOrderMaterialLine.PlannedQuantity < InbOrderMaterialLine.Quantity then begin
-        //     JobBudgetLine.Validate(Quantity, InbOrderMaterialLine.Quantity);
-        //     JobBudgetLine.Modify();
-        // end;
 
-        Item.Get(InbOrderMaterialLine.ItemNo);
         Location.Get(CopyStr(InbOrderMaterialLine.StoreNo, 1, MaxStrLen(Location.Code)));
 
         JobJournalLine.Init();

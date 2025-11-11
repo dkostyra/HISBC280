@@ -116,6 +116,11 @@ tableextension 50009 HISItem extends Item
             Caption = 'Item Barcode';
             DataClassification = CustomerContent;
         }
+        field(50060; "HISNo Usage From Handyman"; Boolean)
+        {
+            Caption = 'No Usage From Handyman';
+            DataClassification = CustomerContent;
+        }
         field(50610; HISEffortTypeCode; Code[20])
         {
             Caption = 'Effort Type Code';
