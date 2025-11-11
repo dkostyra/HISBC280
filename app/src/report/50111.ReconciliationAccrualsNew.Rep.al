@@ -289,9 +289,6 @@ report 50111 HISReconciliationAccrualsNew
                 rRes.Get(JobLEntry."No.");
                 if rRes."KVSPSAUse Purch. Inv. Ledger" then
                     TotalResAmt += JobLEntry."Total Cost (LCY)" - rJobLedgerEntryAdd.OverheadLevel1LCY;
-
-                if rRes."KVSPSAUse Purch. Inv. Ledger" then
-                    TotalResAmt += JobLEntry."Total Cost (LCY)" - rJobLedgerEntryAdd.OverheadLevel1LCY;
             until JobLEntry.Next() = 0;
     end;
 }

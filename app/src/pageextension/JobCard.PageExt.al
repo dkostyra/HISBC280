@@ -335,6 +335,9 @@ pageextension 50037 HISJobCard extends "Job Card"
                 field("HISGoods in /h"; Rec."HISGoods in /h") { ApplicationArea = All; }
                 field("HISPicks /h"; Rec."HISPicks /h") { ApplicationArea = All; }
                 field("HISJob Classification"; Rec."HISJob Classification") { ApplicationArea = All; }
+                field("HISProtection class"; Rec."HISProtection class") { ApplicationArea = All; }
+                field("HISProject risk assessment"; Rec."HISProject risk assessment") { ApplicationArea = All; }
+                field("HISInfoSecurity requirement"; Rec."HISInfoSecurity requirement") { ApplicationArea = All; }
                 field(HISReplicated; Rec.HISReplicated) { ApplicationArea = All; }
             }
             group(HISJobReportingFieldGrp)

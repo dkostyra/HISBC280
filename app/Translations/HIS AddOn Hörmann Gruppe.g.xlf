@@ -20843,6 +20843,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISIndividual Field Value 6 - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2726803303 - Field 1467827991 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
+          <source>Information Security requirement</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISInfoSecurity requirement - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2726803303 - Field 1427008805 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
           <source>Job Classification</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -21047,6 +21052,16 @@
           <source>Product Comm. Grp. Code</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISProduct Comm. Grp. Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2726803303 - Field 3883779046 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
+          <source>Project risk assessment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISProject risk assessment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2726803303 - Field 3890894321 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
+          <source>Protection Class</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISProtection class - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2726803303 - Field 3076102759 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
           <source>Purchase Liability with Overhead Level 1 (LCY)</source>
@@ -25338,6 +25353,36 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISHisEquipmentUserGroup - EnumValue Category 5 - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Enum 1467827991 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Information Security requirement</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISInfoSecurity requirement - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1467827991 - EnumValue 1034136243 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>check rating</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISInfoSecurity requirement - EnumValue check rating - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1467827991 - EnumValue 2971346418 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>high</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISInfoSecurity requirement - EnumValue high - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1467827991 - EnumValue 3556054336 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>low</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISInfoSecurity requirement - EnumValue low - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1467827991 - EnumValue 1659382623 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>medium</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISInfoSecurity requirement - EnumValue medium - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1467827991 - EnumValue 2562768498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>very high</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISInfoSecurity requirement - EnumValue very high - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Enum 233565241 - EnumValue 2414990744 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Deletion</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -25442,6 +25487,36 @@
           <source>Travel Costs</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISPerformanceType - EnumValue TravelCost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 680358094 - EnumValue 2422672917 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>critical</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISProjectRiskAssessment - EnumValue critical - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 680358094 - EnumValue 2179815395 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>non-critical</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISProjectRiskAssessment - EnumValue non-critical - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 680358094 - EnumValue 685192853 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>very critical</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISProjectRiskAssessment - EnumValue very critical - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1435946385 - EnumValue 2971346418 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>high</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISProtectionClass - EnumValue high - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1435946385 - EnumValue 2190856405 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>normal</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISProtectionClass - EnumValue normal - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1435946385 - EnumValue 2562768498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>very high</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISProtectionClass - EnumValue very high - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 3185921634 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Reporting Layout Type</source>
