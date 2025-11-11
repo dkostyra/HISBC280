@@ -92,6 +92,10 @@ pageextension 50014 HISItemCard extends "Item Card"
         {
             field("HISParent Category"; Rec."HISParent Category") { ApplicationArea = All; }
         }
+        addlast(Item)
+        {
+            field("HISNo Usage From Handyman"; Rec."HISNo Usage From Handyman") { ApplicationArea = All; }
+        }
     }
     actions
     {
