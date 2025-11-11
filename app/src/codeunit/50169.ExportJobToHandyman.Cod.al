@@ -35,21 +35,19 @@ codeunit 50169 "HISExport Job To Handyman"
 
                         HandymanSetup.FreeOrder::"No":
                             XmlMgmt.AddElement(OrderHeadNode, 'FreeOrder', '0', '', TempNode);
-
                     end;
 
 
                 XmlMgmt.AddElement(OrderHeadNode, 'MainOrder', Job."No.", '', TempNode);
                 XmlMgmt.AddElement(OrderHeadNode, 'CustomerReference', Job."Your Reference", '', TempNode);
-                // XmlMgmt.AddElement(OrderHeadNode, 'OrderName', Job.Description, '', TempNode);
 
                 if HandymanSetup."Planner Active" then
                     XmlMgmt.AddElement(OrderHeadNode, 'ShowInCalendar', '1', '', TempNode);
 
+                XmlMgmt.AddElement(OrderHeadNode, 'CategoryList', '', '', CategoryListNode);
                 HandymanOrderTypeMapping.SetRange("Project Type", Job."KVSPSAJob Type");
                 HandymanOrderTypeMapping.SetFilter("Handyman Category ID", '<>%1', '');
                 if HandymanOrderTypeMapping.FindFirst() then begin
-                    XmlMgmt.AddElement(OrderHeadNode, 'CategoryList', '', '', CategoryListNode);
                     XmlMgmt.AddElement(CategoryListNode, 'Category', '', '', CategoryNode);
                     XmlMgmt.AddElement(CategoryNode, 'CategoryType', '1', '', TempNode);
                     case HandymanOrderTypeMapping."Handyman Order Type" of
@@ -61,6 +59,9 @@ codeunit 50169 "HISExport Job To Handyman"
                             XmlMgmt.AddElement(CategoryNode, 'CategoryID', 'WARTUNG', '', TempNode);
                     end;
                 end;
+                XmlMgmt.AddElement(CategoryListNode, 'Category', '', '', CategoryNode);
+                XmlMgmt.AddElement(CategoryNode, 'CategoryType', '999', '', TempNode);
+                XmlMgmt.AddElement(CategoryNode, 'CategoryID', Job."KVSPSAResponsibility Center", '', TempNode);
 
                 XmlMgmt.AddElement(OrderHeadNode, 'Message', '', '', TempNode);
                 Clear(Telephone1);
@@ -83,10 +84,10 @@ codeunit 50169 "HISExport Job To Handyman"
                 XmlMgmt.AddElement(OrderHeadNode, 'EstimatedHours', '0', '', TempNode);
                 XmlMgmt.AddElement(OrderHeadNode, 'Manager', Format(Job."KVSPSASalesperson Code"), '', TempNode);
 
-                XmlMgmt.AddElement(OrderHeadNode, 'UseKB1', '1', '', TempNode);
+                XmlMgmt.AddElement(OrderHeadNode, 'UseKB1', '0', '', TempNode);
                 XmlMgmt.AddElement(OrderHeadNode, 'UseKB2', '0', '', TempNode);
                 XmlMgmt.AddElement(OrderHeadNode, 'UsePhase', '0', '', TempNode);
-                XmlMgmt.AddElement(OrderHeadNode, 'KBInputRequired', '1', '', TempNode);
+                XmlMgmt.AddElement(OrderHeadNode, 'KBInputRequired', '0', '', TempNode);
 
                 XmlMgmt.AddElement(OrderHeadNode, 'Def_KB1', '', '', TempNode);
                 XmlMgmt.AddElement(OrderHeadNode, 'Def_KB2', '', '', TempNode);
@@ -208,7 +209,7 @@ codeunit 50169 "HISExport Job To Handyman"
                         XmlMgmt.AddElement(MaterialNode, 'Quantity', '', '', TempNode);
                         XmlMgmt.AddElement(MaterialNode, 'PlannedQuantity', Format(JobBudgetLine.Quantity), '', TempNode);
                         XmlMgmt.AddElement(MaterialNode, 'Reference', '', '', TempNode);
-                        XmlMgmt.AddElement(MaterialNode, 'KB1', Format(JobBudgetLine."PSP Line No."), '', TempNode);
+                        XmlMgmt.AddElement(MaterialNode, 'KB1', '', '', TempNode);
                         XmlMgmt.AddElement(MaterialNode, 'KB2', '', '', TempNode);
                         XmlMgmt.AddElement(MaterialNode, 'Phase', JobBudgetLine."To-Do No.", '', TempNode);
                         XmlMgmt.AddElement(MaterialNode, 'SerialNo', '', '', TempNode);
@@ -241,7 +242,6 @@ codeunit 50169 "HISExport Job To Handyman"
     var
         Customer: Record Customer;
         Item: Record Item;
-        Commen: Record "Comment Line";
         HandymanSetup: Record "GSG Handyman Add-in Settings";
         ShipToAddress: Record "Ship-to Address";
         JobBudgetLine: Record "KVSPSA Job Budget Line";
@@ -259,24 +259,18 @@ codeunit 50169 "HISExport Job To Handyman"
         CustomerNode: XmlElement;
         AddressListNode: XmlElement;
         AddressNode: XmlElement;
-        //ContactListNode: XmlElement;
-        //ContactNode: XmlElement;
         MaterialListNode: XmlElement;
         MaterialNode: XmlElement;
         SalaryCodeRegistrationListNode: XmlElement;
-        //SalaryCodeRegistrationNode: XmlElement;
         OrderDescriptionListNode: XmlElement;
         OrderDescriptionNode: XmlElement;
         LocationNode: XmlElement;
         KB_ValueListNode: XmlElement;
-        // KB_ValueNode: XmlElement;
         XMLVersionLbl: Label '<?xml version="1.0" encoding="ISO-8859-1"?>', Locked = true;
         TempNode: XmlElement;
         TempDateTime: DateTime;
         Telephone1: Text[20];
         ParticipantList: XmlElement;
         ProjectExportedLbl: Label 'Project exported!', comment = 'de-DE=Projekt exportiert!';
-    //SilentVAR: Boolean;
-    //Metadata: JsonObject;
 }
 
