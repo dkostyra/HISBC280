@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
   <file datatype="xml" source-language="en-US" target-language="de-DE" original="HIS AddOn Hörmann Gruppe.g.xlf">
     <body>
@@ -18293,13 +18293,13 @@
         </trans-unit>
         <trans-unit id="Report 776288678 - NamedType 3364044948" size-unit="char" translate="yes" xml:space="preserve">
           <source>Reclassifications</source>
-          <target>Umbuchungen</target>
+          <target>Umbuchung</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - NamedType Umbuchungen_CaptionLbl</note>
         </trans-unit>
         <trans-unit id="Report 776288678 - NamedType 1446848925" size-unit="char" translate="yes" xml:space="preserve">
           <source>Reclassifications/ Appreciations</source>
-          <target>Umbuchungen / Zuschreibung</target>
+          <target>Umbuchung/ Zuschreibung</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - NamedType Umbuchungen__ZuschreibungenCaptionLbl</note>
         </trans-unit>
@@ -18437,13 +18437,13 @@
         </trans-unit>
         <trans-unit id="Report 2496024567 - ReportLabel 2904903093" size-unit="char" translate="yes" xml:space="preserve">
           <source>Reclassifications</source>
-          <target>Umbuchungen</target>
+          <target>Umbuchung</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISFixedAssetBookValueAdv - ReportLabel ReclassificationLbl</note>
         </trans-unit>
         <trans-unit id="Report 2496024567 - ReportLabel 3863019396" size-unit="char" translate="yes" xml:space="preserve">
           <source>Reclassifications/ Appreciations</source>
-          <target>Umbuchungen / Zuschreibung</target>
+          <target>Umbuchung/ Zuschreibung</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISFixedAssetBookValueAdv - ReportLabel ReclassificationsLbl</note>
         </trans-unit>
@@ -24753,6 +24753,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISItem - Field HISLatest Unit Price - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 3880373065 - Field 2609455588 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
+          <source>No Usage From Handyman</source>
+          <target>Kein Verbrauch aus Handyman</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISItem - Field HISNo Usage From Handyman - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 3880373065 - Field 1653375717 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
           <source>No. of Attributes</source>
           <target>Anzahl Kategorien</target>
@@ -25702,8 +25708,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSADVAdvanceJobLedgerEntry - Field HISEntry No. Adv. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2535578152 - Field 2343907588 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3989418642">
-          <source>Advance Credit Memo No.</source>
-          <target>Anzahlungsgutschriftsnr.</target>
+          <source>Credit Memo No. Advance</source>
+          <target>Gutschriftsnr. Anzahlung</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSADVAdvancePlanningEntry - Field HISAdvance Credit Memo No. - Property Caption</note>
         </trans-unit>
@@ -25838,6 +25844,12 @@
           <target>Debitorenvorlagencode</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSGAEBDocumentHeader - Field HISSellToCustomerTemplCode - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1671838980 - Field 2247396590 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2006383124">
+          <source>Credit Memo No.</source>
+          <target>Gutschriftsnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSJobPaymentPlanningEntry - Field HISCredit Memo No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1671838980 - Field 3851552158 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2006383124">
           <source>Customer Reference No.</source>
@@ -31196,12 +31208,6 @@
           <target>Budgetzeilen mit unterschiedlichen Lieferorten können nicht in einem Schritt erstellt werden. Bitte benutzen Sie die Funktion für jeden Lieferort</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISPSACreatePurchaseDocFromPSP - Change KVSPSA Job Budget Line - Method OnAfterPreDataItem - NamedType UseActionPerShippingLociationErr</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 3880373065 - Field 2609455588 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
-          <source>No Usage From Handyman</source>
-          <target>Kein Verbrauch aus Handyman</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISItem - Field HISNo Usage From Handyman - Property Caption</note>
         </trans-unit>
       </group>
     </body>

@@ -3,9 +3,9 @@ report 50125 "HISFd Asset - Book Value Adv."
     ApplicationArea = All;
     Caption = 'Fd Asset - Book Value Adv.';
     DefaultLayout = RDLC;
-    Permissions = tabledata "Fixed Asset" = rimd;
+    Permissions = tabledata "Fixed Asset" = rim;
     RDLCLayout = './src/layout/HISFdAssetBookValueAdv.rdlc';
-    UsageCategory = None;
+    UsageCategory = ReportsAndAnalysis;
 
     dataset
     {

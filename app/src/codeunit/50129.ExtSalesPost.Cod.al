@@ -57,6 +57,7 @@ codeunit 50129 "HISExt. Sales-Post"
         SalesOrderPalletLine: Record "HISJob Shipment Pallet Line";
         ShipmentPalletLine: Record HISPostJobShipmentPalletLine;
         AdvancePlanEntry: Record "KVSADVAdvance Planning Entry";
+        JobPaymentPlanningEntry: Record KVSPSAJobPaymentPlanningEntry;
         SalesCrMemoLine: Record "Sales Cr.Memo Line";
     begin
         SalesOrderPalletLine.SetRange("Document Type", ShipmentPalletLine."Document Type"::"Sales Order");
@@ -71,8 +72,9 @@ codeunit 50129 "HISExt. Sales-Post"
             until SalesOrderPalletLine.Next() = 0;
 
         if SalesCrMemoHdrNo <> '' then begin
+            // Anzahlungsplan
             SalesCrMemoLine.SetRange("Document No.", SalesCrMemoHdrNo);
-            SalesCrMemoLine.SetFilter(SalesCrMemoLine."KVSADVEntry No. Advance Entry", '<>%1', 0);
+            SalesCrMemoLine.SetFilter("KVSADVAdvance Chain No.", '<>%1', 0);
             SalesCrMemoLine.SetFilter(Quantity, '<>%1', 0);
             if SalesCrMemoLine.FindSet() then
                 repeat
@@ -82,6 +84,18 @@ codeunit 50129 "HISExt. Sales-Post"
                     if AdvancePlanEntry.Findlast() then begin
                         AdvancePlanEntry."HISAdvance Credit Memo No." := SalesCrMemoHdrNo;
                         AdvancePlanEntry.Modify();
+                    end;
+                until SalesCrMemoLine.Next() = 0;
+
+            // Zahlungsplan
+            SalesCrMemoLine.SetRange("Document No.", SalesCrMemoHdrNo);
+            SalesCrMemoLine.SetFilter(SalesCrMemoLine."KVSADVEntry No. Planning Entry", '<>%1', 0);
+            SalesCrMemoLine.SetFilter(Quantity, '<>%1', 0);
+            if SalesCrMemoLine.FindSet() then
+                repeat
+                    if JobPaymentPlanningEntry.get(SalesCrMemoLine."KVSADVEntry No. Planning Entry") then begin
+                        JobPaymentPlanningEntry."HISCredit Memo No." := SalesCrMemoHdrNo;
+                        JobPaymentPlanningEntry.Modify();
                     end;
                 until SalesCrMemoLine.Next() = 0;
         end;
