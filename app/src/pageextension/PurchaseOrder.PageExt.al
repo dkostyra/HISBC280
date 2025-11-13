@@ -140,6 +140,20 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
                 Visible = false;
             }
         }
+        addafter("Ship-to Post Code")
+        {
+            field("HISShip-to County"; Rec."Ship-to County")
+            {
+                ApplicationArea = All;
+            }
+        }
+        addafter("Buy-from Post Code")
+        {
+            field("HISBuy-from County"; Rec."Buy-from County")
+            {
+                ApplicationArea = All;
+            }
+        }
         addafter(Prepayment)
         {
             part(HISTodoGrpExpandedViewSubf; "aWF - To-do Grp. X. View Subf")

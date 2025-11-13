@@ -147,6 +147,13 @@ tableextension 50040 HISKVSJobPaymentPlanningEntry extends KVSPSAJobPaymentPlann
             Caption = 'Efficiency Date';
             DataClassification = CustomerContent;
         }
+        field(50024; HISJobDescription; Text[100])
+        {
+            caption = 'Job Description';
+            CalcFormula = lookup("Job"."No." where("No." = field("Job No.")));
+            FieldClass = FlowField;
+            Editable = false;
+        }
     }
 
     trigger OnModify()
