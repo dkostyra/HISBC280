@@ -25,6 +25,11 @@ pageextension 50190 HISKVSPSAJobPaymPlanningChart extends KVSPSAJobPaymentPlanni
             field("HISPurch. Inv. Posting Date"; Rec."HISPurch. Inv. Posting Date") { ApplicationArea = All; }
             field("HISPurchase Remaining Amount"; Rec."HISPurchase Remaining Amount") { ApplicationArea = All; }
             field("HISRemaining Amount"; Rec."HISRemaining Amount") { ApplicationArea = All; }
+            field("HISCredit Memo No."; Rec."HISCredit Memo No.")
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
         }
     }
     actions
