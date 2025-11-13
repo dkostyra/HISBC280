@@ -427,7 +427,7 @@ tableextension 50038 HISJob extends Job
             DataClassification = CustomerContent;
             trigger OnValidate()
             begin
-                SetSecurity("HISProtection class", "HISProject risk assessment");
+                "HISInfoSecurity requirement" := SetSecurity("HISProtection class", "HISProject risk assessment");
             end;
 
         }
@@ -437,7 +437,7 @@ tableextension 50038 HISJob extends Job
             DataClassification = CustomerContent;
             trigger OnValidate()
             begin
-                SetSecurity("HISProtection class", "HISProject risk assessment");
+                "HISInfoSecurity requirement" := SetSecurity("HISProtection class", "HISProject risk assessment");
             end;
         }
         field(50078; "HISInfoSecurity requirement"; enum "HISInfoSecurity requirement")
