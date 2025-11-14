@@ -59,9 +59,6 @@ codeunit 50169 "HISExport Job To Handyman"
                             XmlMgmt.AddElement(CategoryNode, 'CategoryID', 'WARTUNG', '', TempNode);
                     end;
                 end;
-                XmlMgmt.AddElement(CategoryListNode, 'Category', '', '', CategoryNode);
-                XmlMgmt.AddElement(CategoryNode, 'CategoryType', '999', '', TempNode);
-                XmlMgmt.AddElement(CategoryNode, 'CategoryID', Job."KVSPSAResponsibility Center", '', TempNode);
 
                 XmlMgmt.AddElement(OrderHeadNode, 'Message', '', '', TempNode);
                 Clear(Telephone1);
@@ -106,6 +103,9 @@ codeunit 50169 "HISExport Job To Handyman"
                 XmlMgmt.AddElement(LocationNode, 'AddressName', CopyStr(Format(ShipToAddress.Name), 1, 60), '', TempNode);
                 XmlMgmt.AddElement(LocationNode, 'Address4', Format(ShipToAddress.Code), '', TempNode);
                 XmlMgmt.AddElement(LocationNode, 'Country', ExportStdCustCU.GetISOCountryCodeByCountryCode(ShipToAddress."Country/Region Code"), '', TempNode);
+
+                XmlMgmt.AddElement(OrderHeadNode, 'Department', '', '', DepartmentNode);
+                XmlMgmt.AddElement(DepartmentNode, 'DepartmentID', Job."KVSPSAResponsibility Center", '', TempNode);
 
                 XmlMgmt.AddElement(OrderNode, 'Customer', '', '', CustomerNode);
                 Clear(Telephone1);
@@ -265,6 +265,7 @@ codeunit 50169 "HISExport Job To Handyman"
         OrderDescriptionListNode: XmlElement;
         OrderDescriptionNode: XmlElement;
         LocationNode: XmlElement;
+        DepartmentNode: XmlElement;
         KB_ValueListNode: XmlElement;
         XMLVersionLbl: Label '<?xml version="1.0" encoding="ISO-8859-1"?>', Locked = true;
         TempNode: XmlElement;
