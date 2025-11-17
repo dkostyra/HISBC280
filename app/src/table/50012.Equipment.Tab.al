@@ -992,6 +992,8 @@ table 50012 HISEquipment
         Equipment."Dimension Code" := DimensionValue."Dimension Code";
         Equipment."No." := DimensionValue.Code;
         Equipment.Description := DimensionValue.HISDescription;
+        if Equipment.Description = '' then
+            Equipment.Description := DimensionValue.Name;
         Equipment.Status_old := Equipment.Status_old::new;
         Equipment.Status := Equipment.Status::Ready;
         Equipment."Block Reason" := Equipment."Block Reason"::" ";

@@ -1,5 +1,6 @@
 pageextension 50120 HISEmployeeList extends "Employee List"
 {
+    Caption = 'Employees (Standard)';
     layout
     {
         addafter("Country/Region Code")
