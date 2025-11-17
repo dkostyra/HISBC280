@@ -435,9 +435,16 @@ codeunit 50502 HISJobStatusBudgetModifCheck
 
     [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeDeleteEvent, '', false, false)]
     local procedure CheckUserPermissionBeforeDeletePSPLine(var Rec: Record KVSPSAJobPSPLine)
+    var
+        UserSetup: Record "User Setup";
+        PSPLineDeletionNotAllowedErr: Label 'You are not allowed to delete this line because it has already been exported to Handyman.';
     begin
         if ModificationIsNotAllowedPSPLine(Rec) then
             Error(C_KVS_PSPLineError, Rec.GetLineNoAndUniquePos());
+
+        UserSetup.Get(UserId);
+        if Rec.HISExported and not UserSetup.HISAllowPSPLineDelete then
+            Error(PSPLineDeletionNotAllowedErr);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Entry", OnBeforeInsertEvent, '', false, false)]

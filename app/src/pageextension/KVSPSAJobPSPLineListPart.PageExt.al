@@ -147,4 +147,21 @@ pageextension 50187 HISKVSPSAJobPSPLineListPart extends KVSPSAJobPSPLineListPart
             }
         }
     }
+    actions
+    {
+        addlast(Processing)
+        {
+            action(HISResetHandymanStatusExported)
+            {
+                ApplicationArea = All;
+                Caption = 'Reset Handyman Export Status';
+                Image = ResetStatus;
+
+                trigger OnAction()
+                begin
+                    Rec.ResetHandymanExportStatus();
+                end;
+            }
+        }
+    }
 }

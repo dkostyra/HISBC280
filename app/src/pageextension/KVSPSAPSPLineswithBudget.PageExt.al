@@ -207,7 +207,17 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
                         if GuiAllowed then
                             Message(PSPExportedLbl);
                     end;
+                }
+                action(HISResetHandymanStatusExported)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Reset Handyman Export Status';
+                    Image = ResetStatus;
 
+                    trigger OnAction()
+                    begin
+                        Rec.ResetHandymanExportStatus();
+                    end;
                 }
                 action(HISCreatePSPLinesFromSteps)
                 {
