@@ -3,9 +3,9 @@ report 50125 "HISFd Asset - Book Value Adv."
     ApplicationArea = All;
     Caption = 'Fd Asset - Book Value Adv.';
     DefaultLayout = RDLC;
-    Permissions = tabledata "Fixed Asset" = rimd;
+    Permissions = tabledata "Fixed Asset" = rim;
     RDLCLayout = './src/layout/HISFdAssetBookValueAdv.rdlc';
-    UsageCategory = None;
+    UsageCategory = ReportsAndAnalysis;
 
     dataset
     {
@@ -577,10 +577,10 @@ report 50125 "HISFd Asset - Book Value Adv."
 
     local procedure AddPostingType(PostingType_l: Option "Write-Down",Appreciation,"Custom 1","Custom 2")
     var
-        i: Integer;
-        j: Integer;
+        k: Integer;
+        l: Integer;
     begin
-        i := PostingType_l + 3;
+        k := PostingType_l + 3;
         case PostingType_l of
             PostingType_l::"Write-Down":
                 FAPostingTypeSetup.Get(DeprBookCode, FAPostingTypeSetup."FA Posting Type"::"Write-Down");
@@ -592,24 +592,24 @@ report 50125 "HISFd Asset - Book Value Adv."
                 FAPostingTypeSetup.Get(DeprBookCode, FAPostingTypeSetup."FA Posting Type"::"Custom 2");
         end;
         if FAPostingTypeSetup."Depreciation Type" then
-            j := 2
+            l := 2
         else
             if FAPostingTypeSetup."Acquisition Type" then
-                j := 1;
+                l := 1;
 
-        if (j > 0) then begin
-            if (PostingType_l = PostingType_l::"Custom 2") and (j = 2) then begin
-                StartAmounts[j - 1] := StartAmounts[j - 1] + StartAmounts[i];
-                NetChangeAmounts[j - 1] := NetChangeAmounts[j - 1] + DisposalAmounts[i];
-                DisposalAmounts[j - 1] := DisposalAmounts[j - 1] + NetChangeAmounts[i];
+        if (l > 0) then begin
+            if (PostingType_l = PostingType_l::"Custom 2") and (l = 2) then begin
+                StartAmounts[l - 1] := StartAmounts[l - 1] + StartAmounts[k];
+                NetChangeAmounts[l - 1] := NetChangeAmounts[l - 1] + DisposalAmounts[k];
+                DisposalAmounts[l - 1] := DisposalAmounts[l - 1] + NetChangeAmounts[k];
             end else begin
-                StartAmounts[j] := StartAmounts[j] + StartAmounts[i];
-                NetChangeAmounts[j] := NetChangeAmounts[j] + NetChangeAmounts[i];
-                DisposalAmounts[j] := DisposalAmounts[j] + DisposalAmounts[i];
+                StartAmounts[l] := StartAmounts[l] + StartAmounts[k];
+                NetChangeAmounts[l] := NetChangeAmounts[l] + NetChangeAmounts[k];
+                DisposalAmounts[l] := DisposalAmounts[l] + DisposalAmounts[k];
             end;
-            NetChangeAmounts[i] := 0;
-            DisposalAmounts[i] := 0;
-            StartAmounts[i] := 0;
+            NetChangeAmounts[k] := 0;
+            DisposalAmounts[k] := 0;
+            StartAmounts[k] := 0;
         end;
     end;
 

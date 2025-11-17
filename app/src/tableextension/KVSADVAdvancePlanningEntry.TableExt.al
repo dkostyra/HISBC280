@@ -89,12 +89,10 @@ tableextension 50000 HISKVSADVAdvancePlanningEntry extends "KVSADVAdvance Planni
         }
         field(50005; "HISAdvance Credit Memo No."; Code[20])
         {
-            Caption = 'Advance Credit Memo No.';
+            Caption = 'Credit Memo No. Advance';
             DataClassification = CustomerContent;
             Editable = false;
             TableRelation = "Sales Cr.Memo Header";
-            //ObsoleteState = Pending;
-            //ObsoleteReason = 'No Sales Invoices in Advance anymore!';
         }
 
         field(50006; "HISPurch. Inv. Posting Date"; Date)

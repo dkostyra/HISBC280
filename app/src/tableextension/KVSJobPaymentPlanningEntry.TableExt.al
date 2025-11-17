@@ -83,6 +83,13 @@ tableextension 50040 HISKVSJobPaymentPlanningEntry extends KVSPSAJobPaymentPlann
             FieldClass = FlowField;
         }
 
+        field(50005; "HISCredit Memo No."; Code[20])
+        {
+            Caption = 'Credit Memo No.';
+            DataClassification = CustomerContent;
+            Editable = false;
+            TableRelation = "Sales Cr.Memo Header";
+        }
         field(50006; "HISPurch. Inv. Posting Date"; Date)
         {
             CalcFormula = lookup("Purch. Inv. Header"."Posting Date" where("No." = field("Invoice No.")));
@@ -139,6 +146,13 @@ tableextension 50040 HISKVSJobPaymentPlanningEntry extends KVSPSAJobPaymentPlann
         {
             Caption = 'Efficiency Date';
             DataClassification = CustomerContent;
+        }
+        field(50024; HISJobDescription; Text[100])
+        {
+            caption = 'Job Description';
+            CalcFormula = lookup("Job"."No." where("No." = field("Job No.")));
+            FieldClass = FlowField;
+            Editable = false;
         }
     }
 
