@@ -13529,7 +13529,7 @@
         </trans-unit>
         <trans-unit id="Page 2001824408 - Action 3751339209 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Disposal</source>
-          <target>Verkauf</target>
+          <target>Entsorgung</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISEquipment Card - Action Disposal - Property Caption</note>
         </trans-unit>
@@ -21398,6 +21398,12 @@
           <target>Anzahlungsposten Tags aktualisieren Alle Mandanten</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISDMSDocumentStorageSetup - Action HISUpdateAdvanceTagsAllCompanies - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2761961398 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 272934828">
+          <source>Employees (Standard)</source>
+          <target>Mitarbeiter (Standard)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISEmployeeList - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 2761961398 - Action 851069752 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 272934828">
           <source>Record Count</source>
