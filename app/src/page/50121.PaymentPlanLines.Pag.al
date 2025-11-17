@@ -88,6 +88,10 @@ page 50121 HISPaymentPlanLines
                 field("Job No."; Rec."Job No.")
                 {
                 }
+                field("HISJob Description"; Rec.HISJobDescription)
+                {
+                    Visible = false;
+                }
                 field("Job Responsible"; Rec."Job Responsible")
                 {
                     Visible = false;
@@ -203,6 +207,7 @@ page 50121 HISPaymentPlanLines
         Rec.SetRange("Milestone Passed", false);
         Rec.SetRange("Invoice No.", '');
     end;
+
     /*actions
     {
         area(Navigation)
@@ -313,4 +318,6 @@ page 50121 HISPaymentPlanLines
             }
         }
     }*/
+    var
+        JobDesription: Text;
 }
