@@ -43,6 +43,8 @@ pageextension 50047 "HISUser Setup" extends "User Setup"
                 Visible = false;
             }
             field("HISAll Vendors visible"; Rec."HISAll Vendors visible") { ApplicationArea = All; }
+            field(HISAllowPSPLineDelete; Rec.HISAllowPSPLineDelete) { ApplicationArea = All; }
+            field(HISAllowResetHandymanStatus; Rec.HISAllowResetHandymanStatus) { ApplicationArea = All; }
         }
     }
 }

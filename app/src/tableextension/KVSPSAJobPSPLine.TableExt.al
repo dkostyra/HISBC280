@@ -868,6 +868,20 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
         exit(WorkPackage.GetGeneralProductPostingGroup());
     end;
 
+    internal procedure ResetHandymanExportStatus()
+    var
+        UserSetup: Record "User Setup";
+        ResetExportedStatusErr: Label 'You are not allowed to reset the Handyman export status.';
+    begin
+        UserSetup.Get(UserId);
+        if UserSetup.HISAllowResetHandymanStatus and Rec.HISExported then begin
+            Rec.HISExported := false;
+            Rec.Modify();
+        end
+        else
+            Error(ResetExportedStatusErr);
+    end;
+
     local procedure CheckWorkStatus()
     var
         rWorkPackage: Record "KVSPSAWork Package";

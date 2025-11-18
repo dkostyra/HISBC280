@@ -149,14 +149,24 @@ tableextension 50020 "HISUser Setup" extends "User Setup"
             Caption = 'Update Prices In Entries';
             DataClassification = CustomerContent;
         }
-        field(50604; "HISItemAttributeKeyIndex"; Integer)
+        field(50604; HISItemAttributeKeyIndex; Integer)
         {
             Caption = '', Locked = true;
             DataClassification = CustomerContent;
         }
-        field(50605; "HISItemAttributeSorting"; Boolean)
+        field(50605; HISItemAttributeSorting; Boolean)
         {
             Caption = '', Locked = true;
+            DataClassification = CustomerContent;
+        }
+        field(50610; HISAllowPSPLineDelete; Boolean)
+        {
+            Caption = 'Allow PSP Line Delete';
+            DataClassification = CustomerContent;
+        }
+        field(50611; HISAllowResetHandymanStatus; Boolean)
+        {
+            Caption = 'Allow Reset Handyman Status';
             DataClassification = CustomerContent;
         }
     }
