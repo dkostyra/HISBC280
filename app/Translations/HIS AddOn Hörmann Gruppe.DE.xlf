@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
   <file datatype="xml" source-language="en-US" target-language="de-DE" original="HIS AddOn Hörmann Gruppe.g.xlf">
     <body>
@@ -31252,10 +31252,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISUser Setup - Field HISAllowPSPLineDelete - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2485117024 - Field 2738706942 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 337631938">
-          <source>Allow Reset Handyman Status</source>
-          <target>Erlaube Zurücksetzen von Handyman Status</target>
+          <source>Allow Reset Handyman Status in PSP-Line</source>
+          <target>Erlaube Zurücksetzen von Handyman Status in PSP-Zeile</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISUser Setup - Field HISAllowResetHandymanStatus - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 460039587 - Action 130479194 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1713180837">
+          <source>Reset Handyman Export Status</source>
+          <target>Handyman Exportiert Status zurücksetzen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobPSPLineListPart - Action HISResetHandymanStatusExported - Property Caption</note>
         </trans-unit>
       </group>
     </body>

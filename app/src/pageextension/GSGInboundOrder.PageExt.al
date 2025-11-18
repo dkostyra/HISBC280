@@ -54,6 +54,8 @@ pageextension 50095 HISGSGInboundOrder extends "GSG Inbound Order"
                                 HandymanMgt.CreateJobTimeJournalLine(InbOrderSalarycode, Rec, Job, true);
                             until InbOrderSalarycode.Next() = 0;
                     end;
+                    Rec."Updated Order" := true;
+                    Rec.Modify();
                 end;
             }
         }
