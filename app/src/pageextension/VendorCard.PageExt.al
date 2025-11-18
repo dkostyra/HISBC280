@@ -12,6 +12,11 @@ pageextension 50011 "HISVendor Card" extends "Vendor Card"
             field("HISNo. of Attributes"; Rec."HISNo. of Attributes") { ApplicationArea = All; }
             field("HISAudit Result"; Rec."HISAudit Result") { ApplicationArea = All; }
             field("HISOptional Audit Result"; Rec."HISOptional Audit Result") { ApplicationArea = All; }
+            field("HisOptionalAuditValue"; OptionalAuditValue)
+            {
+                ApplicationArea = All;
+                Caption = 'Optional Audit Value';
+            }
             field(HISCalcNoOfAgreements; CalcNoOfAgreements())
             {
                 ApplicationArea = All;
@@ -84,6 +89,11 @@ pageextension 50011 "HISVendor Card" extends "Vendor Card"
         HISVendorFilter.SetVendorFilter(Rec)
     end;
 
+    trigger OnAfterGetRecord()
+    begin
+        OptionalAuditValue := rec.GetOptionalAuditValue();
+    end;
+
     local procedure CalcNoOfAgreements(): Integer
     var
         OutlineAgreement: Record "HISOutline Agreement";
@@ -93,4 +103,7 @@ pageextension 50011 "HISVendor Card" extends "Vendor Card"
         OutlineAgreement.SetFilter("Ending Date", '>%1|%2', WorkDate(), 0D);
         exit(OutlineAgreement.Count);
     end;
+
+    var
+        OptionalAuditValue: Decimal;
 }

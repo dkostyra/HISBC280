@@ -85,4 +85,23 @@ tableextension 50008 HISVendor extends Vendor
             Editable = false;
         }
     }
+    internal procedure GetOptionalAuditValue(): Decimal
+    var
+        AuditHeader: Record "HISAudit Header";
+        AuditLine: Record "HISAudit Line";
+
+    begin
+        AuditHeader.SetRange(Optional, true);
+        AuditHeader.SetRange("Audit Reference", Rec."No.");
+        if not AuditHeader.FindLast() then
+            AuditHeader.SetRange("Audit Reference", rec."Primary Contact No.");
+        if AuditHeader.FindFirst() then begin
+            AuditLine.SetRange("Audit No.", AuditHeader."No.");
+            AuditLine.SetRange("Relevant to Assessment", true);
+            if AuditLine.FindFirst() then
+                exit(AuditLine.Rating)
+            else
+                exit(0);
+        end;
+    end;
 }
