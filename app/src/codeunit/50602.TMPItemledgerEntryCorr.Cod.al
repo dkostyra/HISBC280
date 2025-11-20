@@ -1,4 +1,4 @@
-codeunit 50183 "HISTMP Item ledger Entry Corr "
+codeunit 50602 "HISTMP Item ledger Entry Corr "
 {
     Permissions = tabledata "Item Ledger Entry" = rm,
                   tabledata "Value Entry" = rm;
@@ -8,7 +8,7 @@ codeunit 50183 "HISTMP Item ledger Entry Corr "
         ItemLedgEntry: Record "Item Ledger Entry";
         ValueEntry: Record "Value Entry";
     begin
-        if confirm('Artikel- und Wertposten ändern?', false) then begin
+        if confirm('Möchten Sie wirklich Artikel- und Wertposten ändern?', false) then begin
             // Artikelposten
             if ItemLedgEntry.Get(6321) then begin
                 ItemLedgEntry."Item No." := '90413';
