@@ -3347,6 +3347,7 @@
                                   <Value>=Fields!ReclassAmount_NetChangeAmounts_2_.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
+                                    <Format>=Fields!ReclassAmount_NetChangeAmounts_2_Format.Value</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -3776,6 +3777,7 @@
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
+                                    <Format>=Fields!ReclassAmount_NetChangeAmounts_2_Format.Value</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -4208,6 +4210,7 @@
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
+                                    <Format>=Fields!ReclassAmount_NetChangeAmounts_2_Format.Value</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -4601,6 +4604,7 @@
                                   <Value>=Sum(Fields!ReclassAmount_NetChangeAmounts_2_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
+                                    <Format>=Fields!ReclassAmount_NetChangeAmounts_2_Format.Value</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -4619,6 +4623,7 @@
                             <PaddingBottom>2pt</PaddingBottom>
                           </Style>
                         </Textbox>
+                        <rd:Selected>true</rd:Selected>
                       </CellContents>
                     </TablixCell>
                     <TablixCell>

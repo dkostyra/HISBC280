@@ -150,7 +150,7 @@ tableextension 50040 HISKVSJobPaymentPlanningEntry extends KVSPSAJobPaymentPlann
         field(50024; HISJobDescription; Text[100])
         {
             caption = 'Job Description';
-            CalcFormula = lookup("Job"."No." where("No." = field("Job No.")));
+            CalcFormula = lookup("Job".Description where("No." = field("Job No.")));
             FieldClass = FlowField;
             Editable = false;
         }
