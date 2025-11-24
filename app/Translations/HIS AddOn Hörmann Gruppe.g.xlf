@@ -13553,6 +13553,26 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPaymentPlanLines - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2237884386 - Action 1735507514 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>&amp;Line</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPaymentPlanLines - Action Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2237884386 - Action 2850273347 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the Payment Plan</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPaymentPlanLines - Action PaymentPlan - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2237884386 - Action 2850273347 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payment Plan</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPaymentPlanLines - Action PaymentPlan - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2237884386 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Category_Process</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPaymentPlanLines - Action Category_Process - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2792306327 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payroll Data Buffer List</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -14977,6 +14997,16 @@
           <source>Do you want to delete the Job Evaluation Templates?</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISDelete Job Eval. Templates - NamedType DeleteTemplatesQst</note>
+        </trans-unit>
+        <trans-unit id="Report 1060081966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delete ZDE-Header</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDelete ZDE-Header - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1060081966 - ReportDataItem 3308938748 - Method 72583909 - NamedType 1402852362" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to delete %1 records in table %2 with filter %3?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDelete ZDE-Header - ReportDataItem KVSPSAZDEHeader - Method OnPreDataItem - NamedType ConfDeletionLabel</note>
         </trans-unit>
         <trans-unit id="Report 2569761224 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Directory Folder Construction management</source>
@@ -19672,6 +19702,11 @@
           <source>No. of valid Agreements</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISVendor Card - Control HISCalcNoOfAgreements - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1525114158 - Control 2152310302 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4055858012">
+          <source>Optional Audit Value</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISVendor Card - Control HisOptionalAuditValue - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 2519421448 - Control 1832719189 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4194195770">
           <source>Cannot be filtered</source>
@@ -24539,7 +24574,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISUser Setup - Field HISAllowPurchPostingwoJob No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2485117024 - Field 2738706942 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 337631938">
-          <source>Allow Reset Handyman Status in PSP-Line</source>
+          <source>Allow Reset Handyman Status</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISUser Setup - Field HISAllowResetHandymanStatus - Property Caption</note>
         </trans-unit>

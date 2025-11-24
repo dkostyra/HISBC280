@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
   <file datatype="xml" source-language="en-US" target-language="de-DE" original="HIS AddOn Hörmann Gruppe.g.xlf">
     <body>
@@ -10887,6 +10887,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobStatusBudgetModifCheck - NamedType C_KVS_ResetStatusQst</note>
         </trans-unit>
+        <trans-unit id="Codeunit 48466133 - Method 3635415987 - NamedType 2918687755" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You are not allowed to delete this line because it has already been exported to Handyman.</source>
+          <target>Sie sind nicht berechtigt diese Zeile zu löschen, da Sie schon nach Handyman exportiert wurde.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobStatusBudgetModifCheck - Method CheckUserPermissionBeforeDeletePSPLine - NamedType PSPLineDeletionNotAllowedErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 48466133 - Method 2183090307 - NamedType 3318155356" size-unit="char" translate="yes" xml:space="preserve">
           <source>You have, regarding to field %1 in user setup, no allowance to change the job status.</source>
           <target>Sie haben laut Benutzereinrichtung, Feld %1, keine Erlaubnis zum Ändern des Projektstatus.</target>
@@ -16257,6 +16263,30 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPaymentPlanLines - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2237884386 - Action 1735507514 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>&amp;Line</source>
+          <target>&amp;Zeile</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPaymentPlanLines - Action Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2237884386 - Action 2850273347 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the Payment Plan</source>
+          <target>Zahlungsplan anzeigen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPaymentPlanLines - Action PaymentPlan - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2237884386 - Action 2850273347 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payment Plan</source>
+          <target>Zahlungsplan</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPaymentPlanLines - Action PaymentPlan - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2237884386 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Category_Process</source>
+          <target>Kategorie Prozess</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPaymentPlanLines - Action Category_Process - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2792306327 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payroll Data Buffer List</source>
           <target>Lohndatenpuffer Liste</target>
@@ -17966,6 +17996,18 @@
           <target>Möchten Sie die Projektvorlagen löschen?</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISDelete Job Eval. Templates - NamedType DeleteTemplatesQst</note>
+        </trans-unit>
+        <trans-unit id="Report 1060081966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delete ZDE-Header</source>
+          <target>ZDE Kopf löschen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDelete ZDE-Header - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1060081966 - ReportDataItem 3308938748 - Method 72583909 - NamedType 1402852362" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to delete %1 records in table %2 with filter %3?</source>
+          <target>Möchten Sie wirklich %1 Datensätze in Tabelle %2 mit Filter %3 löschen?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDelete ZDE-Header - ReportDataItem KVSPSAZDEHeader - Method OnPreDataItem - NamedType ConfDeletionLabel</note>
         </trans-unit>
         <trans-unit id="Report 2569761224 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Directory Folder Construction management</source>
@@ -22257,6 +22299,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobPaymPlanningChart - Change InvoiceDatePlanned - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 460039587 - Action 130479194 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1713180837">
+          <source>Reset Handyman Export Status</source>
+          <target>Handyman Exportiert Status zurücksetzen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobPSPLineListPart - Action HISResetHandymanStatusExported - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 784850669 - Action 340545597 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2044450619">
           <source>Print Finishing Message</source>
           <target>Drucken Fertigmeldung</target>
@@ -22346,6 +22394,12 @@
           <target>PSP-Zeilen wurden an Handyman exportiert</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPLineswithBudget - Action HISExportToHandyman - Method OnAction - NamedType PSPExportedLbl</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 252783617 - Action 130479194 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 543289583">
+          <source>Reset Handyman Export Status</source>
+          <target>Handyman Exportiert Status Zurücksetzen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPLineswithBudget - Action HISResetHandymanStatusExported - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 252783617 - Action 3893114503 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 543289583">
           <source>Job Costs</source>
@@ -23588,6 +23642,12 @@
           <target>Anzahl akt. Rahmenverträge</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISVendor Card - Control HISCalcNoOfAgreements - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1525114158 - Control 2152310302 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4055858012">
+          <source>Optional Audit Value</source>
+          <target>CR Audit Wert</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISVendor Card - Control HisOptionalAuditValue - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 2519421448 - Control 1832719189 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4194195770">
           <source>Cannot be filtered</source>
@@ -26739,6 +26799,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobPSPLine - Method CheckWorkStatus - NamedType C_KVS_WorkStatusErr</note>
         </trans-unit>
+        <trans-unit id="TableExtension 1430209632 - Method 4266254647 - NamedType 197490659" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 1430209632">
+          <source>You are not allowed to reset the Handyman export status.</source>
+          <target>Sie sind nicht berechtigt den Status Exportiert der Zeile zurückzusetzen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobPSPLine - Method ResetHandymanExportStatus - NamedType ResetExportedStatusErr</note>
+        </trans-unit>
         <trans-unit id="TableExtension 1430209632 - Field 4082740976 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3056941538">
           <source>Addendum</source>
           <target>Nachtrag</target>
@@ -29403,6 +29469,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISUser Setup - Field HISAllowJobPostingQuoteChange - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2485117024 - Field 3636418201 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 337631938">
+          <source>Allow PSP Line Delete</source>
+          <target>Erlaube Löschen einer Handyman PSP-Zeile</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISUser Setup - Field HISAllowPSPLineDelete - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2485117024 - Field 4290228801 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 337631938">
           <source>Allow Purch. Invoice Release</source>
           <target>Erlaube Freigabe Rechnung</target>
@@ -29414,6 +29486,12 @@
           <target>Erlaube Einkaufsbuchung ohne Projektnr.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISUser Setup - Field HISAllowPurchPostingwoJob No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2485117024 - Field 2738706942 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 337631938">
+          <source>Allow Reset Handyman Status</source>
+          <target>Erlaube Zurücksetzen von Handyman Status in PSP-Zeile</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISUser Setup - Field HISAllowResetHandymanStatus - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2485117024 - Field 3250999983 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 337631938">
           <source>Allow Sales Posting without Job No.</source>
@@ -31220,48 +31298,6 @@
           <target>Budgetzeilen mit unterschiedlichen Lieferorten können nicht in einem Schritt erstellt werden. Bitte benutzen Sie die Funktion für jeden Lieferort</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISPSACreatePurchaseDocFromPSP - Change KVSPSA Job Budget Line - Method OnAfterPreDataItem - NamedType UseActionPerShippingLociationErr</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 3880373065 - Field 2609455588 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
-          <source>No Usage From Handyman</source>
-          <target>Kein Verbrauch aus Handyman</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISItem - Field HISNo Usage From Handyman - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 48466133 - Method 3635415987 - NamedType 2918687755" size-unit="char" translate="yes" xml:space="preserve">
-          <source>You are not allowed to delete this line because it has already been exported to Handyman.</source>
-          <target>Sie sind nicht berechtigt diese Zeile zu löschen, da Sie schon nach Handyman exportiert wurde.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISJobStatusBudgetModifCheck - Method CheckUserPermissionBeforeDeletePSPLine - NamedType PSPLineDeletionNotAllowedErr</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 252783617 - Action 130479194 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 543289583">
-          <source>Reset Handyman Export Status</source>
-          <target>Handyman Exportiert Status Zurücksetzen</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAPSPLineswithBudget - Action HISResetHandymanStatusExported - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 1430209632 - Method 4266254647 - NamedType 197490659" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 1430209632">
-          <source>You are not allowed to reset the Handyman export status.</source>
-          <target>Sie sind nicht berechtigt den Status Exportiert der Zeile zurückzusetzen.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobPSPLine - Method ResetHandymanExportStatus - NamedType ResetExportedStatusErr</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2485117024 - Field 3636418201 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 337631938">
-          <source>Allow PSP Line Delete</source>
-          <target>Erlaube Löschen einer Handyman PSP-Zeile</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISUser Setup - Field HISAllowPSPLineDelete - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 2485117024 - Field 2738706942 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 337631938">
-          <source>Allow Reset Handyman Status in PSP-Line</source>
-          <target>Erlaube Zurücksetzen von Handyman Status in PSP-Zeile</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISUser Setup - Field HISAllowResetHandymanStatus - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 460039587 - Action 130479194 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1713180837">
-          <source>Reset Handyman Export Status</source>
-          <target>Handyman Exportiert Status zurücksetzen</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobPSPLineListPart - Action HISResetHandymanStatusExported - Property Caption</note>
         </trans-unit>
       </group>
     </body>

@@ -616,6 +616,9 @@ codeunit 50005 HISManagement
         ChangeSalesDimLoc: Boolean;
         OldDimensionSetIDLoc: Integer;
     begin
+
+        if not GuiAllowed then
+            UserQuestionPar := false;
         ChangeSalesDimLoc := true;
         ChangePurchDimLoc := true;
 

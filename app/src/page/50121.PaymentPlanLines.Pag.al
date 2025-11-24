@@ -201,14 +201,9 @@ page 50121 HISPaymentPlanLines
             }
         }
 
-    }
-    trigger OnOpenPage()
-    begin
-        Rec.SetRange("Milestone Passed", false);
-        Rec.SetRange("Invoice No.", '');
-    end;
 
-    /*actions
+    }
+    actions
     {
         area(Navigation)
         {
@@ -217,89 +212,25 @@ page 50121 HISPaymentPlanLines
                 Caption = '&Line';
                 Image = Line;
 
-                action(ShowSourceDocument)
+                action(PaymentPlan)
                 {
-                    Caption = 'Source Document';
+                    Caption = 'Payment Plan';
                     Image = Document;
-                    ToolTip = 'Shows the Source Document this Advance is based on.';
+                    ToolTip = 'Shows the Payment Plan';
 
                     trigger OnAction()
                     var
-                        ParentAdvanceChain: Record KVSADVAdvanceChain;
-                        AdvanceChainMgtBase: Codeunit KVSADVAdvanceChainMgtBase;
-                    begin
-                        Rec.
-                        GetParentAdvanceChain(ParentAdvanceChain);
-                        AdvanceChainMgtBase.ShowSourceDocumentOfAdvanceChain(ParentAdvanceChain);
-                    end;
-                }
-                action(ShowCreatedInvoice)
-                {
-                    Caption = 'Show created Invoice';
-                    Image = Document;
-                    ToolTip = 'Shows the Invoice created from this Advance Payment Planning Entry.';
+                        Job: Record Job;
+                        PaymentPlanLine: Record KVSPSAJobPaymentPlanningEntry;
+                        PaymentPlan: Page KVSPSAJobPaymentPlanningChart;
 
-                    trigger OnAction()
                     begin
-                        Rec.ShowDocument();
-                    end;
-                }
-                action(Dimensions)
-                {
-                    Caption = 'Dimensions';
-                    Image = Dimensions;
-                    ShortcutKey = 'Alt+D';
-                    ToolTip = 'View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.';
-
-                    trigger OnAction()
-                    begin
-                        Rec.ShowDimensions();
-                    end;
-                }
-                action(ShowComments)
-                {
-                    Caption = 'Comments';
-                    Image = ViewComments;
-                    ToolTip = 'View or add comments for the record.';
-
-                    trigger OnAction()
-                    begin
-                        Rec.ShowComments();
-                    end;
-                }
-            }
-
-            group(AdvanceChainFunctions)
-            {
-                Caption = 'Advance Chain Functions';
-                action(AdvancePaymPlanningChart)
-                {
-                    Caption = 'Advance Planning';
-                    Image = PaymentDays;
-                    ToolTip = 'Shows the Advance Payment Planning Chart for this Advance Chain where you can plan and create Advance Invoices.';
-
-                    trigger OnAction()
-                    var
-                        ParentAdvanceChain: Record KVSADVAdvanceChain;
-                        AdvanceChainMgtBase: Codeunit KVSADVAdvanceChainMgtBase;
-                    begin
-                        Rec.GetParentAdvanceChain(ParentAdvanceChain);
-                        AdvanceChainMgtBase.OpenAdvancePlanningChartForAdvChain(ParentAdvanceChain);
-                    end;
-                }
-                action(KVSADVSAdvanceStatistics)
-                {
-                    Caption = 'Ad&v. Statistics';
-                    Image = Statistics;
-                    ToolTip = 'Shows a detailed overview of all posted Transactions related to the Advance Chain.';
-
-                    trigger OnAction()
-                    var
-                        ParentAdvanceChain: Record KVSADVAdvanceChain;
-                        AdvanceChainMgtBase: Codeunit KVSADVAdvanceChainMgtBase;
-                    begin
-                        Rec.GetParentAdvanceChain(ParentAdvanceChain);
-                        AdvanceChainMgtBase.OpenAdvanceStatisticsForSingleAdvanceChain(ParentAdvanceChain."Entry No.");
+                        Job.Get(rec."Job No.");
+                        PaymentPlan.SetJob(Job);
+                        PaymentPlanLine.SetRange("Job No.", Rec."Job No.");
+                        PaymentPlan.SetTableView(PaymentPlanLine);
+                        PaymentPlan.SetRecord(Rec);
+                        PaymentPlan.RunModal();
                     end;
                 }
             }
@@ -308,16 +239,16 @@ page 50121 HISPaymentPlanLines
         {
             group(Category_Process)
             {
-                Caption = 'Process';
-
-                actionref(ShowCreatedInvoice_Promoted; ShowCreatedInvoice) { }
-                actionref(ShowSourceDocument_Promoted; ShowSourceDocument) { }
-                actionref(ShowComments_Promoted; ShowComments) { }
-                actionref(AdvancePaymPlanningChart_Promoted; AdvancePaymPlanningChart) { }
-                actionref(KVSADVSAdvanceStatistics_Promoted; KVSADVSAdvanceStatistics) { }
+                Caption = 'Category_Process';
+                actionref(PaymentPlan_Promoted; PaymentPlan) { }
             }
         }
-    }*/
-    var
-        JobDesription: Text;
+    }
+    trigger OnOpenPage()
+    begin
+        Rec.SetRange("Milestone Passed", true);
+        Rec.SetRange("Invoice No.", '');
+    end;
+
+
 }

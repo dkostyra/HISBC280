@@ -293,6 +293,7 @@ codeunit 50057 "HISImport PSP with Budget"
         if WorkPackage.BudgetCalculation = true then
             PSPLine.Validate("Budget calculation", true);
         PSPLine.Validate("HISDiffer. Budget Calculation", WorkPackage."HISDiffer. Budget Calculation");
+
         if Job.Status = Enum::"Job Status"::Quote then
             PSPLine.Validate(PSPStatus, PSPLine.PSPStatus::Quote);
         if Job.Status = Job.Status::Open then
@@ -324,8 +325,13 @@ codeunit 50057 "HISImport PSP with Budget"
             DescrEndSum2 := PSPLine.Description;
         end;
         PSPLine.Indentation := pType;
-        if job.Status in [Job.Status::Open, Job.Status::Quote] then
-            PSPLine.Validate("Job Status", Job.Status);
+
+        //if job.Status in [Job.Status::Open, Job.Status::Quote] then
+        //    PSPLine.Validate("Job Status", Job.Status);
+        if Job.Status = Enum::"Job Status"::Quote then
+            PSPLine.Validate(PSPStatus, PSPLine.PSPStatus::Quote);
+        if Job.Status = Job.Status::Open then
+            PSPLine.Validate(PSPStatus, PSPLine.PSPStatus::Open);
 
         PSPLine.Insert(true);
         NextPSPPosNo := 1;
@@ -345,10 +351,16 @@ codeunit 50057 "HISImport PSP with Budget"
         else
             PSPLine.Description := CopyStr('Summe ' + DescrEndSum2, 1, 100);
         PSPLine.Indentation := pType;
+        /*
         if Job.Status = Job.Status::Quote then
             PSPLine.Validate("Job Status", PSPLine."Job Status"::Quote);
         if Job.Status = Job.Status::Open then
             PSPLine.Validate("Job Status", PSPLine."Job Status"::Open);
+         */
+        if Job.Status = Enum::"Job Status"::Quote then
+            PSPLine.Validate(PSPStatus, PSPLine.PSPStatus::Quote);
+        if Job.Status = Job.Status::Open then
+            PSPLine.Validate(PSPStatus, PSPLine.PSPStatus::Open);
         PSPLine.Insert(true);
     end;
 

@@ -25,7 +25,7 @@ pageextension 50635 HISOPPPaymentProposalLines extends "OPP Payment Proposal Lin
                 Caption = 'Document';
                 SubPageLink = "No." = field("Applies-to Doc. No.");
                 SubPageView = sorting("No.");
-                Visible = false;
+                Visible = true;
                 UpdatePropagation = Both;
             }
         }
