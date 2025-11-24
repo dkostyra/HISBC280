@@ -2,6 +2,16 @@ pageextension 50013 HISVendorLedgerEntries extends "Vendor Ledger Entries"
 {
     layout
     {
+        addafter("Bal. Account No.")
+        {
+            field("HISBal. Account"; BalAcc(250, true, false, false))
+            {
+                ApplicationArea = All;
+                Caption = 'Balance Accounts';
+                Editable = false;
+                Visible = false;
+            }
+        }
         addafter("Posting Date")
         {
             field("HISDocument Date"; Rec."Document Date")
