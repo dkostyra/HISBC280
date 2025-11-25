@@ -166,7 +166,7 @@ tableextension 50020 "HISUser Setup" extends "User Setup"
         }
         field(50611; HISAllowResetHandymanStatus; Boolean)
         {
-            Caption = 'Allow Reset Handyman Status';
+            Caption = 'Allow Reset Handyman Status in PSP-Line';
             DataClassification = CustomerContent;
         }
     }
