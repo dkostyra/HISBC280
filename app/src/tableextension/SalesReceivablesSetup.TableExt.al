@@ -68,6 +68,12 @@ tableextension 50052 HISSalesReceivablesSetup extends "Sales & Receivables Setup
             Caption = 'Show HWS Report Checkboxes', Comment = 'HWS Report Checkboxen einblenden';
             DataClassification = CustomerContent;
         }
+        field(50024; "HISSalesperson Assignment"; Enum HISSalespersonAssign)
+        {
+            Caption = 'Salesperson Assignment', Comment = 'Verkäufer Zuweisung';
+            DataClassification = CustomerContent;
+            ToolTip = 'Choose origin of Salesperson for Invoices created from Job Payment Plan';
+        }
         field(50030; "HISSetAssUserID Reminder Head."; Boolean)
         {
             Caption = 'Set Assigned User ID Reminder Header';

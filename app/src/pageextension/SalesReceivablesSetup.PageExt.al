@@ -18,6 +18,7 @@ pageextension 50085 HISSalesReceivablesSetup extends "Sales & Receivables Setup"
                 field("HISPrint Resp.-Center Addr."; Rec."HISPrint Resp.-Center Addr.") { ApplicationArea = All; }
                 field("HISUse Job Commission Grp."; Rec."HISUse Job Commission Grp.") { ApplicationArea = All; }
                 field("HISShow Proforma Caption Bool"; Rec."HISShow Proforma Caption Bool") { ApplicationArea = All; }
+                field("HISSalesperson Assignment"; Rec."HISSalesperson Assignment") { ApplicationArea = All; }
                 field("HISSetAssUserID Reminder Head."; Rec."HISSetAssUserID Reminder Head.") { ApplicationArea = All; }
             }
         }
