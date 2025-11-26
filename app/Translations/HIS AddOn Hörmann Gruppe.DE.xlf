@@ -28665,6 +28665,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchasesPayablesSetup - Field HISCrPurchRetOPermRoleID - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 215911584 - Field 2506804744 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
+          <source>Ask if Document Capture Description in Document is changed.</source>
+          <target>Abfrage, wenn Beschreibung geändert wird, die aus Document Capture kommt.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchasesPayablesSetup - Field HISDC Description Confirmation - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 215911584 - Field 2506804744 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
+          <source>DC Description Confirmation</source>
+          <target>Abfrage Änderung DC Beschreibung </target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchasesPayablesSetup - Field HISDC Description Confirmation - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 215911584 - Field 3969990891 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
           <source>Dummy Vendor No.</source>
           <target>Dummy Kreditorennr.</target>
@@ -29204,18 +29216,6 @@
           <target>Zahlungsinfotext auf Rechnung drucken</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSalesReceivablesSetup - Field HISPrintPaymInfoonSalesInv - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 755483014 - Field 2028136312 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4145206282">
-          <source>Choose origin of Salesperson for Invoices created from Job Payment Plan</source>
-          <target>Legt die Herkunft des Verkäufers für Rechnungen fest, die aus dem Zahlungsplan erstellt werden.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSalesReceivablesSetup - Field HISSalesperson Assignment - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 755483014 - Field 2028136312 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4145206282">
-          <source>Salesperson Assignment</source>
-          <target>Verkäufer Zuweisung</target>
-          <note from="Developer" annotates="general" priority="2">Verkäufer Zuweisung</note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSalesReceivablesSetup - Field HISSalesperson Assignment - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 755483014 - Field 898343911 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4145206282">
           <source>Set Assigned User ID Reminder Header</source>
