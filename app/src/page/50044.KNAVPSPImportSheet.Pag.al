@@ -27,36 +27,48 @@ page 50044 HISKNAVPSPImportSheet
                 field(Enddatum; Rec.Enddatum) { }
                 field("GK-Zuschlag Material"; Rec."GK-Zuschlag Material") { }
                 field("GK-Zuschlag Stunden"; Rec."GK-Zuschlag Stunden") { }
-                field("Hierarchy1 Description"; Rec."Hierarchy1 Description") { }
-                field("Hierarchy2 Description"; Rec."Hierarchy2 Description") { }
                 field(Index; Rec.Index)
-                {
-                    Visible = false;
-                }
-                field(IntSortH1; Rec.IntSortH1)
-                {
-                    Visible = false;
-                }
-                field(IntSortH2; Rec.IntSortH2)
                 {
                     Visible = false;
                 }
                 field(Kostenstelle; Rec.Kostenstelle) { }
                 field("LV-Nr."; Rec."LV-Nr.") { }
+                field(Projektnummer; Rec.Projektnummer) { }
                 field(Menge; Rec.Menge) { }
                 field(Nachtragsnummer; Rec.Nachtragsnummer) { }
                 field(Organisationseinheit; Rec.Organisationseinheit) { }
-                field("Parent Sorting"; Rec."Parent Sorting")
-                {
-                    Visible = false;
-                }
-                field(Projektnummer; Rec.Projektnummer) { }
-                field("Sorting"; Rec."Sorting")
-                {
-                    Visible = false;
-                }
                 field(Startdatum; Rec.Startdatum) { }
                 field("Std_Nr."; Rec."Std_Nr.") { }
+                field("Verkaufsbetrag adjust"; Rec."Verkaufsbetrag adjust") { }
+                field("Verkaufsbetrag calc"; Rec."Verkaufsbetrag calc") { }
+                field(Verkaufspreis; Rec.Verkaufspreis) { }
+                field(Zuschlagsfaktor; Rec.Zuschlagsfaktor) { }
+                field(Indentation; Rec.Indentation) { }
+                field(Hierarchy1; Rec.Hierarchy1) { }
+                field("Hierarchy1 Description"; Rec."Hierarchy1 Description") { }
+                field(Hierarchy2; Rec.Hierarchy2) { }
+                field("Hierarchy2 Description"; Rec."Hierarchy2 Description") { }
+                field(IntSortH1; Rec.IntSortH1)
+                {
+                    //    Visible = false;
+                }
+                field(IntSortH2; Rec.IntSortH2)
+                {
+                    //   Visible = false;
+                }
+                field(IntSortH3; Rec.IntSortH3)
+                {
+
+                }
+                field("Parent Sorting"; Rec."Parent Sorting")
+                {
+                    //Visible = false;
+                }
+                field("Sorting"; Rec."Sorting")
+                {
+                    // Visible = false;
+                }
+                field("Position No."; Rec."Position No.") { }
                 field(SystemCreatedAt; Rec.SystemCreatedAt)
                 {
                     Visible = false;
@@ -77,10 +89,6 @@ page 50044 HISKNAVPSPImportSheet
                 {
                     Visible = false;
                 }
-                field("Verkaufsbetrag adjust"; Rec."Verkaufsbetrag adjust") { }
-                field("Verkaufsbetrag calc"; Rec."Verkaufsbetrag calc") { }
-                field(Verkaufspreis; Rec.Verkaufspreis) { }
-                field(Zuschlagsfaktor; Rec.Zuschlagsfaktor) { }
             }
         }
     }

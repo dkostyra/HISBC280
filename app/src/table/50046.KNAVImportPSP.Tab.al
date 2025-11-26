@@ -127,6 +127,30 @@ table 50046 "HISK-NAV Import PSP"
         {
             Caption = 'Old Import';
         }
+        field(108; IntSortH3; Integer)
+        {
+            Caption = 'IntSortH3';
+        }
+        Field(111; "Position No."; Text[10])
+        {
+            Caption = 'Position No.';
+        }
+        Field(112; Hierarchy1; Text[50])
+        {
+            Caption = 'Hierarchy 1';
+            FieldClass = FlowField;
+            CalcFormula = lookup("KVSPSAWork Package"."HISHierarchy 1" where(Code = field(Arbeitspaketcode)));
+        }
+        Field(113; Hierarchy2; Text[50])
+        {
+            Caption = 'Hierarchy 2';
+            FieldClass = FlowField;
+            CalcFormula = lookup("KVSPSAWork Package"."HISHierarchy 2" where(Code = field(Arbeitspaketcode)));
+        }
+        Field(114; Indentation; Integer)
+        {
+            Caption = 'Indentation';
+        }
     }
 
     keys
@@ -137,6 +161,10 @@ table 50046 "HISK-NAV Import PSP"
         }
         key(Key2; Arbeitspaketcode, Budgetzeile) { }
         key(Key3; "Parent Sorting", Sorting) { }
-        key(Key4; IntSortH1, IntSortH2, DecSort) { }
+        key(Key4; IntSortH1, IntSortH2, IntSortH3, DecSort) { }
+        key(key5; "Position No.") { }
+        key(Key6; "Hierarchy1 Description", "Hierarchy2 Description") { }
+        key(Key7; IntSortH1, IntSortH2, Arbeitspaketcode) { }
+        key(Key8; Menge, Einstandsbetrag) { }
     }
 }
