@@ -499,16 +499,11 @@ codeunit 50005 HISManagement
 
         prPurchHeader.SetHideValidationDialog(true);
         if MultipleLoc = false then begin
-            if prPurchHeader."KVSPSAJob No." = '' then begin
+            if prPurchHeader."KVSPSAJob No." = '' then
                 prPurchHeader.Validate("KVSPSAJob No.", JobNoLoc);
-                prPurchHeader."HISaWF - Project No." := JobNoLoc;
-                prPurchHeader."HISaWF - Responsibility Center" := GetResponsibilityCenter(JobNoLoc);
-                prPurchHeader.Modify();
-            end else begin
-                prPurchHeader."HISaWF - Project No." := JobNoLoc;
-                prPurchHeader."HISaWF - Responsibility Center" := GetResponsibilityCenter(JobNoLoc);
-                prPurchHeader.Modify();
-            end;
+            prPurchHeader."HISaWF - Project No." := JobNoLoc;
+            prPurchHeader."HISaWF - Responsibility Center" := GetResponsibilityCenter(JobNoLoc);
+            prPurchHeader.Modify();
             Commit();
         end else begin
             PurchLineLoc.Reset();

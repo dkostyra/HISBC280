@@ -6583,15 +6583,30 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field GK-Zuschlag Stunden - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 4163297045 - Field 619142770 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Hierarchy 1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Hierarchy1 - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4163297045 - Field 963795108 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Hierarchy1 Description</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Hierarchy1 Description - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 4163297045 - Field 3001020215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Hierarchy 2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Hierarchy2 - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4163297045 - Field 774367981 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Hierarchy2 Description</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Hierarchy2 Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4163297045 - Field 2200046723 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Indentation</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Indentation - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4163297045 - Field 171145402 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Index</source>
@@ -6607,6 +6622,11 @@
           <source>IntSortH2</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field IntSortH2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4163297045 - Field 2976087718 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>IntSortH3</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field IntSortH3 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4163297045 - Field 4075926761 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Kostenstelle</source>
@@ -6642,6 +6662,11 @@
           <source>Parent Sorting</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Parent Sorting - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4163297045 - Field 2758426634 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Position No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Position No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4163297045 - Field 2629670011 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Projektnummer</source>

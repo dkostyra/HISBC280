@@ -23693,9 +23693,8 @@
         </trans-unit>
         <trans-unit id="PageExtension 1804790667 - Control 279167430 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1567633909">
           <source>Balance Accounts</source>
-          <target>[NAB: NOT TRANSLATED]</target>
+          <target>Ausgleichkonten</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISVendorLedgerEntries - Control HISBal. Account - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3066293689 - Control 2731606405 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 452869815">
@@ -29217,20 +29216,6 @@
           <target>Zahlungsinfotext auf Rechnung drucken</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSalesReceivablesSetup - Field HISPrintPaymInfoonSalesInv - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 755483014 - Field 2028136312 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4145206282">
-          <source>Choose origin of Salesperson for Invoices created from Job Payment Plan</source>
-          <target>[NAB: NOT TRANSLATED]</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSalesReceivablesSetup - Field HISSalesperson Assignment - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 755483014 - Field 2028136312 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4145206282">
-          <source>Salesperson Assignment</source>
-          <target>[NAB: NOT TRANSLATED]</target>
-          <note from="Developer" annotates="general" priority="2">Verkäufer Zuweisung</note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSalesReceivablesSetup - Field HISSalesperson Assignment - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 755483014 - Field 898343911 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4145206282">
           <source>Set Assigned User ID Reminder Header</source>
