@@ -368,7 +368,7 @@ codeunit 50168 HISHandymanMgt
     begin
         if InternalOrder then begin
             GlobalHandymanAddinSettings.Get();
-            GetJobPSPLine(JobPSPLine, Job."No.", GlobalHandymanAddinSettings.HISWorkTypeTravelTime, InboundOrderHeader, false, InternalOrder);
+            GetJobPSPLine(JobPSPLine, Job."No.", GlobalHandymanAddinSettings.HISWorkTypeTravelKilometer, InboundOrderHeader, false, InternalOrder);
         end
         else begin
             WorkTypeMapping.Get(CopyStr(InbOrderSalarycode.SalaryCode, 1, MaxStrLen(WorkTypeMapping."Work Type")));
@@ -409,7 +409,7 @@ codeunit 50168 HISHandymanMgt
     begin
         if InternalOrder then begin
             GlobalHandymanAddinSettings.Get();
-            GetJobPSPLine(JobPSPLine, Job."No.", GlobalHandymanAddinSettings.HISWorkTypeTravelKilometer, InboundOrderHeader, false, InternalOrder);
+            GetJobPSPLine(JobPSPLine, Job."No.", GlobalHandymanAddinSettings.HISWorkPackageUnprodHours, InboundOrderHeader, false, InternalOrder);
         end
         else begin
             WorkTypeMapping.Get(CopyStr(InbOrderSalarycode.SalaryCode, 1, MaxStrLen(WorkTypeMapping."Work Type")));
