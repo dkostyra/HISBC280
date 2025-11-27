@@ -29,18 +29,4 @@ codeunit 50119 "HISExt. ZDE-Header"
     begin
         CheckWarningIfNoCapForRes(Rec);
     end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAGet Activity Management", 'KVSPSAOnAfterFilterTempBudgetLines', '', true, true)]
-    local procedure MyProcedure(var JobBudgetLine: Record "KVSPSA Job Budget Line"; ResourceNo: Code[20]);
-    var
-        Resource: Record Resource;
-    begin
-        if not Resource.Get(ResourceNo) then
-            exit;
-        if Resource."Resource Group No." = '' then
-            JobbudgetLine.SetFilter("No.", '%1|%2', ResourceNo, '')
-        else
-            JobbudgetLine.SetFilter("No.", '%1|%2|%3', ResourceNo, Resource."Resource Group No.", '')
-
-    end;
 }
