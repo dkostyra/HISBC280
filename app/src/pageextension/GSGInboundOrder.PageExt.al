@@ -57,7 +57,7 @@ pageextension 50095 HISGSGInboundOrder extends "GSG Inbound Order"
                         if InbOrderSalarycode.FindSet() then
                             repeat
                                 if InbOrderSalarycode.SalaryCode = GlobalHandymanAddinSettings.HISWorkTypeTravelKilometer then
-                                    HandymanMgt.CreateJobJournalLineForKilometer(InbOrderSalarycode, Rec, Job)
+                                    HandymanMgt.CreateJobJournalLineForKilometer(InbOrderSalarycode, Rec, Job, true)
                                 else
                                     HandymanMgt.CreateJobTimeJournalLine(InbOrderSalarycode, Rec, Job, true);
                             until InbOrderSalarycode.Next() = 0;
