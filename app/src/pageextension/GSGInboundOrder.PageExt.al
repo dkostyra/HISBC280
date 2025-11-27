@@ -32,7 +32,7 @@ pageextension 50095 HISGSGInboundOrder extends "GSG Inbound Order"
                 trigger OnAction()
                 var
                     InbOrderSalarycode: Record "GSG Inbound Order Salarycode";
-                    GlobalHandymanSettings: Record "GSG Handyman Add-in Settings";
+                    GlobalHandymanAddinSettings: Record "GSG Handyman Add-in Settings";
                     Job: Record Job;
                     HandymanMgt: Codeunit HISHandymanMgt;
                 begin
@@ -41,17 +41,21 @@ pageextension 50095 HISGSGInboundOrder extends "GSG Inbound Order"
                     else begin
                         //Post unproductive Hours
                         Job.Get(Rec.MainOrder);
-                        GlobalHandymanSettings.Get();
-                        GlobalHandymanSettings.TestField(HISWorkTypeBrake);
-                        GlobalHandymanSettings.TestField(HISJobTimeJnlTemplateName);
-                        GlobalHandymanSettings.TestField(HISWorkPackageUnprodHours);
+                        GlobalHandymanAddinSettings.Get();
+                        GlobalHandymanAddinSettings.TestField(HISWorkTypeBrake);
+                        GlobalHandymanAddinSettings.TestField(HISJobTimeJnlTemplateName);
+                        GlobalHandymanAddinSettings.TestField(HISWorkPackageUnprodHours);
+                        GlobalHandymanAddinSettings.TestField(HISWorkTypeTravelKilometer);
 
                         InbOrderSalarycode.SetRange(HSID, Rec.HSID);
-                        InbOrderSalarycode.SetFilter(SalaryCode, '<>%1', GlobalHandymanSettings.HISWorkTypeBrake);
+                        InbOrderSalarycode.SetFilter(SalaryCode, '<>%1', GlobalHandymanAddinSettings.HISWorkTypeBrake);
                         InbOrderSalarycode.SetFilter(HISProcessed, '=%1', false);
                         if InbOrderSalarycode.FindSet() then
                             repeat
-                                HandymanMgt.CreateJobTimeJournalLine(InbOrderSalarycode, Rec, Job, true);
+                                if InbOrderSalarycode.SalaryCode = GlobalHandymanAddinSettings.HISWorkTypeTravelKilometer then
+                                    HandymanMgt.CreateJobJournalLineForKilometer(InbOrderSalarycode, Rec, Job)
+                                else
+                                    HandymanMgt.CreateJobTimeJournalLine(InbOrderSalarycode, Rec, Job, true);
                             until InbOrderSalarycode.Next() = 0;
                     end;
                     Rec."Updated Order" := true;

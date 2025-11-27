@@ -102,6 +102,7 @@ codeunit 50168 HISHandymanMgt
         GlobalHandymanAddinSettings.TestField(HISJobTimeJnlTemplateName);
         GlobalHandymanAddinSettings.TestField(HISWorkTypeTravelKilometer);
         GlobalHandymanAddinSettings.TestField(HISWorkTypeTravelTime);
+
         InbOrderSalarycode.SetRange(HSID, InboundOrderHeader.HSID);
         InbOrderSalarycode.SetFilter(SalaryCode, '<>%1', GlobalHandymanAddinSettings.HISWorkTypeBrake);
         InbOrderSalarycode.SetFilter(HISProcessed, '=%1', false);
@@ -358,7 +359,7 @@ codeunit 50168 HISHandymanMgt
         InbOrderMaterialLine.Modify();
     end;
 
-    local procedure CreateJobJournalLineForKilometer(InbOrderSalarycode: Record "GSG Inbound Order Salarycode"; InboundOrderHeader: Record "GSG Inbound Order Header"; Job: Record Job)
+    procedure CreateJobJournalLineForKilometer(InbOrderSalarycode: Record "GSG Inbound Order Salarycode"; InboundOrderHeader: Record "GSG Inbound Order Header"; Job: Record Job)
     var
         JobJournalLine: Record "Job Journal Line";
         JobPSPLine: Record KVSPSAJobPSPLine;
