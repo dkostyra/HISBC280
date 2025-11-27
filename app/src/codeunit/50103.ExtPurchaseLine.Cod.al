@@ -52,10 +52,10 @@ codeunit 50103 HISExtPurchaseLine
 
         PurchasesPayablesSetup.Get();
 
-        if (Rec.Description <> xRec.Description) Or ((Rec.Description <> xRec.Description) and (xRec."Description 2" <> '')) then begin
+        if (Rec.Description <> xRec.Description) Or ((Rec."Description 2" <> xRec."Description 2") and (xRec."Description 2" <> '')) then begin
             PurchaseHeader.Get(Rec."Document Type", Rec."Document No.");
             if CDCPurchDocManagement.GetPurchaseDocument(PurchaseHeader, DummyCDCDocument) then begin
-                if not PurchasesPayablesSetup."HISDC Description Confirmation" then
+                if not PurchasesPayablesSetup."HISDC No Description Confirm." then
                     DescriptionChoice := SingleInstanceManagement.GetDecision()
                 else
                     DescriptionChoice := Enum::HISDescriptionChoice::KeepDescription;

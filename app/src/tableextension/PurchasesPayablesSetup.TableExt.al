@@ -126,10 +126,10 @@ tableextension 50053 HISPurchasesPayablesSetup extends "Purchases & Payables Set
             TableRelation = "No. Series";
             DataClassification = CustomerContent;
         }
-        field(50200; "HISDC Description Confirmation"; Boolean)
+        field(50200; "HISDC No Description Confirm."; Boolean)
         {
-            Caption = 'DC Description Confirmation';
-            ToolTip = 'Ask if Document Capture Description in Document is changed.';
+            Caption = 'DC No Description Confirmation';
+            ToolTip = 'Not ask if Document Capture Description in Document is changed.';
             DataClassification = CustomerContent;
         }
         field(50300; HISCrPurchQuoPermRoleID; Code[20])

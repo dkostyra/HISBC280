@@ -7,6 +7,7 @@ codeunit 50062 "HISExt. Item Jnl.-Post Batch"
     var
         Item: Record Item;
     begin
+        ItemLedgerEntry.Find('=');
         if not Item.Get(ItemLedgerEntry."Item No.") then
             exit;
         if Item."Common Item No." <> '' then
