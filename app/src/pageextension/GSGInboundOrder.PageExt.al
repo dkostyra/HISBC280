@@ -35,7 +35,11 @@ pageextension 50095 HISGSGInboundOrder extends "GSG Inbound Order"
                     GlobalHandymanAddinSettings: Record "GSG Handyman Add-in Settings";
                     Job: Record Job;
                     HandymanMgt: Codeunit HISHandymanMgt;
+                    CanNotReleaseError: Label 'Cannot release order before the project has been created/updated.';
                 begin
+                    if Rec.OrderType in ['11', '12'] then
+                        if Rec.KVSProjectNo = '' then
+                            Error(CanNotReleaseError);
                     if Rec.InternalOrder <> 1 then
                         HandymanMgt.CreateJournalLines(Rec)
                     else begin
