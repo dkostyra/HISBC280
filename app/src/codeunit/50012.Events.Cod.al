@@ -112,7 +112,11 @@ codeunit 50012 "HIS Events"
     local procedure KVSPSAOnBeforeModifySalesHeader(JobPaymentPlanningEntry: Record KVSPSAJobPaymentPlanningEntry; var SalesHeader: Record "Sales Header")
     var
         CustRef: Record "HISCustomer Reference";
+        SalesSetup: Record "Sales & Receivables Setup";
+        Job: Record Job;
+        UserSetup: Record "User Setup";
     begin
+        SalesSetup.Get();
         if JobPaymentPlanningEntry."HISCustomer Reference No." <> '' then begin
             CustRef.SetRange("Customer Reference No.", JobPaymentPlanningEntry."HISCustomer Reference No.");
             CustRef.SetRange("Job No.", JobPaymentPlanningEntry."Job No.");
@@ -122,6 +126,17 @@ codeunit 50012 "HIS Events"
         if SalesHeader."KVSPSAEfficiency Period" = '' then begin
             SalesHeader.Validate("Posting Date", WorkDate());
             SalesHeader."KVSPSAEfficiency Period" := Format(SalesHeader."Posting Date");
+        end;
+        case SalesSetup."HISSalesperson Assignment" of
+            Enum::HISSalespersonAssign::Job:
+                if Job.get(JobPaymentPlanningEntry."Job No.") then
+                    SalesHeader."Salesperson Code" := Job."KVSPSASalesperson Code";
+            Enum::HISSalespersonAssign::"Payment Plan":
+                if JobPaymentPlanningEntry."HISMilestone UserID" <> '' then
+                    if UserSetup.get(JobPaymentPlanningEntry."HISMilestone UserID") then
+                        if UserSetup."Salespers./Purch. Code" <> '' then
+                            SalesHeader."Salesperson Code" := UserSetup."Salespers./Purch. Code";
+
         end;
     end;
 

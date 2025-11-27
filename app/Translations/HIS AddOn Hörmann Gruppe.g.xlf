@@ -6583,15 +6583,30 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field GK-Zuschlag Stunden - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 4163297045 - Field 619142770 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Hierarchy 1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Hierarchy1 - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4163297045 - Field 963795108 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Hierarchy1 Description</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Hierarchy1 Description - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 4163297045 - Field 3001020215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Hierarchy 2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Hierarchy2 - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4163297045 - Field 774367981 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Hierarchy2 Description</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Hierarchy2 Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4163297045 - Field 2200046723 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Indentation</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Indentation - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4163297045 - Field 171145402 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Index</source>
@@ -6607,6 +6622,11 @@
           <source>IntSortH2</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field IntSortH2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4163297045 - Field 2976087718 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>IntSortH3</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field IntSortH3 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4163297045 - Field 4075926761 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Kostenstelle</source>
@@ -6642,6 +6662,11 @@
           <source>Parent Sorting</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Parent Sorting - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4163297045 - Field 2758426634 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Position No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Position No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4163297045 - Field 2629670011 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Projektnummer</source>
@@ -19743,6 +19768,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISVendorLedgerEntries - Method BalAccTextAdd - NamedType DotsLbl</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1804790667 - Control 279167430 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1567633909">
+          <source>Balance Accounts</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISVendorLedgerEntries - Control HISBal. Account - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 3066293689 - Control 2731606405 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 452869815">
           <source>aWF To-do Activities</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -23883,6 +23913,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchasesPayablesSetup - Field HISCrPurchRetOPermRoleID - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 215911584 - Field 2506804744 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
+          <source>Ask if Document Capture Description in Document is changed.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchasesPayablesSetup - Field HISDC Description Confirmation - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 215911584 - Field 2506804744 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
+          <source>DC Description Confirmation</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchasesPayablesSetup - Field HISDC Description Confirmation - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 215911584 - Field 3969990891 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
           <source>Dummy Vendor No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -24333,6 +24373,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSalesReceivablesSetup - Field HISPrintPaymInfoonSalesInv - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 755483014 - Field 2028136312 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4145206282">
+          <source>Choose origin of Salesperson for Invoices created from Job Payment Plan</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSalesReceivablesSetup - Field HISSalesperson Assignment - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 755483014 - Field 2028136312 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4145206282">
+          <source>Salesperson Assignment</source>
+          <note from="Developer" annotates="general" priority="2">Verkäufer Zuweisung</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSalesReceivablesSetup - Field HISSalesperson Assignment - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 755483014 - Field 898343911 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4145206282">
           <source>Set Assigned User ID Reminder Header</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -24574,7 +24624,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISUser Setup - Field HISAllowPurchPostingwoJob No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2485117024 - Field 2738706942 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 337631938">
-          <source>Allow Reset Handyman Status</source>
+          <source>Allow Reset Handyman Status in PSP-Line</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISUser Setup - Field HISAllowResetHandymanStatus - Property Caption</note>
         </trans-unit>
@@ -25652,6 +25702,21 @@
           <source>Slim</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISReportLayoutTypeChoice - EnumValue Slim - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3346534034 - EnumValue 2818324089 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISSalespersonAssign - EnumValue Job - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3346534034 - EnumValue 2933797243 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payment Plan</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISSalespersonAssign - EnumValue Payment Plan - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3346534034 - EnumValue 2672704373 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Standard</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISSalespersonAssign - EnumValue Standard - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1972366431 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sanction Status</source>

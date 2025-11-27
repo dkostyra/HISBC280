@@ -23691,6 +23691,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISVendorLedgerEntries - Method BalAccTextAdd - NamedType DotsLbl</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1804790667 - Control 279167430 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1567633909">
+          <source>Balance Accounts</source>
+          <target>Ausgleichkonten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISVendorLedgerEntries - Control HISBal. Account - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 3066293689 - Control 2731606405 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 452869815">
           <source>aWF To-do Activities</source>
           <target>aWF Aufgabenaktivitäten</target>
@@ -28659,6 +28665,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchasesPayablesSetup - Field HISCrPurchRetOPermRoleID - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 215911584 - Field 2506804744 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
+          <source>Ask if Document Capture Description in Document is changed.</source>
+          <target>Abfrage, wenn Beschreibung geändert wird, die aus Document Capture kommt.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchasesPayablesSetup - Field HISDC Description Confirmation - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 215911584 - Field 2506804744 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
+          <source>DC Description Confirmation</source>
+          <target>Abfrage Änderung DC Beschreibung </target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchasesPayablesSetup - Field HISDC Description Confirmation - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 215911584 - Field 3969990891 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
           <source>Dummy Vendor No.</source>
           <target>Dummy Kreditorennr.</target>
@@ -29488,7 +29506,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISUser Setup - Field HISAllowPurchPostingwoJob No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2485117024 - Field 2738706942 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 337631938">
-          <source>Allow Reset Handyman Status</source>
+          <source>Allow Reset Handyman Status in PSP-Line</source>
           <target>Erlaube Zurücksetzen von Handyman Status in PSP-Zeile</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISUser Setup - Field HISAllowResetHandymanStatus - Property Caption</note>
@@ -30782,6 +30800,24 @@
           <target>Slim</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISReportLayoutTypeChoice - EnumValue Slim - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3346534034 - EnumValue 2818324089 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job</source>
+          <target>Projekt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISSalespersonAssign - EnumValue Job - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3346534034 - EnumValue 2933797243 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Payment Plan</source>
+          <target>Zahlungsplan</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISSalespersonAssign - EnumValue Payment Plan - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3346534034 - EnumValue 2672704373 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Standard</source>
+          <target>Standard</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISSalespersonAssign - EnumValue Standard - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1972366431 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sanction Status</source>
