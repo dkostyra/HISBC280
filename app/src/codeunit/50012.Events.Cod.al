@@ -463,4 +463,12 @@ codeunit 50012 "HIS Events"
                 Error('');
         end;
     end;
+
+    [EventSubscriber(ObjectType::Page, page::"Posted Purchase Rcpt. Subform", OnBeforeActionEvent, "&Undo Receipt", false, false)]
+    local procedure OnBeforeActionEvent(var Rec: Record "Purch. Rcpt. Line")
+    var
+        x: Integer;
+    begin
+        x := Rec.Count();
+    end;
 }
