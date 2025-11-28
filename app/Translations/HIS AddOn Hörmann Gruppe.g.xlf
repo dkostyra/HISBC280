@@ -18053,6 +18053,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISGSGInboundOrder - Action HISRelease - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1873780934 - Action 2944528437 - Method 1377591017 - NamedType 4167538212" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1873780934">
+          <source>Cannot release order before the project has been created/updated.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISGSGInboundOrder - Action HISRelease - Method OnAction - NamedType CanNotReleaseError</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1730000862 - Action 3975927973 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2912733748">
           <source>KWP Import</source>
           <note from="Developer" annotates="general" priority="2"></note>
