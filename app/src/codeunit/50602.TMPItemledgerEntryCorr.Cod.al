@@ -211,67 +211,68 @@ codeunit 50602 "HISTMP Item ledger Entry Corr "
 
         if confirm('Möchten Sie die Ausgleichsposten der EK-Stornos korrigieren?', false) then begin
             ItemLedgEntry.setrange("Entry Type", ItemLedgEntry."Entry Type"::Purchase);
-            ItemLedgEntry.SetFilter("Posting Date", '%1..', 20251001D);
+            ItemLedgEntry.SetFilter("Entry No.", '>%1', 390085);
             ItemLedgEntry.SetFilter(Quantity, '<%1', 0);
             ItemLedgEntry.SetRange("Document Type", ItemLedgEntry."Document Type"::"Purchase Receipt");
-            if ItemLedgEntry.FindSet() then
-                repeat
-                    Item.get(ItemLedgEntry."Item No.");
-                    if Item.Type = Item.Type::Inventory then
-                        // Fall 1: Artikelposten ist ausgeglichen
-                        if ItemLedgEntry."Remaining Quantity" = 0 then begin
-                            ItemApplicationEntry.Setrange("Outbound Item Entry No.", ItemLedgEntry."Entry No.");
-                            // Mehrere Ausgleichsposten vorhanden
-                            if ItemApplicationEntry.Count > 1 then begin
-                                ItemApplicationEntry.FindFirst();
-                                if (ItemApplicationEntry.Quantity = ItemLedgEntry.Quantity) then begin
-                                    ItemApplicationEntryDel.Setrange("Outbound Item Entry No.", ItemLedgEntry."Entry No.");
-                                    ItemApplicationEntryDel.SetFilter("Entry No.", '>%1', ItemApplicationEntry."Entry No.");
-                                    if ItemApplicationEntryDel.FindSet() then
-                                        repeat
-                                            ItemLedgEntryCorr.Get(ItemApplicationEntryDel."Inbound Item Entry No.");
-                                            if ItemLedgEntryCorr."Remaining Quantity" = 0 then begin
-                                                // Artikelposten sichern
-                                                HISItemLedfEntryCorr.Init();
-                                                HISItemLedfEntryCorr.TransferFields(ItemLedgEntryCorr);
-                                                HISItemLedfEntryCorr."HISCorrection Description" := Strsubstno(ItemLedgCorrLabel, ItemApplicationEntryDel.Quantity, true);
-                                                HISItemLedfEntryCorr.Insert();
+            if ItemLedgEntry.FindFirst() then begin
+                Item.get(ItemLedgEntry."Item No.");
+                if Item.Type = Item.Type::Inventory then
+                    // Fall 1: Artikelposten ist ausgeglichen
+                    if ItemLedgEntry."Remaining Quantity" = 0 then begin
+                        ItemApplicationEntry.Reset();
+                        ItemApplicationEntry.Setrange("Outbound Item Entry No.", ItemLedgEntry."Entry No.");
+                        // Mehrere Ausgleichsposten vorhanden
+                        if ItemApplicationEntry.Count > 1 then begin
+                            ItemApplicationEntry.FindFirst();
+                            if (ItemApplicationEntry.Quantity = ItemLedgEntry.Quantity) then begin
+                                ItemApplicationEntryDel.Setrange("Outbound Item Entry No.", ItemLedgEntry."Entry No.");
+                                ItemApplicationEntryDel.SetFilter("Entry No.", '>%1', ItemApplicationEntry."Entry No.");
+                                if ItemApplicationEntryDel.FindSet() then
+                                    repeat
+                                        ItemLedgEntryCorr.Get(ItemApplicationEntryDel."Inbound Item Entry No.");
 
-                                                ItemLedgEntryCorr."Remaining Quantity" := ItemApplicationEntryDel.Quantity;
-                                                ItemLedgEntryCorr.Open := true;
-                                                ItemLedgEntryCorr.Modify();
-
-                                                // Ausgleichsposten sichern
-                                                HISItemApplEntryCorr.Init();
-                                                HISItemApplEntryCorr.TransferFields(ItemApplicationEntryDel);
-                                                HISItemLedfEntryCorr."HISCorrection Description" := ItemApplEntryCorrLabel;
-                                                HISItemApplEntryCorr.Insert();
-
-                                                ItemApplicationEntryDel2.get(ItemApplicationEntryDel."Entry No.");
-                                                ItemApplicationEntryDel2.Delete();
-                                            end;
-                                        until ItemApplicationEntryDel.Next() = 0;
-                                end;
-                            end;
-                        end else begin
-                            // Fall 2: Posten ist nicht geschlossen
-                            ItemApplicationEntry.Setrange("Outbound Item Entry No.", ItemLedgEntry."Entry No.");
-                            if ItemApplicationEntry.Count() = 1 then begin
-                                ItemApplicationEntry.FindFirst();
-                                if ItemLedgEntryCorr.Get(ItemApplicationEntryDel."Inbound Item Entry No.") then
-                                    if ItemLedgEntryCorr."Remaining Quantity" = ItemApplicationEntry.Quantity then begin
                                         // Artikelposten sichern
                                         HISItemLedfEntryCorr.Init();
                                         HISItemLedfEntryCorr.TransferFields(ItemLedgEntryCorr);
+                                        HISItemLedfEntryCorr."HISCorrection Description" := Strsubstno(ItemLedgCorrLabel, ItemApplicationEntryDel.Quantity, true);
                                         HISItemLedfEntryCorr.Insert();
 
-                                        ItemLedgEntryCorr."Remaining Quantity" := 0;
-                                        ItemLedgEntryCorr.Open := false;
+                                        ItemLedgEntryCorr."Remaining Quantity" := ItemLedgEntryCorr."Remaining Quantity" + (-ItemApplicationEntryDel.Quantity);
+                                        ItemLedgEntryCorr.Open := (ItemLedgEntryCorr."Remaining Quantity" <> 0);
                                         ItemLedgEntryCorr.Modify();
-                                    end;
+
+                                        // Ausgleichsposten sichern
+                                        HISItemApplEntryCorr.Init();
+                                        HISItemApplEntryCorr.TransferFields(ItemApplicationEntryDel);
+                                        HISItemLedfEntryCorr."HISCorrection Description" := ItemApplEntryCorrLabel;
+                                        HISItemApplEntryCorr.Insert();
+
+                                        ItemApplicationEntryDel2.get(ItemApplicationEntryDel."Entry No.");
+                                        ItemApplicationEntryDel2.Delete();
+
+                                    until ItemApplicationEntryDel.Next() = 0;
                             end;
                         end;
-                until ItemLedgEntry.Next() = 0;
+                    end else begin
+                        // Fall 2: Posten ist nicht geschlossen
+                        ItemApplicationEntry.Reset();
+                        ItemApplicationEntry.Setrange("Outbound Item Entry No.", ItemLedgEntry."Entry No.");
+                        if ItemApplicationEntry.FindFirst() then begin
+                            if ItemApplicationEntry.Count() <> 1 then
+                                error('Mehr als 1 Ausgleichposten Artikel %1, Artikelposten %2', ItemLedgEntry."Item No.", ItemLedgEntry."Entry No.");
+
+                            // Artikelposten sichern
+                            HISItemLedfEntryCorr.Init();
+                            HISItemLedfEntryCorr.TransferFields(ItemLedgEntryCorr);
+                            HISItemLedfEntryCorr."HISCorrection Description" := Strsubstno(ItemLedgCorrLabel, 0, false);
+                            HISItemLedfEntryCorr.Insert();
+
+                            ItemLedgEntry."Remaining Quantity" := ItemLedgEntry.Quantity - (ItemApplicationEntry.Quantity);
+                            ItemLedgEntry.Open := (ItemLedgEntry."Remaining Quantity" <> 0);
+                            ItemLedgEntry.Modify();
+                        end;
+                    end;
+            end;
         end;
     end;
 }
