@@ -174,6 +174,8 @@ permissionset 50000 HISAllHISObjects
         tabledata "HISUser Responsibility" = RIMD,
         table HISSAPPayrollDataExpBuffer = X,
         tabledata HISSAPPayrollDataExpBuffer = RIMD,
+        table "HISJob Queue Log" = X,
+        tabledata "HISJob Queue Log" = RIMD,
         codeunit HISAdditionCorrection = X,
         codeunit HISAdditionManagement = X,
         codeunit HISAdditionManualSubscribers = X,

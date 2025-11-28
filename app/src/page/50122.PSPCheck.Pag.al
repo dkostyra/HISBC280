@@ -94,12 +94,12 @@ page 50122 HISPSPCheck
         else
             Message(OKMessageLabel);
     end;
-
-    local procedure SetPSP(PSPHeader: record KVSPSAJobPSPHeader);
-    begin
-        GlobalPSP := PSPHeader;
-    end;
-
+    /*
+        local procedure SetPSP(PSPHeader: record KVSPSAJobPSPHeader);
+        begin
+            GlobalPSP := PSPHeader;
+        end;
+    */
     local procedure CheckAllPSP()
     var
         PSPHeader: Record KVSPSAJobPSPHeader;
