@@ -29,8 +29,8 @@ codeunit 50102 "HISExt. Purchase Header"
             until InvoiceLine.Next() = 0;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", OnBeforeManualReleasePurchaseDoc, '', false, false)]
-    local procedure ArchivePurchDocOnBeforeManualRelease(var PurchaseHeader: Record "Purchase Header"; PreviewMode: Boolean)
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", OnAfterReleasePurchaseDoc, '', false, false)]
+    local procedure "Release Purchase Document_OnAfterReleasePurchaseDoc"(var PurchaseHeader: Record "Purchase Header"; PreviewMode: Boolean; var LinesWereModified: Boolean; SkipWhseRequestOperations: Boolean)
     var
         PurchSetup: Record "Purchases & Payables Setup";
         ArchiveManagement: Codeunit ArchiveManagement;
@@ -38,10 +38,14 @@ codeunit 50102 "HISExt. Purchase Header"
     begin
         if PreviewMode then
             exit;
+
         PurchSetup.Get();
-        if PurchSetup."HISArchive Order on Release" then
+        if ((PurchSetup."HISArchive Order on Release") and (PurchaseHeader."Document Type" = PurchaseHeader."Document Type"::Order)) Or
+           ((PurchSetup."HISArchiving Purchase Invoice") and (PurchaseHeader."Document Type" = PurchaseHeader."Document Type"::Invoice))
+        then
             ArchiveManagement.StorePurchDocument(PurchaseHeader, LogInteraction);
     end;
+
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnUpdatePurchLinesByChangedFieldName, '', false, false)]
     local procedure FillReceiptNotLaterThanOnUpdatePurchLinesByChangedFieldName(ChangedFieldNo: Integer; var PurchLine: Record "Purchase Line"; PurchHeader: Record "Purchase Header")

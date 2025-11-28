@@ -48,7 +48,7 @@ pageextension 50086 HISPurchasesPayablesSetup extends "Purchases & Payables Setu
                 field(HISSkipVATRegNoValidation; Rec.HISSkipVATRegNoValidation) { ApplicationArea = All; }
                 field(HISSkipExpReceipDateValidation; Rec.HISSkipExpReceipDateValidation) { ApplicationArea = All; }
                 field("HISAlways continue Workflow"; Rec."HISAlways continue Workflow") { ApplicationArea = All; }
-                field("HISDC Description Confirmation"; Rec."HISDC Description Confirmation") { ApplicationArea = All; }
+                field("HISDC No Description Confirm."; Rec."HISDC No Description Confirm.") { ApplicationArea = All; }
                 field("HISaWF Status Restart"; Rec."HISaWF Status Restart") { ApplicationArea = All; }
                 field(HISValidateSalesPriceList; Rec.HISValidateSalesPriceList) { ApplicationArea = All; }
             }

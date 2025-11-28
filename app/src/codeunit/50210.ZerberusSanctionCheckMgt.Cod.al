@@ -270,11 +270,12 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         // Called in CU 5048783 Mandatory Fields Lib
         CheckSetup();
         if SAPInterfaceSetup."Sanction check active" then begin
-            CustVar.HISSanctionBlocked := true;
             if EditRecordPar then
                 CustVar.Blocked := CustVar.Blocked::All
             else
                 CustVar."HISSanction Check Status" := Enum::HISSanctionStatus::Pending;
+            if not (CustVar."HISSanction Check Status" in [CustVar."HISSanction Check Status"::Passed, CustVar."HISSanction Check Status"::NotRequired]) then
+                CustVar.HISSanctionBlocked := true;
         end;
     end;
 
@@ -284,11 +285,12 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         if not HasSetup then
             CheckSetup();
         if SAPInterfaceSetup."Sanction check active" then begin
-            VendVar.HISSanctionBlocked := true;
             if EditRecordPar then
                 VendVar.Blocked := VendVar.Blocked::All
             else
                 VendVar."HISSanction Check Status" := Enum::HISSanctionStatus::Pending;
+            if not (VendVar."HISSanction Check Status" in [VendVar."HISSanction Check Status"::Passed, VendVar."HISSanction Check Status"::NotRequired]) then
+                VendVar.HISSanctionBlocked := true;
         end;
     end;
 
@@ -578,6 +580,10 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         CurrTransactionNo := GetNextTransactionNo();
         if FillProtocolFromCust(CustomerLoc) then
             Commit();
+
+        // alle nicht verabeiteten Datensätze löschen, da neuer Fullcheck
+        DeleteOpenDatasetOnAfterFullCheck();
+
         TransactionBlockArr[2] := CurrTransactionNo;
 
         SanctionDataProtocolLoc.SetRange("Transaction No.", TransactionBlockArr[1], TransactionBlockArr[2]);
@@ -800,6 +806,16 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         exit(false);
     end;
 
+    local procedure DeleteOpenDatasetOnAfterFullCheck()
+    var
+        SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
+    begin
+        SanctionDataProtocolLoc.Setfilter("Date/Time", '<%1', CreateDateTime(Today(), 000100T));
+        SanctionDataProtocolLoc.SetRange("Inc. Response", SanctionDataProtocolLoc."Inc. Response"::" ");
+        SanctionDataProtocolLoc.DeleteAll();
+        Commit();
+    end;
+
     [EventSubscriber(ObjectType::Table, Database::Customer, OnAfterInsertEvent, '', false, false)]
     local procedure CheckBlockedOnAfterInsertCustomer(var Rec: Record Customer; RunTrigger: Boolean)
     begin
@@ -895,4 +911,20 @@ codeunit 50210 HISZerberusSanctionCheckMgt
     end;
     #endregion
 #pragma warning restore AA0139
+
+    [EventSubscriber(ObjectType::Table, Database::"HISSanction Data Protocol", OnAfterInsertEvent, '', false, false)]
+    local procedure HISSanctionDataProtocol_OnAfterInsert(var Rec: Record "HISSanction Data Protocol"; RunTrigger: Boolean)
+    var
+        HISSanctionDataProtocol: Record "HISSanction Data Protocol";
+    begin
+        if Rec.IsTemporary or not RunTrigger then
+            exit;
+
+        // Gleiche, ältere, unverarbeitete Datensätze zu diesem Typ ändern     
+        HISSanctionDataProtocol.SetFilter("Transaction No.", '<>%1', Rec."Transaction No.");
+        HISSanctionDataProtocol.Setrange(Type, Rec.Type);
+        HISSanctionDataProtocol.Setrange("No.", Rec."No.");
+        HISSanctionDataProtocol.Setrange("Inc. Response", HISSanctionDataProtocol."Inc. Response"::" ");
+        HISSanctionDataProtocol.DeleteAll();
+    end;
 }
