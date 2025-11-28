@@ -1,23 +1,5 @@
 codeunit 50062 "HISExt. Item Jnl.-Post Batch"
 {
-    Permissions = tabledata "Item Ledger Entry" = rm;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", OnAfterPostItemJnlLine, '', false, false)]
-    local procedure ItemJnlPostLineOnAfterPostItemJnlLine(ItemLedgerEntry: Record "Item Ledger Entry")
-    var
-        Item: Record Item;
-    begin
-        ItemLedgerEntry.Find('=');
-        if not Item.Get(ItemLedgerEntry."Item No.") then
-            exit;
-        if Item."Common Item No." <> '' then
-            ItemLedgerEntry."HISCommon Item No." := Item."Common Item No.";
-        if ItemLedgerEntry.Description = '' then
-            ItemLedgerEntry.Description := Item.Description;
-        ItemLedgerEntry."Description 2" := Item."Description 2";
-        ItemLedgerEntry.Modify();
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Batch", OnAfterPostWhseJnlLine, '', false, false)]
     local procedure UpdateShelfAfterPostWhseJnlLine(ItemJournalLine: Record "Item Journal Line"; CommitIsSuppressed: Boolean)
     var
@@ -54,6 +36,21 @@ codeunit 50062 "HISExt. Item Jnl.-Post Batch"
                                 BinContent.Modify();
                             end;
                         end;
+        end;
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", OnAfterInitItemLedgEntry, '', false, false)]
+    local procedure "Item Jnl.-Post Line_OnAfterInitItemLedgEntry"(var NewItemLedgEntry: Record "Item Ledger Entry"; var ItemJournalLine: Record "Item Journal Line"; var ItemLedgEntryNo: Integer)
+    var
+        Item: record Item;
+    begin
+        if Item.get(NewItemLedgEntry."Item No.") then begin
+            if (NewItemLedgEntry.Description = '') then
+                NewItemLedgEntry.Description := Item.Description;
+            if (NewItemLedgEntry."Description 2" = '') and (Item."Description 2" <> '') then
+                NewItemLedgEntry."Description 2" := Item."Description 2";
+            if Item."Common Item No." <> '' then
+                NewItemLedgEntry."HISCommon Item No." := Item."Common Item No.";
         end;
     end;
 }
