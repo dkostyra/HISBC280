@@ -169,6 +169,7 @@ report 50017 "HISGet JQ Errors"
         MessageText: Text;
         Databasename: Text;
         Subject: Text[250];
+        SubjectLabel: Label 'Job Queue Alert %1';
     begin
         ActiveSession.SetRange("Server Instance ID", ServiceInstanceId());
         ActiveSession.SetRange("Session ID", SessionId());
@@ -182,8 +183,15 @@ report 50017 "HISGet JQ Errors"
         MessageText := MessageText + pJQEntry."Error Message";
 
         Databasename := ActiveSession."Database Name" + ' - ' + ActiveSession."Server Computer Name";
-        Subject := StrSubstNo('Job Queue Alert %1', Company.Name);
-        Mail.Create(pJQCat."HISSend Alert to E-Mail", Subject, MessageText);
+        Subject := CopyStr(StrSubstNo(SubjectLabel, Company.Name), 1, MaxStrLen(Subject));
+        IF StrPos(pJQCat."HISSend Alert to E-Mail", ';') = 0 then
+            Mail.Create(pJQCat."HISSend Alert to E-Mail", Subject, MessageText)
+        else begin
+            pJQCat."HISSend Alert to E-Mail" := ConvertStr(pJQCat."HISSend Alert to E-Mail", ';', ',');
+            Mail.Create(SelectStr(1, pJQCat."HISSend Alert to E-Mail"), Subject, MessageText);
+            Mail.AddRecipient(Enum::"Email Recipient Type"::"To", SelectStr(2, pJQCat."HISSend Alert to E-Mail"));
+            Mail.AppendToBody(GetUrl(CurrentClientType, Company.Name, OBJECTTYPE::Page, 672));
+        end;
         eMail.Send(Mail);
 
     end;
