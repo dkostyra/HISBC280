@@ -5458,6 +5458,66 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISJob Budget Change Log - Field Work Status - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 210097132 - Field 3997336476 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJob Queue Log - Field Company Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 210097132 - Field 6461729 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Earliest Start Date/Time</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJob Queue Log - Field Earliest Start Date/Time - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 210097132 - Field 1627640004 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJob Queue Log - Field Entry Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 210097132 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJob Queue Log - Field Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 210097132 - Field 3218249667 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry Time</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJob Queue Log - Field Entry Time - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 210097132 - Field 1476062623 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Error Text</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJob Queue Log - Field Error Text - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 210097132 - Field 3333605940 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Queue Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJob Queue Log - Field Job Queue Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 210097132 - Field 2884694741 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Queue ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJob Queue Log - Field Job Queue ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 210097132 - Field 1200913210 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Link to Database</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJob Queue Log - Field Link to Database - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 210097132 - Field 3711240756 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Object ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJob Queue Log - Field Object ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 210097132 - Field 1085746399 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Object Type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJob Queue Log - Field Object Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 210097132 - Field 513339096 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJob Queue Log - Field Status - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4005310709 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Shipment Pallet Line</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -15477,6 +15537,31 @@
           <source>Starting Date</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISFixedAssetBookValueAdv - Control StartingDateFld - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 20751840 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Get JobQueue Errors</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISGet JQ Errors - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 20751840 - NamedType 925442252" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Queue terminated with Error</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISGet JQ Errors - NamedType txtError</note>
+        </trans-unit>
+        <trans-unit id="Report 20751840 - NamedType 3511255046" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Recurring Job has Status Finished</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISGet JQ Errors - NamedType txtFinished</note>
+        </trans-unit>
+        <trans-unit id="Report 20751840 - NamedType 688757266" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Recurring Job was set to On Hold</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISGet JQ Errors - NamedType txtOnHold</note>
+        </trans-unit>
+        <trans-unit id="Report 20751840 - NamedType 1596628237" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job has Status In Process</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISGet JQ Errors - NamedType txtProcess</note>
         </trans-unit>
         <trans-unit id="Report 1627381114 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>HBP PSA Job PSP</source>
