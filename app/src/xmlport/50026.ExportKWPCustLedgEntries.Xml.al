@@ -176,7 +176,8 @@ xmlport 50026 HISExportKWPCustLedgEntries
     }
 
     requestpage { }
-    trigger OnInitXmlPort()
+
+    trigger OnPreXmlPort()
     begin
         "Export KWP".SetRange("Export No.", GlobalExportID);
     end;
