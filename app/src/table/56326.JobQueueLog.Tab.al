@@ -5,6 +5,7 @@ table 56326 "HISJob Queue Log"
         field(1; "Entry No."; Integer)
         {
             Caption = 'Entry No.';
+            AutoIncrement = true;
         }
         field(2; "Company Name"; Text[50])
         {
