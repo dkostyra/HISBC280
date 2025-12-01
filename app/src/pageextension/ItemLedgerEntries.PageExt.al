@@ -1,4 +1,4 @@
-pageextension 50174 ItemLedgerEntries extends "Item Ledger Entries"
+pageextension 50174 HISItemLedgerEntries extends "Item Ledger Entries"
 {
     layout
     {
@@ -8,7 +8,25 @@ pageextension 50174 ItemLedgerEntries extends "Item Ledger Entries"
         }
         addafter("Item No.")
         {
-            field("Common Item No."; Rec."HISCommon Item No.") { ApplicationArea = All; }
+            field("HISCommon Item No."; Rec."HISCommon Item No.") { ApplicationArea = All; }
+        }
+    }
+    actions
+    {
+        addlast(processing)
+        {
+            action(HISProcessEntry)
+            {
+                ApplicationArea = All;
+                Caption = 'EK-Storno korrigieren';
+
+                trigger OnAction()
+                var
+                    ItemLedgHandler: Codeunit "HISTMP Item ledger Entry Corr";
+                begin
+                    ItemLedgHandler.PurchItemApplyCorr(Rec);
+                end;
+            }
         }
     }
 }
