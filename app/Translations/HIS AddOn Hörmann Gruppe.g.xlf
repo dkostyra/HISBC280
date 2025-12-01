@@ -15973,6 +15973,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISGet JQ Errors - NamedType txtProcess</note>
         </trans-unit>
+        <trans-unit id="Report 20751840 - Method 324943157 - NamedType 1296464462" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Queue Alert %1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISGet JQ Errors - Method SendAlertMail - NamedType SubjectLabel</note>
+        </trans-unit>
         <trans-unit id="Report 1627381114 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>HBP PSA Job PSP</source>
           <note from="Developer" annotates="general" priority="2"></note>
