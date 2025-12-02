@@ -4,6 +4,7 @@ codeunit 50057 "HISImport PSP with Budget"
     var
         CancelLabel: Label 'Canceled by User';
         ConfirmLabel: Label 'Do you want to keep the data?';
+        ConfirmImportLabel: label 'Do you want to import the data?';
     begin
         if Imp.IsEmpty then
             exit;
@@ -13,6 +14,8 @@ codeunit 50057 "HISImport PSP with Budget"
         ImpSheet.LookupMode(true);
         if ImpSheet.RunModal() = Action::LookupOK then
             DoImport := true;
+        if not Confirm(ConfirmImportLabel) then
+            DoImport := false;
 
         if not DoImport then
             if Confirm(ConfirmLabel, true) then begin
