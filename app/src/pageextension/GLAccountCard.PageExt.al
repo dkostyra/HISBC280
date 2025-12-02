@@ -38,6 +38,20 @@ pageextension 50005 HISGLAccountCard extends "G/L Account Card"
 
                 field(HISEffortTypeCode; Rec.HISEffortTypeCode) { ApplicationArea = All; }
             }
+            group(HISConsolidation)
+            {
+                Caption = 'Hörmann Consolidation';
+                field(HISConsolidationDebitAccount; Rec.HISConsolidationDebitAccount)
+                {
+                    ApplicationArea = All;
+                }
+                field(HISConsolidationCreditAccount; Rec.HISConsolidationCreditAccount)
+                {
+                    ApplicationArea = All;
+                }
+                field(HISGroupAccount; Rec.HISGroupAccount)
+                { ApplicationArea = All; }
+            }
         }
     }
 }
