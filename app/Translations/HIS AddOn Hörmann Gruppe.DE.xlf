@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
   <file datatype="xml" source-language="en-US" target-language="de-DE" original="HIS AddOn Hörmann Gruppe.g.xlf">
     <body>
@@ -6405,6 +6405,486 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISInsuranceTextLine - Field Text - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 579604574 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Application Entry Correction</source>
+          <target>Artikelpostenkorrektur Ausgleich</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Appl. Entry Corr. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 579604574 - Field 2153229083 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cost Application</source>
+          <target>Ausgleich Lagerwert reguliert</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Appl. Entry Corr. - Field Cost Application - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 579604574 - Field 207956542 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Created By User</source>
+          <target>Erstellt von Benutzer</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Appl. Entry Corr. - Field Created By User - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 579604574 - Field 1407200743 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Creation Date</source>
+          <target>Erstellungsdatum</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Appl. Entry Corr. - Field Creation Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 579604574 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry No.</source>
+          <target>Lfd. Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Appl. Entry Corr. - Field Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 579604574 - Field 3749156702 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Beschreibung Korrektur</source>
+          <target>Beschreibung Korrektur</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Appl. Entry Corr. - Field HISCorrection Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 579604574 - Field 1002388589 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Inbound Item Entry No.</source>
+          <target>Eingeh. Artikelposten Lfd. Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Appl. Entry Corr. - Field Inbound Item Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 579604574 - Field 2684044605 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Ledger Entry No.</source>
+          <target>Artikelposten Lfd. Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Appl. Entry Corr. - Field Item Ledger Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 579604574 - Field 2151862291 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Modified By User</source>
+          <target>Zuletzt geändert von Benutzer</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Appl. Entry Corr. - Field Last Modified By User - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 579604574 - Field 2626717425 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Modified Date</source>
+          <target>Datum der letzten Änderung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Appl. Entry Corr. - Field Last Modified Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 579604574 - Field 1696115497 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Outbound Entry is Updated</source>
+          <target>Ausgehender Posten ist aktualisiert</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Appl. Entry Corr. - Field Outbound Entry is Updated - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 579604574 - Field 4223502390 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Outbound Item Entry No.</source>
+          <target>Ausgeh. Artikelposten Lfd. Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Appl. Entry Corr. - Field Outbound Item Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 579604574 - Field 1093727808 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Output Completely Invd. Date</source>
+          <target>FA-Istmeld. komplett fakt. am</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Appl. Entry Corr. - Field Output Completely Invd. Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 579604574 - Field 3710982960 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posting Date</source>
+          <target>Buchungsdatum</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Appl. Entry Corr. - Field Posting Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 579604574 - Field 2704404533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quantity</source>
+          <target>Menge</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Appl. Entry Corr. - Field Quantity - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 579604574 - Field 2273691060 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transferred-from Entry No.</source>
+          <target>Umgelagert von Lfd. Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Appl. Entry Corr. - Field Transferred-from Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Ledger Entry Correction</source>
+          <target>Artikelpostenkorrektur</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 3960738913 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Applied Entry to Adjust</source>
+          <target>Ausgegl. Posten regul.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Applied Entry to Adjust - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 992172044 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Applies-to Entry</source>
+          <target>Ausgleich mit Lfd. Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Applies-to Entry - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 3532935625 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Area</source>
+          <target>Bereich</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Area - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 576768657 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Assemble to Order</source>
+          <target>Auftragsmontage</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Assemble to Order - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 3045335507 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Completely Invoiced</source>
+          <target>Komplett fakturiert</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Completely Invoiced - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 3083748138 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correction</source>
+          <target>Korrektur</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Correction - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 284764054 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Country/Region Code</source>
+          <target>Länder-/Regionscode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Country/Region Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 146262770 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Derived from Blanket Order</source>
+          <target>Übern. von Rahmenauftr./-best.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Derived from Blanket Order - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <target>Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 3322554545 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dimension Set ID</source>
+          <target>Dimensionssatz-ID</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Dimension Set ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 580412389 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document Date</source>
+          <target>Belegdatum</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Document Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 2480638018 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document Line No.</source>
+          <target>Belegzeilennr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Document Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 486908828 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document No.</source>
+          <target>Belegnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Document No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 2363328873 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document Type</source>
+          <target>Belegart</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Document Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 121744499 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Drop Shipment</source>
+          <target>Direktlieferung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Drop Shipment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry No.</source>
+          <target>Lfd. Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 149522872 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry Type</source>
+          <target>Postenart</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Entry Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 3814925297 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry/Exit Point</source>
+          <target>Hafen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Entry/Exit Point - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 1579714849 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Expiration Date</source>
+          <target>Ablaufdatum</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Expiration Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 1527563463 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>External Document No.</source>
+          <target>Externe Belegnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field External Document No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 1303377601 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Global Dimension 1 Code</source>
+          <target>Globaler Dimensionscode 1</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Global Dimension 1 Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 1337243520 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Global Dimension 2 Code</source>
+          <target>Globaler Dimensionscode 2</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Global Dimension 2 Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 3749156702 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Beschreibung Korrektur</source>
+          <target>Beschreibung Korrektur</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field HISCorrection Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 629385458 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invoiced Quantity</source>
+          <target>Fakturierte Menge</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Invoiced Quantity - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 1037119892 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Category Code</source>
+          <target>Artikelkategoriencode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Item Category Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 568743302 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item No.</source>
+          <target>Artikelnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Item No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 3948462483 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Reference No.</source>
+          <target>Artikelreferenz-Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Item Reference No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 392666526 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Tracking</source>
+          <target>Artikelverfolgung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Item Tracking - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 1908272084 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Project No.</source>
+          <target>Projektnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Job No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 316231152 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Project Purchase</source>
+          <target>Projekteinkauf</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Job Purchase - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 561421623 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Project Task No.</source>
+          <target>Projektaufgabennr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Job Task No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 2515859609 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Invoice Date</source>
+          <target>Letztes Rechnungsdatum</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Last Invoice Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 2161572060 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Location Code</source>
+          <target>Lagerortcode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Location Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 1482668068 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Lot No.</source>
+          <target>Chargennr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Lot No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 1351594800 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. Series</source>
+          <target>Nummernserie</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field No. Series - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 1986218713 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Catalog</source>
+          <target>Katalog</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Nonstock - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 4259830144 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open</source>
+          <target>Offen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Open - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 176518433 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Order Line No.</source>
+          <target>Auftrags-/Bestellzeilennr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Order Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 2202932243 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Order No.</source>
+          <target>Bestellnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Order No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 1340654506 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Order Type</source>
+          <target>Auftragsart</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Order Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 1606362928 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Originally Ordered No.</source>
+          <target>Urspr. Nr. (Auftrag)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Originally Ordered No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 3167944759 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Originally Ordered Var. Code</source>
+          <target>Urspr. Variantencode (Auftrag)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Originally Ordered Var. Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 4089394676 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Out-of-Stock Substitution</source>
+          <target>Ersatz da nicht am Lager</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Out-of-Stock Substitution - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 4240543679 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Package No.</source>
+          <target>Paketnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Package No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 629037869 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Positive</source>
+          <target>Positiv</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Positive - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 3710982960 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posting Date</source>
+          <target>Buchungsdatum</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Posting Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 598040673 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Prod. Order Comp. Line No.</source>
+          <target>FA-Komponentenzeilennr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Prod. Order Comp. Line No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 1161320773 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchasing Code</source>
+          <target>Einkaufscode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Purchasing Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 806193894 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. per Unit of Measure</source>
+          <target>Menge pro Einheit</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Qty. per Unit of Measure - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 2704404533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quantity</source>
+          <target>Menge</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Quantity - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 2367056265 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Remaining Quantity</source>
+          <target>Restmenge</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Remaining Quantity - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 1576505637 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Return Reason Code</source>
+          <target>Reklamationsgrundcode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Return Reason Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 47037625 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Serial No.</source>
+          <target>Seriennummer</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Serial No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 3163791289 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipped Qty. Not Returned</source>
+          <target>Nicht rückgelieferte Liefermenge</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Shipped Qty. Not Returned - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 2259420277 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shpt. Method Code</source>
+          <target>Liefermethodencode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Shpt. Method Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 1882905478 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source No.</source>
+          <target>Herkunftsnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Source No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 1753214751 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Source Type</source>
+          <target>Herkunftsart</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Source Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 1267997203 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transaction Specification</source>
+          <target>Transaktionsspezifikation</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Transaction Specification - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 3773776616 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transaction Type</source>
+          <target>Transaktionsart</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Transaction Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 3193866272 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transport Method</source>
+          <target>Verkehrszweig</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Transport Method - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 2385270358 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit of Measure Code</source>
+          <target>Einheitencode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Unit of Measure Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 3450651614 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Variant Code</source>
+          <target>Variantencode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Variant Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3458398728 - Field 3135432252 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Warranty Date</source>
+          <target>Garantiedatum</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISItem Ledger Entry Corr. - Field Warranty Date - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1101887636 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job automatic Dimension Mapping</source>
           <target>Projekt automatische Dimensionszuweisung</target>
@@ -6548,6 +7028,78 @@
           <target>Arbeitsstatus</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISJob Budget Change Log - Field Work Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 210097132 - Field 3997336476 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company Name</source>
+          <target>Mandantenname</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJob Queue Log - Field Company Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 210097132 - Field 6461729 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Earliest Start Date/Time</source>
+          <target>Früheste(s) Startdatum/-uhrzeit</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJob Queue Log - Field Earliest Start Date/Time - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 210097132 - Field 1627640004 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry Date</source>
+          <target>Eintragsdatum</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJob Queue Log - Field Entry Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 210097132 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry No.</source>
+          <target>yLfd. Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJob Queue Log - Field Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 210097132 - Field 3218249667 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry Time</source>
+          <target>Eingabezeit</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJob Queue Log - Field Entry Time - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 210097132 - Field 1476062623 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Error Text</source>
+          <target>Fehlertext</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJob Queue Log - Field Error Text - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 210097132 - Field 3333605940 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Queue Description</source>
+          <target>Aufgabenwarteschlangenbeschreibung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJob Queue Log - Field Job Queue Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 210097132 - Field 2884694741 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Queue ID</source>
+          <target>Aufgabenwarteschlange ID</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJob Queue Log - Field Job Queue ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 210097132 - Field 1200913210 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Link to Database</source>
+          <target>Link zur Datenbank</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJob Queue Log - Field Link to Database - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 210097132 - Field 3711240756 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Object ID</source>
+          <target>Objekt-ID</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJob Queue Log - Field Object ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 210097132 - Field 1085746399 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Object Type</source>
+          <target>Objekttyp</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJob Queue Log - Field Object Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 210097132 - Field 513339096 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Status</source>
+          <target>Status</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISJob Queue Log - Field Status - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4005310709 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Shipment Pallet Line</source>
@@ -7899,17 +8451,35 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field GK-Zuschlag Stunden - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 4163297045 - Field 619142770 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Hierarchy 1</source>
+          <target>Hierarchie 1</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Hierarchy1 - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4163297045 - Field 963795108 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Hierarchy1 Description</source>
           <target>Hierarchie 1 Beschreibung</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Hierarchy1 Description - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 4163297045 - Field 3001020215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Hierarchy 2</source>
+          <target>Hierarchie 2</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Hierarchy2 - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4163297045 - Field 774367981 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Hierarchy2 Description</source>
           <target>Hierarchie 2 Beschreibung</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Hierarchy2 Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4163297045 - Field 2200046723 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Indentation</source>
+          <target>Einrückung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Indentation - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4163297045 - Field 171145402 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Index</source>
@@ -7928,6 +8498,12 @@
           <target>IntSortH2</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field IntSortH2 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4163297045 - Field 2976087718 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>IntSortH3</source>
+          <target>IntSortH3</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field IntSortH3 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4163297045 - Field 4075926761 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Kostenstelle</source>
@@ -7970,6 +8546,12 @@
           <target>Hauptsortierung</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Parent Sorting - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4163297045 - Field 2758426634 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Position No.</source>
+          <target>Positionsnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Position No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 4163297045 - Field 2629670011 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Projektnummer</source>
@@ -11660,6 +12242,18 @@
           <target>Es wurde kein Reisekostenmitarbeiter mit %1 %2 gefunden.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISTimeSheetTravelExpensesMgt - NamedType C_KVS_NoTEEmplFoundErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2928581821 - Method 1665861916 - NamedType 289760879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posten Restmenge %1, Status offen: %2</source>
+          <target>Posten Restmenge %1, Status offen: %2</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISTMP Item ledger Entry Corr  - Method OnRun - NamedType ItemLedgCorrLabel</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2928581821 - Method 1665861916 - NamedType 2621429602" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posten gelöscht</source>
+          <target>Posten gelöscht</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISTMP Item ledger Entry Corr  - Method OnRun - NamedType ItemApplEntryCorrLabel</note>
         </trans-unit>
         <trans-unit id="Codeunit 3347742361 - Method 3310093446 - NamedType 2020408937" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ending Date must be given in Codeunit 50047.</source>
@@ -18543,6 +19137,42 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISFixedAssetBookValueAdv - Control StartingDateFld - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 20751840 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Get JobQueue Errors</source>
+          <target>Aufgabenwarteschlange prüfen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISGet JQ Errors - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 20751840 - NamedType 925442252" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Queue terminated with Error</source>
+          <target>Aufgabenwarteschlange mit Fehlern gestoppt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISGet JQ Errors - NamedType txtError</note>
+        </trans-unit>
+        <trans-unit id="Report 20751840 - NamedType 3511255046" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Recurring Job has Status Finished</source>
+          <target>Wiederkehrendes Projekt hat Status Beendet</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISGet JQ Errors - NamedType txtFinished</note>
+        </trans-unit>
+        <trans-unit id="Report 20751840 - NamedType 688757266" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Recurring Job was set to On Hold</source>
+          <target>Wiederkehrendes Projekt wurde auf Status Abwarten gesetzt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISGet JQ Errors - NamedType txtOnHold</note>
+        </trans-unit>
+        <trans-unit id="Report 20751840 - NamedType 1596628237" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job has Status In Process</source>
+          <target>Projekt hat Status In Arbeits</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISGet JQ Errors - NamedType txtProcess</note>
+        </trans-unit>
+        <trans-unit id="Report 20751840 - Method 324943157 - NamedType 1296464462" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Queue Alert %1</source>
+          <target>Job Queue Warnung %1</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISGet JQ Errors - Method SendAlertMail - NamedType SubjectLabel</note>
+        </trans-unit>
         <trans-unit id="Report 1627381114 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>HBP PSA Job PSP</source>
           <target>HBP PSA Projekt PSP</target>
@@ -21632,6 +22262,12 @@
           <target>Freigeben</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISGSGInboundOrder - Action HISRelease - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1873780934 - Action 2944528437 - Method 1377591017 - NamedType 4167538212" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1873780934">
+          <source>Cannot release order before the project has been created/updated.</source>
+          <target>Der Auftrag kann nicht freigegeben werden bevor das Projekt erstellt/aktualisiert wurde.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISGSGInboundOrder - Action HISRelease - Method OnAction - NamedType CanNotReleaseError</note>
         </trans-unit>
         <trans-unit id="PageExtension 1730000862 - Action 3975927973 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2912733748">
           <source>KWP Import</source>
@@ -28665,17 +29301,17 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchasesPayablesSetup - Field HISCrPurchRetOPermRoleID - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 215911584 - Field 2506804744 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
-          <source>Ask if Document Capture Description in Document is changed.</source>
-          <target>Abfrage, wenn Beschreibung geändert wird, die aus Document Capture kommt.</target>
+        <trans-unit id="TableExtension 215911584 - Field 2621251418 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
+          <source>Not ask if Document Capture Description in Document is changed.</source>
+          <target>Nicht nachfragen, wenn die Document Capture Beschreibung im Beleg sich ändert. </target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchasesPayablesSetup - Field HISDC Description Confirmation - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchasesPayablesSetup - Field HISDC No Description Confirm. - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="TableExtension 215911584 - Field 2506804744 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
-          <source>DC Description Confirmation</source>
-          <target>Abfrage Änderung DC Beschreibung </target>
+        <trans-unit id="TableExtension 215911584 - Field 2621251418 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
+          <source>DC No Description Confirmation</source>
+          <target>DC Keine Bestätigung bei Änderung Beschreibung</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchasesPayablesSetup - Field HISDC Description Confirmation - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchasesPayablesSetup - Field HISDC No Description Confirm. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 215911584 - Field 3969990891 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3921990236">
           <source>Dummy Vendor No.</source>
@@ -29216,6 +29852,18 @@
           <target>Zahlungsinfotext auf Rechnung drucken</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSalesReceivablesSetup - Field HISPrintPaymInfoonSalesInv - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 755483014 - Field 2028136312 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4145206282">
+          <source>Choose origin of Salesperson for Invoices created from Job Payment Plan</source>
+          <target>Wählen Sie die Herkunft des Verkäufers bei Rechnungen, die aus dem Zahlplan generiert werden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSalesReceivablesSetup - Field HISSalesperson Assignment - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 755483014 - Field 2028136312 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4145206282">
+          <source>Salesperson Assignment</source>
+          <target>Zuordnung Verkäufer</target>
+          <note from="Developer" annotates="general" priority="2">Verkäufer Zuweisung</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSalesReceivablesSetup - Field HISSalesperson Assignment - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 755483014 - Field 898343911 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4145206282">
           <source>Set Assigned User ID Reminder Header</source>
@@ -31334,54 +31982,6 @@
           <target>Budgetzeilen mit unterschiedlichen Lieferorten können nicht in einem Schritt erstellt werden. Bitte benutzen Sie die Funktion für jeden Lieferort</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISPSACreatePurchaseDocFromPSP - Change KVSPSA Job Budget Line - Method OnAfterPreDataItem - NamedType UseActionPerShippingLociationErr</note>
-        </trans-unit>
-        <trans-unit id="Table 4163297045 - Field 619142770 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Hierarchy 1</source>
-          <target state="new"></target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Hierarchy1 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 4163297045 - Field 3001020215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Hierarchy 2</source>
-          <target state="new"></target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Hierarchy2 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 4163297045 - Field 2200046723 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Indentation</source>
-          <target state="new"></target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Indentation - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 4163297045 - Field 2976087718 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>IntSortH3</source>
-          <target state="new"></target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field IntSortH3 - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 4163297045 - Field 2758426634 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Position No.</source>
-          <target state="new"></target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISK-NAV Import PSP - Field Position No. - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1873780934 - Action 2944528437 - Method 1377591017 - NamedType 4167538212" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1873780934">
-          <source>Cannot release order before the project has been created/updated.</source>
-          <target>Der Auftrag kann nicht freigegeben werden bevor das Projekt erstellt/aktualisiert wurde.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISGSGInboundOrder - Action HISRelease - Method OnAction - NamedType CanNotReleaseError</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 755483014 - Field 2028136312 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4145206282">
-          <source>Choose origin of Salesperson for Invoices created from Job Payment Plan</source>
-          <target state="new"></target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSalesReceivablesSetup - Field HISSalesperson Assignment - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="TableExtension 755483014 - Field 2028136312 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4145206282">
-          <source>Salesperson Assignment</source>
-          <target state="new"></target>
-          <note from="Developer" annotates="general" priority="2">Verkäufer Zuweisung</note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISSalesReceivablesSetup - Field HISSalesperson Assignment - Property Caption</note>
         </trans-unit>
       </group>
     </body>

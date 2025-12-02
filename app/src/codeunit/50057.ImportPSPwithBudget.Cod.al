@@ -54,7 +54,7 @@ codeunit 50057 "HISImport PSP with Budget"
             CurrLevel := 0;
             CurrH1 := Imp.IntSortH1;
             CurrH2 := Imp.IntSortH2;
-            NextPSPPosNo := 1;
+            //NextPSPPosNo := 1;
             if CurrH1 <> 0 then
                 InsertPSPSumBegin(1);
             if CurrH2 <> 0 then
@@ -132,7 +132,7 @@ codeunit 50057 "HISImport PSP with Budget"
         NewH2: Integer;
         NextBudgetEntryNo: Integer;
         NextPSPLineNo: Integer;
-        NextPSPPosNo: Integer;
+        //NextPSPPosNo: Integer;
         PspProcessingLbl: Label 'Creating PSP #####1';
         WorkPackageNotFoundLbl: Label 'Workpackage %1 not found';
         CurrAPCode: Text[50];
@@ -348,7 +348,7 @@ codeunit 50057 "HISImport PSP with Budget"
             PSPLine.Validate(Quantity, Round(PSPLine.Quantity, 1));
         PSPLine.Indentation := CurrLevel + 1;
         PSPLine.Insert(true);
-        NextPSPPosNo += 1;
+        //NextPSPPosNo += 1;
     end;
 
     local procedure InsertPSPSumBegin(pLevel: Integer)
@@ -380,7 +380,7 @@ codeunit 50057 "HISImport PSP with Budget"
             PSPLine.Validate(PSPStatus, PSPLine.PSPStatus::Open);
 
         PSPLine.Insert(true);
-        NextPSPPosNo := 1;
+        //NextPSPPosNo := 1;
     end;
 
     local procedure InsertPSPSumEnd(pLevel: Integer)
@@ -424,8 +424,8 @@ codeunit 50057 "HISImport PSP with Budget"
     local procedure SortImport()
     var
         WorkPackageLoc: Record "KVSPSAWork Package";
-        CurrParentSort: Code[10];
-        CurrSort: Code[10];
+        //CurrParentSort: Code[10];
+        //CurrSort: Code[10];
         CurrWorkPackage: Code[20];
         PosStr: Code[20];
         PosPos: Integer;

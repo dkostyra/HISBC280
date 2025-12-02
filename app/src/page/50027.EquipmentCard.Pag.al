@@ -368,6 +368,7 @@ page 50027 "HISEquipment Card"
                 field("Contract monthly rate"; Rec."Contract monthly rate") { }
                 field("Contract Begin Date"; Rec."Contract Begin Date") { }
                 field("Contract Ending Date"; Rec."Contract Ending Date") { }
+                field("Contract actual Ending Date"; Rec."Contract actual Ending Date") { }
                 field("Contract Latest Termination"; Rec."Contract Latest Termination") { }
                 field("Contract Latest Term. Date"; Rec."Contract Latest Term. Date") { }
                 field("Contract running Time"; Rec."Contract running Time") { }
