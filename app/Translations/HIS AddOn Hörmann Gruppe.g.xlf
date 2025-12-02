@@ -9473,6 +9473,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISImport PSP with Budget - Method OnRun - NamedType ConfirmLabel</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1547825525 - Method 1665861916 - NamedType 837487019" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to import the data?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISImport PSP with Budget - Method OnRun - NamedType ConfirmImportLabel</note>
+        </trans-unit>
         <trans-unit id="Codeunit 327213233 - Method 47526166 - NamedType 1344113443" size-unit="char" translate="yes" xml:space="preserve">
           <source>Supplement Number %1 is already present. Do you want to overwrite existing PSP Lines? Otherwise, new PSP Lines or Budget Lines will be added.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -10203,15 +10208,10 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISTimeSheetTravelExpensesMgt - NamedType C_KVS_NoTEEmplFoundErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2928581821 - Method 1665861916 - NamedType 289760879" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 547435309 - Method 3139913691 - NamedType 289760879" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posten Restmenge %1, Status offen: %2</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISTMP Item ledger Entry Corr  - Method OnRun - NamedType ItemLedgCorrLabel</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2928581821 - Method 1665861916 - NamedType 2621429602" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Posten gelöscht</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISTMP Item ledger Entry Corr  - Method OnRun - NamedType ItemApplEntryCorrLabel</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISTMP Item ledger Entry Corr - Method PurchItemApplyCorr - NamedType ItemLedgCorrLabel</note>
         </trans-unit>
         <trans-unit id="Codeunit 3347742361 - Method 3310093446 - NamedType 2020408937" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ending Date must be given in Codeunit 50047.</source>
@@ -18538,6 +18538,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISGeneralLedgerSetup - Control HISNumberingGrp - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 649497368 - Control 1391270372 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4219821699">
+          <source>Hörmann Consolidation</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISGLAccountCard - Control HISConsolidation - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 649497368 - Control 4289121253 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4219821699">
           <source>Job Reporting</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -18632,6 +18637,11 @@
           <source>Release has been cancelled.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISItemCard - Change KVSKBAFinishItemMaintenance - Method OnBeforeAction - NamedType ReleaseCancelledErr</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 4194216884 - Action 404117143 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3595318222">
+          <source>EK-Storno korrigieren</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISItemLedgerEntries - Action HISProcessEntry - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 643312015 - Action 825008041 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
           <source>EPlan Import Worksheet</source>
@@ -20978,10 +20988,25 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGenProductPostingGroup - Field HISUseIndirectCostPerc - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 1836661140 - Field 3877843472 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4274826855">
+          <source>Consolidation credit account</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGLAccount - Field HISConsolidationCreditAccount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1836661140 - Field 3574611537 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4274826855">
+          <source>Consolidation debit account</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGLAccount - Field HISConsolidationDebitAccount - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 1836661140 - Field 1465452597 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4274826855">
           <source>Effort Type Code</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGLAccount - Field HISEffortTypeCode - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1836661140 - Field 87746392 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4274826855">
+          <source>Group account</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGLAccount - Field HISGroupAccount - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2330082382 - Field 2117264385 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1724765383">
           <source>Job Time Journal Template Name</source>

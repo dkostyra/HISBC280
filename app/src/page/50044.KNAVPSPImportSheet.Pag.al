@@ -14,10 +14,49 @@ page 50044 HISKNAVPSPImportSheet
         {
             repeater(General)
             {
-                field(Arbeitspaketcode; Rec.Arbeitspaketcode) { }
+                field(Arbeitspaketcode; Rec.Arbeitspaketcode)
+                {
+                    Lookup = true;
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        WorkPackage: record "KVSPSAWork Package";
+                        WorkPackageList: Page "KVSPSAWork Packages";
+                    begin
+                        WorkPackageList.LookupMode(true);
+                        if WorkPackageList.RunModal() = Action::LookupOK then begin
+                            WorkPackageList.GetRecord(WorkPackage);
+                            Rec.Arbeitspaketcode := WorkPackage.Code;
+                            Rec.Modify();
+                        end;
+
+                    end;
+                }
                 field(Beschreibung; Rec.Beschreibung) { }
                 field(Budgetart; Rec.Budgetart) { }
-                field(Budgetzeile; Rec.Budgetzeile) { }
+                field(Budgetzeile; Rec.Budgetzeile)
+                {
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        BudgetLine: Record "KVSPSA Job Budget Line";
+                        PSPHeader: Record KVSPSAJobPSPHeader;
+                        BudgetList: Page "KVSPSAPSP Budget Lines";
+                    begin
+                        PSPHeader.SetRange("Job No.", Rec.Projektnummer);
+                        if PSPHeader.FindLast() then begin
+                            BudgetLine.SetRange("Job No.", PSPHeader."Job No.");
+                            BudgetLine.SetRange("Version No.", PSPHeader."Version No.");
+                            BudgetLine.SetRange("Work Package Code", Rec.Arbeitspaketcode);
+                            BudgetLine.SetRange(Type, Rec.Budgetart);
+                            BudgetList.SetTableView(BudgetLine);
+                            BudgetList.LookupMode(true);
+                            if BudgetList.RunModal() = Action::LookupOK then
+                                BudgetList.GetRecord(BudgetLine);
+                            Rec.Budgetzeile := BudgetLine."No.";
+                            Rec.Modify();
+                        end;
+
+                    end;
+                }
                 field(DecSort; Rec.DecSort)
                 {
                     Visible = false;

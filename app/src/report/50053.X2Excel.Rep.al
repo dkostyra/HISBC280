@@ -50,14 +50,14 @@ report 50053 HISX2Excel
                         Row := 6;
                     NextColumn := 1;
                     SetHeadlines();
+                    if ((StrPos(ExMapHeader."View Formula", '%1') <> 0) and (ParameterValue = '')) then
+                        Error('Bitte Parameterwert angeben');
+                    if ((StrPos(ExMapHeader."View Formula", '%2') <> 0) and (ParameterValue2 = '')) then
+                        Error('Bitte Parameterwert 2 angeben');
+                    if ((StrPos(ExMapHeader."View Formula", '%6') <> 0) and (DateFilterText = '')) then
+                        Error('Bitte Datumsfilter angeben');
+                    PeriodFilterText := GetPeriodFilterText();
                 end;
-                if ((StrPos(ExMapHeader."View Formula", '%1') <> 0) and (ParameterValue = '')) then
-                    Error('Bitte Parameterwert angeben');
-                if ((StrPos(ExMapHeader."View Formula", '%2') <> 0) and (ParameterValue2 = '')) then
-                    Error('Bitte Parameterwert 2 angeben');
-                if ((StrPos(ExMapHeader."View Formula", '%6') <> 0) and (DateFilterText = '')) then
-                    Error('Bitte Datumsfilter angeben');
-                PeriodFilterText := GetPeriodFilterText();
             end;
 
             trigger OnAfterGetRecord()
