@@ -366,14 +366,9 @@ codeunit 50168 HISHandymanMgt
         WorkTypeMapping: Record HISHandymanWorkTypeMapping;
         JobJnlPostLine: Codeunit "Job Jnl.-Post Line";
     begin
-        if InternalOrder then begin
-            GlobalHandymanAddinSettings.Get();
-            GetJobPSPLine(JobPSPLine, Job."No.", GlobalHandymanAddinSettings.HISWorkTypeTravelKilometer, InboundOrderHeader, false, InternalOrder);
-        end
-        else begin
-            WorkTypeMapping.Get(CopyStr(InbOrderSalarycode.SalaryCode, 1, MaxStrLen(WorkTypeMapping."Work Type")));
-            GetJobPSPLine(JobPSPLine, Job."No.", WorkTypeMapping."Work Package", InboundOrderHeader, false, InternalOrder);
-        end;
+        GlobalHandymanAddinSettings.Get();
+        WorkTypeMapping.Get(CopyStr(InbOrderSalarycode.SalaryCode, 1, MaxStrLen(WorkTypeMapping."Work Type")));
+        GetJobPSPLine(JobPSPLine, Job."No.", WorkTypeMapping."Work Package", InboundOrderHeader, false, InternalOrder);
 
         JobJournalLine.Init();
         JobJournalLine."Entry Type" := JobJournalLine."Entry Type"::Usage;
