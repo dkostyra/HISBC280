@@ -65,6 +65,9 @@ report 50017 "HISGet JQ Errors"
                    StrPos(UpperCase(Company.Name), 'VORLAGE') <> 0]
                 then
                     CurrReport.Skip();
+
+                if UpperCase(Company.Name) <> UpperCase('Hörmann Warnsysteme') then
+                    CurrReport.Skip();
             end;
         }
     }
@@ -164,36 +167,36 @@ report 50017 "HISGet JQ Errors"
     local procedure SendAlertMail(pJQEntry: Record "Job Queue Entry"; pJQCat: Record "Job Queue Category")
     var
         ActiveSession: Record "Active Session";
-        eMail: Codeunit Email;
-        Mail: Codeunit "Email Message";
+        EMail: Codeunit Email;
+        EmailMessage: Codeunit "Email Message";
         MessageText: Text;
-        Databasename: Text;
-        Subject: Text[250];
+        SubjectText: Text[250];
         SubjectLabel: Label 'Job Queue Alert %1';
+        Link: text;
     begin
         ActiveSession.SetRange("Server Instance ID", ServiceInstanceId());
         ActiveSession.SetRange("Session ID", SessionId());
         ActiveSession.FindFirst();
 
-        MessageText := ActiveSession."Server Computer Name" + ' ' + ActiveSession."Database Name" + ' ' + Company.Name + ' ' +
-                       pJQEntry."Object Caption to Run" + ' ' +
-                       Format(pJQEntry."Object Type to Run") + ' ' +
-                       Format(pJQEntry."Object ID to Run") + ' failed: ';
+        // Link erzeugen
+        Link := GetUrl(CurrentClientType, Company.Name, OBJECTTYPE::Page, 672, pJQEntry, true);
+        SubjectText := CopyStr(StrSubstNo(SubjectLabel, Company.Name), 1, MaxStrLen(SubjectText));
+        pJQEntry.CalcFields("Object Caption to Run");
 
-        MessageText := MessageText + pJQEntry."Error Message";
+        // HTML aufbauen
+        MessageText :=
+            '<html>' +
+            '  <body style="font-family:Segoe UI, sans-serif;">' +
+            '    <h3>Fehler in der Job Queue</h3>' +
+            '    <p>Database ' + ActiveSession."Database Name" + ' ' + Company.Name + '</p>' +
+            '    <p>Objekt ' + pJQEntry."Object Caption to Run" + ' ' + Format(pJQEntry."Object Type to Run") + ' ID: ' + Format(pJQEntry."Object ID to Run") + '</p>' +
+            '    <p><b>Meldung:</b> ' + Format(pJQEntry."Error Message") + '</p>' +
+            '    <p>Öffnen in Business Central:</p>' +
+            '    <p><a href="' + Link + '">Job Queue Eintrag öffnen</a></p>' +
+            '  </body>' +
+            '</html>';
 
-        Databasename := ActiveSession."Database Name" + ' - ' + ActiveSession."Server Computer Name";
-        Subject := CopyStr(StrSubstNo(SubjectLabel, Company.Name), 1, MaxStrLen(Subject));
-        IF StrPos(pJQCat."HISSend Alert to E-Mail", ';') = 0 then
-            Mail.Create(pJQCat."HISSend Alert to E-Mail", Subject, MessageText)
-        else begin
-            pJQCat."HISSend Alert to E-Mail" := ConvertStr(pJQCat."HISSend Alert to E-Mail", ';', ',');
-            Mail.Create(SelectStr(1, pJQCat."HISSend Alert to E-Mail"), Subject, MessageText);
-            Mail.AddRecipient(Enum::"Email Recipient Type"::"To", SelectStr(2, pJQCat."HISSend Alert to E-Mail"));
-            Mail.AppendToBody(GetUrl(CurrentClientType, Company.Name, OBJECTTYPE::Page, 672));
-        end;
-        eMail.Send(Mail);
-
+        EmailMessage.Create(pJQCat."HISSend Alert to E-Mail", SubjectText, MessageText, true);
+        Email.Send(EmailMessage, Enum::"Email Scenario"::Default);
     end;
 }
-

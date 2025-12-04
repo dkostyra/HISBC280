@@ -254,7 +254,7 @@ codeunit 50602 "HISTMP Item ledger Entry Corr"
                                     HISItemLedfEntryCorr.Init();
                                     HISItemLedfEntryCorr.TransferFields(ItemLedgEntryCorr);
                                     HISItemLedfEntryCorr."HISCorrection Description" := Strsubstno(ItemLedgCorrLabel, ItemLedgEntryCorr."Remaining Quantity" + (-ItemApplicationEntryDel.Quantity), true);
-                                    HISItemLedfEntryCorr.Insert();
+                                    if HISItemLedfEntryCorr.Insert() then;
 
                                     ItemLedgEntryCorr."Remaining Quantity" := ItemLedgEntryCorr."Remaining Quantity" + (-ItemApplicationEntryDel.Quantity);
                                     ItemLedgEntryCorr.Open := (ItemLedgEntryCorr."Remaining Quantity" <> 0);
@@ -284,7 +284,7 @@ codeunit 50602 "HISTMP Item ledger Entry Corr"
                         HISItemLedfEntryCorr.Init();
                         HISItemLedfEntryCorr.TransferFields(ItemLedgEntry);
                         HISItemLedfEntryCorr."HISCorrection Description" := Strsubstno(ItemLedgCorrLabel, 0, false);
-                        HISItemLedfEntryCorr.Insert();
+                        if HISItemLedfEntryCorr.Insert() then;
 
                         ItemLedgEntry."Remaining Quantity" := ItemLedgEntry.Quantity - (ItemApplicationEntry.Quantity);
                         ItemLedgEntry.Open := (ItemLedgEntry."Remaining Quantity" <> 0);
