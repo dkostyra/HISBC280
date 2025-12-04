@@ -1,17 +1,10 @@
 report 50017 "HISGet JQ Errors"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-19  stw     802          created
-    //                 DAKO    HIS124       Send Mail
-
     Caption = 'Get JobQueue Errors';
     ProcessingOnly = true;
     UseRequestPage = false;
     UsageCategory = ReportsAndAnalysis;
+    ApplicationArea = All;
 
     dataset
     {
@@ -66,8 +59,6 @@ report 50017 "HISGet JQ Errors"
                 then
                     CurrReport.Skip();
 
-                if UpperCase(Company.Name) <> UpperCase('Hörmann Warnsysteme') then
-                    CurrReport.Skip();
             end;
         }
     }
