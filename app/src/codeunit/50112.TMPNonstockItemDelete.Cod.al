@@ -1,6 +1,5 @@
 codeunit 50112 "HISTMPNonstock Item Delete"
 {
-
     trigger OnRun()
     var
         NonstockItem: Record "Nonstock Item";
