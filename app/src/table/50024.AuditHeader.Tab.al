@@ -681,6 +681,10 @@ table 50024 "HISAudit Header"
             MaintainSqlIndex = false;
             SumIndexFields = Rating;
         }
+        key(Key4; Date)
+        {
+
+        }
     }
 
     trigger OnInsert()

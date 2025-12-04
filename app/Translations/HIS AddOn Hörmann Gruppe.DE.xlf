@@ -18603,6 +18603,24 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISDelete ZDE-Header - ReportDataItem KVSPSAZDEHeader - Method OnPreDataItem - NamedType ConfDeletionLabel</note>
         </trans-unit>
+        <trans-unit id="Report 3952057423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delete Audits</source>
+          <target>Audits löschen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDeleteAudits - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 3952057423 - NamedType 3751008792" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delete Records in Filter %1?</source>
+          <target>Datensätze im Filter %1 löschen?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDeleteAudits - NamedType ConfirmLabel</note>
+        </trans-unit>
+        <trans-unit id="Report 3952057423 - NamedType 4142814150" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deleting Audit No. %1</source>
+          <target>Lösche Audit Nr. %1</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISDeleteAudits - NamedType WindowLabel</note>
+        </trans-unit>
         <trans-unit id="Report 2569761224 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Directory Folder Construction management</source>
           <target>Inhaltsverzeichnis Ordner Bauleitung</target>
@@ -26342,6 +26360,12 @@
           <target>Zusätzliche HLG Projektfelder anzeigen</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISUse HLG Job Fields - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2326893307 - Field 3476547813 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
+          <source>Use Job Salesperson for Sales Documents</source>
+          <target>Projektverkäufer in Verkaufsbeleg übernehmen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISUseJobSalespersonSales - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2326893307 - Field 333030487 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
           <source>Transfers data from the previous row on New Record</source>
