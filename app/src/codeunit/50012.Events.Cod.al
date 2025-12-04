@@ -231,6 +231,24 @@ codeunit 50012 "HIS Events"
         SalesOrderPalletLine.DeleteAll();
     end;
 
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterSelltoCustomerNoOnAfterValidate, '', false, false)]
+    local procedure OnAfterSelltoCustomerNoOnAfterValidate(var SalesHeader: Record "Sales Header"; var xSalesHeader: Record "Sales Header")
+    var
+        Job: Record Job;
+        JobsSetup: Record "Jobs Setup";
+    begin
+        JobsSetup.Get();
+        if not JobsSetup.HISUseJobSalespersonSales then
+            exit;
+        if SalesHeader."KVSPSAJob No." = '' then
+            exit;
+        if not Job.Get(SalesHeader."KVSPSAJob No.") then
+            exit;
+        if Job."KVSPSASalesperson Code" = '' then
+            exit;
+        SalesHeader.Validate("Salesperson Code", Job."KVSPSASalesperson Code");
+    end;
+
     [Obsolete('Delete after correct setup of continia settings', '25.5')]
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"CSC Localization Management", OnAfterGetLocalization, '', false, false)]
     local procedure SetLocalizationIfEmptyAfterGetLocalization(var Localization: Code[50])
