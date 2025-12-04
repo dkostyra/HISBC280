@@ -168,18 +168,19 @@ report 50220 "HISTransfer Request Proposal"
         if JobInventory = 0 then
             // Case 1: No project inventory - create line without item ledger entry link and set notice
             CreateSingleTransferLine(JobBudgetLine, BudgetQuantity, false, NoProjectInventoryMsg)
-        else if JobInventory >= BudgetQuantity then
-            // Case 2: Sufficient project inventory - create line with item ledger entry link
-            CreateSingleTransferLine(JobBudgetLine, BudgetQuantity, true, '')
-        else begin
-            // Case 3: Partial project inventory - create two lines
-            // First line: Project inventory quantity with item ledger entry link
-            CreateSingleTransferLine(JobBudgetLine, JobInventory, true, '');
+        else
+            if JobInventory >= BudgetQuantity then
+                // Case 2: Sufficient project inventory - create line with item ledger entry link
+                CreateSingleTransferLine(JobBudgetLine, BudgetQuantity, true, '')
+            else begin
+                // Case 3: Partial project inventory - create two lines
+                // First line: Project inventory quantity with item ledger entry link
+                CreateSingleTransferLine(JobBudgetLine, JobInventory, true, '');
 
-            // Second line: Difference quantity without item ledger entry link
-            DifferenceQuantity := BudgetQuantity - JobInventory;
-            CreateSingleTransferLine(JobBudgetLine, DifferenceQuantity, false, '');
-        end;
+                // Second line: Difference quantity without item ledger entry link
+                DifferenceQuantity := BudgetQuantity - JobInventory;
+                CreateSingleTransferLine(JobBudgetLine, DifferenceQuantity, false, '');
+            end;
     end;
 
     local procedure CreateSingleTransferLine(BudgetLine: Record "KVSPSA Job Budget Line"; Quantity: Decimal; LinkWithItemEntry: Boolean; NoticeMessage: Text[250])
