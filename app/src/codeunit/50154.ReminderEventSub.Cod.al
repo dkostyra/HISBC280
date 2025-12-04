@@ -104,8 +104,9 @@ codeunit 50154 HISReminderEventSub
 
         // Retrieve Contact Person Info
         SalesPurchPersonCode := DocHeader."OPP Salesperson Code";
-        if SalesPurchPersonCode = '' then
-            if ReminderLevel.Get(DocHeader."Reminder Terms Code", DocHeader."Reminder Level") then
+        //if SalesPurchPersonCode = '' then
+        if ReminderLevel.Get(DocHeader."Reminder Terms Code", DocHeader."Reminder Level") then
+            IF ReminderLevel."HISAlternative Salesperson" <> '' then
                 SalesPurchPersonCode := ReminderLevel."HISAlternative Salesperson";
         MasterDoc.GetSalesPurchasePersonInformation(KVSKBAPrintSalesperson::"Salesperson Code1", SalesPurchPersonCode, '',
             DocHeader.KVSKBAAssignedUserID, SalesPurchPerson_NameLoc, SalesPurchPerson2_NameLoc,
@@ -182,5 +183,14 @@ codeunit 50154 HISReminderEventSub
                 if SalesInvoiceHeader.Get(DocumentLine."Document No.") then
                     JobNo := SalesInvoiceHeader."KVSPSAJob No.";
         end;
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Issued Reminder Header", OnAfterValidateEvent, "Customer No.", false, false)]
+    local procedure OnAfterValidateCustomerNoEvent(var Rec: Record "Issued Reminder Header"; var xRec: Record "Issued Reminder Header"; CurrFieldNo: Integer)
+    begin
+        if ReminderLevel.Get(Rec."Reminder Terms Code", Rec."Reminder Level") then
+            if ReminderLevel."HISAlternative Salesperson" <> '' then
+                Rec."OPP Salesperson Code" := ReminderLevel."HISAlternative Salesperson";
+
     end;
 }
