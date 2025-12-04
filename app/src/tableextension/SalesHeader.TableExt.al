@@ -23,6 +23,18 @@ tableextension 50011 "HISSales Header" extends "Sales Header"
         {
             TableRelation = Job."No." where(Blocked = filter(" "),
             Status = filter(<> Completed));
+            trigger OnAfterValidate()
+            var
+                JobsSetup: Record "Jobs Setup";
+                Job: Record Job;
+            begin
+                JobsSetup.Get();
+                if JobsSetup.HISUseJobSalespersonSales then
+                    if Job.Get(Rec."KVSPSAJob No.") then
+                        if Job."KVSPSASalesperson Code" <> '' then
+                            Rec.Validate("Salesperson Code", Job."KVSPSASalesperson Code");
+
+            end;
         }
         modify("Posting Date")
         {

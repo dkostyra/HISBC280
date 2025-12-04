@@ -103,6 +103,12 @@ tableextension 50055 "HISJobs Setup" extends "Jobs Setup"
             DataClassification = CustomerContent;
             TableRelation = "KVSPSAJob Template".Code;
         }
+        field(50140; HISUseJobSalespersonSales; Boolean)
+        {
+            Caption = 'Use Job Salesperson for Sales Documents';
+            DataClassification = CustomerContent;
+
+        }
         field(50500; "HISIgnoreNoSeries Job Template"; Boolean)
         {
             Caption = 'Ignore No. Series Job Template';
