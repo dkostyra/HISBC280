@@ -9,14 +9,17 @@ table 50018 "HISExcel Mapping"
         {
             Caption = 'Report No.';
             Editable = false;
+            ToolTip = 'Eindeutige Nummer des Excel-Mapping-Reports, der diese Zeile zugeordnet ist.';
         }
         field(2; Position; Integer)
         {
             Caption = 'Position';
+            ToolTip = 'Spaltennummer in der Excel-Datei. Bestimmt die Reihenfolge der Spalten beim Export/Import.';
         }
         field(3; Headline; Text[100])
         {
             Caption = 'Headline';
+            ToolTip = 'Überschrift der Spalte in der Excel-Datei. Wird als Spaltenüberschrift angezeigt.';
         }
         field(4; "Field Type"; Enum HISExcelMappingFieldType)
         {
@@ -34,22 +37,27 @@ table 50018 "HISExcel Mapping"
         field(5; Formula; Text[200])
         {
             Caption = 'Excel Calculation Formula';
+            ToolTip = 'Excel-Formel für Berechnungen in der Zelle. Verwenden Sie Excel-Syntax für mathematische Operationen.';
         }
         field(20; Bold; Boolean)
         {
             Caption = 'Bold';
+            ToolTip = 'Formatiert den Text in der Spalte fett.';
         }
         field(21; Itallic; Boolean)
         {
             Caption = 'Itallic';
+            ToolTip = 'Formatiert den Text in der Spalte kursiv.';
         }
         field(22; Underline; Boolean)
         {
             Caption = 'Underline';
+            ToolTip = 'Formatiert den Text in der Spalte unterstrichen.';
         }
         field(25; "Change Sign"; Boolean)
         {
             Caption = 'Inverse Sign';
+            ToolTip = 'Kehrt das Vorzeichen von numerischen Werten um (positiv wird negativ und umgekehrt).';
         }
         field(30; "Add Totals"; Boolean)
         {
@@ -59,20 +67,24 @@ table 50018 "HISExcel Mapping"
         field(31; "Hide Column"; Boolean)
         {
             Caption = 'Hide Column';
+            ToolTip = 'Versteckt die Spalte in der Excel-Ausgabe, aber behält die Daten für interne Berechnungen bei.';
         }
         field(40; "Decimal Conversion"; Boolean)
         {
             Caption = 'Decimal Conversion';
+            ToolTip = 'Aktiviert die Dezimalkonvertierung für numerische Werte basierend auf den Systemeinstellungen.';
         }
         field(50; "Correction Factor"; Decimal)
         {
             Caption = 'Correction Factor';
             BlankZero = true;
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Multiplikationsfaktor für numerische Werte. Beispiel: 0,01 für Umrechnung von Cent in Euro.';
         }
         field(51; "Delete Character"; Text[5])
         {
             Caption = 'Delete Character';
+            ToolTip = 'Zeichen, die aus dem Feldwert entfernt werden sollen (z.B. Leerzeichen, Sonderzeichen).';
         }
         field(100; "Source Table No."; Integer)
         {
@@ -132,6 +144,7 @@ table 50018 "HISExcel Mapping"
             Caption = 'Source Table Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Name der Quelltabelle, aus der die Daten exportiert werden.';
         }
         field(102; "Source Field No."; Integer)
         {
@@ -159,6 +172,7 @@ table 50018 "HISExcel Mapping"
             Caption = 'Source Field Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Name des Quellfeldes, aus dem die Daten exportiert werden.';
         }
         field(104; "Destination Table No."; Integer)
         {
@@ -172,6 +186,7 @@ table 50018 "HISExcel Mapping"
             Caption = 'Destination Table Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Name der Zieltabelle, in die die Daten beim Import geschrieben werden.';
         }
         field(106; "Destination Field No."; Integer)
         {
@@ -186,6 +201,7 @@ table 50018 "HISExcel Mapping"
             Caption = 'Destination Field Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Name des Zielfeldes, in das die Daten beim Import geschrieben werden.';
         }
         field(108; Validation; Boolean)
         {
@@ -226,6 +242,7 @@ table 50018 "HISExcel Mapping"
         field(115; "Skip Record when empty"; Boolean)
         {
             Caption = 'Skip Record when empty';
+            ToolTip = 'Überspringt Datensätze beim Export, wenn das Feld leer ist.';
         }
         field(120; "Import Order"; Integer)
         {
@@ -241,6 +258,7 @@ table 50018 "HISExcel Mapping"
         {
             Caption = 'Import No. Series Code';
             TableRelation = "No. Series".Code;
+            ToolTip = 'Nummernserien-Code für die automatische Generierung von Nummern beim Import.';
         }
         field(200; "Related to Position"; Integer)
         {
@@ -367,6 +385,7 @@ table 50018 "HISExcel Mapping"
             Caption = 'Main Field Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Name des ersten verknüpften Feldes für die Beziehung zu anderen Datensätzen.';
         }
         field(212; "Related Field 2 Name"; Text[100])
         {
@@ -375,6 +394,7 @@ table 50018 "HISExcel Mapping"
             Caption = 'Main Field 2 Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Name des zweiten verknüpften Feldes für die Beziehung zu anderen Datensätzen.';
         }
         field(213; "Related Field 3 Name"; Text[100])
         {
@@ -383,6 +403,7 @@ table 50018 "HISExcel Mapping"
             Caption = 'Main Field 3 Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Name des dritten verknüpften Feldes für die Beziehung zu anderen Datensätzen.';
         }
         field(214; "Related Field 4 Name"; Text[100])
         {
@@ -391,6 +412,7 @@ table 50018 "HISExcel Mapping"
             Caption = 'Main Field 4 Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Name des vierten verknüpften Feldes für die Beziehung zu anderen Datensätzen.';
         }
         field(215; "Related Field 5 Name"; Text[100])
         {
@@ -399,6 +421,7 @@ table 50018 "HISExcel Mapping"
             Caption = 'Main Field 5 Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Name des fünften verknüpften Feldes für die Beziehung zu anderen Datensätzen.';
         }
         field(216; "Related Field 6 Name"; Text[100])
         {
@@ -407,6 +430,7 @@ table 50018 "HISExcel Mapping"
             Caption = 'Main Field 6 Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Name des sechsten verknüpften Feldes für die Beziehung zu anderen Datensätzen.';
         }
         field(217; "Related Field 7 Name"; Text[100])
         {
@@ -415,14 +439,17 @@ table 50018 "HISExcel Mapping"
             Caption = 'Main Field 7 Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Name des siebten verknüpften Feldes für die Beziehung zu anderen Datensätzen.';
         }
         field(220; "Related to Table No."; Integer)
         {
             Caption = 'Related to Table No.';
+            ToolTip = 'Tabellennummer der verknüpften Tabelle für Beziehungen zwischen Datensätzen.';
         }
         field(300; Indent; Integer)
         {
             Caption = 'Indent';
+            ToolTip = 'Einrückungsebene für hierarchische Darstellung der Mapping-Zeilen.';
         }
     }
 
