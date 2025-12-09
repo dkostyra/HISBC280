@@ -185,8 +185,17 @@ codeunit 50154 HISReminderEventSub
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Issued Reminder Header", OnAfterValidateEvent, "Customer No.", false, false)]
-    local procedure OnAfterValidateCustomerNoEvent(var Rec: Record "Issued Reminder Header"; var xRec: Record "Issued Reminder Header"; CurrFieldNo: Integer)
+    [EventSubscriber(ObjectType::Table, Database::"Reminder Header", OnAfterValidateEvent, "Customer No.", false, false)]
+    local procedure OnAfterValidateCustomerNoEvent(var Rec: Record "Reminder Header"; var xRec: Record "Reminder Header"; CurrFieldNo: Integer)
+    begin
+        if ReminderLevel.Get(Rec."Reminder Terms Code", Rec."Reminder Level") then
+            if ReminderLevel."HISAlternative Salesperson" <> '' then
+                Rec."OPP Salesperson Code" := ReminderLevel."HISAlternative Salesperson";
+
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Reminder Header", OnAfterValidateEvent, "Reminder Level", false, false)]
+    local procedure OnAfterValidateReminderEvent(var Rec: Record "Reminder Header"; var xRec: Record "Reminder Header"; CurrFieldNo: Integer)
     begin
         if ReminderLevel.Get(Rec."Reminder Terms Code", Rec."Reminder Level") then
             if ReminderLevel."HISAlternative Salesperson" <> '' then
