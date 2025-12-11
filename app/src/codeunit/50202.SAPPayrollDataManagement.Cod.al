@@ -201,6 +201,7 @@ codeunit 50202 "HISSAP Payroll Data Management"
                     PerDiemPostingGroup.FindFirst();
                     CEMPostingSetup.Get(CEMPostingSetup.Type::"Per Diem", PerDiemPostingGroup."Accommodation Allowance Code");
                     InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, PerDiemDetail.Date, PerDiemDetail."Accommodation Allowance Amount");
+                    InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, PerDiemDetail.Date, PerDiemDetail."Taxable Acc. Allowance Amount");
                 end;
                 if PerDiemDetail.Breakfast or PerDiemDetail.Lunch or PerDiemDetail.Dinner then begin
                     PerDiemPostingGroup.SetRange("Per Diem Group Code", PerDiem."Per Diem Group Code");
@@ -208,6 +209,7 @@ codeunit 50202 "HISSAP Payroll Data Management"
                     PerDiemPostingGroup.FindFirst();
                     CEMPostingSetup.Get(CEMPostingSetup.Type::"Per Diem", PerDiemPostingGroup."Meal Allowance Code");
                     InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, PerDiemDetail.Date, PerDiemDetail."Meal Allowance Amount");
+                    InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, PerDiemDetail.Date, PerDiemDetail."Taxable Meal Allowance Amount");
                 end;
             until PerDiemDetail.Next() = 0;
         FillAndPostGenJnlLine(PerDiem."Created Doc. ID", false);

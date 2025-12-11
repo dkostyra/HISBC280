@@ -8,6 +8,10 @@ pageextension 50301 HISCEMPostingSetup extends "CEM Posting Setup"
             {
                 ApplicationArea = All;
             }
+            field("HISPay Type taxable"; Rec."HISPay Type taxable")
+            {
+                ApplicationArea = All;
+            }
         }
     }
 }
