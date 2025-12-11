@@ -173,7 +173,7 @@ codeunit 50202 "HISSAP Payroll Data Management"
                 CEMPostingSetup.Get(CEMPostingSetup.Type::Mileage, No);
         end;
 
-        InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, DocumentDate, Amount);
+        InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, DocumentDate, Amount, false);
         FillAndPostGenJnlLine(DocumentNo, false);
     end;
 
@@ -200,16 +200,16 @@ codeunit 50202 "HISSAP Payroll Data Management"
                     PerDiemPostingGroup.SetRange("Destination Country/Region", PerDiem."Destination Country/Region");
                     PerDiemPostingGroup.FindFirst();
                     CEMPostingSetup.Get(CEMPostingSetup.Type::"Per Diem", PerDiemPostingGroup."Accommodation Allowance Code");
-                    InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, PerDiemDetail.Date, PerDiemDetail."Accommodation Allowance Amount");
-                    InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, PerDiemDetail.Date, PerDiemDetail."Taxable Acc. Allowance Amount");
+                    InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, PerDiemDetail.Date, PerDiemDetail."Accommodation Allowance Amount", false);
+                    InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, PerDiemDetail.Date, PerDiemDetail."Taxable Acc. Allowance Amount", true);
                 end;
                 if PerDiemDetail.Breakfast or PerDiemDetail.Lunch or PerDiemDetail.Dinner then begin
                     PerDiemPostingGroup.SetRange("Per Diem Group Code", PerDiem."Per Diem Group Code");
                     PerDiemPostingGroup.SetRange("Destination Country/Region", PerDiem."Destination Country/Region");
                     PerDiemPostingGroup.FindFirst();
                     CEMPostingSetup.Get(CEMPostingSetup.Type::"Per Diem", PerDiemPostingGroup."Meal Allowance Code");
-                    InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, PerDiemDetail.Date, PerDiemDetail."Meal Allowance Amount");
-                    InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, PerDiemDetail.Date, PerDiemDetail."Taxable Meal Allowance Amount");
+                    InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, PerDiemDetail.Date, PerDiemDetail."Meal Allowance Amount", false);
+                    InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, PerDiemDetail.Date, PerDiemDetail."Taxable Meal Allowance Amount", true);
                 end;
             until PerDiemDetail.Next() = 0;
         FillAndPostGenJnlLine(PerDiem."Created Doc. ID", false);
@@ -241,12 +241,15 @@ codeunit 50202 "HISSAP Payroll Data Management"
                 until GenJournalLine.Next() = 0;
     end;
 
-    local procedure InsertPayrollBuffer(TVSetupVol1T: Record TempVisionSetupVol1TVX; ContiniaUserSetup: Record "CDC Continia User Setup"; CEMPostingSetup: Record "CEM Posting Setup"; DocumentDate: Date; Amount: Decimal)
+    local procedure InsertPayrollBuffer(TVSetupVol1T: Record TempVisionSetupVol1TVX; ContiniaUserSetup: Record "CDC Continia User Setup"; CEMPostingSetup: Record "CEM Posting Setup"; DocumentDate: Date; Amount: Decimal; Taxable: Boolean)
     var
         PayrollExpBuffer: Record HISSAPPayrollDataExpBuffer;
         LineNo: Integer;
     begin
-        PayrollExpBuffer.SetRange("Pay Type", CEMPostingSetup."HISPay Type");
+        if Taxable then
+            PayrollExpBuffer.SetRange("Pay Type", CEMPostingSetup."HISPay Type taxable")
+        else
+            PayrollExpBuffer.SetRange("Pay Type", CEMPostingSetup."HISPay Type");
         PayrollExpBuffer.SetRange("Employee No.", ContiniaUserSetup."HISEmployee (Salary)");
         PayrollExpBuffer.SetRange(Date, DocumentDate);
         if not PayrollExpBuffer.FindLast() then begin
@@ -257,7 +260,10 @@ codeunit 50202 "HISSAP Payroll Data Management"
                 LineNo := 1;
             PayrollExpBuffer.Init();
             PayrollExpBuffer."Line No." := LineNo;
-            PayrollExpBuffer."Pay Type" := CEMPostingSetup."HISPay Type";
+            if Taxable then
+                PayrollExpBuffer."Pay Type" := CEMPostingSetup."HISPay Type taxable"
+            else
+                PayrollExpBuffer."Pay Type" := CEMPostingSetup."HISPay Type";
             PayrollExpBuffer.Date := DocumentDate;
             PayrollExpBuffer."Employee No." := ContiniaUserSetup."HISEmployee (Salary)";
             PayrollExpBuffer.Value := Amount;
