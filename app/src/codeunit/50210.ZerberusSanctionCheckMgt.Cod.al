@@ -497,7 +497,10 @@ codeunit 50210 HISZerberusSanctionCheckMgt
                     SanctionDataProtocolLoc.Type := SanctionDataProtocolLoc.Type::Customer;
                     SanctionDataProtocolLoc."No." := Customer."No.";
                     SanctionDataProtocolLoc."Out. Action" := SanctionDataProtocolLoc."Out. Action"::Update;
-                    SanctionDataProtocolLoc."Out. Address" := RemoveSpecialCharacters(Customer.Address);
+                    if (Customer.Address <> '') then
+                        SanctionDataProtocolLoc."Out. Address" := RemoveSpecialCharacters(Customer.Address)
+                    else
+                        SanctionDataProtocolLoc."Out. Address" := 'x';
                     SanctionDataProtocolLoc."Out. City" := RemoveSpecialCharacters(Customer.City);
                     SanctionDataProtocolLoc."Out. Country Code" := Customer."Country/Region Code";
                     SanctionDataProtocolLoc."Out. Name" := RemoveSpecialCharacters(Customer.Name);
@@ -538,7 +541,10 @@ codeunit 50210 HISZerberusSanctionCheckMgt
                     SanctionDataProtocolLoc.Type := SanctionDataProtocolLoc.Type::Vendor;
                     SanctionDataProtocolLoc."No." := Vendor."No.";
                     SanctionDataProtocolLoc."Out. Action" := SanctionDataProtocolLoc."Out. Action"::Update;
-                    SanctionDataProtocolLoc."Out. Address" := RemoveSpecialCharacters(Vendor.Address);
+                    if (Vendor.Address <> '') then
+                        SanctionDataProtocolLoc."Out. Address" := RemoveSpecialCharacters(Vendor.Address)
+                    else
+                        SanctionDataProtocolLoc."Out. Address" := 'x';
                     SanctionDataProtocolLoc."Out. City" := RemoveSpecialCharacters(Vendor.City);
                     SanctionDataProtocolLoc."Out. Country Code" := Vendor."Country/Region Code";
                     SanctionDataProtocolLoc."Out. Name" := RemoveSpecialCharacters(Vendor.Name);
