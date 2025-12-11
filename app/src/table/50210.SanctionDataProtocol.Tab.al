@@ -265,8 +265,27 @@ table 50210 "HISSanction Data Protocol"
             Caption = 'City';
             Description = 'ORT';
         }
+        field(53; "Origin Full Check"; Boolean)
+        {
+            Caption = 'Origin Full Check';
+            Description = 'Origin Full Check';
+        }
+        field(54; "API Check Status"; Option)
+        {
+            Caption = 'API Check Status';
+            Description = 'API Check Status';
+            Editable = false;
+            OptionMembers = Pending,Success,Error;
+            OptionCaption = 'Pending,Success,Error';
+            DataClassification = ToBeClassified;
+        }
+        field(55; "API Error Message"; Text[250])
+        {
+            Caption = 'API Error Message';
+            Editable = false;
+            DataClassification = ToBeClassified;
+        }
     }
-
     keys
     {
         key(Key1; "Transaction No.", Type, "No.")

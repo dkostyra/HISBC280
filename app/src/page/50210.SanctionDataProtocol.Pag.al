@@ -13,6 +13,7 @@ page 50210 "HISSanction Data Protocol"
             repeater(RepeaterCtrl)
             {
                 field("Transaction No."; Rec."Transaction No.") { }
+
                 field("Date/Time"; Rec."Date/Time")
                 {
                     Editable = false;
@@ -21,6 +22,7 @@ page 50210 "HISSanction Data Protocol"
                 {
                     Editable = false;
                 }
+                field("Origin Full Check"; Rec."Origin Full Check") { }
                 field("No."; Rec."No.")
                 {
                     Editable = false;
@@ -72,6 +74,9 @@ page 50210 "HISSanction Data Protocol"
                 {
                     Editable = false;
                 }
+                field("Check Status"; Rec."API Check Status") { }
+                field("Error Message"; Rec."API Error Message") { }
+
                 field("Version No. of Sanc. List"; Rec."Version No. of Sanc. List")
                 {
                     Editable = false;
