@@ -4377,17 +4377,38 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Add Totals - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 442768151 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Formatiert den Text in der Spalte fett.</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Bold - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2218592507 - Field 442768151 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bold</source>
           <target>Fett</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Bold - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 2440610119 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Kehrt das Vorzeichen von numerischen Werten um (positiv wird negativ und umgekehrt).</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Change Sign - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2218592507 - Field 2440610119 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inverse Sign</source>
           <target>Vorzeichen umdrehen</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Change Sign - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 115750533 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Multiplikationsfaktor für numerische Werte. Beispiel: 0,01 für Umrechnung von Cent in Euro.</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Correction Factor - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2218592507 - Field 115750533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Correction Factor</source>
@@ -4407,17 +4428,38 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Count - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 3882461277 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Aktiviert die Dezimalkonvertierung für numerische Werte basierend auf den Systemeinstellungen.</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Decimal Conversion - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2218592507 - Field 3882461277 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Decimal Conversion</source>
           <target>Dezimalumwandlung</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Decimal Conversion - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 2421379092 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Zeichen, die aus dem Feldwert entfernt werden sollen (z.B. Leerzeichen, Sonderzeichen).</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Delete Character - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2218592507 - Field 2421379092 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delete Character</source>
           <target>Zeichen aus String entfernen</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Delete Character - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 2473640595 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Name des Zielfeldes, in das die Daten beim Import geschrieben werden.</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Destination Field Name - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2218592507 - Field 2473640595 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Destination Field Name</source>
@@ -4436,6 +4478,13 @@
           <target>Zielfeldnr.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Destination Field No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 1003707751 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Name der Zieltabelle, in die die Daten beim Import geschrieben werden.</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Destination Table Name - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2218592507 - Field 1003707751 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Destination Table Name</source>
@@ -4497,17 +4546,38 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Find last Record - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 3304877602 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Excel-Formel für Berechnungen in der Zelle. Verwenden Sie Excel-Syntax für mathematische Operationen.</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Formula - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2218592507 - Field 3304877602 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Excel Calculation Formula</source>
           <target>Excel Berechnungsformel</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Formula - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 4112444282 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Überschrift der Spalte in der Excel-Datei. Wird als Spaltenüberschrift angezeigt.</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Headline - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2218592507 - Field 4112444282 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Headline</source>
           <target>Überschrift</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Headline - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 3870233946 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Versteckt die Spalte in der Excel-Ausgabe, aber behält die Daten für interne Berechnungen bei.</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Hide Column - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2218592507 - Field 3870233946 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Hide Column</source>
@@ -4527,6 +4597,13 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Import Deletion - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 3353956576 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Nummernserien-Code für die automatische Generierung von Nummern beim Import.</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Import No. Series Code - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2218592507 - Field 3353956576 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Import No. Series Code</source>
           <target>Import Nummernserie</target>
@@ -4545,11 +4622,25 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Import Order - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 1442081040 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Einrückungsebene für hierarchische Darstellung der Mapping-Zeilen.</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Indent - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2218592507 - Field 1442081040 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Indent</source>
           <target>Einrücken</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Indent - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 4127180578 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Formatiert den Text in der Spalte kursiv.</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Itallic - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2218592507 - Field 4127180578 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Itallic</source>
@@ -4557,11 +4648,25 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Itallic - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 56735747 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Spaltennummer in der Excel-Datei. Bestimmt die Reihenfolge der Spalten beim Export/Import.</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Position - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2218592507 - Field 56735747 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Position</source>
           <target>Position</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Position - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 4251946236 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Name des zweiten verknüpften Feldes für die Beziehung zu anderen Datensätzen.</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related Field 2 Name - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2218592507 - Field 4251946236 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Main Field 2 Name</source>
@@ -4569,11 +4674,25 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related Field 2 Name - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 4289335307 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Name des dritten verknüpften Feldes für die Beziehung zu anderen Datensätzen.</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related Field 3 Name - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2218592507 - Field 4289335307 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Main Field 3 Name</source>
           <target>Bezugsfeld 3 Name</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related Field 3 Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 2752110298 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Name des vierten verknüpften Feldes für die Beziehung zu anderen Datensätzen.</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related Field 4 Name - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2218592507 - Field 2752110298 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Main Field 4 Name</source>
@@ -4581,11 +4700,25 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related Field 4 Name - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 1561167913 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Name des fünften verknüpften Feldes für die Beziehung zu anderen Datensätzen.</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related Field 5 Name - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2218592507 - Field 1561167913 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Main Field 5 Name</source>
           <target>Bezugsfeld 5 Name</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related Field 5 Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 3470541496 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Name des sechsten verknüpften Feldes für die Beziehung zu anderen Datensätzen.</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related Field 6 Name - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2218592507 - Field 3470541496 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Main Field 6 Name</source>
@@ -4593,11 +4726,25 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related Field 6 Name - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 1793983303 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Name des siebten verknüpften Feldes für die Beziehung zu anderen Datensätzen.</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related Field 7 Name - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2218592507 - Field 1793983303 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Main Field 7 Name</source>
           <target>Bezugsfeld 7 Name</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related Field 7 Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 2075114126 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Name des ersten verknüpften Feldes für die Beziehung zu anderen Datensätzen.</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related Field Name - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2218592507 - Field 2075114126 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Main Field Name</source>
@@ -4701,11 +4848,25 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related to Position - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 3140581191 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Tabellennummer der verknüpften Tabelle für Beziehungen zwischen Datensätzen.</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related to Table No. - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2218592507 - Field 3140581191 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Related to Table No.</source>
           <target>Bezug zu Tabellennr.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Related to Table No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 975810371 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Eindeutige Nummer des Excel-Mapping-Reports, der diese Zeile zugeordnet ist.</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Report No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2218592507 - Field 975810371 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Report No.</source>
@@ -4713,11 +4874,25 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Report No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 3458746055 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Überspringt Datensätze beim Export, wenn das Feld leer ist.</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Skip Record when empty - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Table 2218592507 - Field 3458746055 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Skip Record when empty</source>
           <target>Bei Leer Datensatz überspringen</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Skip Record when empty - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 503134756 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Name des Quellfeldes, aus dem die Daten exportiert werden.</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Source Field Name - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2218592507 - Field 503134756 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Field Name</source>
@@ -4736,6 +4911,13 @@
           <target>Quellfeldnr.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Source Field No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 2311163528 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Name der Quelltabelle, aus der die Daten exportiert werden.</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Source Table Name - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2218592507 - Field 2311163528 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Table Name</source>
@@ -4766,6 +4948,13 @@
           <target>,%1=CONST(</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Source Table No. - Method OnValidate - NamedType ConstLbl</note>
+        </trans-unit>
+        <trans-unit id="Table 2218592507 - Field 2944017714 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Formatiert den Text in der Spalte unterstrichen.</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISExcel Mapping - Field Underline - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2218592507 - Field 2944017714 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Underline</source>
@@ -31322,6 +31511,20 @@
           <target>Druck mit Preis</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISJobShipmentPrintingType - EnumValue PrintWithPrices - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3507152815 - EnumValue 2819219526 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>English</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISLanguage Code - EnumValue English - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3507152815 - EnumValue 1279938038 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>German</source>
+          <target>[NAB: NOT TRANSLATED]</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3">New translation.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISLanguage Code - EnumValue German - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 123988408 - EnumValue 1657284978 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Footer with 2 volumns/9 lines</source>
