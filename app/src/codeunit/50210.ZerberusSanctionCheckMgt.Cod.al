@@ -9,6 +9,9 @@ codeunit 50210 HISZerberusSanctionCheckMgt
     begin
         if not CheckSetupForWebservice() then
             Error(C_InterfaceSetupError);
+
+        ClearLastError();
+
         if StrPos(Rec."Parameter String", ';') > 0 then begin
             Param := CopyStr(Rec."Parameter String", 1, StrPos(Rec."Parameter String", ';') - 1);
             case Param of
@@ -40,7 +43,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         if CustVar."HISSanction Check Status" = Enum::HISSanctionStatus::Pending then begin
             // Fill Protocoll
             CurrTransactionNo := GetNextTransactionNo();
-            if FillProtocolFromCust(CustVar) then begin
+            if FillProtocolFromCust(CustVar, false) then begin
                 //CustVar.Modify();
                 //Commit();
                 CustVar.KVSKBABlockedBy := CustVar.KVSKBABlockedBy::" ";
@@ -58,7 +61,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         if VendVar."HISSanction Check Status" = Enum::HISSanctionStatus::Pending then begin
             // Fill Protocoll
             CurrTransactionNo := GetNextTransactionNo();
-            if FillProtocolFromVend(VendVar) then begin
+            if FillProtocolFromVend(VendVar, false) then begin
                 //VendVar.Modify();
                 //Commit();
                 VendVar.KVSKBABlockedBy := VendVar.KVSKBABlockedBy::" ";
@@ -136,7 +139,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
                 Error(C_InterfaceSetupError);
             SanctionDataProtocolLoc.SetRange("Transaction No.", TransactionNoPar);
             CurrTransactionNo := TransactionNoPar;
-            RunCheck(SanctionDataProtocolLoc);
+            //RunCheck(SanctionDataProtocolLoc);
             HandleResponse(CurrTransactionNo);
             SendMailToSCheckOfficer(TransactionNoPar);
         end;
@@ -409,6 +412,8 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         Sleep(10000);
         Clear(TransactionBlockArr);
         SanctionDataProtocolLoc.SetRange(Status, SanctionDataProtocolLoc.Status::Open);
+        // keine Posten, die über FullCheck erstellt wurden
+        SanctionDataProtocolLoc.SetRange("Origin Full Check", false);
         if SanctionDataProtocolLoc.FindSet(false) then begin
             TransactionBlockArr[1] := SanctionDataProtocolLoc."Transaction No.";
             repeat
@@ -416,7 +421,9 @@ codeunit 50210 HISZerberusSanctionCheckMgt
                     // Run Webservice
                     SanctionDataProtocolLoc.SetRange("Transaction No.", SanctionDataProtocolLoc."Transaction No.");
                     CurrTransactionNo := SanctionDataProtocolLoc."Transaction No.";
-                    RunCheck(SanctionDataProtocolLoc);
+                    // Alter Aufruf ohne TryFunction
+                    //RunCheck(SanctionDataProtocolLoc);
+                    SafeRunCheck(SanctionDataProtocolLoc);
                     HandleResponse(CurrTransactionNo);
                     SanctionDataProtocolLoc.SetRange("Transaction No.");
                 end;
@@ -465,7 +472,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         exit(DMY2Date(DayLoc, MonthLoc, YearLoc));
     end;
 
-    local procedure FillProtocolFromCust(var Customer: Record Customer) NewRecordsInserted: Boolean
+    local procedure FillProtocolFromCust(var Customer: Record Customer; IsFullCheck: Boolean) NewRecordsInserted: Boolean
     var
         SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
         BlockCounterLoc: Integer;
@@ -482,28 +489,34 @@ codeunit 50210 HISZerberusSanctionCheckMgt
                 CurrTransactionNo := GetNextTransactionNo();
                 BlockCounterLoc := 0;
             end;
-            if not SkipFullCheck(Customer) then begin
-                SanctionDataProtocolLoc.Init();
-                SanctionDataProtocolLoc."Transaction No." := CurrTransactionNo;
-                SanctionDataProtocolLoc.Type := SanctionDataProtocolLoc.Type::Customer;
-                SanctionDataProtocolLoc."No." := Customer."No.";
-                SanctionDataProtocolLoc."Out. Action" := SanctionDataProtocolLoc."Out. Action"::Update;
-                SanctionDataProtocolLoc."Out. Address" := Customer.Address;
-                SanctionDataProtocolLoc."Out. City" := Customer.City;
-                SanctionDataProtocolLoc."Out. Country Code" := Customer."Country/Region Code";
-                SanctionDataProtocolLoc."Out. Name" := Customer.Name;
-                SanctionDataProtocolLoc.Status := SanctionDataProtocolLoc.Status::Open;
-                SanctionDataProtocolLoc.Insert(true);
-                NewRecordsInserted := true;
-                // set sanction status
-                Customer."HISSanction Check Status" := Enum::HISSanctionStatus::Pending;
-                Customer.Modify(false);
-                BlockCounterLoc += 1;
-            end;
+            if not SkipFullCheck(Customer) then
+                // Diverse Debitoren haben keine Adresse und Ort, nicht prüfen
+                if (Customer.Address <> '') and (Customer.City <> '') then begin
+                    SanctionDataProtocolLoc.Init();
+                    SanctionDataProtocolLoc."Transaction No." := CurrTransactionNo;
+                    SanctionDataProtocolLoc.Type := SanctionDataProtocolLoc.Type::Customer;
+                    SanctionDataProtocolLoc."No." := Customer."No.";
+                    SanctionDataProtocolLoc."Out. Action" := SanctionDataProtocolLoc."Out. Action"::Update;
+                    if (Customer.Address <> '') then
+                        SanctionDataProtocolLoc."Out. Address" := RemoveSpecialCharacters(Customer.Address)
+                    else
+                        SanctionDataProtocolLoc."Out. Address" := 'x';
+                    SanctionDataProtocolLoc."Out. City" := RemoveSpecialCharacters(Customer.City);
+                    SanctionDataProtocolLoc."Out. Country Code" := Customer."Country/Region Code";
+                    SanctionDataProtocolLoc."Out. Name" := RemoveSpecialCharacters(Customer.Name);
+                    SanctionDataProtocolLoc.Status := SanctionDataProtocolLoc.Status::Open;
+                    SanctionDataProtocolLoc."Origin Full Check" := IsFullCheck;
+                    SanctionDataProtocolLoc.Insert(true);
+                    NewRecordsInserted := true;
+                    // set sanction status
+                    Customer."HISSanction Check Status" := Enum::HISSanctionStatus::Pending;
+                    Customer.Modify(false);
+                    BlockCounterLoc += 1;
+                end;
         until Customer.Next() = 0;
     end;
 
-    local procedure FillProtocolFromVend(var Vendor: Record Vendor) NewRecordsInserted: Boolean
+    local procedure FillProtocolFromVend(var Vendor: Record Vendor; IsFullCheck: Boolean) NewRecordsInserted: Boolean
     var
         SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
         BlockCounterLoc: Integer;
@@ -520,25 +533,31 @@ codeunit 50210 HISZerberusSanctionCheckMgt
                 CurrTransactionNo := GetNextTransactionNo();
                 BlockCounterLoc := 0;
             end;
-            if not SkipFullCheck(Vendor) then begin
-                SanctionDataProtocolLoc.Init();
-                SanctionDataProtocolLoc."Transaction No." := CurrTransactionNo;
-                SanctionDataProtocolLoc.Type := SanctionDataProtocolLoc.Type::Vendor;
-                SanctionDataProtocolLoc."No." := Vendor."No.";
-                SanctionDataProtocolLoc."Out. Action" := SanctionDataProtocolLoc."Out. Action"::Update;
-                SanctionDataProtocolLoc."Out. Address" := Vendor.Address;
-                SanctionDataProtocolLoc."Out. City" := Vendor.City;
-                SanctionDataProtocolLoc."Out. Country Code" := Vendor."Country/Region Code";
-                SanctionDataProtocolLoc."Out. Name" := Vendor.Name;
-                SanctionDataProtocolLoc.Status := SanctionDataProtocolLoc.Status::Open;
-                SanctionDataProtocolLoc.Insert(true);
-                NewRecordsInserted := true;
+            if not SkipFullCheck(Vendor) then
+                // Diverse Kreditoren haben keine Adresse und Ort, nicht prüfen
+                if (Vendor.Address <> '') and (Vendor.City <> '') then begin
+                    SanctionDataProtocolLoc.Init();
+                    SanctionDataProtocolLoc."Transaction No." := CurrTransactionNo;
+                    SanctionDataProtocolLoc.Type := SanctionDataProtocolLoc.Type::Vendor;
+                    SanctionDataProtocolLoc."No." := Vendor."No.";
+                    SanctionDataProtocolLoc."Out. Action" := SanctionDataProtocolLoc."Out. Action"::Update;
+                    if (Vendor.Address <> '') then
+                        SanctionDataProtocolLoc."Out. Address" := RemoveSpecialCharacters(Vendor.Address)
+                    else
+                        SanctionDataProtocolLoc."Out. Address" := 'x';
+                    SanctionDataProtocolLoc."Out. City" := RemoveSpecialCharacters(Vendor.City);
+                    SanctionDataProtocolLoc."Out. Country Code" := Vendor."Country/Region Code";
+                    SanctionDataProtocolLoc."Out. Name" := RemoveSpecialCharacters(Vendor.Name);
+                    SanctionDataProtocolLoc.Status := SanctionDataProtocolLoc.Status::Open;
+                    SanctionDataProtocolLoc."Origin Full Check" := IsFullCheck;
+                    SanctionDataProtocolLoc.Insert(true);
+                    NewRecordsInserted := true;
 
-                // set sanction status
-                Vendor."HISSanction Check Status" := Enum::HISSanctionStatus::Pending;
-                Vendor.Modify(false);
-                BlockCounterLoc += 1;
-            end;
+                    // set sanction status
+                    Vendor."HISSanction Check Status" := Enum::HISSanctionStatus::Pending;
+                    Vendor.Modify(false);
+                    BlockCounterLoc += 1;
+                end;
         until Vendor.Next() = 0;
     end;
 
@@ -565,6 +584,9 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         VendorLoc: Record Vendor;
         LastTransactionNoLoc: Code[20];
     begin
+        // alle nicht verabeiteten Datensätze löschen, da neuer Fullcheck
+        DeleteOpenDatasetOnBeforeFullCheck();
+
         LastTransactionNoLoc := '';
         if not CheckSetupForWebservice() then
             exit;
@@ -573,16 +595,13 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         // Fill Protocoll
         CurrTransactionNo := GetNextTransactionNo();
         TransactionBlockArr[1] := CurrTransactionNo;
-        if FillProtocolFromVend(VendorLoc) then
+        if FillProtocolFromVend(VendorLoc, true) then
             Commit();
         // Check Customer
         // Fill Protocoll
         CurrTransactionNo := GetNextTransactionNo();
-        if FillProtocolFromCust(CustomerLoc) then
+        if FillProtocolFromCust(CustomerLoc, true) then
             Commit();
-
-        // alle nicht verabeiteten Datensätze löschen, da neuer Fullcheck
-        DeleteOpenDatasetOnAfterFullCheck();
 
         TransactionBlockArr[2] := CurrTransactionNo;
 
@@ -592,7 +611,9 @@ codeunit 50210 HISZerberusSanctionCheckMgt
                 if LastTransactionNoLoc <> SanctionDataProtocolLoc."Transaction No." then begin
                     SanctionDataProtocolLoc.SetRange("Transaction No.", SanctionDataProtocolLoc."Transaction No.");
                     CurrTransactionNo := SanctionDataProtocolLoc."Transaction No.";
-                    RunCheck(SanctionDataProtocolLoc);
+                    // Alte Version
+                    //RunCheck(SanctionDataProtocolLoc);
+                    SafeRunCheck(SanctionDataProtocolLoc);
                     HandleResponse(CurrTransactionNo);
                     SanctionDataProtocolLoc.SetRange("Transaction No.");
                 end;
@@ -749,8 +770,57 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         RecRefLoc.Modify();
     end;
 
-    [NonDebuggable]
-    local procedure RunCheck(var SanctionDataProtocol: Record "HISSanction Data Protocol")
+    /*
+       // Alte Version -> hat Fehler geworfen. Neue Funktion mit [TryFunction] erstellt
+       [NonDebuggable]
+       local procedure RunCheck(var SanctionDataProtocol: Record "HISSanction Data Protocol")
+       var
+           ResponseInStream: InStream;
+           ResponseOutStream: OutStream;
+           RequestXmlText: Text;
+           CurrXmlDocument: XmlDocument;
+           BodyXmlNode: XmlNode;
+       begin
+           // Build Request
+           StartDateTime := CreateDateTime(Today, Time);
+           Clear(SOAPWebServiceRequestMgt);
+           //SOAPWebServiceRequestMgt.Initialize(SAPInterfaceSetup."S. Check Endpoint Address" + SAPInterfaceSetup."S. Check Endpoint Address 2", SAPInterfaceSetup."Sanction Check Username", true, 'http://sap.com/xi/WebService/soap1.1', SAPInterfaceSetup."Sanction Check Password GUID");
+           SOAPWebServiceRequestMgt.Initialize(SAPInterfaceSetup."S. Check Endpoint Address" + SAPInterfaceSetup."S. Check Endpoint Address 2", SAPInterfaceSetup."Sanction Check Username", true, 'http://sap.com/xi/WebService/soap1.1', SAPInterfaceSetup.GetPassword());
+           SOAPWebServiceRequestMgt.CreateEnvelope(CurrXmlDocument, BodyXmlNode, SAPInterfaceSetup."Sanction Check Username", SAPInterfaceSetup.GetPassword());
+           BuildRequestBody(SanctionDataProtocol, BodyXmlNode);
+           CurrXmlDocument.WriteTo(RequestXmlText);
+           SOAPWebServiceRequestMgt.AddBody(RequestXmlText, 'application/xml');
+           SOAPWebServiceRequestMgt.Send(false, 300000);
+           SOAPWebServiceRequestMgt.GetResponseContentAsStream(ResponseInStream);
+           TempXMLBuffer.DeleteAll();
+           TempXMLBuffer.LoadFromStream(ResponseInStream);
+
+           if SAPInterfaceSetup."Save Response in Database" then begin
+               SanctionDataProtocol."Sanction Check Response".CreateOutStream(ResponseOutStream);// := TempBlob.Blob;
+               CopyStream(ResponseOutStream, ResponseInStream);
+               SanctionDataProtocol.Modify();
+           end;
+       end;
+       */
+
+    local procedure SafeRunCheck(var SanctionDataProtocol: Record "HISSanction Data Protocol")
+    var
+        ErrorText: Text;
+    begin
+        ErrorText := GETLASTERRORTEXT;
+        if not TryRunCheck(SanctionDataProtocol) then begin
+            SanctionDataProtocol."API Check Status" := SanctionDataProtocol."API Check Status"::Error;
+            SanctionDataProtocol."API Error Message" := Copystr(GetLastErrorText, 1, MaxStrLen(SanctionDataProtocol."API Error Message"));
+            SanctionDataProtocol.Modify();
+        end else begin
+            SanctionDataProtocol."API Check Status" := SanctionDataProtocol."API Check Status"::Success;
+            SanctionDataProtocol."API Error Message" := '';
+            SanctionDataProtocol.Modify();
+        end;
+    end;
+
+    [TryFunction]
+    local procedure TryRunCheck(var SanctionDataProtocol: Record "HISSanction Data Protocol")
     var
         ResponseInStream: InStream;
         ResponseOutStream: OutStream;
@@ -758,22 +828,32 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         CurrXmlDocument: XmlDocument;
         BodyXmlNode: XmlNode;
     begin
-        // Build Request
         StartDateTime := CreateDateTime(Today, Time);
         Clear(SOAPWebServiceRequestMgt);
-        //SOAPWebServiceRequestMgt.Initialize(SAPInterfaceSetup."S. Check Endpoint Address" + SAPInterfaceSetup."S. Check Endpoint Address 2", SAPInterfaceSetup."Sanction Check Username", true, 'http://sap.com/xi/WebService/soap1.1', SAPInterfaceSetup."Sanction Check Password GUID");
-        SOAPWebServiceRequestMgt.Initialize(SAPInterfaceSetup."S. Check Endpoint Address" + SAPInterfaceSetup."S. Check Endpoint Address 2", SAPInterfaceSetup."Sanction Check Username", true, 'http://sap.com/xi/WebService/soap1.1', SAPInterfaceSetup.GetPassword());
-        SOAPWebServiceRequestMgt.CreateEnvelope(CurrXmlDocument, BodyXmlNode, SAPInterfaceSetup."Sanction Check Username", SAPInterfaceSetup.GetPassword());
+
+        SOAPWebServiceRequestMgt.Initialize(
+            SAPInterfaceSetup."S. Check Endpoint Address" + SAPInterfaceSetup."S. Check Endpoint Address 2",
+            SAPInterfaceSetup."Sanction Check Username",
+            true,
+            'http://sap.com/xi/WebService/soap1.1',
+            SAPInterfaceSetup.GetPassword());
+
+        SOAPWebServiceRequestMgt.CreateEnvelope(CurrXmlDocument, BodyXmlNode,
+            SAPInterfaceSetup."Sanction Check Username", SAPInterfaceSetup.GetPassword());
+
         BuildRequestBody(SanctionDataProtocol, BodyXmlNode);
+
         CurrXmlDocument.WriteTo(RequestXmlText);
         SOAPWebServiceRequestMgt.AddBody(RequestXmlText, 'application/xml');
+
         SOAPWebServiceRequestMgt.Send(false, 300000);
         SOAPWebServiceRequestMgt.GetResponseContentAsStream(ResponseInStream);
+
         TempXMLBuffer.DeleteAll();
         TempXMLBuffer.LoadFromStream(ResponseInStream);
 
         if SAPInterfaceSetup."Save Response in Database" then begin
-            SanctionDataProtocol."Sanction Check Response".CreateOutStream(ResponseOutStream);// := TempBlob.Blob;
+            SanctionDataProtocol."Sanction Check Response".CreateOutStream(ResponseOutStream);
             CopyStream(ResponseOutStream, ResponseInStream);
             SanctionDataProtocol.Modify();
         end;
@@ -806,11 +886,10 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         exit(false);
     end;
 
-    local procedure DeleteOpenDatasetOnAfterFullCheck()
+    local procedure DeleteOpenDatasetOnBeforeFullCheck()
     var
         SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
     begin
-        SanctionDataProtocolLoc.Setfilter("Date/Time", '<%1', CreateDateTime(Today(), 000100T));
         SanctionDataProtocolLoc.SetRange("Inc. Response", SanctionDataProtocolLoc."Inc. Response"::" ");
         SanctionDataProtocolLoc.DeleteAll();
         Commit();
@@ -893,6 +972,24 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         then
             exit(true);
         exit(false);
+    end;
+
+    local procedure RemoveSpecialCharacters(InputText: Text): Text
+    var
+        OutputText: Text;
+        i: Integer;
+        CurrentChar: Char;
+        CharCode: Integer;
+    begin
+        OutputText := '';
+        for i := 1 to StrLen(InputText) do begin
+            CurrentChar := InputText[i];
+            CharCode := CurrentChar;
+            // Steuerzeichen haben ASCII-Codes 0-31 und 127
+            if (CharCode >= 32) and (CharCode <> 127) then
+                OutputText += Format(CurrentChar);
+        end;
+        exit(OutputText);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Vendor, OnBeforeModifyEvent, '', false, false)]

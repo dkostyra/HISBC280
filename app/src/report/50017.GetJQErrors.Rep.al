@@ -58,7 +58,6 @@ report 50017 "HISGet JQ Errors"
                    StrPos(UpperCase(Company.Name), 'VORLAGE') <> 0]
                 then
                     CurrReport.Skip();
-
             end;
         }
     }
@@ -158,19 +157,33 @@ report 50017 "HISGet JQ Errors"
     local procedure SendAlertMail(pJQEntry: Record "Job Queue Entry"; pJQCat: Record "Job Queue Category")
     var
         ActiveSession: Record "Active Session";
+        pJQEntryFilter: Record "Job Queue Entry";
         EMail: Codeunit Email;
         EmailMessage: Codeunit "Email Message";
         MessageText: Text;
-        SubjectText: Text[250];
+        SubjectText: Text;
         SubjectLabel: Label 'Job Queue Alert %1';
         Link: text;
+        FallbackLink: Text;
     begin
         ActiveSession.SetRange("Server Instance ID", ServiceInstanceId());
         ActiveSession.SetRange("Session ID", SessionId());
         ActiveSession.FindFirst();
 
         // Link erzeugen
-        Link := GetUrl(CurrentClientType, Company.Name, OBJECTTYPE::Page, 672, pJQEntry, true);
+        //Link := GetUrl(CurrentClientType, Company.Name, OBJECTTYPE::Page, 672, pJQEntry, true);
+        pJQEntryFilter.setrange("Entry No.", pJQEntry."Entry No.");
+        Link := GetUrl(ClientType::Web, Company.Name, OBJECTTYPE::Page, Page::"Job Queue Entries", pJQEntryFilter, true);
+        if Link = '' then begin
+            FallbackLink :=
+                STRSUBSTNO(
+                    'bc://company/%1?page=%2&record=%3',
+                    Company.Name,
+                    Page::"Job Queue Entry Card",
+                    pJQEntry.SystemId);
+            Link := FallbackLink;
+        end;
+
         SubjectText := CopyStr(StrSubstNo(SubjectLabel, Company.Name), 1, MaxStrLen(SubjectText));
         pJQEntry.CalcFields("Object Caption to Run");
 
@@ -179,8 +192,8 @@ report 50017 "HISGet JQ Errors"
             '<html>' +
             '  <body style="font-family:Segoe UI, sans-serif;">' +
             '    <h3>Fehler in der Job Queue</h3>' +
-            '    <p>Database ' + ActiveSession."Database Name" + ' ' + Company.Name + '</p>' +
-            '    <p>Objekt ' + pJQEntry."Object Caption to Run" + ' ' + Format(pJQEntry."Object Type to Run") + ' ID: ' + Format(pJQEntry."Object ID to Run") + '</p>' +
+            '    <p>Database ' + ActiveSession."Database Name" + '&nbsp' + Company.Name + '</p>' +
+            '    <p>Objekt ' + pJQEntry."Object Caption to Run" + '&nbsp' + Format(pJQEntry."Object Type to Run") + '&nbsp ID: &nbsp' + Format(pJQEntry."Object ID to Run") + '</p>' +
             '    <p><b>Meldung:</b> ' + Format(pJQEntry."Error Message") + '</p>' +
             '    <p>Öffnen in Business Central:</p>' +
             '    <p><a href="' + Link + '">Job Queue Eintrag öffnen</a></p>' +
