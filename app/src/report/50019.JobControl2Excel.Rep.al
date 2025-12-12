@@ -41,9 +41,11 @@ report 50019 "HISJob Control 2 Excel"
 
                 RespCenterFilter := Job.GetFilter("KVSPSAResponsibility Center");
                 if RespCenterFilter <> '' then begin
-                    rRespCenter.Get(RespCenterFilter);
                     EnterCell2(4, 1, 'Zustädigkeit', true, true, false, 1);
-                    EnterCell2(4, 2, StrSubstNo('%1 %2', rRespCenter.Code, rRespCenter.Name), false, false, false, 1);
+                    if rRespCenter.Get(RespCenterFilter) then
+                        EnterCell2(4, 2, StrSubstNo('%1 %2', rRespCenter.Code, rRespCenter.Name), false, false, false, 1)
+                    else
+                        EnterCell2(4, 2, RespCenterFilter, false, false, false, 1);
                 end;
                 EnterCell2(1, 3, 'MGK %', false, false, false, 1);
                 EnterCell2(2, 3, Format(JobReportingSetup."Surcharge % Material"), false, false, false, 0);
