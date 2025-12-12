@@ -9657,6 +9657,24 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISSanction Data Protocol - Field Alias Entry No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 234887057 - Field 1317102366 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>API Check Status</source>
+          <target>API Statusprüfung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISSanction Data Protocol - Field API Check Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 234887057 - Field 1317102366 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pending,Success,Error</source>
+          <target>Ausstehend,Erfolg,Fehler</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISSanction Data Protocol - Field API Check Status - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 234887057 - Field 998433517 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>API Error Message</source>
+          <target>API Fehlermeldung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISSanction Data Protocol - Field API Error Message - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 234887057 - Field 714791889 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>City</source>
           <target>Ort</target>
@@ -9770,6 +9788,12 @@
           <target>Nr.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISSanction Data Protocol - Field No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 234887057 - Field 3658976291 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Origin Full Check</source>
+          <target>Ursprungsprüfung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISSanction Data Protocol - Field Origin Full Check - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 234887057 - Field 3337433178 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Out. Action</source>
@@ -26168,6 +26192,12 @@
           <target>Geb. AZ VK Rechnungen Betrag</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISPostSalesInvAmountAdv - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2726803303 - Field 743935980 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
+          <source>Prepayment Closing Date</source>
+          <target>Anz. Schlussrechnungsdatum</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISPrepaymentClosingDate - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2726803303 - Field 627200380 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
           <source>Priority</source>
