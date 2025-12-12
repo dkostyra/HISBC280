@@ -20,7 +20,8 @@ report 50115 HISSetJobClosingInvoiceDate
             begin
                 if Job.Get(SalesInv."KVSPSAJob No.") then
                     if Job."HISPostings Allowed Until" = 0D then begin
-                        Job.Validate("HISPostings Allowed Until", SalesInv."Posting Date");
+                        //Job.Validate("HISPostings Allowed Until", SalesInv."Posting Date");
+                        Job.HISPrepaymentClosingDate := SalesInv."Posting Date";
                         Job.Modify();
                     end else
                         CurrReport.Skip();
