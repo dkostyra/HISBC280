@@ -9588,16 +9588,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISHandymanMgt - Method OnRun - NamedType JobUpdatedLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 3317370880 - Method 2006766774 - NamedType 780841799" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Hours/Costs have been posted</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISHandymanMgt - Method ReleaseHours - NamedType JobTimeJournalLinesPostedLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3317370880 - Method 1318310867 - NamedType 1173028164" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Materials have been posted</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISHandymanMgt - Method ReleaseMaterials - NamedType JobJournalLinesPostedLbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 1547825525 - NamedType 2287853230" size-unit="char" translate="yes" xml:space="preserve">
           <source>Creating PSP #####1</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -18722,26 +18712,6 @@
           <source>Cannot release order before the project has been created/updated.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISGSGInboundOrder - Action HISRelease - Method OnAction - NamedType CanNotReleaseError</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1873780934 - Action 2396525652 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3736285260">
-          <source>Release Hours</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISGSGInboundOrder - Action HISReleaseHours - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1873780934 - Action 2396525652 - Method 1377591017 - NamedType 2072088517" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1873780934">
-          <source>Cannot release hours before the project has been created/updated.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISGSGInboundOrder - Action HISReleaseHours - Method OnAction - NamedType CanNotReleaseHoursError</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1873780934 - Action 1293107765 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3736285260">
-          <source>Release Materials</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISGSGInboundOrder - Action HISReleaseMaterials - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1873780934 - Action 1293107765 - Method 1377591017 - NamedType 1224939212" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1873780934">
-          <source>Cannot release materials before the project has been created/updated.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISGSGInboundOrder - Action HISReleaseMaterials - Method OnAction - NamedType CanNotReleaseMaterialsError</note>
         </trans-unit>
         <trans-unit id="PageExtension 1730000862 - Action 3975927973 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2912733748">
           <source>KWP Import</source>
