@@ -16,6 +16,7 @@ permissionset 50000 HISAllHISObjects
         tabledata "HISAssigned Attribute" = RIMD,
         table HISAttribute = X,
         tabledata HISAttribute = RIMD,
+        tabledata HISErrorLogForecastBatch = RIMD,
         table "HISAudit Code" = X,
         tabledata "HISAudit Code" = RIMD,
         table "HISAudit Header" = X,
