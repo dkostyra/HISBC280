@@ -21435,6 +21435,48 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISUpdAdvPlanningEntryInv - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 3361845645 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Advance Chain No.</source>
+          <target>Anzahlungsstrangnummer in Projektanzahlungsposten aktualisieren.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpdate Advance Chain No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 3361845645 - NamedType 4248168359" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Processing completed.\Total records: %1\Updated: %2\Skipped: %3\Errors: %4</source>
+          <target>Verarbeitung abgeschlossen.\Datensätze gesamt: %1\Aktualisiert: %2\Übersprungen: %3\Fehler: %4</target>
+          <note from="Developer" annotates="general" priority="2">DE="Verarbeitung abgeschlossen.\Datensätze gesamt: %1\Aktualisiert: %2\Übersprungen: %3\Fehler: %4"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpdate Advance Chain No. - NamedType CompletionMsg</note>
+        </trans-unit>
+        <trans-unit id="Report 3361845645 - NamedType 3610282848" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Could not determine Advance Chain No. for Entry No. %1, Document No. %2, Posting Date %3</source>
+          <target>Anzahlungsstrangnummer konnte nicht ermittelt werden für Postennr. %1, Belegnr. %2, Buchungsdatum %3</target>
+          <note from="Developer" annotates="general" priority="2">DE="Anzahlungsstrangnummer konnte nicht ermittelt werden für Postennr. %1, Belegnr. %2, Buchungsdatum %3"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpdate Advance Chain No. - NamedType CouldNotDetermineErr</note>
+        </trans-unit>
+        <trans-unit id="Report 3361845645 - NamedType 1305737990" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Processing Advance Job Ledger Entries...\\Progress: @1@@@@@@@</source>
+          <target>Anzahlungsprojektposten werden verarbeitet...\\Fortschritt: @1@@@@@@@</target>
+          <note from="Developer" annotates="general" priority="2">DE="Anzahlungsprojektposten werden verarbeitet...\\Fortschritt: @1@@@@@@@"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpdate Advance Chain No. - NamedType ProcessingMsg</note>
+        </trans-unit>
+        <trans-unit id="Report 3361845645 - Control 2346885236 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Options</source>
+          <target>Optionen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpdate Advance Chain No. - Control Options - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 3361845645 - Control 3658707089 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether to show error messages for entries where the Advance Chain No. could not be determined.</source>
+          <target>Gibt an ob der erste Fehler angezeigt werden soll.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpdate Advance Chain No. - Control ShowErrorsControl - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 3361845645 - Control 3658707089 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show Errors</source>
+          <target>Fehler anzeigen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpdate Advance Chain No. - Control ShowErrorsControl - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 2595901056 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Update Equipment Relations</source>
           <target>Inventarbezüge aktualisieren</target>
