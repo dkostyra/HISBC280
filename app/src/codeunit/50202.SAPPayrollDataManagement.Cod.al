@@ -200,7 +200,7 @@ codeunit 50202 "HISSAP Payroll Data Management"
                     PerDiemPostingGroup.SetRange("Destination Country/Region", PerDiem."Destination Country/Region");
                     PerDiemPostingGroup.FindFirst();
                     CEMPostingSetup.Get(CEMPostingSetup.Type::"Per Diem", PerDiemPostingGroup."Accommodation Allowance Code");
-                    InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, PerDiemDetail.Date, PerDiemDetail."Accommodation Allowance Amount", false);
+                    InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, PerDiemDetail.Date, PerDiemDetail."Accommodation Allowance Amount" - PerDiemDetail."Taxable Acc. Allowance Amount", false);
                     InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, PerDiemDetail.Date, PerDiemDetail."Taxable Acc. Allowance Amount", true);
                 end;
                 if PerDiemDetail.Breakfast or PerDiemDetail.Lunch or PerDiemDetail.Dinner then begin
@@ -208,7 +208,7 @@ codeunit 50202 "HISSAP Payroll Data Management"
                     PerDiemPostingGroup.SetRange("Destination Country/Region", PerDiem."Destination Country/Region");
                     PerDiemPostingGroup.FindFirst();
                     CEMPostingSetup.Get(CEMPostingSetup.Type::"Per Diem", PerDiemPostingGroup."Meal Allowance Code");
-                    InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, PerDiemDetail.Date, PerDiemDetail."Meal Allowance Amount", false);
+                    InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, PerDiemDetail.Date, PerDiemDetail."Meal Allowance Amount" - PerDiemDetail."Taxable Meal Allowance Amount", false);
                     InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, PerDiemDetail.Date, PerDiemDetail."Taxable Meal Allowance Amount", true);
                 end;
             until PerDiemDetail.Next() = 0;
