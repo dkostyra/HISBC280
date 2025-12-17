@@ -3,6 +3,7 @@ codeunit 50503 HISSingleInstanceManagement
     SingleInstance = true;
 
     var
+        GlobalIndividualDescription: Text[100];
         AllowUserJobStatusBudgetChange, GlobalSanctionStatusIsPending, GlobalTransferHeaderExists : Boolean;
         GLobalAscending: Boolean;
         GlobalCustFromGAEBQuote: Boolean;
@@ -14,6 +15,16 @@ codeunit 50503 HISSingleInstanceManagement
 
     var
         TempCDCPurchaseLineRelationship: Record "CDC Purchase Line Relationship" temporary;
+
+    internal procedure SetGlobalIndividualDescription(Description: Text[100])
+    begin
+        GlobalIndividualDescription := Description;
+    end;
+
+    internal procedure GetGlobalIndividualDescription(): Text[100]
+    begin
+        exit(GlobalIndividualDescription);
+    end;
 
     internal procedure ClearCDCRelations()
     begin

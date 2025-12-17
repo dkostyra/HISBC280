@@ -4359,6 +4359,49 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISEquipmentLocation - Field Whse. Clerk No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1828413251 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Error Log Forecast Batch</source>
+          <target>Fehlerprotokoll Prognosestapel</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISErrorLogForecastBatch - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1828413251 - Field 883711285 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the unique number of the record.</source>
+          <target>Gibt die eindeutige Nummer des Datensatzes an</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISErrorLogForecastBatch - Field Entry No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1828413251 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry No.</source>
+          <target>Lfd. Nr.</target>
+          <target>[NAB: SUGGESTION]yLfd. Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISErrorLogForecastBatch - Field Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1828413251 - Field 1908272084 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job No.</source>
+          <target>Projektnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISErrorLogForecastBatch - Field Job No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1828413251 - Field 572696369 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Error Code</source>
+          <target>Letzter Fehler Code</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISErrorLogForecastBatch - Field Last Error Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1828413251 - Field 2327862048 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Error Stack</source>
+          <target>Letzter Fehler Callstack</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISErrorLogForecastBatch - Field Last Error Stack - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1828413251 - Field 2969359993 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Error Text</source>
+          <target>Letzter Fehler Text</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISErrorLogForecastBatch - Field Last Error Text - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2218592507 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Excel Mapping</source>
           <target>Excel Mapping</target>
@@ -14787,6 +14830,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISEquipmentLocationList - Action UpdateLocationList - Method OnAction - NamedType WaitForUpdateLabel</note>
         </trans-unit>
+        <trans-unit id="Page 1828413251 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Error Log Forecast Batch</source>
+          <target>Fehlerprotokoll Prognosestapel</target>
+          <note from="Developer" annotates="general" priority="2">Fehlerprotokoll Prognosestapel</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISErrorLogForecastBatch - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3955040463 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Excel Mapping Card</source>
           <target>Excel Mapping</target>
@@ -18734,18 +18783,6 @@
           <target>Erzeuge Projektprognose-Stapel</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISCreateJobForecastBatch - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Report 3516554 - ReportDataItem 2818324089 - Method 3715240 - NamedType 556461611" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Forecasts for projects %1 to %2 have been created.</source>
-          <target>Prognosen für Projekte %1 bis %2 wurden erstellt.</target>
-          <note from="Developer" annotates="general" priority="2">%1 First Project number, %2 Last Project Number</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISCreateJobForecastBatch - ReportDataItem Job - Method OnPostDataItem - NamedType SucessMsg</note>
-        </trans-unit>
-        <trans-unit id="Report 3516554 - ReportDataItem 2818324089 - Method 3715240 - NamedType 1498190269" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Forecast for project %1 has been created.</source>
-          <target>Prognose für Projekt %1 wurde erstellt.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = Project Number</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISCreateJobForecastBatch - ReportDataItem Job - Method OnPostDataItem - NamedType SucessSingleMsg</note>
         </trans-unit>
         <trans-unit id="Report 3516554 - Control 2653493796 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Options</source>

@@ -12,63 +12,26 @@ report 50600 HISCreateJobForecastBatch
             DataItemTableView = where(
                 Status = const("Job Status"::Open));
             RequestFilterFields = "No.", "KVSPSAResponsibility Center", "Person Responsible", HISForecastFinished;
-
-            trigger OnPreDataItem()
-            begin
-                GlobalFirstNo := '';
-                GlobalLastNo := '';
-            end;
-
             trigger OnAfterGetRecord()
-            var
-                KVSPSAJobPSPHeader, NewKVSPSAJobPSPHeader, OldKVSPSAJobPSPHeader : Record KVSPSAJobPSPHeader;
-                KVSPSACopyPSP: Report "KVSPSACopy PSP";
-                IsBlocked: Boolean;
             begin
                 if GlobalJobstatisticMgt.CalcOrderValueLCY(Job, Enum::HISOrderValueAmountType::Both, '') < GlobalOrderValueLowerLimit then
                     CurrReport.Skip();
 
-                KVSPSAJobPSPHeader.Reset();
-                KVSPSAJobPSPHeader.SetRange("Job No.", "No.");
-                KVSPSAJobPSPHeader.SetRange(Active, true);
-                if not KVSPSAJobPSPHeader.FindFirst() then
-                    exit;
-
-                if KVSPSAJobPSPHeader.Blocked then begin
-                    KVSPSAJobPSPHeader.Blocked := false;
-                    KVSPSAJobPSPHeader.Modify(false);
-                    IsBlocked := true;
+                GlobalSingleInstanceManagement.SetGlobalIndividualDescription(GlobalIndividualDescription);
+                if not Codeunit.Run(Codeunit::HISCreateNewVersion, Job) then begin
+                    ErrorOccured := true;
+                    InsertErrorLog(Job);
                 end;
 
-                KVSPSACopyPSP.CreateNewPSPVersionWithoutRequestPage(Job."No.");
-                KVSPSACopyPSP.RunModal();
-
-                if KVSPSACopyPSP.IsNewVersionCreated(OldKVSPSAJobPSPHeader, NewKVSPSAJobPSPHeader) then begin
-                    if GlobalFirstNo = '' then
-                        GlobalFirstNo := Job."No.";
-                    GlobalLastNo := Job."No.";
-
-                    NewKVSPSAJobPSPHeader.Description := GlobalIndividualDescription;
-                    NewKVSPSAJobPSPHeader.Blocked := IsBlocked;
-                    NewKVSPSAJobPSPHeader.Modify(false);
-
-                    if Job.HISForecastFinished then begin
-                        Job.HISForecastFinished := false;
-                        Job.Modify(false);
-                    end;
-                end;
+                GlobalSingleInstanceManagement.SetGlobalIndividualDescription('');
+                Commit();
             end;
 
             trigger OnPostDataItem()
-            var
-                SucessMsg: Label 'Forecasts for projects %1 to %2 have been created.', Comment = '%1 First Project number, %2 Last Project Number';
-                SucessSingleMsg: Label 'Forecast for project %1 has been created.', Comment = '%1 = Project Number';
             begin
-                if GlobalFirstNo <> '' then
-                    if GlobalLastNo <> GlobalFirstNo then
-                        Message(SucessMsg, GlobalFirstNo, GlobalLastNo)
-                    else
-                        Message(SucessSingleMsg, GlobalFirstNo);
+                if ErrorOccured then
+                    if Confirm('One or more Errors occurred during forecast batch creation. Please check the Error Log Forecast Batch table for details.Do you want to open it now?', false) then
+                        Page.Run(Page::HISErrorLogForecastBatch);
             end;
         }
     }
@@ -105,7 +68,6 @@ report 50600 HISCreateJobForecastBatch
         end;
     }
 
-    labels { }
 
     trigger OnInitReport()
     begin
@@ -113,10 +75,24 @@ report 50600 HISCreateJobForecastBatch
         GlobalOrderValueLowerLimit := GlobalJobsSetup."HISDefJobValue Forecast Filter";
     end;
 
+    local procedure InsertErrorLog(Job: Record Job)
+    var
+        ErrorLogForecastBatch: Record HISErrorLogForecastBatch;
+    begin
+        ErrorLogForecastBatch.Init();
+        ErrorLogForecastBatch."Entry No." := 0;
+        ErrorLogForecastBatch."Last Error Code" := Copystr(GetLastErrorCode(), 1, MaxStrLen(ErrorLogForecastBatch."Last Error Code"));
+        ErrorLogForecastBatch."Last Error Text" := Copystr(GetLastErrorText(), 1, MaxStrLen(ErrorLogForecastBatch."Last Error Text"));
+        ErrorLogForecastBatch."Last Error Stack" := Copystr(GetLastErrorCallStack(), 1, MaxStrLen(ErrorLogForecastBatch."Last Error Stack"));
+        ErrorLogForecastBatch."Job No." := Job."No.";
+        ErrorLogForecastBatch.Insert();
+    end;
+
     var
         GlobalJobsSetup: Record "Jobs Setup";
+        GlobalSingleInstanceManagement: Codeunit HISSingleInstanceManagement;
         GlobalJobstatisticMgt: Codeunit "HISJob Statistic Mgt. FC";
-        GlobalFirstNo, GlobalLastNo : Code[20];
         GlobalOrderValueLowerLimit: Decimal;
         GlobalIndividualDescription: Text[100];
+        ErrorOccured: Boolean;
 }
