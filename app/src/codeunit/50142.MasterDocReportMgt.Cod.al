@@ -78,6 +78,14 @@ codeunit 50142 HISMasterDocReportMgt
         exit(Format(Amount, 0, AutoFormat.ResolveAutoFormat("Auto Format"::AmountFormat, CurrencyCode)));
     end;
 
+    procedure FormatAmountWithCurrency(Amount: Decimal; CurrencyCode: Code[10]) FormattedAmount: Text
+    begin
+        FormattedAmount := Format(Amount, 0, AutoFormat.ResolveAutoFormat("Auto Format"::AmountFormat, CurrencyCode));
+        if CurrencyCode <> '' then
+            FormattedAmount += ' ' + CurrencyCode;
+        exit(FormattedAmount);
+    end;
+
     internal procedure CheckCompanyLocation(var CompanyInformation: Record "Company Information"; var HISCompanyLocation: Record "HISCompany Location"; LanguageCode: Code[10]): Boolean;
     var
         HISLocationDocumentText: Record "HISLocation Document Text";
@@ -709,17 +717,20 @@ codeunit 50142 HISMasterDocReportMgt
                 if PaymentTerms."Discount %" <> 0 then begin
                     if (PaymentDiscountDate < DueDate) then
                         //MasterDoc.AddDocTotalAmount(TempDocHeaderBuffer, TempDocTotalBuffer."Line Type"::TotalAmount, CopyStr(TextBuffer, 1, 250), TempDocHeaderBuffer."Total incl.VAT", TempDocHeaderBuffer."Currency Code", 0D);
-                        MasterDoc.AddDocTotalText(TempDocHeaderBuffer, TempDocTotalBuffer."Line Type"::TotalText, CopyStr(TextBuffer + Format(TempDocHeaderBuffer."Total incl.VAT") + ' ' + TempDocHeaderBuffer."Currency Code", 1, 250));
+                        MasterDoc.AddDocTotalText(TempDocHeaderBuffer, TempDocTotalBuffer."Line Type"::TotalText,
+                            CopyStr(TextBuffer + FormatAmountWithCurrency(TempDocHeaderBuffer."Total incl.VAT", TempDocHeaderBuffer."Currency Code"), 1, 250));
                     PrintDefaultPaymentLineLoc := false;
                     TextBuffer := StrSubstNo(TempDocHeaderBuffer.GetPaymentDiscountUntil(), Format(PaymentDiscountDate), Format(PaymentTerms."Discount %"));
                     PaymentDiscount := TempDocHeaderBuffer."Total incl.VAT" - (Round(TempDocHeaderBuffer."Total incl.VAT" * PaymentTerms."Discount %" / 100));
                     //MasterDoc.AddDocTotalAmount(TempDocHeaderBuffer, TempDocTotalBuffer."Line Type"::TotalAmount, CopyStr(TextBuffer, 1, 250), PaymentDiscount, TempDocHeaderBuffer."Currency Code", 0D);
-                    MasterDoc.AddDocTotalText(TempDocHeaderBuffer, TempDocTotalBuffer."Line Type"::TotalText, CopyStr(TextBuffer + Format(PaymentDiscount) + ' ' + TempDocHeaderBuffer."Currency Code", 1, 250));
+                    MasterDoc.AddDocTotalText(TempDocHeaderBuffer, TempDocTotalBuffer."Line Type"::TotalText,
+                        CopyStr(TextBuffer + FormatAmountWithCurrency(PaymentDiscount, TempDocHeaderBuffer."Currency Code"), 1, 250));
                 end;
             end;
             if PrintDefaultPaymentLineLoc then
                 //MasterDoc.AddDocTotalAmount(TempDocHeaderBuffer, TempDocTotalBuffer."Line Type"::TotalAmount, CopyStr(TextBuffer, 1, 250), TempDocHeaderBuffer."Total incl.VAT", TempDocHeaderBuffer."Currency Code", 0D);
-                MasterDoc.AddDocTotalText(TempDocHeaderBuffer, TempDocTotalBuffer."Line Type"::TotalText, CopyStr(TextBuffer + Format(TempDocHeaderBuffer."Total incl.VAT") + ' ' + TempDocHeaderBuffer."Currency Code", 1, 250));
+                MasterDoc.AddDocTotalText(TempDocHeaderBuffer, TempDocTotalBuffer."Line Type"::TotalText,
+                    CopyStr(TextBuffer + FormatAmountWithCurrency(TempDocHeaderBuffer."Total incl.VAT", TempDocHeaderBuffer."Currency Code"), 1, 250));
             IsHandled := true;
         end;
     end;
