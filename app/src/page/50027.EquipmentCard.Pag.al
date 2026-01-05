@@ -388,6 +388,7 @@ page 50027 "HISEquipment Card"
                 {
                     MultiLine = true;
                 }
+                field("Contract km at Handover"; Rec."Contract km at Handover") { }
                 field("Contract km upon Return"; Rec."Contract km upon Return") { }
             }
             part("Equipment Entry SubPage"; "HISEquipment Entry SubPage")
