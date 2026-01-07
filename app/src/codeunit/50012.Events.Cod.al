@@ -140,18 +140,6 @@ codeunit 50012 "HIS Events"
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPaymentPlanningEntry, KVSPSAOnBeforeExitInInvoice, '', false, false)]
-    local procedure KVSPSAOnBeforeExitInInvoice(var JobPaymentPlanningEntry: Record KVSPSAJobPaymentPlanningEntry; var IsHandled: Boolean)
-    var
-        ConfMessageLabel: Label 'A Document already exists. Do you really want to set %1?';
-    begin
-        if not GuiAllowed then
-            exit;
-        JobPaymentPlanningEntry.CalcFields("Refer to Sales");
-        if (JobPaymentPlanningEntry."Refer to Sales") or (JobPaymentPlanningEntry."Invoice No." <> '') or (JobPaymentPlanningEntry."Doc. No. (Re-Calc.)" <> '') then
-            if Confirm(ConfMessageLabel, true, JobPaymentPlanningEntry.FieldCaption("Milestone Passed")) then
-                IsHandled := true;
-    end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSATime Sheet Line-Post", KVSPSAOnAfterCheckTimeSheetLine, '', false, false)]
     local procedure "KVSPSATime Sheet Line-Post_KVSPSAOnAfterCheckTimeSheetLine"(var TimeSheetLine: Record "Time Sheet Line")
