@@ -348,8 +348,10 @@ tableextension 50014 HISPurchaseLine extends "Purchase Line"
 
         JobNoDimValue := ExtDimensionMgt.GetJobNoFromShortCutDim(ShortcutDimCode, FieldNumber);
 
-        Rec.Validate("Job No.", JobNoDimValue);
-        Rec.Modify();
+        if JobNoDimValue <> '' then begin
+            Rec.Validate("Job No.", JobNoDimValue);
+            Rec.Modify();
+        end;
     end;
 
     local procedure GetFAPostingTypeDim()
