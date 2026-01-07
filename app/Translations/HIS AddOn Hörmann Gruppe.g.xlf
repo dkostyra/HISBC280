@@ -10033,36 +10033,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISNonstockItemMgt - Method OnAfterImportNSItem - NamedType ItemUpdateTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1218518728 - NamedType 2132064167" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The Document %1 cannot be registered. No Orders have been found with the given Order Nos.:\%2</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISOrder Confirm. - Register - NamedType DocNotRegistableNoOrderFounderr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1218518728 - NamedType 2386483046" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Lines have been recognized for the document %1, but no Order Lines have been matched.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISOrder Confirm. - Register - NamedType NoOrderMatchDespiteLineRecognitionErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1218518728 - NamedType 2797843621" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Purchase Order Line (%1 %2) has been matched to two Order Conrimation Lines with either a different %3 or %4.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISOrder Confirm. - Register - NamedType POLineMatchToReceiptsErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1218518728 - NamedType 3127301890" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The Document %1 contains errors. Do you want to enforce the registration anyway?</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISOrder Confirm. - Register - NamedType SelectEnforceRegisterAsk</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1218518728 - NamedType 275876466" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Yes - Update Order Positions incl. Prices,Yes - Update Order Positions without Prices,Yes - Do not update Order Positions,No</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISOrder Confirm. - Register - NamedType SelectionMenuEnforceRegisterLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1218518728 - NamedType 1370456556" size-unit="char" translate="yes" xml:space="preserve">
-          <source>No Account has been configured for %1.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISOrder Confirm. - Register - NamedType Text005</note>
-        </trans-unit>
         <trans-unit id="Codeunit 2933227914 - Method 856774770 - NamedType 4000983192" size-unit="char" translate="yes" xml:space="preserve">
           <source>Deviation for Document: The captured Value for %1 (%2) lies inside the allowed tolerance of the exp. value (%3).</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -14257,6 +14227,21 @@
           <source>Payment Plan</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPaymentPlanLines - Action PaymentPlan - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2237884386 - Action 105437016 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Toggle Milestone passed without Validation</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPaymentPlanLines - Action ToggleMileStone - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2237884386 - Action 105437016 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Toggle Milestone</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPaymentPlanLines - Action ToggleMileStone - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2237884386 - Action 105437016 - Method 1377591017 - NamedType 401496763" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A Document already exists. Do you really want to change %1?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPaymentPlanLines - Action ToggleMileStone - Method OnAction - NamedType ConfMessageLabel</note>
         </trans-unit>
         <trans-unit id="Page 2237884386 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Category_Process</source>
