@@ -233,6 +233,28 @@ page 50121 HISPaymentPlanLines
                         PaymentPlan.RunModal();
                     end;
                 }
+                action(ToggleMileStone)
+                {
+                    Caption = 'Toggle Milestone';
+                    Image = ToggleBreakpoint;
+                    ToolTip = 'Toggle Milestone passed without Validation';
+
+                    trigger OnAction()
+                    var
+                        ConfMessageLabel: Label 'A Document already exists. Do you really want to change %1?';
+                    begin
+                        if rec."Invoice No." <> '' then
+                            if not Confirm(ConfMessageLabel, true, rec.FieldCaption("Milestone Passed")) then
+                                exit;
+
+                        rec."Milestone Passed" := not rec."Milestone Passed";
+                        if rec."Milestone Passed" then begin
+                            rec."HISMilestone UserID" := CopyStr(UserId, 1, MaxStrLen(rec."HISMilestone UserID"));
+                            rec."HISMilestone Date" := Today;
+                        end;
+                        rec.Modify(false);
+                    end;
+                }
             }
         }
         area(Promoted)

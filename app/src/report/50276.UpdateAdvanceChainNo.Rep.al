@@ -1,4 +1,4 @@
-report 50301 "HISUpdate Advance Chain No."
+report 50276 "HISUpdate Advance Chain No."
 {
     Caption = 'Update Advance Chain No.';
     ProcessingOnly = true;
