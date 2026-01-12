@@ -1,4 +1,4 @@
-table 50062 HISErrorLogForecastBatch
+table 72612 HISErrorLogForecastBatch
 {
     Caption = 'Error Log Forecast Batch';
     DataClassification = CustomerContent;
