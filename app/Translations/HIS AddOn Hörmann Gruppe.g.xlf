@@ -17798,6 +17798,46 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISTransResPerffJobEntry - NamedType Text1105000006</note>
         </trans-unit>
+        <trans-unit id="Report 2013942664 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Cost Center Dimension from Job</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd Cost Ctr Dim from Job - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2013942664 - NamedType 3366217384" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update completed.\\Job Ledger Entries updated: %1\Job Time Ledger Entries updated: %2\Total entries updated: %3</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Job Ledger Entry count, %2 = Job Time Ledger Entry count, %3 = Total count</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd Cost Ctr Dim from Job - NamedType CompletedMsg</note>
+        </trans-unit>
+        <trans-unit id="Report 2013942664 - NamedType 788542902" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You must specify a Dimension Code to update.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd Cost Ctr Dim from Job - NamedType DimensionCodeMustBeSpecifiedErr</note>
+        </trans-unit>
+        <trans-unit id="Report 2013942664 - NamedType 3464442103" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Dimension Code %1 must be defined as a Shortcut Dimension in General Ledger Setup.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Dimension Code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd Cost Ctr Dim from Job - NamedType DimensionMustBeShortcutErr</note>
+        </trans-unit>
+        <trans-unit id="Report 2013942664 - NamedType 3686368837" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Processing Job #1####################</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd Cost Ctr Dim from Job - NamedType ProcessingTxt</note>
+        </trans-unit>
+        <trans-unit id="Report 2013942664 - Control 2346885236 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Options</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd Cost Ctr Dim from Job - Control Options - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2013942664 - Control 866404151 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the dimension code that should be updated from the Job. This must be a shortcut dimension.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd Cost Ctr Dim from Job - Control DimensionCodeToUpdateField - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 2013942664 - Control 866404151 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dimension Code (Cost Center)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd Cost Ctr Dim from Job - Control DimensionCodeToUpdateField - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 2056846903 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Update Advance Job Ledger Posting Groups</source>
           <note from="Developer" annotates="general" priority="2"></note>
