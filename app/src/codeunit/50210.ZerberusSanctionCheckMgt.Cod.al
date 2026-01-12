@@ -876,7 +876,8 @@ codeunit 50210 HISZerberusSanctionCheckMgt
             // ...and record has hits in sanction list and version of sanction list is equal to the current record
             SanctionDataProtocolLoc.SetRange(Type, DataProtocolVar.Type);
             SanctionDataProtocolLoc.SetRange("No.", DataProtocolVar."No.");
-            SanctionDataProtocolLoc.SetRange("Version No. of Sanc. List", DataProtocolVar."Version No. of Sanc. List");
+            //SanctionDataProtocolLoc.SetRange("Version No. of Sanc. List", DataProtocolVar."Version No. of Sanc. List");
+            SanctionDataProtocolLoc.SetRange("ID of list entry", DataProtocolVar."ID of list entry");
             SanctionDataProtocolLoc.SetRange("Status Address Check Zerberus", SanctionDataProtocolLoc."Status Address Check Zerberus"::SUSPECT);
             // ...and record released manually
             SanctionDataProtocolLoc.SetRange("Release given", true);
