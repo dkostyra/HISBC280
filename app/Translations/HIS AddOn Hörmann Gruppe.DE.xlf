@@ -12039,6 +12039,42 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISNonstockItemMgt - Method OnAfterImportNSItem - NamedType ItemUpdateTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1218518728 - NamedType 2132064167" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Document %1 cannot be registered. No Orders have been found with the given Order Nos.:\%2</source>
+          <target>Der Beleg %1 kann nicht registriert werden. Es konnten keine Bestellungen gefunden werden, die den gegebenen Bestellummern entsprechen: \%2</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISOrder Confirm. - Register - NamedType DocNotRegistableNoOrderFounderr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1218518728 - NamedType 2386483046" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Lines have been recognized for the document %1, but no Order Lines have been matched.</source>
+          <target>Für das Dokument %1 wurden Zeilen erkannt, es wurden jedoch keine Auftragszeilen zugeordnet.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISOrder Confirm. - Register - NamedType NoOrderMatchDespiteLineRecognitionErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1218518728 - NamedType 2797843621" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Order Line (%1 %2) has been matched to two Order Conrimation Lines with either a different %3 or %4.</source>
+          <target>Die Bestellposition (%1 %2) wurde mit zwei Auftragsbestätigungspositionen abgeglichen, die entweder einen anderen Wert für %3 oder %4 aufweisen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISOrder Confirm. - Register - NamedType POLineMatchToReceiptsErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1218518728 - NamedType 3127301890" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Document %1 contains errors. Do you want to enforce the registration anyway?</source>
+          <target>Das Dokument %1 enthält Fehler. Möchten Sie die Registrierung trotzdem erzwingen?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISOrder Confirm. - Register - NamedType SelectEnforceRegisterAsk</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1218518728 - NamedType 275876466" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Yes - Update Order Positions incl. Prices,Yes - Update Order Positions without Prices,Yes - Do not update Order Positions,No</source>
+          <target>Ja - Bestellpositionen inkl. Preise aktualisieren, Ja - Bestellpositionen ohne Preise aktualisieren, Ja - Bestellpositionen nicht aktualisieren, Nein</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISOrder Confirm. - Register - NamedType SelectionMenuEnforceRegisterLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1218518728 - NamedType 1370456556" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No Account has been configured for %1.</source>
+          <target>Es wurde kein Konto für %1 konfiguriert</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISOrder Confirm. - Register - NamedType Text005</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2933227914 - Method 856774770 - NamedType 4000983192" size-unit="char" translate="yes" xml:space="preserve">
           <source>Deviation for Document: The captured Value for %1 (%2) lies inside the allowed tolerance of the exp. value (%3).</source>
           <target>Abweichung für Beleg: Der eingelesene Wert für %1 (%2) liegt innerhalb der Toleranz des erw. Wertes (%3).</target>
@@ -26960,6 +26996,12 @@
           <target>Projektbeschreibung</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSJobPaymentPlanningEntry - Field HISJobDescription - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1671838980 - Field 1911527423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2006383124">
+          <source>Job Type</source>
+          <target>Projekttyp</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSJobPaymentPlanningEntry - Field HISJobType - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1671838980 - Field 799167676 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2006383124">
           <source>Milestone Date</source>
