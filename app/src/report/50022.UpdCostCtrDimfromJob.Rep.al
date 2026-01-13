@@ -5,7 +5,8 @@ report 50022 "HISUpd Cost Ctr Dim from Job"
     UsageCategory = Tasks;
     ProcessingOnly = true;
     Permissions = tabledata "Job Ledger Entry" = rm,
-                  tabledata KVSPSAJobTimeLedgerEntry = rm;
+                  tabledata KVSPSAJobTimeLedgerEntry = rm,
+                  tabledata "Res. Ledger Entry" = rm;
     dataset
     {
         dataitem(Job; Job)
@@ -23,6 +24,7 @@ report 50022 "HISUpd Cost Ctr Dim from Job"
                 CounterTotal := 0;
                 CounterJobLedgerEntry := 0;
                 CounterJobTimeLedgerEntry := 0;
+                CounterResourceLedgerEntry := 0;
 
                 Window.Open(ProcessingTxt);
             end;
@@ -32,12 +34,13 @@ report 50022 "HISUpd Cost Ctr Dim from Job"
                 Window.Update(1, "No.");
                 ProcessJobLedgerEntries();
                 ProcessJobTimeLedgerEntries();
+                ProcessResourceLedgerEntries();
             end;
 
             trigger OnPostDataItem()
             begin
                 Window.Close();
-                Message(CompletedMsg, CounterJobLedgerEntry, CounterJobTimeLedgerEntry, CounterTotal);
+                Message(CompletedMsg, CounterJobLedgerEntry, CounterJobTimeLedgerEntry, CounterResourceLedgerEntry, CounterTotal);
             end;
         }
     }
@@ -115,6 +118,29 @@ report 50022 "HISUpd Cost Ctr Dim from Job"
                     CounterTotal += 1;
                 end;
             until JobTimeLedgerEntry.Next() = 0;
+    end;
+
+    local procedure ProcessResourceLedgerEntries()
+    var
+        ResourceLedgerEntry: Record "Res. Ledger Entry";
+        DimensionManagement: Codeunit DimensionManagement;
+        DimValueCodeFromJob: Code[20];
+        DimensionNo: Integer;
+    begin
+        ResourceLedgerEntry.SetRange("Job No.", Job."No.");
+
+        if ResourceLedgerEntry.FindSet(true) then
+            repeat
+                DimValueCodeFromJob := GetDimValueFromJob(DimensionNo);
+
+                if UpdateDimensionValue(ResourceLedgerEntry."Dimension Set ID", DimValueCodeFromJob, DimensionNo) then begin
+                    DimensionManagement.UpdateGlobalDimFromDimSetID(
+                        ResourceLedgerEntry."Dimension Set ID", ResourceLedgerEntry."Global Dimension 1 Code", ResourceLedgerEntry."Global Dimension 2 Code");
+                    ResourceLedgerEntry.Modify(false);
+                    CounterResourceLedgerEntry += 1;
+                    CounterTotal += 1;
+                end;
+            until ResourceLedgerEntry.Next() = 0;
     end;
 
     local procedure GetDimValueFromJob(var DimensionNo: Integer): Code[20]
@@ -231,8 +257,9 @@ report 50022 "HISUpd Cost Ctr Dim from Job"
         CounterTotal: Integer;
         CounterJobLedgerEntry: Integer;
         CounterJobTimeLedgerEntry: Integer;
+        CounterResourceLedgerEntry: Integer;
         DimensionCodeMustBeSpecifiedErr: Label 'You must specify a Dimension Code to update.';
         DimensionMustBeShortcutErr: Label 'The Dimension Code %1 must be defined as a Shortcut Dimension in General Ledger Setup.', Comment = '%1 = Dimension Code';
         ProcessingTxt: Label 'Processing Job #1####################';
-        CompletedMsg: Label 'Update completed.\\Job Ledger Entries updated: %1\Job Time Ledger Entries updated: %2\Total entries updated: %3', Comment = '%1 = Job Ledger Entry count, %2 = Job Time Ledger Entry count, %3 = Total count';
+        CompletedMsg: Label 'Update completed.\\Job Ledger Entries updated: %1\Job Time Ledger Entries updated: %2\Resource Ledger Entries updated: %3\Total entries updated: %4', Comment = '%1 = Job Ledger Entry count, %2 = Job Time Ledger Entry count, %3 = Resource Ledger Entry count, %4 = Total count';
 }
