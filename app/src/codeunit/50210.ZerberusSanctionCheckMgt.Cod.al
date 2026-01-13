@@ -140,6 +140,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
             SanctionDataProtocolLoc.SetRange("Transaction No.", TransactionNoPar);
             CurrTransactionNo := TransactionNoPar;
             //RunCheck(SanctionDataProtocolLoc);
+            SafeRunCheck(SanctionDataProtocolLoc);
             HandleResponse(CurrTransactionNo);
             SendMailToSCheckOfficer(TransactionNoPar);
         end;
