@@ -154,6 +154,13 @@ tableextension 50040 HISKVSJobPaymentPlanningEntry extends KVSPSAJobPaymentPlann
             FieldClass = FlowField;
             Editable = false;
         }
+        field(50025; HISJobType; Code[10])
+        {
+            Caption = 'Job Type';
+            CalcFormula = lookup(Job."KVSPSAJob Type" where("No." = field("Job No.")));
+            FieldClass = FlowField;
+            Editable = false;
+        }
     }
 
     trigger OnModify()

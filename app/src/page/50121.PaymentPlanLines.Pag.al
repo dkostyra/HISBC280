@@ -96,6 +96,10 @@ page 50121 HISPaymentPlanLines
                 {
                     Visible = false;
                 }
+                field(HISJobType; Rec.HISJobType)
+                {
+                    Visible = false;
+                }
                 field("Is Milestone"; Rec."Is Milestone")
                 {
                 }
