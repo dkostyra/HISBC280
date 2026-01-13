@@ -21364,9 +21364,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd Cost Ctr Dim from Job - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 2013942664 - NamedType 3366217384" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Update completed.\\Job Ledger Entries updated: %1\Job Time Ledger Entries updated: %2\Total entries updated: %3</source>
-          <target>Aktualisierung abgeschlossen.\\Projektposten aktualisiert: %1\Projektzeitposten aktualisiert; %2\Posten gesamt aktualisiert: %3</target>
-          <note from="Developer" annotates="general" priority="2">%1 = Job Ledger Entry count, %2 = Job Time Ledger Entry count, %3 = Total count</note>
+          <source>Update completed.\\Job Ledger Entries updated: %1\Job Time Ledger Entries updated: %2\Resource Ledger Entries updated: %3\Total entries updated: %4</source>
+          <target>Aktualisierung abgeschlossen.\\Projektposten aktualisiert: %1\Projektzeitposten aktualisiert; %2\Ressourcenposten aktualisiert: %3\Posten gesamt aktualisiert: %4</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Job Ledger Entry count, %2 = Job Time Ledger Entry count, %3 = Resource Ledger Entry count, %4 = Total count</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd Cost Ctr Dim from Job - NamedType CompletedMsg</note>
         </trans-unit>
         <trans-unit id="Report 2013942664 - NamedType 788542902" size-unit="char" translate="yes" xml:space="preserve">
