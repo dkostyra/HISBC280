@@ -28,6 +28,8 @@ pageextension 50095 HISGSGInboundOrder extends "GSG Inbound Order"
                 ApplicationArea = All;
                 Caption = 'Release';
                 Image = ReleaseDoc;
+                Visible = false;
+                Enabled = false;
 
                 trigger OnAction()
                 var
@@ -66,6 +68,40 @@ pageextension 50095 HISGSGInboundOrder extends "GSG Inbound Order"
                         Rec."Updated Order" := true;
                         Rec.Modify();
                     end;
+                end;
+            }
+            action(HISReleaseHours)
+            {
+                ApplicationArea = All;
+                Caption = 'Release Hours';
+                Image = ReleaseDoc;
+
+                trigger OnAction()
+                var
+                    HandymanMgt: Codeunit HISHandymanMgt;
+                    CanNotReleaseHoursError: Label 'Cannot release hours before the project has been created/updated.';
+                begin
+                    if Rec.OrderType in ['11', '12'] then
+                        if Rec.KVSProjectNo = '' then
+                            Error(CanNotReleaseHoursError);
+                    HandymanMgt.ReleaseHours(Rec);
+                end;
+            }
+            action(HISReleaseMaterials)
+            {
+                ApplicationArea = All;
+                Caption = 'Release Materials';
+                Image = ReleaseDoc;
+
+                trigger OnAction()
+                var
+                    HandymanMgt: Codeunit HISHandymanMgt;
+                    CanNotReleaseMaterialsError: Label 'Cannot release materials before the project has been created/updated.';
+                begin
+                    if Rec.OrderType in ['11', '12'] then
+                        if Rec.KVSProjectNo = '' then
+                            Error(CanNotReleaseMaterialsError);
+                    HandymanMgt.ReleaseMaterials(Rec);
                 end;
             }
         }

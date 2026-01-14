@@ -204,7 +204,7 @@ codeunit 50169 "HISExport Job To Handyman"
                             XmlMgmt.AddElement(MaterialNode, 'CustomerPrice', Format(JobBudgetLine."Unit Price (LCY)", 40, '<Standard Format,9>'), '', TempNode);
                         end;
                         XmlMgmt.AddElement(MaterialNode, 'VATRate', '0', '', TempNode);
-                        XmlMgmt.AddElement(MaterialNode, 'AgreedPrice', Format(0), '', TempNode);
+                        XmlMgmt.AddElement(MaterialNode, 'AgreedPrice', Format(1), '', TempNode);
                         JobBudgetLine.CalcFields(Quantity);
                         XmlMgmt.AddElement(MaterialNode, 'Quantity', '', '', TempNode);
                         XmlMgmt.AddElement(MaterialNode, 'PlannedQuantity', Format(JobBudgetLine.Quantity), '', TempNode);

@@ -116,6 +116,64 @@ codeunit 50168 HISHandymanMgt
             Message(JobTimeJournalLinesPostedLbl);
         end;
     end;
+
+    procedure ReleaseMaterials(var InboundOrderHeader: Record "GSG Inbound Order Header")
+    var
+        InbOrderMaterialLine: Record "GSG Inb. Order Material Line";
+        Job: Record Job;
+        JobJournalLinesPostedLbl: Label 'Materials have been posted';
+    begin
+        GlobalHandymanAddinSettings.Get();
+        if not CheckForJobExists(InboundOrderHeader.CustomerNo, Job, InboundOrderHeader) then
+            exit;
+
+        GlobalHandymanAddinSettings.TestField(MiscellaniousItemsNumber);
+        InbOrderMaterialLine.SetRange(HSID, InboundOrderHeader.HSID);
+        InbOrderMaterialLine.SetFilter(HISProcessed, '=%1', false);
+        if InbOrderMaterialLine.FindSet() then begin
+            repeat
+                if (InboundOrderHeader.OrderType = '10') and (InbOrderMaterialLine.Phase <> '') then
+                    CreateJobJournalLineForBudgetLine(InbOrderMaterialLine, InboundOrderHeader, Job)
+                else
+                    CreateJobJournalLine(InbOrderMaterialLine, InboundOrderHeader, Job, GlobalHandymanAddinSettings.MiscellaniousItemsNumber);
+            until InbOrderMaterialLine.Next() = 0;
+            Message(JobJournalLinesPostedLbl);
+        end;
+    end;
+
+    procedure ReleaseHours(var InboundOrderHeader: Record "GSG Inbound Order Header")
+    var
+        InbOrderSalarycode: Record "GSG Inbound Order Salarycode";
+        Job: Record Job;
+        InternalOrder: Boolean;
+        JobTimeJournalLinesPostedLbl: Label 'Hours/Costs have been posted';
+    begin
+        GlobalHandymanAddinSettings.Get();
+        if not CheckForJobExists(InboundOrderHeader.CustomerNo, Job, InboundOrderHeader) then
+            exit;
+        if InboundOrderHeader.InternalOrder = 1 then
+            InternalOrder := true
+        else
+            InternalOrder := false;
+
+        GlobalHandymanAddinSettings.TestField(HISWorkTypeBrake);
+        GlobalHandymanAddinSettings.TestField(HISJobTimeJnlTemplateName);
+        GlobalHandymanAddinSettings.TestField(HISWorkTypeTravelKilometer);
+        GlobalHandymanAddinSettings.TestField(HISWorkTypeTravelTime);
+
+        InbOrderSalarycode.SetRange(HSID, InboundOrderHeader.HSID);
+        InbOrderSalarycode.SetFilter(SalaryCode, '<>%1', GlobalHandymanAddinSettings.HISWorkTypeBrake);
+        InbOrderSalarycode.SetFilter(HISProcessed, '=%1', false);
+        if InbOrderSalarycode.FindSet() then begin
+            repeat
+                if InbOrderSalarycode.SalaryCode = GlobalHandymanAddinSettings.HISWorkTypeTravelKilometer then
+                    CreateJobJournalLineForKilometer(InbOrderSalarycode, InboundOrderHeader, Job, InternalOrder)
+                else
+                    CreateJobTimeJournalLine(InbOrderSalarycode, InboundOrderHeader, Job, InternalOrder);
+            until InbOrderSalarycode.Next() = 0;
+            Message(JobTimeJournalLinesPostedLbl);
+        end;
+    end;
     #endregion
 
     #region local procedures
