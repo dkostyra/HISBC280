@@ -20368,6 +20368,26 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSalesCreditMemos - Action HISProformaCreditMemo - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 2227933492 - Action 4007268781 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1533093346">
+          <source>Selects all for Transfer to Job</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSalesLinesWBSPrepare - Action HISSelectAll - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2227933492 - Action 4007268781 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1533093346">
+          <source>Select all</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSalesLinesWBSPrepare - Action HISSelectAll - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2227933492 - Action 1556163948 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1533093346">
+          <source>Unselects all for Transfer to Job</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSalesLinesWBSPrepare - Action HISUnSelectAll - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2227933492 - Action 1556163948 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1533093346">
+          <source>Unselect all</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSalesLinesWBSPrepare - Action HISUnSelectAll - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 3634568744 - Action 3504196339 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
           <source>Create Job Shipment</source>
           <note from="Developer" annotates="general" priority="2"></note>
