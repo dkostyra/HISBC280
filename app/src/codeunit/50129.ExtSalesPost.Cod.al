@@ -89,11 +89,11 @@ codeunit 50129 "HISExt. Sales-Post"
 
             // Zahlungsplan
             SalesCrMemoLine.SetRange("Document No.", SalesCrMemoHdrNo);
-            SalesCrMemoLine.SetFilter(SalesCrMemoLine."KVSADVEntry No. Planning Entry", '<>%1', 0);
+            SalesCrMemoLine.SetFilter(SalesCrMemoLine.KVSPSAEntryNoJobPaymEReC, '<>%1', 0);  // HBC-692
             SalesCrMemoLine.SetFilter(Quantity, '<>%1', 0);
             if SalesCrMemoLine.FindSet() then
                 repeat
-                    if JobPaymentPlanningEntry.get(SalesCrMemoLine."KVSADVEntry No. Planning Entry") then begin
+                    if JobPaymentPlanningEntry.get(SalesCrMemoLine.KVSPSAEntryNoJobPaymEReC) then begin // HBC-692
                         JobPaymentPlanningEntry."HISCredit Memo No." := SalesCrMemoHdrNo;
                         JobPaymentPlanningEntry.Modify();
                     end;
