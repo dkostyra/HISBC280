@@ -27,37 +27,37 @@
                   <Width>1.92501cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.67683cm</Width>
+                  <Width>1.80912cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.39439cm</Width>
+                  <Width>1.79127cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.50001cm</Width>
+                  <Width>1.92334cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.50022cm</Width>
+                  <Width>1.97607cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.57959cm</Width>
+                  <Width>1.81772cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.63251cm</Width>
+                  <Width>1.7648cm</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>1.79792cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.67979cm</Width>
+                  <Width>1.89145cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.50001cm</Width>
+                  <Width>1.97626cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.50397cm</Width>
+                  <Width>1.95377cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.74271cm</Width>
+                  <Width>1.875cm</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
@@ -4623,7 +4623,6 @@
                             <PaddingBottom>2pt</PaddingBottom>
                           </Style>
                         </Textbox>
-                        <rd:Selected>true</rd:Selected>
                       </CellContents>
                     </TablixCell>
                     <TablixCell>
@@ -4839,17 +4838,19 @@
                 </TablixMember>
               </TablixMembers>
             </TablixRowHierarchy>
+            <RepeatColumnHeaders>true</RepeatColumnHeaders>
+            <RepeatRowHeaders>true</RepeatRowHeaders>
             <DataSetName>DataSet_Result</DataSetName>
             <Top>0.31746cm</Top>
             <Height>8.04206cm</Height>
-            <Width>25.00795cm</Width>
+            <Width>28.0767cm</Width>
             <Style />
           </Tablix>
         </ReportItems>
         <Height>8.35952cm</Height>
         <Style />
       </Body>
-      <Width>25.00795cm</Width>
+      <Width>28.10337cm</Width>
       <Page>
         <PageHeader>
           <Height>1.692cm</Height>
@@ -4871,8 +4872,8 @@
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <Top>0.52938cm</Top>
-              <Left>23.80794cm</Left>
+              <Top>0.66961cm</Top>
+              <Left>26.90337cm</Left>
               <Height>0.423cm</Height>
               <Width>0.75cm</Width>
               <Style>
@@ -4966,8 +4967,8 @@
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>0.10638cm</Top>
-              <Left>17.50794cm</Left>
+              <Top>0.24661cm</Top>
+              <Left>20.60337cm</Left>
               <Height>0.423cm</Height>
               <Width>7.5cm</Width>
               <ZIndex>4</ZIndex>
@@ -4992,8 +4993,8 @@
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>0.95238cm</Top>
-              <Left>16.50794cm</Left>
+              <Top>1.09261cm</Top>
+              <Left>19.60337cm</Left>
               <Height>0.423cm</Height>
               <Width>8.5cm</Width>
               <ZIndex>5</ZIndex>
@@ -5018,8 +5019,8 @@
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>0.52938cm</Top>
-              <Left>24.55794cm</Left>
+              <Top>0.66961cm</Top>
+              <Left>27.65337cm</Left>
               <Height>0.423cm</Height>
               <Width>0.45cm</Width>
               <ZIndex>6</ZIndex>
@@ -5034,7 +5035,8 @@
         <PageWidth>29.7cm</PageWidth>
         <InteractiveHeight>210mm</InteractiveHeight>
         <InteractiveWidth>297mm</InteractiveWidth>
-        <LeftMargin>2.1cm</LeftMargin>
+        <LeftMargin>1cm</LeftMargin>
+        <RightMargin>0.5cm</RightMargin>
         <TopMargin>2cm</TopMargin>
         <BottomMargin>2cm</BottomMargin>
         <Style />
