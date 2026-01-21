@@ -42,6 +42,15 @@ pageextension 50039 HISJobLedgerEntries extends "Job Ledger Entries"
         {
             field("HISPrice Source Document No."; Rec."HISPrice Source Document No.") { ApplicationArea = All; }
         }
+        addafter("Document No.")
+        {
+            field("HIS Order No."; Rec."HIS Order No.")
+            {
+                ApplicationArea = All;
+                Caption = 'Order No.';
+                Visible = false;
+            }
+        }
     }
     actions
     {

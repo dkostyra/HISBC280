@@ -147,6 +147,12 @@ tableextension 50000 HISKVSADVAdvancePlanningEntry extends "KVSADVAdvance Planni
             Editable = false;
             FieldClass = FlowField;
         }
+        field(50022; "HIS Order No."; Code[20])
+        {
+            Caption = 'order No.';
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
     }
 
     local procedure HISSetCustRefForAdvPlanEntry(var AdvPlanEntry: Record "KVSADVAdvance Planning Entry");
