@@ -13,5 +13,10 @@ tableextension 50300 HISKVSADVAdvanceJobLedgerEntry extends KVSADVAdvanceJobLedg
             Caption = 'Entry No.';
             DataClassification = CustomerContent;
         }
+        field(50002; "HISOrder No."; Code[20])
+        {
+            Caption = 'Order No.';
+            DataClassification = CustomerContent;
+        }
     }
 }

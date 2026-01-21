@@ -33,6 +33,12 @@ tableextension 50039 HISJobLedgerEntry extends "Job Ledger Entry"
             DataClassification = CustomerContent;
             Editable = false;
         }
+        field(50005; "HIS Order No."; Code[20])
+        {
+            Caption = 'Order No.';
+            DataClassification = CustomerContent;
+            TableRelation = "Purchase Header"."No." where("Document Type" = CONST(Order));
+        }
         field(50800; "HISOutline Agreement No."; Code[20])
         {
             Caption = 'Outline Agreement No.';
