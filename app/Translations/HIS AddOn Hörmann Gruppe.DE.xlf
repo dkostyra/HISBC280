@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
   <file datatype="xml" source-language="en-US" target-language="de-DE" original="HIS AddOn Hörmann Gruppe.g.xlf">
     <body>
@@ -32420,6 +32420,42 @@
           <target>Budgetzeilen mit unterschiedlichen Lieferorten können nicht in einem Schritt erstellt werden. Bitte benutzen Sie die Funktion für jeden Lieferort</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISPSACreatePurchaseDocFromPSP - Change KVSPSA Job Budget Line - Method OnAfterPreDataItem - NamedType UseActionPerShippingLociationErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3317370880 - Method 2006766774 - NamedType 780841799" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Hours/Costs have been posted</source>
+          <target>Stunden/Kosten wurden gebucht</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISHandymanMgt - Method ReleaseHours - NamedType JobTimeJournalLinesPostedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3317370880 - Method 1318310867 - NamedType 1173028164" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Materials have been posted</source>
+          <target>Materialen wurden gebucht</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISHandymanMgt - Method ReleaseMaterials - NamedType JobJournalLinesPostedLbl</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1873780934 - Action 2396525652 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3736285260">
+          <source>Release Hours</source>
+          <target>Stunden freigeben</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISGSGInboundOrder - Action HISReleaseHours - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1873780934 - Action 2396525652 - Method 1377591017 - NamedType 2072088517" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1873780934">
+          <source>Cannot release hours before the project has been created/updated.</source>
+          <target>Stunden können nicht freigegeben werden bevor das Projekt erstellt/aktualisiert wurde.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISGSGInboundOrder - Action HISReleaseHours - Method OnAction - NamedType CanNotReleaseHoursError</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1873780934 - Action 1293107765 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3736285260">
+          <source>Release Materials</source>
+          <target>Materialien freigeben</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISGSGInboundOrder - Action HISReleaseMaterials - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1873780934 - Action 1293107765 - Method 1377591017 - NamedType 1224939212" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1873780934">
+          <source>Cannot release materials before the project has been created/updated.</source>
+          <target>Materialien können nicht freigegeben werden bevor das Projekt erstellt/aktualisiert wurde.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISGSGInboundOrder - Action HISReleaseMaterials - Method OnAction - NamedType CanNotReleaseMaterialsError</note>
         </trans-unit>
       </group>
     </body>
