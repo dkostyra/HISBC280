@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-01-20  AnMa    200177341   new field "Implementierungsart"
+
 tableextension 50038 HISJob extends Job
 {
     fields
@@ -562,6 +569,15 @@ tableextension 50038 HISJob extends Job
             Caption = 'Partial Final Invoice Agreement';
             DataClassification = CustomerContent;
         }
+        // Start HIS Ticket#200177341
+        field(50150; "HISImplementation type"; Option)
+        {
+            Caption = 'Implementation Typse';
+            DataClassification = CustomerContent;
+            OptionCaption = ' ,Brownfield,Greenfield';
+            OptionMembers = " ",Brownfield,Greenfield;
+        }
+        // Start HIS Ticket#200177341
         field(50500; "HISIndividual Field Caption 1"; Text[50])
         {
             Caption = 'Individual Field Caption 1';
