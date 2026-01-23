@@ -1,3 +1,9 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-01-21  AnMa    200177342   field "Business Area" added
 pageextension 50228 HISKVSPSAJobTemplateCard extends "KVSPSAJob Template Card"
 {
     layout
@@ -74,6 +80,9 @@ pageextension 50228 HISKVSPSAJobTemplateCard extends "KVSPSAJob Template Card"
             }
             field("HISIndividual Field Value 6"; Rec."HISIndividual Field Value 6") { ApplicationArea = All; }
             field("HISOutline Agreement No."; Rec."HISOutline Agreement No.") { ApplicationArea = All; }
+            // Start HIS Ticket#200177342
+            field("HISBusiness Area"; Rec."HISBusiness Area") { ApplicationArea = All; }
+            // Stop HIS Ticket#200177342
         }
     }
 }
