@@ -26145,6 +26145,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISHiLIS WMS - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2726803303 - Field 826282532 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
+          <source>Implementation Typse</source>
+          <target>Implementierungsart</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISImplementation type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2726803303 - Field 826282532 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
+          <source> ,Brownfield,Greenfield</source>
+          <target> ,Brownfield,Greenfield</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISImplementation type - Property OptionCaption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2726803303 - Field 1272663194 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
           <source>Individual Field Caption 1</source>
           <target>Individual Feldüberschrift 1</target>
@@ -27428,6 +27440,12 @@
           <target>Projekt,PSP-Zeile</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJob Template - Field HISAdv./Paym. Planning Level - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3268326531 - Field 778633541 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2458658245">
+          <source>Business Area</source>
+          <target>Geschäftsbereich</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJob Template - Field HISBusiness Area - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3268326531 - Field 1272663194 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2458658245">
           <source>Individual Field Caption 1</source>
