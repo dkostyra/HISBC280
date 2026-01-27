@@ -199,7 +199,7 @@ codeunit 50168 HISHandymanMgt
                 Job.SetRange("No.", InboundOrderHeader.MainOrder);
             '11':
                 Job.SetRange("KVSPSAJob Type", GlobalHandymanAddinSettings.HISJobTypeRepair);
-            '12':
+            '12', '13':
                 Job.SetRange("KVSPSAExt. Job No.", InboundOrderHeader.ContractID);
         end;
         Job.SetFilter(Status, '<>%1', Job.Status::Completed);
