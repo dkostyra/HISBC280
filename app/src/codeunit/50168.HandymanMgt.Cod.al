@@ -149,12 +149,15 @@ codeunit 50168 HISHandymanMgt
         JobTimeJournalLinesPostedLbl: Label 'Hours/Costs have been posted';
     begin
         GlobalHandymanAddinSettings.Get();
-        if not CheckForJobExists(InboundOrderHeader.CustomerNo, Job, InboundOrderHeader) then
-            exit;
-        if InboundOrderHeader.InternalOrder = 1 then
+        if InboundOrderHeader.InternalOrder = 1 then begin
+            Job.Get(InboundOrderHeader.MainOrder);
             InternalOrder := true
-        else
+        end
+        else begin
             InternalOrder := false;
+            if not CheckForJobExists(InboundOrderHeader.CustomerNo, Job, InboundOrderHeader) then
+                exit;
+        end;
 
         GlobalHandymanAddinSettings.TestField(HISWorkTypeBrake);
         GlobalHandymanAddinSettings.TestField(HISJobTimeJnlTemplateName);
@@ -199,7 +202,7 @@ codeunit 50168 HISHandymanMgt
                 Job.SetRange("No.", InboundOrderHeader.MainOrder);
             '11':
                 Job.SetRange("KVSPSAJob Type", GlobalHandymanAddinSettings.HISJobTypeRepair);
-            '12':
+            '12', '13':
                 Job.SetRange("KVSPSAExt. Job No.", InboundOrderHeader.ContractID);
         end;
         Job.SetFilter(Status, '<>%1', Job.Status::Completed);
