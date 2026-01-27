@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-01-21  AnMa    200177342   Copy field "Business Area" from "Job Template" to Job
+
 codeunit 50096 HISCreateJobWithTemplate
 {
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSACreate Job With Template", KVSPSAOnBeforeInitNoSeries, '', false, false)]
@@ -35,6 +42,9 @@ codeunit 50096 HISCreateJobWithTemplate
     begin
         Job."KVSPSAResponsibility Center" := JobTemplate."HISResponsibility Center";
         Job."KVSPSAAdv./Paym. Planing Level" := JobTemplate."HISAdv./Paym. Planning Level";
+        // Start HIS Ticket#200177342
+        Job."HISBusiness Area" := JobTemplate."HISBusiness Area";
+        // Stop HIS Ticket#200177342       
 
         JobSetup.LoadFields("HISIgnoreNoSeries Job Template");
         JobSetup.Get();

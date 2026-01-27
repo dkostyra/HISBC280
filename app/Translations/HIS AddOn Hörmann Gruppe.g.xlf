@@ -17878,6 +17878,46 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd Cost Ctr Dim from Job - Control DimensionCodeToUpdateField - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 1934865714 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Cost Center from PSP Line</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd Cost Ctr from PSP Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1934865714 - NamedType 3366217384" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update completed.\\Job Ledger Entries updated: %1\Job Time Ledger Entries updated: %2\Resource Ledger Entries updated: %3\Total entries updated: %4</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Job Ledger Entry count, %2 = Job Time Ledger Entry count, %3 = Resource Ledger Entry count, %4 = Total count</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd Cost Ctr from PSP Line - NamedType CompletedMsg</note>
+        </trans-unit>
+        <trans-unit id="Report 1934865714 - NamedType 788542902" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You must specify a Dimension Code to update.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd Cost Ctr from PSP Line - NamedType DimensionCodeMustBeSpecifiedErr</note>
+        </trans-unit>
+        <trans-unit id="Report 1934865714 - NamedType 3464442103" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Dimension Code %1 must be defined as a Shortcut Dimension in General Ledger Setup.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Dimension Code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd Cost Ctr from PSP Line - NamedType DimensionMustBeShortcutErr</note>
+        </trans-unit>
+        <trans-unit id="Report 1934865714 - NamedType 3686368837" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Processing Job #1####################</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd Cost Ctr from PSP Line - NamedType ProcessingTxt</note>
+        </trans-unit>
+        <trans-unit id="Report 1934865714 - Control 2346885236 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Options</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd Cost Ctr from PSP Line - Control Options - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 1934865714 - Control 866404151 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the dimension code that should be updated from the PSP Line. This must be a shortcut dimension.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd Cost Ctr from PSP Line - Control DimensionCodeToUpdateField - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 1934865714 - Control 866404151 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dimension Code (Cost Center)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpd Cost Ctr from PSP Line - Control DimensionCodeToUpdateField - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 2056846903 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Update Advance Job Ledger Posting Groups</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -19148,6 +19188,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobLedgerEntries - Action HISRecordCount - Method OnAction - NamedType NoOfRecordsMsg</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3804643750 - Control 3665960701 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 225828172">
+          <source>Order No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISJobLedgerEntries - Control HIS Order No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 554754129 - NamedType 2765317210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 554754129">
           <source>No Jobs are linked to %1.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -20397,6 +20442,26 @@
           <source>Proforma-Credit Memo</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSalesCreditMemos - Action HISProformaCreditMemo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2227933492 - Action 4007268781 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1533093346">
+          <source>Selects all for Transfer to Job</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSalesLinesWBSPrepare - Action HISSelectAll - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2227933492 - Action 4007268781 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1533093346">
+          <source>Select all</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSalesLinesWBSPrepare - Action HISSelectAll - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2227933492 - Action 1556163948 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1533093346">
+          <source>Unselects all for Transfer to Job</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSalesLinesWBSPrepare - Action HISUnSelectAll - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2227933492 - Action 1556163948 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1533093346">
+          <source>Unselect all</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSalesLinesWBSPrepare - Action HISUnSelectAll - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3634568744 - Action 3504196339 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
           <source>Create Job Shipment</source>
@@ -22108,6 +22173,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobCue - Field HISLostJobsAsPM - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 1020996712 - Field 3665960701 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 53801266">
+          <source>Order No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobLedgerEntry - Field HIS Order No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 1020996712 - Field 1273977482 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 53801266">
           <source>Commission Posted</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -22372,6 +22442,16 @@
           <source>Entry No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSADVAdvanceJobLedgerEntry - Field HISEntry No. Adv. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1047118549 - Field 4052536709 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2083567555">
+          <source>Order No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSADVAdvanceJobLedgerEntry - Field HISOrder No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2535578152 - Field 3665960701 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3989418642">
+          <source>order No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSADVAdvancePlanningEntry - Field HIS Order No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2535578152 - Field 2343907588 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3989418642">
           <source>Credit Memo No. Advance</source>

@@ -5,7 +5,10 @@ codeunit 50012 "HIS Events"
         tabledata "Issued Reminder Line" = M,
         tabledata KVSKBAPostedSalesDocumentText = RIM,
         tabledata "Transfer Shipment Line" = M,
-        tabledata "aWF - Time of Absence" = R;
+        tabledata "Job Ledger Entry" = M,
+        tabledata "aWF - Time of Absence" = R,
+        tabledata "KVSADVAdvanceJobLedgerEntry" = M;
+
 
     local procedure GetLastAbsenceReplacement(var NewTimeOfAbsenceVar: Record "aWF - Time of Absence")
     var
@@ -480,6 +483,38 @@ codeunit 50012 "HIS Events"
             LineCount := TransferLine.Count();
             if not Confirm(ConfirmPostWithErrorsQst, false, LineCount, TransferHeader."No.") then
                 Error('');
+        end;
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Job Jnl.-Post Line", 'OnAfterJobLedgEntryInsert', '', false, false)]
+    local procedure OnAfterJobLedgEntryInsert(var JobLedgerEntry: Record "Job Ledger Entry"; JobJournalLine: Record "Job Journal Line")
+    var
+        PurchRcptHeader: Record "Purch. Rcpt. Header";
+        PurchInvHeader: record "Purch. Inv. Header";
+        AdvJobLedgerEntry: Record KVSADVAdvanceJobLedgerEntry;
+        OrderNo: Code[20];
+    begin
+        if JobJournalLine."Entry Type" <> JobJournalLine."Entry Type"::Usage then
+            exit;
+
+        if PurchRcptHeader.get(JobLedgerEntry."Document No.") then
+            OrderNo := PurchRcptHeader."Order No."
+
+        else
+            if PurchInvHeader.Get(JobLedgerEntry."Document No.") then begin
+
+                OrderNo := PurchInvHeader."Order No.";
+                AdvJobLedgerEntry.SetRange("Advance Chain No.", PurchInvHeader."KVSADVAdvance Chain No.");
+                AdvJobLedgerEntry.SetRange("Document No.", PurchInvHeader."No.");
+                if AdvJobLedgerEntry.FindLast() then begin
+                    AdvJobLedgerEntry."HISOrder No." := OrderNo;
+                    AdvJobLedgerEntry.Modify(false);
+                end
+            end;
+
+        if OrderNo <> '' then begin
+            JobLedgerEntry."HIS Order No." := OrderNo;
+            JobLedgerEntry.Modify(false);
         end;
     end;
 

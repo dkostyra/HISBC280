@@ -35,7 +35,7 @@ xmlport 50201 "HISExport Payroll Data"
 
                     trigger OnBeforePassVariable()
                     begin
-                        valueexport := Format(payrolldatabuff.Value, 0, '<Integer><Decimals><Sign,1>');
+                        valueexport := Format(payrolldatabuff.Value, 0, '<Sign><Integer><Decimals>');
                         valueexport := DelChr(valueexport, '=', ' ');
                     end;
                 }

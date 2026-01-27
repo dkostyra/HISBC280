@@ -1,3 +1,9 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-01-20  AnMa    200177341   field "Implementation Type" added
 pageextension 50037 HISJobCard extends "Job Card"
 {
     layout
@@ -329,6 +335,9 @@ pageextension 50037 HISJobCard extends "Job Card"
                     ApplicationArea = All;
                     Visible = HLGFieldVisible;
                 }
+                // Start HIS Ticket#200177341
+                field("HISImplementation type"; Rec."HISImplementation type") { ApplicationArea = All; }
+                // Stop HIS Ticket#200177341
                 field("HISNo. of Ports"; Rec."HISNo. of Ports") { ApplicationArea = All; }
                 field("HISBin Size"; Rec."HISBin Size") { ApplicationArea = All; }
                 field("HISERP System Customer"; Rec."HISERP System Customer") { ApplicationArea = All; }
