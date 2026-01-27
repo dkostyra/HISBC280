@@ -149,12 +149,15 @@ codeunit 50168 HISHandymanMgt
         JobTimeJournalLinesPostedLbl: Label 'Hours/Costs have been posted';
     begin
         GlobalHandymanAddinSettings.Get();
-        if not CheckForJobExists(InboundOrderHeader.CustomerNo, Job, InboundOrderHeader) then
-            exit;
-        if InboundOrderHeader.InternalOrder = 1 then
+        if InboundOrderHeader.InternalOrder = 1 then begin
+            Job.Get(InboundOrderHeader.MainOrder);
             InternalOrder := true
-        else
+        end
+        else begin
             InternalOrder := false;
+            if not CheckForJobExists(InboundOrderHeader.CustomerNo, Job, InboundOrderHeader) then
+                exit;
+        end;
 
         GlobalHandymanAddinSettings.TestField(HISWorkTypeBrake);
         GlobalHandymanAddinSettings.TestField(HISJobTimeJnlTemplateName);
