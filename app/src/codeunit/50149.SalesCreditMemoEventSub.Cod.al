@@ -20,6 +20,11 @@ codeunit 50149 HISSalesCreditMemoEventSub
 
         if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Intralogistics then
             DocumentHeaderBuffer."Doc Caption" := HISMasterDocReportMgt.GetCreditMemoCaption();
+
+        // Use alternative doc caption, if provided
+        if HISMasterDocSingleInstMgt.GetAlternativeDocCaption() <> '' then
+//            MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_Doc_CaptionToken(), HISMasterDocSingleInstMgt.GetAlternativeDocCaption());
+            DocumentHeaderBuffer."Doc Caption" := HISMasterDocSingleInstMgt.GetAlternativeDocCaption();
     end;
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesCreditMemo, OnBeforeCreateDocumentHeading, '', false, false)]
