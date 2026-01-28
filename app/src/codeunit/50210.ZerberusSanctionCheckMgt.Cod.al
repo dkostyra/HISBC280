@@ -1,3 +1,9 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-01-22  AnMa    200174764   Process revisions and new features (Save Request/ Response to File)
 codeunit 50210 HISZerberusSanctionCheckMgt
 {
 #pragma warning disable AA0139
@@ -139,9 +145,9 @@ codeunit 50210 HISZerberusSanctionCheckMgt
                 Error(C_InterfaceSetupError);
             SanctionDataProtocolLoc.SetRange("Transaction No.", TransactionNoPar);
             CurrTransactionNo := TransactionNoPar;
-            //RunCheck(SanctionDataProtocolLoc);
             SafeRunCheck(SanctionDataProtocolLoc);
-            HandleResponse(CurrTransactionNo);
+            if HandleResponse(CurrTransactionNo) then
+                commit;
             SendMailToSCheckOfficer(TransactionNoPar);
         end;
     end;
@@ -422,10 +428,9 @@ codeunit 50210 HISZerberusSanctionCheckMgt
                     // Run Webservice
                     SanctionDataProtocolLoc.SetRange("Transaction No.", SanctionDataProtocolLoc."Transaction No.");
                     CurrTransactionNo := SanctionDataProtocolLoc."Transaction No.";
-                    // Alter Aufruf ohne TryFunction
-                    //RunCheck(SanctionDataProtocolLoc);
                     SafeRunCheck(SanctionDataProtocolLoc);
-                    HandleResponse(CurrTransactionNo);
+                    if HandleResponse(CurrTransactionNo) then
+                        Commit();
                     SanctionDataProtocolLoc.SetRange("Transaction No.");
                 end;
                 LastTransactionNoLoc := SanctionDataProtocolLoc."Transaction No.";
@@ -612,10 +617,9 @@ codeunit 50210 HISZerberusSanctionCheckMgt
                 if LastTransactionNoLoc <> SanctionDataProtocolLoc."Transaction No." then begin
                     SanctionDataProtocolLoc.SetRange("Transaction No.", SanctionDataProtocolLoc."Transaction No.");
                     CurrTransactionNo := SanctionDataProtocolLoc."Transaction No.";
-                    // Alte Version
-                    //RunCheck(SanctionDataProtocolLoc);
                     SafeRunCheck(SanctionDataProtocolLoc);
-                    HandleResponse(CurrTransactionNo);
+                    if HandleResponse(CurrTransactionNo) then
+                        Commit();
                     SanctionDataProtocolLoc.SetRange("Transaction No.");
                 end;
                 LastTransactionNoLoc := SanctionDataProtocolLoc."Transaction No.";
@@ -644,6 +648,9 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         exit(XMLBufferVar.Value);
     end;
 
+    // Start HIS Ticket#200174764
+    [TryFunction]
+    // Stop HIS Ticket#200174764
     local procedure HandleResponse(TransactionNoPar: Code[20])
     var
         SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
@@ -722,7 +729,10 @@ codeunit 50210 HISZerberusSanctionCheckMgt
             SanctionDataProtocolLoc.Duration := CreateDateTime(Today, Time) - StartDateTime;
             SanctionDataProtocolLoc.Modify(false);
         until TempItemXMLBufferLoc.Next() = 0;
-        Commit();
+        // Start HIS Ticket#200174764
+        // Try Function -> kein Commit. Wir bei positver Rückmeldung im Aufruf gemacht
+        //Commit();
+        // Stop HIS Ticket#200174764
     end;
 
     local procedure ProcessPositiveResponse(TransationNoPar: Code[20]; TypePar: Integer; NoPar: Code[20])
@@ -771,39 +781,6 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         RecRefLoc.Modify();
     end;
 
-    /*
-       // Alte Version -> hat Fehler geworfen. Neue Funktion mit [TryFunction] erstellt
-       [NonDebuggable]
-       local procedure RunCheck(var SanctionDataProtocol: Record "HISSanction Data Protocol")
-       var
-           ResponseInStream: InStream;
-           ResponseOutStream: OutStream;
-           RequestXmlText: Text;
-           CurrXmlDocument: XmlDocument;
-           BodyXmlNode: XmlNode;
-       begin
-           // Build Request
-           StartDateTime := CreateDateTime(Today, Time);
-           Clear(SOAPWebServiceRequestMgt);
-           //SOAPWebServiceRequestMgt.Initialize(SAPInterfaceSetup."S. Check Endpoint Address" + SAPInterfaceSetup."S. Check Endpoint Address 2", SAPInterfaceSetup."Sanction Check Username", true, 'http://sap.com/xi/WebService/soap1.1', SAPInterfaceSetup."Sanction Check Password GUID");
-           SOAPWebServiceRequestMgt.Initialize(SAPInterfaceSetup."S. Check Endpoint Address" + SAPInterfaceSetup."S. Check Endpoint Address 2", SAPInterfaceSetup."Sanction Check Username", true, 'http://sap.com/xi/WebService/soap1.1', SAPInterfaceSetup.GetPassword());
-           SOAPWebServiceRequestMgt.CreateEnvelope(CurrXmlDocument, BodyXmlNode, SAPInterfaceSetup."Sanction Check Username", SAPInterfaceSetup.GetPassword());
-           BuildRequestBody(SanctionDataProtocol, BodyXmlNode);
-           CurrXmlDocument.WriteTo(RequestXmlText);
-           SOAPWebServiceRequestMgt.AddBody(RequestXmlText, 'application/xml');
-           SOAPWebServiceRequestMgt.Send(false, 300000);
-           SOAPWebServiceRequestMgt.GetResponseContentAsStream(ResponseInStream);
-           TempXMLBuffer.DeleteAll();
-           TempXMLBuffer.LoadFromStream(ResponseInStream);
-
-           if SAPInterfaceSetup."Save Response in Database" then begin
-               SanctionDataProtocol."Sanction Check Response".CreateOutStream(ResponseOutStream);// := TempBlob.Blob;
-               CopyStream(ResponseOutStream, ResponseInStream);
-               SanctionDataProtocol.Modify();
-           end;
-       end;
-       */
-
     local procedure SafeRunCheck(var SanctionDataProtocol: Record "HISSanction Data Protocol")
     var
         ErrorText: Text;
@@ -811,13 +788,17 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         ErrorText := GETLASTERRORTEXT;
         if not TryRunCheck(SanctionDataProtocol) then begin
             SanctionDataProtocol."API Check Status" := SanctionDataProtocol."API Check Status"::Error;
-            SanctionDataProtocol."API Error Message" := Copystr(GetLastErrorText, 1, MaxStrLen(SanctionDataProtocol."API Error Message"));
+            SanctionDataProtocol."API Error Message" := Copystr(ErrorText, 1, MaxStrLen(SanctionDataProtocol."API Error Message"));
             SanctionDataProtocol.Modify();
         end else begin
             SanctionDataProtocol."API Check Status" := SanctionDataProtocol."API Check Status"::Success;
             SanctionDataProtocol."API Error Message" := '';
             SanctionDataProtocol.Modify();
         end;
+        // Start HIS Ticket#200174764
+        // Fehlermeldung muss gespeichert werden
+        Commit();
+        // Stop HIS Ticket#200174764
     end;
 
     [TryFunction]
@@ -825,6 +806,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
     var
         ResponseInStream: InStream;
         ResponseOutStream: OutStream;
+        RequestOutStream: OutStream;
         RequestXmlText: Text;
         CurrXmlDocument: XmlDocument;
         BodyXmlNode: XmlNode;
@@ -846,6 +828,12 @@ codeunit 50210 HISZerberusSanctionCheckMgt
 
         CurrXmlDocument.WriteTo(RequestXmlText);
         SOAPWebServiceRequestMgt.AddBody(RequestXmlText, 'application/xml');
+
+        if SAPInterfaceSetup."Save Response in Database" then begin
+            SanctionDataProtocol."Sanction Check Request".CreateOutStream(RequestOutStream);
+            CurrXmlDocument.WriteTo(RequestOutStream);
+            SanctionDataProtocol.Modify();
+        end;
 
         SOAPWebServiceRequestMgt.Send(false, 300000);
         SOAPWebServiceRequestMgt.GetResponseContentAsStream(ResponseInStream);
@@ -897,6 +885,56 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         Commit();
     end;
 
+    local procedure SkipFullCheck(Customer: Record Customer): Boolean
+    begin
+        if (Customer.Blocked = Customer.Blocked::All) and
+           (Customer."HISSanction Check Status" = Enum::HISSanctionStatus::Failed) and
+           (Customer.HISSanctionBlocked)
+        then
+            exit(true);
+        exit(false);
+    end;
+
+    local procedure SkipFullCheck(Vendor: Record Vendor): Boolean
+    begin
+        if (Vendor.Blocked = Vendor.Blocked::All) and
+           (Vendor."HISSanction Check Status" = Enum::HISSanctionStatus::Failed) and
+           (Vendor.HISSanctionBlocked)
+        then
+            exit(true);
+        exit(false);
+    end;
+
+    local procedure RemoveSpecialCharacters(InputText: Text): Text
+    var
+        OutputText: Text;
+        i: Integer;
+        CurrentChar: Char;
+        CharCode: Integer;
+    begin
+        OutputText := '';
+        for i := 1 to StrLen(InputText) do begin
+            CurrentChar := InputText[i];
+            CharCode := CurrentChar;
+            // Steuerzeichen haben ASCII-Codes 0-31 und 127
+            if (CharCode >= 32) and (CharCode <> 127) then
+                OutputText += Format(CurrentChar);
+        end;
+        exit(OutputText);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSKBAMandatoryFieldsLib, OnBeforeSetCustBlockedWhenMaintenanceComplete, '', false, false)]
+    local procedure HandleSanctionBeforeSetCustBlockedWhenMaintenanceComplete(var CustVar: Record Customer)
+    begin
+        CheckCustomerOnAfterFinishModify(CustVar);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSKBAMandatoryFieldsLib, OnBeforeSetVendBlockedWhenMaintenanceComplete, '', false, false)]
+    local procedure HandleSanctionBeforeSetVendBlockedWhenMaintenanceComplete(var VendVar: Record Vendor)
+    begin
+        CheckVendorOnAfterFinishModify(VendVar);
+    end;
+
     [EventSubscriber(ObjectType::Table, Database::Customer, OnAfterInsertEvent, '', false, false)]
     local procedure CheckBlockedOnAfterInsertCustomer(var Rec: Record Customer; RunTrigger: Boolean)
     begin
@@ -927,29 +965,6 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         end;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSKBAMandatoryFieldsLib, OnBeforeSetCustBlockedWhenMaintenanceComplete, '', false, false)]
-    local procedure HandleSanctionBeforeSetCustBlockedWhenMaintenanceComplete(var CustVar: Record Customer)
-    begin
-        CheckCustomerOnAfterFinishModify(CustVar);
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSKBAMandatoryFieldsLib, OnBeforeSetVendBlockedWhenMaintenanceComplete, '', false, false)]
-    local procedure HandleSanctionBeforeSetVendBlockedWhenMaintenanceComplete(var VendVar: Record Vendor)
-    begin
-        CheckVendorOnAfterFinishModify(VendVar);
-    end;
-
-    #region Customer
-    local procedure SkipFullCheck(Customer: Record Customer): Boolean
-    begin
-        if (Customer.Blocked = Customer.Blocked::All) and
-           (Customer."HISSanction Check Status" = Enum::HISSanctionStatus::Failed) and
-           (Customer.HISSanctionBlocked)
-        then
-            exit(true);
-        exit(false);
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::Customer, OnBeforeModifyEvent, '', false, false)]
     local procedure SetSanctionCheckStatusOnModifyCust(var Rec: Record Customer; var xRec: Record Customer; RunTrigger: Boolean)
     begin
@@ -962,36 +977,6 @@ codeunit 50210 HISZerberusSanctionCheckMgt
            (Rec."Post Code" <> xRec."Post Code")
         then
             SetSanctionCheckStatusPendingOnCust(Rec, false);
-    end;
-    #endregion
-
-    #region Vendor
-    local procedure SkipFullCheck(Vendor: Record Vendor): Boolean
-    begin
-        if (Vendor.Blocked = Vendor.Blocked::All) and
-           (Vendor."HISSanction Check Status" = Enum::HISSanctionStatus::Failed) and
-           (Vendor.HISSanctionBlocked)
-        then
-            exit(true);
-        exit(false);
-    end;
-
-    local procedure RemoveSpecialCharacters(InputText: Text): Text
-    var
-        OutputText: Text;
-        i: Integer;
-        CurrentChar: Char;
-        CharCode: Integer;
-    begin
-        OutputText := '';
-        for i := 1 to StrLen(InputText) do begin
-            CurrentChar := InputText[i];
-            CharCode := CurrentChar;
-            // Steuerzeichen haben ASCII-Codes 0-31 und 127
-            if (CharCode >= 32) and (CharCode <> 127) then
-                OutputText += Format(CurrentChar);
-        end;
-        exit(OutputText);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Vendor, OnBeforeModifyEvent, '', false, false)]
@@ -1008,7 +993,6 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         then
             SetSanctionCheckStatusPendingOnVend(Rec, false);
     end;
-    #endregion
 #pragma warning restore AA0139
 
     [EventSubscriber(ObjectType::Table, Database::"HISSanction Data Protocol", OnAfterInsertEvent, '', false, false)]

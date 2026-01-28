@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-01-22  AnMa    200174764   Process revisions and new features (Save Request to Database)
+
 page 50210 "HISSanction Data Protocol"
 {
     ApplicationArea = All;
@@ -74,6 +81,17 @@ page 50210 "HISSanction Data Protocol"
                 {
                     Editable = false;
                 }
+
+                // Start HIS Ticket#200174764
+                field("Sanction Check Request"; Rec."Sanction Check Request")
+                {
+                    Editable = false;
+                }
+                field("Sanction Check Response"; Rec."Sanction Check Response")
+                {
+                    Editable = false;
+                }
+                // Stop HIS Ticket#200174764
                 field("Check Status"; Rec."API Check Status") { }
                 field("Error Message"; Rec."API Error Message") { }
 
