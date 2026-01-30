@@ -259,6 +259,36 @@ page 50121 HISPaymentPlanLines
                         rec.Modify(false);
                     end;
                 }
+                action(RefreshInvoiceNo)
+                {
+                    Caption = 'Refresh Invoice No.';
+                    Image = Refresh;
+                    ToolTip = 'Checks and updates Payment Plan Entries with Milestone passed for existing posted invoices.';
+
+                    trigger OnAction()
+                    var
+                        PaymentLine: Record KVSPSAJobPaymentPlanningEntry;
+                        SalesInvLine: Record "Sales Invoice Line";
+
+                        i: Integer;
+                        MessageLabel: Label '%1 Payment Plan Entries updated.';
+                    begin
+                        PaymentLine.SetRange("Milestone Passed", true);
+                        PaymentLine.SetRange("Invoice No.", '');
+                        if PaymentLine.FindSet(true) then
+                            repeat
+                                SalesInvLine.Reset();
+                                SalesInvLine.SetRange(KVSPSAEntryNoJobPaymPlanEntry, PaymentLine."Entry No.");
+                                if SalesInvLine.FindFirst() then begin
+                                    PaymentLine."Invoice No." := SalesInvLine."Document No.";
+                                    PaymentLine."Invoice Line No." := SalesInvLine."Line No.";
+                                    PaymentLine.Modify();
+                                    i += 1;
+                                end;
+                            until PaymentLine.Next() = 0;
+                        Message(MessageLabel, i);
+                    end;
+                }
             }
         }
         area(Promoted)
@@ -267,6 +297,8 @@ page 50121 HISPaymentPlanLines
             {
                 Caption = 'Category_Process';
                 actionref(PaymentPlan_Promoted; PaymentPlan) { }
+                actionref(ToggleMilestone_Promoted; ToggleMileStone) { }
+                actionref(RefreshInvoiceNo_Promoted; RefreshInvoiceNo) { }
             }
         }
     }
