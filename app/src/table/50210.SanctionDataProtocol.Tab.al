@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-01-22  AnMa    200174764   Process revisions and new features (Save Request to Database)
+
 table 50210 "HISSanction Data Protocol"
 {
     Caption = 'Sanction Data Protocol';
@@ -70,7 +77,7 @@ table 50210 "HISSanction Data Protocol"
 
             trigger OnLookup()
             begin
-                DownloadResponse();
+                DownloadResponse(Rec);
             end;
         }
         field(21; "Release Reason"; Text[100])
@@ -285,6 +292,16 @@ table 50210 "HISSanction Data Protocol"
             Editable = false;
             DataClassification = ToBeClassified;
         }
+        // Start HIS Ticket#200174764
+        field(56; "Sanction Check Request"; Blob)
+        {
+            Caption = 'Sanction Check Request';
+            trigger OnLookup()
+            begin
+                DownloadRequest(Rec);
+            end;
+        }
+        // Stop HIS Ticket#200174764
     }
     keys
     {
@@ -328,17 +345,34 @@ table 50210 "HISSanction Data Protocol"
         CannotChangeManualErr: Label 'You can only manually change data records with type %1 as long as they have not yet been checked.';
         CannotChangeReleaseCodeErr: Label 'You cannot change %1 if it has already been released.';
 
-    local procedure DownloadResponse()
+    // Start HIS Ticket#200174764
+    //local procedure DownloadResponse()
+    // Start HIS Ticket#200174764
+    local procedure DownloadResponse(SanctionDataProtocol: Record "HISSanction Data Protocol")
     var
-        SanctionDataProtocol: Record "HISSanction Data Protocol";
+        //SanctionDataProtocol: Record "HISSanction Data Protocol";
         FileManagement: Codeunit "File Management";
         SanctionCheckResponseInStram: InStream;
     begin
-        SanctionDataProtocol.SetRange("Transaction No.", Rec."Transaction No.");
-        if SanctionDataProtocol.FindLast() then begin
-            SanctionDataProtocol.CalcFields("Sanction Check Response");
-            SanctionDataProtocol."Sanction Check Response".CreateInStream(SanctionCheckResponseInStram);
-            FileManagement.DownloadFromStreamHandler(SanctionCheckResponseInStram, 'Sanction Response', '', FileManagement.GetToFilterText('', 'Response.xml'), 'Response.xml');
-        end;
+        // Start HIS Ticket#200174764
+        //SanctionDataProtocol.SetRange("Transaction No.", Rec."Transaction No.");
+        //if SanctionDataProtocol.FindLast() then begin
+        // Stop HIS Ticket#200174764
+        SanctionDataProtocol.CalcFields("Sanction Check Response");
+        SanctionDataProtocol."Sanction Check Response".CreateInStream(SanctionCheckResponseInStram);
+        FileManagement.DownloadFromStreamHandler(SanctionCheckResponseInStram, 'Sanction Response', '', FileManagement.GetToFilterText('', 'Response.xml'), 'Response.xml');
+        //end;
     end;
+
+    // Start HIS Ticket#200174764
+    local procedure DownloadRequest(SanctionDataProtocol: Record "HISSanction Data Protocol")
+    var
+        FileManagement: Codeunit "File Management";
+        SanctionCheckResponseInStram: InStream;
+    begin
+        SanctionDataProtocol.CalcFields("Sanction Check Response");
+        SanctionDataProtocol."Sanction Check Response".CreateInStream(SanctionCheckResponseInStram);
+        FileManagement.DownloadFromStreamHandler(SanctionCheckResponseInStram, 'Sanction Response', '', FileManagement.GetToFilterText('', 'Response.xml'), 'Response.xml');
+    end;
+    // Stop HIS Ticket#200174764
 }
