@@ -1,0 +1,496 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <Height>2in</Height>
+        <Style />
+      </Body>
+      <Width>6.5in</Width>
+      <Page>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="PageCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>PageCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>PageCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="TotalCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>TotalCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>TotalCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="APCCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>APCCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>APCCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="DeprCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>DeprCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>DeprCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="BookValueCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>BookValueCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>BookValueCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="AdditionsCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>AdditionsCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>AdditionsCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="DisposalsCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>DisposalsCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>DisposalsCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="ReclassificationsCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>ReclassificationsCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>ReclassificationsCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="DepreciationStartingDateCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>DepreciationStartingDateCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>DepreciationStartingDateCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="NoofDepreciationYearsCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>NoofDepreciationYearsCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>NoofDepreciationYearsCaption</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="AcquisitionDateCaption">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>AcquisitionDateCaption</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>AcquisitionDateCaption</Prompt>
+    </ReportParameter>
+  </ReportParameters>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="MainHeadLineText">
+          <DataField>MainHeadLineText</DataField>
+        </Field>
+        <Field Name="COMPANYNAME">
+          <DataField>COMPANYNAME</DataField>
+        </Field>
+        <Field Name="DeprBookText">
+          <DataField>DeprBookText</DataField>
+        </Field>
+        <Field Name="FAFilter">
+          <DataField>FAFilter</DataField>
+        </Field>
+        <Field Name="GroupTotals">
+          <DataField>GroupTotals</DataField>
+        </Field>
+        <Field Name="PrintDetails">
+          <DataField>PrintDetails</DataField>
+        </Field>
+        <Field Name="PrintFADates">
+          <DataField>PrintFADates</DataField>
+        </Field>
+        <Field Name="BudgetReport">
+          <DataField>BudgetReport</DataField>
+        </Field>
+        <Field Name="GroupCodeName">
+          <DataField>GroupCodeName</DataField>
+        </Field>
+        <Field Name="WithReadingLines">
+          <DataField>WithReadingLines</DataField>
+        </Field>
+        <Field Name="DeprBookCode">
+          <DataField>DeprBookCode</DataField>
+        </Field>
+        <Field Name="StartingDate">
+          <DataField>StartingDate</DataField>
+        </Field>
+        <Field Name="EndingDate">
+          <DataField>EndingDate</DataField>
+        </Field>
+        <Field Name="HyperlinkColor">
+          <DataField>HyperlinkColor</DataField>
+        </Field>
+        <Field Name="InteractiveMode">
+          <DataField>InteractiveMode</DataField>
+        </Field>
+        <Field Name="Counter">
+          <DataField>Counter</DataField>
+        </Field>
+        <Field Name="FANo">
+          <DataField>FANo</DataField>
+        </Field>
+        <Field Name="FADescription">
+          <DataField>FADescription</DataField>
+        </Field>
+        <Field Name="GroupFieldIndex">
+          <DataField>GroupFieldIndex</DataField>
+        </Field>
+        <Field Name="GroupHeadLine">
+          <DataField>GroupHeadLine</DataField>
+        </Field>
+        <Field Name="GroupHeadLineName">
+          <DataField>GroupHeadLineName</DataField>
+        </Field>
+        <Field Name="No_FixedAsset">
+          <DataField>No_FixedAsset</DataField>
+        </Field>
+        <Field Name="Description_FixedAsset">
+          <DataField>Description_FixedAsset</DataField>
+        </Field>
+        <Field Name="StartAmounts1">
+          <DataField>StartAmounts1</DataField>
+        </Field>
+        <Field Name="StartAmounts1Format">
+          <DataField>StartAmounts1Format</DataField>
+        </Field>
+        <Field Name="NetChangeAmounts1">
+          <DataField>NetChangeAmounts1</DataField>
+        </Field>
+        <Field Name="NetChangeAmounts1Format">
+          <DataField>NetChangeAmounts1Format</DataField>
+        </Field>
+        <Field Name="DisposalAmounts1">
+          <DataField>DisposalAmounts1</DataField>
+        </Field>
+        <Field Name="DisposalAmounts1Format">
+          <DataField>DisposalAmounts1Format</DataField>
+        </Field>
+        <Field Name="ReclassAmount">
+          <DataField>ReclassAmount</DataField>
+        </Field>
+        <Field Name="ReclassAmountFormat">
+          <DataField>ReclassAmountFormat</DataField>
+        </Field>
+        <Field Name="NetChangeAmounts4">
+          <DataField>NetChangeAmounts4</DataField>
+        </Field>
+        <Field Name="NetChangeAmounts4Format">
+          <DataField>NetChangeAmounts4Format</DataField>
+        </Field>
+        <Field Name="StartAmounts2">
+          <DataField>StartAmounts2</DataField>
+        </Field>
+        <Field Name="StartAmounts2Format">
+          <DataField>StartAmounts2Format</DataField>
+        </Field>
+        <Field Name="NetChangeAmounts2">
+          <DataField>NetChangeAmounts2</DataField>
+        </Field>
+        <Field Name="NetChangeAmounts2Format">
+          <DataField>NetChangeAmounts2Format</DataField>
+        </Field>
+        <Field Name="ReclassAmount2">
+          <DataField>ReclassAmount2</DataField>
+        </Field>
+        <Field Name="ReclassAmount2Format">
+          <DataField>ReclassAmount2Format</DataField>
+        </Field>
+        <Field Name="DisposalAmounts2">
+          <DataField>DisposalAmounts2</DataField>
+        </Field>
+        <Field Name="DisposalAmounts2Format">
+          <DataField>DisposalAmounts2Format</DataField>
+        </Field>
+        <Field Name="BookValueAtStartingDate">
+          <DataField>BookValueAtStartingDate</DataField>
+        </Field>
+        <Field Name="BookValueAtStartingDateFormat">
+          <DataField>BookValueAtStartingDateFormat</DataField>
+        </Field>
+        <Field Name="BookValueAtEndingDate">
+          <DataField>BookValueAtEndingDate</DataField>
+        </Field>
+        <Field Name="BookValueAtEndingDateFormat">
+          <DataField>BookValueAtEndingDateFormat</DataField>
+        </Field>
+        <Field Name="GroupTotal">
+          <DataField>GroupTotal</DataField>
+        </Field>
+        <Field Name="GroupStartAmounts1">
+          <DataField>GroupStartAmounts1</DataField>
+        </Field>
+        <Field Name="GroupStartAmounts1Format">
+          <DataField>GroupStartAmounts1Format</DataField>
+        </Field>
+        <Field Name="GroupNetChangeAmounts1">
+          <DataField>GroupNetChangeAmounts1</DataField>
+        </Field>
+        <Field Name="GroupNetChangeAmounts1Format">
+          <DataField>GroupNetChangeAmounts1Format</DataField>
+        </Field>
+        <Field Name="GroupDisposalAmounts1">
+          <DataField>GroupDisposalAmounts1</DataField>
+        </Field>
+        <Field Name="GroupDisposalAmounts1Format">
+          <DataField>GroupDisposalAmounts1Format</DataField>
+        </Field>
+        <Field Name="GroupReclassAmount">
+          <DataField>GroupReclassAmount</DataField>
+        </Field>
+        <Field Name="GroupReclassAmountFormat">
+          <DataField>GroupReclassAmountFormat</DataField>
+        </Field>
+        <Field Name="GroupNetChangeAmounts4">
+          <DataField>GroupNetChangeAmounts4</DataField>
+        </Field>
+        <Field Name="GroupNetChangeAmounts4Format">
+          <DataField>GroupNetChangeAmounts4Format</DataField>
+        </Field>
+        <Field Name="GroupStartAmounts2">
+          <DataField>GroupStartAmounts2</DataField>
+        </Field>
+        <Field Name="GroupStartAmounts2Format">
+          <DataField>GroupStartAmounts2Format</DataField>
+        </Field>
+        <Field Name="GroupNetChangeAmounts2">
+          <DataField>GroupNetChangeAmounts2</DataField>
+        </Field>
+        <Field Name="GroupNetChangeAmounts2Format">
+          <DataField>GroupNetChangeAmounts2Format</DataField>
+        </Field>
+        <Field Name="GroupDisposalAmounts2">
+          <DataField>GroupDisposalAmounts2</DataField>
+        </Field>
+        <Field Name="GroupDisposalAmounts2Format">
+          <DataField>GroupDisposalAmounts2Format</DataField>
+        </Field>
+        <Field Name="GroupHeadLine2">
+          <DataField>GroupHeadLine2</DataField>
+        </Field>
+        <Field Name="SubGroupHeadLine">
+          <DataField>SubGroupHeadLine</DataField>
+        </Field>
+        <Field Name="SubGroupHeadLineName">
+          <DataField>SubGroupHeadLineName</DataField>
+        </Field>
+        <Field Name="SubGroupTotal">
+          <DataField>SubGroupTotal</DataField>
+        </Field>
+        <Field Name="SubGroupFieldIndex">
+          <DataField>SubGroupFieldIndex</DataField>
+        </Field>
+        <Field Name="TotalStartAmounts1">
+          <DataField>TotalStartAmounts1</DataField>
+        </Field>
+        <Field Name="TotalStartAmounts1Format">
+          <DataField>TotalStartAmounts1Format</DataField>
+        </Field>
+        <Field Name="TotalNetChangeAmounts1">
+          <DataField>TotalNetChangeAmounts1</DataField>
+        </Field>
+        <Field Name="TotalNetChangeAmounts1Format">
+          <DataField>TotalNetChangeAmounts1Format</DataField>
+        </Field>
+        <Field Name="TotalDisposalAmounts1">
+          <DataField>TotalDisposalAmounts1</DataField>
+        </Field>
+        <Field Name="TotalDisposalAmounts1Format">
+          <DataField>TotalDisposalAmounts1Format</DataField>
+        </Field>
+        <Field Name="TotalReclassAmount">
+          <DataField>TotalReclassAmount</DataField>
+        </Field>
+        <Field Name="TotalReclassAmountFormat">
+          <DataField>TotalReclassAmountFormat</DataField>
+        </Field>
+        <Field Name="TotalNetChangeAmounts4">
+          <DataField>TotalNetChangeAmounts4</DataField>
+        </Field>
+        <Field Name="TotalNetChangeAmounts4Format">
+          <DataField>TotalNetChangeAmounts4Format</DataField>
+        </Field>
+        <Field Name="TotalStartAmounts2">
+          <DataField>TotalStartAmounts2</DataField>
+        </Field>
+        <Field Name="TotalStartAmounts2Format">
+          <DataField>TotalStartAmounts2Format</DataField>
+        </Field>
+        <Field Name="TotalNetChangeAmounts2">
+          <DataField>TotalNetChangeAmounts2</DataField>
+        </Field>
+        <Field Name="TotalNetChangeAmounts2Format">
+          <DataField>TotalNetChangeAmounts2Format</DataField>
+        </Field>
+        <Field Name="TotalDisposalAmounts2">
+          <DataField>TotalDisposalAmounts2</DataField>
+        </Field>
+        <Field Name="TotalDisposalAmounts2Format">
+          <DataField>TotalDisposalAmounts2Format</DataField>
+        </Field>
+        <Field Name="ClassCode_FixedAsset">
+          <DataField>ClassCode_FixedAsset</DataField>
+        </Field>
+        <Field Name="FASubclassCode_FixedAsset">
+          <DataField>FASubclassCode_FixedAsset</DataField>
+        </Field>
+        <Field Name="GlobalDimension1Code_FixedAsset">
+          <DataField>GlobalDimension1Code_FixedAsset</DataField>
+        </Field>
+        <Field Name="GlobalDimension2Code_FixedAsset">
+          <DataField>GlobalDimension2Code_FixedAsset</DataField>
+        </Field>
+        <Field Name="FALocationCode_FixedAsset">
+          <DataField>FALocationCode_FixedAsset</DataField>
+        </Field>
+        <Field Name="ComponentOfMainAsset_FixedAsset">
+          <DataField>ComponentOfMainAsset_FixedAsset</DataField>
+        </Field>
+        <Field Name="FAPostingGroup_FixedAsset">
+          <DataField>FAPostingGroup_FixedAsset</DataField>
+        </Field>
+        <Field Name="ScrappedText">
+          <DataField>ScrappedText</DataField>
+        </Field>
+        <Field Name="TotalEndingAmounts1">
+          <DataField>TotalEndingAmounts1</DataField>
+        </Field>
+        <Field Name="TotalEndingAmounts1Format">
+          <DataField>TotalEndingAmounts1Format</DataField>
+        </Field>
+        <Field Name="TotalEndingAmounts2">
+          <DataField>TotalEndingAmounts2</DataField>
+        </Field>
+        <Field Name="TotalEndingAmounts2Format">
+          <DataField>TotalEndingAmounts2Format</DataField>
+        </Field>
+        <Field Name="URL_FA">
+          <DataField>URL_FA</DataField>
+        </Field>
+        <Field Name="FADeprBookDepreciationStartingDate">
+          <DataField>FADeprBookDepreciationStartingDate</DataField>
+        </Field>
+        <Field Name="FADeprBookNoofDepreciationYears">
+          <DataField>FADeprBookNoofDepreciationYears</DataField>
+        </Field>
+        <Field Name="FADeprBookAcquisitionDate">
+          <DataField>FADeprBookAcquisitionDate</DataField>
+        </Field>
+        <Field Name="StartAmountsWriteDown">
+          <DataField>StartAmountsWriteDown</DataField>
+        </Field>
+        <Field Name="StartAmountsWriteDownFormat">
+          <DataField>StartAmountsWriteDownFormat</DataField>
+        </Field>
+        <Field Name="StartAmountsAppreciation">
+          <DataField>StartAmountsAppreciation</DataField>
+        </Field>
+        <Field Name="StartAmountsAppreciationFormat">
+          <DataField>StartAmountsAppreciationFormat</DataField>
+        </Field>
+        <Field Name="TotalEndingAmountsWriteDown">
+          <DataField>TotalEndingAmountsWriteDown</DataField>
+        </Field>
+        <Field Name="TotalEndingAmountsWriteDownFormat">
+          <DataField>TotalEndingAmountsWriteDownFormat</DataField>
+        </Field>
+        <Field Name="TotalEndingAmountsAppreciation">
+          <DataField>TotalEndingAmountsAppreciation</DataField>
+        </Field>
+        <Field Name="TotalEndingAmountsAppreciationFormat">
+          <DataField>TotalEndingAmountsAppreciationFormat</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
+</Report>
