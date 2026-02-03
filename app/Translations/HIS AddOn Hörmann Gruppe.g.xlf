@@ -8268,6 +8268,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISSanction Data Protocol - Field Release Reason - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 234887057 - Field 2223644672 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sanction Check Request</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISSanction Data Protocol - Field Sanction Check Request - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 234887057 - Field 3748358178 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sanction Check Response</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -27287,6 +27292,11 @@
           <source>Job No.: %1</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISCustomer Detailed Aging - Method GetJobNoText - NamedType JobLable</note>
+        </trans-unit>
+        <trans-unit id="ReportExtension 3458702997 - Control 4207751053 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 2646568851">
+          <source>Alternative Document Caption</source>
+          <note from="Developer" annotates="general" priority="2">Alternative Belegbezeichnung</note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBACreditMemo - Control HISAlternativeDocCaption - Property Caption</note>
         </trans-unit>
         <trans-unit id="ReportExtension 2993743175 - Control 2279221452 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 112250009">
           <source>Hide Bundle Components</source>
