@@ -8,6 +8,7 @@ codeunit 50099 HISExtSalesHeader
         if SalesLine.Type = SalesLine.Type::" " then
             exit;
         SalesLine."HISCustomer Reference" := TempSalesLine."HISCustomer Reference";
+        SalesLine.KVSPSAEntryNoJobPaymPlanEntry := TempSalesLine.KVSPSAEntryNoJobPaymPlanEntry;
 
         SalesLine."KVSADVEntry No. Advance Entry" := TempSalesLine."KVSADVEntry No. Advance Entry";
         SalesLine."KVSADVEntry No. Planning Entry" := TempSalesLine."KVSADVEntry No. Planning Entry";
