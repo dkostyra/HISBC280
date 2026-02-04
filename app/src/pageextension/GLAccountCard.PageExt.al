@@ -51,6 +51,8 @@ pageextension 50005 HISGLAccountCard extends "G/L Account Card"
                 }
                 field(HISGroupAccount; Rec.HISGroupAccount)
                 { ApplicationArea = All; }
+                field(HISGroupAccountName; Rec.HISGroupAccountName)
+                { ApplicationArea = All; }
             }
         }
     }
