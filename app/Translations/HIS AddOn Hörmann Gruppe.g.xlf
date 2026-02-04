@@ -27183,6 +27183,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum HISWorkStatus - EnumValue InProgress - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Enum 2934706665 - EnumValue 427699222 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Partially delivered</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum HISWorkStatus - EnumValue PartiallyDelivered - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Enum 2934706665 - EnumValue 144963103 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Released for Transfer</source>
           <note from="Developer" annotates="general" priority="2"></note>

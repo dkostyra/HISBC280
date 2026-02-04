@@ -7,4 +7,5 @@ enum 50046 HISWorkStatus
     value(2; DeliveryDateConfirmed) { Caption = 'Delivery Date confirmed'; }
     value(3; DeliveryDateDeviating) { Caption = 'Delivery Date deviating'; }
     value(4; Delivered) { Caption = 'Delivered'; }
+    value(5; PartiallyDelivered) { Caption = 'Partially delivered'; }
 }
