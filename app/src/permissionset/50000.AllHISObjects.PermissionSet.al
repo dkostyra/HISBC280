@@ -177,13 +177,15 @@ permissionset 50000 HISAllHISObjects
         tabledata HISSAPPayrollDataExpBuffer = RIMD,
         table "HISJob Queue Log" = X,
         tabledata "HISJob Queue Log" = RIMD,
-
+        table "HISGroupAccount" = X,
+        tabledata "HISGroupAccount" = RIMD,
         // TMP Korrektur Storno EK-Lieferung
         table "HISItem Ledger Entry Corr." = X,
         tabledata "HISItem Ledger Entry Corr." = RIMD,
         table "HISItem Appl. Entry Corr." = X,
         tabledata "HISItem Appl. Entry Corr." = RIMD,
         // TMP Korrektur Storno EK-Lieferung
+
 
         codeunit HISAdditionCorrection = X,
         codeunit HISAdditionManagement = X,
