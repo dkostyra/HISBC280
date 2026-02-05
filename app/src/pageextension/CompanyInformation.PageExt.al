@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-02-05  AnMa    200169576   Correction ReportUsage
+
 pageextension 50001 HISCompanyInformation extends "Company Information"
 {
     layout
@@ -117,6 +124,9 @@ pageextension 50001 HISCompanyInformation extends "Company Information"
         UpdateReportSelection(ReportUsage::"S.Cr.Memo", 5048925);
         UpdateReportSelection(ReportUsage::"Pro Forma S. Invoice", 5048923);
         UpdateReportSelection(ReportUsage::"KVSADVS.Adv.Cr.Memo", 5048925);
-        UpdateReportSelection(ReportUsage::HISSalesProFormaCreditMemo, 5048925);
+        // Start HIS Ticket#200169576
+        //UpdateReportSelection(ReportUsage::HISSalesProFormaCreditMemo, 5048925);
+        UpdateReportSelection(ReportUsage::KVSKBASalesProFormaCrMemo, 5048925);
+        // Start HIS Ticket#200169576
     end;
 }
