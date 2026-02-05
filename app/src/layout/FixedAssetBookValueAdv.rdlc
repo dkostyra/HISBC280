@@ -3149,6 +3149,9 @@
                           </Paragraphs>
                           <ZIndex>13</ZIndex>
                           <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>0.075cm</PaddingLeft>
                             <PaddingRight>0.075cm</PaddingRight>
@@ -3195,10 +3198,10 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!ReclassAmount_NetChangeAmounts_4_.Value</Value>
+                                  <Value>=Fields!ReclassAmount_NetChangeAmounts_1_.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
-                                    <Format>=Fields!ReclassAmount_NetChangeAmounts_4_Format.Value</Format>
+                                    <Format>=Fields!ReclassAmount_NetChangeAmounts_1_Format.Value</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -3207,6 +3210,9 @@
                           </Paragraphs>
                           <ZIndex>11</ZIndex>
                           <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>0.075cm</PaddingLeft>
                             <PaddingRight>0.075cm</PaddingRight>
@@ -3619,11 +3625,11 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=sum(Fields!ReclassAmount_NetChangeAmounts_4_.Value)</Value>
+                                  <Value>=Sum(Fields!ReclassAmount_NetChangeAmounts_1_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
-                                    <Format>=Fields!ReclassAmount_NetChangeAmounts_4_Format.Value</Format>
+                                    <Format>=Fields!ReclassAmount_NetChangeAmounts_1_Format.Value</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -3632,6 +3638,9 @@
                           </Paragraphs>
                           <ZIndex>11</ZIndex>
                           <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>0.075cm</PaddingLeft>
                             <PaddingRight>0.075cm</PaddingRight>
@@ -4052,11 +4061,11 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=sum(Fields!ReclassAmount_NetChangeAmounts_4_.Value)</Value>
+                                  <Value>=Sum(Fields!ReclassAmount_NetChangeAmounts_1_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
-                                    <Format>=Fields!ReclassAmount_NetChangeAmounts_4_Format.Value</Format>
+                                    <Format>=Fields!ReclassAmount_NetChangeAmounts_1_Format.Value</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -4065,6 +4074,9 @@
                           </Paragraphs>
                           <ZIndex>11</ZIndex>
                           <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>0.075cm</PaddingLeft>
                             <PaddingRight>0.075cm</PaddingRight>
@@ -4452,10 +4464,10 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=sum(Fields!ReclassAmount_NetChangeAmounts_4_.Value)</Value>
+                                  <Value>=Sum(Fields!ReclassAmount_NetChangeAmounts_1_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
-                                    <Format>=Fields!ReclassAmount_NetChangeAmounts_4_Format.Value</Format>
+                                    <Format>=Fields!ReclassAmount_NetChangeAmounts_1_Format.Value</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -4464,6 +4476,9 @@
                           </Paragraphs>
                           <ZIndex>11</ZIndex>
                           <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>0.075cm</PaddingLeft>
                             <PaddingRight>0.075cm</PaddingRight>
@@ -4843,7 +4858,7 @@
             <DataSetName>DataSet_Result</DataSetName>
             <Top>0.31746cm</Top>
             <Height>8.04206cm</Height>
-            <Width>28.0767cm</Width>
+            <Width>28.07672cm</Width>
             <Style />
           </Tablix>
         </ReportItems>
@@ -4897,7 +4912,7 @@
               </Paragraphs>
               <Top>0.423cm</Top>
               <Height>0.423cm</Height>
-              <Width>7.5cm</Width>
+              <Width>9.30912cm</Width>
               <ZIndex>1</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
@@ -4920,7 +4935,7 @@
               </Paragraphs>
               <Top>0.846cm</Top>
               <Height>0.423cm</Height>
-              <Width>7.5cm</Width>
+              <Width>9.30912cm</Width>
               <ZIndex>2</ZIndex>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
@@ -5364,11 +5379,11 @@ End Function
         <Field Name="PrintDetails">
           <DataField>PrintDetails</DataField>
         </Field>
-        <Field Name="ReclassAmount_NetChangeAmounts_4_">
-          <DataField>ReclassAmount_NetChangeAmounts_4_</DataField>
+        <Field Name="ReclassAmount_NetChangeAmounts_1_">
+          <DataField>ReclassAmount_NetChangeAmounts_1_</DataField>
         </Field>
-        <Field Name="ReclassAmount_NetChangeAmounts_4_Format">
-          <DataField>ReclassAmount_NetChangeAmounts_4_Format</DataField>
+        <Field Name="ReclassAmount_NetChangeAmounts_1_Format">
+          <DataField>ReclassAmount_NetChangeAmounts_1_Format</DataField>
         </Field>
         <Field Name="StartAmounts_1_">
           <DataField>StartAmounts_1_</DataField>

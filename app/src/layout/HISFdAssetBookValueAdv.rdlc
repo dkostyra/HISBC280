@@ -4302,10 +4302,10 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!ReclassAmount_NetChangeAmounts_4_.Value</Value>
+                                  <Value>=Fields!ReclassAmount_NetChangeAmounts_1_.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
-                                    <Format>=Fields!ReclassAmount_NetChangeAmounts_4_Format.Value</Format>
+                                    <Format>=Fields!ReclassAmount_NetChangeAmounts_1_Format.Value</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -4314,6 +4314,9 @@
                           </Paragraphs>
                           <ZIndex>11</ZIndex>
                           <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>0.075cm</PaddingLeft>
                             <PaddingRight>0.075cm</PaddingRight>
@@ -4849,11 +4852,11 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=sum(Fields!ReclassAmount_NetChangeAmounts_4_.Value)</Value>
+                                  <Value>=Sum(Fields!ReclassAmount_NetChangeAmounts_1_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
-                                    <Format>=Fields!ReclassAmount_NetChangeAmounts_4_Format.Value</Format>
+                                    <Format>=Fields!ReclassAmount_NetChangeAmounts_1_Format.Value</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -4862,6 +4865,9 @@
                           </Paragraphs>
                           <ZIndex>11</ZIndex>
                           <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>0.075cm</PaddingLeft>
                             <PaddingRight>0.075cm</PaddingRight>
@@ -5314,11 +5320,11 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=sum(Fields!ReclassAmount_NetChangeAmounts_4_.Value)</Value>
+                                  <Value>=Sum(Fields!ReclassAmount_NetChangeAmounts_1_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
-                                    <Format>=Fields!ReclassAmount_NetChangeAmounts_4_Format.Value</Format>
+                                    <Format>=Fields!ReclassAmount_NetChangeAmounts_1_Format.Value</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -5327,6 +5333,9 @@
                           </Paragraphs>
                           <ZIndex>11</ZIndex>
                           <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>0.075cm</PaddingLeft>
                             <PaddingRight>0.075cm</PaddingRight>
@@ -5830,10 +5839,10 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=sum(Fields!ReclassAmount_NetChangeAmounts_4_.Value)</Value>
+                                  <Value>=Sum(Fields!ReclassAmount_NetChangeAmounts_1_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
-                                    <Format>=Fields!ReclassAmount_NetChangeAmounts_4_Format.Value</Format>
+                                    <Format>=Fields!ReclassAmount_NetChangeAmounts_1_Format.Value</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -5842,6 +5851,9 @@
                           </Paragraphs>
                           <ZIndex>11</ZIndex>
                           <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>0.075cm</PaddingLeft>
                             <PaddingRight>0.075cm</PaddingRight>
@@ -6310,7 +6322,7 @@
               </Paragraphs>
               <Top>0.423cm</Top>
               <Height>0.423cm</Height>
-              <Width>7.5cm</Width>
+              <Width>9.03458cm</Width>
               <ZIndex>1</ZIndex>
               <Style>
                 <Border>
@@ -6336,7 +6348,7 @@
               </Paragraphs>
               <Top>0.846cm</Top>
               <Height>0.423cm</Height>
-              <Width>7.5cm</Width>
+              <Width>9.03458cm</Width>
               <ZIndex>2</ZIndex>
               <Style>
                 <Border>
@@ -6801,11 +6813,11 @@ End Function
         <Field Name="PrintDetails">
           <DataField>PrintDetails</DataField>
         </Field>
-        <Field Name="ReclassAmount_NetChangeAmounts_4_">
-          <DataField>ReclassAmount_NetChangeAmounts_4_</DataField>
+        <Field Name="ReclassAmount_NetChangeAmounts_1_">
+          <DataField>ReclassAmount_NetChangeAmounts_1_</DataField>
         </Field>
-        <Field Name="ReclassAmount_NetChangeAmounts_4_Format">
-          <DataField>ReclassAmount_NetChangeAmounts_4_Format</DataField>
+        <Field Name="ReclassAmount_NetChangeAmounts_1_Format">
+          <DataField>ReclassAmount_NetChangeAmounts_1_Format</DataField>
         </Field>
         <Field Name="ReclassAmount_NetChangeAmounts_2_">
           <DataField>ReclassAmount_NetChangeAmounts_2_</DataField>

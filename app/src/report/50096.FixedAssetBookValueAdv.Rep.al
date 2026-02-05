@@ -64,7 +64,9 @@ report 50096 HISFixedAssetBookValueAdv
             column(HeadLineText_3_; HeadLineText[3]) { }
             column(MainGroupHeadLine; MainGroupHeadLine) { }
             column(MainHeadLineText; MainHeadLineText) { }
-            column(NetChangeAmounts_1____ReclassAmount; NetChangeAmounts[1] - ReclassAmount)
+            // Spalte "Zugänge" ist immer 0, da Zuschreibungen in der Spalte Umbuchungen mit angezeigt werden (?)
+            //column(NetChangeAmounts_1____ReclassAmount; NetChangeAmounts[1] - ReclassAmount)
+            column(NetChangeAmounts_1____ReclassAmount; NetChangeAmounts[1] - NetChangeAmounts[1])
             {
                 AutoFormatType = 1;
             }
@@ -82,7 +84,8 @@ report 50096 HISFixedAssetBookValueAdv
                 AutoFormatType = 1;
             }
             column(PrintDetails; PrintDetails) { }
-            column(ReclassAmount_NetChangeAmounts_4_; ReclassAmount)
+            // NetChangeAmounts[1] = Zuschreibungen
+            column(ReclassAmount_NetChangeAmounts_1_; ReclassAmount + NetChangeAmounts[1])
             {
                 AutoFormatType = 1;
             }
@@ -201,9 +204,15 @@ report 50096 HISFixedAssetBookValueAdv
                     i := i + 1;
                     case i of
                         1:
-                            PostingType := FADeprBook.FieldNo("Acquisition Cost");
+                            begin
+                                PostingType := FADeprBook.FieldNo("Acquisition Cost");
+                                FAGenReport.SetExclReclEntries(false);
+                            end;
                         2:
-                            PostingType := FADeprBook.FieldNo(Depreciation);
+                            begin
+                                PostingType := FADeprBook.FieldNo(Depreciation);
+                                FAGenReport.SetExclReclEntries(false); // Set to FALSE for i >= 2
+                            end;
                         3:
                             PostingType := FADeprBook.FieldNo("Write-Down");
                         4:
@@ -221,28 +230,38 @@ report 50096 HISFixedAssetBookValueAdv
                     NetChangeAmounts[i] :=
                       FAGenReport.CalcFAPostedAmount(
                         "No.", PostingType, Period::"Net Change", StartingDate, EndingDate,
-                        DeprBookCode, BeforeAmount, EndingAmount, false, true);
-
+                         DeprBookCode, BeforeAmount, EndingAmount, false, true);
                     if i = 1 then
                         ReclassAmount := FAGenReport.CalcFAPostedAmount(
-                             "No.", PostingType, Period::"Net Change", StartingDate, EndingDate,
-                             DeprBookCode, 0, 0, true, true);
-                    if i = 2 then
-                        ReclassAmount2 := FAGenReport.CalcFAPostedAmount(
-                             "No.", PostingType, Period::"Net Change", StartingDate, EndingDate,
-                             DeprBookCode, 0, 0, true, true);
+                            "No.", PostingType, Period, StartingDate, EndingDate,
+                            DeprBookCode, 0, 0, true, true)
+                    // Start HIS Ticket#200177249
+                    else
+                        if i <> 4 then begin
+                            ReclassAmount2 := FAGenReport.CalcFAPostedAmount(
+                                 "No.", PostingType, Period::"Net Change", StartingDate, EndingDate,
+                                 DeprBookCode, 0, 0, true, true);
+
+                            NetChangeAmounts[i] := NetChangeAmounts[i] - ReclassAmount2;
+                            // Stop HIS Ticket#200177249
+                        end;
 
                     if GetPeriodDisposal() then
                         DisposalAmounts[i] := -(StartAmounts[i] + NetChangeAmounts[i])
                     else
                         DisposalAmounts[i] := 0;
-                    if (i >= 3) and (i <> 4) then
+
+                    //if (i >= 3) and (i <> 4) then
+                    if i >= 3 then
                         AddPostingType(i - 3);
                 end;
+
                 for j := 1 to NumberOfTypes do
                     TotalEndingAmounts[j] := StartAmounts[j] + NetChangeAmounts[j] + DisposalAmounts[j];
+
                 BookValueAtEndingDate := 0;
                 BookValueAtStartingDate := 0;
+
                 for j := 1 to NumberOfTypes do begin
                     BookValueAtEndingDate := BookValueAtEndingDate + TotalEndingAmounts[j];
                     BookValueAtStartingDate := BookValueAtStartingDate + StartAmounts[j];
@@ -390,34 +409,34 @@ report 50096 HISFixedAssetBookValueAdv
     var
         GLSetup: Record "General Ledger Setup";
 
-    local procedure AddPostingType(PostingTypePar: Option "Write-Down",Appreciation,"Custom 1","Custom 2")
+    local procedure AddPostingType(PostingType: Option "Write-Down",Appreciation,"Custom 1","Custom 2")
     var
-        k: Integer;
-        l: Integer;
+        i: Integer;
+        j: Integer;
     begin
-        k := PostingTypePar + 3;
-        case PostingTypePar of
-            PostingTypePar::"Write-Down":
+        i := PostingType + 3;
+        case PostingType of
+            PostingType::"Write-Down":
                 FAPostingTypeSetup.Get(DeprBookCode, FAPostingTypeSetup."FA Posting Type"::"Write-Down");
-            PostingTypePar::Appreciation:
+            PostingType::Appreciation:
                 FAPostingTypeSetup.Get(DeprBookCode, FAPostingTypeSetup."FA Posting Type"::Appreciation);
-            PostingTypePar::"Custom 1":
+            PostingType::"Custom 1":
                 FAPostingTypeSetup.Get(DeprBookCode, FAPostingTypeSetup."FA Posting Type"::"Custom 1");
-            PostingTypePar::"Custom 2":
+            PostingType::"Custom 2":
                 FAPostingTypeSetup.Get(DeprBookCode, FAPostingTypeSetup."FA Posting Type"::"Custom 2");
         end;
         if FAPostingTypeSetup."Depreciation Type" then
-            l := 2
+            j := 2
         else
             if FAPostingTypeSetup."Acquisition Type" then
-                l := 1;
-        if l > 0 then begin
-            StartAmounts[l] := StartAmounts[l] + StartAmounts[k];
-            StartAmounts[k] := 0;
-            NetChangeAmounts[l] := NetChangeAmounts[l] + NetChangeAmounts[k];
-            NetChangeAmounts[k] := 0;
-            DisposalAmounts[l] := DisposalAmounts[l] + DisposalAmounts[k];
-            DisposalAmounts[k] := 0;
+                j := 1;
+        if j > 0 then begin
+            StartAmounts[j] := StartAmounts[j] + StartAmounts[i];
+            StartAmounts[i] := 0;
+            NetChangeAmounts[j] := NetChangeAmounts[j] + NetChangeAmounts[i];
+            NetChangeAmounts[i] := 0;
+            DisposalAmounts[j] := DisposalAmounts[j] + DisposalAmounts[i];
+            DisposalAmounts[i] := 0;
         end;
     end;
 
