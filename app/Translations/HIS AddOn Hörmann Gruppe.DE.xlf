@@ -5697,6 +5697,30 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISG/L Account Mapping CshPool - Field G/L Account Request Name - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 87746392 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>GroupAccounts</source>
+          <target>Konzernkonten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISGroupAccount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 87746392 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <target>Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISGroupAccount - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 87746392 - Field 2961552353 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Name</source>
+          <target>Name</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISGroupAccount - Field Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 87746392 - Field 4200184881 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No.</source>
+          <target>Nr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISGroupAccount - Field No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1397471199 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Guarantee Statement</source>
           <target>Bürgschaft</target>
@@ -15188,6 +15212,12 @@
           <target>Entwicklung</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISFields - Property AdditionalSearchTerms</note>
+        </trans-unit>
+        <trans-unit id="Page 1101452345 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>GroupAccounts</source>
+          <target>Konternkonten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISGroupAccounts - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4167356346 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Change Log</source>
@@ -26018,6 +26048,12 @@
           <target>Konzernmandantenkonto</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGLAccount - Field HISGroupAccount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1836661140 - Field 487841949 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4274826855">
+          <source>Group Account Name</source>
+          <target>Konternkontenname</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGLAccount - Field HISGroupAccountName - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2330082382 - Field 2117264385 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1724765383">
           <source>Job Time Journal Template Name</source>
