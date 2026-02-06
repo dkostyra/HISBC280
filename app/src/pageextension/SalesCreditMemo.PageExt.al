@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-02-05  AnMa    200169576   Correction ReportUsage
+
 pageextension 50023 HISSalesCreditMemo extends "Sales Credit Memo"
 {
     layout
@@ -19,33 +26,44 @@ pageextension 50023 HISSalesCreditMemo extends "Sales Credit Memo"
             field("HISFinish Entry"; Rec."HISFinish Entry") { ApplicationArea = All; Editable = true; }
         }
     }
-    actions
-    {
-        addfirst(Reporting)
+
+    /*
+    // Kumvaision hat Aufruf Report bereits eingebunden
+        actions
         {
-            group(HISKVSPrint)
+
+            addfirst(Reporting)
             {
-                Caption = 'Print';
-
-                action(HISKVSPrintProfCrMemo)
+                group(HISKVSPrint)
                 {
-                    ApplicationArea = All;
-                    Caption = 'Proforma-Credit Memo';
-                    Image = Print;
+                    Caption = 'Print';
 
-                    trigger OnAction()
-                    var
-                        ReportSelections: Record "Report Selections";
-                    begin
-                        ReportSelections.PrintForCust(
-                             ReportSelections.Usage::HISSalesProFormaCreditMemo, Rec, Rec.FieldNo("Bill-to Customer No."));
-                    end;
+                    action(HISKVSPrintProfCrMemo)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Proforma-Credit Memo';
+                        Image = Print;
+
+                        trigger OnAction()
+                        var
+                            ReportSelections: Record "Report Selections";
+                            SalesHead: Record "Sales Header";
+                        begin
+                            SalesHead.Setrange("Document Type", Rec."Document Type");
+                            SalesHead.Setrange("No.", rec."No.");
+                            if SalesHead.FindFirst() then
+                                ReportSelections.PrintForCust(
+                                    ReportSelections.Usage::KVSKBASalesProFormaCrMemo, SalesHead, SalesHead.FieldNo("Bill-to Customer No."));
+                            //ReportSelections.PrintReport(ReportSelections.Usage::KVSKBASalesProFormaCrMemo, SalesHead);
+                        end;
+                    }
                 }
             }
+
+            addlast(Category_Report)
+            {
+                actionref(HISKVSPrintProfCrMemo_Promoted; ) { }
+            }
         }
-        addlast(Category_Report)
-        {
-            actionref(HISKVSPrintProfCrMemo_Promoted; HISKVSPrintProfCrMemo) { }
-        }
-    }
+    */
 }
