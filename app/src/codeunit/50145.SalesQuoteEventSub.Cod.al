@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-02-05  AnMa    200171322   Print "non-binding", if "Quote Valid Until Date" is empty
+
 codeunit 50145 HISSalesQuoteEventSub
 {
     // MasterDoc Sales Quote Event Subscriber
@@ -9,6 +16,7 @@ codeunit 50145 HISSalesQuoteEventSub
 
         QuoteValidUntilLbl: Label 'Quote Expires After', Comment = 'Angebot gültig bis';
         ListOfTotalsCaption: Label 'List of Totals', Comment = 'Titelzusammenstellung';
+        NonBindingCaption: Label 'non-binding', Comment = 'freibleibend';
 
     // Document Header 
 
@@ -161,8 +169,18 @@ codeunit 50145 HISSalesQuoteEventSub
         if DocHeader."Quote Valid Until Date" <> 0D then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
               QuoteValidUntilLbl, TempDocHdgBuffer.FormatDefault(),
-              Format(DocHeader."Quote Valid Until Date", 0, 1), TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+              Format(DocHeader."Quote Valid Until Date", 0, 1), TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '')
+        // Start HIS Ticket#200171322 
+        else
+            case CompanyInformation.HISMasterDocLayoutVariant of
+                CompanyInformation.HISMasterDocLayoutVariant::Intralogistics:
+                    MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+                        QuoteValidUntilLbl, TempDocHdgBuffer.FormatDefault(),
+                        NonBindingCaption, TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '')
+            end;
+        // Stop HIS Ticket#200171322 
     end;
+
 
     local procedure HideBundleComponent(DocumentLine: Record "Sales Line"): Boolean
     var
