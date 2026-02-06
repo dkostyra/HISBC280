@@ -8,7 +8,7 @@
 report 50125 "HISFd Asset - Book Value Adv."
 {
     ApplicationArea = All;
-    Caption = 'Fd Asset - Book Value Adv.';
+    Caption = 'Fixed Asset - Book Value Adv. Aquisition';
     DefaultLayout = RDLC;
     Permissions = tabledata "Fixed Asset" = rim;
     RDLCLayout = './src/layout/HISFdAssetBookValueAdv.rdlc';
@@ -158,7 +158,9 @@ report 50125 "HISFd Asset - Book Value Adv."
                 AutoFormatType = 1;
             }
             column(MainHeadLineText; MainHeadLineText) { }
-            column(NetChangeAmounts_1____ReclassAmount; NetChangeAmounts[1] - ReclassAmount)
+            // Spalte "Zugänge" ist immer 0, da Zuschreibungen in der Spalte Umbuchungen mit angezeigt werden (?)
+            //column(NetChangeAmounts_1____ReclassAmount; NetChangeAmounts[1] - ReclassAmount)
+            column(NetChangeAmounts_1____ReclassAmount; NetChangeAmounts[1] - NetChangeAmounts[1])
             {
                 AutoFormatType = 1;
             }
@@ -173,9 +175,8 @@ report 50125 "HISFd Asset - Book Value Adv."
             }
             column(PrintDetails; PrintDetails) { }
             // Start HIS Ticket#200177249
-            //column(ReclassAmount_NetChangeAmounts_4_; ReclassAmount + NetChangeAmounts[4])
-            column(ReclassAmount_NetChangeAmounts_4_; ReclassAmount)
-            // Stop HIS Ticket#200177249
+            // NetChangeAmounts[1] = Zuschreibungen
+            column(ReclassAmount_NetChangeAmounts_1_; ReclassAmount + NetChangeAmounts[1])
             {
                 AutoFormatType = 1;
             }
@@ -367,9 +368,15 @@ report 50125 "HISFd Asset - Book Value Adv."
                     i := i + 1;
                     case i of
                         1:
-                            PostingType := FADeprBook.FieldNo("Acquisition Cost");
+                            begin
+                                PostingType := FADeprBook.FieldNo("Acquisition Cost");
+                                FAGenReport.SetExclReclEntries(false);
+                            end;
                         2:
-                            PostingType := FADeprBook.FieldNo(Depreciation);
+                            begin
+                                PostingType := FADeprBook.FieldNo(Depreciation);
+                                FAGenReport.SetExclReclEntries(false); // Set to FALSE for i >= 2
+                            end;
                         3:
                             PostingType := FADeprBook.FieldNo("Write-Down");
                         4:
@@ -388,35 +395,34 @@ report 50125 "HISFd Asset - Book Value Adv."
                       FAGenReport.CalcFAPostedAmount(
                         "No.", PostingType, Period2, StartingDate, EndingDate,
                         DeprBookCode, BeforeAmount, EndingAmount, false, true);
-
-                    // Start HIS Ticket#200177249
-                    // Eigene Routine zur Ermittelung Umbuchungen
-                    // if i = 1 then
-                    // ReclassAmount := FAGenReport.CalcFAPostedAmount(
-                    // "No.", PostingType, Period2, StartingDate, EndingDate,
-                    // DeprBookCode, 0, 0, true, true);
-                    // if i = 2 then
-                    //   ReclassAmount2 := FAGenReport.CalcFAPostedAmount(
-                    //     "No.", PostingType, Period2, StartingDate, EndingDate,
-                    //      DeprBookCode, 0, 0, true, true);
-
                     if i = 1 then
-                        ReclassAmount := CalcFAPostedReclassAmount(
-                          "No.", PostingType, StartingDate, EndingDate, DeprBookCode)
+                        ReclassAmount := FAGenReport.CalcFAPostedAmount(
+                               "No.", PostingType, Period2, StartingDate, EndingDate,
+                               DeprBookCode, 0, 0, true, true)
+                    // Start HIS Ticket#200177249
                     else
-                        ReclassAmount2 := CalcFAPostedReclassAmount(
-                          "No.", PostingType, StartingDate, EndingDate, DeprBookCode);
+                        if i <> 4 then begin
+                            ReclassAmount2 := FAGenReport.CalcFAPostedAmount(
+                                 "No.", PostingType, Period2, StartingDate, EndingDate,
+                                 DeprBookCode, 0, 0, true, true);
+
+                            NetChangeAmounts[i] := NetChangeAmounts[i] - ReclassAmount2;
+                        end;
                     // Stop HIS Ticket#200177249
 
                     if GetPeriodDisposal() then
                         DisposalAmounts[i] := -(StartAmounts[i] + NetChangeAmounts[i])
                     else
                         DisposalAmounts[i] := 0;
-                    if (i >= 3) and (i <> 4) then
+                    // Start HIS Ticket#200177249
+                    //if (i >= 3) and (i <> 4) then                    
+                    if (i >= 3) Then
+                        // Stop HIS Ticket#200177249
                         AddPostingType(i - 3);
                 end;
                 for j := 1 to NumberOfTypes do
                     TotalEndingAmounts[j] := StartAmounts[j] + NetChangeAmounts[j] + DisposalAmounts[j];
+
                 BookValueAtEndingDate := 0;
                 BookValueAtStartingDate := 0;
                 for j := 1 to NumberOfTypes do begin
@@ -424,7 +430,7 @@ report 50125 "HISFd Asset - Book Value Adv."
                     BookValueAtStartingDate := BookValueAtStartingDate + StartAmounts[j];
                 end;
                 //start GL01.sst
-                if IsServiceTier then begin
+                if IsServiceTier() then begin
                     MakeGroupHeadLine();
                     MakeMainGroupHeadLine();
                 end;
@@ -861,65 +867,4 @@ report 50125 "HISFd Asset - Book Value Adv."
         MainGroupReclassAmount := MainGroupReclassAmount + ReclassAmount;
         TotalReclassAmount := TotalReclassAmount + ReclassAmount;
     end;
-
-    // Start HIS Ticket#200177249
-    local procedure CalcFAPostedReclassAmount(FANo_l: Code[20]; PostingType_l: Integer; StartingDate_l: Date; EndingDate_l: Date; DeprBookCode_l: Code[10]) Result: Decimal
-    var
-        FALedgEntry: Record "FA Ledger Entry";
-    begin
-        if PostingType_l = 0 then
-            exit(0);
-        if EndingDate_l = 0D then
-            EndingDate_l := DMY2Date(31, 12, 9999);
-        FALedgEntry.Reset();
-
-        case PostingType_l of
-            FADeprBook.FieldNo("Book Value"):
-                FALedgEntry.SetCurrentKey("FA No.", "Depreciation Book Code", "Part of Book Value");
-            FADeprBook.FieldNo("Depreciable Basis"):
-                FALedgEntry.SetCurrentKey("FA No.", "Depreciation Book Code", "Part of Depreciable Basis");
-            else begin
-                FALedgEntry.SetCurrentKey(
-                  "FA No.", "Depreciation Book Code",
-                  "FA Posting Category", "FA Posting Type", "FA Posting Date");
-                FALedgEntry.SetRange("FA Posting Category", FALedgEntry."FA Posting Category"::" ");
-            end;
-        end;
-        case PostingType_l of
-            FADeprBook.FieldNo("Acquisition Cost"):
-                FALedgEntry.SetRange("FA Posting Type", FALedgEntry."FA Posting Type"::"Acquisition Cost");
-            FADeprBook.FieldNo(Depreciation):
-                FALedgEntry.SetRange("FA Posting Type", FALedgEntry."FA Posting Type"::Depreciation);
-            FADeprBook.FieldNo("Write-Down"):
-                FALedgEntry.SetRange("FA Posting Type", FALedgEntry."FA Posting Type"::"Write-Down");
-            FADeprBook.FieldNo(Appreciation):
-                FALedgEntry.SetRange("FA Posting Type", FALedgEntry."FA Posting Type"::Appreciation);
-            FADeprBook.FieldNo("Custom 1"):
-                FALedgEntry.SetRange("FA Posting Type", FALedgEntry."FA Posting Type"::"Custom 1");
-            FADeprBook.FieldNo("Custom 2"):
-                FALedgEntry.SetRange("FA Posting Type", FALedgEntry."FA Posting Type"::"Custom 2");
-            FADeprBook.FieldNo("Proceeds on Disposal"):
-                FALedgEntry.SetRange("FA Posting Type", FALedgEntry."FA Posting Type"::"Proceeds on Disposal");
-            FADeprBook.FieldNo("Gain/Loss"):
-                FALedgEntry.SetRange("FA Posting Type", FALedgEntry."FA Posting Type"::"Gain/Loss");
-            FADeprBook.FieldNo("Book Value on Disposal"):
-                FALedgEntry.SetRange("FA Posting Type", FALedgEntry."FA Posting Type"::"Book Value on Disposal");
-        end;
-        FALedgEntry.SetRange("FA No.", FANo_l);
-        FALedgEntry.SetRange("Depreciation Book Code", DeprBookCode_l);
-        FALedgEntry.SetRange("Reclassification Entry", true);
-        FALedgEntry.SetRange("Part of Book Value", true);
-        case PostingType of
-            FADeprBook.FieldNo("Acquisition Cost"):
-                FALedgEntry.SetRange("FA Posting Type", FALedgEntry."FA Posting Type"::"Acquisition Cost");
-            FADeprBook.FieldNo(Depreciation):
-                FALedgEntry.SetRange("FA Posting Type", FALedgEntry."FA Posting Type"::Depreciation);
-        end;
-        FALedgEntry.SetRange("FA Posting Date", StartingDate_l, EndingDate_l);
-        FALedgEntry.SetRange("Reclassification Entry", true);
-        FALedgEntry.CalcSums(Amount);
-
-        Result := FALedgEntry.Amount;
-    end;
-    // Stop HIS Ticket#200177249
 }
