@@ -10213,6 +10213,11 @@
           <note from="Developer" annotates="general" priority="2">Titelzusammenstellung</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSalesQuoteEventSub - NamedType ListOfTotalsCaption</note>
         </trans-unit>
+        <trans-unit id="Codeunit 854030572 - NamedType 3532512004" size-unit="char" translate="yes" xml:space="preserve">
+          <source>non-binding</source>
+          <note from="Developer" annotates="general" priority="2">freibleibend</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISSalesQuoteEventSub - NamedType NonBindingCaption</note>
+        </trans-unit>
         <trans-unit id="Codeunit 854030572 - NamedType 1826446368" size-unit="char" translate="yes" xml:space="preserve">
           <source>Quote Expires After</source>
           <note from="Developer" annotates="general" priority="2">Angebot gültig bis</note>
@@ -15979,7 +15984,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report HISEquip_Change_IDtoNo - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 776288678 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Fd Asset - Book Value Adv.</source>
+          <source>Fixed Asset - Book Value Adv. Aquisition</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - Property Caption</note>
         </trans-unit>
@@ -17342,266 +17347,6 @@
           <source>This report is not ready to use. Please contact Administrator.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISJQ Pmt. Import - ReportDataItem Integer - Method OnAfterGetRecord - NamedType ErrorLabel</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Ext. Fixed Asset - Book Value (Hörmann)</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - NamedType 3130227637" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Sub Total</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - NamedType SubGroupTotalLbl</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - NamedType 549451371" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Fixed Asset - Book Value 03</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - NamedType Text1140000</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - NamedType 1187147988" size-unit="char" translate="yes" xml:space="preserve">
-          <source>( B u d g e t  R e p o r t )</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - NamedType Text1140001</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - NamedType 1824844605" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Total</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - NamedType Text1140002</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - NamedType 4206722050" size-unit="char" translate="yes" xml:space="preserve">
-          <source>%1 has been modified in fixed asset %2</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - NamedType Text1140007</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Method 3538512093 - NamedType 4238764912" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Addition</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Method MakeExcelInfo - NamedType AdditionTxt</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Method 3538512093 - NamedType 1466581505" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Company Name</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Method MakeExcelInfo - NamedType CompanyTxt</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Method 3538512093 - NamedType 350441376" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Date</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Method MakeExcelInfo - NamedType DateTxt</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Method 3538512093 - NamedType 3555235733" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Depreciations</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Method MakeExcelInfo - NamedType DeprTxt</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Method 3538512093 - NamedType 1963454497" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Disposal</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Method MakeExcelInfo - NamedType DisposalTxt</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Method 3538512093 - NamedType 2948111294" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Reclassification</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Method MakeExcelInfo - NamedType ReclasTxt</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Method 3538512093 - NamedType 2107734468" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Remaining Book Value</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Method MakeExcelInfo - NamedType RemBookValueTxt</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Method 3538512093 - NamedType 3260529299" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Report Name</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Method MakeExcelInfo - NamedType ReportNameTxt</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Method 3538512093 - NamedType 3812444121" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Report No.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Method MakeExcelInfo - NamedType ReportNoTxt</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Method 3538512093 - NamedType 309314094" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Total</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Method MakeExcelInfo - NamedType TotalTxt</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Method 3538512093 - NamedType 2659934912" size-unit="char" translate="yes" xml:space="preserve">
-          <source>User ID</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Method MakeExcelInfo - NamedType UserIdTxt</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - ReportLabel 1436346005" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Acquisition Date</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - ReportLabel AcquisitionDateCaption</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - ReportLabel 3722660203" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Additions</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - ReportLabel AdditionsCaption</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - ReportLabel 776502328" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Acquisition Costs</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - ReportLabel APCCaption</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - ReportLabel 2886663672" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Remaining Book Values</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - ReportLabel BookValueCaption</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - ReportLabel 3530037919" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Depreciations</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - ReportLabel DeprCaption</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - ReportLabel 1937885837" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Depreciation Starting Date</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - ReportLabel DepreciationStartingDateCaption</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - ReportLabel 3203341302" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Disposals</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - ReportLabel DisposalsCaption</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - ReportLabel 1343459037" size-unit="char" translate="yes" xml:space="preserve">
-          <source>No. of Depreciation Years</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - ReportLabel NoofDepreciationYearsCaption</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - ReportLabel 501693335" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Page: {0} of {1}</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - ReportLabel PageCaption</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - ReportLabel 73824168" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Reclassifications</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - ReportLabel ReclassificationsCaption</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - ReportLabel 1440380952" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Total</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - ReportLabel TotalCaption</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Control 2346885236 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Options</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Control Options - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Control 2753544082 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>A check mark in this field indicates that the report contents are transferred to an Excelsheet.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Control Ausgabe in Excel - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Control 2753544082 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Output in Excel</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Control Ausgabe in Excel - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Control 2139801453 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies if you want the report to calculate future depreciation and book value. This is valid only if you have selected Depreciation and Book Value for Amount Field 1, 2 or 3.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Control BudgetReport - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Control 2139801453 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Budget Report</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Control BudgetReport - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Control 4106603340 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the code for the depreciation book to be included in the report or batch job.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Control DepreciationBook - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Control 4106603340 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Depreciation Book</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Control DepreciationBook - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Control 3592094765 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the date when you want the report to end.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Control EndingDate - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Control 3592094765 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Ending Date</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Control EndingDate - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Control 2991586698 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies if you want the report to group fixed assets and print totals using the category defined in this field. For example, maintenance expenses for fixed assets can be shown for each fixed asset class.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Control GroupTotals - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Control 2991586698 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Group Totals</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Control GroupTotals - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Control 2991586698 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,FA Class,FA Subclass,FA Location,Main Asset,Global Dimension 1,Global Dimension 2,FA Posting Group</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Control GroupTotals - Property OptionCaption</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Control 1402920315 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>If you activate this field, additional information such acquisition date and No. of depreciation years is printed under the asset.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Control PrintFADates - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Control 1402920315 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Print ext. Fixed Asset Informations</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Control PrintFADates - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Control 4179148676 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>If you activate this field, the information is printed individually for each asset.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Control PrintPerFixedAsset - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Control 4179148676 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Print per Fixed Asset</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Control PrintPerFixedAsset - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Control 1311618392 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Use this field to specify whether the name or the display name of the company should be used.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Control ShowCompany - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Control 1311618392 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Show Company</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Control ShowCompany - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Control 1311618392 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Name,Display Name</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Control ShowCompany - Property OptionCaption</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Control 543275552 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the date when you want the report to start.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Control StartingDate - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Control 543275552 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Starting Date</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Control StartingDate - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Control 218381022 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies if you want the report to group fixed assets and print totals using the sub category defined in this field. For example, maintenance expenses for fixed assets can be shown for each fixed asset class.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Control SubGroupTotals - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Control 218381022 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Sub Group Totals</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Control SubGroupTotals - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Report 760039508 - Control 218381022 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source> ,FA Subclass,FA Posting Group</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISOPP FA Book Value - Control SubGroupTotals - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Report 2572097444 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order Opening</source>
@@ -20732,16 +20477,6 @@
           <source>New Audit</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSales Invoice - Action HISNewAudit - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1423639215 - Action 3295515839 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1708100201">
-          <source>Print</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSalesCreditMemo - Action HISKVSPrint - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1423639215 - Action 3472313823 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1708100201">
-          <source>Proforma-Credit Memo</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISSalesCreditMemo - Action HISKVSPrintProfCrMemo - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 615190522 - Action 2872072597 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1948356160">
           <source>Print</source>
@@ -27307,16 +27042,6 @@
           <source>Job Ledger Entry</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension HISPerformanceSourceType - EnumValue HISJobLedgerEntryType - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="EnumExtension 1219886011 - EnumValue 1738389153 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3528066925">
-          <source>Sales Pro Forma Credit Memo</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension HISReportSelectionUsage - EnumValue HISSalesProFormaCreditMemo - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="EnumExtension 3293161043 - EnumValue 2454391969 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 1788069285">
-          <source>Pro Forma Credit Memo</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension HISReportSelectionUsageSales - EnumValue HISProFormaCreditMemo - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 3314514263 - EnumValue 2057769945 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3710813537">
           <source>Transfer Order</source>
