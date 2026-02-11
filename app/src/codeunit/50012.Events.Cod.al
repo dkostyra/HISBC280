@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-02-11  AnMa    200173512   Bestellnummern für Projektposten/Anzahlungsprojektposten
+
 codeunit 50012 "HIS Events"
 {
     Permissions =
@@ -502,7 +509,6 @@ codeunit 50012 "HIS Events"
 
         else
             if PurchInvHeader.Get(JobLedgerEntry."Document No.") then begin
-
                 OrderNo := PurchInvHeader."Order No.";
                 AdvJobLedgerEntry.SetRange("Advance Chain No.", PurchInvHeader."KVSADVAdvance Chain No.");
                 AdvJobLedgerEntry.SetRange("Document No.", PurchInvHeader."No.");
@@ -518,4 +524,55 @@ codeunit 50012 "HIS Events"
         end;
     end;
 
+    // Start HIS Ticket#200173512
+    [EventSubscriber(ObjectType::Table, Database::"Job Ledger Entry", OnAfterModifyEvent, '', false, false)]
+    local procedure OnAfterJobLedgEntryModfiy(var Rec: Record "Job Ledger Entry"; xRec: Record "Job Ledger Entry"; RunTrigger: Boolean)
+    var
+        PurchRcptHeader: Record "Purch. Rcpt. Header";
+        PurchInvHeader: record "Purch. Inv. Header";
+        AdvJobLedgerEntry: Record KVSADVAdvanceJobLedgerEntry;
+        OrderNo: Code[20];
+    begin
+        if Rec."Entry Type" <> Rec."Entry Type"::Usage then
+            exit;
+
+        if PurchRcptHeader.get(rec."Document No.") then
+            OrderNo := PurchRcptHeader."Order No."
+        else
+            if PurchInvHeader.Get(Rec."Document No.") then begin
+                OrderNo := PurchInvHeader."Order No.";
+                AdvJobLedgerEntry.SetRange("Advance Chain No.", PurchInvHeader."KVSADVAdvance Chain No.");
+                AdvJobLedgerEntry.SetRange("Document No.", PurchInvHeader."No.");
+                if AdvJobLedgerEntry.FindLast() then begin
+                    AdvJobLedgerEntry."HISOrder No." := OrderNo;
+                    AdvJobLedgerEntry.Modify(false);
+                end
+            end;
+
+        if (OrderNo <> '') and (Rec."HIS Order No." = '') then begin
+            Rec."HIS Order No." := OrderNo;
+            Rec.Modify(false);
+        end;
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::KVSADVAdvanceJobLedgerEntry, OnAfterModifyEvent, '', false, false)]
+    local procedure OnAfterAdvJobLedgEntryModfiy(var Rec: Record KVSADVAdvanceJobLedgerEntry; xRec: Record KVSADVAdvanceJobLedgerEntry; RunTrigger: Boolean)
+    var
+        PurchRcptHeader: Record "Purch. Rcpt. Header";
+        PurchInvHeader: record "Purch. Inv. Header";
+        OrderNo: Code[20];
+    begin
+        if (rec."HISOrder No." <> '') or (rec."Document No." = '') then
+            exit;
+
+        OrderNo := '';
+        if PurchRcptHeader.get(rec."Document No.") then
+            OrderNo := PurchRcptHeader."Order No."
+        else
+            if PurchInvHeader.Get(Rec."Document No.") then
+                OrderNo := PurchInvHeader."Order No.";
+        Rec."HISOrder No." := OrderNo;
+        Rec.Modify(false);
+    end;
+    // Stop HIS Ticket#200173512
 }
