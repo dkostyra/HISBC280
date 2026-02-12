@@ -1,3 +1,11 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-02-11  AnMa    200178847   Not print ItemNo, on HideBundle
+
+
 codeunit 50146 HISSalesOrderEventSub
 {
     // MasterDoc Sales Order Event Subscriber
@@ -43,10 +51,13 @@ codeunit 50146 HISSalesOrderEventSub
     [EventSubscriber(ObjectType::Report, Report::KVSKBAOrderConfirmation, OnAfterAddDocumentLine, '', false, false)]
     local procedure OnAfterAddDocumentLine(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Sales Header"; var DocumentLine: Record "Sales Line"; var MasterDoc: Codeunit KVSKBAMasterDoc)
     begin
-        if HISMasterDocReportMgt.GetPrintSingleLine(DocumentHeaderBuffer."Report ID") then begin
-            HISMasterDocReportMgt.AddItemNoLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."No.");
-            HISMasterDocReportMgt.AddDiscountLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."Line Discount %");
-        end;
+        if HISMasterDocReportMgt.GetPrintSingleLine(DocumentHeaderBuffer."Report ID") then
+            // Start HIS Ticket#200178847
+            if not HideBundleComponent(DocumentLine) then begin
+                // Stop HIS Ticket#200178847
+                HISMasterDocReportMgt.AddItemNoLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."No.");
+                HISMasterDocReportMgt.AddDiscountLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."Line Discount %");
+            end;
     end;
 
     // Document Footer
