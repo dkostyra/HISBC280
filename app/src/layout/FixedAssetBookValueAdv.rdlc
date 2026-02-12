@@ -1778,7 +1778,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Parameters!ReclassificationLbl.Value</Value>
+                                  <Value>=Parameters!ReclassificationsAppreciationsLbl.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1798,6 +1798,7 @@
                             <VerticalAlign>Bottom</VerticalAlign>
                           </Style>
                         </Textbox>
+                        <rd:Selected>true</rd:Selected>
                       </CellContents>
                     </TablixCell>
                     <TablixCell>
@@ -5086,6 +5087,15 @@
       </DefaultValue>
       <Prompt>DisposalLbl</Prompt>
     </ReportParameter>
+    <ReportParameter Name="ReclassificationsAppreciationsLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>ReclassificationsAppreciationsLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>ReclassificationsAppreciationsLbl</Prompt>
+    </ReportParameter>
     <ReportParameter Name="ReclassificationsLbl">
       <DataType>String</DataType>
       <DefaultValue>
@@ -5094,15 +5104,6 @@
         </Values>
       </DefaultValue>
       <Prompt>ReclassificationsLbl</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="ReclassificationLbl">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>ReclassificationLbl</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>ReclassificationLbl</Prompt>
     </ReportParameter>
     <ReportParameter Name="DepreciationsLbl">
       <DataType>String</DataType>
@@ -5173,12 +5174,12 @@
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>3</RowIndex>
-          <ParameterName>ReclassificationsLbl</ParameterName>
+          <ParameterName>ReclassificationsAppreciationsLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>4</RowIndex>
-          <ParameterName>ReclassificationLbl</ParameterName>
+          <ParameterName>ReclassificationsLbl</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
@@ -5403,17 +5404,17 @@ End Function
         <Field Name="Text002__________MainGroupHeadLine">
           <DataField>Text002__________MainGroupHeadLine</DataField>
         </Field>
-        <Field Name="TotalEndingAmounts_1__NetChangeAmounts_4_">
-          <DataField>TotalEndingAmounts_1__NetChangeAmounts_4_</DataField>
-        </Field>
-        <Field Name="TotalEndingAmounts_1__NetChangeAmounts_4_Format">
-          <DataField>TotalEndingAmounts_1__NetChangeAmounts_4_Format</DataField>
-        </Field>
         <Field Name="TotalEndingAmounts_2_">
           <DataField>TotalEndingAmounts_2_</DataField>
         </Field>
         <Field Name="TotalEndingAmounts_2_Format">
           <DataField>TotalEndingAmounts_2_Format</DataField>
+        </Field>
+        <Field Name="TotalEndingAmounts_1__NetChangeAmounts_4_">
+          <DataField>TotalEndingAmounts_1__NetChangeAmounts_4_</DataField>
+        </Field>
+        <Field Name="TotalEndingAmounts_1__NetChangeAmounts_4_Format">
+          <DataField>TotalEndingAmounts_1__NetChangeAmounts_4_Format</DataField>
         </Field>
       </Fields>
       <Query>

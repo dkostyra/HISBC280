@@ -4,6 +4,7 @@
 // Date        Dev     Ticket      Description
 // ---------------------------------------------------------------
 // 2026-01-15  AnMa    200177249   Correction calculation ReclassAmounts
+// 2026-02-12  AnMa    200179044   New Changes Row Appreciations 
 
 report 50096 HISFixedAssetBookValueAdv
 {
@@ -64,9 +65,7 @@ report 50096 HISFixedAssetBookValueAdv
             column(HeadLineText_3_; HeadLineText[3]) { }
             column(MainGroupHeadLine; MainGroupHeadLine) { }
             column(MainHeadLineText; MainHeadLineText) { }
-            // Spalte "Zugänge" ist immer 0, da Zuschreibungen in der Spalte Umbuchungen mit angezeigt werden (?)
-            //column(NetChangeAmounts_1____ReclassAmount; NetChangeAmounts[1] - ReclassAmount)
-            column(NetChangeAmounts_1____ReclassAmount; NetChangeAmounts[1] - NetChangeAmounts[1])
+            column(NetChangeAmounts_1____ReclassAmount; NetChangeAmounts[1] - ReclassAmount)
             {
                 AutoFormatType = 1;
             }
@@ -79,13 +78,15 @@ report 50096 HISFixedAssetBookValueAdv
             {
                 AutoFormatType = 1;
             }
-            column(ReclassAmount_NetChangeAmounts_2_; ReclassAmount2)
+            // Start HIS Ticket#200179044
+            //column(ReclassAmount_NetChangeAmounts_2_; ReclassAmount2)
+            column(ReclassAmount_NetChangeAmounts_2_; ReclassAmount2 + NetChangeAmounts[4])
+            // Stop HIS Ticket#200179044
             {
                 AutoFormatType = 1;
             }
             column(PrintDetails; PrintDetails) { }
-            // NetChangeAmounts[1] = Zuschreibungen
-            column(ReclassAmount_NetChangeAmounts_1_; ReclassAmount + NetChangeAmounts[1])
+            column(ReclassAmount_NetChangeAmounts_1_; ReclassAmount)
             {
                 AutoFormatType = 1;
             }
@@ -93,17 +94,24 @@ report 50096 HISFixedAssetBookValueAdv
             {
                 AutoFormatType = 1;
             }
-            column(StartAmounts_2_; StartAmounts[2])
+            // Start HIS Ticket#200179044
+            //column(StartAmounts_2_; StartAmounts[2])
+            column(StartAmounts_2_; StartAmounts[2] + StartAmounts[4])
+            // Stop HIS Ticket#200179044
             {
                 AutoFormatType = 1;
             }
             column(StartGroup; "HISStart Group") { }
             column(Text002__________MainGroupHeadLine; TotalTxt + ': ' + MainGroupHeadLine) { }
-            column(TotalEndingAmounts_1__NetChangeAmounts_4_; TotalEndingAmounts[1] + NetChangeAmounts[4])
+
+            // Start HIS Ticket#200179044
+            //column(TotalEndingAmounts_2_; TotalEndingAmounts[2])
+            column(TotalEndingAmounts_2_; TotalEndingAmounts[2] + TotalEndingAmounts[4])
+            // Stop HIS Ticket#200179044
             {
                 AutoFormatType = 1;
             }
-            column(TotalEndingAmounts_2_; TotalEndingAmounts[2])
+            column(TotalEndingAmounts_1__NetChangeAmounts_4_; TotalEndingAmounts[1])
             {
                 AutoFormatType = 1;
             }
@@ -233,7 +241,7 @@ report 50096 HISFixedAssetBookValueAdv
                          DeprBookCode, BeforeAmount, EndingAmount, false, true);
                     if i = 1 then
                         ReclassAmount := FAGenReport.CalcFAPostedAmount(
-                            "No.", PostingType, Period, StartingDate, EndingDate,
+                            "No.", PostingType, Period::"Net Change", StartingDate, EndingDate,
                             DeprBookCode, 0, 0, true, true)
                     // Start HIS Ticket#200177249
                     else
@@ -251,8 +259,10 @@ report 50096 HISFixedAssetBookValueAdv
                     else
                         DisposalAmounts[i] := 0;
 
-                    //if (i >= 3) and (i <> 4) then
-                    if i >= 3 then
+                    // Start HIS Ticket#200179044
+                    //if i >= 3 then
+                    if (i >= 3) and (i <> 4) then
+                        // Stop HIS Ticket#200179044
                         AddPostingType(i - 3);
                 end;
 
@@ -341,8 +351,8 @@ report 50096 HISFixedAssetBookValueAdv
         PageLbl = 'Page';
         AdditionLbl = 'Additions';
         DisposalLbl = 'Dispatchs';
-        ReclassificationsLbl = 'Reclassifications/ Appreciations';
-        ReclassificationLbl = 'Reclassifications';
+        ReclassificationsAppreciationsLbl = 'Reclassifications/ Appreciations'; // Start HIS Ticket#200179044
+        ReclassificationsLbl = 'Reclassifications';
         DepreciationsLbl = 'Depreciations';
         AcquisitionCostsLbl = 'Acquisition Costs';
         BookValueLbl = 'Book Values';

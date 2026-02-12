@@ -4,6 +4,7 @@
 // Date        Dev     Ticket      Description
 // ---------------------------------------------------------------
 // 2026-01-15  AnMa    200177249   Correction calculation ReclassAmounts
+// 2026-02-12  AnMa    200179044   New Changes Row Appreciations 
 
 report 50125 "HISFd Asset - Book Value Adv."
 {
@@ -158,12 +159,11 @@ report 50125 "HISFd Asset - Book Value Adv."
                 AutoFormatType = 1;
             }
             column(MainHeadLineText; MainHeadLineText) { }
-            // Spalte "Zugänge" ist immer 0, da Zuschreibungen in der Spalte Umbuchungen mit angezeigt werden (?)
-            //column(NetChangeAmounts_1____ReclassAmount; NetChangeAmounts[1] - ReclassAmount)
-            column(NetChangeAmounts_1____ReclassAmount; NetChangeAmounts[1] - NetChangeAmounts[1])
+            column(NetChangeAmounts_1____ReclassAmount; NetChangeAmounts[1])
             {
                 AutoFormatType = 1;
             }
+
             column(NetChangeAmounts_2____ReclassAmount; NetChangeAmounts[2] - ReclassAmount2)
             {
                 AutoFormatType = 1;
@@ -174,24 +174,34 @@ report 50125 "HISFd Asset - Book Value Adv."
                 AutoFormatType = 1;
             }
             column(PrintDetails; PrintDetails) { }
+
             // Start HIS Ticket#200177249
-            // NetChangeAmounts[1] = Zuschreibungen
-            column(ReclassAmount_NetChangeAmounts_1_; ReclassAmount + NetChangeAmounts[1])
+            // NetChangeAmounts[1] = Zuschreibungen -> in Abschnitt Anschaffungskoste
+            //column(ReclassAmount_NetChangeAmounts_1_; ReclassAmount + NetChangeAmounts[1])
+            // NEU: Zuschreibungen in Abshnitt Abschreibungen
+            column(ReclassAmount; ReclassAmount)  //// Start HIS Ticket#200179044
             {
                 AutoFormatType = 1;
             }
-            // Start HIS Ticket#200177249
-            //column(ReclassAmount_NetChangeAmounts_2_; ReclassAmount2 + NetChangeAmounts[2])
-            column(ReclassAmount_NetChangeAmounts_2_; ReclassAmount2)
-            // Stop HIS Ticket#200177249
+            // Start HIS Ticket#200179044
+            // Umbuchungen + NEU Zuschreibungen
+            //column(ReclassAmount_NetChangeAmounts_4_; ReclassAmount2)
+            column(ReclassAmount_NetChangeAmounts_4_; ReclassAmount2 + NetChangeAmounts[4])
+            // Start HIS Ticket#200179044
             {
                 AutoFormatType = 1;
             }
-            column(StartAmounts_1_; StartAmounts[1])
+            // Anschaffungskosten plus Benutzerdef. Afa
+            //column(StartAmounts_1_; StartAmounts[1])
+            column(StartAmounts_1_; StartAmounts[1] + StartAmounts[6])
             {
                 AutoFormatType = 1;
             }
-            column(StartAmounts_2_; StartAmounts[2])
+            // Start HIS Ticket#200179044
+            //column(StartAmounts_2_; StartAmounts[2])
+            // Inkl. Zuschreibungen
+            column(StartAmounts_2_; StartAmounts[2] + StartAmounts[4])
+            // Stop HIS Ticket#200179044
             {
                 AutoFormatType = 1;
             }
@@ -213,7 +223,10 @@ report 50125 "HISFd Asset - Book Value Adv."
             {
                 AutoFormatType = 1;
             }
-            column(TotalEndingAmounts_1__NetChangeAmounts_4_; TotalEndingAmounts[1] + NetChangeAmounts[4])
+            // Start HIS Ticket#200179044
+            //column(TotalEndingAmounts_1__NetChangeAmounts_4_; TotalEndingAmounts[1] + NetChangeAmounts[4])
+            column(TotalEndingAmounts_1__NetChangeAmounts_4_; TotalEndingAmounts[1])
+            // Stop HIS Ticket#200179044
             {
                 AutoFormatType = 1;
             }
@@ -221,19 +234,10 @@ report 50125 "HISFd Asset - Book Value Adv."
             {
                 AutoFormatType = 1;
             }
-            column(TotalEndingAmounts_2_; TotalEndingAmounts[2])
-            {
-                AutoFormatType = 1;
-            }
-            column(TotalEndingAmounts_2__Control60; TotalEndingAmounts[2])
-            {
-                AutoFormatType = 1;
-            }
-            column(TotalEndingAmounts_2__Control61; TotalEndingAmounts[2])
-            {
-                AutoFormatType = 1;
-            }
-            column(TotalEndingAmounts_2__Control1000000022; TotalEndingAmounts[2])
+            // Start HIS Ticket#200179044
+            //column(TotalEndingAmounts_2_; TotalEndingAmounts[2])
+            column(TotalEndingAmounts_2_; TotalEndingAmounts[2] + TotalEndingAmounts[4])
+            // Stop HIS Ticket#200179044
             {
                 AutoFormatType = 1;
             }
@@ -399,25 +403,24 @@ report 50125 "HISFd Asset - Book Value Adv."
                         ReclassAmount := FAGenReport.CalcFAPostedAmount(
                                "No.", PostingType, Period2, StartingDate, EndingDate,
                                DeprBookCode, 0, 0, true, true)
-                    // Start HIS Ticket#200177249
+                    // Start HIS Ticket#255500177249
                     else
-                        if i <> 4 then begin
+                        //if i <> 4 then begin
                             ReclassAmount2 := FAGenReport.CalcFAPostedAmount(
                                  "No.", PostingType, Period2, StartingDate, EndingDate,
                                  DeprBookCode, 0, 0, true, true);
 
-                            NetChangeAmounts[i] := NetChangeAmounts[i] - ReclassAmount2;
-                        end;
+                    NetChangeAmounts[i] := NetChangeAmounts[i] - ReclassAmount2;
+                    //end;
                     // Stop HIS Ticket#200177249
 
                     if GetPeriodDisposal() then
                         DisposalAmounts[i] := -(StartAmounts[i] + NetChangeAmounts[i])
                     else
                         DisposalAmounts[i] := 0;
-                    // Start HIS Ticket#200177249
-                    //if (i >= 3) and (i <> 4) then                    
-                    if (i >= 3) Then
-                        // Stop HIS Ticket#200177249
+
+                    //if (i >= 3) Then
+                    if (i >= 3) and (i <> 4) then
                         AddPostingType(i - 3);
                 end;
                 for j := 1 to NumberOfTypes do
@@ -645,32 +648,6 @@ report 50125 "HISFd Asset - Book Value Adv."
         end;
     end;
 
-    local procedure CreateGroupTotals()
-    begin
-        for j := 1 to NumberOfTypes do
-            TotalEndingAmounts[j] :=
-              GroupStartAmounts[j] + GroupNetChangeAmounts[j] + GroupDisposalAmounts[j];
-        BookValueAtEndingDate := 0;
-        BookValueAtStartingDate := 0;
-        for j := 1 to NumberOfTypes do begin
-            BookValueAtEndingDate := BookValueAtEndingDate + TotalEndingAmounts[j];
-            BookValueAtStartingDate := BookValueAtStartingDate + GroupStartAmounts[j];
-        end;
-    end;
-
-    local procedure CreateMainGroupTotals()
-    begin
-        for j := 1 to NumberOfTypes do
-            TotalEndingAmounts[j] :=
-              MainGroupStartAmounts[j] + MainGroupNetChangeAmounts[j] + MainGroupDisposalAmounts[j];
-        BookValueAtEndingDate := 0;
-        BookValueAtStartingDate := 0;
-        for j := 1 to NumberOfTypes do begin
-            BookValueAtEndingDate := BookValueAtEndingDate + TotalEndingAmounts[j];
-            BookValueAtStartingDate := BookValueAtStartingDate + MainGroupStartAmounts[j];
-        end;
-    end;
-
     local procedure CreateTotals()
     begin
         for j := 1 to NumberOfTypes do
@@ -846,25 +823,5 @@ report 50125 "HISFd Asset - Book Value Adv."
           (AcquisitionDate = 0D) or
           (AcquisitionDate > EndingDate) and (EndingDate > 0D) or
           (DisposalDate > 0D) and (DisposalDate < StartingDate))
-    end;
-
-    local procedure UpdateTotals()
-    var
-        CredMemoL: Record "Sales Cr.Memo Line";
-    begin
-        for j := 1 to NumberOfTypes do begin
-            GroupStartAmounts[j] := GroupStartAmounts[j] + StartAmounts[j];
-            GroupNetChangeAmounts[j] := GroupNetChangeAmounts[j] + NetChangeAmounts[j];
-            GroupDisposalAmounts[j] := GroupDisposalAmounts[j] + DisposalAmounts[j];
-            MainGroupStartAmounts[j] := MainGroupStartAmounts[j] + StartAmounts[j];
-            MainGroupNetChangeAmounts[j] := MainGroupNetChangeAmounts[j] + NetChangeAmounts[j];
-            MainGroupDisposalAmounts[j] := MainGroupDisposalAmounts[j] + DisposalAmounts[j];
-            TotalStartAmounts[j] := TotalStartAmounts[j] + StartAmounts[j];
-            TotalNetChangeAmounts[j] := TotalNetChangeAmounts[j] + NetChangeAmounts[j];
-            TotalDisposalAmounts[j] := TotalDisposalAmounts[j] + DisposalAmounts[j];
-        end;
-        GroupReclassAmount := GroupReclassAmount + ReclassAmount;
-        MainGroupReclassAmount := MainGroupReclassAmount + ReclassAmount;
-        TotalReclassAmount := TotalReclassAmount + ReclassAmount;
     end;
 }
