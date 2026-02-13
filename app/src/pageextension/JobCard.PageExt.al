@@ -154,6 +154,7 @@ pageextension 50037 HISJobCard extends "Job Card"
                 field("HISWarranty Begin Date"; Rec."HISWarranty Begin Date") { ApplicationArea = All; }
                 field("HISWarranty Duration"; Rec."HISWarranty Duration") { ApplicationArea = All; }
                 field("HISWarranty End Date"; Rec."HISWarranty End Date") { ApplicationArea = All; }
+                field("HISPrepayment Closing Date"; Rec.HISPrepaymentClosingDate) { ApplicationArea = All; }
                 field("HISOrder Estimation"; Rec."HISOrder Estimation") { ApplicationArea = All; }
                 field(HISPriority; Rec.HISPriority) { ApplicationArea = All; }
                 field("HISPost. Sales Inv. Amount Adv."; Rec.HISPostSalesInvAmountAdv) { ApplicationArea = All; }
