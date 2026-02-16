@@ -842,6 +842,7 @@ page 50027 "HISEquipment Card"
                             Rec."Responsible to" := 0D;
                             Rec.Modify();
                             EquipmentCheckEntry.Reset();
+                            EquipmentCheckEntry.SetRange("Equipment No.", Rec."Equipment No.");
                             EquipmentCheckEntry.SetRange(Type, EquipmentCheckEntry.Type::Equipment);
                             EquipmentCheckEntry.SetRange("Entry Type", EquipmentCheckEntry."Entry Type"::Test);
                             EquipmentCheckEntry.SetRange(Open, true);
