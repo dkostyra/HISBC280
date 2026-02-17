@@ -19407,14 +19407,14 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISFixedAssetBookValueAdv - ReportLabel PageLbl</note>
         </trans-unit>
-        <trans-unit id="Report 2496024567 - ReportLabel 2904903093" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Reclassifications</source>
-          <target>Umbuchung</target>
+        <trans-unit id="Report 2496024567 - ReportLabel 4115590406" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reclassifications/ Appreciations</source>
+          <target>Umbuchung/ Zuschreibung</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Report HISFixedAssetBookValueAdv - ReportLabel ReclassificationLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISFixedAssetBookValueAdv - ReportLabel ReclassificationsAppreciationsLbl</note>
         </trans-unit>
         <trans-unit id="Report 2496024567 - ReportLabel 3863019396" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Reclassifications/ Appreciations</source>
+          <source>Reclassifications</source>
           <target>Umbuchung/ Zuschreibung</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISFixedAssetBookValueAdv - ReportLabel ReclassificationsLbl</note>
@@ -21860,6 +21860,18 @@
           <target>Keine Suchdefinition für Tabelle %1 gefunden.</target>
           <note from="Developer" annotates="general" priority="2">Table No Adv. PLanning Entry</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISUpdateTagsOldAdvPlanEntries - Method OnPreReport - NamedType NoSearchDefinitionFoundErr</note>
+        </trans-unit>
+        <trans-unit id="Report 3783378687 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>UpdOrderNoInJobLedgerEntry</source>
+          <target>Bestellnr. in Projektposten aktualisieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpdOrderNoInJobLedgerEntry - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 3783378687 - ReportDataItem 1095395178 - Method 72583909 - NamedType 3751008792" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you really want to update %1 Job Ledger Entries with associated Advance Job Ledger Entries?</source>
+          <target>Möchten Sie wirklich %1 Projektposten mit den zugehörigen Anzahlungsprojektposten aktualisieren?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpdOrderNoInJobLedgerEntry - ReportDataItem JobLedgerEntry - Method OnPreDataItem - NamedType ConfirmLabel</note>
         </trans-unit>
         <trans-unit id="Report 1538382484 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Write Budget Change Log</source>
@@ -32522,6 +32534,12 @@
           <target>Anzahlungsposten anzeiegn</target>
           <note from="Developer" annotates="general" priority="2">Anzahlungsposten anzeigen</note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesInvoice - Control HISShowAdvanceField - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="ReportExtension 3459304311 - Control 4207751053 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 2529561449">
+          <source>Alternative Document Caption</source>
+          <target>Alternative Belegbezeichnung</target>
+          <note from="Developer" annotates="general" priority="2">Alternative Belegbezeichnung</note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBASalesProformaCrMemo - Control HISAlternativeDocCaption - Property Caption</note>
         </trans-unit>
         <trans-unit id="ReportExtension 1544162705 - Control 2279221452 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 3790759695">
           <source>Hide Bundle Components</source>
