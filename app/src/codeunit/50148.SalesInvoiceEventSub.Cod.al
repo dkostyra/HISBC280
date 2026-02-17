@@ -352,19 +352,19 @@ codeunit 50148 HISSalesInvoiceEventSub
 
     local procedure HideBundleComponent(DocumentLine: Record "Sales Invoice Line"): Boolean
     var
-        SalesLine: Record "Sales Line";
+        SalesInvLine: Record "Sales Invoice Line";
     begin
         if not HISMasterDocSingleInstMgt.GetHideBundleComponents() then
             exit;
 
-        SalesLine.Copy(DocumentLine);
+        SalesInvLine.Copy(DocumentLine);
         repeat
-            if SalesLine.Type = SalesLine.Type::KVSKBABundle then
+            if SalesInvLine.Type = SalesInvLine.Type::KVSKBABundle then
                 exit(true)
             else
-                if SalesLine.Type in [SalesLine.Type::KVSKBAEndSubtotalBundle, SalesLine.Type::KVSKBASubtotal] then
+                if SalesInvLine.Type in [SalesInvLine.Type::KVSKBAEndSubtotalBundle, SalesInvLine.Type::KVSKBASubtotal] then
                     exit(false);
-        until SalesLine.Next(-1) = 0;
+        until SalesInvLine.Next(-1) = 0;
     end;
 
 #pragma warning disable AL0432
