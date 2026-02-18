@@ -33,12 +33,15 @@ report 50004 HISUpdOrderNoInJobLedgerEntry
                 else
                     if PurchInvHeader.Get(JobLedgerEntry."Document No.") then begin
                         OrderNo := PurchInvHeader."Order No.";
-                        AdvJobLedgerEntry.SetRange("Advance Chain No.", PurchInvHeader."KVSADVAdvance Chain No.");
-                        AdvJobLedgerEntry.SetRange("Document No.", PurchInvHeader."No.");
-                        if AdvJobLedgerEntry.FindLast() then begin
-                            AdvJobLedgerEntry."HISOrder No." := OrderNo;
-                            AdvJobLedgerEntry.Modify(false);
-                        end
+                        if OrderNo <> '' then begin
+
+                            AdvJobLedgerEntry.SetRange("Advance Chain No.", PurchInvHeader."KVSADVAdvance Chain No.");
+                            AdvJobLedgerEntry.SetRange("Document No.", PurchInvHeader."No.");
+                            if AdvJobLedgerEntry.FindLast() then begin
+                                AdvJobLedgerEntry."HISOrder No." := OrderNo;
+                                AdvJobLedgerEntry.Modify(false);
+                            end;
+                        end;
                     end;
 
                 if (OrderNo <> '') and (JobLedgerEntry."HIS Order No." = '') then begin
