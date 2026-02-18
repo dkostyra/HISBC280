@@ -50,12 +50,9 @@ codeunit 50210 HISZerberusSanctionCheckMgt
             // Fill Protocoll
             CurrTransactionNo := GetNextTransactionNo();
             if FillProtocolFromCust(CustVar, false) then begin
-                //CustVar.Modify();
-                //Commit();
                 CustVar.KVSKBABlockedBy := CustVar.KVSKBABlockedBy::" ";
                 CustVar."HISSanction Check Status" := Enum::HISSanctionStatus::Pending;
                 CustVar.Blocked := CustVar.Blocked::" ";
-                CustVar.Modify();
             end;
         end;
     end;
@@ -68,12 +65,9 @@ codeunit 50210 HISZerberusSanctionCheckMgt
             // Fill Protocoll
             CurrTransactionNo := GetNextTransactionNo();
             if FillProtocolFromVend(VendVar, false) then begin
-                //VendVar.Modify();
-                //Commit();
                 VendVar.KVSKBABlockedBy := VendVar.KVSKBABlockedBy::" ";
                 VendVar."HISSanction Check Status" := Enum::HISSanctionStatus::Pending;
                 VendVar.Blocked := VendVar.Blocked::" ";
-                VendVar.Modify();
             end;
         end;
     end;
