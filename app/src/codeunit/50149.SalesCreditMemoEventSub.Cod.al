@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-02-18  AnMa    200179919   Change Caption "VAT Registration No."
+
 codeunit 50149 HISSalesCreditMemoEventSub
 {
     // MasterDoc Sales Credit Memo Event Subscriber
@@ -23,7 +30,7 @@ codeunit 50149 HISSalesCreditMemoEventSub
 
         // Use alternative doc caption, if provided
         if HISMasterDocSingleInstMgt.GetAlternativeDocCaption() <> '' then
-//            MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_Doc_CaptionToken(), HISMasterDocSingleInstMgt.GetAlternativeDocCaption());
+            //            MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_Doc_CaptionToken(), HISMasterDocSingleInstMgt.GetAlternativeDocCaption());
             DocumentHeaderBuffer."Doc Caption" := HISMasterDocSingleInstMgt.GetAlternativeDocCaption();
     end;
 
@@ -124,6 +131,13 @@ codeunit 50149 HISSalesCreditMemoEventSub
               DocHeader."Your Reference", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         if DocHeader."VAT Registration No." <> '' then
+            // Start HIS Ticket#200179919  
+            if (CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Intralogistics) then
+                MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+                        CopyStr(HISMasterDocReportMgt.GetVATRegistrationNoCaption(), 1, 100), TempDocHdgBuffer.FormatDefault(),
+                        DocHeader."VAT Registration No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '')
+            else
+                // Stop HIS Ticket#200179919 
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
               CopyStr(DocHeader.FieldCaption(DocHeader."VAT Registration No."), 1, 100), TempDocHdgBuffer.FormatDefault(),
               DocHeader."VAT Registration No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
