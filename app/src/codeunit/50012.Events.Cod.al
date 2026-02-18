@@ -541,12 +541,14 @@ codeunit 50012 "HIS Events"
         else
             if PurchInvHeader.Get(Rec."Document No.") then begin
                 OrderNo := PurchInvHeader."Order No.";
-                AdvJobLedgerEntry.SetRange("Advance Chain No.", PurchInvHeader."KVSADVAdvance Chain No.");
-                AdvJobLedgerEntry.SetRange("Document No.", PurchInvHeader."No.");
-                if AdvJobLedgerEntry.FindLast() then begin
-                    AdvJobLedgerEntry."HISOrder No." := OrderNo;
-                    AdvJobLedgerEntry.Modify(false);
-                end
+                if OrderNo <> '' then begin
+                    AdvJobLedgerEntry.SetRange("Advance Chain No.", PurchInvHeader."KVSADVAdvance Chain No.");
+                    AdvJobLedgerEntry.SetRange("Document No.", PurchInvHeader."No.");
+                    if AdvJobLedgerEntry.FindLast() then begin
+                        AdvJobLedgerEntry."HISOrder No." := OrderNo;
+                        AdvJobLedgerEntry.Modify(false);
+                    end
+                end;
             end;
 
         if (OrderNo <> '') and (Rec."HIS Order No." = '') then begin
@@ -564,15 +566,16 @@ codeunit 50012 "HIS Events"
     begin
         if (rec."HISOrder No." <> '') or (rec."Document No." = '') then
             exit;
-
         OrderNo := '';
         if PurchRcptHeader.get(rec."Document No.") then
             OrderNo := PurchRcptHeader."Order No."
         else
             if PurchInvHeader.Get(Rec."Document No.") then
                 OrderNo := PurchInvHeader."Order No.";
-        Rec."HISOrder No." := OrderNo;
-        Rec.Modify(false);
+        if OrderNo <> '' then begin
+            Rec."HISOrder No." := OrderNo;
+            Rec.Modify(false);
+        end;
     end;
     // Stop HIS Ticket#200173512
 }
