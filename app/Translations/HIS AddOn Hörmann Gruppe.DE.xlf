@@ -21867,6 +21867,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISUpdOrderNoInJobLedgerEntry - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 3783378687 - ReportDataItem 1095395178 - Method 3715240 - NamedType 2327655551" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 Job Ledger Entries modified.</source>
+          <target>%1 Projektposten geändert.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpdOrderNoInJobLedgerEntry - ReportDataItem JobLedgerEntry - Method OnPostDataItem - NamedType MessageLabel</note>
+        </trans-unit>
         <trans-unit id="Report 3783378687 - ReportDataItem 1095395178 - Method 72583909 - NamedType 3751008792" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you really want to update %1 Job Ledger Entries with associated Advance Job Ledger Entries?</source>
           <target>Möchten Sie wirklich %1 Projektposten mit den zugehörigen Anzahlungsprojektposten aktualisieren?</target>
