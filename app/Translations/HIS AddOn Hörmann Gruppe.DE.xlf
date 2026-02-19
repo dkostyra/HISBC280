@@ -11919,6 +11919,12 @@
           <note from="Developer" annotates="general" priority="2">MwSt. Betrag</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISAdvPaymentVATAmountCaptionLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 544576170 - NamedType 3099647968" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Blanked Order No.</source>
+          <target>Rahmenbestellnr.</target>
+          <note from="Developer" annotates="general" priority="2">Rahmenbestellnr.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISBlankedOrderNoLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 544576170 - NamedType 3806881013" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
           <source>Contact Person</source>
           <target>Kontaktperson</target>
@@ -12026,6 +12032,12 @@
           <target>Preis in %1</target>
           <note from="Developer" annotates="general" priority="2">Preis in %1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISUnitCostInCurrencyCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 544576170 - NamedType 1559621733" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Your VAT Reg. No.</source>
+          <target>Ihre Ust-IdNr.</target>
+          <note from="Developer" annotates="general" priority="2">Ihre USt-IdNr.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISVATRegistrationNoLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 544576170 - NamedType 795104242" size-unit="char" translate="yes" xml:space="preserve">
           <source>Vendor Item No.</source>
@@ -21860,6 +21872,12 @@
           <target>Keine Suchdefinition für Tabelle %1 gefunden.</target>
           <note from="Developer" annotates="general" priority="2">Table No Adv. PLanning Entry</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISUpdateTagsOldAdvPlanEntries - Method OnPreReport - NamedType NoSearchDefinitionFoundErr</note>
+        </trans-unit>
+        <trans-unit id="Report 71867969 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Order No. in Advance Job Ledger Entry</source>
+          <target>Bestellnr. in Anzahlungsprojektposten aktualisieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISUpdOrderNoInAdvJobLEntry - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 3783378687 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>UpdOrderNoInJobLedgerEntry</source>
