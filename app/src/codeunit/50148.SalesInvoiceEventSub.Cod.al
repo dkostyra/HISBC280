@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-02-18  AnMa    200179919   Change Caption "VAT Registration No."
+
 codeunit 50148 HISSalesInvoiceEventSub
 {
     // MasterDoc Sales Invoice Event Subscriber
@@ -196,9 +203,16 @@ codeunit 50148 HISSalesInvoiceEventSub
               DocHeader."Your Reference", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         if DocHeader."VAT Registration No." <> '' then
-            MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
-              CopyStr(DocHeader.FieldCaption(DocHeader."VAT Registration No."), 1, 100), TempDocHdgBuffer.FormatDefault(),
-              DocHeader."VAT Registration No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+            // Start HIS Ticket#200179919  
+            if (CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Intralogistics) then
+                MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+                        CopyStr(HISMasterDocReportMgt.GetVATRegistrationNoCaption(), 1, 100), TempDocHdgBuffer.FormatDefault(),
+                        DocHeader."VAT Registration No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '')
+            else
+                // Stop HIS Ticket#200179919 
+                MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+                    CopyStr(DocHeader.FieldCaption(DocHeader."VAT Registration No."), 1, 100), TempDocHdgBuffer.FormatDefault(),
+                    DocHeader."VAT Registration No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         // Spacer
         MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,

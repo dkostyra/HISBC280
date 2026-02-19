@@ -1,3 +1,11 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-02-18  AnMa    200179237   Extension Print "Blanked Order No." -> new function GetBlankedOrderNoCaption()
+//                     200179919   Rename "VAT Registration No." -> new function GetVATRegistrationNoCaption() 
+
 codeunit 50142 HISMasterDocReportMgt
 {
     // General Report Functions/Utilities
@@ -24,6 +32,8 @@ codeunit 50142 HISMasterDocReportMgt
         HISGuaranteeStatementNoCaptionLbl: Label 'Guarantee Statement No.', Comment = 'Bürgschafts- Referenz-Nr. (bitte auf Bürgschaft angeben)';
         HISInternalShipmentCaptionLbl: Label 'Internal SHIPMENT', Comment = 'Interner LIEFERSCHEIN';
         HISItemNoCaptionLbl: Label 'Item No.', Comment = 'Artikelnr.';
+        HISBlankedOrderNoLbl: Label 'Blanked Order No.', Comment = 'Rahmenbestellnr.'; // Start HIS Ticket#200179237
+        HISVATRegistrationNoLbl: Label 'Your VAT Reg. No.', Comment = 'Ihre USt-IdNr.';  // Start HIS Ticket#200179919
         HISJobNoCaptionLbl: Label 'Job No.', Comment = 'Projektnr.';
         HISDiscountCaptionLbl: Label 'Discount', Comment = 'Rabatt';
         HISOrderAddressCaptionLbl: Label 'Order Address', Comment = 'Bestelladresse';
@@ -776,6 +786,16 @@ codeunit 50142 HISMasterDocReportMgt
                 KVSKBADocumentLineFormat.GetLineFormatDefaultIndent(TempDocHeaderBuffer."Report ID", KVSKBADocumentLineType::CommentLine, DocumentLineBuffer.Indentation));
     end;
 
+    // Start HIS Ticket#200179237
+    internal procedure AddBlankedOrderNoLine(var MasterDoc: Codeunit KVSKBAMasterDoc; TempDocHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; BlankedOrderNo: Code[20])
+    begin
+        if (BlankedOrderNo <> '') and (DocumentLineBuffer.Type = DocumentLineBuffer.Type::Item) then
+            MasterDoc.AddDocLine_Text(TempDocHeaderBuffer, DocumentLineBuffer."Table Type", DocumentLineBuffer."Line No.", KVSKBADocumentLineType::CommentLine,
+                GetBlankedOrderNoCaption() + ': ' + BlankedOrderNo,
+                KVSKBADocumentLineFormat.GetLineFormatDefaultIndent(TempDocHeaderBuffer."Report ID", KVSKBADocumentLineType::CommentLine, DocumentLineBuffer.Indentation));
+    end;
+    // Stop HIS Ticket#200179237
+
     internal procedure AddAlternativeLine(var MasterDoc: Codeunit KVSKBAMasterDoc; TempDocHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; Alternative: Enum KVSKBAAlternative)
     begin
         if (Alternative <> Alternative::" ") and (DocumentLineBuffer.Type = DocumentLineBuffer.Type::Item) then
@@ -877,6 +897,18 @@ codeunit 50142 HISMasterDocReportMgt
     begin
         exit(HISItemNoCaptionLbl);
     end;
+
+    // Start HIS Ticket#200179237
+    procedure GetBlankedOrderNoCaption(): Text[50]
+    begin
+        exit(HISBlankedOrderNoLbl);
+    end;
+
+    procedure GetVATRegistrationNoCaption(): Text[50]
+    begin
+        exit(HISVATRegistrationNoLbl);
+    end;
+    // Stopr HIS Ticket#200179237
 
     procedure GetJobNoCaption(): Text[50]
     begin
