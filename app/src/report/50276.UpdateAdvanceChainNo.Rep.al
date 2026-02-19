@@ -121,6 +121,8 @@ report 50276 "HISUpdate Advance Chain No."
         CustLedgerEntry.SetRange("Customer No.", AdvJobLedgEntry."Cust./Vendor No.");
         CustLedgerEntry.SetRange("Document No.", AdvJobLedgEntry."Document No.");
         CustLedgerEntry.SetRange("Posting Date", AdvJobLedgEntry."Posting Date");
+        if CustLedgerEntry.Count > 0 then
+            CustLedgerEntry.SetRange("Dimension Set ID", AdvJobLedgEntry."Dimension Set ID");
         exit(CustLedgerEntry.FindFirst());
     end;
 
@@ -130,6 +132,8 @@ report 50276 "HISUpdate Advance Chain No."
         VendorLedgerEntry.SetRange("Vendor No.", AdvJobLedgEntry."Cust./Vendor No.");
         VendorLedgerEntry.SetRange("Document No.", AdvJobLedgEntry."Document No.");
         VendorLedgerEntry.SetRange("Posting Date", AdvJobLedgEntry."Posting Date");
+        if VendorLedgerEntry.Count > 0 then
+            VendorLedgerEntry.SetRange("Dimension Set ID", AdvJobLedgEntry."Dimension Set ID");
         exit(VendorLedgerEntry.FindFirst());
     end;
 
