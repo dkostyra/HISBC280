@@ -1,0 +1,56 @@
+page 50107 "HISAdvance Planning Entr Sub"
+{
+    ApplicationArea = All;
+    Caption = 'Advance Planning Entries Sub';
+    PageType = ListPart;
+    SourceTable = "KVSADVAdvance Planning Entry";
+
+    layout
+    {
+        area(Content)
+        {
+            repeater(General)
+            {
+                field("Job No."; Rec."Job No.")
+                {
+                }
+                field("Job Task No."; Rec."Job Task No.")
+                {
+                }
+                field(Description; Rec.Description)
+                {
+                }
+                field("Date of Invoice"; Rec."Date of Invoice")
+                {
+                }
+                field("Advance Chain Entry No."; Rec."Advance Chain Entry No.")
+                {
+                }
+                field("Advance Chain Description"; Rec."Advance Chain Description")
+                {
+                }
+                field("Advance Invoice No."; Rec."Advance Invoice No.")
+                {
+                }
+                field("HIS Order No."; Rec."HIS Order No.")
+                {
+                }
+                field("HISCustomer Reference No."; Rec."HISCustomer Reference No.")
+                {
+                }
+                field("HISPosting Date"; Rec."HISPosting Date")
+                {
+                }
+                field("HISRemaining Amount"; Rec."HISRemaining Amount")
+                {
+                }
+                field("HISPurch. Inv. Posting Date"; Rec."HISPurch. Inv. Posting Date")
+                {
+                }
+                field("HISPurchase Remaining Amount"; Rec."HISPurchase Remaining Amount")
+                {
+                }
+            }
+        }
+    }
+}
