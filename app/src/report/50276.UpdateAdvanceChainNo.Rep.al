@@ -170,6 +170,10 @@ report 50276 "HISUpdate Advance Chain No."
         if (VendorLedgerEntry."KVSADVAdvance Document Type" = VendorLedgerEntry."KVSADVAdvance Document Type"::" ") and (VendorLedgerEntry."Document Type" = VendorLedgerEntry."Document Type"::Invoice) then
             exit(GetAdvanceChainNoFromPurchInvoiceLines(VendorLedgerEntry."Document No.", AdvanceChainNo, VendorLedgerEntry."Posting Date"));
 
+        // Check for applied entry
+        if VendorLedgerEntry."Document Type" = VendorLedgerEntry."Document Type"::Payment then
+            exit(GetAdvanceChainNoFromAppliedVendorInvoice(VendorLedgerEntry, AdvanceChainNo, AdvanceJobLedgerEntry."Cust./Vendor No."));
+
         exit(false);
     end;
 
@@ -218,6 +222,59 @@ report 50276 "HISUpdate Advance Chain No."
         exit(AdvanceChainNo <> 0);
     end;
 
+
+    local procedure GetAdvanceChainNoFromAppliedVendorInvoice(VendorLedgerEntry: Record "Vendor Ledger Entry"; var AdvanceChainNo: Integer; VendorNo: Code[20]): Boolean
+    var
+        FoundVendLedgEntry: Record "Vendor Ledger Entry";
+    begin
+        FindApplnEntriesDtldtVendLedgEntry(VendorLedgerEntry."Entry No.", FoundVendLedgEntry);
+        FoundVendLedgEntry.MarkedOnly(true);
+        FoundVendLedgEntry.SetRange("Vendor No.", VendorNo);
+        FoundVendLedgEntry.SetRange("Document Type", FoundVendLedgEntry."Document Type"::Invoice);
+        if FoundVendLedgEntry.FindFirst() then
+            AdvanceChainNo := FoundVendLedgEntry."KVSADVAdvance Chain No.";
+
+        exit(AdvanceChainNo <> 0);
+    end;
+
+    local procedure FindApplnEntriesDtldtVendLedgEntry(VendorLedgerEntryNo: Integer; var FoundLedgerEntries: Record "Vendor Ledger Entry")
+    var
+        DtldVendLedgEntry1: Record "Detailed Vendor Ledg. Entry";
+        DtldVendLedgEntry2: Record "Detailed Vendor Ledg. Entry";
+    begin
+        DtldVendLedgEntry1.SetCurrentKey("Vendor Ledger Entry No.");
+        DtldVendLedgEntry1.SetRange("Vendor Ledger Entry No.", VendorLedgerEntryNo);
+        DtldVendLedgEntry1.SetRange(Unapplied, false);
+        if DtldVendLedgEntry1.Find('-') then
+            repeat
+                if DtldVendLedgEntry1."Vendor Ledger Entry No." =
+                   DtldVendLedgEntry1."Applied Vend. Ledger Entry No."
+                then begin
+                    DtldVendLedgEntry2.Init();
+                    DtldVendLedgEntry2.SetCurrentKey("Applied Vend. Ledger Entry No.", "Entry Type");
+                    DtldVendLedgEntry2.SetRange(
+                      "Applied Vend. Ledger Entry No.", DtldVendLedgEntry1."Applied Vend. Ledger Entry No.");
+                    DtldVendLedgEntry2.SetRange("Entry Type", DtldVendLedgEntry2."Entry Type"::Application);
+                    DtldVendLedgEntry2.SetRange(Unapplied, false);
+                    if DtldVendLedgEntry2.Find('-') then
+                        repeat
+                            if DtldVendLedgEntry2."Vendor Ledger Entry No." <>
+                               DtldVendLedgEntry2."Applied Vend. Ledger Entry No."
+                            then begin
+                                FoundLedgerEntries.SetCurrentKey("Entry No.");
+                                FoundLedgerEntries.SetRange("Entry No.", DtldVendLedgEntry2."Vendor Ledger Entry No.");
+                                if FoundLedgerEntries.Find('-') then
+                                    FoundLedgerEntries.Mark(true);
+                            end;
+                        until DtldVendLedgEntry2.Next() = 0;
+                end else begin
+                    FoundLedgerEntries.SetCurrentKey("Entry No.");
+                    FoundLedgerEntries.SetRange("Entry No.", DtldVendLedgEntry1."Applied Vend. Ledger Entry No.");
+                    if FoundLedgerEntries.Find('-') then
+                        FoundLedgerEntries.Mark(true);
+                end;
+            until DtldVendLedgEntry1.Next() = 0;
+    end;
 
     local procedure FindApplnEntriesDtldtLedgEntry(CustLedgerEntryNo: Integer; var FoundLedgerEntries: Record "Cust. Ledger Entry")
     var
