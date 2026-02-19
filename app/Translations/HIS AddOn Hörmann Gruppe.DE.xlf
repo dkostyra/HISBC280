@@ -21868,8 +21868,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report HISUpdOrderNoInJobLedgerEntry - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 3783378687 - ReportDataItem 1095395178 - Method 3715240 - NamedType 2327655551" size-unit="char" translate="yes" xml:space="preserve">
-          <source>%1 Job Ledger Entries modified.</source>
-          <target>%1 Projektposten geändert.</target>
+          <source>%1 Job Ledger Entries %2 Advance Ledger Entries modified.</source>
+          <target>%1 Projektposten %2 Anzahlungsposten geändert.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISUpdOrderNoInJobLedgerEntry - ReportDataItem JobLedgerEntry - Method OnPostDataItem - NamedType MessageLabel</note>
         </trans-unit>
