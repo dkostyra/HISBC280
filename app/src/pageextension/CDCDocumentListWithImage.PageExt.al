@@ -10,6 +10,7 @@ pageextension 50640 HISCDCDocumentListWithImage extends "CDC Document List With 
             {
                 ApplicationArea = All;
                 Caption = 'Vendor Name';
+                Visible = false;
             }
         }
     }
@@ -18,7 +19,9 @@ pageextension 50640 HISCDCDocumentListWithImage extends "CDC Document List With 
         Vendor: Record Vendor;
     begin
         if Vendor.Get(Rec."Source Record No.") then
-            VendorName := Vendor.Name;
+            VendorName := Vendor.Name
+        else
+            VendorName := '';
     end;
 
     var
