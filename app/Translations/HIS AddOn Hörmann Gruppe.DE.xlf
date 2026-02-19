@@ -19265,7 +19265,7 @@
         </trans-unit>
         <trans-unit id="Report 776288678 - NamedType 732759939" size-unit="char" translate="yes" xml:space="preserve">
           <source>Status</source>
-          <target>Status</target>
+          <target>Stand</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISFd Asset - Book Value Adv. - NamedType Text004</note>
         </trans-unit>
@@ -19427,7 +19427,7 @@
         </trans-unit>
         <trans-unit id="Report 2496024567 - ReportLabel 3863019396" size-unit="char" translate="yes" xml:space="preserve">
           <source>Reclassifications</source>
-          <target>Umbuchung/ Zuschreibung</target>
+          <target>Umbuchung</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISFixedAssetBookValueAdv - ReportLabel ReclassificationsLbl</note>
         </trans-unit>
