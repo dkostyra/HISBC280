@@ -4,6 +4,7 @@
 // Date        Dev     Ticket      Description
 // ---------------------------------------------------------------
 // 2026-01-20  AnMa    200177341   new field "Implementierungsart"
+// 2026-02-19  AnMa    200179817   new field "Klatt" 
 
 tableextension 50038 HISJob extends Job
 {
@@ -572,12 +573,20 @@ tableextension 50038 HISJob extends Job
         // Start HIS Ticket#200177341
         field(50150; "HISImplementation type"; Option)
         {
-            Caption = 'Implementation Typse';
+            Caption = 'Implementation Type';
             DataClassification = CustomerContent;
             OptionCaption = ' ,Brownfield,Greenfield';
             OptionMembers = " ",Brownfield,Greenfield;
         }
-        // Start HIS Ticket#200177341
+        // Stop HIS Ticket#200177341
+        // Start HIS Ticket#20017981
+        field(50151; HISKlatt; Boolean)
+        {
+            Caption = 'Klatt';
+            DataClassification = CustomerContent;
+        }
+
+        // Stop HIS Ticket#200179817 
         field(50500; "HISIndividual Field Caption 1"; Text[50])
         {
             Caption = 'Individual Field Caption 1';
