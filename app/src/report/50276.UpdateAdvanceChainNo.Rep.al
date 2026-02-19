@@ -160,7 +160,8 @@ report 50276 "HISUpdate Advance Chain No."
         // Check if it's an Advance Invoice or Advance Credit Memo
         if VendorLedgerEntry."KVSADVAdvance Document Type" in [
             VendorLedgerEntry."KVSADVAdvance Document Type"::AdvInvoice,
-            VendorLedgerEntry."KVSADVAdvance Document Type"::"AdvCredit Memo"]
+            VendorLedgerEntry."KVSADVAdvance Document Type"::"AdvCredit Memo",
+            VendorLedgerEntry."KVSADVAdvance Document Type"::"AdvClos. Credit Memo"]
         then begin
             AdvanceChainNo := VendorLedgerEntry."KVSADVAdvance Chain No.";
             exit(AdvanceChainNo <> 0);
