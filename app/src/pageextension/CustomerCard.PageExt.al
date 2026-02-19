@@ -1,7 +1,20 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-02-19  AnMa    200179727   field "Format Region" visible = false
 pageextension 50008 HISCustomerCard extends "Customer Card"
 {
     layout
     {
+        // Start HIS Ticket#200179727
+        modify("Format Region")
+        {
+            Visible = false;
+        }
+        // Stop HIS Ticket#200179727
+
         addafter(Blocked)
         {
             field("HISSanction Check Status"; Rec."HISSanction Check Status") { ApplicationArea = All; }
@@ -19,7 +32,9 @@ pageextension 50008 HISCustomerCard extends "Customer Card"
                     Editable = false;
                 }
             }
+
         }
+
         addafter(HISAudit)
         {
             field("HISCredit Booking"; Rec."HISCredit Booking") { ApplicationArea = All; }
