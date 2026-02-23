@@ -15303,6 +15303,46 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HIS Unposted Job - Shipment - Control PrintOnNotePaperFld - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 3339401505 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Company Info for Environment</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HIS Update Company Info Env - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 3339401505 - Control 2346885236 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Optionen</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HIS Update Company Info Env - Control Options - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 3339401505 - Control 2631511584 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Wählen Sie die Farbe für den System Indicator</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HIS Update Company Info Env - Control ColorOptionField - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 3339401505 - Control 2631511584 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>System Indicator Farbe</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HIS Update Company Info Env - Control ColorOptionField - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 3339401505 - Control 2631511584 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Standard,Accent1,Accent2,Accent3,Accent4,Accent5,Accent6,Accent7,Accent8,Accent9</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HIS Update Company Info Env - Control ColorOptionField - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Report 3339401505 - Control 147123795 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Wählen Sie Test oder QS für das Präfix</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HIS Update Company Info Env - Control PrefixOptionField - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 3339401505 - Control 147123795 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Umgebungstyp</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HIS Update Company Info Env - Control PrefixOptionField - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 3339401505 - Control 147123795 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Test,QS</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HIS Update Company Info Env - Control PrefixOptionField - Property OptionCaption</note>
+        </trans-unit>
         <trans-unit id="Report 753507588 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Activate Job Evauation Entries</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -17477,6 +17517,76 @@
           <source>Abgleich Rueckstellungen</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISReconciliationAccrualsNew - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 553887515 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Record Links reparieren</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISRepair Record Links - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 553887515 - Control 2346885236 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Optionen</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISRepair Record Links - Control Options - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 553887515 - Control 2699380147 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Löscht Links, die nicht repariert werden können</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISRepair Record Links - Control DeleteInvalidCtrl - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 553887515 - Control 2699380147 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ungültige Links löschen</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISRepair Record Links - Control DeleteInvalidCtrl - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 553887515 - Control 975322378 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Nur Links für diesen Mandanten verarbeiten (leer = alle)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISRepair Record Links - Control FilterCompanyCtrl - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 553887515 - Control 975322378 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mandant filtern</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISRepair Record Links - Control FilterCompanyCtrl - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 553887515 - Control 3874634706 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Nur Links für diese Tabelle verarbeiten (0 = alle)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISRepair Record Links - Control FilterTableNoCtrl - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 553887515 - Control 3874634706 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Tabellennummer filtern</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISRepair Record Links - Control FilterTableNoCtrl - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 553887515 - Control 596785468 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Neuer Servername in URLs (z.B. NEWSERVER)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISRepair Record Links - Control NewServerCtrl - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 553887515 - Control 596785468 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Neuer Servername</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISRepair Record Links - Control NewServerCtrl - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 553887515 - Control 520220325 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Alter Servername in URLs (z.B. OLDSERVER)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISRepair Record Links - Control OldServerCtrl - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 553887515 - Control 520220325 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Alter Servername</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISRepair Record Links - Control OldServerCtrl - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 553887515 - Control 3518324285 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Wenn aktiviert, werden keine Änderungen vorgenommen</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISRepair Record Links - Control TestOnlyCtrl - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Report 553887515 - Control 3518324285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Nur testen (keine Änderungen)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISRepair Record Links - Control TestOnlyCtrl - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 84838957 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Salary Import</source>
