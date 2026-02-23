@@ -6561,6 +6561,78 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISIncoming HR Data Error Log - Field Record ID - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3436965224 - Field 1651921640 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Department</source>
+          <target>Kostenstelle</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISInspection - Field Department - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3436965224 - Field 1842968657 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Device Manufacturer</source>
+          <target>Hersteller</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISInspection - Field Device Manufacturer - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3436965224 - Field 1827518031 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Equipment No.</source>
+          <target>Inventarnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISInspection - Field Equipment No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3436965224 - Field 3641927271 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ID</source>
+          <target>ID</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISInspection - Field ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3436965224 - Field 2248839686 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Inspection Date</source>
+          <target>Prüfdatum</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISInspection - Field Inspection Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3436965224 - Field 1626278196 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Inspection Interval (Month)</source>
+          <target>Prüfintervall (Monate)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISInspection - Field Inspection Interval (Month) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3436965224 - Field 894418562 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Inspection Passed</source>
+          <target>Bestanden</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISInspection - Field Inspection Passed - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3436965224 - Field 1927807235 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Next Inspection</source>
+          <target>Nächstes Prüfdatum</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISInspection - Field Next Inspection - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3436965224 - Field 619119249 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Processing Status</source>
+          <target>Verarbeitungsstatus</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISInspection - Field Processing Status - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3436965224 - Field 87640997 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Serial Number</source>
+          <target>Seriennr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISInspection - Field Serial Number - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3436965224 - Field 1980621741 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Test Object</source>
+          <target>Prüfobjekt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISInspection - Field Test Object - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3436965224 - Field 3495532634 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Test Type</source>
+          <target>Prüfungsart</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISInspection - Field Test Type - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3398382623 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Scope of Coverage</source>
           <target>Deckungsumfang</target>
@@ -16143,6 +16215,54 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISIncomingHRCockpitDataSubf - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1727623570 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Inspection List</source>
+          <target>Prüfliste</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInspectionList - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1727623570 - Action 270756345 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Check Entries</source>
+          <target>Prüfposten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInspectionList - Action ShowCheckEntries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1727623570 - Action 42512831 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Equipment Card</source>
+          <target>Inventarkarte</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInspectionList - Action ShowEquipmentCard - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1727623570 - Action 1522491441 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Assign Test Type to Equipment</source>
+          <target>Prüfungsart zuweisen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInspectionList - Action AssignTestType - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1727623570 - Action 389138476 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delete All</source>
+          <target>Alle Datensätze löschen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInspectionList - Action DeleteAll - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1727623570 - Action 2675496269 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process</source>
+          <target>Vorgang</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInspectionList - Action Process - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1727623570 - Action 2647173494 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process Selected</source>
+          <target>Aktuellen Datensatz verarbeiten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInspectionList - Action ProcessSelected - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1727623570 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process</source>
+          <target>Verarbeiten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISInspectionList - Action Category_Process - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 542560973 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Insurance Scope of Cov. Sub</source>
           <target>Deckumgsumfang</target>
@@ -18388,8 +18508,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Report HIS Update Company Info Env - Control ColorOptionField - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 3339401505 - Control 2631511584 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Standard,Accent1,Accent2,Accent3,Accent4,Accent5,Accent6,Accent7,Accent8,Accent9</source>
-          <target>Standard,Accent1,Accent2,Accent3,Accent4,Accent5,Accent6,Accent7,Accent8,Accent9</target>
+          <source>Standard (Blue),Red,Green,Yellow,Blue,Dark Blue,Teal,Orange,Dark Gray,Bright Green</source>
+          <target>Standard (Blau),Rot,Grün,Gelb,Blau,Dunkelblau,Violett,Orange,Dunkelgrau,Hellgrün</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HIS Update Company Info Env - Control ColorOptionField - Property OptionCaption</note>
         </trans-unit>
