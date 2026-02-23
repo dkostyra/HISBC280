@@ -579,7 +579,7 @@ report 50096 HISFixedAssetBookValueAdv
 
     local procedure MakeHeadLine()
     var
-        HeadLineTok: Label 'Status     %1', Locked = true;
+        HeadLineTok: Label 'Stand   %1', Locked = true;
     begin
         HeadLineText[1] := StrSubstNo(HeadLineTok, StartTextYear);
         HeadLineText[2] := StrSubstNo(HeadLineTok, EndText);

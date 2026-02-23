@@ -4,6 +4,7 @@
 // Date        Dev     Ticket      Description
 // ---------------------------------------------------------------
 // 2026-01-20  AnMa    200177341   field "Implementation Type" added
+// 2026-02-19  AnMa    200179817   field "Klatt" added 
 pageextension 50037 HISJobCard extends "Job Card"
 {
     layout
@@ -338,7 +339,7 @@ pageextension 50037 HISJobCard extends "Job Card"
                 }
                 // Start HIS Ticket#200177341
                 field("HISImplementation type"; Rec."HISImplementation type") { ApplicationArea = All; }
-                // Stop HIS Ticket#200177341
+                // Stop HIS Ticket#200177341              
                 field("HISNo. of Ports"; Rec."HISNo. of Ports") { ApplicationArea = All; }
                 field("HISBin Size"; Rec."HISBin Size") { ApplicationArea = All; }
                 field("HISERP System Customer"; Rec."HISERP System Customer") { ApplicationArea = All; }
@@ -349,6 +350,13 @@ pageextension 50037 HISJobCard extends "Job Card"
                 field("HISProject risk assessment"; Rec."HISProject risk assessment") { ApplicationArea = All; }
                 field("HISInfoSecurity requirement"; Rec."HISInfoSecurity requirement") { ApplicationArea = All; }
                 field(HISReplicated; Rec.HISReplicated) { ApplicationArea = All; }
+                // Start HIS Ticket#200179817
+                field(HISKlatt; Rec.HISKlatt)
+                {
+                    ApplicationArea = All;
+                    Visible = false;
+                }
+                // Stop HIS Ticket#200179817
             }
             group(HISJobReportingFieldGrp)
             {
