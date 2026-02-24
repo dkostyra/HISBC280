@@ -134,16 +134,14 @@ codeunit 50210 HISZerberusSanctionCheckMgt
     var
         SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
     begin
-        if not HasSetup then begin
-            if not CheckSetupForWebservice() then
-                Error(C_InterfaceSetupError);
-            SanctionDataProtocolLoc.SetRange("Transaction No.", TransactionNoPar);
-            CurrTransactionNo := TransactionNoPar;
-            SafeRunCheck(SanctionDataProtocolLoc);
-            if HandleResponse(CurrTransactionNo) then
-                commit;
-            SendMailToSCheckOfficer(TransactionNoPar);
-        end;
+        if not CheckSetupForWebservice() then
+            Error(C_InterfaceSetupError);
+        SanctionDataProtocolLoc.SetRange("Transaction No.", TransactionNoPar);
+        CurrTransactionNo := TransactionNoPar;
+        SafeRunCheck(SanctionDataProtocolLoc);
+        HandleResponse(CurrTransactionNo);
+        commit();
+        SendMailToSCheckOfficer(TransactionNoPar);
     end;
 
     internal procedure SendMailToSCheckOfficer(TransactionNoPar: Code[20])
@@ -423,8 +421,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
                     SanctionDataProtocolLoc.SetRange("Transaction No.", SanctionDataProtocolLoc."Transaction No.");
                     CurrTransactionNo := SanctionDataProtocolLoc."Transaction No.";
                     SafeRunCheck(SanctionDataProtocolLoc);
-                    if HandleResponse(CurrTransactionNo) then
-                        Commit();
+                    HandleResponse(CurrTransactionNo);
                     SanctionDataProtocolLoc.SetRange("Transaction No.");
                 end;
                 LastTransactionNoLoc := SanctionDataProtocolLoc."Transaction No.";
@@ -612,8 +609,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
                     SanctionDataProtocolLoc.SetRange("Transaction No.", SanctionDataProtocolLoc."Transaction No.");
                     CurrTransactionNo := SanctionDataProtocolLoc."Transaction No.";
                     SafeRunCheck(SanctionDataProtocolLoc);
-                    if HandleResponse(CurrTransactionNo) then
-                        Commit();
+                    HandleResponse(CurrTransactionNo);
                     SanctionDataProtocolLoc.SetRange("Transaction No.");
                 end;
                 LastTransactionNoLoc := SanctionDataProtocolLoc."Transaction No.";
@@ -642,9 +638,6 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         exit(XMLBufferVar.Value);
     end;
 
-    // Start HIS Ticket#200174764
-    [TryFunction]
-    // Stop HIS Ticket#200174764
     local procedure HandleResponse(TransactionNoPar: Code[20])
     var
         SanctionDataProtocolLoc: Record "HISSanction Data Protocol";
@@ -723,10 +716,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
             SanctionDataProtocolLoc.Duration := CreateDateTime(Today, Time) - StartDateTime;
             SanctionDataProtocolLoc.Modify(false);
         until TempItemXMLBufferLoc.Next() = 0;
-        // Start HIS Ticket#200174764
-        // Try Function -> kein Commit. Wir bei positver Rückmeldung im Aufruf gemacht
-        //Commit();
-        // Stop HIS Ticket#200174764
+        Commit();
     end;
 
     local procedure ProcessPositiveResponse(TransationNoPar: Code[20]; TypePar: Integer; NoPar: Code[20])
@@ -779,8 +769,8 @@ codeunit 50210 HISZerberusSanctionCheckMgt
     var
         ErrorText: Text;
     begin
-        ErrorText := GETLASTERRORTEXT;
         if not TryRunCheck(SanctionDataProtocol) then begin
+            ErrorText := GETLASTERRORTEXT;
             SanctionDataProtocol."API Check Status" := SanctionDataProtocol."API Check Status"::Error;
             SanctionDataProtocol."API Error Message" := Copystr(ErrorText, 1, MaxStrLen(SanctionDataProtocol."API Error Message"));
             SanctionDataProtocol.Modify();
