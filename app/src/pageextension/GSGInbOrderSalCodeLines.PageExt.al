@@ -2,12 +2,13 @@ pageextension 50333 HISGSGInbOrderSalCodeLines extends "GSG Inb Order SalCode Li
 {
     layout
     {
-        addfirst(content)
+        addfirst(Control1101111000)
         {
             field(HISProcessed; Rec.HISProcessed)
             {
                 ApplicationArea = All;
                 Visible = false;
+                Editable = false;
             }
         }
     }
