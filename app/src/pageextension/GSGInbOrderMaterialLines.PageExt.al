@@ -8,6 +8,7 @@ pageextension 50299 HISGSGInbOrderMaterialLines extends "GSG Inb Order Material 
             {
                 ApplicationArea = All;
                 Visible = false;
+                Editable = false;
             }
         }
     }

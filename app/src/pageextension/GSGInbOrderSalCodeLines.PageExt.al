@@ -8,6 +8,7 @@ pageextension 50333 HISGSGInbOrderSalCodeLines extends "GSG Inb Order SalCode Li
             {
                 ApplicationArea = All;
                 Visible = false;
+                Editable = false;
             }
         }
     }
