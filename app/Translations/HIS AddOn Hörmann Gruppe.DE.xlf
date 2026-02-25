@@ -13203,6 +13203,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Job L. Worksheet - Action Category_Process - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 930676624 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Advance Planning Entries Sub</source>
+          <target>Anzahlungsplanposten Sub</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAdvance Planning Entr Sub - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1805710436 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Advance Planning Lines</source>
           <target>Anzahlungsplanzeilen</target>
@@ -17096,6 +17102,366 @@
           <target>Öffne Prognose</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJobForecastWizard - Action OpenForecast - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>JobLedgerAdvLedgerEntries</source>
+          <target>Projekt- und Anzahlungsposten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 2699875056 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether a project ledger entry has been modified or adjusted. The value in this field is inserted by the Adjust Cost - Item Entries batch job. The Adjusted check box is selected if applicable.</source>
+          <target>Gibt an, ob ein Projektposten geändert oder reguliert wurde. Der Wert in diesem Feld wird durch die Stapelverarbeitung „Lagerreg. fakt. Einst. Preise“ festgelegt. Das Kontrollkästchen „Reguliert“ ist aktiviert (sofern zutreffend).</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Adjusted - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 3258259516 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the amount that has been posted to the general ledger.</source>
+          <target>Gibt den in der Finanzbuchhaltung gebuchten Betrag an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Amt. Posted to G/L - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 3588828750 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the amount that will be posted to the general ledger.</source>
+          <target>Gibt den Betrag an, der in der Finanzbuchhaltung gebucht wird.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Amt. to Post to G/L - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 1237517311 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the time stamp of a project ledger entry adjustment or modification.</source>
+          <target>Gibt den Zeitstempel einer Projektpostenregulierung oder -änderung an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control DateTime Adjusted - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the description of the project ledger entry.</source>
+          <target>Gibt die Beschreibung des Projektpostens an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 3322554545 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies a reference to a combination of dimension values. The actual values are stored in the Dimension Set Entry table.</source>
+          <target>Zeigt eine Referenz zu einer Kombination von Dimensionswerten an. Die Ist-Werte werden in der Tabelle „Dimensionssatzposten“ gespeichert.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Dimension Set ID - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 3086747513 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the cost, in the local currency, of one unit of the selected item or resource.</source>
+          <target>Gibt die Kosten für eine Einheit des ausgewählten Artikels oder der Ressource in der Mandantenwährung an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Direct Unit Cost (LCY) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 486908828 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the document number on the project ledger entry.</source>
+          <target>Gibt die Belegnummer des Projektpostens an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Document No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 883711285 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the number of the entry, as assigned from the specified number series when the entry was created.</source>
+          <target>Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Entry No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 149522872 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the type of the entry. There are two types of entries:</source>
+          <target>Gibt die Postenart an. Es gibt zwei Postenarten:</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Entry Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 633819257 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the vendor's or customer's trade type to link transactions made for this business partner with the appropriate general ledger account according to the general posting setup.</source>
+          <target>Gibt den Handelstyp des Kreditors oder Debitors an, um Transaktionen für diesen Geschäftspartner mit dem entsprechenden Sachkonto gemäß der Buchungsmatrix Einrichtung zu verknüpfen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Gen. Bus. Posting Group - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 2139693550 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the item's product type to link transactions made for this item with the appropriate general ledger account according to the general posting setup.</source>
+          <target>Gibt den Produkttyp des Artikels an, um Transaktionen für diesen Artikel mit dem entsprechenden Sachkonto gemäß der Buchungsmatrix Einrichtung zu verknüpfen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Gen. Prod. Posting Group - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 1303377601 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.</source>
+          <target>Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Global Dimension 1 Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 1337243520 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the code for the global dimension that is linked to the record or entry for analysis purposes. Two global dimensions, typically for the company's most important activities, are available on all cards, documents, reports, and lists.</source>
+          <target>Gibt den Code für die globale Dimension an, die für Analysezwecke mit dem Datensatz oder Posten verknüpft ist. Zwei globale Dimensionen, in der Regel für die wichtigsten Aktivitäten des Unternehmens, sind auf allen Karten, Belegen, Berichten und Listen verfügbar.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Global Dimension 2 Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 3665960701 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Order No.</source>
+          <target>Bestellnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control HIS Order No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 1908272084 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the number of the project.</source>
+          <target>Gibt die Nummer des Projekts an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Job No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 4185613972 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the posting group that was used when the entry was posted. The value depends on the account type. For inventoriable items, the field contains the Inventory Posting Group. For other account types the field is blank.</source>
+          <target>Gibt die Buchungsgruppe an, die beim Buchen des Postens verwendet wurde. Der Wert hängt von der Kontoart ab. Für inventarisierbare Artikel enthält das Feld die Lagerbuchungsgruppe. Für andere Kontoarten ist das Feld leer.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Job Posting Group - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 561421623 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the number of the related project task.</source>
+          <target>Gibt die Nummer der zugehörigen Projektaufgabe an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Job Task No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 3286668834 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the entry number (Resource, Item or G/L) to which the project ledger entry is linked.</source>
+          <target>Gibt die Postennummer (Ressource, Artikel oder Sachkonto) an, mit der der Projektposten verknüpft ist.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Ledger Entry No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 2105177955 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the entry type that the project ledger entry is linked to.</source>
+          <target>Gibt die Postenart an, mit der der Projektposten verknüpft ist.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Ledger Entry Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 3582421358 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of products on the entry.</source>
+          <target>Gibt den Wert der Produkte des Postens an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Line Amount - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 3576043015 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value in the local currency of products on the entry.</source>
+          <target>Gibt den Wert der Produkte des Postens in Mandantenwährung an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Line Amount (LCY) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 2702998682 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the line discount percent of the posted entry.</source>
+          <target>Gibt den Prozentsatz für den Zeilenrabatt des gebuchten Postens an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Line Discount % - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 1206454073 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the line discount amount for the posted entry, in the currency specified for the project.</source>
+          <target>Gibt den Zeilenrabattbetrag für den gebuchten Posten in der für das Projekt festgelegten Währung an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Line Discount Amount - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 2161572060 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the relevant location code if an item is posted.</source>
+          <target>Gibt den entsprechenden Lagerortcode an, wenn ein Artikel gebucht wird.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Location Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 4200184881 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the number of the involved entry or record, according to the specified number series.</source>
+          <target>Gibt die Nummer des beteiligten Postens oder Datensatzes entsprechend der festgelegten Nummernserie an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 1913655492 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the total cost for the posted entry at the time of posting, in the currency specified for the project. No item cost adjustments are included.</source>
+          <target>Gibt den Einstandsbetrag für den gebuchten Posten zum Zeitpunkt der Buchung in der für das Projekt festgelegten Währung an. Darin sind keine Artikelpreisregulierungen enthalten.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Original Total Cost - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 208683838 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the total cost of the posted entry in the additional reporting currency at the time of posting. No item cost adjustments are included.</source>
+          <target>Gibt den Einstandsbetrag des gebuchten Postens zum Zeitpunkt der Buchung in der Berichtswährung an. Darin sind keine Artikelpreisregulierungen enthalten.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Original Total Cost (ACY) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 1924955009 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the total cost of the posted entry in local currency at the time the entry was posted. It does not include any item cost adjustments.</source>
+          <target>Gibt den Einstandsbetrag des gebuchten Postens in der Mandantenwährung zu dem Zeitpunkt an, zu dem der Posten gebucht wurde. Darin sind keine Artikelpreisregulierungen enthalten.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Original Total Cost (LCY) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 3198040160 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the unit cost for the posted entry at the time of posting, in the currency specified for the project. No item cost adjustments are included.</source>
+          <target>Gibt den Einstandspreis für den gebuchten Posten zum Zeitpunkt der Buchung in der für das Projekt festgelegten Währung an. Darin sind keine Artikelpreisregulierungen enthalten.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Original Unit Cost - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 3145808293 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the unit cost of the posted entry in local currency at the time the entry was posted. It does not include any item cost adjustments.</source>
+          <target>Gibt den Einstandspreis des gebuchten Postens in der Mandantenwährung zu dem Zeitpunkt an, zu dem der Posten gebucht wurde. Darin sind keine Artikelpreisregulierungen enthalten.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Original Unit Cost (LCY) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 3710982960 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the posting date for the entry.</source>
+          <target>Gibt das Buchungsdatum des Postens an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Posting Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 2704404533 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the quantity that was posted on the entry.</source>
+          <target>Gibt die Menge an, die auf den Posten gebucht wurde.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Quantity - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 1908046867 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the reason code, a supplementary source code that enables you to trace the entry.</source>
+          <target>Gibt den Ursachencode an. Mit diesem zusätzlichen Herkunftscode können Sie den Posten nachverfolgen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Reason Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 781257514 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the code for Shortcut Dimension 3, which is one of dimension codes that you set up in the General Ledger Setup window.</source>
+          <target>Gibt den Code für Shortcutdimension 3 an (einer der Dimensionscodes, die Sie im Fenster „Finanzbuchhaltung Einrichtung“ eingerichtet haben).</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Shortcut Dimension 3 Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 2711388939 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the code for Shortcut Dimension 4, which is one of dimension codes that you set up in the General Ledger Setup window.</source>
+          <target>Gibt den Code für Shortcutdimension 4 an (einer der Dimensionscodes, die Sie im Fenster „Finanzbuchhaltung Einrichtung“ eingerichtet haben).</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Shortcut Dimension 4 Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 405681708 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the code for Shortcut Dimension 5, which is one of dimension codes that you set up in the General Ledger Setup window.</source>
+          <target>Gibt den Code für Shortcutdimension 5 an (einer der Dimensionscodes, die Sie im Fenster „Finanzbuchhaltung Einrichtung“ eingerichtet haben).</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Shortcut Dimension 5 Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 4126842061 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the code for Shortcut Dimension 6, which is one of dimension codes that you set up in the General Ledger Setup window.</source>
+          <target>Gibt den Code für Shortcutdimension 6 an (einer der Dimensionscodes, die Sie im Fenster „Finanzbuchhaltung Einrichtung“ eingerichtet haben).</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Shortcut Dimension 6 Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 2765633070 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the code for Shortcut Dimension 7, which is one of dimension codes that you set up in the General Ledger Setup window.</source>
+          <target>Gibt den Code für Shortcutdimension 7 an (einer der Dimensionscodes, die Sie im Fenster „Finanzbuchhaltung Einrichtung“ eingerichtet haben).</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Shortcut Dimension 7 Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 785667711 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the code for Shortcut Dimension 8, which is one of dimension codes that you set up in the General Ledger Setup window.</source>
+          <target>Gibt den Code für Shortcutdimension 8 an (einer der Dimensionscodes, die Sie im Fenster „Finanzbuchhaltung Einrichtung“ eingerichtet haben).</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Shortcut Dimension 8 Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 2720485332 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the source code that specifies where the entry was created.</source>
+          <target>Gibt den Herkunftscode an, der angibt, wo der Posten erstellt wurde.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Source Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 3996842083 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the total cost for the posted entry, in the currency specified for the project.</source>
+          <target>Gibt den Einstandsbetrag für den gebuchten Posten in der für das Projekt festgelegten Währung an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Total Cost - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 4172042866 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the total cost of the posted entry in local currency. If you update the project ledger costs for item ledger cost adjustments, this field will be adjusted to include the item cost adjustments.</source>
+          <target>Gibt den Einstandsbetrag des gebuchten Postens in der Mandantenwährung an. Wenn Sie den Projektpostenpreis für Artikelpostenpreisregulierungen aktualisieren, werden die Artikelpreisregulierungen in dieses Feld übernommen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Total Cost (LCY) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 2812148497 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the total price for the posted entry, in the currency specified for the project.</source>
+          <target>Gibt den Verkaufsbetrag für den gebuchten Posten in der für das Projekt festgelegten Währung an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Total Price - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 3243911172 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the total price (in local currency) of the posted entry.</source>
+          <target>Gibt den Verkaufsbetrag des gebuchten Postens in der Mandantenwährung an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Total Price (LCY) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 1878130204 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the type of account to which the project ledger entry is posted.</source>
+          <target>Gibt die Art des Kontos an, auf das der Projektposten gebucht wird.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 381961415 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the cost of one unit of the item or resource on the line.</source>
+          <target>Gibt die Kosten einer Einheit des Artikels oder der Ressource in der Zeile an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Unit Cost - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 68186622 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the cost, in LCY, of one unit of the item or resource on the line.</source>
+          <target>Gibt die Kosten einer Einheit des Artikels oder der Ressource in der Zeile in MW an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Unit Cost (LCY) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 2385270358 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.</source>
+          <target>Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert aus dem Feld „Basiseinheit" der Artikel- oder Ressourcenkarte eingefügt.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Unit of Measure Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 2937233469 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the price of one unit of the item or resource. You can enter a price manually or have it entered according to the Price/Profit Calculation field on the related card.</source>
+          <target>Gibt den Preis einer Einheit des Artikels oder der Ressource an. Sie können einen Preis manuell eingeben oder ihn entsprechend dem Feld „VK-Preis/DB - Berechnung“ auf der entsprechenden Karte eintragen lassen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Unit Price - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 1708449288 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the price, in LCY, of one unit of the item or resource. You can enter a price manually or have it entered according to the Price/Profit Calculation field on the related card.</source>
+          <target>Gibt den Preis einer Einheit des Artikels oder der Ressource in MW an. Sie können einen Preis manuell eingeben oder ihn entsprechend dem Feld „VK-Preis/DB - Berechnung“ auf der entsprechenden Karte eingeben lassen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Unit Price (LCY) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 2708250016 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the ID of the user who posted the entry, to be used, for example, in the change log.</source>
+          <target>Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control User ID - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 3450651614 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the variant of the item on the line.</source>
+          <target>Gibt die Variante des Artikels in der Zeile an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Variant Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 3618073952 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies which work type the resource applies to. Prices are updated based on this entry.</source>
+          <target>Gibt an, zu welchem Arbeitstyp die Ressource gehört. Die Preise werden auf Grundlage dieses Postens aktualisiert.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Work Type Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 3779755749 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Filter</source>
+          <target>Filtern</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control GeneralGrp - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 1605194043 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <target>Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control JobDescription - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 3384271194 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job No.</source>
+          <target>Projektnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control JobNoFilter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 951114343 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Order No.</source>
+          <target>Bestellnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control HisOrderNoFilter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 2623510941 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Package</source>
+          <target>Arbeitspaket</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control WorkPackageFilter - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 154275783 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Ledger Addition Entries</source>
@@ -26494,7 +26860,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISHiLIS WMS - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2726803303 - Field 826282532 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
-          <source>Implementation Typse</source>
+          <source>Implementation Type</source>
           <target>Implementierungsart</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISImplementation type - Property Caption</note>
@@ -26630,6 +26996,12 @@
           <target>Projekt Erlös</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISJob Proceeds - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2726803303 - Field 3114631640 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
+          <source>Klatt</source>
+          <target>Klatt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISKlatt - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2726803303 - Field 1922250458 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
           <source>Lost</source>
