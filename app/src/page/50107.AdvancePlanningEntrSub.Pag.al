@@ -1,3 +1,9 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-02-25  AnMa    200179173   new Object
 page 50107 "HISAdvance Planning Entr Sub"
 {
     ApplicationArea = All;
@@ -30,6 +36,9 @@ page 50107 "HISAdvance Planning Entr Sub"
                 {
                 }
                 field("Advance Invoice No."; Rec."Advance Invoice No.")
+                {
+                }
+                field("Work Package Code"; Rec."KVSPSAADVWork Package Code")
                 {
                 }
                 field("HIS Order No."; Rec."HIS Order No.")
