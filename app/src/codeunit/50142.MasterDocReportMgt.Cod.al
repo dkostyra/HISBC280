@@ -32,7 +32,10 @@ codeunit 50142 HISMasterDocReportMgt
         HISGuaranteeStatementNoCaptionLbl: Label 'Guarantee Statement No.', Comment = 'Bürgschafts- Referenz-Nr. (bitte auf Bürgschaft angeben)';
         HISInternalShipmentCaptionLbl: Label 'Internal SHIPMENT', Comment = 'Interner LIEFERSCHEIN';
         HISItemNoCaptionLbl: Label 'Item No.', Comment = 'Artikelnr.';
-        HISBlankedOrderNoLbl: Label 'Blanked Order No.', Comment = 'Rahmenbestellnr.'; // Start HIS Ticket#200179237
+        // Start HIS Ticket#200179237
+        HISBlankedOrderNoLbl: Label 'Blanked Order No.', Comment = 'Rahmenbestellnr.';
+        HISOrderNoLbl: Label 'Order No.', Comment = 'Bestellnr.';
+        // Start HIS Ticket#200179237
         HISVATRegistrationNoLbl: Label 'Your VAT Reg. No.', Comment = 'Ihre USt-IdNr.';  // Start HIS Ticket#200179919
         HISJobNoCaptionLbl: Label 'Job No.', Comment = 'Projektnr.';
         HISDiscountCaptionLbl: Label 'Discount', Comment = 'Rabatt';
@@ -788,11 +791,21 @@ codeunit 50142 HISMasterDocReportMgt
 
     // Start HIS Ticket#200179237
     internal procedure AddBlankedOrderNoLine(var MasterDoc: Codeunit KVSKBAMasterDoc; TempDocHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; BlankedOrderNo: Code[20])
+    var
+        BlankedOrder: Record "Purchase Header";
     begin
-        if (BlankedOrderNo <> '') and (DocumentLineBuffer.Type = DocumentLineBuffer.Type::Item) then
+        if (BlankedOrderNo <> '') and (DocumentLineBuffer.Type = DocumentLineBuffer.Type::Item) then begin
+            if BlankedOrder.Get(BlankedOrder."Document Type"::"Blanket Order", BlankedOrderNo) then
+                if (BlankedOrder."Vendor Order No." <> '') then begin
+                    MasterDoc.AddDocLine_Text(TempDocHeaderBuffer, DocumentLineBuffer."Table Type", DocumentLineBuffer."Line No.", KVSKBADocumentLineType::CommentLine,
+                        GetBlankedOrderNoCaption() + ': ' + BlankedOrderNo + ', ' + GetOrderNoCaption() + ': ' + BlankedOrder."Vendor Order No.",
+                        KVSKBADocumentLineFormat.GetLineFormatDefaultIndent(TempDocHeaderBuffer."Report ID", KVSKBADocumentLineType::CommentLine, DocumentLineBuffer.Indentation));
+                    exit;
+                end;
             MasterDoc.AddDocLine_Text(TempDocHeaderBuffer, DocumentLineBuffer."Table Type", DocumentLineBuffer."Line No.", KVSKBADocumentLineType::CommentLine,
                 GetBlankedOrderNoCaption() + ': ' + BlankedOrderNo,
                 KVSKBADocumentLineFormat.GetLineFormatDefaultIndent(TempDocHeaderBuffer."Report ID", KVSKBADocumentLineType::CommentLine, DocumentLineBuffer.Indentation));
+        end;
     end;
     // Stop HIS Ticket#200179237
 
@@ -902,6 +915,11 @@ codeunit 50142 HISMasterDocReportMgt
     procedure GetBlankedOrderNoCaption(): Text[50]
     begin
         exit(HISBlankedOrderNoLbl);
+    end;
+
+    procedure GetOrderNoCaption(): Text[50]
+    begin
+        exit(HISOrderNoLbl);
     end;
 
     procedure GetVATRegistrationNoCaption(): Text[50]
