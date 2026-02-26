@@ -4,6 +4,7 @@
 // Date        Dev     Ticket      Description
 // ---------------------------------------------------------------
 // 2026-02-11  AnMa    200173512   Bestellnummern für Projektposten/Anzahlungsprojektposten
+// 2026-02-26  AnMa    200180866   Feld "Approved On" -> Eingabe in "Von Summe" auf Zeilen bis nächste "Bis Summe" übertragen
 
 codeunit 50012 "HIS Events"
 {
@@ -525,57 +526,96 @@ codeunit 50012 "HIS Events"
     end;
 
     // Start HIS Ticket#200173512
-    [EventSubscriber(ObjectType::Table, Database::"Job Ledger Entry", OnAfterModifyEvent, '', false, false)]
-    local procedure OnAfterJobLedgEntryModfiy(var Rec: Record "Job Ledger Entry"; xRec: Record "Job Ledger Entry"; RunTrigger: Boolean)
-    var
-        PurchRcptHeader: Record "Purch. Rcpt. Header";
-        PurchInvHeader: record "Purch. Inv. Header";
-        AdvJobLedgerEntry: Record KVSADVAdvanceJobLedgerEntry;
-        OrderNo: Code[20];
-    begin
-        if Rec."Entry Type" <> Rec."Entry Type"::Usage then
-            exit;
-
-        if PurchRcptHeader.get(rec."Document No.") then
-            OrderNo := PurchRcptHeader."Order No."
-        else
-            if PurchInvHeader.Get(Rec."Document No.") then begin
-                OrderNo := PurchInvHeader."Order No.";
-                if OrderNo <> '' then begin
-                    AdvJobLedgerEntry.SetRange("Advance Chain No.", PurchInvHeader."KVSADVAdvance Chain No.");
-                    AdvJobLedgerEntry.SetRange("Document No.", PurchInvHeader."No.");
-                    if AdvJobLedgerEntry.FindLast() then begin
-                        AdvJobLedgerEntry."HISOrder No." := OrderNo;
-                        AdvJobLedgerEntry.Modify(false);
-                    end
-                end;
-            end;
-
-        if (OrderNo <> '') and (Rec."HIS Order No." = '') then begin
-            Rec."HIS Order No." := OrderNo;
-            Rec.Modify(false);
-        end;
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::KVSADVAdvanceJobLedgerEntry, OnAfterModifyEvent, '', false, false)]
     local procedure OnAfterAdvJobLedgEntryModfiy(var Rec: Record KVSADVAdvanceJobLedgerEntry; xRec: Record KVSADVAdvanceJobLedgerEntry; RunTrigger: Boolean)
     var
-        PurchRcptHeader: Record "Purch. Rcpt. Header";
-        PurchInvHeader: record "Purch. Inv. Header";
+        PurchInvHeader: Record "Purch. Inv. Header";
+        PurchHeader: Record "Purchase Header";
+        PurchArch: Record "Purchase Header Archive";
         OrderNo: Code[20];
+        AdvChainDescr: Text;
     begin
-        if (rec."HISOrder No." <> '') or (rec."Document No." = '') then
-            exit;
         OrderNo := '';
-        if PurchRcptHeader.get(rec."Document No.") then
-            OrderNo := PurchRcptHeader."Order No."
-        else
-            if PurchInvHeader.Get(Rec."Document No.") then
-                OrderNo := PurchInvHeader."Order No.";
-        if OrderNo <> '' then begin
+
+        if PurchInvHeader.Get(Rec."Document No.") then begin
+            OrderNo := PurchInvHeader."Order No.";
+
+            if OrderNo = '' then begin
+                if (PurchInvHeader."KVSADVAdvance Chain No." <> 0) then
+                    PurchInvHeader.CalcFields("KVSADVAdv. Chain Description");
+                AdvChainDescr := PurchInvHeader."KVSADVAdv. Chain Description";
+
+                if (StrPos(AdvChainDescr, 'Bestellung') <> 0) or (StrPos(AdvChainDescr, 'Order') <> 0) then begin
+                    AdvChainDescr := DelStr(AdvChainDescr, 1, StrPos(AdvChainDescr, ' '));
+                    AdvChainDescr := DelChr(AdvChainDescr, '=', ' ');
+
+                    if PurchHeader.Get(PurchHeader."Document Type"::Order, AdvChainDescr) or
+                       (PurchArch.Get(PurchArch."Document Type"::Order, AdvChainDescr, 1, 1)) then
+                        OrderNo := CopyStr(AdvChainDescr, 1, MaxStrLen(OrderNo));
+                end;
+            end;
+        end;
+
+        if (OrderNo <> '') and (Rec."HISOrder No." = '') then begin
             Rec."HISOrder No." := OrderNo;
             Rec.Modify(false);
         end;
     end;
     // Stop HIS Ticket#200173512
+
+    // Start HIS Ticket#200180866
+    [EventSubscriber(ObjectType::Page, Page::"KVSPSAPSP Lines with Budget", OnAfterValidateEvent, 'HISApproved on', false, false)]
+    local procedure OnAfterKVSPSAJobPSPLineValidateHisApprovedOn(var Rec: Record KVSPSAJobPSPLine; xRec: Record KVSPSAJobPSPLine)
+    var
+        KVSPSAJobPSPLine: Record KVSPSAJobPSPLine;
+        UpdateDone: Boolean;
+    begin
+        UpdateDone := false;
+        if (rec.Type <> Rec.Type::"Begin-Total") then
+            exit;
+
+        if (xRec."HISApproved on" <> Rec."HISApproved on") then begin
+            KVSPSAJobPSPLine.SetCurrentKey("Job No.", "Job Budget Name", "Version No.", "Line No.");
+            KVSPSAJobPSPLine.Setrange("Job No.", Rec."Job No.");
+            KVSPSAJobPSPLine.Setrange("Job Budget Name", Rec."Job Budget Name");
+            KVSPSAJobPSPLine.Setrange("Version No.", Rec."Version No.");
+            KVSPSAJobPSPLine.Setfilter("Line No.", '>%1', Rec."Line No.");
+            if KVSPSAJobPSPLine.FindSet() then
+                repeat
+                    if (KVSPSAJobPSPLine.Type <> KVSPSAJobPSPLine.Type::"End-Total") then begin
+                        KVSPSAJobPSPLine."HISApproved on" := Rec."HISApproved on";
+                        KVSPSAJobPSPLine.Modify(false);
+                    end else
+                        UpdateDone := true;
+                until (KVSPSAJobPSPLine.Next() = 0) or (UpdateDone);
+        end;
+    end;
+
+    [EventSubscriber(ObjectType::Page, Page::"KVSPSAJobPSPLineListPart", OnAfterValidateEvent, 'HISApproved on', false, false)]
+    local procedure OnAfterKVSPSAJobPSPLineListPartValidateHisApprovedOn(var Rec: Record KVSPSAJobPSPLine; xRec: Record KVSPSAJobPSPLine)
+    var
+        KVSPSAJobPSPLine: Record KVSPSAJobPSPLine;
+        UpdateDone: Boolean;
+    begin
+        UpdateDone := false;
+        if (rec.Type <> Rec.Type::"Begin-Total") then
+            exit;
+
+        if (xRec."HISApproved on" <> Rec."HISApproved on") then begin
+            KVSPSAJobPSPLine.SetCurrentKey("Job No.", "Job Budget Name", "Version No.", "Line No.");
+            KVSPSAJobPSPLine.Setrange("Job No.", Rec."Job No.");
+            KVSPSAJobPSPLine.Setrange("Job Budget Name", Rec."Job Budget Name");
+            KVSPSAJobPSPLine.Setrange("Version No.", Rec."Version No.");
+            KVSPSAJobPSPLine.Setfilter("Line No.", '>%1', Rec."Line No.");
+            if KVSPSAJobPSPLine.FindSet() then
+                repeat
+                    if (KVSPSAJobPSPLine.Type <> KVSPSAJobPSPLine.Type::"End-Total") then begin
+                        KVSPSAJobPSPLine."HISApproved on" := Rec."HISApproved on";
+                        KVSPSAJobPSPLine.Modify(false);
+                    end else
+                        UpdateDone := true;
+                until (KVSPSAJobPSPLine.Next() = 0) or (UpdateDone);
+        end;
+    end;
+    // Stop HIS Ticket#200180866
 }
