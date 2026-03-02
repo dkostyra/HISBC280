@@ -9,6 +9,7 @@ pageextension 50011 "HISVendor Card" extends "Vendor Card"
         }
         addafter(Blocked)
         {
+            field("HISstrategically relevant"; Rec."HISstrategically relevant") { ApplicationArea = all; }
             field("HISNo. of Attributes"; Rec."HISNo. of Attributes") { ApplicationArea = All; }
             field("HISAudit Result"; Rec."HISAudit Result") { ApplicationArea = All; }
             field("HISOptional Audit Result"; Rec."HISOptional Audit Result") { ApplicationArea = All; }
