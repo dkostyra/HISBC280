@@ -1138,11 +1138,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Type - Field Audit Period in Sequence Date - Method OnValidate - NamedType ConfirmLabel</note>
         </trans-unit>
-        <trans-unit id="Table 2290486161 - Field 2822374624 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>By Responsibility Center</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Type - Field By Responsibility Center - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Table 2290486161 - Field 3004954119 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Code</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -10073,6 +10068,11 @@
           <note from="Developer" annotates="general" priority="2">Bestelladresse</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISOrderAddressCaptionLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 544576170 - NamedType 3163377009" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Order No.</source>
+          <note from="Developer" annotates="general" priority="2">Bestellnr.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISOrderNoLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 544576170 - NamedType 2442921489" size-unit="char" translate="yes" xml:space="preserve">
           <source>PACKING NOTE</source>
           <note from="Developer" annotates="general" priority="2">PACKSCHEIN</note>
@@ -14552,6 +14552,16 @@
           <source>Specifies the variant of the item on the line.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Variant Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 3587809642 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies which work package the resource applies to.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Work Package Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3618562504 - Control 807940403 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies which work package description the resource applies to.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Work Package Secription - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3618562504 - Control 3618073952 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies which work type the resource applies to. Prices are updated based on this entry.</source>
@@ -22057,6 +22067,11 @@
           <source>Work Type Working Time</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGSGHandymanAddInSettings - Field HISWorkTypeWorkingTime - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2437959249 - Field 486970156 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3318845221">
+          <source>Processed</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISGSGInbOrderMaterialLine - Field HISProcessed - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 915579293 - Field 486970156 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1866956675">
           <source>Processed</source>
