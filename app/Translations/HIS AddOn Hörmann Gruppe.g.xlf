@@ -803,6 +803,21 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Header - Field Purchase Order Type - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3143757644 - Field 2097553002 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Rated</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Header - Field Rated - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3143757644 - Field 373155581 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Rated At</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Header - Field RatedAt - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3143757644 - Field 3078257895 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Rated by</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Header - Field RatedBy - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3143757644 - Field 2689469945 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Rating</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -10128,6 +10143,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISNew Audit Management - Method CreateSequence - NamedType NoAuditTypeErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3599785740 - Method 1624289799 - NamedType 2396470215" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vorhandene Audit-Sequenzen für Audit-Typ %1 löschen?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISNew Audit Management - Method CreateTop20VendorSequences - NamedType ConfirmDeleteQst</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3630468970 - Method 3584372896 - NamedType 4204774250" size-unit="char" translate="yes" xml:space="preserve">
           <source>Duplicate Prices have been found in price list %1. You have to activate the draft lines manually.</source>
           <note from="Developer" annotates="general" priority="2">%1 = Code of price list.</note>
@@ -11392,6 +11412,11 @@
           <source>Audit Codes</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISAudit Type Card - Action Codes - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4250121501 - Action 1285189238 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Top 20 Lieferanten erstellen</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAudit Type Card - Action CreateTop20Vendors - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4250121501 - Action 1606682606 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Audit LIst</source>
@@ -26297,6 +26322,11 @@
           <source>Skip Sanction Check</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISVendor - Field HISSkip Sanction Check - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2721309674 - Field 2176967771 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1936001480">
+          <source>strategically relevant</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISVendor - Field HISstrategically relevant - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2306739493 - Field 631929476 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3439093128">
           <source>Default End Time ZDE</source>

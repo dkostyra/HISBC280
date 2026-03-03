@@ -145,6 +145,10 @@ table 50022 "HISAudit Type"
                     end;
             end;
         }
+        field(80; "By Responsibility Center"; Boolean)
+        {
+            caption = 'By Responsibility Center';
+        }
         field(100; "No. of Audts"; Integer)
         {
             CalcFormula = count("HISAudit Header" where("Audit Type Code" = field(Code)));
