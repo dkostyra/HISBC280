@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-02-25  AnMa    200179173   new Object
+
 page 50106 HISJobLedgerAdvLedgerEntries
 {
     ApplicationArea = All;
@@ -162,6 +169,16 @@ page 50106 HISJobLedgerAdvLedgerEntries
                 {
                     ApplicationArea = Jobs;
                     ToolTip = 'Specifies which work type the resource applies to. Prices are updated based on this entry.';
+                }
+                field("Work Package Code"; Rec."KVSPSAWork Package Code")
+                {
+                    ApplicationArea = Jobs;
+                    ToolTip = 'Specifies which work package the resource applies to.';
+                }
+                field("Work Package Secription"; Rec.KVSPSAWorkPackageDescription19)
+                {
+                    ApplicationArea = Jobs;
+                    ToolTip = 'Specifies which work package description the resource applies to.';
                 }
                 field("Unit of Measure Code"; Rec."Unit of Measure Code")
                 {

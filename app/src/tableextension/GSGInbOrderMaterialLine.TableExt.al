@@ -4,7 +4,7 @@ tableextension 50072 "HISGSGInbOrderMaterialLine" extends "GSG Inb. Order Materi
     {
         field(50000; HISProcessed; Boolean)
         {
-            Caption = ' ', Locked = true;
+            Caption = 'Processed';
             Editable = false;
             DataClassification = CustomerContent;
         }

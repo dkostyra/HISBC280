@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-02-25  AnMa    200179237   Insert Text Line "Blanked Order No."
+
 codeunit 50162 HISPurchaseOrderEventSub
 {
     // MasterDoc Purchase Order Event Subscriber
@@ -90,7 +97,10 @@ codeunit 50162 HISPurchaseOrderEventSub
             HISMasterDocReportMgt.AddItemNoLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."No.");
             HISMasterDocReportMgt.AddDiscountLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."Line Discount %");
             //HISMasterDocReportMgt.AddDateLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine.FieldCaption("Planned Receipt Date"), DocumentLine."Planned Receipt Date");
-            HISMasterDocReportMgt.AddDateLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentHeaderBuffer.GetShipmentDateCaption(), DocumentLine."Requested Receipt Date")
+            HISMasterDocReportMgt.AddDateLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentHeaderBuffer.GetShipmentDateCaption(), DocumentLine."Requested Receipt Date");
+            // Start HIS Ticket#200179237
+            HISMasterDocReportMgt.AddBlankedOrderNoLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, DocumentLine."Blanket Order No.");
+            // Stop HIS Ticket#200179237    
         end;
         if HISMasterDocSingleInstMgt.GetPrintJobNoInLines() then
             if DocumentLine."Job No." <> '' then
@@ -100,7 +110,6 @@ codeunit 50162 HISPurchaseOrderEventSub
     end;
 
     // Document Footer
-
     [EventSubscriber(ObjectType::Report, Report::KVSKBAPurchaseOrder, OnPreDataItemDocFooterText, '', false, false)]
     local procedure OnPreDataItemDocFooterText(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var isHandled: Boolean; var DocumentHeader: Record "Purchase Header"; var MasterDoc: Codeunit KVSKBAMasterDoc)
     var
