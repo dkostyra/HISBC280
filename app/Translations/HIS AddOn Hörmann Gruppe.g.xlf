@@ -1138,6 +1138,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Type - Field Audit Period in Sequence Date - Method OnValidate - NamedType ConfirmLabel</note>
         </trans-unit>
+        <trans-unit id="Table 2290486161 - Field 2822374624 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>By Responsibility Center</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Type - Field By Responsibility Center - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2290486161 - Field 3004954119 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Code</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -23982,6 +23987,11 @@
           <source>Addendum</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobPSPLine - Field HISAddendum - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1430209632 - Field 338096012 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3056941538">
+          <source>Approved On</source>
+          <note from="Developer" annotates="general" priority="2">Abgenommen am</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobPSPLine - Field HISApproved on - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1430209632 - Field 2044833135 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3056941538">
           <source>Budget Administration Overhead (LCY)</source>
