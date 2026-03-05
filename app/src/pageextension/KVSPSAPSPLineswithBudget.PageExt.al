@@ -1,10 +1,3 @@
-// ---------------------------------------------------------------
-// HÖRMANN INFORMATIONSSYSTEME GmbH
-// ---------------------------------------------------------------
-// Date        Dev     Ticket      Description
-// ---------------------------------------------------------------
-// 2026-02-26  AnMa    200180866   field "HISApproved on" insert
-
 pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Budget"
 {
     DataCaptionExpression = GetCaption();
@@ -27,16 +20,6 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
         }
         addafter(WorkStatus)
         {
-            // Start HIS Ticket#200180866 
-            field("HISApproved on"; Rec."HISApproved on")
-            {
-                ApplicationArea = All;
-                trigger OnValidate()
-                begin
-                    CurrPage.Update(false);
-                end;
-            }
-            // Stop HIS Ticket#200180866 
             field(HISHandymanOrderNo; Rec.HISHandymanOrderNo) { ApplicationArea = All; }
         }
         addafter(Budgetcalculation)

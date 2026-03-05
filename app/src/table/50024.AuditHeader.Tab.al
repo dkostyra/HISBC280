@@ -667,27 +667,6 @@ table 50024 "HISAudit Header"
             Caption = 'Purchase Order Type';
             TableRelation = KVSKBAPurchaseOrderType;
         }
-        field(71; Rated; boolean)
-        {
-            Caption = 'Rated';
-            trigger OnValidate()
-            begin
-                if Rated then begin
-                    RatedBy := GetRatedBy();
-                    RatedAt := Today;
-                end;
-            end;
-
-        }
-        field(72; RatedBy; Code[20])
-        {
-            Caption = 'Rated by';
-        }
-        field(73; RatedAt; Date)
-        {
-            Caption = 'Rated At';
-        }
-
     }
 
     keys
@@ -867,14 +846,5 @@ table 50024 "HISAudit Header"
         "Mail sent" := true;
         "Sending Date Time" := CurrentDateTime;
         Modify();
-    end;
-
-    local procedure GetRatedBy(): Code[20]
-    var
-        UserSetup: record "User Setup";
-    begin
-        UserSetup.Get(UserID);
-        Exit(UserSetup."KVSPSAResource No.");
-
     end;
 }

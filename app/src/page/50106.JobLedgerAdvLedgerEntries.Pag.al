@@ -424,6 +424,8 @@ page 50106 HISJobLedgerAdvLedgerEntries
 
             part(AdvanceJoBLedgerEntries; "HISAdvance Planning Entr Sub")
             {
+                SubPageLink =
+                  "Job No." = field("Job No.");
             }
         }
     }
@@ -460,7 +462,6 @@ page 50106 HISJobLedgerAdvLedgerEntries
             Clear(JobDescription);
         end;
 
-        CurrPage.AdvanceJoBLedgerEntries.Page.SetJobFilter(JobNoFilter);
         CurrPage.Update(false);
     end;
 
@@ -471,7 +472,6 @@ page 50106 HISJobLedgerAdvLedgerEntries
         else
             Rec.SetRange("KVSPSAWork Package Code");
 
-        CurrPage.AdvanceJoBLedgerEntries.page.SetWorkPackageFilter(WorkPackageFilter);
         CurrPage.Update(false);
     end;
 
@@ -482,7 +482,6 @@ page 50106 HISJobLedgerAdvLedgerEntries
         else
             Rec.SetRange("HIS Order No.");
 
-        CurrPage.AdvanceJoBLedgerEntries.page.SetHisOrderNoFilter(HisOrderNoFilter);
         CurrPage.Update(false);
     end;
 
