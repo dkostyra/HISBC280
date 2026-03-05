@@ -62,4 +62,31 @@ page 50107 "HISAdvance Planning Entr Sub"
             }
         }
     }
+
+    procedure SetJobFilter(JobNoFilter: Code[20])
+    begin
+        if JobNoFilter <> '' then
+            Rec.SetRange("Job No.", JobNoFilter)
+        else
+            Rec.SetRange("Job No.");
+        CurrPage.Update(false);
+    end;
+
+    procedure SetWorkPackageFilter(WorkPackageFilter: code[20])
+    begin
+        if WorkPackageFilter <> '' then
+            Rec.SetRange("KVSPSAADVWork Package Code", WorkPackageFilter)
+        else
+            Rec.SetRange("KVSPSAADVWork Package Code");
+        CurrPage.Update(false);
+    end;
+
+    procedure SetHisOrderNoFilter(HisOrderNoFilter: code[20])
+    begin
+        if HisOrderNoFilter <> '' then
+            Rec.SetRange("HIS Order No.", HisOrderNoFilter)
+        else
+            Rec.SetRange("HIS Order No.");
+        CurrPage.Update(false);
+    end;
 }
