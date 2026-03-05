@@ -54,11 +54,6 @@ tableextension 50008 HISVendor extends Vendor
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50112; "HISstrategically relevant"; Boolean)
-        {
-            Caption = 'strategically relevant';
-            DataClassification = CustomerContent;
-        }
         field(91000; "HISSanction Check Status"; Enum HISSanctionStatus)
         {
             Caption = 'Sanction Check Status';
