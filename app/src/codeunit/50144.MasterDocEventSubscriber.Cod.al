@@ -139,6 +139,10 @@ codeunit 50144 HISMasterDocEventSubscriber
             KVSKBAMasterDocumentWizard."Report ID" := Report::"KVSPSAPosted Job - Shipment";
             KVSKBAMasterDocumentWizard.Insert();
         end;
+        if not KVSKBAMasterDocumentWizard.Get(Report::KVSKBASalesProformaCrMemo) then begin
+            KVSKBAMasterDocumentWizard."Report ID" := Report::KVSKBASalesProformaCrMemo;
+            KVSKBAMasterDocumentWizard.Insert();
+        end;
     end;
 
     // General Printing Events
