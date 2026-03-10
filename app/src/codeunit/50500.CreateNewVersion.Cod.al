@@ -1,4 +1,4 @@
-codeunit 50185 HISCreateNewVersion
+codeunit 50500 HISCreateNewVersion
 {
     TableNo = Job;
     trigger OnRun()
