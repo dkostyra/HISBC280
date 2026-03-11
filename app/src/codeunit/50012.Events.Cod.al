@@ -618,4 +618,19 @@ codeunit 50012 "HIS Events"
         end;
     end;
     // Stop HIS Ticket#200180866
+
+    // Start HIS Ticket#200181178
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Cust. Entry-Edit", OnAfterLogFieldChanged, '', false, false)]
+    local procedure "Cust. Entry-Edit_OnAfterLogFieldChanged"(CurrCustLedgerEntry: Record "Cust. Ledger Entry"; NewCustLedgerEntry: Record "Cust. Ledger Entry"; var Changed: Boolean)
+    var
+        UserSetup: Record "User Setup";
+        ErrChangeNotAllowed: Label 'You are not allowed to change field %1', comment = 'Sie dürfen Feld %1 nichtändern';
+    begin
+        if (CurrCustLedgerEntry."Due Date" <> NewCustLedgerEntry."Due Date") then begin
+            UserSetup.get(UserId);
+            if UserSetup.HISNoChangeCustLedEntryDueDate then
+                error(ErrChangeNotAllowed, CurrCustLedgerEntry.FieldCaption("Due Date"));
+        end;
+    end;
+    // Stop HIS Ticket#200181178
 }
