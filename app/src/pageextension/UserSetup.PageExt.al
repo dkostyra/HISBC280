@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-03-11  AnMa    200181178   Einschränkung Änderung Fälligkeitsdatum Debitorenposten, neues Feld 
+
 pageextension 50047 "HISUser Setup" extends "User Setup"
 {
     layout
@@ -45,6 +52,9 @@ pageextension 50047 "HISUser Setup" extends "User Setup"
             field("HISAll Vendors visible"; Rec."HISAll Vendors visible") { ApplicationArea = All; }
             field(HISAllowPSPLineDelete; Rec.HISAllowPSPLineDelete) { ApplicationArea = All; }
             field(HISAllowResetHandymanStatus; Rec.HISAllowResetHandymanStatus) { ApplicationArea = All; }
+            // Start HIS Ticket#200181178
+            field(HISNoChangeCustLedEntryDueDate; Rec.HISNoChangeCustLedEntryDueDate) { ApplicationArea = All; }
+            // Stop HIS Ticket#200181178
         }
     }
 }
