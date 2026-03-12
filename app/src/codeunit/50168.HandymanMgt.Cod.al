@@ -44,6 +44,7 @@ codeunit 50168 HISHandymanMgt
             Message(JobCreatedLbl, Job."No.");
         end;
         Rec.KVSProjectNo := Job."No.";
+        Rec.HWS_Process_Status := Rec.HWS_Process_Status::"1";
         Rec.Modify();
     end;
 
@@ -122,7 +123,17 @@ codeunit 50168 HISHandymanMgt
         InbOrderMaterialLine: Record "GSG Inb. Order Material Line";
         Job: Record Job;
         JobJournalLinesPostedLbl: Label 'Materials have been posted';
+        NoMaterialsToPostLbl: Label 'No materials to post';
+        JobNotUpdatedLbl: Label 'The job has not been created or updated yet or the order has already been released.';
     begin
+        if InboundOrderHeader.OrderType <> '10' then
+            if InboundOrderHeader.HWS_Process_Status <> InboundOrderHeader.HWS_Process_Status::"1" then
+                Error(JobNotUpdatedLbl);
+
+        InboundOrderHeader.CalcFields(MatExists, TimeExists);
+        if not InboundOrderHeader.MatExists then
+            Error(NoMaterialsToPostLbl);
+
         GlobalHandymanAddinSettings.Get();
         if not CheckForJobExists(InboundOrderHeader.CustomerNo, Job, InboundOrderHeader) then
             exit;
@@ -139,6 +150,11 @@ codeunit 50168 HISHandymanMgt
             until InbOrderMaterialLine.Next() = 0;
             Message(JobJournalLinesPostedLbl);
         end;
+
+        InboundOrderHeader.MatProcessed := true;
+        if not InboundOrderHeader.TimeExists or InboundOrderHeader.TimeProcecced then
+            InboundOrderHeader.HWS_Process_Status := InboundOrderHeader.HWS_Process_Status::"2";
+        InboundOrderHeader.Modify();
     end;
 
     procedure ReleaseHours(var InboundOrderHeader: Record "GSG Inbound Order Header")
@@ -147,7 +163,16 @@ codeunit 50168 HISHandymanMgt
         Job: Record Job;
         InternalOrder: Boolean;
         JobTimeJournalLinesPostedLbl: Label 'Hours/Costs have been posted';
+        JobNotUpdatedLbl: Label 'The job has not been created or updated yet or the order has already been released.';
     begin
+        if InboundOrderHeader.OrderType <> '10' then
+            if InboundOrderHeader.HWS_Process_Status <> InboundOrderHeader.HWS_Process_Status::"1" then
+                Error(JobNotUpdatedLbl);
+
+        InboundOrderHeader.CalcFields(MatExists, TimeExists);
+        if not InboundOrderHeader.TimeExists then
+            Error(JobTimeJournalLinesPostedLbl);
+
         GlobalHandymanAddinSettings.Get();
         if InboundOrderHeader.InternalOrder = 1 then begin
             Job.Get(InboundOrderHeader.MainOrder);
@@ -176,6 +201,11 @@ codeunit 50168 HISHandymanMgt
             until InbOrderSalarycode.Next() = 0;
             Message(JobTimeJournalLinesPostedLbl);
         end;
+
+        InboundOrderHeader.TimeProcecced := true;
+        if not InboundOrderHeader.MatExists or InboundOrderHeader.MatProcessed then
+            InboundOrderHeader.HWS_Process_Status := InboundOrderHeader.HWS_Process_Status::"2";
+        InboundOrderHeader.Modify();
     end;
     #endregion
 
