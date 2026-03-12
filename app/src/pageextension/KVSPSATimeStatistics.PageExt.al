@@ -1,7 +1,20 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-03-10  AnMa    200181768   Gleizeitsaldo immer anzeigen
+
 pageextension 50245 HISKVSPSATimeStatistics extends "KVSPSATime Statistics"
 {
     layout
     {
+        // Start HIS Ticket#200181768
+        modify(KVSPSAFlextimeBalance)
+        {
+            Visible = true;
+        }
+        // Stop HIS Ticket#200181768
         addafter(DayBalance)
         {
             field(HISMonthBalance; MonthBalance)

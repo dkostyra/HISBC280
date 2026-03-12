@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-02-26  AnMa    200180866   new field "HISApproved on"
+
 tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
 {
     DataCaptionFields = "Job No.", "Version No.", "Line No.";
@@ -161,6 +168,13 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             DataClassification = CustomerContent;
             Description = 'HIS301.DAKO';
         }
+        // Start HIS Ticket#200180866 
+        field(50030; "HISApproved on"; Date)
+        {
+            Caption = 'Approved On', comment = 'Abgenommen am';
+            DataClassification = CustomerContent;
+        }
+        // Stop HIS Ticket#200180866 
         field(50051; "HISSupplement Number"; Code[20])
         {
             Caption = 'Supplement Number';

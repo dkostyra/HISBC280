@@ -127,6 +127,20 @@ tableextension 50038 HISJob extends Job
                 end;
             end;
         }
+        modify("Person Responsible")
+        {
+            trigger OnAfterValidate()
+            var
+                AuditHeader: Record "HISAudit Header";
+            begin
+                if rec."Person Responsible" <> '' then begin
+                    AuditHeader.SetRange("Responsible Resource No.", xRec."Person Responsible");
+                    AuditHeader.SetRange("Job No.", Rec."No.");
+                    AuditHeader.ModifyAll("Responsible Resource No.", Rec."Person Responsible");
+                end;
+            end;
+
+        }
         field(50000; "HISPostings Allowed Until"; Date)
         {
             Caption = 'Postings allowed until';

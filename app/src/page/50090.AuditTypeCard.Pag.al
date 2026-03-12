@@ -20,6 +20,7 @@ page 50090 "HISAudit Type Card"
                 field("Document Type"; Rec."Document Type") { }
                 field("Document No. Filter"; Rec."Document No. Filter") { }
                 field("Audit Period in Sequence Date"; Rec."Audit Period in Sequence Date") { }
+                field("By Responsibility Center"; Rec."By Responsibility Center") { }
                 field("Purchase Order Type"; Rec."Purchase Order Type") { }
                 field("Every Document"; Rec."Every Document") { }
                 field("Job Audit"; Rec."Job Audit") { }
@@ -95,6 +96,17 @@ page 50090 "HISAudit Type Card"
                 RunObject = page "HISAudit Work Package Filters";
                 RunPageLink = "Audit Code" = field(Code);
                 RunPageView = sorting("Audit Code", "Work Package Code");
+            }
+            action(CreateTop20Vendors)
+            {
+                Caption = 'Top 20 Lieferanten erstellen';
+                Image = Vendor;
+                trigger OnAction()
+                var
+                    AuditMgt: Codeunit "HISNew Audit Management";
+                begin
+                    AuditMgt.CreateTop20VendorSequences(Rec.Code);
+                end;
             }
             action(Refresh)
             {
