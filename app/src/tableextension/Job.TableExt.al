@@ -567,6 +567,12 @@ tableextension 50038 HISJob extends Job
             DataClassification = CustomerContent;
             Editable = false;
         }
+        field(50096; HISOpeningDate; Date)
+        {
+            Caption = 'Opening Date';
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
         field(50099; "HISCommission Posted (SP2)"; Boolean)
         {
             Caption = 'Commission Posted (SP2)';

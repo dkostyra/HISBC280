@@ -169,6 +169,11 @@ codeunit 50012 "HIS Events"
         if (Rec."Sell-to Customer No." <> xRec."Sell-to Customer No.") then
             if (xRec."KVSPSAResponsibility Center" <> '') and (Rec."KVSPSAResponsibility Center" = '') then
                 Rec.Validate("KVSPSAResponsibility Center", xRec."KVSPSAResponsibility Center");
+
+        if (Rec.Status = Rec.Status::Open) and (xRec.Status <> xRec.Status::Open) and (Rec.HISOpeningDate = 0D) then begin
+            Rec.HISOpeningDate := Today;
+            Rec.Modify(false);
+        end;
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Quote to Order", OnAfterOnRun, '', false, false)]
