@@ -9173,6 +9173,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HIS Events - Method CheckTransferLinesForErrorNotices - NamedType ConfirmPostWithErrorsQst</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1308405559 - Method 3674021424 - NamedType 1965600586" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You are not allowed to change field %1</source>
+          <note from="Developer" annotates="general" priority="2">Sie dürfen Feld %1 nichtändern</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HIS Events - Method Cust. Entry-Edit_OnAfterLogFieldChanged - NamedType ErrChangeNotAllowed</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1308405559 - Method 511874843 - NamedType 1662667104" size-unit="char" translate="yes" xml:space="preserve">
           <source>Work Package %1 not allowed for Posting in %2</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -26297,6 +26302,11 @@
           <source>Equipment Admin</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISUser Setup - Field HISEquipment Admin - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2485117024 - Field 2647683391 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 337631938">
+          <source>Change Due Date Cust. Ledger Entry not allowed</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISUser Setup - Field HISNoChangeCustLedEntryDueDate - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2485117024 - Field 1180566167 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 337631938">
           <source>Responsibility Center Filter</source>
