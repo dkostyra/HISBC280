@@ -109,19 +109,9 @@ codeunit 50169 "HISExport Job To Handyman"
 
                 XmlMgmt.AddElement(OrderNode, 'Customer', '', '', CustomerNode);
                 Clear(Telephone1);
-                if HandymanSetup.CustomerIsInvoiceToCustomer = false then begin
-                    XmlMgmt.AddElement(CustomerNode, 'CustomerNo', Format(Job."Sell-to Customer No."), '', TempNode);
-                    XmlMgmt.AddElement(CustomerNode, 'CustomerName', '', '', TempNode);
-                    if Customer.Get(Job."Sell-to Customer No.") then
-                        Telephone1 := CopyStr(Job."Sell-to Phone No.", 1, 20);
-                end
-                else begin
-                    XmlMgmt.AddElement(CustomerNode, 'CustomerNo', Format(Job."Bill-to Customer No."), '', TempNode);
-                    XmlMgmt.AddElement(CustomerNode, 'CustomerName', '', '', TempNode);
-                    if Customer.Get(Job."Bill-to Customer No.") then
-                        Telephone1 := CopyStr(Customer."Phone No.", 1, 20);
-                end;
-                XmlMgmt.AddElement(CustomerNode, 'Telephone1', Telephone1, '', TempNode);
+                XmlMgmt.AddElement(CustomerNode, 'CustomerNo', '', '', TempNode);
+                XmlMgmt.AddElement(CustomerNode, 'CustomerName', '', '', TempNode);
+                XmlMgmt.AddElement(CustomerNode, 'Telephone1', '', '', TempNode);
                 XmlMgmt.AddElement(CustomerNode, 'Telephone2', '', '', TempNode);
 
                 XmlMgmt.AddElement(CustomerNode, 'AddressList', '', '', AddressListNode);
