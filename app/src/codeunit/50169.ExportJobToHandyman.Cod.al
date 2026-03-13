@@ -190,7 +190,7 @@ codeunit 50169 "HISExport Job To Handyman"
                     repeat
                         XmlMgmt.AddElement(MaterialListNode, 'Material', '', '', MaterialNode);
                         XmlMgmt.AddElement(MaterialNode, 'HSMaterialID', Format(0), '', TempNode);
-                        XmlMgmt.AddElement(MaterialNode, 'MaterialID', Format(Copystr(JobBudgetLine.SystemId, 1, 20)), '', TempNode); // TODO 
+                        XmlMgmt.AddElement(MaterialNode, 'MaterialID', '', '', TempNode);
                         XmlMgmt.AddElement(MaterialNode, 'StoreNo', JobBudgetLine."Location Code", '', TempNode);
                         if Item.Get(JobBudgetLine."No.") then
                             XmlMgmt.AddElement(MaterialNode, 'WholesalerNo', Item."Vendor No.", '', TempNode);
