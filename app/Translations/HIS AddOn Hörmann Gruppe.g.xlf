@@ -21888,6 +21888,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISEmployeeFieldLineTVX - Field HISAgiles Subtitute Name - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2502966990 - Field 948738911 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 99771708">
+          <source>Job Title</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISEmployeeTVX - Field HISJob Title - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2724392729 - Field 47657272 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
           <source>Description 2</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -22637,6 +22642,11 @@
           <source>Offer Date</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISOffer Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2726803303 - Field 465492494 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
+          <source>Opening Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJob - Field HISOpeningDate - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2726803303 - Field 4211203308 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2818324089">
           <source>Optional Audit Result</source>
