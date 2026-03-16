@@ -109,19 +109,9 @@ codeunit 50169 "HISExport Job To Handyman"
 
                 XmlMgmt.AddElement(OrderNode, 'Customer', '', '', CustomerNode);
                 Clear(Telephone1);
-                if HandymanSetup.CustomerIsInvoiceToCustomer = false then begin
-                    XmlMgmt.AddElement(CustomerNode, 'CustomerNo', Format(Job."Sell-to Customer No."), '', TempNode);
-                    XmlMgmt.AddElement(CustomerNode, 'CustomerName', '', '', TempNode);
-                    if Customer.Get(Job."Sell-to Customer No.") then
-                        Telephone1 := CopyStr(Job."Sell-to Phone No.", 1, 20);
-                end
-                else begin
-                    XmlMgmt.AddElement(CustomerNode, 'CustomerNo', Format(Job."Bill-to Customer No."), '', TempNode);
-                    XmlMgmt.AddElement(CustomerNode, 'CustomerName', '', '', TempNode);
-                    if Customer.Get(Job."Bill-to Customer No.") then
-                        Telephone1 := CopyStr(Customer."Phone No.", 1, 20);
-                end;
-                XmlMgmt.AddElement(CustomerNode, 'Telephone1', Telephone1, '', TempNode);
+                XmlMgmt.AddElement(CustomerNode, 'CustomerNo', '', '', TempNode);
+                XmlMgmt.AddElement(CustomerNode, 'CustomerName', '', '', TempNode);
+                XmlMgmt.AddElement(CustomerNode, 'Telephone1', '', '', TempNode);
                 XmlMgmt.AddElement(CustomerNode, 'Telephone2', '', '', TempNode);
 
                 XmlMgmt.AddElement(CustomerNode, 'AddressList', '', '', AddressListNode);
@@ -190,7 +180,7 @@ codeunit 50169 "HISExport Job To Handyman"
                     repeat
                         XmlMgmt.AddElement(MaterialListNode, 'Material', '', '', MaterialNode);
                         XmlMgmt.AddElement(MaterialNode, 'HSMaterialID', Format(0), '', TempNode);
-                        XmlMgmt.AddElement(MaterialNode, 'MaterialID', Format(Copystr(JobBudgetLine.SystemId, 1, 20)), '', TempNode); // TODO 
+                        XmlMgmt.AddElement(MaterialNode, 'MaterialID', '', '', TempNode);
                         XmlMgmt.AddElement(MaterialNode, 'StoreNo', JobBudgetLine."Location Code", '', TempNode);
                         if Item.Get(JobBudgetLine."No.") then
                             XmlMgmt.AddElement(MaterialNode, 'WholesalerNo', Item."Vendor No.", '', TempNode);

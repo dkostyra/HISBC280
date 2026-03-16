@@ -150,6 +150,7 @@ pageextension 50037 HISJobCard extends "Job Card"
                 field("HISOffer Date"; Rec."HISOffer Date") { ApplicationArea = All; }
                 field("HISOrder Date"; Rec."HISOrder Date") { ApplicationArea = All; }
                 field("HISShipping Date"; Rec."HISShipping Date") { ApplicationArea = All; }
+                field(HISOpeningDate; Rec.HISOpeningDate) { ApplicationArea = All; }
                 field("HISPlanned Ending Date"; Rec."HISPlanned Ending Date") { ApplicationArea = All; }
                 field("HISPlanned Warranty Begin Date"; Rec."HISPlanned Warranty Begin Date") { ApplicationArea = All; }
                 field("HISWarranty Begin Date"; Rec."HISWarranty Begin Date") { ApplicationArea = All; }
