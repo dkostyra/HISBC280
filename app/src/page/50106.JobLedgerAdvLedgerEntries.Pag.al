@@ -11,6 +11,7 @@ page 50106 HISJobLedgerAdvLedgerEntries
     Caption = 'JobLedgerAdvLedgerEntries';
     PageType = List;
     SourceTable = "Job Ledger Entry";
+    Editable = true;
     UsageCategory = Lists;
 
     layout

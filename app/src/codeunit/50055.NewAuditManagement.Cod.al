@@ -1707,7 +1707,6 @@ codeunit 50055 "HISNew Audit Management"
     var
         ResponsibilityCenter: Record "Responsibility Center";
         Vendor: Record Vendor;
-        PurchInvLine: Record "Purch. Inv. Line";
         PurchInvHeader: Record "Purch. Inv. Header";
         TempVendorAmount: Record Vendor temporary;
         Counter: Integer;
@@ -1723,22 +1722,21 @@ codeunit 50055 "HISNew Audit Management"
             repeat
                 TempVendorAmount.Reset();
                 TempVendorAmount.DeleteAll();
-                PurchInvLine.SetRange("Responsibility Center", ResponsibilityCenter.Code);
-                if PurchInvLine.FindSet() then
+                PurchInvHeader.SetRange("Responsibility Center", ResponsibilityCenter.Code);
+                PurchInvHeader.SetFilter("Posting Date", '%1..', HalfYearStartDate);
+                if PurchInvHeader.FindSet() then
                     repeat
-                        if PurchInvHeader.Get(PurchInvLine."Document No.") then
-                            if PurchInvHeader."Posting Date" >= HalfYearStartDate then
-                                if TempVendorAmount.Get(PurchInvLine."Buy-from Vendor No.") then begin
-                                    TempVendorAmount."Purchases (LCY)" += PurchInvLine."Amount Including VAT";
-                                    TempVendorAmount.Modify();
-                                end else
-                                    if Vendor.Get(PurchInvLine."Buy-from Vendor No.") then begin
-                                        TempVendorAmount := Vendor;
-                                        TempVendorAmount."Purchases (LCY)" := PurchInvLine."Amount Including VAT";
-                                        TempVendorAmount.Insert();
-                                    end;
-                    until PurchInvLine.Next() = 0;
-                // Manuelle Sortierung nach Purchases (LCY) - Top 20
+                        PurchInvHeader.CalcFields("Amount Including VAT");
+                        if TempVendorAmount.Get(PurchInvHeader."Buy-from Vendor No.") then begin
+                            TempVendorAmount."Purchases (LCY)" += PurchInvHeader."Amount Including VAT";
+                            TempVendorAmount.Modify();
+                        end else
+                            if Vendor.Get(PurchInvHeader."Buy-from Vendor No.") then begin
+                                TempVendorAmount := Vendor;
+                                TempVendorAmount."Purchases (LCY)" := PurchInvHeader."Amount Including VAT";
+                                TempVendorAmount.Insert();
+                            end;
+                    until PurchInvHeader.Next() = 0;
                 Counter := 0;
                 repeat
                     TempVendorAmount.Reset();
@@ -1751,7 +1749,6 @@ codeunit 50055 "HISNew Audit Management"
                                 MaxVendorNo := TempVendorAmount."No.";
                             end;
                         until TempVendorAmount.Next() = 0;
-
                     if MaxVendorNo <> '' then begin
                         if TempVendorAmount.Get(MaxVendorNo) then
                             Counter += 1;
@@ -1773,7 +1770,6 @@ codeunit 50055 "HISNew Audit Management"
                     TempVendor.Insert();
                 end;
             until Vendor.Next() = 0;
-
         if Date2DMY(WorkDate(), 2) <= 6 then
             StartDate := CreateDateTime(DMY2Date(1, 1, Date2DMY(WorkDate(), 3)), 0T)
         else
@@ -1829,23 +1825,24 @@ codeunit 50055 "HISNew Audit Management"
     local procedure IsVendorInTop20(VendorNo: Code[20]; ResponsibilityCenter: Code[10]): Boolean
     var
         Vendor: Record Vendor;
-        PurchInvLine: Record "Purch. Inv. Line";
+        PurchInvHeader: Record "Purch. Inv. Header";
         TempVendorAmount: Record Vendor temporary;
         Counter: Integer;
     begin
-        PurchInvLine.SetRange("Responsibility Center", ResponsibilityCenter);
-        if PurchInvLine.FindSet() then
+        PurchInvHeader.SetRange("Responsibility Center", ResponsibilityCenter);
+        if PurchInvHeader.FindSet() then
             repeat
-                if TempVendorAmount.Get(PurchInvLine."Buy-from Vendor No.") then begin
-                    TempVendorAmount."Purchases (LCY)" += PurchInvLine."Amount Including VAT";
+                PurchInvHeader.CalcFields("Amount Including VAT");
+                if TempVendorAmount.Get(PurchInvHeader."Buy-from Vendor No.") then begin
+                    TempVendorAmount."Purchases (LCY)" += PurchInvHeader."Amount Including VAT";
                     TempVendorAmount.Modify();
                 end else
-                    if Vendor.Get(PurchInvLine."Buy-from Vendor No.") then begin
+                    if Vendor.Get(PurchInvHeader."Buy-from Vendor No.") then begin
                         TempVendorAmount := Vendor;
-                        TempVendorAmount."Purchases (LCY)" := PurchInvLine."Amount Including VAT";
+                        TempVendorAmount."Purchases (LCY)" := PurchInvHeader."Amount Including VAT";
                         TempVendorAmount.Insert();
                     end;
-            until PurchInvLine.Next() = 0;
+            until PurchInvHeader.Next() = 0;
         TempVendorAmount.SetCurrentKey("Purchases (LCY)");
         TempVendorAmount.Ascending(false);
         Counter := 0;
@@ -1863,7 +1860,6 @@ codeunit 50055 "HISNew Audit Management"
         Contact: Record Contact;
         Job: Record Job;
         PurchInvHeader: Record "Purch. Inv. Header";
-        PurchInvLine: Record "Purch. Inv. Line";
         ResponsibilityCenter: Record "Responsibility Center";
         CreateAudit: Boolean;
         AuditReference, ContactNo : Code[20];
@@ -1885,14 +1881,9 @@ codeunit 50055 "HISNew Audit Management"
         if PurchInvHeader.FindLast() then
             repeat
                 CreateAudit := false;
-                PurchInvLine.SetRange("Document No.", PurchInvHeader."No.");
-                if PurchInvLine.FindSet() then
-                    repeat
-                        if PurchInvLine."Responsibility Center" <> '' then
-                            if IsVendorInTop20(PurchInvHeader."Buy-from Vendor No.", PurchInvLine."Responsibility Center") then
-                                CreateAudit := true;
-                    until (PurchInvLine.Next() = 0) or CreateAudit;
-                if not CreateAudit then
+                if PurchInvHeader."Responsibility Center" <> '' then
+                    CreateAudit := IsVendorInTop20(PurchInvHeader."Buy-from Vendor No.", PurchInvHeader."Responsibility Center")
+                else
                     if ResponsibilityCenter.FindSet() then
                         repeat
                             if IsVendorInTop20(PurchInvHeader."Buy-from Vendor No.", ResponsibilityCenter.Code) then
