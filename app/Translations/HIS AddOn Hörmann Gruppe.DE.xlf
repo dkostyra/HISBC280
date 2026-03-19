@@ -26267,7 +26267,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2502966990 - Field 948738911 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 99771708">
           <source>Job Title</source>
-          <target>Titel</target>
+          <target>Funktion</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISEmployeeTVX - Field HISJob Title - Property Caption</note>
         </trans-unit>
