@@ -10,6 +10,7 @@ page 50107 "HISAdvance Planning Entr Sub"
     Caption = 'Advance Planning Entries Sub';
     PageType = ListPart;
     SourceTable = "KVSADVAdvance Planning Entry";
+    Editable = false;
 
     layout
     {
@@ -63,7 +64,7 @@ page 50107 "HISAdvance Planning Entr Sub"
         }
     }
 
-    procedure SetJobFilter(JobNoFilter: Code[20])
+    procedure SetJobFilter(JobNoFilter: Text)
     begin
         if JobNoFilter <> '' then
             Rec.SetRange("Job No.", JobNoFilter)
@@ -72,19 +73,19 @@ page 50107 "HISAdvance Planning Entr Sub"
         CurrPage.Update(false);
     end;
 
-    procedure SetWorkPackageFilter(WorkPackageFilter: code[20])
+    procedure SetWorkPackageFilter(WorkPackageFilter: Text)
     begin
         if WorkPackageFilter <> '' then
-            Rec.SetRange("KVSPSAADVWork Package Code", WorkPackageFilter)
+            Rec.Setfilter("KVSPSAADVWork Package Code", '%1', WorkPackageFilter)
         else
             Rec.SetRange("KVSPSAADVWork Package Code");
         CurrPage.Update(false);
     end;
 
-    procedure SetHisOrderNoFilter(HisOrderNoFilter: code[20])
+    procedure SetHisOrderNoFilter(HisOrderNoFilter: Text)
     begin
         if HisOrderNoFilter <> '' then
-            Rec.SetRange("HIS Order No.", HisOrderNoFilter)
+            Rec.Setfilter("HIS Order No.", '%1', HisOrderNoFilter)
         else
             Rec.SetRange("HIS Order No.");
         CurrPage.Update(false);
