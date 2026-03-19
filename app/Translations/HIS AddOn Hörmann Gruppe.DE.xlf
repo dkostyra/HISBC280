@@ -12113,7 +12113,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 544576170 - NamedType 3163377009" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order No.</source>
-          <target>Bestellnr.</target>
+          <target>Kred.-Auftragnsnr.</target>
           <note from="Developer" annotates="general" priority="2">Bestellnr.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISMasterDocReportMgt - NamedType HISOrderNoLbl</note>
         </trans-unit>
@@ -26267,7 +26267,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2502966990 - Field 948738911 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 99771708">
           <source>Job Title</source>
-          <target>Titel</target>
+          <target>Funktion</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISEmployeeTVX - Field HISJob Title - Property Caption</note>
         </trans-unit>
@@ -28823,7 +28823,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1430209632 - Field 338096012 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3056941538">
           <source>Approved On</source>
-          <target>Genehmigt am</target>
+          <target>Abgenommen am</target>
           <note from="Developer" annotates="general" priority="2">Abgenommen am</note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJobPSPLine - Field HISApproved on - Property Caption</note>
         </trans-unit>
@@ -31577,7 +31577,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2485117024 - Field 2647683391 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 337631938">
           <source>Change Due Date Cust. Ledger Entry not allowed</source>
-          <target>Ändern des Fälligkeitsdatums im Debitorenposten nicht erlauben</target>
+          <target>Keine Änderung des Fälligkeitsdatums in Debitorenposten erlaubt</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISUser Setup - Field HISNoChangeCustLedEntryDueDate - Property Caption</note>
         </trans-unit>

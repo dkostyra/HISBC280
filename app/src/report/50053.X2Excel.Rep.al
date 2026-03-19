@@ -1679,6 +1679,8 @@ report 50053 HISX2Excel
                                                 if TempExcelBuf.FindFirst() then
                                                     ExMap."Change Sign" := TempExcelBuf."Cell Value as Text" = ExMap.Formula;
                                             end;
+                                    if StrPos(ExMap.Formula, '%1') <> 0 then
+                                        CurrCellValueText := StrSubstno(ExMap.Formula, CurrCellValueText);
                                 end;
                             end;
                             if ExMap."Field Type" = ExMap."Field Type"::Export then begin
