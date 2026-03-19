@@ -109,7 +109,7 @@ codeunit 50169 "HISExport Job To Handyman"
 
                 XmlMgmt.AddElement(OrderNode, 'Customer', '', '', CustomerNode);
                 Clear(Telephone1);
-                XmlMgmt.AddElement(CustomerNode, 'CustomerNo', '', '', TempNode);
+                XmlMgmt.AddElement(CustomerNode, 'CustomerNo', Job."Sell-to Customer No.", '', TempNode);
                 XmlMgmt.AddElement(CustomerNode, 'CustomerName', '', '', TempNode);
                 XmlMgmt.AddElement(CustomerNode, 'Telephone1', '', '', TempNode);
                 XmlMgmt.AddElement(CustomerNode, 'Telephone2', '', '', TempNode);
