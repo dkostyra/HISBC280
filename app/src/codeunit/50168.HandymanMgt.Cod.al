@@ -163,22 +163,22 @@ codeunit 50168 HISHandymanMgt
         Job: Record Job;
         InternalOrder: Boolean;
         JobTimeJournalLinesPostedLbl: Label 'Hours/Costs have been posted';
+        NoHoursToPostLbl: Label 'No hours to post';
         JobNotUpdatedLbl: Label 'The job has not been created or updated yet or the order has already been released.';
     begin
-        if InboundOrderHeader.OrderType <> '10' then
+        if (InboundOrderHeader.OrderType <> '10') and (InboundOrderHeader.InternalOrder <> 1) then
             if InboundOrderHeader.HWS_Process_Status <> InboundOrderHeader.HWS_Process_Status::"1" then
                 Error(JobNotUpdatedLbl);
 
         InboundOrderHeader.CalcFields(MatExists, TimeExists);
         if not InboundOrderHeader.TimeExists then
-            Error(JobTimeJournalLinesPostedLbl);
+            Error(NoHoursToPostLbl);
 
         GlobalHandymanAddinSettings.Get();
         if InboundOrderHeader.InternalOrder = 1 then begin
             Job.Get(InboundOrderHeader.MainOrder);
             InternalOrder := true
-        end
-        else begin
+        end else begin
             InternalOrder := false;
             if not CheckForJobExists(InboundOrderHeader.CustomerNo, Job, InboundOrderHeader) then
                 exit;
