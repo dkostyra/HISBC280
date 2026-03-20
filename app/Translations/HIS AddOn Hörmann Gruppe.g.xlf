@@ -10748,6 +10748,46 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HIS Key Buffer - Control Ascending - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1590546068 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Ledger Entries - Overview</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HIS Wrapper JobLedgerAdv - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1590546068 - Control 3667981382 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Advance Job Ledger Entries</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HIS Wrapper JobLedgerAdv - Control AdvanceJoBLedgerEntries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1590546068 - Control 284195533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Filter</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HIS Wrapper JobLedgerAdv - Control Filters - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1590546068 - Control 951114343 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Order No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HIS Wrapper JobLedgerAdv - Control HisOrderNoFilter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1590546068 - Control 1605194043 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HIS Wrapper JobLedgerAdv - Control JobDescription - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1590546068 - Control 3384271194 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HIS Wrapper JobLedgerAdv - Control JobNoFilter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1590546068 - Control 2623510941 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Package</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HIS Wrapper JobLedgerAdv - Control WorkPackageFilter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1590546068 - Control 3108883667 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Ledger Entries</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HIS Wrapper JobLedgerAdv - Control JobLedgerAdv - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2427911791 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Add Contacts to Mailing Group</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -14597,31 +14637,6 @@
           <source>Specifies which work type the resource applies to. Prices are updated based on this entry.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Work Type Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3618562504 - Control 3779755749 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Filter</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control GeneralGrp - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3618562504 - Control 1605194043 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Description</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control JobDescription - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3618562504 - Control 3384271194 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Job No.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control JobNoFilter - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3618562504 - Control 951114343 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Order No.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control HisOrderNoFilter - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3618562504 - Control 2623510941 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Work Package</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control WorkPackageFilter - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 154275783 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Ledger Addition Entries</source>
