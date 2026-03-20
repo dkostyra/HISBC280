@@ -11709,6 +11709,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISHandymanMgt - Method ReleaseHours - NamedType JobTimeJournalLinesPostedLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3317370880 - Method 2006766774 - NamedType 3887532077" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No hours to post</source>
+          <target>Keine Stunden zum buchen vorhanden</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISHandymanMgt - Method ReleaseHours - NamedType NoHoursToPostLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3317370880 - Method 2006766774 - NamedType 3827114359" size-unit="char" translate="yes" xml:space="preserve">
           <source>The job has not been created or updated yet or the order has already been released.</source>
           <target>Das Projekt wurde noch nicht erstellt/aktualisiert oder der Auftrag wurde schon freigegeben.</target>
