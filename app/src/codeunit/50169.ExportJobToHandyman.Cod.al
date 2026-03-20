@@ -109,7 +109,7 @@ codeunit 50169 "HISExport Job To Handyman"
 
                 XmlMgmt.AddElement(OrderNode, 'Customer', '', '', CustomerNode);
                 Clear(Telephone1);
-                XmlMgmt.AddElement(CustomerNode, 'CustomerNo', '', '', TempNode);
+                XmlMgmt.AddElement(CustomerNode, 'CustomerNo', Job."Sell-to Customer No.", '', TempNode);
                 XmlMgmt.AddElement(CustomerNode, 'CustomerName', '', '', TempNode);
                 XmlMgmt.AddElement(CustomerNode, 'Telephone1', '', '', TempNode);
                 XmlMgmt.AddElement(CustomerNode, 'Telephone2', '', '', TempNode);
@@ -180,7 +180,7 @@ codeunit 50169 "HISExport Job To Handyman"
                     repeat
                         XmlMgmt.AddElement(MaterialListNode, 'Material', '', '', MaterialNode);
                         XmlMgmt.AddElement(MaterialNode, 'HSMaterialID', Format(0), '', TempNode);
-                        XmlMgmt.AddElement(MaterialNode, 'MaterialID', '', '', TempNode);
+                        XmlMgmt.AddElement(MaterialNode, 'MaterialID', 'PSP', '', TempNode);
                         XmlMgmt.AddElement(MaterialNode, 'StoreNo', JobBudgetLine."Location Code", '', TempNode);
                         if Item.Get(JobBudgetLine."No.") then
                             XmlMgmt.AddElement(MaterialNode, 'WholesalerNo', Item."Vendor No.", '', TempNode);
