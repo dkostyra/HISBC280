@@ -85,11 +85,21 @@ table 50029 "HISAudit Sequence Setup"
             TableRelation = "HISAudit Type".Code where(Type = field("Audit Type"));
             ValidateTableRelation = false;
         }
+        field(50; "Responsibility Center"; Code[10])
+        {
+            Caption = 'Responsibility Center';
+            TableRelation = "Responsibility Center".Code;
+        }
+        field(51; "Calculated Purchase Amount"; Decimal)
+        {
+            Caption = 'Calculated Purchase Amount';
+            Editable = false;
+        }
     }
 
     keys
     {
-        key(Key1; "Audit Type", "Audit Type Code", "Audit Reference")
+        key(Key1; "Audit Type", "Audit Type Code", "Audit Reference", "Responsibility Center")
         {
             Clustered = true;
         }
