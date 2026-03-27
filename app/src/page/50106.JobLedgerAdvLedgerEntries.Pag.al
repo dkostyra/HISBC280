@@ -9,71 +9,15 @@ page 50106 HISJobLedgerAdvLedgerEntries
 {
     ApplicationArea = All;
     Caption = 'JobLedgerAdvLedgerEntries';
-    PageType = List;
+    PageType = ListPart;
     SourceTable = "Job Ledger Entry";
-    Editable = true;
+    Editable = false;
     UsageCategory = Lists;
 
     layout
     {
         area(Content)
         {
-            group(GeneralGrp)
-            {
-                Caption = 'Filter';
-                grid(Filter1)
-                {
-                    ShowCaption = false;
-                    group(JobFilterGrp)
-                    {
-                        ShowCaption = false;
-                        field(JobNoFilter; JobNoFilter)
-                        {
-                            ApplicationArea = All;
-                            Caption = 'Job No.';
-                            TableRelation = Job."No.";
-
-                            trigger OnValidate()
-                            begin
-                                ApplyJobFilter();
-                            end;
-                        }
-                        field(JobDescription; JobDescription)
-                        {
-                            ApplicationArea = All;
-                            Caption = 'Description';
-                            Editable = false;
-                        }
-                    }
-
-                    group(OtherFilterGrp)
-                    {
-                        ShowCaption = false;
-                        field(WorkPackageFilter; WorkPackageFilter)
-                        {
-                            ApplicationArea = All;
-                            Caption = 'Work Package';
-                            TableRelation = "KVSPSAWork Package".Code;
-
-                            trigger OnValidate()
-                            begin
-                                ApplyWorkPackageFilter();
-                            end;
-                        }
-                        field(HisOrderNoFilter; HisOrderNoFilter)
-                        {
-                            ApplicationArea = All;
-                            Caption = 'Order No.';
-
-                            trigger OnValidate()
-                            begin
-                                ApplyHisOrderNoFilter();
-                            end;
-                        }
-                    }
-                }
-            }
-
             repeater(General)
             {
                 ShowCaption = false;
@@ -421,21 +365,8 @@ page 50106 HISJobLedgerAdvLedgerEntries
                     Visible = Dim8Visible;
                 }
             }
-
-
-            part(AdvanceJoBLedgerEntries; "HISAdvance Planning Entr Sub")
-            {
-            }
         }
     }
-
-    var
-        Job: Record Job;
-        JobNoFilter: Code[20];
-        WorkPackageFilter: Code[20];
-        HisOrderNoFilter: Code[20];
-        JobDescription: Text[100];
-
     protected var
         Dim1Visible: Boolean;
         Dim2Visible: Boolean;
@@ -446,44 +377,30 @@ page 50106 HISJobLedgerAdvLedgerEntries
         Dim7Visible: Boolean;
         Dim8Visible: Boolean;
 
-    local procedure ApplyJobFilter()
+    procedure SetJobFilter(JobNoFilter: Text)
     begin
-        if JobNoFilter <> '' then begin
-            Rec.SetRange("Job No.", JobNoFilter);
-
-            if Job.Get(JobNoFilter) then
-                JobDescription := Job.Description
-            else
-                Clear(JobDescription);
-
-        end else begin
+        if JobNoFilter <> '' then
+            Rec.Setfilter("Job No.", '%1', JobNoFilter)
+        else
             Rec.SetRange("Job No.");
-            Clear(JobDescription);
-        end;
-
-        CurrPage.AdvanceJoBLedgerEntries.Page.SetJobFilter(JobNoFilter);
         CurrPage.Update(false);
     end;
 
-    local procedure ApplyWorkPackageFilter()
+    procedure SetWorkPackageFilter(WorkPackageFilter: Text)
     begin
         if WorkPackageFilter <> '' then
-            Rec.SetRange("KVSPSAWork Package Code", WorkPackageFilter)
+            Rec.Setfilter("KVSPSAWork Package Code", '%1', WorkPackageFilter)
         else
             Rec.SetRange("KVSPSAWork Package Code");
-
-        CurrPage.AdvanceJoBLedgerEntries.page.SetWorkPackageFilter(WorkPackageFilter);
         CurrPage.Update(false);
     end;
 
-    local procedure ApplyHisOrderNoFilter()
+    procedure SetHisOrderNoFilter(HisOrderNoFilter: Text)
     begin
         if HisOrderNoFilter <> '' then
-            Rec.SetRange("HIS Order No.", HisOrderNoFilter)
+            Rec.SetFilter("HIS Order No.", '%1', HisOrderNoFilter)
         else
             Rec.SetRange("HIS Order No.");
-
-        CurrPage.AdvanceJoBLedgerEntries.page.SetHisOrderNoFilter(HisOrderNoFilter);
         CurrPage.Update(false);
     end;
 
