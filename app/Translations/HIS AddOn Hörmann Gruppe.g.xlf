@@ -833,6 +833,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Header - Field Relevant to Assessment - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3143757644 - Field 2247850105 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Responsibility Center</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Header - Field Responsibility Center - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3143757644 - Field 1853749019 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Responsible Resource No.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -988,6 +993,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Sequence Setup - Field Audit Type Code - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2259558609 - Field 3687903225 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculated Purchase Amount</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Sequence Setup - Field Calculated Purchase Amount - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2259558609 - Field 458406397 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ending Date</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -1007,6 +1017,11 @@
           <source>Reference Name</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Sequence Setup - Field Reference Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2259558609 - Field 2247850105 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Responsibility Center</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Sequence Setup - Field Responsibility Center - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2259558609 - Field 460889064 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Starting Date</source>
@@ -10178,6 +10193,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISNew Audit Management - Method CreateTop20VendorSequences - NamedType ConfirmDeleteQst</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3599785740 - Method 3783345889 - NamedType 3312572737" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Responsibility Center #########1 Vendor ###############2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISNew Audit Management - Method GetTop20VendorsByResponsibility - NamedType DialogLabel1</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3599785740 - Method 3783345889 - NamedType 2674876120" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sorting Vendor #############1</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISNew Audit Management - Method GetTop20VendorsByResponsibility - NamedType DialogLabel2</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3630468970 - Method 3584372896 - NamedType 4204774250" size-unit="char" translate="yes" xml:space="preserve">
           <source>Duplicate Prices have been found in price list %1. You have to activate the draft lines manually.</source>
           <note from="Developer" annotates="general" priority="2">%1 = Code of price list.</note>
@@ -19253,6 +19278,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISCDCTemplateFieldCard - Control HISKVSCompareValues - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 107361615 - Control 1083732972 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 158697065">
+          <source>Per Diem</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISCEMExpenseManagementSetup - Control HISPerDiem - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1553394559 - Control 1313764502 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3105459369">
           <source>Blocked</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -21482,6 +21512,11 @@
           <source>Tolerance allowed - Percentage Deviation</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCDCTemplateField - Field HISToleranceallowedPercentage - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 107361615 - Field 2858026142 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 158697065">
+          <source>Pay Type Expense Allowance</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCEMExpenseManagementSetup - Field HISPayTypeExpenseAllowance - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1635047530 - Field 1891914542 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3445767256">
           <source>Pay Type</source>
@@ -26407,6 +26442,11 @@
           <source>strategically relevant</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISVendor - Field HISstrategically relevant - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2721309674 - Field 2014447886 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1936001480">
+          <source>Temp Purchases Amount</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISVendor - Field HISTemp Purchases Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2306739493 - Field 631929476 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3439093128">
           <source>Default End Time ZDE</source>

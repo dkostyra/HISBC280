@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
   <file datatype="xml" source-language="en-US" target-language="de-DE" original="HIS AddOn Hörmann Gruppe.g.xlf">
     <body>
@@ -999,6 +999,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Header - Field Relevant to Assessment - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3143757644 - Field 2247850105 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Responsibility Center</source>
+          <target>Zuständigkeitseinheit</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Header - Field Responsibility Center - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3143757644 - Field 1853749019 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Responsible Resource No.</source>
           <target>Verantwortliche Ressource</target>
@@ -1185,6 +1191,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Sequence Setup - Field Audit Type Code - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2259558609 - Field 3687903225 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculated Purchase Amount</source>
+          <target>Einkaufsbetrag kalkuliert</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Sequence Setup - Field Calculated Purchase Amount - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2259558609 - Field 458406397 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ending Date</source>
           <target>Enddatum</target>
@@ -1208,6 +1220,12 @@
           <target>Referenz Name</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Sequence Setup - Field Reference Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2259558609 - Field 2247850105 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Responsibility Center</source>
+          <target>Zuständigkeitseinheit</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Sequence Setup - Field Responsibility Center - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2259558609 - Field 460889064 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Starting Date</source>
@@ -12213,6 +12231,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISNew Audit Management - Method CreateTop20VendorSequences - NamedType ConfirmDeleteQst</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3599785740 - Method 3783345889 - NamedType 3312572737" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Responsibility Center #########1 Vendor ###############2</source>
+          <target>Zuständigkeitseinheit #########1 Kreditor ###############2</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISNew Audit Management - Method GetTop20VendorsByResponsibility - NamedType DialogLabel1</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3599785740 - Method 3783345889 - NamedType 2674876120" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sorting Vendor #############1</source>
+          <target>Sortiere Kreditor #############1</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISNew Audit Management - Method GetTop20VendorsByResponsibility - NamedType DialogLabel2</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3630468970 - Method 3584372896 - NamedType 4204774250" size-unit="char" translate="yes" xml:space="preserve">
           <source>Duplicate Prices have been found in price list %1. You have to activate the draft lines manually.</source>
           <target>In Preisliste %1 wurden doppelte Preise gefunden. Sie müssen die Entwurfszeilen manuell aktivieren.</target>
@@ -12896,6 +12926,54 @@
           <target>Aufsteigend</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HIS Key Buffer - Control Ascending - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1590546068 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Ledger Entries - Overview</source>
+          <target>Projektposten Übersicht</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HIS Wrapper JobLedgerAdv - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1590546068 - Control 3667981382 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Advance Job Ledger Entries</source>
+          <target>Anzahlungsprojektposten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HIS Wrapper JobLedgerAdv - Control AdvanceJoBLedgerEntries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1590546068 - Control 284195533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Filter</source>
+          <target>Filter</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HIS Wrapper JobLedgerAdv - Control Filters - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1590546068 - Control 951114343 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Order No.</source>
+          <target>Bestellnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HIS Wrapper JobLedgerAdv - Control HisOrderNoFilter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1590546068 - Control 1605194043 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <target>Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HIS Wrapper JobLedgerAdv - Control JobDescription - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1590546068 - Control 3384271194 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job No.</source>
+          <target>Projektnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HIS Wrapper JobLedgerAdv - Control JobNoFilter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1590546068 - Control 2623510941 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Package</source>
+          <target>Arbeitspaket</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HIS Wrapper JobLedgerAdv - Control WorkPackageFilter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1590546068 - Control 3108883667 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Ledger Entries</source>
+          <target>Projektposten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HIS Wrapper JobLedgerAdv - Control JobLedgerAdv - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2427911791 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Add Contacts to Mailing Group</source>
@@ -17516,36 +17594,6 @@
           <target>Gibt an, zu welchem Arbeitstyp die Ressource gehört. Die Preise werden auf Grundlage dieses Postens aktualisiert.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control Work Type Code - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3618562504 - Control 3779755749 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Filter</source>
-          <target>Filtern</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control GeneralGrp - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3618562504 - Control 1605194043 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Description</source>
-          <target>Beschreibung</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control JobDescription - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3618562504 - Control 3384271194 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Job No.</source>
-          <target>Projektnr.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control JobNoFilter - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3618562504 - Control 951114343 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Order No.</source>
-          <target>Bestellnr.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control HisOrderNoFilter - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3618562504 - Control 2623510941 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Work Package</source>
-          <target>Arbeitspaket</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page HISJobLedgerAdvLedgerEntries - Control WorkPackageFilter - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 154275783 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Ledger Addition Entries</source>
@@ -31671,6 +31719,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISVendor - Field HISstrategically relevant - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2721309674 - Field 2014447886 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1936001480">
+          <source>Temp Purchases Amount</source>
+          <target>Temp. Einkaufsbetrag</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISVendor - Field HISTemp Purchases Amount - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2306739493 - Field 631929476 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3439093128">
           <source>Default End Time ZDE</source>
           <target>Vorgabe Endzeit ZDE</target>
@@ -33392,6 +33446,66 @@
           <target>Budgetzeilen mit unterschiedlichen Lieferorten können nicht in einem Schritt erstellt werden. Bitte benutzen Sie die Funktion für jeden Lieferort</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISPSACreatePurchaseDocFromPSP - Change KVSPSA Job Budget Line - Method OnAfterPreDataItem - NamedType UseActionPerShippingLociationErr</note>
+        </trans-unit>
+        <trans-unit id="Page 1590546068 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Ledger Entries - Overview</source>
+          <target state="new"></target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HIS Wrapper JobLedgerAdv - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1590546068 - Control 3667981382 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Advance Job Ledger Entries</source>
+          <target state="new"></target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HIS Wrapper JobLedgerAdv - Control AdvanceJoBLedgerEntries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1590546068 - Control 284195533 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Filter</source>
+          <target>Filtern</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HIS Wrapper JobLedgerAdv - Control Filters - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1590546068 - Control 951114343 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Order No.</source>
+          <target>Bestellnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HIS Wrapper JobLedgerAdv - Control HisOrderNoFilter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1590546068 - Control 1605194043 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <target>Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HIS Wrapper JobLedgerAdv - Control JobDescription - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1590546068 - Control 3384271194 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job No.</source>
+          <target>Projektnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HIS Wrapper JobLedgerAdv - Control JobNoFilter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1590546068 - Control 2623510941 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work Package</source>
+          <target>Arbeitspaket</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HIS Wrapper JobLedgerAdv - Control WorkPackageFilter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1590546068 - Control 3108883667 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Ledger Entries</source>
+          <target state="new"></target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HIS Wrapper JobLedgerAdv - Control JobLedgerAdv - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 107361615 - Control 1083732972 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 158697065">
+          <source>Per Diem</source>
+          <target>Pauschale</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISCEMExpenseManagementSetup - Control HISPerDiem - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 107361615 - Field 2858026142 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 158697065">
+          <source>Pay Type Expense Allowance</source>
+          <target>Lohnart Spesenabzug</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISCEMExpenseManagementSetup - Field HISPayTypeExpenseAllowance - Property Caption</note>
         </trans-unit>
       </group>
     </body>

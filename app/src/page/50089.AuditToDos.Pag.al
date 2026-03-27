@@ -134,6 +134,7 @@ page 50089 "HISAudit To-Dos"
     var
         rAuditType: Record "HISAudit Type";
         rAuditHeader: Record "HISAudit Header";
+        rAuditSequence: Record "HISAudit Sequence Setup";
     begin
         if rAuditType.Get(Rec."Audit Type Code") then
             AuditNo := AuditMgt.GetExistingAudit(rAuditType,
@@ -142,7 +143,8 @@ page 50089 "HISAudit To-Dos"
                                                  Rec."Job No.",
                                                  Rec."Document Type",
                                                  Rec."Document No.",
-                                                 rAuditHeader)
+                                                 rAuditHeader,
+                                                 rAuditSequence)
         else
             AuditNo := 0;
     end;

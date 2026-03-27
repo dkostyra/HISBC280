@@ -17,6 +17,8 @@ page 50091 "HISAudit Type Sequence  Sub"
                 field("Audit Period"; Rec."Audit Period") { }
                 field("Audit Reference"; Rec."Audit Reference") { }
                 field("Reference Name"; Rec."Reference Name") { }
+                field("Responsibility Center"; Rec."Responsibility Center") { }
+                field("Calculated Purchase Amount"; Rec."Calculated Purchase Amount") { }
                 field("Min. Net Amount"; Rec."Min. Net Amount") { }
             }
         }

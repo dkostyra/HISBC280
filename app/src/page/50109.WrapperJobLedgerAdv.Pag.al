@@ -10,7 +10,7 @@ page 50109 "HIS Wrapper JobLedgerAdv"
     Caption = 'Job Ledger Entries - Overview';
     PageType = Card;
     ApplicationArea = All;
-    UsageCategory = None;
+    UsageCategory = Lists;
     SourceTable = "Job Ledger Entry";
     SourceTableTemporary = true;
     Editable = true;
