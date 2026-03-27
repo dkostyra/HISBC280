@@ -141,6 +141,7 @@ codeunit 50168 HISHandymanMgt
         GlobalHandymanAddinSettings.TestField(MiscellaniousItemsNumber);
         InbOrderMaterialLine.SetRange(HSID, InboundOrderHeader.HSID);
         InbOrderMaterialLine.SetFilter(HISProcessed, '=%1', false);
+        InbOrderMaterialLine.SetFilter(Quantity, '<>%1', 0);
         if InbOrderMaterialLine.FindSet() then begin
             repeat
                 if (InboundOrderHeader.OrderType = '10') and (InbOrderMaterialLine.Phase <> '') then
