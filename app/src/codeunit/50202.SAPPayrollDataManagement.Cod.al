@@ -173,7 +173,7 @@ codeunit 50202 "HISSAP Payroll Data Management"
                 CEMPostingSetup.Get(CEMPostingSetup.Type::Mileage, No);
         end;
 
-        InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, DocumentDate, Amount, false);
+        InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, DocumentDate, Amount, CEMPostingSetup."HISPay Type");
         FillAndPostGenJnlLine(DocumentNo, false);
     end;
 
@@ -185,7 +185,15 @@ codeunit 50202 "HISSAP Payroll Data Management"
         CEMPostingSetup: Record "CEM Posting Setup";
         SAPInterfaceSetup: Record "HISSAP Interface Setup";
         TVSetupVol1T: Record TempVisionSetupVol1TVX;
+        PerDiemRate: Record "CEM Per Diem Rate v.2";
+        EMSetup: Record "CEM Expense Management Setup";
+        MealDeduction: Decimal;
+        DailyMealAllowance: Decimal;
+        TaxableDailyMealAllowance: Decimal;
     begin
+        EMSetup.Get();
+        EMSetup.TestField(HISPayTypeExpenseAllowance);
+
         ContiniaUserSetup.Get(ContiniaUserID);
         SAPInterfaceSetup.Get();
         if not SAPInterfaceSetup."SAP Interface active" then
@@ -200,16 +208,25 @@ codeunit 50202 "HISSAP Payroll Data Management"
                     PerDiemPostingGroup.SetRange("Destination Country/Region", PerDiem."Destination Country/Region");
                     PerDiemPostingGroup.FindFirst();
                     CEMPostingSetup.Get(CEMPostingSetup.Type::"Per Diem", PerDiemPostingGroup."Accommodation Allowance Code");
-                    InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, PerDiemDetail.Date, PerDiemDetail."Accommodation Allowance Amount" - PerDiemDetail."Taxable Acc. Allowance Amount", false);
-                    InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, PerDiemDetail.Date, PerDiemDetail."Taxable Acc. Allowance Amount", true);
+                    InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, PerDiemDetail.Date, PerDiemDetail."Accommodation Allowance Amount" - PerDiemDetail."Taxable Acc. Allowance Amount", CEMPostingSetup."HISPay Type");
+                    InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, PerDiemDetail.Date, PerDiemDetail."Taxable Acc. Allowance Amount", CEMPostingSetup."HISPay Type taxable");
                 end;
                 if PerDiemDetail.Breakfast or PerDiemDetail.Lunch or PerDiemDetail.Dinner then begin
                     PerDiemPostingGroup.SetRange("Per Diem Group Code", PerDiem."Per Diem Group Code");
                     PerDiemPostingGroup.SetRange("Destination Country/Region", PerDiem."Destination Country/Region");
                     PerDiemPostingGroup.FindFirst();
+
+                    PerDiemRate.SetRange("Per Diem Group Code", PerDiemPostingGroup."Per Diem Group Code");
+                    PerDiemRate.SetRange("Destination Country/Region", PerDiemPostingGroup."Destination Country/Region");
+                    PerDiemRate.SetFilter("Start Date", '<=%1', PerDiemDetail.Date);
+                    PerDiemRate.FindLast();
+
+                    CalculateDeductedAmounts(PerDiem, PerDiemDetail, PerDiemRate, MealDeduction, DailyMealAllowance, TaxableDailyMealAllowance);
+
                     CEMPostingSetup.Get(CEMPostingSetup.Type::"Per Diem", PerDiemPostingGroup."Meal Allowance Code");
-                    InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, PerDiemDetail.Date, PerDiemDetail."Meal Allowance Amount" - PerDiemDetail."Taxable Meal Allowance Amount", false);
-                    InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, CEMPostingSetup, PerDiemDetail.Date, PerDiemDetail."Taxable Meal Allowance Amount", true);
+                    InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, PerDiemDetail.Date, DailyMealAllowance, CEMPostingSetup."HISPay Type");
+                    InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, PerDiemDetail.Date, TaxableDailyMealAllowance, CEMPostingSetup."HISPay Type taxable");
+                    InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, PerDiemDetail.Date, -MealDeduction, EMSetup.HISPayTypeExpenseAllowance);
                 end;
             until PerDiemDetail.Next() = 0;
         FillAndPostGenJnlLine(PerDiem."Created Doc. ID", false);
@@ -241,15 +258,12 @@ codeunit 50202 "HISSAP Payroll Data Management"
                 until GenJournalLine.Next() = 0;
     end;
 
-    local procedure InsertPayrollBuffer(TVSetupVol1T: Record TempVisionSetupVol1TVX; ContiniaUserSetup: Record "CDC Continia User Setup"; CEMPostingSetup: Record "CEM Posting Setup"; DocumentDate: Date; Amount: Decimal; Taxable: Boolean)
+    local procedure InsertPayrollBuffer(TVSetupVol1T: Record TempVisionSetupVol1TVX; ContiniaUserSetup: Record "CDC Continia User Setup"; DocumentDate: Date; Amount: Decimal; PayType: Code[20])
     var
         PayrollExpBuffer: Record HISSAPPayrollDataExpBuffer;
         LineNo: Integer;
     begin
-        if Taxable then
-            PayrollExpBuffer.SetRange("Pay Type", CEMPostingSetup."HISPay Type taxable")
-        else
-            PayrollExpBuffer.SetRange("Pay Type", CEMPostingSetup."HISPay Type");
+        PayrollExpBuffer.SetRange("Pay Type", PayType);
         PayrollExpBuffer.SetRange("Employee No.", ContiniaUserSetup."HISEmployee (Salary)");
         PayrollExpBuffer.SetRange(Date, DocumentDate);
         if not PayrollExpBuffer.FindLast() then begin
@@ -260,10 +274,7 @@ codeunit 50202 "HISSAP Payroll Data Management"
                 LineNo := 1;
             PayrollExpBuffer.Init();
             PayrollExpBuffer."Line No." := LineNo;
-            if Taxable then
-                PayrollExpBuffer."Pay Type" := CEMPostingSetup."HISPay Type taxable"
-            else
-                PayrollExpBuffer."Pay Type" := CEMPostingSetup."HISPay Type";
+            PayrollExpBuffer."Pay Type" := PayType;
             PayrollExpBuffer.Date := DocumentDate;
             PayrollExpBuffer."Employee No." := ContiniaUserSetup."HISEmployee (Salary)";
             PayrollExpBuffer.Value := Amount;
@@ -275,5 +286,70 @@ codeunit 50202 "HISSAP Payroll Data Management"
             PayrollExpBuffer."Record Origin" := PayrollExpBuffer."Record Origin"::"Travel Expenses";
             PayrollExpBuffer.Modify(false);
         end;
+    end;
+
+    local procedure CalculateDeductedAmounts(PerDiem: Record "CEM Per Diem"; PerDiemDetails: Record "CEM Per Diem Detail"; PerDiemRate: Record "CEM Per Diem Rate v.2"; var MealDeduction: Decimal; var DailyMealAllowance: Decimal; var TaxableDailyMealAllowance: Decimal)
+    var
+        EMSetup: Record "CEM Expense Management Setup";
+        HoursThisDay: Decimal;
+    begin
+        EMSetup.Get();
+
+        HoursThisDay := CalcNoOfHoursForDayInDTRange(
+          PerDiem."Departure Date/Time", PerDiem."Return Date/Time", PerDiemDetails.Date);
+
+        if HoursThisDay = 24 then begin
+            DailyMealAllowance := PerDiemRate."Daily Meal Allowance";
+            TaxableDailyMealAllowance := PerDiemRate."Taxable F/L Day Meal Allowance";
+        end else
+            if HoursThisDay >= PerDiemRate."First/Last Day Minimum Stay" then begin
+                DailyMealAllowance := PerDiemRate."First/Last Day Meal Allowance";
+                TaxableDailyMealAllowance := PerDiemRate."Taxable F/L Day Meal Allowance";
+            end;
+
+        MealDeduction := CalculateDeduction(PerDiemDetails.Breakfast, GetMealValue(PerDiemRate."Breakfast Value", PerDiemRate), MealDeduction);
+        MealDeduction := CalculateDeduction(PerDiemDetails.Lunch, GetMealValue(PerDiemRate."Lunch Value", PerDiemRate), MealDeduction);
+        MealDeduction := CalculateDeduction(PerDiemDetails.Dinner, GetMealValue(PerDiemRate."Dinner Value", PerDiemRate), MealDeduction);
+
+        if MealDeduction > DailyMealAllowance then
+            MealDeduction := DailyMealAllowance;
+    end;
+
+    local procedure GetMealValue(MealValueInput: Decimal; PerDiemRate: Record "CEM Per Diem Rate v.2"): Decimal
+    begin
+        if PerDiemRate."Meal Value Method" = PerDiemRate."Meal Value Method"::Amount then
+            exit(MealValueInput)
+        else
+            exit(MealValueInput / 100 * PerDiemRate."Daily Meal Allowance");
+    end;
+
+    local procedure CalcNoOfHoursForDayInDTRange(StartDT: DateTime; EndDT: DateTime; CurrDate: Date): Decimal
+    begin
+        // Starts and Ends in the same day
+        if (DT2DATE(StartDT) = CurrDate) and (DT2DATE(EndDT) = CurrDate) then
+            exit(ConvertMsToHours(EndDT - StartDT));
+
+        // First Day
+        if DT2DATE(StartDT) = CurrDate then
+            exit(ConvertMsToHours(CREATEDATETIME(CurrDate + 1, 0T) - StartDT));
+
+        // Last Day
+        if DT2DATE(EndDT) = CurrDate then
+            exit(ConvertMsToHours(EndDT - CREATEDATETIME(CurrDate, 0T)));
+
+        exit(24); //Any day which is not first or last day
+    end;
+
+    local procedure ConvertMsToHours(ValueInMs: BigInteger) HoursDec: Decimal
+    begin
+        HoursDec := Round(ValueInMs / 1000 / 60 / 60, 0.01, '>');
+    end;
+
+    local procedure CalculateDeduction(MealPaidByEmployee: Boolean; ValueOfCurrentMeal: Decimal; MealDeduction: Decimal): Decimal
+    begin
+        if MealPaidByEmployee then
+            exit(0); // No deduction if employee paid for the meal themself
+
+        exit(MealDeduction + ValueOfCurrentMeal);
     end;
 }
