@@ -2,7 +2,7 @@ pageextension 50322 HISPostedTransferReceipts extends "Posted Transfer Receipts"
 {
     layout
     {
-        addlast(content)
+        addlast(Control1)
         {
             field("HISTransfer Order No."; Rec."Transfer Order No.")
             {
