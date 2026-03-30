@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-03-25  AnMa    200152384   neues Feld: Vorgabewert für Feld "Verwendung der Lagerortadresse" für "Einkaufsbelege erstellen" aus Projekt
+
 pageextension 50088 "HISJobs Setup" extends "Jobs Setup"
 {
     layout
@@ -44,6 +51,12 @@ pageextension 50088 "HISJobs Setup" extends "Jobs Setup"
                 field("HISProject Forecast active"; Rec."HISProject Forecast active") { ApplicationArea = All; }
             }
         }
+        // Start HIS Ticket#200152384
+        addafter(KVSPSACreatePurchaseTypeFilter)
+        {
+            field("HISUse Ship-to Location Addr."; Rec."HISUse Ship-to Location Addr.") { ApplicationArea = All; }
+        }
+        // Stop HIS Ticket#200152384
     }
     actions
     {
