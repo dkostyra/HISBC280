@@ -226,7 +226,8 @@ codeunit 50202 "HISSAP Payroll Data Management"
                     CEMPostingSetup.Get(CEMPostingSetup.Type::"Per Diem", PerDiemPostingGroup."Meal Allowance Code");
                     InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, PerDiemDetail.Date, DailyMealAllowance, CEMPostingSetup."HISPay Type");
                     InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, PerDiemDetail.Date, TaxableDailyMealAllowance, CEMPostingSetup."HISPay Type taxable");
-                    InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, PerDiemDetail.Date, -MealDeduction, EMSetup.HISPayTypeExpenseAllowance);
+                    if MealDeduction <> 0 then
+                        InsertPayrollBuffer(TVSetupVol1T, ContiniaUserSetup, PerDiemDetail.Date, -MealDeduction, EMSetup.HISPayTypeExpenseAllowance);
                 end;
             until PerDiemDetail.Next() = 0;
         FillAndPostGenJnlLine(PerDiem."Created Doc. ID", false);
