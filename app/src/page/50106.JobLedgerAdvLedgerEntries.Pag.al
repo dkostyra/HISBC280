@@ -12,7 +12,7 @@ page 50106 HISJobLedgerAdvLedgerEntries
     PageType = ListPart;
     SourceTable = "Job Ledger Entry";
     Editable = false;
-    UsageCategory = Lists;
+    UsageCategory = None;
 
     layout
     {

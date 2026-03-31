@@ -89,7 +89,21 @@ tableextension 50008 HISVendor extends Vendor
             Description = 'Set by Sanction Check Mgt. Codeunit (from SAP)';
             Editable = false;
         }
+        field(50060; "HISTemp Purchases Amount"; Decimal)
+        {
+            Caption = 'Temp Purchases Amount';
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
     }
+
+    keys
+    {
+        key(HISKey1; "HISTemp Purchases Amount")
+        {
+        }
+    }
+
     internal procedure GetOptionalAuditValue(): Decimal
     var
         AuditHeader: Record "HISAudit Header";

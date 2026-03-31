@@ -687,6 +687,11 @@ table 50024 "HISAudit Header"
         {
             Caption = 'Rated At';
         }
+        field(80; "Responsibility Center"; Code[10])
+        {
+            Caption = 'Responsibility Center';
+            TableRelation = "Responsibility Center".Code;
+        }
 
     }
 
@@ -696,7 +701,7 @@ table 50024 "HISAudit Header"
         {
             Clustered = true;
         }
-        key(Key2; "Audit Type Code", "Audit Type", "Audit Reference") { }
+        key(Key2; "Audit Type Code", "Audit Type", "Audit Reference", "Responsibility Center") { }
         key(Key3; "Audit Type", "Audit Reference", "Relevant to Assessment", Date, Optional, Status)
         {
             MaintainSqlIndex = false;

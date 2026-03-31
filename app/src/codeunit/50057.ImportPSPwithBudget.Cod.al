@@ -271,6 +271,8 @@ codeunit 50057 "HISImport PSP with Budget"
                         KVSPSAJobBudgetEntry.Modify();
                         KVSPSAJobBudgetLine.Validate("Direct Unit Cost (LCY)", PriceListLine."Direct Unit Cost");
                         KVSPSAJobBudgetLine.Modify(true);
+                        KVSPSAJobBudgetLine.UpdateDirectUnitCost(0); // Test
+                        KVSPSAJobBudgetLine.UpdateUnitCost();        // Test
                     end;
                 end;
         end;

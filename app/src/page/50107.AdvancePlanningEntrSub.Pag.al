@@ -9,6 +9,7 @@ page 50107 "HISAdvance Planning Entr Sub"
     ApplicationArea = All;
     Caption = 'Advance Planning Entries Sub';
     PageType = ListPart;
+    UsageCategory = none;
     SourceTable = "KVSADVAdvance Planning Entry";
     Editable = false;
 

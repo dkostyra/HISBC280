@@ -141,10 +141,12 @@ codeunit 50055 "HISNew Audit Management"
     internal procedure CreateAuditFromDoc(AuditType: Record "HISAudit Type"; AuditReferenceNo: Code[20]; JobNo: Code[20]; AuditDocumentType: Enum HISAuditDocumentType; DocumentNo: Code[20]; Date: Date)
     var
         AuditHeader: Record "HISAudit Header";
+        AuditSequenceSetup: Record "HISAudit Sequence Setup";
         TempAuditHeader: Record "HISAudit Header" temporary;
         AuditNo: Integer;
     begin
-        AuditNo := CheckAndInsertToDo(AuditType, AuditReferenceNo, JobNo, AuditDocumentType, DocumentNo, Date, TempAuditHeader, '');
+        GetAuditSequence(AuditType, AuditReferenceNo, AuditSequenceSetup);
+        AuditNo := CheckAndInsertToDo(AuditType, AuditReferenceNo, JobNo, AuditDocumentType, DocumentNo, Date, TempAuditHeader, '', AuditSequenceSetup);
         if AuditNo = 0 then
             SaveNewAuditAndShow(TempAuditHeader)
         else
@@ -196,12 +198,11 @@ codeunit 50055 "HISNew Audit Management"
             until AuditType.Next() = 0;
     end;
 
-    internal procedure GetExistingAudit(AuditType: Record "HISAudit Type"; AuditReferenceNo: Code[20]; dDate: Date; JobNo: Code[20]; AuditDocumentType: Enum HISAuditDocumentType; DocumentNo: Code[20]; var AuditHeader: Record "HISAudit Header" temporary): Integer
+    internal procedure GetExistingAudit(AuditType: Record "HISAudit Type"; AuditReferenceNo: Code[20]; dDate: Date; JobNo: Code[20]; AuditDocumentType: Enum HISAuditDocumentType; DocumentNo: Code[20]; var AuditHeader: Record "HISAudit Header" temporary; AuditSequenceSetup: Record "HISAudit Sequence Setup"): Integer
     var
-        AuditSequenceSetup: Record "HISAudit Sequence Setup";
         SequenceAvailable: Boolean;
     begin
-        SequenceAvailable := GetAuditSequence(AuditType, AuditReferenceNo, AuditSequenceSetup);
+        SequenceAvailable := AuditSequenceSetup."Audit Type Code" <> '';
         if SequenceAvailable then
             if AuditSequenceSetup."Audit Period" = Enum::HISAuditPeriod::Always then
                 exit(0);
@@ -209,6 +210,10 @@ codeunit 50055 "HISNew Audit Management"
         AuditHeader.SetRange("Audit Type", AuditType.Type);
         AuditHeader.SetRange("Audit Type Code", AuditType.Code);
         AuditHeader.SetRange("Audit Reference", AuditReferenceNo);
+        if AuditType."By Responsibility Center" then
+            if SequenceAvailable then
+                if AuditSequenceSetup."Responsibility Center" <> '' then
+                    AuditHeader.SetRange("Responsibility Center", AuditSequenceSetup."Responsibility Center");
         if not AuditType.IgnoreJobStatus then
             AuditHeader.SetRange("Job Status", AuditType."Job Status");
         if AuditType."Every Document" then
@@ -345,7 +350,7 @@ codeunit 50055 "HISNew Audit Management"
         exit(dDateEnd);
     end;
 
-    local procedure CheckAndInsertToDo(prAuditType: Record "HISAudit Type"; pcAuditReference: Code[20]; pcJobNo: Code[20]; poDocumentType: Enum HISAuditDocumentType; pcDocumentNo: Code[20]; pDate: Date; var prTempAudit: Record "HISAudit Header"; ContNo: Code[20]): Integer
+    local procedure CheckAndInsertToDo(prAuditType: Record "HISAudit Type"; pcAuditReference: Code[20]; pcJobNo: Code[20]; poDocumentType: Enum HISAuditDocumentType; pcDocumentNo: Code[20]; pDate: Date; var prTempAudit: Record "HISAudit Header"; ContNo: Code[20]; AuditSequenceSetup: Record "HISAudit Sequence Setup"): Integer
     var
         AuditHeader: Record "HISAudit Header";
         ExDocNo: Integer;
@@ -359,7 +364,8 @@ codeunit 50055 "HISNew Audit Management"
                                 pcJobNo,
                                 poDocumentType,
                                 pcDocumentNo,
-                                AuditHeader);
+                                AuditHeader,
+                                AuditSequenceSetup);
 
         if ExDocNo = 0 then
             ExDocNo := GetExistingAudit(prAuditType,
@@ -368,7 +374,8 @@ codeunit 50055 "HISNew Audit Management"
                                   pcJobNo,
                                   poDocumentType,
                                   pcDocumentNo,
-                                  prTempAudit);
+                                  prTempAudit,
+                                  AuditSequenceSetup);
         prTempAudit.Reset();
         if ExDocNo = 0 then
             InsertTempAudit(prAuditType,
@@ -378,7 +385,8 @@ codeunit 50055 "HISNew Audit Management"
                             pcDocumentNo,
                             pDate,
                             prTempAudit,
-                            ContNo);
+                            ContNo,
+                                  AuditSequenceSetup);
         exit(ExDocNo);
     end;
 
@@ -752,7 +760,7 @@ codeunit 50055 "HISNew Audit Management"
                             if DateBegin > WorkDate() then
                                 lCreateAudit := false;
                             if lCreateAudit then
-                                CheckAndInsertToDo(AuditType, Contact."No.", '', Enum::HISAuditDocumentType::Empty, '', DateBegin, TempAuditHeader, Contact."No.");
+                                CheckAndInsertToDo(AuditType, Contact."No.", '', Enum::HISAuditDocumentType::Empty, '', DateBegin, TempAuditHeader, Contact."No.", AuditSequenceSetup);
                         until Contact.Next() = 0;
                 end;
             Enum::HISAuditType::Customer:
@@ -772,7 +780,7 @@ codeunit 50055 "HISNew Audit Management"
                                 lCreateAudit := false;
 
                             if lCreateAudit then
-                                CheckAndInsertToDo(AuditType, Customer."No.", '', Enum::HISAuditDocumentType::Empty, '', DateBegin, TempAuditHeader, FindContactByBusinessRelation(Enum::"Contact Business Relation Link To Table"::Customer, Customer."Primary Contact No."));
+                                CheckAndInsertToDo(AuditType, Customer."No.", '', Enum::HISAuditDocumentType::Empty, '', DateBegin, TempAuditHeader, FindContactByBusinessRelation(Enum::"Contact Business Relation Link To Table"::Customer, Customer."Primary Contact No."), AuditSequenceSetup);
                         until Customer.Next() = 0;
                 end;
             Enum::HISAuditType::Job:
@@ -788,7 +796,7 @@ codeunit 50055 "HISNew Audit Management"
                             if AuditSequenceSetup."Min. Net Amount" > Job."HISQuote Value (LCY)" then
                                 lCreateAudit := false;
                             if lCreateAudit then
-                                CheckAndInsertToDo(AuditType, Job."No.", '', Enum::HISAuditDocumentType::Empty, '', DateBegin, TempAuditHeader, Job.KVSPSASellToContactNoCust);
+                                CheckAndInsertToDo(AuditType, Job."No.", '', Enum::HISAuditDocumentType::Empty, '', DateBegin, TempAuditHeader, Job.KVSPSASellToContactNoCust, AuditSequenceSetup);
                         until Job.Next() = 0;
                 end;
             Enum::HISAuditType::Vendor:
@@ -806,7 +814,7 @@ codeunit 50055 "HISNew Audit Management"
                             if Vendor."Purchases (LCY)" < AuditSequenceSetup."Min. Net Amount" then
                                 lCreateAudit := false;
                             if lCreateAudit then
-                                CheckAndInsertToDo(AuditType, Vendor."No.", '', Enum::HISAuditDocumentType::Empty, '', DateBegin, TempAuditHeader, FindContactByBusinessRelation(Enum::"Contact Business Relation Link To Table"::Vendor, Vendor."Primary Contact No."));
+                                CheckAndInsertToDo(AuditType, Vendor."No.", '', Enum::HISAuditDocumentType::Empty, '', DateBegin, TempAuditHeader, FindContactByBusinessRelation(Enum::"Contact Business Relation Link To Table"::Vendor, Vendor."Primary Contact No."), AuditSequenceSetup);
                         until Vendor.Next() = 0;
                 end;
         end;
@@ -888,7 +896,7 @@ codeunit 50055 "HISNew Audit Management"
                                             if lCreateAudit then begin
                                                 AuditReferenceNo := Contact."No.";
                                                 ContactNo := Contact."No.";
-                                                CheckAndInsertToDo(AuditType, AuditReferenceNo, Job."No.", Enum::HISAuditDocumentType::Empty, '', DateBegin, TempAuditHeader, ContactNo);
+                                                CheckAndInsertToDo(AuditType, AuditReferenceNo, Job."No.", Enum::HISAuditDocumentType::Empty, '', DateBegin, TempAuditHeader, ContactNo, AuditSequenceSetup);
                                             end;
 
                                         until KVSPSAJobContact.Next() = 0;
@@ -903,7 +911,7 @@ codeunit 50055 "HISNew Audit Management"
                                 if lCreateAudit then begin
                                     AuditReferenceNo := contact."No.";
                                     ContactNo := contact."No.";
-                                    CheckAndInsertToDo(AuditType, AuditReferenceNo, Job."No.", Enum::HISAuditDocumentType::Empty, '', DateBegin, TempAuditHeader, ContactNo);
+                                    CheckAndInsertToDo(AuditType, AuditReferenceNo, Job."No.", Enum::HISAuditDocumentType::Empty, '', DateBegin, TempAuditHeader, ContactNo, AuditSequenceSetup);
 
                                 end;
 
@@ -921,7 +929,7 @@ codeunit 50055 "HISNew Audit Management"
                                 end;
                                 if lCreateAudit then begin
                                     AuditReferenceNo := Job."Sell-to Customer No.";
-                                    CheckAndInsertToDo(AuditType, AuditReferenceNo, Job."No.", Enum::HISAuditDocumentType::Empty, '', DateBegin, TempAuditHeader, ContactNo);
+                                    CheckAndInsertToDo(AuditType, AuditReferenceNo, Job."No.", Enum::HISAuditDocumentType::Empty, '', DateBegin, TempAuditHeader, ContactNo, AuditSequenceSetup);
                                 end;
                             end;
                         Enum::HISAuditType::Vendor:
@@ -940,7 +948,7 @@ codeunit 50055 "HISNew Audit Management"
                                         end;
                                         if lCreateAudit then begin
                                             AuditReferenceNo := PurchInvHeader."Buy-from Vendor No.";
-                                            CheckAndInsertToDo(AuditType, AuditReferenceNo, Job."No.", Enum::HISAuditDocumentType::Empty, '', DateBegin, TempAuditHeader, ContactNo);
+                                            CheckAndInsertToDo(AuditType, AuditReferenceNo, Job."No.", Enum::HISAuditDocumentType::Empty, '', DateBegin, TempAuditHeader, ContactNo, AuditSequenceSetup);
                                         end;
                                     until PurchInvHeader.Next() = 0;
                             end;
@@ -949,7 +957,7 @@ codeunit 50055 "HISNew Audit Management"
                                 AuditReferenceNo := Job."No.";
                                 if Contact.Get(Job.KVSPSASellToContactNoCust) then begin
                                     ContactNo := Contact."No.";
-                                    CheckAndInsertToDo(AuditType, AuditReferenceNo, Job."No.", Enum::HISAuditDocumentType::Empty, '', DateBegin, TempAuditHeader, ContactNo);
+                                    CheckAndInsertToDo(AuditType, AuditReferenceNo, Job."No.", Enum::HISAuditDocumentType::Empty, '', DateBegin, TempAuditHeader, ContactNo, AuditSequenceSetup);
                                 end;
                             end;
                     end;  //CASE
@@ -983,6 +991,10 @@ codeunit 50055 "HISNew Audit Management"
         DateBegin := CalculateBeginDate(AuditSequenceSetup, 0D);
         PurchInvHeader.Reset();
         PurchInvHeader.SetCurrentKey("Document Date");
+
+        if AuditType."By Responsibility Center" then
+            if AuditSequenceSetup."Responsibility Center" <> '' then
+                PurchInvHeader.SetRange("Responsibility Center", AuditSequenceSetup."Responsibility Center");
 
         if AuditType."Purchase Order Type" <> '' then
             PurchInvHeader.SetRange(KVSKBAPurchaseOrderType, AuditType."Purchase Order Type");
@@ -1067,7 +1079,7 @@ codeunit 50055 "HISNew Audit Management"
                                 CreateAudit := false;
                     end;
                     if CreateAudit then
-                        CheckAndInsertToDo(AuditType, AuditReference, PurchInvHeader."KVSPSAJob No.", Enum::HISAuditDocumentType::"Posted Purch. Invoice", PurchInvHeader."No.", DateBegin, AuditHeader, ContactNo);
+                        CheckAndInsertToDo(AuditType, AuditReference, PurchInvHeader."KVSPSAJob No.", Enum::HISAuditDocumentType::"Posted Purch. Invoice", PurchInvHeader."No.", DateBegin, AuditHeader, ContactNo, AuditSequenceSetup);
                 end;
             until PurchInvHeader.Next(-1) = 0;
     end;
@@ -1084,6 +1096,10 @@ codeunit 50055 "HISNew Audit Management"
         DateBegin := CalculateBeginDate(AuditSequenceSetup, 0D);
         PurchaseHeader.Reset();
         PurchaseHeader.SetCurrentKey("Document Date");
+
+        if AuditType."By Responsibility Center" then
+            if AuditSequenceSetup."Responsibility Center" <> '' then
+                PurchaseHeader.SetRange("Responsibility Center", AuditSequenceSetup."Responsibility Center");
 
         case AuditType."Document Type" of
             Enum::HISAuditDocumentType::"Purchase Invoice":
@@ -1180,7 +1196,7 @@ codeunit 50055 "HISNew Audit Management"
                                 CreateAudit := false;
                     end;
                     if CreateAudit then
-                        CheckAndInsertToDo(AuditType, AuditReference, PurchaseHeader."KVSPSAJob No.", AuditType."Document Type", PurchaseHeader."No.", DateBegin, AuditHeader, ContactNo);
+                        CheckAndInsertToDo(AuditType, AuditReference, PurchaseHeader."KVSPSAJob No.", AuditType."Document Type", PurchaseHeader."No.", DateBegin, AuditHeader, ContactNo, AuditSequenceSetup);
                 end;
             until PurchaseHeader.Next(-1) = 0;
     end;
@@ -1197,6 +1213,10 @@ codeunit 50055 "HISNew Audit Management"
         DateBegin := CalculateBeginDate(AuditSequenceSetup, 0D);
         PurchRcptHeader.Reset();
         PurchRcptHeader.SetCurrentKey("Document Date");
+
+        if AuditType."By Responsibility Center" then
+            if AuditSequenceSetup."Responsibility Center" <> '' then
+                PurchRcptHeader.SetRange("Responsibility Center", AuditSequenceSetup."Responsibility Center");
 
         if AuditType."Purchase Order Type" <> '' then
             PurchRcptHeader.SetRange(KVSKBAPurchaseOrderType, AuditType."Purchase Order Type");
@@ -1270,7 +1290,7 @@ codeunit 50055 "HISNew Audit Management"
                                     CreateAudit := false;
                         end; // CASE
                         if CreateAudit then
-                            CheckAndInsertToDo(AuditType, AuditReference, PurchRcptHeader."KVSPSAJob No.", AuditType."Document Type", PurchRcptHeader."No.", DateBegin, AuditHeader, ContactNo);
+                            CheckAndInsertToDo(AuditType, AuditReference, PurchRcptHeader."KVSPSAJob No.", AuditType."Document Type", PurchRcptHeader."No.", DateBegin, AuditHeader, ContactNo, AuditSequenceSetup);
                     end;
                 end;
 #pragma warning disable AA0181
@@ -1302,6 +1322,10 @@ codeunit 50055 "HISNew Audit Management"
         DateBegin := CalculateBeginDate(AuditSequenceSetup, 0D);
         SalesInvoiceHeader.Reset();
         SalesInvoiceHeader.SetCurrentKey("Document Date");
+
+        if AuditType."By Responsibility Center" then
+            if AuditSequenceSetup."Responsibility Center" <> '' then
+                SalesInvoiceHeader.SetRange("Responsibility Center", AuditSequenceSetup."Responsibility Center");
 
         if AuditType."Document No. Filter" <> '' then
             SalesInvoiceHeader.SetFilter("No.", AuditType."Document No. Filter");
@@ -1380,7 +1404,7 @@ codeunit 50055 "HISNew Audit Management"
                                     CreateAudit := false;
                         end;
                         if CreateAudit then
-                            CheckAndInsertToDo(AuditType, AuditReference, SalesInvoiceHeader."KVSPSAJob No.", Enum::HISAuditDocumentType::"Posted Sales Invoice", SalesInvoiceHeader."No.", DateBegin, AuditHeader, ContactNo);
+                            CheckAndInsertToDo(AuditType, AuditReference, SalesInvoiceHeader."KVSPSAJob No.", Enum::HISAuditDocumentType::"Posted Sales Invoice", SalesInvoiceHeader."No.", DateBegin, AuditHeader, ContactNo, AuditSequenceSetup);
                     end;
                 end;
             until SalesInvoiceHeader.Next(-1) = 0;
@@ -1403,6 +1427,10 @@ codeunit 50055 "HISNew Audit Management"
             Enum::HISAuditDocumentType::Quote:
                 SalesHeader.SetRange("Document Type", Enum::"Sales Document Type"::Quote);
         end;
+
+        if AuditType."By Responsibility Center" then
+            if AuditSequenceSetup."Responsibility Center" <> '' then
+                SalesHeader.SetRange("Responsibility Center", AuditSequenceSetup."Responsibility Center");
 
         if AuditType."Document No. Filter" <> '' then
             SalesHeader.SetFilter("No.", AuditType."Document No. Filter");
@@ -1480,7 +1508,7 @@ codeunit 50055 "HISNew Audit Management"
                                     CreateAudit := false;
                         end;
                         if CreateAudit then
-                            CheckAndInsertToDo(AuditType, AuditReference, SalesHeader."KVSPSAJob No.", AuditType."Document Type", SalesHeader."No.", DateBegin, AuditHeader, ContactNo);
+                            CheckAndInsertToDo(AuditType, AuditReference, SalesHeader."KVSPSAJob No.", AuditType."Document Type", SalesHeader."No.", DateBegin, AuditHeader, ContactNo, AuditSequenceSetup);
                     end;
                 end;
             until SalesHeader.Next(-1) = 0;
@@ -1498,6 +1526,10 @@ codeunit 50055 "HISNew Audit Management"
         DateBegin := CalculateBeginDate(AuditSequenceSetup, 0D);
         SalesShipmentHeader.Reset();
         SalesShipmentHeader.SetCurrentKey("Document Date");
+
+        if AuditType."By Responsibility Center" then
+            if AuditSequenceSetup."Responsibility Center" <> '' then
+                SalesShipmentHeader.SetRange("Responsibility Center", AuditSequenceSetup."Responsibility Center");
 
         if AuditType."Document No. Filter" <> '' then
             SalesShipmentHeader.SetFilter("No.", AuditType."Document No. Filter");
@@ -1574,7 +1606,7 @@ codeunit 50055 "HISNew Audit Management"
                                     CreateAudit := false;
                         end; // CASE
                         if CreateAudit then
-                            CheckAndInsertToDo(AuditType, AuditReference, SalesShipmentHeader."KVSPSAJob No.", AuditType."Document Type", SalesShipmentHeader."No.", DateBegin, AuditHeader, ContactNo);
+                            CheckAndInsertToDo(AuditType, AuditReference, SalesShipmentHeader."KVSPSAJob No.", AuditType."Document Type", SalesShipmentHeader."No.", DateBegin, AuditHeader, ContactNo, AuditSequenceSetup);
                     end;
                 end;
 #pragma warning disable AA0181
@@ -1646,10 +1678,9 @@ codeunit 50055 "HISNew Audit Management"
         exit(MyDate);
     end;
 
-    local procedure InsertTempAudit(AuditType: Record "HISAudit Type"; AuditReferenceNo: Code[20]; JobNo: Code[20]; AuditDocumentType: Enum HISAuditDocumentType; DocumentNo: Code[20]; Date: Date; var TempAuditHeader: Record "HISAudit Header" temporary; ContNo: Code[20])
+    local procedure InsertTempAudit(AuditType: Record "HISAudit Type"; AuditReferenceNo: Code[20]; JobNo: Code[20]; AuditDocumentType: Enum HISAuditDocumentType; DocumentNo: Code[20]; Date: Date; var TempAuditHeader: Record "HISAudit Header" temporary; ContNo: Code[20]; AuditSequenceSetup: Record "HISAudit Sequence Setup")
     var
         Customer: Record Customer;
-        TempAuditSequenceSetup: Record "HISAudit Sequence Setup" temporary;
         Job: Record Job;
         Vendor: Record Vendor;
         EntryNo: Integer;
@@ -1665,6 +1696,7 @@ codeunit 50055 "HISNew Audit Management"
         TempAuditHeader."Audit Type Code" := AuditType.Code;
         TempAuditHeader.Validate("Audit Reference", AuditReferenceNo);
         TempAuditHeader.Validate("Contact No.", ContNo);
+        TempAuditHeader."Responsibility Center" := AuditSequenceSetup."Responsibility Center";
 
         case AuditType.Type of
             Enum::HISAuditType::Customer:
@@ -1688,7 +1720,6 @@ codeunit 50055 "HISNew Audit Management"
             if Job.HISLost then
                 TempAuditHeader."Job Status" := enum::HISAuditJobStatus::Lost;
             TempAuditHeader.Validate("Job No.", JobNo);
-            TempAuditSequenceSetup.Init();
             if AuditType."Job Audit" then
                 TempAuditHeader."Document Date" := GetJobDate(Job, AuditType);
             TempAuditHeader.Amount := Job."HISQuote Value (LCY)";
@@ -1711,85 +1742,95 @@ codeunit 50055 "HISNew Audit Management"
         TempVendorAmount: Record Vendor temporary;
         Counter: Integer;
         StartDate: DateTime;
-        MaxAmount: Decimal;
-        MaxVendorNo: Code[20];
         HalfYearStartDate: Date;
+        Dialog: Dialog;
+        DialogLabel1: Label 'Responsibility Center #########1 Vendor ###############2';
+        DialogLabel2: Label 'Sorting Vendor #############1';
     begin
         TempVendor.Reset();
         TempVendor.DeleteAll();
         HalfYearStartDate := CalcDate('<-6M>', WorkDate());
+
         if ResponsibilityCenter.FindSet() then
             repeat
                 TempVendorAmount.Reset();
                 TempVendorAmount.DeleteAll();
+                PurchInvHeader.Reset();
                 PurchInvHeader.SetRange("Responsibility Center", ResponsibilityCenter.Code);
                 PurchInvHeader.SetFilter("Posting Date", '%1..', HalfYearStartDate);
-                if PurchInvHeader.FindSet() then
+                if PurchInvHeader.FindSet() then begin
+                    Dialog.Open(DialogLabel1);
                     repeat
+                        Dialog.Update(1, ResponsibilityCenter.Code);
+                        Dialog.Update(2, PurchInvHeader."Buy-from Vendor No.");
                         PurchInvHeader.CalcFields("Amount Including VAT");
                         if TempVendorAmount.Get(PurchInvHeader."Buy-from Vendor No.") then begin
-                            TempVendorAmount."Purchases (LCY)" += PurchInvHeader."Amount Including VAT";
+                            TempVendorAmount."HISTemp Purchases Amount" += PurchInvHeader."Amount Including VAT";
                             TempVendorAmount.Modify();
                         end else
                             if Vendor.Get(PurchInvHeader."Buy-from Vendor No.") then begin
                                 TempVendorAmount := Vendor;
-                                TempVendorAmount."Purchases (LCY)" := PurchInvHeader."Amount Including VAT";
+                                TempVendorAmount."HISTemp Purchases Amount" := PurchInvHeader."Amount Including VAT";
                                 TempVendorAmount.Insert();
                             end;
                     until PurchInvHeader.Next() = 0;
+                    Dialog.Close();
+                end;
+                TempVendorAmount.Reset();
+                TempVendorAmount.SetCurrentKey("HISTemp Purchases Amount");
+                TempVendorAmount.Ascending(false);
                 Counter := 0;
-                repeat
-                    TempVendorAmount.Reset();
-                    MaxAmount := 0;
-                    MaxVendorNo := '';
-                    if TempVendorAmount.FindSet() then
-                        repeat
-                            if TempVendorAmount."Purchases (LCY)" > MaxAmount then begin
-                                MaxAmount := TempVendorAmount."Purchases (LCY)";
-                                MaxVendorNo := TempVendorAmount."No.";
-                            end;
-                        until TempVendorAmount.Next() = 0;
-                    if MaxVendorNo <> '' then begin
-                        if TempVendorAmount.Get(MaxVendorNo) then
-                            Counter += 1;
+                if TempVendorAmount.FindSet() then begin
+                    Dialog.Open(DialogLabel2);
+                    repeat
+                        Dialog.Update(1, TempVendorAmount."No.");
+                        Counter += 1;
                         if Counter <= 20 then
                             if not TempVendor.Get(TempVendorAmount."No.") then begin
                                 TempVendor := TempVendorAmount;
                                 TempVendor.Insert();
                             end;
-                        TempVendorAmount.Delete();
-                    end;
-                until (Counter >= 20) or TempVendorAmount.IsEmpty;
+                    until (TempVendorAmount.Next() = 0) or (Counter >= 20);
+                    Dialog.Close();
+                end;
             until ResponsibilityCenter.Next() = 0;
-        Vendor.Reset();
-        Vendor.SetRange("HISstrategically relevant", true);
-        if Vendor.FindSet() then
-            repeat
-                if not TempVendor.Get(Vendor."No.") then begin
-                    TempVendor := Vendor;
-                    TempVendor.Insert();
-                end;
-            until Vendor.Next() = 0;
-        if Date2DMY(WorkDate(), 2) <= 6 then
-            StartDate := CreateDateTime(DMY2Date(1, 1, Date2DMY(WorkDate(), 3)), 0T)
-        else
-            StartDate := CreateDateTime(DMY2Date(1, 7, Date2DMY(WorkDate(), 3)), 0T);
-        Vendor.Reset();
-        Vendor.Setfilter(SystemCreatedAt, '%1..', StartDate);
-        if Vendor.FindSet() then
-            repeat
-                if not TempVendor.Get(Vendor."No.") then begin
-                    TempVendor := Vendor;
-                    TempVendor.Insert();
-                end;
-            until Vendor.Next() = 0;
+
+        if Confirm('Strategisch relevante Kreditoren hinzufügen?', true) then begin
+            Vendor.Reset();
+            Vendor.SetRange("HISstrategically relevant", true);
+            if Vendor.FindSet() then
+                repeat
+                    if not TempVendor.Get(Vendor."No.") then begin
+                        TempVendor := Vendor;
+                        TempVendor.Insert();
+                    end;
+                until Vendor.Next() = 0;
+        end;
+
+        if Confirm('Neu angelegte Kreditoren (aktuelles Halbjahr) hinzufügen?', true) then begin
+            if Date2DMY(WorkDate(), 2) <= 6 then
+                StartDate := CreateDateTime(DMY2Date(1, 1, Date2DMY(WorkDate(), 3)), 0T)
+            else
+                StartDate := CreateDateTime(DMY2Date(1, 7, Date2DMY(WorkDate(), 3)), 0T);
+            Vendor.Reset();
+            Vendor.SetFilter(SystemCreatedAt, '%1..', StartDate);
+            if Vendor.FindSet() then
+                repeat
+                    if not TempVendor.Get(Vendor."No.") then begin
+                        TempVendor := Vendor;
+                        TempVendor.Insert();
+                    end;
+                until Vendor.Next() = 0;
+        end;
     end;
 
     internal procedure CreateTop20VendorSequences(AuditTypeCode: Code[20])
     var
         AuditSequenceSetup: Record "HISAudit Sequence Setup";
         AuditType: Record "HISAudit Type";
+        ResponsibilityCenter: Record "Responsibility Center";
         TempVendor: Record Vendor temporary;
+        TempVendorByResp: Record Vendor temporary;
         ConfirmDeleteQst: Label 'Vorhandene Audit-Sequenzen für Audit-Typ %1 löschen?';
         StartDate: Date;
         EndDate: Date;
@@ -1809,50 +1850,73 @@ codeunit 50055 "HISNew Audit Management"
             EndDate := DMY2Date(31, 12, Date2DMY(WorkDate(), 3));
         end;
         GetTop20VendorsByResponsibility(TempVendor);
-        if TempVendor.FindSet() then
+
+        // Erstelle Sequenzen pro Kreditor und Responsibility Center
+        if ResponsibilityCenter.FindSet() then
             repeat
-                AuditSequenceSetup.Init();
-                AuditSequenceSetup."Audit Type" := AuditType.Type;
-                AuditSequenceSetup."Audit Type Code" := AuditTypeCode;
-                AuditSequenceSetup."Audit Reference" := TempVendor."No.";
-                AuditSequenceSetup.Validate("Audit Reference");
-                AuditSequenceSetup."Starting Date" := StartDate;
-                AuditSequenceSetup."Ending Date" := EndDate;
-                AuditSequenceSetup.Insert();
-            until TempVendor.Next() = 0;
+                TempVendorByResp.Reset();
+                TempVendorByResp.DeleteAll();
+                GetTop20VendorsForResponsibility(ResponsibilityCenter.Code, TempVendorByResp);
+                if TempVendorByResp.FindSet() then
+                    repeat
+                        AuditSequenceSetup.Init();
+                        AuditSequenceSetup."Audit Type" := AuditType.Type;
+                        AuditSequenceSetup."Audit Type Code" := AuditTypeCode;
+                        AuditSequenceSetup."Audit Reference" := TempVendorByResp."No.";
+                        AuditSequenceSetup."Responsibility Center" := ResponsibilityCenter.Code;
+                        AuditSequenceSetup.Validate("Audit Reference");
+                        AuditSequenceSetup."Calculated Purchase Amount" := TempVendorByResp."HISTemp Purchases Amount";
+                        AuditSequenceSetup."Starting Date" := StartDate;
+                        AuditSequenceSetup."Ending Date" := EndDate;
+                        AuditSequenceSetup."Min. Net Amount" := 1000;
+                        AuditSequenceSetup.Insert();
+                    until TempVendorByResp.Next() = 0;
+            until ResponsibilityCenter.Next() = 0;
     end;
 
-    local procedure IsVendorInTop20(VendorNo: Code[20]; ResponsibilityCenter: Code[10]): Boolean
+    local procedure GetTop20VendorsForResponsibility(ResponsibilityCenterCode: Code[10]; var TempVendor: Record Vendor temporary)
     var
         Vendor: Record Vendor;
         PurchInvHeader: Record "Purch. Inv. Header";
         TempVendorAmount: Record Vendor temporary;
         Counter: Integer;
+        HalfYearStartDate: Date;
     begin
-        PurchInvHeader.SetRange("Responsibility Center", ResponsibilityCenter);
+        TempVendor.Reset();
+        TempVendor.DeleteAll();
+        HalfYearStartDate := CalcDate('<-6M>', WorkDate());
+
+        TempVendorAmount.Reset();
+        TempVendorAmount.DeleteAll();
+        PurchInvHeader.Reset();
+        PurchInvHeader.SetRange("Responsibility Center", ResponsibilityCenterCode);
+        PurchInvHeader.SetFilter("Posting Date", '%1..', HalfYearStartDate);
         if PurchInvHeader.FindSet() then
             repeat
                 PurchInvHeader.CalcFields("Amount Including VAT");
                 if TempVendorAmount.Get(PurchInvHeader."Buy-from Vendor No.") then begin
-                    TempVendorAmount."Purchases (LCY)" += PurchInvHeader."Amount Including VAT";
+                    TempVendorAmount."HISTemp Purchases Amount" += PurchInvHeader."Amount Including VAT";
                     TempVendorAmount.Modify();
                 end else
                     if Vendor.Get(PurchInvHeader."Buy-from Vendor No.") then begin
                         TempVendorAmount := Vendor;
-                        TempVendorAmount."Purchases (LCY)" := PurchInvHeader."Amount Including VAT";
+                        TempVendorAmount."HISTemp Purchases Amount" := PurchInvHeader."Amount Including VAT";
                         TempVendorAmount.Insert();
                     end;
             until PurchInvHeader.Next() = 0;
-        TempVendorAmount.SetCurrentKey("Purchases (LCY)");
+
+        TempVendorAmount.Reset();
+        TempVendorAmount.SetCurrentKey("HISTemp Purchases Amount");
         TempVendorAmount.Ascending(false);
         Counter := 0;
         if TempVendorAmount.FindSet() then
             repeat
                 Counter += 1;
-                if TempVendorAmount."No." = VendorNo then
-                    exit(Counter <= 20);
-            until TempVendorAmount.Next() = 0;
-        exit(false);
+                if Counter <= 20 then begin
+                    TempVendor := TempVendorAmount;
+                    TempVendor.Insert();
+                end;
+            until (TempVendorAmount.Next() = 0) or (Counter >= 20);
     end;
 
     local procedure FindPurchaseReferencesPostedInvTop20(var AuditHeader: Record "HISAudit Header" temporary; AuditType: Record "HISAudit Type"; AuditSequenceSetup: Record "HISAudit Sequence Setup")
@@ -1860,7 +1924,6 @@ codeunit 50055 "HISNew Audit Management"
         Contact: Record Contact;
         Job: Record Job;
         PurchInvHeader: Record "Purch. Inv. Header";
-        ResponsibilityCenter: Record "Responsibility Center";
         CreateAudit: Boolean;
         AuditReference, ContactNo : Code[20];
         DateBegin: Date;
@@ -1868,6 +1931,11 @@ codeunit 50055 "HISNew Audit Management"
         DateBegin := CalculateBeginDate(AuditSequenceSetup, 0D);
         PurchInvHeader.Reset();
         PurchInvHeader.SetCurrentKey("Document Date");
+
+        if AuditType."By Responsibility Center" then
+            if AuditSequenceSetup."Responsibility Center" <> '' then
+                PurchInvHeader.SetRange("Responsibility Center", AuditSequenceSetup."Responsibility Center");
+
         if AuditType."Purchase Order Type" <> '' then
             PurchInvHeader.SetRange(KVSKBAPurchaseOrderType, AuditType."Purchase Order Type");
         if AuditType."Document No. Filter" <> '' then
@@ -1880,80 +1948,70 @@ codeunit 50055 "HISNew Audit Management"
             PurchInvHeader.SetFilter("Document Date", GetFilterFromStartEndingDate(AuditSequenceSetup));
         if PurchInvHeader.FindLast() then
             repeat
-                CreateAudit := false;
-                if PurchInvHeader."Responsibility Center" <> '' then
-                    CreateAudit := IsVendorInTop20(PurchInvHeader."Buy-from Vendor No.", PurchInvHeader."Responsibility Center")
-                else
-                    if ResponsibilityCenter.FindSet() then
-                        repeat
-                            if IsVendorInTop20(PurchInvHeader."Buy-from Vendor No.", ResponsibilityCenter.Code) then
-                                CreateAudit := true;
-                        until (ResponsibilityCenter.Next() = 0) or CreateAudit;
+                CreateAudit := true;
+                AuditReference := '';
+                ContactNo := '';
+                if PurchInvHeader."KVSPSAJob No." = '' then
+                    PurchInvHeader."KVSPSAJob No." := PurchInvHeader."HISaWF - Project No.";
+                if AuditType."Job Date Reference" = Enum::HISAuditJobDateReference::" " then
+                    CreateAudit := PurchInvHeader."Document Date" >= CalculateDocDate(DateBegin, AuditType);
+                if CreateAudit then
+                    CheckJob(PurchInvHeader."KVSPSAJob No.", AuditType, true, AuditSequenceSetup, CreateAudit);
                 if CreateAudit then begin
-                    AuditReference := '';
-                    ContactNo := '';
-                    if PurchInvHeader."KVSPSAJob No." = '' then
-                        PurchInvHeader."KVSPSAJob No." := PurchInvHeader."HISaWF - Project No.";
-                    if AuditType."Job Date Reference" = Enum::HISAuditJobDateReference::" " then
-                        CreateAudit := PurchInvHeader."Document Date" >= CalculateDocDate(DateBegin, AuditType);
-                    if CreateAudit then
-                        CheckJob(PurchInvHeader."KVSPSAJob No.", AuditType, true, AuditSequenceSetup, CreateAudit);
-                    if CreateAudit then begin
-                        if not Contact.Get(PurchInvHeader."HISCompany Contact No.") then
-                            if not Contact.Get(PurchInvHeader."Buy-from Contact No.") then begin
-                                if not Contact.Get(FindContactByBusinessRelation(Enum::"Contact Business Relation Link To Table"::Vendor, PurchInvHeader."Buy-from Vendor No.")) then
-                                    if AuditType.Type = Enum::HISAuditType::Contact then
-                                        CreateAudit := false;
-                            end else
-                                GetCompanyContact(Contact);
-                        ContactNo := Contact."No.";
-                        PurchInvHeader."HISCompany Contact No." := Contact."No.";
-                    end;
-                    if CreateAudit then
-                        if AuditType."Profile Questionnaire Code" <> '' then
-                            CreateAudit := CheckProfileQuest(AuditType."Profile Questionnaire Code", ContactNo);
-                    PurchInvHeader.CalcFields(Amount);
-                    if CreateAudit then
-                        if PurchInvHeader.Amount < AuditSequenceSetup."Min. Net Amount" then
-                            CreateAudit := false;
-                    if CreateAudit then
-                        CreateAudit := CheckWorkPackageFilterPurchInv(PurchInvHeader, AuditType.Code);
-                    if CreateAudit then begin
-                        case AuditType.Type of
-                            Enum::HISAuditType::Contact:
-                                begin
-                                    if AuditSequenceSetup."Audit Reference" <> '' then
-                                        if Contact."No." <> AuditSequenceSetup."Audit Reference" then
-                                            CreateAudit := false;
-                                    if CreateAudit then
-                                        AuditReference := Contact."No.";
-                                end;
-                            Enum::HISAuditType::Vendor:
-                                begin
-                                    if AuditSequenceSetup."Audit Reference" <> '' then
-                                        if PurchInvHeader."Buy-from Vendor No." <> AuditSequenceSetup."Audit Reference" then
-                                            CreateAudit := false;
-                                    if CreateAudit then
-                                        AuditReference := PurchInvHeader."Buy-from Vendor No.";
-                                end;
-                            Enum::HISAuditType::Job:
-                                if PurchInvHeader."KVSPSAJob No." <> '' then begin
-                                    AuditReference := PurchInvHeader."KVSPSAJob No.";
-                                    Job.Get(PurchInvHeader."KVSPSAJob No.");
-                                    if (not AuditType.IgnoreJobStatus) or (AuditType."Job Status" <> enum::HISAuditJobStatus::NotAvail) then begin
-                                        if AuditType."Job Status" = enum::HISAuditJobStatus::Lost then
-                                            if not Job.HISLost then
-                                                CreateAudit := false;
-                                        if CreateAudit then
-                                            if Job.Status <> AuditType."Job Status" then
-                                                CreateAudit := false;
-                                    end;
-                                end else
+                    if not Contact.Get(PurchInvHeader."HISCompany Contact No.") then
+                        if not Contact.Get(PurchInvHeader."Buy-from Contact No.") then begin
+                            if not Contact.Get(FindContactByBusinessRelation(Enum::"Contact Business Relation Link To Table"::Vendor, PurchInvHeader."Buy-from Vendor No.")) then
+                                if AuditType.Type = Enum::HISAuditType::Contact then
                                     CreateAudit := false;
-                        end;
-                        if CreateAudit then
-                            CheckAndInsertToDo(AuditType, AuditReference, PurchInvHeader."KVSPSAJob No.", Enum::HISAuditDocumentType::"Posted Purch. Invoice", PurchInvHeader."No.", DateBegin, AuditHeader, ContactNo);
+                        end else
+                            GetCompanyContact(Contact);
+                    ContactNo := Contact."No.";
+                    PurchInvHeader."HISCompany Contact No." := Contact."No.";
+                end;
+                if CreateAudit then
+                    if AuditType."Profile Questionnaire Code" <> '' then
+                        CreateAudit := CheckProfileQuest(AuditType."Profile Questionnaire Code", ContactNo);
+                PurchInvHeader.CalcFields(Amount);
+                if CreateAudit then
+                    if PurchInvHeader.Amount < AuditSequenceSetup."Min. Net Amount" then
+                        CreateAudit := false;
+                if CreateAudit then
+                    CreateAudit := CheckWorkPackageFilterPurchInv(PurchInvHeader, AuditType.Code);
+                if CreateAudit then begin
+                    case AuditType.Type of
+                        Enum::HISAuditType::Contact:
+                            begin
+                                if AuditSequenceSetup."Audit Reference" <> '' then
+                                    if Contact."No." <> AuditSequenceSetup."Audit Reference" then
+                                        CreateAudit := false;
+                                if CreateAudit then
+                                    AuditReference := Contact."No.";
+                            end;
+                        Enum::HISAuditType::Vendor:
+                            begin
+                                if AuditSequenceSetup."Audit Reference" <> '' then
+                                    if PurchInvHeader."Buy-from Vendor No." <> AuditSequenceSetup."Audit Reference" then
+                                        CreateAudit := false;
+                                if CreateAudit then
+                                    AuditReference := PurchInvHeader."Buy-from Vendor No.";
+                            end;
+                        Enum::HISAuditType::Job:
+                            if PurchInvHeader."KVSPSAJob No." <> '' then begin
+                                AuditReference := PurchInvHeader."KVSPSAJob No.";
+                                Job.Get(PurchInvHeader."KVSPSAJob No.");
+                                if (not AuditType.IgnoreJobStatus) or (AuditType."Job Status" <> enum::HISAuditJobStatus::NotAvail) then begin
+                                    if AuditType."Job Status" = enum::HISAuditJobStatus::Lost then
+                                        if not Job.HISLost then
+                                            CreateAudit := false;
+                                    if CreateAudit then
+                                        if Job.Status <> AuditType."Job Status" then
+                                            CreateAudit := false;
+                                end;
+                            end else
+                                CreateAudit := false;
                     end;
+                    if CreateAudit then
+                        CheckAndInsertToDo(AuditType, AuditReference, PurchInvHeader."KVSPSAJob No.", Enum::HISAuditDocumentType::"Posted Purch. Invoice", PurchInvHeader."No.", DateBegin, AuditHeader, ContactNo, AuditSequenceSetup);
                 end;
             until PurchInvHeader.Next(-1) = 0;
     end;
