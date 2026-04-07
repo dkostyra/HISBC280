@@ -4,6 +4,8 @@
 // Date        Dev     Ticket      Description
 // ---------------------------------------------------------------
 // 2026-01-22  AnMa    200174764   Process revisions and new features (Save Request/ Response to File)
+// 2026-03-30  AnMa    200183036   neue Logik erneutes Sperren eines zuvor freigegebenen Eintrages
+
 codeunit 50210 HISZerberusSanctionCheckMgt
 {
 #pragma warning disable AA0139
@@ -685,11 +687,19 @@ codeunit 50210 HISZerberusSanctionCheckMgt
                 'OKAY':
                     begin
                         SanctionDataProtocolLoc.Validate("Status Address Check Zerberus", SanctionDataProtocolLoc."Status Address Check Zerberus"::OKAY);
+                        // Start HIS Ticket#200183036
+                        // Zwischenspeichern vor ProcessResponse 
+                        SanctionDataProtocolLoc.Modify(false);
+                        // Stop HIS Ticket#200183036
                         ProcessPositiveResponse(SanctionDataProtocolLoc."Transaction No.", SanctionDataProtocolLoc.Type, SanctionDataProtocolLoc."No.");
                     end;
                 'SUSPECT':
                     begin
                         SanctionDataProtocolLoc.Validate("Status Address Check Zerberus", SanctionDataProtocolLoc."Status Address Check Zerberus"::SUSPECT);
+                        // Start HIS Ticket#200183036
+                        // Zwischenspeichern vor ProcessResponse
+                        SanctionDataProtocolLoc.Modify(false);
+                        // Stop HIS Ticket#200183036
                         // ProcessNegativeResponse(SanctionDataProtocolLoc."Transaction No.",SanctionDataProtocolLoc.Type,SanctionDataProtocolLoc."No.")
                         ProcessNegativeResponse(SanctionDataProtocolLoc);
                     end;
@@ -715,6 +725,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
             SanctionDataProtocolLoc.Status := SanctionDataProtocolLoc.Status::Complete;
             SanctionDataProtocolLoc.Duration := CreateDateTime(Today, Time) - StartDateTime;
             SanctionDataProtocolLoc.Modify(false);
+
         until TempItemXMLBufferLoc.Next() = 0;
         Commit();
     end;
@@ -813,11 +824,8 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         CurrXmlDocument.WriteTo(RequestXmlText);
         SOAPWebServiceRequestMgt.AddBody(RequestXmlText, 'application/xml');
 
-        if SAPInterfaceSetup."Save Response in Database" then begin
-            SanctionDataProtocol."Sanction Check Request".CreateOutStream(RequestOutStream);
-            CurrXmlDocument.WriteTo(RequestOutStream);
-            SanctionDataProtocol.Modify();
-        end;
+        if SAPInterfaceSetup."Save Response in Database" then
+            SaveRequestToDatabase(SanctionDataProtocol, CurrXmlDocument);
 
         SOAPWebServiceRequestMgt.Send(false, 300000);
         SOAPWebServiceRequestMgt.GetResponseContentAsStream(ResponseInStream);
@@ -825,11 +833,8 @@ codeunit 50210 HISZerberusSanctionCheckMgt
         TempXMLBuffer.DeleteAll();
         TempXMLBuffer.LoadFromStream(ResponseInStream);
 
-        if SAPInterfaceSetup."Save Response in Database" then begin
-            SanctionDataProtocol."Sanction Check Response".CreateOutStream(ResponseOutStream);
-            CopyStream(ResponseOutStream, ResponseInStream);
-            SanctionDataProtocol.Modify();
-        end;
+        if SAPInterfaceSetup."Save Response in Database" then
+            SaveResponseToDatabase(SanctionDataProtocol, ResponseInStream);
     end;
 
     local procedure SkipSanctionCheckForSuspectRecord(var DataProtocolVar: Record "HISSanction Data Protocol"): Boolean
@@ -854,7 +859,7 @@ codeunit 50210 HISZerberusSanctionCheckMgt
             SanctionDataProtocolLoc.SetRange("Status Address Check Zerberus", SanctionDataProtocolLoc."Status Address Check Zerberus"::SUSPECT);
             // ...and record released manually
             SanctionDataProtocolLoc.SetRange("Release given", true);
-            if not SanctionDataProtocolLoc.IsEmpty then
+            if Not (SanctionDataProtocolLoc.IsEmpty()) then
                 exit(true);
         end;
         exit(false);
@@ -905,6 +910,25 @@ codeunit 50210 HISZerberusSanctionCheckMgt
                 OutputText += Format(CurrentChar);
         end;
         exit(OutputText);
+    end;
+
+    // Ticket
+    local procedure SaveRequestToDatabase(var SanctionDataProtocol: Record "HISSanction Data Protocol"; var CurrXmlDocument: XmlDocument)
+    var
+        RequestOutStream: OutStream;
+    begin
+        SanctionDataProtocol."Sanction Check Request".CreateOutStream(RequestOutStream);
+        CurrXmlDocument.WriteTo(RequestOutStream);
+        SanctionDataProtocol.Modify();
+    end;
+
+    local procedure SaveResponseToDatabase(var SanctionDataProtocol: Record "HISSanction Data Protocol"; var ResponseInStream: InStream)
+    var
+        ResponseOutStream: OutStream;
+    begin
+        SanctionDataProtocol."Sanction Check Response".CreateOutStream(ResponseOutStream);
+        CopyStream(ResponseOutStream, ResponseInStream);
+        SanctionDataProtocol.Modify();
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSKBAMandatoryFieldsLib, OnBeforeSetCustBlockedWhenMaintenanceComplete, '', false, false)]
