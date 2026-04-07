@@ -2,13 +2,9 @@ pageextension 50136 HISCEMExpenseManagementSetup extends "CEM Expense Management
 {
     layout
     {
-        addlast(content)
+        addlast(PerDiem)
         {
-            group(HISPerDiem)
-            {
-                Caption = 'Per Diem';
-                field(HISPayTypeExpenseAllowance; Rec.HISPayTypeExpenseAllowance) { ApplicationArea = All; }
-            }
+            field(HISPayTypeExpenseAllowance; Rec.HISPayTypeExpenseAllowance) { ApplicationArea = All; }
         }
     }
 }
