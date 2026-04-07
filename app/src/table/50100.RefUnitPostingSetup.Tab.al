@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-04-02  AnMa    200183583    Feld "Refernce Unit Code" au 20 verlängert
+
 table 50100 HISRefUnitPostingSetup
 {
     Caption = 'Ref. Unit Posting Setup';
@@ -8,7 +15,7 @@ table 50100 HISRefUnitPostingSetup
 
     fields
     {
-        field(1; "Reference Unit Code"; Code[10])
+        field(1; "Reference Unit Code"; Code[20]) //HIS Ticket#200183583
         {
             Caption = 'Reference Unit Code';
             NotBlank = true;
