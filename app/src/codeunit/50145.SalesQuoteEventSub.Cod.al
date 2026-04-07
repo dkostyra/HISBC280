@@ -5,6 +5,7 @@
 // ---------------------------------------------------------------
 // 2026-02-05  AnMa    200171322   Print "non-binding", if "Quote Valid Until Date" is empty
 // 2026-02-18  AnMa    200179919   Change Caption "VAT Registration No."
+// 2026-04-02  AnMa    200183433   Anrede in Angebotsvortext über Platzhalter 
 
 codeunit 50145 HISSalesQuoteEventSub
 {
@@ -20,7 +21,6 @@ codeunit 50145 HISSalesQuoteEventSub
         NonBindingCaption: Label 'non-binding', Comment = 'freibleibend';
 
     // Document Header 
-
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesQuote, OnBeforeAddDocHeader, '', false, false)]
     local procedure OnBeforeAddDocHeader(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var DocumentHeader: Record "Sales Header"; var MasterDoc: Codeunit "KVSKBAMasterDoc")
     begin
@@ -40,7 +40,6 @@ codeunit 50145 HISSalesQuoteEventSub
     end;
 
     // Document Lines
-
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesQuote, OnBeforeAddDocumentLine, '', false, false)]
     local procedure OnBeforeAddDocumentLine(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Sales Header"; var DocumentLine: Record "Sales Line"; var MasterDoc: Codeunit KVSKBAMasterDoc)
     begin
@@ -57,7 +56,6 @@ codeunit 50145 HISSalesQuoteEventSub
         end; //case
     end;
 
-
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesQuote, OnAfterAddDocumentLine, '', false, false)]
     local procedure OnAfterAddDocumentLine(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Sales Header"; var DocumentLine: Record "Sales Line"; var MasterDoc: Codeunit KVSKBAMasterDoc)
     begin
@@ -70,7 +68,6 @@ codeunit 50145 HISSalesQuoteEventSub
     end;
 
     // Document Footer
-
     [EventSubscriber(ObjectType::Report, Report::KVSKBASalesQuote, OnDocFooterFinished, '', false, false)]
     local procedure OnDocFooterFinished(var DocumentHeaderBuffer: Record "KVSKBADocumentHeaderBuffer" temporary; var MasterDoc: Codeunit "KVSKBAMasterDoc")
     begin
@@ -78,9 +75,7 @@ codeunit 50145 HISSalesQuoteEventSub
         HISMasterDocReportMgt.AddCertificatePicture(DocumentHeaderBuffer, MasterDoc)
     end;
 
-
     // Local functions
-
     local procedure CreateDocumentHeadingHIS(var TempDocHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocHeader: Record "Sales Header"; var MasterDoc: Codeunit KVSKBAMasterDoc)
     var
         TempDocHdgBuffer: Record KVSKBADocumentHeadingBuffer temporary;
@@ -187,8 +182,85 @@ codeunit 50145 HISSalesQuoteEventSub
                         NonBindingCaption, TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '')
             end;
         // Stop HIS Ticket#200171322 
+
+        // Start HIS Ticket#200183433
+        AddDocumentText(TempDocHeaderBuffer, DocHeader, KVSKBATextPosition::"Previous Text", MasterDoc);
+        // Stop HIS Ticket#200183433
     end;
 
+    // Start HIS Ticket#200183433
+    local procedure AddDocumentText(var TempDocHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocHeader: Record "Sales Header"; TextPosition: Enum KVSKBATextPosition; var MasterDoc: Codeunit KVSKBAMasterDoc)
+    var
+        DocumentTextRec: Record KVSKBASalesDocumentText;
+        TempDocLineFormat: Record KVSKBADocumentLineFormat temporary;
+        TextBuffer: Text;
+        LineCounter: Integer;
+        DocumentText: Text;
+        DocumentTextBlob: Text;
+    begin
+        TextBuffer := '';
+        LineCounter := 0;
+
+        DocumentTextRec.SetRange("Document Type", DocHeader."Document Type");
+        DocumentTextRec.SetRange("Document No.", DocHeader."No.");
+        DocumentTextRec.SetRange(Position, TextPosition);
+        DocumentTextRec.SetRange("Document Line No.", 0);
+        DocumentTextRec.SetRange("Quote Print", true);
+
+        if DocumentTextRec.FindSet(false) then
+            repeat
+                LineCounter += 1;
+                if TextPosition = TextPosition::"Previous Text" then begin
+                    DocumentText := DocumentTextRec.Text.Replace('%Anrede%', GetFormalSalutation(DocHeader));
+                    DocumentTextBlob := DocumentTextRec.GetBlobText().Replace('%Anrede%', GetFormalSalutation(DocHeader));
+                    MasterDoc.CheckAndAddDocTextBuffer
+                    (
+                        TempDocHeaderBuffer, KVSKBADocumentLineType::DocHeaderLine,
+                        TempDocLineFormat.GetLineFormatDefault(TempDocHeaderBuffer."Report ID", KVSKBADocumentLineType::DocHeaderLine),
+                        TextBuffer, DocumentText, DocumentTextBlob, (LineCounter = DocumentTextRec.Count()), (DocumentTextRec.Separator <> DocumentTextRec.Separator::Space), (DocumentTextRec."Formatted Text".HasValue()))
+                end else
+                    MasterDoc.CheckAndAddDocTextBuffer
+                    (
+                        TempDocHeaderBuffer, KVSKBADocumentLineType::DocFooterLine,
+                        TempDocLineFormat.GetLineFormatDefault(TempDocHeaderBuffer."Report ID", KVSKBADocumentLineType::DocFooterLine),
+                        TextBuffer, DocumentTextRec.Text, DocumentTextRec.GetBlobText(), (LineCounter = DocumentTextRec.Count()), (DocumentTextRec.Separator <> DocumentTextRec.Separator::Space), (DocumentTextRec."Formatted Text".HasValue()));
+            until DocumentTextRec.Next() = 0;
+    end;
+    // Stop HIS Ticket#200183433
+
+    // Start HIS Ticket#200183433
+    local procedure GetFormalSalutation(SalesHeader: Record "Sales Header"): Text
+    var
+        Contact: Record Contact;
+        SalutationType: Enum "Salutation Formula Salutation Type";
+        ContactNo: Code[20];
+    begin
+        if SalesHeader."Sell-to Contact No." <> '' then
+            ContactNo := SalesHeader."Sell-to Contact No."
+        else
+            ContactNo := SalesHeader."Bill-to Contact No.";
+
+        if ContactNo = '' then
+            exit('');
+
+        if not Contact.Get(ContactNo) then
+            exit('');
+
+        if Contact."Salutation Code" = '' then
+            exit('');
+
+        exit(Contact.GetSalutation(SalutationType::Formal, SalesHeader."Language Code"));
+    end;
+    // Stop HIS Ticket#200183433
+
+    // Start HIS Ticket#200183433
+    // Standard-Textfunktion skippen
+    [EventSubscriber(ObjectType::Report, Report::KVSKBASalesQuote, OnPreDataItemDocHeaderText, '', false, false)]
+    local procedure KVSKBASalesQuote_OnPreDataItemDocHeaderText(var Sender: Report KVSKBASalesQuote; var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var isHandled: Boolean; var DocumentHeader: Record "Sales Header"; var MasterDoc: Codeunit KVSKBAMasterDoc)
+    begin
+        isHandled := true;
+    end;
+    // Stop HIS Ticket#200183433
 
     local procedure HideBundleComponent(DocumentLine: Record "Sales Line"): Boolean
     var
