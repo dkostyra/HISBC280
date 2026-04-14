@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-03-25  AnMa    200152384   Vorgabewert für Feld "Verwendung der Lagerortadresse" aus Projekt Einrichtung
+
 pageextension 50262 HISPSACreatePurchaseDocFromPSP extends KVSPSACreatePurchaseDocFromPSP
 {
     layout
@@ -79,8 +86,17 @@ pageextension 50262 HISPSACreatePurchaseDocFromPSP extends KVSPSACreatePurchaseD
     }
 
     trigger OnOpenPage()
+    var
+        JobSetup: Record "Jobs Setup";
     begin
         Rec.SetFilter("No.", '<>%1', '');
+
+        // Start HIS Ticket#200152384
+        JobSetup.Get();
+
+        if JobSetup."HISUse Ship-to Location Addr." then
+            GlobalCreateJobPurchParameters."Ship-To Location Address" := JobSetup."HISUse Ship-to Location Addr.";
+        // Stop HIS Ticket#200152384            
     end;
 
     trigger OnAfterGetRecord()
