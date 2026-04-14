@@ -13,7 +13,6 @@ codeunit 50202 "HISSAP Payroll Data Management"
         LineNo: Integer;
         C_PmtFrom: Label 'Payment from:';
         C_RefundFrom: Label 'Refund from: ';
-        sadfd: Page "Requests to Approve";
     begin
         OPplusPmtSetup.Get();
         SAPInterfaceSetup.Get();
