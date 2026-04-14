@@ -301,7 +301,7 @@ codeunit 50202 "HISSAP Payroll Data Management"
 
         if HoursThisDay = 24 then begin
             DailyMealAllowance := PerDiemRate."Daily Meal Allowance";
-            TaxableDailyMealAllowance := PerDiemRate."Taxable F/L Day Meal Allowance";
+            TaxableDailyMealAllowance := PerDiemRate."Taxable Daily Meal Allowance";
         end else
             if HoursThisDay >= PerDiemRate."First/Last Day Minimum Stay" then begin
                 DailyMealAllowance := PerDiemRate."First/Last Day Meal Allowance";
@@ -349,7 +349,7 @@ codeunit 50202 "HISSAP Payroll Data Management"
     local procedure CalculateDeduction(MealPaidByEmployee: Boolean; ValueOfCurrentMeal: Decimal; MealDeduction: Decimal): Decimal
     begin
         if MealPaidByEmployee then
-            exit(0); // No deduction if employee paid for the meal themself
+            exit(MealDeduction); // No deduction if employee paid for the meal themself
 
         exit(MealDeduction + ValueOfCurrentMeal);
     end;
