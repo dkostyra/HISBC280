@@ -19278,11 +19278,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISCDCTemplateFieldCard - Control HISKVSCompareValues - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 107361615 - Control 1083732972 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 158697065">
-          <source>Per Diem</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISCEMExpenseManagementSetup - Control HISPerDiem - Property Caption</note>
-        </trans-unit>
         <trans-unit id="PageExtension 1553394559 - Control 1313764502 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3105459369">
           <source>Blocked</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -20167,6 +20162,16 @@
           <source>Excel Export</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobEvalTemplateList - Action HISExcelExport - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1659438416 - Control 364500731 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2914051234">
+          <source>Job Order Value</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobFactBox - Control HISOrderValueToProject - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1659438416 - Control 1374429703 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2914051234">
+          <source>Job Quote Value</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobFactBox - Control HISQuoteValueToProject - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1378467306 - Action 1646362545 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 536433001">
           <source>Insert PSP Template for Steps</source>
@@ -23097,6 +23102,11 @@
           <source>Use HLG Job Fields</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISUse HLG Job Fields - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2326893307 - Field 2984447415 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
+          <source>Use Ship-to Location Address (Purchase)</source>
+          <note from="Developer" annotates="general" priority="2">Verwendung der Lagerortadresse (Einkauf)</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISUse Ship-to Location Addr. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2326893307 - Field 3476547813 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
           <source>Use Job Salesperson for Sales Documents</source>
