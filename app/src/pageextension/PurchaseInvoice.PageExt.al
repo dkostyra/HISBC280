@@ -1,3 +1,9 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-04-09  200181063  AnMa    neues Feld "On Hold (UserID)"
 pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
 {
     layout
@@ -19,6 +25,15 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
                 Visible = GlobalUseFinishEntry;
             }
         }
+        // Start HIS Ticket#200181063
+        addafter("On Hold")
+        {
+            field(HISOnHoldUserID; Rec.HISOnHoldUserID)
+            {
+                ApplicationArea = All;
+            }
+        }
+        // Stop HIS Ticket#200181063
         addafter("Job Queue Status")
         {
             field("HISCalc. Order No."; Rec."HISCalc. Order No.") { ApplicationArea = All; }
