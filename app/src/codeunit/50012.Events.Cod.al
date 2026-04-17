@@ -5,6 +5,7 @@
 // ---------------------------------------------------------------
 // 2026-02-11  AnMa    200173512   Bestellnummern für Projektposten/Anzahlungsprojektposten
 // 2026-02-26  AnMa    200180866   Feld "Approved On" -> Eingabe in "Von Summe" auf Zeilen bis nächste "Bis Summe" übertragen
+// 2026-04-13  AnMa    200179918   In Projekt Feld "Payment Terms Code" nicht vom Debitor übersteuern
 
 codeunit 50012 "HIS Events"
 {
@@ -16,7 +17,6 @@ codeunit 50012 "HIS Events"
         tabledata "Job Ledger Entry" = M,
         tabledata "aWF - Time of Absence" = R,
         tabledata "KVSADVAdvanceJobLedgerEntry" = M;
-
 
     local procedure GetLastAbsenceReplacement(var NewTimeOfAbsenceVar: Record "aWF - Time of Absence")
     var
@@ -638,4 +638,14 @@ codeunit 50012 "HIS Events"
         end;
     end;
     // Stop HIS Ticket#200181178
+    // Start HIS Ticket#200179918
+    [EventSubscriber(ObjectType::Table, Database::Job, OnAfterValidateEvent, "Bill-to Customer No.", false, false)]
+    local procedure OnAfterValidateJobBillToCustNo(var Rec: Record Job; xRec: Record Job)
+    begin
+        if (Rec."Bill-to Customer No." <> xRec."Bill-to Customer No.") and
+           ((Rec."Payment Terms Code" <> xRec."Payment Terms Code") and (xRec."Payment Terms Code" <> ''))
+        then
+            Rec."Payment Terms Code" := xRec."Payment Terms Code";
+    end;
+    // Stop HIS Ticket#200179918
 }

@@ -4,6 +4,7 @@
 // Date        Dev     Ticket      Description
 // ---------------------------------------------------------------
 // 2026-01-21  AnMa    200177342   field "Business Area" added
+// 2026-04-13  AnMa    200179918   field "HISPayment Terms Code" added
 pageextension 50228 HISKVSPSAJobTemplateCard extends "KVSPSAJob Template Card"
 {
     layout
@@ -83,6 +84,9 @@ pageextension 50228 HISKVSPSAJobTemplateCard extends "KVSPSAJob Template Card"
             // Start HIS Ticket#200177342
             field("HISBusiness Area"; Rec."HISBusiness Area") { ApplicationArea = All; }
             // Stop HIS Ticket#200177342
+            // Start HIS Ticket#200179918
+            field("HISPayment Terms Code"; Rec."HISPayment Terms Code") { ApplicationArea = all; }
+            // Stop HIS Ticket#200179918
         }
     }
 }

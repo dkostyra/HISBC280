@@ -4,6 +4,7 @@
 // Date        Dev     Ticket      Description
 // ---------------------------------------------------------------
 // 2026-01-21  AnMa    200177342   Copy field "Business Area" from "Job Template" to Job
+// 2026-04-13  AnMa    200179918   Copy field "HISPayment Terms Code" from "Job Template" to Job
 
 codeunit 50096 HISCreateJobWithTemplate
 {
@@ -45,6 +46,10 @@ codeunit 50096 HISCreateJobWithTemplate
         // Start HIS Ticket#200177342
         Job."HISBusiness Area" := JobTemplate."HISBusiness Area";
         // Stop HIS Ticket#200177342       
+
+        // Start HIS Ticket#200179918
+        Job.Validate("Payment Terms Code", JobTemplate."HISPayment Terms Code");
+        // Stop HIS Ticket#200179918
 
         JobSetup.LoadFields("HISIgnoreNoSeries Job Template");
         JobSetup.Get();
