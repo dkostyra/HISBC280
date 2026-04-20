@@ -6,6 +6,7 @@
 // 2026-02-05  AnMa    200171322   Print "non-binding", if "Quote Valid Until Date" is empty
 // 2026-02-18  AnMa    200179919   Change Caption "VAT Registration No."
 // 2026-04-02  AnMa    200183433   Anrede in Angebotsvortext über Platzhalter 
+// 2026-04-16  AnMa    200184218   Caption "Kunde" nicht drucken, wenn Angebot nur an Kontakt -> kein Kunde
 
 codeunit 50145 HISSalesQuoteEventSub
 {
@@ -96,9 +97,12 @@ codeunit 50145 HISSalesQuoteEventSub
                 CopyStr(DocHeader.FieldCaption("KVSPSAJob No."), 1, 100), TempDocHdgBuffer.FormatDefault(),
                 DocHeader."KVSPSAJob No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
-        MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
-          TempDocHeaderBuffer.GetCustomerCaption(), TempDocHdgBuffer.FormatDefault(),
-          DocHeader."Bill-to Customer No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+        // Start HIS Ticket#200184218
+        if (DocHeader."Bill-to Customer No." <> '') then
+            MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
+              TempDocHeaderBuffer.GetCustomerCaption(), TempDocHdgBuffer.FormatDefault(),
+              DocHeader."Bill-to Customer No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
+        // Stop HIS Ticket#200184218
 
         if DocHeader."External Document No." <> '' then
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
