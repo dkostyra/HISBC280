@@ -1802,6 +1802,7 @@ codeunit 50055 "HISNew Audit Management"
         if Confirm('Strategisch relevante Kreditoren hinzufügen?', true) then begin
             Vendor.Reset();
             Vendor.SetRange("HISstrategically relevant", true);
+            Vendor.SetRange("HISSkip Audit", false);
             if Vendor.FindSet() then
                 repeat
                     if not TempVendor.Get(Vendor."No.") then begin
@@ -1817,6 +1818,7 @@ codeunit 50055 "HISNew Audit Management"
             else
                 StartDate := CreateDateTime(DMY2Date(1, 7, Date2DMY(WorkDate(), 3)), 0T);
             Vendor.Reset();
+            Vendor.SetRange("HISSkip Audit", false);
             Vendor.SetFilter(SystemCreatedAt, '%1..', StartDate);
             if Vendor.FindSet() then
                 repeat
@@ -1903,9 +1905,12 @@ codeunit 50055 "HISNew Audit Management"
                     TempVendorAmount.Modify();
                 end else
                     if Vendor.Get(PurchInvHeader."Buy-from Vendor No.") then begin
-                        TempVendorAmount := Vendor;
-                        TempVendorAmount."HISTemp Purchases Amount" := PurchInvHeader."Amount Including VAT";
-                        TempVendorAmount.Insert();
+                        if not Vendor."HISSkip Audit" then begin
+
+                            TempVendorAmount := Vendor;
+                            TempVendorAmount."HISTemp Purchases Amount" := PurchInvHeader."Amount Including VAT";
+                            TempVendorAmount.Insert();
+                        end;
                     end;
             until PurchInvHeader.Next() = 0;
 
