@@ -653,7 +653,9 @@ codeunit 50210 HISZerberusSanctionCheckMgt
     begin
         // Write Response in Database
         // Process Data from XML Buffer
+        HideXMLBufferError := true; // TMP
         IDOfAuditLogLoc := GetValueFromBuffer(TempXMLBuffer, 'E_AUDITID');
+        HideXMLBufferError := false; // TMP
 
         TempXMLBuffer.Reset();
         TempXMLBuffer.FindNodesByXPath(TempItemXMLBufferLoc, '/ET_AUDIT/item');

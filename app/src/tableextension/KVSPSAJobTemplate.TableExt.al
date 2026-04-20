@@ -4,6 +4,8 @@
 // Date        Dev     Ticket      Description
 // ---------------------------------------------------------------
 // 2026-01-21  AnMa    200177342   field "Business Area" added
+// 2026-04-13  AnMa    200179918   field "HISPayment Terms Code" added
+
 tableextension 50133 "HISKVSPSAJob Template" extends "KVSPSAJob Template"
 {
     fields
@@ -22,6 +24,14 @@ tableextension 50133 "HISKVSPSAJob Template" extends "KVSPSAJob Template"
             OptionCaption = 'Job,PSP-Line';
             OptionMembers = Job,"PSP-Line";
         }
+        // Start HIS Ticket#200179918
+        field(50010; "HISPayment Terms Code"; Code[10])
+        {
+            Caption = 'Payment Terms Code';
+            DataClassification = CustomerContent;
+            TableRelation = "Payment Terms";
+        }
+        // Stop HIS Ticket#200179918
         // Start HIS Ticket#200177342
         field(50100; "HISBusiness Area"; Code[20])
         {
