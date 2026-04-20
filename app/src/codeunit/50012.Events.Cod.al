@@ -6,6 +6,7 @@
 // 2026-02-11  AnMa    200173512   Bestellnummern für Projektposten/Anzahlungsprojektposten
 // 2026-02-26  AnMa    200180866   Feld "Approved On" -> Eingabe in "Von Summe" auf Zeilen bis nächste "Bis Summe" übertragen
 // 2026-04-13  AnMa    200179918   In Projekt Feld "Payment Terms Code" nicht vom Debitor übersteuern
+// 2026-04-09  AnMa    200181063   Feld HISOnHoldUserID in Kreditorenposten übertrage
 
 codeunit 50012 "HIS Events"
 {
@@ -648,4 +649,15 @@ codeunit 50012 "HIS Events"
             Rec."Payment Terms Code" := xRec."Payment Terms Code";
     end;
     // Stop HIS Ticket#200179918
+
+    // Start HIS Ticket#200181063
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnAfterPostInvoice, '', false, false)]
+    local procedure "Purch.-Post_OnAfterPostInvoice"(var PurchHeader: Record "Purchase Header"; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line"; TotalPurchLine: Record "Purchase Line"; TotalPurchLineLCY: Record "Purchase Line"; CommitIsSupressed: Boolean; var VendorLedgerEntry: Record "Vendor Ledger Entry")
+    begin
+        if (VendorLedgerEntry."Entry No." <> 0) and (PurchHeader.HISOnHoldUserID <> '') then begin
+            VendorLedgerEntry.HISOnHoldUserID := PurchHeader.HISOnHoldUserID;
+            VendorLedgerEntry.Modify(false);
+        end;
+    end;
+    // Stop HIS Ticket#200181063
 }

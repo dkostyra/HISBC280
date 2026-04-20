@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-04-09  200181063  AnMa    neues Feld "On Hold (UserID)"
+
 tableextension 50013 HISPurchaseHeader extends "Purchase Header"
 {
     fields
@@ -44,6 +51,19 @@ tableextension 50013 HISPurchaseHeader extends "Purchase Header"
                     HISJobStatusBudgetModifCheck.CheckFinalInvoiceInJob(Rec."KVSPSAJob No.", xRec."KVSPSAJob No.");
             end;
         }
+        // Start HIS Ticket#200181063
+        modify("On Hold")
+        {
+            trigger OnAfterValidate()
+            begin
+                if ("On Hold" <> '') then
+                    HISOnHoldUserID := UserID()
+                else
+                    HISOnHoldUserID := '';
+            end;
+        }
+        // Stop HIS Ticket#200181063
+
         modify("Pay-to Vendor No.")
         {
             trigger OnAfterValidate()
@@ -380,6 +400,14 @@ tableextension 50013 HISPurchaseHeader extends "Purchase Header"
             DataClassification = CustomerContent;
             Description = 'HIS087';
         }
+        // Start HIS Ticket#200181063 
+        field(50200; HISOnHoldUserID; Code[50])
+        {
+            Caption = 'On Hold (UserID)';
+            Editable = false;
+            DataClassification = CustomerContent;
+        }
+        // Stop HIS Ticket#200181063
         field(50600; HISOutstAmtWithOHLvl1LCY; Decimal)
         {
             AutoFormatType = 1;

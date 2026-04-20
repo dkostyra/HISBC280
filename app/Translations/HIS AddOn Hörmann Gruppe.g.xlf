@@ -10203,6 +10203,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISNew Audit Management - Method GetTop20VendorsByResponsibility - NamedType DialogLabel2</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3599785740 - Method 240113988 - NamedType 3751008792" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to see the List of created Audits?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISNew Audit Management - Method SaveNewAuditAndShow - NamedType ConfirmLabel</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3630468970 - Method 3584372896 - NamedType 4204774250" size-unit="char" translate="yes" xml:space="preserve">
           <source>Duplicate Prices have been found in price list %1. You have to activate the draft lines manually.</source>
           <note from="Developer" annotates="general" priority="2">%1 = Code of price list.</note>
@@ -15963,6 +15968,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISAssembly Disposition List - ReportLabel UOMCaptionLbl</note>
         </trans-unit>
+        <trans-unit id="Report 2519433686 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Audit Ratings 3-6</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISAudit Bad Ratings 3to6 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 3598082273 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Audit Status Tracking (4 Weeks)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISAudit Status Tracking 4W - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Report 225057819 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Aut. Create P.Ord. Conf. Rem.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -20162,16 +20177,6 @@
           <source>Excel Export</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobEvalTemplateList - Action HISExcelExport - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1659438416 - Control 364500731 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2914051234">
-          <source>Job Order Value</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobFactBox - Control HISOrderValueToProject - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 1659438416 - Control 1374429703 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2914051234">
-          <source>Job Quote Value</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISKVSPSAJobFactBox - Control HISQuoteValueToProject - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1378467306 - Action 1646362545 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 536433001">
           <source>Insert PSP Template for Steps</source>

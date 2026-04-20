@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-04-09  200181063  AnMa     Feld "On Hold (UserID)" eingefügt
+
 pageextension 50013 HISVendorLedgerEntries extends "Vendor Ledger Entries"
 {
     layout
@@ -37,6 +44,16 @@ pageextension 50013 HISVendorLedgerEntries extends "Vendor Ledger Entries"
             //     UpdatePropagation = Both;
             // }
         }
+
+        // Start HIS Ticket#200181063
+        addafter("On Hold")
+        {
+            field(HISOnHoldUserID; Rec.HISOnHoldUserID)
+            {
+                ApplicationArea = All;
+            }
+        }
+        // Stop HIS Ticket#200181063
     }
 
     // trigger OnAfterGetCurrRecord()
