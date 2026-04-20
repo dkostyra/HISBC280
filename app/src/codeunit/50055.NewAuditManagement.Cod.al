@@ -239,6 +239,7 @@ codeunit 50055 "HISNew Audit Management"
     internal procedure SaveNewAuditAndShow(NewAuditHeader: Record "HISAudit Header")
     var
         AuditHeader: Record "HISAudit Header";
+        ConfirmLabel: Label 'Do you want to see the List of created Audits?';
     begin
         AuditHeader.Init();
         AuditHeader.TransferFields(NewAuditHeader, false);
@@ -247,10 +248,13 @@ codeunit 50055 "HISNew Audit Management"
         AuditHeader.Modify();
         if GuiAllowed then begin
             Commit();
-            AuditHeader.FilterGroup(2);
-            AuditHeader.SetRange("No.", AuditHeader."No.");
-            AuditHeader.FilterGroup(0);
-            Page.RunModal(Page::"HISAudit Card", AuditHeader)
+            if Confirm(ConfirmLabel, false) then begin
+
+                AuditHeader.FilterGroup(2);
+                AuditHeader.SetRange("No.", AuditHeader."No.");
+                AuditHeader.FilterGroup(0);
+                Page.RunModal(Page::"HISAudit List", AuditHeader)
+            end;
         end;
     end;
 
