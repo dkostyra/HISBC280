@@ -239,6 +239,7 @@ codeunit 50055 "HISNew Audit Management"
     internal procedure SaveNewAuditAndShow(NewAuditHeader: Record "HISAudit Header")
     var
         AuditHeader: Record "HISAudit Header";
+        ConfirmLabel: Label 'Do you want to see the List of created Audits?';
     begin
         AuditHeader.Init();
         AuditHeader.TransferFields(NewAuditHeader, false);
@@ -247,10 +248,13 @@ codeunit 50055 "HISNew Audit Management"
         AuditHeader.Modify();
         if GuiAllowed then begin
             Commit();
-            AuditHeader.FilterGroup(2);
-            AuditHeader.SetRange("No.", AuditHeader."No.");
-            AuditHeader.FilterGroup(0);
-            Page.RunModal(Page::"HISAudit Card", AuditHeader)
+            if Confirm(ConfirmLabel, false) then begin
+
+                AuditHeader.FilterGroup(2);
+                AuditHeader.SetRange("No.", AuditHeader."No.");
+                AuditHeader.FilterGroup(0);
+                Page.RunModal(Page::"HISAudit List", AuditHeader)
+            end;
         end;
     end;
 
@@ -1798,6 +1802,7 @@ codeunit 50055 "HISNew Audit Management"
         if Confirm('Strategisch relevante Kreditoren hinzufügen?', true) then begin
             Vendor.Reset();
             Vendor.SetRange("HISstrategically relevant", true);
+            Vendor.SetRange("HISSkip Audit", false);
             if Vendor.FindSet() then
                 repeat
                     if not TempVendor.Get(Vendor."No.") then begin
@@ -1813,6 +1818,7 @@ codeunit 50055 "HISNew Audit Management"
             else
                 StartDate := CreateDateTime(DMY2Date(1, 7, Date2DMY(WorkDate(), 3)), 0T);
             Vendor.Reset();
+            Vendor.SetRange("HISSkip Audit", false);
             Vendor.SetFilter(SystemCreatedAt, '%1..', StartDate);
             if Vendor.FindSet() then
                 repeat
@@ -1899,9 +1905,12 @@ codeunit 50055 "HISNew Audit Management"
                     TempVendorAmount.Modify();
                 end else
                     if Vendor.Get(PurchInvHeader."Buy-from Vendor No.") then begin
-                        TempVendorAmount := Vendor;
-                        TempVendorAmount."HISTemp Purchases Amount" := PurchInvHeader."Amount Including VAT";
-                        TempVendorAmount.Insert();
+                        if not Vendor."HISSkip Audit" then begin
+
+                            TempVendorAmount := Vendor;
+                            TempVendorAmount."HISTemp Purchases Amount" := PurchInvHeader."Amount Including VAT";
+                            TempVendorAmount.Insert();
+                        end;
                     end;
             until PurchInvHeader.Next() = 0;
 

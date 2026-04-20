@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-04-16  AnMa    200183927   Steuerung Druck Projektbeschreibung
+
 reportextension 50005 HISKVSKBAPurchaseOrder extends KVSKBAPurchaseOrder
 {
     dataset
@@ -13,6 +20,7 @@ reportextension 50005 HISKVSKBAPurchaseOrder extends KVSKBAPurchaseOrder
                 end;
                 SingleInstanceMgt.SetHidePrices(GlobalHidePrices);
                 SingleInstanceMgt.SetPrintAdvancePaymentPlan(GlobalPrintAdvPaymentPlan);
+                SingleInstanceMgt.SetPurchOrderPrintJobDescirption(Not GlobalNotPrintJobDescription); // Ticket#200183927
             end;
         }
     }
@@ -37,6 +45,15 @@ reportextension 50005 HISKVSKBAPurchaseOrder extends KVSKBAPurchaseOrder
                     ToolTip = ' ', Locked = true;
                     Visible = true;
                 }
+                // Start HIS Ticket#200183927
+                field(HISNotPrintJobDescription; GlobalNotPrintJobDescription)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Not Print Job Description', Comment = 'Projektbeschreibung nicht drucken';
+                    ToolTip = ' ', Locked = true;
+                    Visible = true;
+                }
+                // Stop HIS Ticket#200183927
             }
         }
         trigger OnOpenPage()
@@ -55,4 +72,5 @@ reportextension 50005 HISKVSKBAPurchaseOrder extends KVSKBAPurchaseOrder
         SingleInstanceMgt: Codeunit HISMasterDocSingleInstMgt;
         GlobalHidePrices: Boolean;
         GlobalPrintAdvPaymentPlan: Boolean;
+        GlobalNotPrintJobDescription: Boolean;  // Ticket#200183927
 }

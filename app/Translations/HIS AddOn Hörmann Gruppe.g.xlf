@@ -9238,6 +9238,31 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISAgilesReplacementMgt - Method CheckMandatoryComment - NamedType CommentIsRequiredErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1654039012 - NamedType 3846748259" size-unit="char" translate="yes" xml:space="preserve">
+          <source>SAP Interface is not active</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISAPIPayrollExportManagement - NamedType InterfaceNotActiveErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1654039012 - NamedType 323991029" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invalid date format. Expected format: MMYYYY</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISAPIPayrollExportManagement - NamedType InvalidDateFormatErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1654039012 - NamedType 3074178224" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No records found for export</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISAPIPayrollExportManagement - NamedType NoRecordsFoundErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1654039012 - NamedType 2191129744" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Parameter AccountingUnit and PeriodDate must have a value</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISAPIPayrollExportManagement - NamedType ParameterErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1654039012 - NamedType 3462135779" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Accounting Unit does not match. Expected: %1, Received: %2</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISAPIPayrollExportManagement - NamedType WrongAccountingUnitErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1229969222 - NamedType 2466953349" size-unit="char" translate="yes" xml:space="preserve">
           <source>Advance Prepayment Plan</source>
           <note from="Developer" annotates="general" priority="2">Anzahlungsplan</note>
@@ -10202,6 +10227,11 @@
           <source>Sorting Vendor #############1</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISNew Audit Management - Method GetTop20VendorsByResponsibility - NamedType DialogLabel2</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3599785740 - Method 240113988 - NamedType 3751008792" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to see the List of created Audits?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit HISNew Audit Management - Method SaveNewAuditAndShow - NamedType ConfirmLabel</note>
         </trans-unit>
         <trans-unit id="Codeunit 3630468970 - Method 3584372896 - NamedType 4204774250" size-unit="char" translate="yes" xml:space="preserve">
           <source>Duplicate Prices have been found in price list %1. You have to activate the draft lines manually.</source>
@@ -14873,6 +14903,51 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISPayroll Data Buffer List - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2094241471 - Control 2757394829 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Number</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPayroll Export Action API - Control number - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2213925165 - Control 3455460693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancelled</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPayroll Export API - Control cancelled - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2213925165 - Control 895206272 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPayroll Export API - Control date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2213925165 - Control 514871541 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Employee No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPayroll Export API - Control employeeNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2213925165 - Control 3168541622 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>In Period</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPayroll Export API - Control inPeriod - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2213925165 - Control 1294919425 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPayroll Export API - Control lineNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2213925165 - Control 4234058356 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pay Type</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPayroll Export API - Control payType - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2213925165 - Control 3092263724 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>System ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPayroll Export API - Control systemId - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2213925165 - Control 2267021405 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Value</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISPayroll Export API - Control value - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 2102162720 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posted Assembly Packing</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -15962,6 +16037,16 @@
           <source>Unit of measure</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report HISAssembly Disposition List - ReportLabel UOMCaptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Report 2519433686 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Audit Ratings 3-6</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISAudit Bad Ratings 3to6 - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 3598082273 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Audit Status Tracking (4 Weeks)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report HISAudit Status Tracking 4W - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 225057819 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Aut. Create P.Ord. Conf. Rem.</source>
@@ -19278,11 +19363,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISCDCTemplateFieldCard - Control HISKVSCompareValues - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 107361615 - Control 1083732972 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 158697065">
-          <source>Per Diem</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISCEMExpenseManagementSetup - Control HISPerDiem - Property Caption</note>
-        </trans-unit>
         <trans-unit id="PageExtension 1553394559 - Control 1313764502 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3105459369">
           <source>Blocked</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -21333,10 +21413,10 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISVendor Card - Control HISCalcNoOfAgreements - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 1525114158 - Control 2152310302 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4055858012">
+        <trans-unit id="PageExtension 1525114158 - Control 2014206572 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4055858012">
           <source>Optional Audit Value</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISVendor Card - Control HisOptionalAuditValue - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISVendor Card - Control HISHisOptionalAuditValue - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 2519421448 - Control 1832719189 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4194195770">
           <source>Cannot be filtered</source>
@@ -23097,6 +23177,11 @@
           <source>Use HLG Job Fields</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISUse HLG Job Fields - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2326893307 - Field 2984447415 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
+          <source>Use Ship-to Location Address (Purchase)</source>
+          <note from="Developer" annotates="general" priority="2">Verwendung der Lagerortadresse (Einkauf)</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISJobs Setup - Field HISUse Ship-to Location Addr. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2326893307 - Field 3476547813 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2556642749">
           <source>Use Job Salesperson for Sales Documents</source>
@@ -26432,6 +26517,11 @@
           <source>Blocked by Sanction Check</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISVendor - Field HISSanctionBlocked - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2721309674 - Field 633969706 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1936001480">
+          <source>Skip Audit</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISVendor - Field HISSkip Audit - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2721309674 - Field 2472464506 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1936001480">
           <source>Skip Sanction Check</source>
