@@ -59,6 +59,11 @@ tableextension 50008 HISVendor extends Vendor
             Caption = 'strategically relevant';
             DataClassification = CustomerContent;
         }
+        field(50113; "HISSkip Audit"; Boolean)
+        {
+            Caption = 'Skip Audit';
+            DataClassification = CustomerContent;
+        }
         field(91000; "HISSanction Check Status"; Enum HISSanctionStatus)
         {
             Caption = 'Sanction Check Status';
