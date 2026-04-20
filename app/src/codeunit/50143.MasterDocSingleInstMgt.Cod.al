@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-04-16  AnMa    200183927   Steuerung Druck Projektbeschreibung
+
 codeunit 50143 "HISMasterDocSingleInstMgt"
 {
     // MasterDoc SingeInstance Tools 
@@ -21,7 +28,7 @@ codeunit 50143 "HISMasterDocSingleInstMgt"
         GlobalRequestPageInitialized: Boolean;
         GlobalJobShipmentPrintingType: Enum HISJobShipmentPrintingType;
         GlobalAlternativeDocCaption: Text[100];
-
+        GlobalPurchOrderPrintJobDescription: Boolean; // Ticket#200183927
 
     internal procedure InitDocumentInfo()
     begin
@@ -171,4 +178,15 @@ codeunit 50143 "HISMasterDocSingleInstMgt"
     begin
         exit(GlobalAlternativeDocCaption);
     end;
+    // Start HIS Ticket#200183927
+    internal procedure SetPurchOrderPrintJobDescirption(Print: Boolean)
+    begin
+        GlobalPurchOrderPrintJobDescription := Print;
+    end;
+
+    internal procedure GetPurchOrderPrintJobDescirption(): Boolean
+    begin
+        exit(GlobalPurchOrderPrintJobDescription);
+    end;
+    // Stop HIS Ticket#200183927
 }

@@ -184,7 +184,10 @@ codeunit 50162 HISPurchaseOrderEventSub
                     DocHeader."KVSPSAJob No.", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
 
         DocHeader.CalcFields("KVSPSAJob Description");
-        if DocHeader."KVSPSAJob Description" <> '' then
+        // Start HIS Ticket#200183927
+        //if DocHeader."KVSPSAJob Description" <> '' then
+        if (DocHeader."KVSPSAJob Description" <> '') and (HISMasterDocSingleInstMgt.GetPurchOrderPrintJobDescirption()) then
+            // Start HIS Ticket#200183927
             MasterDoc.AddDocHeading(TempDocHeaderBuffer, TempDocHdgBuffer."Heading Type"::HeadingRight,
                 CopyStr(DocHeader.FieldCaption("KVSPSAJob Description"), 1, 100), TempDocHdgBuffer.FormatDefault(),
                 DocHeader."KVSPSAJob Description", TempDocHdgBuffer.FormatDefault(), '', '', '', '', '', '');
