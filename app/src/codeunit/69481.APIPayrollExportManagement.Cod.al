@@ -1,9 +1,9 @@
-codeunit 69480 "HISAPIPayrollExportManagement"
+codeunit 69481 "HISAPIPayrollExportManagement"
 {
     // OnPrem: Diese Codeunit funktioniert mit Windows Authentication und NavUserPassword
     // Keine Änderungen für OnPrem erforderlich - Auth wird auf API-Page-Ebene gehandhabt
     // Business-Logik bleibt identisch zu SOAP-Version (Codeunit 50203)
-    
+
     var
         HISMgt: Codeunit HISManagement;
         NoRecordsFoundErr: Label 'No records found for export';
