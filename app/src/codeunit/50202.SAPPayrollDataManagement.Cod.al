@@ -221,6 +221,7 @@ codeunit 50202 "HISSAP Payroll Data Management"
                     PerDiemRate.SetFilter("Start Date", '<=%1', PerDiemDetail.Date);
                     PerDiemRate.FindLast();
 
+                    MealDeduction := 0;
                     CalculateDeductedAmounts(PerDiem, PerDiemDetail, PerDiemRate, MealDeduction, DailyMealAllowance, TaxableDailyMealAllowance);
 
                     CEMPostingSetup.Get(CEMPostingSetup.Type::"Per Diem", PerDiemPostingGroup."Meal Allowance Code");
