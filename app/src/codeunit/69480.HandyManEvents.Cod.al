@@ -36,12 +36,13 @@ codeunit 69480 "HISHandyman Events"
         KVSKBASalesDocumentText."Line No." := NextLineNo;
         KVSKBASalesDocumentText.Position := KVSKBASalesDocumentText.Position::"Previous Text";
         KVSKBASalesDocumentText."Order Print" := true;
+        KVSKBASalesDocumentText."Posted Invoice Print" := true;
         KVSKBASalesDocumentText.Insert();
 
         HtmlContent := BuildAddressHtml(pPostalArea, pPostalCode, pCountry, pAddress1, pAddress2, pStreetNo, pAddressName);
-
         KVSKBASalesDocumentText."Formatted Text".CreateOutStream(BlobOutStream, TextEncoding::UTF8);
         BlobOutStream.WriteText(HtmlContent);
+        KVSKBASalesDocumentText.Text := CopyStr(StrSubstNo('%1, %2, %3, %4', pAddressName, pPostalCode, pPostalArea, pAddress1), 1, MaxStrLen(KVSKBASalesDocumentText.Text));
         KVSKBASalesDocumentText.Modify();
     end;
 
