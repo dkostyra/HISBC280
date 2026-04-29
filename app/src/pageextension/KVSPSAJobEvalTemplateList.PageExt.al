@@ -1,7 +1,9 @@
 pageextension 50212 HISKVSPSAJobEvalTemplateList extends "KVSPSAJob Eval. Template List"
 {
+
     layout
     {
+
         addafter(JobNo)
         {
             field("HISJob Description"; Rec."HISJob Description")
@@ -578,7 +580,12 @@ pageextension 50212 HISKVSPSAJobEvalTemplateList extends "KVSPSAJob Eval. Templa
                     ApplicationArea = All;
                     Caption = 'Delete Job Eval. Templates';
                     Image = Delete;
-                    RunObject = report "HISDelete Job Eval. Templates";
+                    //RunObject = report "HISDelete Job Eval. Templates";
+                    trigger OnAction()
+                    begin
+                        Report.Run(50012);
+                        CurrPage.Update();
+                    end;
                 }
                 action(HISExcelExport)
                 {
@@ -606,10 +613,25 @@ pageextension 50212 HISKVSPSAJobEvalTemplateList extends "KVSPSAJob Eval. Templa
         CalcJobEvalFields(Rec);
     end;
 
+    trigger OnAfterGetCurrRecord()
+    begin
+        if IsUpdating then
+            exit;
+        IsUpdating := true;
+        CurrPage.Update(false);
+        IsUpdating := false;
+    end;
+
+    trigger OnDeleteRecord(): Boolean
+    begin
+        CurrPage.Update(false);
+    end;
+
     var
         GlobalEvalTemplateCode: Code[20];
         ColumnValuesDisplayed: array[10, 10] of Decimal;
         ColumnTextDisplayed: array[10, 10] of Text;
+        IsUpdating: Boolean;
 
     local procedure CalcJobEvalFields(pJobEvalHeader: Record KVSPSAJobEvaluationTemplateHdr)
     var
