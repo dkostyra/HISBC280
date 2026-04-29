@@ -789,6 +789,36 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Code - Field YesNo Question - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3309547704 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Audit Cue</source>
+          <target>Audit Cue</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Cue - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3309547704 - Field 3003928862 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open Audits</source>
+          <target>Offene Audits</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Cue - Field Open Audits - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3309547704 - Field 1663593181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Primary Key</source>
+          <target>Primärschlüssel</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Cue - Field Primary Key - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3309547704 - Field 343261173 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Released Audits</source>
+          <target>Freigegebene Auditsy</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Cue - Field Released Audits - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3309547704 - Field 878745648 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>User Resource No.</source>
+          <target>Benutzer Ressourcennr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Cue - Field User Resource No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3143757644 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Audit Header</source>
           <target>Audit Kopf</target>
@@ -1016,6 +1046,12 @@
           <target>Verkäufer-/Einkäufercode</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Header - Field Salesperson/Purchaser Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3143757644 - Field 3079600299 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>School Grade</source>
+          <target>Schulnote</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table HISAudit Header - Field School Grade - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3143757644 - Field 1367373799 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sending Date/Time</source>
@@ -13713,6 +13749,30 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISAudit Codes - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2291648217 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Audits</source>
+          <target>Audits</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAudit Cues - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2291648217 - Control 3903001314 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Audits</source>
+          <target>Audits</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAudit Cues - Control Audits - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2291648217 - Control 3003928862 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open Audits</source>
+          <target>Offene Audits</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAudit Cues - Control Open Audits - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2291648217 - Control 343261173 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Released Audits</source>
+          <target>Freigegebene Audits</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAudit Cues - Control Released Audits - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3097673412 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Audit Help Text</source>
           <target>Audit Hilfetext</target>
@@ -13851,17 +13911,35 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISAudit Type Card - Action CreateTop20Vendors - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 4250121501 - Action 4242702730 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Excel Export/Import</source>
+          <target>Excel Export/Import</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAudit Type Card - Action ExcelExportImport - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 4250121501 - Action 1606682606 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Audit LIst</source>
           <target>Audit Übersicht</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISAudit Type Card - Action List - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 4250121501 - Action 2851392166 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open Audits older 4 Weeks</source>
+          <target>Veraltete offene Audits</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAudit Type Card - Action OpenAuditsOlderThan4Weeks - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 4250121501 - Action 2026913255 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Refresh</source>
           <target>Aktualisieren</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISAudit Type Card - Action Refresh - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4250121501 - Action 4045139332 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Released Audits Grade 3-6</source>
+          <target>Schlecht bewertete Audits</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page HISAudit Type Card - Action ReleasedAuditsGrade3to6 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4250121501 - Action 607509564 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sequence Setup</source>
@@ -18800,6 +18878,12 @@
           <target>Blob Text</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page HISVendor Notes Sub - Control BlobText - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Report 2115993012 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dimension Correction Job Queue</source>
+          <target>Dimensionskorrektur Aufgabenwarteschlange</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Dimension Correction Job Queue - Property Caption</note>
         </trans-unit>
         <trans-unit id="Report 1954528646 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Unposted Job - Shipment</source>
@@ -24969,6 +25053,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Invoice - Action HISNewAudit - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3967116276 - Control 1007127017 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2437096118">
+          <source>Workflow Tasks</source>
+          <target>Workflow Aufgaben</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Invoice - Control HISTodoGrpExpandedViewSubf - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 3967116276 - Control 2124445686 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2437096118">
           <source>Workflow Notes</source>
           <target>Workflow Notizen</target>
@@ -24980,12 +25070,6 @@
           <target>Workflow</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Invoice - Control HISWorkflow - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3967116276 - Control 1007127017 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2437096118">
-          <source>Workflow Tasks</source>
-          <target>Workflow Aufgaben</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISPurchase Invoice - Control HISTodoGrpExpandedViewSubf - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 845855880 - Control 2146942464 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1558565962">
           <source>Buy-from Vendor Name</source>
@@ -25695,6 +25779,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISVendor Card - Control HISCalcNoOfAgreements - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1525114158 - Control 1401942783 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4055858012">
+          <source>Hörmann Audit</source>
+          <target>Hörmann Audit</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension HISVendor Card - Control Hörmann Audit - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1525114158 - Control 2014206572 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4055858012">
           <source>Optional Audit Value</source>
           <target>CR Audit Wert</target>
@@ -25754,6 +25844,12 @@
           <target>aWF Aufgabenaktivitäten</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension PSAJobPLRoleCenterExt - Control aWF - To-do Activities - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3066293689 - Control 1551571745 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 452869815">
+          <source>Audits</source>
+          <target>Audits</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension PSAJobPLRoleCenterExt - Control HIS Audit Cues - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 670012340 - Field 289835766 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2355970358">
           <source>HISAgiles Substitute Name</source>
@@ -28509,6 +28605,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJob Template - Field HISOutline Agreement No. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 3268326531 - Field 2164177692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2458658245">
+          <source>Payment Terms Code</source>
+          <target>Zahlungsbedingungscode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISKVSPSAJob Template - Field HISPayment Terms Code - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 3268326531 - Field 1058378567 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2458658245">
           <source>Responsibility Center</source>
           <target>Zuständigkeitseinheit</target>
@@ -30429,6 +30531,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchaseHeader - Field HISFinishEntry - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 707232330 - Field 2593364724 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2072992664">
+          <source>On Hold (UserID)</source>
+          <target>Abwarten (BenutzerID)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISPurchaseHeader - Field HISOnHoldUserID - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 707232330 - Field 2008577941 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2072992664">
           <source>Origin E-Mail Date</source>
           <target>Herkunft E-Mail Datum</target>
@@ -31785,6 +31893,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISVendor - Field HISAudit Result - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2721309674 - Field 1842592484 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1936001480">
+          <source>Average School Grade</source>
+          <target>Durchschnitt Schulnote</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISVendor - Field HISAverage School Grade - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2721309674 - Field 4276559197 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1936001480">
           <source>Min. Order Value</source>
           <target>Mindestbestellwert</target>
@@ -31844,6 +31958,12 @@
           <target>Temp. Einkaufsbetrag</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISVendor - Field HISTemp Purchases Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 229196009 - Field 2593364724 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 406314583">
+          <source>On Hold (User ID)</source>
+          <target>Abwarten (Benutzer ID)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension HISVendor Ledger Entry - Field HISOnHoldUserID - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2306739493 - Field 631929476 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3439093128">
           <source>Default End Time ZDE</source>
@@ -33434,6 +33554,12 @@
           <target>Preis ausblenden</target>
           <note from="Developer" annotates="general" priority="2">Preise nicht ausgeben</note>
           <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBAPurchaseOrder - Control HISHidePrices - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="ReportExtension 654972539 - Control 3751861673 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 3352206349">
+          <source>Not Print Job Description</source>
+          <target>Projektbeschreibung nicht drucken</target>
+          <note from="Developer" annotates="general" priority="2">Projektbeschreibung nicht drucken</note>
+          <note from="Xliff Generator" annotates="general" priority="3">ReportExtension HISKVSKBAPurchaseOrder - Control HISNotPrintJobDescription - Property Caption</note>
         </trans-unit>
         <trans-unit id="ReportExtension 654972539 - Control 4121882059 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Report 3352206349">
           <source>Print Advance Payment Plan</source>
