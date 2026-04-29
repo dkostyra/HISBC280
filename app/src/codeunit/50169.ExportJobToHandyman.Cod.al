@@ -183,8 +183,9 @@ codeunit 50169 "HISExport Job To Handyman"
                         //XmlMgmt.AddElement(MaterialNode, 'MaterialID', 'PSP', '', TempNode);
                         XmlMgmt.AddElement(MaterialNode, 'MaterialID', StrSubstNo('%1%2', Format(JobBudgetLine."PSP Line No."), Format(JobBudgetLine."Line No.")), '', TempNode);
                         XmlMgmt.AddElement(MaterialNode, 'StoreNo', JobBudgetLine."Location Code", '', TempNode);
-                        if Item.Get(JobBudgetLine."No.") then
-                            XmlMgmt.AddElement(MaterialNode, 'WholesalerNo', Item."Vendor No.", '', TempNode);
+                        //if Item.Get(JobBudgetLine."No.") then
+                        //XmlMgmt.AddElement(MaterialNode, 'WholesalerNo', Item."Vendor No.", '', TempNode);
+                        XmlMgmt.AddElement(MaterialNode, 'WholesalerNo', '', '', TempNode);
                         XmlMgmt.AddElement(MaterialNode, 'ItemNo', JobBudgetLine."No.", '', TempNode);
                         Evaluate(TempDateTime, Format(JobBudgetLine."Starting Date"));
                         XmlMgmt.AddElement(MaterialNode, 'Date', ExportCodeUnit.TimeDateHM(TempDateTime), '', TempNode);
