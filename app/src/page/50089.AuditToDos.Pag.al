@@ -59,6 +59,7 @@ page 50089 "HISAudit To-Dos"
                     Editable = false;
                 }
                 field("Document Date"; Rec."Document Date") { }
+                field("Responsibility Center"; Rec."Responsibility Center") { }
                 field(Amount; Rec.Amount) { }
                 field("Responsible Resource No."; Rec."Responsible Resource No.")
                 {

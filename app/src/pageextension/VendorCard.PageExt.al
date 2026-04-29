@@ -9,16 +9,7 @@ pageextension 50011 "HISVendor Card" extends "Vendor Card"
         }
         addafter(Blocked)
         {
-            field("HISstrategically relevant"; Rec."HISstrategically relevant") { ApplicationArea = all; }
-            field("HISSkip Audit"; Rec."HISSkip Audit") { ApplicationArea = all; }
             field("HISNo. of Attributes"; Rec."HISNo. of Attributes") { ApplicationArea = All; }
-            field("HISAudit Result"; Rec."HISAudit Result") { ApplicationArea = All; }
-            field("HISOptional Audit Result"; Rec."HISOptional Audit Result") { ApplicationArea = All; }
-            field(HISHisOptionalAuditValue; OptionalAuditValue)
-            {
-                ApplicationArea = All;
-                Caption = 'Optional Audit Value';
-            }
             field(HISCalcNoOfAgreements; CalcNoOfAgreements())
             {
                 ApplicationArea = All;
@@ -50,6 +41,23 @@ pageextension 50011 "HISVendor Card" extends "Vendor Card"
         addlast(Receiving)
         {
             field("HISNACE Code"; Rec."HISNACE Code") { ApplicationArea = All; }
+        }
+        addlast(content)
+        {
+            group("Hörmann Audit")
+            {
+                Caption = 'Hörmann Audit';
+                field("HISstrategically relevant"; Rec."HISstrategically relevant") { ApplicationArea = all; }
+                field("HISSkip Audit"; Rec."HISSkip Audit") { ApplicationArea = all; }
+                field("HISAudit Result"; Rec."HISAudit Result") { ApplicationArea = All; }
+                field("HISAverage School Grade"; Rec."HISAverage School Grade") { ApplicationArea = All; }
+                field("HISOptional Audit Result"; Rec."HISOptional Audit Result") { ApplicationArea = All; }
+                field(HISHisOptionalAuditValue; OptionalAuditValue)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Optional Audit Value';
+                }
+            }
         }
     }
     actions

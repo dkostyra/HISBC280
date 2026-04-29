@@ -64,6 +64,19 @@ tableextension 50008 HISVendor extends Vendor
             Caption = 'Skip Audit';
             DataClassification = CustomerContent;
         }
+        field(50114; "HISAverage School Grade"; Decimal)
+        {
+            BlankZero = true;
+            CalcFormula = average("HISAudit Header"."School Grade" where("Audit Type" = const(Vendor),
+                                                                       "Audit Reference" = field("No."),
+                                                                       "Relevant to Assessment" = const(true),
+                                                                       Status = const(Released),
+                                                                       "School Grade" = filter('>0'),
+                                                                       "Date" = field("Date Filter")));
+            Caption = 'Average School Grade';
+            Editable = false;
+            FieldClass = FlowField;
+        }
         field(91000; "HISSanction Check Status"; Enum HISSanctionStatus)
         {
             Caption = 'Sanction Check Status';
