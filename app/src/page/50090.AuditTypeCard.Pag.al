@@ -120,6 +120,49 @@ page 50090 "HISAudit Type Card"
                     pAuditToDo.RunModal();
                 end;
             }
+            action(ExcelExportImport)
+            {
+                Caption = 'Excel Export/Import';
+                Image = Excel;
+                trigger OnAction()
+                var
+                    ExcelMappingHeader: Record "HISExcel Mapping Header";
+                begin
+                    ExcelMappingHeader.RunExcelDefinition(Page::"HISAudit Type Card");
+                end;
+            }
+            action(OpenAuditsOlderThan4Weeks)
+            {
+                Caption = 'Open Audits older 4 Weeks';
+                Image = OpenWorksheet;
+                trigger OnAction()
+                var
+                    AuditHeader: Record "HISAudit Header";
+                    AuditList: Page "HISAudit List";
+                begin
+                    AuditHeader.SetRange("Audit Type Code", Rec.Code);
+                    AuditHeader.SetRange(Status, AuditHeader.Status::Open);
+                    AuditHeader.SetFilter(Date, '<%1', CalcDate('<-4W>', Today));
+                    AuditList.SetTableView(AuditHeader);
+                    AuditList.Run();
+                end;
+            }
+            action(ReleasedAuditsGrade3to6)
+            {
+                Caption = 'Released Audits Grade 3-6';
+                Image = FilterLines;
+                trigger OnAction()
+                var
+                    AuditHeader: Record "HISAudit Header";
+                    AuditList: Page "HISAudit List";
+                begin
+                    AuditHeader.SetRange("Audit Type Code", Rec.Code);
+                    AuditHeader.SetRange(Status, AuditHeader.Status::Released);
+                    AuditHeader.SetFilter(Rating, '..50');
+                    AuditList.SetTableView(AuditHeader);
+                    AuditList.Run();
+                end;
+            }
         }
         area(Promoted)
         {
@@ -130,6 +173,8 @@ page 50090 "HISAudit Type Card"
                 actionref(Codes_Promoted; Codes) { }
                 actionref(SequenceSetup_Promoted; SequenceSetup) { }
                 actionref(Refresh_Promoted; Refresh) { }
+                actionref(OpenAuditsOlderThan4Weeks_Promoted; OpenAuditsOlderThan4Weeks) { }
+                actionref(ReleasedAuditsGrade3to6_Promoted; ReleasedAuditsGrade3to6) { }
             }
         }
     }

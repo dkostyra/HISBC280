@@ -20,6 +20,7 @@ page 50036 "HISAudit List"
                 field("Audit Type"; Rec."Audit Type") { }
                 field("Audit Reference"; Rec."Audit Reference") { }
                 field("Job No."; Rec."Job No.") { }
+                field("Responsibility Center"; Rec."Responsibility Center") { }
                 field("Job Description"; Rec."Job Description") { }
                 field("Job Status"; Rec."Job Status") { }
                 field(IgnoreJobStatus; Rec.IgnoreJobStatus) { }
@@ -31,6 +32,7 @@ page 50036 "HISAudit List"
                 {
                     Caption = 'Rating %';
                 }
+                field("School Grade"; Rec."School Grade") { }
                 field(Status; Rec.Status) { }
                 field("Contact No."; Rec."Contact No.") { }
                 field("Contact Name"; Rec."Contact Name") { }

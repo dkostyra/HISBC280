@@ -187,6 +187,8 @@ permissionset 50000 HISAllHISObjects
         // TMP Korrektur Storno EK-Lieferung
         table HISInspection = X,
         tabledata HISInspection = RIMD,
+        table "HISAudit Cue" = X,
+        tabledata "HISAudit Cue" = RIMD,
 
         codeunit HISAdditionCorrection = X,
         codeunit HISAdditionManagement = X,

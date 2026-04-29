@@ -556,6 +556,7 @@ table 50024 "HISAudit Header"
                         until AuditHeader.Next() = 0;
                     AverageRating += Rating;
                     "Average Rating" := AverageRating / (AuditHeader.Count + 1);
+                    "School Grade" := CalculateSchoolGrade(Rating);
                     SendAlertMail();
                 end;
             end;
@@ -565,6 +566,11 @@ table 50024 "HISAudit Header"
             Caption = 'Rating';
             Editable = false;
             FieldClass = Normal;
+        }
+        field(13; "School Grade"; Decimal)
+        {
+            Caption = 'School Grade';
+            Editable = false;
         }
         field(12; "Relevant to Assessment"; Boolean)
         {
@@ -880,6 +886,24 @@ table 50024 "HISAudit Header"
     begin
         UserSetup.Get(UserID);
         Exit(UserSetup."KVSPSAResource No.");
+    end;
 
+    local procedure CalculateSchoolGrade(PercentValue: Decimal): Decimal
+    var
+        AuditLine: Record "HISAudit Line";
+        SumRating: Decimal;
+        NoOfLines: Integer;
+    begin
+        AuditLine.SetRange("Audit No.", "No.");
+        AuditLine.SetRange("Relevant to Assessment", true);
+        if AuditLine.FindSet() then begin
+            repeat
+                SumRating += AuditLine.Rating;
+                NoOfLines += 1;
+            until AuditLine.Next() = 0;
+            if NoOfLines > 0 then
+                exit(SumRating / NoOfLines);
+        end;
+        exit(0);
     end;
 }

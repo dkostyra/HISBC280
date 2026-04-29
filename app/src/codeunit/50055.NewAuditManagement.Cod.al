@@ -1724,9 +1724,10 @@ codeunit 50055 "HISNew Audit Management"
             if Job.HISLost then
                 TempAuditHeader."Job Status" := enum::HISAuditJobStatus::Lost;
             TempAuditHeader.Validate("Job No.", JobNo);
-            if AuditType."Job Audit" then
+            if AuditType."Job Audit" then begin
                 TempAuditHeader."Document Date" := GetJobDate(Job, AuditType);
-            TempAuditHeader.Amount := Job."HISQuote Value (LCY)";
+                TempAuditHeader.Amount := Job."HISQuote Value (LCY)";
+            end;
         end;
 
         TempAuditHeader."Begin Date" := Date;
