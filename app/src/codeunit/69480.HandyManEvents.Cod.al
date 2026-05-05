@@ -42,7 +42,7 @@ codeunit 69480 "HISHandyman Events"
         HtmlContent := BuildAddressHtml(pPostalArea, pPostalCode, pCountry, pAddress1, pAddress2, pStreetNo, pAddressName);
         KVSKBASalesDocumentText."Formatted Text".CreateOutStream(BlobOutStream, TextEncoding::UTF8);
         BlobOutStream.WriteText(HtmlContent);
-        KVSKBASalesDocumentText.Text := CopyStr(StrSubstNo('%1, %2, %3, %4', pAddressName, pPostalCode, pPostalArea, pAddress1), 1, MaxStrLen(KVSKBASalesDocumentText.Text));
+        //KVSKBASalesDocumentText.Text := CopyStr(StrSubstNo('%1, %2, %3, %4', pAddressName, pPostalCode, pPostalArea, pAddress1), 1, MaxStrLen(KVSKBASalesDocumentText.Text));
         KVSKBASalesDocumentText.Modify();
     end;
 
