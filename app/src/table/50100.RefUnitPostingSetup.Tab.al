@@ -19,7 +19,7 @@ table 50100 HISRefUnitPostingSetup
         {
             Caption = 'Reference Unit Code';
             NotBlank = true;
-            TableRelation = KVSPSAResGroupUnitOfMeasure;
+            TableRelation = KVSPSAResGroupUnitOfMeasure.Code;
         }
         field(2; "Starting Date"; Date)
         {
@@ -31,6 +31,14 @@ table 50100 HISRefUnitPostingSetup
             Caption = 'Resource Group No.';
             NotBlank = true;
             TableRelation = "Resource Group";
+            trigger OnValidate()
+            var
+                KVSPSAResGroupUnitOfMeasure: Record KVSPSAResGroupUnitOfMeasure;
+            begin
+                KVSPSAResGroupUnitOfMeasure.SetRange("Resource Group No.", Rec."Resource Group No.");
+                if KVSPSAResGroupUnitOfMeasure.FindFirst() then
+                    Rec."Reference Unit Code" := KVSPSAResGroupUnitOfMeasure.Code;
+            end;
         }
         field(4; "Resp. Center identical"; Boolean)
         {
