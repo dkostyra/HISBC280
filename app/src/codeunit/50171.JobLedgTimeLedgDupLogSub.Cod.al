@@ -52,7 +52,7 @@ codeunit 50171 HISJobLedgTimeLedgDupLogSub
         LogEntry."Jnl. Line No." := JobJournalLine."Line No.";
         LogEntry."Jnl. Document No." := JobJournalLine."Document No.";
         LogEntry."Jnl. Posting Date" := JobJournalLine."Posting Date";
-        LogEntry.SetCallStack(SessionInformation.CallStack);
+        //LogEntry.SetCallStack(SessionInformation.CallStack);
         LogEntry.Insert(false);
     end;
 }
