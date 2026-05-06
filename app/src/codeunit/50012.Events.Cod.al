@@ -275,7 +275,7 @@ codeunit 50012 "HIS Events"
             Localization := 'DE';
     end;
 
-    // [EventSubscriber(ObjectType::Codeunit, Codeunit::StandardServicesTVX, OnChangeAbsentDay, '', true, true)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::StandardServicesTVX, OnChangeAbsentDay, '', true, true)]
     local procedure SubscribeToOnChangeAbsentDay(
         PcEmplNo: Code[20];
         PdDate: Date;
