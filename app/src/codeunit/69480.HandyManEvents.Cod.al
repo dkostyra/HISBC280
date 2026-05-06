@@ -23,7 +23,7 @@ codeunit 69480 "HISHandyman Events"
         KVSKBASalesDocumentText.SetRange("Document Line No.", pSalesLine."Line No.");
         KVSKBASalesDocumentText.SetRange(Position, KVSKBASalesDocumentText.Position::"Previous Text");
         if KVSKBASalesDocumentText.FindLast() then
-            NextLineNo := KVSKBASalesDocumentText."Line No."
+            NextLineNo := KVSKBASalesDocumentText."Line No." + 10000
         else
             NextLineNo := 10000;
 
