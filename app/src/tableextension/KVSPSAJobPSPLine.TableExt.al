@@ -823,6 +823,12 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             DataClassification = CustomerContent;
             Editable = false;
             TableRelation = "Ship-to Address".Code where("HISInstallation Site" = const(true));
+
+            trigger OnValidate()
+            begin
+                if Rec.Type = Rec.Type::"Begin-Total" then
+                    FillInstallationSiteToNextEndTotal();
+            end;
         }
     }
     keys
@@ -943,5 +949,26 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
 
         Rec.SetRange("Version No.", JobPSPHeader."Version No.");
         Rec.SetRange("Job Budget Name", JobPSPHeader."Job Budget Name");
+    end;
+
+    local procedure FillInstallationSiteToNextEndTotal()
+    var
+        PSPLine: Record KVSPSAJobPSPLine;
+        InstallationSiteValue: Code[10];
+    begin
+        InstallationSiteValue := Rec."HISInstallation Site";
+        PSPLine.SetRange("Job No.", Rec."Job No.");
+        PSPLine.SetRange("Job Budget Name", Rec."Job Budget Name");
+        PSPLine.SetRange("Version No.", Rec."Version No.");
+        PSPLine.SetFilter("Line No.", '>%1', Rec."Line No.");
+        if PSPLine.FindSet(true) then
+            repeat
+                if PSPLine.Type = PSPLine.Type::"End-Total" then
+                    exit;
+                if PSPLine.Type = PSPLine.Type::"Work Package" then begin
+                    PSPLine."HISInstallation Site" := InstallationSiteValue;
+                    PSPLine.Modify();
+                end;
+            until PSPLine.Next() = 0;
     end;
 }
