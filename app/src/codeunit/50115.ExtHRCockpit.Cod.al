@@ -150,6 +150,11 @@ codeunit 50115 HISExtHRCockpit
     local procedure TransferOwnFieldsOnFillFieldsFromResource(var HRCockpit: Record "KVSPSAHR Cockpit"; Resource: Record Resource)
     begin
         HRCockpit.HISEffortTypeCode := Resource.HISEffortTypeCode;
+        if Resource.GSG_LicenseHMMobile then
+            HRCockpit."Handyman Mobile" := true
+        else
+            if Resource."GSG_Export to Handyman" then
+                HRCockpit."Handyman Office" := true;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSAOnUpsertEmployeeAfterModifyEmployee, '', false, false)]
@@ -176,6 +181,26 @@ codeunit 50115 HISExtHRCockpit
         // Causes error while resource is internal
         //if HRCockpit."KVSPSATC Vendor No." <> '' then
         //    Resource.Validate("Vendor No.", HRCockpit."KVSPSATC Vendor No.");
+        if HRCockpit."Handyman Mobile" then begin
+            Resource.Validate("GSG_Export to Handyman", true);
+            Resource.Validate(GSG_LicenseHMMobile, true);
+            Resource.Validate(GSG_PickFromAllStores, true);
+            Resource.Validate("GSG_Inventory Control", true);
+            Resource.Validate("GSG_Department Store Available", true);
+        end else begin
+            Resource.Validate("GSG_Export to Handyman", false);
+            Resource.Validate(GSG_LicenseHMMobile, false);
+            Resource.Validate(GSG_PickFromAllStores, false);
+            Resource.Validate("GSG_Inventory Control", false);
+            Resource.Validate("GSG_Department Store Available", false);
+
+        end;
+        if HRCockpit."Handyman Office" then
+            Resource.Validate("GSG_Export to Handyman", true)
+        else
+            if not HRCockpit."Handyman Mobile" then
+                Resource.Validate("GSG_Export to Handyman", false);
+        Resource.Modify(true);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAHR Cockpit", KVSPSATCOnFillFieldsAfterGetCRKEmployee2, '', false, false)]

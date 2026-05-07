@@ -109,6 +109,16 @@ tableextension 50143 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
                     end;
             end;
         }
+        field(50120; "Handyman Mobile"; Boolean)
+        {
+            Caption = 'Handyman Mobile';
+            DataClassification = CustomerContent;
+        }
+        field(50121; "Handyman Office"; Boolean)
+        {
+            Caption = 'Handyman Office';
+            DataClassification = CustomerContent;
+        }
         field(50111; "HISE-Mail Purchaser/Salespers."; Text[100])
         {
             Caption = 'E-Mail Purchaser/Salespers.';
