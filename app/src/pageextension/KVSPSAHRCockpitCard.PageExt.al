@@ -91,6 +91,16 @@ pageextension 50238 HISKVSPSAHRCockpitCard extends "KVSPSAHR Cockpit Card"
                 ApplicationArea = All;
                 Visible = ShowAWFFields;
             }
+            field("Handyman Mobile"; Rec."Handyman Mobile")
+            {
+                ApplicationArea = All;
+                Visible = true;
+            }
+            field("Handyman Office"; Rec."Handyman Office")
+            {
+                ApplicationArea = all;
+                Visible = true;
+            }
         }
         addafter(Blocked)
         {
