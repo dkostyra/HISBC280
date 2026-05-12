@@ -11,22 +11,4 @@ pageextension 50174 HISItemLedgerEntries extends "Item Ledger Entries"
             field("HISCommon Item No."; Rec."HISCommon Item No.") { ApplicationArea = All; }
         }
     }
-    actions
-    {
-        addlast(processing)
-        {
-            action(HISProcessEntry)
-            {
-                ApplicationArea = All;
-                Caption = 'EK-Storno korrigieren';
-
-                trigger OnAction()
-                var
-                    ItemLedgHandler: Codeunit "HISTMP Item ledger Entry Corr";
-                begin
-                    ItemLedgHandler.PurchItemApplyCorr(Rec);
-                end;
-            }
-        }
-    }
 }
