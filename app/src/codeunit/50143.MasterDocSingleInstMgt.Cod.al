@@ -4,7 +4,7 @@
 // Date        Dev     Ticket      Description
 // ---------------------------------------------------------------
 // 2026-04-16  AnMa    200183927   Steuerung Druck Projektbeschreibung
-
+// 2026-05-07  AnMa    200182120   Druck Add. Information (KTR und Teil-Akt. der Umlagerungszeile)
 codeunit 50143 "HISMasterDocSingleInstMgt"
 {
     // MasterDoc SingeInstance Tools 
@@ -29,6 +29,7 @@ codeunit 50143 "HISMasterDocSingleInstMgt"
         GlobalJobShipmentPrintingType: Enum HISJobShipmentPrintingType;
         GlobalAlternativeDocCaption: Text[100];
         GlobalPurchOrderPrintJobDescription: Boolean; // Ticket#200183927
+        GlobalTranfserOrderPrintAddInfoDocLine: Boolean; //Ticket#200182120 
 
     internal procedure InitDocumentInfo()
     begin
@@ -189,4 +190,16 @@ codeunit 50143 "HISMasterDocSingleInstMgt"
         exit(GlobalPurchOrderPrintJobDescription);
     end;
     // Stop HIS Ticket#200183927
+
+    // Start HIS Ticket#200182120
+    internal procedure SetTransferOrderPrintAddInfoDocLine(Print: Boolean)
+    begin
+        GlobalTranfserOrderPrintAddInfoDocLine := Print;
+    end;
+
+    internal procedure GetTransferOrderPrintAddInfoDocLine(): Boolean
+    begin
+        exit(GlobalTranfserOrderPrintAddInfoDocLine);
+    end;
+    // Stop HIS Ticket#200182120
 }
