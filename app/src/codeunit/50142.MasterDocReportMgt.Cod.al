@@ -5,6 +5,7 @@
 // ---------------------------------------------------------------
 // 2026-02-18  AnMa    200179237   Extension Print "Blanked Order No." -> new function GetBlankedOrderNoCaption()
 //                     200179919   Rename "VAT Registration No." -> new function GetVATRegistrationNoCaption() 
+// 2026-05-07  AnMa    200182120   Print KTR and Teil-Akt. -> new functions  
 
 codeunit 50142 HISMasterDocReportMgt
 {
@@ -832,6 +833,15 @@ codeunit 50142 HISMasterDocReportMgt
                 GetJobNoCaption() + ': ' + JobNo,
                 KVSKBADocumentLineFormat.GetLineFormatDefaultIndent(TempDocHeaderBuffer."Report ID", KVSKBADocumentLineType::CommentLine, DocumentLineBuffer.Indentation));
     end;
+
+    // Start HIS Ticket#200182120
+    internal procedure AddAddInfoLine(var MasterDoc: Codeunit KVSKBAMasterDoc; TempDocHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; AddInfoFieldCpation: Text; AddInfoFieldValue: Text)
+    begin
+        MasterDoc.AddDocLine_Text(TempDocHeaderBuffer, DocumentLineBuffer."Table Type", DocumentLineBuffer."Line No.", KVSKBADocumentLineType::CommentLine,
+            AddInfoFieldCpation + ': ' + AddInfoFieldValue,
+            KVSKBADocumentLineFormat.GetLineFormatDefaultIndent(TempDocHeaderBuffer."Report ID", KVSKBADocumentLineType::CommentLine, DocumentLineBuffer.Indentation));
+    end;
+    // Stop HIS Ticket#200182120
 
     #endregion Single DocLine Handling
 

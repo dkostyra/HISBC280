@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------
+// HÖRMANN INFORMATIONSSYSTEME GmbH
+// ---------------------------------------------------------------
+// Date        Dev     Ticket      Description
+// ---------------------------------------------------------------
+// 2026-05-07  AnMa    200182120   Druck KTR und Teil-Akt. der Umlagerungszeile
+
 codeunit 50090 HISTransferShipmentEventSub
 {
     // MasterDoc Transfer Shipment Event Subscriber
@@ -40,12 +47,29 @@ codeunit 50090 HISTransferShipmentEventSub
 
     [EventSubscriber(ObjectType::Report, Report::KVSKBATransferShipment, OnBeforeAddDocumentLine, '', false, false)]
     local procedure KVSPSAOnBeforeAddDocumentLine(var DocumentHeaderBuffer: Record KVSKBADocumentHeaderBuffer temporary; var DocumentLineBuffer: Record KVSKBADocumentLineBuffer temporary; var DocumentHeader: Record "Transfer Shipment Header"; var DocumentLine: Record "Transfer Shipment Line"; var MasterDoc: Codeunit KVSKBAMasterDoc)
+    // Start HIS Ticket#200182120
+    var
+        KVSPSAStep: Record KVSPSAStep;
+        Dimension: Record Dimension;
+        GLSetup: Record "General Ledger Setup";
+        AddInfoTeilAkt: label 'Sub-activity: ', comment = 'Teil.-Akt.: ';
+    // Stop HIS Ticket#200182120
     begin
         HISMasterDocSingleInstMgt.GetCompanyInfo(CompanyInformation);
 
         if CompanyInformation.HISMasterDocLayoutVariant = CompanyInformation.HISMasterDocLayoutVariant::Warnsysteme then begin
             AddDocumentLineText(DocumentHeaderBuffer, DocumentHeader, DocumentLine."Line No.", KVSKBATextPosition::"Previous Text", MasterDoc);
             MasterDoc.AddCustomFieldValue(DocumentHeaderBuffer.GetLayout_DocLine_PosNoToken(), DocumentLine."HISPosition No.");
+
+            // Start HIS Ticket#200182120
+            if HISMasterDocSingleInstMgt.GetTransferOrderPrintAddInfoDocLine() then begin
+                GLSetup.Get();
+                if Dimension.Get(GLSetup."Global Dimension 2 Code") then
+                    HISMasterDocReportMgt.AddAddInfoLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, Dimension.Name + ': ', DocumentLine."Shortcut Dimension 2 Code");
+                if KVSPSAStep.get(DocumentLine."KVSPSAJob No.", DocumentLine."KVSPSAStep Code") then
+                    HISMasterDocReportMgt.AddAddInfoLine(MasterDoc, DocumentHeaderBuffer, DocumentLineBuffer, AddInfoTeilAkt, KVSPSAStep.Description);
+            end;
+            // Stop HIS Ticket#200182120
         end;
     end;
 
